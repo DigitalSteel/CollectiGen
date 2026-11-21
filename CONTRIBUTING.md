@@ -19,6 +19,23 @@ py -3.13 -m venv .venv
 
 For code changes, preview focused checks with `tools/test_suites.py plan` and the owned paths. Use synthetic profiles and fixtures. A component-source export may omit the development lock files, full test suite, or private procedures. Use the setup documented for that export and ask for a different baseline if the assigned workflow requires files it omits.
 
+## Hermes session onboarding
+
+Start Hermes from the repository root so the session workspace and the nearest `.git` ancestor resolve to the same checkout. In the desktop app, set the session workspace to the repository root.
+
+```powershell
+cd <CollectiGen-Dev checkout>
+hermes
+```
+
+The first session in a reviewed checkout reports repo-local skills that are present but not loaded. After reviewing the checkout, trust it once from the repository root:
+
+```powershell
+hermes skills trust
+```
+
+Start a new Hermes session inside the trusted checkout, then confirm `collectigen-navigate`, `collectigen-ui-review`, and `collectigen-verify` appear in the session skill index tagged `[project]` before relying on them. Run `hermes skills untrust` to revoke trust.
+
 ## Contribution terms
 
 By intentionally submitting a contribution for inclusion, you license it under the same applicable license as the material changed:
