@@ -36,3 +36,24 @@ jobs:
         run: >-
           python -B -m pytest -q tests/test_public_source.py
           -k "contributor_guide or unprepared_tree_before_content_scan"
+
+  application-smoke:
+    if: github.event.repository.private
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install reviewed locked dependencies
+        run: |
+          python -m pip install --require-hashes -r requirements-runtime.lock
+          python -m pip install -r requirements-dev.txt
+      - name: Run the focused application smoke suite
+        run: python -B tools/test_suites.py run concept-groups
