@@ -1,0 +1,38 @@
+{
+  "owner": "REL-02P1",
+  "outcome": "Organizer release cohort selected and rejected for runtime candidate admission: evidence-only delta",
+  "base": "6163fe294805cff90b45c6b02abd6ace5575c830",
+  "owned": [
+    "docs/ORGANIZER_RELEASE_INTAKE.md",
+    "docs/ROADMAP.md",
+    "docs/SUITE_PENDING_DELIVERY.json",
+    "docs/patches/REL-02P1-organizer-intake.json"
+  ],
+  "public_source": {
+    "public_commit": "2ee0b37c294aa94b0a1b2e73333847a1aea87daa",
+    "pins": {
+      "tools/build_component_package.py": "d15cfc4a19b5da19ccc0f3590d24fdd5a74bfddb4b103b011ec089b78e7a0459",
+      "tools/organizer_freeze_inputs.py": "f7c7a166a15f5f01e6885bcd9bf6e6db635fc6f14402994f8f8d074b9f2969c8",
+      "tools/public-components.json": "9032b549bd8f5722791dacb9221bc13e7c4fa565933a14fe43ce9e0d25f0650a",
+      "suite_core/media_organizer/version.py": "a598be5c74f4e62982324f428e47c24039d132892d9387500e0491f166a62974",
+      "suite_core/media_organizer/MODULE_MANIFEST.json": "10eb2f92159b3aa10de7e3f281e84b29890a051caea96fde1eecac36d81c70ab"
+    }
+  },
+  "evidence_commit": "f092d78b83fb5a5ef2fe450e29186295e9c1b381",
+  "candidate_version": null,
+  "application_tests": 0,
+  "package_builds": 0,
+  "releases": 0,
+  "update_check": "up_to_date; installed 26.1027.30824 build 22943",
+  "single_owner": true,
+  "source_reuse": "Original public Organizer preparation and package builder; no custom updater or signer",
+  "selected_checks": "Exact public identity/producer inspection, test-only commit stat, original criteria and mixed-hunk preservation, exact pending-ID/hash refresh, scoped documentation audit and diff check",
+  "original_entry_hold_preserved": true,
+  "c3a_and_fixtures_untouched": true,
+  "validation": "passed: scoped documentation audit, all182criterion hashes/IDs, public baseline parity, test-only commit and inverse mixed-file proof",
+  "pins": {
+    "docs/ORGANIZER_RELEASE_INTAKE.md": "fa4ba82e61222aa9a00409d8a1043b9ff9f784351e08075745ebbe65938f6e02",
+    "docs/ROADMAP.md": "580edcab79516f7247c854eb7649ae5e2356c50bd9e215bb7537d36711e699e5",
+    "docs/SUITE_PENDING_DELIVERY.json": "7793598f65f1558cc5f0e7a67454e258907e7aac12b5b69bed99983ff936fd9c"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "journey_id": "dataset-collection-to-training",
+  "status": "partial",
+  "level": "source_component",
+  "evaluation_method": "reviewer_heuristic",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "## Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "## States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "core/collection_training_version.py": "04725d61cf3c46da305893b14bcb59b449a61ad203bbc79db125931280c1f3f7",
+    "core/collection_training_version_store.py": "063b2bcad3c25fca6803f9d87d4bd7f13f20b40386724541e8daf1f50bd437e7",
+    "core/collection_training_drafts.py": "24d4d1e7b3325c8c9ac9fba425dd9e2b5649a148f28ddaa91b32f3772fd5a953",
+    "core/collection_training_profiles.py": "cb75358ca44ed33568e1c932987deea30ee0524d8f8981a8f3060ab7f6b2e081",
+    "core/training_profile_companions.py": "2598be49fa586c20b94c94ae4e0ba21f46d147a65fec81c3591b45c1c6abacf6",
+    "core/training_plan_drafts.py": "4d1dd625aaa0ee94d21fb89222dea0e64fb3715dc926d8e7a11058b6ba9c2515",
+    "core/training_package.py": "1aeab67bfde6840331e57a54f1daeb392e956546b5965d5efcb32d9bc63e478f",
+    "core/training_workspace.py": "a99b21f4335049a06def56eea3826778a86103cb439d148dccbcd3c099c95948",
+    "qt_app/dataset_page.py": "8a799f71ba827ca5a4fe108c83c0047b3c4cd0e8010bd08c5f816078282de59d",
+    "qt_app/training_page.py": "9eab7114a6a19c705c29adcf2c7ef024fc9e34332cce1274d33f99d68d82e6c1",
+    "qt_app/training_package_dialog.py": "b41e192f76b693353c7ce70ff4e4cade53ddee64b6d7d3ebd7c4695fd4729819"
+  },
+  "artifact_pins": {
+    ".tmp/flow01b-reconciliation-20261028/captures/01_training_empty.png": "8dfe4173f3461b7c4c9202204b8da76a60fa33b08c3c6a07be05c2a53c5d1ce2",
+    ".tmp/flow01b-reconciliation-20261028/captures/02_collection_needs_images.png": "0ec4716d03c433801cb8b3045c7c31d92654046c30eecd95be868bcaac13af75",
+    ".tmp/flow01b-reconciliation-20261028/captures/03_dataset_selected_image.png": "7c651730105eb5e9f528c3150c1d11d2eb7e5b4255ccb62dc831dfffd85a0012",
+    ".tmp/flow01b-reconciliation-20261028/captures/04_exact_collection_members.png": "ac6ff52596715a55e26e643f2225f2c1b18567731eb29439ac3d3923f73876ad",
+    ".tmp/flow01b-reconciliation-20261028/captures/05_populated_collection.png": "955eafde4f3f65aa71830bd7508ef6e3cc7aab0c54821a427707cf7a4c9fb37a",
+    ".tmp/flow01b-reconciliation-20261028/captures/06_plain_language_goal.png": "184d9f669f3dad865686382db52df97dafff12efc52cb7e3784442cdc6ff9f1f",
+    ".tmp/flow01b-reconciliation-20261028/captures/07_exact_plan_details.png": "8e4d3ed00a321b0104214f30b0e6ec59b786752b8ad2b3710b872107f8be82bd",
+    ".tmp/flow01b-reconciliation-20261028/captures/07_plan_review.png": "1e1fa2c166ad9c478a77c09fe0094854f80325e366bd5386a62080a94ff7f072",
+    ".tmp/flow01b-reconciliation-20261028/captures/08_failed_draft_retry.png": "6db4582f57044c15efe94710ead5d3686bcbfefada86deea265b0fe0e21be465",
+    ".tmp/flow01b-reconciliation-20261028/captures/08_saved_draft.png": "bdb3f7465c2966762d97d722d169cd1f47a2ff4959fcefebf9ca2c0c171df57c",
+    ".tmp/flow01b-reconciliation-20261028/captures/09_reopened_draft.png": "ab4ed9ff09be1478d19fe10e0b7357bb322490aeeb860e500875ffc27bef2473"
+  },
+  "states": [
+    {
+      "name": "01_training_empty",
+      "capture_pins": {
+        ".tmp/flow01b-reconciliation-20261028/captures/01_training_empty.png": "8dfe4173f3461b7c4c9202204b8da76a60fa33b08c3c6a07be05c2a53c5d1ce2"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080 dark, source-component offscreen Qt",
+      "answers": {
+        "purpose": "Clear empty collection goal and primary Manage Collections action.",
+        "next_action": "Clear empty collection goal and primary Manage Collections action.",
+        "primary_action": "Clear empty collection goal and primary Manage Collections action.",
+        "visual_clutter": "Details disclosed; bounded candidate table; secondary guidance/action homes need full review.",
+        "keyboard_scaling": "Not reviewed beyond captured 1080p."
+      },
+      "first_run_semantics": "No claim of a prior check; empty collection and saved/current state described explicitly.",
+      "verdict": "partial",
+      "confusions": [
+        "B-HIER-01 unresolved on review/retry; typed completion and delayed states untested"
+      ]
+    },
+    {
+      "name": "02_collection_needs_images",
+      "capture_pins": {
+        ".tmp/flow01b-reconciliation-20261028/captures/02_collection_needs_images.png": "0ec4716d03c433801cb8b3045c7c31d92654046c30eecd95be868bcaac13af75"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080 dark, source-component offscreen Qt",
+      "answers": {
+        "purpose": "Exact zero-image collection; Add Images primary beside contextual instruction.",
+        "next_action": "Exact zero-image collection; Add Images primary beside contextual instruction.",
+        "primary_action": "Exact zero-image collection; Add Images primary beside contextual instruction.",
+        "visual_clutter": "Details disclosed; bounded candidate table; secondary guidance/action homes need full review.",
+        "keyboard_scaling": "Not reviewed beyond captured 1080p."
+      },
+      "first_run_semantics": "No claim of a prior check; empty collection and saved/current state described explicitly.",
+      "verdict": "partial",
+      "confusions": [
+        "B-HIER-01 unresolved on review/retry; typed completion and delayed states untested"
+      ]
+    },
+    {
+      "name": "07_plan_review",
+      "capture_pins": {
+        ".tmp/flow01b-reconciliation-20261028/captures/07_plan_review.png": "1e1fa2c166ad9c478a77c09fe0094854f80325e366bd5386a62080a94ff7f072"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080 dark, source-component offscreen Qt",
+      "answers": {
+        "purpose": "Frozen scope retained, but Review Permission instruction competes with primary Continue to Package.",
+        "next_action": "Frozen scope retained, but Review Permission instruction competes with primary Continue to Package.",
+        "primary_action": "Frozen scope retained, but Review Permission instruction competes with primary Continue to Package.",
+        "visual_clutter": "Details disclosed; bounded candidate table; secondary guidance/action homes need full review.",
+        "keyboard_scaling": "Not reviewed beyond captured 1080p."
+      },
+      "first_run_semantics": "No claim of a prior check; empty collection and saved/current state described explicitly.",
+      "verdict": "partial",
+      "confusions": [
+        "B-HIER-01 unresolved on review/retry; typed completion and delayed states untested"
+      ]
+    },
+    {
+      "name": "08_failed_draft_retry",
+      "capture_pins": {
+        ".tmp/flow01b-reconciliation-20261028/captures/08_failed_draft_retry.png": "6db4582f57044c15efe94710ead5d3686bcbfefada86deea265b0fe0e21be465"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080 dark, source-component offscreen Qt",
+      "answers": {
+        "purpose": "Draft not saved; explicit retry instruction competes with primary Continue to Package.",
+        "next_action": "Draft not saved; explicit retry instruction competes with primary Continue to Package.",
+        "primary_action": "Draft not saved; explicit retry instruction competes with primary Continue to Package.",
+        "visual_clutter": "Details disclosed; bounded candidate table; secondary guidance/action homes need full review.",
+        "keyboard_scaling": "Not reviewed beyond captured 1080p."
+      },
+      "first_run_semantics": "No claim of a prior check; empty collection and saved/current state described explicitly.",
+      "verdict": "partial",
+      "confusions": [
+        "B-HIER-01 unresolved on review/retry; typed completion and delayed states untested"
+      ]
+    },
+    {
+      "name": "09_reopened_draft",
+      "capture_pins": {
+        ".tmp/flow01b-reconciliation-20261028/captures/09_reopened_draft.png": "ab4ed9ff09be1478d19fe10e0b7357bb322490aeeb860e500875ffc27bef2473"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080 dark, source-component offscreen Qt",
+      "answers": {
+        "purpose": "Rebuilt from saved draft explicitly distinguished from current evidence; typed companion not shown.",
+        "next_action": "Rebuilt from saved draft explicitly distinguished from current evidence; typed companion not shown.",
+        "primary_action": "Rebuilt from saved draft explicitly distinguished from current evidence; typed companion not shown.",
+        "visual_clutter": "Details disclosed; bounded candidate table; secondary guidance/action homes need full review.",
+        "keyboard_scaling": "Not reviewed beyond captured 1080p."
+      },
+      "first_run_semantics": "No claim of a prior check; empty collection and saved/current state described explicitly.",
+      "verdict": "partial",
+      "confusions": [
+        "B-HIER-01 unresolved on review/retry; typed completion and delayed states untested"
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "untested_states": [
+    "typed companion save/reopen",
+    "light theme",
+    "package completion/recovery",
+    "delayed phase/elapsed/activity/Cancel",
+    "stale visible refusal",
+    "keyboard and non-1080p scaling"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary coordinator",
+    "finding": "NOT ACCEPTED: bounded existing baseline only; hierarchy confusion and typed/delayed states remain incomplete."
+  }
+}

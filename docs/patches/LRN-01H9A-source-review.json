@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "journey_id": "learning-reader-viewport",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/learning_library_dialog.py": "df8817ef28ddc02679fe4662e52120ed83788fec54a1ea20e0f72169527579a8",
+    "tests/test_learning_reader_viewport_ui.py": "c9ea9aad8fcbd271f8ba47d014fadf9dc9f658e4c50de0aa49581d902e634a1b",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/learning_help_search.py": "6a7c021455931f222d2b2f565adb9c258f3c6ba33cbeaceb9f4c4bf13ab6bfcc",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "resources/learning/bundled_topics.json": "7df506c77ea5ef01531fb613c5c3eb983612a3210f9472a1d31f304650a2e250",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "87e3a5d7017ac1fd9f7bc5eed8d1580354054a3dbfe90cd7cf6aa896ffa6e2cc",
+    "tests/test_learning_keyboard_reading_ui.py": "01691681f799c006dad4abaa98509079fabb0a42fa8b88cc003cdb14c42bed4f",
+    "tests/test_learning_companion_resources_ui.py": "03d4dcc0fa5dce58ed3466a74be013e2c8c1bee0c256e4b952ccea9bea47c88c",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_ingest_import_review_ui.py": "675396ec8f4598fc2725e8686858aeb88f16aa46f80c4f23aea32b994990b8de",
+    ".tmp/lrn-full/h9/capture.py": "24ccc7a86e6551eb74139db8b8faf1e399c44c23472392c5b87a92d5ba492f27",
+    "tools/qt_test_support.py": "fb75f6e78660356dfec06750fb30cbea44020c97b0988b58b850456669ee9b14",
+    ".tmp/lrn-full/h9/capture-direct-final.py": "3060272edcf59e60d5ae2d49ae3dd01d219fdba55412d9120ce444cc192a46d3"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "ordinary-title",
+      "capture_pins": {
+        ".tmp/lrn-full/h9/visual02/captures/dark-reader-normal/01_default_article_space.png": "de2183ae05fa0895c8b55be6002498b3b56a1c4246cfcc7bcb70b18b5db65540",
+        ".tmp/lrn-full/h9/visual02/captures/dark-reader-normal/02_article_end.png": "d7a64780872eddf99e57b3926af0c0aabcc53783db25dbc99e41fc86e096ac04",
+        ".tmp/lrn-full/h9/visual02/captures/light-reader-normal/01_default_article_space.png": "07657c5cde3dea43c4662bef21f97d4690f740bed6474d807248a48f47906e57",
+        ".tmp/lrn-full/h9/visual02/captures/light-reader-normal/02_article_end.png": "fd43e85f0f56eb1de552be87dba0f96781d07bae1a2956169a8b4ef870f08672"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes",
+      "answers": {
+        "purpose": "Read a full topic with useful text space while keeping provenance and navigation available.",
+        "terms": "Source qualification,article text,related topics and independent notes retain their existing authority.",
+        "next_action": "Read or Find in the current topic,then Return to Library or Close deliberately.",
+        "consequences": "Default window geometry only;no topic,notes,policy,Image Knowledge or operation authority changes.",
+        "progress": "No new delayed phase;existing Library/note/search implementations unchanged and reused.",
+        "completion": "At supported1080p,ordinary and bounded long-title text viewports exceed360px/45percent. Connected Find/note/exact-owner return passed.",
+        "recovery": "Caller resize and declared compact bounds retained;two-file disposable source-copy recovery only.",
+        "primary_action": "Read the article,then Return to Library or Close.",
+        "action_placement": "Existing topic/find/source/related/footer rails preserved;article receives additional available space.",
+        "action_label_outcome": "Return goes to the same Library;Close retains existing reading-state behavior.",
+        "action_reason": "Reader has provenance and related controls beyond plain Help,so its initial size uses bounded screen room.",
+        "secondary_distinction": "Resize is not trust promotion,topic revision,note save,model operation or native suite Reader admission.",
+        "keyboard_scaling": "Existing keyboard/resource guards rerun;Windows1920x1080logical,DPR2,SegoeUI10,both themes. Compact declared800x600 is simulated;full fonts/native display acceptance open.",
+        "visual_clutter": "Body is no longer squeezed in these witnesses. Unchanged source qualifications and related/return actions remain visible;all-body/editorial/font review still pending."
+      },
+      "first_run_semantics": "Named synthetic topic reader;connected case uses canonical stored metadata owner and isolated Library. Direct titles are fixtures;not pack import,original application or native suite Reader.",
+      "verdict": "partial",
+      "confusions": [
+        "Full all-body/font/novice/original-entry/native/package/private recovery remains open."
+      ]
+    },
+    {
+      "name": "bounded-imported-title",
+      "capture_pins": {
+        ".tmp/lrn-full/h9/visual02/captures/dark-reader-long/01_default_article_space.png": "0b1c1216b92692a46f9d1efec3e08dd1054810ea9950a2615c86845f03f55c47",
+        ".tmp/lrn-full/h9/visual02/captures/dark-reader-long/02_article_end.png": "8bd8b8534a6d8d4c7d513f5865252f0440a45de613d416b8362837d3fcc7b7b2",
+        ".tmp/lrn-full/h9/visual02/captures/light-reader-long/01_default_article_space.png": "1f8ed9dbdbe7af856d6decf1dd08d08112da74648a83de5d082d77ff8ad8c5f1",
+        ".tmp/lrn-full/h9/visual02/captures/light-reader-long/02_article_end.png": "be49e10a2f3b9b2b3995ed91bbe5f8f68b4711fe7da347eca15167b6e7517d08"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes",
+      "answers": {
+        "purpose": "Read a full topic with useful text space while keeping provenance and navigation available.",
+        "terms": "Source qualification,article text,related topics and independent notes retain their existing authority.",
+        "next_action": "Read or Find in the current topic,then Return to Library or Close deliberately.",
+        "consequences": "Default window geometry only;no topic,notes,policy,Image Knowledge or operation authority changes.",
+        "progress": "No new delayed phase;existing Library/note/search implementations unchanged and reused.",
+        "completion": "At supported1080p,ordinary and bounded long-title text viewports exceed360px/45percent. Connected Find/note/exact-owner return passed.",
+        "recovery": "Caller resize and declared compact bounds retained;two-file disposable source-copy recovery only.",
+        "primary_action": "Read the article,then Return to Library or Close.",
+        "action_placement": "Existing topic/find/source/related/footer rails preserved;article receives additional available space.",
+        "action_label_outcome": "Return goes to the same Library;Close retains existing reading-state behavior.",
+        "action_reason": "Reader has provenance and related controls beyond plain Help,so its initial size uses bounded screen room.",
+        "secondary_distinction": "Resize is not trust promotion,topic revision,note save,model operation or native suite Reader admission.",
+        "keyboard_scaling": "Existing keyboard/resource guards rerun;Windows1920x1080logical,DPR2,SegoeUI10,both themes. Compact declared800x600 is simulated;full fonts/native display acceptance open.",
+        "visual_clutter": "Body is no longer squeezed in these witnesses. Unchanged source qualifications and related/return actions remain visible;all-body/editorial/font review still pending."
+      },
+      "first_run_semantics": "Named synthetic topic reader;connected case uses canonical stored metadata owner and isolated Library. Direct titles are fixtures;not pack import,original application or native suite Reader.",
+      "verdict": "partial",
+      "confusions": [
+        "Full all-body/font/novice/original-entry/native/package/private recovery remains open."
+      ]
+    },
+    {
+      "name": "connected-current-reader",
+      "capture_pins": {
+        ".tmp/lrn-full/h9/visual01/captures/dark-companion-review/03_reader_00.png": "b957a6367c70d94c381030341ed986690c04d71d1ab386c4240228fe0ba63160",
+        ".tmp/lrn-full/h9/visual01/captures/dark-companion-review/03_reader_01.png": "59f45fa1238f505b24d127d5e5aa335ca6132a982168f1ebaed4c86c1eafab32",
+        ".tmp/lrn-full/h9/visual01/captures/light-companion-review/03_reader_00.png": "48f05aa1b5667b267fa50eed1975950876c4225b8f9886251f81778f71a253ba",
+        ".tmp/lrn-full/h9/visual01/captures/light-companion-review/03_reader_01.png": "4c0b6d4b076d5545546ff71ae4e26f6c76b7e1f1059e0329e328524a4b0eaab3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes",
+      "answers": {
+        "purpose": "Read a full topic with useful text space while keeping provenance and navigation available.",
+        "terms": "Source qualification,article text,related topics and independent notes retain their existing authority.",
+        "next_action": "Read or Find in the current topic,then Return to Library or Close deliberately.",
+        "consequences": "Default window geometry only;no topic,notes,policy,Image Knowledge or operation authority changes.",
+        "progress": "No new delayed phase;existing Library/note/search implementations unchanged and reused.",
+        "completion": "At supported1080p,ordinary and bounded long-title text viewports exceed360px/45percent. Connected Find/note/exact-owner return passed.",
+        "recovery": "Caller resize and declared compact bounds retained;two-file disposable source-copy recovery only.",
+        "primary_action": "Read the article,then Return to Library or Close.",
+        "action_placement": "Existing topic/find/source/related/footer rails preserved;article receives additional available space.",
+        "action_label_outcome": "Return goes to the same Library;Close retains existing reading-state behavior.",
+        "action_reason": "Reader has provenance and related controls beyond plain Help,so its initial size uses bounded screen room.",
+        "secondary_distinction": "Resize is not trust promotion,topic revision,note save,model operation or native suite Reader admission.",
+        "keyboard_scaling": "Existing keyboard/resource guards rerun;Windows1920x1080logical,DPR2,SegoeUI10,both themes. Compact declared800x600 is simulated;full fonts/native display acceptance open.",
+        "visual_clutter": "Body is no longer squeezed in these witnesses. Unchanged source qualifications and related/return actions remain visible;all-body/editorial/font review still pending."
+      },
+      "first_run_semantics": "Named synthetic topic reader;connected case uses canonical stored metadata owner and isolated Library. Direct titles are fixtures;not pack import,original application or native suite Reader.",
+      "verdict": "partial",
+      "confusions": [
+        "Full all-body/font/novice/original-entry/native/package/private recovery remains open."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Only two stock screen/resize statements appended to reader constructor. Existing note/search/work/lifetime code exact;representative connected note/read/return and keyboard/resource guards exercised,not old matrices.",
+  "untested_states": [
+    "All77body-specific reflow,multi-revision/extreme metadata and full font/accessibility/novice/editorial acceptance",
+    "Original application entry,actual smaller-display/native/package/private and data/global recovery",
+    "Native suite Root/Reader trials remain prohibited;this is only a synthetic Learning topic widget"
+  ],
+  "retained_files": {
+    ".tmp/lrn-full/h9/admission.xml": "0d2aae75ceb9b6da15e342ee47f90a7c8062f5238606e029bd5f1081dd9b1833",
+    ".tmp/lrn-full/h9/admission-corrected.xml": "5a20bd273c8d9ff824a98921bdfc85b201f6a0374fb4459b2998d3f8a902d41d",
+    ".tmp/lrn-full/h9/focused-01.xml": "c08dcc175ed9c3383041327f5e70616b513a2f597893d504d79f698bc59bad32",
+    ".tmp/lrn-full/h9/focused-02.xml": "8e4c277533330584b6f13c8a9264399b470355176f9e1915d157862645980129",
+    ".tmp/lrn-full/h9/initial-test.py": "5556877e7a74bd8cfebaca8b0ba98e7f834523f07ad3f9bf74dee9081cf5f717",
+    ".tmp/lrn-full/h9/baseline-test.py": "b8eadc02b7439a4b4fa63e61729c71b867a7a249cb8cb09e9b710b8b05b3c0b3",
+    ".tmp/lrn-full/h9/focused-01-test.py": "b8eadc02b7439a4b4fa63e61729c71b867a7a249cb8cb09e9b710b8b05b3c0b3",
+    ".tmp/lrn-full/h9/source-proof.json": "bb30284575fb9cc2ff8dd7b59cb5851e9c8407e5043b4349b14952c85b9f24ca",
+    ".tmp/lrn-full/h9/recovery.json": "77d030002fc832575aae931786987dc33664d08c12956c72a42f570004c686ed",
+    ".tmp/lrn-full/h9/visual01/RESULT.json": "c818f9623898ffa78b693bdf445b3d902b9442516444bcfafa3673470c792113",
+    ".tmp/lrn-full/h9/visual02/RESULT.json": "7acff5891c7966e3a9540c43f2cbdc5c89a2d1280da3d30e97c1b586f4082137",
+    ".tmp/lrn-full/h9/visual-final.json": "18f436488812ae06a678bc325b3463aeff9a9b17e473671a01c4be18cfc66fd4",
+    ".tmp/lrn-full/h9/visual-review.json": "6000460413197863fa2d1ae04d7ee4bde0d902dd867ade0d81e44607123cba55"
+  },
+  "unique_focused_cases": 10,
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "remaining acceptance boundary",
+      "screen": "Shared Learning reader with representative ordinary/imported long title",
+      "evidence": "Current12captures/2sheets;524/456px bodies. Prior short-reader witnesses improved,not exhaustive all-body/font/novice qualification.",
+      "disposition": "Keep full H and content-specific/multi-revision/font/native/package acceptance incomplete;prior smaller-reader captures are historical layout evidence. No107owner coverage claim."
+    },
+    {
+      "owner": "LRN-01H9A",
+      "severity": "test harness artifact resolved",
+      "screen": "First eight direct constructor captures",
+      "evidence": "Retired inherited browser was awaiting DeferredDelete outside app.exec. Targeted stock cleanup drained1retired browser at first capture in each directcase;none at second.",
+      "disposition": "Excluded first8directimages,retained originals. Reused4clean connected images and recaptured only4directcases;application/test source unchanged."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/h9/execution.json": "2ff64aa61a5b542404461e8db61e905d200683d4f7af9eaf340c1a71f48339f5"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source reviewer",
+    "finding": "Bounded source reader-default improvement:133px baseline to524px ordinary/456px long-title;10unique passes,6unique Windows cases/12current reviewed captures,2file source-copy recovery. Entire corpus/snapshot/context map unchanged. Full LRN and all-body/novice/font/original-entry/native/package/private/recovery remain open.",
+    "report_pins": {
+      ".tmp/lrn-full/h9/visual-final.json": "18f436488812ae06a678bc325b3463aeff9a9b17e473671a01c4be18cfc66fd4",
+      ".tmp/lrn-full/h9/visual-review.json": "6000460413197863fa2d1ae04d7ee4bde0d902dd867ade0d81e44607123cba55"
+    },
+    "reviewed_pins_sha256": "5016e7db73853009bb02c6de2493ea89a00c34c0b53c81611f1dc83fb5e990a0"
+  }
+}

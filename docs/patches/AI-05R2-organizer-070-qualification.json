@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "id": "AI-05R2",
+  "parent": "AI-05",
+  "status": "SCOPED_PACKAGED_QUALIFICATION_PASSED",
+  "source_commit": "80ba73e76058c4d282e5fb316d49e75704abdb42",
+  "software_version": "0.7.0-alpha.1",
+  "package_sha256": "96bb4b9a9593f101ac3991faf400445379158f4f0831fe0374c2f1a982ab9b3e",
+  "actual_shipped_version": "0.6.0-alpha.1",
+  "contract": "docs/LM_STUDIO_METADATA_PACKAGED_QUALIFICATION.md",
+  "authority": {
+    "decision": "Allow this candidate check",
+    "question_call_id": "call_46986ecb65d340d2bc3c4843c01aefb3",
+    "scope": "Exact ZIP only; automated offscreen original startup, generated-token discovery, saved preferences/reopen, cancellation, failure/retry and normal Close; SUITE-07B exception only"
+  },
+  "evidence_pins": [
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/FROZEN_SCOPE.json",
+      "sha256": "2e91a2c7ead36c314fd72d06d89547bcd69204898104bb2a6b7f8663e2af1fe3"
+    },
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/evidence-attempt2/fresh/RESULT.json",
+      "sha256": "542a2b3166bcec2cacb6d68a0b77d0aabacb1ed16670812b553d4bb5d438a132"
+    },
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/evidence-final/reopen/RESULT.json",
+      "sha256": "76058eebf17b9755e6a85db1e8f7ed7f173db14a00b61cc8180c312b107c6901"
+    },
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/evidence-ui-phase/run/RESULT.json",
+      "sha256": "b9413a8e434a351ce36b63e3120c79db8c1949b74401ee95c43360582f100288"
+    },
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/evidence-final/CAMPAIGN_RESULT.json",
+      "sha256": "7b22b48e305c4e935ad87404fcb441b1da3f1db5aad5c9bdbaed0066615728b9"
+    },
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/evidence-final/PACKAGED_JUNIT.xml",
+      "sha256": "e97023e9bc4e148ef2526809cac1136e90412dc17839610e709c7bd7b5047519"
+    },
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/evidence-ui-phase/PACKAGED_JUNIT.xml",
+      "sha256": "69b718498a8788413757b4ecd9f8564c1d2364b94618759fbf9e3dec0abbc88d"
+    },
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/evidence-final/REVIEW.json",
+      "sha256": "5dc2f1bb21fd89b67bc87505c0908e82ab81d7695cceb6cb0b6b5c4ff450669d"
+    },
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/evidence-final/EXECUTION.json",
+      "sha256": "1ff843141d105b861bd81a4e0dd300110ff4cdd203e7d20e3db7349a8b70d6ed"
+    },
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/evidence-final/UI_REVIEW.md",
+      "sha256": "5c871a8a165fdd96a70dbf1edc66f880fad91a5681c2f121f3aeecc99dc148a0"
+    },
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/JOURNEY_CHECK.json",
+      "sha256": "a89466ed298990351f3f75df3ea76a60d7beb2fc750b5136e39417406c7218ca"
+    },
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/FRESH_REUSE_CHECK.json",
+      "sha256": "1bc67839ec6c21c9fa236782ed6b617eef4cd02babac7d7207827f48c25efd33"
+    },
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/DOCUMENTATION_AUDIT.json",
+      "sha256": "a77956d876b280ddc58a03b9e236f609e82b71b2c787eb6e41aecc3d6eb0ed02"
+    },
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/AFFECTED_JOURNEY_CHECK.json",
+      "sha256": "ae24fcdfbc2a7c2f78d32411b973ca4ac704a3962f181232f84e97904e3e8e64"
+    },
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/RECONCILIATION_SNAPSHOT.json",
+      "sha256": "099c60d182ff5859babb66e2a2a3bde8f8d1d5addb80be5f6b821065e700d3f4"
+    },
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/CANONICAL_JOURNEY_CHECK.json",
+      "sha256": "36546d0ac8c01dd8425d4fd390cbbdbd4cd38849741898058232194dbad49b62"
+    }
+  ],
+  "results": {
+    "original_entry": "suite_core.media_organizer via bundled Runtime/python/python.exe -I -B",
+    "fresh_and_reopen": true,
+    "normal_close_exit_code": 0,
+    "worker_drain": true,
+    "loaded_file_backed_app_sources": {
+      "fresh": 390,
+      "reopen": 391,
+      "note": "Overlapping observations, not additive coverage"
+    },
+    "generated_token_mask_clear_and_no_saved_or_log_marker": true,
+    "cancel_physical_settlement": true,
+    "safe_failure_and_explicit_retry": true,
+    "moving_activity": {
+      "sample_interval_ms": 350,
+      "frames_differ": true,
+      "style_widget_animate": 1,
+      "range": [
+        0,
+        0
+      ]
+    },
+    "software_members_unchanged": true,
+    "inspected_visible_states": 15,
+    "theme": "default system/light",
+    "packaged_visible_contract": "passed; coordinator heuristic, not user acceptance or independent novice study",
+    "required_component_prompt": "Existing missing ExifTool installer explicitly declined; component readiness not established"
+  },
+  "retained_failures": [
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/evidence/fresh",
+      "reason": "Origin checker mistook virtual Qt signature_bootstrap.py hint for physical app source; corrected file-backed origin checking only"
+    },
+    {
+      "path": ".tmp/ai05r2-approved-070-20261115/evidence-attempt2/reopen",
+      "reason": "Observer lacked exact existing ExifTool No handler; restored prior approved handler, kept app unchanged and reused pinned successful fresh receipt"
+    }
+  ],
+  "limits": [
+    "No real credentials, HTTP server/listener, models, inference, GPU work, desktop control, Root, Reader or C3A",
+    "Manual Run AI remains source-component evidence; other themes, DPI and assistive technology untested",
+    "No installed-target update/admission, rollback execution, signing, assets/feed or default README publication",
+    "No attached CI runs/checks on immutable public source; not a CI pass"
+  ],
+  "signed": false,
+  "published": false,
+  "Manager_admitted": false,
+  "selection_record": {
+    "selected": "AI-05R2, dependency-safe continuation after R1 and exact user approval",
+    "other_candidates": {
+      "SUITE-06D2D2C3A": "Explicit user hold; no probes or replanning",
+      "GEN-02": "Installed Manager modal/native acceptance held",
+      "BUG-330": "Original modal/native/Ingest/global criteria held",
+      "LRN/FLOW": "Original owner/native/global/pair criteria held",
+      "QAHAR": "Actual model/runtime authority absent",
+      "TRN": "Connected/global acceptance partial; existing evidence retained"
+    }
+  },
+  "next_action": "Assess remaining exact-candidate updater/recovery/admission gates and signing custody; finalize truthful release presentation with explicit byte identity before any signed publication. Preserve shipped 0.6 and all other probe holds.",
+  "documentation_validation": {
+    "documentation_audit": "passed: 3 affected Markdown documents",
+    "affected_canonical_journey": "passed",
+    "diff_check": "passed on four reconciled canonical paths",
+    "full_manifest": "failed; untouched other journey owners retain their existing field/path/schema issues; own new capture-stage error corrected without app execution",
+    "full_manifest_evidence": ".tmp\\ai05r2-approved-070-20261115\\CANONICAL_JOURNEY_CHECK.json",
+    "planner": "No code suites mapped; JSON receipt unknown and broad checkpoint fallback not a justified whole-suite trigger for evidence-only reconciliation"
+  }
+}

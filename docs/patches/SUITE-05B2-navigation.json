@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "path": ".agents/skills/collectigen-navigate/references/development.md",
+  "before_sha256": "0f34b571100e9b1c3aea5ed0f4d136a9dafbc2364c51300c0e95ab82cf82f43f",
+  "after_sha256": "3f846c8883bfa0b27c9fe2c1e576b6b15301458858722f22568e16ea3be27502",
+  "patch_sha256": "9369573110892dfd8ca690cfae71071978439901121a0954c44d8e96a69d758f",
+  "purpose": "Applied navigation-only delta; preserve mixed baseline",
+  "recovery": "git apply --reverse --check --unidiff-zero; require exact preimage hashes",
+  "validation": "649 before/after errors identical; one additional tracked target resolves; not global clean acceptance"
+}

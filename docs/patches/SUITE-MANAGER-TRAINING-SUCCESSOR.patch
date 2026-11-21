@@ -1,0 +1,81 @@
+--- a/core/manager_successor_admission.py
++++ b/core/manager_successor_admission.py
+@@ -57,14 +57,30 @@
+     def version(self):return self.contract['manager_version']
+ 
+     def revalidate(self):
++        self._revalidated_release()
++        return self
++
++    def training_reference(self):
++        """Project a freshly authenticated terminal release into the child offer."""
++        release = self._revalidated_release()
++        require(release is not None, 'ordinary_successor_retained_release_required')
++        files = {}
++        for name, spec in release['files'].items():
++            path = Path(spec['path'])
++            require(path.is_relative_to(self.root / 'Recovery'),
++                    'ordinary_successor_training_recovery_path_required')
++            files[name] = dict(spec, path=path.relative_to(self.root).as_posix())
++        return dict(release, files=files)
++
++    def _revalidated_release(self):
+         guard(self.root/'MANAGER_PACKAGE.json')
+         require(sha256((self.root/'MANAGER_PACKAGE.json').read_bytes()).hexdigest()==self.initial_contract_sha256,
+             'ordinary_initial_compiled_contract_changed')
+-        fresh=ordinary_successor_contract(self.root,self.initial_contract,
++        fresh,release=_ordinary_successor_evidence(self.root,self.initial_contract,
+             initial_contract_sha256=self.initial_contract_sha256,expected_trust_sha256=self.trust_sha256,
+             settings_path=self.settings_path)
+         require(fresh==self.contract,'ordinary_signed_successor_binding_changed')
+-        return self
++        return release
+ 
+ 
+ def admit_successor_selection(owner, recovery, request, *, release_side, argv):
+@@ -184,9 +200,17 @@
+     Called after the immutable initial compiled contract is verified, before any
+     new owner or child. Missing locator preserves the initial fixed launch path.
+     """
++    contract, _ = _ordinary_successor_evidence(root, initial,
++        initial_contract_sha256=initial_contract_sha256,
++        expected_trust_sha256=expected_trust_sha256, settings_path=settings_path)
++    return contract
++
++
++def _ordinary_successor_evidence(root, initial, *, initial_contract_sha256,
++                                 expected_trust_sha256, settings_path):
+     root = Path(root)
+     locator = root/'_bootstrap/manager-successor.json';guard(locator)
+-    if not locator.exists():return initial
++    if not locator.exists():return initial, None
+     require(type(expected_trust_sha256) is str and len(expected_trust_sha256)==64,
+         'compiled_successor_release_trust_pin_required')
+     require(locator.stat().st_size <= 16384,'ordinary_successor_locator_bounds')
+@@ -246,4 +270,4 @@
+         by_name[row['path']]=row['sha256']
+     require(files['executable']['sha256']==by_name[PAYLOAD_ENTRY]
+         and files['inventory']['sha256']==sha256(proof).hexdigest(),'ordinary_successor_retained_code_inventory_changed')
+-    return dict(initial,manager_version=release['version'],manager_sha256=by_name[PAYLOAD_ENTRY])
++    return dict(initial,manager_version=release['version'],manager_sha256=by_name[PAYLOAD_ENTRY]), release
+--- a/core/manager_update_host.py
++++ b/core/manager_update_host.py
+@@ -188,8 +188,16 @@
+             require(transport_id=='sealed-local-qualification','explicit_test_build_transport_required')
+             transport_id=opener.transport_id;opener=opener.bind(owner.root,transport_id)
+         service=self.service(admitted,version,root_cache,installed_selection=launcher.current_successor_selection,opener=opener)
+-        baseline = self.initial_prior if (self.enable_training_baseline and self.initial_prior is not None
+-            and launcher.current_successor_selection is None and self.initial_prior['version'] == version) else None
++        baseline = None
++        if self.enable_training_baseline:
++            successor = launcher.current_successor_selection
++            if successor is not None:
++                from core.manager_successor_admission import OrdinarySuccessorBinding
++                require(type(successor) is OrdinarySuccessorBinding,
++                        'ordinary_successor_training_binding_required')
++                baseline = successor.training_reference()
++            elif self.initial_prior is not None and self.initial_prior['version'] == version:
++                baseline = self.initial_prior
+         host=ManagerUpdateHostBinding(service,transport_id,child_cache,
+             apply_review=launcher.review_update_for_close, training_baseline=baseline)
+         launcher.compiled_update_profile=self

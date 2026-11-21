@@ -1,0 +1,373 @@
+--- a/qt_app/default_overrides_dialog.py
++++ b/qt_app/default_overrides_dialog.py
+@@ -7,0 +8 @@
++    QDialog,
+@@ -22,0 +24 @@
++    ContextHelpButton,
+@@ -28,0 +31 @@
++from .help_content import section_help
+@@ -164,0 +168,5 @@
++        self.help_button = ContextHelpButton(
++            "Restore Shipped System Knowledge Values", section_help("default-overrides"), self,
++            learning_context="default-overrides", focus_scope=self,
++        )
++        action_row.addWidget(self.help_button)
+@@ -302,0 +311,15 @@
++    def _settle_learning_reading(self) -> bool:
++        if any(child.property("collectigenLearningLibraryOwner")
++               or child.property("collectigenLearningSearchOwner")
++               for child in self.findChildren(QDialog)):
++            from .learning_help_search import close_learning_libraries
++            if not close_learning_libraries(self):
++                return False
++        from shiboken6 import isValid
++        guide = self.help_button._help_dialog
++        return guide is None or not isValid(guide) or guide.close()
++
++    def done(self, result) -> None:
++        if self._settle_learning_reading():
++            super().done(result)
++
+@@ -306,0 +330,2 @@
++            return
++        if not self._settle_learning_reading():
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -577,0 +578,40 @@
++DEFAULT_OVERRIDES_HELP = """## Compare reusable settings before resetting
++
++This window compares current System Knowledge settings with concrete values shipped with this version. System Knowledge is reusable vocabulary and behavior; Image Knowledge holds confirmed facts about individual images. Resetting a chosen reusable setting deliberately discards its current local value. It is not an import, a confirmation of pending evidence or a model run.
++
++The ordinary list contains meaningful reset candidates: settings with a shipped value you can choose instead of the current value. User-created records are not automatically shipped defaults. A difference from shipped values is not proof that your local correction is wrong. Keep intentional local settings unless you deliberately want the shipped alternative.
++
++## Review the highlighted settings and exact values
++
++Search records, settings, values or difference types. Use the record-type and difference filters to narrow the list. The result count distinguishes shown and matching rows; Load More adds the next page. Highlight the settings you intend to review, then read Selected choice and its consequences. Filtering or reading does not reset anything.
++
++Show Exact Technical Values reveals the selected record identity, setting and exact current and shipped values. It is read-only detail, not another Save action. Use it when labels alone do not explain a difference. Highlighted rows define the selected-settings choice; matching results and loaded pages are not permission to reset every record.
++
++## Choose selected settings or entire records deliberately
++
++Reset Selected Settings chooses only the highlighted resettable settings. Reset Entire Selected Records has broader scope: it also clears other preserved differences on those same records. The summary names the extra differences, including current-only audit values when present. Read it before choosing the broader action. If there are no extra differences, the two choices can have the same effect for that selection.
++
++Both actions return a reset choice for a later confirmation. Neither button is a verified restoration result in this window. The owning workflow separately confirms the record and field scope, rechecks authority and performs the existing transaction. Close leaves this review without returning a reset choice. Closing this window is not Undo for a reset already completed elsewhere.
++
++## Inspect current-only differences without treating them as defaults
++
++Include current-only preserved differences opens the advanced audit. These older or unclassified values have no shipped value to restore. Selecting an audit-only row, including in a mixed selection, disables the ordinary reset choices. No shipped value means there is no ordinary setting-level reset for that row.
++
++An entire-record reset selected through eligible settings can still clear additional current-only values on those records. Audit-only does not mean protected from that broader action. Review the extra-scope summary and later confirmation. Turning the audit on or off is a viewing choice, not a deletion or a restore.
++
++## Reopen stale reviews and keep recovery separate
++
++The restore workflow checks the reviewed authority and current membership again. Changed System Knowledge needs a fresh review rather than forcing an old selection. Pending rule recovery or another admission hold can refuse the restore before a new backup or change. A refusal, failed verification and verified completion are different results.
++
++Use the exact result and retained recovery evidence from the owning workflow. A backup file or a previously published application version does not by itself prove a usable recovery path. Do not automatically repeat an uncertain restore. This guide does not qualify native concurrent admission, default refresh, actual writes, interrupted recovery or installed-package compatibility.
++
++Image Knowledge, images, TXT captions, Metadata and raw evidence are separate from these reusable-setting choices. Reading notes and Learning history are also independent of System Knowledge settings and restore receipts.
++
++## Read, save a note and return to the same review
++
++Help or F1 opens this guide. Learning Library, Find and Return retain the selected rows and held reset mode. You can deliberately use the ordinary read-only filters, selection and audit controls while reading; the guide does not freeze them or choose an action for you.
++
++Unsaved notes, a failed note save or a running Help search can refuse either reset choice, Close or Escape before the reset mode changes or an owner result is returned. Finish or save the note, or cancel reading, then deliberately retry the intended action. Reading completion does not replay a reset choice. Save Note saves only an independent reading note, not shipped values or restoration history.
++"""
++
++
+@@ -578,0 +619 @@
++    "default-overrides": DEFAULT_OVERRIDES_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "default-overrides": "learning:default-overrides",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "33",
++  "revision": "34",
+@@ -2081,0 +2082,39 @@
++    },
++    {
++      "topic_id": "learning:default-overrides",
++      "revision": "1",
++      "title": "Review shipped-value reset scope",
++      "body": "## Compare reusable settings before resetting\n\nThis window compares current System Knowledge settings with concrete values shipped with this version. System Knowledge is reusable vocabulary and behavior; Image Knowledge holds confirmed facts about individual images. Resetting a chosen reusable setting deliberately discards its current local value. It is not an import, a confirmation of pending evidence or a model run.\n\nThe ordinary list contains meaningful reset candidates: settings with a shipped value you can choose instead of the current value. User-created records are not automatically shipped defaults. A difference from shipped values is not proof that your local correction is wrong. Keep intentional local settings unless you deliberately want the shipped alternative.\n\n## Review the highlighted settings and exact values\n\nSearch records, settings, values or difference types. Use the record-type and difference filters to narrow the list. The result count distinguishes shown and matching rows; Load More adds the next page. Highlight the settings you intend to review, then read Selected choice and its consequences. Filtering or reading does not reset anything.\n\nShow Exact Technical Values reveals the selected record identity, setting and exact current and shipped values. It is read-only detail, not another Save action. Use it when labels alone do not explain a difference. Highlighted rows define the selected-settings choice; matching results and loaded pages are not permission to reset every record.\n\n## Choose selected settings or entire records deliberately\n\nReset Selected Settings chooses only the highlighted resettable settings. Reset Entire Selected Records has broader scope: it also clears other preserved differences on those same records. The summary names the extra differences, including current-only audit values when present. Read it before choosing the broader action. If there are no extra differences, the two choices can have the same effect for that selection.\n\nBoth actions return a reset choice for a later confirmation. Neither button is a verified restoration result in this window. The owning workflow separately confirms the record and field scope, rechecks authority and performs the existing transaction. Close leaves this review without returning a reset choice. Closing this window is not Undo for a reset already completed elsewhere.\n\n## Inspect current-only differences without treating them as defaults\n\nInclude current-only preserved differences opens the advanced audit. These older or unclassified values have no shipped value to restore. Selecting an audit-only row, including in a mixed selection, disables the ordinary reset choices. No shipped value means there is no ordinary setting-level reset for that row.\n\nAn entire-record reset selected through eligible settings can still clear additional current-only values on those records. Audit-only does not mean protected from that broader action. Review the extra-scope summary and later confirmation. Turning the audit on or off is a viewing choice, not a deletion or a restore.\n\n## Reopen stale reviews and keep recovery separate\n\nThe restore workflow checks the reviewed authority and current membership again. Changed System Knowledge needs a fresh review rather than forcing an old selection. Pending rule recovery or another admission hold can refuse the restore before a new backup or change. A refusal, failed verification and verified completion are different results.\n\nUse the exact result and retained recovery evidence from the owning workflow. A backup file or a previously published application version does not by itself prove a usable recovery path. Do not automatically repeat an uncertain restore. This guide does not qualify native concurrent admission, default refresh, actual writes, interrupted recovery or installed-package compatibility.\n\nImage Knowledge, images, TXT captions, Metadata and raw evidence are separate from these reusable-setting choices. Reading notes and Learning history are also independent of System Knowledge settings and restore receipts.\n\n## Read, save a note and return to the same review\n\nHelp or F1 opens this guide. Learning Library, Find and Return retain the selected rows and held reset mode. You can deliberately use the ordinary read-only filters, selection and audit controls while reading; the guide does not freeze them or choose an action for you.\n\nUnsaved notes, a failed note save or a running Help search can refuse either reset choice, Close or Escape before the reset mode changes or an owner result is returned. Finish or save the note, or cancel reading, then deliberately retry the intended action. Reading completion does not replay a reset choice. Save Note saves only an independent reading note, not shipped values or restoration history.\n",
++      "kind": "decision-guide",
++      "source": "qt_app/default_overrides_dialog.py::DefaultOverridesDialog; core/default_overrides.py::DefaultOverrideService",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
++      "as_of": "2026-10-30",
++      "synonyms": [
++        "Restore Shipped System Knowledge Values",
++        "Reset Selected Settings",
++        "Reset Entire Selected Records",
++        "current-only",
++        "advanced audit"
++      ],
++      "tags": [
++        "knowledge",
++        "safety",
++        "recovery"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-30"
++        ]
++      ],
++      "links": [
++        "learning:foundations",
++        "learning:terminology",
++        "learning:recovery"
++      ],
++      "contexts": [
++        "default-overrides"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 54
++    assert len(content.articles) == 55
+--- a/tests/test_learning_feedback_report_ui.py
++++ b/tests/test_learning_feedback_report_ui.py
+@@ -53 +53 @@
+-    assert len(d['topics'])==54 and d['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
++    assert len(d['topics'])==55 and d['revision']=='34' and len(LEARNING_CONTEXT_TOPICS)==48
+--- a/tests/test_learning_feedback_archive_ui.py
++++ b/tests/test_learning_feedback_archive_ui.py
+@@ -67 +67 @@
+-    assert len(cohort['topics'])==54 and cohort['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
++    assert len(cohort['topics'])==55 and cohort['revision']=='34' and len(LEARNING_CONTEXT_TOPICS)==48
+--- a/tests/test_learning_component_management_ui.py
++++ b/tests/test_learning_component_management_ui.py
+@@ -72 +72 @@
+-    assert len(j['topics'])==54 and j['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
++    assert len(j['topics'])==55 and j['revision']=='34' and len(LEARNING_CONTEXT_TOPICS)==48
+--- a/tests/test_learning_category_base_discovery_ui.py
++++ b/tests/test_learning_category_base_discovery_ui.py
+@@ -53 +53 @@
+-    assert len(j['topics'])==54 and j['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
++    assert len(j['topics'])==55 and j['revision']=='34' and len(LEARNING_CONTEXT_TOPICS)==48
+--- a/tests/test_learning_character_tag_links_ui.py
++++ b/tests/test_learning_character_tag_links_ui.py
+@@ -111 +111 @@
+-    assert len(j['topics'])==54 and j['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
++    assert len(j['topics'])==55 and j['revision']=='34' and len(LEARNING_CONTEXT_TOPICS)==48
+--- a/tests/test_learning_command_search_ui.py
++++ b/tests/test_learning_command_search_ui.py
+@@ -39 +39 @@
+-    assert len(d['topics'])==54 and d['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
++    assert len(d['topics'])==55 and d['revision']=='34' and len(LEARNING_CONTEXT_TOPICS)==48
+--- a/tests/test_learning_collections_ui.py
++++ b/tests/test_learning_collections_ui.py
+@@ -48 +48 @@
+-    assert len(data['topics'])==54 and data['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
++    assert len(data['topics'])==55 and data['revision']=='34' and len(LEARNING_CONTEXT_TOPICS)==48
+--- a/tests/test_learning_conflict_review_ui.py
++++ b/tests/test_learning_conflict_review_ui.py
+@@ -80 +80 @@
+-    assert len(d['topics'])==54 and d['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
++    assert len(d['topics'])==55 and d['revision']=='34' and len(LEARNING_CONTEXT_TOPICS)==48
+--- a/tests/test_learning_conflict_authoring_ui.py
++++ b/tests/test_learning_conflict_authoring_ui.py
+@@ -28 +28 @@
+-    assert len(d['topics'])==54 and d['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
++    assert len(d['topics'])==55 and d['revision']=='34' and len(LEARNING_CONTEXT_TOPICS)==48
+--- a/tests/test_learning_remembered_exceptions_ui.py
++++ b/tests/test_learning_remembered_exceptions_ui.py
+@@ -41 +41 @@
+-    assert len(d['topics'])==54 and d['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
++    assert len(d['topics'])==55 and d['revision']=='34' and len(LEARNING_CONTEXT_TOPICS)==48
+--- a/tests/test_learning_image_tag_maintenance_ui.py
++++ b/tests/test_learning_image_tag_maintenance_ui.py
+@@ -24 +24 @@
+-    assert len(d['topics'])==54 and d['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
++    assert len(d['topics'])==55 and d['revision']=='34' and len(LEARNING_CONTEXT_TOPICS)==48
+--- a/tests/test_learning_training_txt_profile_ui.py
++++ b/tests/test_learning_training_txt_profile_ui.py
+@@ -81 +81 @@
+-    assert len(cohort['topics'])==54 and cohort['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
++    assert len(cohort['topics'])==55 and cohort['revision']=='34' and len(LEARNING_CONTEXT_TOPICS)==48
+--- a/tests/test_learning_projection_batch_ui.py
++++ b/tests/test_learning_projection_batch_ui.py
+@@ -50 +50 @@
+-    assert len(cohort['topics'])==54 and cohort['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
++    assert len(cohort['topics'])==55 and cohort['revision']=='34' and len(LEARNING_CONTEXT_TOPICS)==48
+--- /dev/null
++++ b/tests/test_learning_default_overrides_ui.py
+@@ -0,0 +1,173 @@
++"""Generated immutable shipped-value snapshots; actual reset methods forbidden."""
++from dataclasses import replace
++from types import SimpleNamespace as NS
++from pathlib import Path
++from threading import Event
++import json
++import pytest
++from PySide6.QtCore import Qt,QPoint
++from PySide6.QtGui import QShortcut
++from PySide6.QtTest import QTest
++from PySide6.QtWidgets import QDialog,QMessageBox,QPushButton
++from shiboken6 import isValid
++from core.default_overrides import DefaultOverrideItem,DefaultOverrideSnapshot,DefaultOverrideService
++from test_learning_focused_help_ui import library,wait_for,capture
++from test_learning_rule_intent_ui import reading
++
++
++def forbid_resets(monkeypatch):
++    def forbidden(*a,**k):raise AssertionError('Actual default scan/restore forbidden in G39A')
++    monkeypatch.setattr(DefaultOverrideService,'scan',forbidden)
++    monkeypatch.setattr(DefaultOverrideService,'restore',forbidden)
++
++
++@pytest.fixture(autouse=True)
++def no_actual_resets(monkeypatch):forbid_resets(monkeypatch)
++
++
++def rows():
++    a=DefaultOverrideItem('tag:a:description','tag','Tag','a','Generated Tag A','description','Description','My description','Shipped description',current_detail='Exact generated current',default_detail='Exact generated shipped')
++    return (a,replace(a,key='tag:a:label',field='label',field_label='Label',current_value='My label',default_value='Shipped label'),
++            replace(a,key='tag:a:legacy',field='legacy',field_label='Legacy setting',difference_kind='current_only',difference_label='Current-only preserved',default_value=''),
++            replace(a,key='tag:b:disabled',stable_id='b',label='Generated Tag B',field='disabled',field_label='Disabled',disabled=True,current_value='Disabled',default_value='Enabled',difference_kind='disabled',difference_label='Disabled shipped record'))
++
++
++def make(scope,items=None):
++    from qt_app.default_overrides_dialog import DefaultOverridesDialog
++    snap=DefaultOverrideSnapshot(tuple(items if items is not None else rows()),'generated-authority-only')
++    d=DefaultOverridesDialog(snap);scope.show(d,size=(1180,760));return NS(d=d,snapshot=snap,scope=scope)
++
++
++@pytest.fixture
++def owner(qt_test_scope):
++    o=make(qt_test_scope);yield o
++    if isValid(o.d):
++        for c in o.d.findChildren(Reading):c.refuse=False;c.close()
++        o.d._settle_learning_reading();o.d.reject()
++
++
++class Reading(QDialog):
++    def __init__(self,parent,marker):super().__init__(parent);self.setProperty(marker,True);self.refuse=True;self.show()
++    def closeEvent(self,e):
++        if self.refuse:e.ignore()
++        else:super().closeEvent(e)
++
++
++def select(d,row,modifier=Qt.NoModifier):
++    index=d.model.index(row,0);d.table.scrollTo(index);QTest.mouseClick(d.table.viewport(),Qt.LeftButton,modifier,d.table.visualRect(index).center())
++    assert d.model.stable_id(index) in d.selected_keys()
++
++
++def snapshot(d):return (d.selected_keys(),d.restore_complete_records,d.selection_summary.text(),d.selection_effect.text(),d.technical_details.toPlainText())
++def request(d,entire):QTest.mouseClick(d.use_shipped_records_button if entire else d.use_shipped_fields_button,Qt.LeftButton)
++
++
++def test_exact_default_overrides_topic_and_context():
++    from qt_app.help_content import SECTION_HELP
++    from qt_app.learning_help_search import LEARNING_CONTEXT_TOPICS
++    cohort=json.loads(Path('resources/learning/bundled_topics.json').read_bytes());topic=next(t for t in cohort['topics'] if t['topic_id']=='learning:default-overrides')
++    assert len(cohort['topics'])==55 and cohort['revision']=='34' and len(LEARNING_CONTEXT_TOPICS)==48
++    assert topic['body']==SECTION_HELP['default-overrides'] and LEARNING_CONTEXT_TOPICS['default-overrides']==topic['topic_id']
++    assert set(topic['links']) <= {t['topic_id'] for t in cohort['topics']}
++    for term in ['current-only','entire-record','Neither button is a verified','before the reset mode changes','does not replay','later confirmation','Image Knowledge','not proof']:assert term in topic['body'],term
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_visible_selection_exact_f1_library_find_return(owner,library,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(owner.scope.app,theme,False);d=owner.d;select(d,0);before=snapshot(d)
++    assert len(d.findChildren(QShortcut))==1 and d.close_button.property('primary')
++    assert 'other preserved' in d.selection_effect.text() and 'current-only' in d.selection_effect.text()
++    capture(d,theme+'-defaults-guide','01_selected_setting_scope')
++    d.activateWindow();d.table.setFocus();wait_for(d.table.hasFocus);QTest.keyClick(d.table,Qt.Key_F1);wait_for(lambda:d.help_button._help_dialog is not None)
++    g=d.help_button._help_dialog;capture(g,theme+'-defaults-guide','02_exact_reset_guide')
++    QTest.mouseClick(next(b for b in g.findChildren(QPushButton) if b.accessibleName()=='Open offline Learning Library'),Qt.LeftButton)
++    wait_for(lambda:library[1] and library[1][-1]._task is None and library[1][-1]._reader is not None);l=library[1][-1];r=l._reader;assert l._context=='default-overrides'
++    QTest.keyClick(r.guide,Qt.Key_F,Qt.ControlModifier);QTest.keyClicks(r.find_text,'before the reset mode changes');QTest.keyClick(r.find_text,Qt.Key_Return);assert 'Match ' in r.find_status.text()
++    capture(r,theme+'-defaults-guide','03_find_intent_boundary')
++    QTest.mouseClick(next(b for b in r.findChildren(QPushButton) if b.accessibleName()=='Return to Learning Library'),Qt.LeftButton);l.close();g.close()
++    assert snapshot(d)==before and owner.snapshot.items==rows();capture(d,theme+'-defaults-guide','04_same_selection_returned')
++
++
++@pytest.mark.parametrize('marker',['collectigenLearningLibraryOwner','collectigenLearningSearchOwner'])
++@pytest.mark.parametrize('prior',[False,True])
++@pytest.mark.parametrize('route',['fields','records','done','reject','close','escape'])
++def test_reading_refuses_before_mode_mutation_and_result(owner,marker,prior,route):
++    d=owner.d;select(d,0);d.restore_complete_records=prior;c=Reading(d,marker);before=snapshot(d);results=[];d.finished.connect(results.append)
++    if route in ['fields','records']:request(d,route=='records')
++    elif route=='done':d.done(QDialog.Accepted)
++    elif route=='escape':QTest.keyClick(d,Qt.Key_Escape)
++    else:getattr(d,route)()
++    assert d.isVisible() and c.isVisible() and not results and snapshot(d)==before
++    select(d,1);assert d.restore_complete_records==prior
++    c.refuse=False;c.close();QTest.qWait(25);assert not results and d.restore_complete_records==prior
++    request(d,not prior);assert results==[QDialog.Accepted] and d.restore_complete_records is (not prior)
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_real_note_refusal_then_deliberate_entire_record_choice(owner,library,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(owner.scope.app,theme,False);d=owner.d;select(d,0);before=snapshot(d);g,l=reading(d,library);l._reader.close();l.note.setPlainText('Generated shipped-values reading note')
++    results=[];d.accepted.connect(lambda:results.append((d.selected_keys(),d.restore_complete_records)));monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel)
++    capture(l,theme+'-defaults-note','01_unsaved_independent_note');request(d,True);assert not results and snapshot(d)==before
++    QTest.mouseClick(l.save_note_button,Qt.LeftButton);wait_for(lambda:l._task is None and not l._note_dirty());l.close();g.close();QTest.qWait(25);assert not results and not d.restore_complete_records
++    capture(d,theme+'-defaults-note','02_deliberate_reset_choice_ready');request(d,True);assert results==[(before[0],True)]
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_delayed_search_refuses_reset_mode_without_replay(owner,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    import qt_app.learning_help_search as helper
++    from core.learning_help_catalog import help_guide_topics
++    apply_theme(owner.scope.app,theme,False);d=owner.d;select(d,0);before=snapshot(d);results=[];d.finished.connect(results.append)
++    topics=help_guide_topics([('generated:defaults','Generated defaults','## Defaults\n\nGenerated reset choice.','synthetic:G39A')]);monkeypatch.setattr(helper,'bundled_help_topics',lambda:topics);entered,release=Event(),Event()
++    def held(*a,**k):entered.set();assert release.wait(10);assert not k['should_continue']();raise InterruptedError('Generated search cancellation')
++    monkeypatch.setattr(helper,'search_help_guides',held);QTest.mouseClick(d.help_button,Qt.LeftButton);g=d.help_button._help_dialog
++    QTest.mouseClick(next(b for b in g.findChildren(QPushButton) if b.accessibleName()=='Search all local Help guides'),Qt.LeftButton);search=g._learning_search_dialog
++    try:
++        QTest.keyClicks(search.query,'defaults');QTest.keyClick(search.query,Qt.Key_Return);wait_for(entered.is_set);QTest.qWait(1100)
++        assert search.activity.active and 'Elapsed 1' in search.activity_scope.text();capture(search,theme+'-defaults-search','01_delayed_local_help')
++        request(d,True);assert not results and snapshot(d)==before;release.set();wait_for(lambda:not isValid(search) or not search.isVisible());QTest.qWait(25)
++        assert not results and snapshot(d)==before;g.close();capture(d,theme+'-defaults-search','02_no_reset_choice_replay')
++    finally:
++        release.set()
++        if isValid(search):wait_for(lambda:search._task is None)
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_advanced_audit_mixed_selection_and_exact_values(owner,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(owner.scope.app,theme,False);d=owner.d
++    QTest.mouseClick(d.advanced_audit,Qt.LeftButton,pos=QPoint(8,d.advanced_audit.height()//2));assert d.model.rowCount()==4
++    audit=next(i for i in range(4) if d.model.stable_id(d.model.index(i,0))=='tag:a:legacy');select(d,audit)
++    assert not d.use_shipped_fields_button.isEnabled() and not d.use_shipped_records_button.isEnabled();assert 'no shipped value' in d.selection_effect.text()
++    select(d,0,Qt.ControlModifier);assert not d.use_shipped_fields_button.isEnabled();capture(d,theme+'-defaults-audit','01_mixed_audit_refusal')
++    select(d,0);QTest.mouseClick(d.technical_disclosure,Qt.LeftButton);assert d.technical_details.isVisible() and 'Exact generated current' in d.technical_details.toPlainText()
++    capture(d,theme+'-defaults-audit','02_extra_record_scope_and_exact_values');assert owner.snapshot.items==rows()
++
++
++def test_filters_multi_selection_and_paging(qt_test_scope):
++    items=tuple(replace(rows()[0],key=f'tag:{i}:description',stable_id=str(i),label=f'Generated {i:03}') for i in range(205));o=make(qt_test_scope,items);d=o.d
++    assert d.model.rowCount()==200 and d.load_more.isVisible();QTest.mouseClick(d.load_more,Qt.LeftButton);assert d.model.rowCount()==205
++    select(d,0);select(d,1,Qt.ControlModifier);assert len(d.selected_keys())==2 and '2 settings selected' in d.selection_summary.text()
++    QTest.keyClicks(d.search,'Generated 001');assert d.model.rowCount()==1 and d.selected_keys()==('tag:1:description',)
++    d.search.setFocus();QTest.keyClick(d.search,Qt.Key_A,Qt.ControlModifier);QTest.keyClick(d.search,Qt.Key_Backspace);assert len(d.selected_keys())==1 and d.model.rowCount()>=200
++    d.close()
++
++
++@pytest.mark.parametrize('entire',[False,True])
++def test_disabled_shipped_record_returns_only_explicit_mode(qt_test_scope,entire):
++    o=make(qt_test_scope,[rows()[-1]]);d=o.d;select(d,0);assert d.use_shipped_fields_button.isEnabled();request(d,entire)
++    assert d.result()==QDialog.Accepted and d.restore_complete_records is entire and o.snapshot.items==(rows()[-1],)
++
++
++@pytest.mark.parametrize('result',[QDialog.Accepted,QDialog.Rejected])
++def test_plain_guide_settles_before_result(owner,result):
++    d=owner.d;QTest.mouseClick(d.help_button,Qt.LeftButton);g=d.help_button._help_dialog;d.done(result)
++    assert d.result()==result and not d.isVisible() and (not isValid(g) or not g.isVisible())
++
++
++def test_empty_and_audit_only_states_do_not_create_reset_intent(qt_test_scope):
++    for items in [(),(rows()[2],)]:
++        o=make(qt_test_scope,items);d=o.d;assert not d.use_shipped_fields_button.isEnabled() and not d.use_shipped_records_button.isEnabled()
++        results=[];d.accepted.connect(lambda:results.append(True));QTest.mouseClick(d.close_button,Qt.LeftButton);assert not results and not d.restore_complete_records

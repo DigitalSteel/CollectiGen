@@ -1,0 +1,41 @@
+--- a/core/component_acquisition.py
++++ b/core/component_acquisition.py
+@@ -355,15 +355,9 @@
+         require(type(offer) is ComponentOffer and self._offers.get(offer.release.manifest_sha256) is offer,
+                 "current_signed_offer_required")
+         require(offer.trust_sha256 == self.trust_pin, "changed_trust_evidence")
+-        self.revalidate_offer(offer, should_cancel=should_cancel)
+-        # Fresh exact metadata prevents mutation between review and transfer.
+-        require(self._fetch(offer.manifest_url, should_cancel) == offer.manifest_bytes
+-                and self._fetch(offer.signature_url, should_cancel) == offer.signature_bytes,
+-                "changed_offer_metadata")
+-        verified = verify_component_release(offer.manifest_bytes, offer.signature_bytes, self.trust,
+-            expected_component=offer.release.component_id, expected_version=offer.release.software_version,
+-            expected_channel=offer.release.channel, expected_os=self.os, expected_architecture=self.arch)
+-        require(verified == offer.release and verified.artifact.size_bytes <= self.maximum, "changed_verified_offer")
++        self.revalidate_offer(offer, should_cancel=should_cancel, refresh_listing=True)
++        verified = offer.release
++        require(verified.artifact.size_bytes <= self.maximum, "artifact_bound")
+         cached = self._acquired.get(verified.manifest_sha256)
+         if cached is not None:
+             guard(cached)
+--- a/tests/test_component_acquisition.py
++++ b/tests/test_component_acquisition.py
+@@ -151,7 +151,7 @@
+     assert acquired.artifact.read_bytes() == PAYLOAD
+     assert acquired.artifact.is_relative_to(s.root) and acquired.production_install_authorized is False
+     assert progress[-1][:2] == (len(PAYLOAD), len(PAYLOAD))
+-    assert len(feed.calls) == 6 and all(r.closed for r in feed.responses)
++    assert len(feed.calls) == 7 and all(r.closed for r in feed.responses)
+     assert not (s.root / 'data').exists()
+ 
+ 
+@@ -353,7 +353,7 @@
+     f=FakeFeed();f.add();s=service(tmp_path,f,max_cache_bytes=len(PAYLOAD));o,=offers(s)
+     first=s.acquire(o);before=len(f.calls)
+     assert s.acquire(o).artifact==first.artifact
+-    assert len(f.calls)==before+2  # fresh metadata, no second payload transfer
++    assert len(f.calls)==before+3  # fresh listing and metadata, no second payload transfer
+     f.add('collectigen.second-reader')
+     second=next(x for x in offers(s) if x.release.component_id.value=='collectigen.second-reader')
+     with pytest.raises(ValueError,match='cache_bound'):s.acquire(second)

@@ -1,0 +1,79 @@
+{
+  "id": "FLOW-04B1R2B2QJ",
+  "status": "PARTIAL_EVALUATION_FAILURE_PRESERVATION_PROVEN_UNDO_IDENTITY_UNQUALIFIED",
+  "base_commit": "34732418",
+  "source_pins": {
+    "tests/test_editor_refinement_revalidation.py": "392c27cd0b47301819e15e419af3f59e3d567b889bf43d1a1923477848f87bbb",
+    "qt_app/refinement_observation.py": "e18a81089b61c2d0a515c0372f060edfe2152174f4136f192f809a222e4b5ecd",
+    "qt_app/image_data_editor.py": "9cb3966c078d64534f8db11794dcb3522ad25f475401cfabb12a46efea7cb72c",
+    "tests/test_editor_refinement_observation.py": "fdc701bb96bdd2db9291fd69940c0ac412b5d335cc87d9eeac8a4f817179caca",
+    "tests/test_relation_native_editor_ui.py": "5ca2b4ec575ac5ee8e726b30932b4de6a408f96b820b0bef0a31dd1d5716ca78",
+    "docs/PENDING_DETAIL_FAILURE_EVALUATION.md": "d37cb9218f0a1d3af4779a72e336c6b17531933864a3c9aff6ed2490a0d36d63"
+  },
+  "artifact_pins": {
+    ".tmp/flow04-pending-failure-20261028/dark.log": "ffe181eb7bc4221f38fd134a96a774dce2c87ab53b608d90f88b195dd6d398c4",
+    ".tmp/flow04-pending-failure-20261028/docs.log": "2a8963967c10fc24723fc4154a74317af4cc6e1a43c5a9acda3d6fd7876d750f",
+    ".tmp/flow04-pending-failure-20261028/journey.log": "9244f0095da8271bf7c530a8c2d069e26d0afae70a69bd2f81e8aaf3dde65b65",
+    ".tmp/flow04-pending-failure-20261028/light-final.log": "1bf411fa866cc2b4983b74db2f185b19dc15470eb7dc990e2382a495ca8dc304",
+    ".tmp/flow04-pending-failure-20261028/light.log": "82558fbbc2dfb6eaa93158938939551048607fd085b0a88fedc410090c9dfd47",
+    ".tmp/flow04-pending-failure-20261028/scope.json": "5811665e72e3cf581e2c0548e4eaf16efd109defa61f21162cd91f64176280b6",
+    ".tmp/flow04-pending-failure-20261028/plan.json": "6749d42cbf3abdfc79c57dd6dd46616f3d89dc480648b050d1a35cc2c9ec1008",
+    ".tmp/flow04-pending-failure-20261028/ROADMAP.index.md": "825e90057565bd7d9c7aed8af66e0e83aa90599b861f0b28270a83de88874aee",
+    ".tmp/flow04-pending-failure-20261028/UI_JOURNEYS.index.json": "a8b8310df8ecefedd7467f3224ce3bd29cf1c3c39b2073f3781413d18390aa0f",
+    ".tmp/flow04-pending-failure-20261028/light/01-coordinated-choice.png": "f46f6ed8face7fc3d0c1621b90a900792b20126f623d01673ee1c26d8b720c49",
+    ".tmp/flow04-pending-failure-20261028/light/02-failed-read-existing-draft.png": "e9338a21791f90ff61da0a84a409c3233ca7cd410ef81ba7d5e3eb68a048f276",
+    ".tmp/flow04-pending-failure-20261028/light-final/01-coordinated-choice.png": "f46f6ed8face7fc3d0c1621b90a900792b20126f623d01673ee1c26d8b720c49",
+    ".tmp/flow04-pending-failure-20261028/light-final/02-failed-read-existing-draft.png": "e9338a21791f90ff61da0a84a409c3233ca7cd410ef81ba7d5e3eb68a048f276",
+    ".tmp/flow04-pending-failure-20261028/light-final/03-failed-read-existing-draft-undone.png": "548e0517c6f810bfc96c290e7d1c7d2a22112d5d4020857d7a14eb4c8c52172a",
+    ".tmp/flow04-pending-failure-20261028/dark/01-coordinated-choice.png": "1c4176c5033f1a875e8083053af82a3a03138996034ecc94e58c946db3a9b615",
+    ".tmp/flow04-pending-failure-20261028/dark/02-failed-read-existing-draft.png": "84c3a89772327ea613cdc2d3f7de79079f4037428f3ed0ade5cca514c706f374",
+    ".tmp/flow04-pending-failure-20261028/dark/03-failed-read-existing-draft-undone.png": "f91d5a8210521e90227994424a6282033396d1a79367fee71240373cdae1226a"
+  },
+  "results": {
+    "initial_light": "1 failed in 3.30s at full annotation equality after Undo",
+    "final_light": "1 xfailed in 3.21s; exact known binding only",
+    "dark": "1 xfailed in 3.00s; exact known binding only",
+    "passed_invariants": "Existing staged correction, full annotation, identity map and history survive failed read; no automatic retry or sidecar/image write; ordinary facts/source Undo and Close succeed",
+    "not_passed": "Full Undo annotation restoration; retained white boots/compound identity differs from original while editor reports clean",
+    "docs": "passed, zero broken links/duplicate paragraphs",
+    "journey": "manifest passed; partial status retained"
+  },
+  "finding": {
+    "owner": "FLOW-04B1R2B2QK",
+    "classification": "Unresolved retention/dirty-state contract gap, not yet attributed to failed read or proven persistence/data loss",
+    "next": "Baseline Stage/Undo without later failure, identity retention contract and later synthetic Save discriminator before source correction"
+  },
+  "review": {
+    "method": "reviewer heuristic",
+    "inspected": [
+      "light-final/02-failed-read-existing-draft.png",
+      "dark/03-failed-read-existing-draft-undone.png"
+    ],
+    "finding": "Pending fact and enabled Save/Undo visible; undone state removes fact and disables Save, prior warning retained. Internal identity delta unqualified.",
+    "untested": [
+      "full native/packaged acceptance",
+      "failed final-read with pre-existing pending edit",
+      "multiple pending independent edits",
+      "full novice/advanced keyboard/scaling/global shutdown"
+    ]
+  },
+  "reuse": "QI source helper/status/components and QH mixed editor hashes match; application source unchanged; six prior revalidation cases not rerun or counted anew",
+  "selection": {
+    "no_competing_owner": true,
+    "chosen": "QI existing draft-preservation claim needed pending-edit discriminator",
+    "other_holds": [
+      "C3A no probe or retained fixture",
+      "SUITE-07B visible no-probe boundary",
+      "SUITE-08C missing same-owner relay",
+      "SUITE-10B immutable export/actor admission"
+    ],
+    "next": "QK classification; do not mark QJ complete or repeat same failed evidence"
+  },
+  "app_update": "up_to_date 26.1023.50603/build22391",
+  "application_source_changed": false,
+  "deployed": false,
+  "public_push": false,
+  "retained_fixture_operations": false,
+  "root_reader_probe_launch": false,
+  "shared_cache_access": false
+}

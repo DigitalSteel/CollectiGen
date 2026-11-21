@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G56",
+  "phase": "Plan",
+  "status": "complete",
+  "evaluated_ref": "193f1af016d7335804b6f2ea9c66c003dcc0c164",
+  "evidence_level": "static_source_only",
+  "source_pins": {
+    "qt_app/generation_recipe_dialog.py": "91ffd2426caa15c067194b434061b9bb1d89a67912ce3aa9cf07b9ec0f702c40",
+    "core/generation_recipes.py": "493fe03063913913ae3e6876ff5f567d9b4b2a751808194fa9dbed08cd50f818",
+    "tests/test_generation_recipe_ui.py": "fde198d0436e1a06eb9f5abca6bae1384318888d11a8596a8f0da3965947091e",
+    "tests/test_generation_recipes.py": "a007466512f0ac1a783e223c91f65cd7941e99cbb0491c2bcef035a634edabe8",
+    "qt_app/generation_dialog.py": "4b4483a919a3c9f104133157b24bf569c1707f7116d0ebf10187f5d5f3f4da2c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/help_content.py": "a1b009b502a1b0159c91f208694ba88bc1de963d9a22a6c03c662d0f9865d46d",
+    "qt_app/learning_help_search.py": "ac81a7bbfde2ef81d042158178823c39d4281d3fc611bc505370c5662c501eea",
+    "resources/learning/bundled_topics.json": "eb31e733dcafe01b611f63b826cfcdd2350711c7a1bdfbceac286ee0b09af9ce",
+    "docs/LEARNING_CONTEXT_CURRENT_RECONCILIATION.json": "69ac98613ebd4c3f9fac64b4860992a871c07def75007abdf1a289537f15ac64"
+  },
+  "clean_head_inputs": [
+    "qt_app/generation_recipe_dialog.py",
+    "core/generation_recipes.py",
+    "tests/test_generation_recipe_ui.py",
+    "tests/test_generation_recipes.py",
+    "qt_app/generation_dialog.py",
+    "qt_app/dialog_lifetime.py"
+  ],
+  "selection": {
+    "parent": "LRN-01G unfinished contextual coverage",
+    "role": "qt_app.generation_recipe_dialog.GenerationRecipeDialog",
+    "ownership": "Current chat owns LRN source;latest app inventory has no other active repo chat. No messages/takeover. G16/G31 holds preserved.",
+    "previous_progress": "G55A committed193f1af0 with74focused/52reviewed captures/35source recovery;full acceptance open.",
+    "other_blockers": {
+      "C3A": "explicit execution/probe/Root/Reader hold;fixtures untouched",
+      "G16/G31": "unresolved owner/lifetime holds",
+      "full LRN acceptance": "shared Pack/private/source-composition/native/package/actual-entry/recovery/novice gates",
+      "RunAI/category": "retained source-admission restrictions"
+    }
+  },
+  "frozen_child": "LRN-01G56A",
+  "reuse": {
+    "guide_gap": "Existing model-workflow/common-errors mention Locate Exact Copy,authoring/image-request guides mention later Apply;none explains this exact before/after modal,prompt opt-in,retained partial resources and independent confirmed Models update. One focused review article justified.",
+    "stock": "ContextHelpButton/section_help/Library/Find/Return;existing FeedbackEnabledDialog already inherits LearningOwnerDialog.done. No base change or new lifetime framework.",
+    "core": "Canonical preview_recipe validates and builds an in-memory GenerationPlan proposal;actual locate/recheck/adoption stay in GenerationDialog.load_recipe,unchanged."
+  },
+  "frozen_changes": [
+    "One secondary intro Help row,title Apply Generation Setup,context generation-setup-review,focus_scope self.",
+    "First-effect stock preflight in apply before refresh/selected_plan changes and accept.",
+    "Store existing locate_exact callback and route existing Locate button through one guarded _locate_exact wrapper;guard before any callback/Models intent. Missing callback remains no-op.",
+    "Entire module AST exact after reversing only Help/imports,apply guard and tiny callback bridge;all core,parent,resource display/prompt refresh/disclosure/recheck/status code unchanged."
+  ],
+  "named_boundaries": {
+    "apply": "Void refusal before refresh/accept",
+    "_locate_exact": "Void refusal before optional original callback;no replay"
+  },
+  "new_guide": {
+    "context": "generation-setup-review",
+    "topic_id": "learning:generation-setup-review",
+    "body": "## Review a saved setup against the current request\n\nApply Generation Setup compares one saved setup with the current request. Read the displayed before/after changes before choosing Apply Reviewed Setup. Applying creates no job and does not prove generator or model readiness. Cancel leaves this request unchanged; a separately confirmed Models location update has its own outcome.\n\n## Choose whether to replace prompts\n\nSaved positive and negative prompts are separate from other setup settings. Also replace my prompts is an explicit choice; its label names the prompt side or sides present in this setup. Without that choice, your current prompt words remain. If no prompt templates were saved, the choice is unavailable. Changing this choice refreshes the proposal, not the original saved setup or current request.\n\n## Read partial settings and retained components\n\nA setup may contain only selected settings or exact model components. Review what changes and what stays from this request. For current selective setups, a selected checkpoint or VAE replaces the same role; a selected LoRA updates its matching identity while other request components can remain. Read the retained-component explanation and remove unwanted components in Request afterward. Do not infer compatibility from a familiar label.\n\nShow Exact Resource Details exposes the saved identities, hashes, recorded family and weights. Friendly names help you recognize a component; exact identity and a fresh readiness check decide whether it can be used. Source-bound masks, references or stages must be reviewed for the current source; an unrelated setup does not grant authority to replace them silently.\n\n## Locate an exact missing copy as a separate decision\n\nWhen Locate Exact Copy is offered, choose the missing component you mean. That route can inspect and attach an exact local copy through Models after its own review and approval. It does not load or run the model. A confirmed location update is separate from applying this setup: Cancel here keeps the request unchanged but does not undo that approved Models update.\n\nAfter a location is saved, the caller rechecks the saved setup's exact resource locations. Wait for that check and read any error. A saved location does not imply a usable generator, enough memory, output quality or readiness. If the current request changed, close and reopen this setup to review a fresh comparison.\n\n## Apply only the reviewed proposal\n\nChoose Apply Reviewed Setup only after reviewing prompts, settings, retained components and exact resource notes. The owning workspace checks that the request has not changed, then adopts the returned proposal and requires fresh readiness before generation. This modal alone does not save a setup file, prepare resources or submit work. Cancel returns without adopting the proposal.\n\n## Finish reading before Apply or location recovery\n\nHelp or F1 opens this guide. Library, Find and Return preserve your prompt choice, review and exact-details disclosure when you only read. Save Note stores independent reading notes. Unsaved or failed notes and active Help search can hold Apply, Locate Exact Copy and modal completion before their intent changes. Finish reading, then deliberately retry; no refused action is replayed.\n\nOrdinary prompt toggles, resource choice and exact-details disclosure retain their existing behavior. An already approved location update or its returned recheck remains a separate caller-owned operation. Reading does not erase its confirmed outcome or replace that owner's cancellation and recovery rules.\n\n## Keep errors and evidence with the right owner\n\nRetain the exact setup, request choices and reported error if a resource or fresh check is unavailable. Correct the cause through its owning workflow and deliberately retry or reopen the comparison. This guide describes source behavior dated 2026-10-30. Synthetic request and callback tests do not qualify actual Models writes, source acquisition, model execution, Root/Reader entry, native packages or independent novice comprehension. Help grants no reset, download, upload or private-data authority.\n",
+    "intended_child_corpus": "69topics/rev49/62contexts;prior68objects exact"
+  },
+  "admission": {
+    "constructor": "Use canonical generated in-memory GenerationPlan and recipe dictionaries with synthetic labels/hashes only. preview_recipe/current.revise are pure request transformations;no source,store,registry,jobs or adapter passed. Optional locate callback forbidden at construction.",
+    "local_operations": "Use recording-only locate/recheck callback fixtures to prove button intent and separate location_saved presentation;do not construct ExactModelCopyDialog or access a registry. Parent load_recipe actual source/native route not executed.",
+    "preserve": "Ordinary prompt toggles/resource choice/disclosure and already approved callback completion stay independent;never reinterpret Cancel as rollback of Models."
+  },
+  "checks": [
+    "First prove source-only constructor/current digest and recipe dictionaries unchanged,no callback or registry/provider/service access.",
+    "Two marked reading kinds \u00d7 apply/locate before effects;no selected-plan refresh/callback/result on refusal;stock direct accept/reject/done/close protects notes.",
+    "Actual failed note save and delayed Help scope/elapsed/activity/cancel/drain,no replay;Save Note/readback then visible deliberate Apply or recording-only locate retry.",
+    "Prompt opt-in/default retention,partial resource retention/exact identities,compact450/expanded620height and two missing-resource choices with separate Models outcome retained.",
+    "Canonical selected_plan proposal/current-plan immutability and Cancel unchanged request;recorded location flag may survive Cancel,without claiming a real Models write.",
+    "Current metadata/frozen topic/body/links,affected Windows1080p dark/light New User Workflow receipts,source-copy inverse/forward,pins/docs/journey/map/isolated deltas."
+  ],
+  "counts": {
+    "topics": 68,
+    "revision": "48",
+    "contexts": 61,
+    "original193": {
+      "infrastructure": 9,
+      "source_joins": 52,
+      "legacy": 2,
+      "held": 2,
+      "unreviewed": 128
+    }
+  },
+  "limits": [
+    "Static Plan only,no app imports/constructors/tests/UI or actual resource access.",
+    "No actual user setup/source/model/Models registry/library/Knowledge/settings/reset/probe/Root/Reader;C3A/fixtures/G16/G31/Local Only/unrelated work preserved.",
+    "Full LRN/G/H/native/package/font/novice/actual location/source/backend/entry/recovery unqualified;no deploy/export/push/CI while shared release gates open.",
+    "Plan adds no source join or content revision;application version unchanged."
+  ]
+}

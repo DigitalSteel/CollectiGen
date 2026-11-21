@@ -1,0 +1,130 @@
+{
+  "source": {
+    "parent": "449bb10611bdc1633dc5dc1733f1d7c4fd4b91e4",
+    "source_count": 1025,
+    "inventory_sha256": "85660530c7399f615375ffc737fff605016e225e72466dd89516ad0444d41e3c",
+    "changed_export_paths": [
+      "core/encyclopedia_connection.py",
+      "core/encyclopedia_installation.py",
+      "core/encyclopedia_update_binding.py",
+      "core/encyclopedia_update_check.py",
+      "core/manager_launch_owner.py",
+      "docs/COMPONENT_INSTALLED_REFERENCES.md",
+      "docs/COMPONENT_STAGE_IDENTITY_RECOVERY.md",
+      "docs/READER_HOST_IDENTITY.md",
+      "docs/READER_SELECTION_IDENTITY.md",
+      "suite_core/encyclopedia/bootstrap_entry.py",
+      "suite_core/manager/bootstrap_entry.py",
+      "tests/test_encyclopedia_connection.py",
+      "tests/test_encyclopedia_installation.py",
+      "tests/test_encyclopedia_update_check.py",
+      "tests/test_encyclopedia_update_data_contract.py",
+      "tests/test_standalone_encyclopedia_update.py",
+      "tools/component-source-manifest.json"
+    ],
+    "full_inventory_verified": true,
+    "recovery": "scoped source revert and exact parent/preimages; no user Data restore",
+    "schema2_artifact_acquire": "unconditionally held before metadata refresh/cache/artifact activity",
+    "activation_scope": "Explicit source backend format support only; no compiled profile, live feed, actual native/package/key or acquisition activation."
+  },
+  "focused_exported_cases": 350,
+  "executing_origins": {
+    "core/encyclopedia_connection.py": {
+      "origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b3i2b2-20261026-1917\\public-export\\core\\encyclopedia_connection.py",
+      "sha256": "e6df3dd87973912e8dd278205109d60b99ec056d7cce81e2ccd42d0024b8276b"
+    },
+    "core/encyclopedia_installation.py": {
+      "origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b3i2b2-20261026-1917\\public-export\\core\\encyclopedia_installation.py",
+      "sha256": "a4e59158da8bfc767dde70d43888826a03b976ff735f3d42d38278f7a6f8b07a"
+    },
+    "core/encyclopedia_update_binding.py": {
+      "origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b3i2b2-20261026-1917\\public-export\\core\\encyclopedia_update_binding.py",
+      "sha256": "d47e318e44b4ee17aa6e2d116eaafb02f8ad17438480d5d9d2729f7f7cde8afe"
+    },
+    "core/encyclopedia_update_check.py": {
+      "origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b3i2b2-20261026-1917\\public-export\\core\\encyclopedia_update_check.py",
+      "sha256": "27a96570b3b64f957164f3f77ce640b3719c3895f39f40383a8616c46d9bc19d"
+    },
+    "suite_core/encyclopedia/bootstrap_entry.py": {
+      "origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b3i2b2-20261026-1917\\public-export\\suite_core\\encyclopedia\\bootstrap_entry.py",
+      "sha256": "9b65d588090ddc9a2ea1327ad405b9913554e7f3ad98c52f47e186dd2d50a951"
+    },
+    "core/manager_launch_owner.py": {
+      "origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b3i2b2-20261026-1917\\public-export\\core\\manager_launch_owner.py",
+      "sha256": "fe20bc0277a78a7f6ed579781e9ef124e51e1f1eb38074c13bd8313740a2bf61"
+    },
+    "suite_core/manager/bootstrap_entry.py": {
+      "origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b3i2b2-20261026-1917\\public-export\\suite_core\\manager\\bootstrap_entry.py",
+      "sha256": "c2f5390d08735c8aba2073941d069ed48c2c8829a969ae61a48167fa0696fc45"
+    }
+  },
+  "documentation_followup": {
+    "changed_paths": [
+      "docs/COMPONENT_INSTALLED_REFERENCES.md"
+    ],
+    "all_runtime_and_test_members_unchanged": true,
+    "tested_inventory_sha256": "6dbb0ca36b7a53d27c1b3a137978a33a10c96ea81d4ac436bbda48f42bdd7f1f",
+    "final_inventory_sha256": "85660530c7399f615375ffc737fff605016e225e72466dd89516ad0444d41e3c",
+    "reason": "Reconcile old top-level unwired-host sentence with explicit opt-in implementation; no runtime/test change."
+  },
+  "frozen_subset_stale_pins": [
+    "core/component_acquisition.py",
+    "core/component_release_identity.py",
+    "core/component_release_transport.py",
+    "core/encyclopedia_connection.py",
+    "core/encyclopedia_installation.py",
+    "core/encyclopedia_update_binding.py",
+    "core/encyclopedia_update_check.py",
+    "core/manager_launch_owner.py",
+    "release_contract.py",
+    "suite_core/discovery/component_release_signature.py",
+    "suite_core/discovery/component_staging.py",
+    "suite_core/discovery/github_component_releases.py",
+    "suite_core/encyclopedia/bootstrap_entry.py",
+    "suite_core/manager/bootstrap_entry.py"
+  ],
+  "authority_review": {
+    "model": "gpt-6-astra",
+    "effort": "high",
+    "context": "fresh bounded read-only accepted source449bb106",
+    "question": "Does full selected helper context create signed installed authority?",
+    "finding": "No: preserve exact context shape and original typed selection/root/native checks; standalone binding independently proves signed history. Compare full Manager settlement selection. No blanket signed enrollment on manual legacy selection.",
+    "application": "Implemented strict legacy/new helper shapes and full selection settlement; independently authenticated installed reference and saved equality retained. No capability flag or registry added; schema2_identity is a format opt-in, not admission."
+  },
+  "self_review": "Explicit host format mode retains legacy defaults; journal/history authenticates complete reference before saved equality; snapshot and metadata observation bind current state/generation; publication retry and Manager settlement compare full selections. Exact legacy/new helper context preserves original manual inventory authority separately from signed installed origin. Existing root/subject/custody/drain/native health and code-only Data obligations retained. No acquisition guard or normal profile activated.",
+  "retained_failures": [
+    "source-focused.xml: 163 passed plus superseded B1 hold expectation, updated for full context",
+    "source-focused-r2.xml: 178 passed plus newly exposed mismatch-status behavior; fixed in opted-in owner",
+    "source-focused-r3.xml: 180 passed; overlaps final350, never added"
+  ],
+  "finding_disposition": "Saved-stage mismatch complete-status gap fixed within B2; targeted backlog search found no same Reader owner. No unrelated bug scope added.",
+  "limits": [
+    "Host crypto/process fixtures are injected where declared; helper constructor/publication injection is component evidence only.",
+    "Schema2 acquisition guard remains unconditional. Confirmed request marks metadata observation pending; later admission must bind the exact original request, never bypass pending generically.",
+    "Compiled profiles, flat-root enrollment/new-format admission, genuine artifacts/rollback, native/visible/packaged qualification remain C and existing gates."
+  ],
+  "no_native_or_visual_claim": true,
+  "commit": "54bab2ae3f483fc44193dde85c08fafdcf43beb4",
+  "branch": "codex/reader-host-identity-20261026",
+  "pushed_sha_verified": true,
+  "reverse_source_patch_check": true,
+  "public_diff_sha256": "de5f053594976b7a2c88db0322b6f4a76a23eae3538280ae53ad84f27beaff91",
+  "ci": {
+    "commit": "54bab2ae3f483fc44193dde85c08fafdcf43beb4",
+    "status": {
+      "state": "pending",
+      "total_count": 0,
+      "statuses": []
+    },
+    "checks": {
+      "total_count": 0,
+      "runs": []
+    },
+    "actions": {
+      "total_count": 0,
+      "runs": []
+    },
+    "interpretation": "No configured check/status/action entries is no CI execution, not a CI pass."
+  },
+  "private_sources": "unchanged; implementation remains isolated public source"
+}

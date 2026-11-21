@@ -1,0 +1,81 @@
+{
+  "owner": "FLOW-04B1R2B2QO1",
+  "former_duplicate_label": "Unchecked QO admission reused an existing completed QO; corrected to QO1",
+  "base": "961a44fa2b4170a0353c50bd4e128dba911ea31f",
+  "status": "source-qualified; actual/native parent partial",
+  "frozen": {
+    "base": "961a44fa2b4170a0353c50bd4e128dba911ea31f",
+    "owner": "FLOW-04B1R2B2QO; caller-only source handoff explicitly authorized",
+    "outcome": "False/unconfirmed final drain refuses Close before settings/callback/preparation/queue cleanup; True performs original cleanup once. Deliberate retry only.",
+    "owned": [
+      "qt_app/main_window.py::TagManagerWindow.closeEvent final post-page/scan block",
+      "tests/test_global_close_drain_custody.py",
+      "one source-test inclusion row and affected docs/evidence/map"
+    ],
+    "reuse": "Existing AppState Boolean contract, QCloseEvent/QMessageBox and original caller body; no new lifecycle abstraction, core API or worker/controller changes",
+    "checks": "Single final6case cohort: false/None2,True1,deliberate retry1,generated Qt warning/Close light/dark2. Preserve callback and queued-action identities; source inverse/AST isolation, document/map gates. No original MainWindow constructor or native Root/Reader.",
+    "exclusions": "All other dirty MainWindow hunks, core AppState Metadata work, actual image/refinement writer, physical drain, original host/focus restoration/private/default/Local Only/C3A/fixtures/model/GPU/probe/reset/recovery/deployment/publication",
+    "routing": "Single coordinator",
+    "product_fit": "Keep pending owner callbacks/actions available while the window refuses incomplete shutdown",
+    "excluded_source_sha256": {
+      "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2"
+    }
+  },
+  "distinct_passes": 6,
+  "first_run": true,
+  "case_verdicts": {
+    "test_false_or_unconfirmed_drain_preserves_owners[False]": true,
+    "test_false_or_unconfirmed_drain_preserves_owners[None]": true,
+    "test_true_drain_cleans_up_once_before_accept": true,
+    "test_deliberate_retry_after_false_cleans_up_once": true,
+    "test_generated_qt_close_warning_and_deliberate_retry[light]": true,
+    "test_generated_qt_close_warning_and_deliberate_retry[dark]": true
+  },
+  "source_pins": {
+    ".tmp/global-close-custody/component-tree/qt_app/main_window.py": "2a64392140a48addd567059982afbc4f20aa6c7e948e0f52c7a61a6064c22381",
+    ".tmp/global-close-custody/component-tree/tests/test_global_close_drain_custody.py": "fe525aad808b6aa7f4bacfc1dcb8808a74d47fb1ed33bb8861eef5e291d99bf9",
+    ".tmp/global-close-custody/validate_final.py": "4db502491008c04a738f1d02361141c76a2abbfd43e5e23e559422aa3adeb030",
+    "tests/test_global_close_drain_custody.py": "fe525aad808b6aa7f4bacfc1dcb8808a74d47fb1ed33bb8861eef5e291d99bf9"
+  },
+  "inspected_frames": 2,
+  "captures": {
+    ".tmp/global-close-custody/final-validation-20261103T031152Z/captures/dark/00_close_drain_refusal.png": "9202158d3aacd70accd0fc0202a3560e4a3fd5f85a5bd5ada91f1905228653b5",
+    ".tmp/global-close-custody/final-validation-20261103T031152Z/captures/light/00_close_drain_refusal.png": "4ebff2070ac1ced9344d57ba2d58d4422843a91b0ebe7ae5c9cdb5388d398c29"
+  },
+  "review": "docs/patches/FLOW-04B1R2B2QO1-review.json",
+  "execution": "docs/patches/FLOW-04B1R2B2QO1-ui-execution.json",
+  "rollback": {
+    "base": "961a44fa2b4170a0353c50bd4e128dba911ea31f",
+    "path": "qt_app/main_window.py",
+    "preimage_sha256": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "anchor": "        if not self.ui_test:\n            self.qt_settings.setValue(\"main/geometry\",self.saveGeometry())",
+    "call": "        self.state.shutdown_background_jobs(wait=True,timeout=2.0)",
+    "guard": "        if not self.state.shutdown_background_jobs(wait=True,timeout=2.0):\n            event.ignore()\n            QMessageBox.warning(self,\"Close needs attention\",\n                \"Background work or Metadata readers have not finished closing. \"\n                \"The window remains open; try Close again after they have drained.\")\n            return",
+    "working_eol": "\r\n"
+  },
+  "excluded_source_sha256": {
+    "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2"
+  },
+  "inverse_proofs": "Exact dirty MainWindow and manifest preimages restored; only closeEvent AST differs from clean HEAD; earlier veto prefix identical",
+  "remaining": [
+    "Original MainWindow/Root entry and actual editor/job/reader drain or physical retirement",
+    "Full-shell1080p/native focus/DPI/AT and independent novice acceptance",
+    "Deployment/runtime rollback/package/privacy/export/CI; C3A blocked and fixtures untouched"
+  ],
+  "publication": "Source-only local checkpoint; no deployment/export/push/CI",
+  "final_gates": {
+    "functional": "6first-run cases pass;2warning frames inspected; no application rerun",
+    "custody": "Exact clean caller candidate tested; dirty MainWindow/manifest inverse and AppState exclusion pins pass",
+    "documentation": "Scoped documentation audit passed; corrected unique QO1 only; historical QO/QP preserved",
+    "navigation": {
+      "global_exit": 1,
+      "global_lines": 672,
+      "owned_reference_errors": [],
+      "disposition": "Retain unrelated existing/untracked map findings."
+    },
+    "journey": "Pinned source/component evidence valid; actual/native/novice and original entry remain incomplete",
+    "review": "Reviewed full owned11path diff; staged only clean HEAD caller correction, exact test inclusion and documentation",
+    "release": "Source-only local checkpoint; no deployment/runtime rollback/package/export/push/CI",
+    "C3A": "Blocked; retained fixtures untouched"
+  }
+}

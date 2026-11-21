@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "journey_id": "guided-tag-review-completion",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/guided_review_dialog.py": "9e725fd9e417e8e751ad7e8f62661dbf39b8f64fb592b728c38a55813f876c5e",
+    "tests/test_learning_guided_review_completion_ui.py": "d7011adea114ca33de317f9402db4d00dbcdf2ada0735baea75afc17667f011b",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2",
+    "core/guided_review.py": "fc8c60621fcc00ba3f918c0f4fa199a6f8277177a307c0ea97c68d7f021aafad",
+    "qt_app/review_page.py": "793c2411889a5c3bf6301790777b54816d5d5497946e5fcf5cc66b56fd88d930",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "4eb1dd2ab0276b7e9754e8f1aed3999c607d918d439e94309a7392f9bf6de1f7"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g74b/captures-current/guided-task/dark_display_error.png": "80af69062a5002734a850188d1b9eb5f721c1593be21591f6d6c80c262235a19",
+    ".tmp/lrn-full/g74b/captures-current/guided-task/dark_idle.png": "417669b941116c2cb30f885b16419a709cd353d8e4c2aea6d8384b8f8e832bd2",
+    ".tmp/lrn-full/g74b/captures-current/guided-task/dark_partial_return.png": "e0d58ee14f68ef69882502924c53352a196d1abe1fc66d3562c7c4cf5bf05aee",
+    ".tmp/lrn-full/g74b/captures-current/guided-task/dark_queue_busy.png": "28ebdce659049592b51a27c4e6331d47ba173669cd19d8a5b07e979f76364f6a",
+    ".tmp/lrn-full/g74b/captures-current/guided-task/dark_queue_complete.png": "2c70bd46308bcf337104432f95d2abcf40a2f60f5b532733728b1f5adb1618e0",
+    ".tmp/lrn-full/g74b/captures-current/guided-task/dark_submission_hold.png": "85d69fa6cd45224a279118e4a0a13a5201e87e8618f58b59730b06c271a91a65",
+    ".tmp/lrn-full/g74b/captures-current/guided-task/light_display_error.png": "928ff3aee6e4925dbdc76e249b7f80a7d282a728da8b301831de13bea6f7f3f5",
+    ".tmp/lrn-full/g74b/captures-current/guided-task/light_idle.png": "a7a34c8f3669035f9abf112b0d15e3e5ca6255ac3cce0be939e87b59419d7a9a",
+    ".tmp/lrn-full/g74b/captures-current/guided-task/light_partial_return.png": "3ae4116a94b8a4f808dad667156a8b66852b3a4c3a0eacb020b8ec0114d92238",
+    ".tmp/lrn-full/g74b/captures-current/guided-task/light_queue_busy.png": "72e358312a960855981c174210724fe28ec34decbf0d4c85a6f8615f765b627b",
+    ".tmp/lrn-full/g74b/captures-current/guided-task/light_queue_complete.png": "634e08326004e976774dfb950c8122647622612e6e1cb4c93c4c442b056d8cd4",
+    ".tmp/lrn-full/g74b/captures-current/guided-task/light_submission_hold.png": "d77a5f6a45b40a4d8bad13a0933c6b30bff18330702ab6a08d3108ae78434673"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Original empty Guided Review and memory queue/decision work in both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g74b/captures-current/guided-task/dark_display_error.png": "80af69062a5002734a850188d1b9eb5f721c1593be21591f6d6c80c262235a19",
+        ".tmp/lrn-full/g74b/captures-current/guided-task/dark_idle.png": "417669b941116c2cb30f885b16419a709cd353d8e4c2aea6d8384b8f8e832bd2",
+        ".tmp/lrn-full/g74b/captures-current/guided-task/dark_partial_return.png": "e0d58ee14f68ef69882502924c53352a196d1abe1fc66d3562c7c4cf5bf05aee",
+        ".tmp/lrn-full/g74b/captures-current/guided-task/dark_queue_busy.png": "28ebdce659049592b51a27c4e6331d47ba173669cd19d8a5b07e979f76364f6a",
+        ".tmp/lrn-full/g74b/captures-current/guided-task/dark_queue_complete.png": "2c70bd46308bcf337104432f95d2abcf40a2f60f5b532733728b1f5adb1618e0",
+        ".tmp/lrn-full/g74b/captures-current/guided-task/dark_submission_hold.png": "85d69fa6cd45224a279118e4a0a13a5201e87e8618f58b59730b06c271a91a65",
+        ".tmp/lrn-full/g74b/captures-current/guided-task/light_display_error.png": "928ff3aee6e4925dbdc76e249b7f80a7d282a728da8b301831de13bea6f7f3f5",
+        ".tmp/lrn-full/g74b/captures-current/guided-task/light_idle.png": "a7a34c8f3669035f9abf112b0d15e3e5ca6255ac3cce0be939e87b59419d7a9a",
+        ".tmp/lrn-full/g74b/captures-current/guided-task/light_partial_return.png": "3ae4116a94b8a4f808dad667156a8b66852b3a4c3a0eacb020b8ec0114d92238",
+        ".tmp/lrn-full/g74b/captures-current/guided-task/light_queue_busy.png": "72e358312a960855981c174210724fe28ec34decbf0d4c85a6f8615f765b627b",
+        ".tmp/lrn-full/g74b/captures-current/guided-task/light_queue_complete.png": "634e08326004e976774dfb950c8122647622612e6e1cb4c93c4c442b056d8cd4",
+        ".tmp/lrn-full/g74b/captures-current/guided-task/light_submission_hold.png": "d77a5f6a45b40a4d8bad13a0933c6b30bff18330702ab6a08d3108ae78434673"
+      },
+      "captures_inspected": true,
+      "supported_scale": "12current1800x1000light/dark frames;no native/package frame or actual image content.",
+      "answers": {
+        "purpose": "Review one missing image topic while preserving saved facts and work ownership.",
+        "terms": "Image Knowledge and Training TXT remain separate;Review Saved Changes compares exact history.",
+        "next_action": "Build Queue when idle;wait or Cancel Safely during work;keep unresolved work open without repeating a decision.",
+        "consequences": "No queue or decision result is treated as permission to abandon an unfinished task. These frames contain memory stand-ins,not saved images.",
+        "progress": "Building queue and Saving decision have distinct phase labels and activity;hold title states attention instead of Queue Complete.",
+        "completion": "Queue Complete occurs only after memory worker finished and exact lease release;raw partial/error remains reviewable.",
+        "recovery": "Raw return and exact target retained before display;unverified TXT remains explicit. No automatic replay or foreign release.",
+        "primary_action": "Build Queue remains the single primary empty-state action;disabled while owned work exists.",
+        "action_placement": "Existing topic/scope row and fixed footer remain;no new command cluster.",
+        "action_label_outcome": "Build Queue reads;Cancel Safely requests cooperative stop;Review Saved Changes opens exact history.",
+        "action_reason": "Keep a user decision and its recovery scope while its original work finishes.",
+        "secondary_distinction": "Cancel,history review and Close remain separate from queue building;no new write button.",
+        "keyboard_scaling": "G74A Close/Escape/result refusal retained. 1800x1000 both themes;full native accessibility and populated-image keyboard flow remain untested.",
+        "visual_clutter": "Existing header,scope row,empty content and footer retained. Phase and hold text replaces stale idle instructions;no new panel or settings group."
+      },
+      "first_run_semantics": "One Build Queue action when idle;busy names work and asks wait;unconfirmed status says keep open/no retry. Partial decision snapshots are injected source states,not a populated image journey.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Memory tasks exercise delayed ownership and cancellation only;actual scan/write latency,elapsed feedback and complete operational phase acceptance remain unqualified.",
+  "untested_states": [
+    "Full Review Center entry through actual image queue,decision,history comparison/editor/recovery and saved completion",
+    "G74C guide,independent reading and pre-intent refusal for every operation route",
+    "Actual native/package,large-library workload,full elapsed feedback/accessibility and independent novice acceptance"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Task phase and empty hold",
+      "severity": "Owned clarity corrected",
+      "finding": "Busy showed Start Guided and unresolved work showed Queue Complete;decision progress said Preparing queue. Current phase/attention titles and progress labels corrected;12current frames reviewed."
+    },
+    {
+      "screen": "Synthetic capture harness",
+      "severity": "Actor corrected",
+      "finding": "Initial unloaded-font captures rejected. Established Segoe UI registration restores readable current frames."
+    },
+    {
+      "screen": "Injected partial result in original empty dialog",
+      "severity": "Evidence limitation",
+      "finding": "No image is loaded and editor entry is not exercised. Current screenshots establish status layout only;G74C/full image workflow remains incomplete."
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source-component heuristic reviewer",
+    "finding": "Bounded source task/lease/return criteria pass70latest cases with12reviewed current frames. Whole journey remains partial;no novice/native/package or image-write acceptance.",
+    "report_pins": {
+      "docs/patches/LRN-01G74B-source-evidence.json": "f543d45461eace03a4ae35466d069fbaef1ad051da69cdebc2345d1d98e6e385",
+      ".tmp\\lrn-full\\g74b\\reuse-proof.json": "d3f7dcfebca483466715ff523d19c00a5d18694719a233cd9e005b0c799c3e07"
+    },
+    "reviewed_pins_sha256": "c0cbe9c4f828313dfa8115658c5750531769549f2936ac7606fe2fe7a507e1c4"
+  },
+  "execution_pins": {
+    ".tmp\\lrn-full\\g74b\\execution.json": "b6747ccc1cf7a965c2b5b35a6ec4469b0727759b10bdf35dc131336ea041b978"
+  }
+}

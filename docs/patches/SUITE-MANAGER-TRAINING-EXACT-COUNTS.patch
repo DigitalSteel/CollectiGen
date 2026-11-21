@@ -1,0 +1,16 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -260,0 +261,13 @@
++            manifest = self._verification.manifest
++            package_counts = manifest["counts"]
++            training = package_counts["training"]
++            repeats = manifest["training_configuration"]["weighting"]["repeats"]
++            expected_counts = {
++                "training_images": training,
++                "evaluation_images": package_counts["included_images"] - training,
++                "epoch_exposures": training * repeats,
++            }
++            if any(summary[field] != expected_counts[field] for field in labels):
++                self.status.setText("Dataset inspection counts did not match this package. Verify SDXL Dataset again.")
++                self.dataset_button.setEnabled(True)
++                return

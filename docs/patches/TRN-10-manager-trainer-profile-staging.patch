@@ -1,0 +1,11 @@
+diff --git a/tools/prepare_manager_production_stage.py b/tools/prepare_manager_production_stage.py
+--- a/tools/prepare_manager_production_stage.py
++++ b/tools/prepare_manager_production_stage.py
+@@ -107,6 +107,7 @@
+ _PUBLIC_TRAINING_INPUTS = frozenset({
+     'tools/optional-ai-profiles.json',
++    'tools/trainer_runtime_profile.json',
+     'tools/training_dataset_package.json',
+     'tools/training_dataset_profile_worker.py',
+     'tools/training_preflight_worker.py',
+     'tools/training_runtime_probe.py',

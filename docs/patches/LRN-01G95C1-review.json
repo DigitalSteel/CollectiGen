@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-heldout-validation-review",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "core/training_validation.py": "fc95eee6563e625753b39eaa2ad61f98d4122488599d6f2dac75e95bd46f5a5c",
+    "core/training_process.py": "de683de03a62b016356277f3e99437cff5acd061c8d11c0c9ab0ad0758de187a",
+    "qt_app/training_workflow_controller.py": "6ba92c198dc5d2ccdf5211e20f4a5320938955d2b46599b9100ac44966936fd4",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "tests/test_training_validation_ui.py": "831450d49f82ce6532fd4da846ee02a277367572e478b05403d402a4adc3b477",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_guided_review_completion_ui.py": "d7011adea114ca33de317f9402db4d00dbcdf2ada0735baea75afc17667f011b",
+    "tests/test_learning_validation_preparation_ui.py": "b79d6179b1375eaaec047697560ad6b28db03a7e6d62017f6b905072105415aa",
+    "tests/test_learning_validation_process_completion_ui.py": "78b3cb0ed178fe878995cbf766b1984b9fbab98a4ce206094b1ecae17183e3af",
+    "qt_app/training_evaluation_dialog.py": "b6dc7aa7a0587db01c34e654a69ac843f38fdf134246002ff3f0fb59dc9c7a75",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "tests/test_learning_setup_export_review_ui.py": "ccf6668914a06e059183dc2f730103f3f9f8cc7df209fc31d4b5979286b6c930",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "tests/test_learning_validation_reading_ui.py": "a2cd7b00a96a5fd46145f8be511b93c765251cf00a9f12a33828258e26728f48",
+    "tests/test_learning_validation_guidance_ui.py": "e7624c4acac4aeb8d207e7903726ed97ed1c39bd462d8842afe497b8a8c8f606",
+    "tests/test_learning_validation_returns_ui.py": "d99712cb336de84bf793ee402804c5094d0cc71b0d5e7b66a0fe2ebc388a5ecf",
+    "qt_app/training_validation_dialog.py": "1f4ac6ada9d5b28d0015233516ecac4e74604f2758bbc1675b5eae802268ef78",
+    "tests/test_learning_validation_progress_ui.py": "e1fc4a5fc8e75029d4002fb3354a23068c5f49841978c6288f26fa9f05dd9ecc"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g95c1/source-proof.json": "471b4d1e7262105a9ce7f20ba74fcce526dfe6cca4572bafc2f8569039fc4df5",
+    ".tmp/lrn-full/g95c1/final-results.xml": "c9d8ff1794bff291e4caac2345a127469b246daa13b4250e537c3f3a31ac10f2",
+    ".tmp/lrn-full/g95c1/progress-final.xml": "b89e6b4bbd87f30bc78e8a898e6c46112ec9337c46ab6c10d6ed63ab8d45be8f",
+    ".tmp/lrn-full/g95c1/app-update.json": "3eba2f51a7a9309e45919d5ad02b6fb3bab1a2084fbeaaf644df0403d05c0222",
+    ".tmp/lrn-full/g95c1/final-captures/dark-validation-progress/01_owned_wait.png": "620ac3229bab48ef124a576dc823010e1e0d81a0474106c7650d1126fb55fb84",
+    ".tmp/lrn-full/g95c1/final-captures/dark-validation-progress/02_stop_requested.png": "fb05a1b593b5498ffc259b8e7543a6b89a3b6d1332678228dc5db0c69b82f8b6",
+    ".tmp/lrn-full/g95c1/final-captures/dark-validation-progress/03_start_unconfirmed.png": "44a3926e1eefbdfa5096b98c4e75b1ca9b04db5891f6eaf6779d163b3e621b00",
+    ".tmp/lrn-full/g95c1/final-captures/dark-validation-progress/04_explicit_recovery_handoff.png": "fed753e1c8c09e011882ec920dc2b4452eb02b0c3b31a8930775c8357cdebc60",
+    ".tmp/lrn-full/g95c1/final-captures/light-validation-progress/01_owned_wait.png": "4b934c0f10b7d015bdea5b6eecc5c9c8816b28d2f98e27091432a6a12e2cbc4b",
+    ".tmp/lrn-full/g95c1/final-captures/light-validation-progress/02_stop_requested.png": "d0fab10d3cabf1d2e6f26238c62ddfaf558f9e154b51ae21eac6a9a36f327280",
+    ".tmp/lrn-full/g95c1/final-captures/light-validation-progress/03_start_unconfirmed.png": "565abb86b2aee2a4aaf71b8c818bec64498b4894dcdc3bf55abf41dca7ec2719",
+    ".tmp/lrn-full/g95c1/final-captures/light-validation-progress/04_explicit_recovery_handoff.png": "46328597e7001f4808858f0fc3992fb8b8c9c9e832b4ec87aea47f904f45d0b7"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Owned UI wait,cancel,uncertain startup and explicit recovery handoff in both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g95c1/final-captures/dark-validation-progress/01_owned_wait.png": "620ac3229bab48ef124a576dc823010e1e0d81a0474106c7650d1126fb55fb84",
+        ".tmp/lrn-full/g95c1/final-captures/dark-validation-progress/02_stop_requested.png": "fb05a1b593b5498ffc259b8e7543a6b89a3b6d1332678228dc5db0c69b82f8b6",
+        ".tmp/lrn-full/g95c1/final-captures/dark-validation-progress/03_start_unconfirmed.png": "44a3926e1eefbdfa5096b98c4e75b1ca9b04db5891f6eaf6779d163b3e621b00",
+        ".tmp/lrn-full/g95c1/final-captures/dark-validation-progress/04_explicit_recovery_handoff.png": "fed753e1c8c09e011882ec920dc2b4452eb02b0c3b31a8930775c8357cdebc60",
+        ".tmp/lrn-full/g95c1/final-captures/light-validation-progress/01_owned_wait.png": "4b934c0f10b7d015bdea5b6eecc5c9c8816b28d2f98e27091432a6a12e2cbc4b",
+        ".tmp/lrn-full/g95c1/final-captures/light-validation-progress/02_stop_requested.png": "d0fab10d3cabf1d2e6f26238c62ddfaf558f9e154b51ae21eac6a9a36f327280",
+        ".tmp/lrn-full/g95c1/final-captures/light-validation-progress/03_start_unconfirmed.png": "565abb86b2aee2a4aaf71b8c818bec64498b4894dcdc3bf55abf41dca7ec2719",
+        ".tmp/lrn-full/g95c1/final-captures/light-validation-progress/04_explicit_recovery_handoff.png": "46328597e7001f4808858f0fc3992fb8b8c9c9e832b4ec87aea47f904f45d0b7"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1000x820 within1080p,light/dark",
+      "answers": {
+        "purpose": "Measure stopped SDXL LoRA noise prediction on fixed Validation-role inputs,not image quality.",
+        "terms": "Exact guide separates MSE,qualification,process stop,retained report and independent Learning Note authority.",
+        "next_action": "One ordinary Check/Prepare/Start primary;recovery primary only while idle and required.",
+        "consequences": "Prepare retains a review;Start explicitly requests GPU measurement. All evaluator services are intercepted here.",
+        "progress": "Canonical animated unknown-total indicator and elapsed UI wait remain visible through cancellation,uncertain startup and acknowledgement. Elapsed wait is not GPU execution duration,ETA or physical-drain proof.",
+        "completion": "Activity stops only after logical acknowledgement yields to normal result or explicit recovery hold;all process/Close guards unchanged.",
+        "recovery": "Unconfirmed process after logical task finish keeps Close held and recovery primary. Hidden activity is explicitly not process-stop evidence.",
+        "primary_action": "One enabled ordinary primary or none during work/held source;recovery distinguishes unresolved ownership.",
+        "action_placement": "Header Help,scope and step above actions;status/chart/table then pinned Close;expert tools separated.",
+        "action_label_outcome": "Check Readiness,Prepare Evaluation Review,Start Evaluation and Reopen/Check Recovery state distinct outcomes.",
+        "action_reason": "Keep exact selection and report authority without implicit GPU execution or qualification.",
+        "secondary_distinction": "Recovery disclosure stays closed during ordinary work;Cancel stays reachable while active;Learning Note has separate Save.",
+        "keyboard_scaling": "Both themes at1000x820 within1080p;F1,Ctrl+F,guide search and real synthetic Library note Save exercised. Native/AT/DPI unqualified.",
+        "visual_clutter": "Eight both-theme1000x820 pending/stop/start-uncertain/recovery frames inspected;status,activity,elapsed and live Cancel remain together;no geometry issues."
+      },
+      "first_run_semantics": "No original validation worker/service/evaluator/process/recovery/model/review file executed;Library tests use only an explicit temporary synthetic store.",
+      "verdict": "partial",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Synthetic tasks and clock values exercise presentation;no real evaluator phase duration/total or physical drain qualified.",
+  "untested_states": [
+    "Actual shared-worker/source/admission/drain/evaluator/service/recovery/native progress remains C",
+    "Normal Training/Root/package/native/AT/DPI/novice remains D;C3A blocked and retained fixtures untouched"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g95c1/execution.json": "db7e4a65912192ceeb7ffc1132a070e4470c2d4822f23cea261c6cdbbda63f25"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "C1 source UI wait feedback accepted for its bounded149case/8frame evidence;full LRN and actual evaluator journey remain incomplete.",
+    "report_pins": {
+      "docs/LEARNING_TRAINING_VALIDATION_PLAN.json": "40ac53620c0e74871540d8de9a4585397141b9c18dd9d971fdd5ffc105e85d4d"
+    },
+    "reviewed_pins_sha256": "1a7b91a36c0a758552564a19a7c3216620a039b1caad0c8f07fffa40ef8788a3"
+  },
+  "retained_failures": [
+    ".tmp/lrn-full/g95c1/results.xml:synchronous task helper required active task after successful synchronous completion;test helper corrected,no product retry."
+  ],
+  "incidental_findings": [
+    {
+      "state": "preparation cancellation",
+      "finding": "Old text assumed an owned process tree before evaluator launch.",
+      "disposition": "Fixed display text only;cancel admission/calls unchanged."
+    }
+  ],
+  "change_to_check_map": "G95C1 source presentation only:canonical IndeterminateActivityBar plus stock Qt QElapsedTimer/QTimer show elapsed UI wait and unknown total while original task or acknowledgement is owned. Keep feedback through cancellation/admission uncertainty and until explicit retained-review/recovery handoff;never infer physical stop/percent/ETA. Original task/service/cancel/reading/source/outcome/Close logic unchanged. WindowJobProgress inspected first:its manager-terminal auto-finish and physical drain_guard cannot honestly qualify this unresolved worker boundary;unowned wrapper/components remain untouched. Indicator class AST exactly matches committed stock. Single primary;new focused cases plus directly affected guard/guide assertions;both-theme active/cancel/uncertain/handoff frames. No actual worker/evaluator/recovery/process/readers/models/Root/Reader/C3A/resets/LocalOnly/retained fixtures. C actual/native gates unchanged.",
+  "selection_record": [
+    {
+      "candidate": "G95C actual qualification/G93C/G94C",
+      "blocker": "Exact unowned worker/source closure and actual service/native execution admission;do not retry."
+    },
+    {
+      "candidate": "G16",
+      "blocker": "Explicit unresolved native-feature source owner hold;notLoaded is not release."
+    },
+    {
+      "candidate": "G95-live-progress-feedback",
+      "selected": "Independent source UI outcome. Existing Medium finding;does not technically require executing or modifying the blocked worker."
+    }
+  ],
+  "post_evaluation": {
+    "cases": "149distinct passing identities;8focused final-source feedback cases rerun after wording-only changes,141affected cases reused with AST proof. One initial synchronous helper assertion failure retained and corrected;no product retry.",
+    "visual": "Eight final both-theme frames inspected at1000x820;geometry clear;owned wait,cancel,start-uncertain and explicit recovery handoff. No percentages/ETA/physical-stop claim.",
+    "source": "All original handlers AST exact except constructor/presentation additions and cancellation display wording;launch/update differ only by UI clock start/refresh. Core services,cancel admission/observer/source/reading/outcome/Close guards unchanged. Stock activity class equals committed HEAD;unowned shared files untouched.",
+    "docs": "Targeted docs audit passed;no new map diagnostics against680inherited. Formal partial source receipt has exactly same28incomplete/historical errors as prior:25manifest plus3unqualified acceptance;no pin/provenance errors.",
+    "selection": "Advanced independent existing G95feedback finding despite actual C hold. G16 source owner hold preserved;no active duplicate project owner from read-only app inventory. Codex up_to_date26.1027.30824/build22943 at safe boundary.",
+    "self_review": "Full owned diff reviewed. One dialog-owned timer follows observed task/acknowledgement only. Actual evaluator/drain/native/source closure remains C/D;hidden activity is not stop proof. No worker/progress-module adoption or custom orchestration.",
+    "release": "Local source checkpoint only;full LRN active. No deploy/export/push/build/version/CI,actual evaluator/recovery,Root/Reader,resets,C3A probes or retained-fixture changes."
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "journey_id": "distinct-history-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "qt_app/duplicate_finder_dialog.py": "11eadaa254382c7bbf9b6466c6b8e27727e72bf4864ae00dbbc2d8258101a41f",
+    "qt_app/help_content.py": "58961c1f3e316332cb3e848b2716682681d1e8f6ce54ce47f18a83943e1f79f9",
+    "qt_app/learning_help_search.py": "86c6aec9d87ad974e2a675f541294e9fd46b4f6691a8b2878e636dbc700056e6",
+    "resources/learning/bundled_topics.json": "8159d6f0c7b5b2b08b554e123de81d4df0038fc5602479e48340b36439cb596c",
+    "tests/test_learning_library.py": "8ad7066ad62cb27384350c5dc71385a62a958fa8cf7d133047cd3586b383cb40",
+    "tests/test_learning_feedback_report_ui.py": "88abba206be29e1eb2ea11a96991d9388d58ea937df210d04f270e0da5429e60",
+    "tests/test_learning_feedback_archive_ui.py": "8ba67bd825be1f8a28129fec75e86f0c54ab049a3651e57db71546b3cdd9fe80",
+    "tests/test_learning_component_management_ui.py": "1de279ee9e9e956c77f32620632ea2a9d743ba9dbf0ed2c25466da78781571bd",
+    "tests/test_learning_category_base_discovery_ui.py": "8a8a8bcc2c69c841647df361515a5ec2f1bd86daa7e968fbc6bd3fad513c9fca",
+    "tests/test_learning_character_tag_links_ui.py": "a0732057a3d7a00f069420f5a1423d3f6af837707a6a4276418c0f4d74594bd1",
+    "tests/test_learning_command_search_ui.py": "34a5969f97e7ebfc24b75157cec8710c31ad1f2fbb57d995f7fe208cb9f56869",
+    "tests/test_learning_collections_ui.py": "d371e4bcfa8dca02d58c880aff20cf30b6713d17480d21cf61abcae09181618a",
+    "tests/test_learning_conflict_review_ui.py": "f4a1dbca9f0e949fdf227c47c4d790a636d952cfafb0526a57b7e468b3af7e71",
+    "tests/test_learning_conflict_authoring_ui.py": "8f703cc98cc321d9511fdc6447ad9074306336843796ad21b69e54720f390b4d",
+    "tests/test_learning_remembered_exceptions_ui.py": "d25b2ab55361b053793043d97626e19fb140983048ba7923a0e0b7e7256bfab9",
+    "tests/test_learning_image_tag_maintenance_ui.py": "4eb3755cd8148e41263328201f684c85bbca3864cccf4af867a91ab58f1341e1",
+    "tests/test_learning_training_txt_profile_ui.py": "bccaef962e98ccca55408d58d48772ebe14490fb218d21d0205b79d184960cc6",
+    "tests/test_learning_projection_batch_ui.py": "0f0d7dd195baac44a04ba37b19f67770e5a5638256bab610eee396a20835241e",
+    "tests/test_learning_default_overrides_ui.py": "c62f597ea39fa1ef73c6d5ad112ebe03f52fcccd8ff52ef4ae123f9afeba2baf",
+    "tests/test_learning_wd_setup_choice_ui.py": "aa23ca6bebdb3c83caed4b1f960aca8e5e8225be0c62d2fa22de5150096e60ce",
+    "tests/test_learning_related_updates_ui.py": "31f7902a7d870d93bf5bae20e3cbff2de5d77c2f0c19cc3d52592351a64ea11b",
+    "tests/test_learning_distinct_history_ui.py": "07e462bfb1e640bd46bf51cbc455f2389c963b8fec7ac6bfb32bb8bde80126ad",
+    "core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/gallery.py": "8d767e72b2e6a26472a136309c4f079b9c6f5fc2b46026698b2ac23e4682717f",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "tests/test_distinct_history_custody_ui.py": "4c2cf2c53db8395792872fa654c0182779fa114f28dc8b58fd3aedb5bc4d5d1a",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    ".tmp/lrn-full/g42b/capture.py": "9b19efbb13d683c4147a0e017530c480ac4ae284a37ac39bd90c923a1b2c5fda"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G42B-integration.patch": "310af208606b30d79bdfc6702dbc5386947aa4a50311976310dbe3d494e205a3"
+  },
+  "states": [
+    {
+      "name": "dark-distinct-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g42b/visual01/captures/dark-distinct-guide/01_selected_history.png": "14ed04a343c9398ccf08281a817bdf9dd016d99f0496d4605c86c620c36ae2a1",
+        ".tmp/lrn-full/g42b/visual01/captures/dark-distinct-guide/02_exact_history_guide.png": "d4da5ca485c6cb867870fac766cf5d0797dc5cc276d27c3d0d2ed3fb8a89a704",
+        ".tmp/lrn-full/g42b/visual01/captures/dark-distinct-guide/03_find_exact_authority.png": "4a64baece05759506bca16fc67a8944b6049c6b7b1ebf4cab4d16f4b289601f4",
+        ".tmp/lrn-full/g42b/visual01/captures/dark-distinct-guide/04_same_selected_pair.png": "14ed04a343c9398ccf08281a817bdf9dd016d99f0496d4605c86c620c36ae2a1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review durable kept-distinct marks,understand their scope,and remove one deliberately after reading.",
+        "terms": "Durable decision versus cache;image identity versus historical paths;mark versus image/Knowledge/Metadata/TXT;note save versus mark result.",
+        "next_action": "Select pair,Help/F1,Library/Find/Return;save reading then deliberately Remove/confirm,or Close.",
+        "consequences": "No image-fact mutation;reading refusal occurs before confirmation/task/idle preview cancellation;no deferred removal.",
+        "progress": "Delayed Help visibly names local guides,elapsed1s and unknown total with moving activity;reading cancellation is physically drained.",
+        "completion": "Reading returns to same pair;generated accepted removal retains one known result even when a note was opened later.",
+        "recovery": "Independent temporary note save then deliberate retry;no actual history restoration/installed recovery claim.",
+        "primary_action": "Existing Remove Mark remains primary;Help and Close secondary;confirmation default Cancel unchanged.",
+        "action_placement": "Existing table/previews and fixed actions;one stock Help joins the established Learning guide/Library.",
+        "action_label_outcome": "Remove Mark affects only reviewed decision;Save Note saves Learning notes only.",
+        "action_reason": "Allow a selected kept-distinct pair in future duplicate results after review.",
+        "secondary_distinction": "Reading is optional and separate;pending accepted operation still owns its result.",
+        "keyboard_scaling": "F1,Ctrl+F,Return and Escape exercised;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new expert panel;stock guide headings/Find/Library reused. Existing light preview/table border contrast remains shared UI-06/BUG-325."
+      },
+      "first_run_semantics": "Actual history constructor with generated memory decisions/pixels,stock task/coordinator,visible Help/confirmation;temporary canonical Learning Library,not user profile. Failure popup intercepted.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DuplicateFinderDialog parent entry/regroup/badges,real histories/images/protection policy,global shutdown,interrupted-process recovery,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested.",
+        "Full guide scroll and all topic sections were not visibly traversed."
+      ]
+    },
+    {
+      "name": "dark-distinct-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g42b/visual01/captures/dark-distinct-note/01_unsaved_reading.png": "8899e64c44cc28857fee8937cd2e21b9d7006599ef75168dae20dafe5ea0325b",
+        ".tmp/lrn-full/g42b/visual01/captures/dark-distinct-note/02_explicit_removal_result.png": "d9ff19ca3bb5228b2dc0fa4f2a5e0ec5453e3cb5f8bd7e7b848b8aaa00aa1ecc"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review durable kept-distinct marks,understand their scope,and remove one deliberately after reading.",
+        "terms": "Durable decision versus cache;image identity versus historical paths;mark versus image/Knowledge/Metadata/TXT;note save versus mark result.",
+        "next_action": "Select pair,Help/F1,Library/Find/Return;save reading then deliberately Remove/confirm,or Close.",
+        "consequences": "No image-fact mutation;reading refusal occurs before confirmation/task/idle preview cancellation;no deferred removal.",
+        "progress": "Delayed Help visibly names local guides,elapsed1s and unknown total with moving activity;reading cancellation is physically drained.",
+        "completion": "Reading returns to same pair;generated accepted removal retains one known result even when a note was opened later.",
+        "recovery": "Independent temporary note save then deliberate retry;no actual history restoration/installed recovery claim.",
+        "primary_action": "Existing Remove Mark remains primary;Help and Close secondary;confirmation default Cancel unchanged.",
+        "action_placement": "Existing table/previews and fixed actions;one stock Help joins the established Learning guide/Library.",
+        "action_label_outcome": "Remove Mark affects only reviewed decision;Save Note saves Learning notes only.",
+        "action_reason": "Allow a selected kept-distinct pair in future duplicate results after review.",
+        "secondary_distinction": "Reading is optional and separate;pending accepted operation still owns its result.",
+        "keyboard_scaling": "F1,Ctrl+F,Return and Escape exercised;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new expert panel;stock guide headings/Find/Library reused. Existing light preview/table border contrast remains shared UI-06/BUG-325."
+      },
+      "first_run_semantics": "Actual history constructor with generated memory decisions/pixels,stock task/coordinator,visible Help/confirmation;temporary canonical Learning Library,not user profile. Failure popup intercepted.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DuplicateFinderDialog parent entry/regroup/badges,real histories/images/protection policy,global shutdown,interrupted-process recovery,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested.",
+        "Full guide scroll and all topic sections were not visibly traversed."
+      ]
+    },
+    {
+      "name": "dark-distinct-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g42b/visual01/captures/dark-distinct-search/01_delayed_help.png": "27cec2389ef07a10f693b53a9e99e363b5dff690b4b7bd4197e25e69a4488fdb",
+        ".tmp/lrn-full/g42b/visual01/captures/dark-distinct-search/02_deliberate_result_only.png": "d9ff19ca3bb5228b2dc0fa4f2a5e0ec5453e3cb5f8bd7e7b848b8aaa00aa1ecc"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review durable kept-distinct marks,understand their scope,and remove one deliberately after reading.",
+        "terms": "Durable decision versus cache;image identity versus historical paths;mark versus image/Knowledge/Metadata/TXT;note save versus mark result.",
+        "next_action": "Select pair,Help/F1,Library/Find/Return;save reading then deliberately Remove/confirm,or Close.",
+        "consequences": "No image-fact mutation;reading refusal occurs before confirmation/task/idle preview cancellation;no deferred removal.",
+        "progress": "Delayed Help visibly names local guides,elapsed1s and unknown total with moving activity;reading cancellation is physically drained.",
+        "completion": "Reading returns to same pair;generated accepted removal retains one known result even when a note was opened later.",
+        "recovery": "Independent temporary note save then deliberate retry;no actual history restoration/installed recovery claim.",
+        "primary_action": "Existing Remove Mark remains primary;Help and Close secondary;confirmation default Cancel unchanged.",
+        "action_placement": "Existing table/previews and fixed actions;one stock Help joins the established Learning guide/Library.",
+        "action_label_outcome": "Remove Mark affects only reviewed decision;Save Note saves Learning notes only.",
+        "action_reason": "Allow a selected kept-distinct pair in future duplicate results after review.",
+        "secondary_distinction": "Reading is optional and separate;pending accepted operation still owns its result.",
+        "keyboard_scaling": "F1,Ctrl+F,Return and Escape exercised;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new expert panel;stock guide headings/Find/Library reused. Existing light preview/table border contrast remains shared UI-06/BUG-325."
+      },
+      "first_run_semantics": "Actual history constructor with generated memory decisions/pixels,stock task/coordinator,visible Help/confirmation;temporary canonical Learning Library,not user profile. Failure popup intercepted.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DuplicateFinderDialog parent entry/regroup/badges,real histories/images/protection policy,global shutdown,interrupted-process recovery,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested.",
+        "Full guide scroll and all topic sections were not visibly traversed."
+      ]
+    },
+    {
+      "name": "dark-distinct-late",
+      "capture_pins": {
+        ".tmp/lrn-full/g42b/visual01/captures/dark-distinct-late/01_late_independent_note.png": "8899e64c44cc28857fee8937cd2e21b9d7006599ef75168dae20dafe5ea0325b",
+        ".tmp/lrn-full/g42b/visual01/captures/dark-distinct-late/02_known_result_retained.png": "c26a1e603a8d5088b104d987fdcd595e07641c3aef929ff70ac42ff82d4f0fd1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review durable kept-distinct marks,understand their scope,and remove one deliberately after reading.",
+        "terms": "Durable decision versus cache;image identity versus historical paths;mark versus image/Knowledge/Metadata/TXT;note save versus mark result.",
+        "next_action": "Select pair,Help/F1,Library/Find/Return;save reading then deliberately Remove/confirm,or Close.",
+        "consequences": "No image-fact mutation;reading refusal occurs before confirmation/task/idle preview cancellation;no deferred removal.",
+        "progress": "Delayed Help visibly names local guides,elapsed1s and unknown total with moving activity;reading cancellation is physically drained.",
+        "completion": "Reading returns to same pair;generated accepted removal retains one known result even when a note was opened later.",
+        "recovery": "Independent temporary note save then deliberate retry;no actual history restoration/installed recovery claim.",
+        "primary_action": "Existing Remove Mark remains primary;Help and Close secondary;confirmation default Cancel unchanged.",
+        "action_placement": "Existing table/previews and fixed actions;one stock Help joins the established Learning guide/Library.",
+        "action_label_outcome": "Remove Mark affects only reviewed decision;Save Note saves Learning notes only.",
+        "action_reason": "Allow a selected kept-distinct pair in future duplicate results after review.",
+        "secondary_distinction": "Reading is optional and separate;pending accepted operation still owns its result.",
+        "keyboard_scaling": "F1,Ctrl+F,Return and Escape exercised;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new expert panel;stock guide headings/Find/Library reused. Existing light preview/table border contrast remains shared UI-06/BUG-325."
+      },
+      "first_run_semantics": "Actual history constructor with generated memory decisions/pixels,stock task/coordinator,visible Help/confirmation;temporary canonical Learning Library,not user profile. Failure popup intercepted.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DuplicateFinderDialog parent entry/regroup/badges,real histories/images/protection policy,global shutdown,interrupted-process recovery,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested.",
+        "Full guide scroll and all topic sections were not visibly traversed."
+      ]
+    },
+    {
+      "name": "light-distinct-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g42b/visual01/captures/light-distinct-guide/01_selected_history.png": "3b97b892bcdb5c603b5e9247c126797b6c66fa9a2ab7fcc92f1bb2f72575c153",
+        ".tmp/lrn-full/g42b/visual01/captures/light-distinct-guide/02_exact_history_guide.png": "82d3889245025b0b37c849df9cfc0bf78d43be3de91685778d4b6dcfdf55e12d",
+        ".tmp/lrn-full/g42b/visual01/captures/light-distinct-guide/03_find_exact_authority.png": "bc23fadfab7bd98950f47577aa8143ba1ac98972664d551acb91538c97dc70d6",
+        ".tmp/lrn-full/g42b/visual01/captures/light-distinct-guide/04_same_selected_pair.png": "3b97b892bcdb5c603b5e9247c126797b6c66fa9a2ab7fcc92f1bb2f72575c153"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review durable kept-distinct marks,understand their scope,and remove one deliberately after reading.",
+        "terms": "Durable decision versus cache;image identity versus historical paths;mark versus image/Knowledge/Metadata/TXT;note save versus mark result.",
+        "next_action": "Select pair,Help/F1,Library/Find/Return;save reading then deliberately Remove/confirm,or Close.",
+        "consequences": "No image-fact mutation;reading refusal occurs before confirmation/task/idle preview cancellation;no deferred removal.",
+        "progress": "Delayed Help visibly names local guides,elapsed1s and unknown total with moving activity;reading cancellation is physically drained.",
+        "completion": "Reading returns to same pair;generated accepted removal retains one known result even when a note was opened later.",
+        "recovery": "Independent temporary note save then deliberate retry;no actual history restoration/installed recovery claim.",
+        "primary_action": "Existing Remove Mark remains primary;Help and Close secondary;confirmation default Cancel unchanged.",
+        "action_placement": "Existing table/previews and fixed actions;one stock Help joins the established Learning guide/Library.",
+        "action_label_outcome": "Remove Mark affects only reviewed decision;Save Note saves Learning notes only.",
+        "action_reason": "Allow a selected kept-distinct pair in future duplicate results after review.",
+        "secondary_distinction": "Reading is optional and separate;pending accepted operation still owns its result.",
+        "keyboard_scaling": "F1,Ctrl+F,Return and Escape exercised;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new expert panel;stock guide headings/Find/Library reused. Existing light preview/table border contrast remains shared UI-06/BUG-325."
+      },
+      "first_run_semantics": "Actual history constructor with generated memory decisions/pixels,stock task/coordinator,visible Help/confirmation;temporary canonical Learning Library,not user profile. Failure popup intercepted.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DuplicateFinderDialog parent entry/regroup/badges,real histories/images/protection policy,global shutdown,interrupted-process recovery,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested.",
+        "Full guide scroll and all topic sections were not visibly traversed."
+      ]
+    },
+    {
+      "name": "light-distinct-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g42b/visual01/captures/light-distinct-note/01_unsaved_reading.png": "4ded17749d7d5c4be90cbd073c36c84cce41947bcf82c1bc86416ed8f10e7dec",
+        ".tmp/lrn-full/g42b/visual01/captures/light-distinct-note/02_explicit_removal_result.png": "907946f9c92a9842130208015aaa7b4679715da33f48e488c21eb74be2d9bff0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review durable kept-distinct marks,understand their scope,and remove one deliberately after reading.",
+        "terms": "Durable decision versus cache;image identity versus historical paths;mark versus image/Knowledge/Metadata/TXT;note save versus mark result.",
+        "next_action": "Select pair,Help/F1,Library/Find/Return;save reading then deliberately Remove/confirm,or Close.",
+        "consequences": "No image-fact mutation;reading refusal occurs before confirmation/task/idle preview cancellation;no deferred removal.",
+        "progress": "Delayed Help visibly names local guides,elapsed1s and unknown total with moving activity;reading cancellation is physically drained.",
+        "completion": "Reading returns to same pair;generated accepted removal retains one known result even when a note was opened later.",
+        "recovery": "Independent temporary note save then deliberate retry;no actual history restoration/installed recovery claim.",
+        "primary_action": "Existing Remove Mark remains primary;Help and Close secondary;confirmation default Cancel unchanged.",
+        "action_placement": "Existing table/previews and fixed actions;one stock Help joins the established Learning guide/Library.",
+        "action_label_outcome": "Remove Mark affects only reviewed decision;Save Note saves Learning notes only.",
+        "action_reason": "Allow a selected kept-distinct pair in future duplicate results after review.",
+        "secondary_distinction": "Reading is optional and separate;pending accepted operation still owns its result.",
+        "keyboard_scaling": "F1,Ctrl+F,Return and Escape exercised;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new expert panel;stock guide headings/Find/Library reused. Existing light preview/table border contrast remains shared UI-06/BUG-325."
+      },
+      "first_run_semantics": "Actual history constructor with generated memory decisions/pixels,stock task/coordinator,visible Help/confirmation;temporary canonical Learning Library,not user profile. Failure popup intercepted.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DuplicateFinderDialog parent entry/regroup/badges,real histories/images/protection policy,global shutdown,interrupted-process recovery,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested.",
+        "Full guide scroll and all topic sections were not visibly traversed."
+      ]
+    },
+    {
+      "name": "light-distinct-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g42b/visual01/captures/light-distinct-search/01_delayed_help.png": "6e6cafd18d7471af2a652db931451e54346be06fbf2b12031167d0ee6e131036",
+        ".tmp/lrn-full/g42b/visual01/captures/light-distinct-search/02_deliberate_result_only.png": "907946f9c92a9842130208015aaa7b4679715da33f48e488c21eb74be2d9bff0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review durable kept-distinct marks,understand their scope,and remove one deliberately after reading.",
+        "terms": "Durable decision versus cache;image identity versus historical paths;mark versus image/Knowledge/Metadata/TXT;note save versus mark result.",
+        "next_action": "Select pair,Help/F1,Library/Find/Return;save reading then deliberately Remove/confirm,or Close.",
+        "consequences": "No image-fact mutation;reading refusal occurs before confirmation/task/idle preview cancellation;no deferred removal.",
+        "progress": "Delayed Help visibly names local guides,elapsed1s and unknown total with moving activity;reading cancellation is physically drained.",
+        "completion": "Reading returns to same pair;generated accepted removal retains one known result even when a note was opened later.",
+        "recovery": "Independent temporary note save then deliberate retry;no actual history restoration/installed recovery claim.",
+        "primary_action": "Existing Remove Mark remains primary;Help and Close secondary;confirmation default Cancel unchanged.",
+        "action_placement": "Existing table/previews and fixed actions;one stock Help joins the established Learning guide/Library.",
+        "action_label_outcome": "Remove Mark affects only reviewed decision;Save Note saves Learning notes only.",
+        "action_reason": "Allow a selected kept-distinct pair in future duplicate results after review.",
+        "secondary_distinction": "Reading is optional and separate;pending accepted operation still owns its result.",
+        "keyboard_scaling": "F1,Ctrl+F,Return and Escape exercised;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new expert panel;stock guide headings/Find/Library reused. Existing light preview/table border contrast remains shared UI-06/BUG-325."
+      },
+      "first_run_semantics": "Actual history constructor with generated memory decisions/pixels,stock task/coordinator,visible Help/confirmation;temporary canonical Learning Library,not user profile. Failure popup intercepted.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DuplicateFinderDialog parent entry/regroup/badges,real histories/images/protection policy,global shutdown,interrupted-process recovery,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested.",
+        "Full guide scroll and all topic sections were not visibly traversed."
+      ]
+    },
+    {
+      "name": "light-distinct-late",
+      "capture_pins": {
+        ".tmp/lrn-full/g42b/visual01/captures/light-distinct-late/01_late_independent_note.png": "4ded17749d7d5c4be90cbd073c36c84cce41947bcf82c1bc86416ed8f10e7dec",
+        ".tmp/lrn-full/g42b/visual01/captures/light-distinct-late/02_known_result_retained.png": "aa64db8c3640640935e389073559b44e38a076bfea02e0f8ec45c7047ec9af3c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review durable kept-distinct marks,understand their scope,and remove one deliberately after reading.",
+        "terms": "Durable decision versus cache;image identity versus historical paths;mark versus image/Knowledge/Metadata/TXT;note save versus mark result.",
+        "next_action": "Select pair,Help/F1,Library/Find/Return;save reading then deliberately Remove/confirm,or Close.",
+        "consequences": "No image-fact mutation;reading refusal occurs before confirmation/task/idle preview cancellation;no deferred removal.",
+        "progress": "Delayed Help visibly names local guides,elapsed1s and unknown total with moving activity;reading cancellation is physically drained.",
+        "completion": "Reading returns to same pair;generated accepted removal retains one known result even when a note was opened later.",
+        "recovery": "Independent temporary note save then deliberate retry;no actual history restoration/installed recovery claim.",
+        "primary_action": "Existing Remove Mark remains primary;Help and Close secondary;confirmation default Cancel unchanged.",
+        "action_placement": "Existing table/previews and fixed actions;one stock Help joins the established Learning guide/Library.",
+        "action_label_outcome": "Remove Mark affects only reviewed decision;Save Note saves Learning notes only.",
+        "action_reason": "Allow a selected kept-distinct pair in future duplicate results after review.",
+        "secondary_distinction": "Reading is optional and separate;pending accepted operation still owns its result.",
+        "keyboard_scaling": "F1,Ctrl+F,Return and Escape exercised;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new expert panel;stock guide headings/Find/Library reused. Existing light preview/table border contrast remains shared UI-06/BUG-325."
+      },
+      "first_run_semantics": "Actual history constructor with generated memory decisions/pixels,stock task/coordinator,visible Help/confirmation;temporary canonical Learning Library,not user profile. Failure popup intercepted.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DuplicateFinderDialog parent entry/regroup/badges,real histories/images/protection policy,global shutdown,interrupted-process recovery,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested.",
+        "Full guide scroll and all topic sections were not visibly traversed."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-distinct-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Inspected scope,elapsed1s,unknown total,moving activity in both themes.",
+      "phase_scope_before_wait": "Searching local Help;All local guides",
+      "elapsed_evidence": "Stock monotonic elapsed1s after1100ms hold.",
+      "activity_evidence": "Moving stock activity;no fabricated total.",
+      "responsiveness": "tests/test_learning_distinct_history_ui.py::test_delayed_search_refuses_removal_without_replay",
+      "cancellation": "tests/test_learning_distinct_history_ui.py::test_delayed_search_refuses_removal_without_replay",
+      "failure_retry": "tests/test_learning_distinct_history_ui.py::test_delayed_search_refuses_removal_without_replay",
+      "completion": "tests/test_learning_distinct_history_ui.py::test_delayed_search_refuses_removal_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Actual DuplicateFinderDialog parent entry/regroup/badges,real histories/images/protection policy,global shutdown,interrupted-process recovery,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested.",
+    "Full guide scrolling and independent novice comprehension remain unqualified."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic;no novice study",
+    "finding": "G42B source implemented;60 focused cases/20 inspected captures;Evaluate partial;full LRN/G/H open.",
+    "report_pins": {
+      ".tmp/lrn-full/g42b/source-recovery.json": "42c2a70a77bf1ae5e56c45e1c48d38f1a84013a55bb3c79c6c5ed0a27e3dda92"
+    },
+    "reviewed_pins_sha256": "81901539ae425d0c992647b362fb5bd32657ed31fbabe1ce3cec0bcd6a60bf67"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g42b/execution.json": "dc0b410324c6854e87761612194be6d397c69a8aca3601d16d2c7783f1fa5e29"
+  },
+  "self_review": {
+    "boundary": "Only constructor/removal/done plus reading helper changed in history class;raw parent/module bytes unchanged apart from two imports. All G42A1 custody/result/refresh/preview methods unchanged;11 reference pins exact.",
+    "corpus": "58 topics/rev37/51contexts;all57 prior topic objects unchanged;17 exact assertion joins only.",
+    "authority": "Generated memory decisions/pixels;temporary canonical Learning notes;unchanged custody suite includes temporary decision-store readback/reopen. No actual reset/user history/scan/image/Local Only read.",
+    "test_boundary": "Two confirmation interleaving/explicit done paths are defensive component evidence;direct parent constructor is not full Ribbon entry. No implementation retries or failed test runs this item."
+  },
+  "incidental_findings": [
+    {
+      "state": "Light table/preview borders",
+      "severity": "shared-theme acceptance open",
+      "finding": "Existing light border distinction remains weak.",
+      "disposition": "UI-06/shared theme and adjacent BUG-325;no unrelated theme edit."
+    },
+    {
+      "state": "Guide and Library Find",
+      "severity": "acceptance boundary",
+      "finding": "Captured readable initial headings and exact consequence Find match;complete guide scroll not traversed.",
+      "disposition": "Explicit untested state;no full visible/novice acceptance claim."
+    }
+  ],
+  "limits": "Actual DuplicateFinderDialog parent entry/regroup/badges,real histories/images/protection policy,global shutdown,interrupted-process recovery,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested. C3A/fixtures/G16/G31 unchanged;no probes/Root/Reader/deploy/export/push/CI."
+}

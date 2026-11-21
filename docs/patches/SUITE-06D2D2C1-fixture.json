@@ -1,0 +1,187 @@
+{
+  "id": "SUITE-06D2D2C1",
+  "phase": "Done: static pre-enrollment fixture; parent C original context remains pending",
+  "private_base": "2b77a6ffb664bb0961dcf1538d1f9c45cc137406",
+  "accepted_public": "ae0950ea0393fc71ef4498682f1f9422fa6289b1",
+  "fixture": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c-original-fixture-20261026-1",
+  "root": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c-original-fixture-20261026-1\\Root",
+  "reader_candidate": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c-original-fixture-20261026-1\\ReaderCandidate",
+  "images": {
+    "reader": {
+      "code_root": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c-original-fixture-20261026-1\\ReaderCandidate",
+      "inventory_sha256": "4853c40b805766670acc81a190a9001bc9f7d92d62c3402405821881bb6b6e8a",
+      "files": 208,
+      "image": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c-original-fixture-20261026-1\\ReaderCandidate\\TagEncyclopedia\\TagEncyclopedia.exe",
+      "image_sha256": "5510bc0e3c93d56d22e92c60e31bd182ec4e209fbc59d5c91ef9a6a4a17b37a5",
+      "activated": false
+    },
+    "root": {
+      "report": {
+        "version": "0.2.2-alpha.1",
+        "channel": "beta",
+        "basename": "TagEncyclopedia-a.0.2.2-windows-x64.zip",
+        "key_id": "tag-manager-release-2026",
+        "manifest_sha256": "9ca52ed2ff2142ea641b8b025432ce681197fa95adb0b1133a7ab44cc75f3f5c",
+        "signature_sha256": "c7507becc48288125f85a5b14b82578ce905445ee3581f7019dae62bdbf89c0a",
+        "trust_sha256": "ef58994610d2684cbfbb97ddb29b171d27e4d76aa51339a11a0964367a97b826",
+        "archive_sha256": "d92b98ec283d67e9e0a88a276fbe0979a01689b1839bbadbccab7b62dff2a1e4",
+        "sidecar_sha256": "e19c1115f138fa6150fe722991dc1e2b829c550c47d27ec55944d8dca792585d",
+        "inventory_sha256": "e237339381a2b74fe3ba6fa3f1d0d2ff15df34a809775467eac0050e57d4a2d3",
+        "extracted_directory": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c-original-fixture-20261026-1\\Root",
+        "member_count": 201,
+        "execution_qualified": false
+      },
+      "code_root": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c-original-fixture-20261026-1\\Root",
+      "image": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c-original-fixture-20261026-1\\Root\\TagEncyclopedia.exe",
+      "image_sha256": "b513bf91197505545da77b0af1a4a211d2a8f73c7b0c01096e620547a1e4c32f"
+    }
+  },
+  "source_pins": {
+    "core/encyclopedia_enrollment.py": "7e7844baa4634f9006b5b392881db75818b8775c5e1232fe2661f12186b56083",
+    "core/manager_launch_owner.py": "9bc98b5145f834d207c6992155d5da261bac201d18f8d2e13cff55553d8bc0dd",
+    "core/encyclopedia_update_binding.py": "d47e318e44b4ee17aa6e2d116eaafb02f8ad17438480d5d9d2729f7f7cde8afe",
+    "tools/verify_encyclopedia_root_release.py": "722ed34e6bc7dbeba778c321754ef16b9b3dd6810555c7c77abba863b7e3ab47",
+    "suite_core/discovery/component_staging.py": "8b0c2bfa55e9926cc5f712cdb50efb80a3d5e752a0f57f046cd48539a3613916"
+  },
+  "protocol_correction": "Actual frozen Root is required for validate_static and precreation ownership. Apps/component or State enrollment markers prevent fresh enrollment. Source Python cannot issue the real context. Reader remains outside active Apps; no state is fabricated.",
+  "archived_enrollment_guard_comparison": {
+    "trusted_source_sha256": "7e7844baa4634f9006b5b392881db75818b8775c5e1232fe2661f12186b56083",
+    "images": {
+      "reader": {
+        "raw_module_sha256": "3af55e80100acb1da1645aad2f72210a65a46fd61530692c66242e1f6cede984",
+        "validate_static_compiled_equal": true,
+        "compiled_enrollment_needed_equal": true,
+        "archived_code_executed": false
+      },
+      "root": {
+        "raw_module_sha256": "3af55e80100acb1da1645aad2f72210a65a46fd61530692c66242e1f6cede984",
+        "validate_static_compiled_equal": true,
+        "compiled_enrollment_needed_equal": true,
+        "archived_code_executed": false
+      }
+    }
+  },
+  "checks": {
+    "static_refusals": {
+      "reused_root_destination": {
+        "refused": true,
+        "reason": "fresh_verification_directory_required"
+      },
+      "stale_trust": {
+        "refused": true,
+        "reason": "public_trust_pin"
+      },
+      "sidecar_drift": {
+        "refused": true,
+        "reason": "root_checksum_sidecar"
+      },
+      "redirected_path": {
+        "refused": true,
+        "reason": "linked_or_reparse_path"
+      }
+    },
+    "scoped_cleanup": true,
+    "recovery_refusals": [
+      "unowned",
+      "wrong target",
+      "redirected"
+    ],
+    "sibling_preserved": true,
+    "all_fixture_code_pins_match": true,
+    "original_images_unchanged": true,
+    "data_apps_state_still_absent": true,
+    "source_native_guard_refusals": {
+      "validate_static": {
+        "reason": "actual_first_install_bootstrap_required",
+        "expected": true
+      },
+      "compiled_enrollment_needed": {
+        "reason": "actual_first_install_bootstrap_required",
+        "expected": true
+      }
+    },
+    "archived_enrollment_guard_strict_match": true,
+    "native_context_issued": false,
+    "native_health": false
+  },
+  "environment": "Proposed per-child overrides only; no process started and Qt known-folder/native runtime resolution is not proven",
+  "evidence_dir": ".tmp/suite06d2d2c1-fixture-20261026",
+  "evidence_files": {
+    "SCOPE.json": {
+      "sha256": "98fde78cf1f9909803fe6e1c905fcc3ac20e8a9706a4823d58cb31a9c0b39e7d",
+      "bytes": 802
+    },
+    "FIXTURE.json": {
+      "sha256": "300943a98be01ed55dfa068271726dbf6f32f8aa1ef69bc0626933f6aa0418a1",
+      "bytes": 3087
+    },
+    "ENVIRONMENT.json": {
+      "sha256": "98fe0fe50f8acb9f700230963199c215860b0a93449a32930bb832a5fbffabc9",
+      "bytes": 1519
+    },
+    "CONTRACT_COMPARISON.json": {
+      "sha256": "d04e4bc36c3ea17df1bb32cb66d2e375880c74a4c07b55d6f8d570d7f795db85",
+      "bytes": 614
+    },
+    "CHECK_RESULTS.json": {
+      "sha256": "acd16d591f2d9d53631ef73f6f502f414d66360063679b9188989bf1d7d0a1ac",
+      "bytes": 1066
+    },
+    "STAGING_AUTHORITY_REFUSAL.json": {
+      "sha256": "0fb7df40491d838a6ea70b3ad50ecc8bfec4d3b40824e11dffb5aeca86a9866d",
+      "bytes": 172
+    },
+    "root-FILES.json": {
+      "sha256": "cf69c70e3b0fe8a9d3a00dc2d2767b0fd6fcd49bf848d4c08b2ea8623fef9960",
+      "bytes": 32911
+    },
+    "reader-FILES.json": {
+      "sha256": "610288bc03e993c03fe756a26f453d5d2194d17a63f32ba3d6132f40e2678478",
+      "bytes": 37254
+    },
+    "prepare.py": {
+      "sha256": "979b00c59adb5c8a0a4e8c4fe9c28f974d58f2236ffce03fe551d0442a9b13ac",
+      "bytes": 6582
+    },
+    "prepare.log": {
+      "sha256": "3ac5dff82ce3bb44c4e89fe2c0c58977a27d889d86f14ecca3e03d567c89962c",
+      "bytes": 97
+    },
+    "checks.py": {
+      "sha256": "b7602d108bff693ed4b838b7295f585c5ee80c3f3d009d3fead69e61268e4235",
+      "bytes": 4457
+    },
+    "contract_compare.py": {
+      "sha256": "8efe81e78f47f3bd2c70df7fd356b276c0a00ca4572a3f4d2194a5c67112ee51",
+      "bytes": 1803
+    },
+    "recover-owned.ps1": {
+      "sha256": "8d1862f0aa3de62784385129005ff7e93ddb25fc13409d6cd82fb2f6351e65d6",
+      "bytes": 1296
+    },
+    "recovery-positive.log": {
+      "sha256": "c8b3bfe58cafc4eed57827bfb975fbac1885bd6c1ef53500b28a4b710d47f2c7",
+      "bytes": 120
+    },
+    "recovery-unowned.log": {
+      "sha256": "67d0c0d079f6f3c14b7e9366455d2cd536caa9d59d315913bdd14831978cbc5d",
+      "bytes": 654
+    },
+    "recovery-wrong.log": {
+      "sha256": "6174790ef8321ddc870066b70077bb45d7c670fce120af9e54ecb57e97b24930",
+      "bytes": 456
+    },
+    "recovery-redirect.log": {
+      "sha256": "81b597ddcfe221f19931857002be03cc9299fb5a8bf7105512eabaf7e059fb47",
+      "bytes": 474
+    }
+  },
+  "limits": [
+    "Outer stock disposable marker grants synthetic ownership only, never native enrollment authority.",
+    "No Root/Data, Apps or State, active reference, original component origin/journal/settings or four-HOST context created.",
+    "No archived module import, native app launch, artifact install/activation, catalog/data access, download, product-source change or public push.",
+    "201 Root and 208 Reader candidate files are exact static readbacks; this is not native startup/health or rollback-pair qualification.",
+    "Parent C remains incomplete until genuine original Root enrollment; D2D2/schema7/UI/saved/Close/recovery and pair/C remain NOT_ADMITTED."
+  ],
+  "next": "SUITE-06D2D2C2 Evaluate: admit owned native runtime paths, then actual original frozen Root first-enrollment and original Reader handoff/lifecycle only; do not bypass sys.frozen, prepopulate Apps or fabricate original signed context."
+}

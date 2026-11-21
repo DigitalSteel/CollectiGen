@@ -1,0 +1,35 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "09b8c2468fbfaf174541f01448478acf52e326aaac0a0e4b20b07f8749afffef",
+  "runner": ".tmp/lrn-g86c-f04/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-g86c-f04/final-validation-20261102T162959Z/captures/light-other-names/00_pending_alias.png": "9690cb42a4d10ce3efb170c376f817c0084fb76fb6f13b839933dd835adcbe80",
+    ".tmp/lrn-g86c-f04/final-validation-20261102T162959Z/captures/dark-other-names/00_pending_alias.png": "63b9e42be24d8261a208096f9d848e04610abfba2ff22832a8170fc0bb1ed585",
+    ".tmp/lrn-g86c-f04/final-validation-20261102T162959Z/captures/light-other-names/01_preflight.png": "87ac249c44ad8dbdb12981dcd1cad2cfa902f936a8f80c5539787ca6440160a7",
+    ".tmp/lrn-g86c-f04/final-validation-20261102T162959Z/captures/dark-other-names/01_preflight.png": "0de1543fb162fc988e8128ba7034f09f76cd73f3c4de555c33e127849f67e4fa",
+    ".tmp/lrn-g86c-f04/final-validation-20261102T162959Z/captures/light-other-names/02_saved_alias.png": "7aa26794db8ed43bc9773a4e14aa52761c323df3a745b0c331e81e6f580b966b",
+    ".tmp/lrn-g86c-f04/final-validation-20261102T162959Z/captures/dark-other-names/02_saved_alias.png": "241c139ce7ae6813092497c3885aaccf9fd0a1365f9617b189fcf213dd5d7ad0"
+  },
+  "result_pins": {
+    ".tmp/lrn-g86c-f04/final-validation-20261102T161751Z/junit.xml": "52b7ad1d0d41ce3774847d778f7790fc8277055eab4635aabe7612ea681e96f1",
+    ".tmp/lrn-g86c-f04/final-validation-20261102T162013Z/junit.xml": "5c5c5c821e3669504849223c8918a282067ca753afd538883f7bddc06a3a6e37",
+    ".tmp/lrn-g86c-f04/final-validation-20261102T162110Z/junit.xml": "48d4419c9030db8274cfb32d80356372c08f2eb165f0a224623affc1b29df58d",
+    ".tmp/lrn-g86c-f04/final-validation-20261102T162518Z/junit.xml": "21e207426821338bedf4b2cc2c0ae1e8fc09edd68e10aa82a48b603a665e15e0",
+    ".tmp/lrn-g86c-f04/final-validation-20261102T162729Z/junit.xml": "c4c094ffbac506ad9d6383fff60689bdd87f6a2369bed15dcb27dfa2c482a43d",
+    ".tmp/lrn-g86c-f04/final-validation-20261102T162959Z/junit.xml": "8cf3244ad85daa4ea04140b544d8a77a56574274180ebf824e831947999b2f65"
+  },
+  "tests": [
+    "tests/test_learning_tag_other_names_ui.py::test_original_modal_other_name_review_save_and_close"
+  ],
+  "runs": [
+    ".tmp/lrn-g86c-f04/final-validation-20261102T161531Z/run.json",
+    ".tmp/lrn-g86c-f04/final-validation-20261102T161751Z/run.json",
+    ".tmp/lrn-g86c-f04/final-validation-20261102T162013Z/run.json",
+    ".tmp/lrn-g86c-f04/final-validation-20261102T162110Z/run.json",
+    ".tmp/lrn-g86c-f04/final-validation-20261102T162518Z/run.json",
+    ".tmp/lrn-g86c-f04/final-validation-20261102T162729Z/run.json",
+    ".tmp/lrn-g86c-f04/final-validation-20261102T162959Z/run.json"
+  ],
+  "reuse": "13distinct latest passing verdicts; only failed/fix-invalidated subsets. Retain initial interrupted source/log and all failures; no previous root/F03/F02 repeat."
+}

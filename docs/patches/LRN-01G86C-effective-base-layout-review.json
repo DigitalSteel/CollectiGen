@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    ".tmp/lrn-effective-base-layout/component-tree/qt_app/knowledge_page.py": "35073a278087e0e4971aac18f6426135588c9f9ef45e8bf0eaca14203e232a24",
+    ".tmp/lrn-effective-base-layout/component-tree/qt_app/help_content.py": "b6f6107ab3d2476b755526c4963d21ff709b7c5c951de90d095f7a99d05ada76",
+    ".tmp/lrn-effective-base-layout/component-tree/qt_app/image_data_editor.py": "08de08d2b80bb2fa7e0f0898366d16ee1c14e4e11ea7faf62c85369089bdd993",
+    ".tmp/lrn-effective-base-layout/component-tree/qt_app/tag_editor.py": "73a62503f71ca7ecb00319fbe000114d758b03f8cae7d2a390ca3affb39759ec",
+    ".tmp/lrn-effective-base-layout/component-tree/core/tag_record_save.py": "ef8b119097d73e5b6946d6e3e63a677af78ea1b6bd91f4413d78841b74a386b2",
+    ".tmp/lrn-effective-base-layout/component-tree/core/tag_database.py": "e729ca43dc97b877e756bbc25ad314aa2b76c88e251261689b2572cdbcc0b810",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_basic_controls_ui.py": "95528066e9a70c6344487b9ff8e370baeca118d27e84e6250af2c8c9ca9d0681",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_source_return_ui.py": "ddbfef9582f54f785cba858aedde8247b757ae1562575744b9c484c88d82d9ee",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_created_delivery_ui.py": "f69d072b98a736dc1cf9bd8728ce731797d4eafeda1b3408e11d4c9dd16c9450",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_details_factory_ui.py": "716cd106d58fbdca61784db6f307b5685e44d7b59f5f3c434d5feff45d630128",
+    ".tmp/lrn-effective-base-layout/component-tree/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_identity_return_ui.py": "5d57080c110f9bd13f3a72c0ddfde4349e6a00c60e16052c749abcdb90b00edb",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_other_names_ui.py": "07850397db4c40f2fb993e3705fd47e7d2cdc04933c95c0cdba99a8aa3c47b27",
+    ".tmp/lrn-effective-base-layout/component-tree/qt_app/tag_relationship_editor.py": "abe9c7b29ffe62c00792b45228fc6f59ef1698eb9555ec13dc98feea172d4cb9",
+    ".tmp/lrn-effective-base-layout/component-tree/qt_app/tag_alias_preflight_dialog.py": "a8198cc524918dae1666954cf60c1fbafd5752de502fc396a1ec55e8903b7ccb",
+    ".tmp/lrn-effective-base-layout/component-tree/core/tag_alias_relationships.py": "0db41154f0bd5a7f9c7e5e84af3e3568d50b3fee85e21efa06a87205d1700c7e",
+    ".tmp/lrn-effective-base-layout/component-tree/qt_app/components.py": "3e92c0eb2d147b16ebda2306642b419343495eb5d9351dede04dfb3171488351",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_meaning_links_ui.py": "09d448cfc913eb7696baabad47c3dee5124aa94b7549125cadbfe386a7442f00",
+    ".tmp/lrn-effective-base-layout/component-tree/core/tag_semantic_relationships.py": "e8c8d930fd46a03bcbb730cd5ccf4b5d78295240e59507666c4aee10e36a9ffc",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_modifier_values_ui.py": "6d33df73fbc749cfdb73cec47f4f582d172d86bb55c8e104443093509d6229cc",
+    ".tmp/lrn-effective-base-layout/component-tree/core/modifier_composition.py": "622e6409a1f3ed1402cab228ea1414350109c76dcdef625bb606f03b84a30803",
+    ".tmp/lrn-effective-base-layout/component-tree/core/allowed_dimension_policy.py": "0c9dc61510a11d86982fa480da7a81c14003c855d61276adae9d9bf5ed5c15fb",
+    ".tmp/lrn-effective-base-layout/component-tree/core/knowledge_engine.py": "7a1891182d369d9ab35c549ef4c2e40ac7fbd6c064b090b7163870ae915e4939",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_picker_mode_heading_ui.py": "b2d4a7667d744c5933ea8a2579184cbcb436d42d8b5e943fc156e9a58b703813",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_tag_reference_picker_layout_ui.py": "e5ddcd69550355654843664935806394096ea7ce9ff68ca0580b5ebba8bca8c4",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_effective_base_read_only_ui.py": "350953e4d28d4c19c9e3086aa8186ba7c36dfe6ccdb16ed43bc86dcf8e40adf2",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_effective_base_layout_ui.py": "fd057f79e51f05853b3eca70c50fe37496ba6b09237e55568159f35eab5d1abb",
+    "tests/test_learning_effective_base_layout_ui.py": "fd057f79e51f05853b3eca70c50fe37496ba6b09237e55568159f35eab5d1abb",
+    ".tmp/lrn-effective-base-layout/validate_final.py": "a448be5d1aeebe3d7508681e3dd7c3d4d12b749400f6fa70fa1a615d25d493a3",
+    ".tmp/lrn-effective-base-layout/initial-test.py": "fd057f79e51f05853b3eca70c50fe37496ba6b09237e55568159f35eab5d1abb"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "empty readable Effective Base result",
+      "capture_pins": {
+        ".tmp/lrn-effective-base-layout/final-validation-20261102T184424Z/captures/light-empty/00_readable_effective_base.png": "211ceddb49d0381d2346a53d57a76fdef076aa955cef8e81b78693cb846eca11",
+        ".tmp/lrn-effective-base-layout/final-validation-20261102T184424Z/captures/dark-empty/00_readable_effective_base.png": "036c3ce67cecb511abd1165e16ea30c6229fdd2ef6685eb07c830772d4a1f284"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1100x880 captured;1000x800 resize containment checked, both within1080p; native DPI/AT unqualified",
+      "answers": {
+        "purpose": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "terms": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "consequences": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "next_action": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "progress": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "completion": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "recovery": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "primary_action": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "action_placement": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "action_label_outcome": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "action_reason": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "secondary_distinction": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "keyboard_scaling": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "visual_clutter": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open."
+      },
+      "first_run_semantics": "Heading, derived result/scope and Category Base action are readable. Base override is a separate authored decision. No value is changed and parent Save/Close authority remains.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "explicit readable Effective Base result",
+      "capture_pins": {
+        ".tmp/lrn-effective-base-layout/final-validation-20261102T184424Z/captures/light-explicit/00_readable_effective_base.png": "fe48d78537c00b107ea6e6356dafb5f27a68152128774094cd5b8c1598a2f169",
+        ".tmp/lrn-effective-base-layout/final-validation-20261102T184424Z/captures/dark-explicit/00_readable_effective_base.png": "b6b6f59a06daaaa831378e4a07f2015a5a353decd27ef49217782619af823944"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1100x880 captured;1000x800 resize containment checked, both within1080p; native DPI/AT unqualified",
+      "answers": {
+        "purpose": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "terms": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "consequences": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "next_action": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "progress": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "completion": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "recovery": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "primary_action": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "action_placement": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "action_label_outcome": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "action_reason": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "secondary_distinction": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "keyboard_scaling": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "visual_clutter": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open."
+      },
+      "first_run_semantics": "Heading, derived result/scope and Category Base action are readable. Base override is a separate authored decision. No value is changed and parent Save/Close authority remains.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "inherited readable Effective Base result",
+      "capture_pins": {
+        ".tmp/lrn-effective-base-layout/final-validation-20261102T184424Z/captures/light-inherited/00_readable_effective_base.png": "6685a3b3a99a48eca252871eac17ccbf6a308d4c9ab808e65ffad57e66bd50b7",
+        ".tmp/lrn-effective-base-layout/final-validation-20261102T184424Z/captures/dark-inherited/00_readable_effective_base.png": "b95de5633e438337aeabafc8f51c54c625f4ddd0710e2f7323a91c967a2f9f98"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1100x880 captured;1000x800 resize containment checked, both within1080p; native DPI/AT unqualified",
+      "answers": {
+        "purpose": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "terms": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "consequences": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "next_action": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "progress": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "completion": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "recovery": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "primary_action": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "action_placement": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "action_label_outcome": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "action_reason": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "secondary_distinction": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "keyboard_scaling": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open.",
+        "visual_clutter": "Original F05/F06 task hierarchy and fixed Save/Close/status retained. Card shows derived knowledge; Base override and Category Base actions remain distinct reviewed decisions. Empty/result/action text fits without clipping in both themes, including resize/refresh assertions. No new command/clutter or delayed task; source stores and image work unchanged. Heuristic review only; native and novice acceptance open."
+      },
+      "first_run_semantics": "Heading, derived result/scope and Category Base action are readable. Base override is a separate authored decision. No value is changed and parent Save/Close authority remains.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Synchronous layout sizing only; no writer/task/model/native dispatch.",
+  "untested_states": [
+    "F08/F09 original Character typed-storage/bridge routes and remaining distinct authorities",
+    "Actual storage/native/package/DPI/AT and independent novice acceptance"
+  ],
+  "status": "partial",
+  "acceptance_finding": {
+    "kind": "independent_review",
+    "reviewer": "Coordinator heuristic; no novice study",
+    "finding": "Scoped clipping corrected in empty/explicit/inherited cards. Full journey remains partial for distinct untested authorities/native/novice criteria.",
+    "report_pins": {
+      "docs/LEARNING_EFFECTIVE_BASE_LAYOUT.md": "df8ebd3dcaabdf43db011fd3e3c116fab1b0c047891347e0aafe9c5d78ef3d3f"
+    },
+    "reviewed_pins_sha256": "4352aa3d2eb2e61fac0b5f0671e31b5e24655e687345224eba76f6b558994cc5"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G86C-effective-base-layout-ui-execution.json": "5992903b2dc9c5444d56de4b750d6e336361d4f974c9bc6de1056ee66b785ad3"
+  }
+}

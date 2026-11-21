@@ -1,0 +1,10 @@
+--- a/.agents/skills/collectigen-navigate/references/development.md
++++ b/.agents/skills/collectigen-navigate/references/development.md
+@@ -342,0 +343,7 @@
++
++Manager fixed catalog review/recovery actions and shared detail disclosure remain
++in `suite_core/manager/tag_database_ui.py`; component keyboard/
++draft guard: `suite_core/tests/test_tag_database_context.py::test_fixed_review_actions_and_keyboard_details_preserve_draft`.
++The original preservation/reopen recipe records dark/light action bounds and
++keyboard facts; `tools/acceptance/manager_catalog_recipe.py::layout_result` checks
++that finite evidence separately from native saved authority. Full journey stays UI-06.

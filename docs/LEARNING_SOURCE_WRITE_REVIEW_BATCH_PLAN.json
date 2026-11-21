@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G60",
+  "parent": "LRN-01G",
+  "phase": "Plan",
+  "status": "complete",
+  "child": "LRN-01G60A",
+  "evaluated_ref": "193657d8df70b2310bbd46d4844a5a101b136088",
+  "roles": {
+    "metadata-protection": "MetadataBackupProtectionDialog",
+    "metadata-plan": "MetadataBackupPlanDialog",
+    "metadata-result": "MetadataBackupResultDialog",
+    "correction-protection": "SourceCorrectionProtectionDialog",
+    "correction-plan": "SourceCorrectionPlanDialog",
+    "correction-result": "SourceCorrectionResultDialog"
+  },
+  "source_pins": {
+    "qt_app/metadata_backup_dialog.py": "716023b47f14999cbeeac7c9905409e41e83fa0c9e18a9bee5ce1b1f8cda4b60",
+    "qt_app/source_correction_dialog.py": "cb8747af889d4b913a6afe0e9af1600a2ec1362b05504d59984dc203ac0ed973",
+    "core/metadata_backup.py": "b308feb1c909a1f8408aabcccb740c02cfa4eb48d4df2ac1959e4a1e9aac2267",
+    "core/source_correction.py": "fafd9ce518a6dff5ad0efdb4dac10d223e81ebd79792b21fbbd85ef7b35882e7",
+    "core/external_write_policy.py": "f856ce23e12462baa09e1fdef35169ccbe21608f7983e01b59577495381e17b3",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/help_content.py": "ada2954443ef3efcaa231283035b5001394e92d23be9ea5aa026091ed5dd0508",
+    "qt_app/learning_help_search.py": "e4031f802630e9569a8f54e4c42951426bf5aebfb128a80bc0bf6cc7591e8e7e",
+    "resources/learning/bundled_topics.json": "b015a13edaabd3d74f0818338fc4af08c196fdebd8542da5a52f32149abdc505"
+  },
+  "selection": "Clean related six-dialog external-source protection/preview/result family;retained grouped inventory reused. Dirty Dataset/Automation parents excluded,not constructed. C3A/G16/G31/fixtures/Local Only holds retained.",
+  "reuse": "FeedbackEnabledDialog already inherits stock reading-aware done. Use ContextHelpButton,section_help,close_learning_libraries before action intent changes;no new lifecycle or transaction framework. Existing metadata guide distinguishes evidence but does not teach these six exact decisions.",
+  "guide": {
+    "context": "source-write-review",
+    "topic_id": "learning:source-write-review",
+    "body": "## Choose the change you actually need\n\nBack Up Tags to Metadata and an exact source correction solve different problems. Back Up Tags to Metadata copies the complete confirmed Tag set and current confirmed Descriptions into CollectiGen-managed XMP fields. It does not create or change Training TXT. An exact source correction removes one reviewed value from the named Training TXT or managed Metadata source. Read the window title, image, exact source and Before/After preview before continuing.\n\n## Choose protection before previewing the targets\n\nThe protection window shows the shared external-write policy: Always, Ask for each operation, or Off. When asked, choose whether this operation should retain verified backups. If a protected destination is missing or unavailable, open the displayed backup settings and return to a fresh preview. Choosing settings does not start the operation.\n\nOff means this new operation may have no durable external restore. Configured saved history may still require private recovery copies; read the exact preview rather than assuming that Off removes existing protection or history. Earlier protected operations remain separate. If the preview asks you to confirm a storage-boundary crossing, review the exact scope and destination before acknowledging it.\n\n## Review the Metadata backup plan\n\nReview Back Up Tags to Metadata separates images that will change from already-current, unsupported, missing-authority and blocked images. Inspect the exact image rows, managed fields, free-space estimate and protection destination. Already current means no write is needed; missing saved Image Knowledge is not permission to invent it.\n\nBack Up Tags for the displayed image count continues with that plan only when its existing readiness and confirmation requirements are satisfied. Nothing to Change stays unavailable. Restore Last Protected Operation is a separate recovery choice for the relevant protected operation; it is not a backup of new targets and does not mean every newer image can be overwritten.\n\n## Keep source correction and image facts distinct\n\nRemove from Training TXT or Remove from Metadata changes the named source value only. It does not remove a confirmed Image Knowledge fact. For a confirmed Tag that should remain true but should not appear in training captions, Keep Fact, Omit from Training opens the separate projection decision. It does not make the fact false or silently rewrite all source files.\n\nCorrect Fact + Training TXT or Correct Fact + Managed Metadata is a different paired decision. It affects Image Knowledge as well as the exact source and has its own availability and protection requirements. Choose it only when the fact itself is wrong. A Description and a Tag are different kinds of value; use the preview's exact field and wording. Cancel returns without requesting the selected action.\n\n## Read the actual result before retrying or restoring\n\nThe result distinguishes verified changes, already-current items, unsupported or blocked work, failures and items not processed after cancellation. Completed images can remain completed even when later images fail or are cancelled. A failed or held result does not establish that nothing changed; keep the reported outcome and recovery location for review.\n\nUse the displayed restore action only for its exact protected operation. Newer data can be held instead of overwritten, and completed restores remain completed if another image is held. No restore location means a durable restore has not been established by that result. Reopen the exact owning operation to inspect retained recovery rather than repeatedly applying an old plan. Closing a result is not undo.\n\n## Finish reading, then deliberately continue\n\nHelp or F1 opens the guide for the current review. Use its sections, Library, Find and Return without losing the protection choice, confirmation or exact plan. Save Note stores your independent reading note; it does not change the backup policy, source or Image Knowledge.\n\nUnsaved or failed notes and active Help work can hold a review action. Settle the reading task, return to the review and deliberately choose the original action again. Refused actions are not replayed. Ordinary readiness, protection, privacy and stale-plan checks still apply when you return.\n",
+    "related": [
+      "learning:metadata",
+      "learning:recovery",
+      "learning:image-tag-maintenance"
+    ]
+  },
+  "frozen_changes": [
+    "Two imports/QtHBox plus six secondary heading Help rows;keep all other module AST exact.",
+    "Preflight existing close_learning_libraries before all11 action-field mutation methods;inherited done handles result close. No actual service or parent changes.",
+    "One shared plain-language article/context;metadata-only cohort updates proved,not old-dialog reruns."
+  ],
+  "checks": [
+    "Six constructor admissions before edits with canonical synthetic records;external-write policy never examines a live destination.",
+    "All11 action intentions held unchanged by reading;settled explicit retry only. Six Help/Return owner states;unchanged core records and parent draft.",
+    "Metadata privacy/no-change/space/recovery holds;source privacy,held/paired/projection and completed/failed restore visibility retained. No writes or restores.",
+    "One representative real note failure/readback and delayed search/cancel/drain,no replay;unchanged shared behavior reused.",
+    "Both-theme default/choice owner captures;shared full guide once per theme;one source-copy recovery and concise receipt/journey/nav/docs/commit."
+  ],
+  "limits": [
+    "Full LRN/G/H/original-entry,parent,actual data/native/package/private/source-composition/novice/recovery remain open.",
+    "No actual backup,source correction,paired fact change,restore,reset,probe or Root/Reader;retained fixtures untouched. No deployment/export/push/CI. Application version unchanged."
+  ]
+}

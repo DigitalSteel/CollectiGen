@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "journey_id": "relationship-workbench-result-custody",
+  "level": "source_component",
+  "status": "partial",
+  "evaluation_method": "reviewer_heuristic",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/relationship_workbench.py": "4749dcf8aef47a68d9e1af83536cd8a3e9959b68bea1464f4bb08b8313b70cf9",
+    "tests/test_learning_relationship_workbench_custody_ui.py": "eb271952cb65a9e77520b8e94c379178f424af40656c3033073c9cb6a58d26a0",
+    "core/relationship_workspace.py": "d6381b3d81d4046e5547260e5282ae5b05b813f0838d0b7c4264d97de4e2623b",
+    "core/knowledge_relationships.py": "3e5e05b21e6f3d8e72f6cf5a156417481d59ee0af0f85592eef73602d7f81695",
+    "qt_app/knowledge_page.py": "6c2bb264cac544d799de2f74bbdc6bb4353c47a95725422d1faec347946f6c85",
+    "qt_app/relationship_workspace.py": "33d247ca93ad1b9c4cef211a4f9ddcf93bb3d943f84d0ce5ed917b450b58c8e0",
+    "qt_app/learning_help_search.py": "f503063b5494bfed4aa860c35933d77a1514b7b29c81911a3fcf8836df044ede",
+    "qt_app/help_content.py": "ee091f9c550e6076b3e023a489390a65a5e345d3e63db4b8e9329eeef5460440",
+    "resources/learning/bundled_topics.json": "0117a2e82a17aab96dd82ffe2ffc8c7d4d55ab5182e4d42bb8c1ad0e0f1ce7bf",
+    "tests/test_relationship_workbench_ui.py": "89819415befa73bf783a64e90384d6f093cf5127b7356c16037e46766291d97a",
+    "tests/test_learning_relationship_batch_preview_ui.py": "b38329e668ce8dcd36fb6d78ee6cca5de6462c9682a7279d08aa39bf8977323c",
+    "core/knowledge_write_admission.py": "092689d980491449b53d9fc6722abfb51b7a72f85a3511657b20bd81cea6b01c",
+    "core/allowed_dimension_policy.py": "9a51de15a1f5c82741d043e2ca999fd37c0150ea7195fadae69e88f7d4450f5a",
+    "core/tag_semantic_relationships.py": "e8c8d930fd46a03bcbb730cd5ccf4b5d78295240e59507666c4aee10e36a9ffc",
+    "core/relationship_batch.py": "8399ac8c5f5a8ce01d1a1e200479e7d668469f43e733bb9aa2185cbd52e2e263",
+    "tests/test_relationship_batch_return_custody.py": "c4bb100ec08da7649e150b804b8eb8d1e6ec0498d72691961336448f0026ed49"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g102a2/captures-final/dark-workbench-custody/01_known_save.png": "ec29ba09490d9978adb610bf53b84f0e4fe1ac889bf7349dab3aaa64a1fa38f1",
+    ".tmp/lrn-full/g102a2/captures-final/dark-workbench-custody/02_known_undo_display_error.png": "fdca3bfd9d616a457551eb035fafcba8f8eb0ea4a445a45fc9c2acc81a827308",
+    ".tmp/lrn-full/g102a2/captures-final/light-workbench-custody/01_known_save.png": "93d2b0be0835ebc993db565f3343224b1340d030320ebfc749eaed0093d31679",
+    ".tmp/lrn-full/g102a2/captures-final/light-workbench-custody/02_known_undo_display_error.png": "103a53704cddf60b02a2d4bd9dc95bf5308ff6ac8191289914a5072b7cd8b873",
+    ".tmp/lrn-full/g102a2/custody-initial.xml": "5ee8f89052f1397c9e7152f7f61a4a2a6945652db0e2e0e538d80b74b0f2b1e8",
+    ".tmp/lrn-full/g102a2/status-visible.xml": "8b49a60e2f2ab9dfe338e06975de1a12a2315b491075a2515eea1a26ed577224",
+    ".tmp/lrn-full/g102a2/errors-final.xml": "22ba097138f5820d3439e490f4a4cbf1d7d3bd8e4c82163c0dba0488ba09b87b",
+    ".tmp/lrn-full/g102a2/source-final.xml": "ea86af8e666dda2ab4373569a2a2c16eb981bf4df9bf71290767e4857932bdf0",
+    ".tmp/lrn-full/g102a2/warnings-final.xml": "bea9565c4689b02fb813e7146c55940c8b1581dc1826ad524e5b0cd50d6478a2",
+    ".tmp/lrn-full/g102a2/result-ledger.json": "a748f75b52e491d0b6d94eba226a74738cb5760d79c8b7e83d3c9953af806e65",
+    ".tmp/lrn-full/g102a2/captures-final/dark-workbench-custody/geometry.jsonl": "292cc1732c480c2fea5912d0698ca03bf37c3664b6f9d3dbf7c8bdb68f941964",
+    ".tmp/lrn-full/g102a2/captures-final/light-workbench-custody/geometry.jsonl": "9ef0851ed31f0850a098d44a93f971a667d43afc0fb898ea3ada0d608fbe6f5a",
+    ".tmp/lrn-full/g102a2/copy-final.xml": "d889cde00b1c523d749fb2dd33f2733296bb758901142be2f823347208e41f19",
+    ".tmp/lrn-full/g102a2/holds-final.xml": "38c3e6edf428025b11ca6bfce1bc59457397d2c0ad073d650cef31b678a5100c",
+    ".tmp/lrn-full/g102a2/holds-corrected.xml": "18d8b033ceeaf9aae935882c37c1c78b756c86cfaef469277ec8d5aaf49ea034"
+  },
+  "states": [
+    {
+      "name": "Known fake save and known Undo followed by display error,both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g102a2/captures-final/dark-workbench-custody/01_known_save.png": "ec29ba09490d9978adb610bf53b84f0e4fe1ac889bf7349dab3aaa64a1fa38f1",
+        ".tmp/lrn-full/g102a2/captures-final/dark-workbench-custody/02_known_undo_display_error.png": "fdca3bfd9d616a457551eb035fafcba8f8eb0ea4a445a45fc9c2acc81a827308",
+        ".tmp/lrn-full/g102a2/captures-final/light-workbench-custody/01_known_save.png": "93d2b0be0835ebc993db565f3343224b1340d030320ebfc749eaed0093d31679",
+        ".tmp/lrn-full/g102a2/captures-final/light-workbench-custody/02_known_undo_display_error.png": "103a53704cddf60b02a2d4bd9dc95bf5308ff6ac8191289914a5072b7cd8b873"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1180x760 within1080p,light/dark",
+      "answers": {
+        "purpose": "Keep an actual returned relationship result distinct from following UI success.",
+        "scope": "Real parent shell over synthetic service/consent/tab fixtures,one exact fake Tag result;no actual transaction.",
+        "terms": "Known returned result,unconfirmed completion and failed display differ;receipt terminology and full guide pending A3.",
+        "next_action": "Use explicit original Undo when available or retain unknown evidence;never repeat Apply automatically.",
+        "consequences": "UI failure does not undo a returned result. Publication/source uncertainty holds further writes;no rollback inferred.",
+        "progress": "No new worker. Synchronous fake writer/return and delayed independent reading exercised;actual native timing unqualified.",
+        "completion": "Known Apply/Undo metadata retained before widgets;Undo disabled after known Undo return. No actual saved catalog proof.",
+        "recovery": "Pure display failure permits explicit original Undo;unknown/foreign result kept unadopted. Source drift holds completion.",
+        "primary_action": "Undo Last Batch follows known save;Close cannot reenter active call. Idle broader handoff/reading remains A2.",
+        "action_placement": "Existing task tabs/footer/actions retained;no new button pile. Diagnostic fits in footer with original result qualifier.",
+        "action_label_outcome": "Saved/Undid count qualified as original returned result;unknown never says no change.",
+        "action_reason": "Preserve recoverable original facts rather than let a later status/refresh hide them.",
+        "secondary_distinction": "Close and status are distinct from original Undo;no new recovery service or mutation authority.",
+        "keyboard_scaling": "Controlled reentrant allresult calls and basic reader refusal;4frames1180x760light/dark. Full keyboard/AT/DPI/native/source entry unqualified.",
+        "visual_clutter": "Real outer shell,fake tabs visibly declared;known-result/diagnostic footer and Undo state readable,no geometry issues. Actual novice comprehension/exact terms pending."
+      },
+      "first_run_semantics": "Known returned result is not native execution proof;unknown state never claims no save.",
+      "verdict": "partial",
+      "confusions": [
+        "A2 broader intent/handoff/migration/read return and A3 exact guide/terminology incomplete;B actual/novice unqualified."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "No new worker/async implementation. Fake synchronous producers/readers only;physical/native behavior remains B.",
+  "untested_states": [
+    "Same A2:pre-intent draft/filter/scope/choice and plan-creation guards in the three batch tabs;idle handoff flags and every idle completion route must settle reading before intent.",
+    "Same A2:migration child-return/changed custody,readonly audit/source continuity and complete source/parent/sibling reading return. Do not infer them from Apply/Undo checks.",
+    "A3 exact guides,original evidence viewer and real temporary Learning Note Save/return remain pending.",
+    "B original KnowledgePage caller consumes changed/handoff fields after exec without its own source fence;existing source/caller closure gate retains this gap. Actual transaction/recovery/native/package/AT/DPI/novice remains unqualified."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/component heuristic reviewer",
+    "finding": "39controlled parent cases and4inspected frames qualify receipt checkpoint only;A2 remains Implement.",
+    "report_pins": {
+      "docs/LEARNING_RELATIONSHIP_WORKBENCH_READING_PLAN.json": "cfeb6378152ec12a00850e6a1e5a856d6d63c9bbad9c9663ed2fe2f9ba808d5b"
+    },
+    "reviewed_pins_sha256": "9e072bfa7f7021f85e9645368c780c66588f60475d101b9abd53199f14bd2e9b"
+  },
+  "retained_evidence": {
+    "distinct_cases": 39,
+    "latest_verdicts": {
+      "tests.test_learning_relationship_workbench_custody_ui::test_actual_apply_receipt_precedes_widgets_and_keeps_original_undo_input": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_snapshot_isolated_from_later_raw_payload_changes": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_error_carried_actual_receipt_is_kept_before_uncertain_publication[apply]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/warnings-final.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_error_carried_actual_receipt_is_kept_before_uncertain_publication[undo]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/warnings-final.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_unknown_writer_failure_does_not_invent_result_or_erase_prior[apply]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/holds-corrected.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_unknown_writer_failure_does_not_invent_result_or_erase_prior[undo]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/holds-corrected.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_invalid_or_foreign_return_is_retained_without_saved_adoption[untyped]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_invalid_or_foreign_return_is_retained_without_saved_adoption[operation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_invalid_or_foreign_return_is_retained_without_saved_adoption[ids]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_invalid_or_foreign_return_is_retained_without_saved_adoption[duplicate]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_invalid_or_foreign_return_is_retained_without_saved_adoption[manifest]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_invalid_or_foreign_return_is_retained_without_saved_adoption[undo]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_invalid_or_foreign_return_is_retained_without_saved_adoption[carried-action]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_known_return_survives_following_display_failure_without_repeating_writer[status-apply]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/holds-corrected.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_known_return_survives_following_display_failure_without_repeating_writer[status-undo]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/holds-corrected.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_known_return_survives_following_display_failure_without_repeating_writer[first-refresh-apply]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/holds-corrected.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_known_return_survives_following_display_failure_without_repeating_writer[first-refresh-undo]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/holds-corrected.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_known_return_survives_following_display_failure_without_repeating_writer[second-refresh-apply]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/holds-corrected.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_known_return_survives_following_display_failure_without_repeating_writer[second-refresh-undo]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/holds-corrected.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_original_receipt_cannot_be_adopted_by_changed_owner[source]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/source-final.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_original_receipt_cannot_be_adopted_by_changed_owner[result]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/source-final.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_original_receipt_cannot_be_adopted_by_changed_owner[callback]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/source-final.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_reading_refusal_precedes_modal_or_write_and_never_replays[collectigenLearningLibraryOwner-apply]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_reading_refusal_precedes_modal_or_write_and_never_replays[collectigenLearningLibraryOwner-undo]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_reading_refusal_precedes_modal_or_write_and_never_replays[collectigenLearningSearchOwner-apply]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_reading_refusal_precedes_modal_or_write_and_never_replays[collectigenLearningSearchOwner-undo]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_consent_return_rechecks_original_plan_and_reading[source]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_consent_return_rechecks_original_plan_and_reading[plan]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_consent_return_rechecks_original_plan_and_reading[new-reader]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_consent_return_rechecks_original_plan_and_reading[new-hidden-reader]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_busy_close_apply_undo_and_handoffs_cannot_reenter": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/holds-corrected.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_new_reading_after_actual_return_holds_display_without_losing_saved_metadata": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/custody-initial.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_original_receipt_cannot_be_adopted_by_changed_owner[missing-callback]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/source-final.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_visible_known_apply_display_error_and_original_undo[light]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/errors-final.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_visible_known_apply_display_error_and_original_undo[dark]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/errors-final.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_no_changed_rows_cannot_dispatch_even_with_untrusted_accepted_dialog": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/errors-final.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_copy_failure_keeps_actual_raw_receipt_without_checked_adoption": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/copy-final.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_display_change_stops_next_refresh_and_preserves_original_receipt[source]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/source-final.xml"
+      },
+      "tests.test_learning_relationship_workbench_custody_ui::test_display_change_stops_next_refresh_and_preserves_original_receipt[new-reader]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2/source-final.xml"
+      }
+    },
+    "failures": "Initial32selected:30pass,2status-display-fault failures on a following held action. Added safe notice/diagnostic path;only2failed paths,callback-loss and2visual cases checked. Further receipt-copy/no-change/source-display/owned-completion/warning branches checked proportionately. Failed XML/log retained. Final held-handoff extension initially called the fake Tab alias:8fixture failures and1weak busy assertion. Captured real actor methods before substitution and required actual returned receipt after reentry;all9affected cases now pass. Failed holds-final.xml retained.",
+    "reuse": "A1 preview AST exact;producer/Core and103producer tests byte-identical,not rerun. No corpus/native/full-suite cycle. Current4frames cover known save and known Undo followed by display error;later source/warning helpers do not alter those frame-producing branches. Final shape validation predicate unchanged;separated it from copying so immutable checked fields/known metadata survive a copy error. Only that copy-failure branch rechecked;Undo remains held without snapshot.",
+    "tested_level": "Real parent constructor/status/buttons with fake tabs,Foundation/service factory and consent. Core apply/Undo forbidden;synthetic marked readers only. No actual catalog,writer,admission,app entry or Note Save."
+  },
+  "change_to_check_map": "Existing G102A2 ongoing,not a new planning child. This connected checkpoint:parent Apply/Undo original bound service/plan/source/result context;stock reading before modal/write and after modal;actual raw+checked snapshot/error-carried receipts retained before status/refresh;unknown/invalid/publication/source drift blocks repeated writes. Pure display error preserves explicit original Undo while further Apply held. Reentrant Close/handoff/migration blocked during owned call. Full draft/filter/picker/plan creation/idle handoff/migration/audit/return guards remain same A2 unfinished;A3 exact guides/Note Save andB actual caller/native/package remain held. Fake service/consent/Foundation/tab implementations around real parent constructor;no actual Core writer/admission/catalog/apply/Undo/reset or OriginalRoot/Reader/C3A/fixtures/LocalOnly. Reuse protected A1 and103producer cases;focused new parent tests/status frames only,single primary.",
+  "post_evaluation": {
+    "evidence": "docs/patches/LRN-01G102A2-custody-review.json",
+    "result": "39controlled parent cases pass;4inspected light/dark status frames.",
+    "met": [
+      "Successful and producer-error-carried raw Apply/Undo results retained before copying/widgets/status/refresh. Exact result shape,operation/IDs and isolated snapshot checked without manifest IO. Original raw object remains Undo input.",
+      "Publication/unreturned/invalid/source uncertainty blocks further writes;known pure display failure retains saved metadata and explicit original Undo,while further Apply held. Successful explicit Undo clears old Apply hold;known Undo is never repeated.",
+      "Basic stock reading before modal/write and modal return/source/plan checks. Refusal/new reader/reentrant action cannot replay Apply/Undo. New reading after return holds display but retains original metadata for explicit next action.",
+      "Busy Close and four direct handoff/migration/audit reentries refuse before changing flags. Known source/result drift holds completion rather than handing original outcomes to a changed owner. Canonical footer warning channel and original diagnostics retained.",
+      "A1 preview AST and producer/Core/caller/corpus bytes unchanged. Other tab class ASTs exact except explicit busy handoff prefixes.",
+      "A payload-copy failure preserves actual typed return,immutable checked receipt fields and known original metadata;raw Undo input retained but further writes held without isolated payload snapshot.",
+      "Uncertain or display-held work cannot escape through four handoff actions or migration. Real direct-consumer methods,not fake Tab aliases,checked before any flag mutation;known result required after reentry test."
+    ],
+    "remaining": [
+      "Same A2:pre-intent draft/filter/scope/choice and plan-creation guards in the three batch tabs;idle handoff flags and every idle completion route must settle reading before intent.",
+      "Same A2:migration child-return/changed custody,readonly audit/source continuity and complete source/parent/sibling reading return. Do not infer them from Apply/Undo checks.",
+      "A3 exact guides,original evidence viewer and real temporary Learning Note Save/return remain pending.",
+      "B original KnowledgePage caller consumes changed/handoff fields after exec without its own source fence;existing source/caller closure gate retains this gap. Actual transaction/recovery/native/package/AT/DPI/novice remains unqualified."
+    ],
+    "visual": "4frames inspected at1180x760 light/dark. Actual parent shell uses visibly synthetic tab fixtures. Saved count/original result and Undo-disabled-after-known-return remain visible;following display diagnostic uses existing footer and stays reachable. No geometry issues. Receipt terminology/exact guide and real entry/novice hierarchy remain A3/B,not accepted here.",
+    "product_fit": "Keep exact original relationship outcomes and useful recovery choices when following UI work fails,using canonical batch service/result and stock reading/footer;no alternate transaction or authority."
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g102a2/execution.json": "45289e30baf110fb8495600612693929075487953f727ef16a78e86740e0445c"
+  },
+  "final_checks": {
+    "result": "G102A2 ongoing Apply/Undo checkpoint:39controlled cases,4inspectedframes;not A2/fullLRN completion.",
+    "verification": "Latest case ledger green;initial2status failures fixed. Only invalidated/new status,error,copy/source/warning branches rerun. A1 AST and Core/producer103cases unchanged,not repeated. No full-suite/corpus/native cycle.",
+    "source": "Raw/error-carried values precede copies/widgets;valid immutable facts and known metadata survive projection errors. Original Undo argument retained;unknown/foreign/publication held. Pure display failure preserves explicit Undo;busy/foreign completion blocked. Parent constructor otherwise exact;other parent methods unchanged except busy read/migration prefix.",
+    "docs": "Targeted docs passed;680inherited map diagnostics unchanged. New journey intentionallypartial/visible_controls_only=false;no integrity pin errors;other journey diagnostics unchanged.",
+    "limits": "SameA2 draft/filter/scope/plan-creation,idle handoff/allresult,migration/audit/parent-sibling reading incomplete. A3 exact guides/originalviewer/NoteSave;B caller fence,actual/native/package/recovery/AT/DPI/novice held. No actual writer/admission/reset/Undo/catalog/Root/Reader/C3A/fixtures/LocalOnly.",
+    "product_fit": "Keep original relationship outcomes and recovery choices through following UI failure using canonical service/result/footer and stock reading;no alternate authority.",
+    "next": "Continue sameA2 before draft/plan and idle handoff intent;then migration/audit/source return. Reuse current receipt tests/captures. No new planning child."
+  }
+}

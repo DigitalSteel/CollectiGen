@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G27",
+  "phase": "Plan complete;G27A ready;LRN/G/H incomplete",
+  "base": "51243784ea7955edf2240a0b0a4afa6c3f3cea57",
+  "source_pins": {
+    "qt_app/category_base_discovery_dialog.py": "c7279c3589395203ffd4d12fe32a939f79cd96d75f3960678c02b21b897ad06a",
+    "core/category_base_discovery.py": "a2097a280109fbd7ebe31b008bbfc58f341f7b91924e8236eb5fe82bedefcef5",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "qt_app/category_workspace.py": "b3d2097f063def55bb38576672ba58464a6c59c9ab191f5560c08d4872ba7499",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/help_content.py": "2f302fff79e2b2e792391f807c08b71e86e7f8d14f5ee85d20619390a7ed7eea",
+    "qt_app/learning_help_search.py": "b6f69176350793b1989561d2d4aef987e511e6e7a37652feead62f0bf91ca46d",
+    "tests/test_category_base_discovery_ui.py": "8a8a368c5a4837db3aa56e49047fa648e696986e86a7d79dc4bfa1ce9e4d2706",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda"
+  },
+  "evidence_level": "static source/contracts;no application execution",
+  "caller": "TagManagerWindow category_bases branch -> Accepted -> selected_candidate -> existing editor handoff_scope",
+  "gap": "Exact discovery guidance missing;selection assignment precedes inherited reading settlement",
+  "reuse": "existing report DTO,incremental model,ContextHelpButton/Library/Find/Return,lifetime guards,existing writer",
+  "counts": {
+    "identities": 193,
+    "infrastructure": 9,
+    "source_joins": 27,
+    "legacy": 1,
+    "G16_hold": 1,
+    "reviewed_open": 1,
+    "initial_review": 154
+  },
+  "exclusions": [
+    "dirty main window/workspace adoption",
+    "real catalog/profile/editor/native execution",
+    "C3A/probes/Root/Reader/retained fixtures",
+    "Local Only",
+    "export/deploy/push without existing qualification"
+  ],
+  "next": "G27A as frozen;no additional planning prerequisite",
+  "plan_pin": {
+    "docs/LEARNING_CATEGORY_BASE_DISCOVERY_PLAN.md": "e50be520a3eca254242476b9486632a58da93e378c91b7f5af25a6d1f18cd80e"
+  }
+}

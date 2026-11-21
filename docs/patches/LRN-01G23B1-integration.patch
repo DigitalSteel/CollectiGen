@@ -1,0 +1,165 @@
+--- a/qt_app/generation_image_setup_dialog.py
++++ b/qt_app/generation_image_setup_dialog.py
+@@ -9 +9,2 @@
+-from PySide6.QtCore import Qt, QTimer, QThreadPool, QSize, Signal
++from PySide6.QtCore import Qt, QTimer, QThreadPool, QSize, Signal, QElapsedTimer
++from shiboken6 import isValid
+@@ -19 +20,3 @@
+-from .components import DisclosureButton
++from .components import ContextHelpButton, DisclosureButton, IndeterminateActivityBar
++from .help_content import section_help
++from .learning_help_search import close_learning_libraries
+@@ -89,0 +93 @@
++        self.saved_path = None
+@@ -429,0 +434,7 @@
++        self.save_activity = IndeterminateActivityBar(self)
++        self.save_activity.hide()
++        outer.addWidget(self.save_activity)
++        self._save_elapsed = QElapsedTimer()
++        self._save_timer = QTimer(self)
++        self._save_timer.setInterval(200)
++        self._save_timer.timeout.connect(self._refresh_save_activity)
+@@ -447,0 +459,4 @@
++        self.help_button = ContextHelpButton("Create Generation Setup from Image",
++            section_help("generation-setup-from-image"), self,
++            learning_context="generation-setup-from-image", focus_scope=self)
++        self.buttons.addButton(self.help_button, QDialogButtonBox.HelpRole)
+@@ -1040 +1055,5 @@
+-        if self.recipe is not None:
++        if self.save_in_progress or not self._settle_reading():
++            return
++        if self.saved_path is not None:
++            self.accept()
++        elif self.recipe is not None:
+@@ -1042,0 +1062,39 @@
++
++    def _settle_reading(self):
++        if not close_learning_libraries(self):
++            return False
++        guide = self.help_button._help_dialog
++        return guide is None or not isValid(guide) or guide.close()
++
++    def _refresh_save_activity(self):
++        if not self._save_timer.isActive():
++            return
++        detail = f"Saving image setup • One local setup • Elapsed {max(0, self._save_elapsed.elapsed() // 1000)}s"
++        self.review_status.setText(detail)
++        self.save_activity.set_active(True, detail)
++
++    def start_save_activity(self):
++        self._save_elapsed.start()
++        self._save_timer.start()
++        self.save_activity.show()
++        self._refresh_save_activity()
++
++    def stop_save_activity(self):
++        self._save_timer.stop()
++        self.save_activity.set_active(False)
++        self.save_activity.hide()
++        self._save_elapsed.invalidate()
++
++    def acknowledge_saved_setup(self, path):
++        self.saved_path = path
++        self.save_in_progress = False
++        self.setEnabled(True)
++        self.stop_save_activity()
++        self.name.setEnabled(False)
++        self.task_tabs.setEnabled(False)
++        self.review_button.setEnabled(False)
++        self.save_button.setText("Finish Saved Setup")
++        self.save_button.setEnabled(True)
++        self.buttons.button(QDialogButtonBox.Cancel).setText("Close")
++        self.review_status.setText("Setup saved. Finish reading, then choose Finish Saved Setup or Close. The saved setup remains available in Generate.")
++        self.accept()
+@@ -1059 +1117,4 @@
+-            self.source_preview.clear("No source image available")
++            self.source_preview.clear("No image")
++            self.source_preview_note.setText(
++                "No source image is available. Saved text and recorded settings still work."
++            )
+@@ -1105,0 +1167,2 @@
++        if self.save_in_progress or not self._settle_reading():
++            return
+@@ -1114,0 +1178,3 @@
++        if self.save_in_progress or not self._settle_reading():
++            event.ignore()
++            return
+--- a/qt_app/generation_dialog.py
++++ b/qt_app/generation_dialog.py
+@@ -2867,0 +2868 @@
++            dialog.start_save_activity()
+@@ -2872,4 +2873,2 @@
+-            def saved(_path):
+-                dialog.save_in_progress = False
+-                dialog.setEnabled(True)
+-                dialog.accept()
++            def saved(path):
++                dialog.acknowledge_saved_setup(path)
+@@ -2880,0 +2880 @@
++                dialog.stop_save_activity()
+@@ -3315 +3315 @@
+-                not self._shutdown_requested or key in {"submit", "recovery", "autosave"}):
++                not self._shutdown_requested or key in {"submit", "recovery", "autosave", "save-image-recipe"}):
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -327,0 +328,2 @@
++IMAGE_SETUP_LEARNING_HELP = '## Choose what to reuse from one image\n\n**Create Generation Setup from Image** makes a reusable proposal from the evidence you choose. It does not change the source image, confirmed Image Knowledge or an open generation request. Saving a setup is separate from applying it and starting generation. You can reuse saved text without running image analysis.\n\n## Saved text is a starting point, not a required prompt\n\nIn **Prompt Text**, check only the saved Tags or Descriptions you want to carry forward. **Edit Selected Text as Prompt Part…** edits a copy: choose a purpose and keep the words you want in future images. The saved source stays unchanged. Replacing a part that already contains your words requires confirmation; Cancel keeps the current part and saved-text choice.\n\nYou can also use **Edit Prompt Parts Manually**. Choose what each part should say, then check the parts you intend to include. Review the displayed order and combined text. A source description, an authored wish and a confirmed fact have different meanings.\n\n## Review uncertain suggestions deliberately\n\n**Image Suggestions** is optional. **Suggest Text from Image…** is a separate analysis action; opening Help never requests it. Availability depends on the selected source and configured local analysis. Saved text and manual parts remain usable when suggestions are unavailable.\n\nEach returned candidate is uncertain. Inspect its source/model attribution, edit the text and target prompt purpose, then choose **Use in Setup** or **Discard Suggestion**. A returned candidate alone does not change an existing part. Its analysis model is not proof of the model that generated the image, and using its words does not confirm Image Knowledge. If the selected source changes, reselect it and review fresh evidence.\n\n## Include recorded settings and exact components with care\n\nChoose the recorded generation you intend when several are offered. Recorded prompts, negative prompts, model components and size/sampling values are separate inclusion choices. Missing or conflicting evidence is not filled in from visual appearance or a familiar filename.\n\n**Customize Exact Model Components** exposes optional recorded-component selection and exact registered choices. Separate LoRA image/text strengths are authored settings; review the recorded-to-chosen changes before saving. Unsupported or omitted evidence remains in **Show Exact Proposed Settings**. This review does not prove installed compatibility, memory fit or output quality, and it copies no source pixels, raw metadata or masks.\n\n## Review, read and save with separate authority\n\nGive the setup a name and choose **Review Proposed Setup**. Inspect the included text, components and settings, plus any omissions. Editing a choice invalidates review; review again before **Save Setup**. Later application retains its own before/after review and fresh readiness checks.\n\nHelp, the Learning Library and Find/Return preserve your choices. Reading notes have their own **Save Note**. An unsaved note, failed note save or active guide search can refuse Save or Close before setup state changes. Resolve reading or wait for its search to return, then deliberately retry. Refused actions are not replayed automatically.\n\nThe owning Generate workspace publishes the reviewed setup. A proposal accepted by an isolated component is not proof of a saved file. While a normal local save is pending, its scoped activity and elapsed time describe one setup, not model execution. Editing, duplicate Save and ordinary Close stay blocked until the save outcome returns.\n\n## Recognize publication and recover deliberately\n\n**Setup saved** acknowledges a confirmed saved artifact even if reading delays closing. **Finish Saved Setup** settles reading and completes the dialog without publishing another copy. Closing an already-saved review cannot undo that publication. Use **Use Saved Setup** in Generate for a later draft, then deliberately review and apply its changes.\n\nIf the source changed, close this review, reselect the image and start fresh. If saving is not confirmed, retain the exact error and reviewed choices, correct its cause and deliberately retry **Save Setup**. An unchanged reviewed operation keeps its identity so an already published matching artifact can be recognized. An uncertain acknowledgement does not prove that no file exists. Cancelling before Save publishes no setup.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Synthetic text/record and temporary-store checks do not qualify actual image analysis, native application entry, installed models, hardware performance, package recovery or independent novice comprehension. Manual, Character/Outfit and SwarmUI setup routes retain their own evidence and save boundaries.\n'
++
+@@ -328,0 +331 @@
++    'generation-setup-from-image': IMAGE_SETUP_LEARNING_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "generation-setup-from-image": "learning:generation-setup-from-image",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "14",
++  "revision": "15",
+@@ -1325,0 +1326,41 @@
++    },
++    {
++      "topic_id": "learning:generation-setup-from-image",
++      "revision": "1",
++      "title": "Choose image evidence for a reusable generation setup",
++      "body": "## Choose what to reuse from one image\n\n**Create Generation Setup from Image** makes a reusable proposal from the evidence you choose. It does not change the source image, confirmed Image Knowledge or an open generation request. Saving a setup is separate from applying it and starting generation. You can reuse saved text without running image analysis.\n\n## Saved text is a starting point, not a required prompt\n\nIn **Prompt Text**, check only the saved Tags or Descriptions you want to carry forward. **Edit Selected Text as Prompt Part…** edits a copy: choose a purpose and keep the words you want in future images. The saved source stays unchanged. Replacing a part that already contains your words requires confirmation; Cancel keeps the current part and saved-text choice.\n\nYou can also use **Edit Prompt Parts Manually**. Choose what each part should say, then check the parts you intend to include. Review the displayed order and combined text. A source description, an authored wish and a confirmed fact have different meanings.\n\n## Review uncertain suggestions deliberately\n\n**Image Suggestions** is optional. **Suggest Text from Image…** is a separate analysis action; opening Help never requests it. Availability depends on the selected source and configured local analysis. Saved text and manual parts remain usable when suggestions are unavailable.\n\nEach returned candidate is uncertain. Inspect its source/model attribution, edit the text and target prompt purpose, then choose **Use in Setup** or **Discard Suggestion**. A returned candidate alone does not change an existing part. Its analysis model is not proof of the model that generated the image, and using its words does not confirm Image Knowledge. If the selected source changes, reselect it and review fresh evidence.\n\n## Include recorded settings and exact components with care\n\nChoose the recorded generation you intend when several are offered. Recorded prompts, negative prompts, model components and size/sampling values are separate inclusion choices. Missing or conflicting evidence is not filled in from visual appearance or a familiar filename.\n\n**Customize Exact Model Components** exposes optional recorded-component selection and exact registered choices. Separate LoRA image/text strengths are authored settings; review the recorded-to-chosen changes before saving. Unsupported or omitted evidence remains in **Show Exact Proposed Settings**. This review does not prove installed compatibility, memory fit or output quality, and it copies no source pixels, raw metadata or masks.\n\n## Review, read and save with separate authority\n\nGive the setup a name and choose **Review Proposed Setup**. Inspect the included text, components and settings, plus any omissions. Editing a choice invalidates review; review again before **Save Setup**. Later application retains its own before/after review and fresh readiness checks.\n\nHelp, the Learning Library and Find/Return preserve your choices. Reading notes have their own **Save Note**. An unsaved note, failed note save or active guide search can refuse Save or Close before setup state changes. Resolve reading or wait for its search to return, then deliberately retry. Refused actions are not replayed automatically.\n\nThe owning Generate workspace publishes the reviewed setup. A proposal accepted by an isolated component is not proof of a saved file. While a normal local save is pending, its scoped activity and elapsed time describe one setup, not model execution. Editing, duplicate Save and ordinary Close stay blocked until the save outcome returns.\n\n## Recognize publication and recover deliberately\n\n**Setup saved** acknowledges a confirmed saved artifact even if reading delays closing. **Finish Saved Setup** settles reading and completes the dialog without publishing another copy. Closing an already-saved review cannot undo that publication. Use **Use Saved Setup** in Generate for a later draft, then deliberately review and apply its changes.\n\nIf the source changed, close this review, reselect the image and start fresh. If saving is not confirmed, retain the exact error and reviewed choices, correct its cause and deliberately retry **Save Setup**. An unchanged reviewed operation keeps its identity so an already published matching artifact can be recognized. An uncertain acknowledgement does not prove that no file exists. Cancelling before Save publishes no setup.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Synthetic text/record and temporary-store checks do not qualify actual image analysis, native application entry, installed models, hardware performance, package recovery or independent novice comprehension. Manual, Character/Outfit and SwarmUI setup routes retain their own evidence and save boundaries.\n",
++      "kind": "walkthrough",
++      "source": "qt_app/generation_image_setup_dialog.py::ImageGenerationSetupDialog; qt_app/generation_dialog.py::GenerationDialog.start_setup_from_image",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-29)",
++      "as_of": "2026-10-29",
++      "synonyms": [
++        "image setup",
++        "saved text",
++        "uncertain image suggestion",
++        "Save Setup",
++        "Finish Saved Setup"
++      ],
++      "tags": [
++        "generation",
++        "prompts",
++        "setup",
++        "recovery"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-29"
++        ]
++      ],
++      "links": [
++        "learning:generation",
++        "learning:prompts-vs-captions",
++        "learning:model-compatibility",
++        "learning:recovery"
++      ],
++      "contexts": [
++        "generation-setup-from-image"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 35
++    assert len(content.articles) == 36

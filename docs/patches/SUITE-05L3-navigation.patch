@@ -1,0 +1,13 @@
+--- a/.agents/skills/collectigen-navigate/references/development.md
++++ b/.agents/skills/collectigen-navigate/references/development.md
+@@ -399,0 +400,10 @@
++
++
++Reader viewport correction: `suite_core/manager/tag_database_ui.py::TagDatabasePane._fit_review_reader`
++fits the existing text reader to its outer viewport and uses stock Qt visibility
++on focus; a pane-owned Qt timer coalesces geometry only, never original work.
++`suite_core/tests/test_tag_database_context.py::test_keyboard_reader_viewport_is_fully_visible_and_state_is_preserved`
++resizes after the common1080p show fixture and asserts exact dimensions before/
++after focus. The existing reading oracle rejects outer clipping. L3 source0.6.9
++accepts small1280x720 reader182/182 visible and existing larger-route regression;
++old failed receipts remain historical, full journey remains partial under M1.

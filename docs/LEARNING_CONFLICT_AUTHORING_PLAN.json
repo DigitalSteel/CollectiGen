@@ -1,0 +1,38 @@
+{
+  "base": "08cfa7a2ad8a3c32f458c8d50694b9a796530b50",
+  "phase": "Plan complete;G34A prerequisite ready;G34B dependent",
+  "source_pins": {
+    "qt_app/conflict_rule_workspace.py": "39cf95d705b2ec616c5323521d533733e34b3f0e01c027eb36c7fb8e47f10b40",
+    "tests/test_conflict_rule_workspace_ui.py": "20063b1342ad01609561654e17fea438c76a71de705d3054a7b85e0618c2d4e4",
+    "qt_app/automation_page.py": "74b81b462898a44881cafeca4fe5d52f5e709ff87c07bc96a050b38018633cea",
+    "qt_app/knowledge_page.py": "455794eede444f04b062db6d7a0e15cd6ea5e8c22c20e14842f4d43bbe0c4a31",
+    "core/conflict_rules.py": "a41f470dbe9119d7d535194eab66f485b10411a53a2b726da40e1fe5d3de8893",
+    "core/relationship_workspace.py": "d6381b3d81d4046e5547260e5282ae5b05b813f0838d0b7c4264d97de4e2623b",
+    "core/conflict_policy.py": "554fd1e85925b8f7f21d54ea12bb632c3415a4c70e9f3c21279e919c040640bb",
+    "qt_app/rule_tag_editor.py": "c092774fdf6e1a307fd43fb18365ada70647aeee611b08516ec7f059222ef986",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_help_search.py": "c234553ae943bebbd7f9f878c723a9ab0230143a09940ffda26c0d15fa23041f",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611"
+  },
+  "document_pin": {
+    "docs/LEARNING_CONFLICT_AUTHORING_PLAN.md": "199e789f274467168a8191dabfb44c0cc049b72bfe4fd934beb9547e6a9296bd"
+  },
+  "reference_only_dirty": [
+    "qt_app/knowledge_page.py",
+    "core/conflict_rules.py"
+  ],
+  "counts": {
+    "identities": 193,
+    "infrastructure": 9,
+    "joins": 32,
+    "legacy": 2,
+    "holds": 2,
+    "reviewed_open": 1,
+    "initial_reviews": 147
+  },
+  "children": {
+    "LRN-01G34A": "saved-completion and pre-effect reading prerequisite",
+    "LRN-01G34B": "exact authoring guidance after G34A"
+  },
+  "authority": "Source/generated only;C3A and retained fixtures untouched,no probes/Root/Reader."
+}

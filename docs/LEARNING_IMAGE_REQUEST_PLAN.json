@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G51",
+  "phase": "Plan",
+  "status": "complete",
+  "evaluated_ref": "d8fd5bc9a9e33bd8ff610895d426aa34d0ef0156",
+  "evidence_level": "static_source_only",
+  "source_pins": {
+    "qt_app/generation_dialog.py": "39023acf355a92918b39592f307636df5300823d16710f1f0627ac43b80d4312",
+    "qt_app/generation_page.py": "cef202e9f3956991413cfd4a95526ae4fdc1853f3a2a1bf4c88ef9a159d79567",
+    "core/generation_planning.py": "eaa591c8ca4e62639a13d637a82faf86be1f2c704d163b6f04e04fb9b5c15f61",
+    "core/generation_saved_work.py": "5206cdb7c2e0e0f63ea8422f488c9de5810bae620bdceb4b12db1521b7a30cb5",
+    "tests/test_generation_dialog.py": "d240088bb818b791c618862f1c93bf28976c1ef0cc448b84821da6ac8948b6bd",
+    "tests/test_generation_workflow.py": "ea92e1b297b76974fc16a1c83362a7699fc4e0552a50b87bb803fda4e743b7cd",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/learning_help_search.py": "3902a25aa35710e413cbd6c66791d569633a8240abf192c2a9e8e9dbbd470ae4",
+    "qt_app/help_content.py": "a216d730871aaaf461cce62b8985a1811c58a0d45bf1dfcf5b32585824e79ec0",
+    "resources/learning/bundled_topics.json": "07765ed997ca8b20eb71c653b345d25230ab37497e743ed29ba97c202d237f85",
+    "docs/LEARNING_CONTEXT_CURRENT_RECONCILIATION.json": "69ac98613ebd4c3f9fac64b4860992a871c07def75007abdf1a289537f15ac64"
+  },
+  "clean_head_inputs": [
+    "qt_app/generation_dialog.py",
+    "qt_app/generation_page.py",
+    "core/generation_planning.py",
+    "core/generation_saved_work.py",
+    "tests/test_generation_dialog.py",
+    "tests/test_generation_workflow.py"
+  ],
+  "selection": {
+    "parent": "LRN-01G contextual coverage unfinished",
+    "role": "qt_app.generation_dialog.GenerationDialog",
+    "owner": "single coordinator;recent repo chat inventory has no duplicate active owner;G16/G31 holds retained",
+    "previous_progress": "G50A committed source route;full acceptance incomplete",
+    "blocked_candidates": {
+      "C3A": "explicit execution hold;retained fixtures untouched",
+      "G16/G31": "unresolved owner/lifetime holds",
+      "G49A/G50A full acceptance": "original native/package/human/advanced-policy evidence remains outside current source boundary",
+      "RunAI/category dirty callers": "existing source-admission restrictions unchanged"
+    }
+  },
+  "reuse": {
+    "Generate_page": "Existing generic generation guide remains exact;it introduces image/video workflow but does not explain workspace-specific tabs,autosave or setup/draft authority.",
+    "Help": "Stock ContextHelpButton/section_help/Library/Find/Return,no new help framework.",
+    "Close": "Existing reading preflights in reject,closeEvent and request_background_shutdown remain exact.",
+    "runtime": "Canonical plans,autosave/coordinator,source checks,bindings,preparation/submission/result and recovery services remain owners."
+  },
+  "new_guide": {
+    "context": "generation-request",
+    "topic_id": "learning:generation-request",
+    "body": "## Review one image request\n\nThis workspace builds one image request. Request, Review, Advanced, Results & Queue and Readiness are separate tasks for that request. Start with Request, inspect Review, then follow Show Next Step when a decision is missing. Reading or saving a request does not submit it to a generator. Video uses its own workspace and readiness.\n\n## Keep the draft, a reusable setup and export separate\n\nValid draft edits are saved locally for Resume Image Draft. Help and Save Note do not pause that existing automatic draft saving. Read the draft status: incomplete edits or a save error are not a confirmed saved change. More Draft Actions exposes Save Draft As, Open Draft and Export Request. An earlier saved copy is not replaced merely because unsaved words remain visible.\n\nA reusable Generation Setup contains deliberately included choices for another request; it is not the same as this complete image draft. Opening a setup shows reviewed changes to apply. Saving or applying a setup does not generate an image, confirm source facts or establish model compatibility. Opening another draft or applying choices can require fresh readiness checks.\n\n## Separate source evidence from the proposed image\n\nRecorded settings can help build a request. Use Image Settings alone does not condition on source pixels. Remix, image references, a painted area and prepared control images have their own explicit roles. Retained text is not proof that a source is current. Keep source identity, Image Knowledge and authored wishes separate; resolve a reported stale source instead of bypassing its check.\n\nUse Request and Review for the model, prompt, seed, sampling, inputs and output choices. Generation pixels describe model workload; final pixels describe the size to keep. A recommendation or chosen destination is not proof of runtime support, memory fit or image quality. Exact model and component bindings remain necessary.\n\n## Inspect before local submission\n\nReadiness checks the selected local image-generator connection, then binds exact local model choices and prepares the current request. A successful connection is not model readiness. Preparation can become stale when the request, connection or source changes. Submit Reviewed Request remains a separate deliberate action with the workflow's launch review; this guide performs no connection check, binding, preparation or submission.\n\nAdvanced neutral JSON is a separate editable draft. Apply or discard those changes deliberately and review again. Do not treat a previous prepared result as qualification for newer edits. Ordinary field editing does not automatically rerun a failed or memory-blocked request.\n\n## Read the actual result and Close status\n\nResults & Queue shows retained jobs and receipts separately from the current request. A selected old result is not the completion of a new submission. Use the workflow's verified result actions; exported request bytes or a saved setup are not generated image output. Ingest review and later image facts remain separate.\n\nClosing while owned background work is active can hide the workspace while that work finishes. Close is not an undo or a guarantee that an already submitted job stopped. Shutdown and cancellation use their existing coordinator boundaries. A draft-save warning can require correction or an explicit choice; preserve its error and earlier saved copies. This guide does not qualify actual execution, cancellation or recovery.\n\n## Finish reading before another named action\n\nHelp or F1 opens this image-request guide. Library, Find and Return keep the current tab and draft. Save Note stores independent reading notes, not an image request. Failed or unsaved notes and pending Help search can hold the named Save/Open/Export, Setup handoff, reusable setup, connection, model-binding, preparation and submission actions before their intent changes. Finish reading, then deliberately retry; no refused action is replayed.\n\nOther ordinary draft edits and existing automatic draft saves remain separate. This common guide does not freeze every child workflow or replace its own source, privacy, progress and recovery checks. Do not infer blanket lifecycle or acquisition qualification from this entry.\n\n## Source scope\n\nThis describes the CollectiGen source snapshot dated 2026-10-30. Isolated source widgets, generated draft files and mocked boundaries do not qualify actual user libraries, model files, a local generator, hardware, native Root/Reader entry, installed packages, global recovery or independent novice comprehension. Opening Help grants no image upload, generation, download, reset or private-data authority.\n",
+    "reason": "Demonstrated image-workspace vocabulary/authority gap beyond generic page guide;one article covers the shared workspace,not one article per tab."
+  },
+  "frozen_child": "LRN-01G51A",
+  "named_preflights": {
+    "save_recipe": 2769,
+    "load_recipe": 2902,
+    "check_connection": 3352,
+    "bind_local_model": 3376,
+    "find_selected_model": 3386,
+    "prepare_request": 3447,
+    "submit_reviewed": 3650,
+    "_choose_setup": 4048,
+    "_choose_save": 4104,
+    "_choose_load": 4118,
+    "_choose_export": 4124
+  },
+  "unchanged": "Background autosave,all ordinary editing,low-level plan IO,child workflows and runtime services outside11first-effect guards. No new automatic intent is introduced.",
+  "counts": {
+    "topics": 64,
+    "revision": "44",
+    "contexts": 57,
+    "original193": {
+      "infrastructure": 9,
+      "source_joins": 47,
+      "legacy": 2,
+      "held": 2,
+      "unreviewed": 133
+    }
+  },
+  "update_check": {
+    "installedVersion": "26.1027.30824",
+    "installedBuildVersion": "22943",
+    "installedReleaseChannel": "prod",
+    "status": "up_to_date"
+  },
+  "limits": [
+    "No application imports,constructors,tests,UI,generator/connection/model/path execution in Plan.",
+    "No actual model/media/library/Knowledge/settings,Local Only,reset,probe or Root/Reader trial.",
+    "No C3A/fixtures/G16/G31 change.",
+    "Shared Pack/private/source-composition/native/package/recovery gates open;no deployment/export/push/CI."
+  ]
+}

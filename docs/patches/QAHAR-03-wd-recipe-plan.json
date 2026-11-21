@@ -1,0 +1,17 @@
+{
+  "owner": "QAHAR-03",
+  "base_commit": "0f06be6524f7480a0429c74bad49e3d0a963ddc7",
+  "input_pins": {
+    "core/ai_interrogation.py": "e1743db489f3e5e70eeffa0f26823e88e0c945086b53e52f1572d0312b9968fd",
+    "core/ai_evaluation.py": "3d06fbc93a48deec04f337fb620a062cfe77cc3e3596f4dee286eedb99c87f12",
+    "core/ai_runtime_residency.py": "2876b74300102d69f179f7d4d6acd806ddf31258fd21902f6f47c5b039b2058a",
+    "tools/qualify_local_components.py": "7d59b71a3365ebad654a726f1b206d82210423c7dc9a436e3eb6eb6fc25557e8"
+  },
+  "selection": "Codex build 25241 current. LRN-01 retains its owner. QA-03E awaits maintainer export. SUITE-10B awaits immutable source and actor/grant. QAHAR-02 awaits exact endpoint/model and submit authority. Krea signed delivery lacks a shipped Training host. C3A remains held.",
+  "candidate": "One existing WDEva02Backend path using generated RGB images and a selected installed WD model. Freeze the model and label-file digests, provider/device, decoder and preprocessing settings, thresholds, expected output schema and resource ceiling at admission.",
+  "reuse": "Start from the canonical AIInterrogationService and WDEva02Backend, use AIBaselineEvaluator for evaluation where applicable and LocalAIRuntimeManager for the actual cold/warm lease. Existing qualify_local_components.py is a read-only SDXL input checker and cannot qualify WD inference.",
+  "acceptance": "Record one cold load and same-key warm reuse using identical inputs and settings, then a distinct generated image or setting to check evidence isolation. Verify typed output and untouched raw fixture bytes. Observe memory, cooperative cancellation, actual lease release and original worker drain. Keep interpretation and tag accuracy outside this smoke.",
+  "hold": "No exact installed model/label pair or authorized bounded resource scope is named in this planning record. No installed-resource discovery, user data, network, download or inference was performed.",
+  "next_action": "Bind a named exact WD model/label pair and its approved local resource budget before a separate implementation and execution child.",
+  "delivery": "Existing local-AI harness qualification route. No new standalone component or package for planning."
+}

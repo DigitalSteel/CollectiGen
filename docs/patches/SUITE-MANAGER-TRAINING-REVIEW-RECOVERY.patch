@@ -1,0 +1,15 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -74,7 +74,11 @@
+         if verification.inspection_limited:
+             raise ValueError("The package exceeds the review limits. Choose a smaller package.")
+         if not verification.valid:
+-            raise ValueError("The selected package could not be verified. Choose a current training package.")
++            raise ValueError(
++                "The selected package could not be verified. If any files changed or are missing, "
++                "export a fresh package from Training. Then return to Applications and select "
++                "the package folder again."
++            )
+         configuration = TrainingConfiguration.from_dict(verification.manifest["training_configuration"])
+         if configuration.target_model_family.casefold() not in {"krea 2", "krea2"} or configuration.output_kind != "lora":
+             sdxl_review = (configuration.target_model_family.casefold() == "sdxl"

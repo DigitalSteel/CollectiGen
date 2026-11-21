@@ -1,0 +1,339 @@
+{
+  "owner": "TRN-04L",
+  "decision": "Complete frozen software-lifecycle boundary; no new tests, version or release required",
+  "frozen_plan": "C:\\Users\\digit\\AppData\\Local\\Temp\\CollectiGen-manager-sdxl-candidate-29llu0km\\manager-trainer-lifecycle-parity-20261114\\FROZEN_PLAN.json",
+  "delivered_versions": [
+    "0.7.8-alpha.1",
+    "0.7.9-alpha.1"
+  ],
+  "source_bridge": [
+    {
+      "path": "core/manager_trainer_setup.py",
+      "sha256": "936c99e486b94c69c63358c81865d8e70a8951e2f7cbe217f7d68500d88b6e66",
+      "unchanged_since_qualified_078": true
+    },
+    {
+      "path": "qt_app/training_setup_queue_controller.py",
+      "sha256": "db5851b772e86bc2ee67e198230caf1a2f87b089ff97a176fdc022405e8c605c",
+      "unchanged_since_qualified_078": true
+    },
+    {
+      "path": "suite_core/manager/trainer_setup_ui.py",
+      "sha256": "4be385405a21ce3c96cdb29c4ff0f579b105b24538108ae3f572d92140d5dbd8",
+      "unchanged_since_qualified_078": true
+    },
+    {
+      "path": "suite_core/manager/window.py",
+      "sha256": "d7a97d9d8aa732176bb63ea98f4055254ab0e30ef540bddabeffba22424de395",
+      "unchanged_since_qualified_078": true
+    }
+  ],
+  "unique_cases": 67,
+  "case_results": {
+    "tests.test_manager_trainer_setup::test_all_original_actions_review_then_enqueue_without_execution[managed]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_all_original_actions_review_then_enqueue_without_execution[existing]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_all_original_actions_review_then_enqueue_without_execution[import]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_all_original_actions_review_then_enqueue_without_execution[export]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_all_original_actions_review_then_enqueue_without_execution[repair]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_all_original_actions_review_then_enqueue_without_execution[activate]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_all_original_actions_review_then_enqueue_without_execution[rollback]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_unavailable_catalog_gates_only_managed_action": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_describe_reads_only_synthetic_catalog_and_retained_generation_names[True]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_describe_reads_only_synthetic_catalog_and_retained_generation_names[False]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_host_injects_one_retained_queue_without_dispatch": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_restored_queue_refused_without_mutating_rows[foreign]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_restored_queue_refused_without_mutating_rows[load_error]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_protected_original_selection_refused_before_review[existing]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_protected_original_selection_refused_before_review[import]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_protected_original_selection_refused_before_review[repair]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_protected_original_selection_refused_before_review[export]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_original_session_loss_prevents_each_mutating_boundary[prepare]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_original_session_loss_prevents_each_mutating_boundary[apply]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_original_session_loss_prevents_each_mutating_boundary[completed]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_original_session_loss_prevents_each_mutating_boundary[execute]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_original_session_loss_prevents_each_mutating_boundary[save]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_execute_retains_exact_operation_params_and_live_cancellation": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_save_resources_checks_resulting_software_root_not_plan_or_generation_id[False-managed]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_save_resources_checks_resulting_software_root_not_plan_or_generation_id[False-activate]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_save_resources_checks_resulting_software_root_not_plan_or_generation_id[False-rollback]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_save_resources_checks_resulting_software_root_not_plan_or_generation_id[True-managed]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_save_resources_checks_resulting_software_root_not_plan_or_generation_id[True-activate]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_save_resources_checks_resulting_software_root_not_plan_or_generation_id[True-rollback]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_completed_rechecks_saved_selection_before_reading_result": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_close_holds_for_queue_or_retained_native_owner[True-False]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_close_holds_for_queue_or_retained_native_owner[False-True]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_close_holds_for_queue_or_retained_native_owner[True-True]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_close_holds_for_queue_or_retained_native_owner[False-False]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_begin_close_cancels_only_exact_pending_rows_and_retains_process_hold": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_close_still_waits_when_original_queue_cannot_cancel": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_process_owner_property_observes_retention_without_native_execution": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_retained_review_is_explicit_and_only_confirm_requeues[waiting]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_retained_review_is_explicit_and_only_confirm_requeues[failed]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_retained_review_is_explicit_and_only_confirm_requeues[cancelled]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_retained_confirmation_revalidates_original_row_and_authority[params]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_retained_confirmation_revalidates_original_row_and_authority[running]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_retained_confirmation_revalidates_original_row_and_authority[missing]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_retained_confirmation_revalidates_original_row_and_authority[session]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_retained_confirmation_revalidates_original_row_and_authority[protected]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_retained_running_or_complete_opens_observation_without_requeue[running]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_retained_running_or_complete_opens_observation_without_requeue[complete]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_retained_waiting_resume_refuses_failed_exact_row_cancellation": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_stale_profile_does_not_cancel_original_waiting_operation": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_confirmation_still_requires_original_profile_and_current_consent[profile]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_confirmation_still_requires_original_profile_and_current_consent[cancelled]": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_busy_original_queue_prevents_independent_or_retained_conflicting_review": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup::test_cancelled_close_can_resume_review_without_restarting_or_releasing_native_owner": {
+      "passed": true,
+      "report": "FINAL_SOURCE.xml"
+    },
+    "tests.test_manager_trainer_setup_ui::test_all_stock_actions_are_reachable_with_managed_catalog": {
+      "passed": true,
+      "report": "FINAL_UI_REVIEWED.xml"
+    },
+    "tests.test_manager_trainer_setup_ui::test_missing_managed_catalog_keeps_other_stock_routes_available": {
+      "passed": true,
+      "report": "FINAL_UI_REVIEWED.xml"
+    },
+    "tests.test_manager_trainer_setup_ui::test_saved_operation_visible_review_requires_separate_confirmation": {
+      "passed": true,
+      "report": "FINAL_UI_REVIEWED.xml"
+    },
+    "tests.test_manager_trainer_setup_ui::test_saved_waiting_cancel_targets_selected_original_without_enqueue": {
+      "passed": true,
+      "report": "FINAL_UI_REVIEWED.xml"
+    },
+    "tests.test_manager_trainer_setup_ui::test_running_operation_reattaches_exact_row_and_modal_close_preserves_queue": {
+      "passed": true,
+      "report": "FINAL_UI_REVIEWED.xml"
+    },
+    "tests.test_manager_trainer_setup_ui::test_completed_saved_operation_reviews_original_result_without_requeue": {
+      "passed": true,
+      "report": "FINAL_UI_REVIEWED.xml"
+    },
+    "tests.test_manager_trainer_setup_ui::test_manual_export_does_not_select_or_execute_trainer": {
+      "passed": true,
+      "report": "FINAL_UI_REVIEWED.xml"
+    },
+    "tests.test_manager_trainer_setup_ui::test_normal_manager_training_control_invokes_bound_current_session": {
+      "passed": true,
+      "report": "FINAL_ENTRY_LABEL.xml"
+    },
+    "tests.test_manager_trainer_setup_ui::test_manager_close_retains_original_native_owner_after_modal_is_gone": {
+      "passed": true,
+      "report": "FINAL_UI_REVIEWED.xml"
+    },
+    "tests.test_manager_trainer_setup_ui::test_manager_close_holds_original_loading_task_and_requests_exact_cancellation": {
+      "passed": true,
+      "report": "FINAL_UI_REVIEWED.xml"
+    },
+    "tests.test_manager_trainer_setup_ui::test_loading_cancel_preserves_late_retained_observer_until_settlement": {
+      "passed": true,
+      "report": "FINAL_UI_REVIEWED.xml"
+    },
+    "tests.test_manager_trainer_setup_ui::test_helper_preserves_manual_and_saved_resource_return_contract[manual-0-False]": {
+      "passed": true,
+      "report": "FINAL_UI_REVIEWED.xml"
+    },
+    "tests.test_manager_trainer_setup_ui::test_helper_preserves_manual_and_saved_resource_return_contract[managed-0-False]": {
+      "passed": true,
+      "report": "FINAL_UI_REVIEWED.xml"
+    },
+    "tests.test_manager_trainer_setup_ui::test_helper_preserves_manual_and_saved_resource_return_contract[managed-1-True]": {
+      "passed": true,
+      "report": "FINAL_UI_REVIEWED.xml"
+    }
+  },
+  "report_pins": [
+    {
+      "path": "C:\\Users\\digit\\AppData\\Local\\Temp\\CollectiGen-manager-sdxl-candidate-29llu0km\\manager-trainer-lifecycle-parity-20261114\\FINAL_SOURCE.xml",
+      "sha256": "ce33fd96875eac232af3831b7909f0a2139e025c8c5610a72b1265b81478b671"
+    },
+    {
+      "path": "C:\\Users\\digit\\AppData\\Local\\Temp\\CollectiGen-manager-sdxl-candidate-29llu0km\\manager-trainer-lifecycle-parity-20261114\\FINAL_UI_REVIEWED.xml",
+      "sha256": "1b0e29c4a23bebb0f26d2ba4f7e8272e8cca575fdc9348bc13d5a9056d5f5ac6"
+    },
+    {
+      "path": "C:\\Users\\digit\\AppData\\Local\\Temp\\CollectiGen-manager-sdxl-candidate-29llu0km\\manager-trainer-lifecycle-parity-20261114\\FINAL_ENTRY_LABEL.xml",
+      "sha256": "168060dde683009a9d352ed983548d5380da6151372db8cb181b7b5a23b14ecc"
+    }
+  ],
+  "UI_review": {
+    "status": "accepted_source_component_bounded",
+    "level": "source_component",
+    "ancestor_journey_acceptance": "Not claimed. Existing journey starts and native/package/resource completion remain outside this bounded review."
+  },
+  "delivery_receipts": [
+    "docs/patches/MANAGER-078-TRAINER-DELIVERY.json",
+    "docs/patches/MANAGER-079-LAUNCHER-DELIVERY.json"
+  ],
+  "criteria": {
+    "seven_original_actions": "Parametrized all_original_actions_review_then_enqueue; managed catalog eligibility and original stock action execution boundary covered.",
+    "retained_queue": "host_injects_one_retained_queue, restored_queue_refused, original_session_loss and execute_retains_exact_operation_params cases.",
+    "saved_review_resume_cancel": "retained review/confirmation/waiting/running/complete/retry and selected-row cancellation cases.",
+    "Close_and_original_ownership": "queue/native hold, exact pending cancellation, original queue failure and source UI Close cases.",
+    "settings_and_protected_resources": "protected selection, session boundaries, resulting software root and completion/resource readback cases.",
+    "saved_manual_and_separate_training": "existing paths unchanged; normal exact0.7.9 Trainer Setup overview opened and Close0 observed."
+  },
+  "limits": [
+    "Actual acquisition, health/trainer/model execution remains untested and was excluded from this frozen child.",
+    "Source-component UI review does not certify the broader parent journey.",
+    "No Reader/C3A or real-library trial."
+  ],
+  "full_goal_complete": false
+}

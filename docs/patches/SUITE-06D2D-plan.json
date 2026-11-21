@@ -1,0 +1,210 @@
+{
+  "id": "SUITE-06D2D",
+  "phase": "Plan complete; actual pair not admitted",
+  "private_base": "79fbef0dc6005c78853d77a774a071de8419d2bc",
+  "accepted_public": "ae0950ea0393fc71ef4498682f1f9422fa6289b1",
+  "trust": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\suite06-floor-f-20261026-2305\\public-base\\suite_core\\manager\\public_release_trust.json",
+    "sha256": "ef58994610d2684cbfbb97ddb29b171d27e4d76aa51339a11a0964367a97b826"
+  },
+  "owner_pins": {
+    "tools/verify_encyclopedia_root_release.py": "722ed34e6bc7dbeba778c321754ef16b9b3dd6810555c7c77abba863b7e3ab47",
+    "release_contract.py": "3c35bf72f1ed8910c07649b26abcb5863d8105a781ecf72adf63a54ebee4adbb",
+    "suite_core/discovery/component_release_signature.py": "aff5bdf0b555c72138784418d96e727c28071c6245fe59251473a9bd14f856eb",
+    "suite_core/discovery/component_staging.py": "8b0c2bfa55e9926cc5f712cdb50efb80a3d5e752a0f57f046cd48539a3613916",
+    "core/encyclopedia_installation.py": "8cc55bb3c8d30c733635e9a4d62454b9b6fd50d33b3c6770f44819be575549d9",
+    "core/catalog_admission.py": "1349fbfc42953aeda94a2bcdc8b95b90632a5d08460f50833352ccc77cda8d5c",
+    "core/knowledge_pack.py": "e8e82915ac8374ba2e97e03ea33290ebad863893a74483ac63789dd6eb3db670"
+  },
+  "historical_metadata_receipt": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\suite06d2-plan-20261026-1244\\CURRENT_RELEASE_METADATA.json",
+    "sha256": "4b97396ccf452befde6f2a0f21461fea7edc47458e3295b5b102cac941ee3825",
+    "current_remote_availability_not_rechecked": true
+  },
+  "candidates": [
+    {
+      "role": "reader",
+      "tag": "collectigen.tag-encyclopedia/v0.3.1-alpha.1",
+      "version": "0.3.1-alpha.1",
+      "channel": "beta",
+      "raw_metadata": [
+        {
+          "path": "D:\\CollectiGen-Dev\\.tmp\\suite06d2-plan-20261026-1244\\416182097-collectigen-release.json",
+          "name": "collectigen-release.json",
+          "sha256": "19b7f269915316d501a5be87a7314205986647d4666790d5921085b75e8ecf2f"
+        },
+        {
+          "path": "D:\\CollectiGen-Dev\\.tmp\\suite06d2-plan-20261026-1244\\416182097-collectigen-release.json.sig",
+          "name": "collectigen-release.json.sig",
+          "sha256": "ee00308337f3e65cfc973aea127cff85fb46a2a5202424b60aa4801a1a00ec54"
+        }
+      ],
+      "signature_reverified": true,
+      "artifact": {
+        "kind": "component-package",
+        "name": "TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip",
+        "portable_manifest_sha256": "4853c40b805766670acc81a190a9001bc9f7d92d62c3402405821881bb6b6e8a",
+        "sha256": "84293ad7d04c7354dd8e180296db5564815f0e34b32c2c29d9bfb04beee1815b",
+        "size_bytes": 45908104
+      },
+      "asset_id": 652187393,
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip",
+      "known_local_path": "D:\\CollectiGen-Dev\\dist\\TagEncyclopedia\\a.0.3.1\\windows-x64\\TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip",
+      "known_local_present": false,
+      "known_local_sha256": null,
+      "root_sidecar": null,
+      "binary_integrity_verified": false,
+      "pair_qualified": false
+    },
+    {
+      "role": "root",
+      "tag": "collectigen.tag-encyclopedia/v0.2.2-alpha.1",
+      "version": "0.2.2-alpha.1",
+      "channel": "beta",
+      "raw_metadata": [
+        {
+          "path": "D:\\CollectiGen-Dev\\.tmp\\suite06d2-plan-20261026-1244\\412780528-TagEncyclopedia-root-release.json",
+          "name": "TagEncyclopedia-root-release.json",
+          "sha256": "9ca52ed2ff2142ea641b8b025432ce681197fa95adb0b1133a7ab44cc75f3f5c"
+        },
+        {
+          "path": "D:\\CollectiGen-Dev\\.tmp\\suite06d2-plan-20261026-1244\\412780528-TagEncyclopedia-root-release.json.sig",
+          "name": "TagEncyclopedia-root-release.json.sig",
+          "sha256": "c7507becc48288125f85a5b14b82578ce905445ee3581f7019dae62bdbf89c0a"
+        }
+      ],
+      "signature_reverified": true,
+      "artifact": {
+        "kind": "portable-windows-x64",
+        "name": "TagEncyclopedia-a.0.2.2-windows-x64.zip",
+        "portable_manifest_sha256": "e237339381a2b74fe3ba6fa3f1d0d2ff15df34a809775467eac0050e57d4a2d3",
+        "sha256": "d92b98ec283d67e9e0a88a276fbe0979a01689b1839bbadbccab7b62dff2a1e4",
+        "size_bytes": 45775990
+      },
+      "asset_id": 640543802,
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.2.2-alpha.1/TagEncyclopedia-a.0.2.2-windows-x64.zip",
+      "known_local_path": "D:\\CollectiGen-Dev\\dist\\TagEncyclopedia\\a.0.2.2\\windows-x64\\TagEncyclopedia-a.0.2.2-windows-x64.zip",
+      "known_local_present": false,
+      "known_local_sha256": null,
+      "root_sidecar": {
+        "asset_id": 640543500,
+        "name": "TagEncyclopedia-a.0.2.2-windows-x64.zip.sha256",
+        "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.2.2-alpha.1/TagEncyclopedia-a.0.2.2-windows-x64.zip.sha256",
+        "metadata_size": 107,
+        "permitted_sha256": [
+          "99052730446fdbacafe3c9714c2a23a6305ca34fa2d7a43f6715c15eecba168f",
+          "e19c1115f138fa6150fe722991dc1e2b829c550c47d27ec55944d8dca792585d"
+        ],
+        "permitted_bytes": [
+          106,
+          107
+        ],
+        "locally_acquired": false
+      },
+      "binary_integrity_verified": false,
+      "pair_qualified": false
+    }
+  ],
+  "archive_bytes_total": 91684094,
+  "candidate_data_contract": {
+    "schema": 2,
+    "mode": "code_only",
+    "migration": "none",
+    "read_contracts": {
+      "tag-store": [
+        "collectigen/tag-store/legacy1-11-enrolled12-read-v1"
+      ],
+      "category-store": [
+        "collectigen/category-store/legacy1-6-enrolled7-read-v1"
+      ],
+      "relationship-store": [
+        "collectigen/relationship-store/known-records-opaque-preservation-v1"
+      ],
+      "series-store": [
+        "collectigen/series-store/known1-4-lineage-read-v1"
+      ],
+      "character-store": [
+        "collectigen/character-store/known1-6-lineage-read-v1"
+      ],
+      "outfit-store": [
+        "collectigen/outfit-store/known1-4-lineage-read-v1"
+      ],
+      "catalog-identity": [
+        "collectigen/catalog-identity/schema1-read-v1"
+      ],
+      "record-lifecycle": [
+        "collectigen/record-lifecycle/schema1-inventory-read-v1"
+      ],
+      "default-sync-state": [
+        "collectigen/default-sync-state/saved-identity-lifecycle-release1-read-v1"
+      ],
+      "app-settings": [
+        "collectigen/app-settings/validator-opaque-preservation-v1"
+      ],
+      "encyclopedia-reader-connection": [
+        "collectigen/encyclopedia-reader-connection/schema1-opaque-preservation-v1"
+      ],
+      "tag-catalog-connection": [
+        "collectigen/tag-catalog-connection/schema1-opaque-preservation-v1"
+      ]
+    },
+    "required_read_contracts": {
+      "tag-store": [
+        "collectigen/tag-store/legacy1-11-enrolled12-read-v1"
+      ],
+      "category-store": [
+        "collectigen/category-store/legacy1-6-enrolled7-read-v1"
+      ],
+      "relationship-store": [
+        "collectigen/relationship-store/known-records-opaque-preservation-v1"
+      ],
+      "series-store": [
+        "collectigen/series-store/known1-4-lineage-read-v1"
+      ],
+      "character-store": [
+        "collectigen/character-store/known1-6-lineage-read-v1"
+      ],
+      "outfit-store": [
+        "collectigen/outfit-store/known1-4-lineage-read-v1"
+      ],
+      "catalog-identity": [
+        "collectigen/catalog-identity/schema1-read-v1"
+      ],
+      "record-lifecycle": [
+        "collectigen/record-lifecycle/schema1-inventory-read-v1"
+      ],
+      "default-sync-state": [
+        "collectigen/default-sync-state/saved-identity-lifecycle-release1-read-v1"
+      ],
+      "app-settings": [
+        "collectigen/app-settings/validator-opaque-preservation-v1"
+      ],
+      "encyclopedia-reader-connection": [
+        "collectigen/encyclopedia-reader-connection/schema1-opaque-preservation-v1"
+      ],
+      "tag-catalog-connection": [
+        "collectigen/tag-catalog-connection/schema1-opaque-preservation-v1"
+      ]
+    },
+    "snapshot_interface_versions": [
+      1,
+      2
+    ],
+    "required_snapshot_interface_versions": [
+      1,
+      2
+    ],
+    "connection_settings_contract": "collectigen/encyclopedia-connection-settings/opaque-preservation-v1"
+  },
+  "acquisition_target": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d1-archive-custody-20261026-1",
+  "authority": "No archive/sidecar download authority; previous approvals cover only named Python wheels/environments",
+  "open_blockers": [
+    "Both exact archive bodies absent at known canonical paths",
+    "Root checksum sidecar not acquired; exact permitted bytes frozen from signed artifact hash",
+    "No measured original-entry/installed Reader image or inventory custody",
+    "No actual schema7 pending/restored read/recovery or refusal proof for these old binaries",
+    "No native startup/Close or qualified code-only rollback pair; Manager legacy exclusions remain"
+  ],
+  "next": "D2D1 acquire and static-readback only after exact two-archive/sidecar approval; D2D2 separately scoped native/schema7 evaluation after static custody",
+  "app_update": "up_to_date 26.1021.31345 build21828"
+}

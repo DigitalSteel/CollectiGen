@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "roadmap_id": "SUITE-04B1",
+  "status": "applied in working source and qualified extracted package",
+  "patch_sha256": "83337352d2f855a46ca7c7948635604d848324e988ba2a68d14498525ec55358",
+  "files": {
+    "core/dependencies.py": {
+      "preimage_sha256": "77a88acf3ebbd7fdc3ebc8c95079c58b4e7c611dc9757c6f0dd11b0670a0482a",
+      "tested_source_sha256": "ebf3fbfdc1c92842225bee4a85f708286162a92e8bbeafd315865e918bdacd6e"
+    },
+    "qt_app/onboarding_dialog.py": {
+      "preimage_sha256": "c3dfe001c2e63733f01314ab9d61f7caff47936d0a6bd807b0ee34e0933b3c2a",
+      "tested_source_sha256": "9b37e3382297ec118ccafca549c134c1e85b27b93a995b49945e03e2b77122db"
+    },
+    "suite_core/media_organizer/runtime_startup.py": {
+      "preimage_sha256": "c966eb0bda34f1a35e5bb4009f9242a0ac1c8edb5714f9c2701bbd046bd4152f",
+      "tested_source_sha256": "a9c2c29c7ee276bb85a1b279a719cac4e4f1f4339265a004c8522d9e804a477a"
+    },
+    "suite_core/media_organizer/version.py": {
+      "preimage_sha256": "a598be5c74f4e62982324f428e47c24039d132892d9387500e0491f166a62974",
+      "tested_source_sha256": "508bd0d84566a25883972d19e8e79117567db21f3575d79bb1be89f72a7fa498"
+    },
+    "suite_core/media_organizer/MODULE_MANIFEST.json": {
+      "preimage_sha256": "1a75233052d9ad4b246c6d2e3a19bb5b41642954c7b12b01f4c66942a31120db",
+      "tested_source_sha256": "a47d2e8b90a868bea48398c7390313806f6f6fba9e03bcf9e89ed903bd814e76"
+    },
+    "suite_core/media_organizer/RELEASE_PRESENTATION.json": {
+      "preimage_sha256": "134914bebf47deabb013da7a1a54469a5f507afd362ebec66885e9535b110fb9",
+      "tested_source_sha256": "c531faedf2f922dc6eb11f057461c6c6556b206c6e632e98936e4c9d3e59c84b"
+    },
+    "suite_core/media_organizer/RELEASE_HISTORY.json": {
+      "preimage_sha256": "40f0a69b6c35cb4609896fe0bc2517847415a06fa7b67fc1be75de6b04ae746c",
+      "tested_source_sha256": "be59f7941914dc55434a1d394095cf4d526b7c9a326c9e9fc347fbc0535624b1"
+    },
+    "suite_core/media_organizer/WHATS_NEW.md": {
+      "preimage_sha256": "89b40496887386c438e749c1bff7489a22b438ddad896505206e2999a61cc976",
+      "tested_source_sha256": "0198f114a064925c6cdb9e1adf4b141e8fef1a8f9d6780237074e4a98e7b95de"
+    }
+  },
+  "why_patch_checkpoint": "Mixed tracked application files and existing untracked component baselines must not be staged wholesale. Retain only the exact applied implementation delta; this does not claim private HEAD reconstructs the tested cohort.",
+  "reapply": "Require every preimage hash before stock git apply --check; never apply over divergent or already-patched source."
+}

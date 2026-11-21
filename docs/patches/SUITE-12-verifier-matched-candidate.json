@@ -1,0 +1,47 @@
+{
+  "id": "SUITE-12D",
+  "source_commit": "df9cd86681076a7d2daee4c58526d96f05e021a6",
+  "candidate_sha256": "90f166a1b82b8a6c727ba187a84b1c78f63c97a9849707041823abccdedca0ae",
+  "candidate_bytes": 394496063,
+  "immutable_members": 2357,
+  "candidate_document_sha256": "8d2b7c5d6b249b8c6d2ba7349c410880ddbb70dd83b4aaa261c31ef1c7a5fb3d",
+  "modules": {
+    "generate": {
+      "manifest": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-verifier-20261117\\signing-handoff\\generate\\collectigen-release.json",
+      "signature": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-verifier-20261117\\signing-handoff\\generate\\collectigen-release.json.sig",
+      "manifest_sha256": "d0e1ba4e713fee069b41ab9f09c0b9541f55f1c7d1699549ddc8e154055fccdf",
+      "signature_sha256": "2509c7c007a8fbe6ec8090992449fcbb11bdbf29bd8a690f9a1a50010ef9dec9",
+      "artifact_sha256": "06d46e3e321953ee24a6ff702bbc6740dcee112395b6f3c9b83f8710bdc6a393",
+      "artifact_size_bytes": 66311285,
+      "inventory_sha256": "2d2dc1a58a819f71a72e24215a22ac15c5acd27a2855a15ddee28023a4df2d52",
+      "publisher_signature_verified": true
+    },
+    "train": {
+      "manifest": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-verifier-20261117\\signing-handoff\\train\\collectigen-release.json",
+      "signature": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-verifier-20261117\\signing-handoff\\train\\collectigen-release.json.sig",
+      "manifest_sha256": "988caa399a789e40a588bbe3c872bdc5a4f881814f074efa59f7e0792a692238",
+      "signature_sha256": "248999eeb76088dabeb8d0f06d94238179a4bfdb7e0e885f827dd2c715adef29",
+      "artifact_sha256": "e0732dd223b3bc1d851d60b56c50c7445cc1065f60db5176ef4359adac784ecd",
+      "artifact_size_bytes": 66300488,
+      "inventory_sha256": "8f7242e7b3acd588a740530874738529318100f54ee8e344de08ebe2c8df9c13",
+      "publisher_signature_verified": true
+    }
+  },
+  "manager_baseline": {
+    "current_manager_signature_and_full_checkpoint_verified": true,
+    "archive_sha256": "94f6e6c10e3e4cc0bc5b28e2e99966d449b3505048d54f44747989b6329f9ec5",
+    "manifest_sha256": "ef4a9bc0c47c377dac527e198db9c6245ad975c39b9d059f5b04a568babb3973",
+    "signature_sha256": "e6a347fbc515192c6bf450e057a76d0a1267543753654e8d8ecbf886c1e7dec7",
+    "inventory_sha256": "93372532706b9d24f4791691490d20475538758176a33d4399e3e66180e7341e",
+    "current_executable_sha256": "db73e555582da2323b9c371c4e541bcd7bad0eb03d1ab5f96d8d3655060fd45e"
+  },
+  "native_status": "Both modules installed and admitted after normal restart; Generate exact request save/reopen and normal Close to Train Open pass. All three nested verifier phases and outer dataset worker pass. Unmeasured768x896 fixture held as designed; fresh measured512x768 package inspection passes.",
+  "published": false,
+  "portable_release": false,
+  "full_zip_signed": false,
+  "readme_current_qualified_only": true,
+  "evidence_root": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-verifier-20261117",
+  "next": "Complete original generated native workflow and recovery, then production qualification/public assets/feed/README.",
+  "preparation_status": "Original visible Prepare Dataset submitted once with111-file canonical code-only source copy and authorized trainer runtime/base Python. Actual worker result, preparation cancellation/reopen/recovery still pending.",
+  "software_authority": "User explicitly allowed trainer code/runtime reads excluding datasets/models/outputs/normal settings after automatic review rejected initial metadata read. Only111 cataloged source files copied; prerequisite metadata matches supported profile."
+}

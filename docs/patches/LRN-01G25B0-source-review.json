@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "roadmap_id": "LRN-01G25B0",
+  "bug": "BUG-324",
+  "status": "source qualified;native/package gates open",
+  "base": "ff7acd85749a71e07b35c173b9a614ec4b3f88e4",
+  "source_pins": {
+    "core/bug_report.py": "7eaef752bea6f34668c916a2fc41d37b1fa9ace3bb9876d157c5763c80963621",
+    "tests/test_feedback_archive_destination.py": "d4b8db7fe4ed8f1f123201300b27be88506af09d90c49a220628be46a80bd079"
+  },
+  "reference_pins": {
+    "tools/test_suites.py": "2c36131eb5397a7502634693f05b3eb6144691fe2ebd395fa68ec080574e34ab",
+    "core/support_bundle.py": "c570c70f35e69a562fa282ac7070f3ffd61bb23726efd48b06304fa6aa9031dc",
+    "suite_core/diagnostic_io.py": "8432dac2833df64f576efb3f6008b33d8f42d540ac834b52ec9fd57cc63bc685",
+    "tests/test_bug_reporting.py": "f619349612e8b91d4da9a64fbfa600cdda2b3c7c14563c54ac538a1422299904",
+    "qt_app/bug_report_dialog.py": "01eb36cbc90df44b761adefa4bf4db7afe97bc2bb72d44aa55b604d90c593205"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G25B0-integration.patch": "4d80566b3f584cdcec2f76b01306ce12bc1ac2ae6e8de00189a16120c2b39fe7"
+  },
+  "result_pins": {
+    ".tmp\\lrn-full\\g25b0\\focused-final.xml": "2db8bd6406c85f7f5838956b78d1a9f27486c3fc616294c1ff12a6c16f008370",
+    ".tmp\\lrn-full\\g25b0\\source-recovery.json": "d1db274c64a542031d1ba7adf030589bbb6f8ff8be5bc19cb6e487410fb71b66"
+  },
+  "result": "18 passed,two host-denied native alias skips;ordinary and second-selected-report evidence preserved;normal verified archive,empty/duplicate/tampered selection pass",
+  "scope": "Only core bulk function,one new focused test,one exact release-suite registration and affected docs/map. Other core functions AST-identical. Dirty tool/source owners preserved.",
+  "reuse": "Stock pathlib preflight and existing canonical archive/ZIP/readback;no generic writer or transaction engine changes.",
+  "recovery": "Disposable inverse/forward of exact narrow source patch passes;no working-source reversal or deployed rollback claim.",
+  "limits": [
+    "Generated report fixtures only;no actual data/private inbox/clipboard/Local Only/retained fixtures/Root/Reader",
+    "Native directory symlink WinError1314 and hardlink WinError5 skipped",
+    "Preflight does not prove native alias races or atomic concurrent no-clobber",
+    "Intermediate unpublished source;no UI/deploy/export/push/CI;Pack/private-completeness and H gates retained"
+  ],
+  "prior_failure": "G25B detached committed-function collision retained in docs/LEARNING_FEEDBACK_ARCHIVE_PLAN.json;generated before-image restored exactly",
+  "selection": "Safety precedence over new Archive Help;ready independent of C3A/G16. Codex update already up_to_date this run;no repeated polling.",
+  "next": "LRN-01G25B1 frozen generated Archive reading/export child;do not reopen G25B Plan or C3A evidence",
+  "validation": {
+    "documentation": "passed",
+    "BUG-324": "valid resolved source entry",
+    "backlog_baseline_errors": [
+      "BUG-317 has unknown status 'Fixed — verified for Reader 0.3.1 fresh Manager installation'"
+    ],
+    "backlog_errors_unchanged": true,
+    "map": {
+      "baseline": 680,
+      "current": 680,
+      "identical": true,
+      "owned_target": "valid"
+    },
+    "harness": {
+      "baseline_errors": 23,
+      "current_errors": 23,
+      "identical": true,
+      "new_test": "owned by release suite;global pre-existing errors retained"
+    },
+    "tested_source_pins": "unchanged",
+    "scope": "Core-only plus exact test registration;no UI/package/full-suite claim"
+  }
+}

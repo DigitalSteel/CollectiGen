@@ -1,0 +1,77 @@
+--- a/qt_app/library_profile_dialog.py
++++ b/qt_app/library_profile_dialog.py
+@@ -291 +291 @@
+-class LibraryScopeDialog(QDialog):
++class LibraryScopeDialog(LearningOwnerDialog):
+@@ -374,0 +375,4 @@
++        self.help_button = ContextHelpButton("Image Library Filter",
++            section_help("library-scope"), self,
++            learning_context="library-scope", focus_scope=self)
++        buttons.addButton(self.help_button, QDialogButtonBox.HelpRole)
+@@ -412,0 +417,2 @@
++        if not close_learning_libraries(self):
++            return
+@@ -416,0 +423,2 @@
++        if not close_learning_libraries(self):
++            return
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -312,0 +313,3 @@
++LIBRARY_SCOPE_HELP = "## Choose your first collection or filter existing ones\n\nWhen no valid named library is configured, **Choose Your First Image Library** offers **Choose Library Folder…**. It returns a request to the owning application, which opens a separate folder picker and saves the chosen location. This dialog does not scan, move or change image files. Cancelling this dialog, or the later folder picker, does not choose a new folder. Reading Help does not consume your next folder choice.\n\nWith configured libraries, **Filter Image Libraries** chooses which peer collections the whole app should show and consider. This is a view and working-scope choice, not a move, merge, copy, upload or rewrite. Use Setup's named-library definition editor to change a collection's name, storage type or safeguards.\n\n## Keep All Libraries or choose an exact subset\n\n**All Libraries** is the normal view: it includes every valid configured library and keeps that broad intent when more are added. Internally an empty saved list means All Libraries, not zero included collections. The list is disabled while All is selected.\n\nClear **All Libraries**, then check the collections you intend to include. **Apply Library Filter** requires at least one checked collection. If none are checked, correct the selection or return to All; a disabled Apply is not a failed scan. Review the **Filtered view** summary before applying. For example, two fictional peer libraries can show 7 and 11 known images; including only the second shows 11 known images without moving the first library's files.\n\nCounts are caller-provided known counts, not a fresh scan, online-storage check or completeness guarantee. A **default** marker identifies the existing default library; checking another collection does not redefine that default.\n\n## Apply the view or request another folder deliberately\n\n**Apply Library Filter** returns the chosen scope to the application, which owns settings persistence and refreshing its workspaces. Review the owning result before assuming the scope was saved everywhere. The lightweight dialog alone does not prove a successful settings save or native refresh.\n\n**Add Another Folder…** returns a request for the separate folder picker. It does not itself register, open or inspect a folder. The owning workflow validates and saves a selected location. **Cancel** keeps the unaccepted filter decision out of the owning settings. No folder choice or filter result is replayed automatically.\n\n## Keep storage, reading and transfer authority separate\n\nStorage types describe private, shared, cloud-synced or removable collections. A visible name, count or cached row does not prove provider availability. Reading this guide grants no access to Local Only contents and no permission to transfer images. Make any later move through its exact destination, family and recovery preview. Choosing a filter neither changes confirmed Image Knowledge nor approves AI evidence or TXT captions.\n\nHelp, article Find/Return, bookmarks and reading history do not apply a library filter or request a folder. Learning notes have their own Save authority. An unsaved note or active local-guide search may prevent leaving; resolve the note and wait for work to return, then explicitly retry Apply, the folder action or Cancel. Your current checks and known-count summary remain available.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Synthetic dialog checks qualify only reading, retained selection and deliberate result handoff. Actual Root, native folder selection, real settings persistence, downstream page refresh, provider readiness and installed-package recovery remain unqualified.\n"
++
++
+@@ -313,0 +317 @@
++    "library-scope": LIBRARY_SCOPE_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "library-scope": "learning:library-scope",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "10",
++  "revision": "11",
+@@ -1164,0 +1165,38 @@
++    },
++    {
++      "topic_id": "learning:library-scope",
++      "revision": "1",
++      "title": "Choose your first library or filter image collections",
++      "body": "## Choose your first collection or filter existing ones\n\nWhen no valid named library is configured, **Choose Your First Image Library** offers **Choose Library Folder…**. It returns a request to the owning application, which opens a separate folder picker and saves the chosen location. This dialog does not scan, move or change image files. Cancelling this dialog, or the later folder picker, does not choose a new folder. Reading Help does not consume your next folder choice.\n\nWith configured libraries, **Filter Image Libraries** chooses which peer collections the whole app should show and consider. This is a view and working-scope choice, not a move, merge, copy, upload or rewrite. Use Setup's named-library definition editor to change a collection's name, storage type or safeguards.\n\n## Keep All Libraries or choose an exact subset\n\n**All Libraries** is the normal view: it includes every valid configured library and keeps that broad intent when more are added. Internally an empty saved list means All Libraries, not zero included collections. The list is disabled while All is selected.\n\nClear **All Libraries**, then check the collections you intend to include. **Apply Library Filter** requires at least one checked collection. If none are checked, correct the selection or return to All; a disabled Apply is not a failed scan. Review the **Filtered view** summary before applying. For example, two fictional peer libraries can show 7 and 11 known images; including only the second shows 11 known images without moving the first library's files.\n\nCounts are caller-provided known counts, not a fresh scan, online-storage check or completeness guarantee. A **default** marker identifies the existing default library; checking another collection does not redefine that default.\n\n## Apply the view or request another folder deliberately\n\n**Apply Library Filter** returns the chosen scope to the application, which owns settings persistence and refreshing its workspaces. Review the owning result before assuming the scope was saved everywhere. The lightweight dialog alone does not prove a successful settings save or native refresh.\n\n**Add Another Folder…** returns a request for the separate folder picker. It does not itself register, open or inspect a folder. The owning workflow validates and saves a selected location. **Cancel** keeps the unaccepted filter decision out of the owning settings. No folder choice or filter result is replayed automatically.\n\n## Keep storage, reading and transfer authority separate\n\nStorage types describe private, shared, cloud-synced or removable collections. A visible name, count or cached row does not prove provider availability. Reading this guide grants no access to Local Only contents and no permission to transfer images. Make any later move through its exact destination, family and recovery preview. Choosing a filter neither changes confirmed Image Knowledge nor approves AI evidence or TXT captions.\n\nHelp, article Find/Return, bookmarks and reading history do not apply a library filter or request a folder. Learning notes have their own Save authority. An unsaved note or active local-guide search may prevent leaving; resolve the note and wait for work to return, then explicitly retry Apply, the folder action or Cancel. Your current checks and known-count summary remain available.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Synthetic dialog checks qualify only reading, retained selection and deliberate result handoff. Actual Root, native folder selection, real settings persistence, downstream page refresh, provider readiness and installed-package recovery remain unqualified.\n",
++      "kind": "walkthrough",
++      "source": "qt_app/library_profile_dialog.py::LibraryScopeDialog; qt_app/main_window.py::TagManagerWindow.choose_library; core/library_profiles.py::LibraryProfileRegistry.validate",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-29)",
++      "as_of": "2026-10-29",
++      "synonyms": [
++        "first library",
++        "all libraries",
++        "filter image libraries",
++        "add another folder"
++      ],
++      "tags": [
++        "library",
++        "settings",
++        "safety"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-29"
++        ]
++      ],
++      "links": [
++        "learning:library-profile",
++        "learning:library-move",
++        "learning:recovery"
++      ],
++      "contexts": [
++        "library-scope"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 31
++    assert len(content.articles) == 32

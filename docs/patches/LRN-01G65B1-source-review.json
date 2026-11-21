@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "journey_id": "main-model-import-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/model_import_plan_dialog.py": "ce4bb84ca07f38373683b404bd3cc331981aab3c4daea0a7be0995b142eb82fd",
+    "qt_app/help_content.py": "7910428a51c27573ca97a4e1c94d98e4eaaf68184e8516c805a6dbd49faddabb",
+    "qt_app/learning_help_search.py": "42fe3287a632808b88d4853d13af49b68c0e2a70dce17e94ba0aac834c08482a",
+    "resources/learning/bundled_topics.json": "e75973fa0bb5904cefe544e36b5d31b1cd3f7da83ea626b4c9d1ded8cb2d249e",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "c9fab1274258e2270b32a8f0a6d4fa8b27224cd62eb19532550710651579d0e4",
+    "tests/test_learning_model_import_review_ui.py": "ef0d1469224d34ac9e614a7a3e7ac8240d2ae474fb2d4d51ae532696ebc9e8c2",
+    "core/model_import_plan.py": "d79eb7d2e2e2946e0cea7f84f8e274702ae4c17420967851c956ce3ed0b2596d",
+    "core/model_import_receipts.py": "94700a916fcbc0f05f8c2732cd7eab86731d878a1431560afcb5776d937665f6",
+    "core/model_import_builder.py": "71d29eaab1a3c30dda8b6ffc92d1abc269b9e6d03d287f41e4fd14ddc0367362",
+    "core/model_import_actions.py": "84bf31aa95ef9234598b0b77832bb47602b7e54f579779df2748ae0c36f68ac7",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_ingest_import_review_ui.py": "675396ec8f4598fc2725e8686858aeb88f16aa46f80c4f23aea32b994990b8de",
+    "tests/test_learning_model_import_choices_ui.py": "eb7a7879f414a01a33890d123bd685156194c7ae51bcb6daf6d18dc382ace4e0",
+    "tests/test_learning_bundled_topics.py": "ccc1600afbdcb4ba813c40fd699ea087e7733ad4d3e6946489a1517de0742589",
+    ".tmp/lrn-full/g65b/capture-final-drafts-02.py": "ac5f9f33143ef3e70aa10cfe96c453c2b894376622fdb783807f35f331368ed6",
+    ".tmp/lrn-full/g65b/capture.py": "45812d0f238475bf77538bc2a817c33a6ba1b92b4997a75d40d933034e7c14bc"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "initial-review-saved",
+      "capture_pins": {
+        ".tmp/lrn-full/g65b/visual01/captures/dark-main-initial/01_context.png": "02d4a7c7794f82d68ec70581576d4afa34e0ae338e0d62d5aa5040561f0b534a",
+        ".tmp/lrn-full/g65b/visual01/captures/dark-main-initial/02_exact_return.png": "02d4a7c7794f82d68ec70581576d4afa34e0ae338e0d62d5aa5040561f0b534a",
+        ".tmp/lrn-full/g65b/visual01/captures/dark-main-review/01_review.png": "93b3d127c5fc994e561d36586b8ad357216a28d1417433a0c20e1e93f58869bf",
+        ".tmp/lrn-full/g65b/visual01/captures/dark-main-saved/01_context.png": "926b948a5b2338d0066f7c8f0404c909805348fa9a484b618c3da8b180440ede",
+        ".tmp/lrn-full/g65b/visual01/captures/dark-main-saved/02_exact_return.png": "926b948a5b2338d0066f7c8f0404c909805348fa9a484b618c3da8b180440ede",
+        ".tmp/lrn-full/g65b/visual01/captures/light-main-initial/01_context.png": "88b5d66b11d856943bcba18229d920988d1e2911c7f761616848f66e996b4db2",
+        ".tmp/lrn-full/g65b/visual01/captures/light-main-initial/02_exact_return.png": "88b5d66b11d856943bcba18229d920988d1e2911c7f761616848f66e996b4db2",
+        ".tmp/lrn-full/g65b/visual01/captures/light-main-review/01_review.png": "fe07beda453ae0884c117619caa467ccf1b7dd85c66a48059299b684efbe0f00",
+        ".tmp/lrn-full/g65b/visual01/captures/light-main-saved/01_context.png": "ce030b0918ffdf79034a8138348886e9dd38a153b95c959e54a879bf9f8f96ec",
+        ".tmp/lrn-full/g65b/visual01/captures/light-main-saved/02_exact_return.png": "ce030b0918ffdf79034a8138348886e9dd38a153b95c959e54a879bf9f8f96ec"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes for initial/review/saved;memory/draft dark",
+      "answers": {
+        "purpose": "Understand combined import and recorded remaining work before new intent or execution.",
+        "terms": "Recorded approvals,review,completed effects,exact Fast recovery and independent notes retain distinct authority.",
+        "next_action": "Read exact consequences,finish reading,and deliberately retry the named review or Resume action.",
+        "consequences": "Source guards preserve delivered approvals and drafts;no actual source/receipt/model/import/native bridge runs in these fixtures.",
+        "progress": "Common memory worker paints phase,Elapsed1s and moving unknown-total activity;Cancel Safely remains independent. Actual import phase timing/status unqualified.",
+        "completion": "Acknowledged approval/revision remains in memory while next execution waits;no automatic retry. Note saves and owner context return exact;source fixture result is not a real import.",
+        "recovery": "Parent/task/child drain retains results and once-only continuation. Direct done routes through owned Close;fourlate handoffs refuse or ignore stale identity before notes. Six-file source-copy recovery only.",
+        "primary_action": "Existing Apply Reviewed Plan filled action retained for supplied review;initial/saved controls retain existing neutral rails and need novice qualification.",
+        "action_placement": "Help beside purpose;existing selection/step/details/options and footer retained. Expanded-options table is cramped and not accepted.",
+        "action_label_outcome": "Apply saves approval and normally starts work;Resume is explicit after a reading hold;Continue Saved Import opens recorded choices without resuming.",
+        "action_reason": "Current review and exact saved revision determine next work;reading grants no import or recovery authority.",
+        "secondary_distinction": "Cancel Safely stops at operation boundary;notes never approve imports;draft row/media/options/removal remain independent.",
+        "keyboard_scaling": "F1,Find,full guide and reader,keyboard checkbox and visible return at Windows1920x1080logical,DPR2,SegoeUI10. Full fonts/accessibility/novice remain open.",
+        "visual_clutter": "New Help fits;observed expanded-options selected-choice table is nearly collapsed. Route H/UI-06 layout/novice finding;source guard functionality only."
+      },
+      "first_run_semantics": "Synthetic named owner,metadata and isolated notes only;Source not read and supplied review are not an actual validated import scene.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual entry/model/receipt/native/package/novice/recovery incomplete;expanded-options table cramped and unaccepted."
+      ]
+    },
+    {
+      "name": "full-reading-and-independent-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g65b/visual01/captures/dark-main-review/02_help_00.png": "642053791fcfb8a412a38caf16924ef3f037481709e8c6dd47200e26af5bf2bb",
+        ".tmp/lrn-full/g65b/visual01/captures/dark-main-review/02_help_01.png": "5a058d79809e0252b96c524464ca9af4e063a1866a4729b4790aead609611e3a",
+        ".tmp/lrn-full/g65b/visual01/captures/dark-main-review/02_help_02.png": "2b029d1db3567e7010bed2264907d2665067e7f8485e78d7ddcc72561804ce48",
+        ".tmp/lrn-full/g65b/visual01/captures/dark-main-review/02_help_03.png": "f9aeb0faf13181a0c5d49a4e67baae648da538eadd7238e36082be0494848d50",
+        ".tmp/lrn-full/g65b/visual01/captures/dark-main-review/02_help_04.png": "268ee2da4985b9029751d29a7b2a76319431d8d9afd87c17b77b6e2594c0aad1",
+        ".tmp/lrn-full/g65b/visual01/captures/dark-main-review/02_help_05.png": "a0445dd76ca228f691f68db82d053eeabfffce64821fb2260ee683b2716eded4",
+        ".tmp/lrn-full/g65b/visual01/captures/dark-main-review/03_reader_00.png": "679f0f0d1bb1f1e5afbb49f386da5a7b1c3fa23b1e25427a5bc14c0ef5e89db8",
+        ".tmp/lrn-full/g65b/visual01/captures/dark-main-review/03_reader_01.png": "7a857040db702465adb41dd27d39844b82abf9ac03c49de17405feea79218158",
+        ".tmp/lrn-full/g65b/visual01/captures/dark-main-review/04_note.png": "574e32ee67d97ecf81c48ec16411b5bba7916396eb5a99d54b2ea4c5c2b053dc",
+        ".tmp/lrn-full/g65b/visual01/captures/dark-main-review/05_exact_return.png": "93b3d127c5fc994e561d36586b8ad357216a28d1417433a0c20e1e93f58869bf",
+        ".tmp/lrn-full/g65b/visual01/captures/light-main-review/02_help_00.png": "2b94a49fa4e26a4af53a5b1b1cbb5092ad8126f7202ff19764a3b9026a0420db",
+        ".tmp/lrn-full/g65b/visual01/captures/light-main-review/02_help_01.png": "3766a1fe195e84103500ec4a7e2501766d38052ffd847a7def3584cb87e29e67",
+        ".tmp/lrn-full/g65b/visual01/captures/light-main-review/02_help_02.png": "b165843dece1ae0ca3084d1ed22e7834c8e55a790202b2a5b45bb76d0275de31",
+        ".tmp/lrn-full/g65b/visual01/captures/light-main-review/02_help_03.png": "be8754bebcfc63194cecf733924a2a42affb16c2c189ac2d74c6a00b697b3453",
+        ".tmp/lrn-full/g65b/visual01/captures/light-main-review/02_help_04.png": "8c09b2fad288c2d43b62f6aecf090d7e533dc14ee01b62f1e2b0bd799a04b768",
+        ".tmp/lrn-full/g65b/visual01/captures/light-main-review/02_help_05.png": "e42e06ff7b5ac7cc6902de966d20d3477f24a90aff0d200f044cfaa91228fd98",
+        ".tmp/lrn-full/g65b/visual01/captures/light-main-review/03_reader_00.png": "e7e27f27d046696cff62c7b540029ced4ee9ab6d52b42786baedae003424592f",
+        ".tmp/lrn-full/g65b/visual01/captures/light-main-review/03_reader_01.png": "9edd711a076101bba845a5372f6d2235d99ee1e017a89d6b06e07a213c018af8",
+        ".tmp/lrn-full/g65b/visual01/captures/light-main-review/04_note.png": "7d0b29b87b885ff30feb27cf4cb8f02234761694e158b238d8a2d57bed1dde11",
+        ".tmp/lrn-full/g65b/visual01/captures/light-main-review/05_exact_return.png": "fe07beda453ae0884c117619caa467ccf1b7dd85c66a48059299b684efbe0f00"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes for initial/review/saved;memory/draft dark",
+      "answers": {
+        "purpose": "Understand combined import and recorded remaining work before new intent or execution.",
+        "terms": "Recorded approvals,review,completed effects,exact Fast recovery and independent notes retain distinct authority.",
+        "next_action": "Read exact consequences,finish reading,and deliberately retry the named review or Resume action.",
+        "consequences": "Source guards preserve delivered approvals and drafts;no actual source/receipt/model/import/native bridge runs in these fixtures.",
+        "progress": "Common memory worker paints phase,Elapsed1s and moving unknown-total activity;Cancel Safely remains independent. Actual import phase timing/status unqualified.",
+        "completion": "Acknowledged approval/revision remains in memory while next execution waits;no automatic retry. Note saves and owner context return exact;source fixture result is not a real import.",
+        "recovery": "Parent/task/child drain retains results and once-only continuation. Direct done routes through owned Close;fourlate handoffs refuse or ignore stale identity before notes. Six-file source-copy recovery only.",
+        "primary_action": "Existing Apply Reviewed Plan filled action retained for supplied review;initial/saved controls retain existing neutral rails and need novice qualification.",
+        "action_placement": "Help beside purpose;existing selection/step/details/options and footer retained. Expanded-options table is cramped and not accepted.",
+        "action_label_outcome": "Apply saves approval and normally starts work;Resume is explicit after a reading hold;Continue Saved Import opens recorded choices without resuming.",
+        "action_reason": "Current review and exact saved revision determine next work;reading grants no import or recovery authority.",
+        "secondary_distinction": "Cancel Safely stops at operation boundary;notes never approve imports;draft row/media/options/removal remain independent.",
+        "keyboard_scaling": "F1,Find,full guide and reader,keyboard checkbox and visible return at Windows1920x1080logical,DPR2,SegoeUI10. Full fonts/accessibility/novice remain open.",
+        "visual_clutter": "New Help fits;observed expanded-options selected-choice table is nearly collapsed. Route H/UI-06 layout/novice finding;source guard functionality only."
+      },
+      "first_run_semantics": "Synthetic named owner,metadata and isolated notes only;Source not read and supplied review are not an actual validated import scene.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual entry/model/receipt/native/package/novice/recovery incomplete;expanded-options table cramped and unaccepted."
+      ]
+    },
+    {
+      "name": "memory-delayed-and-approval-hold",
+      "capture_pins": {
+        ".tmp/lrn-full/g65b/visual01/captures/dark-import-approval/01_waiting_memory_ack.png": "e38602441421862f34790eb65eb4a32a0e47dfd7b580a865fb91929700368e60",
+        ".tmp/lrn-full/g65b/visual01/captures/dark-import-approval/02_acknowledged_execution_held.png": "2a1ffda22dca21f90acdd94dc936fdeadef1f75d85de2030791a43e53d1447c7",
+        ".tmp/lrn-full/g65b/visual01/captures/dark-import-approval/03_explicit_resume_dispatch.png": "1ac90666e9db03122214c7eaffdf04faeef6ef3dee382914778064fa102ecd19",
+        ".tmp/lrn-full/g65b/visual01/captures/dark-import-delayed/01_phase_wait.png": "ffbf88dafc36279ef8abf2357272dce0a77b5a1e48b19b5e95fe3e88d14426c3",
+        ".tmp/lrn-full/g65b/visual01/captures/dark-import-delayed/02_cancelled_result_retained.png": "5eb004e39ce4b590c965152f2bc7ebff48754b660e1e2c2c2d5e8661a7de7c40"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes for initial/review/saved;memory/draft dark",
+      "answers": {
+        "purpose": "Understand combined import and recorded remaining work before new intent or execution.",
+        "terms": "Recorded approvals,review,completed effects,exact Fast recovery and independent notes retain distinct authority.",
+        "next_action": "Read exact consequences,finish reading,and deliberately retry the named review or Resume action.",
+        "consequences": "Source guards preserve delivered approvals and drafts;no actual source/receipt/model/import/native bridge runs in these fixtures.",
+        "progress": "Common memory worker paints phase,Elapsed1s and moving unknown-total activity;Cancel Safely remains independent. Actual import phase timing/status unqualified.",
+        "completion": "Acknowledged approval/revision remains in memory while next execution waits;no automatic retry. Note saves and owner context return exact;source fixture result is not a real import.",
+        "recovery": "Parent/task/child drain retains results and once-only continuation. Direct done routes through owned Close;fourlate handoffs refuse or ignore stale identity before notes. Six-file source-copy recovery only.",
+        "primary_action": "Existing Apply Reviewed Plan filled action retained for supplied review;initial/saved controls retain existing neutral rails and need novice qualification.",
+        "action_placement": "Help beside purpose;existing selection/step/details/options and footer retained. Expanded-options table is cramped and not accepted.",
+        "action_label_outcome": "Apply saves approval and normally starts work;Resume is explicit after a reading hold;Continue Saved Import opens recorded choices without resuming.",
+        "action_reason": "Current review and exact saved revision determine next work;reading grants no import or recovery authority.",
+        "secondary_distinction": "Cancel Safely stops at operation boundary;notes never approve imports;draft row/media/options/removal remain independent.",
+        "keyboard_scaling": "F1,Find,full guide and reader,keyboard checkbox and visible return at Windows1920x1080logical,DPR2,SegoeUI10. Full fonts/accessibility/novice remain open.",
+        "visual_clutter": "New Help fits;observed expanded-options selected-choice table is nearly collapsed. Route H/UI-06 layout/novice finding;source guard functionality only."
+      },
+      "first_run_semantics": "Synthetic named owner,metadata and isolated notes only;Source not read and supplied review are not an actual validated import scene.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual entry/model/receipt/native/package/novice/recovery incomplete;expanded-options table cramped and unaccepted."
+      ]
+    },
+    {
+      "name": "independent-draft-and-removal",
+      "capture_pins": {
+        ".tmp/lrn-full/g65b/visual03/captures/dark-main-draft/01_independent_optional_draft.png": "43f6a778cd76341ce8f30df8c041959fc48507c5899ec3ae20eddd0481786f5d",
+        ".tmp/lrn-full/g65b/visual03/captures/dark-main-removal/01_empty_after_removal.png": "586900a32dd5eea1b4af96d83593c643ddbab769b725b58a17d8f9a4c82918bb"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes for initial/review/saved;memory/draft dark",
+      "answers": {
+        "purpose": "Understand combined import and recorded remaining work before new intent or execution.",
+        "terms": "Recorded approvals,review,completed effects,exact Fast recovery and independent notes retain distinct authority.",
+        "next_action": "Read exact consequences,finish reading,and deliberately retry the named review or Resume action.",
+        "consequences": "Source guards preserve delivered approvals and drafts;no actual source/receipt/model/import/native bridge runs in these fixtures.",
+        "progress": "Common memory worker paints phase,Elapsed1s and moving unknown-total activity;Cancel Safely remains independent. Actual import phase timing/status unqualified.",
+        "completion": "Acknowledged approval/revision remains in memory while next execution waits;no automatic retry. Note saves and owner context return exact;source fixture result is not a real import.",
+        "recovery": "Parent/task/child drain retains results and once-only continuation. Direct done routes through owned Close;fourlate handoffs refuse or ignore stale identity before notes. Six-file source-copy recovery only.",
+        "primary_action": "Existing Apply Reviewed Plan filled action retained for supplied review;initial/saved controls retain existing neutral rails and need novice qualification.",
+        "action_placement": "Help beside purpose;existing selection/step/details/options and footer retained. Expanded-options table is cramped and not accepted.",
+        "action_label_outcome": "Apply saves approval and normally starts work;Resume is explicit after a reading hold;Continue Saved Import opens recorded choices without resuming.",
+        "action_reason": "Current review and exact saved revision determine next work;reading grants no import or recovery authority.",
+        "secondary_distinction": "Cancel Safely stops at operation boundary;notes never approve imports;draft row/media/options/removal remain independent.",
+        "keyboard_scaling": "F1,Find,full guide and reader,keyboard checkbox and visible return at Windows1920x1080logical,DPR2,SegoeUI10. Full fonts/accessibility/novice remain open.",
+        "visual_clutter": "New Help fits;observed expanded-options selected-choice table is nearly collapsed. Route H/UI-06 layout/novice finding;source guard functionality only."
+      },
+      "first_run_semantics": "Synthetic named owner,metadata and isolated notes only;Source not read and supplied review are not an actual validated import scene.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual entry/model/receipt/native/package/novice/recovery incomplete;expanded-options table cramped and unaccepted."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "memory-delayed-and-approval-hold",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Controlled memory task with local scope,Elapsed1s,active stock activity and timer;not actual import progress.",
+      "phase_scope_before_wait": "Synthetic import metadata hold",
+      "elapsed_evidence": "1100ms controlled hold and Elapsed1s assertion",
+      "activity_evidence": "Stock activity active,timer active,unknown total;dark-import-delayed/01_phase_wait capture",
+      "responsiveness": "tests/test_learning_model_import_review_ui.py::test_cancel_safely_and_delayed_feedback_ignore_reading_hold",
+      "cancellation": "tests/test_learning_model_import_review_ui.py::test_cancel_safely_and_delayed_feedback_ignore_reading_hold",
+      "failure_retry": "tests/test_learning_model_import_review_ui.py::test_failure_retains_context_and_requires_retry",
+      "completion": "tests/test_learning_model_import_review_ui.py::test_late_memory_approval_waits_for_explicit_resume"
+    }
+  ],
+  "untested_states": [
+    "Actual Models/Setup/source/receipt/file/import/provider/registration/Fast or native recovery entry and operations",
+    "Actual source/approval/readiness/terminal-status presentation;supplied scenes deliberately retain Source not read and synthetic Ready metadata",
+    "Expanded-options table layout,independent novice/editorial,full keyboard/font/accessibility and actual parent/global Close",
+    "Native/package/private/source composition and real data recovery;C3A/native Root/Reader held"
+  ],
+  "retained_files": {
+    ".tmp/lrn-full/g65b/admission.xml": "ccb045f3f48b4ea2137491387692bf5431b21a2693f66c42927204016ab02335",
+    ".tmp/lrn-full/g65b/baseline-test.py": "69e00cfabc2d15689c693fb523a7dfc90b85b3dcd4c14b45038aeb7c99d55d5c",
+    ".tmp/lrn-full/g65b/focused-01.xml": "34f72c6410ddb4cc759faa71072a5d432f253976c9af670367b58da4be360ab8",
+    ".tmp/lrn-full/g65b/focused-02.xml": "543909ad427377e0ac29b89dd7cf020a1fd364bc18d1798cbf0872b562980b6b",
+    ".tmp/lrn-full/g65b/focused-03.xml": "280457cc7bcd747ea2af436f7944e656c4f6f2fcf470cfcba887c683678b2934",
+    ".tmp/lrn-full/g65b/focused-04.xml": "e1b521ef7ea0db484aa86b2b0128a4f1e0267f792aa2df99bd811bdf47bbd0ff",
+    ".tmp/lrn-full/g65b/focused-05.xml": "58eeec2840cace7501a0ad234fd19ade13c1301dc15ee1f8c4c42a0430d7010c",
+    ".tmp/lrn-full/g65b/focused-06.xml": "cc7ee4eb532e50f721669c8ccc3cbfb888f99d8f92fec9bbc692aa057d783b13",
+    ".tmp/lrn-full/g65b/focused-07.xml": "a77d78c4b083bea8877dc0bfe11bc44249dbfc688f390e35218fd8c72d59dddb",
+    ".tmp/lrn-full/g65b/focused-01-owner.py": "5efd6f0b7db31415c0e0365bf1661e43e4e09435f8320e66a791d3f67b10da5e",
+    ".tmp/lrn-full/g65b/focused-01-test.py": "bff15402239aad96a08dfe97b279c3272873ed7f5f140d610ad342ce4db6d155",
+    ".tmp/lrn-full/g65b/windows-01-owner.py": "040fbe68e2defcb3a4853d76313f4f8d0d4eecc1c6b358b9730d3396f095107b",
+    ".tmp/lrn-full/g65b/windows-01-test.py": "57fe2ae5cff6cda2bd12bf9f5cfb416096e43ce4d0708f99488c6ac765f29977",
+    ".tmp/lrn-full/g65b/before-stale-guard-owner.py": "a053700b901fe7e82da17dbb933eb7accb886cdb301e7ebbf5dd2318bb62e019",
+    ".tmp/lrn-full/g65b/source-proof-settled.json": "eff7ece2bf1388757322aff95e24ac3537a2a557506ee49349f7f0cf988528c6",
+    ".tmp/lrn-full/g65b/visual01/RECOVERED-FAILED.json": "2c1bf17c7d375af0e32184c7af10732442241fa4be360d8b0358e0a949a81e51",
+    ".tmp/lrn-full/g65b/visual03/RESULT.json": "aafda2e1a8c9a85302bd8ce86c8243e1be016ca2fba6af0f4915c5c8afd8b2fe",
+    ".tmp/lrn-full/g65b/visual-settled.json": "026dc3d4ab3c7007a56a29fee0f510a687631b6422c37f6a73344ed6998fc4d9",
+    ".tmp/lrn-full/g65b/visual-review.json": "03437ac613ce454c23648ce75c40875aee35704ea21db53d8b76e8810a7691cb",
+    ".tmp/lrn-full/g65b/recovery-settled.json": "296b1e07d71002197b3d32cfd544b3c7efc0554031b27b0a7087a0845d3407ff"
+  },
+  "unique_focused_cases": 54,
+  "incidental_findings": [
+    {
+      "owner": "LRN-01G65B1F1",
+      "severity": "Unhandled Qt draft-selection callback",
+      "screen": "Remove Selected Choice and removal to empty",
+      "evidence": "Run01twoIndexError callbacks;strict2case and Windowsdraft/removal rerun pass after blocker",
+      "disposition": "Fixed within recorded ordinary-draft preservation ownership;no separate overlapping patch."
+    },
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "medium layout/novice acceptance",
+      "screen": "Expanded optional import draft",
+      "evidence": "visual03/dark-main-draft/01_independent_optional_draft.png:choice table almost one-line;baseline attribution unproven",
+      "disposition": "Keep layout/novice acceptance incomplete;route existing H/UI-06 owner rather than silently redesign."
+    },
+    {
+      "owner": "LRN-01G65B1",
+      "severity": "Source-fixture evidence limit",
+      "screen": "Supplied review/saved/late approval and cancelled memory callback",
+      "evidence": "Source not read remains beside supplied Ready metadata;memory callback does not update real terminal import status.",
+      "disposition": "Ordering/progress/component evidence only;actual coherent verified/approved/terminal scene unqualified."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g65b/execution.json": "c82b7b51ae4ad151db4c85583304ff8dbfe3914fa86bb349493dbb9db61e74d8"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source reviewer",
+    "finding": "B1 source implementation and F1 fixed;54unique passes,10source-equivalent Windowscases/37reviewed captures,6unique source-copy recovery files. Source-only Evaluate partial;actual import/readiness/layout/novice/native/package/private/recovery remain open.",
+    "report_pins": {
+      ".tmp/lrn-full/g65b/visual-settled.json": "026dc3d4ab3c7007a56a29fee0f510a687631b6422c37f6a73344ed6998fc4d9",
+      ".tmp/lrn-full/g65b/visual-review.json": "03437ac613ce454c23648ce75c40875aee35704ea21db53d8b76e8810a7691cb",
+      ".tmp/lrn-full/g65b/source-proof-settled.json": "eff7ece2bf1388757322aff95e24ac3537a2a557506ee49349f7f0cf988528c6"
+    },
+    "reviewed_pins_sha256": "b5680179d26cd563f3e5a35eca15be0bbaafbe1cf7db23ba1ceb85a10d014c05"
+  }
+}

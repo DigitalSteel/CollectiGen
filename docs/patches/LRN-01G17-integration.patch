@@ -1,0 +1,82 @@
+--- a/qt_app/description_exclusions_dialog.py
++++ b/qt_app/description_exclusions_dialog.py
+@@ -7 +6,0 @@
+-    QDialog,
+@@ -18 +17,3 @@
+-from .components import RangeCheckTreeWidget
++from .components import ContextHelpButton,RangeCheckTreeWidget
++from .dialog_lifetime import LearningOwnerDialog
++from .help_content import section_help
+@@ -22 +23 @@
+-class DescriptionExclusionsDialog(QDialog):
++class DescriptionExclusionsDialog(LearningOwnerDialog):
+@@ -82,0 +84,4 @@
++        self.help_button = ContextHelpButton("Global Description Ignores",
++            section_help("description-ignores"), self,
++            learning_context="description-ignores", focus_scope=self)
++        actions.addWidget(self.help_button)
+@@ -181,0 +187,3 @@
++        QMessageBox.information(self, "Description ignores restored" if changed else "Description ignore policy unchanged",
++            "Checked incoming-description ignores were restored. Confirmed image facts were unchanged."
++            if changed else "No matching ignores remained to restore. The current policy was retained.")
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -306,0 +307,3 @@
++DESCRIPTION_IGNORES_HELP = '## Decide whether a description should be ignored everywhere\n\n**Global Description Ignores** lists matching incoming descriptions that the global policy rejects. It is separate from ignoring a finding on one image. This view does not change confirmed **Image Knowledge**, raw source evidence, image files or TXT training captions.\n\nUse this view to inspect the policy or restore specific descriptions to eligibility. Restoring an ignore does not itself confirm a description, run AI or automatically add old text to an image. Review incoming evidence in its owning image workflow before accepting facts.\n\n## Search and check the exact restoration scope\n\nType in **Search global ignored descriptions** to narrow the list. **Check All** and **Uncheck All** affect only rows currently visible in the search. A row already checked stays checked when another search hides it. The status reports how many checked rows are hidden.\n\n**Restore Checked** applies to all checked rows, including those hidden by search. For example, check a blue-sky sentence, then search for a warm-light sentence: the blue-sky check remains part of the restoration scope. Clear the search and review every checked row before restoring. Searching or reading Help changes no ignore policy.\n\nIf there are no configured ignores, there is nothing to restore. If a search has no matches, clear or correct the search; it does not mean that the global list is empty.\n\n## Restore deliberately and retain failures\n\nChoose **Restore Checked** only for the descriptions you want eligible again. This removes matching normalized entries from the current ignore settings and saves that policy. Unrelated entries added since the dialog opened are preserved. Successfully restored rows disappear when the list refreshes.\n\nIf saving fails, the prior in-memory policy and checked rows remain available. Keep the reported reason, correct the storage/settings problem and deliberately retry; do not assume the policy changed or retry an uncertain mutation automatically. **Close** does not apply a pending checked selection. An explicitly completed restoration remains saved after closing.\n\n## Keep reading and image authority separate\n\nLearning notes, bookmarks and reading history have their own save authority. Saving a note or reading this guide does not restore ignores or change image facts. Description-generation presets and token limits are configured elsewhere; this dialog does not select or run a captioner. The existing AI-description configuration guide is related reading, not an approval of a model result.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Installed package/native-entry and real settings-storage behavior remain unqualified. Source components use synthetic temporary settings and cannot prove real library writes, native execution or independent novice comprehension.\n'
++
++
+@@ -307,0 +311 @@
++    "description-ignores": DESCRIPTION_IGNORES_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "description-ignores": "learning:description-ignores",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "8",
++  "revision": "9",
+@@ -1089,0 +1090,38 @@
++    },
++    {
++      "topic_id": "learning:description-ignores",
++      "revision": "1",
++      "title": "Review and restore global description ignores",
++      "body": "## Decide whether a description should be ignored everywhere\n\n**Global Description Ignores** lists matching incoming descriptions that the global policy rejects. It is separate from ignoring a finding on one image. This view does not change confirmed **Image Knowledge**, raw source evidence, image files or TXT training captions.\n\nUse this view to inspect the policy or restore specific descriptions to eligibility. Restoring an ignore does not itself confirm a description, run AI or automatically add old text to an image. Review incoming evidence in its owning image workflow before accepting facts.\n\n## Search and check the exact restoration scope\n\nType in **Search global ignored descriptions** to narrow the list. **Check All** and **Uncheck All** affect only rows currently visible in the search. A row already checked stays checked when another search hides it. The status reports how many checked rows are hidden.\n\n**Restore Checked** applies to all checked rows, including those hidden by search. For example, check a blue-sky sentence, then search for a warm-light sentence: the blue-sky check remains part of the restoration scope. Clear the search and review every checked row before restoring. Searching or reading Help changes no ignore policy.\n\nIf there are no configured ignores, there is nothing to restore. If a search has no matches, clear or correct the search; it does not mean that the global list is empty.\n\n## Restore deliberately and retain failures\n\nChoose **Restore Checked** only for the descriptions you want eligible again. This removes matching normalized entries from the current ignore settings and saves that policy. Unrelated entries added since the dialog opened are preserved. Successfully restored rows disappear when the list refreshes.\n\nIf saving fails, the prior in-memory policy and checked rows remain available. Keep the reported reason, correct the storage/settings problem and deliberately retry; do not assume the policy changed or retry an uncertain mutation automatically. **Close** does not apply a pending checked selection. An explicitly completed restoration remains saved after closing.\n\n## Keep reading and image authority separate\n\nLearning notes, bookmarks and reading history have their own save authority. Saving a note or reading this guide does not restore ignores or change image facts. Description-generation presets and token limits are configured elsewhere; this dialog does not select or run a captioner. The existing AI-description configuration guide is related reading, not an approval of a model result.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Installed package/native-entry and real settings-storage behavior remain unqualified. Source components use synthetic temporary settings and cannot prove real library writes, native execution or independent novice comprehension.\n",
++      "kind": "walkthrough",
++      "source": "qt_app/description_exclusions_dialog.py::DescriptionExclusionsDialog; core/description_exclusions.py::restore_description_exclusions; qt_app/automation_page.py::AutomationPage._open_description_exclusions",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-29)",
++      "as_of": "2026-10-29",
++      "synonyms": [
++        "ignored description",
++        "restore checked",
++        "hidden checked rows",
++        "incoming description policy"
++      ],
++      "tags": [
++        "image-knowledge",
++        "review",
++        "safety"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-29"
++        ]
++      ],
++      "links": [
++        "learning:ai-description-settings",
++        "learning:recovery",
++        "learning:prompts-vs-captions"
++      ],
++      "contexts": [
++        "description-ignores"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 29
++    assert len(content.articles) == 30

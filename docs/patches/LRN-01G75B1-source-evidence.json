@@ -1,0 +1,55 @@
+{
+  "item": "LRN-01G75B1",
+  "status": "bounded scoped Image Knowledge history source complete;B2,parent B and full LRN incomplete",
+  "source_base_commit": "9863f5e146a3fc607527502e162d47452412fbad",
+  "source_pins": {
+    "qt_app/history_task_lifetime.py": "b81b77917dda0784294b1654682bb6216d1a8081a3dd895d660ccb302823ec74",
+    "qt_app/history_versions_dialog.py": "018125f1f7c90165af46257349508511a782f33e264efc4499b8ae3ae0806885",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "tests/test_learning_history_task_lifetime_ui.py": "5c5ff769677659e5f2c8ab9d2629ed8c6bb7306e81c0a8d750fa06c81ec04e9c",
+    "tests/test_learning_history_completion_ui.py": "5811bcf7e78a7675918806d46ff9c9ffe29b9354e69a58ff8661f78f2c3ea9bd",
+    "tests/test_learning_guided_review_completion_ui.py": "d7011adea114ca33de317f9402db4d00dbcdf2ada0735baea75afc17667f011b",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "core/history_browser.py": "c91ec365c209363dc1700b75671351278f0a5011b5f1331425cf9c5cf3aec260",
+    "qt_app/history_workspace_dialog.py": "2d79f74777a7c6274c2a0aaa2bf1a9266f5e8d5d8207b6e8f287dcf4bd610c2d",
+    "qt_app/history_domain_panel.py": "7e734a64ef87bc82519a4dd0ff6ade5bec964fddaec5597594e36407aa6677c0",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "resources/learning/bundled_topics.json": "a1455d7a9c35ef34c40d2a4ba55eec8132ed188d1dfa5d08f21702b7fde3a6e1"
+  },
+  "product_fit": "Keep exact saved-history outcomes and reviewed inputs owned while the original coordinator worker finishes;reuse canonical job scope and shared footer rather than a new pool or inferred terminal-state quiescence.",
+  "reuse": {
+    "stock": "BackgroundJobManager.create_execution_scope/submit_observed/BackgroundExecutionScope.physically_drained plus CoordinatedCallTask. Exact original job/thread retention already exists;no manager/worker edit.",
+    "gap": "Stock terminal Qt delivery does not await physical drain or retain returned facts independently of coordinator cancellation. Local shared Qt bridge owns one raw receipt and once-only delivery after scope drain.",
+    "dependency": "Current dirty core/background_jobs.py and qt_app/workers.py source pins are required. This checkpoint does not qualify a clean-HEAD export,package or installed prior version."
+  },
+  "checks": {
+    "distinct_latest_passes": 49,
+    "new_cases": 27,
+    "affected_prior_cases": 22,
+    "results": {
+      ".tmp/lrn-full/g75b1/functional.xml": "cb9d9f70e72a9fcd8bc49bc09e24561c9a73dd6c87b2d8d0d47be2345666d012",
+      ".tmp/lrn-full/g75b1/additional.xml": "9bc6d6bb42a3ed13e86930171e8efea909849464c9fea2ce0fc91f1c02efd139",
+      ".tmp/lrn-full/g75b1/final.xml": "0a8a79eb66ba830d2f6bbb981bbfa2bb1cb0b06b4ca0e9ca90cad8e6fe1c8e58",
+      ".tmp/lrn-full/g75b1/construction-corrected.xml": "b665aa129961203ea0b410523abca50676412267633714b35b1921499613249a",
+      ".tmp/lrn-full/g75b1/a-affected.xml": "5d81f8c3e987542618cbf71867e4dac41bb84afc427c0b580ee0979c0be77d95",
+      ".tmp/lrn-full/g75b1/visual.xml": "29443605111df6420ef61196d0b53509f397201ed743c19492c7401201c80141"
+    },
+    "ledger": {
+      ".tmp\\lrn-full\\g75b1\\reuse-proof.json": "b8399c071760ecd4936c537b33c216c2733af6b21462f0415603d5fa0a06ed4c"
+    },
+    "coverage": "Terminal-before-thread-drain barrier;private finish cannot bypass scope;ambiguous before/after admission;queued never-entered cancel;cancel during/after raw return;GUI-thread consume;stale context/duplicate/replacement;exact original manager/job cancellation;frozen public browser/choice inputs;consumer/delivery construction/writer error;Qt destruction;scope observation error stops repeated polling.",
+    "scope": "Original empty dialog with passive scheduled-load interception. Memory providers/rows/outcomes and dedicated core coordinator threads only. No real HistoryBrowser,history store,image,compare,index,restore,recovery,enrollment,reset or native call.",
+    "isolation": "Named task/input/progress methods only. Other original dialog methods retain exact AST;workspace,typed-domain panels,core/worker/history service and fixtures byte-exact. BUG_BACKLOG search found no duplicate named history task/drain issue;G75B owns this outcome."
+  },
+  "review_receipt": "docs/patches/LRN-01G75B1-source-review.json",
+  "review": {
+    "current_captures": 8,
+    "method": "Primary source lifecycle/phase heuristic;not full history or novice acceptance",
+    "finding": "Finishing original work remains visible after terminal signal;retained-result attention prevents replay and disables obsolete cancel. Raw facts precede display. Original empty UI is unchanged in layout.",
+    "limits": "Frames inject synthetic returned rows into empty selection and do not prove actual saved history. Original history hierarchy/Help,full elapsed-work/accessibility/recovery and independent novice comprehension remain C1/C2/full-journey work."
+  },
+  "boundaries": "C3A blocked;retained fixtures,Local Only,G16/G31/S and composition/native/release holds unchanged. No actual image/history/index/compare/restore/recovery/enrollment/reset/native operation,Root/Reader trial,deploy/export/push/CI/version claim. Whole LRN incomplete.",
+  "next": "G75B2:reuse the scoped return bridge with exact typed HistoryDomainPanel provider/context and consumer. Keep actual operations disabled;parent B remains open until that integration passes."
+}

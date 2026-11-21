@@ -1,0 +1,333 @@
+{
+  "id": "SUITE-06U2B",
+  "phase": "Evaluate",
+  "status": "complete_findings_remain",
+  "source_commit": "da78b017165fce2d2bf7f34f7a1ebaff83264446",
+  "ownership": "Single primary; no competing active owner. Public tracked sources unchanged. Private divergent sources excluded.",
+  "inspection_scope": [
+    "Original native open and saved Refresh",
+    "Original exported catalog open and saved Refresh",
+    "Existing activity/elapsed/Cancel and Close drain"
+  ],
+  "checks": {
+    "cases": 8,
+    "passed": 8,
+    "meaning": "Observation harness completed; product progress criteria fail, not accepted.",
+    "results_sha256": "085f077e872157e42e46ee41e176bfd8d628cb233969db52ae07c0ff40ce87c0"
+  },
+  "source_pins": {
+    "suite_core/encyclopedia/browser.py": "802dedee078492264e84f2a27c420c1d195d8069166859aa2ca5cb3711d055a2",
+    "suite_core/encyclopedia/catalog_ui.py": "94a235fb45cf437840487fd4a6be545129f956d1037c233b9e8eb460da680a28"
+  },
+  "runner": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\suite06-floor-f-20261026-2305\\public-base\\.tmp\\u2b\\test_eval.py",
+    "sha256": "89898d021105396d3c76322e67cc790df5a4a74b1b63e01bd819fc6c377d839c"
+  },
+  "evidence_pins": {
+    ".tmp/suite06u2b-20261027/captures-readable/dark-export-first/before.png": "f48417702d76b7700868a303a9e510886655a087f657f4d50fef3c6fd66d398c",
+    ".tmp/suite06u2b-20261027/captures-readable/dark-export-first/completed.png": "8627d9d1c88ad65a2f1bf31a0507a8526204de5c6916e21cea0ab8a8452c1f22",
+    ".tmp/suite06u2b-20261027/captures-readable/dark-export-first/inside-read-before-wait.png": "f48417702d76b7700868a303a9e510886655a087f657f4d50fef3c6fd66d398c",
+    ".tmp/suite06u2b-20261027/captures-readable/dark-export-first/observation.json": "4894c40d41d05db8ef822bef24bdd6f2f63952a4d7f19640d4e4c867a2a3e768",
+    ".tmp/suite06u2b-20261027/captures-readable/dark-export-saved/before.png": "8627d9d1c88ad65a2f1bf31a0507a8526204de5c6916e21cea0ab8a8452c1f22",
+    ".tmp/suite06u2b-20261027/captures-readable/dark-export-saved/completed.png": "3cde2b865459292ecbfe5db5dc41285381b6df9d41b4aabfe86009ad5ea2d7dc",
+    ".tmp/suite06u2b-20261027/captures-readable/dark-export-saved/inside-read-before-wait.png": "8627d9d1c88ad65a2f1bf31a0507a8526204de5c6916e21cea0ab8a8452c1f22",
+    ".tmp/suite06u2b-20261027/captures-readable/dark-export-saved/observation.json": "bd3f491f52be8cf79911eb56519a4d6432905e7cad2eaf5d5a6899a19f8640b2",
+    ".tmp/suite06u2b-20261027/captures-readable/dark-native-first/before.png": "f48417702d76b7700868a303a9e510886655a087f657f4d50fef3c6fd66d398c",
+    ".tmp/suite06u2b-20261027/captures-readable/dark-native-first/cancel-requested.png": "2c4875131ada17ad1fb312ebcf2adb13996229489a29c1ed0f1ab05c55a30656",
+    ".tmp/suite06u2b-20261027/captures-readable/dark-native-first/observation.json": "8450a399a9dd1bd88ee5aef143eba107043819cabbf738185733c4e0d94e8f10",
+    ".tmp/suite06u2b-20261027/captures-readable/dark-native-first/waiting.png": "93cefd7ed5be02941da2e3c0c06cca43cf4f099c64f441f3466c371b06dd0535",
+    ".tmp/suite06u2b-20261027/captures-readable/dark-native-saved/before.png": "4e80018660624aaeaf1041691e6a1155909eed81a89da256da6109f134e94cc8",
+    ".tmp/suite06u2b-20261027/captures-readable/dark-native-saved/cancel-requested.png": "60ee3af7fceec3bc47df6add3e59112fd9e70b57e54eaaff0bfccfc6b6b90bcb",
+    ".tmp/suite06u2b-20261027/captures-readable/dark-native-saved/observation.json": "a48f5cbe0ef97a416fe9bbeadf3dff8530e4507f3431dcbe446664a45bdb6942",
+    ".tmp/suite06u2b-20261027/captures-readable/dark-native-saved/waiting.png": "9e051703a30734871fb8a97461c5419a7b598f3b60ddf86dc1d5d9c8c8946cf9",
+    ".tmp/suite06u2b-20261027/captures-readable/light-export-first/before.png": "a79dc30394bb3568e619f6ceebd4ef339c6ce98b80754cd9fe5727492ff427c7",
+    ".tmp/suite06u2b-20261027/captures-readable/light-export-first/completed.png": "acac5bbaafb49f0bddc93b36cfe98741f3dc14846dc9b35fe74240d28740a6b1",
+    ".tmp/suite06u2b-20261027/captures-readable/light-export-first/inside-read-before-wait.png": "a79dc30394bb3568e619f6ceebd4ef339c6ce98b80754cd9fe5727492ff427c7",
+    ".tmp/suite06u2b-20261027/captures-readable/light-export-first/observation.json": "febd0371418b70577740b093e7bb0e47f49a529c5716c3f95e8a9804ac0817d8",
+    ".tmp/suite06u2b-20261027/captures-readable/light-export-saved/before.png": "acac5bbaafb49f0bddc93b36cfe98741f3dc14846dc9b35fe74240d28740a6b1",
+    ".tmp/suite06u2b-20261027/captures-readable/light-export-saved/completed.png": "0b73f5bf70cb4aafb00eb549f0ad885658f2979930772690d081bb6a722968f0",
+    ".tmp/suite06u2b-20261027/captures-readable/light-export-saved/inside-read-before-wait.png": "acac5bbaafb49f0bddc93b36cfe98741f3dc14846dc9b35fe74240d28740a6b1",
+    ".tmp/suite06u2b-20261027/captures-readable/light-export-saved/observation.json": "8fdd47b103b3e3a5e600056df4ed40070746e5301f399f5cc90a1fa664d86739",
+    ".tmp/suite06u2b-20261027/captures-readable/light-native-first/before.png": "a79dc30394bb3568e619f6ceebd4ef339c6ce98b80754cd9fe5727492ff427c7",
+    ".tmp/suite06u2b-20261027/captures-readable/light-native-first/cancel-requested.png": "cf56833784d5a2dd440894790af4f0dd1bc9153307b7b7cb0550529805761c92",
+    ".tmp/suite06u2b-20261027/captures-readable/light-native-first/observation.json": "c16049508907f6d2309bcecd49f330d6be6985add5d64ef5e889189b83caddc4",
+    ".tmp/suite06u2b-20261027/captures-readable/light-native-first/waiting.png": "a874357ca8985a5f43aa8dcde31b80422413b8bb800ea9be9352d889531dd271",
+    ".tmp/suite06u2b-20261027/captures-readable/light-native-saved/before.png": "02a5a3ef67179a897bca80b8966bc4f035b6ba8757e426da3b0a9c8a99b6e91c",
+    ".tmp/suite06u2b-20261027/captures-readable/light-native-saved/cancel-requested.png": "c9060a38188e53184704935e3f6ecae1aa87bcfb6a8cdf86a83ec769048290df",
+    ".tmp/suite06u2b-20261027/captures-readable/light-native-saved/observation.json": "593bf4c51763e042c27c5262df52f6aa24fa91affd9ee9371eb2ef2ece2f33c9",
+    ".tmp/suite06u2b-20261027/captures-readable/light-native-saved/waiting.png": "b2d0be94ba280a61d3c6b2a9173672f5d94bc4147240ab52a995ab86e8cc2a90"
+  },
+  "observations": {
+    "dark-export-first": {
+      "before": {
+        "status": "No database is open yet. Browsing works offline.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": false,
+        "heartbeat_count": 0
+      },
+      "inside-read-before-wait": {
+        "status": "No database is open yet. Browsing works offline.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": false,
+        "heartbeat_count": 1
+      },
+      "completed": {
+        "status": "Tag catalog opened. Search or choose a category to browse.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": false,
+        "heartbeat_count": 2
+      },
+      "dispatch_seconds": 1.2387982999207452,
+      "max_gui_heartbeat_gap": 1.2373480000533164,
+      "theme": "dark",
+      "route": "export-first",
+      "source_component_only": true,
+      "original_executor_drained": true
+    },
+    "dark-export-saved": {
+      "before": {
+        "status": "Tag catalog opened. Search or choose a category to browse.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": false,
+        "heartbeat_count": 0
+      },
+      "inside-read-before-wait": {
+        "status": "Tag catalog opened. Search or choose a category to browse.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": false,
+        "heartbeat_count": 0
+      },
+      "completed": {
+        "status": "Tag catalog refreshed.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": false,
+        "heartbeat_count": 1
+      },
+      "dispatch_seconds": 1.2347653999458998,
+      "max_gui_heartbeat_gap": 1.2348066000267863,
+      "theme": "dark",
+      "route": "export-saved",
+      "source_component_only": true,
+      "original_executor_drained": true
+    },
+    "dark-native-first": {
+      "before": {
+        "status": "No database is open yet. Browsing works offline.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": false,
+        "heartbeat_count": 0
+      },
+      "waiting": {
+        "status": "Opening Tag Database. Cancel is available; previous view stays visible.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": true,
+        "heartbeat_count": 56
+      },
+      "cancel-requested": {
+        "status": "Opening Tag Database. Cancel is available; previous view stays visible.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": true,
+        "heartbeat_count": 57
+      },
+      "dispatch_seconds": 0.0023711000103503466,
+      "max_gui_heartbeat_gap": 0.025343199959024787,
+      "theme": "dark",
+      "route": "native-first",
+      "source_component_only": true,
+      "original_executor_drained": true
+    },
+    "dark-native-saved": {
+      "before": {
+        "status": "Your empty database is ready. Nothing has been imported.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": true,
+        "heartbeat_count": 0
+      },
+      "waiting": {
+        "status": "Opening Tag Database. Cancel is available; previous view stays visible.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": true,
+        "heartbeat_count": 56
+      },
+      "cancel-requested": {
+        "status": "Opening Tag Database. Cancel is available; previous view stays visible.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": true,
+        "heartbeat_count": 57
+      },
+      "dispatch_seconds": 0.001512999995611608,
+      "max_gui_heartbeat_gap": 0.02780229994095862,
+      "theme": "dark",
+      "route": "native-saved",
+      "source_component_only": true,
+      "original_executor_drained": true
+    },
+    "light-export-first": {
+      "before": {
+        "status": "No database is open yet. Browsing works offline.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": false,
+        "heartbeat_count": 0
+      },
+      "inside-read-before-wait": {
+        "status": "No database is open yet. Browsing works offline.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": false,
+        "heartbeat_count": 1
+      },
+      "completed": {
+        "status": "Tag catalog opened. Search or choose a category to browse.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": false,
+        "heartbeat_count": 2
+      },
+      "dispatch_seconds": 1.252568900003098,
+      "max_gui_heartbeat_gap": 1.250353300012648,
+      "theme": "light",
+      "route": "export-first",
+      "source_component_only": true,
+      "original_executor_drained": true
+    },
+    "light-export-saved": {
+      "before": {
+        "status": "Tag catalog opened. Search or choose a category to browse.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": false,
+        "heartbeat_count": 0
+      },
+      "inside-read-before-wait": {
+        "status": "Tag catalog opened. Search or choose a category to browse.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": false,
+        "heartbeat_count": 0
+      },
+      "completed": {
+        "status": "Tag catalog refreshed.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": false,
+        "heartbeat_count": 1
+      },
+      "dispatch_seconds": 1.2419133000075817,
+      "max_gui_heartbeat_gap": 1.2419686999637634,
+      "theme": "light",
+      "route": "export-saved",
+      "source_component_only": true,
+      "original_executor_drained": true
+    },
+    "light-native-first": {
+      "before": {
+        "status": "No database is open yet. Browsing works offline.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": false,
+        "heartbeat_count": 0
+      },
+      "waiting": {
+        "status": "Opening Tag Database. Cancel is available; previous view stays visible.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": true,
+        "heartbeat_count": 56
+      },
+      "cancel-requested": {
+        "status": "Opening Tag Database. Cancel is available; previous view stays visible.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": true,
+        "heartbeat_count": 57
+      },
+      "dispatch_seconds": 0.0024998000590130687,
+      "max_gui_heartbeat_gap": 0.028431299957446754,
+      "theme": "light",
+      "route": "native-first",
+      "source_component_only": true,
+      "original_executor_drained": true
+    },
+    "light-native-saved": {
+      "before": {
+        "status": "Your empty database is ready. Nothing has been imported.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": true,
+        "heartbeat_count": 0
+      },
+      "waiting": {
+        "status": "Opening Tag Database. Cancel is available; previous view stays visible.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": true,
+        "heartbeat_count": 56
+      },
+      "cancel-requested": {
+        "status": "Opening Tag Database. Cancel is available; previous view stays visible.",
+        "activity": false,
+        "elapsed": false,
+        "cancel": true,
+        "heartbeat_count": 57
+      },
+      "dispatch_seconds": 0.0015506999334320426,
+      "max_gui_heartbeat_gap": 0.027798900031484663,
+      "theme": "light",
+      "route": "native-saved",
+      "source_component_only": true,
+      "original_executor_drained": true
+    }
+  },
+  "findings": [
+    {
+      "id": "SUITE-06U2B1",
+      "severity": "workflow responsiveness",
+      "owner": "browser.open_snapshot / original Reader host",
+      "evidence": "All four export first/saved light/dark cases",
+      "gui_gap_seconds": [
+        1.2348066000267863,
+        1.250353300012648
+      ],
+      "finding": "Synchronous UI-thread read blocks event-loop heartbeat during injected1.2s wait; previous ready/no-database status remains and no activity/elapsed/Cancel is presented.",
+      "disposition": "Next narrow Implement child; reuse original executor and delivery."
+    },
+    {
+      "id": "SUITE-06U2B2",
+      "severity": "progress clarity",
+      "owner": "catalog_ui.open_database / poll",
+      "evidence": "All four native first/saved light/dark cases",
+      "finding": "Original worker preserves responsiveness and Cancel; Opening phase visible but activity and elapsed absent after1.1s.",
+      "disposition": "Separate queued Implement child after B1."
+    }
+  ],
+  "visual_review": {
+    "level": "source_component",
+    "method": "reviewer_heuristic",
+    "acceptance": "not accepted: progress gaps remain",
+    "reference": "U2A first-run card and original creation activity/elapsed/Cancel; UI_AND_DATA_DESIGN progress and consistency review",
+    "comprehension": "Native names Opening and Cancel, but lacks continuing liveness/elapsed. Export retains old ready/no-database text during blocked read, misleading about current state.",
+    "hierarchy": "U2A two first-run choices retained; loaded-empty density stays U2C. No new layout verdict beyond delayed feedback.",
+    "recovery": "Native Cancel retains accepted publication; original executor drains on ordinary Close for all8. Export cannot process cancellation while synchronous read blocks.",
+    "limitation": "First captures have missing-font glyphs; retained as unsuitable text review. Readable rerun uses explicit Segoe UI. No native binary, novice study, larger-viewport regression or product fix claim."
+  },
+  "update_check": "up_to_date26.1021.31345 build21828",
+  "next": "SUITE-06U2B1 Implement",
+  "limits": [
+    "Synthetic delayed I/O, not measured real-library latency",
+    "Folder/file choices substituted; original visible commands and Refresh used",
+    "No runtime patch, deployment, binary build or public push"
+  ]
+}

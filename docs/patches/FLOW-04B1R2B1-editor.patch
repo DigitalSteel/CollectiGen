@@ -1,0 +1,30 @@
+--- a/qt_app/image_data_editor.py
++++ b/qt_app/image_data_editor.py
+@@ -666 +666 @@
+-                 preparation_complete: bool=False):
++                 preparation_complete: bool=False,background_jobs=None):
+@@ -667,0 +668,3 @@
++        self._refinement_job_manager=(background_jobs if background_jobs is not None
++                                      else getattr(getattr(parent,"state",None),"jobs",None))
++        self._refinement_observation=None
+@@ -932,0 +936 @@
++        self.cancel_button=cancel_button
+@@ -3710,0 +3715,6 @@
++        if self._refinement_job_manager is not None:
++            from .refinement_observation import EditorRefinementObservation
++            if self._refinement_observation is None:
++                self._refinement_observation=EditorRefinementObservation(self,self._refinement_job_manager)
++            return self._refinement_observation.start(value,self._finish_active_tag_details)
++        # Legacy callers without a coordinator retain their existing source path.
+@@ -3712 +3722,7 @@
+-            entry,inputs,occurrences,snapshot=self._active_refinement_snapshot(value)
++            values=self._active_refinement_snapshot(value)
++        except (OSError,RuntimeError,ValueError) as error:
++            QMessageBox.warning(self,"Tag Details Need Review",str(error));return False
++        return self._finish_active_tag_details(value,*values)
++
++    def _finish_active_tag_details(self,value,entry,inputs,occurrences,snapshot):
++        try:
+@@ -7504,0 +7521,2 @@
++        observation=getattr(self,"_refinement_observation",None)
++        if observation is not None and observation.request_close():return

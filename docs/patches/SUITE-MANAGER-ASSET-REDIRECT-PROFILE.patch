@@ -1,0 +1,42 @@
+--- a/tools/prepare_manager_production_stage.py
++++ b/tools/prepare_manager_production_stage.py
+@@ -54,7 +54,8 @@
+     """Render only reviewed public JSON data into the fixed trusted template."""
+     required={'schema','trust_hex','trust_sha256','channel','transport_id','initial_prior',
+         'updater_sha256','stock_review_hex','stock_review_sha256'}
+-    if type(value) is not dict or set(value)!=required or value['schema']!=1:
++    if (type(value) is not dict or set(value) not in (required, required | {'asset_redirect_origins'})
++            or value['schema']!=1):
+         raise ValueError('exact_compiled_update_input_schema_required')
+     for data,pin in (('trust_hex','trust_sha256'),('stock_review_hex','stock_review_sha256')):
+         if type(value[data]) is not str or len(value[data])>2*1024*1024:
+@@ -75,14 +76,18 @@
+         if (not path.parts or path.is_absolute() or '..' in path.parts or ':' in spec['path'] or path.parts[0]!='Recovery'
+                 or type(spec['size']) is not int or spec['size']<=0 or not re.fullmatch('[0-9a-f]{64}',spec['sha256'])):
+             raise ValueError('compiled_prior_recovery_scope_required')
+-    # No CDN origins are qualified by this schema; stock redirects remain held.
++    origins=value.get('asset_redirect_origins',[])
++    if type(origins) is not list or origins not in ([], ['https://release-assets.githubusercontent.com']):
++        raise ValueError('exact_manager_asset_redirect_origin_required')
++    policy='ReleaseTransportPolicy('+repr(tuple(origins))+')' if origins else 'ReleaseTransportPolicy()'
++    transport_id=value['transport_id'] + ('-github-cdn-v1' if origins else '')
+     return ('# Reviewed build-bound public inputs; no runtime enrollment.\n'
+         'from core.component_release_transport import ComponentReleaseTransport, ReleaseTransportPolicy\n'
+         'from core.manager_update_host import CompiledManagerUpdateProfile, QualifiedStockReview\n'
+         'PROFILE = CompiledManagerUpdateProfile(\n'
+         '    trust_bytes=bytes.fromhex('+repr(value['trust_hex'])+'),\n'
+         '    trust_sha256='+repr(value['trust_sha256'])+',\n'
+-        '    channel='+repr(value['channel'])+', transport_id='+repr(value['transport_id'])+', opener=ComponentReleaseTransport(ReleaseTransportPolicy()),\n'
++        '    channel='+repr(value['channel'])+', transport_id='+repr(transport_id)+', opener=ComponentReleaseTransport('+policy+'),\n'
+         '    initial_prior='+repr(prior if include_prior else None)+',\n'
+         '    updater_sha256='+repr(value['updater_sha256'])+',\n'
+         '    native_review=QualifiedStockReview(bytes.fromhex('+repr(value['stock_review_hex'])+'), '+repr(value['stock_review_sha256'])+'))\n')
+@@ -94,6 +99,8 @@
+     if ((include_prior and mapping_sha256 is None) or
+             mapping_sha256 is not None and not re.fullmatch('[0-9a-f]{64}',mapping_sha256)):
+         raise ValueError('sealed_qualification_mapping_pin_required')
++    if 'asset_redirect_origins' in value:
++        raise ValueError('sealed_qualification_asset_redirects_forbidden')
+     validated=dict(value,transport_id='github-release-assets-https')
+     template=render_compiled_update_config(validated,include_prior=include_prior)
+     return template.replace('from core.component_release_transport import ComponentReleaseTransport, ReleaseTransportPolicy\n','').replace(

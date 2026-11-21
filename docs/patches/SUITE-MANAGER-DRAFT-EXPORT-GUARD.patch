@@ -1,0 +1,35 @@
+--- a/core/generation_saved_work.py
++++ b/core/generation_saved_work.py
+@@ -348,14 +348,19 @@
+         raise OSError("Draft copy read-back failed.")
+ 
+ 
+-def export_selected_saved_work(storage_root, kind, item_path, destination, *, cancelled=None):
++def export_selected_saved_work(storage_root, kind, item_path, destination, *, selected_digest=None, cancelled=None):
+     """Export one managed item to an explicitly chosen new path without replacing it."""
+     source = _checked_managed_path(storage_root, kind, item_path)
+     destination = Path(destination).absolute()
+     _assert_unredirected(destination)
+     if callable(cancelled) and cancelled():
+         raise InterruptedError("Saved-work export was cancelled.")
+-    value = _load(kind, source)
++    if kind == "drafts":
++        value, digest = load_plan_with_digest(source)
++        if selected_digest is not None and digest != selected_digest:
++            raise ValueError("The selected draft changed. Refresh the list and choose it again before exporting.")
++    else:
++        value = _load(kind, source)
+     if source == destination or destination.exists():
+         raise ValueError("Choose a new export filename; the existing file is preserved.")
+     if callable(cancelled) and cancelled():
+--- a/qt_app/generation_saved_work_dialog.py
++++ b/qt_app/generation_saved_work_dialog.py
+@@ -625,7 +625,7 @@
+         if not path: return
+         self._run("Export selected saved item",
+             lambda cancelled: export_selected_saved_work(self.storage_root, self.kind,
+-                item["path"], path, cancelled=cancelled),
++                item["path"], path, selected_digest=item.get("content_digest"), cancelled=cancelled),
+             lambda _path: self.status.setText(
+                 "Selected setup exported and verified; local source and omission details were not included."
+                 if self.kind == "recipes" else "Selected item exported and verified."

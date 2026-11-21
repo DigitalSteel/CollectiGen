@@ -1,0 +1,46 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -25,7 +25,13 @@
+         heading = QLabel("Review a training package")
+         heading.setObjectName("sectionTitle")
+         layout.addWidget(heading)
+-        note = QLabel("Review the verified package for manual handoff. Krea 2 LoRA packages also get a registered-base check. Training cannot start here.")
++        guidance = ["Review the verified package for manual handoff."]
++        if registry_path is not None:
++            guidance.append("Krea 2 LoRA packages also get a registered-base check.")
++        if dataset_verifier is not None:
++            guidance.append("SDXL LoRA packages can be checked with Verify SDXL Dataset.")
++        guidance.append("Training cannot start here.")
++        note = QLabel(" ".join(guidance))
+         note.setWordWrap(True)
+         layout.addWidget(note)
+         self.status = QLabel("Checking the selected package…")
+@@ -71,10 +77,15 @@
+                            and configuration.target_model_family.casefold() == "sdxl"
+                            and configuration.output_kind == "lora")
+             if "collection_version" not in verification.manifest and not sdxl_review:
+-                raise ValueError("Choose a collection-bound package or a Krea 2 LoRA package.")
++                available = ["a collection-bound package"]
++                if registry_path is not None:
++                    available.append("a Krea 2 LoRA package")
++                if self._dataset_verifier is not None:
++                    available.append("an SDXL LoRA package")
++                raise ValueError("Return to Applications and choose " + " or ".join(available) + ".")
+             return verification, configuration, None
+         if registry_path is None:
+-            raise ValueError("Krea 2 review requires the admitted model registry.")
++            raise ValueError("Krea 2 review needs an admitted model registry. Return to Applications and choose a package supported in this session.")
+         report = KreaTrainingCompatibilityService().report(
+             verification, ModelResourceRegistry(registry_path), should_cancel=self._cancel.is_set,
+         )
+--- a/suite_core/manager/window.py
++++ b/suite_core/manager/window.py
+@@ -551,7 +551,7 @@
+             self._close_after_krea_review = False
+             self.krea_training_review_button = compact_action(QPushButton("Review Training Package…"))
+             self.krea_training_review_button.setVisible(not view.synthetic and (krea_registry_path is not None or dataset_verifier is not None))
+-            self.krea_training_review_button.setToolTip("Verify a selected package for manual handoff. Krea 2 also checks the registered base.")
++            self.krea_training_review_button.setToolTip("Verify a selected package for manual handoff and see which checks are available.")
+             self.krea_training_review_button.clicked.connect(self.open_krea_training_review)
+             self.generate_plan_button = compact_action(QPushButton("Plan an Image…"))
+             self.generate_plan_button.setVisible(not view.synthetic and normal_entry_session is not None)

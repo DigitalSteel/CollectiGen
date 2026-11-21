@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "journey_id": "ingest-import-review-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/ingest_add_batch_dialog.py": "40d144ad8d592f8bd8cef33c28d95f8471491ceeea0a159cd63c12b185a04d9c",
+    "qt_app/ingest_import_dialog.py": "1c7bb96a9c81bb3032d040c33b32baf08f4cb769e83738c7a3e0ac5e0574eb7f",
+    "qt_app/help_content.py": "a73ff724b56898742da6d1c577686aaa5c566d7a18d0bfbe0137eb3ab4bb1aff",
+    "qt_app/learning_help_search.py": "f691960032c5d68e6ea77f69f58312703a2e06fc0b8ce08967e711e81a74f81e",
+    "resources/learning/bundled_topics.json": "64a2e8412cda7cc562f4556a29d93967850994710d4c6e1d6b1ebea8ad8f58a2",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "6ec843aac87fd9be816d327bc411f1b4ef7a73801a352e1b43e2dfa4c55fc40a",
+    "tests/test_learning_ingest_import_review_ui.py": "0bb4c08c67ddce399732489e2ca4a6367a982fa384758cb50d6a786a104f8857",
+    "core/ingest_add_batch.py": "e811459f2dbe1ff1d06c62a34c759b8abe11d3cb49efaf39453ff9768e6a3cd1",
+    "core/ingest_import.py": "5a53aaabc22c28194849937fe81a69a24836f439bf525822729ca375c98e5f3a",
+    "core/verified_transfer.py": "e55284db266b036bc4ef5da1bbdea5cc8260ce15b379011890253c9c540ed08c",
+    "core/library_profiles.py": "494945434d31c231a05a0cab7a423fa5edbc02edc20f28895440b3b2cd90501b",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "tests/test_learning_bundled_topics.py": "0a6041dff24049264fe32720bf4763706f5af9b5cb84366c5a201dce44029809",
+    ".tmp/lrn-full/g61a/capture.py": "4cd213732cd0d8e98212036311b74460982013fe7f46fb93d4d0f3fda66b1964"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "saved-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-saved/01_default.png": "538c1f35d40fa51a8f617677870e4bd345f42892cf96492e68cc97f49b5c0155",
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-saved/02_reviewed.png": "abfe1183822504b4d47fd7db61ac38259d86461bfa39cf91001e7270377372f4",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-saved/01_default.png": "64d9f896e39c9a611ed2cf5d8ee252058b0d3b23de24ee7fbf2b71c32602840a",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-saved/02_reviewed.png": "f550e14b8ed2b35b3487e3bcb50f7e237f77283ea8a16c10b0e85e0aa79677e8"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Choose how exact new or saved image families enter Ingest while retaining original scope and recovery authority.",
+        "terms": "Copy versus Move,ready versus duplicate/held/unsupported,completed versus unstarted versus uncertain saved work are distinct.",
+        "next_action": "Review destination,method,exact paths and readiness;settle reading then deliberately choose current owner action.",
+        "consequences": "Reviewed component result/choice only here;actual transfer,source removal,discard,receipt updates and Undo unexecuted.",
+        "progress": "Static supplied plan/batch states;one delayed Help representative shows local scope,Elapsed1s and active unknown-total activity.",
+        "completion": "Dark functional Help/hold/retry;light layout/choice capture only. Exact reviewed state retained.",
+        "recovery": "Held saved families cannot continue/discard;reading refusal preserves choice before assignment and never replays. Actual transfer recovery separate.",
+        "primary_action": "Review Remaining Images;Discard Unstarted Selection separate",
+        "action_placement": "Saved summary Help row and import destination-card Help row;original method,table,disclosure,pager,boundary and action rails retained.",
+        "action_label_outcome": "Review Remaining opens later review;Continue Remaining keeps saved method;new Copy/Move labels match selected method;discard/finish are distinct saved choices.",
+        "action_reason": "Ready scope and boundary checkbox gate Add;fixed saved method disabled;uncertain saved attempts expose Close only.",
+        "secondary_distinction": "Reading notes and Help are independent;selected preview row does not narrow the whole ready scope;Discard selection is not file deletion.",
+        "keyboard_scaling": "F1,method keyboard,disclosures,Find,scroll,Return;Windows1920x1080logical/DPR2/SegoeUI10,both themes. General font/accessibility/novice acceptance open.",
+        "visual_clutter": "Two secondary Help entries fit unchanged owner layouts. Shared Library/reader density,cohort punctuation and existing unfilled intake action rails remain H/UI-06 review limits."
+      },
+      "first_run_semantics": "Real named review widgets with canonical synthetic records,isolated profile and forbidden stores/planners/transfer engines. Not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual entry/parent/source/transfer/recovery/native/package/novice and cohort editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "import-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-import/01_default.png": "b583299add5faa7a9ccbafa53dbfad8f202fa28d3d96693165a9b3288951124f",
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-import/02_reviewed.png": "b9e65c5bea70d0281c5a71b85953694d0b585fd75e20cd57ba1e3c2c4d803517",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-import/01_default.png": "ad166d8d27e2b835fbec8f3c4a953141b554f8616aea90cbfa3f5aa4c26102ee",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-import/02_reviewed.png": "f4d6594235cb5b935fa49ea0bd2d4f605f79cf8063350c84ed25f66154111510"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Choose how exact new or saved image families enter Ingest while retaining original scope and recovery authority.",
+        "terms": "Copy versus Move,ready versus duplicate/held/unsupported,completed versus unstarted versus uncertain saved work are distinct.",
+        "next_action": "Review destination,method,exact paths and readiness;settle reading then deliberately choose current owner action.",
+        "consequences": "Reviewed component result/choice only here;actual transfer,source removal,discard,receipt updates and Undo unexecuted.",
+        "progress": "Static supplied plan/batch states;one delayed Help representative shows local scope,Elapsed1s and active unknown-total activity.",
+        "completion": "Dark functional Help/hold/retry;light layout/choice capture only. Exact reviewed state retained.",
+        "recovery": "Held saved families cannot continue/discard;reading refusal preserves choice before assignment and never replays. Actual transfer recovery separate.",
+        "primary_action": "Copy Ready Images or Move Ready Images,matching selected method",
+        "action_placement": "Saved summary Help row and import destination-card Help row;original method,table,disclosure,pager,boundary and action rails retained.",
+        "action_label_outcome": "Review Remaining opens later review;Continue Remaining keeps saved method;new Copy/Move labels match selected method;discard/finish are distinct saved choices.",
+        "action_reason": "Ready scope and boundary checkbox gate Add;fixed saved method disabled;uncertain saved attempts expose Close only.",
+        "secondary_distinction": "Reading notes and Help are independent;selected preview row does not narrow the whole ready scope;Discard selection is not file deletion.",
+        "keyboard_scaling": "F1,method keyboard,disclosures,Find,scroll,Return;Windows1920x1080logical/DPR2/SegoeUI10,both themes. General font/accessibility/novice acceptance open.",
+        "visual_clutter": "Two secondary Help entries fit unchanged owner layouts. Shared Library/reader density,cohort punctuation and existing unfilled intake action rails remain H/UI-06 review limits."
+      },
+      "first_run_semantics": "Real named review widgets with canonical synthetic records,isolated profile and forbidden stores/planners/transfer engines. Not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual entry/parent/source/transfer/recovery/native/package/novice and cohort editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "fixed-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-fixed/01_default.png": "1c7f417bc3a6e2b67d74c3fb02c4c6ae068fb890845d20559d6b91766ddc162e",
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-fixed/02_reviewed.png": "838c1de3dbb33b72b1f9f7a2c6402e589c6b0c3bd6d2293ac3f2800572e8afad",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-fixed/01_default.png": "aafd8ecf7bbc21557b8c742d77a83212f16988f0c17266ce3bdcff7e1e85de1f",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-fixed/02_reviewed.png": "9a6df2b9bad613623f2d72941a252ac83cfdaf00a9f88a1cea5dd4414cddcb26"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Choose how exact new or saved image families enter Ingest while retaining original scope and recovery authority.",
+        "terms": "Copy versus Move,ready versus duplicate/held/unsupported,completed versus unstarted versus uncertain saved work are distinct.",
+        "next_action": "Review destination,method,exact paths and readiness;settle reading then deliberately choose current owner action.",
+        "consequences": "Reviewed component result/choice only here;actual transfer,source removal,discard,receipt updates and Undo unexecuted.",
+        "progress": "Static supplied plan/batch states;one delayed Help representative shows local scope,Elapsed1s and active unknown-total activity.",
+        "completion": "Dark functional Help/hold/retry;light layout/choice capture only. Exact reviewed state retained.",
+        "recovery": "Held saved families cannot continue/discard;reading refusal preserves choice before assignment and never replays. Actual transfer recovery separate.",
+        "primary_action": "Continue Remaining Images with saved Move method fixed",
+        "action_placement": "Saved summary Help row and import destination-card Help row;original method,table,disclosure,pager,boundary and action rails retained.",
+        "action_label_outcome": "Review Remaining opens later review;Continue Remaining keeps saved method;new Copy/Move labels match selected method;discard/finish are distinct saved choices.",
+        "action_reason": "Ready scope and boundary checkbox gate Add;fixed saved method disabled;uncertain saved attempts expose Close only.",
+        "secondary_distinction": "Reading notes and Help are independent;selected preview row does not narrow the whole ready scope;Discard selection is not file deletion.",
+        "keyboard_scaling": "F1,method keyboard,disclosures,Find,scroll,Return;Windows1920x1080logical/DPR2/SegoeUI10,both themes. General font/accessibility/novice acceptance open.",
+        "visual_clutter": "Two secondary Help entries fit unchanged owner layouts. Shared Library/reader density,cohort punctuation and existing unfilled intake action rails remain H/UI-06 review limits."
+      },
+      "first_run_semantics": "Real named review widgets with canonical synthetic records,isolated profile and forbidden stores/planners/transfer engines. Not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual entry/parent/source/transfer/recovery/native/package/novice and cohort editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "shared-guide-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-guide/01_help_00.png": "71c4c6703f5993f8251155f82063bd74da775a31a0642137ca6919229362270c",
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-guide/01_help_01.png": "ec885f7bb717bdea90b73de249aaf8cd55da9d939ba16a46d9844db3064fcb6b",
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-guide/01_help_02.png": "8569568bd9962841838bdef7033182ad6d8cec1223040fb81e2ef6859e054624",
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-guide/01_help_03.png": "92564528c0203f4165cd341f529582fdbd0ec3fcdb43f09e2faa6fc9eb37ef0d",
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-guide/01_help_04.png": "5e1cc602e6a6d84b840cc6c216d03d4dd135836f76aaabb8e83ee851d82e9782",
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-guide/02_reader_00.png": "416d62f04b9a43d2198415b22f1b1a1ad349020b30fe9bb27bc298a4e43fd8ca",
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-guide/02_reader_01.png": "0d4817ed88bf02e698e064d179f925c7705ce48feccbc48c041cf9ae5a8a332a",
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-guide/02_reader_02.png": "55212a626c69cca1f5925910bea6f4667509d23c92014ebed3aa1dd19780de77",
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-guide/02_reader_03.png": "ff02fed0b24562201f0e83427f22df231d942fd4a6d016cda805aead53ac43ef",
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-guide/02_reader_04.png": "bd9ef8f7caec4a67f0e3becee331ecb789de70d9b487e4967c5095eef0d18a3c",
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-guide/02_reader_05.png": "a287c3af68d8ade9225a94eee9d3f59aa9c6e97762bc4a9149fd07350a29c6d8",
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-guide/02_reader_06.png": "8064cfbab252f9ba5f92b015e9af45fd28e23c85fd6bb969c7c4b1b35b24d2c8",
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-guide/02_reader_07.png": "695b72b89022dd26b787c9b739fdafa7e4a94602da51c087fd5f1ae78dd56c00",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-guide/01_help_00.png": "18633db86bb880ac8af979fbda36472c936fd6412415fefcada4395055d5ed67",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-guide/01_help_01.png": "50dab9d1b6eed1ea019f5834c9570b89cc7fe0af61a9f752a6e05c72b03db686",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-guide/01_help_02.png": "3b3dbceffb191dc55f3d2121ce52088c09015e1088368c333f011d0f7c65c907",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-guide/01_help_03.png": "8c9d067cf5d9b73b1412a56f2680448bd7e30a92f212a893358ebf3d444b5df2",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-guide/01_help_04.png": "7367b4b1c32949b3b96dfd8315f363697e13fc56fd4dbdea8272390ed733fbaf",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-guide/02_reader_00.png": "3304aa1a86d9b5ae0035782fd065efd96f76e4971d07262360cb0c6025c9c4ee",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-guide/02_reader_01.png": "6eab5d5a544e2cb80b647a8eb442f40dfbfb17ad2de22d1af15e90cbf6679cd5",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-guide/02_reader_02.png": "d2936175e86232236061b16ba38daeaca24e84f553cf2262648aa3ee5a42fdea",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-guide/02_reader_03.png": "49f8bf090a37679d379e4eb1314d584765c0e8853d308ed95ab4e3bd3be6871c",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-guide/02_reader_04.png": "23db36f40186b74ddd5539261788223f994de2b12869a8bb28cf465b260c6631",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-guide/02_reader_05.png": "234a50f9672cd7721c285be6a6095559d62f65dc9d5e07e3e4da2b19d42df569",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-guide/02_reader_06.png": "05e6ccd597dfbabfc8df3aab5bc97d985f31a7b7b665d4fd1bd1d63f453815e6",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-guide/02_reader_07.png": "c64fbc800fe30a598696c5cf6b42aa57d1a592281011b2eca6e9593b1056625a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Choose how exact new or saved image families enter Ingest while retaining original scope and recovery authority.",
+        "terms": "Copy versus Move,ready versus duplicate/held/unsupported,completed versus unstarted versus uncertain saved work are distinct.",
+        "next_action": "Review destination,method,exact paths and readiness;settle reading then deliberately choose current owner action.",
+        "consequences": "Reviewed component result/choice only here;actual transfer,source removal,discard,receipt updates and Undo unexecuted.",
+        "progress": "Static supplied plan/batch states;one delayed Help representative shows local scope,Elapsed1s and active unknown-total activity.",
+        "completion": "Full guide/reader/Find/Return preserve reviewed import state in both themes.",
+        "recovery": "Held saved families cannot continue/discard;reading refusal preserves choice before assignment and never replays. Actual transfer recovery separate.",
+        "primary_action": "Close or Return to Library;no add operation.",
+        "action_placement": "Saved summary Help row and import destination-card Help row;original method,table,disclosure,pager,boundary and action rails retained.",
+        "action_label_outcome": "Review Remaining opens later review;Continue Remaining keeps saved method;new Copy/Move labels match selected method;discard/finish are distinct saved choices.",
+        "action_reason": "Ready scope and boundary checkbox gate Add;fixed saved method disabled;uncertain saved attempts expose Close only.",
+        "secondary_distinction": "Reading notes and Help are independent;selected preview row does not narrow the whole ready scope;Discard selection is not file deletion.",
+        "keyboard_scaling": "F1,method keyboard,disclosures,Find,scroll,Return;Windows1920x1080logical/DPR2/SegoeUI10,both themes. General font/accessibility/novice acceptance open.",
+        "visual_clutter": "Two secondary Help entries fit unchanged owner layouts. Shared Library/reader density,cohort punctuation and existing unfilled intake action rails remain H/UI-06 review limits."
+      },
+      "first_run_semantics": "Real named review widgets with canonical synthetic records,isolated profile and forbidden stores/planners/transfer engines. Not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual entry/parent/source/transfer/recovery/native/package/novice and cohort editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "import-failed-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-note/01_failed_note_holds_result.png": "78c3e5182ee816ed7594620593a6e8cec009a9c64d37522ba36ebb37e8cea6c5",
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-note/02_explicit_retry_ready.png": "cbb6e50f6cae778210c15a841b4d69c4219123554ce341eefdf195f75f646c55"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Choose how exact new or saved image families enter Ingest while retaining original scope and recovery authority.",
+        "terms": "Copy versus Move,ready versus duplicate/held/unsupported,completed versus unstarted versus uncertain saved work are distinct.",
+        "next_action": "Review destination,method,exact paths and readiness;settle reading then deliberately choose current owner action.",
+        "consequences": "Reviewed component result/choice only here;actual transfer,source removal,discard,receipt updates and Undo unexecuted.",
+        "progress": "Static supplied plan/batch states;one delayed Help representative shows local scope,Elapsed1s and active unknown-total activity.",
+        "completion": "Accepted only after explicit settled retry;Copy/Move,confirmation,page,row,details,canonical inputs and independent draft retained.",
+        "recovery": "Real synthetic failure retains note;exact readback then explicit owner retry only.",
+        "primary_action": "Save Note stores independent reading text;Add held.",
+        "action_placement": "Saved summary Help row and import destination-card Help row;original method,table,disclosure,pager,boundary and action rails retained.",
+        "action_label_outcome": "Review Remaining opens later review;Continue Remaining keeps saved method;new Copy/Move labels match selected method;discard/finish are distinct saved choices.",
+        "action_reason": "Ready scope and boundary checkbox gate Add;fixed saved method disabled;uncertain saved attempts expose Close only.",
+        "secondary_distinction": "Reading notes and Help are independent;selected preview row does not narrow the whole ready scope;Discard selection is not file deletion.",
+        "keyboard_scaling": "F1,method keyboard,disclosures,Find,scroll,Return;Windows1920x1080logical/DPR2/SegoeUI10,both themes. General font/accessibility/novice acceptance open.",
+        "visual_clutter": "Two secondary Help entries fit unchanged owner layouts. Shared Library/reader density,cohort punctuation and existing unfilled intake action rails remain H/UI-06 review limits."
+      },
+      "first_run_semantics": "Real named review widgets with canonical synthetic records,isolated profile and forbidden stores/planners/transfer engines. Not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual entry/parent/source/transfer/recovery/native/package/novice and cohort editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "import-delayed-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-search/01_waiting_search.png": "c817e7466120179847c9a5b12d1b99271735895b5409d7c6b744d3fbcd1d21b3",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-search/02_explicit_retry_ready.png": "2811f3d0a36f43205cf084e1222112a2c47cae8c54e8f4dc63ecc202209b8e1e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Choose how exact new or saved image families enter Ingest while retaining original scope and recovery authority.",
+        "terms": "Copy versus Move,ready versus duplicate/held/unsupported,completed versus unstarted versus uncertain saved work are distinct.",
+        "next_action": "Review destination,method,exact paths and readiness;settle reading then deliberately choose current owner action.",
+        "consequences": "Reviewed component result/choice only here;actual transfer,source removal,discard,receipt updates and Undo unexecuted.",
+        "progress": "Local Help scope,Elapsed1s,unknown-total activity;cancel/drain,no replay.",
+        "completion": "Accepted only after explicit settled retry;Copy/Move,confirmation,page,row,details,canonical inputs and independent draft retained.",
+        "recovery": "Held saved families cannot continue/discard;reading refusal preserves choice before assignment and never replays. Actual transfer recovery separate.",
+        "primary_action": "Cancel Search remains responsive;Add held.",
+        "action_placement": "Saved summary Help row and import destination-card Help row;original method,table,disclosure,pager,boundary and action rails retained.",
+        "action_label_outcome": "Review Remaining opens later review;Continue Remaining keeps saved method;new Copy/Move labels match selected method;discard/finish are distinct saved choices.",
+        "action_reason": "Ready scope and boundary checkbox gate Add;fixed saved method disabled;uncertain saved attempts expose Close only.",
+        "secondary_distinction": "Reading notes and Help are independent;selected preview row does not narrow the whole ready scope;Discard selection is not file deletion.",
+        "keyboard_scaling": "F1,method keyboard,disclosures,Find,scroll,Return;Windows1920x1080logical/DPR2/SegoeUI10,both themes. General font/accessibility/novice acceptance open.",
+        "visual_clutter": "Two secondary Help entries fit unchanged owner layouts. Shared Library/reader density,cohort punctuation and existing unfilled intake action rails remain H/UI-06 review limits."
+      },
+      "first_run_semantics": "Real named review widgets with canonical synthetic records,isolated profile and forbidden stores/planners/transfer engines. Not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual entry/parent/source/transfer/recovery/native/package/novice and cohort editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "saved-readiness-and-paging-branches",
+      "capture_pins": {
+        ".tmp/lrn-full/g61a/visual01/captures/dark-ingest-review-branches/last-page-duplicate.png": "26e9f452dd5bf218971ef42d623bb0f26d6cf8a25499b98d2cd396578fb466e7",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-branches/action-held-both.png": "b4fe798ae854db3087220548e93a61ef9f2fd5014fb37b92e2b77a496b023b91",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-branches/action-held-copy.png": "829badc3be7dacc2cf42ab75e463a0d8dc3d1250bfcfa21e55a9022386e272fe",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-branches/action-held-empty.png": "934d0b427a2275158843b7823db7d6b490b5567f30ac970a371096ec2e5de975",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-branches/action-held-move.png": "1024045ca72d1158f42707bf70bd2d695f41289eacd79a1701f1d8fd1aa19473",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-branches/saved-discard.png": "b0b501fd14ef4ca20ef921995522380ad65be8c7f816840ced2ed5c9de7f22a9",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-branches/saved-finish.png": "4aa0766be82f373c3ee5261400810d687a546477cbc7ac3c330b91e46f3ca600",
+        ".tmp/lrn-full/g61a/visual01/captures/light-ingest-review-branches/saved-held.png": "645d0d39a48ae6e82515c837dc6e5e3191c5163e671126b802bca0ee3bd65a54"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Choose how exact new or saved image families enter Ingest while retaining original scope and recovery authority.",
+        "terms": "Copy versus Move,ready versus duplicate/held/unsupported,completed versus unstarted versus uncertain saved work are distinct.",
+        "next_action": "Review destination,method,exact paths and readiness;settle reading then deliberately choose current owner action.",
+        "consequences": "Reviewed component result/choice only here;actual transfer,source removal,discard,receipt updates and Undo unexecuted.",
+        "progress": "Static supplied plan/batch states;one delayed Help representative shows local scope,Elapsed1s and active unknown-total activity.",
+        "completion": "Action-specific readiness,unsupported/duplicate display and251-row paging retained. No files transferred or selections actually discarded.",
+        "recovery": "Held saved families cannot continue/discard;reading refusal preserves choice before assignment and never replays. Actual transfer recovery separate.",
+        "primary_action": "Discard/finish return choices only;held saved family offers Close;no-ready action disabled.",
+        "action_placement": "Saved summary Help row and import destination-card Help row;original method,table,disclosure,pager,boundary and action rails retained.",
+        "action_label_outcome": "Review Remaining opens later review;Continue Remaining keeps saved method;new Copy/Move labels match selected method;discard/finish are distinct saved choices.",
+        "action_reason": "Ready scope and boundary checkbox gate Add;fixed saved method disabled;uncertain saved attempts expose Close only.",
+        "secondary_distinction": "Reading notes and Help are independent;selected preview row does not narrow the whole ready scope;Discard selection is not file deletion.",
+        "keyboard_scaling": "F1,method keyboard,disclosures,Find,scroll,Return;Windows1920x1080logical/DPR2/SegoeUI10,both themes. General font/accessibility/novice acceptance open.",
+        "visual_clutter": "Two secondary Help entries fit unchanged owner layouts. Shared Library/reader density,cohort punctuation and existing unfilled intake action rails remain H/UI-06 review limits."
+      },
+      "first_run_semantics": "Real named review widgets with canonical synthetic records,isolated profile and forbidden stores/planners/transfer engines. Not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual entry/parent/source/transfer/recovery/native/package/novice and cohort editorial acceptance incomplete."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "import-delayed-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Local Help scope,Elapsed1s,active unknown-total activity,cancel/drain,no replay.",
+      "phase_scope_before_wait": "Search local Help,All local guides.",
+      "elapsed_evidence": "1100ms held worker and Elapsed1s assertion.",
+      "activity_evidence": "Existing active indeterminate progress;no invented total.",
+      "responsiveness": "tests/test_learning_ingest_import_review_ui.py::test_import_representative_delayed_search_cancels_without_replay",
+      "cancellation": "tests/test_learning_ingest_import_review_ui.py::test_import_representative_delayed_search_cancels_without_replay",
+      "failure_retry": "tests/test_learning_ingest_import_review_ui.py::test_import_representative_delayed_search_cancels_without_replay",
+      "completion": "tests/test_learning_ingest_import_review_ui.py::test_import_representative_delayed_search_cancels_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Original Add Images entry,parent admission,current-source/hash/profile/boundary revalidation,actual copy/move/discard/receipt/Undo/recovery",
+    "Native/package/private/shared source composition,hardware/font/accessibility and independent novice acceptance",
+    "Separate cohort editorial review remains pending;comma spacing/reading density and existing intake action emphasis remain incomplete"
+  ],
+  "unique_focused_cases": 18,
+  "retained_files": {
+    ".tmp\\lrn-full\\g61a\\frozen.json": "1f062a0287b62c6e84ceff3deb5745ed8321bc3a3ff6f3cb7b81e25458973340",
+    ".tmp\\lrn-full\\g61a\\constructor-admission.xml": "a7c62b6764116f0a17519729f3273dd73433d0b44fe753822da5b8d5c77f8fa0",
+    ".tmp\\lrn-full\\g61a\\focused-01.xml": "09fb6a3ae8f64c929c6704f8ab7d44371ae33afa2926f912cd2fbff9a5232672",
+    ".tmp\\lrn-full\\g61a\\focused-02.xml": "36adf08089b6c154776eccbbd830c738c2a31b75af417cfbb7134d8fe889daa1",
+    ".tmp\\lrn-full\\g61a\\source-proof.json": "77cb8e327b8bca952977a9eeaa1f46bf77c73d26ee00009e966effcfc3302ef8",
+    ".tmp\\lrn-full\\g61a\\recovery.json": "b7e6f350d5c8cc90281aedbe592d0587f634a0314894094f88744879e706fc98",
+    ".tmp\\lrn-full\\g61a\\visual01\\RESULT.json": "5ad452db6e9e23179f4d67095cb6a1915bb473f5f3aed001691415660b293ecb"
+  },
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "existing layout/editorial limitation",
+      "screen": "Shared guide/Library/reader and intake action rail",
+      "evidence": "50captures reviewed in9sheets. Owner Help fits. Shared reader viewport is short;guide comma spacing is compressed in places;existing review/discard/add controls use neutral/default rails rather than filled primary styling.",
+      "disposition": "Deduplicate under existing cohort editorial/shared-layout acceptance. No broad layout rewrite or unrelated owner takeover;full novice/editorial criterion remains incomplete."
+    },
+    {
+      "owner": "LRN-01G61A",
+      "severity": "synthetic evidence boundary",
+      "screen": "Import family rows,saved batch and privacy disclosure",
+      "evidence": "Canonical descriptors contain symbolic paths,hashes/sizes/receipts and synthetic role declarations;no original files,profiles,journal or transfer engine used.",
+      "disposition": "Presentation/choice/readiness evidence only;not actual duplicate proof,family eligibility,boundary admission,successful copy/move/discard or recovery."
+    }
+  ],
+  "capture_document_boundary": "Execution source pins exclude later documentary reconciliation;original RESULT retains its pre-reconciliation document snapshot.",
+  "execution_pins": {
+    ".tmp\\lrn-full\\g61a\\execution.json": "f56fcd00421927a4c5e2c117881c25a979cb569f022f9b12185d7945f23ff3a4"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "Two source joins and fixed-method branch;18unique post-change passes,18Windows cases/50reviewed captures. Three pre-edit constructor admissions separate. One H5 snapshot update;36oldUI files unchanged/no reruns. Full original/parent/transfer/native/package/novice/editorial/recovery acceptance incomplete.",
+    "report_pins": {
+      ".tmp\\lrn-full\\g61a\\visual01\\RESULT.json": "5ad452db6e9e23179f4d67095cb6a1915bb473f5f3aed001691415660b293ecb"
+    },
+    "reviewed_pins_sha256": "43527dbbb4096359924b01475368276d3314751cb0ea1e8c5ee3b516d49dffaf"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "SUITE-06D2D2C3A1A",
+  "phase": "Evaluate",
+  "status": "done_bounded_source_diagnostic",
+  "rows": {
+    "qt": {
+      "runtime": {
+        "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+        "executable": "D:\\CollectiGen-Dev\\.venv\\Scripts\\python.exe",
+        "pyside": "6.11.2",
+        "qt": "6.11.2",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "case": "qt",
+        "folder": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c3a1a-picker-20261027-1\\empty-subject",
+        "api": "Parentless stock QFileDialog.open, not historical parented static exec",
+        "environment": {
+          "APPDATA": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c3a1a-picker-20261027-1\\qt\\APPDATA",
+          "LOCALAPPDATA": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c3a1a-picker-20261027-1\\qt\\LOCALAPPDATA",
+          "USERPROFILE": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c3a1a-picker-20261027-1\\qt\\USERPROFILE",
+          "TEMP": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c3a1a-picker-20261027-1\\qt\\TEMP",
+          "TMP": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c3a1a-picker-20261027-1\\qt\\TMP",
+          "QT_QPA_PLATFORM": "windows"
+        }
+      },
+      "exit": {
+        "code": 0,
+        "original_handle_until_exit": true,
+        "forced": false
+      },
+      "picker_result": {
+        "event": "picker_finished",
+        "elapsed": 85.969,
+        "result": 0,
+        "selected_empty_subject": false
+      },
+      "heartbeats_recorded": 96
+    },
+    "native": {
+      "runtime": {
+        "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+        "executable": "D:\\CollectiGen-Dev\\.venv\\Scripts\\python.exe",
+        "pyside": "6.11.2",
+        "qt": "6.11.2",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "case": "native",
+        "folder": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c3a1a-picker-20261027-1\\empty-subject",
+        "api": "Parentless stock QFileDialog.open, not historical parented static exec",
+        "environment": {
+          "APPDATA": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c3a1a-picker-20261027-1\\native\\APPDATA",
+          "LOCALAPPDATA": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c3a1a-picker-20261027-1\\native\\LOCALAPPDATA",
+          "USERPROFILE": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c3a1a-picker-20261027-1\\native\\USERPROFILE",
+          "TEMP": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c3a1a-picker-20261027-1\\native\\TEMP",
+          "TMP": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c3a1a-picker-20261027-1\\native\\TMP",
+          "QT_QPA_PLATFORM": "windows"
+        }
+      },
+      "exit": {
+        "code": 0,
+        "original_handle_until_exit": true,
+        "forced": false
+      },
+      "picker_result": {
+        "event": "picker_finished",
+        "elapsed": 221.574,
+        "result": 0,
+        "selected_empty_subject": false
+      },
+      "heartbeats_recorded": 178
+    }
+  },
+  "evidence_pins": {
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/qt/runtime.json": "0d1b7c43c557a6ed5ff9ac2fe5f53a1446a7054e6ea740df544f48deed9a1d11",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/qt/launch.json": "6f928ef49113ecfcb3490bfdc4c46c11b2aa9e2585421cba484065fb6d32cb11",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/qt/exit.json": "2418f4ad637745b989a74753709a55ddce40a3942776909aefe713c9015dd93d",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/qt/events.json": "12bd56becc64ae9b25a6586365b3087b8299b92206f5c381250f396e7fc9c7bb",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/qt/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/qt/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/qt/start.jpg": "54c21ff04a7bca255eef0e87054b5428baa47f9fa552eb287170678961c0181c",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/qt/dialog.jpg": "312edbd9401989734d7603fa08efa56d48081aeadc320946127000ca1520d0f0",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/qt/cancel-return.jpg": "6c61b824081c19652dd54d85c8e90d89b06ac6ef481aa7416ffe229b141b17cd",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/native/runtime.json": "5441bbd92385af2e128830d549d3b1e885516f88ef87b92c4a2a0c53c3135230",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/native/launch.json": "f77c74d4c7f9e0914ad9acaf104f8be43c79de78d92acb2d62596e62e2cbb0bb",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/native/exit.json": "2418f4ad637745b989a74753709a55ddce40a3942776909aefe713c9015dd93d",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/native/events.json": "0d3d38a0e1677421ff5d1d823a23ac20c27ae5038d0aa0c7c13db03c5fdd5908",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/native/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/native/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/native/start.jpg": "a1ef1605e71b71432a7ce96dab0d1d6f4fee36fb22ec1535c496e0e18d70d932",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/native/dialog.jpg": "b33d9d8ee3fb51813de78351424e9e3dfd434df8b62865af19e7cf12d6b3bcad",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/native/cancel-return.jpg": "4601b10b1b65d661b4b64d7b0e2084f9ec170e4949ddd8fe1bd67cc88c7d5065",
+    ".tmp/suite06d2d2c3a1a-20261027/picker_probe.py": "a8189b0bf53c90c778d93c1cba425170611c647f4374c40ae3c3097a2d9baa56",
+    ".tmp/suite06d2d2c3a1a-20261027/run_probe.py": "69f3d5ffe93c473dcb71614c4a7ab49acfb03ecdb3ae63683dd06fb793759787",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/qt/typed.jpg": "957965122f14d312f4370b52ff74de367c8281e10ee94747a7726283948a3d40",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/qt/dialog-tree.txt": "b64fe79268ca68c15ba2f740eb8b8d4df5dd992969dec1ed052be1fc8aa3aad0",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/native/field-error.txt": "4e561c42ff0a0e26d7c820ebbc3b298fa876d023359e57b94131fbd42f7e6677",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/native/dialog-fields.txt": "d989cf15438a03dbb91030ee80028e620fd4074c3b923d2c842d3800f7347f64",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/native/indexed-cancel-navigated-up.jpg": "aa2d2f51b90417188b748ab394be01b36c1cf41b70db24c7c63134ba06ec2f85",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/native/indexed-cancel-observation.txt": "eeafc6b9281a64118863a28322a5bf163f951a79d66875a4d31b301a17979b25",
+    ".tmp/release-work/suite06d2d2c3a1a-picker-20261027-1/native/cancel-return-tree.txt": "c7003fa148914ee7d28379144e5b221bf56730206f090e87119ffd28107d8bae",
+    "docs/STOCK_QT_PICKER_COMPARISON.md": "31d6fb76628fdc916d4abb3c8397746954c1b018fa5d0876421f4a3e68667b1c"
+  },
+  "helper": {
+    "api": "Computer Use sky window2",
+    "skill_package": "26.1021.31345",
+    "physical_helper_binary_pin": "Not exposed by supported resolver; no binary identity claim",
+    "module_alias": "@oai/sky"
+  },
+  "app_update": {
+    "status": "up_to_date",
+    "version": "26.1021.31345",
+    "build": "21828"
+  },
+  "findings": [
+    "Qt dialog exact field/Cancel/normal exit passed",
+    "Native settable field rejected set_value; indexed Cancel navigated Up instead",
+    "Native region-relative screenshot Cancel returned normally; parent-offset point was rejected before correction",
+    "Both creator handles returned0; empty subject remains empty"
+  ],
+  "scope_limits": [
+    "Parentless QFileDialog.open differs from historical parented static getExistingDirectory",
+    "Native field typing not verified",
+    "Helper index mismatch and coordinate result do not prove historical cause or prescribe product change",
+    "No CollectiGen imports, catalog selection, failed-fixture access, forced stop, managed dependency change or public push"
+  ],
+  "next": "SUITE-06D2D2C3A1B source-only parented/static native picker comparison using corrected captured-region input; no failed-fixture reuse."
+}

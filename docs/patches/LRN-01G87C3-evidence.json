@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G87C3",
+  "phase": "bounded planning deliverable complete;page execution blocked",
+  "base_commit": "625ff64d3bbfbfb8e2091f916786272fd51fe12f",
+  "source_boundaries": [
+    {
+      "file": "qt_app/knowledge_page.py",
+      "sha256": "6c2bb264cac544d799de2f74bbdc6bb4353c47a95725422d1faec347946f6c85",
+      "class": "KnowledgePage",
+      "class_exact_HEAD": false,
+      "line": 2274,
+      "methods": {
+        "__init__": {
+          "exact_HEAD": false,
+          "line": 2292
+        },
+        "_build": {
+          "exact_HEAD": false,
+          "line": 2421
+        },
+        "_build_tag_category_workbench": {
+          "exact_HEAD": false,
+          "line": 2462
+        },
+        "_populate_knowledge_more_menu": {
+          "exact_HEAD": false,
+          "line": 3203
+        },
+        "_open_system_knowledge_maintenance": {
+          "exact_HEAD": true,
+          "line": 3559
+        },
+        "open_function": {
+          "exact_HEAD": true,
+          "line": 3587
+        },
+        "_return_from_system_knowledge_maintenance": {
+          "exact_HEAD": true,
+          "line": 3622
+        }
+      }
+    },
+    {
+      "file": "qt_app/image_tag_batch_dialog.py",
+      "sha256": "b0b46932df0ed455d362bcba87dd36961423de2d289aa42589d23fc73c408499",
+      "class": "ImageTagBatchDialog",
+      "class_exact_HEAD": true,
+      "line": 31,
+      "methods": {}
+    },
+    {
+      "file": "qt_app/image_tag_removal_dialog.py",
+      "sha256": "0cac04cf8cfeee5e2497ec6a711077d6e2f693649174b59c31e40dd0871e9c3c",
+      "class": "ImageTagRemovalDialog",
+      "class_exact_HEAD": true,
+      "line": 26,
+      "methods": {}
+    }
+  ],
+  "input_sha256": {
+    "qt_app/knowledge_page.py": "6c2bb264cac544d799de2f74bbdc6bb4353c47a95725422d1faec347946f6c85",
+    "qt_app/knowledge_promotion_dialog.py": "0fd2dbe9ab9c34a9fc223d5f96b28fcc2768667af1376a3143d8ff42b07724c6",
+    "qt_app/image_tag_batch_dialog.py": "b0b46932df0ed455d362bcba87dd36961423de2d289aa42589d23fc73c408499",
+    "qt_app/image_tag_removal_dialog.py": "0cac04cf8cfeee5e2497ec6a711077d6e2f693649174b59c31e40dd0871e9c3c",
+    "docs/LEARNING_IMAGE_TAG_BATCH_PLAN.json": "077ec078ba9a7122a61aeee03186d5dd279213d39fe50ffdd984bee489575d85",
+    "docs/LEARNING_CONTEXT_PROGRESS_CURRENT.json": "551cd22b8cf2a6857ae4d807dd53b82ef0d0dde35c918942df6eaccbd97e9043"
+  },
+  "entry_trace": [
+    "KnowledgePage.__init__",
+    "KnowledgePage._build",
+    "KnowledgePage._build_tag_category_workbench",
+    "KnowledgePage._populate_knowledge_more_menu",
+    "KnowledgePage._open_system_knowledge_maintenance",
+    "KnowledgePage.open_function",
+    "SystemKnowledgeMaintenanceWidget.open_scope"
+  ],
+  "blocker": "Actual visible entry traverses unowned changed constructor/build/workbench/menu methods. Clean handoff methods do not close that transitive source boundary. Retain exact producer ownership/checkpoint before executing this page;do not copy those dirty methods or construct a substitute and claim page entry.",
+  "isolation_requirements": [
+    "Fresh synthetic context and explicit original-page preparation,with all constructor recovery/initialization inputs and downstream services bound to newly created stores. No production default copy,user catalog,Local Only or retained fixture.",
+    "Normal non-standalone page route only:standalone branch omits this controller and cannot qualify the visible Knowledge Actions menu.",
+    "Prove Tag Details factory cannot be invoked;do not use held factory,Root/Reader/native launch or enrollment/probe paths.",
+    "Dedicated stock pool with exact task cleanup;logical terminal is not physical drain. Preserve existing shutdown/drain owner and do not infer native Close from the controller tests."
+  ],
+  "frozen_execution_criteria": [
+    "After producer source closure,enter through real visible Knowledge Actions and Safe Fixes command. Show exact scope/header and controller;exercise no-write scan and visible return restoring prior navigation/filter/selection.",
+    "Use real safe-fix modal and Help/F1/Library/Find/Return. Refused dirty-note or active-search completion retains scope/checks and requires deliberate retry;no queued intent.",
+    "Only fresh flat synthetic stores for original scan/subset save;assert exact Saved readback,backup/recovery identity,consumed-row clearing and returning page refresh. Retain failed evidence.",
+    "Changed saved inputs refuse before writes;Cancel makes no writes. Delayed operation keeps responsive honest activity and blocks competing entry;Close cannot detach active work.",
+    "Review affected light/dark 1080p page-entry/reading/return/busy/failure states against the current journey. Physical drain,production,scale,AT,novice,native and package require their own evidence."
+  ],
+  "reused_evidence": {
+    "G87A": "37 guard cases/8 frames",
+    "G87B": "13 guidance/corpus cases/30 frames",
+    "G87C1": "13 connected synthetic cases/20 frames",
+    "G87C2": "13 activity cases/16 frames"
+  },
+  "tests_executed": 0,
+  "application_imports": 0,
+  "selection": [
+    {
+      "candidate": "G87C page entry",
+      "disposition": "blocked by the exact unowned source methods above"
+    },
+    {
+      "candidate": "G80 selected-image Tag batch and removal",
+      "disposition": "existing plan already covers both;unchanged execution-scope producer closure dependency. Do not create another child or repeat runtime checks."
+    },
+    {
+      "candidate": "CharacterRecordEditorDialog",
+      "disposition": "retain prior source-ownership hold;not adopted"
+    },
+    {
+      "candidate": "KnowledgePromotionDialog",
+      "disposition": "distinct unreviewed role;class AST matches HEAD. Freeze G88A component guard child;actual promotion/publication remain excluded."
+    }
+  ],
+  "owner_snapshot": "Related roadmap chat notLoaded,last turn completed;retained unresolved ownership remains held. Read-only snapshot;no messages or process interference.",
+  "limits": "Planning/source inspection only. C3A blocked;retained fixtures untouched;no resets,probes,Root/Reader trials,actual promotion,private reads,exports,deployment,push or acceptance claim. Full LRN remains active.",
+  "next": "G88A:implement isolated future-defaults review reading/intent guards using in-memory candidate DTOs and an intercepted service. Do not poll unchanged G87/G80 holds."
+}

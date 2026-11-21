@@ -1,0 +1,43 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "bbb43a5c22a41522631751966080a10cf708b9f6f95f83492131d3bf05a72607",
+  "runner": ".tmp/lrn-f09/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-f09/final-validation-20261102T200322Z/captures/light-link-alias/00_optional_alias_review.png": "761771fa5f91efd72e832b3d3b79728a224a28b54a9a8d843309f44822b5a3d3",
+    ".tmp/lrn-f09/final-validation-20261102T200322Z/captures/dark-link-alias/00_optional_alias_review.png": "bcf838d730db8ad3ac31ee93cd6d836b5f49437286bd8d1c2eb2966c0c51541c",
+    ".tmp/lrn-f09/final-validation-20261102T200322Z/captures/light-link-alias/01_linked_outcome.png": "90884afe26f79eca2fd10e461e98537bb8bcdded497fadedbbf4a6b07a7ac033",
+    ".tmp/lrn-f09/final-validation-20261102T200322Z/captures/dark-link-alias/01_linked_outcome.png": "d4478f4884e66fc079b0f551a32492454a86881edac07b6648fb4f47c196cd57",
+    ".tmp/lrn-f09/final-validation-20261102T200148Z/captures/light-link/01_linked_outcome.png": "4223b4d840a7a8f96caf500a6871a0638d74e0c31e5a9cf895fc9b0fa3fbec5b",
+    ".tmp/lrn-f09/final-validation-20261102T200148Z/captures/dark-link/01_linked_outcome.png": "d395a87a49d9f207a0a210359c98ba0b26be823f20762850a7780713f7a59621",
+    ".tmp/lrn-f09/final-validation-20261102T200148Z/captures/light-create/00_original_create_record.png": "7477cccd79ead7fed463a4fda5dff70996b2cc3c11b197bebf2045c1f50ce32b",
+    ".tmp/lrn-f09/final-validation-20261102T200148Z/captures/dark-create/00_original_create_record.png": "4db56ec2dfd4e6bcd58c146ac59476abdc5bc14187c47daf3dcd9aa89cfa67af",
+    ".tmp/lrn-f09/final-validation-20261102T200148Z/captures/light-create/01_created_record_outcome.png": "90884afe26f79eca2fd10e461e98537bb8bcdded497fadedbbf4a6b07a7ac033",
+    ".tmp/lrn-f09/final-validation-20261102T200148Z/captures/dark-create/01_created_record_outcome.png": "d4478f4884e66fc079b0f551a32492454a86881edac07b6648fb4f47c196cd57",
+    ".tmp/lrn-f09/final-validation-20261102T200733Z/captures/light-collision/00_owned_identity_refusal.png": "eac2d7283079640ef3c85c428abb0a918707955654fab3d36fe78726efa02c4e"
+  },
+  "result_pins": {
+    ".tmp/lrn-f09/final-validation-20261102T200148Z/junit.xml": "cf299f3ebb3a1c901a25944c0ea09d598aadf247b58ffa06e9041eb484a849c3",
+    ".tmp/lrn-f09/final-validation-20261102T200322Z/junit.xml": "4987e7a13bd16a9acc3b7c8bb84299fe77167e4d841c26b30d35643861645cb0",
+    ".tmp/lrn-f09/final-validation-20261102T200733Z/junit.xml": "da6117f270e1b46979a1276a52c271f57761ae88f621eefcffa5c5a46cac34f4"
+  },
+  "tests": [
+    "tests/test_learning_character_continuation_ui.py::test_saved_tag_links_through_real_bridge_then_optional_alias",
+    "tests/test_learning_character_continuation_ui.py::test_saved_tag_original_character_create_continuation",
+    "tests/test_learning_character_continuation_ui.py::test_saved_boundaries_survive_independent_alias_or_link_refusal",
+    "tests/test_learning_character_continuation_ui.py::test_saved_tag_only_branches_dispatch_no_character_transaction",
+    "tests/test_learning_character_continuation_ui.py::test_detached_setup_service_preserves_exact_designation",
+    "tests/test_learning_character_continuation_ui.py::test_tag_context_keeps_values_but_ignores_qobject_traversal_order",
+    "tests/test_learning_character_continuation_ui.py::test_preferred_name_collision_cancel_preserves_saved_character_link"
+  ],
+  "runs": [
+    ".tmp/lrn-f09/final-validation-20261102T195630Z/run.json",
+    ".tmp/lrn-f09/final-validation-20261102T195813Z/run.json",
+    ".tmp/lrn-f09/final-validation-20261102T195935Z/run.json",
+    ".tmp/lrn-f09/final-validation-20261102T200030Z/run.json",
+    ".tmp/lrn-f09/final-validation-20261102T200148Z/run.json",
+    ".tmp/lrn-f09/final-validation-20261102T200322Z/run.json",
+    ".tmp/lrn-f09/final-validation-20261102T200733Z/run.json"
+  ],
+  "reuse": "18distinct passes:15affected-cohort cases,2failed-only caller-refresh cases,1frozen preferred-name collision negative. Earlier test bodies are AST-identical after adding the final case."
+}

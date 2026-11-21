@@ -1,0 +1,20 @@
+{
+  "id": "GEN-02B",
+  "level": "Published runtime member and current caller evidence",
+  "component": "collectigen.generate",
+  "version": "0.1.0-alpha.1",
+  "source_commit": "1d7d9b40e57de6bfe5a219b8fe6ee767a7201d79",
+  "release_id": 449001119,
+  "runtime_sha256": "219569299ae68071659282ac7f85d237458c4bdfe520bf7e02f7433ec93624e0",
+  "runtime_members": {
+    "_internal/qt_app/generation_saved_work_dialog.py": "08fdb8a60e314e99f4389fcab3c763a9412298043c0a27977dc8690a3abb20dd",
+    "_internal/suite_core/workflow_modules/controllers.py": "a8cd830e35d3bec9b8c5641e772ec0b2685bacbfd289641f42f443a89ef1a58a",
+    "_internal/qt_app/generation_workflow.py": "18b50f39885bf95fdadc7085f15e4537e14d461f0a294da0b4c3b130c5ab2e2d"
+  },
+  "comparison": "The three published runtime members match their frozen build inputs and source companion byte for byte. The shared dialog is identical to the 0.7.9 reviewed file, including all three _can_transfer_file checks. The independently launched Generate saved-setup controller supplies a same-session callback and checks the current state again after the browser returns.",
+  "prior_source_and_runtime_review": "docs/patches/GEN-02B-079-DELIVERY-RECONCILIATION.json",
+  "current_release_evidence": "docs/patches/SUITE-12-QUALIFIED-MODULE-DELIVERY.json",
+  "application_launched": false,
+  "installed_swarm_modal_acceptance_complete": false,
+  "next_action": "When the native execution boundary permits, verify ordinary setup review and both late-return cases in the installed Generate module. Reuse the passing source checks. No new package is needed for this binding."
+}

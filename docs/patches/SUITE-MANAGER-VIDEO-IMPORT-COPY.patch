@@ -1,0 +1,79 @@
+--- a/qt_app/video_generation_workflow.py
++++ b/qt_app/video_generation_workflow.py
+@@ -17,19 +17,22 @@
+ from shiboken6 import isValid
+ 
+ 
+-def choose_video_generation_draft(parent):
++def choose_video_generation_draft(parent, *, import_copy=False):
+     """Select and read one explicit saved file before adding a video workspace."""
+     host = _host(parent)
+     scoped = getattr(host.state, "generation_data_root", None) is not None
+     directory = (_generation_data_root(host) if scoped else USER_DATA_DIR) / "video_generation"
++    if import_copy and (not scoped or getattr(host.state, "generation_runtime_allowed", True)):
++        raise ValueError("Import a copy from Manager's offline video workspace.")
++    title = "Import a copy of a video draft" if import_copy else "Open video draft"
+     path, _ = QFileDialog.getOpenFileName(
+-        parent, "Open video draft", str(directory),
++        parent, title, str(directory),
+         "Video draft (*.json)",
+     )
+     if not path:
+         return None
+     try:
+-        target = scoped_video_draft_path(directory, path) if scoped else Path(path).absolute()
++        target = scoped_video_draft_path(directory, path) if scoped and not import_copy else Path(path).absolute()
+         request = load_video_draft(target)
+         dialog = open_video_generation_workspace(
+             parent, initial_request=request, draft_label=Path(path).name,
+@@ -49,6 +52,8 @@
+         "Video draft needs attention\n"
+     ):
+         footer.show_message("")
++    if import_copy and dialog is not None:
++        dialog.status.setText("Draft opened as a copy. Choose Save Draft to keep a new copy in Manager.")
+     return dialog
+ 
+ 
+--- a/suite_core/manager/window.py
++++ b/suite_core/manager/window.py
+@@ -576,6 +576,7 @@
+             for label, action in (
+                 ("Plan a Video…", self.open_video_plan),
+                 ("Open Video Draft…", lambda: self.open_video_plan(reopen=True)),
++                ("Import Video Draft Copy…", lambda: self.open_video_plan(import_copy=True)),
+             ):
+                 button = compact_action(QPushButton(label))
+                 button.setVisible(not view.synthetic and normal_entry_session is not None)
+@@ -1324,7 +1325,7 @@
+             if path and not self.close_policy.pending:
+                 open_generation_workspace(self, paths=(Path(path),), remix=True, force_new=True)
+ 
+-        def open_video_plan(self, *, reopen=False):
++        def open_video_plan(self, *, reopen=False, import_copy=False):
+             if self.generation_state() is None or self._video_draft_picker_open:
+                 return
+             from qt_app.video_generation_workflow import (
+@@ -1335,6 +1336,9 @@
+             if current is not None:
+                 current.show()
+                 current.raise_()
++                if import_copy:
++                    current.status.setText("Close this draft before importing another video draft copy.")
++                    return
+                 if reopen:
+                     self._video_draft_picker_open = True
+                     try:
+@@ -1343,10 +1347,10 @@
+                         self._video_draft_picker_open = False
+                         self.clear_video_picker_close_notice()
+                 return
+-            if reopen:
++            if reopen or import_copy:
+                 self._video_draft_picker_open = True
+                 try:
+-                    video = choose_video_generation_draft(self)
++                    video = choose_video_generation_draft(self, import_copy=True) if import_copy else choose_video_generation_draft(self)
+                 finally:
+                     self._video_draft_picker_open = False
+                     self.clear_video_picker_close_notice()

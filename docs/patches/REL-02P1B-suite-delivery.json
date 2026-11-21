@@ -1,0 +1,90 @@
+{
+  "frozen": {
+    "owner": "REL-02P1B",
+    "parent": "REL-02P1",
+    "base": "d6ec9e5df257f9305956b9215693d48459f9fd6d",
+    "owned": [
+      "docs/CODEX_EXECUTION_POLICY.md",
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1B-suite-delivery.json"
+    ],
+    "request": "Ensure packaged/versioned downloadable update follow-through applies to anything still pending across CollectiGen suite",
+    "phase": "Suite-wide planning/coverage and existing review-policy integration",
+    "criteria": [
+      "Every unchecked canonical roadmap ID and non-resolved/status-missing bug has explicit delivery profile and existing owner-area routing",
+      "Distinguish declared component binding from unresolved actual host;never invent components or readiness",
+      "Preserve original task status/criteria,ownership,private-only outcomes and planning/research scope",
+      "Apply current/future packaged delivery in canonical policy and the existing automation without changing cadence/target/notification preferences",
+      "Validate exact coverage/current criterion hashes and scoped docs/owned diff;no app tests or release/installation claims"
+    ],
+    "reuse": "tools.roadmap_slice canonical parser;existing19-area suite-harness catalog;existing package-first contract and verified release baseline;no new scheduler,updater or test engine",
+    "routing": "Single coordinator;metadata/docs and existing automation only",
+    "exclusions": "No app/default/private/LocalOnly/signing key/model/fixture reads or writes;no new task/chat/automation;no Root/Reader/probe,package/version/release/auto-install or unrelated source change"
+  },
+  "status": "Passed suite-wide delivery coverage and existing review integration; product packages remain open",
+  "counts": {
+    "pending_roadmap": 182,
+    "explicit_nonresolved_bugs": 33,
+    "bug_status_gaps": 2,
+    "harness_areas": 19,
+    "existing_standalone_component_areas": 3,
+    "runtime_rows_needing_actual_host_binding": 154,
+    "rows_with_harness_component_declaration": 15
+  },
+  "profiles": {
+    "qualification": 3,
+    "runtime": 42,
+    "external": 24,
+    "suite_release": 3,
+    "guidance": 98,
+    "maintainer": 1,
+    "experiment": 4,
+    "research": 7
+  },
+  "source_snapshot": "Working canonical roadmap/backlog;no unrelated criterion text adopted into their files",
+  "application_tests": 0,
+  "new_packages_or_versions": 0,
+  "actual_installed_update": "Not performed",
+  "delivery_scope": "All182pending IDs plus33non-resolved/2status-gap bugs;existing source-only checkpoint follow-through retained",
+  "original_task_statuses": "Unchanged;only new bounded coverage child checked",
+  "private_data_access": false,
+  "validation": {
+    "status": "passed",
+    "exact_pending_ids": 182,
+    "exact_bug_rows": 35,
+    "original_criteria_and_unrelated_work_preserved": true,
+    "profiles_and_existing_harness_bindings_valid": true,
+    "automation": {
+      "id": "advance-collectigen-roadmap-hourly",
+      "before_prompt_sha256": "aaf9e3925339c24a7eb269539e71854616295411460bf284d0400abc968c0207",
+      "after_prompt_sha256": "fa0ab5b0355325117a3b64b88e5074a741e7f65af53ac0ae911ef2bc9bad7ef0",
+      "original_prefix_retained": true,
+      "schedule_status_name_target_unchanged": true,
+      "new_automations": 0,
+      "model_or_effort_change_requested": false,
+      "actual_prompt_readback": "passed"
+    },
+    "application_tests": 0
+  },
+  "documentation_audit": {
+    "status": "passed",
+    "files": 4,
+    "sha256": "d5611b0de54c5e967f8782fcbb535594c322fa1889c3f7bec28b62993c36a281"
+  },
+  "check_planner": {
+    "application_test_modules": 0,
+    "unmapped_metadata_paths": 2,
+    "disposition": "Snapshot and receipt validated directly; no application changes or application-test gate triggered"
+  },
+  "artifacts": {
+    "docs/CODEX_EXECUTION_POLICY.md": "1a0a78e522affd409da45191d5d073e8d50dc55f468e5df7c8745c68469d2a11",
+    "docs/ROADMAP.md": "796d525818212192e9abb82c4828d0f5fd6a73e5eaf0a3305d12c4739178f7fd",
+    "docs/PACKAGED_UPDATE_DELIVERY.md": "db42d7b877450259d193cd0e381c7dc999844fbaf570c99975e57d8bfaba1c4a",
+    "docs/SUITE_PENDING_DELIVERY.md": "fbb983711ac15528a4d764907c038e2db26eda6fbd6254c150dc5bba0a2f67eb",
+    "docs/SUITE_PENDING_DELIVERY.json": "ce9f13b33d1bb149751a4983a549d696bfe3a964c45e75a12bfce2883881ec52"
+  },
+  "next_action": "REL-02P1 exact completed-change/component candidate cohort with existing source/export, version, builder, signing, actual acceptance and release-readback gates; no protected trial inferred"
+}

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G93D1",
+  "review_kind": "controlled_source_integration",
+  "status": "bounded source complete;full journey partial",
+  "source_pins": {
+    "qt_app/training_workflow_controller.py": "fa54dd70c61f6421044449e5925f6a0085032d8027f1db548da17e2e293581b6",
+    "qt_app/training_checkpoint_export_dialog.py": "a33146a9e925dc2d74bcfd63dd35864e7573457b5cc9a5018244ba81bf6ec12c",
+    "tests/test_learning_checkpoint_shutdown_ui.py": "14e0310e8b567b0d34bef0edb119e04e93efab6bdd3d8a5d6cbe0b100f03c2e0",
+    "core/training_checkpoint_export.py": "5cf9ac90fdfd6083a1d05e167e6fcb01dc8a149715eae4973a9c45b72b51e604",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/learning_help_search.py": "37dab1e652e3f7ec519564b345a7cb82c292235d3bff5453587267738d33f65a",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "qt_app/dataset_page.py": "2b9b1a35f1e20feda4b1865275fe5b8e75d3690d5f179408147279eb839bc927",
+    "tests/test_training_workflow_controller.py": "62b559bbd6e86e745a6a992fb85803b24b6c19b0f1d4ce24dcf1feaa6bb5d8fa",
+    "tests/test_learning_checkpoint_export_outcomes_ui.py": "de0cf004f6feaeba74d57b0cc8a62a221c541b785d11d2eaaa1ec9ca21d76e52",
+    "tests/test_learning_checkpoint_export_completion_ui.py": "f3a64cd985559cc08afc2470c0929aec3702b6d46b9064625531bbfaec880489"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g93d1/source-proof.json": "f4640e5a28c0d92707ad44eb9eb24c1f675865ed4a43fca808ca04c4335be98a",
+    ".tmp/lrn-full/g93d1/results.xml": "43f25673ae6d49025f42f461bd88605f81fce0954e6f4329a32b4b103a0e908f",
+    ".tmp/lrn-full/g93d1/extra-results.xml": "cda459231c13e7a690f074f571378f6c81147b076bc7b5a8e53641384a785d3d"
+  },
+  "passing_case_identities": [
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_all_owned_reading_precedes_dirty_editor_effects"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_existing_dirty_editor_cancel_and_ready_forwarding_preserved"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_explicit_new_shutdown_rearms_after_abandonment"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_fallback_reading_guard_precedes_generic_editor_effects[collectigenLearningLibraryOwner]"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_fallback_reading_guard_precedes_generic_editor_effects[collectigenLearningSearchOwner]"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_idle_refusal_requires_explicit_shutdown_retry[collectigenLearningLibraryOwner]"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_idle_refusal_requires_explicit_shutdown_retry[collectigenLearningSearchOwner]"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_late_refusal_stops_polling_and_later_completion_cannot_revive_shutdown"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_new_owned_dialog_during_preflight_requires_fresh_request"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_new_shutdown_with_active_work_rearms_once_after_refusal"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_normal_idle_completion_notification_still_occurs"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_original_idle_controller_refusal_witness"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_original_late_controller_readiness_witness"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_owned_dialog_completion_and_physical_work_both_required"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_pending_timer_only_queries_state_until_original_close_completes"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_reading_error_and_reentrant_shutdown_fail_closed"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_refusal_query_error_abandons_without_retrying_task"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_refusal_query_remains_pure_even_if_reader_already_closed"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_synchronous_cancel_return_defers_ready_until_after_caller_connects[export]"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_synchronous_cancel_return_defers_ready_until_after_caller_connects[register]"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_synchronous_dirty_editor_finish_cannot_emit_early_readiness"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_timer_never_retries_reader_or_preflight"
+    },
+    {
+      "class": "tests.test_learning_checkpoint_shutdown_ui",
+      "case": "test_visible_owned_refusal_blocks_ready_without_physical_work"
+    }
+  ],
+  "prior_partial_UI_receipt": {
+    "docs/patches/LRN-01G93A2-review.json": "ec8bb4a9f9dbadfeab419933c2c6beb69d654ccbbac6d8fd71fa302e8699cae6"
+  },
+  "findings": "Original controller witnesses fail;23patched cases pass. Root global-preflight correction recorded;ordinary physical-work predicate and all old checkpoint methods unchanged. No new visible acceptance or original worker suite claimed.",
+  "report_pins": {
+    "docs/LEARNING_TRAINING_CHECKPOINT_EXPORT_PLAN.json": "82b9ce60eac2b42bf97543f4893ec26f156d61200a4a9be0b4f85f6aa4dfdd32"
+  },
+  "remaining": "B exact guidance/intents;C actual source/worker/export/recovery;D normal Root/Dataset/native/package/novice;C3A and retained fixtures unchanged."
+}

@@ -1,0 +1,613 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_family_bangs_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-14T19:30:00+00:00",
+  "research_source": {
+    "name": "Danbooru community wiki export",
+    "version": "2026-04-28",
+    "dataset_url": "https://huggingface.co/datasets/kierarkia/danbooru-wiki-2026",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "sha256": "a68a0da07dd233dafd3fe449af40a8687b1b8eb9cecfa912d10da78d31b3fb10",
+    "license": "WTFPL-2.0"
+  },
+  "selection": {
+    "description": "The fortieth already-categorized semantic-family pass reviews all 18 unresolved direct Bangs records and six maintained missing identities, including the adjacent front-braid boundary. It preserves useful fringe geometry while separating cut, arrangement, length, color, obstruction, and accessory context so suggestions and future training output do not detach a local hair property or invent a more specific style.",
+    "effective_tag_count": 20,
+    "effective_family_count": 20,
+    "exact_wiki_match_count": 21,
+    "ranked_tags": [],
+    "family_companion_tags": [
+      "braid",
+      "colored bangs",
+      "curtained hair",
+      "hair pulled back",
+      "hair slicked back",
+      "hair over eyes",
+      "hair over one eye",
+      "sidelocks"
+    ],
+    "reviewed_graph_anchors": [
+      "braid",
+      "colored bangs",
+      "curtained hair"
+    ],
+    "previously_reviewed_tags": [
+      "colored bangs",
+      "curtained hair"
+    ],
+    "source_less_tags": [
+      "dyed bangs"
+    ],
+    "missing_tag_additions": [
+      "center-flap bangs",
+      "wispy bangs",
+      "fanged bangs",
+      "front braid",
+      "loosely tucked bangs",
+      "v-bangs"
+    ],
+    "existence_review_candidates": [
+      "dyed bangs",
+      "medium bangs"
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "bangs",
+      "category": "bangs",
+      "notes": "Front hair hangs forward over some part of the forehead. Preserve this broad identity for imported evidence and search, but prefer a more precise Bangs Tag for suggestions and training output when the visible form is known."
+    },
+    {
+      "tag": "arched bangs",
+      "category": "bangs",
+      "notes": "The bangs curve upward into a clear arch over the middle of the forehead. A straight blunt edge seen from below and raised curtain-shaped sections are distinct."
+    },
+    {
+      "tag": "asymmetrical bangs",
+      "category": "bangs",
+      "notes": "One side of the bangs is visibly shorter, combed back, or otherwise arranged differently from the other. An ordinary side part or uniformly swept fringe is not enough."
+    },
+    {
+      "tag": "bangs pinned back",
+      "category": "bangs",
+      "notes": "An object or hand holds the bangs away from the forehead. Hair smoothly slicked back without a holder and the whole hairstyle being pulled back are distinct."
+    },
+    {
+      "tag": "blunt bangs",
+      "category": "bangs",
+      "notes": "Unparted bangs end in a conspicuously straight, sharply cut line across the forehead. Diagonal, swept, asymmetrical, and visibly uneven edges are distinct."
+    },
+    {
+      "tag": "braided bangs",
+      "category": "bangs",
+      "notes": "Some of the front hair that forms the bangs is visibly braided. A braid merely crossing the forehead from another part of the hairstyle uses its exact braid arrangement instead."
+    },
+    {
+      "tag": "choppy bangs",
+      "category": "bangs",
+      "notes": "The bangs separate into coarse sections with conspicuously large gaps of air between them. Finer, sparse strands with small gaps use wispy bangs."
+    },
+    {
+      "tag": "crossed bangs",
+      "category": "bangs",
+      "notes": "Two or more bang strands visibly overlap in crossing directions over the forehead. A single central lock or uncrossed parted bangs are distinct."
+    },
+    {
+      "tag": "cut bangs",
+      "category": "bangs",
+      "notes": "The fringe has deliberately uneven cut lengths or retains conspicuously longer uncut sections among shorter cut sections. Ordinary trimmed bangs and gap-based choppy bangs are distinct."
+    },
+    {
+      "tag": "diagonal bangs",
+      "category": "bangs",
+      "notes": "The lower edge of the bangs follows a deliberate diagonal line, becoming progressively longer toward one side. Loosely swept hair without a cut diagonal edge is distinct."
+    },
+    {
+      "tag": "double-parted bangs",
+      "category": "bangs",
+      "notes": "The bangs have two distinct parting points, usually leaving a separate central section and sections toward both sides. One ordinary part uses parted bangs.",
+      "replace_inline_parent": {
+        "from": "bangs",
+        "to": "parted bangs"
+      },
+      "remove_inline_implies": ["bangs"]
+    },
+    {
+      "tag": "dyed bangs",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Current colored-bangs alias status",
+        "version": "reviewed 2026-08-14",
+        "url": "https://safebooru.donmai.us/wiki_pages/colored_bangs",
+        "summary": "The maintained colored bangs page lists dyed_bangs as an alias. Preserve the separate shipped stable record only for compatibility and recoverable merge review."
+      },
+      "category": "uncategorized",
+      "notes": "A legacy wording now treated as another name for colored bangs. Preserve it for compatibility and explicit merge review only; use colored bangs for new annotation, suggestion, and training output."
+    },
+    {
+      "tag": "hair between eyes",
+      "category": "bangs",
+      "notes": "A central section of bangs reaches into the space between the eyes. It need not cover either eye, cross another strand, or be long enough to pass below the eyes."
+    },
+    {
+      "tag": "long bangs",
+      "category": "bangs",
+      "notes": "The bangs are unusually long and extend at least past eye level. This length alone does not determine whether one eye, both eyes, or neither eye is actually obscured."
+    },
+    {
+      "tag": "medium bangs",
+      "category": "uncategorized",
+      "notes": "A deprecated legacy length label with no stable boundary beyond generic bangs. Preserve it for compatibility and explicit merge review only; use bangs or a precise visible Bangs Tag instead."
+    },
+    {
+      "tag": "parted bangs",
+      "category": "bangs",
+      "notes": "The bangs divide at one clear point in the center or toward one side. Two distinct parting points use double-parted bangs; loosely directed hair without a clear gap uses swept bangs."
+    },
+    {
+      "tag": "short bangs",
+      "category": "bangs",
+      "notes": "The bangs end high enough to expose the forehead and fully show the eyebrows. Uneven mixed lengths and ordinary eyebrow-length bangs are distinct."
+    },
+    {
+      "tag": "swept bangs",
+      "category": "bangs",
+      "notes": "The bangs are loosely combed or directed toward one side without a sharply defined part. A clear part or a diagonal cut edge uses the corresponding more precise Tag."
+    },
+    {
+      "tag": "center-flap bangs",
+      "id": "center-flap_bangs",
+      "add": true,
+      "aliases": [
+        "centre-flap bangs"
+      ],
+      "category": "bangs",
+      "notes": "Both temple areas are cut, parted, or combed back, leaving a broad or blunt-ended central flap over the forehead. A tapered center lock or ordinary double part is distinct."
+    },
+    {
+      "tag": "wispy bangs",
+      "id": "wispy_bangs",
+      "add": true,
+      "aliases": [],
+      "category": "bangs",
+      "notes": "The bangs are noticeably sparse and divided into thin strands with small gaps about the width of the strands. Coarser sections with large gaps use choppy bangs."
+    },
+    {
+      "tag": "fanged bangs",
+      "id": "fanged_bangs",
+      "add": true,
+      "aliases": [],
+      "category": "bangs",
+      "notes": "One or both outer edges of the bangs extend into thin long tendrils that frame the face like fangs. Thicker locks originating from the sides or top use sidelocks."
+    },
+    {
+      "tag": "front braid",
+      "id": "front_braid",
+      "add": true,
+      "aliases": [],
+      "category": "braid",
+      "notes": "A braid is positioned across or along the front of the head near the forehead. Braided bangs require the braided hair itself to belong to the fringe, while crown braids continue around the head."
+    },
+    {
+      "tag": "loosely tucked bangs",
+      "id": "loosely_tucked_bangs",
+      "add": true,
+      "aliases": [],
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Current loosely tucked bangs definition",
+        "version": "reviewed 2026-08-14",
+        "url": "https://safebooru.donmai.us/wiki_pages/loosely_tucked_bangs",
+        "summary": "The maintained page defines very long uncut bangs tucked to the side while still hanging loosely over the face, distinct from a generic side-swept fringe."
+      },
+      "category": "bangs",
+      "notes": "Very long uncut bangs are tucked toward one side yet still hang loosely across part of the face. Ordinary swept bangs and fully secured bangs are distinct."
+    },
+    {
+      "tag": "v-bangs",
+      "id": "v-bangs",
+      "add": true,
+      "aliases": [],
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Current v-bangs definition",
+        "version": "reviewed 2026-08-14",
+        "url": "https://safebooru.donmai.us/wiki_pages/v-bangs",
+        "summary": "The maintained page defines a blunt-bangs variant whose edge lengthens toward a distinct central point, producing a visible V shape on the forehead."
+      },
+      "category": "bangs",
+      "notes": "Blunt bangs lengthen toward a distinct central point, forming a V-shaped lower edge on the forehead. A rounded arch, a loose center lock, and generic blunt bangs are broader or different."
+    }
+  ],
+  "relationships": [
+    {
+      "kind": "specificity",
+      "source": "arched bangs",
+      "targets": ["bangs"],
+      "reason": "The upward arch is a specific visible form of bangs."
+    },
+    {
+      "kind": "specificity",
+      "source": "asymmetrical bangs",
+      "targets": ["bangs"],
+      "reason": "The unequal left-right arrangement is a specific visible form of bangs."
+    },
+    {
+      "kind": "specificity",
+      "source": "bangs pinned back",
+      "targets": ["bangs"],
+      "reason": "The held-back state specializes bangs without identifying the holding object."
+    },
+    {
+      "kind": "specificity",
+      "source": "blunt bangs",
+      "targets": ["bangs"],
+      "reason": "The straight cut edge is a specific visible form of bangs."
+    },
+    {
+      "kind": "entailment",
+      "source": "braided bangs",
+      "targets": ["bangs", "braid"],
+      "reason": "The identity necessarily depicts both front fringe and visible braided hair."
+    },
+    {
+      "kind": "specificity",
+      "source": "choppy bangs",
+      "targets": ["bangs"],
+      "reason": "The coarse separated sections are a specific visible form of bangs."
+    },
+    {
+      "kind": "specificity",
+      "source": "crossed bangs",
+      "targets": ["bangs"],
+      "reason": "The overlapping front strands are a specific visible form of bangs."
+    },
+    {
+      "kind": "specificity",
+      "source": "cut bangs",
+      "targets": ["bangs"],
+      "reason": "The deliberately uneven cut pattern is a specific visible form of bangs."
+    },
+    {
+      "kind": "specificity",
+      "source": "diagonal bangs",
+      "targets": ["bangs"],
+      "reason": "The diagonal lower edge is a specific visible form of bangs."
+    },
+    {
+      "kind": "specificity",
+      "source": "double-parted bangs",
+      "targets": ["parted bangs"],
+      "reason": "Two distinct parting points specialize the broader single-or-unspecified parted form."
+    },
+    {
+      "kind": "specificity",
+      "source": "hair between eyes",
+      "targets": ["bangs"],
+      "reason": "The central between-eye placement is a specific visible arrangement of bangs."
+    },
+    {
+      "kind": "specificity",
+      "source": "long bangs",
+      "targets": ["bangs"],
+      "reason": "The past-eye length threshold specializes bangs without asserting eye occlusion."
+    },
+    {
+      "kind": "specificity",
+      "source": "parted bangs",
+      "targets": ["bangs"],
+      "reason": "The clear division is a specific visible arrangement of bangs."
+    },
+    {
+      "kind": "specificity",
+      "source": "short bangs",
+      "targets": ["bangs"],
+      "reason": "The above-eyebrow length threshold is a specific visible form of bangs."
+    },
+    {
+      "kind": "specificity",
+      "source": "swept bangs",
+      "targets": ["bangs"],
+      "reason": "The loose one-sided direction is a specific visible arrangement of bangs."
+    },
+    {
+      "kind": "specificity",
+      "source": "center-flap bangs",
+      "targets": ["bangs"],
+      "reason": "The retained central flap is a specific visible form of bangs."
+    },
+    {
+      "kind": "specificity",
+      "source": "wispy bangs",
+      "targets": ["bangs"],
+      "reason": "The sparse thin-strand construction is a specific visible form of bangs."
+    },
+    {
+      "kind": "specificity",
+      "source": "fanged bangs",
+      "targets": ["bangs"],
+      "reason": "The thin extended outer edges are a specific visible form of bangs."
+    },
+    {
+      "kind": "specificity",
+      "source": "front braid",
+      "targets": ["braid"],
+      "reason": "The front-of-head placement specializes a visible hair braid."
+    },
+    {
+      "kind": "specificity",
+      "source": "loosely tucked bangs",
+      "targets": ["long bangs"],
+      "reason": "The tucked but hanging construction necessarily retains unusually long bangs."
+    },
+    {
+      "kind": "specificity",
+      "source": "v-bangs",
+      "targets": ["blunt bangs"],
+      "reason": "The centered V edge is a documented variant of blunt bangs."
+    }
+  ],
+  "constraints": [
+    {
+      "id": "bangs.edge.blunt-asymmetrical.contrary",
+      "endpoints": ["blunt bangs", "asymmetrical bangs"],
+      "scope": "same_character",
+      "label": "Contrary Bang Edge Arrangements",
+      "dimension": "bang_edge_arrangement",
+      "reason": "For the same character's reviewed fringe, a continuous straight unparted edge and the defined half-back asymmetrical arrangement are contrary values."
+    },
+    {
+      "id": "bangs.edge.blunt-swept.contrary",
+      "endpoints": ["blunt bangs", "swept bangs"],
+      "scope": "same_character",
+      "label": "Contrary Bang Edge Directions",
+      "dimension": "bang_edge_direction",
+      "reason": "For the same character's reviewed fringe, a continuous straight unparted edge and a loosely one-sided swept arrangement are contrary values."
+    }
+  ],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {
+      "subject": "bangs",
+      "field": "Automation",
+      "candidates": ["short bangs", "long bangs", "parted bangs"],
+      "reason": "The broad fringe identity is useful for search but cannot establish a length, edge, density, or arrangement subtype for suggestion or training output."
+    },
+    {
+      "subject": "arched bangs",
+      "field": "Related Tags",
+      "candidates": ["blunt bangs", "curtained hair"],
+      "reason": "An upward curve does not establish a straight cut edge or the raised-and-parted curtain construction."
+    },
+    {
+      "subject": "asymmetrical bangs",
+      "field": "Related Tags",
+      "candidates": ["parted bangs", "swept bangs"],
+      "reason": "Unequal sides may arise without a clear part or a uniformly swept one-sided direction."
+    },
+    {
+      "subject": "bangs pinned back",
+      "field": "Automation",
+      "candidates": ["hairclip", "hairband", "hair pulled back", "hair slicked back"],
+      "reason": "The held-back fringe does not identify the holder, and it remains distinct from whole-hair or holder-free swept-back styles."
+    },
+    {
+      "subject": "blunt bangs",
+      "field": "Automation",
+      "candidates": ["hime cut", "blunt ends"],
+      "reason": "A straight fringe edge does not establish the rest of a hime cut or justify a detached whole-hairstyle end-shape fact."
+    },
+    {
+      "subject": "braided bangs",
+      "field": "Related Tags",
+      "candidates": ["front braid", "crown braid"],
+      "reason": "Braided front fringe does not determine a braid's path across the forehead or around the crown."
+    },
+    {
+      "subject": "choppy bangs",
+      "field": "Related Tags",
+      "candidates": ["wispy bangs", "cut bangs"],
+      "reason": "Large gaps describe separation geometry, not sparse fine strands or a deliberately uneven cut-length pattern."
+    },
+    {
+      "subject": "crossed bangs",
+      "field": "Related Tags",
+      "candidates": ["hair between eyes"],
+      "reason": "Crossing strands need not create a single central section that reaches between the eyes."
+    },
+    {
+      "subject": "cut bangs",
+      "field": "Related Tags",
+      "candidates": ["choppy bangs", "diagonal bangs"],
+      "reason": "Mixed cut lengths do not require large air gaps or a single progressive diagonal edge."
+    },
+    {
+      "subject": "diagonal bangs",
+      "field": "Related Tags",
+      "candidates": ["asymmetrical bangs", "swept bangs"],
+      "reason": "A diagonal cut edge is not evidence that half the fringe is combed back or that the hair is loosely swept aside."
+    },
+    {
+      "subject": "double-parted bangs",
+      "field": "Related Tags",
+      "candidates": ["center-flap bangs"],
+      "reason": "Two parting points do not guarantee the broad or blunt-ended central section required for a center flap."
+    },
+    {
+      "subject": "dyed bangs",
+      "field": "Automation",
+      "candidates": ["colored bangs"],
+      "reason": "Visible color contrast supports colored bangs, but dyed bangs additionally requires evidence of artificial coloring; neither identity automatically rewrites to the other."
+    },
+    {
+      "subject": "hair between eyes",
+      "field": "Related Tags",
+      "candidates": ["long bangs", "hair over eyes", "hair over one eye"],
+      "reason": "Between-eye placement does not establish past-eye length or actual crossing of either eye."
+    },
+    {
+      "subject": "long bangs",
+      "field": "Related Tags",
+      "candidates": ["hair over eyes", "hair over one eye", "hair between eyes"],
+      "reason": "Past-eye length alone does not determine the fringe's horizontal placement or whether an eye is crossed or obscured."
+    },
+    {
+      "subject": "medium bangs",
+      "field": "Automation",
+      "candidates": ["bangs", "short bangs", "long bangs"],
+      "reason": "The deprecated label has no stable visual threshold and must not generate a broad replacement or an invented length classification automatically."
+    },
+    {
+      "subject": "parted bangs",
+      "field": "Related Tags",
+      "candidates": ["swept bangs", "middle part"],
+      "reason": "A fringe part is distinct from loose one-sided direction and does not establish that the entire hairstyle has a center part."
+    },
+    {
+      "subject": "short bangs",
+      "field": "Automation",
+      "candidates": ["forehead"],
+      "reason": "The length criterion should remain scoped to fringe annotation instead of manufacturing a detached anatomy label for training."
+    },
+    {
+      "subject": "swept bangs",
+      "field": "Related Tags",
+      "candidates": ["parted bangs", "diagonal bangs"],
+      "reason": "Loose direction does not establish a distinct parting gap or a deliberately cut diagonal edge."
+    },
+    {
+      "subject": "center-flap bangs",
+      "field": "Related Tags",
+      "candidates": ["double-parted bangs", "hair between eyes"],
+      "reason": "The center flap may overlap those placements, but neither a second part nor between-eye length is necessary in every depiction."
+    },
+    {
+      "subject": "wispy bangs",
+      "field": "Related Tags",
+      "candidates": ["choppy bangs"],
+      "reason": "Fine sparse strands and coarse sections with large gaps are separate density patterns rather than automatic co-tags."
+    },
+    {
+      "subject": "fanged bangs",
+      "field": "Related Tags",
+      "candidates": ["sidelocks"],
+      "reason": "Thin extensions of the fringe edges do not establish thicker locks originating from the sides or top of the hair."
+    },
+    {
+      "subject": "loosely tucked bangs",
+      "field": "Related Tags",
+      "candidates": ["swept bangs", "hair over one eye"],
+      "reason": "Tucked long fringe is a distinct construction and does not guarantee that it crosses or obscures an eye."
+    },
+    {
+      "subject": "v-bangs",
+      "field": "Related Tags",
+      "candidates": ["arched bangs", "hair between eyes"],
+      "reason": "A pointed V-shaped cut is not a rounded arch and need not extend into the space between the eyes."
+    }
+  ],
+  "identity_reviews": [
+    {
+      "tags": ["arched bangs", "blunt bangs"],
+      "decision": "keep_separate",
+      "reason": "A true upward arch and a straight blunt edge have different visible geometry; perspective alone should not merge them."
+    },
+    {
+      "tags": ["asymmetrical bangs", "parted bangs"],
+      "decision": "keep_separate",
+      "reason": "Unequal left-right styling does not require the clear division that defines parted bangs."
+    },
+    {
+      "tags": ["asymmetrical bangs", "swept bangs"],
+      "decision": "keep_separate",
+      "reason": "Half-back or unequal styling is distinct from a fringe loosely directed as a whole toward one side."
+    },
+    {
+      "tags": ["bangs pinned back", "hair pulled back"],
+      "decision": "keep_separate",
+      "reason": "One concerns only held bangs while the other draws most or all hair away from the face."
+    },
+    {
+      "tags": ["bangs pinned back", "hair slicked back"],
+      "decision": "keep_separate",
+      "reason": "Pinned bangs require a holder or hand, while slicked-back hair is maintained by its smooth close-to-scalp arrangement."
+    },
+    {
+      "tags": ["braided bangs", "front braid"],
+      "decision": "keep_separate",
+      "reason": "The first braids hair belonging to the fringe; the second describes a braid positioned across the front regardless of where its hair originates."
+    },
+    {
+      "tags": ["choppy bangs", "wispy bangs"],
+      "decision": "keep_separate",
+      "reason": "Coarse sections with large gaps and fine sparse strands with small gaps create different visible texture."
+    },
+    {
+      "tags": ["choppy bangs", "cut bangs"],
+      "decision": "keep_separate",
+      "reason": "Gap size and deliberately mixed cut lengths are independent visible properties even when both create an irregular fringe."
+    },
+    {
+      "tags": ["crossed bangs", "hair between eyes"],
+      "decision": "keep_separate",
+      "reason": "Crossing direction and central between-eye placement describe different geometry and may occur independently."
+    },
+    {
+      "tags": ["cut bangs", "diagonal bangs"],
+      "decision": "keep_separate",
+      "reason": "Mixed uneven strand lengths are distinct from one progressively sloped lower edge."
+    },
+    {
+      "tags": ["double-parted bangs", "center-flap bangs"],
+      "decision": "keep_separate",
+      "reason": "A center flap needs a broad or blunt middle section; double-parted bangs can leave a narrow tapered section instead."
+    },
+    {
+      "tags": ["dyed bangs", "colored bangs"],
+      "decision": "merge_candidate",
+      "reason": "The maintained colored-bangs authority explicitly aliases dyed_bangs to the same visual identity; preserve both stable records pending the recoverable merge workflow."
+    },
+    {
+      "tags": ["fanged bangs", "sidelocks"],
+      "decision": "keep_separate",
+      "reason": "Thin extensions of the fringe edges and thicker locks originating from the sides or top have different construction."
+    },
+    {
+      "tags": ["long bangs", "hair over eyes"],
+      "decision": "keep_separate",
+      "reason": "Length beyond eye level does not require the hair to cross both eyes, and eye-crossing hair need not meet the long-bangs threshold everywhere."
+    },
+    {
+      "tags": ["long bangs", "hair over one eye"],
+      "decision": "keep_separate",
+      "reason": "Past-eye length and crossing exactly one eye are independent visible properties."
+    },
+    {
+      "tags": ["medium bangs", "bangs"],
+      "decision": "merge_candidate",
+      "reason": "The deprecated zero-use page provides no medium-length criterion and redirects users to generic bangs; preserve both stable records pending recoverable merge review."
+    },
+    {
+      "tags": ["parted bangs", "swept bangs"],
+      "decision": "keep_separate",
+      "reason": "A clear parting gap and a loosely directed one-sided fringe have different annotation and generation effects."
+    },
+    {
+      "tags": ["short bangs", "long bangs"],
+      "decision": "keep_separate",
+      "reason": "Above-eyebrow and past-eye thresholds are distinct endpoints, while mixed-length fringe should use its exact additional form."
+    },
+    {
+      "tags": ["loosely tucked bangs", "swept bangs"],
+      "decision": "keep_separate",
+      "reason": "Tucked, very long uncut fringe is a specific construction rather than any loosely side-directed fringe."
+    },
+    {
+      "tags": ["v-bangs", "blunt bangs"],
+      "decision": "keep_separate",
+      "reason": "V-bangs preserve a useful pointed subtype within the broader straight-edged blunt-bangs family."
+    }
+  ]
+}

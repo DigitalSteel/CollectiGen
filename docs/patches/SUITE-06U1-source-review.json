@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "journey_id": "standalone-encyclopedia-first-setup",
+  "status": "accepted",
+  "level": "source_component",
+  "scope": "Changed enrollment stage-card presentation; whole journey/packaged acceptance stays partial.",
+  "source_pins": {
+    "suite_core/encyclopedia/root_recovery_ui.py": "b6862d9b7dcaba7163b4b4caf858baa4e51f906befb8b7c73dfc07fe681b70af",
+    "suite_core/tests/test_encyclopedia_setup_presentation_ui.py": "68e2034737b1836ff587e6807fe922e2aba5cd721f012c533c29a474a733ebb1",
+    "suite_core/tests/test_encyclopedia_enrollment_ui.py": "15641fd64b6fa00ec496dca51663b9de477485314a2560a2cec78c3385ffd566"
+  },
+  "artifact_pins": {},
+  "guide_sections": [
+    {
+      "path": ".tmp/suite06u1-review/guide.md",
+      "section": "## Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "start",
+      "capture_pins": {
+        ".tmp/suite06u1-review/start.png": "8ed27f86600de289e15f958215ee7b2d8d48f2530ffae574a154d07652580ac5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark100%; synthetic1280x720/1920x1080 work-area bounds, not native screen qualification",
+      "answers": {
+        "purpose": "Set up the Reader app while keeping tag databases separate.",
+        "terms": "Reader is the app; version and install status are separate from the selected database.",
+        "next_action": "Check for app is the relevant visible action for this state.",
+        "consequences": "Find a Reader; no earlier check or automatic install is implied.",
+        "progress": "One current stage and scoped status; activity/elapsed visible only during retained work.",
+        "completion": "The stage does not mark a selected but activated/pending Reader as healthy.",
+        "recovery": "Close/Cancel remain available during work; retry and disclosed diagnostic preserve original operations.",
+        "primary_action": "Check for app",
+        "action_placement": "Action row directly below its status card; Close stays at the far right.",
+        "action_label_outcome": "Check for app describes the immediate action, not a completed native result.",
+        "action_reason": "Find a Reader; no earlier check or automatic install is implied.",
+        "secondary_distinction": "Release notes and Details are disclosed below the ordinary action row.",
+        "keyboard_scaling": "Original tab order and stock controls retained; small and1080p work-area tests pass both themes at100%.",
+        "visual_clutter": "One card groups stage, status and progress; duplicate installed guidance removed; expert detail stays collapsed by default."
+      },
+      "first_run_semantics": "Find a Reader; no earlier check or automatic install is implied.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "decision",
+      "capture_pins": {
+        ".tmp/suite06u1-review/decision.png": "1386a7a34c395b5082d3b44a2d53a10fb4b2212ca7ee46b6578ce6ea0ab4a4e9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light100%; synthetic1280x720/1920x1080 work-area bounds, not native screen qualification",
+      "answers": {
+        "purpose": "Set up the Reader app while keeping tag databases separate.",
+        "terms": "Reader is the app; version and install status are separate from the selected database.",
+        "next_action": "Install is the relevant visible action for this state.",
+        "consequences": "Review the available version before consent; catalogs remain separate.",
+        "progress": "One current stage and scoped status; activity/elapsed visible only during retained work.",
+        "completion": "The stage does not mark a selected but activated/pending Reader as healthy.",
+        "recovery": "Close/Cancel remain available during work; retry and disclosed diagnostic preserve original operations.",
+        "primary_action": "Install",
+        "action_placement": "Action row directly below its status card; Close stays at the far right.",
+        "action_label_outcome": "Install describes the immediate action, not a completed native result.",
+        "action_reason": "Review the available version before consent; catalogs remain separate.",
+        "secondary_distinction": "Release notes and Details are disclosed below the ordinary action row.",
+        "keyboard_scaling": "Original tab order and stock controls retained; small and1080p work-area tests pass both themes at100%.",
+        "visual_clutter": "One card groups stage, status and progress; duplicate installed guidance removed; expert detail stays collapsed by default."
+      },
+      "first_run_semantics": "Review the available version before consent; catalogs remain separate.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "checking",
+      "capture_pins": {
+        ".tmp/suite06u1-review/checking.png": "97124f34a7dda1bcd453aa74b25df31a1d4a64beb0afdbd4c0351f9938275164"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark100%; synthetic1280x720/1920x1080 work-area bounds, not native screen qualification",
+      "answers": {
+        "purpose": "Set up the Reader app while keeping tag databases separate.",
+        "terms": "Reader is the app; version and install status are separate from the selected database.",
+        "next_action": "Cancel is the relevant visible action for this state.",
+        "consequences": "Finding a release is active; no package installation has begun.",
+        "progress": "One current stage and scoped status; activity/elapsed visible only during retained work.",
+        "completion": "The stage does not mark a selected but activated/pending Reader as healthy.",
+        "recovery": "Close/Cancel remain available during work; retry and disclosed diagnostic preserve original operations.",
+        "primary_action": "Cancel",
+        "action_placement": "Action row directly below its status card; Close stays at the far right.",
+        "action_label_outcome": "Cancel describes the immediate action, not a completed native result.",
+        "action_reason": "Finding a release is active; no package installation has begun.",
+        "secondary_distinction": "Release notes and Details are disclosed below the ordinary action row.",
+        "keyboard_scaling": "Original tab order and stock controls retained; small and1080p work-area tests pass both themes at100%.",
+        "visual_clutter": "One card groups stage, status and progress; duplicate installed guidance removed; expert detail stays collapsed by default."
+      },
+      "first_run_semantics": "Finding a release is active; no package installation has begun.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "reviewing",
+      "capture_pins": {
+        ".tmp/suite06u1-review/reviewing.png": "4fe48ac64241f9291706d5330908d25ce2f5f9bdbfb72bea3aa8ce27c545c595"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light100%; synthetic1280x720/1920x1080 work-area bounds, not native screen qualification",
+      "answers": {
+        "purpose": "Set up the Reader app while keeping tag databases separate.",
+        "terms": "Reader is the app; version and install status are separate from the selected database.",
+        "next_action": "Cancel is the relevant visible action for this state.",
+        "consequences": "Exact package review is active; no Reader is installed or launched.",
+        "progress": "One current stage and scoped status; activity/elapsed visible only during retained work.",
+        "completion": "The stage does not mark a selected but activated/pending Reader as healthy.",
+        "recovery": "Close/Cancel remain available during work; retry and disclosed diagnostic preserve original operations.",
+        "primary_action": "Cancel",
+        "action_placement": "Action row directly below its status card; Close stays at the far right.",
+        "action_label_outcome": "Cancel describes the immediate action, not a completed native result.",
+        "action_reason": "Exact package review is active; no Reader is installed or launched.",
+        "secondary_distinction": "Release notes and Details are disclosed below the ordinary action row.",
+        "keyboard_scaling": "Original tab order and stock controls retained; small and1080p work-area tests pass both themes at100%.",
+        "visual_clutter": "One card groups stage, status and progress; duplicate installed guidance removed; expert detail stays collapsed by default."
+      },
+      "first_run_semantics": "Exact package review is active; no Reader is installed or launched.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "installing",
+      "capture_pins": {
+        ".tmp/suite06u1-review/installing.png": "7c76875e2da29749ebe7749ef3be39ad4e553dd1a033d1a757a408d4a5aba335"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark100%; synthetic1280x720/1920x1080 work-area bounds, not native screen qualification",
+      "answers": {
+        "purpose": "Set up the Reader app while keeping tag databases separate.",
+        "terms": "Reader is the app; version and install status are separate from the selected database.",
+        "next_action": "Cancel is the relevant visible action for this state.",
+        "consequences": "Consented installation is running; elapsed time and activity do not claim completion.",
+        "progress": "One current stage and scoped status; activity/elapsed visible only during retained work.",
+        "completion": "The stage does not mark a selected but activated/pending Reader as healthy.",
+        "recovery": "Close/Cancel remain available during work; retry and disclosed diagnostic preserve original operations.",
+        "primary_action": "Cancel",
+        "action_placement": "Action row directly below its status card; Close stays at the far right.",
+        "action_label_outcome": "Cancel describes the immediate action, not a completed native result.",
+        "action_reason": "Consented installation is running; elapsed time and activity do not claim completion.",
+        "secondary_distinction": "Release notes and Details are disclosed below the ordinary action row.",
+        "keyboard_scaling": "Original tab order and stock controls retained; small and1080p work-area tests pass both themes at100%.",
+        "visual_clutter": "One card groups stage, status and progress; duplicate installed guidance removed; expert detail stays collapsed by default."
+      },
+      "first_run_semantics": "Consented installation is running; elapsed time and activity do not claim completion.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "retry",
+      "capture_pins": {
+        ".tmp/suite06u1-review/retry.png": "16ee1a330b2268fce914e5a95365adbf409c83690727eae7def954cc42d50b7f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light100%; synthetic1280x720/1920x1080 work-area bounds, not native screen qualification",
+      "answers": {
+        "purpose": "Set up the Reader app while keeping tag databases separate.",
+        "terms": "Reader is the app; version and install status are separate from the selected database.",
+        "next_action": "Check for app is the relevant visible action for this state.",
+        "consequences": "An unchanged absent install is explicitly identified; fresh review is required.",
+        "progress": "One current stage and scoped status; activity/elapsed visible only during retained work.",
+        "completion": "The stage does not mark a selected but activated/pending Reader as healthy.",
+        "recovery": "Close/Cancel remain available during work; retry and disclosed diagnostic preserve original operations.",
+        "primary_action": "Check for app",
+        "action_placement": "Action row directly below its status card; Close stays at the far right.",
+        "action_label_outcome": "Check for app describes the immediate action, not a completed native result.",
+        "action_reason": "An unchanged absent install is explicitly identified; fresh review is required.",
+        "secondary_distinction": "Release notes and Details are disclosed below the ordinary action row.",
+        "keyboard_scaling": "Original tab order and stock controls retained; small and1080p work-area tests pass both themes at100%.",
+        "visual_clutter": "One card groups stage, status and progress; duplicate installed guidance removed; expert detail stays collapsed by default."
+      },
+      "first_run_semantics": "An unchanged absent install is explicitly identified; fresh review is required.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "installed",
+      "capture_pins": {
+        ".tmp/suite06u1-review/installed.png": "9d07488892a5a34227e652f5e9b8385e2b1afae53e8fd5afe1801d828a0e8c0b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light100%; synthetic1280x720/1920x1080 work-area bounds, not native screen qualification",
+      "answers": {
+        "purpose": "Set up the Reader app while keeping tag databases separate.",
+        "terms": "Reader is the app; version and install status are separate from the selected database.",
+        "next_action": "Open is the relevant visible action for this state.",
+        "consequences": "Files are connected, but setup still requires original Reader Open and normal Close.",
+        "progress": "One current stage and scoped status; activity/elapsed visible only during retained work.",
+        "completion": "The stage does not mark a selected but activated/pending Reader as healthy.",
+        "recovery": "Close/Cancel remain available during work; retry and disclosed diagnostic preserve original operations.",
+        "primary_action": "Open",
+        "action_placement": "Action row directly below its status card; Close stays at the far right.",
+        "action_label_outcome": "Open describes the immediate action, not a completed native result.",
+        "action_reason": "Files are connected, but setup still requires original Reader Open and normal Close.",
+        "secondary_distinction": "Release notes and Details are disclosed below the ordinary action row.",
+        "keyboard_scaling": "Original tab order and stock controls retained; small and1080p work-area tests pass both themes at100%.",
+        "visual_clutter": "One card groups stage, status and progress; duplicate installed guidance removed; expert detail stays collapsed by default."
+      },
+      "first_run_semantics": "Files are connected, but setup still requires original Reader Open and normal Close.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "attention",
+      "capture_pins": {
+        ".tmp/suite06u1-review/attention.png": "f64c740c810d0fe090dc9f30f1618b8d68dea64483b8f2f4ce5a1fa3bd98f922"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark100%; synthetic1280x720/1920x1080 work-area bounds, not native screen qualification",
+      "answers": {
+        "purpose": "Set up the Reader app while keeping tag databases separate.",
+        "terms": "Reader is the app; version and install status are separate from the selected database.",
+        "next_action": "Check app status is the relevant visible action for this state.",
+        "consequences": "A pending installed state is attention, never setup complete; exact diagnostic stays disclosed.",
+        "progress": "One current stage and scoped status; activity/elapsed visible only during retained work.",
+        "completion": "The stage does not mark a selected but activated/pending Reader as healthy.",
+        "recovery": "Close/Cancel remain available during work; retry and disclosed diagnostic preserve original operations.",
+        "primary_action": "Check app status",
+        "action_placement": "Action row directly below its status card; Close stays at the far right.",
+        "action_label_outcome": "Check app status describes the immediate action, not a completed native result.",
+        "action_reason": "A pending installed state is attention, never setup complete; exact diagnostic stays disclosed.",
+        "secondary_distinction": "Release notes and Details are disclosed below the ordinary action row.",
+        "keyboard_scaling": "Original tab order and stock controls retained; small and1080p work-area tests pass both themes at100%.",
+        "visual_clutter": "One card groups stage, status and progress; duplicate installed guidance removed; expert detail stays collapsed by default."
+      },
+      "first_run_semantics": "A pending installed state is attention, never setup complete; exact diagnostic stays disclosed.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "untested_states": [],
+  "delayed_phases": [
+    {
+      "name": "checking",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Stock QProgressBar zero range plus visible phase and elapsed while synthetic original worker is gated.",
+      "phase_scope_before_wait": "Original _start publishes the scoped operation before the retained future completes.",
+      "elapsed_evidence": "250ms metadata/review gates and1100ms installation gate; monotonic elapsed label remains visible.",
+      "activity_evidence": "Stock Qt indeterminate activity paints while QTest.qWait processes events; no invented time estimate.",
+      "responsiveness": "suite_core/tests/test_encyclopedia_setup_presentation_ui.py::test_setup_stage_card_keeps_release_and_review_waits_visible",
+      "cancellation": "suite_core/tests/test_encyclopedia_setup_presentation_ui.py::test_setup_stage_card_keeps_release_and_review_waits_visible",
+      "failure_retry": "suite_core/tests/test_encyclopedia_enrollment_ui.py::test_saved_standalone_open_remains_available_after_offline_refresh",
+      "completion": "suite_core/tests/test_encyclopedia_setup_presentation_ui.py::test_setup_stage_card_retains_delayed_progress_cancel_and_installed_next_action"
+    },
+    {
+      "name": "reviewing",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Stock QProgressBar zero range plus visible phase and elapsed while synthetic original worker is gated.",
+      "phase_scope_before_wait": "Original _start publishes the scoped operation before the retained future completes.",
+      "elapsed_evidence": "250ms metadata/review gates and1100ms installation gate; monotonic elapsed label remains visible.",
+      "activity_evidence": "Stock Qt indeterminate activity paints while QTest.qWait processes events; no invented time estimate.",
+      "responsiveness": "suite_core/tests/test_encyclopedia_setup_presentation_ui.py::test_setup_stage_card_keeps_release_and_review_waits_visible",
+      "cancellation": "suite_core/tests/test_encyclopedia_setup_presentation_ui.py::test_setup_stage_card_keeps_release_and_review_waits_visible",
+      "failure_retry": "suite_core/tests/test_encyclopedia_enrollment_ui.py::test_saved_standalone_open_remains_available_after_offline_refresh",
+      "completion": "suite_core/tests/test_encyclopedia_setup_presentation_ui.py::test_setup_stage_card_retains_delayed_progress_cancel_and_installed_next_action"
+    },
+    {
+      "name": "installing",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Stock QProgressBar zero range plus visible phase and elapsed while synthetic original worker is gated.",
+      "phase_scope_before_wait": "Original _start publishes the scoped operation before the retained future completes.",
+      "elapsed_evidence": "250ms metadata/review gates and1100ms installation gate; monotonic elapsed label remains visible.",
+      "activity_evidence": "Stock Qt indeterminate activity paints while QTest.qWait processes events; no invented time estimate.",
+      "responsiveness": "suite_core/tests/test_encyclopedia_setup_presentation_ui.py::test_setup_stage_card_retains_delayed_progress_cancel_and_installed_next_action",
+      "cancellation": "suite_core/tests/test_encyclopedia_setup_presentation_ui.py::test_setup_stage_card_retains_delayed_progress_cancel_and_installed_next_action",
+      "failure_retry": "suite_core/tests/test_encyclopedia_enrollment_ui.py::test_saved_standalone_open_remains_available_after_offline_refresh",
+      "completion": "suite_core/tests/test_encyclopedia_setup_presentation_ui.py::test_setup_stage_card_retains_delayed_progress_cancel_and_installed_next_action"
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary reviewer; source component only, no human study",
+    "finding": "Changed grouped stage/progress states accepted after fixing measured wrapping and action-width defects; original authority/recovery remains untouched.",
+    "report_pins": {
+      ".tmp/suite06u1-review/review.md": "33980c5d6975b1868a05183825ada467a47d537fad3941a04fa68a1f790d5385"
+    },
+    "reviewed_pins_sha256": "f11ac00e916b83d636182146fe3aa98742fb5ffba84b5454448ac2e22050f179"
+  },
+  "execution_pins": {
+    ".tmp/suite06u1-review/execution.json": "a64e70d4ab553107c89d40161bf5f14d1ea90e591a3c0be4e32513d9de759ba0"
+  }
+}

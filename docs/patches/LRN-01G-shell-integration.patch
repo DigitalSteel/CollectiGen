@@ -1,0 +1,23 @@
+--- a/qt_app/components.py
++++ b/qt_app/components.py
+@@ -1245,0 +1246,2 @@
++        from .learning_help_search import add_help_search_button
++        add_help_search_button(self,buttons,help_text=help_text)
+@@ -1250,0 +1253,10 @@
++
++    def closeEvent(self, event):
++        # A child owns its task/notes; deleting its parent must respect that
++        # child's ordinary Close refusal until work or an unsaved draft settles.
++        for name in ("_learning_search_dialog", "_learning_library_dialog"):
++            child = getattr(self, name, None)
++            if child is not None and isValid(child) and not child.close():
++                event.ignore()
++                return
++        super().closeEvent(event)
+--- a/qt_app/main_window.py
++++ b/qt_app/main_window.py
+@@ -5141,0 +5142,4 @@
++        from .learning_help_search import close_learning_libraries
++        if not close_learning_libraries(self):
++            event.ignore()
++            return

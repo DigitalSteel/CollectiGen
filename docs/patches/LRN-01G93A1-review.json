@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-checkpoint-export-reading",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/training_checkpoint_export_dialog.py": "5e01f1e5ba92d9fec84b90819c0cc3b7eb0972a6fb9e62c8959660278c8c0b98",
+    "tests/test_learning_checkpoint_export_outcomes_ui.py": "de0cf004f6feaeba74d57b0cc8a62a221c541b785d11d2eaaa1ec9ca21d76e52",
+    "core/training_checkpoint_export.py": "5cf9ac90fdfd6083a1d05e167e6fcb01dc8a149715eae4973a9c45b72b51e604",
+    "qt_app/training_workflow_controller.py": "4dd23007eb573cf3aa63833f6feaa27da37ae865945537268fad446d08fcacac",
+    "tests/test_training_checkpoint_export_ui.py": "0be51f2e5baddbfb00963df542e3cac498c5736c43d34e05ca7478cb46dad548",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/learning_help_search.py": "37dab1e652e3f7ec519564b345a7cb82c292235d3bff5453587267738d33f65a"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g93a1/final-captures/dark-checkpoint-custody/01_known_return.png": "07095ffb7ea172cfe89ff2ceb478eec518808278f708217e5ec9db33125eb600",
+    ".tmp/lrn-full/g93a1/final-captures/dark-checkpoint-custody/02_start_held.png": "320f4ecf7afd775e61fe8ef92b11f25630ef89a35ee575978495b6407c007aaa",
+    ".tmp/lrn-full/g93a1/final-captures/light-checkpoint-custody/01_known_return.png": "19bec58355f5f25a0187fd18f9f6f88a7fc0ed4bd22d257ad70e92695aa95779",
+    ".tmp/lrn-full/g93a1/final-captures/light-checkpoint-custody/02_start_held.png": "f4cd2934753a586794198df5f9fa4b3d03cbb52607d74d9c1d11a8faab274b82"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Known returned export after cancellation and unconfirmed startup,both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g93a1/final-captures/dark-checkpoint-custody/01_known_return.png": "07095ffb7ea172cfe89ff2ceb478eec518808278f708217e5ec9db33125eb600",
+        ".tmp/lrn-full/g93a1/final-captures/dark-checkpoint-custody/02_start_held.png": "320f4ecf7afd775e61fe8ef92b11f25630ef89a35ee575978495b6407c007aaa",
+        ".tmp/lrn-full/g93a1/final-captures/light-checkpoint-custody/01_known_return.png": "19bec58355f5f25a0187fd18f9f6f88a7fc0ed4bd22d257ad70e92695aa95779",
+        ".tmp/lrn-full/g93a1/final-captures/light-checkpoint-custody/02_start_held.png": "f4cd2934753a586794198df5f9fa4b3d03cbb52607d74d9c1d11a8faab274b82"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1000x640 synthetic source component within1080p",
+      "answers": {
+        "purpose": "Retain known export/registration acknowledgement through stop/Close.",
+        "terms": "Verified export is distinct from terminal cancellation;full checkpoint/registration/validation definitions await B.",
+        "next_action": "After known return,review registration if intended;unconfirmed startup asks user to keep the window and avoid retry.",
+        "consequences": "Only synthetic values acknowledged;no actual files,registration or consumer execution.",
+        "progress": "Controlled tasks prove ownership gates;actual progress/physical drain remains C.",
+        "completion": "Original known return reaches original callback once before Close;no saved-state claim.",
+        "recovery": "Unconfirmed start retains task;acknowledgement failure retains raw result and blocks new operations. Actual recovery unqualified.",
+        "primary_action": "Existing export or review action;ambiguous-start state disables new actions.",
+        "action_placement": "Original vertical buttons and bottom Close retained;no layout acceptance implied.",
+        "action_label_outcome": "Existing control labels unchanged;status distinguishes known result from reported cancellation.",
+        "action_reason": "Prevent a returned acknowledgement being discarded or retried after Close.",
+        "secondary_distinction": "Generate/comparison/validation remain explicit opt-in and are never emitted by acknowledgement.",
+        "keyboard_scaling": "Original controls at1000x640 in both themes;normalentry/AT/DPI/native unqualified.",
+        "visual_clutter": "Original action stack remains a hierarchy finding under B;this source fix does not accept it as an uncoached workflow."
+      },
+      "first_run_semantics": "Step/epoch,export and registration values are synthetic;the fixture does not establish a verified real checkpoint or saved model.",
+      "verdict": "partial",
+      "confusions": [
+        "Exact guide,reading guards and action grouping remain A2/B;actual saved/entry/novice acceptance remains C/D."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Controlled task objects do not execute original jobs/workers;no actual slow phase is qualified. Startup error is a synthetic immediate refusal with retained ownership. C retains real progress/drain checks.",
+  "untested_states": [
+    "A2 reading-before-intent/Close/stop/result and late completion;B exact Help/F1/Library and hierarchy",
+    "C actual worker/start/drain/progress/export/registry/readback/recovery source hold",
+    "D original stopped-run entry/native/package/AT/DPI/novice;C3A and fixtures unchanged"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g93a1/execution.json": "03e3336016976384e76fd34c271c2f8f431a9674abc1438308e70495aac11630"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic reviewer",
+    "finding": "35distinct passing controlled cases/4inspectedframes qualify A1 known-return custody only. Full checkpoint workflow/LRN remains incomplete.",
+    "report_pins": {
+      "docs/LEARNING_TRAINING_CHECKPOINT_EXPORT_PLAN.json": "2f801839d0771c8ea2703bb6d5797f8c84e4dd1cb3176059d295bb93fc0d9d92"
+    },
+    "reviewed_pins_sha256": "b3a8b7f073a698a7aca5d313688e9bd495d9c1ee1a891e5cb4ee8ea229d0e110"
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "model-file-review-reading",
+  "status": "partial",
+  "source_pins": {
+    "qt_app/model_workspace_dialog.py": "3939701b696dbbe2165d869746f005c5e78746b0e2b91f60fb75091690da50a2",
+    "qt_app/help_content.py": "cb7eb387b8a70dddef8289c7d5ca5737fecd9eeed6b68727b40c3d97242d33a6",
+    "qt_app/learning_help_search.py": "539fa0d6987f3248d4f4a2da85135fe8e7bddf7b6de92c575cb0236b2635a056",
+    "resources/learning/bundled_topics.json": "7b20a4a1dc0a9ea51ac1ab12fe100f165834007f34dcb996b67ff3db7cee653f",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/test_learning_model_file_review_ui.py": "8152e6ff865fbbd6d0f1b39d8ff4d04717e51c36328f69621d028deec9d74961",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/learning_library_dialog.py": "df8817ef28ddc02679fe4662e52120ed83788fec54a1ea20e0f72169527579a8"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g67a/visual01/captures/dark-add_import/01_review.png": "1f0ba8092b9e29739632655236b5b434cfd3855d6a0bd58f356caeac3a107b0f",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-add_import/02_help.png": "216a8886405484eb552462aaaed593646d27b3d14ee899f070160bf20bd869de",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-add_import/03_article.png": "215e9f751be7b7846337e295cad864a6b0c3b24a2aa4f2a2b859b50e2b845228",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-add_import/04_find.png": "e792d6916d06a52955d09310ca966d858680827819a6bafb58655f0739bd25ed",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-add_import/05_library.png": "0bdb5a8fbf74ca5745e4d8405719cefaab3a50238ba1f5cc32d2996db7245bef",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-add_import/06_review_next_page.png": "8fd748307686b5f20cc7e59854e0d0599a8f78297965ee2cadd10dd822444d88",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-register/01_review.png": "993c1acd3d0dd57fb1c6f11ba6ac7da983f2cc26cdc4855501b8da7813f29bbd",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-register/02_help.png": "216a8886405484eb552462aaaed593646d27b3d14ee899f070160bf20bd869de",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-register/03_article.png": "215e9f751be7b7846337e295cad864a6b0c3b24a2aa4f2a2b859b50e2b845228",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-register/04_find.png": "e792d6916d06a52955d09310ca966d858680827819a6bafb58655f0739bd25ed",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-register/05_library.png": "0bdb5a8fbf74ca5745e4d8405719cefaab3a50238ba1f5cc32d2996db7245bef",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-register/06_review_next_page.png": "89d97300bc0d7c37b3029d80188713767a4fe203160cf588aee94df6b8ba83f0",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-update_import/01_review.png": "76d51eadc2d0305f72ba2404a3a3a49f716a9914cabbf77eb927cf8c510874d0",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-update_import/02_help.png": "216a8886405484eb552462aaaed593646d27b3d14ee899f070160bf20bd869de",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-update_import/03_article.png": "215e9f751be7b7846337e295cad864a6b0c3b24a2aa4f2a2b859b50e2b845228",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-update_import/04_find.png": "e792d6916d06a52955d09310ca966d858680827819a6bafb58655f0739bd25ed",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-update_import/05_library.png": "0bdb5a8fbf74ca5745e4d8405719cefaab3a50238ba1f5cc32d2996db7245bef",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-update_import/06_review_next_page.png": "947209892ec7c7c70aad8be2c795eb3122c3e7e1c9f617d6b93356590771169c",
+    ".tmp/lrn-full/g67a/visual01/captures/light-add_import/01_review.png": "b2779cef97fee9db21f60059809e0a4c5a80522872134de33d8b7ae8ba611261",
+    ".tmp/lrn-full/g67a/visual01/captures/light-add_import/02_help.png": "5ffcf4afc19406b1d2e3bac6a87283fb2dcd8083d195fa638cf4a45b2ceaf84f",
+    ".tmp/lrn-full/g67a/visual01/captures/light-add_import/03_article.png": "dea4d23991297ee9d5633d1613de611daa5a400959a7a54b47d7fe6fa80c449e",
+    ".tmp/lrn-full/g67a/visual01/captures/light-add_import/04_find.png": "3c788c8bd5ff280dde80b7d72adeb40e0d65f6e2a2e4a386f5fcddc621b9df65",
+    ".tmp/lrn-full/g67a/visual01/captures/light-add_import/05_library.png": "d66f18bbfdd0a7a941ff51fda8dca59c3d8b738be44ec23c7b52cfd3c8eb2b38",
+    ".tmp/lrn-full/g67a/visual01/captures/light-add_import/06_review_next_page.png": "872d1360542089ddb9ad65b4f863318f10b3d8b8e0603e1d5b1c7e9f0bee9d38",
+    ".tmp/lrn-full/g67a/visual01/captures/light-register/01_review.png": "cc629d8e0f875936e3e1cb1f50f3bf959d8be9702f6e81c75275ba1ebae755fe",
+    ".tmp/lrn-full/g67a/visual01/captures/light-register/02_help.png": "5ffcf4afc19406b1d2e3bac6a87283fb2dcd8083d195fa638cf4a45b2ceaf84f",
+    ".tmp/lrn-full/g67a/visual01/captures/light-register/03_article.png": "dea4d23991297ee9d5633d1613de611daa5a400959a7a54b47d7fe6fa80c449e",
+    ".tmp/lrn-full/g67a/visual01/captures/light-register/04_find.png": "3c788c8bd5ff280dde80b7d72adeb40e0d65f6e2a2e4a386f5fcddc621b9df65",
+    ".tmp/lrn-full/g67a/visual01/captures/light-register/05_library.png": "d66f18bbfdd0a7a941ff51fda8dca59c3d8b738be44ec23c7b52cfd3c8eb2b38",
+    ".tmp/lrn-full/g67a/visual01/captures/light-register/06_review_next_page.png": "b08bc1d1af47fc521070712026c986fb24d5f1823e01d73a5b82378f9aefa250",
+    ".tmp/lrn-full/g67a/visual01/captures/light-update_import/01_review.png": "f7ba5abdec5bbe05bd568414ac177f9ea36368b7de8f41037f7ab2d98b06513b",
+    ".tmp/lrn-full/g67a/visual01/captures/light-update_import/02_help.png": "5ffcf4afc19406b1d2e3bac6a87283fb2dcd8083d195fa638cf4a45b2ceaf84f",
+    ".tmp/lrn-full/g67a/visual01/captures/light-update_import/03_article.png": "dea4d23991297ee9d5633d1613de611daa5a400959a7a54b47d7fe6fa80c449e",
+    ".tmp/lrn-full/g67a/visual01/captures/light-update_import/04_find.png": "3c788c8bd5ff280dde80b7d72adeb40e0d65f6e2a2e4a386f5fcddc621b9df65",
+    ".tmp/lrn-full/g67a/visual01/captures/light-update_import/05_library.png": "d66f18bbfdd0a7a941ff51fda8dca59c3d8b738be44ec23c7b52cfd3c8eb2b38",
+    ".tmp/lrn-full/g67a/visual01/captures/light-update_import/06_review_next_page.png": "e8e4c103c2d1ebe41c805c87d83fecbe8c3aaa8d136cf224a204bf45a291faec",
+    ".tmp/lrn-full/g67a/visual03/captures/dark-empty/01_empty_review.png": "5f7c71756a5d6fdddf655e8af2b79bda7fb62e2a70c9928538282f1700e229d4",
+    ".tmp/lrn-full/g67a/visual03/captures/dark-empty/02_article_scroll_00.png": "7f27fc87aa9dbc3845274ef10d99ec678820775c8f4795f30f2b89822aed69d4",
+    ".tmp/lrn-full/g67a/visual03/captures/light-empty/01_empty_review.png": "aeeb9e4e79bc448519e2ea377260f63893f41302136feaefcbbe72017adb4a42",
+    ".tmp/lrn-full/g67a/visual03/captures/light-empty/02_article_scroll_00.png": "5fba2d4e226abac29c0927eb651be836f54ddf2195e382987c851729f8831528",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-add_import/geometry.jsonl": "f95cb545f1073684f2c4b87710b4cf208b412b9f19bb36afa03f6d5904d0b80c",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-register/geometry.jsonl": "8a3ff81864714101799c6672f5485a96d3519143e664c0adaa380a12356c37c9",
+    ".tmp/lrn-full/g67a/visual01/captures/dark-update_import/geometry.jsonl": "dec7a30236d46cb04700398a3a562866547b24f989d5ee0d54a7a4dea01b844a",
+    ".tmp/lrn-full/g67a/visual01/captures/light-add_import/geometry.jsonl": "81c742e1136e0780c7fd1ae4f81de575a9b3044bed4eb848f4d0f770289ba817",
+    ".tmp/lrn-full/g67a/visual01/captures/light-register/geometry.jsonl": "7b983a4fd3ca1765ae28842531992665d867cabbbe30ed1ee3a754ad088af7f6",
+    ".tmp/lrn-full/g67a/visual01/captures/light-update_import/geometry.jsonl": "0902885d728a2e758ebe9f6e49ba880ba408b0c1c9677e8d284d2d5fac3153fc",
+    ".tmp/lrn-full/g67a/visual03/captures/dark-empty/geometry.jsonl": "c06705a68c7734c050a0d67c888fd800f70646c47563837540b698157a19c71b",
+    ".tmp/lrn-full/g67a/visual03/captures/light-empty/geometry.jsonl": "3a836f5353901eebcc88c7ce256d3c71b1b62f46248fc0d4afa1278c6e58467d",
+    ".tmp/lrn-full/g67a/reuse-proof.json": "9f83ccb4b956cbc79ff2a748bf3c2cb5160048895638da68baf0dde312d2c104",
+    ".tmp/lrn-full/g67a/visual-review.json": "25c8b8fcaccf26bb5ad53dee1e7aada7afc2bb35f20ffeb8679646486988ec4a"
+  },
+  "states": [
+    {
+      "name": "register",
+      "capture_pins": {
+        ".tmp/lrn-full/g67a/visual01/captures/dark-register/01_review.png": "993c1acd3d0dd57fb1c6f11ba6ac7da983f2cc26cdc4855501b8da7813f29bbd",
+        ".tmp/lrn-full/g67a/visual01/captures/dark-register/02_help.png": "216a8886405484eb552462aaaed593646d27b3d14ee899f070160bf20bd869de",
+        ".tmp/lrn-full/g67a/visual01/captures/dark-register/03_article.png": "215e9f751be7b7846337e295cad864a6b0c3b24a2aa4f2a2b859b50e2b845228",
+        ".tmp/lrn-full/g67a/visual01/captures/dark-register/04_find.png": "e792d6916d06a52955d09310ca966d858680827819a6bafb58655f0739bd25ed",
+        ".tmp/lrn-full/g67a/visual01/captures/dark-register/05_library.png": "0bdb5a8fbf74ca5745e4d8405719cefaab3a50238ba1f5cc32d2996db7245bef",
+        ".tmp/lrn-full/g67a/visual01/captures/dark-register/06_review_next_page.png": "89d97300bc0d7c37b3029d80188713767a4fe203160cf588aee94df6b8ba83f0",
+        ".tmp/lrn-full/g67a/visual01/captures/light-register/01_review.png": "cc629d8e0f875936e3e1cb1f50f3bf959d8be9702f6e81c75275ba1ebae755fe",
+        ".tmp/lrn-full/g67a/visual01/captures/light-register/02_help.png": "5ffcf4afc19406b1d2e3bac6a87283fb2dcd8083d195fa638cf4a45b2ceaf84f",
+        ".tmp/lrn-full/g67a/visual01/captures/light-register/03_article.png": "dea4d23991297ee9d5633d1613de611daa5a400959a7a54b47d7fe6fa80c449e",
+        ".tmp/lrn-full/g67a/visual01/captures/light-register/04_find.png": "3c788c8bd5ff280dde80b7d72adeb40e0d65f6e2a2e4a386f5fcddc621b9df65",
+        ".tmp/lrn-full/g67a/visual01/captures/light-register/05_library.png": "d66f18bbfdd0a7a941ff51fda8dca59c3d8b738be44ec23c7b52cfd3c8eb2b38",
+        ".tmp/lrn-full/g67a/visual01/captures/light-register/06_review_next_page.png": "b08bc1d1af47fc521070712026c986fb24d5f1823e01d73a5b82378f9aefa250"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source Qt, Segoe UI10,dark/light,selected-file1050x690 and stock bounded Help/Library/reader; all current captures fit1080p. Native frame/scaling not qualified.",
+      "answers": {
+        "purpose": "Review supplied model files and return only the current register decision; Help does not start scanning, registration or import.",
+        "terms": "Checked files, distinct identities, filtered/page counts and held exclusions retain separate meaning; guide names role/family and source path.",
+        "next_action": "Review every relevant page and exact path/declaration, then choose the mode-specific confirmation or Back. Empty scope explicitly directs Back and disables confirmation.",
+        "consequences": "Child Accepted is a review decision only. Parent rechecks before its own operation; notes, Help, page changes and Return never approve or replay registration/import.",
+        "progress": "Static supplied-metadata review pages100Qt rows, including20kmetadata test. No new worker/progress UI is introduced; shared Library work keeps its existing controls and source qualification.",
+        "completion": "Visible confirmation emits Accepted once with original selected/declaration objects. Back emits Rejected. No actual parent saved state or registration result is claimed.",
+        "recovery": "Refused notes or marked search closure keeps result/page unchanged; resolve reading and explicitly retry. Empty review has Back guidance; source objects preserved.",
+        "primary_action": "Register reviewed files, Add files to import plan, or Update choice with reviewed files. Empty has no enabled confirmation.",
+        "action_placement": "Mode-specific confirmation at lower right with Back secondary; Previous/Next next to page count; Help beside selected folder.",
+        "action_label_outcome": "Existing button includes reviewed-file count and correct registration/add/update verb; guide explains the separate parent step.",
+        "action_reason": "Confirm only the checked batch you intend, including checked files outside current filters/pages.",
+        "secondary_distinction": "Back declines this review; Help and page navigation do not confirm. No install, registry recovery or execution actions added.",
+        "keyboard_scaling": "F1 from primary button exercised through visible source controls; reading note veto covers buttons and direct completion. Full keyboard traversal/native scaling remains open.",
+        "visual_clutter": "Existing table/context/count/details grouping retained; Help uses the folder row. No extra panel, repeated task/status or custom orchestration."
+      },
+      "first_run_semantics": "Opening reviews supplied metadata; counts describe distinct scopes, not completed work. Empty scope cannot confirm. Reading/closing an article never approves files.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "add_import",
+      "capture_pins": {
+        ".tmp/lrn-full/g67a/visual01/captures/dark-add_import/01_review.png": "1f0ba8092b9e29739632655236b5b434cfd3855d6a0bd58f356caeac3a107b0f",
+        ".tmp/lrn-full/g67a/visual01/captures/dark-add_import/02_help.png": "216a8886405484eb552462aaaed593646d27b3d14ee899f070160bf20bd869de",
+        ".tmp/lrn-full/g67a/visual01/captures/dark-add_import/03_article.png": "215e9f751be7b7846337e295cad864a6b0c3b24a2aa4f2a2b859b50e2b845228",
+        ".tmp/lrn-full/g67a/visual01/captures/dark-add_import/04_find.png": "e792d6916d06a52955d09310ca966d858680827819a6bafb58655f0739bd25ed",
+        ".tmp/lrn-full/g67a/visual01/captures/dark-add_import/05_library.png": "0bdb5a8fbf74ca5745e4d8405719cefaab3a50238ba1f5cc32d2996db7245bef",
+        ".tmp/lrn-full/g67a/visual01/captures/dark-add_import/06_review_next_page.png": "8fd748307686b5f20cc7e59854e0d0599a8f78297965ee2cadd10dd822444d88",
+        ".tmp/lrn-full/g67a/visual01/captures/light-add_import/01_review.png": "b2779cef97fee9db21f60059809e0a4c5a80522872134de33d8b7ae8ba611261",
+        ".tmp/lrn-full/g67a/visual01/captures/light-add_import/02_help.png": "5ffcf4afc19406b1d2e3bac6a87283fb2dcd8083d195fa638cf4a45b2ceaf84f",
+        ".tmp/lrn-full/g67a/visual01/captures/light-add_import/03_article.png": "dea4d23991297ee9d5633d1613de611daa5a400959a7a54b47d7fe6fa80c449e",
+        ".tmp/lrn-full/g67a/visual01/captures/light-add_import/04_find.png": "3c788c8bd5ff280dde80b7d72adeb40e0d65f6e2a2e4a386f5fcddc621b9df65",
+        ".tmp/lrn-full/g67a/visual01/captures/light-add_import/05_library.png": "d66f18bbfdd0a7a941ff51fda8dca59c3d8b738be44ec23c7b52cfd3c8eb2b38",
+        ".tmp/lrn-full/g67a/visual01/captures/light-add_import/06_review_next_page.png": "872d1360542089ddb9ad65b4f863318f10b3d8b8e0603e1d5b1c7e9f0bee9d38"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source Qt, Segoe UI10,dark/light,selected-file1050x690 and stock bounded Help/Library/reader; all current captures fit1080p. Native frame/scaling not qualified.",
+      "answers": {
+        "purpose": "Review supplied model files and return only the current add_import decision; Help does not start scanning, registration or import.",
+        "terms": "Checked files, distinct identities, filtered/page counts and held exclusions retain separate meaning; guide names role/family and source path.",
+        "next_action": "Review every relevant page and exact path/declaration, then choose the mode-specific confirmation or Back. Empty scope explicitly directs Back and disables confirmation.",
+        "consequences": "Child Accepted is a review decision only. Parent rechecks before its own operation; notes, Help, page changes and Return never approve or replay registration/import.",
+        "progress": "Static supplied-metadata review pages100Qt rows, including20kmetadata test. No new worker/progress UI is introduced; shared Library work keeps its existing controls and source qualification.",
+        "completion": "Visible confirmation emits Accepted once with original selected/declaration objects. Back emits Rejected. No actual parent saved state or registration result is claimed.",
+        "recovery": "Refused notes or marked search closure keeps result/page unchanged; resolve reading and explicitly retry. Empty review has Back guidance; source objects preserved.",
+        "primary_action": "Register reviewed files, Add files to import plan, or Update choice with reviewed files. Empty has no enabled confirmation.",
+        "action_placement": "Mode-specific confirmation at lower right with Back secondary; Previous/Next next to page count; Help beside selected folder.",
+        "action_label_outcome": "Existing button includes reviewed-file count and correct registration/add/update verb; guide explains the separate parent step.",
+        "action_reason": "Confirm only the checked batch you intend, including checked files outside current filters/pages.",
+        "secondary_distinction": "Back declines this review; Help and page navigation do not confirm. No install, registry recovery or execution actions added.",
+        "keyboard_scaling": "F1 from primary button exercised through visible source controls; reading note veto covers buttons and direct completion. Full keyboard traversal/native scaling remains open.",
+        "visual_clutter": "Existing table/context/count/details grouping retained; Help uses the folder row. No extra panel, repeated task/status or custom orchestration."
+      },
+      "first_run_semantics": "Opening reviews supplied metadata; counts describe distinct scopes, not completed work. Empty scope cannot confirm. Reading/closing an article never approves files.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "update_import",
+      "capture_pins": {
+        ".tmp/lrn-full/g67a/visual01/captures/dark-update_import/01_review.png": "76d51eadc2d0305f72ba2404a3a3a49f716a9914cabbf77eb927cf8c510874d0",
+        ".tmp/lrn-full/g67a/visual01/captures/dark-update_import/02_help.png": "216a8886405484eb552462aaaed593646d27b3d14ee899f070160bf20bd869de",
+        ".tmp/lrn-full/g67a/visual01/captures/dark-update_import/03_article.png": "215e9f751be7b7846337e295cad864a6b0c3b24a2aa4f2a2b859b50e2b845228",
+        ".tmp/lrn-full/g67a/visual01/captures/dark-update_import/04_find.png": "e792d6916d06a52955d09310ca966d858680827819a6bafb58655f0739bd25ed",
+        ".tmp/lrn-full/g67a/visual01/captures/dark-update_import/05_library.png": "0bdb5a8fbf74ca5745e4d8405719cefaab3a50238ba1f5cc32d2996db7245bef",
+        ".tmp/lrn-full/g67a/visual01/captures/dark-update_import/06_review_next_page.png": "947209892ec7c7c70aad8be2c795eb3122c3e7e1c9f617d6b93356590771169c",
+        ".tmp/lrn-full/g67a/visual01/captures/light-update_import/01_review.png": "f7ba5abdec5bbe05bd568414ac177f9ea36368b7de8f41037f7ab2d98b06513b",
+        ".tmp/lrn-full/g67a/visual01/captures/light-update_import/02_help.png": "5ffcf4afc19406b1d2e3bac6a87283fb2dcd8083d195fa638cf4a45b2ceaf84f",
+        ".tmp/lrn-full/g67a/visual01/captures/light-update_import/03_article.png": "dea4d23991297ee9d5633d1613de611daa5a400959a7a54b47d7fe6fa80c449e",
+        ".tmp/lrn-full/g67a/visual01/captures/light-update_import/04_find.png": "3c788c8bd5ff280dde80b7d72adeb40e0d65f6e2a2e4a386f5fcddc621b9df65",
+        ".tmp/lrn-full/g67a/visual01/captures/light-update_import/05_library.png": "d66f18bbfdd0a7a941ff51fda8dca59c3d8b738be44ec23c7b52cfd3c8eb2b38",
+        ".tmp/lrn-full/g67a/visual01/captures/light-update_import/06_review_next_page.png": "e8e4c103c2d1ebe41c805c87d83fecbe8c3aaa8d136cf224a204bf45a291faec"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source Qt, Segoe UI10,dark/light,selected-file1050x690 and stock bounded Help/Library/reader; all current captures fit1080p. Native frame/scaling not qualified.",
+      "answers": {
+        "purpose": "Review supplied model files and return only the current update_import decision; Help does not start scanning, registration or import.",
+        "terms": "Checked files, distinct identities, filtered/page counts and held exclusions retain separate meaning; guide names role/family and source path.",
+        "next_action": "Review every relevant page and exact path/declaration, then choose the mode-specific confirmation or Back. Empty scope explicitly directs Back and disables confirmation.",
+        "consequences": "Child Accepted is a review decision only. Parent rechecks before its own operation; notes, Help, page changes and Return never approve or replay registration/import.",
+        "progress": "Static supplied-metadata review pages100Qt rows, including20kmetadata test. No new worker/progress UI is introduced; shared Library work keeps its existing controls and source qualification.",
+        "completion": "Visible confirmation emits Accepted once with original selected/declaration objects. Back emits Rejected. No actual parent saved state or registration result is claimed.",
+        "recovery": "Refused notes or marked search closure keeps result/page unchanged; resolve reading and explicitly retry. Empty review has Back guidance; source objects preserved.",
+        "primary_action": "Register reviewed files, Add files to import plan, or Update choice with reviewed files. Empty has no enabled confirmation.",
+        "action_placement": "Mode-specific confirmation at lower right with Back secondary; Previous/Next next to page count; Help beside selected folder.",
+        "action_label_outcome": "Existing button includes reviewed-file count and correct registration/add/update verb; guide explains the separate parent step.",
+        "action_reason": "Confirm only the checked batch you intend, including checked files outside current filters/pages.",
+        "secondary_distinction": "Back declines this review; Help and page navigation do not confirm. No install, registry recovery or execution actions added.",
+        "keyboard_scaling": "F1 from primary button exercised through visible source controls; reading note veto covers buttons and direct completion. Full keyboard traversal/native scaling remains open.",
+        "visual_clutter": "Existing table/context/count/details grouping retained; Help uses the folder row. No extra panel, repeated task/status or custom orchestration."
+      },
+      "first_run_semantics": "Opening reviews supplied metadata; counts describe distinct scopes, not completed work. Empty scope cannot confirm. Reading/closing an article never approves files.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "empty",
+      "capture_pins": {
+        ".tmp/lrn-full/g67a/visual03/captures/dark-empty/01_empty_review.png": "5f7c71756a5d6fdddf655e8af2b79bda7fb62e2a70c9928538282f1700e229d4",
+        ".tmp/lrn-full/g67a/visual03/captures/dark-empty/02_article_scroll_00.png": "7f27fc87aa9dbc3845274ef10d99ec678820775c8f4795f30f2b89822aed69d4",
+        ".tmp/lrn-full/g67a/visual03/captures/light-empty/01_empty_review.png": "aeeb9e4e79bc448519e2ea377260f63893f41302136feaefcbbe72017adb4a42",
+        ".tmp/lrn-full/g67a/visual03/captures/light-empty/02_article_scroll_00.png": "5fba2d4e226abac29c0927eb651be836f54ddf2195e382987c851729f8831528"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source Qt, Segoe UI10,dark/light,selected-file1050x690 and stock bounded Help/Library/reader; all current captures fit1080p. Native frame/scaling not qualified.",
+      "answers": {
+        "purpose": "Review supplied model files and return only the current empty decision; Help does not start scanning, registration or import.",
+        "terms": "Checked files, distinct identities, filtered/page counts and held exclusions retain separate meaning; guide names role/family and source path.",
+        "next_action": "Review every relevant page and exact path/declaration, then choose the mode-specific confirmation or Back. Empty scope explicitly directs Back and disables confirmation.",
+        "consequences": "Child Accepted is a review decision only. Parent rechecks before its own operation; notes, Help, page changes and Return never approve or replay registration/import.",
+        "progress": "Static supplied-metadata review pages100Qt rows, including20kmetadata test. No new worker/progress UI is introduced; shared Library work keeps its existing controls and source qualification.",
+        "completion": "Visible confirmation emits Accepted once with original selected/declaration objects. Back emits Rejected. No actual parent saved state or registration result is claimed.",
+        "recovery": "Refused notes or marked search closure keeps result/page unchanged; resolve reading and explicitly retry. Empty review has Back guidance; source objects preserved.",
+        "primary_action": "Register reviewed files, Add files to import plan, or Update choice with reviewed files. Empty has no enabled confirmation.",
+        "action_placement": "Mode-specific confirmation at lower right with Back secondary; Previous/Next next to page count; Help beside selected folder.",
+        "action_label_outcome": "Existing button includes reviewed-file count and correct registration/add/update verb; guide explains the separate parent step.",
+        "action_reason": "Confirm only the checked batch you intend, including checked files outside current filters/pages.",
+        "secondary_distinction": "Back declines this review; Help and page navigation do not confirm. No install, registry recovery or execution actions added.",
+        "keyboard_scaling": "F1 from primary button exercised through visible source controls; reading note veto covers buttons and direct completion. Full keyboard traversal/native scaling remains open.",
+        "visual_clutter": "Existing table/context/count/details grouping retained; Help uses the folder row. No extra panel, repeated task/status or custom orchestration."
+      },
+      "first_run_semantics": "Opening reviews supplied metadata; counts describe distinct scopes, not completed work. Empty scope cannot confirm. Reading/closing an article never approves files.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Selected-file review has no worker or operation: it presents already supplied metadata. Shared Library search/note implementation is unchanged except one context binding; note save and refused closure are exercised in isolated storage. No new delayed-operation acceptance or physical-drain claim is made.",
+  "untested_states": [
+    "Real parent Models entry and its stale-review/registration/import capture continuation; source test constructs only the child with explicit metadata",
+    "Actual file identity verification, saved registry/import state and recovery; original physical worker drain, native/package/private composition",
+    "Independent novice/editorial acceptance, complete keyboard/accessibility/font/scaling coverage and parent-visible saved completion",
+    "Known-folder and exact-copy helper workers remain separate G67B/G67C; S indefinite never-entry and G16/G31/C3A holds unchanged"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Empty selected-file review",
+      "severity": "Resolved in scope",
+      "finding": "All three modes previously showed Files1-0of0 with confirmation enabled; now No checked files disables confirmation. Capture review also replaced impossible Select a file hint with Back to File Review guidance."
+    },
+    {
+      "screen": "Selected-file review purpose/confirmation",
+      "severity": "Covered source heuristic; broader novice acceptance open",
+      "finding": "Selected folder/count/declarations and one mode-specific primary confirmation remain separate from Back and page navigation. New Help sits beside folder context; table retains flexible space. Window title supplies review purpose; actual native frame/uncoached comprehension is not qualified."
+    },
+    {
+      "screen": "Help/Library reader",
+      "severity": "Covered source heuristic",
+      "finding": "Default article viewport, heading navigation, Find, related topic and Return remain visible; top and lower scope paragraphs reviewed in both themes. This is not independent editorial/novice/native acceptance."
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic reviewer",
+    "finding": "Covered static review/Help/Library/Find/Return/empty source subset reviewed in both themes. Full journey remains partial because real parent/saved operations, native/package and independent novice acceptance are unverified.",
+    "report_pins": {
+      ".tmp/lrn-full/g67a/visual-review.json": "25c8b8fcaccf26bb5ad53dee1e7aada7afc2bb35f20ffeb8679646486988ec4a",
+      ".tmp/lrn-full/g67a/reuse-proof.json": "9f83ccb4b956cbc79ff2a748bf3c2cb5160048895638da68baf0dde312d2c104"
+    },
+    "reviewed_pins_sha256": "310e6270fa7e8abeec8efd707f0b8ea9b4ed231f6d5392ec7655a8d47d0c9e55"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g67a/execution.json": "4156b52685c304929ca2aa43000a07ae283a4da0402453ff674d41d2f4757dbb"
+  }
+}

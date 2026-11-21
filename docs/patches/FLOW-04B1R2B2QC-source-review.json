@@ -1,0 +1,109 @@
+{
+  "id": "FLOW-04B1R2B2QC",
+  "status": "SOURCE_CONTRAST_CORRECTION_COMPLETE_FULL_Q_PARTIAL",
+  "base_commit": "e86def2f",
+  "source_pins": {
+    "qt_app/tag_editor.py": "f14c6a1345c8fa4d0a9c2f3e73cf03cd01e84199fa83b5e2e8b42be453b385bd",
+    "tests/test_tag_appearance_ui.py": "9decf1fc6faf6434d6bb4406f2172d4f4677e600e9aade8df77b65e93b4d71a2",
+    "tests/test_tag_appearance.py": "36c1873373b62a1a3bfe02b72c3dc17c42dd33e96121a98348e90e1c884c9b98",
+    "tests/test_tag_palette_responsiveness.py": "68bf135a9eddd3c1fa659bd3cd047104c9c2cb8a2df8940370ac27d06c7af9ed",
+    "core/tag_appearance.py": "e60b77ad5c3d9045b44ececaa938a125e818134237d88ee9ec756cd9690492be",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305",
+    "tests/test_editor_refinement_preferences.py": "b19c4c96a90c9ded7033c1c65632807a89af2bab376f5425428097d084f5db53",
+    "tests/test_relation_native_editor_ui.py": "5ca2b4ec575ac5ee8e726b30932b4de6a408f96b820b0bef0a31dd1d5716ca78",
+    "docs/TAG_CHIP_THEME_FEEDBACK_CORRECTION.md": "06ef12dc31837dc8a6b36ca9f3612b477b10058b3e2aa1b764aa5210ca703848"
+  },
+  "artifact_pins": {
+    ".tmp/flow04-chip-20261028/baseline-corrected.log": "4883b257fa36eacba6505cef90ca927a2e9d1c11d3b16895b413ad0189de310a",
+    ".tmp/flow04-chip-20261028/baseline-dark.json": "d93fc001dde9e3192be439f210864daa00d6b323f03f2a9a43e296a5f5aaa53e",
+    ".tmp/flow04-chip-20261028/baseline-light.json": "be96da8243913c6487ec2dc8529ed50eb634e50be4e4086620945453f6f73610",
+    ".tmp/flow04-chip-20261028/baseline.log": "004e7417adce6a419d3e5d2ea1b09fd8e2cf5a59ab053419ba4f82d33954ec38",
+    ".tmp/flow04-chip-20261028/editor-dark.log": "8c01cf8ccd18caacf5d43b1a000787a54e5a6ec513b0df50ba7f02369fa8bb17",
+    ".tmp/flow04-chip-20261028/editor-light.log": "1c210d46f0dc16653b0bbcbc8e047a150d5d786141b3456a8f7d5e6dd2363ca1",
+    ".tmp/flow04-chip-20261028/focused.log": "ce7c4441b90dd1816aa49d4616cfbe7eae8882af51ba1fb5a5d2986f531fbbc2",
+    ".tmp/flow04-chip-20261028/native-accessibility.log": "7cc3960525e1c8672f5a6debe3a898750e7ce6833493e1e0ea50a2286b27ec4b",
+    ".tmp/flow04-chip-20261028/plan.json": "7eb4306181537a51a1a46083338ef059f6f7b3e988741d50d5a5d93cc7da4e15",
+    ".tmp/flow04-chip-20261028/QC-plan.txt": "8ae471db46320e813c2bc769c20016af312fd84479c872409ec607442e3f515d",
+    ".tmp/flow04-chip-20261028/scope.json": "10c891128480d147a5afdbbb936fbd5f2fb7cd8c64661a72882655037d732b62",
+    ".tmp/flow04-chip-20261028/smoke.log": "71228174010fe8e4175425c9e0ec2d53c13fc04612d1ac1ce9ff49ef87f0d1c5",
+    ".tmp/flow04-chip-20261028/tag_editor.before.py": "ea004922ac79b6603f7aeb9adfc821f71b78e94ef0eb755bfb79e67f865b35e8",
+    ".tmp/flow04-chip-20261028/test_reproduce.py": "e669d8046055ad2f35aeba1812cde42c0c34be02bd5db3c78068c64b43a07194",
+    ".tmp/flow04-chip-20261028/test_tag_appearance_ui.before.py": "a0aa1ddafb18af0676eafce715c350ba3d560fe17a706eaf3142c83587de1730",
+    ".tmp/flow04-chip-20261028/visual-help.log": "a13cc94770fc5229bec4d1e24a995c73be4bbe754ae78e47b8101f7ae53eabbe",
+    ".tmp/flow04-chip-20261028/smoke/report.json": "b89f606590028fc9d76d9849f0457b612be3f65e7849fe7a2a0bef724c2373d2",
+    ".tmp/flow04-chip-20261028/smoke/progress.json": "5dd5bfb93e537914313f54dc3073097f3ee0634468ef5b086ecd693d35eb7a12",
+    ".tmp/flow04-chip-20261028/smoke/1080p_automation.png": "246e17628477966af11321a2dd6ddd577f4ddb692d3d011630216d5dc41f05aa",
+    ".tmp/flow04-chip-20261028/smoke/1080p_dashboard.png": "55ca3c6fb81a5491c563cb052725e7aad0ef2ece2f70ca4779f344ee83034133",
+    ".tmp/flow04-chip-20261028/smoke/1080p_dataset.png": "03669455b45953eb7a0fe90e1b9429c7de6627d6b8bc9e49b700b9780784f1ef",
+    ".tmp/flow04-chip-20261028/smoke/1080p_generate.png": "90106ed891117393156e3bf2dbbcdd6f05422d15a8ea327ea1c3f0cb5e3d5240",
+    ".tmp/flow04-chip-20261028/smoke/1080p_ingest.png": "6ce7092181310df0a0053f678d8b09d4a802d2f9385aed67324f121f39f162fe",
+    ".tmp/flow04-chip-20261028/smoke/1080p_knowledge.png": "c22b84ba6867c37801acfe7397d5f9bdde5cb87083a38018ef45920915c10e8e",
+    ".tmp/flow04-chip-20261028/smoke/1080p_review.png": "cfc8369c9a08f475d28b3642cd289f6a5c7e9d9e3457f495335fc5ebd5660ac3",
+    ".tmp/flow04-chip-20261028/smoke/1080p_setup.png": "07ffffed862797de0c9120c2f9db4dd6e24d69fe365376671e4476bbbd3869cb",
+    ".tmp/flow04-chip-20261028/smoke/1080p_training.png": "b7852496c3ce37eaf803cf6f79dd11582e13437f907e11a5e7214a243bae2f70",
+    ".tmp/flow04-chip-20261028/light/02-preferences-wait-finish.png": "9f4ba5ebff6c568c14931327243fce16e89bab0fb6cf768cb17942b991124dc0",
+    ".tmp/flow04-chip-20261028/light/03-preferences-saved-finish.png": "55986c14d3a16edb71e0a06c83b899e1517b0d2df2cf299bab7cc135c7927525",
+    ".tmp/flow04-chip-20261028/light/15-preferences-failed.png": "c8ffec45e9a2a13ef5107037c130631905effc736b190b94604b5a51ba062605",
+    ".tmp/flow04-chip-20261028/dark/02-preferences-wait-finish.png": "84d8d21854934ccb4c2251371eb5ea5fdb7249a07546f90b891a9da2a13ed1c3",
+    ".tmp/flow04-chip-20261028/dark/03-preferences-saved-finish.png": "d626658605c1401844cc8795c54aa9f32f76d580f7dd42b8a7209cc7a3e8c146",
+    ".tmp/flow04-chip-20261028/dark/15-preferences-failed.png": "dc6c21c2fe4418929bb247dcfe9dd1f03dbe355821ae306e6b6a0d56ea5b1b7d",
+    ".tmp/flow04-chip-20261028/docs.log": "4e947333009006fb2810915879cae62537e1bbdeaa567cf9e180ecf285a550a2"
+  },
+  "checks": {
+    "focused": "23 passed; 1 sandbox TemporaryDirectory cleanup failure",
+    "native_accessibility_isolated": "1 passed in 1.17s after workspace TEMP/TMP binding",
+    "editor_light": "14 passed in 20.08s",
+    "editor_dark": "14 passed in 18.88s",
+    "smoke": "passed, 9 main-page captures, issue_count=0; 1920x1040 logical, 2x physical pixels",
+    "documentation": "passed; zero broken links/duplicate paragraphs"
+  },
+  "review": {
+    "new_user": "Readable selected/busy/re-enabled Tag text verified both themes; data and selection routes unchanged. All nine source smoke screens inspected. Existing F1 hierarchy/occurrence/Close wording and boxed selection glyph remain open.",
+    "incidental": {
+      "id": "QC-G1",
+      "evidence": "Selected chip leading glyph appears boxed in source captures",
+      "severity": "low presentation/accessibility",
+      "owner": "existing Q/F1",
+      "cause": "not qualified; no font repair attempted"
+    },
+    "mature_reference": "existing image editor retired-identity review and shared chip appearance/override design",
+    "full_journey_accepted": false
+  },
+  "execution": {
+    "overlap": "Smoke and editor processes briefly overlapped in separate synthetic profiles; no performance claim. Both drained before further work.",
+    "future": "Keep named concurrency/recovery gates serial."
+  },
+  "selection": {
+    "chosen": "existing F1 contrast failure reproduced then split into QC before source edit",
+    "other_holds": [
+      "C3A explicit execution hold",
+      "FLOW-01B1S native failure evidence",
+      "FLOW-02 dataset/config dependency",
+      "SUITE-07B original-entry/visible no-probe boundary",
+      "SUITE-08C relay",
+      "SUITE-10B export/actor contract"
+    ],
+    "next": "Q remaining F1/ordered keyboard/scaling/owner-shutdown evidence"
+  },
+  "recovery": {
+    "preimages": [
+      ".tmp/flow04-chip-20261028/tag_editor.before.py",
+      ".tmp/flow04-chip-20261028/test_tag_appearance_ui.before.py"
+    ],
+    "method": "Scoped Git revert; no installed target modified"
+  },
+  "app_update": "up_to_date 26.1023.50603/build22391",
+  "deployed": false,
+  "public_push": false,
+  "retained_fixture_operations": false,
+  "root_reader_probe_launch": false,
+  "shared_cache_access": false,
+  "limits": [
+    "Internal shared component source correction, no complete F1/Q acceptance",
+    "Existing private dirty native dependency closure blocks export/deployment/CI",
+    "No new navigation boundary; no map rewrite",
+    "No application version increment for unapproved runnable checkpoint"
+  ],
+  "source_review": "One application-palette default change plus comment; no resolver precedence, profile data, selection or shared theme edits. Full owned diff reviewed."
+}

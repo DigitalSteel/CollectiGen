@@ -1,0 +1,911 @@
+{
+  "owner": "LRN-01G86C",
+  "phase": "Planning deliverable complete; next source execution frozen separately below",
+  "source_base": "471c89f4309e0a8f8f2af6e8ee7779efcb834a57",
+  "classification": "Project planning/read-only source reconciliation; no application tests, captures, native checks or implementation in this run.",
+  "selection": {
+    "active_owner": "This relevant chat only; existing explicit source handoffs retained, idle status never clears an owner hold.",
+    "selected": "Existing unfinished G86C whole-editor intent reconciliation; prior save chains are retained, not repeated.",
+    "candidates": {
+      "G86C.F02": "First dependency-safe missing connected staged-basics control route; ready.",
+      "G86C.F03-F06/F09/F10/F12": "Distinct identity/relationship/Character/policy/appearance authorities, not technically blocked by C3A; queue after current connected cohort.",
+      "G31": "Whole Suite/native host source and retirement gate unresolved.",
+      "G66B2S/G83C": "Positive physical-retirement evidence missing.",
+      "G88C": "Actual promotion/backup/native-lock qualification and data authority open.",
+      "G89C": "Actual export/privacy/artifact destination/recovery gates remain open. Canonical shared Pack leaf and allowlist are already committed; no missing-Pack source hold.",
+      "C3A": "Explicitly blocked; no additional probes/Root/Reader/fixtures."
+    }
+  },
+  "product_fit": "Reuse one original Tag editor/guide and canonical services; make save authorities and missing evidence explicit without inventing another editor or repeating settled checks.",
+  "source": {
+    "qt_app/knowledge_page.py": "06ee2daa4a94f9da2cdf287a58b3018f6f777040b611bd6a923a30f325107926",
+    "qt_app/help_content.py": "ce30bbe2d94ab9a9ec01d987c32ca6d5fad693e63ac6f240fa7ede68afce0cf8"
+  },
+  "method_ast_sha256": {
+    "_build_tags": "3d2bd3934505f2e5201eaa2de2b419efb0d1ebae503709a2685f8a524323253a",
+    "_save_tag_control_change": "0f7893ae52ff7e94d158c3852607e7bbac782f2f596ff2a5c01b5306ac60dca0",
+    "_prepare_tag_save": "b8483e090f0696ce28bb363488a94dce880843fcc51edf3ff501cbb0627dd3d1",
+    "_show_tag_editor_dialog": "dbe4e21deb8cb640aee76e0639811bf536a2c57b5cafed1594b29d74512da4f5",
+    "_tag_selection_changed": "939053cc44b59a36cf878eeae8e115ef2a793e2c34becd3d3a2f7763f84fd389",
+    "_start_tag_record_save": "a0d9efc3abdbb20be567eea36281f988074dfea64f1b667bd314091491a27cff"
+  },
+  "connections": [
+    {
+      "signal": "self.tag_search.textChanged",
+      "slot": "lambda *_: self._tag_search_timer.start()"
+    },
+    {
+      "signal": "self.tag_load_more_button.clicked",
+      "slot": "self.tag_model.fetch_more"
+    },
+    {
+      "signal": "self.tag_change_category_button.clicked",
+      "slot": "self.change_selected_tag_categories"
+    },
+    {
+      "signal": "self.tag_actions_menu.aboutToShow",
+      "slot": "self._refresh_tag_actions_menu"
+    },
+    {
+      "signal": "self.tag_list.selectionModel().currentChanged",
+      "slot": "self.show_tag"
+    },
+    {
+      "signal": "self.tag_list.selectionModel().selectionChanged",
+      "slot": "self._tag_selection_changed"
+    },
+    {
+      "signal": "self.tag_list.customContextMenuRequested",
+      "slot": "self.show_tag_context_menu"
+    },
+    {
+      "signal": "self.tag_model.counts_changed",
+      "slot": "self._update_tag_result_counts"
+    },
+    {
+      "signal": "self.tag_make_category_base.clicked",
+      "slot": "self._make_current_tag_category_base"
+    },
+    {
+      "signal": "self.tag_broader_review_button.clicked",
+      "slot": "self._review_current_tag_broader"
+    },
+    {
+      "signal": "provenance_details.clicked",
+      "slot": "self.view_tag_provenance"
+    },
+    {
+      "signal": "self.tag_editor_tabs.currentChanged",
+      "slot": "lambda _index: QTimer.singleShot(0, self._reset_tag_editor_scroll)"
+    },
+    {
+      "signal": "self.tag_identity_repair_button.clicked",
+      "slot": "self._open_character_knowledge"
+    },
+    {
+      "signal": "change_tag_order.clicked",
+      "slot": "self.show_caption_order"
+    },
+    {
+      "signal": "self.tag_meaning_review_button.clicked",
+      "slot": "self._review_current_tag_meanings"
+    },
+    {
+      "signal": "self.tag_character_creation_action.currentIndexChanged",
+      "slot": "self._refresh_character_creation_decision"
+    },
+    {
+      "signal": "self.tag_character_creation_existing.currentIndexChanged",
+      "slot": "self._refresh_character_creation_decision"
+    },
+    {
+      "signal": "self.tag_character_creation_alias.toggled",
+      "slot": "self._update_tag_create_dialog_action"
+    },
+    {
+      "signal": "self.tag_name.textChanged",
+      "slot": "self._refresh_character_creation_alias_only"
+    },
+    {
+      "signal": "self.tag_allowed_modifier_editor.changed",
+      "slot": "self._tag_reuse_policy_changed"
+    },
+    {
+      "signal": "self.tag_reuse_values.clicked",
+      "slot": "self._review_tag_value_scopes"
+    },
+    {
+      "signal": "self.tag_reuse_inherit.clicked",
+      "slot": "self._reset_tag_reuse_policy"
+    },
+    {
+      "signal": "self.tag_modifier_compatibility_button.clicked",
+      "slot": "self._show_modifier_compatibility_workspace"
+    },
+    {
+      "signal": "self.tag_modifier_compatibility_undo.clicked",
+      "slot": "self._undo_last_modifier_compatibility_batch"
+    },
+    {
+      "signal": "self.tag_manage_constraints.clicked",
+      "slot": "self._open_tag_conflict_rules"
+    },
+    {
+      "signal": "manage_relationships.clicked",
+      "slot": "lambda: self.show_relationship_workspace()"
+    },
+    {
+      "signal": "self.tag_relationship_tasks.currentChanged",
+      "slot": "self._show_tag_relationship_task"
+    },
+    {
+      "signal": "self.tag_appearance_editor.manage_global_requested",
+      "slot": "lambda category_id: self._open_tag_color_workspace(category_id, initial_scope='category')"
+    },
+    {
+      "signal": "self.tag_identity_link_existing.clicked",
+      "slot": "self._link_tag_identity"
+    },
+    {
+      "signal": "self.tag_identity_create_source.clicked",
+      "slot": "lambda: self._create_tag_identity('Series')"
+    },
+    {
+      "signal": "self.tag_identity_create_character.clicked",
+      "slot": "lambda: self._create_tag_identity('Characters')"
+    },
+    {
+      "signal": "self.tag_identity_create_outfit.clicked",
+      "slot": "lambda: self._create_tag_identity('Outfits')"
+    },
+    {
+      "signal": "self.tag_identity_suggest_setup.clicked",
+      "slot": "self._suggest_tag_identity_setup"
+    },
+    {
+      "signal": "self.tag_identity_tree.currentItemChanged",
+      "slot": "self._show_tag_identity_details"
+    },
+    {
+      "signal": "self.tag_editor_tabs.currentChanged",
+      "slot": "self._character_knowledge_tab_changed"
+    },
+    {
+      "signal": "self.tag_new_button.clicked",
+      "slot": "self.new_tag"
+    },
+    {
+      "signal": "self.tag_create_button.clicked",
+      "slot": "self.save_tag"
+    },
+    {
+      "signal": "self.tag_gallery.visible_paths_changed",
+      "slot": "self.gallery_status.request"
+    },
+    {
+      "signal": "self.tag_gallery.visible_paths_changed",
+      "slot": "self.content_ratings_requested.emit"
+    },
+    {
+      "signal": "self.gallery_status.updated",
+      "slot": "self.tag_gallery.refresh_cards"
+    },
+    {
+      "signal": "self.tag_gallery.edit_requested",
+      "slot": "self.edit_image_data"
+    },
+    {
+      "signal": "self.tag_gallery.force_ai_requested",
+      "slot": "self.force_ai_requested"
+    },
+    {
+      "signal": "self.tag_gallery.open_dataset_requested",
+      "slot": "lambda: self.show_dataset_tag.emit(self.tag_name.text().strip()) if self.tag_name.text().strip() else None"
+    },
+    {
+      "signal": "self.tag_filter.currentIndexChanged",
+      "slot": "self.refresh_tags"
+    },
+    {
+      "signal": "self.tag_order_filter.currentIndexChanged",
+      "slot": "self.refresh_tags"
+    },
+    {
+      "signal": "self.tag_category.currentIndexChanged",
+      "slot": "self._suggest_order_group"
+    },
+    {
+      "signal": "self.tag_category.currentIndexChanged",
+      "slot": "self._refresh_tag_inheritance"
+    },
+    {
+      "signal": "self.tag_category.currentIndexChanged",
+      "slot": "self._refresh_tag_semantic_role"
+    },
+    {
+      "signal": "self.tag_name.textEdited",
+      "slot": "self._queue_tag_name_save"
+    },
+    {
+      "signal": "self.tag_name.editingFinished",
+      "slot": "self._flush_tag_save"
+    },
+    {
+      "signal": "self.tag_content_flags.textEdited",
+      "slot": "self._queue_tag_save"
+    },
+    {
+      "signal": "self.tag_content_flags.editingFinished",
+      "slot": "self._flush_tag_save"
+    },
+    {
+      "signal": "self.tag_category.lineEdit().textEdited",
+      "slot": "self._queue_tag_save"
+    },
+    {
+      "signal": "self.tag_category.lineEdit().editingFinished",
+      "slot": "self._flush_tag_save"
+    },
+    {
+      "signal": "self.tag_category.activated",
+      "slot": "self._save_tag_control_change"
+    },
+    {
+      "signal": "self.tag_aliases.changed",
+      "slot": "lambda *_: self._tag_relationship_changed('aliases')"
+    },
+    {
+      "signal": "self.tag_parent.changed",
+      "slot": "lambda *_: self._tag_relationship_changed('parent')"
+    },
+    {
+      "signal": "self.tag_attributes.changed",
+      "slot": "lambda *_: self._tag_relationship_changed('attributes')"
+    },
+    {
+      "signal": "self.tag_implies.changed",
+      "slot": "lambda *_: self._tag_relationship_changed('implies')"
+    },
+    {
+      "signal": "self.tag_sensitivity.activated",
+      "slot": "self._refresh_tag_inheritance"
+    },
+    {
+      "signal": "self.tag_sensitivity.activated",
+      "slot": "self._save_tag_control_change"
+    },
+    {
+      "signal": "self.tag_order_group.activated",
+      "slot": "self._mark_tag_ordering_edited"
+    },
+    {
+      "signal": "self.tag_order_group.activated",
+      "slot": "self._save_tag_control_change"
+    },
+    {
+      "signal": "self.tag_priority.editingFinished",
+      "slot": "self._mark_tag_ordering_edited"
+    },
+    {
+      "signal": "self.tag_priority.editingFinished",
+      "slot": "self._save_tag_control_change"
+    },
+    {
+      "signal": "self.tag_notes.textChanged",
+      "slot": "self._queue_tag_notes_save"
+    },
+    {
+      "signal": "self.tag_notes.editingFinished",
+      "slot": "self._flush_tag_save"
+    },
+    {
+      "signal": "editor.edit_requested",
+      "slot": "self._navigate_tag_reference"
+    }
+  ],
+  "intent_rows": [
+    {
+      "id": "LRN-01G86C.F01",
+      "goal": "Notes and ordinary saved fields",
+      "handlers": "_queue_tag_notes_save / _flush_tag_save / _prepare_tag_save",
+      "save_authority": "Tag record; modal batch or persistent automatic save",
+      "retained_evidence": "Retained original backend and full modal Save/reading/Close receipts; latest471c89f4 fixes saved acknowledgement.",
+      "disposition": "Source path proved; full user-data/native/novice open",
+      "reference": "docs/LEARNING_TAG_EDIT_DIALOG.md"
+    },
+    {
+      "id": "LRN-01G86C.F02",
+      "goal": "Category, sensitivity/content flags; separate caption-order handoff",
+      "handlers": "_save_tag_control_change / _mark_tag_ordering_edited / _queue_tag_save",
+      "save_authority": "Direct Tag fields: persistent saves/modal batch. Visible Change Order opens CategoryWorkspace Caption Arrangement; its Apply remains separate.",
+      "retained_evidence": "Connected original direct-field cohort and guarded caption handoff in docs/LEARNING_TAG_BASIC_CONTROLS.md; legacy parentless order/priority widgets are not a visible route.",
+      "disposition": "Source cohort evaluated; actual caption-workspace/installed/native/novice gates remain separate.",
+      "reference": "docs/LEARNING_TAG_BASIC_CONTROLS.md"
+    },
+    {
+      "id": "LRN-01G86C.F03",
+      "goal": "Preferred-name rename and identity collision",
+      "handlers": "_queue_tag_name_save / _review_alias_collision",
+      "save_authority": "Stable Tag identity; explicit collision decision and separate optional image handoff",
+      "retained_evidence": "Seven distinct connected original source cases and 6 current frames; docs/LEARNING_TAG_IDENTITY_RETURN.md",
+      "disposition": "Bounded rename/collision source cohort evaluated; actual Inspect/Merge/images/native/novice separate",
+      "reference": "docs/LEARNING_TAG_IDENTITY_RETURN.md"
+    },
+    {
+      "id": "LRN-01G86C.F04",
+      "goal": "Other Names",
+      "handlers": "_tag_relationship_changed / _prepare_tag_save mode aliases",
+      "save_authority": "Canonical alias transaction, not an inline alias-list overwrite",
+      "retained_evidence": "11workflow/ingress plus2stock checks,6current frames; docs/LEARNING_TAG_OTHER_NAMES.md",
+      "disposition": "Bounded canonical alias source cohort evaluated; actual image/merge/native/novice separate",
+      "reference": "docs/LEARNING_TAG_OTHER_NAMES.md"
+    },
+    {
+      "id": "LRN-01G86C.F05",
+      "goal": "Base override specificity and Also Means entailment",
+      "handlers": "_tag_relationship_changed / _prepare_tag_save mode semantics",
+      "save_authority": "Canonical relationship transaction",
+      "retained_evidence": "Eight distinct original picker/semantic storage/return cases on first final run;6current frames. docs/LEARNING_TAG_MEANING_LINKS.md",
+      "disposition": "Bounded semantic source cohort evaluated; full composition/novice/native remains open",
+      "reference": "docs/LEARNING_TAG_MEANING_LINKS.md"
+    },
+    {
+      "id": "LRN-01G86C.F06",
+      "goal": "Modifier values/attributes",
+      "handlers": "_tag_relationship_changed / _prepare_tag_save mode modifiers",
+      "save_authority": "Canonical modifier transaction with pending changes/fingerprints",
+      "retained_evidence": "Eight distinct original named-slot/canonical transaction/caller cases,6current frames. docs/LEARNING_TAG_MODIFIER_VALUES.md",
+      "disposition": "Bounded modifier source cohort evaluated; independent result-card clarity and actual policy/native/novice incomplete",
+      "reference": "docs/LEARNING_TAG_MODIFIER_VALUES.md"
+    },
+    {
+      "id": "LRN-01G86C.F07",
+      "goal": "Creation and saved caller delivery",
+      "handlers": "new_tag / create_tag_from_image / _show_tag_editor_dialog",
+      "save_authority": "Reusable Tag storage, separate source image staging and final image Save",
+      "retained_evidence": "Actual original modal Create/backend/adoption/factory delivery and actual ImageDataEditor/TagPalette source receipts retained.",
+      "disposition": "Source flow proved at pinned snapshots; installed/novice open",
+      "reference": "docs/LEARNING_TAG_CREATE_DIALOG.md"
+    },
+    {
+      "id": "LRN-01G86C.F08",
+      "goal": "Independent embedded Character edits",
+      "handlers": "_flush_inline_character_editor; Character _queue_save/_autosave",
+      "save_authority": "Separate typed Character authority, not rolled back by Tag discard",
+      "retained_evidence": "Original embedded/persistent reading admission proof retained; original Character writer/physical retirement/native effects not established by Tag receipt.",
+      "disposition": "Retain source guards; separate original service qualification",
+      "reference": "docs/LEARNING_EMBEDDED_CHARACTER_READING.md"
+    },
+    {
+      "id": "LRN-01G86C.F09",
+      "goal": "Create/link Character and optional alias continuation",
+      "handlers": "_complete_character_creation_decision / _link_tag_identity / _create_tag_identity",
+      "save_authority": "Separate Character bridge/link and optional alias transactions after saved Tag",
+      "retained_evidence": "Factory holds saved identity and separate retry effects; current modal creation uses explicit tag_only decision.",
+      "disposition": "Actual bridge/typed-storage source route still missing; no automatic operation",
+      "reference": "docs/CHARACTER_TAG_BRIDGE_AUDIT.md"
+    },
+    {
+      "id": "LRN-01G86C.F10",
+      "goal": "Reuse/base policy and compatible modifier batch",
+      "handlers": "_save_reuse_policy / _apply_modifier_compatibility_request",
+      "save_authority": "Independent policy task/transaction and its own marker",
+      "retained_evidence": "Original pre-intent guards/saved results retained. Notes modal cannot qualify policy writes or physical drain.",
+      "disposition": "Separate missing policy route; retain G88/native limits",
+      "reference": "docs/LEARNING_TAG_DETAILS_READING_PLAN.json"
+    },
+    {
+      "id": "LRN-01G86C.F11",
+      "goal": "Canonical conflicts and matching-image continuation",
+      "handlers": "_open_tag_conflict_rules / _complete_alias_matching_handoff",
+      "save_authority": "Explicit Automation handoff; Close does not dispatch retained proposal",
+      "retained_evidence": "Actual source continuation/lifetime guards retained. Actual library/rule/image operations excluded.",
+      "disposition": "Source qualified:10cases/8frames; actual full destination/data effects/novice/native remain open",
+      "reference": "docs/LEARNING_EXPLICIT_AUTOMATION_HANDOFF.md"
+    },
+    {
+      "id": "LRN-01G86C.F12",
+      "goal": "Colors and appearance",
+      "handlers": "TagAppearanceEditor; _open_tag_color_workspace",
+      "save_authority": "Independent appearance profile/global workspace, not ordinary Tag draft",
+      "retained_evidence": "Original controls constructed; separate profile-save/storage/readback scope not qualified by plain Tag save.",
+      "disposition": "Source qualified:12cases/9frames; native/novice and excluded operations remain open",
+      "reference": "docs/LEARNING_INDEPENDENT_APPEARANCE.md"
+    },
+    {
+      "id": "LRN-01G86C.F13",
+      "goal": "Discard, failed/uncertain save and saved Close",
+      "handlers": "_discard_unsaved_tag_changes / _start_tag_record_save / _TagDetailsDialog",
+      "save_authority": "Draft discard versus known/unknown durable outcome; no reset operation",
+      "retained_evidence": "Source discard confirmation/reentrancy and task recovery custody retained. Current saved synthetic Close proved; no actual recovery/restore/reset executed.",
+      "disposition": "Bounded source custody qualified6cases; discard/Close retained; actual recovery/native held",
+      "reference": "docs/LEARNING_TAG_DISTINCT_OUTCOMES.md"
+    },
+    {
+      "id": "LRN-01G86C.F14",
+      "goal": "Help/F1/Find/Return and one goal-led guide",
+      "handlers": "_show_tag_editor_dialog; TAG_DETAILS_HELP",
+      "save_authority": "Independent reading/notes, not save or retry consent",
+      "retained_evidence": "Original exact guide routes retained; current source guide covers major independent saves/returns. Detailed controls/appearance/policy authority language still needs final matrix editorial review.",
+      "disposition": "Existing guide source-qualified4checks/16frames; topic3/cohort104; independent comprehension open",
+      "reference": "docs/LEARNING_TAG_GUIDANCE.md"
+    },
+    {
+      "id": "LRN-01G86C.F15",
+      "goal": "Provenance, examples and proposal review",
+      "handlers": "view_tag_provenance / _load_tag_examples / review controls",
+      "save_authority": "Read-only evidence versus explicit proposal/metadata actions",
+      "retained_evidence": "Original fields/layout source proof; fresh modal tests deliberately use no example-library reads.",
+      "disposition": "Generated examples/proposal-entry qualified17cases/9frames; viewer/summary reused; actual downstream/native/novice incomplete",
+      "reference": "docs/LEARNING_TAG_EXAMPLES_PROPOSALS.md"
+    },
+    {
+      "id": "LRN-01G86C.F16",
+      "goal": "Selection, row and original source-editor refresh",
+      "handlers": "_tag_selection_changed / _update_selected_tag_row; ImageDataEditor refresh",
+      "save_authority": "Stable identity and pending image edits, not final image Save",
+      "retained_evidence": "Original row/model and actual source-editor receipt retained; annotation/prose/image authority preserved.",
+      "disposition": "Retained source criteria reconciled by method/dependency parity; no rerun; full shell/native/DPI/AT/novice open",
+      "reference": "docs/LEARNING_TAG_SELECTION_REFRESH.md"
+    },
+    {
+      "id": "LRN-01G86C.F17",
+      "goal": "Startup, saved-state recovery, package and physical retirement",
+      "handlers": "Original producer/caller plus G66B2S/G83C/G31/G88C/G89C",
+      "save_authority": "Actual store/native/process/package qualification",
+      "retained_evidence": "Source snapshots, marker None and synthetic timers do not prove real drain or installed recovery. Shared Pack leaf/source allowlist were already committed at790b836c; remaining export/privacy/artifact/recovery gates are distinct.",
+      "disposition": "ITEM-SPECIFIC HOLDS; no C3A/Root/Reader/probe/reset/fixture trial",
+      "reference": "docs/LEARNING_MILESTONE_FINAL_RECONCILIATION.md"
+    }
+  ],
+  "retained_receipts": [
+    {
+      "path": "docs/patches/LRN-01G86C-admission-evidence.json",
+      "sha256": "efcacdab7e5ee4b397cd8fc455dbd2ce887a0c1eab72405a69d23f190a3b91c5",
+      "passes": 65,
+      "keys": [
+        "owner",
+        "base",
+        "scope",
+        "distinct_current_passes",
+        "first_run",
+        "failed_only_correction",
+        "source_pins"
+      ]
+    },
+    {
+      "path": "docs/patches/LRN-01G86C-panel-evidence.json",
+      "sha256": "b1316426f3e849a2644e3ed258e00a031075ee8e9b234d2fe1289e298c361122",
+      "passes": 22,
+      "keys": [
+        "owner",
+        "base",
+        "frozen_plan",
+        "distinct_current_passes",
+        "runs",
+        "initial_result",
+        "corrections"
+      ]
+    },
+    {
+      "path": "docs/patches/LRN-01G86C-record-evidence.json",
+      "sha256": "37d210c6827b533d624d16f98b2affbfc0a94cbdebb887b5b3eb666a70e6a42d",
+      "passes": 9,
+      "keys": [
+        "owner",
+        "base",
+        "frozen_plan",
+        "distinct_current_passes",
+        "results",
+        "source_pins",
+        "defect_fingerprint"
+      ]
+    },
+    {
+      "path": "docs/patches/LRN-01G86C-request-evidence.json",
+      "sha256": "dc659c9fa051a619e6f2d8df9b8c17cc43c21cafcd4715586079a08cedb2c2f1",
+      "passes": 8,
+      "keys": [
+        "owner",
+        "base",
+        "outcome",
+        "application_source_changed",
+        "distinct_current_passes",
+        "runs",
+        "source_pins"
+      ]
+    },
+    {
+      "path": "docs/patches/LRN-01G86C-delivery-evidence.json",
+      "sha256": "118b22350bf752bb94c3d49060dd27951a87eb2c94b5c29b5c075a0e9e31c80c",
+      "passes": 13,
+      "keys": [
+        "owner",
+        "base",
+        "frozen_plan",
+        "distinct_current_passes",
+        "runs",
+        "source_pins",
+        "source_integration"
+      ]
+    },
+    {
+      "path": "docs/patches/LRN-01G86C-completion-evidence.json",
+      "sha256": "b7954187656a28c55eabe84dad7438a18defac075f5f9dc16de5b9ef0c42a18f",
+      "passes": 6,
+      "keys": [
+        "owner",
+        "base",
+        "frozen_plan",
+        "distinct_current_passes",
+        "runs",
+        "source_pins",
+        "source_integration"
+      ]
+    },
+    {
+      "path": "docs/patches/LRN-01G86C-adoption-evidence.json",
+      "sha256": "d72531a9b3b90412a03d868a20189036e53df524a170c24003d5980bd08a8d4c",
+      "passes": 4,
+      "keys": [
+        "owner",
+        "frozen",
+        "distinct_passes",
+        "run",
+        "junit_sha256",
+        "test_cases",
+        "source_pins"
+      ]
+    },
+    {
+      "path": "docs/patches/LRN-01G86C-backend-evidence.json",
+      "sha256": "b875871494409f68692ee204741ee466d9d315ac857b44e6085f463138a445fa",
+      "passes": 3,
+      "keys": [
+        "owner",
+        "frozen",
+        "distinct_passes",
+        "cases",
+        "runs",
+        "correction",
+        "review"
+      ]
+    },
+    {
+      "path": "docs/patches/LRN-01G86C-created-evidence.json",
+      "sha256": "3a4a322336bbe6fd0cde0236293929bf417f4658eaf6ef97db35b337fae7b973",
+      "passes": 3,
+      "keys": [
+        "owner",
+        "frozen",
+        "distinct_passes",
+        "cases",
+        "run",
+        "junit_sha256",
+        "source_pins"
+      ]
+    },
+    {
+      "path": "docs/patches/LRN-01G86C-created-form-evidence.json",
+      "sha256": "65bc12003004d88700d7b7d3eeefef1d94a537a0c64253fedb3c6ab8773078a7",
+      "passes": 2,
+      "keys": [
+        "owner",
+        "frozen",
+        "distinct_passes",
+        "cases",
+        "run",
+        "junit_sha256",
+        "source_pins"
+      ]
+    },
+    {
+      "path": "docs/patches/LRN-01G86C-created-row-evidence.json",
+      "sha256": "75ac2aac6f1794291c2a89426fde6939fc507f7c5946b903c320398758c9f29c",
+      "passes": 2,
+      "keys": [
+        "owner",
+        "frozen",
+        "distinct_passes",
+        "runs",
+        "source_pins",
+        "captures",
+        "review"
+      ]
+    },
+    {
+      "path": "docs/patches/LRN-01G86C-source-return-evidence.json",
+      "sha256": "efd21da2a41c20c6585a9f7e6c457af7057ce2e26404f56dd28c67f153763bba",
+      "passes": 2,
+      "keys": [
+        "owner",
+        "frozen",
+        "distinct_passes",
+        "runs",
+        "source_pins",
+        "captures",
+        "review"
+      ]
+    },
+    {
+      "path": "docs/patches/LRN-01G86C-dialog-create-evidence.json",
+      "sha256": "03ecfaf4812da8e799614a2a05ff370b2c1e855f55e93cae2c99f9acb7e7ad38",
+      "passes": 2,
+      "keys": [
+        "owner",
+        "frozen",
+        "distinct_passes",
+        "runs",
+        "source_pins",
+        "captures",
+        "review"
+      ]
+    },
+    {
+      "path": "docs/patches/LRN-01G86C-dialog-edit-evidence.json",
+      "sha256": "37a43de229370b6054b9be06e2213581bcf8ea242e264722e8c4c42226041797",
+      "passes": 2,
+      "keys": [
+        "owner",
+        "frozen",
+        "distinct_passes",
+        "runs",
+        "source_pins",
+        "captures",
+        "source_integration"
+      ]
+    }
+  ],
+  "evidence_rule": "No summed test totals or blanket currentness. Each receipt retains its original snapshot/hash and limits. Latest source notice fix affects successful status; unchanged construction/guard/core portions may be reused with explicit dependency review. Do not repin old receipts or transfer them to the dirty installed checkout.",
+  "app_update": "up_to_date26.1027.30824/build22943; one supported check this run",
+  "publication": "Planning-only local checkpoint; no application deployment/export/push/CI claim.",
+  "dependency_correction": {
+    "source_base": "b7012413f882dfbc185cffe21224a818f5abff40",
+    "canonical_path": "suite_core/knowledge/pack_container.py",
+    "source_sha256": "08459f49011410570b1e0a400c77f895be5ae508282bae0788cd72ed8c995467",
+    "introduced_at": "790b836c",
+    "allowlist": "tools/public-source-manifest.json files membership verified in HEAD",
+    "cause": "Prior inspection queried core/knowledge/pack_container.py instead of suite_core/knowledge/pack_container.py and read the historical K table without its explicit supersession. Current reconciliation header already says source dependency resolved.",
+    "disposition": "Correct current matrix/canonical selection note. Do not repeat source ownership/integration or make dirty-file count a global blocker. Continue frozen G86C/F02; preserve exact source/privacy/artifact/recovery/native release gates.",
+    "application_checks": 0,
+    "product_fit": "Keep dependency selection accurate so authorized connected source work advances without duplicate Pack plumbing or false release claims.",
+    "C3A": "Blocked; fixtures untouched; no new probes, Root/Reader, reset or actual user data."
+  },
+  "source_authority_correction": "Visible Change Order dispatches show_caption_order to CategoryWorkspace; do not test parentless tag_order_group/tag_priority as visible Tag Details controls.",
+  "historical_f02_plan": {
+    "owner": "Existing LRN-01G86C, row F02; no new planning child or user-visible task",
+    "outcome": "Connected Category/caption-order/priority/sensitivity/content-flag save authority and consequences through original controls over explicit synthetic stores.",
+    "reuse": "Original persistent/modal fields, _save_tag_control_change/_mark_tag_ordering_edited/_queue_tag_save, immutable request/backend/adoption and scoped saved-notice helper. Stock tests/services first; no new storage/controller.",
+    "write_scope": "Only in-scope defect fixes in qt_app/knowledge_page.py if frozen criteria fail, one connected focused source test cohort, affected guide wording and scoped docs/evidence. Preserve unrelated dirty work.",
+    "frozen_criteria": [
+      "Persistent activated/finished controls dispatch exactly the owned edit; modal batch fields wait for explicit Save.",
+      "Category/order changes keep stable record/selection and publish correct scoped consequences; sensitivity-only stays distinct from combined detail edits.",
+      "Refused independent reading retains draft and requires deliberate retry, with no timer replay; original writer/source-currentness checks remain authoritative.",
+      "One original caller/source refresh; actual image annotation/prose/bytes remain unchanged, no image/default reset/private data access.",
+      "Existing Tag Details guide accurately distinguishes these ordinary fields from independently saving Character/appearance/policy actions; source success does not imply native/novice acceptance."
+    ],
+    "validation_timing": "Implement the whole connected cohort and coupled guide update before one final affected phase. Reuse prior passing save/creation campaigns; only failed/fix-invalidated checks rerun. Independent new gaps remain under their existing matrix/roadmap owner.",
+    "exclusions": "No rename/collision/alias/semantic/modifier/policy/Character/appearance writes in this cohort, no actual resets/recovery/private/default/Local Only/C3A/Root/Reader/probe/retained fixture/package/publication."
+  },
+  "next_executable": {
+    "owner": "Existing clean source composition/release and remaining context acceptance owners",
+    "phase": "Assess exact remaining artifact/native/DPI/AT context gates",
+    "outcome": "Do not repeat passed indicator or F01-F16 source campaigns. No runtime/export/private-data authority inferred.",
+    "evidence": "docs/patches/BUG-325-indicators-evidence.json"
+  },
+  "current_f03_source_evaluation": {
+    "cases": 7,
+    "frames": 6,
+    "evidence": "docs/patches/LRN-01G86C-F03-evidence.json",
+    "production_changes": false,
+    "remaining": [
+      "Actual Inspect destination, Merge, Other Names and other transaction authorities",
+      "Installed/current user-data/native/recovery/package/DPI/AT and independent novice comprehension"
+    ]
+  },
+  "current_f04_source_evaluation": {
+    "workflow_cases": 11,
+    "stock_footer_cases": 2,
+    "frames": 6,
+    "evidence": "docs/patches/LRN-01G86C-F04-evidence.json",
+    "production_changes": [
+      "Settle free-text before changed emission",
+      "Refresh owning Tag footer through existing public API"
+    ],
+    "remaining": [
+      "Actual matching-image/merge/removed-vocabulary jobs and other transaction authorities",
+      "Installed/default/private data, native/recovery/package/DPI/AT and independent novice comprehension"
+    ]
+  },
+  "current_f05_source_evaluation": {
+    "cases": 8,
+    "frames": 6,
+    "first_final_run_pass": true,
+    "evidence": "docs/patches/LRN-01G86C-F05-evidence.json",
+    "production_changes": false,
+    "independent_clarity_owner": "UX-01 / LRN-01G86C",
+    "remaining": [
+      "Existing UX-01/G86C picker terminology and semantic remove-glyph novice clarity",
+      "Effective-base/composition/constraints presenters outside this transaction and actual relationship workspace",
+      "Installed/private/default/user-data/native/recovery/package/DPI/AT and independent novice acceptance"
+    ]
+  },
+  "current_f06_source_evaluation": {
+    "cases": 8,
+    "frames": 6,
+    "evidence": "docs/patches/LRN-01G86C-F06-evidence.json",
+    "production_changes": false,
+    "baseline_correction": "Explicit reviewed synthetic value_scope, original fail-closed behavior retained",
+    "independent_clarity_owner": "UX-01 / LRN-01G86C",
+    "remaining": [
+      "UX-01/G86C effective-base read-only card removal affordance and existing-only picker heading",
+      "Separate Allowed Details/policy/Character/appearance transactions and actual image effects",
+      "Installed/default/private/user-data/native/retirement/recovery/package/DPI/AT and independent novice acceptance"
+    ]
+  },
+  "current_picker_mode_heading_evaluation": {
+    "cases": 10,
+    "frames": 8,
+    "first_final_run_pass": true,
+    "evidence": "docs/patches/LRN-01G86C-picker-mode-evidence.json",
+    "production_change": "Existing mode flag selects visible picker and focused Help caption only",
+    "resolved": "Existing-only creation-heading mismatch at source-component level",
+    "remaining": [
+      "Separate effective-base result-card removal affordance under existing UX-01/G86C",
+      "Actual creation/restore/notes/history, installed/native/package/DPI/AT and independent novice acceptance"
+    ]
+  },
+  "current_effective_base_evaluation": {
+    "cases": 7,
+    "frames": 6,
+    "first_final_run_pass": true,
+    "source_read_only": "pass",
+    "visual": "partial: independent empty-card clipping",
+    "evidence": "docs/patches/LRN-01G86C-effective-base-read-only-evidence.json"
+  },
+  "current_effective_base_layout_evaluation": {
+    "cases": 6,
+    "frames": 6,
+    "first_final_run_pass": true,
+    "source_layout": "pass",
+    "full_journey": "partial: distinct authorities/native/novice open",
+    "evidence": "docs/patches/LRN-01G86C-effective-base-layout-evidence.json"
+  },
+  "current_f08_source_evaluation": {
+    "cases": 9,
+    "frames": 8,
+    "evidence": "docs/patches/LRN-01G86C-F08-evidence.json",
+    "production_changes": false,
+    "outcome": "Independent typed save/readback/Tag-discard source criteria evaluated",
+    "remaining": [
+      "Existing UX-01/G86C whole-editor progress/completion-summary clarity",
+      "F09 bridge/alias and remaining distinct-authority routes; installed/native/package/DPI/AT/novice/physical-retirement acceptance"
+    ]
+  },
+  "current_f09_source_evaluation": {
+    "cases": 18,
+    "F09_cases": 15,
+    "drift_cases": 3,
+    "frames": 11,
+    "evidence": "docs/patches/LRN-01G86C-F09-evidence.json",
+    "production_change": "Canonical owning widget-choice outer order; no value/source guard removed",
+    "remaining": [
+      "Original whole creation-selection shell and UX-01/G86C explicit combined saved-outcome summary",
+      "Actual native wrapper/profile admission/physical retirement, installed/package/DPI/AT and independent novice acceptance"
+    ]
+  },
+  "current_f10_source_evaluation": {
+    "cases": 10,
+    "frames": 10,
+    "evidence": "docs/patches/LRN-01G86C-F10-evidence.json",
+    "production_changes": false,
+    "Qt_callback_errors": "captured and fail cases; final completion/status/publication asserted",
+    "remaining": [
+      "Full compatibility workspace selection/paging and actual native wrapper/profile/physical retirement",
+      "BUG-325 contrast, UX-01/G86C combined outcome/progress, installed/package/DPI/AT and independent novice acceptance"
+    ]
+  },
+  "current_f11_source_evaluation": {
+    "qualified_new_passes": 10,
+    "frames_reviewed": 8,
+    "evidence": "docs/patches/LRN-01G86C-F11-evidence.json",
+    "status": "Source qualification complete; retained modal stall resolved with test-only lifetime correction",
+    "remaining": [
+      "Original full Tag panel and real Automation/dataset destination/saved rule/image effects",
+      "Native/package/DPI/AT and independent novice acceptance; existing UX-01/G86C action/outcome hierarchy"
+    ]
+  },
+  "current_f12_source_evaluation": {
+    "cases": 12,
+    "frames": 9,
+    "evidence": "docs/patches/LRN-01G86C-F12-evidence.json",
+    "status": "Source qualified",
+    "remaining": [
+      "Whole shell/installed package/native DPI/AT and independent novice acceptance",
+      "Actual Undo/Redo/reset/recovery/import/export and user/image effects; existing UX-01/G86C and BUG-325"
+    ]
+  },
+  "current_f13_source_evaluation": {
+    "cases": 6,
+    "evidence": "docs/patches/LRN-01G86C-F13-evidence.json",
+    "source_only": true,
+    "reused_discard_close": true,
+    "actual_recovery": false
+  },
+  "current_f14_source_evaluation": {
+    "cases": 4,
+    "frames": 16,
+    "evidence": "docs/patches/LRN-01G86C-F14-evidence.json",
+    "topic_revision": "3",
+    "cohort_revision": "104",
+    "new_topics": 0,
+    "whole_native_novice": false
+  },
+  "current_f15_provenance_source_evaluation": {
+    "cases": 4,
+    "frames": 4,
+    "evidence": "docs/patches/LRN-01G86C-F15-provenance-evidence.json",
+    "source_only": true,
+    "whole_f15": false,
+    "remaining": [
+      "Parent summary literal-text projection, examples and proposal/metadata actions remain separate F15 source outcomes",
+      "Whole shell/native/installed/DPI/AT and independent novice comprehension; no actual library/data or recovery execution"
+    ]
+  },
+  "current_f15_summary_source_evaluation": {
+    "cases": 4,
+    "frames": 4,
+    "evidence": "docs/patches/LRN-01G86C-F15-summary-evidence.json",
+    "status": "summary-literal-text resolved",
+    "viewer_unchanged": true,
+    "whole_f15": false
+  },
+  "current_f15_examples_source_evaluation": {
+    "cases": 17,
+    "frames": 9,
+    "unaffected_reused": 15,
+    "affected_rerun": 2,
+    "evidence": "docs/patches/LRN-01G86C-F15-examples-evidence.json",
+    "status": "stale-example-error-source resolved; source queries/handoffs qualified",
+    "whole_f15": false
+  },
+  "current_f16_source_reconciliation": {
+    "status": "retained source criteria qualified; actual gates open",
+    "evidence": "docs/patches/LRN-01G86C-F16-reconciliation.json",
+    "new_app_tests": 0,
+    "new_captures": 0,
+    "whole_f16": false
+  },
+  "current_outcome_clarity_plan": {
+    "owner": "LRN-01G86C1",
+    "status": "Plan complete; Implement ready",
+    "contract": "docs/LEARNING_TAG_OUTCOME_CLARITY_PLAN.json",
+    "new_app_tests": 0,
+    "new_captures": 0
+  },
+  "current_outcome_clarity_evaluation": {
+    "owner": "LRN-01G86C1",
+    "status": "source qualified; actual/novice partial",
+    "cases": 16,
+    "frames": 18,
+    "evidence": "docs/patches/LRN-01G86C1-evidence.json"
+  },
+  "current_create_ready_consequence": {
+    "status": "source-resolved; actual/novice partial",
+    "cases": 2,
+    "frames": 4,
+    "evidence": "docs/patches/LRN-01G86C1-create-evidence.json"
+  },
+  "shared_indicator_source_assessment": {
+    "owner": "BUG-325 / UI-06",
+    "status": "exact ownership boundary recorded; source-only handoff pending",
+    "evidence": "docs/patches/BUG-325-source-reconciliation.json"
+  },
+  "shared_indicator_source_evaluation": {
+    "owner": "BUG-325 / UI-06",
+    "status": "source fixed; native/actual verification pending",
+    "cases": 6,
+    "frames": 5,
+    "evidence": "docs/patches/BUG-325-indicators-evidence.json"
+  }
+}

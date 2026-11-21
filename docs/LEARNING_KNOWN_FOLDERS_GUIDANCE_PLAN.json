@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G67B2",
+  "parent": "LRN-01G67B",
+  "phase": "Plan frozen;two executable outcomes remain",
+  "base": "f775e0ccb7f382f2766a0e6dc920aac82b145511",
+  "source_pins": {
+    "qt_app/model_workspace_dialog.py": "fcfe46d6ae76ea5fd59a3ab12cd22817b9875809d279dfa4530c946a5ae831c3",
+    "qt_app/model_import_plan_dialog.py": "4727796c692c8d524f2511ea7489b23aa17eae535d247f3a7187138568a9e6eb",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_help_search.py": "539fa0d6987f3248d4f4a2da85135fe8e7bddf7b6de92c575cb0236b2635a056",
+    "qt_app/help_content.py": "cb7eb387b8a70dddef8289c7d5ca5737fecd9eeed6b68727b40c3d97242d33a6",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "core/model_folder_discovery.py": "9007b8e699757d5eafe88fba6809112b1a2618a29c4c0e118515e3795ba5a444",
+    "tests/test_learning_known_folders_admission_ui.py": "2e41e5d077e57529b45c31bdbecfc302cba72f4dc24f2baf19ffdd7f69687a67",
+    "tests/test_learning_models_reject_consent_ui.py": "e0617dc6866de16247c507a1f49bb75589e9ba14574a1638b29c62cccf006803",
+    "resources/learning/bundled_topics.json": "7b20a4a1dc0a9ea51ac1ab12fe100f165834007f34dcb996b67ff3db7cee653f",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f"
+  },
+  "dependencies": {
+    "B1": "Source ownership guard complete,including original-task uncertainty and parent closure refusal;no original physical drain or native recovery qualification.",
+    "C1": "Independent source note-consent fix committed f775e0cc;no new global dependency invented.",
+    "holds": "C3A,G16,G31,S and retained fixtures unchanged. No actual connected/folder/model/registry/reset/probe/Root/Reader work."
+  },
+  "observations": [
+    {
+      "source": "KnownModelFoldersDialog.__init__/_open_known_folders",
+      "fact": "Normal entry uses saved settings without reading connected folders. Preloaded entry requires an injected reader and uses only its inventory;production ModelImportPlanDialog._open_collection supplies lambda:inventory captured from the reviewed import source. No new network read is needed for preloaded guidance."
+    },
+    {
+      "source": "KnownModelFoldersDialog._return_to",
+      "fact": "Currently calls super.accept then action unconditionally. After LearningOwnerDialog.done gains refusal authority,this can dispatch preview/reload/setup even when acceptance was refused. Dispatch must be tied to actual Accepted completion of that attempt,not a call to accept or an old result value."
+    },
+    {
+      "source": "KnownModelFoldersDialog._browse/_read_swarm/_preview_selected/_change_page/reject",
+      "fact": "Picker,read/preview admission,page mutation and cancellation/detach can happen before a late done guard. Reading must settle before each affected decision changes intent. Stop Read retains direct cancellation authority and is not blocked by a reading gate."
+    },
+    {
+      "source": "KnownModelFoldersDialog._run/_finish/reject and retained B1 receipt",
+      "fact": "Uncertain original launch retains task/observer and disables replacement. Confirmed read-only reject keeps established detach/suppress-late-result behavior. Guidance or progress work cannot rewrite either policy."
+    },
+    {
+      "source": "qt_app/help_content.py models guide and B1 visual review",
+      "fact": "Existing Models guide describes known folders but no exact child guide/context exists. Held empty-list details still suggest disabled actions. The exact guide and ordinary empty/selection/held scope belong to A;normal delayed-source feedback belongs to B."
+    }
+  ],
+  "reuse": "Existing LearningOwnerDialog,ContextHelpButton/focused Help and Learning close guards;SelectedModelFilesDialog guide/paging pattern;stock QDialog Accepted/finished signals;canonical footer/activity components and CoordinatedCallTask. No new core/service/scheduler/dispatcher or child cancellation protocol.",
+  "children": {
+    "LRN-01G67B2A": {
+      "phase": "Ready source Implement/Evaluate",
+      "outcome": "Exact known-folder guidance and reading-safe source/picker/preview/Accepted handoff",
+      "owned": "KnownModelFoldersDialog base/help/guide text and affected entry guards;local Accepted handoff attempt. ModelWorkspaceDialog._open_known_folders guard only if needed to settle existing reading before opening the child. Exact help constant/context binding and focused synthetic tests. No C1 methods,worker/core changes,admission policy rewrite or physical work.",
+      "criteria": [
+        "Ordinary saved-source and captured preloaded inventory entry have accurate guide/F1 scope. Preloaded branch neither creates a live source reader nor implies fresh enrollment/source validation.",
+        "Library/Find/Return and failed/unsaved reading notes preserve selection,page,recorded origins and parent context. Private Learning notes are distinct from model notes and registry records.",
+        "Reading refusal precedes page mutation,folder picker,source-read task submission,preview-check submission,reload/setup/preview handoff and normal reject side effects. No automatic retry/replay after reading settles. Stop Read remains available for its existing task.",
+        "Dispatch parent action only once after actual Accepted completion of the current handoff attempt;refused accept,Rejected/Close,deleted/hidden/closing/busy/replaced owner or superseded child must not dispatch. Consume pending intent before calling parent code. Do not use a stale QDialog.result as proof of this attempt.",
+        "Keep preview source token/inventory checks and canonical parent preview/return context. Do not add network or file revalidation on the UI thread. Reload/setup retain their own deliberate recovery scope rather than requiring a current token that they are meant to repair.",
+        "Preserve all B1 unknown-startup custody and confirmed read-only detach policy,and C1 parent note-consent methods. Empty/held guidance describes currently available actions honestly.",
+        "Component checks cover accepted/refused/superseded handoff,actual stock reading veto,ordinary/preloaded inventories,picker/read/page refusal and exact Help context. Source captures dark/light cover affected normal and held states. Real-entry/saved/native/package/novice acceptance stays partial unless separately proven."
+      ],
+      "checks": "New bounded metadata/memory tests and affected existing B1/owner cases only where changed paths invalidate evidence. Reuse C1 111-case results by explicit method/source pins. New guide/context deterministic audit and old cohort identity preservation;no broad corpus/core/shell suite absent a real trigger. Inspect supported1080p captures and source receipt. Planner is a scope review,not a337-module mandate.",
+      "routing": "Single primary owner. Use existing patterns;no new delegation needed. Complete source change-to-check map before coding."
+    },
+    "LRN-01G67B2B": {
+      "phase": "After A;freeze concrete activity binding before code",
+      "outcome": "Honest normal source-read/selected-source-check activity and completion/refusal feedback",
+      "owned": "KnownModelFoldersDialog use of existing canonical activity/footer primitives;new focused synthetic delayed-state checks and source visual evidence. No scheduler/worker/core protocol or actual source execution.",
+      "criteria": [
+        "Represent confirmed active read/check as bounded cancellable work with elapsed/activity and unknown total unless an actual total exists. Reuse existing component;no invented measured progress.",
+        "Keep Stop Read and pending Close feedback reachable. Unconfirmed admission is an attention hold,not healthy running progress. Stock no-admission refusal clears only its own activity;unknown original work stays held.",
+        "Terminal/error/stale/Close paths retire only their own activity;no second launch or automatic handoff when reading vetoed. Confirmed read-only detach is not a physical drain claim.",
+        "Dark/light source captures and delayed-component cases cover normal read/check,Stop,pending Close,terminal/error and uncertain attention states. Actual source/network speed,physical drain,native/package and novice acceptance remain unqualified."
+      ],
+      "checks": "Reuse A/B1 proven control paths;run only newly changed delayed feedback paths and their direct consumers. No manual user test before connected authorized source workflow is complete."
+    }
+  },
+  "product_fit": "Help users choose recorded model folders without confusing source settings,preview,registration or import-plan approval;reuse canonical reading/custody/feedback and preserve private notes,source authority and recovery limits.",
+  "completion": "Planning deliverable only. B2 and G67B remain unchecked until both executable children and declared evidence pass. Full LRN remains active;no deployment/export/push/CI/version/native claims.",
+  "next": "Implement LRN-01G67B2A from the frozen source boundary after checking unchanged ownership/pins."
+}

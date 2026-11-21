@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "journey_id": "model-artwork-reading-completion",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/model_artwork_dialog.py": "73dadef27fe39d99fb781a2714bb0bc05a42ed9a48fafa50015754e69bbcf215",
+    "qt_app/help_content.py": "41403871a53af48276488c82735a63d0344913be5e9b64fbc2a2e212f35ff048",
+    "qt_app/learning_help_search.py": "412eb1f1777141c2e079c024cb26429c978ab6e99caa94d01f8aaddce72a41f4",
+    "resources/learning/bundled_topics.json": "85064eb79184408940a1a50e184ec7cc4407aad66c53582a1c4b456e121d1365",
+    "tests/test_learning_artwork_intents_ui.py": "c3900e0cdc2e5d04e700946b687e8df5b4b7587382261d54df228c2bf7016a37",
+    "tests/test_learning_artwork_completion_ui.py": "b11058641c677869ed379de40ed1010b30c23fe925cabd4f3a459504e0fb0db4",
+    "tests/test_learning_bundled_topics.py": "a0585aabd060f1645f1fc7d89e36085e49a182d5a4ee6cef52cd160d48110894",
+    "docs/patches/LRN-01G91B-reviewed-identity.json": "a9ee5a5d3d14b97c65757c9ba17132be34461628f0d7969e3a939c18d1c77e5d",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/model_artwork.py": "9f1c06bbcbd6d58f3dbabffde7f56e2f79b9a04580e62d160001752a01c433e7"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g91b/guide-captures/dark-artwork-guidance/01_default.png": "d56c401b0fd857312ae74c6086a918314239385376cb651a06cfd5143d9fc658",
+    ".tmp/lrn-full/g91b/guide-captures/dark-artwork-guidance/02_recovery.png": "ccc8d5d69d605ddc533b990caa3697dc3e8e46376a412a149e4d244c6da99369",
+    ".tmp/lrn-full/g91b/guide-captures/dark-artwork-guidance/03_guide_find.png": "e09a58f7b30b576935522db03667b7cfcbb4f3a356bf94f7f6638cde7ad37440",
+    ".tmp/lrn-full/g91b/guide-captures/light-artwork-guidance/01_default.png": "a8f6999327b2c0f1e71db120120049bd26cb2cc9a8d7820dbf89f6d01f052d67",
+    ".tmp/lrn-full/g91b/guide-captures/light-artwork-guidance/02_recovery.png": "c53fc63706d10f35da9b999fc6f7c2bf6c2b99df38904363e42e369350e3c530",
+    ".tmp/lrn-full/g91b/guide-captures/light-artwork-guidance/03_guide_find.png": "f444b2009283c88f63d9b01a066051877cc298f93bc74e100f9202b95db315da",
+    ".tmp/lrn-full/g91b/a-regression-captures/dark-artwork-reading/01_apply_held.png": "5a725bdafc1764f05d8ba8c20f50767d27ece4f0f762d8176aca1809df27fd15",
+    ".tmp/lrn-full/g91b/a-regression-captures/dark-artwork-reading/02_controlled_stop.png": "454db408dfa126e078f3ae91c7d70724d8221294746eea13068ccb1379eab1a7",
+    ".tmp/lrn-full/g91b/a-regression-captures/light-artwork-reading/01_apply_held.png": "ebf434a7c23862654af6010f5a3a5199cf9897700df30baf1a297b4ae9181ca7",
+    ".tmp/lrn-full/g91b/a-regression-captures/light-artwork-reading/02_controlled_stop.png": "4ba901ef0bfaab824cdd44cec7ac2b06587ce4f20e6528e75473e853d830ce53",
+    ".tmp/lrn-full/g91b/empty-branch-captures/dark-artwork-source-branches/01_swarm_unavailable.png": "15a8a60ae3224362d31246ea107f243fb6623649eee0ac5a16d1a2c90e9cde7c",
+    ".tmp/lrn-full/g91b/empty-branch-captures/dark-artwork-source-branches/02_read_only.png": "b4aecefc99e74146e0e2da42daa21bb3b30632ab18b7d8eb0a250053dcf14038",
+    ".tmp/lrn-full/g91b/empty-branch-captures/light-artwork-source-branches/01_swarm_unavailable.png": "5a299b2e252bf5c1c540595d9ff84a17cde6a2ed45d71cb8f46c002e8e2d813b",
+    ".tmp/lrn-full/g91b/empty-branch-captures/light-artwork-source-branches/02_read_only.png": "69f9792a3c375db211715102600ebb10598af10c01530743ea77ed048913b1d9"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Default/recovery/guide/unavailable/readonly/readingheld/controlledstop light and dark",
+      "capture_pins": {
+        ".tmp/lrn-full/g91b/guide-captures/dark-artwork-guidance/01_default.png": "d56c401b0fd857312ae74c6086a918314239385376cb651a06cfd5143d9fc658",
+        ".tmp/lrn-full/g91b/guide-captures/dark-artwork-guidance/02_recovery.png": "ccc8d5d69d605ddc533b990caa3697dc3e8e46376a412a149e4d244c6da99369",
+        ".tmp/lrn-full/g91b/guide-captures/dark-artwork-guidance/03_guide_find.png": "e09a58f7b30b576935522db03667b7cfcbb4f3a356bf94f7f6638cde7ad37440",
+        ".tmp/lrn-full/g91b/guide-captures/light-artwork-guidance/01_default.png": "a8f6999327b2c0f1e71db120120049bd26cb2cc9a8d7820dbf89f6d01f052d67",
+        ".tmp/lrn-full/g91b/guide-captures/light-artwork-guidance/02_recovery.png": "c53fc63706d10f35da9b999fc6f7c2bf6c2b99df38904363e42e369350e3c530",
+        ".tmp/lrn-full/g91b/guide-captures/light-artwork-guidance/03_guide_find.png": "f444b2009283c88f63d9b01a066051877cc298f93bc74e100f9202b95db315da",
+        ".tmp/lrn-full/g91b/a-regression-captures/dark-artwork-reading/01_apply_held.png": "5a725bdafc1764f05d8ba8c20f50767d27ece4f0f762d8176aca1809df27fd15",
+        ".tmp/lrn-full/g91b/a-regression-captures/dark-artwork-reading/02_controlled_stop.png": "454db408dfa126e078f3ae91c7d70724d8221294746eea13068ccb1379eab1a7",
+        ".tmp/lrn-full/g91b/a-regression-captures/light-artwork-reading/01_apply_held.png": "ebf434a7c23862654af6010f5a3a5199cf9897700df30baf1a297b4ae9181ca7",
+        ".tmp/lrn-full/g91b/a-regression-captures/light-artwork-reading/02_controlled_stop.png": "4ba901ef0bfaab824cdd44cec7ac2b06587ce4f20e6528e75473e853d830ce53",
+        ".tmp/lrn-full/g91b/empty-branch-captures/dark-artwork-source-branches/01_swarm_unavailable.png": "15a8a60ae3224362d31246ea107f243fb6623649eee0ac5a16d1a2c90e9cde7c",
+        ".tmp/lrn-full/g91b/empty-branch-captures/dark-artwork-source-branches/02_read_only.png": "b4aecefc99e74146e0e2da42daa21bb3b30632ab18b7d8eb0a250053dcf14038",
+        ".tmp/lrn-full/g91b/empty-branch-captures/light-artwork-source-branches/01_swarm_unavailable.png": "5a299b2e252bf5c1c540595d9ff84a17cde6a2ed45d71cb8f46c002e8e2d813b",
+        ".tmp/lrn-full/g91b/empty-branch-captures/light-artwork-source-branches/02_read_only.png": "69f9792a3c375db211715102600ebb10598af10c01530743ea77ed048913b1d9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1000x760 original dialog and720x720 sharedreader;within1080p/light and dark",
+      "answers": {
+        "purpose": "Choose/read artwork for one registered model and review association consequences.",
+        "terms": "Guide separates picture/model readiness/contentrating/source rights,preview/Apply,association removal/image deletion,and recovery/undo.",
+        "next_action": "Choose/read source then review and Apply,or finish independent reading and explicitly retry. No source file/association is actually accessed in this run.",
+        "consequences": "Reading and SaveNote affect separate synthetic reading state;original producers/native chooser intercepted.",
+        "progress": "Controlled stop remains visibly owned;actual elapsed/activity/taskdrain still unqualified under C.",
+        "completion": "Source intents dispatch once to intercepted boundary;no saved artwork outcome claimed.",
+        "recovery": "Exact recovery controls one disclosure away;real receipt reading/publication/recovery remains C.",
+        "primary_action": "Apply/RemoveAssociation is primary only for a prepared proposal;Close secondary;source selection lives above preview.",
+        "action_placement": "Title/Help,source controls,protected preview/provenance,status/recovery disclosure,then Apply/Cancel/Close footer.",
+        "action_label_outcome": "Empty readonly state says no artwork assigned;unavailable Swarm explicitly offers Local image or permanent Models locations.",
+        "action_reason": "Review exact source and consequences before requesting owning service action.",
+        "secondary_distinction": "Source/reload actions moved out of completion footer;recovery named and initially collapsed;readonly removes change actions.",
+        "keyboard_scaling": "Visible source choices,Help/F1,Library Find/Return,notes/refusal/retry and Close routes within1080p;light/dark. AT/native/DPI and actual task progress unqualified.",
+        "visual_clutter": "B action-density finding resolved by source grouping and recovery disclosure. C actual slow-work feedback remains a separate unresolved finding."
+      },
+      "first_run_semantics": "Fake loaded descriptors and tasks;no initial saved claim for empty readonly. Controlled stop proves protocol only,not physical drain or slow-work feedback.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual task elapsed/activity/drain and saved/recovery workflow remain unqualified under C."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Artwork producers/tasks intercepted;controlled task values only. Real synthetic Library work reused canonical lifecycle. Actual artwork latency/progress/cancellation/save/recovery remains C and was not qualified.",
+  "untested_states": [
+    "C unowned sharedworker source closure,actual task lifecycle/delay,decoding/registry association/Swarm/saved recovery",
+    "D normal Models/selector entry,native/package/DPI/AT/novice;C3A/Root/Reader holds unchanged"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g91b/execution.json": "21c6a6886c316331a91f1d7749f60b3d8df30dd47030f3d4149ee27113ef2784"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "68distinct passing cases/14final inspectedframes qualify bounded A/B component behavior and guide/layout only. Real service/task/native/package/novice criteria remain incomplete.",
+    "report_pins": {
+      "docs/LEARNING_ARTWORK_READING_PLAN.json": "d0c2aa63bcf4d2df93d28f10bc0a0a527d5bdf73af41aefa819ceda301dad604"
+    },
+    "reviewed_pins_sha256": "6e67f591dbd2d189c73b77b1b71d42e9630dde67c9351382d130959897a40b8f"
+  }
+}

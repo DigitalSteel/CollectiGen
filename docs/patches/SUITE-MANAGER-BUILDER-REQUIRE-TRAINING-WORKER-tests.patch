@@ -1,0 +1,38 @@
+--- a/docs/patches/SUITE-MANAGER-SIGNED-ROOT-CONTINUATION-test.py
++++ b/docs/patches/SUITE-MANAGER-SIGNED-ROOT-CONTINUATION-test.py
+@@ -12,7 +12,7 @@
+ from tools import build_manager_distribution as build
+ 
+ 
+-@pytest.mark.parametrize("fault", (None, "signature", "updater", "signed_updater"))
++@pytest.mark.parametrize("fault", (None, "signature", "updater", "signed_updater", "missing_worker"))
+ def test_root_continuation_authenticates_checkpoint_archive(inputs, monkeypatch, fault):
+     args, calls = inputs
+     value = dict(schema=1, trust_hex="61", trust_sha256=build.digest(b"a"),
+@@ -42,6 +42,16 @@
+                 compiled_profile_sha256=build.digest(profile_path.read_bytes()),
+                 profile_renderer_sha256=build.digest(args["root_renderer"].read_bytes()))
+     fake_freeze(monkeypatch, calls)
++    simulate_freeze = build.freeze
++
++    def with_worker(output, interpreter, environment, name):
++        simulate_freeze(output, interpreter, environment, name)
++        if name == "CollectiGenManager" and fault != "missing_worker":
++            worker = output / "dist" / name / "training-worker/python/python.exe"
++            worker.parent.mkdir(parents=True)
++            worker.write_bytes(b"INERT TEST WORKER")
++
++    monkeypatch.setattr(build, "freeze", with_worker)
+     child = build.build_distribution(**args, prepare_compiled_child_only=True)
+     checkpoint = args["output"] / "COMPILED_CHILD_CHECKPOINT.json"
+     checkpoint_pin = build.digest(checkpoint.read_bytes())
+@@ -87,7 +97,8 @@
+         updater_path.write_bytes(b"changed updater")
+     if fault:
+         expected = {"signature": "signature", "updater": "digest",
+-                    "signed_updater": "compiled_baseline_stock_updater_changed"}
++                    "signed_updater": "compiled_baseline_stock_updater_changed",
++                    "missing_worker": "compiled_baseline_training_worker_missing"}
+         with pytest.raises(ValueError, match=expected[fault]):
+             build.build_distribution(**args)
+         assert not args["output"].exists()

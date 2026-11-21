@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "journey_id": "model-artwork-reading-completion",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/model_artwork_dialog.py": "08f995c37c02240c1355f59bbf7497a442d12839d945e210fd7be8113afa10bb",
+    "tests/test_learning_artwork_completion_ui.py": "b11058641c677869ed379de40ed1010b30c23fe925cabd4f3a459504e0fb0db4",
+    "qt_app/learning_help_search.py": "64795a0f98d21cd2564437077843b27aabb1ca9c149dadd0489d965497bd4b51",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/model_artwork.py": "9f1c06bbcbd6d58f3dbabffde7f56e2f79b9a04580e62d160001752a01c433e7"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g91a/busy-captures/dark-artwork-reading/01_apply_held.png": "6bf1c4ba049fa14bae26b73138368dd2774de7ba1b5cdb0e9dbac943158f8651",
+    ".tmp/lrn-full/g91a/busy-captures/dark-artwork-reading/02_controlled_stop.png": "519c77f31589ea5f2dc4a8387d21a68741b006739c07c447c05ef9ab5bd5021f",
+    ".tmp/lrn-full/g91a/busy-captures/light-artwork-reading/01_apply_held.png": "b3815f1b493bac9074cb0a583c6ac6cf1a0996e3c71c4e9c4ca6cf5fdfac4357",
+    ".tmp/lrn-full/g91a/busy-captures/light-artwork-reading/02_controlled_stop.png": "1e471882ddac180eedf792e9a3c5fc52c42bff4d014e1dbfa357259181f4a084"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Reading-held removal and controlled task stop/light and dark",
+      "capture_pins": {
+        ".tmp/lrn-full/g91a/busy-captures/dark-artwork-reading/01_apply_held.png": "6bf1c4ba049fa14bae26b73138368dd2774de7ba1b5cdb0e9dbac943158f8651",
+        ".tmp/lrn-full/g91a/busy-captures/dark-artwork-reading/02_controlled_stop.png": "519c77f31589ea5f2dc4a8387d21a68741b006739c07c447c05ef9ab5bd5021f",
+        ".tmp/lrn-full/g91a/busy-captures/light-artwork-reading/01_apply_held.png": "b3815f1b493bac9074cb0a583c6ac6cf1a0996e3c71c4e9c4ca6cf5fdfac4357",
+        ".tmp/lrn-full/g91a/busy-captures/light-artwork-reading/02_controlled_stop.png": "1e471882ddac180eedf792e9a3c5fc52c42bff4d014e1dbfa357259181f4a084"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1000x760 source component within1080p/light and dark",
+      "answers": {
+        "purpose": "Review artwork association consequences without editing the source image.",
+        "terms": "Removal changes only model association;source/cache preserved per original text. Actual saving is unexecuted.",
+        "next_action": "Finish/save reading and deliberately retry Apply/Close;late task-return refusal abandons prior close intent.",
+        "consequences": "A guards intent/result only;actual service mutation is forbidden in tests.",
+        "progress": "Controlled task remains visibly owned with stop text;elapsed/activity/real drainage missing and retained under C.",
+        "completion": "Once-only dialog result/async parent callback tested with controlled terminal values;no actual saved outcome claimed.",
+        "recovery": "Reading refusal preserves review;changed source clears stale proposal;actual recovery service remains C.",
+        "primary_action": "Remove Association is primary in prepared removal mode,with Close secondary;existing density awaits B.",
+        "action_placement": "Actions/status fixed below preview/source;existing separate Reload and recovery row remain B scope.",
+        "action_label_outcome": "Remove Association matches original consequences;Close requests safe stop during controlled task.",
+        "action_reason": "Apply only an explicitly reviewed change;Close only after reading/work settle.",
+        "secondary_distinction": "Cancel Work and Close retained;competing source/reload/recovery actions recorded B rather than accepted as novice-simple.",
+        "keyboard_scaling": "Accept/reject/Close/Escape/custom-result/parent routes tested;1000x760 light/dark within1080p. Native DPI/AT untested.",
+        "visual_clutter": "Large protected preview and dense action row remain original;no extra controls added. B retains hierarchy finding;C retains missing elapsed/activity."
+      },
+      "first_run_semantics": "Synthetic loaded descriptor and controlled task only. Reading status does not imply actual service save/task drain.",
+      "verdict": "partial",
+      "confusions": [
+        "Existing action density/instructional gap remains B.",
+        "Real task progress/drain/save/recovery unqualified under C."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "All task dispatch and producers forbidden;controlled _task/_finished values only,so no actual slow phase was run or qualified. C retains real delay/progress/cancellation/error/completion criteria.",
+  "untested_states": [
+    "B remaining choice/read/recovery/new-review guards and exact guide",
+    "C actual worker/source closure,slow phase,physical drain,saved association/recovery",
+    "D normal entry/native/package/AT/novice;C3A/Root/Reader holds unchanged"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g91a/execution.json": "c9769999e87d2549219e0aeb6335432a39d9b5cbab89f4388c13c68a221e1da1"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic reviewer",
+    "finding": "20distinct component passes and4final inspectedframes qualify A reading/result protocol only;B/C/D and fullLRN remain open.",
+    "report_pins": {
+      "docs/LEARNING_ARTWORK_READING_PLAN.json": "f4760dfde977763809875aae64820f2c51147eae688896c612a105affd2bf682"
+    },
+    "reviewed_pins_sha256": "af582bc29088d49ff62ddb26b8c1db5fd369f72b5a898d89c31ab08cbf0b05dc"
+  }
+}

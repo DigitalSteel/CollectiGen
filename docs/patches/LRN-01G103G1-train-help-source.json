@@ -1,0 +1,26 @@
+{
+  "id": "LRN-01G103G1",
+  "component": "collectigen.train",
+  "source_base": "d33a5f9a1e9998ae9a828df0482715958191bb0a",
+  "source_commit": "8e3af7c50b1bf8e5642f9e96b86d75cc5ebd4a5f",
+  "source_branch": "codex/train-help-recovery-label",
+  "owned_file": "help_content.py",
+  "help_content_sha256": "a552376482f982bf47cd4d0c22226ecac68990ef6cc093730250584dea12e7b0",
+  "capture_sha256": "ea3d082f69600dfef1d01b367b047ceda8c9d249ae06dd00519cd65ef0e65cfd",
+  "checks": [
+    "Exact matching More menu and rendered F1 guide label",
+    "No obsolete label",
+    "Trainer Setup return and synthetic session drain retained",
+    "Readability of corrected recovery paragraph reviewed",
+    "Public source scan and one-file whitespace check clean",
+    "GitHub branch readback matched"
+  ],
+  "ci": {
+    "check_runs": 0,
+    "statuses": 0,
+    "workflow_runs": 0
+  },
+  "product_delivery": "Pending. No signed candidate, installed qualification or release was produced.",
+  "installed_gate": "Shared installed qualification host was in use by the active Generate owner. Separate Train package/rollback qualification remains due.",
+  "remaining": "Integrate the verified source into the next Train-only signed candidate. Qualify the exact update and rollback against the existing Train baseline, verify F1 and normal Close in the installed app, then verify release, feed, checksums and README links."
+}

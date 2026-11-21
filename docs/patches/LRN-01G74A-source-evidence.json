@@ -1,0 +1,64 @@
+{
+  "item": "LRN-01G74A",
+  "status": "bounded known-task completion source complete;task lease/drain/effects/decision guidance and LRN incomplete",
+  "source_base_commit": "7482a8930c9243e88c65148dc7741106a62ff130",
+  "product_fit": "Keep per-image review and independent reading/source facts protected while existing Knowledge/TXT/history authority finishes;do not turn dialog closure into permission to abandon work or promise automatic recovery.",
+  "source_pins": {
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2",
+    "core/guided_review.py": "fc8c60621fcc00ba3f918c0f4fa199a6f8277177a307c0ea97c68d7f021aafad",
+    "qt_app/review_page.py": "793c2411889a5c3bf6301790777b54816d5d5497946e5fcf5cc66b56fd88d930",
+    "qt_app/gallery.py": "8d767e72b2e6a26472a136309c4f079b9c6f5fc2b46026698b2ac23e4682717f",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/help_content.py": "97592fcc852c609ce0d9f8388c6350424cca2fb87cf4feb576265945e86dd96f",
+    "qt_app/learning_help_search.py": "66700c4f2edaf7937260ed480236dcdb14005d769bbccd73bf832c1b203fe9b6",
+    "resources/learning/bundled_topics.json": "af41389fa89e103031bb2b4ae91162bad6fbb4fac39db1fc23e10fca82b4aafb",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "4eb1dd2ab0276b7e9754e8f1aed3999c607d918d439e94309a7392f9bf6de1f7",
+    "tests/test_history_guided_review.py": "fc0bc49bc5a238bf2d38816602b3537b06ed7729592a167a7b0c2ecd0e84a549",
+    "tests/test_guided_review.py": "f96126ef10c20ca19d8e6030e15edc30740549c8e697d318716170aaefc1384a",
+    "docs/GUIDED_TAG_REVIEW.md": "d04f882df53a491836d744d9fd7f3cf64d82e06b899f402627faf0d4b8edd6e2",
+    "qt_app/guided_review_dialog.py": "af05e2115b9604130aeb01689788d98a50c471e0cfb32d3008055aebbe06abaa",
+    "tests/test_learning_guided_review_completion_ui.py": "b0165efa6230196576badb2315f48aa832eff99c3164c70f9278f4251c1ec417",
+    "conftest.py": "7f50b385297e84f7c75189fa14f9cff87d1a0f7fa17c244e8a7b48c81cfb8b55"
+  },
+  "checks": {
+    "distinct_passes": 31,
+    "results": {
+      ".tmp/lrn-full/g74a/functional.xml": "d3de767417bd674778496d7505f798c6d27c0bfefaaaf6ac89b8f3f602866e40",
+      ".tmp/lrn-full/g74a/cleanup-corrected.xml": "7715d3dd73dc13df3b25a1501454fca6d2dfe5cbb1343e8150d4c5b21b99bb52",
+      ".tmp/lrn-full/g74a/profile-origin.xml": "5cc833e8205ccb52876fca01f0ff759aa5551d669c200536a50f53353ebb8586"
+    },
+    "tests": [
+      "tests/test_learning_guided_review_completion_ui.py::test_every_result_keeps_known_task_owned",
+      "tests/test_learning_guided_review_completion_ui.py::test_idle_results_preserve_original_reading",
+      "tests/test_learning_guided_review_completion_ui.py::test_completion_rechecks_owner_after_reading",
+      "tests/test_learning_guided_review_completion_ui.py::test_result_listener_can_destroy_owner_without_second_completion"
+    ],
+    "retained_failures": [
+      {
+        "result": ".tmp/lrn-full/g74a/functional.xml",
+        "case": "tests.test_learning_guided_review_completion_ui::test_completion_rechecks_owner_after_reading[task]"
+      }
+    ],
+    "failure_disposition": "Task-change body passed but its fake reading callback remained installed during fixture cleanup and recreated a fake task. Real guard correctly refused Close. Bound fake to local monkeypatch context;rerun only task case,which passes including teardown. No application change for actor error.",
+    "scope": "Original empty GuidedTagReviewDialog,actual unchanged gallery/controls;literal state and memory service/journal/task. Service methods,queue,decision/history factories and event writes forbidden. Owner release supplied explicitly;not task drain evidence.",
+    "isolation": "Only __init__ result flags,new done and isValid import differ. Restoring/removing them gives exact original module AST. All worker/task handlers,cancel/reject/notifications,service/state/gallery/caller/history code,UI layout/copy,Help/corpus and both identity fixtures exact.",
+    "reuse": "Existing Feedback/Learning reading and QDialog result route. No new worker,admission/cancel policy,writer or queue. Prior guide/Library/source evidence unchanged;no full suite,UI capture,census or native polling.",
+    "profile_origin": "Actor now explicitly equals declared TAG_MANAGER_PYTEST_USER_DATA_DIR as well as repo containment. Single corrected task case revalidated;unchanged conftest validated_profile established isolated test user/cache roots for all runs."
+  },
+  "review": {
+    "method": "Primary lifecycle/source heuristic;not new UI or novice acceptance",
+    "finding": "Every known-busy result route stays visible;idle completion settles reading and rechecks original state/service/history target and no late task. Exactly one result;reentrance/destruction cannot emit stale or duplicate completion.",
+    "visual": "No layout,copy,controls or image presentation changed. Visibility/refusal/result checked in original empty widget. No fabricated image-review screenshots or full workflow claim.",
+    "limits": "Pool admission,stale terminal callbacks,physical drain,raw returned effects and cancellation/decision/handoff preflight remain G74B/C. No real scan/write or new recovery guarantee."
+  },
+  "contract_gap": {
+    "owner": "LRN-01G74D",
+    "source": "docs/GUIDED_TAG_REVIEW.md#queue-saving-and-recovery",
+    "finding": "Universal legacy rollback/Undo wording does not describe current history-backed _mutate_with_history projection_failed retained-fact result or exact saved-history UI;separate ready documentation correction,no service edit here."
+  },
+  "boundaries": "C3A blocked;retained fixtures,G16/G31/S,Local Only,composition/native/release holds unchanged. No actual scan/image/decision/history/save/reset/native operation,Root/Reader trial,deploy/export/push/CI/version claim;full LRN incomplete.",
+  "next": "G74D:correct existing recovery contract from current history-backed and legacy source evidence;then freeze G74B exact lease/admission/return/drain without executing native or image operations."
+}

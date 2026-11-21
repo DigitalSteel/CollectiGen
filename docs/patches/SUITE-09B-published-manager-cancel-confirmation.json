@@ -1,0 +1,29 @@
+{
+  "roadmap_id": "SUITE-09B",
+  "component": "collectigen.suite-manager",
+  "version": "0.8.0-alpha.1",
+  "source_commit": "8d305b4085c43306b7325e36fd7c3f76ae70067b",
+  "release_id": 449145668,
+  "archive_sha256": "a21c16807af3ad384133a47c040e811e7842be8ce2aabe21ca3818107b058ab1",
+  "tested_members": {
+    "suite_core/manager/organizer_acquisition_ui.py": "a141a322f89839c80cbaa3a8846a3d6873ef0acdd22b6d3b5068bbf1299c825d",
+    "suite_core/manager/encyclopedia_acquisition_ui.py": "4f23f9ff771c7e92d513b0b34dad8cbe66232ee75cb39cfe6d2f93d8cf37d654"
+  },
+  "test_level": "Offscreen Qt component using exact Manager archive members, a synthetic Organizer offer, a controlled confirmation return and an inert executor.",
+  "outcomes": {
+    "close_resume_late_yes": {
+      "install_jobs_queued": 0,
+      "status": "Installation cancelled. Your installation is unchanged."
+    },
+    "fresh_yes": {
+      "install_jobs_queued": 1
+    }
+  },
+  "native_launch_transfer_or_install": false,
+  "remaining": "Exercise the installed Manager confirmation, Close and resume with an isolated Organizer offer. Verify zero transfer or state change on late approval, successful fresh review, and applicable authenticated rollback.",
+  "selection": {
+    "SUITE-09A": "Installed-only damaged-cache retry remains open. The other chat is actively using native Organizer in a separate handoff campaign.",
+    "SUITE-09B": "Independent offscreen confirmation check can run without touching a native fixture or the other owner.",
+    "C3A": "Execution hold."
+  }
+}

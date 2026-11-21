@@ -1,0 +1,66 @@
+diff --git a/core/generation_execution.py b/core/generation_execution.py
+index 210f74a3..e1bf31c1 100644
+--- a/core/generation_execution.py
++++ b/core/generation_execution.py
+@@ -27,7 +27,7 @@ from .generation_resource_guard import (assess_memory_evidence, memory_request_k
+ from .generation_masks import MaskPayload, composite_masked_result, validate_mask_payload, prepare_masked_input
+ from .generation_transport import LocalTransport, strict_json
+ from .model_resource_registry import inspect_model_resource
+-from .training_source_io import _assert_unredirected, _identity
++from .training_source_io import _assert_unredirected, _identity, read_stable_training_source
+ 
+ ADAPTER_ID = "collectigen.swarmui.t2i.v1"
+ _LOCK = threading.RLock()
+@@ -709,6 +709,9 @@ class SwarmLocalAdapter:
+         return session
+ 
+ 
++_MAX_RECEIPT_BYTES = 8 * 1024 * 1024
++
++
+ class GenerationExecutionService:
+     def __init__(self, storage_root, jobs):
+         self.root = Path(storage_root).absolute()
+@@ -724,29 +727,32 @@ class GenerationExecutionService:
+ 
+     def _read(self, job_id):
+         path = self._path(job_id) / "receipt.json"
+-        _assert_unredirected(path)
+-        if path.stat().st_size > 8 * 1024 * 1024:
+-            raise ValueError("Generation receipt is too large.")
+-        result = strict_json(path.read_bytes())
+-        if (result.get("job_id") != job_id or result.get("schema_version") != 1
++        raw, _ = read_stable_training_source(path, max_bytes=_MAX_RECEIPT_BYTES)
++        result = strict_json(raw)
++        if (not isinstance(result, dict) or result.get("job_id") != job_id or result.get("schema_version") != 1
+                 or not re.fullmatch(r"[a-f0-9]{64}", str(result.get("fingerprint", "")))):
+             raise ValueError("Unsupported generation receipt")
+-        prepared = deepcopy(result.get("prepared", {}))
++        prepared = result.get("prepared")
++        outputs = result.get("outputs", [])
++        if not isinstance(prepared, dict) or not isinstance(outputs, list):
++            raise ValueError("Unsupported generation receipt")
++        prepared = dict(prepared)
+         fingerprint = prepared.pop("fingerprint", None)
+         if fingerprint != result["fingerprint"] or digest(prepared) != fingerprint:
+             raise ValueError("Retained generation request is corrupt or changed.")
+-        for output in result.get("outputs", []):
+-            if output.get("path") != str(self._path(job_id) / "result.png"):
++        for output in outputs:
++            if not isinstance(output, dict) or output.get("path") != str(path.with_name("result.png")):
+                 raise ValueError("Retained output path is outside its exact job.")
+         return result
+ 
+     def _write(self, receipt):
+-        if len(json.dumps(receipt, ensure_ascii=False).encode()) > 8 * 1024 * 1024:
++        if len(json.dumps(receipt, ensure_ascii=False).encode()) > _MAX_RECEIPT_BYTES:
+             raise ValueError("Generation receipt exceeds its bounded storage limit; use neutral export.")
+         target = self._path(receipt["job_id"]) / "receipt.json"
+         _assert_unredirected(target)
+         if target.exists():
+-            atomic_verified_bytes(target.with_suffix(".previous.json"), target.read_bytes())
++            previous, _ = read_stable_training_source(target, max_bytes=_MAX_RECEIPT_BYTES)
++            atomic_verified_bytes(target.with_suffix(".previous.json"), previous)
+         write_verified_json(target, receipt, label="Generation job receipt")
+ 
+     def history(self):

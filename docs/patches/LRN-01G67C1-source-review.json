@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "exact-model-copy-recovery",
+  "status": "partial",
+  "source_pins": {
+    "qt_app/model_selector_dialog.py": "ffe1af6a4efefb062b7d55b41d656e1963e2529f916513c89d7c07780dba918c",
+    "qt_app/model_resource_dialog.py": "fb1b47a20a5e1be60c661503618f63d0bbc82dcf0a2cecdae99f86ba64e71a29",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "core/model_workspace.py": "6dcfba2217f3730a0f377fb64682dcf1c9f354e38c712d8c231c7f530022b57d",
+    "core/model_resource_registry.py": "c5de7023bb45aa9cee458d4cd914a07446f08415d6f94bdc335d85ff1f38f2a9",
+    "tests/test_model_workspace_ui.py": "c480c6c84890bc73bede311d0e03775ec93ad68bfb736fa1f83a436ca1a1055a",
+    "tests/test_model_selector_ui.py": "9653d1e599dc2d268d08926648eb790e12b299ed442bb7a1583e97aca682e761",
+    "tests/test_learning_known_folders_admission_ui.py": "74f9194e50b9d53534b7947627242d67b64c330f502a45220e042212d9d26212",
+    "qt_app/model_workspace_dialog.py": "c312f390ebdacd781d4f20f82c7f8040445e279ff2412b9e1734bddb6923b1c1",
+    "tests/test_learning_exact_copy_admission_ui.py": "a99878f9d772f2a4a8385ab608a78b1e81c5fa57bdde596006fa57a06e69f68e"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g67c1/visual02/captures/dark-attention/01_uncertain.png": "92b2fd5271b79c83f2e23383222071f26f5bfbc0d1d79d8da59a4f472adbe136",
+    ".tmp/lrn-full/g67c1/visual02/captures/dark-attention/02_close_pending.png": "e220f5fd6a0fb872f7a13562b7ebbd4fd22d808826d97275ce6c4bf4c8ae8438",
+    ".tmp/lrn-full/g67c1/visual02/captures/dark-attention/03_no_identity.png": "405072689716560eece9ba415c46540d0d49c084a777d164185b67180bd99823",
+    ".tmp/lrn-full/g67c1/visual02/captures/dark-attention/04_terminal.png": "004b2af1427b13297a763864e6e3c475af8f6c872b235c1dd9802251f1d760ec",
+    ".tmp/lrn-full/g67c1/visual02/captures/light-attention/01_uncertain.png": "b6d29cdefb5a34d3f69ba57e7bfe29ad975f7d242a1c6424ac557d31f82cfa91",
+    ".tmp/lrn-full/g67c1/visual02/captures/light-attention/02_close_pending.png": "4a110066c6f895bc5a10f84ea52e4f5f2ed620506e679db4a193a0e67b0b5fb2",
+    ".tmp/lrn-full/g67c1/visual02/captures/light-attention/03_no_identity.png": "4e799ad821a264462a1da7cf2f0a721229e050b3e5a463df0dc7402fe959ed90",
+    ".tmp/lrn-full/g67c1/visual02/captures/light-attention/04_terminal.png": "14d20c55c57d7db24001c909da335a1bd1a8c67503ecbcc08b8450705ef05a79",
+    ".tmp/lrn-full/g67c1/visual02/captures/dark-attention/geometry.jsonl": "eede4063e0cbdf709be62b47fcc49becaa3ccba2ba9d490cba00144bfbe78550",
+    ".tmp/lrn-full/g67c1/visual02/captures/light-attention/geometry.jsonl": "2a601cca6e4baea093ab3e6044cf3cd707bf7b1d643c2675e85f3e2cbf6202d8",
+    ".tmp/lrn-full/g67c1/reuse-proof.json": "bdc756495ca6c4c6058968f0ea22c40ae144e17f0bfdde3e6b9be6060bd8a22c",
+    ".tmp/lrn-full/g67c1/visual-review.json": "18b5950c1eacb69762bc8e28a83e2ca622001563e87bf96cf362a072a24b4788"
+  },
+  "states": [
+    {
+      "name": "unconfirmed",
+      "capture_pins": {
+        ".tmp/lrn-full/g67c1/visual02/captures/dark-attention/01_uncertain.png": "92b2fd5271b79c83f2e23383222071f26f5bfbc0d1d79d8da59a4f472adbe136",
+        ".tmp/lrn-full/g67c1/visual02/captures/light-attention/01_uncertain.png": "b6d29cdefb5a34d3f69ba57e7bfe29ad975f7d242a1c6424ac557d31f82cfa91"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source child1000x700 logical,Segoe UI10,dark/light,current DPR2;no physical1080p/native-frame claim.",
+      "answers": {
+        "purpose": "Recover the location of one existing registered model without moving/loading it or redeclaring its facts.",
+        "terms": "Exact copy means matching full identity;Add Verified Location and Recover Registry are separate from choosing a model to use. Unconfirmed launch means original work may still exist.",
+        "next_action": "Wait for original terminal;Stop Work can request cancellation when a job identity exists. Without identity,it is disabled and explained. Do not start replacement work.",
+        "consequences": "Stop is a request;Back does not close while original work is unsettled. No claim that cancellation prevents all publication or retains returned effects yet.",
+        "progress": "Attention status explains uncertainty;no healthy progress or made-up completion. Late progress cannot overwrite it.",
+        "completion": "Original terminal retires the hold;failure restores deliberate chooser. Completed original success retains existing callback projection;C2 broader custody remains open.",
+        "recovery": "Keep original observer and pending Close. Unknown identity cannot be targeted;permanent-hold recovery is unqualified. After failure deliberately choose again.",
+        "primary_action": "Stop Work is the active response to identified held work;Choose and Add stay disabled. No-id hold offers no fake recovery action.",
+        "action_placement": "Stop stays in the footer;attention directly above it,Back at the existing return position.",
+        "action_label_outcome": "Back keeps Close pending,as visible status explains. Stop requests cancellation,not guaranteed rollback.",
+        "action_reason": "Avoid losing observation or starting duplicate inspection/publication work.",
+        "secondary_distinction": "Add/recovery/chooser cannot replace held work. Existing details show original verified-copy or inspection context.",
+        "keyboard_scaling": "Visible mouse Stop/Back exercised;full keyboard/accessibility and physical scale matrix unqualified.",
+        "visual_clutter": "Existing one details region,one status and one footer retained. No new control or competing cancellation action;long exact identity remains selectable technical context."
+      },
+      "first_run_semantics": "Location recovery differs from loading/importing. Uncertain launch is held attention;Stop and Close cannot imply completed rollback.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "pending_close",
+      "capture_pins": {
+        ".tmp/lrn-full/g67c1/visual02/captures/dark-attention/02_close_pending.png": "e220f5fd6a0fb872f7a13562b7ebbd4fd22d808826d97275ce6c4bf4c8ae8438",
+        ".tmp/lrn-full/g67c1/visual02/captures/light-attention/02_close_pending.png": "4a110066c6f895bc5a10f84ea52e4f5f2ed620506e679db4a193a0e67b0b5fb2"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source child1000x700 logical,Segoe UI10,dark/light,current DPR2;no physical1080p/native-frame claim.",
+      "answers": {
+        "purpose": "Recover the location of one existing registered model without moving/loading it or redeclaring its facts.",
+        "terms": "Exact copy means matching full identity;Add Verified Location and Recover Registry are separate from choosing a model to use. Unconfirmed launch means original work may still exist.",
+        "next_action": "Wait for original terminal;Stop Work can request cancellation when a job identity exists. Without identity,it is disabled and explained. Do not start replacement work.",
+        "consequences": "Stop is a request;Back does not close while original work is unsettled. No claim that cancellation prevents all publication or retains returned effects yet.",
+        "progress": "Attention status explains uncertainty;no healthy progress or made-up completion. Late progress cannot overwrite it.",
+        "completion": "Original terminal retires the hold;failure restores deliberate chooser. Completed original success retains existing callback projection;C2 broader custody remains open.",
+        "recovery": "Keep original observer and pending Close. Unknown identity cannot be targeted;permanent-hold recovery is unqualified. After failure deliberately choose again.",
+        "primary_action": "Stop Work is the active response to identified held work;Choose and Add stay disabled. No-id hold offers no fake recovery action.",
+        "action_placement": "Stop stays in the footer;attention directly above it,Back at the existing return position.",
+        "action_label_outcome": "Back keeps Close pending,as visible status explains. Stop requests cancellation,not guaranteed rollback.",
+        "action_reason": "Avoid losing observation or starting duplicate inspection/publication work.",
+        "secondary_distinction": "Add/recovery/chooser cannot replace held work. Existing details show original verified-copy or inspection context.",
+        "keyboard_scaling": "Visible mouse Stop/Back exercised;full keyboard/accessibility and physical scale matrix unqualified.",
+        "visual_clutter": "Existing one details region,one status and one footer retained. No new control or competing cancellation action;long exact identity remains selectable technical context."
+      },
+      "first_run_semantics": "Location recovery differs from loading/importing. Uncertain launch is held attention;Stop and Close cannot imply completed rollback.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "no_identity",
+      "capture_pins": {
+        ".tmp/lrn-full/g67c1/visual02/captures/dark-attention/03_no_identity.png": "405072689716560eece9ba415c46540d0d49c084a777d164185b67180bd99823",
+        ".tmp/lrn-full/g67c1/visual02/captures/light-attention/03_no_identity.png": "4e799ad821a264462a1da7cf2f0a721229e050b3e5a463df0dc7402fe959ed90"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source child1000x700 logical,Segoe UI10,dark/light,current DPR2;no physical1080p/native-frame claim.",
+      "answers": {
+        "purpose": "Recover the location of one existing registered model without moving/loading it or redeclaring its facts.",
+        "terms": "Exact copy means matching full identity;Add Verified Location and Recover Registry are separate from choosing a model to use. Unconfirmed launch means original work may still exist.",
+        "next_action": "Wait for original terminal;Stop Work can request cancellation when a job identity exists. Without identity,it is disabled and explained. Do not start replacement work.",
+        "consequences": "Stop is a request;Back does not close while original work is unsettled. No claim that cancellation prevents all publication or retains returned effects yet.",
+        "progress": "Attention status explains uncertainty;no healthy progress or made-up completion. Late progress cannot overwrite it.",
+        "completion": "Original terminal retires the hold;failure restores deliberate chooser. Completed original success retains existing callback projection;C2 broader custody remains open.",
+        "recovery": "Keep original observer and pending Close. Unknown identity cannot be targeted;permanent-hold recovery is unqualified. After failure deliberately choose again.",
+        "primary_action": "Stop Work is the active response to identified held work;Choose and Add stay disabled. No-id hold offers no fake recovery action.",
+        "action_placement": "Stop stays in the footer;attention directly above it,Back at the existing return position.",
+        "action_label_outcome": "Back keeps Close pending,as visible status explains. Stop requests cancellation,not guaranteed rollback.",
+        "action_reason": "Avoid losing observation or starting duplicate inspection/publication work.",
+        "secondary_distinction": "Add/recovery/chooser cannot replace held work. Existing details show original verified-copy or inspection context.",
+        "keyboard_scaling": "Visible mouse Stop/Back exercised;full keyboard/accessibility and physical scale matrix unqualified.",
+        "visual_clutter": "Existing one details region,one status and one footer retained. No new control or competing cancellation action;long exact identity remains selectable technical context."
+      },
+      "first_run_semantics": "Location recovery differs from loading/importing. Uncertain launch is held attention;Stop and Close cannot imply completed rollback.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "terminal",
+      "capture_pins": {
+        ".tmp/lrn-full/g67c1/visual02/captures/dark-attention/04_terminal.png": "004b2af1427b13297a763864e6e3c475af8f6c872b235c1dd9802251f1d760ec",
+        ".tmp/lrn-full/g67c1/visual02/captures/light-attention/04_terminal.png": "14d20c55c57d7db24001c909da335a1bd1a8c67503ecbcc08b8450705ef05a79"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source child1000x700 logical,Segoe UI10,dark/light,current DPR2;no physical1080p/native-frame claim.",
+      "answers": {
+        "purpose": "Recover the location of one existing registered model without moving/loading it or redeclaring its facts.",
+        "terms": "Exact copy means matching full identity;Add Verified Location and Recover Registry are separate from choosing a model to use. Unconfirmed launch means original work may still exist.",
+        "next_action": "Wait for original terminal;Stop Work can request cancellation when a job identity exists. Without identity,it is disabled and explained. Do not start replacement work.",
+        "consequences": "Stop is a request;Back does not close while original work is unsettled. No claim that cancellation prevents all publication or retains returned effects yet.",
+        "progress": "Attention status explains uncertainty;no healthy progress or made-up completion. Late progress cannot overwrite it.",
+        "completion": "Original terminal retires the hold;failure restores deliberate chooser. Completed original success retains existing callback projection;C2 broader custody remains open.",
+        "recovery": "Keep original observer and pending Close. Unknown identity cannot be targeted;permanent-hold recovery is unqualified. After failure deliberately choose again.",
+        "primary_action": "Stop Work is the active response to identified held work;Choose and Add stay disabled. No-id hold offers no fake recovery action.",
+        "action_placement": "Stop stays in the footer;attention directly above it,Back at the existing return position.",
+        "action_label_outcome": "Back keeps Close pending,as visible status explains. Stop requests cancellation,not guaranteed rollback.",
+        "action_reason": "Avoid losing observation or starting duplicate inspection/publication work.",
+        "secondary_distinction": "Add/recovery/chooser cannot replace held work. Existing details show original verified-copy or inspection context.",
+        "keyboard_scaling": "Visible mouse Stop/Back exercised;full keyboard/accessibility and physical scale matrix unqualified.",
+        "visual_clutter": "Existing one details region,one status and one footer retained. No new control or competing cancellation action;long exact identity remains selectable technical context."
+      },
+      "first_run_semantics": "Location recovery differs from loading/importing. Uncertain launch is held attention;Stop and Close cannot imply completed rollback.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "untested_states": [
+    "C2 returned publication/reconciliation custody and C3 exact guide/reading/normal progress",
+    "Real Models/selector entry,picker,actual inspection/hash/location/registry recovery and saved return",
+    "Physical drain,permanent unconfirmed recovery,native/package,full keyboard/accessibility and independent novice acceptance"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Unconfirmed launch attention",
+      "severity": "Owned prose correction complete",
+      "finding": "Observation retention must not promise retained returned effects. Corrected wording;C2 remains incomplete."
+    },
+    {
+      "screen": "Attachment attention fixture",
+      "severity": "Evidence fixture correction complete",
+      "finding": "Current visual case uses actual memory preview callback before clicking Add;initial direct preview injection left unrelated no-file text."
+    },
+    {
+      "screen": "Confirmed start Stop",
+      "severity": "Owned functional correction complete",
+      "finding": "After successful start assigned identity,Stop needed a current-task action refresh. Seven affected cases pass,including three new visible Stop clicks. Unknown-start paths unchanged."
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary heuristic source reviewer",
+    "finding": "Bounded original-admission ownership reviewed through59 cases and8 exact captures. Whole exact-copy/LRN remains incomplete pending C2/C3 and actual-entry/native/package/novice evidence.",
+    "report_pins": {
+      ".tmp/lrn-full/g67c1/reuse-proof.json": "bdc756495ca6c4c6058968f0ea22c40ae144e17f0bfdde3e6b9be6060bd8a22c",
+      ".tmp/lrn-full/g67c1/visual-review.json": "18b5950c1eacb69762bc8e28a83e2ca622001563e87bf96cf362a072a24b4788"
+    },
+    "reviewed_pins_sha256": "6c7508d49e6326bceac4bf3191a180ee48f7867968914a5160c041b9998a6191"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g67c1/execution.json": "efda087dc710d960361d02d3fd62e6220c50de8caba15fdb6349893a8431c670"
+  },
+  "no_delayed_work_reason": "Unconfirmed startup is an attention hold,not qualified healthy work. C1 adds no normal-work progress. C3 owns actual phase/elapsed/activity review after C2 effect custody. No task callable executes in these tests."
+}

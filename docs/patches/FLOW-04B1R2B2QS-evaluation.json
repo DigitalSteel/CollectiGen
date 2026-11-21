@@ -1,0 +1,153 @@
+{
+  "id": "FLOW-04B1R2B2QS",
+  "status": "EVALUATED_FOREGROUND_GATE_FAILED",
+  "base_commit": "7b781da8",
+  "source_pins": {
+    "core/refinement_observation_request.py": "8d2d9d2fa17c0618e2eb1abc9e43380f2148c899b2c44291e57c85b75a1f22a9",
+    "core/relation_native_snapshot.py": "ac68240397e4d64138d887a9fe7472a6f159b3dc92cb0f8fa26499c2d79782f6",
+    "core/relation_rule_service.py": "79c5835f2e3a787ce4700cbfa6a01900fbaaba325ff67238986e09c2692d9b39",
+    "core/knowledge_lifecycle.py": "4f436b4a85066212d2efcbf2dc93f646bc44c3fe791555c7d063336eec4e1e0f",
+    "core/tag_database.py": "5873f6f97bdd015575f5ff973cd222914a10a83f89c9135ff35ea6938a3528bc",
+    "core/tag_semantic_relationships.py": "e8c8d930fd46a03bcbb730cd5ccf4b5d78295240e59507666c4aee10e36a9ffc",
+    "core/confirmed_tag_identity.py": "f087f4443fd94282f417d40adfb23c2cb5331ae1868a6beab56e72fdb40444d9",
+    "core/related_tag_suggestions.py": "7dbf1c4b568fa34a7c93ff3862e45242313977ed0406f58fa2e9163c87b9e03f",
+    "tests/test_relation_native_snapshot.py": "cb06f08b32fb50b17f013be312dc3723f25e7c83500670bb1aaf304644780e43",
+    "tests/test_editor_queue_performance.py": "d9cb6d67c51186e6b7a49c0e35c170642460bdb2ce46ff8ec4e9f89daf575e07",
+    "docs/REFINEMENT_READ_SCALE_EVALUATION.md": "daf16bd7bb6e757807af9f3cf90aaff79ad04acdc18cedaa9dc8faef3199bd64"
+  },
+  "artifact_pins": {
+    ".tmp/flow04-read-scale-20261028/finalize.py": "3862bbb3b94a77c80c5d52f6e8d382acfd865f421cc1b3c301d0a27a0cafe73d",
+    ".tmp/flow04-read-scale-20261028/make-20k.py": "1799f43183fcfb71695d51b8f44cc53c209c51ccf8ac88a22b46192464bb0b75",
+    ".tmp/flow04-read-scale-20261028/profile-20k.py": "a2784edbfddc3183be820c7a1ecef3d18da039c99f188cee1bcc74225027d6de",
+    ".tmp/flow04-read-scale-20261028/run-20k.py": "56646cfc8a7c75ba4070eeaaffed9f6a0881c9424974ebc27afa9bac764c7609",
+    ".tmp/flow04-read-scale-20261028/run.py": "4b0d6a9af9ecd564bde72f41d91b4ce2fdd2b5fa44e018d80a7f779fe9012254",
+    ".tmp/flow04-read-scale-20261028/results.json": "7851376faf4cfa27829a2e64c75a1fac5da8d5583ad27eeabfbef86a94e7bdb9",
+    ".tmp/flow04-read-scale-20261028/results20k.json": "0eace90c2bef0f8c27684e5d9af00ac973a5b68c82bd24ed44e15f3337180d75",
+    ".tmp/flow04-read-scale-20261028/SCOPE.json": "9356826d850ea2cc7073cf760137a70dbee6f688b0036e69830c5b878d1c5e12",
+    ".tmp/flow04-read-scale-20261028/dispatch-20k.log": "4e25e445fc0710ecd66a07d7fc983fca3701a72e4fdbe492fa002f9546efa143",
+    ".tmp/flow04-read-scale-20261028/profile-run.log": "7a9191c05d10649b5d6a7601c19a500ba36670483a191179a98d56f688e49481",
+    ".tmp/flow04-read-scale-20261028/run-20k.log": "c16f4be9ed30b95c52416d23dfb50274bdfb33bc343959b3624969faa235a751",
+    ".tmp/flow04-read-scale-20261028/run.log": "cbe93edb33c3626cc64fb471774314258854ebd74fcddbbec682659e98dedd39",
+    ".tmp/flow04-read-scale-20261028/choices20k-profile.txt": "6ec0344b4a2b85a6523b906ea096771216aa62b3f8c7d83a5acf6a30cb7ef76f",
+    ".tmp/flow04-read-scale-20261028/prepare20k-profile.txt": "1c0bf5183a1cc3a8041e82001f92cca5ffc68900b62cb9e0d9602a5963ab07ff",
+    ".tmp/flow04-read-scale-20261028/choices20k.pstats": "eff4ee8c85f1051330104bc5efebc357e3902c55484d7798d97a977c4cbbbfb4",
+    ".tmp/flow04-read-scale-20261028/prepare20k.pstats": "fbe46f44590b418fe01fcfd73a70b31b7ef6c70ed805d345176b427654d877b9",
+    ".tmp/flow04-read-scale-20261028/generated-1000/data/user/tags.json": "24a67a38f9fca309cfe51815038cf72b41cfeb8fc295ed4fb4a488498de69555",
+    ".tmp/flow04-read-scale-20261028/generated-1000/data/user/categories.json": "83cd1ae5f5c4eafc5976a80cc017bfbd7cacbf14a077141dbf29129fd9eb16d3",
+    ".tmp/flow04-read-scale-20261028/generated-1000/data/user/relationships.json": "d826820ec8c4237c161a07f669aa3fe54df992be0aeeda2ba87ae71519271977",
+    ".tmp/flow04-read-scale-20261028/generated-1000/data/user/consumer_policies.json": "81d795ccb3913d3235ad40c15a2533a4ed0063c5354a6bd40e6ea8dde443c936",
+    ".tmp/flow04-read-scale-20261028/generated-1000/data/defaults/categories.json": "90a8be7e1e2dc974348f5af9b63cd3bc6a18f8470c1653f471716bf8241b1ef9",
+    ".tmp/flow04-read-scale-20261028/generated-1000/data/defaults/relationships.json": "4e8d1fb993f4229d3210a0f018d89cd384ec70bf099848f39dc188891956c0d6",
+    ".tmp/flow04-read-scale-20261028/generated-10000/data/user/tags.json": "d4976987df930a5cadf28684501c0f9b26809cd46fc9ac33558c416df4a8dc00",
+    ".tmp/flow04-read-scale-20261028/generated-10000/data/user/categories.json": "decac4395e9d17ff7c3494bda2ed2d588ed8ed08bc39d1473a64c8d3d3146257",
+    ".tmp/flow04-read-scale-20261028/generated-10000/data/user/relationships.json": "d826820ec8c4237c161a07f669aa3fe54df992be0aeeda2ba87ae71519271977",
+    ".tmp/flow04-read-scale-20261028/generated-10000/data/user/consumer_policies.json": "81d795ccb3913d3235ad40c15a2533a4ed0063c5354a6bd40e6ea8dde443c936",
+    ".tmp/flow04-read-scale-20261028/generated-10000/data/defaults/categories.json": "90a8be7e1e2dc974348f5af9b63cd3bc6a18f8470c1653f471716bf8241b1ef9",
+    ".tmp/flow04-read-scale-20261028/generated-10000/data/defaults/relationships.json": "4e8d1fb993f4229d3210a0f018d89cd384ec70bf099848f39dc188891956c0d6",
+    ".tmp/flow04-read-scale-20261028/generated-20000/data/user/tags.json": "abaab75cfc7836595d904d35fa7a40e11d0c7dafa074c12f2db6a9ea73272288",
+    ".tmp/flow04-read-scale-20261028/generated-20000/data/user/categories.json": "7884f267744e437ccf1e3cf088d2ce7bbc796a73b088d3cdf3e4c3a74ab31dda",
+    ".tmp/flow04-read-scale-20261028/generated-20000/data/user/relationships.json": "d826820ec8c4237c161a07f669aa3fe54df992be0aeeda2ba87ae71519271977",
+    ".tmp/flow04-read-scale-20261028/generated-20000/data/user/consumer_policies.json": "81d795ccb3913d3235ad40c15a2533a4ed0063c5354a6bd40e6ea8dde443c936",
+    ".tmp/flow04-read-scale-20261028/generated-20000/data/defaults/categories.json": "90a8be7e1e2dc974348f5af9b63cd3bc6a18f8470c1653f471716bf8241b1ef9",
+    ".tmp/flow04-read-scale-20261028/generated-20000/data/defaults/relationships.json": "4e8d1fb993f4229d3210a0f018d89cd384ec70bf099848f39dc188891956c0d6"
+  },
+  "budget_seconds": 0.25,
+  "budget_source": "tests/test_editor_queue_performance.py::test_prepared_large_vocabulary_editor_opens_within_interaction_budget; established 20k vocabulary",
+  "measurements": [
+    {
+      "extra_tags": 1000,
+      "total_tags": 1004,
+      "foreground_prepare": [
+        0.0161230000667274,
+        0.01074749999679625
+      ],
+      "observe": [
+        0.008970499970018864,
+        0.012269499944522977
+      ],
+      "choice_projection": [
+        0.009376499918289483,
+        0.009296700009144843
+      ],
+      "related_suggest": [
+        0.0002419000957161188,
+        0.000340400030836463
+      ],
+      "payload_bytes": 200220,
+      "errors": [],
+      "foreground_gate_pass": true
+    },
+    {
+      "extra_tags": 10000,
+      "total_tags": 10004,
+      "foreground_prepare": [
+        0.13113270001485944,
+        0.15847270004451275
+      ],
+      "observe": [
+        0.11194650002289563,
+        0.09137160005047917
+      ],
+      "choice_projection": [
+        0.09972150006797165,
+        0.08907389990054071
+      ],
+      "related_suggest": [
+        0.0001965999836102128,
+        0.000192799954675138
+      ],
+      "payload_bytes": 1928226,
+      "errors": [],
+      "foreground_gate_pass": true
+    },
+    {
+      "extra_tags": 20000,
+      "total_tags": 20004,
+      "foreground_prepare": [
+        0.2465412999736145,
+        0.428167000063695
+      ],
+      "observe": [
+        0.173619500012137,
+        0.2479696999071166
+      ],
+      "choice_projection": [
+        0.1468172000022605,
+        0.20158270001411438
+      ],
+      "related_suggest": [
+        0.00027269998099654913,
+        0.00034659996163100004
+      ],
+      "payload_bytes": 3858226,
+      "errors": [],
+      "foreground_gate_pass": false
+    }
+  ],
+  "profiling": "Diagnostic cProfile totals not budget timing; whole lifecycle/canonical JSON walks and eight full-payload decodes identified",
+  "functional": "all original snapshot parity and modifier-preserving choices passed; no error rows",
+  "limitations": [
+    "two local wall-time samples per minimal fixture, not p95 or controlled host",
+    "sparse three-row graph, one Category and two occurrences",
+    "no QWidget/QApplication/full editor/refresh/preferences/shutdown acceptance",
+    "source observation not atomic staging freshness"
+  ],
+  "selection": {
+    "selected": "Q bounded enrolled catalog measurement",
+    "next": "FLOW-04B1R2B2QP",
+    "held": [
+      "C3A user execution hold",
+      "FLOW-01B1F missing native evidence",
+      "FLOW-02 package",
+      "07B application",
+      "08C relay",
+      "10B distribution"
+    ]
+  },
+  "runtime_changed": false,
+  "ui_launched": false,
+  "retained_fixture_operations": false,
+  "public_push": false,
+  "app_update": "up_to_date 26.1023.50603 build22391",
+  "finding_owner": "Existing FLOW-04B1-F3 responsiveness lineage; QP owns measured scale correction, not a duplicate bug"
+}

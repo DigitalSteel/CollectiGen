@@ -1,0 +1,81 @@
+{
+  "safe": {
+    "selected": [
+      "a",
+      "b",
+      "c"
+    ],
+    "records": [
+      {
+        "exit": 1,
+        "failures": [
+          true
+        ],
+        "active": 0,
+        "name": "a"
+      },
+      {
+        "exit": 0,
+        "failures": [],
+        "active": 0,
+        "name": "b"
+      },
+      {
+        "exit": 1,
+        "failures": [
+          true
+        ],
+        "active": 0,
+        "name": "c"
+      }
+    ],
+    "unrun": [],
+    "exit": 1
+  },
+  "unsafe": {
+    "selected": [
+      "unsafe",
+      "unrun"
+    ],
+    "records": [
+      {
+        "exit": 1,
+        "failures": [
+          false
+        ],
+        "active": 0,
+        "name": "unsafe"
+      }
+    ],
+    "unrun": [
+      "unrun"
+    ],
+    "exit": 1
+  },
+  "job_source_sha256": "19827309ca86138f9af0e258575f6771a110362e2e9a6a365b0d7c1b6c51606e",
+  "input_pins": {
+    "pytest.ini": "578fc1cd12d8d642df8eff41d71d5119626e9f88f21fafadba6b1092ac840a93",
+    "observer.py": "367a91afc0c54064f07067b1c9aab839e8e1e3786115a027d8576d7366fb8b5a",
+    "test_a.py": "2ecf750c4ee961efa46f8623c82ec7677085fb729a3efdfbf205302dfa1b4922",
+    "test_b.py": "22210c1266a2d018404f56f29d88b5960a592a4c67398634232a5691357da24c",
+    "test_c.py": "2ecf750c4ee961efa46f8623c82ec7677085fb729a3efdfbf205302dfa1b4922",
+    "test_unsafe.py": "8d7b02a2f8b164cddae71bb0c2206b7ade706d34a51a38d4c3251b3548520ef1",
+    "test_unrun.py": "22210c1266a2d018404f56f29d88b5960a592a4c67398634232a5691357da24c"
+  },
+  "owner": "QA-03D",
+  "base_commit": "d77964f55666545b5dc67328948ba9e56608ca8f",
+  "selection": "Codex build 25241 current. LRN-01 retains its owner. SUITE-10B awaits immutable source and helper actor/grant admission. REL-02P1E1 awaits original clipping evidence. TRN-13A awaits separate acquisition authority. C3A remains held.",
+  "scope": "Disposable Windows-only proof using the committed Windows job owner and pytest 8.4.2. The fixture pins inputs, requires a matching child exit and typed result, and reads each result after the job reaches zero.",
+  "artifacts": {
+    "cohort.py": "2c081ef5d0f33507672049ad41380176858c5b16d611d1eebe42e7dd95a61a13",
+    "result.json": "d33a6b20e4f7a6a1d1a769b0ac5a9275071f844a9a6b0e6a521a221c779cf581",
+    "a.log": "62e709b280efe9556617bc2c5521e30beea349e4464df4ffce25da027729be08",
+    "b.log": "67a785682d36684fac18a5d24de36b38ad3852b9f22c33c36f235ecaf7a3c226",
+    "c.log": "0aa0ac1ac52f8eb3abb9d075ccd83148b2d72e7e19ec89f0028f30fd4ee39a97",
+    "unsafe.log": "25047c2025dc02f99b5a78329189c18d6a89d76b0a97e0d90c461f29acdcb69d"
+  },
+  "evidence_root": "D:/CollectiGen-Dev/.tmp/heartbeat-20261106T0859",
+  "limits": "Finite generated inputs and two deliberate failure kinds. Production runner, stale or absent receipt, cancellation, timeout and cleanup qualification remain separate. No full-suite timing or release claim.",
+  "next_action": "Before changing the production runner, require a linked implementation child with the remaining unsafe paths and exact cohort admission. Current checkpoints remain fail-fast.",
+  "delivery": "Completed private maintainer evaluation through existing suite verification. No pending runtime route, component version or package applies."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "GEN-02C",
+  "classification": "Read-only delivery reconciliation of already shipped terminal callbacks; no implementation/test/build/release",
+  "original_commit": "9cab124bae0fb8a930bab0e9fb753b85ec09eb07",
+  "original_blob": "bdaf49100d735990b318bffb91bd261cfa44dd86",
+  "callback_block_exact_equal": true,
+  "file": "qt_app/generation_workflow.py",
+  "source_sha256": "195819d5c41ba0f5e5ec657d61ece8cf7035cd0c8dfc1d210e5d8870fac84601",
+  "frozen_stage_sha256": "195819d5c41ba0f5e5ec657d61ece8cf7035cd0c8dfc1d210e5d8870fac84601",
+  "actual_shipped_host": {
+    "component": "collectigen.suite-manager",
+    "version": "0.7.9-alpha.1",
+    "source_commit": "143f669d6a5e74d0fd1e63f212eb40b751dcb34e",
+    "delivery_receipt": "docs/patches/MANAGER-079-LAUNCHER-DELIVERY.json"
+  },
+  "retained_review": "Canonical GEN-02C records both terminal outcomes passed with offscreen host and simulated worker signals; reused, not rerun.",
+  "semantics": "Complete and failed clear original task, then honor optional source_result_allowed before showing; cancelled delegates to guarded failed.",
+  "remaining": "Installed asynchronous handoff/shutdown acceptance not established by source bridge; GEN-02C stays unchecked. No new signing/build blocker for this already shipped fix.",
+  "next_action": "After required Codex update/restart, implement SUITE-10B3 first and SUITE-07B2 independently; preserve Reader/C3A boundary.",
+  "goal_complete": false,
+  "source_companion_exact_equal": true,
+  "current_windows_zip_sha256": "4539968f500307ff51c610538b1d51b23df1b62a1a9b6c21a62b7ad67a36e670",
+  "source_archive_sha256": "5c8b43477da75667f796bc8665b1b7dace0881291aaf509e670ce09684537d27",
+  "read_only_evidence": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\heartbeat-gen02c-20261114-1632\\original-reviewed-callbacks.json",
+    "sha256": "03b9ec42626820fc1a350f94fd372dc49847241bc8cb5ad4e201216f5ad4dc89"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "owner": "REL-02P1X",
+  "boundary": "BUG-068 automatic Character Identity/Source bridge/setup-service and selected eligibility source only;actual setup,private dispatch/completion,link/write/recovery and native/UI qualification excluded",
+  "component": "collectigen.media-organizer",
+  "software_version": "0.4.23-alpha.1",
+  "source_commit": "77524c1f187e66b8ec02001592a706cd3955cf27",
+  "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.23-alpha.1",
+  "archive_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+  "application_source_sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2",
+  "source_members_exact_to_downloaded_runtime": true,
+  "source_pins": {
+    "core/character_tag_bridge.py": "4cc14e17f25c19b695c1764b3aec94b7ce784c7d4eac73679698f1008692f906",
+    "core/character_record_edit.py": "2499f92e72c0c23a0b16116be08333fddccdcea44c9fd4ff49b129537fda2338",
+    "qt_app/knowledge_page.py": "c8dc2eeb161cfbc9ca4594303d12f36c801d25a04cac07f9a4f1732a1a20d6db"
+  },
+  "private_source_pins": {
+    "core/character_tag_bridge.py": "4cc14e17f25c19b695c1764b3aec94b7ce784c7d4eac73679698f1008692f906",
+    "core/character_record_edit.py": "2499f92e72c0c23a0b16116be08333fddccdcea44c9fd4ff49b129537fda2338",
+    "qt_app/knowledge_page.py": "3070b2ddeb0f0f2e1558725560a73a7fa2d21a4a6a1b8e6aea74d172640f17f5"
+  },
+  "whole_private_public_module_byte_equal": {
+    "core/character_tag_bridge.py": true,
+    "core/character_record_edit.py": true,
+    "qt_app/knowledge_page.py": false
+  },
+  "selected_nodes": [
+    {
+      "path": "core/character_tag_bridge.py",
+      "class_name": "CharacterTagBridge",
+      "method": "ensure_tag_record",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "9358e5c4cecec99828d88f949dc46720b99ef57d46b081d312b6154af04e6827"
+    },
+    {
+      "path": "core/character_tag_bridge.py",
+      "class_name": "CharacterTagBridge",
+      "method": "_ensure_tag_record_admitted",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "b9d69241b753742416e2658b4d8b2ed1e2440900cada6e20ada6cdf79e77dcfd"
+    },
+    {
+      "path": "core/character_tag_bridge.py",
+      "class_name": "CharacterTagBridge",
+      "method": "_tag_has_role",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "2859fa81d9be113d4d4b2e130f84f9fc315306f1767c3145cfbc8a5ad9438e2a"
+    },
+    {
+      "path": "core/character_tag_bridge.py",
+      "class_name": "CharacterTagBridge",
+      "method": "_assert_fresh",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "a35091f3f70325c858f9ed05167d1bc776d6e0138a0b28d24c92c66738b8ba5e"
+    },
+    {
+      "path": "core/character_record_edit.py",
+      "class_name": "CharacterRecordEditService",
+      "method": "create_character",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "04075ff18b8ef5323969d9cdc71239ffbba1cb9753964e83a1adf4fd0ebf51f1"
+    },
+    {
+      "path": "core/character_record_edit.py",
+      "class_name": "CharacterRecordEditService",
+      "method": "create_series",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "dfcc3760b270c66f6b571cb45b318f18efdc388acc5d30e48c1d4f5e57e6735f"
+    },
+    {
+      "path": "qt_app/knowledge_page.py",
+      "class_name": "KnowledgePage",
+      "method": "_character_creation_decision",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "5a841cc3829ff1296bfae5d5c6d072f7276a564fa5fb2d6ba062de26203d4e59"
+    },
+    {
+      "path": "qt_app/knowledge_page.py",
+      "class_name": "KnowledgePage",
+      "method": "_refresh_character_creation_decision",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "3e80ce1b9c161bdc32a27141454d7d9fb7a532cb32829bd027dfe8de6dc83089"
+    },
+    {
+      "path": "qt_app/knowledge_page.py",
+      "class_name": "KnowledgePage",
+      "method": "_character_knowledge_tab_changed",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "437db0fa7dfd0e1bcd256988fa45c4976060ff317726339525e6e1c95fe9b77f"
+    },
+    {
+      "path": "qt_app/knowledge_page.py",
+      "class_name": "KnowledgePage",
+      "method": "_refresh_tag_identity",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "d3f103379994d0d2606490e1c2d84425234e7fc551211cbb9632aa3c8dfbc71d"
+    },
+    {
+      "path": "core/character_tag_bridge.py",
+      "definition": "setup_character_tag_record",
+      "whole_definition_AST_equal": true,
+      "AST_sha256": "b60b87dd022870dc04c2146828755d5f48beb0457de7d51cd47114cfbc5fa093"
+    },
+    {
+      "path": "core/character_tag_bridge.py",
+      "definition": "_setup_character_tag_record_admitted",
+      "whole_definition_AST_equal": true,
+      "AST_sha256": "ddf08740ee769eb0fb6168b84e2e0b6fcc4bf634ee3cb5d32ecafd32515e9746"
+    },
+    {
+      "path": "core/character_tag_bridge.py",
+      "definition": "CharacterTagSetupRequest",
+      "whole_definition_AST_equal": true,
+      "AST_sha256": "92457b84a5f436d1749fbf73a1fdc68fbfd7d6c61ac62d256123e18c87259fbb"
+    },
+    {
+      "path": "core/character_tag_bridge.py",
+      "definition": "CharacterTagSetupResult",
+      "whole_definition_AST_equal": true,
+      "AST_sha256": "fd5838cf680d36f9aedc1d70d2d8da65c586fc61fa022c0510de836f27e3dffc"
+    }
+  ],
+  "observations": [
+    "The entire shared character_tag_bridge module matches private/public bytes. Its detached setup entry checks supplied binding/root ownership and Tag/category freshness before invoking the existing bridge. Source presence is not native admission or first-write qualification.",
+    "Automatic eligibility is limited to designated Character Identity/Source roles. One reviewed linked record is reused;one exact eligible ready match is linked;competing,ambiguous,excluded or incompatible matches return review unchanged.",
+    "No-match setup calls original typed writers with unknown identity and no inferred source/series for a new character;explicit Tag-only/review choices remain in the selected UI decision source. No actual record is created here.",
+    "Ten methods,two entry functions,two request/result definitions and three shipped modules are pinned. Whole bridge matches,but private UI dispatch/completion and other private module content differ and are excluded.",
+    "Canonical record writers,locks,stale checks,transactions and recovery remain original owners. Actual initialization,link selection/custody,full creation/image Save/native/scale/novice acceptance is not transferred from source identity."
+  ],
+  "original_qualification": "BUG-068 remains Fixed-awaiting-verification. Earlier C1 stays accepted;September13 automatic-repair normal-app review remains pending. Original177unique automatic/bridge/consumer cases,49record-editor/source-creation cases and12synthetic states retain their original source/fixture provenance and were not rerun. Source-choice W remains separate. Actual initialization/link/record/image writes,recovery,native/UI/novice/DPI/AT and full connected acceptance remain open.",
+  "reused_public_verification": "REL-02P1M1 unchanged23signature/inventory/download/source/README identities only;Archive-specific behavior does not qualify character setup or first writes.",
+  "prior_scope_preserved": "REL-02P1W source-choice record remains unchanged;automatic_setup_source_provenance is a separate field. No new setup probe,trial or fixture access.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1X-BUG068-auto-setup-source.json"
+    ],
+    "scope": "five-path documentation/provenance only;no service/request/record/Tag/image modification or execution",
+    "checks": "three exact retained ZIP members/public source;whole bridge byte identity;ten method/two function/two request-result definition AST identities;three Markdown audits;grouped inverses;unchanged pending counts/criteria/bug status/W provenance;cached diff and postcommit verification",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "Any actual automatic setup/link/store/native/UI operation or runtime delta needs its original owner and frozen boundary;none occurs here"
+  },
+  "selection": {
+    "active_owner": "Other model chat idle;no overlapping active implementation observed",
+    "critical_precedence": "BUG295 production conversion contained/held;BUG298/294 lacks native discriminator. No new trial.",
+    "other_candidates": "SUITE08C same-owner relay,SUITE10B immutable source/actor,FLOW01B1S native shell,FLOW04 read/custody and QP/QPR closure,TRN12C host and TRN13A2 resolver/CUDA/mask/authority gates unchanged. QA03A/B/C complete.",
+    "selected": "Independent BUG068 automatic-service source intake;private dispatch/custody and actual native setup remain separate. C3A not a global stop."
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Recognize existing designated-record setup and conservative reviewed-match eligibility through shared bridge and typed writers;preserve identity,unknown facts,Tag-only choice,admission/recovery and separate per-image authority without duplicate runtime patch.",
+  "not_executed": [
+    "Application/service/request/Tag/record/image changes/tests/launch/screenshots or normal UI inspection",
+    "Automatic setup,record creation/link/repair,admission/first write or disk recovery",
+    "Actual/private/default/Local Only data or retained fixture access",
+    "New version/build/sign/push/publication",
+    "Root/Reader/C3A/additional native/probe/alias trial",
+    "Model/GPU/server/process access"
+  ],
+  "next_action": "REL-02P1: assess BUG-207 completed workflow-status/cache checkpoint source against its actual shipped host;retain original native-crash and normal-app boundaries without any new probe. Do not repeat BUG068 choice/setup evidence,C3A/LLM planning or passing campaigns.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and private/public source pins pass. No application checks needed for unchanged-runtime provenance."
+}

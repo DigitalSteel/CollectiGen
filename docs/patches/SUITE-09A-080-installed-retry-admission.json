@@ -1,0 +1,43 @@
+{
+  "id": "SUITE-09A",
+  "as_of": "2026-11-20T14:03:37.318Z",
+  "scope": "Evaluate the ordinary published Manager entry and its supported transport against the disposable installed retry requirements.",
+  "codex": {
+    "status": "up_to_date",
+    "version": "26.1117.31558",
+    "build": "29513",
+    "previous_build": "27194"
+  },
+  "source_commit": "8d305b4085c43306b7325e36fd7c3f76ae70067b",
+  "manager_release_id": 449145668,
+  "source_companion_sha256": "0bc3b9c686bf0e908b0d48de95196f319a360e949aa87712f52ebcfe5f693f13",
+  "source_members": {
+    "core/component_release_transport.py": "7b8cf51fb03f9d7ffc6f05ce11b720b7f77961bb9ded4c597e04c232571f5955",
+    "core/tag_database_feed_registration.py": "a941a968d40ad9c3d880df8c067aa3d4c1e95ead0e1273c21e7a9a52085d28e0",
+    "suite_core/encyclopedia/tag_data_feed_entry.py": "6059a6c09a7bacdf2335bb5d6c8b1ba862e3c9c02f969b51ea7f4dfa15a06e10",
+    "suite_core/manager/__main__.py": "d1d04a6fecefab6739fc3630f273edfc0f302610fd7aaccc92ed830e78f868dd",
+    "suite_core/manager/compiled_organizer_config.py": "fcd4e1ad01a8ea9b368816b622c8e21e05a880a3e5d728ce97f2cbd59cd14f78",
+    "core/component_acquisition.py": "8f9622ecafb2f3cf6f950006c4c5666409f81c9114ecf572c5918718d10b9342",
+    "suite_core/manager/organizer_acquisition_binding.py": "1370431ce79ae2b80061e406f08cc068389701c1947f8ee5137265be27461f09",
+    "core/tag_database_feed_binding.py": "d072d1dedcb842d5ff7a5a281af38af907068948898efd032becb44ea35ec33b"
+  },
+  "manager_package_evidence": "docs/patches/SUITE-09A-080-ACQUISITION-PACKAGE-BRIDGE.json",
+  "organizer_rollback_candidate": {
+    "release_id": 447422546,
+    "name": "MediaOrganizer-a.0.7.0-windows-x64.zip",
+    "github_reported_sha256": "8a263e76e0791451b6e6ba0be9d9096ebf9f734a595b5bd04eb1c8efa6d60f23",
+    "availability_level": "Anonymous release asset metadata readback. Native restoration and rollback bytes were outside this check."
+  },
+  "finding": "The published Organizer acquisition requires the ordinary launcher-owned stage grant. The published Tag Database entry explicitly enrolls its bundled public feed. Both use the stock GitHub HTTPS transport, which disables inherited proxies. The process-bound UI runner does not furnish authorized local responses to this host. Prior sealed source/injected grants and the Generate-only trial do not supply installed Organizer and Tag Database authority or coverage.",
+  "remaining": "An explicitly authorized disposable Manager qualification using the original launcher for the Organizer grant and a reviewed bounded local feed for both components. Exercise no implicit retry, rejected-byte preservation, quota, one new authenticated transfer, applicable recovery, and normal Close.",
+  "selection": {
+    "SUITE-09A": "Selected installed-entry and transport evaluation after the Codex restart. Open qualification boundary retained.",
+    "GEN-06D1": "Exact signed Generate 358c9baa still awaits publication decision. Organizer review 64122e2 awaits integration and a signed successor.",
+    "TRN-01C1": "Organizer branch bbfa1c91 awaits integration.",
+    "LRN-01G103G1": "Train exact candidate signing approval pending.",
+    "TRN-04D": "Installed worker, revocation and Close still needed.",
+    "QAHAR-04": "Exact provider and model admission pending.",
+    "SUITE-06D2D2C3A": "Existing execution hold. Fixtures untouched."
+  },
+  "delivery": "Manager 0.8.0-alpha.1 remains the shipped host. Evidence only. No code change, new build, application launch, feed transfer, or installation."
+}

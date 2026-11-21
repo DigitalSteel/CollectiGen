@@ -1,0 +1,274 @@
+--- a/qt_app/automation_page.py
++++ b/qt_app/automation_page.py
+@@ -3 +3,3 @@
+-from .help_content import workspace_help
++from .help_content import section_help,workspace_help
++
++from shiboken6 import isValid
+@@ -81,0 +84 @@
++from .learning_help_search import close_learning_libraries
+@@ -298,0 +302,2 @@
++        self._rule_completed=False
++        self.finished.connect(lambda _result:setattr(self,"_rule_completed",True))
+@@ -391,0 +397,5 @@
++        self.save_status=QLabel()
++        self.save_status.setWordWrap(True)
++        self.save_status.setAccessibleName("Rule save outcome")
++        self.save_status.hide()
++        layout.addWidget(self.save_status)
+@@ -392,0 +403,4 @@
++        self.buttons=buttons
++        self.help_button=ContextHelpButton("Automatic Rule",section_help("automation-rule-authoring"),self,
++            learning_context="automation-rule-authoring",focus_scope=self)
++        buttons.addButton(self.help_button,QDialogButtonBox.HelpRole)
+@@ -393,0 +408 @@
++        self.save_button.setProperty("primary",True)
+@@ -588,0 +604,17 @@
++    def _settle_rule_reading(self):
++        if not close_learning_libraries(self):
++            return False
++        guide=self.help_button._help_dialog
++        return guide is None or not isValid(guide) or guide.close()
++
++    def done(self,result):
++        if self._saving or self._rule_completed or not self._settle_rule_reading():
++            return
++        super().done(QDialog.Accepted if self._saved_once else result)
++
++    def closeEvent(self,event):
++        if self._saving or not self._settle_rule_reading():
++            event.ignore()
++        else:
++            super().closeEvent(event)
++
+@@ -590 +622,4 @@
+-        if self._saving or self._saved_once:return
++        if self._saving or self._rule_completed or not self._settle_rule_reading():return
++        if self._saved_once:
++            super().accept()
++            return
+@@ -601 +636,4 @@
+-                if not self._save_callback(rule_type,sources,target):return
++                if not self._save_callback(rule_type,sources,target):
++                    self.save_status.setText("Rule was not confirmed saved. Review the reported problem and your choices before retrying.")
++                    self.save_status.show()
++                    return
+@@ -602,0 +641,6 @@
++                for control in (self.rule_type,self.source_panel,self.target,self.wildcard_panel,self.missing_tag_panel):
++                    control.setEnabled(False)
++                self.save_button.setText("Finish Saved Rule")
++                self.buttons.button(QDialogButtonBox.Cancel).setText("Close")
++                self.save_status.setText("Rule saved. Finish reading, then choose Finish Saved Rule or Close. The rule will not be saved again.")
++                self.save_status.show()
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -336,0 +337 @@
++    "automation-rule-authoring": "## Choose the rule's job\n\nAn automatic rule describes reusable behavior; saving it does not start AI analysis, training or generation. Merge rules shape training projection. When the required matching SDXL Tags occur together, exported training text may use a concise result. Complete confirmed Image Knowledge remains available. Incoming-ignore rules screen one exact offered SDXL Tag; they do not remove an already confirmed image fact. Conflict checks have a separate review workflow.\n\nUse the rule type and the displayed behavior explanation together. The guided **Screen Incoming Tag** path fixes the type to incoming rejection. **Browse All Rules** retains precise rule and template editing. A type or template change that would move an existing rule between storage authorities may be held; return to the supported type instead of assuming the same words grant a conversion.\n\n## Match Tags and choose the result\n\nFor **Merge SDXL Tags**, choose at least two matching entries and a result. Use known Tags and their searchable aliases. The result is a rule instruction, not a statement that every matching image has a newly confirmed fact. For **Always ignore SDXL Tag**, choose exactly one incoming Tag; there is no result Tag to enter.\n\nThe ordinary Tag editor and **Edit Templates…** are two views of the same matching draft. Template mode accepts defined legacy reusable values in braces, for example **{color} shirt**. Matching braces and a defined variable matter; arbitrary text is not automatically a valid Tag or template. **Add to Match** and **Add to Result** place the selected wildcard in the current draft. Legacy value lists and reusable Tag identities are different authorities. Renaming a legacy list does not update rules using its former name. Generation prompt wildcards are a different workflow.\n\n## Missing Tags are saved separately\n\nWhen a rule needs an exact Tag that does not yet exist, the editor may offer **Create Selected Tag…**. Review that Tag in its own editor. A successfully saved Tag is independent of the pending rule: cancelling the rule does not undo that Tag save. Return to the current rule draft, check the matching entries and result, then deliberately save the rule. If the draft changed while Tag Details was open, review it again; a Tag save alone never publishes the rule.\n\n## Read without changing the rule\n\nHelp and the Learning Library preserve your rule choices. Find and Return are reading actions. **Save Note** saves your reading note, not the rule. Resolve an unsaved note or failed note save before Save or Close. An active guide search may need to stop and return before the action can proceed; wait, then deliberately choose the action again. A refused action is not replayed automatically.\n\n## Save and recognize completion\n\nCheck the current rule type, matching entries, result or template, and displayed storage restriction. **Save Automatic Rule**, or **Save Screening Rule** in the guided path, uses the owning workflow's verified save. This is distinct from merely reviewing the draft. A refused or failed save keeps the editable rule available for correction. Keep the exact error; do not assume an uncertain acknowledgement proves nothing was written or blindly repeat a mutation.\n\nAfter the owner confirms saving, **Rule saved** acknowledges publication even if reading keeps the window open. The authored controls stay locked. **Finish Saved Rule** or **Close** settles reading and returns the saved result to its owner without calling the save again. Closing this known-saved state does not undo the rule. A proposal-only editor without a save callback returns its choices to its caller; accepting that proposal alone is not evidence of a stored rule.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Temporary rule, Knowledge and reading stores qualify only their tested source flow. Actual user rules and images, native paired-rule conversion, Root/Reader entry, model execution, package recovery and independent novice comprehension remain separately unqualified. Migration, prerequisite repair and legacy list editing keep their own explicit review and recovery boundaries.\n",
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "automation-rule-authoring": "learning:automation-rule-authoring",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "16",
++  "revision": "17",
+@@ -1409,0 +1410,43 @@
++    },
++    {
++      "topic_id": "learning:automation-rule-authoring",
++      "revision": "1",
++      "title": "Review and save an automatic Tag rule",
++      "body": "## Choose the rule's job\n\nAn automatic rule describes reusable behavior; saving it does not start AI analysis, training or generation. Merge rules shape training projection. When the required matching SDXL Tags occur together, exported training text may use a concise result. Complete confirmed Image Knowledge remains available. Incoming-ignore rules screen one exact offered SDXL Tag; they do not remove an already confirmed image fact. Conflict checks have a separate review workflow.\n\nUse the rule type and the displayed behavior explanation together. The guided **Screen Incoming Tag** path fixes the type to incoming rejection. **Browse All Rules** retains precise rule and template editing. A type or template change that would move an existing rule between storage authorities may be held; return to the supported type instead of assuming the same words grant a conversion.\n\n## Match Tags and choose the result\n\nFor **Merge SDXL Tags**, choose at least two matching entries and a result. Use known Tags and their searchable aliases. The result is a rule instruction, not a statement that every matching image has a newly confirmed fact. For **Always ignore SDXL Tag**, choose exactly one incoming Tag; there is no result Tag to enter.\n\nThe ordinary Tag editor and **Edit Templates…** are two views of the same matching draft. Template mode accepts defined legacy reusable values in braces, for example **{color} shirt**. Matching braces and a defined variable matter; arbitrary text is not automatically a valid Tag or template. **Add to Match** and **Add to Result** place the selected wildcard in the current draft. Legacy value lists and reusable Tag identities are different authorities. Renaming a legacy list does not update rules using its former name. Generation prompt wildcards are a different workflow.\n\n## Missing Tags are saved separately\n\nWhen a rule needs an exact Tag that does not yet exist, the editor may offer **Create Selected Tag…**. Review that Tag in its own editor. A successfully saved Tag is independent of the pending rule: cancelling the rule does not undo that Tag save. Return to the current rule draft, check the matching entries and result, then deliberately save the rule. If the draft changed while Tag Details was open, review it again; a Tag save alone never publishes the rule.\n\n## Read without changing the rule\n\nHelp and the Learning Library preserve your rule choices. Find and Return are reading actions. **Save Note** saves your reading note, not the rule. Resolve an unsaved note or failed note save before Save or Close. An active guide search may need to stop and return before the action can proceed; wait, then deliberately choose the action again. A refused action is not replayed automatically.\n\n## Save and recognize completion\n\nCheck the current rule type, matching entries, result or template, and displayed storage restriction. **Save Automatic Rule**, or **Save Screening Rule** in the guided path, uses the owning workflow's verified save. This is distinct from merely reviewing the draft. A refused or failed save keeps the editable rule available for correction. Keep the exact error; do not assume an uncertain acknowledgement proves nothing was written or blindly repeat a mutation.\n\nAfter the owner confirms saving, **Rule saved** acknowledges publication even if reading keeps the window open. The authored controls stay locked. **Finish Saved Rule** or **Close** settles reading and returns the saved result to its owner without calling the save again. Closing this known-saved state does not undo the rule. A proposal-only editor without a save callback returns its choices to its caller; accepting that proposal alone is not evidence of a stored rule.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Temporary rule, Knowledge and reading stores qualify only their tested source flow. Actual user rules and images, native paired-rule conversion, Root/Reader entry, model execution, package recovery and independent novice comprehension remain separately unqualified. Migration, prerequisite repair and legacy list editing keep their own explicit review and recovery boundaries.\n",
++      "kind": "walkthrough",
++      "source": "qt_app/automation_page.py::RuleEditorDialog; qt_app/automation_page.py::AutomationPage.edit_rule",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-29)",
++      "as_of": "2026-10-29",
++      "synonyms": [
++        "automatic rule",
++        "training projection",
++        "incoming screening",
++        "Save Automatic Rule",
++        "Finish Saved Rule",
++        "Edit Templates"
++      ],
++      "tags": [
++        "rules",
++        "automation",
++        "SDXL Tags",
++        "recovery"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-29"
++        ]
++      ],
++      "links": [
++        "learning:sdxl-tags",
++        "learning:safety",
++        "learning:prompts-vs-captions",
++        "learning:prompt-presets",
++        "learning:recovery"
++      ],
++      "contexts": [
++        "automation-rule-authoring"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 37
++    assert len(content.articles) == 38
+--- /dev/null
++++ b/tests/test_learning_rule_editor_ui.py
+@@ -0,0 +1,147 @@
++"""Rule-authoring Help and saved completion;temporary source stores only,no Root."""
++from copy import deepcopy
++from pathlib import Path
++from threading import Event
++import json
++import pytest
++from PySide6.QtCore import Qt,QTimer
++from PySide6.QtTest import QTest
++from PySide6.QtWidgets import QApplication,QPushButton,QMessageBox,QDialog
++from shiboken6 import isValid
++from qt_app import automation_page as ui
++from test_learning_focused_help_ui import library,wait_for,capture
++
++
++def make(scope,callback=None,*,merge=False):
++    d=scope.show(ui.RuleEditorDialog(rule_type='Merge SDXL Tags' if merge else 'Always ignore SDXL Tag',sources=('red shirt','linen') if merge else ('red shirt',),target='outfit' if merge else '',known_tags=('red shirt','linen','outfit'),template_variables={'color':['red','blue']},save_callback=callback),size=(1000,800))
++    assert hasattr(d,'help_button');return d
++
++def state(d):return (d.values(),d._saving,d._saved_once,d._rule_completed,d._missing_tag_pending,d._missing_tag_request_values,deepcopy(d.variable_values),d.source_choice.currentText(),d.target.currentText())
++
++def reading(d,fixture):
++    QTest.mouseClick(d.help_button,Qt.LeftButton);guide=d.help_button._help_dialog
++    QTest.mouseClick(next(b for b in guide.findChildren(QPushButton) if b.accessibleName()=='Open offline Learning Library'),Qt.LeftButton)
++    wait_for(lambda:fixture[1] and fixture[1][-1]._task is None and fixture[1][-1]._reader is not None)
++    return guide,fixture[1][-1]
++
++
++def test_rule_article_exact_source_context():
++    from qt_app.help_content import SECTION_HELP
++    from qt_app.learning_help_search import LEARNING_CONTEXT_TOPICS
++    x=json.loads(Path('resources/learning/bundled_topics.json').read_text(encoding='utf-8'));a=next(a for a in x['topics'] if a['topic_id']=='learning:automation-rule-authoring')
++    assert a['body']==SECTION_HELP['automation-rule-authoring'] and LEARNING_CONTEXT_TOPICS['automation-rule-authoring']==a['topic_id'] and a['review_state']=='reviewed-source'
++    for text in ['exactly one','at least two','Finish Saved Rule','Save Note','saved Tag','Generation prompt wildcards','Source scope']:assert text in a['body']
++
++@pytest.mark.parametrize('theme',['dark','light'])
++@pytest.mark.parametrize('merge',[False,True])
++def test_visible_rule_help_find_return_preserves_draft(qt_test_scope,library,theme,merge):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);d=make(qt_test_scope,merge=merge);before=state(d);group=theme+('-merge' if merge else '-screen');capture(d,group,'01_rule_choices')
++    d.activateWindow();d.target.setFocus() if merge else d.source_choice.setFocus();QTest.keyClick(d,Qt.Key_F1);wait_for(lambda:d.help_button._help_dialog is not None);capture(d.help_button._help_dialog,group,'02_exact_rule_guide')
++    guide,lib=reading(d,library);assert lib._context=='automation-rule-authoring' and lib._current.topic.topic_id=='learning:automation-rule-authoring';reader=lib._reader
++    QTest.keyClick(reader.guide,Qt.Key_F,Qt.ControlModifier);QTest.keyClicks(reader.find_text,'Save');QTest.keyClick(reader.find_text,Qt.Key_Return);assert 'Match ' in reader.find_status.text();capture(reader,group,'03_find_saved_rule')
++    QTest.mouseClick(next(b for b in reader.findChildren(QPushButton) if b.accessibleName()=='Return to Learning Library'),Qt.LeftButton);wait_for(lambda:not isValid(reader) or not reader.isVisible());lib.close();guide.close();assert state(d)==before
++    # No callback:Accept returns a proposal,not saved publication.
++    QTest.mouseClick(d.save_button,Qt.LeftButton);assert not d.isVisible() and d.result()==QDialog.Accepted and not d._saved_once
++
++@pytest.mark.parametrize('route',['save','close','reject','accept','done','escape'])
++def test_reading_veto_precedes_callback_and_flags(qt_test_scope,library,monkeypatch,route):
++    calls=[];d=make(qt_test_scope,lambda *a:calls.append(a) or True);guide,lib=reading(d,library);lib._reader.close();lib.note.setPlainText('Synthetic rule note');before=state(d);monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel)
++    if route=='save':QTest.mouseClick(d.save_button,Qt.LeftButton)
++    elif route=='done':d.done(7)
++    elif route=='escape':d.activateWindow();QTest.keyClick(d,Qt.Key_Escape)
++    else:getattr(d,route)()
++    assert d.isVisible() and state(d)==before and not calls
++    QTest.mouseClick(lib.save_note_button,Qt.LeftButton);wait_for(lambda:lib._task is None);assert not calls;QTest.mouseClick(d.save_button,Qt.LeftButton);assert len(calls)==1 and not d.isVisible()
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_failed_note_and_real_search_drain_need_explicit_retry(qt_test_scope,library,monkeypatch,theme):
++    import qt_app.learning_help_search as helper
++    from core.learning_help_catalog import help_guide_topics
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);calls=[];d=make(qt_test_scope,lambda *a:calls.append(a) or True);guide,lib=reading(d,library);lib._reader.close();lib.note.setPlainText('Synthetic note');original=library[0].save_note
++    monkeypatch.setattr(library[0],'save_note',lambda *a,**k:(_ for _ in ()).throw(ValueError('synthetic note failure')));QTest.mouseClick(lib.save_note_button,Qt.LeftButton);wait_for(lambda:lib._task is None);monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel);QTest.mouseClick(d.save_button,Qt.LeftButton);assert not calls and not d._saving and not d._saved_once;capture(lib,theme+'-note','01_failed_note_retained')
++    monkeypatch.setattr(library[0],'save_note',original);QTest.mouseClick(lib.save_note_button,Qt.LeftButton);wait_for(lambda:lib._task is None);lib.close()
++    entered,release=Event(),Event();topics=help_guide_topics([('synthetic:rule','Synthetic rule','## Save\n\nReview.','synthetic:G24A')])
++    def held(*a,**k):entered.set();assert release.wait(10);assert not k['should_continue']();raise InterruptedError('synthetic search drain')
++    monkeypatch.setattr(helper,'bundled_help_topics',lambda:topics);monkeypatch.setattr(helper,'search_help_guides',held);QTest.mouseClick(next(b for b in guide.findChildren(QPushButton) if b.accessibleName()=='Search all local Help guides'),Qt.LeftButton);search=guide._learning_search_dialog
++    try:
++        QTest.keyClicks(search.query,'Save');QTest.keyClick(search.query,Qt.Key_Return);wait_for(entered.is_set);before=state(d);QTest.mouseClick(d.save_button,Qt.LeftButton);assert not calls and state(d)==before;capture(search,theme+'-search','01_wait_for_physical_search_return')
++        release.set();wait_for(lambda:not isValid(search) or not search.isVisible());assert not calls;QTest.mouseClick(d.save_button,Qt.LeftButton);assert len(calls)==1 and not d.isVisible()
++    finally:
++        release.set()
++        if isValid(search):wait_for(lambda:search._task is None)
++
++@pytest.mark.parametrize('theme',['dark','light'])
++@pytest.mark.parametrize('finish',['save','close','reject','done'])
++def test_confirmed_callback_late_reading_locks_and_finishes_once(qt_test_scope,library,monkeypatch,theme,finish):
++    from qt_app.theme import apply_theme
++    from qt_app.learning_help_search import show_learning_library
++    apply_theme(qt_test_scope.app,theme,False);calls=[];finished=[];created=[];monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel)
++    def callback(*args):
++        calls.append(args);d.reject();d.close();d.accept();d.done(9);assert d.isVisible() and d._saving
++        # Defensive component interleaving;normal reading is settled before callback.
++        lib=show_learning_library(d,context='automation-rule-authoring');wait_for(lambda:lib._task is None and lib._reader is not None);lib._reader.close();lib.note.setPlainText('Synthetic late note');created.append(lib);return True
++    d=make(qt_test_scope,callback,merge=True);d.finished.connect(finished.append);QTest.mouseClick(d.save_button,Qt.LeftButton)
++    assert d.isVisible() and d._saved_once and not d._saving and not finished and d.save_button.text()=='Finish Saved Rule'
++    assert all(not w.isEnabled() for w in [d.rule_type,d.source_panel,d.target,d.wildcard_panel,d.missing_tag_panel]);assert len(calls)==1
++    if finish=='save':capture(d,theme+'-saved','01_known_saved_controls_locked')
++    QTest.mouseClick(d.save_button,Qt.LeftButton);assert len(calls)==1 and not finished
++    lib=created[0];QTest.mouseClick(lib.save_note_button,Qt.LeftButton);wait_for(lambda:lib._task is None)
++    if finish=='save':QTest.mouseClick(d.save_button,Qt.LeftButton)
++    elif finish=='done':d.done(QDialog.Rejected)
++    else:getattr(d,finish)()
++    assert not d.isVisible() and finished==[QDialog.Accepted] and len(calls)==1;d.accept();d.reject();assert finished==[QDialog.Accepted]
++
++
++def test_callback_false_preserves_editable_correction_and_deliberate_retry(qt_test_scope,library):
++    calls=[]
++    def callback(*a):calls.append(a);return len(calls)>1
++    d=make(qt_test_scope,callback);QTest.mouseClick(d.save_button,Qt.LeftButton);assert d.isVisible() and not d._saved_once and d.source_panel.isEnabled() and 'not confirmed saved' in d.save_status.text()
++    QTest.mouseClick(d.save_button,Qt.LeftButton);assert not d.isVisible() and len(calls)==2
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_template_choice_and_missing_tag_return_keep_rule_independent(qt_test_scope,library,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);calls=[];d=make(qt_test_scope,lambda *a:calls.append(a) or True,merge=True)
++    d.target.setFocus();QTest.keyClick(d.target,Qt.Key_A,Qt.ControlModifier);QTest.keyClicks(d.target,'{color} shirt');assert d._valid_choice('{color} shirt') and not d._valid_choice('{unknown} shirt');before=state(d);guide,lib=reading(d,library);lib._reader.close();lib.close();guide.close();assert state(d)==before;capture(d,theme+'-advanced','01_template_review_after_reading')
++    missing=['fixture new tag'];saved=[]
++    def create(name,editor):saved.append(name);missing.clear();editor.rule_tag_created(object());return True
++    d.configure_missing_tags(lambda:tuple(missing),create,lambda *a:None)
++    QTest.mouseClick(d.create_missing_tag_button,Qt.LeftButton);assert saved==['fixture new tag'] and not calls
++    d.reject();assert not calls and saved==['fixture new tag']
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_actual_page_screening_save_readback_without_root(qt_test_scope,library,tmp_path,monkeypatch,theme):
++    from test_automation_ownership import _page
++    from qt_app.theme import apply_theme
++    defaults=tmp_path/'defaults';defaults.mkdir()
++    for name in ['automation_rules','categories','relationships','conflicts','modifiers','concepts']:(defaults/(name+'.json')).write_text('{}',encoding='utf-8')
++    monkeypatch.setattr(ui,'DEFAULTS_DIR',defaults);apply_theme(qt_test_scope.app,theme,False);app,page,state=_page(monkeypatch,tmp_path);qt_test_scope.show(page,size=(1100,900));page.refresh();QTest.mouseClick(page.rule_goal_buttons['screen'],Qt.LeftButton)
++    errors=[];seen=[];original=page.repository.user.save_verified;writes=[]
++    def checked_save(*a,**k):assert page.repository.user.path.resolve().is_relative_to(tmp_path.resolve());writes.append(True);return original(*a,**k)
++    monkeypatch.setattr(page.repository.user,'save_verified',checked_save)
++    def drive():
++        active=QApplication.activeModalWidget()
++        try:
++            assert isinstance(active,ui.RuleEditorDialog);seen.append(active)
++            def pick():
++                picker=QApplication.activeModalWidget()
++                try:
++                    from qt_app.rule_tag_editor import RuleTagPickerDialog
++                    assert isinstance(picker,RuleTagPickerDialog);picker.palette.search.setFocus();QTest.keyClicks(picker.palette.search,'example');wait_for(picker.palette.query_outcome_action.isVisible);QTest.mouseClick(picker.palette.query_outcome_action,Qt.LeftButton)
++                    assert picker.values()==('example',);capture(picker,theme+'-page','01_exact_tag_picker')
++                    QTest.mouseClick(next(button for button in picker.findChildren(QPushButton) if button.text()=='Use This List'),Qt.LeftButton)
++                except BaseException as exc:
++                    errors.append(exc)
++                    if picker:picker.reject()
++            QTimer.singleShot(20,pick);QTest.mouseClick(active.source_tags_editor.add_button,Qt.LeftButton);assert not errors and active.values()[1]==['example']
++            guide,lib=reading(active,library);lib._reader.close();lib.close();guide.close();assert not writes
++            capture(active,theme+'-page','01_guided_screening_after_reading');QTest.mouseClick(active.save_button,Qt.LeftButton)
++        except BaseException as exc:
++            errors.append(exc)
++            if active:active.reject()
++    QTimer.singleShot(20,drive);QTest.mouseClick(page.add_rule_button,Qt.LeftButton);assert not errors,errors;assert len(seen)==len(writes)==1 and seen[0]._saved_once
++    saved=json.loads(page.repository.user.path.read_text(encoding='utf-8'));assert any(r['tag']=='example' for r in saved['ignore_rules']);page.repository.load();page.refresh();assert any(r['tag']=='example' for r in page.repository.user.data['ignore_rules'])
++
++    capture(page,theme+'-page','02_saved_screening_rule_inventory')

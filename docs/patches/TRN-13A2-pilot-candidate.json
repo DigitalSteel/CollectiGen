@@ -1,0 +1,712 @@
+{
+  "owner": "TRN-13A2",
+  "parent": "TRN-13A",
+  "boundary": "Metadata-pinned research candidate and generated raw fixture;not an installation,execution request or supported tuple",
+  "model": {
+    "id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "license": "apache-2.0",
+    "gated": false,
+    "model_metadata_sha256": "1624e5387c66e0e649b34733844bf149e0e8a1941cfbccb4fd9d574cc8ad8e1e",
+    "architecture": [
+      "Qwen3ForCausalLM"
+    ],
+    "model_type": "qwen3",
+    "max_position_embeddings": 40960,
+    "config_sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+    "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "template_has_generation_markers": false,
+    "template_has_enable_thinking": true,
+    "files": [
+      {
+        "path": "config.json",
+        "size": 726,
+        "blob_id": "f5c3703b78ae2a478ae15b247e9f855e0ce2107b",
+        "lfs": null
+      },
+      {
+        "path": "generation_config.json",
+        "size": 239,
+        "blob_id": "20a8a9156fc8c3f25295ca067f61fdf120d517c5",
+        "lfs": null
+      },
+      {
+        "path": "merges.txt",
+        "size": 1671853,
+        "blob_id": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+        "lfs": null
+      },
+      {
+        "path": "model.safetensors",
+        "size": 1503300328,
+        "blob_id": "a0458bbfda764d86cf930900d5f0f933933da9a3",
+        "lfs": {
+          "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+          "size": 1503300328,
+          "pointerSize": 135
+        }
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11422654,
+        "blob_id": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+        "lfs": {
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "size": 11422654,
+          "pointerSize": 133
+        }
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 9732,
+        "blob_id": "417d038a63fa3de29cfde265caedae14d1a58d92",
+        "lfs": null
+      },
+      {
+        "path": "vocab.json",
+        "size": 2776833,
+        "blob_id": "4783fe10ac3adce15ac8f358ef5462739852c569",
+        "lfs": null
+      }
+    ]
+  },
+  "packages": [
+    {
+      "package": "unsloth",
+      "version": "2026.11.1",
+      "metadata_url": "https://pypi.org/pypi/unsloth/2026.11.1/json",
+      "metadata_sha256": "7ca9fc6f3544b48a3e871ae5368d79dd8a2fb2456979fab2702d1962cae19fdf",
+      "requires_python": "<3.15,>=3.9",
+      "license_expression": "Apache-2.0",
+      "license": null,
+      "candidate_windows_py311_wheels": [
+        {
+          "filename": "unsloth-2026.11.1-py3-none-any.whl",
+          "sha256": "a6f9eef0010ecc6863a96d920871f47eca0cf5bd81663c764f2b46b9bf039535",
+          "size": 28988391,
+          "url": "https://files.pythonhosted.org/packages/b9/3e/1a2c6b2681d7c086993c8494ca73f866ad97687c72eace7a119f209a56ff/unsloth-2026.11.1-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "package": "trl",
+      "version": "1.15.0",
+      "metadata_url": "https://pypi.org/pypi/trl/1.15.0/json",
+      "metadata_sha256": "a6af22889d16abfaaf41bbcefb8a7c2a4c6e242b784de1b1acc19a67591b92f6",
+      "requires_python": ">=3.11",
+      "license_expression": "Apache-2.0",
+      "license": null,
+      "candidate_windows_py311_wheels": [
+        {
+          "filename": "trl-1.15.0-py3-none-any.whl",
+          "sha256": "9c9a4b68a184a0b6425293e9b152950f817af686f3758f70191fff4ded1391c7",
+          "size": 945812,
+          "url": "https://files.pythonhosted.org/packages/12/27/a699471afa0ebc08ef9c86d5b2f9aca2f53fa3ee6b87ad88017000b128ef/trl-1.15.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "package": "torch",
+      "version": "2.14.0",
+      "metadata_url": "https://pypi.org/pypi/torch/2.14.0/json",
+      "metadata_sha256": "6b6a60bf95fd5821d14e3207c08250fb26c7c6531113c0d46433dccd328dd201",
+      "requires_python": ">=3.10",
+      "license_expression": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT",
+      "license": null,
+      "candidate_windows_py311_wheels": [
+        {
+          "filename": "torch-2.14.0-cp311-cp311-win_amd64.whl",
+          "sha256": "6981872df75eb5409c439050d36b67cb57d88b4e11080516e2aa7410f6730705",
+          "size": 124096356,
+          "url": "https://files.pythonhosted.org/packages/e3/5b/ed9d177f6a133389d5fa89e298f3e2a879b62952aa928ac6ddd04467f225/torch-2.14.0-cp311-cp311-win_amd64.whl"
+        }
+      ]
+    },
+    {
+      "package": "transformers",
+      "version": "5.17.0",
+      "metadata_url": "https://pypi.org/pypi/transformers/5.17.0/json",
+      "metadata_sha256": "344b56671e164b23933f46500ebdf1a98baf0b53b8806c6523a057d00788f08b",
+      "requires_python": ">=3.10.0",
+      "license_expression": null,
+      "license": "Apache 2.0 License",
+      "candidate_windows_py311_wheels": [
+        {
+          "filename": "transformers-5.17.0-py3-none-any.whl",
+          "sha256": "78ec1ce21579b38dfb83950a0658cd119f87212a2fcfdff478096ce9d6c03801",
+          "size": 12295140,
+          "url": "https://files.pythonhosted.org/packages/e8/d0/c502b60d684adbd98a8dc7d5bb866842772b816ac4354e4608be240041ae/transformers-5.17.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "package": "peft",
+      "version": "0.21.2",
+      "metadata_url": "https://pypi.org/pypi/peft/0.21.2/json",
+      "metadata_sha256": "26c945a4bafba55a5da17cb499b187f3fe831aa985a945659a6cfc2422c8e1e8",
+      "requires_python": ">=3.10.0",
+      "license_expression": null,
+      "license": "Apache",
+      "candidate_windows_py311_wheels": [
+        {
+          "filename": "peft-0.21.2-py3-none-any.whl",
+          "sha256": "106ab6077ff72c54d21577f9af5970e34bac7582cb14209f7b2b511e322a4eae",
+          "size": 835427,
+          "url": "https://files.pythonhosted.org/packages/70/0b/59441cdbfdd342ed03c08af90a2fe16173f0cd48ab219f523b39ca059a79/peft-0.21.2-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "package": "bitsandbytes",
+      "version": "0.50.2",
+      "metadata_url": "https://pypi.org/pypi/bitsandbytes/0.50.2/json",
+      "metadata_sha256": "933cfa46af2dc1f3579aed15e7d15a930939673e2fc5e05662d7f2584b4539fe",
+      "requires_python": ">=3.10",
+      "license_expression": "MIT",
+      "license": null,
+      "candidate_windows_py311_wheels": [
+        {
+          "filename": "bitsandbytes-0.50.2-py3-none-win_amd64.whl",
+          "sha256": "c697963c8fda3dcd0d7ebd9b5211ae4067feef7cd06e0350d4e816a434fe683d",
+          "size": 39096375,
+          "url": "https://files.pythonhosted.org/packages/72/82/742dc27a1feab90c8f87f2ed14e6d72d05f9e1cf764b4d2ba30aa9b4a2cb/bitsandbytes-0.50.2-py3-none-win_amd64.whl"
+        }
+      ]
+    }
+  ],
+  "static_review": {
+    "selected_direct_checks": [
+      {
+        "owner": "unsloth",
+        "dependency": "torch",
+        "version": "2.14.0",
+        "constraint": "<2.15.0,>=2.4.0",
+        "allowed": true
+      },
+      {
+        "owner": "unsloth",
+        "dependency": "bitsandbytes",
+        "version": "0.50.2",
+        "constraint": "!=0.46.0,!=0.48.0,>=0.45.5",
+        "allowed": true
+      },
+      {
+        "owner": "unsloth",
+        "dependency": "peft",
+        "version": "0.21.2",
+        "constraint": "!=0.11.0,>=0.18.0",
+        "allowed": true
+      },
+      {
+        "owner": "unsloth",
+        "dependency": "transformers",
+        "version": "5.17.0",
+        "constraint": "!=4.53.0,!=4.54.0,!=4.55.0,!=4.55.1,!=4.57.0,!=4.57.4,!=4.57.5,!=5.0.0,!=5.1.0,<=5.17.0,>=4.52.4",
+        "allowed": true
+      },
+      {
+        "owner": "unsloth",
+        "dependency": "trl",
+        "version": "1.15.0",
+        "constraint": "!=0.19.0,<=1.15.0,>=0.18.2",
+        "allowed": true
+      },
+      {
+        "owner": "trl",
+        "dependency": "transformers",
+        "version": "5.17.0",
+        "constraint": ">=4.56.2",
+        "allowed": true
+      },
+      {
+        "owner": "peft",
+        "dependency": "torch",
+        "version": "2.14.0",
+        "constraint": ">=1.13.0",
+        "allowed": true
+      },
+      {
+        "owner": "peft",
+        "dependency": "transformers",
+        "version": "5.17.0",
+        "constraint": "",
+        "allowed": true
+      },
+      {
+        "owner": "bitsandbytes",
+        "dependency": "torch",
+        "version": "2.14.0",
+        "constraint": "<3,>=2.4",
+        "allowed": true
+      }
+    ],
+    "unresolved_active_dependencies": [
+      "accelerate",
+      "certifi",
+      "click",
+      "datasets",
+      "diffusers",
+      "filelock",
+      "fsspec",
+      "hf_transfer",
+      "huggingface-hub",
+      "huggingface_hub",
+      "jinja2",
+      "json5",
+      "nest-asyncio",
+      "networkx",
+      "numpy",
+      "packaging",
+      "protobuf",
+      "psutil",
+      "pydantic",
+      "pyyaml",
+      "regex",
+      "rich",
+      "safetensors",
+      "sentencepiece",
+      "setuptools",
+      "structlog",
+      "sympy",
+      "tokenizers",
+      "torchvision",
+      "tqdm",
+      "triton-windows",
+      "typer",
+      "typing-extensions",
+      "tyro",
+      "unsloth_zoo",
+      "wheel",
+      "xformers"
+    ],
+    "selected_artifact_tags_present": true,
+    "full_resolver_lock": false,
+    "template": {
+      "authoritative": "Pinned tokenizer_config.json;no separate .jinja in pinned repo file list",
+      "eos_token": "<|im_end|>",
+      "has_generation_mask_blocks": false,
+      "enable_thinking_branch": true,
+      "decision": "Do not request assistant-only loss from this unmodified template. Candidate explicit prompt/completion projection with completion-only loss;actual tokenizer/mask equivalence still must be proved."
+    },
+    "weight_bytes": 1503300328,
+    "direct_wheel_bytes": 206257501
+  },
+  "dataset": {
+    "schema_version": 1,
+    "raw_fixture_sha256": "77569b4d72284fd2e2800c06c66ea96d61d5afe8291cf6e22b065305ef58bd43",
+    "examples": [
+      {
+        "example_id": "generated-color-00",
+        "group_id": "generated-group-00",
+        "source_id": "assistant-synthetic-00",
+        "split": "train",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 00, red square.",
+        "completion": "{\"label\":\"red\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-01",
+        "group_id": "generated-group-01",
+        "source_id": "assistant-synthetic-01",
+        "split": "train",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 01, blue square.",
+        "completion": "{\"label\":\"blue\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-02",
+        "group_id": "generated-group-02",
+        "source_id": "assistant-synthetic-02",
+        "split": "train",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 02, green square.",
+        "completion": "{\"label\":\"green\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-03",
+        "group_id": "generated-group-03",
+        "source_id": "assistant-synthetic-03",
+        "split": "train",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 03, yellow square.",
+        "completion": "{\"label\":\"yellow\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-04",
+        "group_id": "generated-group-04",
+        "source_id": "assistant-synthetic-04",
+        "split": "train",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 04, red square.",
+        "completion": "{\"label\":\"red\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-05",
+        "group_id": "generated-group-05",
+        "source_id": "assistant-synthetic-05",
+        "split": "train",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 05, blue square.",
+        "completion": "{\"label\":\"blue\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-06",
+        "group_id": "generated-group-06",
+        "source_id": "assistant-synthetic-06",
+        "split": "train",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 06, green square.",
+        "completion": "{\"label\":\"green\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-07",
+        "group_id": "generated-group-07",
+        "source_id": "assistant-synthetic-07",
+        "split": "train",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 07, yellow square.",
+        "completion": "{\"label\":\"yellow\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-08",
+        "group_id": "generated-group-08",
+        "source_id": "assistant-synthetic-08",
+        "split": "train",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 08, red square.",
+        "completion": "{\"label\":\"red\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-09",
+        "group_id": "generated-group-09",
+        "source_id": "assistant-synthetic-09",
+        "split": "train",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 09, blue square.",
+        "completion": "{\"label\":\"blue\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-10",
+        "group_id": "generated-group-10",
+        "source_id": "assistant-synthetic-10",
+        "split": "train",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 10, green square.",
+        "completion": "{\"label\":\"green\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-11",
+        "group_id": "generated-group-11",
+        "source_id": "assistant-synthetic-11",
+        "split": "train",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 11, yellow square.",
+        "completion": "{\"label\":\"yellow\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-12",
+        "group_id": "generated-group-12",
+        "source_id": "assistant-synthetic-12",
+        "split": "train",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 12, red square.",
+        "completion": "{\"label\":\"red\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-13",
+        "group_id": "generated-group-13",
+        "source_id": "assistant-synthetic-13",
+        "split": "train",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 13, blue square.",
+        "completion": "{\"label\":\"blue\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-14",
+        "group_id": "generated-group-14",
+        "source_id": "assistant-synthetic-14",
+        "split": "train",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 14, green square.",
+        "completion": "{\"label\":\"green\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-15",
+        "group_id": "generated-group-15",
+        "source_id": "assistant-synthetic-15",
+        "split": "train",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 15, yellow square.",
+        "completion": "{\"label\":\"yellow\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-16",
+        "group_id": "generated-group-16",
+        "source_id": "assistant-synthetic-16",
+        "split": "validation",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 16, red square.",
+        "completion": "{\"label\":\"red\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-17",
+        "group_id": "generated-group-17",
+        "source_id": "assistant-synthetic-17",
+        "split": "validation",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 17, blue square.",
+        "completion": "{\"label\":\"blue\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-18",
+        "group_id": "generated-group-18",
+        "source_id": "assistant-synthetic-18",
+        "split": "validation",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 18, green square.",
+        "completion": "{\"label\":\"green\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-19",
+        "group_id": "generated-group-19",
+        "source_id": "assistant-synthetic-19",
+        "split": "validation",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 19, yellow square.",
+        "completion": "{\"label\":\"yellow\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-20",
+        "group_id": "generated-group-20",
+        "source_id": "assistant-synthetic-20",
+        "split": "validation",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 20, red square.",
+        "completion": "{\"label\":\"red\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-21",
+        "group_id": "generated-group-21",
+        "source_id": "assistant-synthetic-21",
+        "split": "validation",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 21, blue square.",
+        "completion": "{\"label\":\"blue\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-22",
+        "group_id": "generated-group-22",
+        "source_id": "assistant-synthetic-22",
+        "split": "validation",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 22, green square.",
+        "completion": "{\"label\":\"green\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-23",
+        "group_id": "generated-group-23",
+        "source_id": "assistant-synthetic-23",
+        "split": "validation",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 23, yellow square.",
+        "completion": "{\"label\":\"yellow\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-24",
+        "group_id": "generated-group-24",
+        "source_id": "assistant-synthetic-24",
+        "split": "test",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 24, red square.",
+        "completion": "{\"label\":\"red\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-25",
+        "group_id": "generated-group-25",
+        "source_id": "assistant-synthetic-25",
+        "split": "test",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 25, blue square.",
+        "completion": "{\"label\":\"blue\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-26",
+        "group_id": "generated-group-26",
+        "source_id": "assistant-synthetic-26",
+        "split": "test",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 26, green square.",
+        "completion": "{\"label\":\"green\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-27",
+        "group_id": "generated-group-27",
+        "source_id": "assistant-synthetic-27",
+        "split": "test",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 27, yellow square.",
+        "completion": "{\"label\":\"yellow\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-28",
+        "group_id": "generated-group-28",
+        "source_id": "assistant-synthetic-28",
+        "split": "test",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 28, red square.",
+        "completion": "{\"label\":\"red\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-29",
+        "group_id": "generated-group-29",
+        "source_id": "assistant-synthetic-29",
+        "split": "test",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 29, blue square.",
+        "completion": "{\"label\":\"blue\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-30",
+        "group_id": "generated-group-30",
+        "source_id": "assistant-synthetic-30",
+        "split": "test",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 30, green square.",
+        "completion": "{\"label\":\"green\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      },
+      {
+        "example_id": "generated-color-31",
+        "group_id": "generated-group-31",
+        "source_id": "assistant-synthetic-31",
+        "split": "test",
+        "prompt": "Return only a JSON object with label equal to the color word in this generated input: sample 31, yellow square.",
+        "completion": "{\"label\":\"yellow\"}",
+        "permission_disposition": "assistant-generated synthetic fixture",
+        "fixture_revision": 1
+      }
+    ],
+    "split_counts": {
+      "train": 16,
+      "validation": 8,
+      "test": 8
+    },
+    "quality_boundary": "Toy pipeline smoke only;repeated task structure is not independent quality/generalization evidence and does not qualify usefulness.",
+    "projection": "Preserve raw fields;render a user prompt once with the pinned template and proposed enable_thinking=False,then use explicit prompt/completion strings and exact EOS. Tokenizer rendering,supervised labels,boundaries and lengths are not yet materialized or proved."
+  },
+  "proposed_recipe": {
+    "os": "Windows x86-64",
+    "python": "3.11",
+    "gpu": "One selected RTX5060Ti16GB from original plan;not detected or measured here",
+    "objective": "SFT completion-only",
+    "assistant_only_loss": false,
+    "completion_only_loss": true,
+    "packing": false,
+    "max_length": 256,
+    "micro_batch": 1,
+    "gradient_accumulation": 1,
+    "training_steps": 4,
+    "seed": 42,
+    "lora": {
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "target_existence_and_trainable_parameter_inventory_required": true
+    },
+    "optimizer": "adamw_torch",
+    "trust_remote_code": false,
+    "distributed": false,
+    "unverified_precision": "Candidate4bit NF4 base with qualified compute dtype;must pass actual quantization/kernel admission first"
+  },
+  "proposed_budget": {
+    "runtime_wall_seconds": 300,
+    "additional_gpu_memory_budget_gib": 6,
+    "minimum_free_gpu_memory_before_loading_gib": 8,
+    "acquisition_budget_gib": 4,
+    "isolated_disk_budget_gib": 8,
+    "measured_fit": false,
+    "authority": "Proposed limits only;not approved execution. Reconcile full lock,size totals and actual headroom before any pilot;never unload unrelated models or silently expand budgets."
+  },
+  "gates": [
+    "Full compatible transitive lock including37unresolved dependencies and exact CUDA-enabled Windows wheel channel;direct wheel tags do not prove CUDA or Blackwell kernels.",
+    "Exact acquisition/license/hash plan and isolated Python/environment/cache/output paths;no managed app environment or live-model/profile mutation.",
+    "Explicit separately required stock-pilot authority with chosen device/resource budget;no current installation or GPU launch authorization inferred from this candidate.",
+    "Actual tokenizer/template/loss-mask proof including EOS,thinking-prefix placement,nonempty supervised labels and maximum length;no automatic template patch.",
+    "Train/save,fresh-process reload with base+adapter parameter identity and held-out reports;loss or unchanged easy-task outputs alone cannot prove trained adapter adoption or usefulness.",
+    "Separately bounded stop/recovery exercise within authorized budget,checkpoint/optimizer/RNG/data-progress identity and owned process cleanup;no replay after unconfirmed effects."
+  ],
+  "supported_execution_tuple": false,
+  "new_module_or_version": false,
+  "product_fit": "Make one future stock pilot reproducible through pinned public model/template/software inputs and generated examples,without claiming integrated language training or changing user data/model/resource authority.",
+  "selection": {
+    "app_update": "26.1029.61003/build24614 up_to_date",
+    "ownership": "This bounded research owner;other LLM chat idle with no active implementation hold observed;original plan preserved.",
+    "safety_precedence": "Critical BUG295 remains contained/held;native BUG298/294 lacks a discriminator. C3A/fixtures unchanged.",
+    "other_candidates": "FLOW04S queued behind read/editor custody;QP/QPR explicitly held by native/public closure;E1 lacks discriminator;TRN12C lacks public host;SUITE08C lacks relay. Select metadata-only candidate follow-through after completed A1,not unchanged campaign."
+  },
+  "source_pins": {
+    "docs/LLM_TRAINING_PLAN.md": "ceaa333fea595a01fc26e65a2f727fa7164f80aafab451d5dd23d4fa32e3b0dd",
+    "docs/LLM_STOCK_ADAPTER_CONTRACT.md": "ac32a33a3d27bf487ce343dbe9426c46a0ef99f3af7747185dded1e5c655858a",
+    "core/dependencies.py": "ebf3fbfdc1c92842225bee4a85f708286162a92e8bbeafd315865e918bdacd6e",
+    "core/model_resource_registry.py": "c5de7023bb45aa9cee458d4cd914a07446f08415d6f94bdc335d85ff1f38f2a9",
+    "core/background_jobs.py": "5c52df531da280f42e3d475e283437083a8913112ce26bcc67b8f40641108a2c",
+    "core/training_process.py": "de683de03a62b016356277f3e99437cff5acd061c8d11c0c9ab0ad0758de187a",
+    "core/training_execution_preparation.py": "dbc4655c9a34b4a50f064a640759d04d73f216d8a9472a0003ccfde56c3dcb32",
+    "core/training_run_recovery.py": "c1388e24b8e6ae920101d36a56fe9159d734491568fbbf15e2a0a00cf17c92fe",
+    "core/training_workspace.py": "a99b21f4335049a06def56eea3826778a86103cb439d148dccbcd3c099c95948"
+  },
+  "contract": "docs/LLM_STOCK_PILOT_CANDIDATE.md",
+  "supported_execution_tuples": [],
+  "not_executed": [
+    "Model weights/software wheel downloads",
+    "Environment installation/full dependency resolver",
+    "Tokenizer/template execution,model load or GPU training",
+    "Actual/private/Local Only datasets or live model inspection",
+    "Application changes/tests/launch/build/sign/push/release/version change",
+    "Root/Reader/C3A/retained fixtures"
+  ],
+  "parent_acceptance": "Original TRN13A stays unchecked;B/C dependencies remain.37dependencies,CUDAbuild/channel,actual masks/resource budget and separately authorized stock execution are still open.",
+  "delivery_route": {
+    "profile": "research",
+    "existing_harness_area": "trainer",
+    "actual_public_training_host": "Unbound;no new module identity",
+    "binary_required": false
+  },
+  "next_action": "Preserve this frozen candidate. Full stock resolver/acquisition/native-CUDA environment and exact token/mask/resource/execution admission remain item-specific prerequisites;do not install or train from this packet. Continue another independent dependency-safe roadmap outcome rather than repeatedly refreshing this unchanged metadata.",
+  "validation": "Four owned Markdown audits,exact grouped inverses,unchanged original plan/source and pending counts/criteria pass.32synthetic IDs/groups/splits and raw fixture hash verified;9direct metadata checks pass.37dependencies and all execution/native/mask gates remain open;no application or stock execution check is claimed."
+}

@@ -1,0 +1,63 @@
+{
+  "source": {
+    "parent": "e762b31fa3ddd89ecf95e6efd197b93765ae5091",
+    "source_count": 1020,
+    "inventory_sha256": "9cad159aecad99352d3f5b65ebadd435dc03a120ec8997c1833ca273d124b178",
+    "changed_export_paths": [
+      "core/component_acquisition.py",
+      "core/component_release_transport.py",
+      "docs/COMPONENT_AUTHENTICATED_OFFERS.md",
+      "tests/test_component_acquisition.py",
+      "tools/component-source-manifest.json"
+    ],
+    "full_inventory_verified": true,
+    "recovery": "scoped source revert and exact parent/preimages; no user Data restore",
+    "no_profile_installer_native_actual_network_or_key_activation": true,
+    "schema2_artifact_acquire": "unconditionally held before metadata refresh/cache/artifact activity"
+  },
+  "focused_exported_cases": 334,
+  "executing_origins": {
+    "core/component_acquisition.py": {
+      "origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b3b1-20261026-1617\\public-export\\core\\component_acquisition.py",
+      "sha256": "d076984d5f0d75b692ec17e6d3c48ed210d20241e8982d0863f209d8b1640b72"
+    },
+    "core/component_release_transport.py": {
+      "origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b3b1-20261026-1617\\public-export\\core\\component_release_transport.py",
+      "sha256": "7d08de43450d4f0a51f4989c1d85d6e2ea830f8772d69cf1c0fc98df84e78402"
+    }
+  },
+  "frozen_subset_stale_pins": [
+    "core/component_acquisition.py",
+    "core/component_release_identity.py",
+    "core/component_release_transport.py",
+    "release_contract.py",
+    "suite_core/discovery/component_release_signature.py",
+    "suite_core/discovery/github_component_releases.py"
+  ],
+  "self_review": "default legacy path preserved; signature results, installed context, repository IDs and epoch bind metadata; revalidation always fresh in opted-in mode; final observer/owner/cancel checks precede publication. Schema2 acquire held before any activity; transport whitelist only canonical metadata pair. No main updater, installer, profile or real network modified.",
+  "overlap": "legacy.xml166, metadata.xml104 and source-final.xml333 overlap final334 and are not added",
+  "no_native_or_visual_claim": true,
+  "commit": "b8849acc22ef4ceb310e3505cf6cb464c78aa701",
+  "branch": "codex/authenticated-maturity-offers-20261026",
+  "pushed_sha_verified": true,
+  "reverse_source_patch_check": true,
+  "public_diff_sha256": "17fadcb380d43f716b7f2a79e405fbd5ee52b2a7f113a02ed4602ae291a4d0da",
+  "ci": {
+    "commit": "b8849acc22ef4ceb310e3505cf6cb464c78aa701",
+    "status": {
+      "state": "pending",
+      "total_count": 0,
+      "statuses": []
+    },
+    "checks": {
+      "total_count": 0,
+      "runs": []
+    },
+    "actions": {
+      "total_count": 0,
+      "runs": []
+    },
+    "interpretation": "No configured check/status/action entries is no CI execution, not a CI pass."
+  },
+  "private_sources": "unchanged; implementation remains isolated public source"
+}

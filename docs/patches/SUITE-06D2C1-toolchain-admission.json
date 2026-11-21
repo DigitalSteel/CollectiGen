@@ -1,0 +1,147 @@
+{
+  "id": "SUITE-06D2C1",
+  "phase": "Done: isolated offline native toolchain admission only",
+  "private_base": "9b74ec7e73a46454483aaf362ac56e22b539b4d5",
+  "accepted_public": "ae0950ea0393fc71ef4498682f1f9422fa6289b1",
+  "authority": "Human approved the exact isolated offline installation and toolchain admission/recovery checks. No new downloads.",
+  "target": "D:\\CollectiGen-Dev\\.tmp\\release-work\\encyclopedia-toolchain-d2c-20261026-1\\venv",
+  "interpreter_sha256": "9b7bffc26240463c965a2a2a5fada1d8e741c21c25cd2e977728c339b82d9977",
+  "toolchain_sha256": "0ee2df600ea4b71137e77f45aafb6ae6f07c6585c656a32414e866f40e8070a9",
+  "lock_sha256": "4e89e6e7c2d6c30ebf2cce617bf7a09c035c1e92d4e7bae9e07778915bb7ad3d",
+  "evidence_dir": ".tmp/suite06d2c1-approved",
+  "files": {
+    "INPUTS.json": {
+      "sha256": "400d6d31f16b4ad11ac9e9c8dcbadf0336668df170a70ce22fb3d3cc33e643c4",
+      "bytes": 944
+    },
+    "BEFORE.json": {
+      "sha256": "6883a166bd4274d3a3d9caddb5cd7fc4d0d8d2da641abc269ed818b20cbc6364",
+      "bytes": 82293
+    },
+    "AFTER.json": {
+      "sha256": "6883a166bd4274d3a3d9caddb5cd7fc4d0d8d2da641abc269ed818b20cbc6364",
+      "bytes": 82293
+    },
+    "QUALIFICATION.json": {
+      "sha256": "5a96877992f19554a8a02782ce92e560136de8eb930b30e5673c32e19f153986",
+      "bytes": 2715
+    },
+    "REFUSAL_RECOVERY.json": {
+      "sha256": "35fe2d152badf98b2fda4bbcbe56891ecbbc06c4ce4b8e92fc76d03e8c66e1af",
+      "bytes": 1275
+    },
+    "RECOVERY_NEGATIVES.json": {
+      "sha256": "2698e1ff730aea88b750672bd7da9c726f40bdef961105b9ee35658fb33b93e4",
+      "bytes": 360
+    },
+    "create.json": {
+      "sha256": "97074808a3711e495775ff96a5dbfde49611a32be60b4535623d5776cb5dc179",
+      "bytes": 453
+    },
+    "created-identity.json": {
+      "sha256": "67f3a4afb6f8ec2d332590b2c9daea08acb82a32da1c19272d32344031d79590",
+      "bytes": 482
+    },
+    "install.json": {
+      "sha256": "32bf2fa7c9a893ba45a2bece597f0bb4c9449db98c292cdeca57923bce009db3",
+      "bytes": 669
+    },
+    "pip-check.json": {
+      "sha256": "659b984bdd47bb291c2ba57a74d23a052fd8d4178452f5209fa4789b2e6245a3",
+      "bytes": 431
+    },
+    "freezer-version.json": {
+      "sha256": "b127a19b694d2930d54ad88e8a51b637d78ab7c0a2b0b66a3a6593403b36973d",
+      "bytes": 315
+    },
+    "qualify.json": {
+      "sha256": "bfee4f83372815144beea1d278571dd87390295f2a067d4c187d1d3682ab20da",
+      "bytes": 334
+    },
+    "recovery-command.json": {
+      "sha256": "4e9569229bfe985ce0f77a63a26463f6b47b57a3afa6835ac2e93fdde10318d3",
+      "bytes": 1745
+    },
+    "preflight-lock-failure.json": {
+      "sha256": "628932d37698e1ee0c5eeefdfe299c296a51b4956e81f3b15210938c8300a728",
+      "bytes": 332
+    },
+    "run.py": {
+      "sha256": "bccc8ad2d8310894cb8b7e5b789796fbc2fcaa443dcc647473de61ae834d75c1",
+      "bytes": 5659
+    },
+    "qualify.py": {
+      "sha256": "2f49da10fa80a3009bb55b0a5c2a4f4659edb4e356944cd42edd91ecade11eb1",
+      "bytes": 2985
+    },
+    "refusals.py": {
+      "sha256": "59b70c8c66ecd72eb179f999751f2bf56d069718acb765179d57c3244d502bd2",
+      "bytes": 2721
+    },
+    "recovery_negatives.py": {
+      "sha256": "dc8002ea874c58b7353f646e87c602d5f4062168e74e6bd6b9d009b100bb8af1",
+      "bytes": 1342
+    },
+    "recover-owned.ps1": {
+      "sha256": "aeb8e21d4c880d6fd123c05677b7e38afefd8d5f438823169cc32d3abe4d992e",
+      "bytes": 1292
+    },
+    "create.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "install.log": {
+      "sha256": "b86ac6a222e592f94b0663691867d7d220b4283a027711cffaedb345f97cb8a0",
+      "bytes": 3727
+    },
+    "pip-check.log": {
+      "sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+      "bytes": 31
+    },
+    "freezer-version.log": {
+      "sha256": "c0f05f3ca8a2b3efeb4418f85bfa2a989f20bbfa4215a7dbc06bf88c3a6d5446",
+      "bytes": 8
+    },
+    "qualify.log": {
+      "sha256": "043f0d0d0b2115c2db6ddba12f7f792d2456b16aea1416349bf50f3135019c34",
+      "bytes": 98
+    },
+    "recovery-command.log": {
+      "sha256": "92432736d08ca76d935095eb531ea331c1f14792a2e9570169c6edfde2a61b6b",
+      "bytes": 120
+    }
+  },
+  "qualification": {
+    "actual_guard": true,
+    "exact_distributions": 10,
+    "pip_check": true,
+    "imports": [
+      "Pillow 12.3.0",
+      "PySide6 QtCore 6.11.2",
+      "PyInstaller 6.22.3"
+    ],
+    "pillow_synthetic_roundtrip": true,
+    "freezer_version_only": true,
+    "stock_guard_refusals": 4,
+    "preflight_and_failure_stop_refusals": 9,
+    "recovery_refusals": 5,
+    "synthetic_owned_cleanup_sibling_preserved": true,
+    "existing_environment_scoped_inventories_unchanged": {
+      "retained_files": 29,
+      "project_files": 439
+    }
+  },
+  "retained_failures": [
+    "Preflight refused CRLF lock bytes before target creation. Restored exact originally pinned LF bytes without repinning.",
+    "Sandbox denied synthetic junction creation; narrow approved escalation created it for the refusal check. Junction removed afterward; destination retained.",
+    "Windows PowerShell -File invocation refused by execution policy. Same guarded native commands executed with -Command; no policy changed.",
+    "pip install exited zero with temporary-directory cleanup warnings; logs retained. Sandbox temporary leftovers were not inspected or deleted."
+  ],
+  "limits": [
+    "Inventory proof covers existing interpreters/config, installed distribution metadata/RECORD/INSTALLER/direct_url and project pip Python sources; not all package bytes or bytecode.",
+    "No new download observed; --no-index and local hash-pinned URLs used. No packet capture/network isolation qualification claimed.",
+    "No actual freezer build, native app launch, UI, product saved-state, package, deployment, signing, production activation or public push.",
+    "Fourteen stale runtime-source pins still require refresh before actual build. Root/profile/archive/CDN/rollback custody and C qualification remain open."
+  ],
+  "next": "SUITE-06D2B2T Plan: select actual producer runtime and authoritative timezone source; no new acquisition or installation authority is inherited."
+}

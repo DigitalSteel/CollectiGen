@@ -1,0 +1,11 @@
+--- a/.agents/skills/collectigen-navigate/references/development.md
++++ b/.agents/skills/collectigen-navigate/references/development.md
+@@ -334,0 +335,8 @@
++
++Read-only original Close recovery: `tools/acceptance/manager_catalog_recipe.py::close_recovery_result`
++requires final policy acknowledgement separately from actual process retirement.
++`tools/acceptance/manager_catalog_recipe.py::close_snapshot` observes original
++owners; `tests/test_manager_catalog_recipe.py::test_original_manager_close_recovery`
++admits only separately pinned pre-admission and post-deadline cases. Saved bytes
++stay unchanged; visible Cancel pending close renews intent before one fresh Close.
++E2 diagnosis and E3 regression are complete; parent journey disposition remains B.

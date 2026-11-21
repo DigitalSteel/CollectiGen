@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "id": "GEN-06D1-organizer-070-delivery",
+  "as_of": "2026-11-16T18:33:27.807692+00:00",
+  "status": "QUALIFIED_ORGANIZER_UPDATE_PUBLISHED_AND_READ_BACK",
+  "component": "collectigen.media-organizer",
+  "version": "0.7.0-alpha.1",
+  "release_id": 447422546,
+  "release_url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.7.0-alpha.1",
+  "tag": "collectigen.media-organizer/v0.7.0-alpha.1",
+  "source_commit": "90bb847d2ec17193b0eb6f36a67667935ec66656",
+  "artifact_sha256": "8a263e76e0791451b6e6ba0be9d9096ebf9f734a595b5bd04eb1c8efa6d60f23",
+  "actual_signed_upgrade_060_to_070": true,
+  "actual_prior_code_rollback_to_060": true,
+  "generated_profile_files_preserved": 29,
+  "native_evidence": "docs/patches/GEN-06D1D-organizer-update-qualification.json",
+  "anonymous_assets": [
+    {
+      "name": "MediaOrganizer-a.0.7.0-application-source.zip",
+      "size": 5493291,
+      "sha256": "fbc020d581bfd8a017cdb4d3008a8937875a12ee1947177e0cd2892862117492",
+      "anonymous_download": true
+    },
+    {
+      "name": "MediaOrganizer-a.0.7.0-application-source.zip.sha256",
+      "size": 112,
+      "sha256": "8c14b7170fc366482bed759d1bdb7bfe7519d5518194464510fb11c708fed9ad",
+      "anonymous_download": true
+    },
+    {
+      "name": "MediaOrganizer-a.0.7.0-windows-x64.zip",
+      "size": 117763361,
+      "sha256": "8a263e76e0791451b6e6ba0be9d9096ebf9f734a595b5bd04eb1c8efa6d60f23",
+      "anonymous_download": true
+    },
+    {
+      "name": "MediaOrganizer-a.0.7.0-windows-x64.zip.sha256",
+      "size": 105,
+      "sha256": "52293f2ea1969888f090ee70aeeae5475a29131dbb2bc3711d9bb7671fcb95e7",
+      "anonymous_download": true
+    },
+    {
+      "name": "package-inventory.json",
+      "size": 813876,
+      "sha256": "d9e0a42b9491dbc2aea43e5fbe415000b5f7493e04f85482add9f6e00856c0c4",
+      "anonymous_download": true
+    },
+    {
+      "name": "release-manifest.json",
+      "size": 2397,
+      "sha256": "b43998a02729ec3013791f3e8a77d641e000ec962a9dffd9f761740f487a9dab",
+      "anonymous_download": true
+    },
+    {
+      "name": "release-manifest.json.sig",
+      "size": 731,
+      "sha256": "2106f67480ee57eeb3e69b2c6428970781b7cf76c89d4072b63f6892245f8032",
+      "anonymous_download": true
+    },
+    {
+      "name": "RELEASE_NOTES.md",
+      "size": 1801,
+      "sha256": "bd3ae50854ca425e2c448dd7d257909d2075514b44f0f03359ccfc92c1e84561",
+      "anonymous_download": true
+    }
+  ],
+  "downloaded_signature_and_artifact_admitted": true,
+  "published_manager_feed": {
+    "component": "collectigen.media-organizer",
+    "version": "0.7.0-alpha.1",
+    "artifact_sha256": "8a263e76e0791451b6e6ba0be9d9096ebf9f734a595b5bd04eb1c8efa6d60f23",
+    "existing_published_manager": "0.7.11-alpha.1",
+    "manager_source_commit": "3896bd5e4d2a86e1f454fa89fce02f501e9f3a7f",
+    "production_factory_source_sha256": "1100ab65e938c32f74b9392a019bfb26bf2a92ff4a4843efa10b0e4f0cc10834",
+    "production_factory_configuration_reused": true,
+    "stock_discovery_selects_newer_organizer_without_manager_rebuild": true,
+    "fresh_review_revalidation_passed": true,
+    "current_070_has_no_newer_offer": true,
+    "actual_installed_update_or_rollback_executed": false,
+    "scope": "Read-only stock acquisition using exact published Manager source and compiled production profile; no fake native owner or new Root/Reader session"
+  },
+  "default_readmes": {
+    "default_branch": "manager-a032-source-candidate-20261011",
+    "files": [
+      {
+        "path": "README.md",
+        "commit": "10a5819831804ea92f6c0c32a750c66aaaa27282",
+        "blob": "a00a5cb6592d65aa312032d766c750deaf6b3d7d",
+        "anonymous_default_branch_readback": true
+      },
+      {
+        "path": "suite_core/manager/README.md",
+        "commit": "d7dd5fc92a7c895934368831a88d44a4cdff1591",
+        "blob": "0a8e4785afea3e910b6f743c14c6da44283ff134",
+        "anonymous_default_branch_readback": true
+      }
+    ],
+    "user_wording_preserved_outside_affected_changes": true,
+    "actual_published_asset_urls_verified": true
+  },
+  "applicable_ci": {
+    "default_docs_exact_anonymous_readback": true,
+    "commits": [
+      {
+        "commit": "90bb847d2ec17193b0eb6f36a67667935ec66656",
+        "check_runs": 0,
+        "workflow_runs": 0,
+        "checks": [],
+        "runs": []
+      },
+      {
+        "commit": "10a5819831804ea92f6c0c32a750c66aaaa27282",
+        "check_runs": 0,
+        "workflow_runs": 0,
+        "checks": [],
+        "runs": []
+      },
+      {
+        "commit": "d7dd5fc92a7c895934368831a88d44a4cdff1591",
+        "check_runs": 0,
+        "workflow_runs": 0,
+        "checks": [],
+        "runs": []
+      }
+    ],
+    "no_attached_ci_is_not_a_pass": true
+  },
+  "ci_absence_is_pass": false,
+  "release_notes_match_signed_manifest": true,
+  "all_owned_operations_terminal": true,
+  "qualification_limits": [
+    "Generated disposable profiles and local signed fixture for actual installed update/recovery; production feed checked separately with exact published Manager0.7.11 source.",
+    "No actual authenticated LM Studio/inference, real-model, metadata-writing, optional-tool, Reader/C3A or private-data qualification.",
+    "UI-06 Manager recovery wording/density remains open; ordinary Manager restart is documented.",
+    "Manager0.8/Generate/Train delivery and full published generation workflow remain open."
+  ],
+  "full_goal_complete": false,
+  "local_record_checks": {
+    "targeted_roadmap_slice": "GEN-06D1D checked; parent GEN-06D1 remains open",
+    "owned_json_receipts_parse": true,
+    "git_diff_check_passed": true,
+    "documentation_audit": ".tmp\\organizer-update-qualification-20261116\\DOCUMENTATION_AUDIT.json",
+    "shared_documents_unstaged_to_preserve_unrelated_edits": true,
+    "documentation_audit_status": "passed; four affected files; no broken links"
+  }
+}

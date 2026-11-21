@@ -1,0 +1,22 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "dc7dc3b93d040852ecde1385bce220452c025e44f46a5e3b6b9607894e2eb05c",
+  "runner": ".tmp/flow04b-visible-20261028/runner.py",
+  "capture_pins": {
+    ".tmp/flow04b-visible-20261028/dark-captures/03-pending.png": "4d764ef54486fdd5493c2dbf05305a51a4b1d8b3a24e801ac58b80c725b77ced",
+    ".tmp/flow04b-visible-20261028/dark-captures/02-review-selected.png": "1aa945ca84777a678cefe91c2e94f528e8295d65947b52e43c00118f2e7a1b26",
+    ".tmp/flow04b-visible-20261028/light-captures/02-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b-visible-20261028/light-captures/06-saved-reopened.png": "a0da99df370b7df80857d066bcc6861f184c138607dd995f3e7920123619007f"
+  },
+  "result_pins": {
+    ".tmp/flow04b-visible-20261028/dark.xml": "76e332b4d51798b15e5e45b0eae5be347c338a5faefd901acc44f9e9af2a6bc3",
+    ".tmp/flow04b-visible-20261028/light.xml": "fad009f7196bffeb3400d733a5cf4d49b41a48b3de67f6ecb483389ee0ed6875"
+  },
+  "tests": [
+    "tests/test_relation_native_editor_ui.py::test_visible_native_details_undo_save_and_reopen",
+    "tests/test_relation_native_editor_ui.py::test_visible_native_review_holds_changed_participant_before_staging",
+    "tests/test_tag_active_refinement.py::test_existing_dialog_visible_choices_exact_occurrence_and_keep",
+    "tests/test_tag_active_refinement.py::test_retired_dialog_exposes_historical_hold_and_explicit_manual_choice"
+  ]
+}

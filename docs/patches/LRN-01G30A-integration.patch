@@ -1,0 +1,254 @@
+--- a/qt_app/command_bar.py
++++ b/qt_app/command_bar.py
+@@ -17,0 +18,3 @@
++from .components import ContextHelpButton
++from .help_content import section_help
++from .learning_help_search import close_learning_libraries
+@@ -113,0 +117,2 @@
++        self._delivered=False;self._finishing=False;self._activating=False;self._dispatch_scheduled=False
++        self.finished.connect(lambda _result:setattr(self,"_delivered",True))
+@@ -131,0 +137,5 @@
++        self.help_button=ContextHelpButton(
++            "Find Commands and Settings",section_help("command-search"),self,
++            learning_context="command-search",focus_scope=self,
++        )
++        self.buttons.addButton(self.help_button,QDialogButtonBox.HelpRole)
+@@ -176,0 +187,15 @@
++    def _settle_reading(self):
++        if self._delivered or not close_learning_libraries(self):return False
++        guide=self.help_button._help_dialog
++        return guide is None or not isValid(guide) or not guide.isVisible() or guide.close()
++
++    def done(self,result):
++        if self._finishing or not self._settle_reading():return
++        self._finishing=True
++        try:super().done(result)
++        finally:self._finishing=False
++
++    def closeEvent(self,event):
++        if self._finishing or not self._settle_reading():event.ignore()
++        else:super().closeEvent(event)
++
+@@ -177,0 +203 @@
++        if self._activating or self._dispatch_scheduled or not self._settle_reading():return
+@@ -183,2 +209,7 @@
+-        self.accept()
+-        QTimer.singleShot(0,command.invoke)
++        self._activating=True
++        try:
++            self.accept()
++            if self._delivered and self.result()==QDialog.Accepted:
++                self._dispatch_scheduled=True
++                QTimer.singleShot(0,command.invoke)
++        finally:self._activating=False
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -341,0 +342,2 @@
++COMMAND_SEARCH_HELP = "## Find an existing command or setting\n\n**Find Commands and Settings** searches registered command labels and keywords locally. It does not search image pixels, captions, private notes or the Learning Library. The current workspace helps rank results. Type a short command or setting name, use Up/Down to inspect a result and read its kind, location and explanation. Typing and selection do not run a command. No match means try a shorter phrase or related word; it does not prove the feature is absent.\n\n## Read the result kind before opening\n\n**Action** can run an existing action after you choose **Open** or press Enter. Its original workflow still owns selection, confirmation, progress, cancellation and recovery. Search is not permission to bypass any of them.\n\n**Location** uses **Show Location** to reveal a command, section or setting. Revealing does not change a setting or start the revealed command. **Search workspace** continues the search in its named workspace; inspect that workspace's scope before taking its next action.\n\nSome dialogs offer their own Find Commands with a scope saying **Open reveals a command; it does not run it**. In that route, results only reveal controls in that dialog, even when the underlying command could do work. Follow the displayed scope and result kind; do not assume every Open in every window has identical consequences.\n\n**Unavailable** results explain the missing selection, workspace or readiness condition. Inspect the reason and return to the owning workflow to satisfy it. Availability is checked again when dispatch occurs; an action becoming unavailable is not automatically retried. Ctrl+K opens command discovery where its owning window provides that shortcut. Help search is a separate reading route.\n\n## Read and return before acting\n\nHelp or F1 opens this exact guide. Learning Library, Find and Return preserve the query, selected command key, result kind and details. **Save Note** saves a private reading note, not a setting or command decision. Unsaved notes, a failed note save or an active guide search can refuse activation or Close before command dispatch. Settle reading, then deliberately retry; no refused action is queued or replayed.\n\nAn accepted activation closes the palette before its existing deferred callback, so the original command or revealed control can take focus. It reaches the original availability gate once. Closing without activating invokes nothing. Opening Help, returning from reading and moving selection do not approve an action. Once the original workflow opens, its own saves and recovery are separate from this palette.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Generated command metadata and fabricated callbacks qualify the named source reading and deferred-dispatch boundaries only. Actual shell/native page entry,menus,jobs,persistence,global Close,Root/Reader,installed packages,full fonts/accessibility and independent novice acceptance remain unqualified. Synchronous command ranking has no invented progress;delayed guide-search activity is not downstream job progress. Reading guidance changes no Image Knowledge,System Knowledge,setting,model or automation rule. Local Only,retained fixtures and native trials retain their separate authority.\n"
++
+@@ -342,0 +345 @@
++    "command-search": COMMAND_SEARCH_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "command-search": "learning:command-search",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "25",
++  "revision": "26",
+@@ -1771,0 +1772,36 @@
++    },
++    {
++      "topic_id": "learning:command-search",
++      "revision": "1",
++      "title": "Find commands and settings deliberately",
++      "body": "## Find an existing command or setting\n\n**Find Commands and Settings** searches registered command labels and keywords locally. It does not search image pixels, captions, private notes or the Learning Library. The current workspace helps rank results. Type a short command or setting name, use Up/Down to inspect a result and read its kind, location and explanation. Typing and selection do not run a command. No match means try a shorter phrase or related word; it does not prove the feature is absent.\n\n## Read the result kind before opening\n\n**Action** can run an existing action after you choose **Open** or press Enter. Its original workflow still owns selection, confirmation, progress, cancellation and recovery. Search is not permission to bypass any of them.\n\n**Location** uses **Show Location** to reveal a command, section or setting. Revealing does not change a setting or start the revealed command. **Search workspace** continues the search in its named workspace; inspect that workspace's scope before taking its next action.\n\nSome dialogs offer their own Find Commands with a scope saying **Open reveals a command; it does not run it**. In that route, results only reveal controls in that dialog, even when the underlying command could do work. Follow the displayed scope and result kind; do not assume every Open in every window has identical consequences.\n\n**Unavailable** results explain the missing selection, workspace or readiness condition. Inspect the reason and return to the owning workflow to satisfy it. Availability is checked again when dispatch occurs; an action becoming unavailable is not automatically retried. Ctrl+K opens command discovery where its owning window provides that shortcut. Help search is a separate reading route.\n\n## Read and return before acting\n\nHelp or F1 opens this exact guide. Learning Library, Find and Return preserve the query, selected command key, result kind and details. **Save Note** saves a private reading note, not a setting or command decision. Unsaved notes, a failed note save or an active guide search can refuse activation or Close before command dispatch. Settle reading, then deliberately retry; no refused action is queued or replayed.\n\nAn accepted activation closes the palette before its existing deferred callback, so the original command or revealed control can take focus. It reaches the original availability gate once. Closing without activating invokes nothing. Opening Help, returning from reading and moving selection do not approve an action. Once the original workflow opens, its own saves and recovery are separate from this palette.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Generated command metadata and fabricated callbacks qualify the named source reading and deferred-dispatch boundaries only. Actual shell/native page entry,menus,jobs,persistence,global Close,Root/Reader,installed packages,full fonts/accessibility and independent novice acceptance remain unqualified. Synchronous command ranking has no invented progress;delayed guide-search activity is not downstream job progress. Reading guidance changes no Image Knowledge,System Knowledge,setting,model or automation rule. Local Only,retained fixtures and native trials retain their separate authority.\n",
++      "kind": "decision-guide",
++      "source": "qt_app/command_bar.py::CommandSearchDialog; core/command_search.py::rank_commands",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
++      "as_of": "2026-10-30",
++      "synonyms": [
++        "Find Commands",
++        "Ctrl+K",
++        "Show Location",
++        "Unavailable"
++      ],
++      "tags": [
++        "safety",
++        "recovery"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-30"
++        ]
++      ],
++      "links": [
++        "learning:safety",
++        "learning:recovery"
++      ],
++      "contexts": [
++        "command-search"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 46
++    assert len(content.articles) == 47
+--- a/tests/test_learning_feedback_report_ui.py
++++ b/tests/test_learning_feedback_report_ui.py
+@@ -53 +53 @@
+-    assert len(d['topics'])==46 and d['revision']=='25' and len(LEARNING_CONTEXT_TOPICS)==39
++    assert len(d['topics'])==47 and d['revision']=='26' and len(LEARNING_CONTEXT_TOPICS)==40
+--- a/tests/test_learning_feedback_archive_ui.py
++++ b/tests/test_learning_feedback_archive_ui.py
+@@ -67 +67 @@
+-    assert len(cohort['topics'])==46 and cohort['revision']=='25' and len(LEARNING_CONTEXT_TOPICS)==39
++    assert len(cohort['topics'])==47 and cohort['revision']=='26' and len(LEARNING_CONTEXT_TOPICS)==40
+--- a/tests/test_learning_component_management_ui.py
++++ b/tests/test_learning_component_management_ui.py
+@@ -72 +72 @@
+-    assert len(j['topics'])==46 and j['revision']=='25' and len(LEARNING_CONTEXT_TOPICS)==39
++    assert len(j['topics'])==47 and j['revision']=='26' and len(LEARNING_CONTEXT_TOPICS)==40
+--- a/tests/test_learning_category_base_discovery_ui.py
++++ b/tests/test_learning_category_base_discovery_ui.py
+@@ -53 +53 @@
+-    assert len(j['topics'])==46 and j['revision']=='25' and len(LEARNING_CONTEXT_TOPICS)==39
++    assert len(j['topics'])==47 and j['revision']=='26' and len(LEARNING_CONTEXT_TOPICS)==40
+--- a/tests/test_learning_character_tag_links_ui.py
++++ b/tests/test_learning_character_tag_links_ui.py
+@@ -111 +111 @@
+-    assert len(j['topics'])==46 and j['revision']=='25' and len(LEARNING_CONTEXT_TOPICS)==39
++    assert len(j['topics'])==47 and j['revision']=='26' and len(LEARNING_CONTEXT_TOPICS)==40
+--- /dev/null
++++ b/tests/test_learning_command_search_ui.py
+@@ -0,0 +1,125 @@
++"""Generated commands/fake consumers only; no actual shell, catalog or job."""
++from pathlib import Path
++from threading import Event
++from types import SimpleNamespace as NS
++import json
++import pytest
++from PySide6.QtCore import Qt
++from PySide6.QtTest import QTest
++from PySide6.QtWidgets import QDialog,QDialogButtonBox,QMessageBox,QPushButton,QVBoxLayout
++from shiboken6 import isValid
++from qt_app import command_bar as ui
++from test_learning_focused_help_ui import library,wait_for,capture
++from test_learning_rule_intent_ui import reading
++
++
++@pytest.fixture
++def safe(monkeypatch):
++    monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel)
++    return NS(calls=[],ready=True,dialog=None)
++
++
++def show(scope,h,kind='action'):
++    command=ui.UiCommand('generated','Generated Review','Review',callback=lambda:h.calls.append((h.dialog.result(),h.dialog.isVisible())),enabled=lambda:h.ready,reason='Select generated work first.',context='Generated',description='Review generated work separately.',reveal=kind=='reveal',search_scope=kind=='scope')
++    d=ui.CommandSearchDialog([command],'Generated',query='Generated');h.dialog=d;scope.show(d,size=(700,480));return d,command
++
++
++def note(d,fixture):
++    guide,lib=reading(d,fixture);lib._reader.close();lib.note.setPlainText('Generated command note');return guide,lib
++
++
++def settle(guide,lib):
++    QTest.mouseClick(lib.save_note_button,Qt.LeftButton);wait_for(lambda:lib._task is None);assert not lib._note_dirty();lib.close();guide.close()
++
++
++def test_exact_command_guide_and_cohort():
++    from qt_app.help_content import SECTION_HELP
++    from qt_app.learning_help_search import LEARNING_CONTEXT_TOPICS
++    d=json.loads(Path('resources/learning/bundled_topics.json').read_bytes());t=next(t for t in d['topics'] if t['topic_id']=='learning:command-search')
++    assert len(d['topics'])==47 and d['revision']=='26' and len(LEARNING_CONTEXT_TOPICS)==40
++    assert t['body']==SECTION_HELP['command-search'] and LEARNING_CONTEXT_TOPICS['command-search']==t['topic_id']
++    for text in ['Action','Show Location','Search workspace','Unavailable','Save Note','deferred','once','No match','does not run it']:assert text in t['body']
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++@pytest.mark.parametrize('kind',['action','reveal','scope'])
++def test_visible_reading_returns_to_one_accepted_dispatch(qt_test_scope,library,safe,theme,kind):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);h=safe;d,c=show(qt_test_scope,h,kind);group=theme+'-'+kind
++    assert ('Search workspace' if kind=='scope' else 'Location' if kind=='reveal' else 'Action') in d.results.item(0).text()
++    assert d.open_button.text()==('Show Location' if kind=='reveal' else 'Open')
++    capture(d,group,'01_command_kind');before=(d.search.text(),d.results.currentItem().data(Qt.UserRole),d.detail.text())
++    d.activateWindow();d.search.setFocus();QTest.keyClick(d,Qt.Key_F1);wait_for(lambda:d.help_button._help_dialog is not None);capture(d.help_button._help_dialog,group,'02_exact_command_guide')
++    guide,lib=reading(d,library);assert lib._context=='command-search';reader=lib._reader
++    QTest.keyClick(reader.guide,Qt.Key_F,Qt.ControlModifier);QTest.keyClicks(reader.find_text,'Show Location');QTest.keyClick(reader.find_text,Qt.Key_Return);assert 'Match ' in reader.find_status.text();capture(reader,group,'03_find_consequence')
++    QTest.mouseClick(next(b for b in reader.findChildren(QPushButton) if b.accessibleName()=='Return to Learning Library'),Qt.LeftButton);wait_for(lambda:not isValid(reader) or not reader.isVisible());lib.close();guide.close()
++    assert (d.search.text(),d.results.currentItem().data(Qt.UserRole),d.detail.text())==before and not h.calls
++    QTest.mouseClick(d.open_button,Qt.LeftButton);wait_for(lambda:len(h.calls)==1);assert h.calls==[(QDialog.Accepted,False)]
++    d.activate_current();d.accept();qt_test_scope.settle();assert len(h.calls)==1
++
++
++@pytest.mark.parametrize('route',['open','enter','activate','accept','done','reject','close','escape'])
++def test_note_refuses_completion_and_never_queues_dispatch(qt_test_scope,library,safe,route):
++    h=safe;d,c=show(qt_test_scope,h);g,l=note(d,library);finished=[];d.finished.connect(finished.append)
++    if route=='open':QTest.mouseClick(d.open_button,Qt.LeftButton)
++    elif route=='enter':QTest.keyClick(d.search,Qt.Key_Return)
++    elif route=='activate':d.activate_current()
++    elif route=='done':d.done(QDialog.Accepted)
++    elif route=='escape':d.activateWindow();QTest.keyClick(d,Qt.Key_Escape)
++    else:getattr(d,route)()
++    qt_test_scope.settle();assert d.isVisible() and not finished and not h.calls and not d._dispatch_scheduled
++    settle(g,l);qt_test_scope.settle();assert not h.calls
++    QTest.mouseClick(d.open_button,Qt.LeftButton);wait_for(lambda:len(h.calls)==1);assert finished==[QDialog.Accepted]
++
++
++def test_reading_opened_after_preflight_refuses_accept_and_timer(qt_test_scope,library,safe):
++    h=safe;d,c=show(qt_test_scope,h);read=[]
++    def available():
++        if not read:read.append(note(d,library))
++        return True
++    c.enabled=available;d.activate_current();qt_test_scope.settle();assert d.isVisible() and not h.calls and not d._dispatch_scheduled
++    c.enabled=lambda:True;settle(*read[0]);qt_test_scope.settle();assert not h.calls
++    QTest.mouseClick(d.open_button,Qt.LeftButton);wait_for(lambda:len(h.calls)==1)
++
++
++def test_existing_gate_rechecks_after_close_without_replay(qt_test_scope,safe):
++    h=safe;d,c=show(qt_test_scope,h);d.finished.connect(lambda _result:setattr(h,'ready',False));QTest.mouseClick(d.open_button,Qt.LeftButton);qt_test_scope.settle()
++    assert d.result()==QDialog.Accepted and not d.isVisible() and not h.calls and d._dispatch_scheduled
++    h.ready=True;d.activate_current();qt_test_scope.settle();assert not h.calls
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_empty_and_unavailable_offer_recovery_without_activation(qt_test_scope,safe,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);h=safe;d,c=show(qt_test_scope,h);h.ready=False;d.refresh_results();assert not d.open_button.isEnabled() and d.detail.text()==c.reason
++    capture(d,theme+'-states','01_unavailable_reason');QTest.keyClick(d.search,Qt.Key_Return);assert not h.calls
++    d.search.setText('No matching generated command');assert not d.open_button.isEnabled() and 'shorter phrase' in d.detail.text();capture(d,theme+'-states','02_empty_recovery')
++    QTest.mouseClick(d.buttons.button(QDialogButtonBox.Close),Qt.LeftButton);qt_test_scope.settle();assert not h.calls
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_dialog_controller_reveals_without_running_source(qt_test_scope,safe,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);h=safe;parent=QDialog();layout=QVBoxLayout(parent);source=QPushButton('Generated Review');source.clicked.connect(lambda:h.calls.append('source'));layout.addWidget(source)
++    controller=ui.DialogCommandController(parent,'Generated dialog',[ui.UiCommand('generated','Generated Review','Review',source=source)],groups=['Review']);qt_test_scope.show(parent,size=(900,500));controller.open_search(query='Generated Review');d=controller._search_dialog
++    assert 'does not run it' in d.scope.text() and d.open_button.text()=='Show Location';capture(d,theme+'-controller','01_local_reveal_scope');QTest.mouseClick(d.open_button,Qt.LeftButton);qt_test_scope.settle();assert not h.calls and parent.isVisible()
++    capture(parent,theme+'-controller','02_revealed_source');QTest.mouseClick(source,Qt.LeftButton);assert h.calls==['source']
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_delayed_guide_search_refuses_and_returns_without_queued_command(qt_test_scope,library,monkeypatch,safe,theme):
++    from qt_app.theme import apply_theme
++    from core.learning_help_catalog import help_guide_topics
++    import qt_app.learning_help_search as helper
++    apply_theme(qt_test_scope.app,theme,False);h=safe;d,c=show(qt_test_scope,h);guide,lib=reading(d,library);lib._reader.close();lib.close();entered,release=Event(),Event()
++    topics=help_guide_topics([('synthetic:commands','Generated commands','## Commands\n\nReview.','synthetic:G30A')])
++    def held(*a,**k):entered.set();assert release.wait(10);assert not k['should_continue']();raise InterruptedError('Generated guide-search return')
++    monkeypatch.setattr(helper,'bundled_help_topics',lambda:topics);monkeypatch.setattr(helper,'search_help_guides',held)
++    QTest.mouseClick(next(b for b in guide.findChildren(QPushButton) if b.accessibleName()=='Search all local Help guides'),Qt.LeftButton);search=guide._learning_search_dialog
++    try:
++        QTest.keyClicks(search.query,'Commands');QTest.keyClick(search.query,Qt.Key_Return);wait_for(entered.is_set);QTest.qWait(1100);assert 'Elapsed 1' in search.activity_scope.text() and search.activity.active;capture(search,theme+'-search','01_delayed_guide_search')
++        QTest.mouseClick(d.open_button,Qt.LeftButton);assert not h.calls and not d._dispatch_scheduled and d.isVisible();release.set();wait_for(lambda:not isValid(search) or not search.isVisible());assert not h.calls;capture(d,theme+'-search','02_no_replayed_command')
++        QTest.mouseClick(d.open_button,Qt.LeftButton);wait_for(lambda:len(h.calls)==1)
++    finally:
++        release.set()
++        if isValid(search):wait_for(lambda:search._task is None)

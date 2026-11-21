@@ -1,0 +1,52 @@
+--- a/qt_app/components.py
++++ b/qt_app/components.py
+@@ -1385 +1385,2 @@
+-    def __init__(self,title: str,subtitle: str="",help_text: str="",parent=None):
++    def __init__(self,title: str,subtitle: str="",help_text: str="",parent=None,*,
++                 learning_context: str | None=None):
+@@ -1386,0 +1388 @@
++        self.learning_context=learning_context
+@@ -1430 +1432,2 @@
+-            return _show_context_help(self,self.title.text(),self.help_text)
++            return _show_context_help(self,self.title.text(),self.help_text,
++                                      learning_context=self.learning_context)
+--- a/qt_app/pages.py
++++ b/qt_app/pages.py
+@@ -128,0 +129 @@
++            learning_context='dashboard',
+@@ -615,0 +617 @@
++            learning_context='setup',
+--- a/qt_app/automation_page.py
++++ b/qt_app/automation_page.py
+@@ -885,0 +886 @@
++            learning_context='automation',
+--- a/qt_app/dataset_page.py
++++ b/qt_app/dataset_page.py
+@@ -900,0 +901 @@
++            learning_context='dataset',
+--- a/qt_app/ingest_page.py
++++ b/qt_app/ingest_page.py
+@@ -403,0 +404 @@
++            learning_context='ingest',
+--- a/qt_app/knowledge_page.py
++++ b/qt_app/knowledge_page.py
+@@ -1370,0 +1371 @@
++            learning_context='knowledge',
+--- a/qt_app/review_page.py
++++ b/qt_app/review_page.py
+@@ -377,0 +378 @@
++            learning_context='review',
+--- a/qt_app/generation_page.py
++++ b/qt_app/generation_page.py
+@@ -31 +31 @@
+-            help_text=workspace_help("generate"))
++            help_text=workspace_help("generate"),learning_context='generate')
+--- a/qt_app/training_page.py
++++ b/qt_app/training_page.py
+@@ -178 +178 @@
+-        self.header = PageHeader("Training", "Prepare your data → Run training → Evaluate the result", help_text=workspace_help("training"))
++        self.header = PageHeader("Training", "Prepare your data → Run training → Evaluate the result", help_text=workspace_help("training"),learning_context='training')
+--- a/tests/test_learning_focused_help_ui.py
++++ b/tests/test_learning_focused_help_ui.py
+@@ -97,0 +98 @@
++    wait_for(button.isVisible)

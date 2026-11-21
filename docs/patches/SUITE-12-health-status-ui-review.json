@@ -1,0 +1,77 @@
+{
+  "level": "source_component",
+  "source_pins": {
+    "suite_core/manager/workflow_applications_ui.py": "2e7ad2f1317f50cfd48fc2658626fe002490f040d2e6b816939ab1e6a3ad128b",
+    "suite_core/manager/encyclopedia_acquisition_ui.py": "4f23f9ff771c7e92d513b0b34dad8cbe66232ee75cb39cfe6d2f93d8cf37d654"
+  },
+  "captures": [
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-preflight-20261117\\source-health-ui-captures-font\\dark-generate-healthy.png",
+      "sha256": "9d3b2e9a7221556efa981cc749355942800384d82d0e632becab93bf0a8929a3",
+      "theme": "dark",
+      "state": "healthy",
+      "component": "generate",
+      "status": "Generate setup status: healthy. Saved workflow data was preserved.",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-preflight-20261117\\source-health-ui-captures-font\\dark-train-healthy.png",
+      "sha256": "2896fe44d57d41d264cfc81b19c80471c50309ac93886833da1ca28e7e30305c",
+      "theme": "dark",
+      "state": "healthy",
+      "component": "train",
+      "status": "Train setup status: healthy. Saved workflow data was preserved.",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-preflight-20261117\\source-health-ui-captures-font\\dark-generate-error.png",
+      "sha256": "c274da6f4734225b7bc208c5451b28f886dc1989ef0265b13cf0863210cb7c70",
+      "theme": "dark",
+      "state": "error",
+      "component": "generate",
+      "status": "App status is unavailable. Close Generate if it is running, then Check app status.",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-preflight-20261117\\source-health-ui-captures-font\\light-generate-healthy.png",
+      "sha256": "05c8d615875040568feaf6492e4ba22b5f659d21def3b988b38e2407e7c49e3d",
+      "theme": "light",
+      "state": "healthy",
+      "component": "generate",
+      "status": "Generate setup status: healthy. Saved workflow data was preserved.",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-preflight-20261117\\source-health-ui-captures-font\\light-train-healthy.png",
+      "sha256": "cbc48b8aafd69b67887d9c146307ea889c1df6ebb940f14530933f98d5a678db",
+      "theme": "light",
+      "state": "healthy",
+      "component": "train",
+      "status": "Train setup status: healthy. Saved workflow data was preserved.",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-preflight-20261117\\source-health-ui-captures-font\\light-generate-error.png",
+      "sha256": "fb9f0d93c510c2db71b4984853d82203e65affaae241d6b43339a355ebd0dc0b",
+      "theme": "light",
+      "state": "error",
+      "component": "generate",
+      "status": "App status is unavailable. Close Generate if it is running, then Check app status.",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "native_or_package_execution": false,
+  "qualification_override": false,
+  "manual_boundary": "Human comprehension and untested native1080p remain explicit; source renders do not qualify a package.",
+  "captures_inspected": true,
+  "evaluation_method": "reviewer_heuristic",
+  "finding": "Six readable1920x1080 source-component dark/light healthy/error frames show app-specific names, readable status and unclipped text. Actual Manager primary Return action is established separately by native captures23/44; these standalone panels are component layout evidence.",
+  "fixture_corrections": "Earlier camera missed original check_attempted state and offscreen Windows font registration. Failed logs and unreadable frames retained, never accepted. Reused existing test_manager_generator_setup_ui font setup. No native or workflow campaign repeated.",
+  "remaining": "Full pinned suite-train-workflow journey acceptance remains parent D9; human comprehension/native1080p and clean-machine remain unverified. Broader help/path density remains UI-06."
+}

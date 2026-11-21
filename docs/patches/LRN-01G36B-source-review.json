@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "journey_id": "image-tag-maintenance-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/image_identity_correction_widget.py": "e39eef2d7563fd2ba5b0111110c058a39e0c4b44dc2a77793bb117b83b42d47a",
+    "qt_app/dataset_page.py": "4ebe5ec2ee773f67f7e052bc91bce6ec41ea8bec4946f15a34ab6fd9d476ddc2",
+    "qt_app/help_content.py": "af4df6079566a09a1ecdc834fc7e43dfe7be976cac2bb8750c8159f70a9244f2",
+    "qt_app/learning_help_search.py": "593f6707e19cb936bcd0bf6a14e4857e035181f49f9a58fced751c9672dd9414",
+    "resources/learning/bundled_topics.json": "8da7a529eeb469765a3ae54f59f9f5a2a55c6ffb492e192f68a920c650680f37",
+    "tests/test_learning_library.py": "b95832022bf9c0384032d223f1a8c43a3217f1a0a886abb9eb338af0ec556896",
+    "tests/test_learning_feedback_report_ui.py": "423818ef9b92afb5f47bbcf24bbf73f472121b1ee587ed5b6822d9ad172bd61f",
+    "tests/test_learning_feedback_archive_ui.py": "89d3dbd836ec9a4b55089861f15926b9bbd60c086cca6cbbb4a76a068152c598",
+    "tests/test_learning_component_management_ui.py": "f439f6bf8b31190945b549486d5bf3bdfaf032575a1193da8eb57266098c3deb",
+    "tests/test_learning_category_base_discovery_ui.py": "1d5e41cb851027feda5c3742ffcd8ec3dc730bd149808ec713cdb0eb170a6c2f",
+    "tests/test_learning_character_tag_links_ui.py": "11573e0954c66fc57744784cc0d82c0d3c0b3a3c3e8d058c9ea2fd8c22bdc628",
+    "tests/test_learning_command_search_ui.py": "1da98ea5bbb0682564a46b37c441786163cfea6361f2652482365885e6e7dc08",
+    "tests/test_learning_collections_ui.py": "1079cc0f5a4a3cdd7fd3e7903d2ec580c89cfaee47c25c3810ebc6bb3e208f42",
+    "tests/test_learning_conflict_review_ui.py": "1f31827e14d0e953b10c7982df408808ceac213d77e2c1e7fd6300e5549ca469",
+    "tests/test_learning_conflict_authoring_ui.py": "3456c401e105f9378b11f6fb5d20641fafd5873d2b71324bf9b6d75b8e283599",
+    "tests/test_learning_remembered_exceptions_ui.py": "a1d5d730df01003f05e809599f3e36fd089f06193bacd4de925dccfffa24b4e4",
+    "tests/test_image_identity_correction_ui.py": "fc9c3e35cf630980b84cd11e3110113c95fb6d73f44aaea8912c8ae52487fe24",
+    "tests/test_learning_image_tag_maintenance_ui.py": "e4ba73b421e7b19508fc92a0dd155373b59872e803f26222e5ce8689417efa5a",
+    "core/image_identity_correction.py": "d7a523fa2b2c51abffcc2b2377c491558bd1ed61de88ba49927d2195ff5e6681",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    "tests/test_learning_image_tag_maintenance_lifetime.py": "aa2c1e158c1396bfc11994fba93efcd4ed35c6535650b95ed360f27142a4af7e",
+    ".tmp/lrn-full/g36b/capture_final.py": "41e279edbfe384d5a818ed12fd9aeefd8be8a76e37c85e11ab86aa33bfd4500e"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G36B-integration.patch": "89f58f91f3937f575c2b09ebb06205c96ee4c9a21915e6da78b13a5087f3af39"
+  },
+  "states": [
+    {
+      "name": "dark-maintenance-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g36b/visual02/captures/dark-maintenance-guide/01_same_correction_scope.png": "6fe97bd118f3e156b6061a882c8db34b812f15f4cf6ab02a997fc4bf3854d9c6",
+        ".tmp/lrn-full/g36b/visual02/captures/dark-maintenance-guide/02_exact_maintenance_guide.png": "54042d4cb35f9b0d6ee21061bb8910f8210a9f8e79b4d82c5dc4af176f584c99",
+        ".tmp/lrn-full/g36b/visual02/captures/dark-maintenance-guide/03_find_checked_page_scope.png": "5716cb46b1a1d85c62a6b7327a2f856d13bcc0f3a44e1ec4869c856977b1ca04",
+        ".tmp/lrn-full/g36b/visual02/captures/dark-maintenance-guide/04_same_result_returned.png": "6fe97bd118f3e156b6061a882c8db34b812f15f4cf6ab02a997fc4bf3854d9c6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review exact confirmed-image identity/name corrections without adding or removing separately meaningful image facts.",
+        "terms": "Guide distinguishes Image/System Knowledge,shown-page checks,whole checked result,removed Tag restoration and exact saved history.",
+        "next_action": "Read Scope and What will change;use visible Help/F1 and checked-page controls,then deliberately confirm intended Apply.",
+        "consequences": "Reading note is separate;restored System Knowledge can already be saved. Partial/cancelled result needs exact review before retry.",
+        "progress": "Delayed Help search shows phase/scope,Elapsed1s and moving unknown-total activity;Close retains physical cancellation. Native execution latency not qualified.",
+        "completion": "Find/Return retains checked subset and history target;note/search release never replays a refused Check/history action.",
+        "recovery": "Independent note saved before release;history retry opens exact generated-operation target;existing native safeguards unchanged.",
+        "primary_action": "Check Matching Images for an empty review;Apply checked count after a result;Save Note for unsaved reading;Cancel Search during delay.",
+        "action_placement": "Single secondary Help beside heading;existing preview/detail,selection controls and fixed Apply/status retained.",
+        "action_label_outcome": "Check Exact on This Page/Uncheck This Page accurately describe current handler scope;101-row test retains other-page choices.",
+        "action_reason": "Review only exact intended confirmed-image corrections and preserve independent recovery.",
+        "secondary_distinction": "Help/history/editor/Close remain distinct from Apply;stock Library/search/Find/Return reused.",
+        "keyboard_scaling": "Borrowed QDialog F1 installed once after reparenting,raises same exact guide;source Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No duplicate Help or wrapper article;long guide uses stock Topic/Find and scroll. Existing dense intro and shared BUG-325 indicator contrast remain unaccepted broader UI criteria."
+      },
+      "first_run_semantics": "Real exact source Help/F1 and temporary Library;generated shared widget/borrowed host,not actual Root/Dataset entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Full native/original-entry/independent novice and shared BUG-325 acceptance remains unverified."
+      ]
+    },
+    {
+      "name": "light-maintenance-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g36b/visual02/captures/light-maintenance-guide/01_same_correction_scope.png": "7e580859b9649643c64b5cc43b6023768f453a8b245aabcc196b70ea37932676",
+        ".tmp/lrn-full/g36b/visual02/captures/light-maintenance-guide/02_exact_maintenance_guide.png": "01e76e2825173d14ee2e9dee35caf6ec5073399992fab2f37dfc3a3ee88f4717",
+        ".tmp/lrn-full/g36b/visual02/captures/light-maintenance-guide/03_find_checked_page_scope.png": "24aadc0dd0ea3337aef6964e859002dbe708f6ea5ea26d2ddc5a835b1ec7875d",
+        ".tmp/lrn-full/g36b/visual02/captures/light-maintenance-guide/04_same_result_returned.png": "7e580859b9649643c64b5cc43b6023768f453a8b245aabcc196b70ea37932676"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review exact confirmed-image identity/name corrections without adding or removing separately meaningful image facts.",
+        "terms": "Guide distinguishes Image/System Knowledge,shown-page checks,whole checked result,removed Tag restoration and exact saved history.",
+        "next_action": "Read Scope and What will change;use visible Help/F1 and checked-page controls,then deliberately confirm intended Apply.",
+        "consequences": "Reading note is separate;restored System Knowledge can already be saved. Partial/cancelled result needs exact review before retry.",
+        "progress": "Delayed Help search shows phase/scope,Elapsed1s and moving unknown-total activity;Close retains physical cancellation. Native execution latency not qualified.",
+        "completion": "Find/Return retains checked subset and history target;note/search release never replays a refused Check/history action.",
+        "recovery": "Independent note saved before release;history retry opens exact generated-operation target;existing native safeguards unchanged.",
+        "primary_action": "Check Matching Images for an empty review;Apply checked count after a result;Save Note for unsaved reading;Cancel Search during delay.",
+        "action_placement": "Single secondary Help beside heading;existing preview/detail,selection controls and fixed Apply/status retained.",
+        "action_label_outcome": "Check Exact on This Page/Uncheck This Page accurately describe current handler scope;101-row test retains other-page choices.",
+        "action_reason": "Review only exact intended confirmed-image corrections and preserve independent recovery.",
+        "secondary_distinction": "Help/history/editor/Close remain distinct from Apply;stock Library/search/Find/Return reused.",
+        "keyboard_scaling": "Borrowed QDialog F1 installed once after reparenting,raises same exact guide;source Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No duplicate Help or wrapper article;long guide uses stock Topic/Find and scroll. Existing dense intro and shared BUG-325 indicator contrast remain unaccepted broader UI criteria."
+      },
+      "first_run_semantics": "Real exact source Help/F1 and temporary Library;generated shared widget/borrowed host,not actual Root/Dataset entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Full native/original-entry/independent novice and shared BUG-325 acceptance remains unverified."
+      ]
+    },
+    {
+      "name": "dark-maintenance-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g36b/visual02/captures/dark-maintenance-note/01_unsaved_note.png": "c40911f33f17b625bbb12fcf426b96d7556d4e053a6aacbf63c1a6e07a625cbf",
+        ".tmp/lrn-full/g36b/visual02/captures/dark-maintenance-note/02_no_automatic_history_replay.png": "056a415633e9c65bb4fdd76c66a1318330bc08a27e66a3341221c7133e47cc41"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review exact confirmed-image identity/name corrections without adding or removing separately meaningful image facts.",
+        "terms": "Guide distinguishes Image/System Knowledge,shown-page checks,whole checked result,removed Tag restoration and exact saved history.",
+        "next_action": "Read Scope and What will change;use visible Help/F1 and checked-page controls,then deliberately confirm intended Apply.",
+        "consequences": "Reading note is separate;restored System Knowledge can already be saved. Partial/cancelled result needs exact review before retry.",
+        "progress": "Delayed Help search shows phase/scope,Elapsed1s and moving unknown-total activity;Close retains physical cancellation. Native execution latency not qualified.",
+        "completion": "Find/Return retains checked subset and history target;note/search release never replays a refused Check/history action.",
+        "recovery": "Independent note saved before release;history retry opens exact generated-operation target;existing native safeguards unchanged.",
+        "primary_action": "Check Matching Images for an empty review;Apply checked count after a result;Save Note for unsaved reading;Cancel Search during delay.",
+        "action_placement": "Single secondary Help beside heading;existing preview/detail,selection controls and fixed Apply/status retained.",
+        "action_label_outcome": "Check Exact on This Page/Uncheck This Page accurately describe current handler scope;101-row test retains other-page choices.",
+        "action_reason": "Review only exact intended confirmed-image corrections and preserve independent recovery.",
+        "secondary_distinction": "Help/history/editor/Close remain distinct from Apply;stock Library/search/Find/Return reused.",
+        "keyboard_scaling": "Borrowed QDialog F1 installed once after reparenting,raises same exact guide;source Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No duplicate Help or wrapper article;long guide uses stock Topic/Find and scroll. Existing dense intro and shared BUG-325 indicator contrast remain unaccepted broader UI criteria."
+      },
+      "first_run_semantics": "Real exact source Help/F1 and temporary Library;generated shared widget/borrowed host,not actual Root/Dataset entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Full native/original-entry/independent novice and shared BUG-325 acceptance remains unverified."
+      ]
+    },
+    {
+      "name": "light-maintenance-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g36b/visual02/captures/light-maintenance-note/01_unsaved_note.png": "0d3178639951b536725a30ee9ee32870465dc7294138f7276aae2f813c9a0fc8",
+        ".tmp/lrn-full/g36b/visual02/captures/light-maintenance-note/02_no_automatic_history_replay.png": "93647b25019796d4fd7f324a1ffcdaabf3d0e72104196da03f3f0e2ce300f95d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review exact confirmed-image identity/name corrections without adding or removing separately meaningful image facts.",
+        "terms": "Guide distinguishes Image/System Knowledge,shown-page checks,whole checked result,removed Tag restoration and exact saved history.",
+        "next_action": "Read Scope and What will change;use visible Help/F1 and checked-page controls,then deliberately confirm intended Apply.",
+        "consequences": "Reading note is separate;restored System Knowledge can already be saved. Partial/cancelled result needs exact review before retry.",
+        "progress": "Delayed Help search shows phase/scope,Elapsed1s and moving unknown-total activity;Close retains physical cancellation. Native execution latency not qualified.",
+        "completion": "Find/Return retains checked subset and history target;note/search release never replays a refused Check/history action.",
+        "recovery": "Independent note saved before release;history retry opens exact generated-operation target;existing native safeguards unchanged.",
+        "primary_action": "Check Matching Images for an empty review;Apply checked count after a result;Save Note for unsaved reading;Cancel Search during delay.",
+        "action_placement": "Single secondary Help beside heading;existing preview/detail,selection controls and fixed Apply/status retained.",
+        "action_label_outcome": "Check Exact on This Page/Uncheck This Page accurately describe current handler scope;101-row test retains other-page choices.",
+        "action_reason": "Review only exact intended confirmed-image corrections and preserve independent recovery.",
+        "secondary_distinction": "Help/history/editor/Close remain distinct from Apply;stock Library/search/Find/Return reused.",
+        "keyboard_scaling": "Borrowed QDialog F1 installed once after reparenting,raises same exact guide;source Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No duplicate Help or wrapper article;long guide uses stock Topic/Find and scroll. Existing dense intro and shared BUG-325 indicator contrast remain unaccepted broader UI criteria."
+      },
+      "first_run_semantics": "Real exact source Help/F1 and temporary Library;generated shared widget/borrowed host,not actual Root/Dataset entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Full native/original-entry/independent novice and shared BUG-325 acceptance remains unverified."
+      ]
+    },
+    {
+      "name": "dark-maintenance-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g36b/visual02/captures/dark-maintenance-search/01_delayed_scoped_help_search.png": "1c4914c8a557b3604794b827781e33def5539488e9bed5e2288536014f85678b",
+        ".tmp/lrn-full/g36b/visual02/captures/dark-maintenance-search/02_no_automatic_check_replay.png": "cb427cf057c6a3b96ae35df7b91dfeaec80dfc76d7656b17cd2b86cbe0e7d654"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review exact confirmed-image identity/name corrections without adding or removing separately meaningful image facts.",
+        "terms": "Guide distinguishes Image/System Knowledge,shown-page checks,whole checked result,removed Tag restoration and exact saved history.",
+        "next_action": "Read Scope and What will change;use visible Help/F1 and checked-page controls,then deliberately confirm intended Apply.",
+        "consequences": "Reading note is separate;restored System Knowledge can already be saved. Partial/cancelled result needs exact review before retry.",
+        "progress": "Delayed Help search shows phase/scope,Elapsed1s and moving unknown-total activity;Close retains physical cancellation. Native execution latency not qualified.",
+        "completion": "Find/Return retains checked subset and history target;note/search release never replays a refused Check/history action.",
+        "recovery": "Independent note saved before release;history retry opens exact generated-operation target;existing native safeguards unchanged.",
+        "primary_action": "Check Matching Images for an empty review;Apply checked count after a result;Save Note for unsaved reading;Cancel Search during delay.",
+        "action_placement": "Single secondary Help beside heading;existing preview/detail,selection controls and fixed Apply/status retained.",
+        "action_label_outcome": "Check Exact on This Page/Uncheck This Page accurately describe current handler scope;101-row test retains other-page choices.",
+        "action_reason": "Review only exact intended confirmed-image corrections and preserve independent recovery.",
+        "secondary_distinction": "Help/history/editor/Close remain distinct from Apply;stock Library/search/Find/Return reused.",
+        "keyboard_scaling": "Borrowed QDialog F1 installed once after reparenting,raises same exact guide;source Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No duplicate Help or wrapper article;long guide uses stock Topic/Find and scroll. Existing dense intro and shared BUG-325 indicator contrast remain unaccepted broader UI criteria."
+      },
+      "first_run_semantics": "Real exact source Help/F1 and temporary Library;generated shared widget/borrowed host,not actual Root/Dataset entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Full native/original-entry/independent novice and shared BUG-325 acceptance remains unverified."
+      ]
+    },
+    {
+      "name": "light-maintenance-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g36b/visual02/captures/light-maintenance-search/01_delayed_scoped_help_search.png": "6d4e2b63df18546cbb4631ec3ce6e72a0c0bf3daeb42f2bc1f113d7a8e8b6d15",
+        ".tmp/lrn-full/g36b/visual02/captures/light-maintenance-search/02_no_automatic_check_replay.png": "63a50c3dcde191c763de8e4a0bff2170a1a641fddf02c30653cd78abaf5dec26"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review exact confirmed-image identity/name corrections without adding or removing separately meaningful image facts.",
+        "terms": "Guide distinguishes Image/System Knowledge,shown-page checks,whole checked result,removed Tag restoration and exact saved history.",
+        "next_action": "Read Scope and What will change;use visible Help/F1 and checked-page controls,then deliberately confirm intended Apply.",
+        "consequences": "Reading note is separate;restored System Knowledge can already be saved. Partial/cancelled result needs exact review before retry.",
+        "progress": "Delayed Help search shows phase/scope,Elapsed1s and moving unknown-total activity;Close retains physical cancellation. Native execution latency not qualified.",
+        "completion": "Find/Return retains checked subset and history target;note/search release never replays a refused Check/history action.",
+        "recovery": "Independent note saved before release;history retry opens exact generated-operation target;existing native safeguards unchanged.",
+        "primary_action": "Check Matching Images for an empty review;Apply checked count after a result;Save Note for unsaved reading;Cancel Search during delay.",
+        "action_placement": "Single secondary Help beside heading;existing preview/detail,selection controls and fixed Apply/status retained.",
+        "action_label_outcome": "Check Exact on This Page/Uncheck This Page accurately describe current handler scope;101-row test retains other-page choices.",
+        "action_reason": "Review only exact intended confirmed-image corrections and preserve independent recovery.",
+        "secondary_distinction": "Help/history/editor/Close remain distinct from Apply;stock Library/search/Find/Return reused.",
+        "keyboard_scaling": "Borrowed QDialog F1 installed once after reparenting,raises same exact guide;source Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No duplicate Help or wrapper article;long guide uses stock Topic/Find and scroll. Existing dense intro and shared BUG-325 indicator contrast remain unaccepted broader UI criteria."
+      },
+      "first_run_semantics": "Real exact source Help/F1 and temporary Library;generated shared widget/borrowed host,not actual Root/Dataset entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Full native/original-entry/independent novice and shared BUG-325 acceptance remains unverified."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-maintenance-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured delayed Help search with phase/scope,Elapsed1s and moving activity;new Check refuses before enqueue.",
+      "phase_scope_before_wait": "Searching local Help / All local guides before hold.",
+      "elapsed_evidence": "Monotonic stock elapsed timer shows1s after deliberate1100ms hold.",
+      "activity_evidence": "Stock moving unknown-total activity;no invented total.",
+      "responsiveness": "tests/test_learning_image_tag_maintenance_ui.py::test_real_guide_search_refuses_new_check_without_replay",
+      "cancellation": "tests/test_learning_image_tag_maintenance_ui.py::test_real_guide_search_refuses_new_check_without_replay",
+      "failure_retry": "tests/test_learning_image_tag_maintenance_ui.py::test_real_guide_search_refuses_new_check_without_replay",
+      "completion": "tests/test_learning_image_tag_maintenance_ui.py::test_real_guide_search_refuses_new_check_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Actual Dataset/Dashboard/Encyclopedia entry,native correction/saved-history recovery,global Close,packaged/private completeness,shared BUG-325 and independent novice acceptance."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator editorial/source and visual heuristic;no novice study",
+    "finding": "333 affected source/cohort passes before punctuation-only editorial refinement;8 final guide tests after it. Six Windows cases/16 inspected final captures. Full journey partial.",
+    "report_pins": {
+      ".tmp/lrn-full/g36b/source-recovery.json": "68449bbc01d82c8c6ab2b5b6ce63b04fbcacc10071d27b17e78995451c8175cb"
+    },
+    "reviewed_pins_sha256": "ee463192c262153f84ea899871309348aaa60e3db586bfc3d9e804bc049b6797"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g36b/execution.json": "3046f4a58041a9326a41372f6f2aff53b92c16c438255fbbb5c6139fd009e7ed"
+  },
+  "component_results": {
+    "affected-final.xml": 333,
+    "guide-final.xml": 8
+  },
+  "cohort": "52 topics/revision31/45contexts;all51 prior topic objects unchanged",
+  "source_review": {
+    "widget": "Only _build_ui changed:one exact Help/context and two page-scope labels.",
+    "Dataset": "Only owned wrapper __init__ changed;F1 stock binding once;raw outside-class bytes identical.",
+    "native": "No service/writer/queue/admission/history/recovery method changes;reference pins unchanged.",
+    "test_consumers": "Only cohort count/revision expectations and two visible-label expectations changed outside new UI cases."
+  },
+  "retained_failures": [
+    "Initial guide content assertion used this image instead of each image;corrected test to the actual per-image authority wording.",
+    "Visual01 editorial review found cramped punctuation;normalized only new guide punctuation,then ran final8 guide cases and final6 Windows captures."
+  ],
+  "incidental_findings": [
+    {
+      "state": "page selection labels",
+      "severity": "S2 scope clarity",
+      "finding": "Old Check All Exact label described more than its displayed-page handler.",
+      "disposition": "Both labels now name This Page;101-row test proves other-page choices retained. No selection algorithm changed."
+    },
+    {
+      "state": "shared dark checked indicators and dense existing intro",
+      "severity": "Medium clarity/accessibility",
+      "finding": "Preexisting BUG-325 and dense terminology remain.",
+      "disposition": "Deduplicated to UI-06/shared theme;guide provides details;no broader UI acceptance claimed."
+    }
+  ],
+  "limits": "Source guide only. No actual Dataset/Root constructor,native trial,C3A/retained fixture/probe/Root/Reader/LocalOnly/private audit/deployment/export/push/CI. Clean-source composition/recovery/release gates retained."
+}

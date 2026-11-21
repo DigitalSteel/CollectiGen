@@ -1,0 +1,514 @@
+{
+  "owner": "REL-02P1 / completed BUG-328/329 runtime delivery and GitHub README follow-through",
+  "status": "Completed fixes shipped; actual parent/history/image/native/novice and formal whole-journey acceptance remains open",
+  "public_release": {
+    "passed": true,
+    "release_url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.11-alpha.1",
+    "source_commit": "9315ecf39e64165d279ada15dc524b69cfc3b2ab",
+    "source_branch": "codex/organizer-0.4.11-duplicate-custody",
+    "tag_ref_verified": true,
+    "assets_anonymously_verified": {
+      "MediaOrganizer-a.0.4.11-application-source.zip": "74e6ebc28319f5fb7b0c4675649026eb0cfc975e8e1bb20296d14cf8321992e4",
+      "MediaOrganizer-a.0.4.11-application-source.zip.sha256": "453ad1bd1cec06f6b98ea16a5e38de1fb5516566d713f51522f85417cffbdfa9",
+      "MediaOrganizer-a.0.4.11-windows-x64.zip": "e4af1b53978b866d6642cd3be8ea28f0afaea0b2ef2e42589897d92bb6009f81",
+      "MediaOrganizer-a.0.4.11-windows-x64.zip.sha256": "7b3350a88c563f510d520a8d171c814d40cdddb11425c937fec867766fcf3533",
+      "release-manifest.json": "a94f5daef922fed7d130b909f0d9767d8b2ea10cde4c1e645291ca1b2fc0504f",
+      "release-manifest.json.sig": "95c1d08a0d94895e83dfe5ea54d266f766bb3b5899a9132513dc74637d3ff10f",
+      "RELEASE_NOTES.md": "7607925b6ee870767b9f25a8c288d08623ddaee1e7c58a2c9e9ef47530b4208f",
+      "SOURCE_DELIVERY.json": "027383730fe461c02032ff9155b41a9503c0dcce6f6c167fa14df5189ee73287",
+      "VALIDATION.json": "c0636a97ae8639c3f839572d99397b2442ae7b22ab51bcf97b408232d954d13d"
+    },
+    "signature_and_artifact_readback_verified": true,
+    "notes_match_signed_manifest_and_release": true,
+    "discovery": {
+      "state": "verification_required",
+      "version": "0.4.11-alpha.1",
+      "current_version": "0.4.10-alpha.1"
+    },
+    "public_source_exact_owned_diff": true,
+    "ci": {
+      "registered_workflows": 0,
+      "runs": 0,
+      "check_runs": 0,
+      "combined_status": "pending",
+      "disposition": "No workflow registered or executed for this source branch; not a CI pass"
+    },
+    "private_data_uploaded": false
+  },
+  "qualified_validation": {
+    "schema_version": 1,
+    "component": "collectigen.media-organizer",
+    "software_version": "0.4.11-alpha.1",
+    "baseline_version": "0.4.10-alpha.1",
+    "fix": "Completed BUG-328/329 duplicate accepted-write custody and exact partial-family accounting",
+    "public_source_parent": "cc82a84aefddc2cae219670ac000e3e8d7599333",
+    "artifact": {
+      "passed": true,
+      "component": "collectigen.media-organizer",
+      "version": "0.4.11-alpha.1",
+      "signature_verified": true,
+      "artifact_hash_verified": true,
+      "inventory_verified": true,
+      "tampered_signature_rejected": true,
+      "exact_application_source_correspondence": true,
+      "native_runtime_unchanged": true,
+      "readme_version_source_links_checked": true,
+      "archive_sha256": "e4af1b53978b866d6642cd3be8ea28f0afaea0b2ef2e42589897d92bb6009f81",
+      "manifest_sha256": "a94f5daef922fed7d130b909f0d9767d8b2ea10cde4c1e645291ca1b2fc0504f",
+      "signature_sha256": "95c1d08a0d94895e83dfe5ea54d266f766bb3b5899a9132513dc74637d3ff10f",
+      "inventory_sha256": "5131bd7a879e517d0ff6fd34abb5d1749955fc907d325277c25a78d7bf11ab2b"
+    },
+    "duplicate_custody_accounting_checks": {
+      "passed": true,
+      "return_code": 0,
+      "tests": 84,
+      "failed": [],
+      "skipped": [],
+      "bundled_qt_and_python": true,
+      "stock_pytest_junit": true,
+      "original_test_revision": "7f9972b317924591f77c0ee75fe36d8959fabffd",
+      "captures": 28,
+      "actual_store_writer_image_or_Root_execution": false,
+      "private_default_application_data_access": false,
+      "junit_sha256": "b119a35f724dc27032ab8360c63a532d5e62ae572ff204f23d1d6821edb421b3"
+    },
+    "history_class_writers_workers_coordinator_progress_close_app_state_and_theme_unchanged": true,
+    "startup": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "pool_drained": true,
+      "pool_active": 0,
+      "jobs_drained": true,
+      "jobs_active": 0,
+      "onboarding_repeated": false,
+      "read_only_exiftool_queries": 3
+    },
+    "reopen": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "settings_reopened": true,
+      "saved_fields_preserved": true,
+      "pool_drained": true,
+      "pool_active": 0,
+      "jobs_drained": true,
+      "jobs_active": 0,
+      "onboarding_repeated": false,
+      "read_only_exiftool_queries": 1
+    },
+    "recovery": {
+      "passed": true,
+      "scope": "Generated disposable stock component transaction, no Manager/Root/Reader process",
+      "old_version": "0.4.10-alpha.1",
+      "new_version": "0.4.11-alpha.1",
+      "authenticated_retained_prior": true,
+      "old_journal_healthy": true,
+      "stale_update_rejected": true,
+      "new_signature_inventory_activated": true,
+      "prior_journal_retained": true,
+      "rollback_reference_and_payload_verified": true,
+      "installed_user_profile_access": false
+    },
+    "visual_review": {
+      "method": "Coordinator heuristic; no independent novice study",
+      "scope": "Actual packaged DuplicateFinderDialog, original visible mark confirmation, task/coordinator and per-family accounting over generated services; light/dark source-component states; original Organizer idle startup/reopen",
+      "finding": "Pending accepted writes retain result observation and scoped elapsed/activity. Known/unconfirmed/unattempted family counts and paths remain distinct; refresh errors retain resolve hold. Original primary actions/default Cancel retained. Actual data/native/parent and independent novice acceptance remain unqualified.",
+      "whole_active_job_or_editor_journey_claimed": false,
+      "captures": [
+        {
+          "state": "duplicate-validation/captures/dark-duplicate-mark/01_confirmation.png",
+          "sha256": "cdd40d6ca563534197ad7693d3444f2208d9e6497809e768983dac26d4d819e7"
+        },
+        {
+          "state": "duplicate-validation/captures/dark-duplicate-mark/02_pending_result.png",
+          "sha256": "92d9fa78f5e6b1c6fc8d08b72aa7b78846d8163b5a1757b50d6438b1a5487ac9"
+        },
+        {
+          "state": "duplicate-validation/captures/dark-duplicate-mark/03_known_result.png",
+          "sha256": "d1e6e6eed1cc82de1aa37e6f2dbf7172a53219d93e415f3b34debe097392e231"
+        },
+        {
+          "state": "duplicate-validation/captures/dark-duplicate-mark-uncertain/01_accepted_pending.png",
+          "sha256": "92d9fa78f5e6b1c6fc8d08b72aa7b78846d8163b5a1757b50d6438b1a5487ac9"
+        },
+        {
+          "state": "duplicate-validation/captures/dark-duplicate-mark-uncertain/02_uncertainty_retained.png",
+          "sha256": "53d593d6e3a9ccc4cd7949f00c495e0df5dcde4b8388b913a7ae64c5d9d6b927"
+        },
+        {
+          "state": "duplicate-validation/captures/dark-duplicate-recycle/02_pending_result.png",
+          "sha256": "daba2a702524f7bb3d8821461b61835b07a64fc470c422a4d9b37aa5330a9736"
+        },
+        {
+          "state": "duplicate-validation/captures/dark-duplicate-recycle/03_known_result.png",
+          "sha256": "eb826973e7324bf7442b13ae30db35e49a887529d92f7dd221c3008b75520d8f"
+        },
+        {
+          "state": "duplicate-validation/captures/dark-duplicate-recycle-uncertain/01_accepted_pending.png",
+          "sha256": "daba2a702524f7bb3d8821461b61835b07a64fc470c422a4d9b37aa5330a9736"
+        },
+        {
+          "state": "duplicate-validation/captures/dark-duplicate-recycle-uncertain/02_uncertainty_retained.png",
+          "sha256": "eb826973e7324bf7442b13ae30db35e49a887529d92f7dd221c3008b75520d8f"
+        },
+        {
+          "state": "duplicate-validation/captures/dark-partial-ambiguous/02_exact_outcome.png",
+          "sha256": "6ef57706fd88d878599dfecdf5ad2dddffa5e43777d40dd7baa940d17168bbc4"
+        },
+        {
+          "state": "duplicate-validation/captures/dark-partial-cancel/01_pending_accounting.png",
+          "sha256": "5f37a79aaafd7393312f5c1725bc328e065caebd5cde79c1cccc006b1a70c26d"
+        },
+        {
+          "state": "duplicate-validation/captures/dark-partial-cancel/02_exact_outcome.png",
+          "sha256": "a8c4c48d04dc12662190754ea2bce8c0b8101a8de819dc5cde7276ab06aba798"
+        },
+        {
+          "state": "duplicate-validation/captures/dark-partial-refresh/01_pending_accounting.png",
+          "sha256": "5f37a79aaafd7393312f5c1725bc328e065caebd5cde79c1cccc006b1a70c26d"
+        },
+        {
+          "state": "duplicate-validation/captures/dark-partial-refresh/02_exact_outcome.png",
+          "sha256": "e64a40348946532fea182baf10b02b812211b316bda79a87e1a487b5a20fdad4"
+        },
+        {
+          "state": "duplicate-validation/captures/light-duplicate-mark/01_confirmation.png",
+          "sha256": "0d3ae567049e91e92f487a0310e1c8994f2e4632fce8567d2b1176c0e00b1160"
+        },
+        {
+          "state": "duplicate-validation/captures/light-duplicate-mark/02_pending_result.png",
+          "sha256": "814421fc39dac3a8d19ebc4e8996a3f9506a0d503136284e2218c3b7a95dcda7"
+        },
+        {
+          "state": "duplicate-validation/captures/light-duplicate-mark/03_known_result.png",
+          "sha256": "5ca4a6a7f69c4d18f7427ed94372941a1ba775bef331a453b062e16f58a836aa"
+        },
+        {
+          "state": "duplicate-validation/captures/light-duplicate-mark-uncertain/01_accepted_pending.png",
+          "sha256": "814421fc39dac3a8d19ebc4e8996a3f9506a0d503136284e2218c3b7a95dcda7"
+        },
+        {
+          "state": "duplicate-validation/captures/light-duplicate-mark-uncertain/02_uncertainty_retained.png",
+          "sha256": "5fcd00c9248ccf28b036e4f868684d590c1fa60e75592551ea8f698c5e373713"
+        },
+        {
+          "state": "duplicate-validation/captures/light-duplicate-recycle/02_pending_result.png",
+          "sha256": "c6e51bdd099944aa4d7d72b8920c15f2969987148c53c91ecaeae7796ce5d270"
+        },
+        {
+          "state": "duplicate-validation/captures/light-duplicate-recycle/03_known_result.png",
+          "sha256": "cbc26d380ace673e5cd5ed3c8d028a5963d6187924ca08ac12ccdd3a5539d055"
+        },
+        {
+          "state": "duplicate-validation/captures/light-duplicate-recycle-uncertain/01_accepted_pending.png",
+          "sha256": "c6e51bdd099944aa4d7d72b8920c15f2969987148c53c91ecaeae7796ce5d270"
+        },
+        {
+          "state": "duplicate-validation/captures/light-duplicate-recycle-uncertain/02_uncertainty_retained.png",
+          "sha256": "cbc26d380ace673e5cd5ed3c8d028a5963d6187924ca08ac12ccdd3a5539d055"
+        },
+        {
+          "state": "duplicate-validation/captures/light-partial-ambiguous/02_exact_outcome.png",
+          "sha256": "717346366ef2a0fa4b11de9760f303b0190a3fcf5ffd5b928a07c95d47b32a75"
+        },
+        {
+          "state": "duplicate-validation/captures/light-partial-cancel/01_pending_accounting.png",
+          "sha256": "cedd10df7d9a3b3c5ca131f4c7069c64f4b3313c2f780e7c1bec37e28b10652c"
+        },
+        {
+          "state": "duplicate-validation/captures/light-partial-cancel/02_exact_outcome.png",
+          "sha256": "390dacc54f9ed8756797e5626d9492f4ddb7360590925ddef2aa8f9a4e1e3c2e"
+        },
+        {
+          "state": "duplicate-validation/captures/light-partial-refresh/01_pending_accounting.png",
+          "sha256": "cedd10df7d9a3b3c5ca131f4c7069c64f4b3313c2f780e7c1bec37e28b10652c"
+        },
+        {
+          "state": "duplicate-validation/captures/light-partial-refresh/02_exact_outcome.png",
+          "sha256": "c777dd72b46ac596a6341e6498e3e303ec52a5b650bfb0f2d5f7f1a5018263ab"
+        },
+        {
+          "state": "host-startup-validation/onboarding.png",
+          "sha256": "0147f0756dcabfe2577db2363a562acb7ea63cc78b646ec9323c9d01b362743e"
+        },
+        {
+          "state": "host-startup-validation/ready.png",
+          "sha256": "7a20e5dfaacde8f285df38d853912f95b5f5bc9aa0d934dd3560fda1ffefbc17"
+        },
+        {
+          "state": "host-reopen-validation/ready.png",
+          "sha256": "48a02127d16e26b62ac2b00b6fbce621996d76e19f405831e255403753c7625f"
+        }
+      ]
+    },
+    "reuse": "Unchanged0.4.7 indicators,0.4.8 final Close,0.4.9 Tag evidence and0.4.10 history custody retain their exact earlier declared evidence levels without rerun; no actual-data/native/parent qualification transferred.",
+    "limitations": [
+      "Original focused pytest cases use generated write adapters, memory records and canonical task/accounting over isolated Qt; actual persisted decisions/images/recycle/journals, original Ingest/parent/native/novice acceptance remain unqualified",
+      "Original Organizer idle startup/save/reopen/Close runs offscreen in elevated host context with process-local bundled ExifTool PATH; non-elevated/clean-machine/DPI/AT/independent novice acceptance not claimed",
+      "Stock disposable old/new/stale/rollback transactions are separate from live Manager/Root/Reader installation; no installed profile or update policy changed",
+      "Native/runtime libraries remain byte-exact; their corresponding-source companion remains the immutable 0.4.6 native cohort referenced by SOURCE_DELIVERY.json",
+      "No C3A/retained fixtures/private-default checkout data/model execution, key copy or trust change"
+    ],
+    "signing": {
+      "key_id": "tag-manager-release-2026",
+      "existing_active_public_key_verified": true,
+      "no_new_key_or_trust_change": true,
+      "no_private_key_copy": true
+    },
+    "source_delivery": {
+      "application_source_sha256": "74e6ebc28319f5fb7b0c4675649026eb0cfc975e8e1bb20296d14cf8321992e4",
+      "native_runtime_unchanged": true,
+      "prior_runtime_sha256": "09fd94b622dfccbcb47dcd92a98a559992f04533b88002b98f27f3ddab609e46",
+      "unchanged_native_source_companion": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.6-alpha.1/MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_published_checksum": "b9e8b4b820ab6ef962f362a0e15923eb7a947d97e5a0ab34e24bbd5f37705b91  MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_companion_downloaded_or_reverified": false,
+      "exact_application_source_members": 834
+    },
+    "assets": {
+      "MediaOrganizer-a.0.4.11-application-source.zip": {
+        "size_bytes": 9575075,
+        "sha256": "74e6ebc28319f5fb7b0c4675649026eb0cfc975e8e1bb20296d14cf8321992e4"
+      },
+      "MediaOrganizer-a.0.4.11-application-source.zip.sha256": {
+        "size_bytes": 113,
+        "sha256": "453ad1bd1cec06f6b98ea16a5e38de1fb5516566d713f51522f85417cffbdfa9"
+      },
+      "MediaOrganizer-a.0.4.11-windows-x64.zip": {
+        "size_bytes": 117710767,
+        "sha256": "e4af1b53978b866d6642cd3be8ea28f0afaea0b2ef2e42589897d92bb6009f81"
+      },
+      "MediaOrganizer-a.0.4.11-windows-x64.zip.sha256": {
+        "size_bytes": 106,
+        "sha256": "7b3350a88c563f510d520a8d171c814d40cdddb11425c937fec867766fcf3533"
+      },
+      "release-manifest.json": {
+        "size_bytes": 1642,
+        "sha256": "a94f5daef922fed7d130b909f0d9767d8b2ea10cde4c1e645291ca1b2fc0504f"
+      },
+      "release-manifest.json.sig": {
+        "size_bytes": 731,
+        "sha256": "95c1d08a0d94895e83dfe5ea54d266f766bb3b5899a9132513dc74637d3ff10f"
+      },
+      "RELEASE_NOTES.md": {
+        "size_bytes": 1064,
+        "sha256": "7607925b6ee870767b9f25a8c288d08623ddaee1e7c58a2c9e9ef47530b4208f"
+      },
+      "SOURCE_DELIVERY.json": {
+        "size_bytes": 674,
+        "sha256": "027383730fe461c02032ff9155b41a9503c0dcce6f6c167fa14df5189ee73287"
+      }
+    },
+    "process_query_count_meaning": "Permitted read-only attempts, not independent component readiness proof",
+    "formal_ui_journey": {
+      "journeys": [
+        "duplicate-review-write-custody",
+        "duplicate-recycle-partial-accounting"
+      ],
+      "status": "partial",
+      "scope": "Original focused pytest/JUnit and generated component captures; actual parent/persistence/native/novice remain open",
+      "passing_whole_journey_claimed": false
+    },
+    "source_composition": "Exact completed duplicate class and pure accounting owner; original writers, history class, workers, coordinator and progress helper unchanged.",
+    "incidental_findings": [
+      {
+        "owner": "UX-01",
+        "key": "duplicate-refresh-action-label",
+        "severity": "low clarity",
+        "finding": "Frozen refresh-held status says find duplicates again while its visible control says Refresh Frozen Scope",
+        "disposition": "Independent caption correction remains open; no custody/accounting/writer change implied"
+      }
+    ],
+    "public_source_commit": "9315ecf39e64165d279ada15dc524b69cfc3b2ab",
+    "public_source_branch": "codex/organizer-0.4.11-duplicate-custody"
+  },
+  "readme_previous_release": {
+    "passed": true,
+    "default_branch": "manager-a032-source-candidate-20261011",
+    "commit": "009d335ea3aa79699b5ea240744bedb45568cb44",
+    "blob": "75193e5e0193197a3af51e6853fdf9355b971d8a",
+    "readme_sha256": "caced566bfc4e7b90abd5d18b4eebff2bbbe1827f711e621ed2a0b79c6350286",
+    "public_links_checked": 15,
+    "organizer_version": "0.4.10-alpha.1",
+    "main_and_module_source_readmes_match": true,
+    "anonymous_readback": true
+  },
+  "readme_after_release": {
+    "passed": true,
+    "default_branch": "manager-a032-source-candidate-20261011",
+    "commit": "6553ee8b3458c89c8d003b7111f08ccae40f49e5",
+    "blob": "3103d27a372b302c55b3b80cbffb9fd7707ef390",
+    "readme_sha256": "6685de409c41e7280074b381161ab90544fb571846cbadcf39650d32c4d959cb",
+    "public_links_checked": 15,
+    "organizer_version": "0.4.11-alpha.1",
+    "main_and_module_source_readmes_match": true,
+    "anonymous_readback": true
+  },
+  "public_links": [
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/issues",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.11-alpha.1/MediaOrganizer-a.0.4.11-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.11-alpha.1/MediaOrganizer-a.0.4.11-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/TagDatabase/v0.2.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.11-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.5.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.2.2-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.3.1-alpha.1",
+      "status": 200
+    }
+  ],
+  "automation": {
+    "id": "advance-collectigen-roadmap-hourly",
+    "readme_rule_persisted": true,
+    "schedule_target_and_notification_intent_preserved": true
+  },
+  "selection": {
+    "app_update": "up_to_date;26.1027.30824/build22943",
+    "active_ownership": "This chat owns isolated public patch; completed source commits adopted without dirty shared source",
+    "selected": "BUG-328/329: exact completed duplicate-class preimage matches public; required per-family accounting owner and stock optional tooltip available",
+    "other_candidates": {
+      "C3A": "Explicit blocked/no-probe/retained-fixture hold",
+      "G102B": "Released caller lacks required reading settlement APIs; unrelated source remains excluded",
+      "SUITE-08C": "Same-owner producer result relay missing",
+      "SUITE-05B": "Whole-journey review remains open"
+    }
+  },
+  "shared_checkout_application_source_changed": false,
+  "unrelated_dirty_work_preserved": true,
+  "c3a_blocked": true,
+  "retained_fixtures_untouched": true,
+  "root_reader_launched": false,
+  "private_default_application_data_access": false,
+  "local_document_validation": "passed scoped documentation audit, exact182pending-ID/criterion joins and inverse mixed-file preservation",
+  "frozen_selection": {
+    "BUG-295": "Contained conversion still depends on multi-store/native/result-publication gates",
+    "BUG-327": "Completed bounded runtime fix delivered0.4.10; parent/native/formal journey remain open",
+    "BUG-328 and BUG-329": "Selected high result-authority risks; BUG-329 supplies necessary known partial receipt accounting alongside custody",
+    "BUG-330": "Separate original Ingest/preflight caller composition and native gates; not included",
+    "G102B": "Released reading settlement APIs missing",
+    "SUITE-08C": "Same-owner producer relay missing",
+    "SUITE-05B": "Whole-journey acceptance open",
+    "TRN-06": "Generated worker pilot still needs exact endpoint/account/runtime/transfer authority",
+    "C3A": "Explicit no-probe/retained-fixture boundary unchanged"
+  },
+  "source_composition": {
+    "exact_completed_class_and_core_adopted": true,
+    "no_unrelated_source_or_writer_changes": true
+  },
+  "ui_reviews": [
+    {
+      "journey": "duplicate-review-write-custody",
+      "status": "partial",
+      "level": "source_component",
+      "captures": 18,
+      "review_path": ".tmp/ship-duplicate-20261103/ui-custody-review.json",
+      "review_sha256": "b9fdb88b8f19f61e70ea243e57b19ff8f390d1ed074eb55e66449afb58c961ad",
+      "known_limits": [
+        "Actual parent/Ingest entry, normal duplicate search/preview, real histories/images/recycle/journal interruption/native focus/DPI/AT and independent novice acceptance remain unexecuted."
+      ],
+      "incidental_findings": []
+    },
+    {
+      "journey": "duplicate-recycle-partial-accounting",
+      "status": "partial",
+      "level": "source_component",
+      "captures": 10,
+      "review_path": ".tmp/ship-duplicate-20261103/ui-accounting-review.json",
+      "review_sha256": "e62f37514499e59ff96eec607a52697fe9c28b902d446e2e31a33c8d203b3b84",
+      "known_limits": [
+        "Actual parent/Ingest entry, normal duplicate search/preview, real histories/images/recycle/journal interruption/native focus/DPI/AT and independent novice acceptance remain unexecuted.",
+        "UX-01/duplicate-refresh-action-label wording remains unresolved in frozen refresh-held state."
+      ],
+      "incidental_findings": [
+        {
+          "owner": "UX-01",
+          "key": "duplicate-refresh-action-label",
+          "severity": "low clarity",
+          "state": "Frozen refresh-held outcome",
+          "evidence": "light/dark-partial-refresh/02_exact_outcome.png",
+          "disposition": "Independent existing UX-01 wording follow-up: use exact normal/frozen refresh caption in next-action status;does not change custody/accounting or writer authority."
+        }
+      ]
+    }
+  ],
+  "ui_contract_dispositions": [
+    {
+      "journey_id": "duplicate-review-write-custody",
+      "level": "source_component",
+      "status": "incomplete",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ],
+      "limitation": "Evidence validation does not establish usability, genuine independence or a novice study."
+    },
+    {
+      "journey_id": "duplicate-recycle-partial-accounting",
+      "level": "source_component",
+      "status": "incomplete",
+      "errors": [
+        "New User Workflow Test failed or unresolved confusion",
+        "New User Workflow Test failed or unresolved confusion",
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ],
+      "limitation": "Evidence validation does not establish usability, genuine independence or a novice study."
+    }
+  ],
+  "next_narrow_action": "Assess completed BUG-330 preflight custody against public source and original caller prerequisites; no broad parent/native/C3A qualification. UX-01/duplicate-refresh-action-label owns the independent caption correction.",
+  "validation_corrections": [],
+  "formal_ui_gate": "Explicitly incomplete for untested parent/data/native and UX-01 wording; actual original JUnit/source/artifact/execution bindings accepted, no fabricated result conversion or passing campaign rerun",
+  "document_check_scope": "Owned four Markdown documents audited; planner JSON paths verified by explicit JSON/reference/182-ID/35bug criterion and changed host-route/count joins, without expanding into unrelated dirty application tests",
+  "public_index_whitespace_check": "Passed with Git blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol: valid Windows CRLF retained while actual whitespace errors remain checked. No package-byte, source or passing application check changed."
+}

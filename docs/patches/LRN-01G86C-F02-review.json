@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    ".tmp/lrn-g86c-f02/component-tree/qt_app/knowledge_page.py": "06ee2daa4a94f9da2cdf287a58b3018f6f777040b611bd6a923a30f325107926",
+    ".tmp/lrn-g86c-f02/component-tree/qt_app/help_content.py": "b6f6107ab3d2476b755526c4963d21ff709b7c5c951de90d095f7a99d05ada76",
+    ".tmp/lrn-g86c-f02/component-tree/qt_app/image_data_editor.py": "08de08d2b80bb2fa7e0f0898366d16ee1c14e4e11ea7faf62c85369089bdd993",
+    ".tmp/lrn-g86c-f02/component-tree/qt_app/tag_editor.py": "73a62503f71ca7ecb00319fbe000114d758b03f8cae7d2a390ca3affb39759ec",
+    ".tmp/lrn-g86c-f02/component-tree/core/tag_record_save.py": "ef8b119097d73e5b6946d6e3e63a677af78ea1b6bd91f4413d78841b74a386b2",
+    ".tmp/lrn-g86c-f02/component-tree/core/tag_database.py": "e729ca43dc97b877e756bbc25ad314aa2b76c88e251261689b2572cdbcc0b810",
+    ".tmp/lrn-g86c-f02/component-tree/tests/test_learning_tag_basic_controls_ui.py": "95528066e9a70c6344487b9ff8e370baeca118d27e84e6250af2c8c9ca9d0681",
+    ".tmp/lrn-g86c-f02/component-tree/tests/test_learning_tag_source_return_ui.py": "ddbfef9582f54f785cba858aedde8247b757ae1562575744b9c484c88d82d9ee",
+    ".tmp/lrn-g86c-f02/component-tree/tests/test_learning_tag_created_delivery_ui.py": "f69d072b98a736dc1cf9bd8728ce731797d4eafeda1b3408e11d4c9dd16c9450",
+    ".tmp/lrn-g86c-f02/component-tree/tests/test_learning_tag_details_factory_ui.py": "716cd106d58fbdca61784db6f307b5685e44d7b59f5f3c434d5feff45d630128",
+    ".tmp/lrn-g86c-f02/component-tree/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb",
+    "tests/test_learning_tag_basic_controls_ui.py": "95528066e9a70c6344487b9ff8e370baeca118d27e84e6250af2c8c9ca9d0681",
+    ".tmp/lrn-g86c-f02/validate_final.py": "787462348c2cd764a15bf122fd2339623682337b948f8bf3b3333e5dacf4c165",
+    ".tmp/lrn-g86c-f02/initial-test.py": "79ea20732f4a30dcd248161f9b3c9ad85313c448a3009cdcf285b15bedf59486",
+    ".tmp/lrn-g86c-f02/preimage-5f95a40cd8334ae32d633d231be1aff85329c299d7327c61857853455f5efd91.py": "5f95a40cd8334ae32d633d231be1aff85329c299d7327c61857853455f5efd91",
+    ".tmp/lrn-g86c-f02/preimage-6620dfb9f40e480b132bb9117a4ba12ecc500fbe60f5be180f9e6a8f30fc5749.py": "6620dfb9f40e480b132bb9117a4ba12ecc500fbe60f5be180f9e6a8f30fc5749",
+    ".tmp/lrn-g86c-f02/preimage-bc97b2d06fd598ce2c6470c488cce3f6bfb19567a07d43189062ed6181f9027b.py": "bc97b2d06fd598ce2c6470c488cce3f6bfb19567a07d43189062ed6181f9027b"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "Original modal Category/safety edits batched",
+      "capture_pins": {
+        ".tmp/lrn-g86c-f02/final-validation-20261102T152801Z/captures/light-tag-basic-controls/00_batched_draft.png": "b0a6f26c17a539af615941e5508de1ed7884ea5d4c06d8c8d315afdf2ff714c6",
+        ".tmp/lrn-g86c-f02/final-validation-20261102T152801Z/captures/dark-tag-basic-controls/00_batched_draft.png": "2ef58c9ddf0d917fe8627fb2cda82f19c02006071a88bb11dac12d3c51f58478"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark980x650original modal component, no native DPI/AT claim",
+      "answers": {
+        "purpose": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "terms": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "consequences": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "next_action": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "progress": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "completion": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "recovery": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "primary_action": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "action_placement": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "action_label_outcome": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "action_reason": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "secondary_distinction": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "keyboard_scaling": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "visual_clutter": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested."
+      },
+      "first_run_semantics": "Visible controls show Sensitive override and reasons; Unsaved versus Tag saved footer distinguishes pending and durable state. Save/Close use original authority, while Change Order routes to separate CategoryWorkspace.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "Combined Category/safety saved with correct consequence",
+      "capture_pins": {
+        ".tmp/lrn-g86c-f02/final-validation-20261102T152801Z/captures/light-tag-basic-controls/01_saved_controls.png": "17e6ae6e8de5dc89f0e201284398edf2f2f267c00556fb3205765328ffb308eb",
+        ".tmp/lrn-g86c-f02/final-validation-20261102T152801Z/captures/dark-tag-basic-controls/01_saved_controls.png": "e5c160a3be243be2e79d7f607aea516357bc1bef65ae100297f684c0816a75ea"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark980x650original modal component, no native DPI/AT claim",
+      "answers": {
+        "purpose": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "terms": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "consequences": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "next_action": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "progress": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "completion": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "recovery": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "primary_action": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "action_placement": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "action_label_outcome": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "action_reason": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "secondary_distinction": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "keyboard_scaling": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested.",
+        "visual_clutter": "Same original Tag fields/tabs and primary Save, secondary Close/Discard. Effective sensitivity now uses original presenter, agrees with Sensitive override. Unsaved draft and known saved state remain distinct. Existing guide explains separate Caption Arrangement/Character/appearance/policy authority; actual data/novice qualification untested."
+      },
+      "first_run_semantics": "Visible controls show Sensitive override and reasons; Unsaved versus Tag saved footer distinguishes pending and durable state. Save/Close use original authority, while Change Order routes to separate CategoryWorkspace.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Actual short stock timers/controlled task only; no physical native retirement or installed delayed-state claim.",
+  "untested_states": [
+    "Actual Caption Arrangement Apply and other transaction authorities, outside this direct-field cohort",
+    "Installed/current user-data recovery/native/package/DPI/AT and independent novice guide comprehension"
+  ],
+  "status": "partial",
+  "acceptance_finding": {
+    "kind": "independent_review",
+    "reviewer": "Coordinator heuristic, no independent novice study",
+    "finding": "Bounded original direct-field/caption-handoff source cohort passes; whole journey and other authorities/native criteria remain incomplete.",
+    "report_pins": {
+      "docs/LEARNING_TAG_BASIC_CONTROLS.md": "abb58bf83737b0a6b008bddb9ce121bdc4a65ab11e2411069ea243ab1de4a238"
+    },
+    "reviewed_pins_sha256": "3763159190405571067bc8fc8429e7d9da517b6ca45178702ae6461f68af5162"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G86C-F02-ui-execution.json": "3fd9f7a02188ab09d9480b83c2720b34d59805cf989f6a7d2f0565a1e8cf06e2"
+  }
+}

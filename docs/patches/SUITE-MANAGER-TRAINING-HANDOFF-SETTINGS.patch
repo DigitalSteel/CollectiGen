@@ -1,0 +1,19 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -99,2 +99,14 @@
+-                f"Registered base reference: {configuration.base_model_id}\n"
+-                f"Expected output: {configuration.output_kind}")
++                f"Model version: {configuration.target_model_version or 'Unspecified'}\n"
++                f"Base model reference: {configuration.base_model_id or 'Unspecified'}\n"
++                f"Expected output: {configuration.output_kind}\n\n"
++                "Requested settings for manual handoff\n"
++                f"Target resolution: {configuration.target_resolution}\n"
++                f"Bucket policy: {configuration.bucket_policy}\n"
++                f"Crop policy: {configuration.crop_policy}\n"
++                f"Repeats: {configuration.repeats}\n"
++                f"Epochs: {configuration.epochs}\n"
++                f"Batch size: {configuration.batch_size}\n"
++                f"Gradient accumulation: {configuration.gradient_accumulation}\n"
++                f"Learning rate: {configuration.learning_rate}\n"
++                f"Precision: {configuration.precision}\n\n"
++                "Verify these settings in your Trainer before starting a run.")

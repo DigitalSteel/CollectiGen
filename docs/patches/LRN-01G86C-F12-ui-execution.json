@@ -1,0 +1,36 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "f59b62c83da131b828368cc901998bf986be90ce1bde31beccaa4c45f973816a",
+  "runner": ".tmp/lrn-f12/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-f12/final-validation-20261102T212915Z/captures/dark-inline/00_saved_independent_profile.png": "c9af13b1069001b8605f08c2e138f2bda7f4b7ed4ea19c8f16d165ac4d4878bf",
+    ".tmp/lrn-f12/final-validation-20261102T212915Z/captures/dark-shared/00_saved_category.png": "93c4f442f382027f7ad76730d961090af504eddea9bfa0d33e269c011404b1de",
+    ".tmp/lrn-f12/final-validation-20261102T212915Z/captures/dark-shared/01_saved_rule.png": "2e2286f0e72ce93a463ba37456be699be1c83dc138ced7add2a42d72c709395f",
+    ".tmp/lrn-f12/final-validation-20261102T212915Z/captures/light-inline/00_saved_independent_profile.png": "29da814aee75cd75055c4f26a5df1644775f24a533bf27b011c2453aaa19376b",
+    ".tmp/lrn-f12/final-validation-20261102T212915Z/captures/light-shared/00_saved_category.png": "ade4f4bc143a056c8fa39eb235cd7e30c04142a6d448061059b14fba9b21ec6e",
+    ".tmp/lrn-f12/final-validation-20261102T212915Z/captures/light-shared/01_saved_rule.png": "6ce27cfa023a9faf9e34789d64f7de5003357efdefdb63fbb8809f4b47d210e8",
+    ".tmp/lrn-f12/final-validation-20261102T213234Z/captures/refusal-invalid/00_preserved_after_refusal.png": "790ab55cd13983c8221b754def8a67d6c317c9fc55c5cfd5888e374517a59205",
+    ".tmp/lrn-f12/final-validation-20261102T213234Z/captures/refusal-malformed/00_preserved_after_refusal.png": "16a63a9750e5f356603374e4e3a58d5b39953482e5922f87c746d376d5992c2b",
+    ".tmp/lrn-f12/final-validation-20261102T213234Z/captures/refusal-stale/00_preserved_after_refusal.png": "a49f4a7cce645333f70bad90dea1cf84a174188867564b0b7c914b47a497c88a"
+  },
+  "result_pins": {
+    ".tmp/lrn-f12/final-validation-20261102T212915Z/junit.xml": "df597f6fd41959cf21f9656edd823f3812eedc71417d136b9380130e7517e438",
+    ".tmp/lrn-f12/final-validation-20261102T213047Z/junit.xml": "ba2b68ede65b5b9269d53f167ef365b80e8faa37c78f27dc54217f9d6d048f05",
+    ".tmp/lrn-f12/final-validation-20261102T213234Z/junit.xml": "ee79af96b77cf84b376e279d628a4f5954b7095fba32f005822b3ed69a92156c"
+  },
+  "tests": [
+    "tests/test_learning_independent_appearance_ui.py::test_inline_profile_save_survives_tag_discard",
+    "tests/test_learning_independent_appearance_ui.py::test_original_shared_category_and_rules_workflow",
+    "tests/test_learning_independent_appearance_ui.py::test_reading_refusal_keeps_profile_and_never_replays",
+    "tests/test_learning_independent_appearance_ui.py::test_profile_refusal_preserves_bytes_and_pending_tag",
+    "tests/test_learning_independent_appearance_ui.py::test_shared_entry_refuses_before_opening_and_never_replays",
+    "tests/test_learning_independent_appearance_ui.py::test_reading_time_drift_refuses_profile_commit"
+  ],
+  "runs": [
+    ".tmp/lrn-f12/final-validation-20261102T212915Z/run.json",
+    ".tmp/lrn-f12/final-validation-20261102T213047Z/run.json",
+    ".tmp/lrn-f12/final-validation-20261102T213234Z/run.json"
+  ],
+  "reuse": "Four unchanged positives retained from a run with a later failure;8remaining and3font-invalidated captures qualify12distinct cases. No failed verdict adopted; AST identity retained."
+}

@@ -1,0 +1,1121 @@
+{
+  "owner": "SUITE-10B",
+  "kind": "read-only source integration triage",
+  "public_base": "9e1e2a1d443d4a2dad924f99c0596640998ebab2",
+  "public_head": "edef0236942bdcace143196c5f8a76897b1d24f6",
+  "public_inventory": {
+    "sha256": "a30c0874b8641e9e6fd271bada1bf8400c0d4a1473d4636e225a3794547a54db",
+    "size_bytes": 158702
+  },
+  "retained_stage_manifest": {
+    "sha256": "062f4246127475b7f33b8eec2cf02b34e004cc54e19d85d900b523b01336c3dd",
+    "size_bytes": 239662
+  },
+  "retained_stage_source_rows": 809,
+  "paths": {
+    "core/application_update.py": {
+      "retained": {
+        "sha256": "bf0031185fdb381761522cc413b4744ce19568962c2711235e6f7e717dfab7f4",
+        "size_bytes": 24383
+      },
+      "public": {
+        "sha256": "fe0f8afa1867b2eb6ebd994501acc34145a684aee2207785121856ab960ad3f5",
+        "size_bytes": 25550
+      },
+      "public_diff_sha256": "1c40b06f1de32e597c71eab21ed7513bcd0ff545ba180867ffab4fce76cc6da1",
+      "direct_project_imports_missing": [],
+      "patch_context_matches_normalized_stage": false
+    },
+    "core/component_acquisition.py": {
+      "retained": {
+        "sha256": "6f5a848e230de1209ca0e8fdbc5787a7dfdfbdf61e4c83b23a33ae635a6bcd31",
+        "size_bytes": 22072
+      },
+      "public": {
+        "sha256": "79108b590015f72556c9a5ec2758b242d5e628b0b48bfe845040ae8148229fef",
+        "size_bytes": 25722
+      },
+      "public_diff_sha256": "12704c35d9cf94490b4cc4736a25a99b9d9770246ecbfe5a07c717722362adf1",
+      "direct_project_imports_missing": [],
+      "patch_context_matches_normalized_stage": false
+    },
+    "core/generation_execution.py": {
+      "retained": {
+        "sha256": "672c1ecbd5e8091c802210e121ba41d4865892a33cf63597f8a6fe446d750428",
+        "size_bytes": 95089
+      },
+      "public": {
+        "sha256": "9a80f390b827cd1ffaefea92669a1ee3f027e7cc117eb9265b213cd9d86348b7",
+        "size_bytes": 99338
+      },
+      "public_diff_sha256": "8c71e8fa7eed300960542bb4406f2955c7ecf881d2291b49f0d9838c820e70bf",
+      "direct_project_imports_missing": [],
+      "patch_context_matches_normalized_stage": false
+    },
+    "core/generation_experiments.py": {
+      "retained": {
+        "sha256": "1505080cdf77b30cd7ebc6516c57a439db9a5898091a5e7ac7cb4f57a05d10b1",
+        "size_bytes": 16886
+      },
+      "public": {
+        "sha256": "267e17e70d53a495e94a0e6e9d03e29a48154d3035f65438853d889ee50ad086",
+        "size_bytes": 18643
+      },
+      "public_diff_sha256": "bef0594d526066e87b3769ac7fc9ecbbe4f08ce682b1f3cd2b12ebc77dd9812c",
+      "direct_project_imports_missing": [],
+      "patch_context_matches_normalized_stage": false
+    },
+    "core/generation_recipes.py": {
+      "retained": {
+        "sha256": "9a706e11cde1a2acf4524720ff5b31055d62cb2f13f57b50c4372fd187a6d28e",
+        "size_bytes": 41154
+      },
+      "public": {
+        "sha256": "f1b1cf7095e3f185b8594ec47d6374f05344cce0c316074c41849e81fe189847",
+        "size_bytes": 41396
+      },
+      "public_diff_sha256": "b1b29b871bddfe9dc5e1914b065d8813e3b6dba2959b2fd6d46e99194a29c12d",
+      "direct_project_imports_missing": [],
+      "patch_context_matches_normalized_stage": true
+    },
+    "core/generation_saved_work.py": {
+      "retained": {
+        "sha256": "cf355c55c2af1346505d38ad1b460e7978f6dd1ddb4dc5749b1f534ad2095fde",
+        "size_bytes": 39705
+      },
+      "public": {
+        "sha256": "c5b76cae934a0c5ccefa41be31ec3e07c16be7f7f76dafdb2bee7606a5895d02",
+        "size_bytes": 41131
+      },
+      "public_diff_sha256": "9de93fcbe2f86b1c986526af25adfe59874536b16a2a869efddde3b85d298fe8",
+      "direct_project_imports_missing": [],
+      "patch_context_matches_normalized_stage": true
+    },
+    "core/manager_self_update_recovery.py": {
+      "retained": {
+        "sha256": "87f36c0d8b45511b98d7a586e75d3dd70f0990e6d2f22e1138556a8da32cbf77",
+        "size_bytes": 24192
+      },
+      "public": {
+        "sha256": "5d7d8dceb15dba5d8d0d14d3ca8f855e257f5d4bf5556ac9791ab1d0af2c8a4a",
+        "size_bytes": 25533
+      },
+      "public_diff_sha256": "898ca5b2548d5da60e4708c92021fc400981549b5b705153947c457db574fa75",
+      "direct_project_imports_missing": [],
+      "patch_context_matches_normalized_stage": true
+    },
+    "core/swarm_setup_file_import.py": {
+      "retained": {
+        "sha256": "5b79d275e596569c57f343999cfe179a21733ba379c6527be425e6dd28c6a4fb",
+        "size_bytes": 40747
+      },
+      "public": {
+        "sha256": "f459ffd7eaf9bd576e8bf7a94aad5f66cca7e684d83233247f50e70476284874",
+        "size_bytes": 41700
+      },
+      "public_diff_sha256": "fab88b5e6d5b3a9331d6d5ba8997792f9a4572c0612ca8ef2cfba5e858c463fb",
+      "direct_project_imports_missing": [],
+      "patch_context_matches_normalized_stage": false
+    },
+    "core/training_evaluation.py": {
+      "retained": {
+        "sha256": "c2efe9647919d10f7806410cf98e8a139f2885261ccca08db7d8d324300784ed",
+        "size_bytes": 15988
+      },
+      "public": {
+        "sha256": "fb22700e133fd8376a8e72cc38d2c160b6c983ed93f25eddacd15f111494dc48",
+        "size_bytes": 17802
+      },
+      "public_diff_sha256": "c62deb8aff072bd381b2ffb03b89769d3b923523915e2d69713bfb4b9a03c667",
+      "direct_project_imports_missing": [],
+      "patch_context_matches_normalized_stage": false
+    },
+    "qt_app/training_evaluation_dialog.py": {
+      "retained": {
+        "sha256": "d4cb44276d561569fb4961d034d96c9306b3b6457e1497e23fb13311024e9a66",
+        "size_bytes": 25357
+      },
+      "public": {
+        "sha256": "512db8cf5860ac0d55bb8b665ccb0c7ec3ea302be8926e296004de8810cb3d08",
+        "size_bytes": 27621
+      },
+      "public_diff_sha256": "be2e6166e70b2a32335c6b002cac3e9bd82bda5e45636be2afd5e23ea7cc5a9b",
+      "direct_project_imports_missing": [],
+      "patch_context_matches_normalized_stage": true
+    }
+  },
+  "scope": "Changed runtime paths only. Direct static project imports were checked for membership; transitive imports and dynamic imports were not assessed. Patch context is checked on temporary LF-normalized copies.",
+  "next_action": "Review divergent hunks against the retained stage, merge rather than replacing the staged files, then revalidate exact source membership and affected behavior before any admitted build.",
+  "isolated_replay": {
+    "overlay": ".tmp/manager-clean-parity-replay-868917eb0a",
+    "normalized_result_pins": {
+      "core/generation_recipes.py": {
+        "sha256": "ab7a888c8c0b1a8159f5672fb0e45d58008bb52a69c28cd4bdc09d8c8d883904",
+        "size_bytes": 42075
+      },
+      "core/generation_saved_work.py": {
+        "sha256": "5bd07cf53ab93ab9d3c0935f498b94087bb32704272e4ace2929988ec7214b74",
+        "size_bytes": 40538
+      },
+      "core/manager_self_update_recovery.py": {
+        "sha256": "a69d416363ddce69a9cfa717e8357a41051f2aae15f687a0eb541c80de01eb92",
+        "size_bytes": 26012
+      },
+      "qt_app/training_evaluation_dialog.py": {
+        "sha256": "2df0633ca96dc5b3a7aecb39d89dd1881fe3ba964482db7567e53ce1b8069a7d",
+        "size_bytes": 26822
+      }
+    },
+    "syntax": "Four files compiled in memory.",
+    "passing_checks": "Five focused Generate and Training component cases. An isolated rollback marker check verified exclusive publication, bounded read and preservation on collision.",
+    "fixture_boundary": "Fourteen development settings-recovery fixtures failed with the staged recovery module because they imported the development admission module, which lacks read_manager_inventory_proof. The exact staged dependency was separately hash-checked and imported successfully. End-to-end recovery with the staged proof contract remains open.",
+    "hold": "Retained stage unchanged. Six other runtime paths still require a merge. No production source acceptance, runtime trial, build or package."
+  },
+  "three_way_replay": {
+    "overlay": ".tmp/manager-parity-merge-gzpznee6/merged",
+    "resolved_result_pins": {
+      "core/application_update.py": {
+        "sha256": "99054a48a1f11032228f1b49b99ae5fc69ec1d406394397d1aa73319538fc13f",
+        "size_bytes": 24438
+      },
+      "core/swarm_setup_file_import.py": {
+        "sha256": "55c69b7da71352399e8c407a5b4a025d8696b6791515efe26fd9ba47327fbb7f",
+        "size_bytes": 40867
+      },
+      "core/generation_execution.py": {
+        "sha256": "836b891908ce624e90803e03ec489063590539437094cc826c455e8ab9f66aa4",
+        "size_bytes": 95097
+      },
+      "core/generation_experiments.py": {
+        "sha256": "53e52ae1bd35b957a08af9ecd4d7690e06b17be265adb7d9f1ed4e185f03d44d",
+        "size_bytes": 17639
+      }
+    },
+    "resolution": "Git three-way merge resolved transport and Swarm setup import. Manual resolution kept the retained submission signature with explicit True confirmation and added the Generate queue helper imports used by the merged implementation.",
+    "checks": "Four files compiled. Seven focused cases passed with explicit overlay imports. An additional direct check refused malformed Swarm prompt consent. Transport was import-checked only in this replay.",
+    "unresolved": {
+      "core/component_acquisition.py": 3,
+      "core/training_evaluation.py": 2
+    },
+    "hold": "The directory contains unresolved conflict files. Use only the four individually pinned outputs. No replacement of the retained stage, production admission, build or package."
+  },
+  "training_execution_replay": {
+    "overlay": ".tmp/manager-parity-merge-gzpznee6/merged",
+    "result_pins": {
+      "core/training_evaluation.py": {
+        "sha256": "0b0989c652fce96ab2cf20f4b1efa1a8cb46032670f89a7205b6209b8be6bb92",
+        "size_bytes": 17490
+      },
+      "core/generation_execution.py": {
+        "sha256": "3fdbf9847e4b235b4c93058b1b5199ae17b6b31f4dd97c345baa263f6c4db29a",
+        "size_bytes": 96867
+      }
+    },
+    "supersedes": "The previous replay's Generation execution result pin and Training evaluation conflict.",
+    "resolution": "The Training module's remaining differences were public guards for saved identities, reopen cancellation, and binding validation. Adopted that reviewed module. Carried the public bounded receipt reader, cancellable history and verified-output methods into staged Generate while preserving its submit signature.",
+    "checks": "An initial run exposed six missing pre-existing Training guards. After porting them, all 32 focused Training and Generate cases passed with exact overlay module imports.",
+    "remaining": "Component acquisition has three unresolved hunks. Full staged import closure, packaged verification, signing and authenticated rollback remain open."
+  },
+  "combined_overlay": {
+    "overlay": "D:/CollectiGen-Dev/.tmp/manager-parity-combined-z5ulqu6t",
+    "result_pins": {
+      "core/application_update.py": {
+        "sha256": "99054a48a1f11032228f1b49b99ae5fc69ec1d406394397d1aa73319538fc13f",
+        "size_bytes": 24438
+      },
+      "core/component_acquisition.py": {
+        "sha256": "ecd98653cc084b8c018879b7559bd9ffbf5f70e4098b9ff7a6ec846681c50f17",
+        "size_bytes": 24725
+      },
+      "core/generation_execution.py": {
+        "sha256": "3fdbf9847e4b235b4c93058b1b5199ae17b6b31f4dd97c345baa263f6c4db29a",
+        "size_bytes": 96867
+      },
+      "core/generation_experiments.py": {
+        "sha256": "53e52ae1bd35b957a08af9ecd4d7690e06b17be265adb7d9f1ed4e185f03d44d",
+        "size_bytes": 17639
+      },
+      "core/generation_recipes.py": {
+        "sha256": "ab7a888c8c0b1a8159f5672fb0e45d58008bb52a69c28cd4bdc09d8c8d883904",
+        "size_bytes": 42075
+      },
+      "core/generation_saved_work.py": {
+        "sha256": "5bd07cf53ab93ab9d3c0935f498b94087bb32704272e4ace2929988ec7214b74",
+        "size_bytes": 40538
+      },
+      "core/manager_self_update_recovery.py": {
+        "sha256": "a69d416363ddce69a9cfa717e8357a41051f2aae15f687a0eb541c80de01eb92",
+        "size_bytes": 26012
+      },
+      "core/swarm_setup_file_import.py": {
+        "sha256": "55c69b7da71352399e8c407a5b4a025d8696b6791515efe26fd9ba47327fbb7f",
+        "size_bytes": 40867
+      },
+      "core/training_evaluation.py": {
+        "sha256": "0b0989c652fce96ab2cf20f4b1efa1a8cb46032670f89a7205b6209b8be6bb92",
+        "size_bytes": 17490
+      },
+      "qt_app/training_evaluation_dialog.py": {
+        "sha256": "2df0633ca96dc5b3a7aecb39d89dd1881fe3ba964482db7567e53ce1b8069a7d",
+        "size_bytes": 26822
+      }
+    },
+    "acquisition_resolution": "Retained cache quota and rejected-entry recovery. Scoped refresh retires only its own prior offers, while global refresh clears the whole review set. Merged exact-offer invalidation, bounded marker reads, download attempt ownership and overlapping-operation guards.",
+    "checks": "All ten pinned overlay files compiled. Seventeen selected signed-acquisition tests passed with merged acquisition and transport imported together. Other evidence is retained in the component replay sections.",
+    "remaining": "The source overlay is sparse. Full stage replay and production admission, native runtime and rollback, signing and publication remain open."
+  },
+  "full_source_replay": {
+    "path": ".tmp/manager-full-parity-source-g7u4hqpg",
+    "manifest": {
+      "sha256": "0c0b9d82636e95c236fa3f97cc89d58b187ae88687a0eb8666c8a088698a01fd",
+      "size_bytes": 135139
+    },
+    "source_rows": 808,
+    "unchanged_rows": 798,
+    "overlay_rows": 10,
+    "compiled_python_rows": 799,
+    "excluded_generated_files": [
+      "public_root_entry.py"
+    ],
+    "checks": "All replayed files matched exact membership and readback hashes. Thirty-one focused tests passed with the replayed Generate execution, experiments and Training modules. Test harness and any imports outside the replay remained development dependencies.",
+    "scope": "Application source replay only. The production stager excluded worker-tool paths, so six exact retained worker-tool paths were separately read from their pinned rows. No generated Root wrapper, production stage manifest, package build, admission, signing or native execution.",
+    "recovery_checks": {
+      "module_pins": {
+        "core/manager_self_update_recovery.py": "a69d416363ddce69a9cfa717e8357a41051f2aae15f687a0eb541c80de01eb92",
+        "suite_core/discovery/manager_runtime_detached_admission.py": "19e7471565d4f2084baac0e591437ed847f1465afc905e1e96610db5d5aafe48"
+      },
+      "result": "All 14 settings-recovery cases passed with replayed recovery and detached proof reader. This supersedes the earlier mixed-import failure.",
+      "faults": "Same-size changes to the retained prior proof and target inventory stopped apply authorization and preserved journal, active marker and settings. Restoring the original bytes allowed launch_ready in each synthetic case.",
+      "scope": "Inert retained files and simulated authority. No signature qualification, installed updater, native launch or authenticated rollback baseline."
+    }
+  },
+  "acquisition_replay_followup": {
+    "baseline": "Full source replay with staged acquisition, transport, signature and discovery modules hash-verified. Public acquisition suite initially reported 74 passed and 10 failed.",
+    "overlay": ".tmp/manager-replay-stage-publication-followup",
+    "path": "core/manager_update_service.py",
+    "pin": {
+      "sha256": "f96d71156771b120fd5e1e6fba2b688b5a96063cc52cf0bfa461b7be50055fa1",
+      "size_bytes": 22480
+    },
+    "checks": "Both previously failing publication cases passed. Offer withdrawal during admission and same-size archive substitution during final offer refresh prevented publication.",
+    "remaining": "Eight original failures were not retested after this targeted change: one deleted-cache retry, five self-update resume or verification-cancel cases, one scoped-discovery exception identity mismatch, and one detached member-cap fixture that stops at inventory binding. Full staged acquisition qualification remains open.",
+    "scope": "Isolated source follow-up only. The pinned full replay stays intact. No live network, native apply, signing or authenticated rollback."
+  },
+  "download_replay_followup": {
+    "overlay": ".tmp/manager-replay-download-followup",
+    "pins": {
+      "core/application_update.py": {
+        "sha256": "fe0f8afa1867b2eb6ebd994501acc34145a684aee2207785121856ab960ad3f5",
+        "size_bytes": 25550
+      },
+      "core/component_acquisition.py": {
+        "sha256": "0832249ca9ff804b48b53c2153a7cf5acc5a6e7f599f1b461d0385d27103a985",
+        "size_bytes": 24932
+      },
+      "suite_core/discovery/github_component_releases.py": {
+        "sha256": "2605b16d30fc07db8306312133a4f4b1ac0ac99a3cf4524d23328ed7934d4ce4",
+        "size_bytes": 9552
+      }
+    },
+    "result": "Restored bounded Range resume and cancellation during signed verification. A deleted cache entry now fetches a fresh copy without treating absence as damaged content. Discovery validates assets on the selected release rather than on superseded versions.",
+    "checks": "With download and publication overlays, the public acquisition suite reported 82 passed and two failed. After adding selected-release discovery, all ten affected scoped discovery cases passed, including the previously failing case.",
+    "remaining": "The archive_member_count fixture is still blocked at detached_inventory_pin. It needs proof shaped for the retained candidate before the member-cap refusal can be qualified. Production admission, signing and rollback remain open."
+  },
+  "acquisition_member_cap_replay": {
+    "fixture": ".tmp/manager-member-cap-replay-v1yeskxr/test_component_acquisition.py",
+    "fixture_sha256": "889856c000ce10ff2d68eb5d4a1ac2f304c36c2ea887fcd259bba314b72ca66a",
+    "resolution": "The old fixture targeted the public member cap. The replay fixture uses the retained candidate's 1280 payload-member cap and adds one excess payload member plus the three stock wrappers. The positive and mismatched-inventory controls were unchanged.",
+    "result": "84 passed with replayed acquisition, transport, discovery and final stage-publication overlays. The excess archive stopped at archive_member_count. Pytest reported a cache-directory warning after execution.",
+    "scope": "Synthetic signed acquisition using inert archives. The replayed cap is evidence for this source cohort. Production admission, package signing, installed behavior and authenticated rollback remain open."
+  },
+  "consolidated_acquisition_replay": {
+    "path": ".tmp/manager-consolidated-replay-kbv5r6nj",
+    "manifest": {
+      "sha256": "bede3e6a4827720ed4f415df8ca3258fe3b6f6fe56dc6469075676ec2be51be6",
+      "size_bytes": 135233
+    },
+    "rows": 808,
+    "updated_paths": [
+      "core/application_update.py",
+      "core/component_acquisition.py",
+      "core/manager_update_service.py",
+      "suite_core/discovery/github_component_releases.py"
+    ],
+    "unchanged_rows": 804,
+    "checks": "Exact byte and membership readback for all 808 files. Four replacements compiled. Each replacement exactly matches the tested overlays. Existing 84-case synthetic acquisition evidence carries forward for those bytes; tests were not rerun.",
+    "scope": "Source replay only. Generated Root wrapper is excluded. Production admission, signing, installed operation and authenticated rollback remain open."
+  },
+  "distribution_inventory_reconciliation": {
+    "public_ref": "edef0236942bdcace143196c5f8a76897b1d24f6",
+    "public_inventory_sha256": "a30c0874b8641e9e6fd271bada1bf8400c0d4a1473d4636e225a3794547a54db",
+    "staged_manager_module_manifest_sha256": "40efbad763a4d78a5aaa8219045eca806c3d17c630ad82690a07321c94946bdf",
+    "scope": "808 replay application rows compared to the public export. All public paths exist. All 799 Python rows are declared by the staged Manager manifest. No production stager or build invoked.",
+    "exact_before": 745,
+    "exact_with_overlay": 748,
+    "content_differences": 60,
+    "newline_only_overlay": "D:/CollectiGen-Dev/.tmp/manager-public-byte-normalization-vagsnuhc",
+    "newline_only_pins": {
+      "core/training_evaluation.py": {
+        "replay": {
+          "sha256": "0b0989c652fce96ab2cf20f4b1efa1a8cb46032670f89a7205b6209b8be6bb92",
+          "size_bytes": 17490
+        },
+        "public": {
+          "sha256": "fb22700e133fd8376a8e72cc38d2c160b6c983ed93f25eddacd15f111494dc48",
+          "size_bytes": 17802
+        }
+      },
+      "core/training_package.py": {
+        "replay": {
+          "sha256": "593c600f6fdd86fdfde516793e3d47164805897ca2fd8d12271ad44a6de9b333",
+          "size_bytes": 115935
+        },
+        "public": {
+          "sha256": "0e79b2324f9dba016188fca0db81318633328f054e72be013311090d4c2c2bb6",
+          "size_bytes": 118253
+        }
+      },
+      "qt_app/generation_experiment_dialog.py": {
+        "replay": {
+          "sha256": "43cb12234a422b68af1b6df737690b060f509b2220d536c6a0fc81fb80ebe602",
+          "size_bytes": 53015
+        },
+        "public": {
+          "sha256": "434ab3c881e24a2cc738b813aa51a97aa5ecb09b2d10322615de027ffa2e19d1",
+          "size_bytes": 53766
+        }
+      }
+    },
+    "content_delta": "D:/CollectiGen-Dev/.tmp/manager-public-byte-normalization-vagsnuhc/content-delta.json",
+    "content_delta_sha256": "835a8d53954d675fbbbb6e0593cad3421a171c59b251bc022212fabe44eb0925",
+    "remaining": "Reconcile or publish exact reviewed content for the 60 divergent rows using the allowlisted export workflow. Production actor/grant, build, signing and rollback gates remain separate."
+  },
+  "generate_public_alignment": {
+    "overlay": ".tmp/manager-public-generate-parity-cynb96em",
+    "pins": {
+      "core/generation_experiments.py": {
+        "sha256": "267e17e70d53a495e94a0e6e9d03e29a48154d3035f65438853d889ee50ad086",
+        "size_bytes": 18643
+      },
+      "core/swarm_setup_file_import.py": {
+        "sha256": "f459ffd7eaf9bd576e8bf7a94aad5f66cca7e684d83233247f50e70476284874",
+        "size_bytes": 41700
+      }
+    },
+    "result": "Adopt the reviewed public Generate queue and Swarm interchange bytes in the source replay. The public queue adds exact membership validation, strict JSON, no-clobber publication, and a stale check after the recovery copy. The public translator refuses rewritten Swarm titles and alternate data streams.",
+    "checks": "124 focused cases passed with both exact public modules and the replayed Generate plan and recipe dependencies.",
+    "inventory": "With this overlay and the three newline-only alignments, 750 of 808 source rows match public bytes and 58 content differences remain.",
+    "scope": "Source overlay only. Production admission, installed behavior, signing and authenticated rollback remain open."
+  },
+  "krea_public_alignment": {
+    "overlay": ".tmp/manager-public-krea-parity-7zppyshc",
+    "path": "core/krea_training_compatibility.py",
+    "pin": {
+      "sha256": "afd9b9e8b5cc202fc67a8d9a7b7f18f6c9f97fe53780cc216937ad385a9ad309",
+      "size_bytes": 12748
+    },
+    "checks": "21 compatibility cases passed with the exact public report and the staged Training package verifier. The remaining check passed with a fixture expecting the staged verifier's specific review-limit message. Its no-model-lookup and source-preservation assertions were unchanged.",
+    "fixture_sha256": "6c200b0fb76ed9d44aecb5a08cb7db2d9614460fd7fa7dbeca43b3893e442378",
+    "inventory": "751 of 808 rows match public bytes with the recorded overlays. 57 content differences remain.",
+    "scope": "Read-only compatibility service. No host entry, Organizer Training policy, runtime, signing or rollback change."
+  },
+  "training_preview_public_alignment": {
+    "overlay": ".tmp/manager-training-preview-parity-irt8vujg",
+    "pins": {
+      "core/training_source_io.py": {
+        "sha256": "61ce3b30374c7b454c7bf7f7f3b4093f2ece708a5e45ff6dc5c6162e18f69bf5",
+        "size_bytes": 3922
+      },
+      "core/training_adapter_preview.py": {
+        "sha256": "09d44416bc85f048b427447452654c249d8a25a64cf3e48d71c1d8613bf6f3c2",
+        "size_bytes": 25799
+      }
+    },
+    "result": "Carry public source-read identity checks and the bounded read-only SDXL adapter preview into the replay. Verified packaged image bytes are available to the view without a second open.",
+    "checks": "48 component checks passed and two were skipped with exact public preview and source readers and the replayed Training package verifier.",
+    "inventory": "753 of 808 rows match public bytes with recorded overlays. 55 content differences remain.",
+    "remaining": "The staged Qt preview consumer still needs separate reconciliation and visible verification. No host restriction, runtime, signing or rollback change."
+  },
+  "training_preview_qt_alignment": {
+    "overlay": ".tmp/manager-training-preview-qt-3539yx1c",
+    "path": "qt_app/training_adapter_preview_dialog.py",
+    "pin": {
+      "sha256": "ac55c9347e1c77ab1713fac6eb24de7de9471e7bcc127ab1185b3ccff8869416",
+      "size_bytes": 33774
+    },
+    "result": "The public preview dialog decodes the verified bytes and presents them in ProtectedImageView. An invalid image clears its exact caption and the old preview. Close waits for the cancelled image check.",
+    "checks": "Eleven original offscreen cases passed. Four initially expected the old gallery, path-reader seam or diagnostic copy. Their updated temporary fixture passed all four without relaxing close, stale-image or caption assertions.",
+    "fixture_sha256": "5993b83dde40974566459b08dc80cc59e80a2560acac5fe8e6c546f2068e858d",
+    "inventory": "754 of 808 rows match public bytes with recorded overlays. 54 content differences remain.",
+    "scope": "Offscreen dialog checks only. No new normal-entry journey capture, installed host or signed package. Organizer Training policy is unchanged."
+  },
+  "training_comparison_qt_alignment": {
+    "overlay": ".tmp/manager-training-comparison-qt-4y95_vh7",
+    "pins": {
+      "qt_app/training_workflow_controller.py": {
+        "sha256": "1bb4bc2a47cb4f5e99de2d60d19294528bc33ce51f20d760f42dccb2c889613d",
+        "size_bytes": 44517
+      },
+      "qt_app/training_evaluation_dialog.py": {
+        "sha256": "512db8cf5860ac0d55bb8b665ccb0c7ec3ea302be8926e296004de8810cb3d08",
+        "size_bytes": 27621
+      }
+    },
+    "checks": "Six existing offscreen evaluation controller tests passed. A separate review-only test preserved an active Generate draft, then opened the first saved sample after Close without opening the batch executor.",
+    "fixture_sha256": "5bf735f094dbb4942a74df769344282e3b86cdad7b52e7ba6850ed8363522254",
+    "inventory": "756 of 808 rows match public bytes with recorded overlays. 52 content differences remain.",
+    "scope": "Controller and dialog component evidence. The Manager Applications window still needs integration against this pair and a normal-entry check. No native execution or signed delivery."
+  },
+  "manager_comparison_entry_replay": {
+    "overlay": ".tmp/manager-comparison-window-replay-17o6gr2s",
+    "path": "suite_core/manager/window.py",
+    "pin": {
+      "sha256": "4f842d98022b04b717834d975f32a12d0a43981c9a1732e36430e46c61f912b0",
+      "size_bytes": 186177
+    },
+    "resolution": "Applied the retained Manager comparison entry patch only to the staged window and passed explicit review-only mode to the already verified controller and dialog.",
+    "checks": "One synthetic 1920x1080 offscreen case clicked Applications and Compare Training Samples, opened the real dialog, verified review-only mode and Manager-scoped storage, then closed both windows. Network and native process creation were denied.",
+    "scope": "Visible component entry with a simulated admitted session. No package launch or new screenshot evidence. The window still differs from public bytes. Organizer Training policy and release gates remain in place.",
+    "saved_comparison_handoff": {
+      "checks": "Offscreen 1920x1080 visible Applications and Compare Training Samples actions opened a synthetic saved comparison. Review Missing Samples saved two pending candidates, opened the exact first sample in offline Generate, preserved the saved comparison bytes, created no generation jobs, and both windows closed.",
+      "boundary": "Synthetic admitted session and intercepted file picker. Network and process launch denied. All assertions passed. The command then exited nonzero because the final status print used arrows unsupported by the terminal encoding.",
+      "remaining": "The review-only dialog still has ordinary queue guidance after reopen. Align the guidance with its first-sample review action. No installed or signed delivery evidence."
+    }
+  },
+  "manager_comparison_guidance": {
+    "overlay": "D:/CollectiGen-Dev/.tmp/manager-review-guidance-xdsx9rnb",
+    "path": "qt_app/training_evaluation_dialog.py",
+    "pin": {
+      "sha256": "fd1595598fa55176be868538a20de02eff408e5d94f38648e72adcc73b51ae93",
+      "size_bytes": 28237
+    },
+    "public_commit": "c6763306b57da15c62971e5c57e5021cd5f66a1d",
+    "checks": "Review-only reopen guidance and busy-draft handoff passed after correcting the synthetic fixture run ID. Both normal-mode refresh cases passed. Public inventory and privacy checks passed. GitHub ref matched with zero check runs.",
+    "scope": "Offscreen component evidence. Supersedes the prior review-only dialog pin. Installed verification, signing and authenticated rollback remain open."
+  },
+  "tag_database_public_alignment": {
+    "overlay": ".tmp/manager-tag-data-public-alignment-p9bv2l68",
+    "path": "core/tag_default_acquisition.py",
+    "pin": {
+      "sha256": "ba45c8e6026e1183fc10cbcdc70a9a64bcaa7778d33e336816e81d2a2e23e184",
+      "size_bytes": 7893
+    },
+    "checks": "Ten signed synthetic acquisition cases passed. A separate same-size archive replacement immediately after final signed refresh failed SHA-256 verification, preserved the replacement for review and performed no catalog Apply.",
+    "inventory": "757 of 808 rows match current public bytes with recorded overlays. 51 content differences remain.",
+    "scope": "Source component check with fake feed. Installed catalog Apply, signing and authenticated rollback are outside this result."
+  },
+  "tag_database_package_replay": {
+    "overlay": ".tmp/manager-tag-package-replay-0zjnlq4e",
+    "pins": {
+      "core/tag_default_package.py": {
+        "sha256": "8663238742675f30c4856e8dc93c9684b78e7d671b20ff5fb9c8be1e9f2e88eb",
+        "size_bytes": 8108
+      },
+      "suite_core/discovery/component_staging.py": {
+        "sha256": "b98dc0028530ccf1b50848de486c52ead86a349808b98eb02d7fa629b5acd732",
+        "size_bytes": 31094
+      }
+    },
+    "result": "Merged the public bounded cache-marker reader and cancellable archive extractor while preserving staged cancellation during signed hashing. Only the extractor was ported into shared staging. Activation and journal methods remain outside this overlay.",
+    "checks": "Nineteen synthetic package preparation checks passed. A temporary test double now forwards the staged verifier's cancellation argument. Existing unsafe archive, cancellation and preservation assertions remained in force.",
+    "fixture_sha256": "2f9bacc18ffd809bd3819340283a9d86b5007d15941053d7c8b8768858c7057e",
+    "scope": "Isolated preparation before Apply. Both merged files differ from public bytes. No live package, installed catalog, signing or rollback claim."
+  },
+  "standalone_tag_database_trust_replay": {
+    "overlay": ".tmp/manager-tag-trust-replay-93k_1j34",
+    "path": "suite_core/encyclopedia/tag_data_feed_entry.py",
+    "pin": {
+      "sha256": "6059a6c09a7bacdf2335bb5d6c8b1ba862e3c9c02f969b51ea7f4dfa15a06e10",
+      "size_bytes": 2985
+    },
+    "public_commit": "c6763306b57da15c62971e5c57e5021cd5f66a1d",
+    "fixture_sha256": "0ca815defb94a56677c0c8e870e1c5b48866576c701de4f2338c4d50a7499860",
+    "checks": "Verified the exact public inventory bytes against the staged bounded reader and shared staging overlays. One-time append during read and growth past the limit both stopped before registration or cache creation. The same opt-in then accepted stable synthetic trust and created its scoped cache. The first fixture appended on every read and was corrected to mutate once.",
+    "scope": "Synthetic standalone Encyclopedia registration with stubbed trust parsing and acquisition. No network, native Reader trial, package signature qualification or rollback evidence.",
+    "next": "Manager saved-catalog refresh failure and retry are covered by manager_tag_database_reload_replay."
+  },
+  "manager_tag_database_reload_replay": {
+    "overlay": ".tmp/manager-tag-reload-replay-kqk_5fm7",
+    "path": "suite_core/manager/tag_database_ui.py",
+    "pin": {
+      "sha256": "60711f2c59084c664a91053cf9225bb7f3524d298fe561d401110634fb0bfcf8",
+      "size_bytes": 24823
+    },
+    "fixture_sha256": "3b2b87292bed886f33722118855fb7a643ab892770c96de02ec0fafa9592ca50",
+    "journey": "manager-tag-database-review",
+    "checks": "A 1920x1080 offscreen pane displayed the saved-catalog recovery cue after injected Apply completion and a failed reader refresh. Clicking Open Encyclopedia did not expose the stale reader. The visible footer Reload saved catalog button queued only reload, and a later Open Encyclopedia click exposed the refreshed reader. The synthetic saved bytes stayed identical. The first harness attempt used untyped inputs and was corrected to use the controller's required release and transaction types.",
+    "scope": "Real pane and controller with simulated executor and reader, synthetic saved file, and injected Apply completion. No native Reader launch, full journey or package qualification. The persistent recovery footer keeps retry within reach while the review area scrolls."
+  },
+  "generate_saved_recipe_replay": {
+    "overlay": ".tmp/manager-generate-saved-work-replay-fox15g__",
+    "pins": {
+      "core/generation_recipes.py": {
+        "sha256": "f1b1cf7095e3f185b8594ec47d6374f05344cce0c316074c41849e81fe189847",
+        "size_bytes": 41396
+      },
+      "core/generation_saved_work.py": {
+        "sha256": "c5b76cae934a0c5ccefa41be31ec3e07c16be7f7f76dafdb2bee7606a5895d02",
+        "size_bytes": 41131
+      }
+    },
+    "result": "Replayed exact public bytes for atomic no-clobber recipe creation and serialized retry of the same saved recipe and import evidence. Reused the staged plan writer and retained Generate and Training source I/O overlays.",
+    "checks": "110 local core recipe and saved-work cases passed. The first command stopped before collection because it named a nonexistent pytest config. The final run disabled the pytest cache provider and emitted one unused cache_dir warning.",
+    "scope": "Synthetic source tests. No live inference, installed UI, signed package or authenticated rollback."
+  },
+  "training_dataset_verifier_replay": {
+    "overlay": ".tmp/manager-training-verifier-replay-88p8h0yk",
+    "path": "core/training_dataset_binding.py",
+    "pin": {
+      "sha256": "9d30043374b54c26b2cef17f35bd1ac8738d2bede0d867f0673bd96e22dd0e0b",
+      "size_bytes": 18875
+    },
+    "result": "Integrated the public stable bounded source reads for the verifier ZIP, including version.py in the total cap. Preserved the replay's package verification limits and exact-size replica copy byte-for-byte.",
+    "checks": "Seven synthetic cases passed for code membership and budget, exact replica, and growth refusal. The complete test module could not collect because a development qualification helper is absent. The isolated fixture retained the selected test bodies and excluded the unrelated helper import. One disabled-cache configuration warning remained.",
+    "scope": "Source overlay only. The harness retained the staged module location for worker path resolution. No helper launch, training job, signed package or authenticated rollback."
+  },
+  "training_process_evidence_read_replay": {
+    "overlay": ".tmp/manager-training-process-replay-b1pj0zxu",
+    "path": "core/training_process.py",
+    "pin": {
+      "sha256": "8e915481150f8a74ede53f21588936fd419dee4937b7e73cd43f3d98daf5e627",
+      "size_bytes": 42638
+    },
+    "checks": "Three focused tests passed for mid-read cancellation and retry, read-only plan guards, and network-volume refusal. A synthetic check also verified the default reader and size-bound refusal. The first harness gave the module the sparse overlay location and could not capture a sibling source input. The passing harness loaded exact overlay bytes with the staged module location.",
+    "scope": "Source primitive and preflight evidence. No training process or native trial launched. Consumer cancellation wiring and installed signed delivery remain separate."
+  },
+  "generate_receipt_replacement_replay": {
+    "overlay": ".tmp/manager-generate-receipt-replay-y3uo49av",
+    "path": "core/generation_execution.py",
+    "pin": {
+      "sha256": "304d6e8cc01c9a36b3386e16bc3cc80976ff9b2855dab5f93a790c77b157c2a2",
+      "size_bytes": 97169
+    },
+    "checks": "Replayed the public receipt writer only. Same-size replacement after backup stopped the write and preserved both versions. Oversize input stopped before changing the backup. A stable retry saved and retained the prior bytes. Three existing history and recovery tests passed. The first harness used an invalid synthetic job ID and was corrected.",
+    "scope": "Synthetic source replay. Other Generate admission differences, installed behavior, signing and authenticated rollback remain open."
+  },
+  "generate_swarm_admission_replay": {
+    "overlay": ".tmp/manager-swarm-admission-replay-qbmw7ryd",
+    "pins": {
+      "core/generation_execution.py": {
+        "sha256": "9a80f390b827cd1ffaefea92669a1ee3f027e7cc117eb9265b213cd9d86348b7",
+        "size_bytes": 99338
+      },
+      "core/swarm_runtime.py": {
+        "sha256": "0e163d5c54a4da391101e9589333f944655427c02bf7d956115cdb14a01c3ff0",
+        "size_bytes": 65967
+      }
+    },
+    "checks": "Eleven focused synthetic tests passed against exact public inventory bytes. Coverage includes saved connection validation, changed loopback identity, submission authority revocation, cancel during final admission, and receipt write recovery. Pytest emitted one disabled-cache configuration warning.",
+    "scope": "Source overlay supersedes the receipt-writer-only module for this replay. Manager entry wiring, installed execution, signed delivery and authenticated rollback remain separate."
+  },
+  "manager_swarm_provider_replay": {
+    "overlay": ".tmp/manager-swarm-provider-replay-3luhjfrq",
+    "path": "suite_core/manager/window.py",
+    "pin": {
+      "sha256": "faf40c0cb7b2ad459c6b4ea6b0ff0a02ec3cc5fb58d16105f2d2fda62e3fd9b6",
+      "size_bytes": 186743
+    },
+    "checks": "Integrated the public checked-connection provider into the replay window that already carries review-only Training. Executed the two exact merged methods against a synthetic admitted session and saved Manager record. The provider returned the exact endpoint and server identity only while ready, and refused pending Close, a held session and pending restart without rewriting the record.",
+    "scope": "Component method evidence only. General runtime stays disabled. Workflow and dialog consumption are covered by manager_swarm_dialog_replay."
+  },
+  "manager_swarm_dialog_replay": {
+    "overlay": ".tmp/manager-swarm-dialog-replay-tw3osn29",
+    "pins": {
+      "qt_app/generation_workflow.py": {
+        "sha256": "5597466ab9df3543e9cd6a3373ecc329229b46c6816410d2b301efc0572d35e0",
+        "size_bytes": 42201
+      },
+      "qt_app/generation_dialog.py": {
+        "sha256": "049a4467c775b2c9188e0cdc63f75fc36a56ac66e13a4a5a0f1a7bbdfadb53c7",
+        "size_bytes": 273907
+      }
+    },
+    "checks": "Merged only checked-connection forwarding into the staged workflow and exercised the public dialog with a synthetic host offscreen at 1920x1080. The checked connection showed a locked endpoint and enabled Check. With no connection, offline planning still opened and Check stayed disabled. Both dialogs closed. Submission remained disabled in both.",
+    "scope": "Component integration evidence with a synthetic provider and direct workspace entry. The dialog bytes are superseded for offline draft actions by manager_swarm_dialog_recovery_replay."
+  },
+  "manager_swarm_dialog_recovery_replay": {
+    "overlay": ".tmp/manager-swarm-dialog-recovery-6yk8iejm",
+    "path": "qt_app/generation_dialog.py",
+    "pin": {
+      "sha256": "de24af1a1797b741b4b9c99f36c5d2514a58615c08388e0c19e9bd95b20ff04d",
+      "size_bytes": 276318
+    },
+    "checks": "The public dialog initially failed two offline transfer tests. Restored the staged file-picker Close hold, autosave guard, and Recover Draft Save action while retaining the checked connection wiring and source reconnect cue. Eight offscreen tests passed for offline load and create-only export, Close while active, and exact result selection and review.",
+    "scope": "Focused component regressions. No live probe, inference, full Manager journey, signed delivery or authenticated rollback."
+  },
+  "manager_swarm_probe_dispatch_replay": {
+    "overlay": ".tmp/manager-swarm-probe-replay-9hb0s4uy",
+    "path": "qt_app/generation_dialog.py",
+    "pin": {
+      "sha256": "f329b1a2c9c24f1c78a6be269dde4e37e0c771bd229197e157c86063cd1010b7",
+      "size_bytes": 276509
+    },
+    "checks": "At 1920x1080, clicking Check captured the reviewed endpoint and exact server ID. Revocation before dispatch made zero adapter calls. An already stale connection stopped before adapter construction and displayed the existing review cue. Revocation after a successful fake probe stopped its result from being adopted.",
+    "worker_check": {
+      "fixture_sha256": "60808533a5ff804e0e2c84e05c8dddf8e4debc79c07b40cda90c9eeb317806ec",
+      "result": "A visible Check click at 1920x1080 used the real background job coordinator and Qt completion signals. A synthetic provider revoked authority on the worker thread. The worker settled with the saved-connection-changed cue visible, zero fake adapter probes, the original draft digest intact, submission disabled, and Close successful."
+    },
+    "scope": "Synthetic provider and adapter. Superseded by manager_swarm_preparation_dispatch_replay."
+  },
+  "manager_swarm_preparation_dispatch_replay": {
+    "overlay": ".tmp/manager-swarm-preparation-replay-hxetqa58",
+    "path": "qt_app/generation_dialog.py",
+    "pin": {
+      "sha256": "68e6228463dc62ad197466658717f5f5fcd44d3e2609b64c3fb7d53de4aac849",
+      "size_bytes": 276725
+    },
+    "checks": "The probe, model discovery, model binding and request preparation now share one dispatch and result authority check. A visible Check click and three direct worker-wrapper cases settled after synthetic revocation with zero backend calls, no result delivery and a visible retry cue. The fixture generator's initial string substitution typo was corrected before final verification.",
+    "scope": "Offscreen replay with real background coordinator and synthetic authority. Model operations exercised through their shared wrapper. Live inference and signed release qualification remain open."
+  },
+  "manager_reviewed_image_submission_replay": {
+    "overlay": ".tmp/manager-reviewed-submit-replay-evo2pb27",
+    "pins": {
+      "suite_core/manager/window.py": {"sha256": "ed6b7fc223830c1577317aa9bcf863830969e30577396ae8884ab10871bf2ac4", "size_bytes": 186794},
+      "qt_app/generation_workflow.py": {"sha256": "4559e2344036a68084c8301a82d501858f73fbf123e3f5ff02023e69e5c0a5e1", "size_bytes": 42289}
+    },
+    "checks": "Wired the Manager-specific checked image opt-in through the existing workflow. Both sources compiled. The offscreen workspace with a synthetic host held Submit until review. With a prepared fixture, the submission seam forwarded the authority callback, which refused revoked access and accepted the original exact connection. The fixture was corrected to acknowledge content safety before setting the prepared request.",
+    "scope": "Synthetic host, intercepted dispatch and fake execution service. General runtime access stays disabled. Visible Manager entry is covered by manager_generate_entry_replay."
+  },
+  "manager_generate_entry_replay": {
+    "overlay": ".tmp/manager-generate-entry-replay-u02syukz",
+    "path": "suite_core/manager/window.py",
+    "pin": {
+      "sha256": "a5e93b4514660ec32e166ac67027000c4a8535162b27a68ab6ba90e64415aabe",
+      "size_bytes": 186798
+    },
+    "checks": "The Applications heading and tooltip explain offline planning and checked-generator submission. At 1920x1080, visible Applications, Generate and Start New Image controls opened the real draft chooser and Generate dialog. The real Manager provider read the synthetic saved record and supplied its exact endpoint and server ID. Submission was available only as a capability, remained disabled before review, and both windows closed.",
+    "scope": "Real offscreen controls with a simulated admitted session and synthetic record. No generator probe, live submission, installed package or authenticated rollback."
+  },
+  "manager_generator_setup_replay": {
+    "overlay": ".tmp/manager-generator-setup-replay-uwtzd_t7",
+    "pins": {
+      "suite_core/manager/window.py": {"sha256": "45671905cca615e6a3b4af7a95dd8941369defe26a1356cc16e4cbc5e8b3ddcf", "size_bytes": 188942},
+      "qt_app/swarm_runtime_widget.py": {"sha256": "00508177439bd7a2e33c62fadd08eee3417d319a6bf894cb06fcf80dd20414a4", "size_bytes": 44983}
+    },
+    "checks": "Restored the public adoption-only dialog on Manager Applications. A 1920x1080 offscreen run opened it from its visible button, verified the Manager-scoped record, visible health action and hidden install action, closed it without changing saved bytes, then opened the checked Generate draft through its visible chooser.",
+    "fresh_adoption_check": {
+      "fixture_sha256": "215ca075772509a11ef9d2e8175e56e688a2654a447ce4a252db729d5c5af8d6",
+      "result": "From a blank Manager profile, visible controls inspected a synthetic installation and confirmed Use Existing SwarmUI. Saving made no adapter calls and conferred no checked authority. The separate Check Connection action called the fake backend once and persisted its exact identity. The visible draft chooser reopened Generate with that identity and Submit disabled before review."
+    },
+    "adoption_recovery_check": {
+      "fixture_sha256": "5c4afda3ba367db9c664f37020216b93eff0d052563a35a59730ee4566da605d",
+      "result": "The visible Check Connection action refused an unsaved endpoint edit without backend calls or record writes. A synthetic offline response preserved the adopted installation, granted no checked authority and left retry enabled. A second check of the original saved endpoint succeeded, and the visible Generate entry consumed the checked identity."
+    },
+    "scope": "Real offscreen controls, synthetic admitted session, synthetic installation and fake backend. Live backend behavior, installed package and signed release qualification remain open."
+  },
+  "integrated_parity_source_replay": {
+    "path": ".tmp/manager-integrated-source-replay-i6ktg6hp",
+    "manifest_sha256": "0bdeaa9e2876d5948d6608526fec4f2b653c8a096afe1a150d47c09a1302c1f0",
+    "source_rows": 808,
+    "overlay_paths": 23,
+    "exact_public_rows": 762,
+    "divergent_public_rows": 46,
+    "checks": "Verified all baseline and selected overlay hashes before copying, read back all output bytes and compiled each Python source. Reran the fresh adoption, unsaved endpoint refusal, offline retry and checked Generate entry using imports from the assembled tree and a fake backend.",
+    "scope": "Source replay only. Public comparison counts cover these exact files, without separately recorded newline-only overlays. Production build remains held on exact export acceptance and the owned-helper actor/grant contract. No native trials, signing, installation or authenticated rollback."
+  },
+  "generate_plan_reader_alignment": {
+    "overlay": ".tmp/manager-plan-reader-replay-nxk1z235",
+    "pins": {
+      "core/generation_planning.py": {"sha256": "c36160ddd1f3b6bc540e2031f158eac3aaea6f0829d4f8f0436850f3239ea425", "size_bytes": 72557},
+      "core/training_evaluation.py": {"sha256": "fb22700e133fd8376a8e72cc38d2c160b6c983ed93f25eddacd15f111494dc48", "size_bytes": 17802},
+      "core/training_package.py": {"sha256": "0e79b2324f9dba016188fca0db81318633328f054e72be013311090d4c2c2bb6", "size_bytes": 118253},
+      "qt_app/generation_experiment_dialog.py": {"sha256": "434ab3c881e24a2cc738b813aa51a97aa5ecb09b2d10322615de027ffa2e19d1", "size_bytes": 53766}
+    },
+    "checks": "Matched public inventory pins, compiled all four files, and verified that the latter three changes are line endings only. The public plan reader adds pre-open regular-file and size checks, compares the opened identity to the pre-open identity, and refuses incomplete reads. Against the integrated replay, 89 plan and saved-work tests passed and one skipped. Pytest emitted a disabled-cache configuration warning.",
+    "scope": "Isolated overlay. With all four pins applied to the integrated replay, 766 of 808 rows match the public inventory and 42 remain divergent. Build admission and signed delivery remain open."
+  },
+  "release_artifact_identity_replay": {
+    "overlay": ".tmp/manager-release-verification-replay-o4hycbvi",
+    "path": "release_contract.py",
+    "pin": {
+      "sha256": "f321c9939a963bf330f177b0b27827a23d6106c3d20a90150e23b336ed0fc6f3",
+      "size_bytes": 17684
+    },
+    "checks": "The exact public verifier accepted unchanged synthetic bytes, rejected an atomic same-size replacement immediately after hashing, left the replacement untouched, and rejected it again on checksum mismatch. Restoring the original bytes passed verification.",
+    "acquisition_integration": "Eleven affected synthetic acquisition cases passed with the integrated 808-row tree and this verifier overlay. The cases cover cancellation, replacement, the final signed offer check, and stock admission refusal. The previous campaign's 73 other cases were deselected. The disabled cache provider emitted one configuration warning.",
+    "scope": "Synthetic verifier check. With this and the plan-reader overlay applied, 767 of 808 rows match the public inventory. No real signed artifact or installed rollback was exercised."
+  },
+  "manager_krea_package_handoff_replay": {
+    "overlay": ".tmp/manager-krea-handoff-replay-h6lugspl",
+    "path": "suite_core/manager/krea_training_review.py",
+    "pin": {"sha256": "0797c08bfe428800bae586543730b650a39c78cc34fd1fcf34e094ffa591f5a8", "size_bytes": 28994},
+    "checks": "The exact public dialog verified a synthetic Krea 2 package and offered Open Package Folder. The first click reverified the package and invoked a stubbed folder opener while explaining the folder cannot be used directly by the trainer. Adding one unreviewed file caused the next click to refuse handoff and disable the action. The harness initially timed out with Qt wait polling and passed with event processing and a Python sleep that lets the worker run.",
+    "manager_entry_check": "The offscreen Manager Applications action opened the exact synthetic Krea 2 package selected through a stubbed folder chooser. The real verifier completed, the folder handoff targeted that package, SDXL-only actions stayed hidden, Return cleared the modal and Manager closed. Reproduce with .tmp/verify-manager-krea-entry-replay.py against the pinned Manager window and dialog overlays.",
+    "scope": "Offscreen dialog and Manager entry with real package verifier and stubbed OS folder opener. No training, Organizer entry, installed release or authenticated rollback."
+  },
+  "manager_sdxl_preview_entry_replay": {
+    "overlay": ".tmp/manager-sdxl-preview-entry-6o6ns2h7",
+    "path": "suite_core/manager/window.py",
+    "pin": {"sha256": "2d94f8dc9ecdababf0fff574a985b8048dc26869fff4aa426dadf9f8a4836f20", "size_bytes": 189312},
+    "checks": "Restored the public preview job coordinator and shutdown while retaining the replay's package picker and Close guards. The full public handler initially referenced a picker flag absent in the replay and was narrowed to the coordinator block. Visible Manager Applications and Review SDXL Trainer Settings opened a populated read-only preview for a synthetic package. Local Training stayed disabled, Return cleared the review, and Manager closed.",
+    "scope": "Offscreen source replay with a stubbed folder chooser and real preview worker. No training run, Organizer entry, signed package or authenticated rollback."
+  },
+  "held_entry_source_disposition": {
+    "replay": ".tmp/manager-integrated-source-replay-i6ktg6hp",
+    "retained_sha256": {
+      "suite_core/manager/entry_binding.py": "8ca9370d2e857f04d75d06e1d728530819ab51bb44759c49cef6de4a50fc5b4a",
+      "suite_core/manager/frozen_entry.py": "c447401010acdb969d8e188ecf71c29cf4d451db8b4605fee43192ad5541e3d4",
+      "suite_core/manager/bootstrap_entry.py": "2356912d476d420df584224bdb75128c99bef70622553c1bccd5ac8534614af0"
+    },
+    "disposition": "Retain the three replay files as a connected boundary. Replacing them wholesale with the public export would drop the signed Training baseline offer and pin checks, the compiled proof requirement, and Manager-specific Training Review workspace handling.",
+    "checks": "Synthetic layout admission confirmed an inert no-argument owned selection and explicit refusal before reading the selected package or opening a channel, SDK or Manager window. Reproduce with .tmp/verify-manager-held-entry-replay.py.",
+    "training_baseline_offer_checks": {
+      "fixture_sha256": "1f8f4908cfaac3cb5f656ab96ae3eea7534c53b92b7221badbe8056ad0f59b73",
+      "result": "The integrated entry accepted an exact synthetic offer and returned an independent copy. Nine changed offers refused channel mismatch, missing signature row, malformed size, traversal, case-insensitive path alias, reserved Windows name, changed trust, changed executable and mismatched proof/inventory. File access was denied throughout."
+    },
+    "training_baseline_proof_check": "The retained SUITE-MANAGER-TRAINING-SUCCESSOR test passed against the integrated source tree and artifact verifier overlay. The stock compiled provider independently admitted the synthetic signed archive and exact detached inventory after the original offer. Missing update profile and signature replacement were refused, and settings bytes remained unchanged. Native channel witnesses were simulated. Reproduce with .tmp/verify-integrated-manager-training-proof.py.",
+    "scope": "Source reconciliation, synthetic offer and proof validation, and refusal evidence. The positive original-owner reserve, birth, registration and Stop/drain contract still requires qualification. Production flag, build, native trials and release remain held."
+  },
+  "manager_training_worker_binding_cleanup": {
+    "overlay": ".tmp/manager-worker-binding-replay-g6uh6n8y",
+    "path": "suite_core/discovery/manager_runtime_detached_admission.py",
+    "pin": {"sha256": "3673f912604f7051b1a004c587ccd76d05e27f97c7ea3f6ee5de555a8040c870", "size_bytes": 14950},
+    "checks": "Four frozen-entry handoff cases passed on the integrated baseline. The worker binding test exposed an empty scratch directory after changed interpreter refusal. Applied only the public cleanup for the exact empty directory owned by the failed attempt. The failed binding test then passed for altered proof, Manager executable and worker interpreter, followed by a successful retry with a single inventory receipt.",
+    "evidence_retention_check": "The same overlay removed its empty directory on injected cancellation and preserved exact diagnostic bytes after an injected late failure. A pre-existing sibling receipt stayed unchanged in both cases. Harness SHA-256 87f0cc7f3b83003d91fb73678eed33b268580c753316f5dd716a9ae4739bac22.",
+    "ordinary_entry_check": "With an inert admitted session and fixture-signed inventory, ordinary Manager launch passed the real provisioned dataset verifier and original session to its UI seam. The same signed worker was refused on the owned-helper branch before invoking the UI. The first harness imported the mock library after installing its network guard and was corrected to preload the library. Generated fixture SHA-256 e85d6413e6fc2e34f2274b213c3101fc7729dafaaa5b34507c96f6775056a728.",
+    "integrated_detached_admission": "All 76 retained detached-admission cases passed with the 808-row integrated replay, public release verifier and worker cleanup overlays. Coverage includes signed archive and inventory binding, forged and cross-paired proof refusal, unsafe members, worker binding and frozen-entry handoff. The harness disallows network, process execution, extraction and activation. Pytest emitted one disabled-cache configuration warning. Reproduce with .tmp/verify-integrated-manager-detached-admission.py.",
+    "scope": "Synthetic signed inventory and inert worker files. No worker launch, production install authorization or authenticated rollback."
+  },
+  "manager_video_draft_reader_alignment": {
+    "overlay": ".tmp/manager-video-draft-replay-5qvgv21x",
+    "path": "core/video_generation_draft.py",
+    "pin": {"sha256": "54eb2be08feced8c94e4eda0fc1a447be96c010020a9cb014541604464f578b6", "size_bytes": 7926},
+    "checks": "The exact public module rejects alternate-stream names and invalid draft envelopes and parses serialized content before publication. Against the integrated Manager replay and aligned plan reader, 12 video draft cases passed and one skipped. The disabled cache provider emitted one configuration warning.",
+    "manager_entry_check": "The 1920x1080 offscreen Manager Applications route opened Plan a Video, saved a synthetic prompt through Save Draft, closed the workspace, and reopened it through Open Video Draft. The prompt and exact saved bytes survived. File picker responses and the admitted session were simulated. The initial harness treated QWidget.close's false return as failure, then used the visible Close action and verified actual disappearance.",
+    "manager_recovery_check": "With a saved draft still open, Manager's visible Open Video Draft rejected a synthetic extra envelope field and displayed the reason. The active workspace, prompt, valid file and rejected file stayed intact. An explicit retry loaded a distinct valid prompt into the same workspace without rewriting either input. Harness SHA-256 0a3d30e8638c0ade5531306667e8f9d3b5ae096a47410fde20542cae696a3fd8.",
+    "scope": "Core and visible offline save, reopen and recovery evidence. Video execution and signed delivery remain open."
+  },
+  "integrated_parity_source_successor": {
+    "path": ".tmp/manager-parity-source-successor-okswx0v2",
+    "manifest_sha256": "abfaf06963196b735f01887e030f83aa5791d314c46398bc1f7dc3ec1a7dd6f8",
+    "source_rows": 808,
+    "exact_public_rows": 769,
+    "divergent_public_rows": 39,
+    "checks": "Consolidated nine exact replacement paths from the six reviewed plan-reader, release verifier, Krea handoff, SDXL entry, Training worker cleanup and video draft receipts. Every source row matched readback and every Python row compiled. With imports from the combined tree, 88 detached admission and video draft tests passed, one skipped, and pytest reported a disabled-cache configuration warning.",
+    "scope": "Source-only successor for admission review. No production build, native trial, signing, installed execution or authenticated rollback."
+  },
+  "reader_installation_source_alignment": {
+    "overlay": ".tmp/manager-reader-install-replay-7q3iy6qb",
+    "pins": {
+      "core/encyclopedia_installation.py": {"sha256": "491fc3c7ead36a2c4f1203013b1d0058f059c513fa18b37288120bb84d69d985", "size_bytes": 21409},
+      "suite_core/discovery/component_staging.py": {"sha256": "ce0c520c7eba32a17e02bf89f6c4d73d693c9205837b61d4e18b95f49110179c", "size_bytes": 31204}
+    },
+    "checks": "Aligned the public installer and connected its copy checkpoint to the retained extractor through stock staging. The initial replay exposed a missing checkpoint parameter and fixture import paths. After the source fix, 18 inert install and recovery cases passed. The three remaining scoped discovery cases passed after correcting their fixture import path. Both final runs used identical source hashes.",
+    "shared_staging_check": "Fifteen inert Organizer installation and Manager acquisition cases passed on the same staging hash, including connection publication retry, prior-journal recovery, transfer cancellation, and refusal of replaced or withdrawn offers. Reproduce with .tmp/verify-shared-manager-staging-replay.py. Pytest emitted one disabled-cache configuration warning.",
+    "tag_database_shared_staging_check": "All 29 synthetic Tag Database acquisition and package preparation cases passed on the same staging hash, including signature and payload refusal, cancellation, and preserving the recipient before Apply. The first run stopped at collection because a development-only pack preview helper was outside the replay. The corrected harness imported that fixture helper from the development tree. Reproduce with .tmp/verify-tag-database-shared-staging.py.",
+    "scope": "Synthetic transaction and injected trust only. Reader and Root native execution holds remain in force. No production build, installation, signing or authenticated rollback."
+  },
+  "reader_review_cancel_ui": {
+    "overlay": ".tmp/manager-reader-review-cancel-q4ezpqhj",
+    "path": "suite_core/manager/encyclopedia_acquisition_ui.py",
+    "pin": {"sha256": "b3c003d8d6edd657e3f492bc788430cddb728849392c89702f6cdb4a43c62794", "size_bytes": 28731},
+    "checks": "Forwarded the original selected offer and Cancel signal into Reader review. A 1920x1080 offscreen check used the real panel and inert installer. Cancel displayed the unchanged-installation cue and opened no confirmation. Retrying the same offer reached confirmation exactly once.",
+    "scope": "Component evidence with intercepted confirmation. No activation or native trial."
+  },
+  "reader_install_cancel_ui": {
+    "overlay": ".tmp/manager-reader-install-cancel-fjs080u7",
+    "path": "suite_core/manager/encyclopedia_acquisition_ui.py",
+    "pin": {"sha256": "8076ab2bfce5078e60a83c4d8ac96c2e7b88f3915c3837fbd08fd074fdca0579", "size_bytes": 29387},
+    "checks": "The panel now inspects the retained transaction after install cancellation and distinguishes pending recovery from a clean cancellation. At 1920x1080 the real panel and inert stock staging stopped before publication, kept settings byte-identical, showed the cancellation-specific recovery cue, and enabled Recover only after explicit acknowledgement.",
+    "recovery_and_retry_check": "On the same source hash, the visible Recover installation action settled the cancelled staging transaction without changing the saved settings. A fresh Check Again and reviewed retry installed the inert package and preserved the synthetic user file. Reproduce with .tmp/verify-manager-reader-install-recover.py.",
+    "organizer_shared_panel_check": "The Organizer panel inherited the same cancellation and recovery path without an Organizer source edit. Its visible recovery action settled cancelled staging, preserved settings, and a fresh reviewed retry installed the inert package while preserving the synthetic user file. The first run timed out waiting for retry settlement with the Reader fixture wait helper. The rerun pumped Qt events with a bounded 15-second wait and passed. Reproduce with .tmp/verify-manager-organizer-install-recover.py.",
+    "scope": "Synthetic transaction with intercepted install confirmation and injected trust. Native Reader execution and authenticated production rollback remain held."
+  },
+  "manager_update_proof_cancellation": {
+    "overlay": ".tmp/manager-proof-cancel-replay-nsp9q0cy",
+    "pins": {
+      "core/manager_stock_apply.py": {"sha256": "8fb7249b16e448d9ba0b19cb011f38d60d76042a6cde934775e98e0045d885ea", "size_bytes": 13198},
+      "suite_core/discovery/manager_runtime_detached_admission.py": {"sha256": "1349ef628a7eda68e242c455bee4dc273e3c13ba33efe037294cdeeae482526d", "size_bytes": 15292},
+      "core/manager_update_service.py": {"sha256": "e6a3e8839f0737ca703c4b1c4810e2c3347abe2c145a1ccecdda79e9a4b2c3e6", "size_bytes": 22674}
+    },
+    "checks": "All three replay files compiled. Two inert cases passed: cancellation reached payload readback, proof production and detached admission, followed by successful admission of unchanged bytes. The replay retains the existing Manager bounds, Training baseline field and worker cleanup.",
+    "service_check": "Five focused cases passed with the exact overlay, including cancellation at proof generation after download, no prepared update, and fresh discovery reusing the exact verified cache for successful admission. Related archive-limit, inventory-pin, withdrawn-offer and replaced-archive refusals passed. Reproduce with .tmp/verify-manager-update-service-cancellation.py.",
+    "ui_check": "A 1920x1080 offscreen run used the retained Manager update panel and exact service overlay. Visible Cancel during detached proof stopped the real worker, cleared both UI and service prepared state, and displayed the fresh-check cue. A second visible review and stage completed with production install authorization false, and Close settled. Reproduce with .tmp/verify-manager-update-cancel-ui.py.",
+    "scope": "Source overlay with synthetic signed feed and inert packages. Installed update, production signing and authenticated rollback remain unverified."
+  },
+  "manager_target_start_readback_replay": {
+    "overlay": ".tmp/manager-starting-readback-replay-_uaxk8vt",
+    "path": "core/manager_self_update_recovery.py",
+    "pin": {"sha256": "28acc610aa67a12c673ae729ed48e4720d13356b17d3a987ee255775302da20e", "size_bytes": 25578},
+    "checks": "Four target and prior health readback checks passed on the successor before the change. The retained startup regression found a missing target executable readback after the target_starting gate. Restored that one check and reran the failed case successfully. Changed target bytes now leave the journal and active marker untouched.",
+    "combined_recovery_checks": "Nineteen tests passed against the exact startup readback overlay and current proof-cancellation dependencies. Coverage includes changed executable or settings during target and rollback health gates, and preserving or refusing to overwrite saved settings across the recovery flow. Reproduce with .tmp/verify-manager-combined-health-recovery.py.",
+    "scope": "Inert recovery state and simulated gate evidence. No process launch, production package or authenticated rollback."
+  },
+  "manager_rollback_dispatch_readback": {
+    "overlay": ".tmp/manager-rollback-dispatch-replay-g9dwm1s3",
+    "path": "core/manager_self_update_recovery.py",
+    "pin": {"sha256": "40188225c6961b6469f7cee7770f8de819bf564ca13a94a9b8bf7c039ab3ae2c", "size_bytes": 25673},
+    "checks": "Added target executable and restored settings readback after the final recovery gate and retained prior verification. Both inert mutations were refused before dispatch, with changed bytes preserved and the journal remaining data_restored. The initial harness replaced the original gate after ownership binding and was corrected to supply the simulated gate before preparation.",
+    "retry_check": "After each refused mutation, restoring the exact expected bytes and explicitly retrying dispatched the full-only downgrade once. Both synthetic cases stopped at awaiting_recovery_health until separate health evidence advanced the journal to recovery_verified. Original settings bytes were preserved. Reproduce with .tmp/verify-manager-rollback-dispatch-retry.py.",
+    "scope": "Source replay and simulated admission, executor and health. Production rollback remains unverified."
+  },
+  "integrated_install_recovery_source": {
+    "path": ".tmp/manager-install-recovery-source-eqn3za3t",
+    "manifest_sha256": "7bc270e6798e3af813eed20ad5382b62bfdca138305dccd5aea82a6f79e8bfd7",
+    "source_rows": 808,
+    "exact_public_rows": 770,
+    "divergent_public_rows": 38,
+    "checks": "Verified seven replacement paths from four reviewed overlays, all source readback hashes, and Python compilation. Forty-four synthetic Reader and Organizer installation and Manager settings and rollback-health cases passed with the assembled tree. Pytest emitted one disabled-cache configuration warning.",
+    "scope": "Source-only candidate. Production admission, native Reader/Root, signed delivery and authenticated rollback remain open."
+  },
+  "scoped_component_acquisition_isolation": {
+    "fixture": ".tmp/manager-scoped-acquisition-viyjrqso/test_scoped_acquisition.py",
+    "fixture_sha256": "0efb716be84d153e4f1814b9965124cc4cd4a7823cd1eb117316678c0d220acc",
+    "acquisition_sha256": "0832249ca9ff804b48b53c2153a7cf5acc5a6e7f599f1b461d0385d27103a985",
+    "checks": "A failed signed Reader refresh invalidated the original Reader offer, preserved the independently reviewed Organizer offer and reused its exact cached bytes. Restoring the synthetic signature allowed fresh Reader discovery and transfer without changing the Organizer artifact. One focused test passed against the pinned install-recovery source replay with real network and activation forbidden. Reproduce with .tmp/verify-manager-scoped-acquisition.py.",
+    "scope": "Synthetic signed offers and inert packages. Reuse the existing per-component discovery routes. Production profile admission and installed coverage remain open."
+  },
+  "withdrawn_component_transfer_checkpoint": {
+    "overlay": ".tmp/manager-stop-withdrawn-transfer-z_kxwsbo",
+    "path": "core/component_acquisition.py",
+    "sha256": "3d336f414b9b8d4095cdb8428c53bb3ed7f89d4320152b8275f6a8569f560d48",
+    "checks": "The stock transfer now checks the selected offer and trust snapshot at its existing cancellation checkpoints. In both three-MiB synthetic transfers, withdrawal after the first chunk stopped subsequent reads, closed the response, cleaned the attempt and allowed a fresh review and retry. An overly broad pytest filter ran 59 cases; 57 passed. The two request-count assertions failed identically on the unchanged replay because they omit its release-list refresh. Reproduce with .tmp/verify-manager-stop-withdrawn-transfer.py.",
+    "scope": "Carry this isolated source overlay into the next install-recovery replay. Final trust and cache ownership checks remain in place. No real network or activation was exercised."
+  },
+  "integrated_component_transfer_source": {
+    "path": ".tmp/manager-transfer-integrated-n3ac7loz",
+    "manifest_sha256": "8ed0746d791ec07e01cef2867a859da70d7091a56b35f6e079ecc2c36fb4bee7",
+    "fixture_sha256": "4a88bbc26add3ad3c7883c3aea0fa43ac842f20afe74519cc9d356c0e2fab95c",
+    "checks": "All 808 source rows passed exact readback after joining the transfer withdrawal guard and public module manifest. All 59 acquisition cases passed on the assembled source. The corrected assertions check the exact release list and signed metadata refresh and confirm there is no repeat payload request on a cache hit. Reproduce with .tmp/verify-manager-transfer-integrated.py.",
+    "scope": "Pinned source candidate and inert synthetic transport. No live download, installed acquisition, signed delivery or rollback qualification."
+  },
+  "integrated_install_and_generate_source": {
+    "path": ".tmp/manager-install-generate-integrated-gc3j185_",
+    "manifest_sha256": "a75f1370048507f2520ee9c35fa9c198f60162e37269eccf317e1b19b788abdb",
+    "durable_source_delta": {
+      "path": "docs/patches/SUITE-MANAGER-INSTALL-GENERATE-SOURCE-DELTA.json",
+      "patch_sha256": "adb0e196347fb0b58eec71d03a3b681057438d4ce1c639a441e582d0300a5891",
+      "checks": "The packet embeds the unified diff as a JSON string to preserve mixed line endings and pins all 11 changed files before and after. Extract the patch as UTF-8 bytes and apply with git -c core.autocrlf=false apply --no-index --unidiff-zero in an isolated copy only after checking the base pins. Stock Git check and apply reproduced the exact candidate bytes. The initial default Git configuration converted line endings and was rejected by readback."
+    },
+    "checks": "All 808 rows passed input and output readback. Nine expected differences between the acquisition and encoder bases were reconciled and the later three dialog and execution overlays joined. The initial comparison listed the module manifest as divergent; both bases already contained the same exact public manifest. Thirty-six focused acquisition and video execution cases passed. Reproduce with .tmp/verify-manager-install-generate-integrated.py.",
+    "public_readback": "Anonymous DigitalSteel/CollectiGen release API still shows Manager 0.5.1-alpha.1, Organizer 0.4.23-alpha.1, Reader 0.3.1-alpha.1 and Tag Database 0.2.1-alpha.1. Manager assets have no signed update envelope. Default README blob 3fc06904e5be29cd78c50c18ca59b936e6e13977 still advertises Reader-only fresh installation.",
+    "training_handoff_check": "The 1920x1080 offscreen combined candidate opened a generated Krea 2 package through Manager Applications. After verification, one added fixture file caused the visible folder handoff to refuse and never invoke the intercepted OS opener. The file was preserved, the SDXL-only controls stayed hidden, and visible Return and Manager Close passed. The first harness mistook the disabled action during recheck for terminal refusal. The corrected harness waited for the terminal status. Reproduce with .tmp/verify-manager-combined-krea-drift.py. The picker was intercepted and Organizer and installed delivery were outside this test.",
+    "training_handoff_retry": "After the changed synthetic Krea 2 package was refused and Return cleared the modal, the fixture restored the original package by removing only the file it had injected. A second visible Applications review verified the same package anew and opened the exact folder once through an intercepted OS opener. The dialog explained that the external trainer cannot use the folder directly. Visible Return and Manager Close passed. Reproduce with .tmp/verify-manager-combined-krea-retry.py.",
+    "owned_helper_source_check": "On the exact combined manifest, two inert pre-birth cases passed: substituted ownership refused before reservation, and a delayed grant consumed once and settled without process creation. Source-only Root argument parsing and frozen Manager entry rejected a complete synthetic owned-helper selection before settings, native channel, SDK or Qt access. Frozen layout admission was intercepted. The production helper flag remains false. Reproduce with .tmp/verify-manager-combined-helper-prebirth.py. Normal production actor registration still requires exact qualification.",
+    "previous_build_stage_reconciliation": "SUITE-MANAGER-COMBINED-STAGE-RECONCILIATION.json pins the exact readback of the prior 805-row Training stage against this 808-row replay. Sixty-four shared paths differ, including twelve Training paths. The earlier stage includes the Krea entry but lacks the verified folder handoff, bounded report checks and specific disappeared-base refusal. Preserve those safeguards in the candidate. Four paths exist only in the replay, including tools/optional-ai-profiles.json required by the candidate dependency service. The earlier stage alone contains the generated Root wrapper. Reconcile changed pins and packaging inputs before using the stock stage validator. No builder ran.",
+    "stock_stage_input": {
+      "path": ".tmp/manager-stock-stage-input-mhim9043",
+      "frozen_input_sha256": "45d1f759d575fe1ccfca21e518cf16dedfa446ad274b3888c37abd017ccd65f9",
+      "retained_public_inventory_sha256": "4aaf285810efa87c0b6813a4d636269c5bc54dea58df0ba961ac8965d786e77e",
+      "checks": "Verified all 808 candidate files and generated the exact stock input list. The retained public inventory agrees on 768 files and differs on 40. The stock stager refused the first divergent file, core/component_acquisition.py, with frozen_subset_not_declared_public_source before creating output. Reproduce with .tmp/verify-manager-stock-stage-input.py.",
+      "next": "Reconcile the 40 exact paths in the recorded drift map through a reviewed allowlisted public source export. Reuse the frozen list only if the accepted export matches its exact pins. No build, profile enablement or production source acceptance."
+    },
+    "public_entry_alignment": {
+      "overlay": ".tmp/manager-entry-public-alignment-wn0yph5t",
+      "path": "suite_core/manager/__main__.py",
+      "previous_sha256": "a8cb5a36ce69ddeb67bef8433c3a70959d7ced441d55a817358f91185b6ce370",
+      "public_sha256": "de801a0befb352c49d4996958c4f7ab062817550f51a75b28f308cc77283577a",
+      "frozen_input_sha256": "d11c28a83723e8d5a1d8f424150c8a52042a0ee526d57ef2523de779d28d6f03",
+      "checks": "The exact public bytes add a single CRLF blank line after the ReviewedDatasetVerifier import. Both files produce the same Python syntax tree. The public file compiled and matched its retained inventory pin after overlay readback. The initial LF insertion assertion exposed the actual CRLF bytes and was corrected. Reproduce with .tmp/verify-manager-entry-public-alignment.py.",
+      "next": "With the overlay applied, 769 of 808 files match the public inventory and 39 behavioral or configuration differences remain. Retain the download cancellation and Training safeguards when reviewing those differences for export."
+    },
+    "local_stock_export_and_stage": {
+      "path": ".tmp/manager-local-stock-export-y4yx1nea",
+      "export_inventory_sha256": "5a176572c78ff3f3c03e6e69894ccd15241145620faecce159b79498c70f3395",
+      "stage_sha256": "7e68aaac2d115a8941af377074d4b898a893be60a7084c2b82a06943b83f0981",
+      "stager_sha256": "633a3419f3ffdf3d30d211a36c948c7aca1c880bed5f693addc5b8e27278146a",
+      "checks": "Stock export reused the retained 989-file allowlist and defaults digest. Inventory and privacy checks passed, with exactly the 39 expected changes. The unpatched stager refused the six exact runtime tool inputs before writing output. Reused the existing six-input review patch in isolation. After normalizing the patch input to LF, the resulting stager matched its previously reviewed hash. The stager accepted all 808 inputs and generated the unbound Root wrapper. All 809 staged rows matched on readback.",
+      "krea_stage_check": "Reverified all 809 staged rows and restricted every loaded core, Qt and suite application module to the pinned stage. At 1920x1080 offscreen, the Manager Applications review refused folder handoff after synthetic Krea 2 package drift. After Return and restoration by the fixture, a new visible review opened the exact folder once, showed the external-trainer limitation, and closed normally. The picker and OS opener were intercepted. Reproduce with .tmp/verify-manager-stock-stage-krea.py. This is staged source evidence, with no packaged Trainer or Organizer execution.",
+      "scope": "Local source export and source stage only. Reproduce with .tmp/verify-manager-local-stock-export.py and .tmp/verify-manager-six-input-stage.py. Public review and landing, production build admission, signing and authenticated rollback remain open."
+    },
+    "public_landing_review_stage": {
+      "path": ".tmp/manager-landing-safe-export-8h80ovbs",
+      "inventory_sha256": "bee73c523dd23007454ac74b3ea8ac937cbf30a4d5ae79239f48593cc3c01c33",
+      "input_sha256": "ed6ebd2bd997508b89b1acb1582a3bb77d522be53569054c6da59fd05f30232b",
+      "stage_sha256": "e65c33c3d6335f5ee11b26cdde49ee89ceda561b2925b252270b9a6ab518325f",
+      "disposition": "The preceding export includes a disposable compiled Organizer profile consumed by normal Manager entry. Preserve that export as qualification evidence. The separate landing review stage restores the exact public PROFILE = None bytes for Organizer while retaining the 38 other source changes. Stock export privacy and inventory checks passed, as did all 809 staged row readbacks. Imports from the exact stage confirmed both Organizer factory and Root selection return no binding, Manager self-update has no compiled profile, and owned-helper production qualification stays false.",
+      "local_landing_commit": {
+        "checkout": ".tmp/manager-source-landing-5315faa4",
+        "branch": "codex/manager-install-generate-training-review",
+        "base": "c6763306b57da15c62971e5c57e5021cd5f66a1d",
+        "commit": "d3af3541386618bb560e412c984cdf5067ce5c78",
+        "checks": "Anonymous GitHub tree readback matched every retained baseline file on the Manager Krea branch. The default branch is missing 21 of the 38 changed source paths. The isolated landing changed only those 38 files and their inventory. All 992 checkout files matched the separately inventory- and privacy-checked export. Git whitespace checks passed with CR-at-EOL recognized. README and the disabled Organizer profile were outside the commit."
+      },
+      "public_source_readback": "Pushed exact commit d3af3541386618bb560e412c984cdf5067ce5c78 to DigitalSteel/CollectiGen branch codex/manager-install-generate-training-review. Anonymous branch and inventory readback matched. GitHub listed zero check runs and statuses. The proposed encoder, disabled Organizer and self-update profiles, held owned-helper entry and draft-only Video policy were verified before push.",
+      "public_review_readme": "Source-only follow-up 91c286ca435a8ef3370e86cd6509499a254c3588 updates the review branch README and its inventory entry. It reuses the current default-branch download and startup guidance and labels the branch as source review. All eight download and checksum URLs matched the release API assets. Inventory and privacy checks passed. Anonymous branch and README blob readback matched, the default README blob stayed 3fc06904e5be29cd78c50c18ca59b936e6e13977, and GitHub listed zero checks and statuses. The builder evidence remains pinned to d3af3541.",
+      "public_install_recovery_check": "Five synthetic cases passed using hash-verified Reader and Organizer installation, shared acquisition and staging modules from public review commit 91c286ca. Reader cancellation distinguished interrupted staging from a settled publication, and stale settings or a busy owner refused before transfer. Organizer retried failed publication without restaging and recovered through the signed prior journal with a new revision. Reproduce with .tmp/verify-manager-public-install-recovery.py. This is inert transaction evidence without published payloads, native execution or enrollment.",
+      "normal_krea_registry_routing": "The public review main entry used a disposable settings.ini created by the stock launcher helper and passed the adjacent model_resources.json path to the Manager window. The actual entry call preserved the INI bytes, did not create a registry and did not enable a dataset verifier. A typed inert session, intercepted window construction and stubbed unrelated services kept the check at source level. Reproduce with .tmp/verify-manager-normal-krea-registry.py. Normal installed review still requires the signed package.",
+      "generate_chooser_lifetime": "Public source 371603b0cf6d9cdf0118645ee98775af61bd3dc6 disposes the Manager saved-draft chooser after the modal session settles. The 1920x1080 synthetic Manager test exercised two visible cancellations, Start New Image dispatch to an intercepted workspace opener, deferred disposal and normal Manager close. Public inventory and privacy checks passed. Anonymous GitHub readback matched inventory SHA-256 79d1766ecd44806199dc9cd009a270c8057bff4153384caaccb5fd8b7f00289d and reported zero checks and statuses. This source delta requires inclusion in a future qualified Manager stage.",
+      "generate_chooser_resume_check": "On public source 371603b0cf6d9cdf0118645ee98775af61bd3dc6, a synthetic 1920x1080 Manager session used Applications and Resume Selected Draft to load the real Generate workspace and release the chooser. Closing the workspace and Manager preserved the saved draft bytes. A second run replaced the file after browsing and before selection. The stale check refused to open a workspace, released the chooser and preserved the replacement. The refusal message was intercepted and no generator ran. Reproduce with .tmp/verify-manager-generation-resume-after-chooser.py.",
+      "rollback_metadata_measurement_preflight": "For public source 60b3031aeea29c55b08923883f866af21fbc7d66 and stage 06b48134832e5f852b7084b2838935f1de9a71f164f7faac363ee865c6ee53fd, the prior pinned builder and interpreter accepted the existing measurement-only argument set through their static source and input checks. The harness intercepted inspect_tools. No executable tool ran and no build output was created. Exact arguments and pins are in .tmp/manager-rollback-metadata-measurement-preflight/RESULT.json. SUITE-10B holds this successor. The narrow next decision is the isolated Manager freeze and Velopack size and inventory proof readback only.",
+      "saved_setup_apply_save_reopen": "The exact frozen Manager stage fed9771c2da3d107ce2cb638750eb315c86156a526e2ebc38599aa577520f52e protected the open draft, applied a synthetic 24-step setup through the visible review, saved a new draft with stock readback, then reopened that draft through Resume Selected Draft with the same plan digest. Both original files were preserved. The Save picker returned a synthetic destination. No generator ran. Reproduce with .tmp/verify-manager-saved-setup-frozen-apply.py.",
+      "generation_jobs_organizer_handoff": "Manager stage a14af8b31b26f8cc320f51c0841dabbb22196448ec79713fa9c6e64075a26120 opened a synthetic verified result from Applications and copied the exact receipt path with its visible action. A separate offscreen process used the retained bounded Organizer 0.4.24 payload with runtime manifest SHA-256 fc3070c84be7e371f4c144d397c5190efb8d7133d39fc1b04f426f5653d0bf4b. Organizer selected that receipt through Review Manager Result, showed a copy-only preview, and imported the image with the matching generation job and needs-review status. Source receipt, image and sidecar were unchanged. The picker was simulated and the generator was a fixture. This is source and retained-payload evidence, without a native install or signed Manager release. Reproduction inputs are in .tmp/manager-direct-history-handoff-e0f43662.",
+      "generation_jobs_interrupted_recovery": "Two synthetic offscreen tests used the exact frozen Manager stage a14af8b31b26f8cc320f51c0841dabbb22196448ec79713fa9c6e64075a26120 through Applications > Review Generation Jobs. Both refused a receipt changed since listing. After explicit refresh, the complete local result recovered to verified and the interrupted response remained outcome unknown with original-generator guidance. Submit and remote Stop were guarded against dispatch. The seeded adapter was synthetic and no generator ran. Reproduce with .tmp/manager-direct-history-interrupted/test_direct_history_interrupted.py.",
+      "generation_jobs_successor_stage": {"path": ".tmp/manager-generation-jobs-stage-a9th_0r4/prepared/stage", "source_commit": "48f0657a4627ba5db565b300703e53822ecc8e5f", "frozen_sources_sha256": "ad9d0b97a0e2cabeb23486b348fa66a3e8b2a23532cdfdd66f5d359e8eecb0d4", "stage_sha256": "a14af8b31b26f8cc320f51c0841dabbb22196448ec79713fa9c6e64075a26120", "checks": "Anonymous public inventory matched and stock validation accepted all 808 frozen inputs plus the unchanged wrapper. Only the Manager window and shared Generate entry differ from the Remix stage. Synthetic Qt on the exact source opened and previewed the saved result directly from Applications, preserving the receipt, image and open draft bytes. The generator was simulated.", "next": "The separately pinned 60b3031 candidate remains the subject of the pending isolated measurement decision. This successor still needs exact build admission."},
+      "remix_draft_successor_stage": {"path": ".tmp/manager-remix-draft-stage-lzlcynzq/prepared/stage", "source_commit": "f4e246a4995c1355685d3d42a64b278761f36b19", "frozen_sources_sha256": "5c5536524a6cdcc5bf409a72a8644608053243a6095b8baec187cda3215f387e", "stage_sha256": "73b4646e11f5ddc2c8fa9ab63743ea7af1d103f5f437adf45fa49186006ae3aa", "checks": "Anonymous public inventory matched and stock validation accepted all 808 frozen inputs plus the unchanged wrapper. Only the Manager window differs from the saved-setup stage. Synthetic UI against the exact stage refused the picker over an active draft, then opened Remix after Close with the exact synthetic image hash. The picker was simulated and no generator ran.", "next": "The separately pinned 60b3031 candidate remains the subject of the pending isolated measurement decision. This successor still needs exact build admission."},
+      "saved_setup_draft_successor_stage": {"path": ".tmp/manager-setup-draft-stage-rchez8w9/prepared/stage", "source_commit": "0cb070a2ec30ece62948e8986ebed6b1dfa29de8", "frozen_sources_sha256": "59f23d9a5831e67c287b480801d46146e0ccb617c6b41f484ee114fe02843031", "stage_sha256": "fed9771c2da3d107ce2cb638750eb315c86156a526e2ebc38599aa577520f52e", "checks": "Anonymous inventory matched and stock validation accepted all 808 frozen inputs plus the unchanged wrapper. The Manager window is the only change from the empty-History stage. The exact frozen source resumed a synthetic draft, blocked Use Saved Setup before the chooser, then opened the real saved setup review after draft Close. Cancelling the review preserved both files. Reproduce with .tmp/verify-manager-saved-setup-frozen-retry.py.", "next": "Retain the separately pinned 60b3031 candidate for the pending isolated measurement decision. This successor still needs exact build admission."},
+      "training_history_empty_successor_stage": {"path": ".tmp/manager-history-empty-stage-fi7deevv/prepared/stage", "source_commit": "d9a9a1c17c2082f507c426f6170d358f132890a5", "frozen_sources_sha256": "f312da0228e88c8a84b442735c518921fd9200d06aa74735e6b60110445b49b3", "stage_sha256": "f0263415d7b529b702e0b218d4dda623bdec85f2ed169b66c4b33f7807a4747b", "checks": "Anonymous inventory matched and stock validation accepted 808 frozen inputs plus the unchanged wrapper. Only the Training History dialog differs from the transport stage. A 1920x1080 synthetic Manager run opened empty History, showed applicable guidance, returned to Applications and closed without creating index state.", "next": "Retain the separately pinned 60b3031 candidate for the pending exact measurement decision. This successor needs separate build admission."},
+      "tag_data_live_signed_metadata": "Frozen Manager stage a14af8b31b26f8cc320f51c0841dabbb22196448ec79713fa9c6e64075a26120 verified the published Tag Database 0.2.1-alpha.1 content offer against the existing public trust and registration. The stock content acquisition service used a synthetic empty baseline and four metadata-only GitHub requests with trailing-slash CDN origins. The opener prohibited archive access. No installed catalog was read or changed, and no Apply ran. Reproduce with .tmp/verify-manager-live-tag-data-metadata.py.",
+      "release_transport_live_signed_metadata": "Frozen Manager stage a14af8b31b26f8cc320f51c0841dabbb22196448ec79713fa9c6e64075a26120 used the stock transport with a trailing slash in the approved asset origin. Four live requests read the GitHub repository, listing, published Organizer 0.4.23-alpha.1 manifest and signature. The stock exact offer verifier accepted the published signature against the existing public trust pin. The opener refused any archive request and the disposable cache contained only its marker. No install or native process ran. Reproduce with .tmp/verify-manager-live-signed-origin-metadata.py.",
+      "release_transport_successor_stage": {"path": ".tmp/manager-release-origin-stage-nuec1mpm/prepared/stage", "source_commit": "b6d9551107d1340aaafd6b470cd8ed64afe0fe41", "frozen_sources_sha256": "852a7276ad33406e8a2e43774e94e63ce0992a5f7b48aa2731283e26555f8ab9", "stage_sha256": "003127de013144024ff8d57aea6f8a38bf05a45b7f31afed51db4013c7e94a6a", "checks": "Anonymous inventory matched and stock validator accepted all 808 frozen inputs plus the unchanged wrapper. Only component_release_transport.py differs from the rollback metadata stage. Thirty-five synthetic transport tests passed with the exact staged module. The source-only stage omits the test harness, so the run used the separate test file with external conftest disabled.", "next": "Retain the separately pinned 60b3031 candidate for the pending exact isolated measurement decision. This successor needs its own admission before package qualification."},
+      "rollback_metadata_real_signature_fixture": "The exact frozen Manager stage a14af8b31b26f8cc320f51c0841dabbb22196448ec79713fa9c6e64075a26120 passed the real CompiledManagerUpdateProfile retained verification using the stock inert fixture archive and its disposable test signature. Manifest, trust, archive and detached proof validated. A same-length modified signature was refused at the byte pin and restoring its exact bytes passed again. No installed files, updater, native process or production key was used. Reproduce with .tmp/verify-manager-rollback-exact-fixture-signature.py. Production authenticated prior and installed rollback remain open.",
+      "rollback_metadata_successor_stage": {"path": ".tmp/manager-rollback-metadata-stage-eejlz5u9/prepared/stage", "source_commit": "60b3031aeea29c55b08923883f866af21fbc7d66", "frozen_sources_sha256": "c77843d812225b4a50f300c6ac095a91fd0985052e9415ac1af23b980ff96d7b", "stage_sha256": "06b48134832e5f852b7084b2838935f1de9a71f164f7faac363ee865c6ee53fd", "checks": "Anonymous inventory matched and stock validation accepted all 808 frozen inputs plus the unchanged wrapper. Only the Manager update host differs from the prior stage. A synthetic check on the exact staged source refused substituted same-length metadata before the intercepted signature boundary and accepted exact pinned bytes up to that boundary.", "next": "Use this exact stage for isolated measurement admission. Signing, installed rollback and authenticated prior qualification remain open."},
+      "organizer_stale_stop_successor_stage": {"path": ".tmp/manager-organizer-stale-stop-stage-arpojz0_/prepared/stage", "source_commit": "d9c62dcfeaf6f73565ec36adcba1c3214bc14335", "frozen_sources_sha256": "7568d58e5e9c8cb546270b9a8bf95b3b68dcb4f6997d438df680d9e73cd0dd14", "stage_sha256": "fce885116b477943c088eaeeb484c7ebdbc351e4dc6ff46a88bc38057c288cc6", "checks": "Anonymous public inventory matched and stock validation accepted 808 inputs plus the unchanged wrapper. The Organizer acquisition panel is the only change from the prior prompt stage. Synthetic confirmation against these frozen bytes refused the changed retained owner before dispatch, accepted the unchanged case once and disposed both prompts. No install or native process ran.", "next": "Use this exact stage for isolated measurement admission. Signing, installation and authenticated rollback remain separate gates."},
+      "organizer_prompt_successor_stage": {"path": ".tmp/manager-organizer-prompt-stage-qbklsg2b/prepared/stage", "source_commit": "4467beea5098d8724f99a164f3e0a815cc50a923", "frozen_sources_sha256": "d20648ffab81a341b453183b9dd4c710dbfd7660061c9263ab9434b8a6f6d662", "stage_sha256": "927c84ed877c5630151d19e68e13bbde769cc694196bab7e0f9b9cd530e938fa", "checks": "Anonymous public inventory matched and stock validation accepted 808 frozen inputs plus the unchanged wrapper. Only the Organizer acquisition panel differs from the Training report hash stage. The synthetic Qt confirmation checks passed from the frozen stage. Exactly one confirmed simulated Stop was dispatched and no installation or native process ran.", "next": "Use this exact stage for isolated measurement admission. Signed delivery and authenticated rollback remain open."},
+      "training_report_pin_successor_stage": {"path": ".tmp/manager-history-report-pin-stage-hx9_bg6s/prepared/stage", "source_commit": "f98f0439cbd3174121caafa92a02e0b49611bc82", "frozen_sources_sha256": "311451393d3df48360f77804042d9f645266adfea4a9994932a333ea310a7990", "stage_sha256": "d2f21e916f01eafb036b5ad389e006cb35ec9be79a8c7fa9e0621c29aac61b6e", "checks": "Stock validation accepted 808 frozen inputs plus the unchanged wrapper and matched the anonymous public inventory. Only the three reviewed report-hash files differ from the measurement stage. The exact frozen source refused a structurally valid replaced synthetic report through the visible Manager entry without displaying its score, then closed normally.", "next": "Use this exact stage for isolated measurement admission. Signing and authenticated rollback remain open."},
+      "training_measurement_successor_stage": {"path": ".tmp/manager-history-measurement-stage-afzbg_8u/prepared/stage", "source_commit": "a589c043decb01444056589ed81c2c42b3bd0555", "frozen_sources_sha256": "4e2ea01a358999bb25cf2c90ce60e7cbe569d783d385e555bc7dd9430efaa4ba", "stage_sha256": "4d4346cd6906f685c0690a683b243f13dc8dbc00dcbbd58919ce76d552ce85eb", "checks": "Anonymous public inventory readback matched and stock validation accepted all 808 frozen inputs plus the unchanged wrapper. Exactly three reviewed files differ from the preparation stage. The exact frozen source passed the synthetic Applications saved-measurement view, showing denoising MSE and sample count with the qualification limits, then closed normally.", "next": "Use this exact stage for isolated measurement admission. Signed package and authenticated rollback remain open."},
+      "training_preparation_successor_stage": {"path": ".tmp/manager-history-preparation-stage-5o11l9uf/prepared/stage", "source_commit": "055c1f6f9d040ca9f4c652e3e7522d60536cd498", "frozen_sources_sha256": "9385d77a248e00af6ad5a89bdb8ab04f64474916d02275efb145543c9631ce9d", "stage_sha256": "fd4306e7cb8dafeb72ccc9bd64da739af28ed204747b24de330a054bff033dfd", "checks": "Anonymous public inventory readback and stock source validation accepted 808 frozen inputs and the unchanged unbound wrapper. Only the scoped index reader and Manager window changed from the History entry stage. The exact frozen source showed the synthetic 37-second preparation deadline through Manager Applications with linked files unavailable and closed normally.", "next": "Use this stage for isolated measurement admission. Full retained results, signed package and authenticated rollback remain open."},
+      "training_history_entry_successor_stage": {"path": ".tmp/manager-history-entry-stage-1icac90p/prepared/stage", "source_commit": "2dccffd89f18690342ea7130b7468cd124423269", "frozen_sources_sha256": "47026d9531e2761ac40f066c2c77bdb7262a407a66ce705d73c27fc46cd1f752", "stage_sha256": "2b50f2b78e9cf5d09d9eabe60d1c758f4e5a7b53b497a6e54d414ab715eaaadb", "checks": "Anonymous inventory readback matched. The stock builder accepted 808 frozen inputs plus the unchanged unbound wrapper. Only the six reviewed Training History source files differ from the retained-pointer stage. The exact frozen source also passed the 1920x1080 synthetic Applications entry, receipt verification and Close check. Reproduce with .tmp/verify-manager-history-entry-stage.py.", "next": "Use this exact stage for isolated measurement admission. Real install, signed metadata and authenticated rollback remain open."},
+      "training_receipt_successor_stage": {"path": ".tmp/manager-retained-pointer-stage-jke63wct/prepared/stage", "source_commit": "9271f945e74a38344b3dad72345cabe9102d4309", "frozen_sources_sha256": "434195607604c9e1ac2cc849f51727adc0d33fff59ff77b393702feda86e3b3e", "stage_sha256": "ac91a52134c5ac9c9c74871a1ec883b6af0df2d55ea1310edf6dc3016bfacd8f", "checks": "Anonymous public inventory readback and stock builder source validation passed for all 808 frozen inputs and the unbound wrapper. Only core/training_retained_history.py differs from the previous Generate chooser stage. Reproduce with .tmp/verify-manager-retained-pointer-stage.py.", "next": "Use this exact stage for the next isolated measurement admission. No package build or signed release is established."},
+      "generate_chooser_successor_stage": {"path": ".tmp/manager-generate-chooser-stage-0cyo4cxz/prepared/stage", "source_commit": "371603b0cf6d9cdf0118645ee98775af61bd3dc6", "frozen_sources_sha256": "258a41c18ca79db85aca796f39c5488f93a050640667bbe9ceb73c275a18dde9", "stage_sha256": "7760dbd0aa5c4b6a567e52a5f07960e1d977145366341de5c0c5c788678b5b08", "checks": "Anonymous public inventory readback and stock builder validation passed for all 808 frozen inputs plus the unchanged unbound wrapper. The reviewed Krea handoff and Generate chooser fixes are the only changes in the frozen subset relative to d3af3541. Reproduce with .tmp/verify-manager-generate-chooser-stage.py.", "next": "Use this source stage for exact isolated measurement admission. Build, signing, authenticated rollback and native trials remain separate gates."},
+      "krea_handoff_directory_identity": "Public source follow-up 65e1ed7bbc74a4ab13de85370b3f916765de86d8 retains the package directory identity across worker verification and compares it again before handing the path to the OS. A 1920x1080 offscreen test replaced the directory with a byte-identical copy after verification and before handoff. Manager refused, opened neither folder and preserved both directories. The existing drift and fresh-review retry passed on the changed bytes. Inventory and privacy checks passed and anonymous readback matched inventory 94e669a92aeca25c23e86023b80820b87ef0b3695b4438c9b2a8db938810843c. GitHub listed zero checks and statuses. Reproduce with .tmp/verify-manager-krea-directory-swap.py. The earlier measurement packet remains pinned to its separate d3af3541 snapshot.",
+      "krea_handoff_successor_stage": {
+        "path": ".tmp/manager-krea-handoff-stage-0p4lwfo3",
+        "source_commit": "65e1ed7bbc74a4ab13de85370b3f916765de86d8",
+        "frozen_sources_sha256": "84585e0fa1bd6d7051caf0cae4ddabfc0e126628cccc5ff8e32b31bc02c83566",
+        "stage_sha256": "149b0166b599a2df770c0b3a4f9c75d3ab9daf508f4b477e0e6aa735892ffdef",
+        "checks": "Anonymous GitHub inventory readback matched the local export. The reviewed six-input stager and stock builder source validator accepted all 808 frozen inputs and the unchanged unbound Root wrapper. Only the Krea handoff module differs within the frozen subset. Reproduce with .tmp/verify-manager-krea-handoff-stage.py.",
+        "cancel_check": "The 1920x1080 offscreen public review used the visible Open Package Folder action and held the real worker at a synthetic barrier. Visible Cancel Check and Return reached the worker cancellation flag, let the real verifier settle, and returned to Applications without invoking the intercepted folder opener. Manager closed normally and the synthetic package was retained. Reproduce with .tmp/verify-manager-krea-recheck-cancel.py.",
+        "scope": "Source-only successor. SUITE-10B build admission remains held and any measurement approval must bind this exact new stage. No freeze, signing, installation or trial."
+      },
+      "stock_builder_source_validation": {
+        "validator_sha256": "93d1d44c4c926933d27fa2d9ad8baf28b0b6ea4efca321c501bd5219f5f5b8aa",
+        "checks": "Stock validate_sources accepted all 808 frozen inputs and the unbound Root wrapper using the inventory bytes anonymously read back from the exact pushed GitHub commit. Both the Krea review module and optional Video profile JSON are present. A stale subset pin was refused with frozen_subset_changed. Reproduce with .tmp/verify-manager-published-builder-inputs.py.",
+        "scope": "Static builder source validation only. SUITE-10B production build and owned-helper registration hold remains. No freeze, tool enrollment, package, signing or native execution."
+      },
+      "freeze_recipe_input_check": {
+        "recipe_sha256": "c32c5832997d74153a7fe98ff9d3139e9c1b9897af9cf9f210938bab6eed69ca",
+        "checks": "The Manager recipe verified every staged file hash and supplied 809 data entries to an intercepted PyInstaller Analysis call. The Krea review, Training package and worker sources, Video profile JSON, decoder and encoder workers were present at their expected destinations. Required Python modules were included as hidden imports, and the host exclusions remained in effect. SDK and notice rows were empty fixture inputs. Reproduce with .tmp/verify-manager-frozen-recipe-inputs.py.",
+        "scope": "Static recipe inputs only. Actual dependency graph, executable freeze, installed review and signed delivery remain open."
+      },
+      "runtime_layout_check": "Recreated the exact staged source bytes under a disposable _internal directory. The real path owners resolved 21 pinned inputs, including the Training catalog, verification script, dataset worker and its supporting sources, and Video profile and worker files. The separate training-worker/python/python.exe was absent. Normal managed entry can provision it only from an admitted signed inventory. Reproduce with .tmp/verify-manager-internal-layout.py. This checks source paths in the intended layout without a frozen executable or a worker launch.",
+      "stock_manager_archive_limit_check": {
+        "source_sha256": "1349ef628a7eda68e242c455bee4dc273e3c13ba33efe037294cdeeae482526d",
+        "archive_sha256": "6b10e0fa855b3affc8c35cafd4cc2bd2fd0473bb3aba5f8e621aed7900b31e4d",
+        "proof_sha256": "7ac3a23e07d3e94eab3f0dee42947575b6b47fde421df742a4f2d59d900c8e53",
+        "checks": "The public review commit's stock Manager archive and proof readers accepted the retained unsigned 804-source measurement archive without the earlier in-memory limit changes. Its 86,562,820 bytes and 1,137 payload members fit the 96 MiB and 1,280-member limits. The regenerated 170,642-byte proof matched the earlier exact hash and parsed under the stock 256 KiB proof limit. Reproduce with .tmp/verify-manager-review-stock-measured-proof.py.",
+        "scope": "Read-only compatibility evidence for the older measured archive. The 808-source candidate still needs an authorized build and size measurement. The unsigned measurement cannot serve as an authenticated rollback baseline."
+      },
+      "compiled_offer_limit_check": "The exact public review update host (SHA-256 e69077a3bb63ad42a11435c8226970d36258e1102c86d9e63074e02df12b4355) passed the 96 MiB ceiling through its compiled-profile factory to stock signed discovery. A synthetic 100,663,296-byte offer remained reviewable. Refreshing the same service with a one-byte-over offer refused before transfer and cleared both reviewed and prepared state. Both fixtures read only listing, manifest and signature. Reproduce with .tmp/verify-manager-compiled-signed-size.py. The production compiled profile remains disabled.",
+      "isolated_measurement_request": {
+        "source_commit": "d3af3541386618bb560e412c984cdf5067ce5c78",
+        "stage_rows": 809,
+        "training_worker_inventory_sha256": "e165ae25bb18f4cd7f5937d661bc41bde4ba22ccf3000a2d8552b5cdf0e414d4",
+        "tool_inputs_sha256": "15358dc8679e26f539267ca98dab0ab11493c82daa7bbbc6ef4b7146a5d20cce",
+        "velopack_cli_sha256": "aa9c74af81944959fa238978ad49b875fab4e22cbd4d61a73f1373e11065ff44",
+        "checks": "Reverified the exact stage, frozen list, public inventory and tool profile pins. Stock tree inventory reproduced the retained 154-file worker pin. Hashed the Velopack CLI recorded by the authorized earlier measurement. No build tooling or executable was started.",
+        "boundary": "The earlier authorization covered the 804-source candidate. SUITE-10B holds the 808-source candidate plus generated wrapper pending exact admission. Request only an isolated Manager child freeze, Velopack full-package measurement and detached proof readback in a fresh output directory. No signing, installation, Root or Reader trial, version publication or production enrollment."
+      },
+      "next": "Use the public review branch for the next exact source admission decision. Organizer enrollment, production build, signing and authenticated rollback remain separate gates. Reproduce the source stage with .tmp/verify-manager-landing-safe-export.py."
+    },
+    "scope": "Source replay only. The Manager Video entry remains draft-only. Production source admission, live installation, signed delivery and authenticated rollback remain open."
+  },
+  "manager_module_manifest_alignment": {
+    "overlay": ".tmp/manager-module-manifest-alignment-dm1mf2n_",
+    "path": "suite_core/manager/MODULE_MANIFEST.json",
+    "pin": {"sha256": "c9ca6ac575e678576b0810cb2ff1cf550e2b6c451f78c09ccb882404fb117b58", "size_bytes": 34596},
+    "checks": "The public and replay manifests have identical metadata and the same 804 unique runtime paths in a different order. Both stock stage validators compare runtime membership as a set. All declared replay paths matched exact recorded hashes and sizes, and every one of the 799 replay Python rows was declared.",
+    "scope": "Exact public manifest overlay. With it applied, 771 of 808 source rows match public bytes and 37 remain divergent. No production source validation or build was invoked."
+  },
+  "tag_database_hash_cancellation_disposition": {
+    "path": "core/tag_default_package.py",
+    "candidate_sha256": "8663238742675f30c4856e8dc93c9684b78e7d671b20ff5fb9c8be1e9f2e88eb",
+    "public_sha256": "062750e52f88520daec6e77c098c3ef24ab1b94c18d550c0baff3972a9eb2233",
+    "fixture_sha256": "5f411ce0b2c8891136621243e90129466260a5906354399ef29d0781be5d544f",
+    "checks": "Two synthetic cases passed against the candidate and both failed with only the exact public module substituted. A cancellation requested inside signed hashing stopped before extraction on the first pass and retained the owned prepared output on the final pass. The public module omitted the callback and completed instead. No activation or network was allowed. Reproduce with .tmp/verify-manager-tag-hash-cancel.py candidate and public.",
+    "disposition": "Preserve should_cancel on both verify_artifact calls in the next allowlisted Manager source export. Retain the reviewed signed artifact and existing pre-Apply authority."
+  },
+  "manager_training_replica_guard_disposition": {
+    "path": "core/training_dataset_binding.py",
+    "replay_sha256": "9d30043374b54c26b2cef17f35bd1ac8738d2bede0d867f0673bd96e22dd0e0b",
+    "public_sha256": "bc67e835a2befd2686656e2ba35592f94cdda3c88c66d13e232e6ea5dd81b7f4",
+    "checks": "Seven focused synthetic preparation cases passed on the pinned replay, covering exact copy, growth after open, cancellation and changed replica readback. Substituting only the exact public binding module made both growth cases fail because it copied 17 appended bytes from the manifest or artifact before rejecting the replica.",
+    "disposition": "Keep the bounded replay copy and its readback guard in the next admitted export. The public binding is not an equivalent replacement. Reuse tests/test_training_dataset_preparation.py for the next changed candidate. This was synthetic source evidence with no native Training run or package qualification."
+  },
+  "manager_video_encoder_frozen_guard": {
+    "path": "core/video_output_processing.py",
+    "sha256": "21767ea8f4f56a7ad347a9e6896a0fd39ad8b1fabe030eec4b92bbe6a89fbd92",
+    "checks": "Shared source now matches the retained replay. The frozen regression passed with process launch forbidden. Six tests passed initially and the five cases denied by sandbox hard-link restrictions passed in a scoped rerun using the actual publication path.",
+    "delivery": "Carry the guard in the next admitted Manager export. Installed video resize still requires an admitted encoder and verified output decode route. Signed delivery and authenticated rollback remain open.",
+    "installed_route_plan": {
+      "owner": "VID-03 output handoff through the Suite Manager package",
+      "decoder_binding_checkpoint": "The shared video execution and resize services carry an optional exact decoder binding and lifetime through source, fresh-stage and retained-output verification. Forty-four focused tests passed, including a real synthetic encode and recovery with intercepted binding assertions and actual media re-decode. The Manager dialog was outside this patch because it has unrelated edits. Host wiring, encoder admission and installed qualification remain open.",
+      "host_binding_overlay": {
+        "path": ".tmp/manager-resize-binding-n1a45e3n",
+        "dialog_base_sha256": "8643806f3e590cbe4fdb7a6c97c73a0a3e4188a7b055fcb9adc7f53248fba2d7",
+        "dialog_successor_sha256": "efad47b3d4bb2ee8922eb31113405b53f176a86b18499381994f89c663608561",
+        "dialog_patch_sha256": "df542b9ad2e3fbc0802e13079329f4c52cbf238f6d045cdf835ae84a38a81699",
+        "verification": "The isolated replay dialog forwarded the exact supplied binding and decoder lifetime to the real execution service. A 1920x1080 offscreen component check exercised visible Close with draft-only policy retained. The initial patch assertion identified two similarly named call sites; anchoring on the execution-service arguments isolated the intended call. Reproduce with .tmp/verify-manager-resize-dialog-binding.py. No installed or visible resize journey was exercised.",
+        "next": "Carry the dialog overlay and 1d1212fc core changes together into the next Manager replay. Encoder admission and normal-entry qualification remain open."
+      },
+      "integrated_replay": {
+        "path": ".tmp/manager-resize-integrated-qrejql5x",
+        "manifest_sha256": "a19139cc605a96c0f565f6ada99bce2018bfd11ccd6138239531d662e55a77dc",
+        "checks": "Verified all 808 input and output rows with four pinned replacements, including the exact public module manifest. 770 rows match the retained public inventory. The frozen launch refusal and synthetic post-publication recovery passed against this assembled tree. Reproduce assembly with .tmp/verify-manager-resize-integrated.py.",
+        "encoder_admission": "The replay decoder already separates frozen parent validation from the worker interpreter identity check. Its supported profile check still expects av alone. The repository has a Pillow 12.3.0 wheel hash in requirements-organizer-image-runtime.lock, but the optional Video inventory does not admit it. Use this integrated replay for the exact encoder profile work. No package or installed runtime was qualified."
+      },
+      "encoder_profile_overlay": {
+        "path": ".tmp/manager-video-encoder-profile-8y4oii2k",
+        "profile_id": "manager-video-encoder-windows",
+        "profile_base_sha256": "4181e1c9bda9e0bbce7006a62442643a88a7c05c45d82c4015aa6e785ab5d393",
+        "profile_successor_sha256": "2233d6d0a956af3fba49aa8cb22a9477cfd9baa576df8a4a441908475a267c2f",
+        "patch_sha256": "c436ce9aac47058a60d190f8c2aa6fbac3f9b98a8c09cfbcf32c5fa395577fd5",
+        "pillow_wheel": "pillow-12.3.0-cp313-cp313-win_amd64.whl",
+        "pillow_sha256": "1cca606cd25738df4ed873d5ad46bbdb3d83b5cbca291f6b4ff13a4df6b0bbe8",
+        "verification": "Official PyPI metadata matched both pinned Windows wheel hashes. Both tags match the project Windows CPython 3.13.15 interpreter. The stock profile union refused the proposed profile and deduplicated the existing av row in a synthetic supported fixture. All existing profile data stayed equal. Reproduce with .tmp/verify-manager-video-encoder-profile.py.",
+        "next": "Wire the Manager-only encoder binding and worker-side package identity checks to the proposed closure. Keep the proposal disabled until exact admission and resize recovery are exercised."
+      },
+      "encoder_worker_overlay": {
+        "path": ".tmp/manager-encoder-worker-peeay46n",
+        "decoder_worker_sha256": "a0cc23b29ba40648d3d000a0795de0da0ed32ebfe336707e86908dc965e955f4",
+        "encoder_worker_sha256": "da2e7c671f6506dbfa0ae0ea451f05e0c75f87523236b63b72a875aca5855e1e",
+        "checks": "Both isolated files compiled. The real worker validators accepted exact local PyAV and Pillow module origins and native extensions, rejected wrong origins and a mismatched PyAV version, and rejected a Manager encoder inventory through the default Organizer decoder route. The exact interpreter hash and synthetic encoder inventory were accepted by the encoder profile validator. Reproduce with .tmp/verify-manager-encoder-worker.py.",
+        "scope": "Worker-side source and component checks only. The Manager parent still needs typed admission and verified launch arguments. The proposed profile stays disabled, and no installed encoder, package or rollback was qualified."
+      },
+      "encoder_parent_launch_overlay": {
+        "path": ".tmp/manager-encoder-launch-r5ejkdnd",
+        "dependencies_sha256": "a01e7354ef225fa1b437913bf521e76c90293d0d65698466c5641d9483032db7",
+        "decoder_sha256": "7242a9195863efa9d194b19519a3228f28abccd4633bdffcf1ff279cb173086b",
+        "output_processing_sha256": "1d5127ca568b5bcf60499a88996b9f019b4c9086f25560dd347ac8a6553b8c0a",
+        "checks": "Three isolated sources compiled. With the worker validation overlay, the real launch preflight refused the proposed profile before subprocess dispatch. A synthetic supported inventory with intercepted installed-distribution and full environment readback produced the exact bound interpreter and isolated worker arguments. Subprocess dispatch was intercepted. Reproduce with .tmp/verify-manager-encoder-launch.py.",
+        "next": "Produce the typed encoder binding through the Manager dependency owner, then pass it from the existing Generate entry through the resize execution service. Prove package and environment readback, real encoder launch, recovery and Close on the assembled candidate before enabling the profile."
+      },
+      "encoder_dependency_admission_overlay": {
+        "path": ".tmp/manager-encoder-admission-xx8m7pnf",
+        "dependencies_sha256": "6a262f5cb6c40cfe0d1820cc4a6f72517b9caadfa42a6c7184c159287816a77a",
+        "checks": "Compiled the isolated dependency owner. With stock launch preflight and synthetic distribution and environment readback, the method refused a proposed profile, a missing encoder inventory entry and a stale inventory pin. An exact paired fixture returned the typed encoder binding with the same interpreter and inventory pins. Reproduce with .tmp/verify-manager-encoder-admission.py.",
+        "next": "The installed Manager store review still admits only the decoder profile. Qualify an explicit Manager paired-store route, then pass its encoder binding through Generate and test the real worker. Organizer admission, profile enablement and signed delivery remain unchanged."
+      },
+      "manager_paired_video_store_overlay": {
+        "path": ".tmp/manager-video-paired-store-745l8d9u",
+        "dependencies_sha256": "c92a047a1026de990b167718d81c70ca0865ab34fdf0f5bd1ff4aed19c9734e6",
+        "checks": "The explicit Manager encoder review reused the stock profile union and store readback. Synthetic checks accepted the legacy decoder-only inventory through its original route and the exact pair through the explicit route. They refused the disabled profile and missing, extra, duplicate, malformed and changed inventory entries. Package environment readback was intercepted. Reproduce with .tmp/verify-manager-video-paired-store.py.",
+        "next": "Wire the explicit review and encoder binding into the Manager Generate entry once its reviewed worker and exact paired store can be supplied. No Organizer route, installed dependency or profile enablement changed."
+      },
+      "bound_resize_recovery_replay": {
+        "path": ".tmp/manager-bound-video-e2e-7cnv1c2s",
+        "source_manifest_sha256": "9e7cbb16edb4eeb74a082cd2ca35769835adf34c0ceaf8441fc143bd1f7c34e0",
+        "output_sha256": "eb47681f46a426fae8411e8b5559f8ca4efd98762e59e5008f64b1c461759be2",
+        "receipt_sha256": "10a6cc94d229e17a0a50dfa12a6aa51c196196a82fe77a0967349ec843841df3",
+        "checks": "Assembled the pinned source and copied existing exact-version PyAV and Pillow distributions into a disposable paired store with the stock copier. Real isolated encoder and decoder subprocesses resized a synthetic clip, published via a Windows hard link and verified the inventory pin. Retained-output recovery decoded again with encoder launch forbidden and preserved input, output and receipt bytes. Reproduce with .tmp/verify-manager-bound-video-e2e.py.",
+        "limits": "Supported profiles and the inventory were synthetic and full package environment readback was intercepted. The replay Generate entry explicitly sets generation_runtime_allowed false. Normal Manager entry, profile enablement, signed delivery and authenticated rollback remain open."
+      },
+      "bound_resize_stock_readback": {
+        "path": ".tmp/manager-bound-video-readback-866qo8vu",
+        "source_manifest_sha256": "9e7cbb16edb4eeb74a082cd2ca35769835adf34c0ceaf8441fc143bd1f7c34e0",
+        "inventory_sha256": "bb8f5c2e7a43eabf3185a57b879d9e03eb1428827473c1a3da1c5b9624e9695d",
+        "output_sha256": "eb47681f46a426fae8411e8b5559f8ca4efd98762e59e5008f64b1c461759be2",
+        "receipt_sha256": "20a4b4a2fc8d3580e87061003a9a71f229f6d7d97467a96fa4fc1f7f12465102",
+        "checks": "Stock staged RECORD normalization, inventory writing and complete environment readback passed on copied local distributions. The real bound encoder and decoder reproduced the prior output hash and preserved all media and receipt bytes on recovery. A modified Pillow source file failed readback, and restoring exact bytes admitted the same binding. Reproduce with .tmp/verify-manager-bound-video-readback.py.",
+        "limits": "The support flags were changed only in the test's in-memory contract. Copied distributions were verified in the store but not reconstructed from the pinned wheels. Normal Manager entry, signed package and authenticated rollback remain open."
+      },
+      "encoder_execution_service_overlay": {
+        "path": ".tmp/manager-encoder-service-tq22qtw0",
+        "execution_service_sha256": "06fe6910f38490b9d866661a16edb4fa876dfe8cc6459378e3762beaf725528e",
+        "checks": "The isolated execution service retains the supplied encoder binding and passes it to both fresh and recovery resize calls. Constructor and source assertions passed, along with all 33 focused video execution tests. Reproduce with .tmp/verify-manager-encoder-service.py.",
+        "limits": "Normal entry remains draft-only. Automatic approval review rejected downloading and installing the two pinned external PyPI wheels into the disposable fixture because project download authority was unclear. Exact-wheel reconstruction still awaits explicit authorization."
+      },
+      "encoder_dialog_overlay": {
+        "path": ".tmp/manager-video-dialog-encoder-uv235pyb",
+        "dialog_sha256": "87ef0862e67fb1f4fd2e1dda99016f0ae7c4e94592d47f5c6548b83ae6154459",
+        "workflow_sha256": "e0986583fac9a0029607f632e5588e72ba6c2738e4cd2c69ca4c4b4cd4e3d241",
+        "checks": "Compiled both exact overlay files. A 1920x1080 offscreen component check used the actual prepared workflow, dialog and encoder-aware execution service. The draft-only fixture dropped the supplied encoder binding and the synthetic enabled fixture carried the identical binding to the service. Both closed through the visible Close control. Reproduce with .tmp/verify-manager-video-dialog-encoder.py.",
+        "limits": "The prepared-workspace route is wired. Normal Manager entry remains draft-only and supplies no encoder binding. No installed resize, wheel reconstruction or signed delivery was exercised."
+      },
+      "worker_sha256": "58197e0039b4e9ae52d89edc990f1af7b934e5af8bd818b94281974532904947",
+      "closure_check": "The pinned 808-row replay and exact public module inventory already declare the encoder worker. The untracked development module and builder manifests omit it and are outside the accepted cohort. The replay and development Video profiles both contain only av and mark support proposed. The encoder imports Pillow for Lanczos resize and black padding, so membership alone cannot make it executable under the decoder profile.",
+      "implementation_boundary": "Reuse the existing reviewed interpreter, profile and package-origin admission and the existing encoder and derivative transaction. Admit an exact encoder dependency closure including Pillow before launch. Preserve the current resize algorithm and recipe. Carry the host decoder binding and lifetime through the source, new stage and retained-output rechecks on both fresh execution and recovery. Keep the frozen refusal until these paths are connected.",
+      "acceptance": "Exercise one generated synthetic clip through exact bound worker launch, resize, full output decode, lineage and receipt readback, retained-stage retry and normal Close. Refuse missing or changed interpreter, dependency or worker identity before process launch. Preserve input and existing output on cancellation, drift and retry. Package and qualify only through the signed Manager route with authenticated rollback."
+    }
+  }
+}

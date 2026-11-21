@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "journey_id": "image-review-specific-detail",
+  "status": "partial",
+  "level": "source_component",
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    "qt_app/refinement_observation.py": "a8b434bd2bd69b05e1e22197b609260be20a546b7ac82d28a627cdc1d37e51d7",
+    "qt_app/image_data_editor.py": "1dae27c104eb5943cb00bb3842981d131bd26d1bf9bace6fb386ef2e50035af9",
+    "qt_app/job_progress.py": "27163079d40295153711f6f6f8b9e899c1f44e01d18586cfaa7696fb09d90137",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "core/refinement_observation_request.py": "8d2d9d2fa17c0618e2eb1abc9e43380f2148c899b2c44291e57c85b75a1f22a9",
+    "core/image_record.py": "dd5c7bf9e42e90614faf2e67546ca5af0b9ca8992eb615c933419e9c9ac5754c",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "tests/test_editor_refinement_observation.py": "fdc701bb96bdd2db9291fd69940c0ac412b5d335cc87d9eeac8a4f817179caca",
+    "tests/test_refinement_observation_request.py": "2f8c468ac05217eb3d851b3b5f41260f17d49665508f178a85f521e7f6a2e463",
+    "tests/test_relation_native_editor_ui.py": "5ca2b4ec575ac5ee8e726b30932b4de6a408f96b820b0bef0a31dd1d5716ca78",
+    "docs/EDITOR_INITIAL_OBSERVATION_EVALUATION.md": "f2b7f20e2b698ece864fe6b4f4c759e3a53dc49bcb3b4a2b915dfc53d043cb8d",
+    ".tmp/flow04b1r2b1-20261028/runner.py": "1ad8cef0a78f65e17e1fdaf9a6b5ea6465651b3cea6f5e92853e01b8c44d47d7"
+  },
+  "artifact_pins": {
+    ".tmp/flow04b1r2b1-20261028/dark-captures/01-coordinated-wait-cancel.png": "31b3c62ec49274956539402e31e6361e1b73a8cb96f372b367029be804d64349",
+    ".tmp/flow04b1r2b1-20261028/dark-captures/02-coordinated-cancelled.png": "b66e3dd3a062607f8563b71c9576dd9b28ed594f32a3baf6469a8a7db38b79c1",
+    ".tmp/flow04b1r2b1-20261028/dark-captures/03-coordinated-wait-close.png": "64827ce9e5820b9e8a61793cdc0a249bd7f61e7e91e4bc70a5f394efa4ed584b",
+    ".tmp/flow04b1r2b1-20261028/dark-captures/04-coordinated-choice.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1r2b1-20261028/dark-captures/05-coordinated-pending.png": "a3784dfa23d572cf1db96522652935e9391e1bab4e7d51701bb8269010219174",
+    ".tmp/flow04b1r2b1-20261028/dark-captures/06-coordinated-reopened.png": "ed2e5a3724cb0351f5ce0a7251d1cb0608c31cc6d4d4ad3321e12a8c96f2a8d9",
+    ".tmp/flow04b1r2b1-20261028/dark-final-captures/01-coordinated-wait-cancel.png": "64827ce9e5820b9e8a61793cdc0a249bd7f61e7e91e4bc70a5f394efa4ed584b",
+    ".tmp/flow04b1r2b1-20261028/dark-final-captures/01-opened.png": "9a5783b6ce513cc991dc3cdac620b97c99ebb1c25ce8727c1d736ec8490a1af5",
+    ".tmp/flow04b1r2b1-20261028/dark-final-captures/02-coordinated-cancelled.png": "b66e3dd3a062607f8563b71c9576dd9b28ed594f32a3baf6469a8a7db38b79c1",
+    ".tmp/flow04b1r2b1-20261028/dark-final-captures/02-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1r2b1-20261028/dark-final-captures/03-coordinated-wait-close.png": "64827ce9e5820b9e8a61793cdc0a249bd7f61e7e91e4bc70a5f394efa4ed584b",
+    ".tmp/flow04b1r2b1-20261028/dark-final-captures/03-pending.png": "4d764ef54486fdd5493c2dbf05305a51a4b1d8b3a24e801ac58b80c725b77ced",
+    ".tmp/flow04b1r2b1-20261028/dark-final-captures/04-coordinated-choice.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1r2b1-20261028/dark-final-captures/04-undo.png": "41f08980881936e8e9f9cf91e319e9ced5a22b5971600f198176bb1f6bbaa402",
+    ".tmp/flow04b1r2b1-20261028/dark-final-captures/05-coordinated-pending.png": "a3784dfa23d572cf1db96522652935e9391e1bab4e7d51701bb8269010219174",
+    ".tmp/flow04b1r2b1-20261028/dark-final-captures/05-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1r2b1-20261028/dark-final-captures/06-coordinated-reopened.png": "ed2e5a3724cb0351f5ce0a7251d1cb0608c31cc6d4d4ad3321e12a8c96f2a8d9",
+    ".tmp/flow04b1r2b1-20261028/dark-final-captures/06-saved-reopened.png": "ed2e5a3724cb0351f5ce0a7251d1cb0608c31cc6d4d4ad3321e12a8c96f2a8d9",
+    ".tmp/flow04b1r2b1-20261028/dark-final-captures/07-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1r2b1-20261028/dark-final-captures/08-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1r2b1-20261028/dark-final-captures/09-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1r2b1-20261028/dark-final-captures/10-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/01-coordinated-wait-cancel.png": "9060b6a9fff89edb11a2a0e024f3f35262255efe8eec42adf84168fa96cd49ca",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/01-opened.png": "9a5783b6ce513cc991dc3cdac620b97c99ebb1c25ce8727c1d736ec8490a1af5",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/02-coordinated-cancelled.png": "b66e3dd3a062607f8563b71c9576dd9b28ed594f32a3baf6469a8a7db38b79c1",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/02-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/03-coordinated-wait-close.png": "986ac34da78e024af00d90f8a02b3a6b10511c958198bfe88e16c4612a91299d",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/03-pending.png": "4d764ef54486fdd5493c2dbf05305a51a4b1d8b3a24e801ac58b80c725b77ced",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/04-coordinated-choice.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/04-undo.png": "41f08980881936e8e9f9cf91e319e9ced5a22b5971600f198176bb1f6bbaa402",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/05-coordinated-pending.png": "a3784dfa23d572cf1db96522652935e9391e1bab4e7d51701bb8269010219174",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/05-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/06-coordinated-reopened.png": "ed2e5a3724cb0351f5ce0a7251d1cb0608c31cc6d4d4ad3321e12a8c96f2a8d9",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/06-saved-reopened.png": "ed2e5a3724cb0351f5ce0a7251d1cb0608c31cc6d4d4ad3321e12a8c96f2a8d9",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/07-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/08-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/09-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/10-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1r2b1-20261028/light-final-captures/01-coordinated-wait-cancel.png": "54153ae6843d141a901a39d19ef70a9b535de6e19f104c4b19f45fab1714fe49",
+    ".tmp/flow04b1r2b1-20261028/light-final-captures/01-opened.png": "dc3b5f8178b4f3c18cc9d5872f8dba910f850308a63472a356799fd30fccd763",
+    ".tmp/flow04b1r2b1-20261028/light-final-captures/02-coordinated-cancelled.png": "f971d0d0a5d3365672518dfe75b9e27bc94c93f5f2ebb7eb87d524c9c3ee52a2",
+    ".tmp/flow04b1r2b1-20261028/light-final-captures/02-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b1r2b1-20261028/light-final-captures/03-coordinated-wait-close.png": "54153ae6843d141a901a39d19ef70a9b535de6e19f104c4b19f45fab1714fe49",
+    ".tmp/flow04b1r2b1-20261028/light-final-captures/03-pending.png": "6edd32054cc35c8df768ec240ee796f0e1f865f2b2f97b2c0b001a52c0f1eaec",
+    ".tmp/flow04b1r2b1-20261028/light-final-captures/04-coordinated-choice.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b1r2b1-20261028/light-final-captures/04-undo.png": "9b34d6fb68e24d04dbc521b9d2f695b813fb96fa06d0431290babd77fc735450",
+    ".tmp/flow04b1r2b1-20261028/light-final-captures/05-coordinated-pending.png": "075528a0cd70432dcb6d27eb4ab456e3e80b64ef647b17d6ba3684f4cbb03155",
+    ".tmp/flow04b1r2b1-20261028/light-final-captures/05-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b1r2b1-20261028/light-final-captures/06-coordinated-reopened.png": "a0da99df370b7df80857d066bcc6861f184c138607dd995f3e7920123619007f",
+    ".tmp/flow04b1r2b1-20261028/light-final-captures/06-saved-reopened.png": "a0da99df370b7df80857d066bcc6861f184c138607dd995f3e7920123619007f",
+    ".tmp/flow04b1r2b1-20261028/light-final-captures/07-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b1r2b1-20261028/light-final-captures/08-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b1r2b1-20261028/light-final-captures/09-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b1r2b1-20261028/light-final-captures/10-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/01-coordinated-wait-cancel.png": "1b1913f265340febd33c2146f5e518bfdcc5f2c3922df2560a4f4ce00abcfb54",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/01-opened.png": "dc3b5f8178b4f3c18cc9d5872f8dba910f850308a63472a356799fd30fccd763",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/02-coordinated-cancelled.png": "f971d0d0a5d3365672518dfe75b9e27bc94c93f5f2ebb7eb87d524c9c3ee52a2",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/02-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/03-coordinated-wait-close.png": "42b815d7dcbe8f52a4e883769e2432c9319cf7a331679ecbc273bc4705252a4e",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/03-pending.png": "6edd32054cc35c8df768ec240ee796f0e1f865f2b2f97b2c0b001a52c0f1eaec",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/04-coordinated-choice.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/04-undo.png": "9b34d6fb68e24d04dbc521b9d2f695b813fb96fa06d0431290babd77fc735450",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/05-coordinated-pending.png": "075528a0cd70432dcb6d27eb4ab456e3e80b64ef647b17d6ba3684f4cbb03155",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/05-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/06-coordinated-reopened.png": "a0da99df370b7df80857d066bcc6861f184c138607dd995f3e7920123619007f",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/06-saved-reopened.png": "a0da99df370b7df80857d066bcc6861f184c138607dd995f3e7920123619007f",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/07-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/08-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/09-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/10-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b1r2b1-20261028/dark-final.log": "886e77d6bd52260b1c71926da50b1f13eb999b236a563ac8b974c2bb4e0b05a4",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed.log": "f338298bacd40a1a69f9a8e995536fe9aa80253994f318615809015a64ee48ce",
+    ".tmp/flow04b1r2b1-20261028/dark.log": "8282a3ebc15e276b2cdbb1514442a54373dc19b49b17d350358dc23bb266c3ee",
+    ".tmp/flow04b1r2b1-20261028/light-final.log": "5b5b55cc783746661f814d529a4e58e4205afa8336223afec263fc183812afd9",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed.log": "ad8c5d1215c83dd06401563ff76db7104f7a96e62592f8b4360b8f27a29eb0dd",
+    ".tmp/flow04b1r2b1-20261028/dark-final.xml": "54f7ef00d3f8d40455729d7ddc223ec6cd742598ab976a32831b4596e169158c",
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed.xml": "fd3167f35b833ad6aaacc00323a499618d2684a4145b01b5217687f016443014",
+    ".tmp/flow04b1r2b1-20261028/dark.xml": "15fbd32ca320619b7e19c66abea421a946450329f04dad6566a940813dbe6859",
+    ".tmp/flow04b1r2b1-20261028/light-final.xml": "23a1aa4253744696f781334b657f78d2ce9abf804604f63c9967945eb750096d",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed.xml": "ada255c8827cc3d382ab779c443e2f23053faf35e0e55c4ea9363b814fdfc2ff",
+    ".tmp/flow04b1r2b1-20261028/image_data_editor.before.py": "9dac6d7f02b7ef3de219364567f0dcbd187ca7d6b635b38fac159c14010ef971",
+    ".tmp/flow04b1r2b1-20261028/SCOPE.json": "03fc57249e0be51c951d462e928ff0807f9dadad2e6f90478d1ac1e5ce6c62d1",
+    ".tmp/flow04b1r2b1-20261028/check-plan.json": "ad711eb23ec5b118f09269f2858bc69b968abddecfacfb08f14927a50a67f55c",
+    "docs/patches/FLOW-04B1R2B1-editor.patch": "10ee8b2088b5398d69dc86a68a02cbcc437be8e522ff4f25319173938159fefd"
+  },
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "## Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "## States, accessibility, and layout"
+    }
+  ],
+  "states": [
+    {
+      "name": "dark-reviewed-01-coordinated-wait-cancel",
+      "capture_pins": {
+        ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/01-coordinated-wait-cancel.png": "9060b6a9fff89edb11a2a0e024f3f35262255efe8eec42adf84168fa96cd49ca"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080 source prepared editor",
+      "answers": {
+        "purpose": "Exact white footwear review, saved-image/knowledge phase, elapsed/activity; Cancel Review keeps editor while Cancel Review and Close requests drain then normal closure.",
+        "terms": "Exact white footwear review, saved-image/knowledge phase, elapsed/activity; Cancel Review keeps editor while Cancel Review and Close requests drain then normal closure.",
+        "next_action": "Exact white footwear review, saved-image/knowledge phase, elapsed/activity; Cancel Review keeps editor while Cancel Review and Close requests drain then normal closure.",
+        "consequences": "Exact white footwear review, saved-image/knowledge phase, elapsed/activity; Cancel Review keeps editor while Cancel Review and Close requests drain then normal closure.",
+        "progress": "Exact white footwear review, saved-image/knowledge phase, elapsed/activity; Cancel Review keeps editor while Cancel Review and Close requests drain then normal closure.",
+        "completion": "Exact white footwear review, saved-image/knowledge phase, elapsed/activity; Cancel Review keeps editor while Cancel Review and Close requests drain then normal closure.",
+        "recovery": "Exact white footwear review, saved-image/knowledge phase, elapsed/activity; Cancel Review keeps editor while Cancel Review and Close requests drain then normal closure.",
+        "primary_action": "Exact white footwear review, saved-image/knowledge phase, elapsed/activity; Cancel Review keeps editor while Cancel Review and Close requests drain then normal closure.",
+        "action_placement": "Exact white footwear review, saved-image/knowledge phase, elapsed/activity; Cancel Review keeps editor while Cancel Review and Close requests drain then normal closure.",
+        "action_label_outcome": "Exact white footwear review, saved-image/knowledge phase, elapsed/activity; Cancel Review keeps editor while Cancel Review and Close requests drain then normal closure.",
+        "action_reason": "Exact white footwear review, saved-image/knowledge phase, elapsed/activity; Cancel Review keeps editor while Cancel Review and Close requests drain then normal closure.",
+        "secondary_distinction": "Exact white footwear review, saved-image/knowledge phase, elapsed/activity; Cancel Review keeps editor while Cancel Review and Close requests drain then normal closure.",
+        "keyboard_scaling": "Full keyboard/scaling review remains open.",
+        "visual_clutter": "Exact white footwear review, saved-image/knowledge phase, elapsed/activity; Cancel Review keeps editor while Cancel Review and Close requests drain then normal closure."
+      },
+      "first_run_semantics": "Checking current fact, not claiming prior checks or a completed save during observation.",
+      "verdict": "partial",
+      "confusions": [
+        "F1 hierarchy/occurrence/light disabled-chip contrast",
+        "Final post-choice observation and Save latency unqualified"
+      ]
+    },
+    {
+      "name": "light-reviewed-01-coordinated-wait-cancel",
+      "capture_pins": {
+        ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/01-coordinated-wait-cancel.png": "1b1913f265340febd33c2146f5e518bfdcc5f2c3922df2560a4f4ce00abcfb54"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080 source prepared editor",
+      "answers": {
+        "purpose": "Same fixed wait scope/actions are legible; disabled selected chip has poor light-theme contrast, owned by F1/B2.",
+        "terms": "Same fixed wait scope/actions are legible; disabled selected chip has poor light-theme contrast, owned by F1/B2.",
+        "next_action": "Same fixed wait scope/actions are legible; disabled selected chip has poor light-theme contrast, owned by F1/B2.",
+        "consequences": "Same fixed wait scope/actions are legible; disabled selected chip has poor light-theme contrast, owned by F1/B2.",
+        "progress": "Same fixed wait scope/actions are legible; disabled selected chip has poor light-theme contrast, owned by F1/B2.",
+        "completion": "Same fixed wait scope/actions are legible; disabled selected chip has poor light-theme contrast, owned by F1/B2.",
+        "recovery": "Same fixed wait scope/actions are legible; disabled selected chip has poor light-theme contrast, owned by F1/B2.",
+        "primary_action": "Same fixed wait scope/actions are legible; disabled selected chip has poor light-theme contrast, owned by F1/B2.",
+        "action_placement": "Same fixed wait scope/actions are legible; disabled selected chip has poor light-theme contrast, owned by F1/B2.",
+        "action_label_outcome": "Same fixed wait scope/actions are legible; disabled selected chip has poor light-theme contrast, owned by F1/B2.",
+        "action_reason": "Same fixed wait scope/actions are legible; disabled selected chip has poor light-theme contrast, owned by F1/B2.",
+        "secondary_distinction": "Same fixed wait scope/actions are legible; disabled selected chip has poor light-theme contrast, owned by F1/B2.",
+        "keyboard_scaling": "Full keyboard/scaling review remains open.",
+        "visual_clutter": "Same fixed wait scope/actions are legible; disabled selected chip has poor light-theme contrast, owned by F1/B2."
+      },
+      "first_run_semantics": "Checking current fact, not claiming prior checks or a completed save during observation.",
+      "verdict": "partial",
+      "confusions": [
+        "F1 hierarchy/occurrence/light disabled-chip contrast",
+        "Final post-choice observation and Save latency unqualified"
+      ]
+    },
+    {
+      "name": "light-reviewed-06-coordinated-reopened",
+      "capture_pins": {
+        ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/06-coordinated-reopened.png": "a0da99df370b7df80857d066bcc6861f184c138607dd995f3e7920123619007f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080 source prepared editor",
+      "answers": {
+        "purpose": "White boots is visible after native reload; No Changes to Save. Original scope authority verified by assertions; general heading/Set Context hierarchy remains F1.",
+        "terms": "White boots is visible after native reload; No Changes to Save. Original scope authority verified by assertions; general heading/Set Context hierarchy remains F1.",
+        "next_action": "White boots is visible after native reload; No Changes to Save. Original scope authority verified by assertions; general heading/Set Context hierarchy remains F1.",
+        "consequences": "White boots is visible after native reload; No Changes to Save. Original scope authority verified by assertions; general heading/Set Context hierarchy remains F1.",
+        "progress": "White boots is visible after native reload; No Changes to Save. Original scope authority verified by assertions; general heading/Set Context hierarchy remains F1.",
+        "completion": "White boots is visible after native reload; No Changes to Save. Original scope authority verified by assertions; general heading/Set Context hierarchy remains F1.",
+        "recovery": "White boots is visible after native reload; No Changes to Save. Original scope authority verified by assertions; general heading/Set Context hierarchy remains F1.",
+        "primary_action": "White boots is visible after native reload; No Changes to Save. Original scope authority verified by assertions; general heading/Set Context hierarchy remains F1.",
+        "action_placement": "White boots is visible after native reload; No Changes to Save. Original scope authority verified by assertions; general heading/Set Context hierarchy remains F1.",
+        "action_label_outcome": "White boots is visible after native reload; No Changes to Save. Original scope authority verified by assertions; general heading/Set Context hierarchy remains F1.",
+        "action_reason": "White boots is visible after native reload; No Changes to Save. Original scope authority verified by assertions; general heading/Set Context hierarchy remains F1.",
+        "secondary_distinction": "White boots is visible after native reload; No Changes to Save. Original scope authority verified by assertions; general heading/Set Context hierarchy remains F1.",
+        "keyboard_scaling": "Full keyboard/scaling review remains open.",
+        "visual_clutter": "White boots is visible after native reload; No Changes to Save. Original scope authority verified by assertions; general heading/Set Context hierarchy remains F1."
+      },
+      "first_run_semantics": "Checking current fact, not claiming prior checks or a completed save during observation.",
+      "verdict": "partial",
+      "confusions": [
+        "F1 hierarchy/occurrence/light disabled-chip contrast",
+        "Final post-choice observation and Save latency unqualified"
+      ]
+    }
+  ],
+  "delayed_phases": [
+    {
+      "name": "dark-reviewed-01-coordinated-wait-cancel",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual footer capture and 1.1s controlled worker barrier; active Qt heartbeat",
+      "phase_scope_before_wait": "Binding names exact source fact and phase before dispatch",
+      "elapsed_evidence": "Elapsed 1s appears during controlled wait",
+      "activity_evidence": "Stock moving activity remains visible; test processes Qt while worker is held",
+      "responsiveness": "tests/test_editor_refinement_observation.py::test_delayed_initial_read_paints_and_retains_cancel_close",
+      "cancellation": "tests/test_editor_refinement_observation.py::test_delayed_initial_read_paints_and_retains_cancel_close",
+      "failure_retry": "tests/test_editor_refinement_observation.py::test_failure_explicit_retry_then_original_scoped_save_reopen",
+      "completion": "tests/test_editor_refinement_observation.py::test_failure_explicit_retry_then_original_scoped_save_reopen"
+    },
+    {
+      "name": "light-reviewed-01-coordinated-wait-cancel",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual footer capture and 1.1s controlled worker barrier; active Qt heartbeat",
+      "phase_scope_before_wait": "Binding names exact source fact and phase before dispatch",
+      "elapsed_evidence": "Elapsed 1s appears during controlled wait",
+      "activity_evidence": "Stock moving activity remains visible; test processes Qt while worker is held",
+      "responsiveness": "tests/test_editor_refinement_observation.py::test_delayed_initial_read_paints_and_retains_cancel_close",
+      "cancellation": "tests/test_editor_refinement_observation.py::test_delayed_initial_read_paints_and_retains_cancel_close",
+      "failure_retry": "tests/test_editor_refinement_observation.py::test_failure_explicit_retry_then_original_scoped_save_reopen",
+      "completion": "tests/test_editor_refinement_observation.py::test_failure_explicit_retry_then_original_scoped_save_reopen"
+    }
+  ],
+  "untested_states": [
+    "final post-decision asynchronous staging",
+    "large-catalog preparation and related refresh",
+    "full ordered novice/keyboard/scaling review",
+    "owner shutdown/parent destruction",
+    "guarded save responsiveness"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary coordinator",
+    "finding": "Initial prepared-editor read candidate qualified by focused source tests; full journey NOT ACCEPTED.",
+    "report_pins": {
+      "docs/EDITOR_INITIAL_OBSERVATION_EVALUATION.md": "f2b7f20e2b698ece864fe6b4f4c759e3a53dc49bcb3b4a2b915dfc53d043cb8d"
+    },
+    "reviewed_pins_sha256": "0a78049b6fd7e418c428ed054e2060fb15504d362088385269a4617786011c49"
+  },
+  "checks": {
+    "dark-reviewed": "25 passed in 10.10s",
+    "light-reviewed": "25 passed in 9.89s",
+    "recovery": "zero-context inverse applied to scratch restored exact original editor bytes; live source unchanged",
+    "navigation": "686 existing shared-map findings; own new references clean; .tmp/flow04b1r2b1-20261028/map-check.log"
+  },
+  "selection": {
+    "selected": "R2B1 connected initial observation",
+    "next": "FLOW-04B1R2B2",
+    "held": [
+      "C3A explicit execution hold",
+      "FLOW-01B1F native evidence",
+      "FLOW-02 package",
+      "07B application",
+      "08C relay",
+      "10B distribution"
+    ]
+  },
+  "source_bridge": {
+    "before_sha256": "9dac6d7f02b7ef3de219364567f0dcbd187ca7d6b635b38fac159c14010ef971",
+    "after_sha256": "1dae27c104eb5943cb00bb3842981d131bd26d1bf9bace6fb386ef2e50035af9",
+    "patch": "docs/patches/FLOW-04B1R2B1-editor.patch",
+    "editor_staged": false,
+    "reason": "Preserve substantial preexisting dirty native foundation; commit exact owned bridge artifact instead"
+  },
+  "public_push": false,
+  "retained_fixture_operations": false,
+  "app_update": "up_to_date 26.1023.50603 build22391",
+  "execution_pins": {
+    "docs/patches/FLOW-04B1R2B1-execution.json": "72e6dbe624653a6da608719720d5d715f43e93c7eda27fc3cd6f595146838332"
+  }
+}

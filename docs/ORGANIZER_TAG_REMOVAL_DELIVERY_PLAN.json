@@ -1,0 +1,116 @@
+{
+  "owner": "REL-02P1D",
+  "implementation_child": "REL-02P1D1",
+  "status": "Frozen Plan complete;D1 bounded public-host removal runtime package delivered0.4.16;actual global/native/full-journey and private source parity remain open",
+  "component": "collectigen.media-organizer",
+  "baseline": {
+    "version": "0.4.15-alpha.1",
+    "source_commit": "f6973bfdf4a42f4283919eee730085ad678727ed",
+    "runtime_sha256": "c7799e6f07ab36cba9dc04bfa60ce0dfef6ee96355885e974a99ce975c2c2b39",
+    "source_archive_sha256": "0b561175a00a3a27f2ea39645d6d2f54b5873ccacc9c1914f96794433b02161d",
+    "qualification_receipt": "docs/patches/REL-02P1C1-tag-batch-delivery.json",
+    "reuse": "Immutable prior signature/inventory/lifecycle/feed/README qualification retained at original scope;no campaign rerun."
+  },
+  "completed_fix_commit": "8d78eae1b2cd3de77efffda6c611f7408942b14a",
+  "source_pins": {
+    "qt_app/image_tag_removal_dialog.py": {
+      "public_sha256": "0cac04cf8cfeee5e2497ec6a711077d6e2f693649174b59c31e40dd0871e9c3c",
+      "completed_source_sha256": "7d60534844b2517025bd4f629fac0b15aa669a7db1423aa1a80530345166008e"
+    },
+    "qt_app/category_workspace.py": {
+      "public_sha256": "3bfcbd81fcbd32c48ab248ecb3c3f49f8d709fb71426cf736e1431d1bbec37c3",
+      "completed_source_sha256": "010c9af864a51ad0a973b46cfb2afe2ca30c5d62a41e6b8e68bd2c420ccd73d8"
+    },
+    "qt_app/history_task_lifetime.py": {
+      "public_sha256": "b81b77917dda0784294b1654682bb6216d1a8081a3dd895d660ccb302823ec74",
+      "completed_source_sha256": "b81b77917dda0784294b1654682bb6216d1a8081a3dd895d660ccb302823ec74"
+    },
+    "qt_app/workers.py": {
+      "public_sha256": "7b0df8b344fa853876412a6b2ea209af65974945286bc590402942bfd40be991",
+      "completed_source_sha256": "5e21f72fa0e60c482650ceb0ae3c7fc33f3b03255017ce3134ac032a02f95d9e"
+    },
+    "core/background_jobs.py": {
+      "public_sha256": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+      "completed_source_sha256": "b12b3cf2b1e7d9dfd56dd6d70e19d15ce969fbdf7ee2fad4e42952c8204d2440"
+    },
+    "qt_app/knowledge_page.py": {
+      "public_sha256": "a7ae44983c5e0554071f1047641fc4c3f61ed0726d09ba51980d6ad01f16b964",
+      "completed_source_sha256": "7197278b700a5f832b162a2ea0e0d401216f40b407a34551b861a999688642da"
+    }
+  },
+  "caller": {
+    "path": "qt_app/category_workspace.py",
+    "symbol": "CategoryWorkspace._remove_membership_tags",
+    "ast_sha256": "8833ab4611b4417a4317f10716e68245b3264aa2bbf15c46d298a8fea9f8ca4f",
+    "relay": "Add only manager=self.job_manager to original removal constructor. KnowledgePage already relays its existing state.jobs through _background_jobs;no new manager or fallback pool."
+  },
+  "runtime_gap": "Removal still runs CancelableProgressCallTask and clears task/notifies on terminal delivery;completed stock scope/receipt return custody is not in this public dialog. This is a runtime delta,not a test-only cohort.",
+  "owned_runtime_paths": [
+    "qt_app/image_tag_removal_dialog.py",
+    "qt_app/category_workspace.py"
+  ],
+  "unchanged_dependencies": [
+    "qt_app/history_task_lifetime.py",
+    "qt_app/workers.py",
+    "core/background_jobs.py",
+    "qt_app/knowledge_page.py"
+  ],
+  "source_port": "Reuse exact stock HistoryTaskLifetime already shipped in0.4.15 and existing coordinator/adapter. Preserve public FeedbackEnabledDialog,original widgets,service preview/apply algorithms,writer/recovery/global Tag authority and all other Category methods. Adapt applicable owner/reentry guards;exclude absent Learning/help/note source. Do not copy the mixed private Category file.",
+  "return_contract": [
+    "No terminal signal alone clears original task,returns dialog or emits background_work_finished before exact managed scope drain. Preserve original raw saved effects,History/operation identity and partial outcomes through cancellation/error.",
+    "Preserve actual delivered-result/notification ordering and exactly-once return using the completed source counter pattern. Caller may enter existing global removal only after its original accepted+completed result;do not manufacture a new destructive intent.",
+    "Keep missing/undisplayed returns owned with no retry. Preparing History is inert-scoped first;factory reentry/error/owner drift cannot submit a successor. Missing manager refuses before History/service.",
+    "Apply the settled0.4.15busy/held cue rules:show actual busy phase,retain original cancellation and disable held Close. Review both themes;route independent layout findings to existingUX-01."
+  ],
+  "parent_boundary": "Original Category try/finally removes its tracked dialog and emits tag_removal_finished on exec return. Constructor relay only is admitted here. Raw unapproved native/base exec exits,physical retirement and actual global Tag transactions are not qualified by source tests;G66B2S/G83C and original actual/native gates remain open.",
+  "frozen_checks": [
+    "Static clean two-path public closure and exact unchanged stock helper/coordinator/service/writer/native controls",
+    "Generated preview/apply raw return versus managed drain across complete/cancel/failure;all dialog result/Close/Escape routes;no duplicate service,return or background notification",
+    "Original Category constructor relay and accepted+completed consumer gate;no actual global Tag/session/image/history operation",
+    "History factory reentry/error/context drift,missing/unconfirmed admission,missing/undisplayed return and deliberate recovery choice with synthetic services/managers;real in-memory Python worker scope only",
+    "Generated light/dark busy/held/complete/partial-result states reviewed as component evidence;normal parent/global/native/novice acceptance stays incomplete",
+    "Existing builder,exact source/native correspondence,approved signer custody,signed inventory/notes/checksums;authenticated0.4.15prior artifact,guarded isolated idle lifecycle and stock new/stale/rollback",
+    "Publish/read back exact GitHub assets,anonymous download signature/hash/feed/admission,applicable CI and main/moduleREADME release/download/checksum links with anonymous default readback"
+  ],
+  "execution_context": "Use the original guarded idle-host driver in the permitted host execution context qualified for0.4.15. Retain restricted-context missing-ExifTool evidence;do not repeat passing campaigns or invent a native probe to bypass a failure.",
+  "version_rule": "Allocate next compatible patch only when the two-file runtime delta is admitted;no version for planning,evidence or retries.",
+  "stock_reuse": [
+    "Shipped HistoryTaskLifetime",
+    "Shipped CoordinatedCallTask/BackgroundExecutionScope",
+    "Original Category/Knowledge manager relay",
+    "Existing component exporter/builder/trust/update/recovery/publication workflow"
+  ],
+  "product_fit": "Retain original Tag-removal saved-effect and parent return authority through scoped work without changing global Tag deletion,writers or recovery custody.",
+  "selection": {
+    "selected": "Next independently missing completed removal custody delta after deliveredTag-batch15;one original caller and stock dependencies identified",
+    "SUITE-05B": "Originalwhole-journeyreview",
+    "SUITE-08C": "Same-ownerproducerrelay",
+    "BUG-295": "Originalmulti-store/nativegate",
+    "BUG-311": "MixedAppStateowneroutsidehandoff",
+    "G80C": "Originalrepresentativevisible/actual/novicecriteria,not another passing source campaign",
+    "C3A": "Explicitblocked/no-probe/no-fixturehold"
+  },
+  "deduplication": "ExistingG80handoff owns removal source. BUG-281 is resolved video-preview shutdown notification,not this image-removal dialog;no duplicate bug created.",
+  "routing": "Single coordinator;no agents",
+  "ownership": "Completed removal dialog clean in HEAD/8d78eae1;only isolated public class and one existing caller keyword admitted. Unrelated dirty Category/other source preserved;no ownership handoff required.",
+  "exclusions": "No actual global Tag/image/history/session/restore/reset operation,private/default/LocalOnly data,Root/Reader/native probe,C3A/retained-fixture access,new updater or unattended install/restart. No signing-key access/build/publication in Plan.",
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "validation": "Passed:qualified0.4.15source archive/direct-file identities,completed8d78eae1pins and clean removal source,stock-helper reuse,182canonicaljoins/counts,twoMarkdownaudits and grouped inverse unrelated-work preservation. No application/native/package campaign rerun.",
+  "owned_paths": [
+    "docs/ROADMAP.md",
+    "docs/SUITE_PENDING_DELIVERY.json",
+    "docs/SUITE_PENDING_DELIVERY.md",
+    "docs/ORGANIZER_TAG_REMOVAL_DELIVERY_PLAN.json"
+  ],
+  "post_evaluation": {
+    "delivered_version": "0.4.16-alpha.1",
+    "source_commit": "23870d3ded5fd138c27932aa36cda866d893e473",
+    "receipt": "docs/patches/REL-02P1D1-tag-removal-delivery.json",
+    "qualification": "30memorycases/eightcomponentframes,exact signed artifact/source,idle startup/save/reopen/Close,stock prior/new/stale/rollback,anonymous assets/feed/CI disposition/defaultREADMEreadback",
+    "limits": "Actual global Tag/image/history mutations/recovery,parent/native retirement,Learning/native/DPI/AT/liveManager/novice remain open;no new probe or C3A/fixture activity."
+  }
+}

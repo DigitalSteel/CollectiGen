@@ -1,0 +1,747 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01H15",
+  "parent": "LRN-01H",
+  "phase": "bounded static Evaluate complete",
+  "evaluated_head": "dbda7161842c6f199da0ca6a0e7241538e5e678d",
+  "prior_snapshot": "docs/LEARNING_CONTEXT_PROGRESS_CURRENT.json",
+  "counts": {
+    "infrastructure": 10,
+    "known_source_join": 109,
+    "retained_legacy": 2,
+    "explicit_hold": 2,
+    "unreviewed": 70
+  },
+  "partitions": {
+    "infrastructure": [
+      "qt_app.components.ContextHelpDialog",
+      "qt_app.components.FooterProgressDialog",
+      "qt_app.dialog_lifetime.LearningOwnerDialog",
+      "qt_app.generation_setup_save.SetupSaveDialog",
+      "qt_app.learning_help_search.LearningHelpSearchDialog",
+      "qt_app.learning_library_dialog.LearningLibraryDialog",
+      "qt_app.learning_library_dialog.LearningTopicReader",
+      "qt_app.modal_feedback.FeedbackEnabledDialog",
+      "qt_app.model_resource_dialog.ModelResourceDialog",
+      "qt_app.status_notifications.FooterMessageBox"
+    ],
+    "known_source_join": [
+      "qt_app.ai_evaluation_dialog.AIBaselineEvaluationDialog",
+      "qt_app.automation_page.ProjectionRuleRepairDialog",
+      "qt_app.automation_page.ReusableValueEditorDialog",
+      "qt_app.automation_page.RuleEditorDialog",
+      "qt_app.automation_page.RuleIntentMigrationDialog",
+      "qt_app.bug_report_dialog.BugReportDialog",
+      "qt_app.bug_report_dialog.BugReportPrivacyDialog",
+      "qt_app.bug_report_dialog.FeedbackArchiveDialog",
+      "qt_app.capability_manager_dialog.CapabilityManagerDialog",
+      "qt_app.category_base_discovery_dialog.CategoryBaseDiscoveryDialog",
+      "qt_app.category_workspace.CategoryBroaderTagResetDialog",
+      "qt_app.category_workspace.CategoryCreationDialog",
+      "qt_app.category_workspace.CategoryDetailsDialog",
+      "qt_app.character_record_editor.CharacterSourcePickerDialog",
+      "qt_app.character_tag_bridge_dialog.CharacterTagBridgeDialog",
+      "qt_app.command_bar.CommandSearchDialog",
+      "qt_app.concept_group_dialog.ConceptGroupDialog",
+      "qt_app.conflict_review_dialog.ConflictReviewDialog",
+      "qt_app.conflict_rule_workspace.ConflictRuleWorkspaceDialog",
+      "qt_app.dataset_page._ExceptionDialog",
+      "qt_app.dataset_page._ImageTagMaintenanceDialog",
+      "qt_app.dataset_page._ProjectionBatchDialog",
+      "qt_app.dataset_page._TrainingTXTExportDialog",
+      "qt_app.default_overrides_dialog.DefaultOverridesDialog",
+      "qt_app.dependency_dialog.DependencyDialog",
+      "qt_app.dependency_dialog.WdSetupSelectionDialog",
+      "qt_app.description_exclusions_dialog.DescriptionExclusionsDialog",
+      "qt_app.downstream_review_dialog.DownstreamReviewDialog",
+      "qt_app.duplicate_finder_dialog.DistinctHistoryDialog",
+      "qt_app.duplicate_finder_dialog.DuplicateFinderDialog",
+      "qt_app.duplicate_preflight_dialog.DuplicatePreflightDialog",
+      "qt_app.export_profile_dialog.ExportProfileManagerDialog",
+      "qt_app.external_evidence_import_dialog.ExternalEvidenceImportDialog",
+      "qt_app.folder_locations.FolderLocationsDialog",
+      "qt_app.generation_character_setup_dialog.CharacterOutfitSetupDialog",
+      "qt_app.generation_character_setup_dialog.SuggestionSourcePreviewDialog",
+      "qt_app.generation_dialog.GenerationDialog",
+      "qt_app.generation_experiment_dialog.GenerationExperimentDialog",
+      "qt_app.generation_finishing_dialog.GenerationFinishingDialog",
+      "qt_app.generation_image_setup_dialog.ImageGenerationSetupDialog",
+      "qt_app.generation_image_setup_dialog._SavedTextPartDialog",
+      "qt_app.generation_manual_setup_dialog.ManualGenerationSetupDialog",
+      "qt_app.generation_mask_dialog.GenerationMaskDialog",
+      "qt_app.generation_prompt_templates_dialog.GenerationPromptTemplatesDialog",
+      "qt_app.generation_recipe_dialog.GenerationRecipeDialog",
+      "qt_app.generation_regions_dialog.GenerationRegionsDialog",
+      "qt_app.generation_saved_work_dialog.SavedGenerationWorkDialog",
+      "qt_app.generation_saved_work_dialog.SetupExportReviewDialog",
+      "qt_app.generation_setup_source_dialog.GenerationSetupSourceDialog",
+      "qt_app.guided_review_dialog.GuidedTagReviewDialog",
+      "qt_app.history_versions_dialog.HistoryVersionsDialog",
+      "qt_app.history_workspace_dialog.HistoryWorkspaceDialog",
+      "qt_app.image_change_goal_dialog.ImageChangeGoalDialog",
+      "qt_app.image_data_editor.CharacterOwnershipDialog",
+      "qt_app.image_data_editor.ImageContextAssignmentDialog",
+      "qt_app.image_data_editor.ImageDataEditor",
+      "qt_app.image_data_editor.ImageRecordRecoveryDialog",
+      "qt_app.ingest_add_batch_dialog.SavedAddBatchDialog",
+      "qt_app.ingest_import_dialog.IngestImportPreviewDialog",
+      "qt_app.joy_quality_dialog.JoyCaptionQualityDialog",
+      "qt_app.knowledge_maintenance.KnowledgeSafeFixReviewDialog",
+      "qt_app.knowledge_pack_dialog.KnowledgePackExportDialog",
+      "qt_app.knowledge_page.AddTagToCategoryDialog",
+      "qt_app.knowledge_page.ModifierCompatibilityBatchPreviewDialog",
+      "qt_app.knowledge_page.ModifierCompatibilityDialog",
+      "qt_app.knowledge_page.ModifierValueScopeDialog",
+      "qt_app.knowledge_page.TagCategoryChangeDialog",
+      "qt_app.knowledge_promotion_dialog.KnowledgePromotionDialog",
+      "qt_app.library_move_dialog.LibraryMovePreviewDialog",
+      "qt_app.library_profile_dialog.LibraryDestinationDialog",
+      "qt_app.library_profile_dialog.LibraryProfileDialog",
+      "qt_app.library_profile_dialog.LibraryScopeDialog",
+      "qt_app.media_library_dialog.MediaLibraryDialog",
+      "qt_app.metadata_backup_dialog.MetadataBackupPlanDialog",
+      "qt_app.metadata_backup_dialog.MetadataBackupProtectionDialog",
+      "qt_app.metadata_backup_dialog.MetadataBackupResultDialog",
+      "qt_app.model_artwork_dialog.ModelArtworkDialog",
+      "qt_app.model_cache_dialog.ModelCacheDialog",
+      "qt_app.model_companion_readiness_dialog.ModelCompanionReadinessDialog",
+      "qt_app.model_import_plan_dialog.ModelImportPlanDialog",
+      "qt_app.model_import_plan_dialog.SavedModelImportPicker",
+      "qt_app.model_import_plan_dialog.SplitModelImportChoiceDialog",
+      "qt_app.model_selector_dialog.ModelSelectorDialog",
+      "qt_app.model_usage_dialog.ModelUsageDialog",
+      "qt_app.model_workflow_guidance_dialog.ModelWorkflowGuidanceDialog",
+      "qt_app.model_workspace_dialog.ExactModelCopyDialog",
+      "qt_app.model_workspace_dialog.KnownModelFoldersDialog",
+      "qt_app.model_workspace_dialog.ModelWorkspaceDialog",
+      "qt_app.model_workspace_dialog.SelectedModelFilesDialog",
+      "qt_app.preferred_caption_preparation_dialog.PreferredCaptionPreparationDialog",
+      "qt_app.problems_dialog.ProblemsDialog",
+      "qt_app.reusable_value_migration_dialog.ReusableValueAuthorityDecisionDialog",
+      "qt_app.reusable_value_migration_dialog.ReusableValueMigrationPreviewDialog",
+      "qt_app.reusable_value_migration_dialog.ReusableValueSemanticReviewDialog",
+      "qt_app.source_correction_dialog.SourceCorrectionPlanDialog",
+      "qt_app.source_correction_dialog.SourceCorrectionProtectionDialog",
+      "qt_app.source_correction_dialog.SourceCorrectionResultDialog",
+      "qt_app.swarm_setup_file_dialog.SwarmSetupFileDialog",
+      "qt_app.training_anima_dialog.AnimaTrainingDialog",
+      "qt_app.training_candidate_plan_dialog.TrainingCandidateOverrideDialog",
+      "qt_app.training_candidate_plan_dialog.TrainingPermissionDispositionDialog",
+      "qt_app.training_candidate_plan_dialog.TrainingPlanDraftPickerDialog",
+      "qt_app.training_candidate_plan_dialog.TrainingPresetPreviewDialog",
+      "qt_app.training_candidate_plan_dialog.TrainingRecommendationRestoreDialog",
+      "qt_app.training_checkpoint_export_dialog.TrainingCheckpointExportDialog",
+      "qt_app.training_evaluation_dialog.TrainingEvaluationDialog",
+      "qt_app.training_history_dialog.TrainingHistoryDialog",
+      "qt_app.training_restore_dialog.TrainingRestoreDialog",
+      "qt_app.training_validation_dialog.TrainingValidationDialog"
+    ],
+    "retained_legacy": [
+      "qt_app.character_reference_dialog.CharacterReferenceDialog",
+      "qt_app.library_profile_dialog.LibraryOpenDialog"
+    ],
+    "explicit_hold": [
+      "qt_app.completed_pack_restore_dialog.CompletedPackRestoreDialog",
+      "qt_app.organizer_prompt_dialog.OrganizerPromptDialog"
+    ],
+    "unreviewed": [
+      "qt_app.ai_run_dialog.RunAIDialog",
+      "qt_app.category_workspace.TagIdentityMergeDialog",
+      "qt_app.character_record_editor.CharacterRecordEditorDialog",
+      "qt_app.image_format_details.ImageFormatDetailsDialog",
+      "qt_app.image_tag_batch_dialog.ImageTagBatchDialog",
+      "qt_app.image_tag_removal_dialog.ImageTagRemovalDialog",
+      "qt_app.ingest_page._AddRecoveryReviewDialog",
+      "qt_app.knowledge_pack_dialog.KnowledgePackImportDialog",
+      "qt_app.knowledge_page._TagDetailsDialog",
+      "qt_app.main_window.ReleaseNotesDialog",
+      "qt_app.model_relocation_dialog.ModelRelocationDialog",
+      "qt_app.onboarding_dialog.FirstRunSetupProgressDialog",
+      "qt_app.onboarding_dialog.OnboardingDialog",
+      "qt_app.preparation_impact_dialog.PreparationImpactDialog",
+      "qt_app.preparation_result_dialog.PreparationResultDialog",
+      "qt_app.recycle_bin_dialog.RecycleBinDialog",
+      "qt_app.relationship_workbench.RelationshipBatchPreviewDialog",
+      "qt_app.relationship_workbench.RelationshipWorkspaceDialog",
+      "qt_app.relationship_workspace.AllowedDetailsPolicyAuditDialog",
+      "qt_app.relationship_workspace.ModifierRoleDecisionDialog",
+      "qt_app.relationship_workspace.RelationshipMigrationReportDialog",
+      "qt_app.relationship_workspace.RelationshipWorkspaceDialog",
+      "qt_app.resolution_dialog.ResolutionDialog",
+      "qt_app.resolution_models_dialog.UpscalerModelsDialog",
+      "qt_app.rule_tag_editor.RuleTagPickerDialog",
+      "qt_app.startup_recovery.StartupRecoveryDialog",
+      "qt_app.swarm_companion_package_dialog.SwarmCompanionPackageDialog",
+      "qt_app.swarm_configuration_backup_dialog.SwarmConfigurationBackupDialog",
+      "qt_app.swarm_model_import_dialog.SwarmModelImportDialog",
+      "qt_app.swarm_model_paths_dialog.SwarmModelPathsDialog",
+      "qt_app.swarm_onboarding_dialog.SwarmOnboardingDialog",
+      "qt_app.swarm_preset_import_dialog.SwarmPresetImportDialog",
+      "qt_app.tag_alias_preflight_dialog.TagAliasPreflightDialog",
+      "qt_app.tag_appearance_editor.TagColorWorkspaceDialog",
+      "qt_app.tag_broader_discovery_dialog.TagBroaderDiscoveryDialog",
+      "qt_app.tag_details_host._SelectedCharacterDialog",
+      "qt_app.tag_identity_review.RemovedVocabularyDialog",
+      "qt_app.tag_identity_review.RetiredImageTagDialog",
+      "qt_app.tag_relationship_editor.TagReferencePickerDialog",
+      "qt_app.tag_template_builder_dialog.ForbiddenCombinationDialog",
+      "qt_app.tag_template_builder_dialog.TagTemplateBuilderDialog",
+      "qt_app.tag_template_discovery_dialog.TagTemplateDiscoveryDialog",
+      "qt_app.tag_template_expansion_dialog.TagTemplateExpansionDialog",
+      "qt_app.tag_template_organization_dialog.TagTemplateOrganizationDialog",
+      "qt_app.tag_template_policy_dialog.TagTemplatePolicyDialog",
+      "qt_app.training_adapter_preview_dialog.TrainingAdapterPreviewDialog",
+      "qt_app.training_candidate_plan_dialog.TrainingCandidateGoalDialog",
+      "qt_app.training_candidate_plan_dialog.TrainingCandidatePlanDialog",
+      "qt_app.training_candidate_plan_dialog.TrainingConfigurationDialog",
+      "qt_app.training_execution_setup_dialog.TrainingExecutionSetupDialog",
+      "qt_app.training_experiments_dialog.TrainingExperimentsDialog",
+      "qt_app.training_package_dialog.TrainingPackageComparisonDialog",
+      "qt_app.training_package_dialog.TrainingPackageDestinationDialog",
+      "qt_app.training_package_dialog.TrainingPackagePlanDialog",
+      "qt_app.training_package_dialog.TrainingPackageResultDialog",
+      "qt_app.training_page.TrainingRecoveryFinderDialog",
+      "qt_app.training_run_dialog.TrainingRunDialog",
+      "qt_app.training_setup_dialog.TrainingSetupDialog",
+      "qt_app.training_setup_resources_dialog.TrainingSetupResourcesDialog",
+      "qt_app.training_txt_export_dialog.TrainingTXTExportDestinationDialog",
+      "qt_app.training_txt_export_dialog.TrainingTXTExportPlanDialog",
+      "qt_app.training_workflow_controller._RegistrationReview",
+      "qt_app.update_dialog.UpdateAvailableDialog",
+      "qt_app.video_dependency_pack_dialog.VideoDependencyPackDialog",
+      "qt_app.video_finishing_dialog.VideoFinishingDialog",
+      "qt_app.video_generation_dialog.VideoGenerationDialog",
+      "qt_app.video_ingest_dialog.VideoIngestDialog",
+      "qt_app.video_preview_dialog.VideoPreviewDialog",
+      "qt_app.video_runtime_preparation_dialog.VideoRuntimePreparationDialog",
+      "qt_app.vocabulary_dialog.NewVocabularyDialog"
+    ]
+  },
+  "new_source_join_proofs": [
+    {
+      "identity": "qt_app.knowledge_maintenance.KnowledgeSafeFixReviewDialog",
+      "entries": [
+        {
+          "context": "safe-fix-review",
+          "topic_id": "learning:safe-fix-review",
+          "line": 39
+        }
+      ],
+      "class_AST_sha256": "e7664ee92ebc54a52dc5caa19251a9ff52f591852645c57feef2566fa004e32d",
+      "class_matches_HEAD": true,
+      "level": "static source declaration only"
+    },
+    {
+      "identity": "qt_app.knowledge_pack_dialog.KnowledgePackExportDialog",
+      "entries": [
+        {
+          "context": "knowledge-pack-export-review",
+          "topic_id": "learning:knowledge-pack-export-review",
+          "line": 78
+        }
+      ],
+      "class_AST_sha256": "fd55da3baa578fed4b11296818b60f55bd315b99bd8336c61cd514f109d1a10a",
+      "class_matches_HEAD": true,
+      "level": "static source declaration only"
+    },
+    {
+      "identity": "qt_app.knowledge_promotion_dialog.KnowledgePromotionDialog",
+      "entries": [
+        {
+          "context": "future-defaults-review",
+          "topic_id": "learning:future-defaults-review",
+          "line": 35
+        }
+      ],
+      "class_AST_sha256": "f51c48d3e5a4dcbe4a3df6413ad84f7e7b15a95d76e043cfe0a4d9096ab8da1a",
+      "class_matches_HEAD": true,
+      "level": "static source declaration only"
+    },
+    {
+      "identity": "qt_app.model_artwork_dialog.ModelArtworkDialog",
+      "entries": [
+        {
+          "context": "model-artwork",
+          "topic_id": "learning:model-artwork",
+          "line": 190
+        }
+      ],
+      "class_AST_sha256": "32051213a77385635094303d6ed97f413bd4bfe9bfa4ce0120265713bdc7d30c",
+      "class_matches_HEAD": true,
+      "level": "static source declaration only"
+    },
+    {
+      "identity": "qt_app.model_cache_dialog.ModelCacheDialog",
+      "entries": [
+        {
+          "context": "model-cache",
+          "topic_id": "learning:model-cache",
+          "line": 130
+        }
+      ],
+      "class_AST_sha256": "d31495dad2f54ef7e9b4a312a7f28f9db18682fe0cef4f62326ebc736c482fc3",
+      "class_matches_HEAD": true,
+      "level": "static source declaration only"
+    },
+    {
+      "identity": "qt_app.training_anima_dialog.AnimaTrainingDialog",
+      "entries": [
+        {
+          "context": "training-anima",
+          "topic_id": "learning:training-anima",
+          "line": 152
+        }
+      ],
+      "class_AST_sha256": "334438b476a584c65713c7fb8db762060ea78ad37cd221961b93536522063ac3",
+      "class_matches_HEAD": true,
+      "level": "static source declaration only"
+    },
+    {
+      "identity": "qt_app.training_checkpoint_export_dialog.TrainingCheckpointExportDialog",
+      "entries": [
+        {
+          "context": "training-checkpoint-export",
+          "topic_id": "learning:training-checkpoint-export",
+          "line": 45
+        }
+      ],
+      "class_AST_sha256": "9e6c06684d142aa2619387d794782757eb8d2acffe7a7c81d9423a554b1a5588",
+      "class_matches_HEAD": true,
+      "level": "static source declaration only"
+    },
+    {
+      "identity": "qt_app.training_evaluation_dialog.TrainingEvaluationDialog",
+      "entries": [
+        {
+          "context": "training-comparison",
+          "topic_id": "learning:training-comparison",
+          "line": 69
+        }
+      ],
+      "class_AST_sha256": "cf6c098ab19568704320051ef18d007196b6d9162e7e4589a02cef5c338adedf",
+      "class_matches_HEAD": true,
+      "level": "static source declaration only"
+    },
+    {
+      "identity": "qt_app.training_history_dialog.TrainingHistoryDialog",
+      "entries": [
+        {
+          "context": "training-saved-history",
+          "topic_id": "learning:training-saved-history",
+          "line": 79
+        }
+      ],
+      "class_AST_sha256": "02c0f96ea5b0cfc031d2ce9de7f9e6a931c707e4728a0ffafb4f7d8e22845b72",
+      "class_matches_HEAD": true,
+      "level": "static source declaration only"
+    },
+    {
+      "identity": "qt_app.training_restore_dialog.TrainingRestoreDialog",
+      "entries": [
+        {
+          "context": "training-retained-review",
+          "topic_id": "learning:training-retained-review",
+          "line": 47
+        }
+      ],
+      "class_AST_sha256": "ae68e9909193e8446c417d7d0adb14b1c9ac7d1ac5df43a78f9cbd3b675ddddb",
+      "class_matches_HEAD": true,
+      "level": "static source declaration only"
+    },
+    {
+      "identity": "qt_app.training_validation_dialog.TrainingValidationDialog",
+      "entries": [
+        {
+          "context": "training-validation",
+          "topic_id": "learning:training-validation",
+          "line": 124
+        }
+      ],
+      "class_AST_sha256": "10e396ef7953a4fc52001b86976e71e527f6c736bdb8cba2875e8026774e5e47",
+      "class_matches_HEAD": true,
+      "level": "static source declaration only"
+    }
+  ],
+  "consumer_only_or_dirty_nonjoins": [
+    {
+      "identity": "qt_app.knowledge_pack_dialog.KnowledgePackImportDialog",
+      "reason": "Consumer/source reference without direct whole-owner Help join;retain unreviewed."
+    }
+  ],
+  "metadata": {
+    "topics": 112,
+    "revision": "96",
+    "contexts": 105,
+    "later_topic_ids": [
+      "learning:safe-fix-review",
+      "learning:future-defaults-review",
+      "learning:knowledge-pack-export-review",
+      "learning:model-artwork",
+      "learning:model-cache",
+      "learning:training-checkpoint-export",
+      "learning:training-comparison",
+      "learning:training-validation",
+      "learning:training-anima",
+      "learning:training-retained-review",
+      "learning:training-saved-history"
+    ],
+    "all_contexts_and_links": "resolve"
+  },
+  "source_pins": {
+    "qt_app/knowledge_maintenance.py": "0486bc1de12d8d2ce295069f0098be863886615eb8dabc33201d1b2fe366fad8",
+    "qt_app/knowledge_pack_dialog.py": "e58ffa41284951d528abb6dd23fc15d63d06d6e43eaf16fccf23064fd011ecaa",
+    "qt_app/knowledge_promotion_dialog.py": "b2f190ec62fa1b35219fd7b991e40dfec188fbfda68de9ec9d7e0255872e767b",
+    "qt_app/model_artwork_dialog.py": "73dadef27fe39d99fb781a2714bb0bc05a42ed9a48fafa50015754e69bbcf215",
+    "qt_app/model_cache_dialog.py": "1d9b2b123e0714bb0fa4b297436a39e6fe6dd7fa56bc260c92f99ba1baa6f4b5",
+    "qt_app/training_anima_dialog.py": "304a915ab9064e9269b9242b1138c0f1d1c59be17eda9a129f6bf35e9b9bab2c",
+    "qt_app/training_checkpoint_export_dialog.py": "13b4c1ab02676cd38f6a0c3a2b927de6f588a92501156cc2440092469f954af1",
+    "qt_app/training_evaluation_dialog.py": "b6dc7aa7a0587db01c34e654a69ac843f38fdf134246002ff3f0fb59dc9c7a75",
+    "qt_app/training_history_dialog.py": "6c5a4a35e58ce5c4dc9fb47b0eefe803f9edeb53bd621158ee92fd3c4c2853ce",
+    "qt_app/training_restore_dialog.py": "9da401e45b85e78f66b6808cbb16960c0ecb057e47787a64ab7ce584a97771c2",
+    "qt_app/training_validation_dialog.py": "1f4ac6ada9d5b28d0015233516ecac4e74604f2758bbc1675b5eae802268ef78",
+    "docs/LEARNING_CONTEXT_PROGRESS_CURRENT.json": "551cd22b8cf2a6857ae4d807dd53b82ef0d0dde35c918942df6eaccbd97e9043",
+    "resources/learning/bundled_topics.json": "96a6d7c271a89486e0436af2e01d854cfd2ecc5658899dd692d79e5e4d9eb81a",
+    "qt_app/learning_help_search.py": "33d7eac3e64f04675b0ce287fdcaef185323ff58f5dbf032b53868ca9ae36dc6",
+    "qt_app/image_tag_batch_dialog.py": "b0b46932df0ed455d362bcba87dd36961423de2d289aa42589d23fc73c408499",
+    "qt_app/model_relocation_dialog.py": "cc17b4d51aa03a7c1826f373d5176feadb4ab38d6f12d9a84c23dc8bfdcbf88b",
+    "qt_app/preparation_impact_dialog.py": "4c2e3f3c653e2adc64201bd7dcc91ce0d0afdb382c2bb989badeb4fb29cc8275",
+    "qt_app/image_tag_removal_dialog.py": "0cac04cf8cfeee5e2497ec6a711077d6e2f693649174b59c31e40dd0871e9c3c",
+    "docs/LEARNING_IMAGE_TAG_BATCH_PLAN.json": "077ec078ba9a7122a61aeee03186d5dd279213d39fe50ffdd984bee489575d85"
+  },
+  "exclusions": [
+    "qt_app/completed_pack_restore_dialog.py",
+    "qt_app/image_format_details.py",
+    "qt_app/organizer_prompt_dialog.py",
+    "qt_app/tag_details_host.py"
+  ],
+  "selection_record": {
+    "G16": "Explicit unresolved source-owner hold;no takeover.",
+    "G48A/B,G49A,H9A,H11A": "Source/component implemented;normalentry/native/package/novice/font/AT andnamedactualacceptance remains unqualified. Existing sourcechecks not repeated.",
+    "G98C/D": "Exact actualsource/index/controller closure andnormalentry gates retained.",
+    "chats": "Only currentprojectchat active in read-only list;notLoaded otherchats do not release holds.",
+    "remaining_tracked_clean_candidates": [
+      {
+        "identity": "qt_app.image_tag_batch_dialog.ImageTagBatchDialog",
+        "path": "qt_app/image_tag_batch_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "held",
+        "owner": "LRN-01G80",
+        "blocker": "Exact shared worker producer source closure;the same CancelableProgressCallTask custody dependency covers batch addition/removal."
+      },
+      {
+        "identity": "qt_app.image_tag_removal_dialog.ImageTagRemovalDialog",
+        "path": "qt_app/image_tag_removal_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "held",
+        "owner": "LRN-01G80",
+        "blocker": "Exact shared worker producer source closure;the same CancelableProgressCallTask custody dependency covers batch addition/removal."
+      },
+      {
+        "identity": "qt_app.model_relocation_dialog.ModelRelocationDialog",
+        "path": "qt_app/model_relocation_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.preparation_impact_dialog.PreparationImpactDialog",
+        "path": "qt_app/preparation_impact_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.recycle_bin_dialog.RecycleBinDialog",
+        "path": "qt_app/recycle_bin_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.relationship_workbench.RelationshipBatchPreviewDialog",
+        "path": "qt_app/relationship_workbench.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.relationship_workbench.RelationshipWorkspaceDialog",
+        "path": "qt_app/relationship_workbench.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.relationship_workspace.AllowedDetailsPolicyAuditDialog",
+        "path": "qt_app/relationship_workspace.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.relationship_workspace.ModifierRoleDecisionDialog",
+        "path": "qt_app/relationship_workspace.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.relationship_workspace.RelationshipMigrationReportDialog",
+        "path": "qt_app/relationship_workspace.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.relationship_workspace.RelationshipWorkspaceDialog",
+        "path": "qt_app/relationship_workspace.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.resolution_dialog.ResolutionDialog",
+        "path": "qt_app/resolution_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.resolution_models_dialog.UpscalerModelsDialog",
+        "path": "qt_app/resolution_models_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.rule_tag_editor.RuleTagPickerDialog",
+        "path": "qt_app/rule_tag_editor.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.startup_recovery.StartupRecoveryDialog",
+        "path": "qt_app/startup_recovery.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.swarm_companion_package_dialog.SwarmCompanionPackageDialog",
+        "path": "qt_app/swarm_companion_package_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.swarm_configuration_backup_dialog.SwarmConfigurationBackupDialog",
+        "path": "qt_app/swarm_configuration_backup_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.swarm_model_import_dialog.SwarmModelImportDialog",
+        "path": "qt_app/swarm_model_import_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.swarm_model_paths_dialog.SwarmModelPathsDialog",
+        "path": "qt_app/swarm_model_paths_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.swarm_onboarding_dialog.SwarmOnboardingDialog",
+        "path": "qt_app/swarm_onboarding_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.swarm_preset_import_dialog.SwarmPresetImportDialog",
+        "path": "qt_app/swarm_preset_import_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.tag_alias_preflight_dialog.TagAliasPreflightDialog",
+        "path": "qt_app/tag_alias_preflight_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.tag_appearance_editor.TagColorWorkspaceDialog",
+        "path": "qt_app/tag_appearance_editor.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.tag_broader_discovery_dialog.TagBroaderDiscoveryDialog",
+        "path": "qt_app/tag_broader_discovery_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.tag_relationship_editor.TagReferencePickerDialog",
+        "path": "qt_app/tag_relationship_editor.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.tag_template_builder_dialog.ForbiddenCombinationDialog",
+        "path": "qt_app/tag_template_builder_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.tag_template_builder_dialog.TagTemplateBuilderDialog",
+        "path": "qt_app/tag_template_builder_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.tag_template_discovery_dialog.TagTemplateDiscoveryDialog",
+        "path": "qt_app/tag_template_discovery_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.tag_template_expansion_dialog.TagTemplateExpansionDialog",
+        "path": "qt_app/tag_template_expansion_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.tag_template_organization_dialog.TagTemplateOrganizationDialog",
+        "path": "qt_app/tag_template_organization_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.tag_template_policy_dialog.TagTemplatePolicyDialog",
+        "path": "qt_app/tag_template_policy_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.training_adapter_preview_dialog.TrainingAdapterPreviewDialog",
+        "path": "qt_app/training_adapter_preview_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.training_candidate_plan_dialog.TrainingCandidateGoalDialog",
+        "path": "qt_app/training_candidate_plan_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.training_candidate_plan_dialog.TrainingCandidatePlanDialog",
+        "path": "qt_app/training_candidate_plan_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.training_candidate_plan_dialog.TrainingConfigurationDialog",
+        "path": "qt_app/training_candidate_plan_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.training_execution_setup_dialog.TrainingExecutionSetupDialog",
+        "path": "qt_app/training_execution_setup_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.training_experiments_dialog.TrainingExperimentsDialog",
+        "path": "qt_app/training_experiments_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.training_page.TrainingRecoveryFinderDialog",
+        "path": "qt_app/training_page.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.training_run_dialog.TrainingRunDialog",
+        "path": "qt_app/training_run_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.training_setup_dialog.TrainingSetupDialog",
+        "path": "qt_app/training_setup_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.training_setup_resources_dialog.TrainingSetupResourcesDialog",
+        "path": "qt_app/training_setup_resources_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.training_txt_export_dialog.TrainingTXTExportDestinationDialog",
+        "path": "qt_app/training_txt_export_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.training_txt_export_dialog.TrainingTXTExportPlanDialog",
+        "path": "qt_app/training_txt_export_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.training_workflow_controller._RegistrationReview",
+        "path": "qt_app/training_workflow_controller.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.update_dialog.UpdateAvailableDialog",
+        "path": "qt_app/update_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.video_dependency_pack_dialog.VideoDependencyPackDialog",
+        "path": "qt_app/video_dependency_pack_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.video_finishing_dialog.VideoFinishingDialog",
+        "path": "qt_app/video_finishing_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.video_runtime_preparation_dialog.VideoRuntimePreparationDialog",
+        "path": "qt_app/video_runtime_preparation_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      },
+      {
+        "identity": "qt_app.vocabulary_dialog.NewVocabularyDialog",
+        "path": "qt_app/vocabulary_dialog.py",
+        "tracked_clean": true,
+        "eligibility": "Not established by file cleanliness;check existing canonical plan/technical dependency first."
+      }
+    ],
+    "next_action": "Inspect ModelRelocationDialog against existing roadmap/owner plans and exact original worker dependencies before creating any child or editing code. G80 already owns both image batch roles;do not replan them.",
+    "clean_filter_correction": "A clean leaf file alone does not establish readiness. Existing G80 plan was found before canonical child creation;no duplicate G99 task/plan or runtime edits were made.",
+    "reviewed_pending_not_source_joined": [
+      {
+        "identity": "qt_app.image_tag_batch_dialog.ImageTagBatchDialog",
+        "owner": "LRN-01G80",
+        "plan": "docs/LEARNING_IMAGE_TAG_BATCH_PLAN.json",
+        "disposition": "existing producer-source hold retained;not a fresh unreviewed candidate"
+      },
+      {
+        "identity": "qt_app.image_tag_removal_dialog.ImageTagRemovalDialog",
+        "owner": "LRN-01G80",
+        "plan": "docs/LEARNING_IMAGE_TAG_BATCH_PLAN.json",
+        "disposition": "existing producer-source hold retained;not a fresh unreviewed candidate"
+      }
+    ]
+  },
+  "limits": [
+    "Prior98sourcejoindispositions retained as history,not current runtime or nativeacceptance.",
+    "No globalcensus:only named later-topic modules parsed;all193identities retained.",
+    "Factory/page/status/warning/advanced-term completeness remains outside classbaseline.",
+    "No appimports/tests/captures/actualoperations/retainedfixtures/private/LocalOnly/Root/Reader/probes/resets/C3A.",
+    "No export/deploy/push/version/CI;fullLRN/G/H remains open.",
+    "The historical unreviewed partition is not an idle-work queue;existing plans/holds and technical dependents override clean-file selection. Future selection must consult reviewed_pending_not_source_joined first."
+  ]
+}

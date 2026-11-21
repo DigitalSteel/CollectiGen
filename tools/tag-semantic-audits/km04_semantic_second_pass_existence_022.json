@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_second_pass_existence_022",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-18T10:26:10-04:00",
+  "research_source": {
+    "name": "Reviewed current Skirt, Shorts, Kimono, public usage, garment terminology, and generation-language evidence",
+    "version": "reviewed 2026-08-18",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/skirt",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages and reviewed public usage evidence"
+  },
+  "selection": {
+    "description": "Resolves every remaining Skirt, Shorts, and Kimono existence candidate. Eleven stable visible garment constructions, cultural components, layers, decorations, and unworn states become canonical; two legacy names become exact aliases; one scoped dark-blue garment identity is promoted from hold; and two duplicate or deprecated live labels become recoverable retirement candidates. Nine vague colors, generic layers, negative absence wording, and weak or ambiguous constructions remain non-emitting rather than weakening image identification, related suggestions, or training output.",
+    "effective_tag_count": 13850,
+    "effective_family_count": 3,
+    "ranked_tags": [
+      "bow skirt", "fruit underskirt", "bikini under skirt",
+      "skirt under kimono", "skirt fan", "spank skirt",
+      "spiked skirt", "studded skirt", "tied skirt", "chima",
+      "dark blue shorts", "legwear under shorts", "beige shorts",
+      "belted shorts", "lace-up shorts", "lavender shorts",
+      "shorts over legwear", "shorts under shorts", "backless kimono",
+      "kimono dress", "sweater under kimono", "gold kimono",
+      "unworn kimono", "no kimono"
+    ],
+    "source_family_cohorts": [
+      "km04_semantic_family_skirt_001",
+      "km04_semantic_family_shorts_001",
+      "km04_semantic_family_kimono_001"
+    ],
+    "missing_tag_additions": [
+      "fruit underskirt", "bikini under skirt", "skirt under kimono",
+      "spank skirt", "spiked skirt", "studded skirt", "tied skirt",
+      "chima (clothes)", "backless kimono", "kimono dress",
+      "unworn kimono"
+    ],
+    "retirement_candidates": ["bow skirt", "legwear under shorts"],
+    "deliberately_unshipped": [
+      "skirt fan", "beige shorts", "belted shorts", "lace-up shorts",
+      "lavender shorts", "shorts over legwear", "sweater under kimono",
+      "gold kimono", "no kimono"
+    ],
+    "existence_dispositions": [
+      {
+        "candidate": "bow skirt",
+        "action": "retire_candidate",
+        "reason": "The current source explicitly moved and aliased Bow Skirt to the maintained Skirt Bow identity. The duplicate live record stays recoverable until the deliberate identity-merge workflow applies the redirect and tombstone.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/bow_skirt"
+      },
+      {
+        "candidate": "fruit underskirt",
+        "action": "add_canonical",
+        "target": "fruit underskirt",
+        "reason": "The maintained Skirt index treats fruit-decorated lower or inner skirt fabric as its own visible construction, parallel to Flower Underskirt. It remains exact garment decoration rather than a detached fruit object.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/skirt"
+      },
+      {
+        "candidate": "bikini under skirt",
+        "action": "add_canonical",
+        "target": "bikini under skirt",
+        "reason": "A visible bikini bottom beneath a separate outer skirt is a stable layering arrangement distinct from a bikini skirt, panties under a skirt, or generic upskirt visibility.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/skirt"
+      },
+      {
+        "candidate": "skirt under kimono",
+        "action": "add_canonical",
+        "target": "skirt under kimono",
+        "reason": "A separate skirt visibly layered beneath a kimono-family garment is a reproducible outfit construction, not the single hybrid garment denoted by Kimono Skirt.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/skirt"
+      },
+      {
+        "candidate": "skirt fan",
+        "action": "do_not_add",
+        "alternatives": ["hand fan", "holding fan", "fan-shaped skirt", "skirt spread", "skirt lift"],
+        "reason": "The current index lists the name but supplies no maintained definition, and the phrase can mean a hand fan made from or hidden by a skirt, a fan-shaped silhouette, or an action fanning the fabric. Those meanings train differently.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/skirt"
+      },
+      {
+        "candidate": "spank skirt",
+        "action": "add_canonical",
+        "target": "spank skirt",
+        "reason": "The maintained page gives an exact clothing construction: a skirt with an intentional opening exposing part of the buttocks. It does not imply spanking or any sexual action.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/spank_skirt"
+      },
+      {
+        "candidate": "spiked skirt",
+        "action": "add_canonical",
+        "target": "spiked skirt",
+        "reason": "A skirt decorated with visibly pointed projecting spikes is reproducible and distinct from rounded studs, printed triangles, or spikes on a separate belt.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/skirt"
+      },
+      {
+        "candidate": "studded skirt",
+        "action": "add_canonical",
+        "target": "studded skirt",
+        "reason": "A skirt decorated with multiple small raised metal studs or rivet-like ornaments is a stable garment detail distinct from pointed spikes, gems, printed dots, or studs on a separate belt.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/skirt"
+      },
+      {
+        "candidate": "tied skirt",
+        "action": "add_canonical",
+        "target": "tied skirt",
+        "reason": "A normally separate skirt whose fabric is visibly gathered and tied into a knot is distinct from a built-in side-tie closure, a wrapped sarong, lifting the hem, or tying the skirt over the head.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/skirt"
+      },
+      {
+        "candidate": "chima",
+        "action": "add_as_alias",
+        "target": "chima (clothes)",
+        "reason": "The source-disambiguated canonical name identifies the long skirt component worn with hanbok. Bare chima remains a useful exact alias without confusing the garment with unrelated names or complete Korean attire.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/chima_%28clothes%29"
+      },
+      {
+        "candidate": "dark blue shorts",
+        "action": "already_present",
+        "target": "dark blue shorts",
+        "reason": "A distinctly dark-blue or navy pair of shorts is an image-groundable scoped color composition parallel to Dark Blue Skirt. It should remain more specific than Blue Shorts without emitting detached dark blue.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/shorts"
+      },
+      {
+        "candidate": "legwear under shorts",
+        "action": "retire_candidate",
+        "alternatives": ["leggings under shorts", "pants under shorts", "pantyhose under shorts", "bike shorts under shorts"],
+        "reason": "The maintained source marks this live umbrella ambiguous because it omits the exact inner garment. Its compatibility identity remains recoverable until retirement, but it must not project suggestions or training labels.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/legwear_under_shorts"
+      },
+      {
+        "candidate": "beige shorts",
+        "action": "do_not_add",
+        "alternatives": ["brown shorts", "yellow shorts", "white shorts"],
+        "reason": "The current Shorts vocabulary has no maintained beige identity, and the local reusable modifier registry does not promote beige as a reviewed visual color Tag. Review the nearest visible supported color instead.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/shorts"
+      },
+      {
+        "candidate": "belted shorts",
+        "action": "do_not_add",
+        "alternatives": ["shorts", "belt"],
+        "reason": "The empty zero-use page describes only ordinary shorts worn with a belt. Keeping the independently visible garment and accessory facts is clearer for identification and generation than manufacturing every clothing-plus-belt combination.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/belted_shorts"
+      },
+      {
+        "candidate": "lace-up shorts",
+        "action": "do_not_add",
+        "alternatives": ["cross-laced shorts", "drawstring", "front-tie shorts"],
+        "reason": "The wording does not identify cross-lacing across an opening, an ordinary drawstring, a front tie, or another closure. Those structures should remain exact rather than collapse into one unstable label.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/shorts"
+      },
+      {
+        "candidate": "lavender shorts",
+        "action": "do_not_add",
+        "alternatives": ["purple shorts", "pink shorts", "blue shorts"],
+        "reason": "The current Shorts vocabulary has no maintained lavender identity, and lavender is not a promoted reusable visual color Tag. Use the closest supported visible garment color without inventing an unsupported shade.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/shorts"
+      },
+      {
+        "candidate": "shorts over legwear",
+        "action": "do_not_add",
+        "alternatives": ["leggings under shorts", "pants under shorts", "pantyhose under shorts", "bike shorts under shorts"],
+        "reason": "The phrase omits the exact inner garment and reverses several maintained specific layer labels. Generic word order cannot reconstruct the visible construction reliably enough for training.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/shorts"
+      },
+      {
+        "candidate": "shorts under shorts",
+        "action": "add_as_alias",
+        "target": "bike shorts under shorts",
+        "reason": "The maintained page explicitly redirects this compatibility wording to Bike Shorts Under Shorts, preserving the exact tight inner layer and looser outer pair.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/shorts_under_shorts"
+      },
+      {
+        "candidate": "backless kimono",
+        "action": "add_canonical",
+        "target": "backless kimono",
+        "reason": "The current Kimono index and substantial public use support a kimono-derived garment with a deliberately absent or open back panel, distinct from side openings or a merely open front.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/backless_kimono"
+      },
+      {
+        "candidate": "kimono dress",
+        "action": "add_canonical",
+        "target": "kimono dress",
+        "reason": "The maintained Japanese Clothes index defines a nontraditional kimono-like dress. Its one-piece dress construction and Japanese styling remain useful without treating it as a conventional kimono.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/japanese_clothes"
+      },
+      {
+        "candidate": "sweater under kimono",
+        "action": "do_not_add",
+        "alternatives": ["sweater", "kimono", "layered clothes"],
+        "reason": "No maintained page or stable public vocabulary supports this exact combination. Independent visible garments plus general layering preserve the evidence without combinatorial expansion.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/kimono"
+      },
+      {
+        "candidate": "gold kimono",
+        "action": "do_not_add",
+        "alternatives": ["yellow kimono", "shiny clothes", "gold trim", "gold print"],
+        "reason": "Gold can describe yellow color, metallic fabric, brocade, print, or trim, while the local protected gold modifier is material-scoped. The exact visible appearance must be reviewed instead of silently choosing one meaning.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/kimono"
+      },
+      {
+        "candidate": "unworn kimono",
+        "action": "add_canonical",
+        "target": "unworn kimono",
+        "reason": "A recognizable kimono-family garment visibly present but not worn is an exact object-state identity useful for flat displays, folded garments, charts, or garments lying nearby.",
+        "evidence_url": "https://safebooru.donmai.us/posts?tags=unworn_kimono"
+      },
+      {
+        "candidate": "no kimono",
+        "action": "do_not_add",
+        "alternatives": ["missing clothes", "clothes removed", "unworn kimono"],
+        "reason": "Negative absence wording is not a visible object identity and is highly dependent on expected outfit or prompt context. Preserve an exact visible unworn or removed state instead when present.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/kimono"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "fruit underskirt",
+      "id": "fruit_underskirt",
+      "add": true,
+      "aliases": [],
+      "category": "skirt",
+      "notes": "Fruit shapes or recognizable fruit decoration appear along a skirt's lower or inner layer, often revealed beneath an outer layer. Flower decoration, a general fruit print across the whole skirt, real loose fruit, and food nearby are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_multi_source_evidence","name":"Fruit-underskirt vocabulary and generation review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/skirt","summary":"The current Skirt index retains Fruit Underskirt as a type, while an independent prompt study describes fruit decoration at the lower skirt and notes that models may otherwise collapse the phrase into generic fruit."}
+    },
+    {
+      "tag": "bikini under skirt",
+      "id": "bikini_under_skirt",
+      "add": true,
+      "aliases": [],
+      "category": "skirt",
+      "notes": "A bikini bottom is visibly worn beneath a separate outer skirt. A bikini skirt that is itself swimwear, panties under a skirt, ordinary shorts, and generic upskirt visibility are distinct; a complete bikini set requires its top to be visible too.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Current Skirt outfit-layer index","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/skirt","summary":"The maintained outfit section lists Bikini Under Skirt separately from Bikini Skirt and other exact under-skirt garments."}
+    },
+    {
+      "tag": "skirt under kimono",
+      "id": "skirt_under_kimono",
+      "add": true,
+      "aliases": [],
+      "category": "skirt",
+      "notes": "A separate skirt is visibly layered beneath a kimono-family garment. Kimono skirt is one hybrid garment, while short kimono, hakama, a dress-like kimono, and a skirt merely sharing a similar pattern use different identities.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Current Skirt outfit-layer index","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/skirt","summary":"The maintained index lists Skirt Under Kimono as an outfit layer distinct from Kimono Skirt."}
+    },
+    {
+      "tag": "spank skirt",
+      "id": "spank_skirt",
+      "add": true,
+      "aliases": [],
+      "category": "skirt",
+      "notes": "A skirt has an intentional cutout that exposes part or all of the buttocks. A backless garment, side or crotch cutout, torn fabric, accidental exposure, spanking, and any sexual activity are distinct.",
+      "content_sensitivity": {"minimum_rating":"questionable","content_flags":["nudity","suggestive clothing"]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Current Spank Skirt definition","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/spank_skirt","summary":"The maintained page defines the identity exactly as a skirt with an ass cutout."}
+    },
+    {
+      "tag": "spiked skirt",
+      "id": "spiked_skirt",
+      "add": true,
+      "aliases": [],
+      "category": "skirt",
+      "notes": "A skirt is decorated with multiple pointed spikes projecting from its fabric, panels, or trim. Rounded studs, printed triangles, spikes on a separate belt, weaponized use, and injury are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_multi_source_evidence","name":"Current Skirt index and public usage review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/skirt","summary":"The maintained style index and reviewed public examples support a pointed-decoration identity separate from Studded Skirt."}
+    },
+    {
+      "tag": "studded skirt",
+      "id": "studded_skirt",
+      "add": true,
+      "aliases": [],
+      "category": "skirt",
+      "notes": "A skirt is decorated with multiple small raised metal studs or rivet-like ornaments. Pointed spikes, rhinestones, beads, printed dots, ordinary construction fasteners, and studs on a separate belt are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_multi_source_evidence","name":"Current Skirt index and garment-detail review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/skirt","summary":"The maintained style index and consistent local studded-garment vocabulary support a rounded stud-decoration identity separate from Spiked Skirt."}
+    },
+    {
+      "tag": "tied skirt",
+      "id": "tied_skirt",
+      "add": true,
+      "aliases": [],
+      "category": "skirt",
+      "notes": "The fabric of a normally separate skirt is visibly gathered and tied into a knot, changing how the garment hangs or exposing part of the legs. A built-in side-tie closure, wrap skirt, sarong, lifted hem, and skirt tied over the head are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_multi_source_evidence","name":"Current Skirt action index and public usage review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/skirt","summary":"The maintained action index and reviewed public examples support visible knotted skirt fabric distinct from Side-tie Skirt and other displacement states."}
+    },
+    {
+      "tag": "chima (clothes)",
+      "id": "chima_clothes",
+      "add": true,
+      "aliases": ["chima", "치마"],
+      "category": "skirt",
+      "notes": "A chima is the long, full skirt component of traditional Korean hanbok, commonly worn with a short jeogori jacket. The skirt alone does not establish a complete hanbok, wearer nationality or ethnicity, marital status, social class, or historical era.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Current Chima (Clothes) definition","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/chima_%28clothes%29","summary":"The maintained source defines chima as a long skirt used with hanbok and identifies jeogori as its usual upper component."}
+    },
+    {
+      "tag": "backless kimono",
+      "id": "backless_kimono",
+      "add": true,
+      "aliases": [],
+      "category": "kimono",
+      "notes": "A kimono-derived garment has a deliberately absent, open, or deeply cut-away back panel. Sideless kimono, open-front kimono, shoulder cutouts, ordinary wide armholes, and exact bare anatomy or nudity are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_multi_source_evidence","name":"Current Kimono index and public use review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/backless_kimono","summary":"The maintained Kimono style index and 187 current public examples support a stable backless garment construction despite the empty exact prose page."}
+    },
+    {
+      "tag": "kimono dress",
+      "id": "kimono_dress",
+      "add": true,
+      "aliases": [],
+      "category": "clothing_dresses",
+      "notes": "A nontraditional one-piece dress uses recognizable kimono-inspired wrap, sleeve, sash, or pattern styling. A conventional kimono, kimono skirt, wa-lolita outfit, modern dress with one Japanese motif, and separate top-and-skirt set are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_multi_source_evidence","name":"Current Japanese Clothes index and public use review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/japanese_clothes","summary":"The maintained index defines Kimono Dress as a nontraditional kimono-like dress, and more than five hundred current examples support a stable generation identity."}
+    },
+    {
+      "tag": "unworn kimono",
+      "id": "unworn_kimono",
+      "add": true,
+      "aliases": [],
+      "category": "kimono",
+      "notes": "A recognizable kimono-family garment is visibly present but not worn, such as folded, laid flat, displayed, hanging, or lying nearby. A kimono draped on the shoulders, active undressing, removed clothes tied to a visible owner, and an absent off-frame kimono are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_multi_source_evidence","name":"Unworn Kimono state review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/posts?tags=unworn_kimono","summary":"Twenty maintained public examples, including garment charts and flat displays, support a stable visible unworn-object state."}
+    }
+  ],
+  "relationships": [
+    {"kind":"specificity","source":"fruit underskirt","targets":["skirt"],"reason":"The fruit decoration remains scoped to a visible skirt layer and does not emit detached fruit or food."},
+    {"kind":"entailment","source":"bikini under skirt","targets":["bikini bottom","skirt"],"reason":"The exact layer necessarily depicts a bikini bottom beneath a separate skirt without asserting a visible bikini top."},
+    {"kind":"entailment","source":"skirt under kimono","targets":["skirt","kimono"],"reason":"The exact outfit construction necessarily depicts both a separate skirt and an outer kimono-family garment."},
+    {"kind":"entailment","source":"spank skirt","targets":["skirt","ass cutout"],"reason":"The maintained construction is exactly a skirt with a buttocks cutout, without implying action."},
+    {"kind":"specificity","source":"spiked skirt","targets":["skirt"],"reason":"The pointed decoration specializes skirt identity without detaching generic spikes elsewhere."},
+    {"kind":"specificity","source":"studded skirt","targets":["skirt"],"reason":"The stud decoration specializes skirt identity without detaching studs, jewelry, or material."},
+    {"kind":"specificity","source":"tied skirt","targets":["skirt"],"reason":"The knotted fabric state remains a skirt without inferring lifting, pulling, or removal."},
+    {"kind":"entailment","source":"chima (clothes)","targets":["long skirt","korean clothes"],"reason":"The garment is a traditional Korean long skirt, while a complete hanbok and wearer identity remain separate."},
+    {"kind":"specificity","source":"backless kimono","targets":["kimono"],"reason":"The absent back panel specializes a kimono-derived garment without detaching bare anatomy."},
+    {"kind":"entailment","source":"kimono dress","targets":["dress","japanese clothes"],"reason":"The exact identity is a one-piece Japanese-styled dress, not necessarily a conventional kimono."},
+    {"kind":"entailment","source":"unworn kimono","targets":["kimono","unworn clothes"],"reason":"The state necessarily includes a recognizable kimono-family garment that is visible but not worn."}
+  ],
+  "constraints": [],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject":"fruit underskirt","field":"Automation","candidates":["fruit","food","food-themed clothes","flower underskirt"],"reason":"A fruit-decorated skirt layer does not establish loose food objects, a whole outfit theme, or flower decoration."},
+    {"subject":"bikini under skirt","field":"Automation","candidates":["bikini","bikini skirt","panties","upskirt","underwear"],"reason":"The visible bikini bottom and skirt layer do not establish a visible bikini top, a different hybrid garment, ordinary underwear, viewpoint, or exposure state."},
+    {"subject":"skirt under kimono","field":"Automation","candidates":["kimono skirt","short kimono","hakama skirt","layered kimono"],"reason":"Two separately visible garment layers do not establish a hybrid kimono-skirt garment, length, hakama construction, or layered-kimono subtype."},
+    {"subject":"spank skirt","field":"Automation","candidates":["spanking","sex","exhibitionism","clothes removed"],"reason":"The buttocks cutout does not establish an action, sexual activity, motive, exposure intent, or garment removal."},
+    {"subject":"spiked skirt","field":"Automation","candidates":["spikes","weapon","pain","injury","studded skirt"],"reason":"Pointed garment decoration does not establish detached spikes, weapon use, harm, or rounded studs."},
+    {"subject":"studded skirt","field":"Automation","candidates":["spiked skirt","jewelry","shiny clothes","polka dot skirt"],"reason":"Small raised studs do not establish spikes, jewelry, shiny primary fabric, or a printed dot pattern."},
+    {"subject":"tied skirt","field":"Automation","candidates":["side-tie skirt","skirt lift","skirt pull","skirt tied over head","unworn skirt"],"reason":"Knotted skirt fabric does not establish a built-in closure, lifting or pulling action, head placement, or removal."},
+    {"subject":"chima (clothes)","field":"Automation","candidates":["hanbok","shirt","1girl"],"reason":"The exact skirt component belongs to Korean clothing but does not establish a complete outfit, upper garment, wearer nationality or ethnicity, gender, marital status, class, or era."},
+    {"subject":"dark blue shorts","field":"Automation","candidates":["blue","blue shorts","black shorts","shadow"],"reason":"The scoped garment color composition remains non-suggestible as a detached color fact; it must not collapse to another garment color or treat lighting as fabric color."},
+    {"subject":"backless kimono","field":"Automation","candidates":["sideless kimono","bare back","nude","open kimono","shoulder cutout"],"reason":"An absent back panel does not establish side openings, visible anatomy, nudity, an open front, or shoulder cutouts."},
+    {"subject":"kimono dress","field":"Automation","candidates":["kimono","miko","obi"],"reason":"The dress belongs to Japanese-styled clothing but does not establish conventional kimono construction, wearer role or identity, nationality, or a separately visible obi."},
+    {"subject":"unworn kimono","field":"Automation","candidates":["kimono on shoulders","clothes removed","undressing","nude","holding unworn clothes"],"reason":"A visible unworn garment does not establish shoulder draping, a wearer or owner, active removal, nudity, or hand-held placement."}
+  ],
+  "identity_reviews": [
+    {"tags":["bow skirt","skirt bow"],"decision":"merge_candidate","reason":"Current source authority treats Bow Skirt as a moved alias of Skirt Bow; preserve both live IDs until the recoverable identity-merge workflow applies the redirect."},
+    {"tags":["fruit underskirt","flower underskirt"],"decision":"keep_separate","reason":"Fruit and flower decoration create visibly and generatively distinct motifs on the lower skirt layer."},
+    {"tags":["bikini under skirt","bikini skirt"],"decision":"keep_separate","reason":"A bikini bottom beneath a separate skirt is a two-layer outfit, while a bikini skirt is itself a swimwear lower garment."},
+    {"tags":["skirt under kimono","kimono skirt"],"decision":"keep_separate","reason":"The former requires two separately visible garments; the latter is one kimono-derived hybrid garment."},
+    {"tags":["spank skirt","skirt cutout"],"decision":"keep_separate","reason":"Spank Skirt fixes the cutout at the buttocks, while Skirt Cutout permits other intentional hole locations."},
+    {"tags":["spiked skirt","studded skirt"],"decision":"keep_separate","reason":"Long pointed projections and small rounded studs are different visible decorations and produce different silhouettes."},
+    {"tags":["tied skirt","side-tie skirt"],"decision":"keep_separate","reason":"Knotted ordinary skirt fabric differs from a garment designed with a built-in side-tie closure."},
+    {"tags":["chima (clothes)","hanbok"],"decision":"keep_separate","reason":"Chima names the long skirt component; Hanbok names the broader traditional outfit that may combine chima with jeogori."},
+    {"tags":["dark blue shorts","blue shorts"],"decision":"keep_separate","reason":"A distinctly navy or dark-blue garment is a stable scoped shade useful for generation, while Blue Shorts remains broader."},
+    {"tags":["backless kimono","sideless kimono"],"decision":"keep_separate","reason":"An absent back panel and large side openings expose different garment regions and should generate different constructions."},
+    {"tags":["kimono dress","kimono"],"decision":"keep_separate","reason":"A nontraditional kimono-inspired one-piece dress is structurally different from a conventional wrap robe secured with an obi."},
+    {"tags":["unworn kimono","kimono on shoulders"],"decision":"keep_separate","reason":"A fully unworn displayed or nearby garment differs from a kimono deliberately draped on the shoulders."}
+  ],
+  "merge_candidates": []
+}

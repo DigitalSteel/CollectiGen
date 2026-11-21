@@ -1,0 +1,321 @@
+--- a/qt_app/automation_page.py
++++ b/qt_app/automation_page.py
+@@ -709,0 +710,4 @@
++        self._completing=False
++        self._proposal_completed=False
++        self._accepted_selections=None
++        self.finished.connect(lambda _result:setattr(self,"_proposal_completed",True))
+@@ -737 +741 @@
+-        self.preview=QTextEdit(); self.preview.setReadOnly(True); self.preview.setMinimumHeight(190); layout.addWidget(self.preview)
++        self.preview=QTextEdit(); self.preview.setReadOnly(True); self.preview.setMinimumHeight(190); layout.addWidget(self.preview,2)
+@@ -738,0 +743,3 @@
++        self.help_button=ContextHelpButton("Legacy Rule Meanings",section_help("automation-rule-intent"),self,
++            learning_context="automation-rule-intent",focus_scope=self)
++        buttons.addButton(self.help_button,QDialogButtonBox.HelpRole)
+@@ -774,0 +782 @@
++        if self._accepted_selections is not None:return dict(self._accepted_selections)
+@@ -783,3 +791,26 @@
+-        if not self.selections():
+-            QMessageBox.information(self,"Choose rules to migrate","Check at least one legacy rule, or choose Cancel."); return
+-        super().accept()
++        self.done(QDialog.Accepted)
++
++    def _settle_migration_reading(self):
++        if not close_learning_libraries(self):return False
++        guide=self.help_button._help_dialog
++        return guide is None or not isValid(guide) or guide.close()
++
++    def done(self,result):
++        if self._completing or self._proposal_completed:return
++        self._completing=True
++        try:
++            if not self._settle_migration_reading():return
++            if result==QDialog.Accepted:
++                choices=self.selections()
++                if not choices:
++                    QMessageBox.information(self,"Choose rules to migrate","Check at least one legacy rule, or choose Cancel.")
++                    return
++                self._accepted_selections=dict(choices)
++            super().done(result)
++        finally:
++            self._completing=False
++            if not self._proposal_completed:self._accepted_selections=None
++
++    def closeEvent(self,event):
++        if self._completing or not self._settle_migration_reading():event.ignore()
++        else:super().closeEvent(event)
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -336,0 +337 @@
++    "automation-rule-intent": "## Review what an older rule should mean\n\nOlder rules may not record whether they should shape training text, reject an incoming observation or request an image-correction review. This review lists unclassified **My Automation rules** and legacy merge rules in **System Knowledge**. It is not an image scan or an inventory of every built-in rule. Opening the review does not migrate anything.\n\n## Choose a meaning and the checked scope\n\n**Build training captions** lets the rule shape exported training text while preserving complete confirmed Image Knowledge and incoming evidence. **Reject incoming evidence** suppresses an exact offered observation before confirmation; it does not remove an already confirmed fact. Only an ignore rule offers this meaning. **Review image corrections** classifies the rule for review rather than automatically changing confirmed facts or training text. Migration itself does not create or resolve an image-correction finding.\n\nThe dropdown offers only meanings allowed for that rule family. Its initial suggestion is a recommendation for you to review. Check only the rows you intend to classify. Selecting a row changes the displayed example; that selection is different from the checked apply scope. At least one rule must stay checked to continue.\n\n## Understand the before and after example\n\nThe example is built from the Tags and target stored in the selected rule. **Confirmed Image Knowledge**, **Training projection** and **Incoming evidence** show separate effects of the chosen meaning. The example does not open or modify an image and does not prove what any actual image contains. Switching a dropdown updates this hypothetical example, not saved rules.\n\n## Read without losing the review\n\nHelp or F1 opens this guide. Library, Find and Return preserve checked rows, chosen meanings and the selected example. **Save Note** saves a reading note, not rule intent. Resolve unsaved notes and failed note saves before continuing or closing. A running guide search may need to stop and physically return first; wait, then deliberately choose the action again. A refused action is not replayed automatically.\n\n## Migrate and recognize the owning result\n\nReview the checked rows, their meanings and Storage column, then choose **Migrate Checked Rules**. The dialog returns those choices to the owning page, which applies them through its verified migration service. The page's migrated-rule message and refreshed saved state acknowledge completion. Accepting a review by itself is not proof of stored migration. **Cancel** before acceptance does not apply that proposal. No Image Knowledge or image-facing file is changed by classifying these rule records.\n\nIf the owning apply reports an error, keep the exact reason and review current saved state before trying again. The review dialog has already closed; reopen current migration candidates deliberately. Do not assume the previous choices will be restored or silently rebased. An uncertain acknowledgement does not prove that nothing was saved, so do not blindly repeat the migration.\n\n## Restore only the eligible migration\n\nThe owning page offers a separate restore action for its last eligible completed migration. Review that confirmation before restoring. Changed files, unavailable snapshots or unexpected recorded paths can refuse recovery; keep the error and review current rules rather than bypassing the guard. Restore concerns these rule records, not whole-library history or confirmed image facts.\n\nThe service journals before/after records and uses verified saves. Undo and interrupted recovery restore matching JSON records with normalized serialization; they do not promise identical file bytes. Immediate rollback of an earlier acknowledged store after a later apply failure uses its captured original bytes. These are different recovery boundaries. A guide or preview alone qualifies neither native recovery nor safe automatic retries.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Installed-package behavior, native admission/concurrent safety, actual user rules, model execution and independent novice acceptance remain unqualified. Generated temporary source checks cover only their named reading, handoff, save and semantic restore paths. Reading guidance changes no Image Knowledge, System Knowledge or automation rule. Projection repair, native Root/Reader and first-write qualification remain separate.\n",
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "automation-rule-intent": "learning:automation-rule-intent",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "18",
++  "revision": "19",
+@@ -1493,0 +1494,42 @@
++    },
++    {
++      "topic_id": "learning:automation-rule-intent",
++      "revision": "1",
++      "title": "Review older rule meanings",
++      "body": "## Review what an older rule should mean\n\nOlder rules may not record whether they should shape training text, reject an incoming observation or request an image-correction review. This review lists unclassified **My Automation rules** and legacy merge rules in **System Knowledge**. It is not an image scan or an inventory of every built-in rule. Opening the review does not migrate anything.\n\n## Choose a meaning and the checked scope\n\n**Build training captions** lets the rule shape exported training text while preserving complete confirmed Image Knowledge and incoming evidence. **Reject incoming evidence** suppresses an exact offered observation before confirmation; it does not remove an already confirmed fact. Only an ignore rule offers this meaning. **Review image corrections** classifies the rule for review rather than automatically changing confirmed facts or training text. Migration itself does not create or resolve an image-correction finding.\n\nThe dropdown offers only meanings allowed for that rule family. Its initial suggestion is a recommendation for you to review. Check only the rows you intend to classify. Selecting a row changes the displayed example; that selection is different from the checked apply scope. At least one rule must stay checked to continue.\n\n## Understand the before and after example\n\nThe example is built from the Tags and target stored in the selected rule. **Confirmed Image Knowledge**, **Training projection** and **Incoming evidence** show separate effects of the chosen meaning. The example does not open or modify an image and does not prove what any actual image contains. Switching a dropdown updates this hypothetical example, not saved rules.\n\n## Read without losing the review\n\nHelp or F1 opens this guide. Library, Find and Return preserve checked rows, chosen meanings and the selected example. **Save Note** saves a reading note, not rule intent. Resolve unsaved notes and failed note saves before continuing or closing. A running guide search may need to stop and physically return first; wait, then deliberately choose the action again. A refused action is not replayed automatically.\n\n## Migrate and recognize the owning result\n\nReview the checked rows, their meanings and Storage column, then choose **Migrate Checked Rules**. The dialog returns those choices to the owning page, which applies them through its verified migration service. The page's migrated-rule message and refreshed saved state acknowledge completion. Accepting a review by itself is not proof of stored migration. **Cancel** before acceptance does not apply that proposal. No Image Knowledge or image-facing file is changed by classifying these rule records.\n\nIf the owning apply reports an error, keep the exact reason and review current saved state before trying again. The review dialog has already closed; reopen current migration candidates deliberately. Do not assume the previous choices will be restored or silently rebased. An uncertain acknowledgement does not prove that nothing was saved, so do not blindly repeat the migration.\n\n## Restore only the eligible migration\n\nThe owning page offers a separate restore action for its last eligible completed migration. Review that confirmation before restoring. Changed files, unavailable snapshots or unexpected recorded paths can refuse recovery; keep the error and review current rules rather than bypassing the guard. Restore concerns these rule records, not whole-library history or confirmed image facts.\n\nThe service journals before/after records and uses verified saves. Undo and interrupted recovery restore matching JSON records with normalized serialization; they do not promise identical file bytes. Immediate rollback of an earlier acknowledged store after a later apply failure uses its captured original bytes. These are different recovery boundaries. A guide or preview alone qualifies neither native recovery nor safe automatic retries.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Installed-package behavior, native admission/concurrent safety, actual user rules, model execution and independent novice acceptance remain unqualified. Generated temporary source checks cover only their named reading, handoff, save and semantic restore paths. Reading guidance changes no Image Knowledge, System Knowledge or automation rule. Projection repair, native Root/Reader and first-write qualification remain separate.\n",
++      "kind": "walkthrough",
++      "source": "qt_app/automation_page.py::RuleIntentMigrationDialog; qt_app/automation_page.py::AutomationPage.review_rule_intent_migration; core/rule_intent_migration.py::RuleIntentMigrationService",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-29)",
++      "as_of": "2026-10-29",
++      "synonyms": [
++        "legacy rule meaning",
++        "rule intent",
++        "Migrate Checked Rules",
++        "training projection",
++        "restore rule intent"
++      ],
++      "tags": [
++        "rules",
++        "automation",
++        "migration",
++        "recovery"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-29"
++        ]
++      ],
++      "links": [
++        "learning:automation-rule-authoring",
++        "learning:automation-legacy-values",
++        "learning:sdxl-tags",
++        "learning:safety",
++        "learning:recovery"
++      ],
++      "contexts": [
++        "automation-rule-intent"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 39
++    assert len(content.articles) == 40
+--- /dev/null
++++ b/tests/test_learning_rule_intent_ui.py
+@@ -0,0 +1,211 @@
++"""Migration reading/proposal and temporary parent apply; no native Root/Reader."""
++import json
++from pathlib import Path
++from threading import Event
++import pytest
++from PySide6.QtCore import Qt,QTimer
++from PySide6.QtTest import QTest
++from PySide6.QtWidgets import QApplication,QDialog,QPushButton,QMessageBox
++from shiboken6 import isValid
++from core.rule_intents import IMAGE_CORRECTION_REVIEW,TRAINING_PROJECTION
++from qt_app import automation_page as ui
++from test_learning_focused_help_ui import library,wait_for,capture
++from test_rule_intent_migration import _service
++
++
++def make(scope,tmp_path):
++    root=tmp_path/'migration';root.mkdir()
++    service,repository,knowledge,user_path,knowledge_path=_service(root)
++    d=scope.show(ui.RuleIntentMigrationDialog(service,service.candidates()),size=(1000,800))
++    return d,service,repository,knowledge,user_path,knowledge_path
++
++
++def state(d):
++    return (d.selections(),d.rules.currentItem().data(0,Qt.UserRole),
++            {key:combo.currentData() for key,combo in d._combos.items()},
++            d.preview.toPlainText(),d._completing,d._proposal_completed,d._accepted_selections)
++
++
++def reading(d,fixture):
++    QTest.mouseClick(d.help_button,Qt.LeftButton);guide=d.help_button._help_dialog
++    QTest.mouseClick(next(b for b in guide.findChildren(QPushButton) if b.accessibleName()=='Open offline Learning Library'),Qt.LeftButton)
++    wait_for(lambda:fixture[1] and fixture[1][-1]._task is None and fixture[1][-1]._reader is not None)
++    return guide,fixture[1][-1]
++
++
++def test_exact_migration_guide_and_context():
++    from qt_app.help_content import SECTION_HELP
++    from qt_app.learning_help_search import LEARNING_CONTEXT_TOPICS
++    data=json.loads(Path('resources/learning/bundled_topics.json').read_text(encoding='utf-8'))
++    article=next(a for a in data['topics'] if a['topic_id']=='learning:automation-rule-intent')
++    assert article['body']==SECTION_HELP['automation-rule-intent']
++    assert LEARNING_CONTEXT_TOPICS['automation-rule-intent']==article['topic_id']
++    for text in ['Migrate Checked Rules','Save Note','normalized serialization','already closed','hypothetical','suggestion']:assert text in article['body']
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_help_find_return_preserves_meanings_checks_preview_and_store(qt_test_scope,library,tmp_path,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);d,svc,repo,knowledge,user,kpath=make(qt_test_scope,tmp_path)
++    original=(user.read_bytes(),kpath.read_bytes());capture(d,theme,'01_migration_entry')
++    first=d.rules.topLevelItem(0);d.rules.setCurrentItem(first);d.rules.setFocus();QTest.keyClick(d.rules,Qt.Key_Space)
++    combo=d._combos[first.data(0,Qt.UserRole)];combo.setFocus();QTest.keyClick(combo,Qt.Key_End)
++    assert combo.currentData()==IMAGE_CORRECTION_REVIEW and first.checkState(0)==Qt.Unchecked
++    before=state(d);capture(d,theme,'02_subset_and_correction_example')
++    d.activateWindow();combo.setFocus();QTest.keyClick(d,Qt.Key_F1);wait_for(lambda:d.help_button._help_dialog is not None);capture(d.help_button._help_dialog,theme,'03_exact_intent_guide')
++    guide,lib=reading(d,library);assert lib._context=='automation-rule-intent';reader=lib._reader
++    QTest.keyClick(reader.guide,Qt.Key_F,Qt.ControlModifier);QTest.keyClicks(reader.find_text,'Migrate');QTest.keyClick(reader.find_text,Qt.Key_Return);assert 'Match ' in reader.find_status.text();capture(reader,theme,'04_find_migration')
++    QTest.mouseClick(next(b for b in reader.findChildren(QPushButton) if b.accessibleName()=='Return to Learning Library'),Qt.LeftButton);wait_for(lambda:not isValid(reader) or not reader.isVisible());lib.close();guide.close()
++    assert state(d)==before and (user.read_bytes(),kpath.read_bytes())==original
++    QTest.mouseClick(d.apply_button,Qt.LeftButton);assert d.result()==QDialog.Accepted and d.selections()==before[0]
++    assert (user.read_bytes(),kpath.read_bytes())==original  # Proposal alone never applies.
++
++
++@pytest.mark.parametrize('route',['apply','accept','done','reject','close','escape'])
++def test_reading_veto_precedes_even_empty_validation_and_result(qt_test_scope,library,tmp_path,monkeypatch,route):
++    d,*_=make(qt_test_scope,tmp_path);finished=[];information=[]
++    d.finished.connect(finished.append)
++    for i in range(d.rules.topLevelItemCount()):d.rules.topLevelItem(i).setCheckState(0,Qt.Unchecked)
++    guide,lib=reading(d,library);lib._reader.close();lib.note.setPlainText('Synthetic migration note');before=state(d)
++    monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel)
++    monkeypatch.setattr(ui.QMessageBox,'information',lambda *a,**k:information.append(a[1]))
++    if route=='apply':QTest.mouseClick(d.apply_button,Qt.LeftButton)
++    elif route=='done':d.done(QDialog.Accepted)
++    elif route=='escape':d.activateWindow();QTest.keyClick(d,Qt.Key_Escape)
++    else:getattr(d,route)()
++    assert d.isVisible() and state(d)==before and not finished and not information
++    QTest.mouseClick(lib.save_note_button,Qt.LeftButton);wait_for(lambda:lib._task is None);assert not finished
++    assert not lib._note_dirty(),lib.status.text()
++    assert not d._completing and not d._proposal_completed and d.selections()=={},state(d)
++    d.done(QDialog.Accepted);assert not finished and information==['Choose rules to migrate'],(state(d),lib.status.text(),lib.isVisible(),guide.isVisible())
++    first=d.rules.topLevelItem(0);first.setCheckState(0,Qt.Checked);QTest.mouseClick(d.apply_button,Qt.LeftButton)
++    assert finished==[QDialog.Accepted] and len(d.selections())==1
++
++
++@pytest.mark.parametrize('route',['apply','accept','done'])
++def test_accepted_selection_is_detached_and_delivered_once(qt_test_scope,library,tmp_path,route):
++    d,svc,repo,knowledge,user,kpath=make(qt_test_scope,tmp_path);finished=[];before=state(d)[0];original=(user.read_bytes(),kpath.read_bytes());d.finished.connect(finished.append)
++    if route=='apply':QTest.mouseClick(d.apply_button,Qt.LeftButton)
++    elif route=='done':d.done(QDialog.Accepted)
++    else:d.accept()
++    assert finished==[QDialog.Accepted] and d._proposal_completed and d.selections()==before
++    copy=d.selections();copy.clear();d.rules.topLevelItem(0).setCheckState(0,Qt.Unchecked)
++    d._combos[d.rules.topLevelItem(0).data(0,Qt.UserRole)].setCurrentIndex(1)
++    d.accept();d.reject();d.done(QDialog.Accepted)
++    assert d.selections()==before and finished==[QDialog.Accepted] and (user.read_bytes(),kpath.read_bytes())==original
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_failed_note_and_physical_search_return_require_deliberate_retry(qt_test_scope,library,tmp_path,monkeypatch,theme):
++    import qt_app.learning_help_search as helper
++    from core.learning_help_catalog import help_guide_topics
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);d,*_=make(qt_test_scope,tmp_path);finished=[];d.finished.connect(finished.append);guide,lib=reading(d,library);lib._reader.close();lib.note.setPlainText('Synthetic migration note');original=library[0].save_note
++    monkeypatch.setattr(library[0],'save_note',lambda *a,**k:(_ for _ in ()).throw(ValueError('Synthetic note failure')));QTest.mouseClick(lib.save_note_button,Qt.LeftButton);wait_for(lambda:lib._task is None);monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel)
++    before=state(d);d.accept();assert state(d)==before and not finished;capture(lib,theme+'-reading','01_failed_note')
++    monkeypatch.setattr(library[0],'save_note',original);QTest.mouseClick(lib.save_note_button,Qt.LeftButton);wait_for(lambda:lib._task is None);lib.close()
++    entered,release=Event(),Event();topics=help_guide_topics([('synthetic:intent','Synthetic intent','## Migrate\n\nReview.','synthetic:G24C1')])
++    def held(*a,**k):entered.set();assert release.wait(10);assert not k['should_continue']();raise InterruptedError('Synthetic physical search return')
++    monkeypatch.setattr(helper,'bundled_help_topics',lambda:topics);monkeypatch.setattr(helper,'search_help_guides',held);QTest.mouseClick(next(b for b in guide.findChildren(QPushButton) if b.accessibleName()=='Search all local Help guides'),Qt.LeftButton);search=guide._learning_search_dialog
++    try:
++        QTest.keyClicks(search.query,'Migrate');QTest.keyClick(search.query,Qt.Key_Return);wait_for(entered.is_set);before=state(d);d.accept();assert state(d)==before and not finished;capture(search,theme+'-reading','02_wait_for_search_return')
++        release.set();wait_for(lambda:not isValid(search) or not search.isVisible());assert not finished;QTest.mouseClick(d.apply_button,Qt.LeftButton);assert finished==[QDialog.Accepted]
++    finally:
++        release.set()
++        if isValid(search):wait_for(lambda:search._task is None)
++
++
++def migration_page(qt_test_scope,tmp_path,monkeypatch,theme):
++    from test_automation_ownership import _page
++    from qt_app.theme import apply_theme
++    seed=tmp_path/'seed';seed.mkdir();svc,repo,knowledge,user,kpath=_service(seed)
++    target=tmp_path/'user';target.mkdir();(target/'automation_rules.json').write_bytes(user.read_bytes());(target/'tags.json').write_bytes(kpath.read_bytes())
++    defaults=tmp_path/'defaults';defaults.mkdir()
++    for name in ['automation_rules','categories','relationships','conflicts','modifiers','concepts']:(defaults/(name+'.json')).write_text('{}',encoding='utf-8')
++    monkeypatch.setattr(ui,'DEFAULTS_DIR',defaults);apply_theme(qt_test_scope.app,theme,False);app,page,_=_page(monkeypatch,tmp_path);qt_test_scope.show(page,size=(1100,900));page.refresh()
++    assert page.intent_migration_review.isVisible();assert len(page.intent_migration.candidates())==3
++    assert page.repository.user.path.resolve().is_relative_to(tmp_path.resolve()) and page.state.knowledge.path.resolve().is_relative_to(tmp_path.resolve())
++    return page,defaults
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_lightweight_page_migration_readback_restore_and_reopen(qt_test_scope,library,tmp_path,monkeypatch,theme):
++    page,defaults=migration_page(qt_test_scope,tmp_path,monkeypatch,theme)
++    before_user=json.loads(page.repository.user.path.read_text(encoding='utf-8'));before_knowledge=json.loads(page.state.knowledge.path.read_text(encoding='utf-8'));default_bytes=(defaults/'automation_rules.json').read_bytes();errors=[];chosen=[]
++    def drive():
++        d=QApplication.activeModalWidget()
++        try:
++            assert isinstance(d,ui.RuleIntentMigrationDialog)
++            first=d.rules.topLevelItem(0);d.rules.setCurrentItem(first);d.rules.setFocus();QTest.keyClick(d.rules,Qt.Key_Space)
++            last=d.rules.topLevelItem(2);d.rules.setCurrentItem(last);combo=d._combos[last.data(0,Qt.UserRole)];combo.setFocus();QTest.keyClick(combo,Qt.Key_End);assert combo.currentData()==IMAGE_CORRECTION_REVIEW
++            chosen.append(d.selections());assert len(chosen[0])==2
++            guide,lib=reading(d,library);lib._reader.close();lib.close();guide.close();capture(d,theme+'-page','01_review_before_apply');QTest.mouseClick(d.apply_button,Qt.LeftButton)
++        except BaseException as exc:
++            errors.append(exc)
++            if d:d.reject()
++    QTimer.singleShot(20,drive);QTest.mouseClick(page.intent_migration_review,Qt.LeftButton);assert not errors,errors
++    operation=page.intent_migration.undoable_operation();assert operation is not None and operation.metadata['rules_classified']==2
++    stored_user=json.loads(page.repository.user.path.read_text(encoding='utf-8'));stored_knowledge=json.loads(page.state.knowledge.path.read_text(encoding='utf-8'))
++    assert 'intent' not in stored_user['merge_rules'][0] and stored_user['ignore_rules'][0]['intent']=='reject_incoming_evidence'
++    assert stored_knowledge['merge_rules'][0]['intent']==IMAGE_CORRECTION_REVIEW and stored_knowledge['merge_rules'][0]['future_field']=={'keep':True}
++    assert 'Migrated 2' in page.header.status.text();capture(page,theme+'-page','02_parent_saved_result')
++    def restore():
++        message=QApplication.activeModalWidget()
++        try:
++            assert isinstance(message,QMessageBox);capture(message,theme+'-page','03_restore_confirmation');QTest.mouseClick(message.button(QMessageBox.Yes),Qt.LeftButton)
++        except BaseException as exc:
++            errors.append(exc)
++            if message:message.reject()
++    QTimer.singleShot(20,restore);QTest.mouseClick(page.intent_migration_undo,Qt.LeftButton);assert not errors,errors
++    assert json.loads(page.repository.user.path.read_text(encoding='utf-8'))==before_user
++    assert json.loads(page.state.knowledge.path.read_text(encoding='utf-8'))==before_knowledge
++    assert (defaults/'automation_rules.json').read_bytes()==default_bytes and len(page.intent_migration.candidates())==3
++    capture(page,theme+'-page','04_parent_restored_result')
++    def reopen():
++        d=QApplication.activeModalWidget()
++        try:assert isinstance(d,ui.RuleIntentMigrationDialog) and len(d.selections())==3;capture(d,theme+'-page','05_reopened_candidates');d.reject()
++        except BaseException as exc:
++            errors.append(exc)
++            if d:d.reject()
++    QTimer.singleShot(20,reopen);QTest.mouseClick(page.intent_migration_review,Qt.LeftButton);assert not errors,errors
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++@pytest.mark.parametrize('fault',['stale','second-store'])
++def test_parent_apply_failure_preserves_data_and_reopens_current_candidates(qt_test_scope,library,tmp_path,monkeypatch,theme,fault):
++    page,defaults=migration_page(qt_test_scope,tmp_path,monkeypatch,theme)
++    user=page.repository.user.path;knowledge=page.state.knowledge.path;before_user=user.read_bytes();before_knowledge=knowledge.read_bytes();external=[];errors=[];reported=[]
++    original=ui.QMessageBox.critical
++    def report(*args,**kwargs):reported.append(args[2]);return original(*args,**kwargs)
++    monkeypatch.setattr(ui.QMessageBox,'critical',report)
++    if fault=='second-store':monkeypatch.setattr(page.state.knowledge,'save_verified',lambda **kwargs:(_ for _ in ()).throw(OSError('Synthetic later-store failure')))
++    def drive():
++        d=QApplication.activeModalWidget()
++        try:
++            assert isinstance(d,ui.RuleIntentMigrationDialog)
++            first=d.rules.topLevelItem(0);combo=d._combos[first.data(0,Qt.UserRole)];combo.setFocus();QTest.keyClick(combo,Qt.Key_End);assert combo.currentData()==IMAGE_CORRECTION_REVIEW
++            if fault=='stale':
++                payload=json.loads(user.read_text(encoding='utf-8'));payload['unrelated_external_field']={'keep':True};user.write_text(json.dumps(payload,indent=2)+'\n',encoding='utf-8');external.append(user.read_bytes())
++            QTest.mouseClick(d.apply_button,Qt.LeftButton)
++        except BaseException as exc:
++            errors.append(exc)
++            if d:d.reject()
++    QTimer.singleShot(20,drive);QTest.mouseClick(page.intent_migration_review,Qt.LeftButton);assert not errors,errors
++    assert len(reported)==1 and ('changed after' in reported[0] if fault=='stale' else 'Synthetic later-store failure' in reported[0])
++    assert user.read_bytes()==(external[0] if fault=='stale' else before_user) and knowledge.read_bytes()==before_knowledge
++    assert page.intent_migration.undoable_operation() is None and len(page.intent_migration.candidates())==3
++    from qt_app.components import window_status_footer
++    footer=window_status_footer(page);qt_test_scope.settle(2)
++    assert footer.notice.isVisible() and 'Rule intent was not migrated' in footer.details.toPlainText()
++    if footer.details_button.isVisible():QTest.mouseClick(footer.details_button,Qt.LeftButton)
++    capture(page,theme+'-'+fault,'01_owner_failure_current_data_preserved')
++    def reopen():
++        d=QApplication.activeModalWidget()
++        try:
++            assert isinstance(d,ui.RuleIntentMigrationDialog) and len(d.selections())==3
++            first=d.rules.topLevelItem(0);assert d._combos[first.data(0,Qt.UserRole)].currentData()==TRAINING_PROJECTION
++            capture(d,theme+'-'+fault,'02_current_review_not_old_draft');d.reject()
++        except BaseException as exc:
++            errors.append(exc)
++            if d:d.reject()
++    QTimer.singleShot(20,reopen);QTest.mouseClick(page.intent_migration_review,Qt.LeftButton);assert not errors,errors

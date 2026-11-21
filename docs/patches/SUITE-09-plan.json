@@ -1,0 +1,59 @@
+{
+  "id": "SUITE-09",
+  "status": "PLAN_COMPLETE_SELECTED_ADMITTED_SCOPE_REUSED_NO_NEW_INSTALLER",
+  "base_commit": "c039822ea12fc4f008aca1f9dba05fbc2d617750",
+  "selected_cohort": "1a4e4b2b617005567d4dfb799242b4c9b9c62601",
+  "source_evidence_pins": {
+    "docs/SUITE_ACQUISITION_RECONCILIATION.md": "0383e28fdeb235eb2ea66acbc38860d2a505b33849097673b0b7dc4742193e85",
+    "docs/SUITE_ADOPTION_AUDIT.md": "687ef2fd94fceb0fc01058292bc67c06a75567f0f9121fe5dce2730dc1869888",
+    "docs/COMPONENT_ACQUISITION_SOURCE_LANDING.md": "2d67078d0b598880eea72ea3ac123f8a45001a1f9a68c3d3e94ade6e2b64c030",
+    "suite_core/manager/ENCYCLOPEDIA_ACQUISITION.md": "6c1ea9dee42ea5b91bd043edeeea668a8f82b7039dae25aba4ca22f13432aa79",
+    "core/component_acquisition.py": "04304db96f595b6d7a1a9f62e6645c506a3ea9ae642d73b2c2efec22172b93ce",
+    "core/encyclopedia_installation.py": "770ed26a7a86165219d47259060fec48993eb03b0bdf822dae44829521f9afcf",
+    "suite_core/discovery/component_staging.py": "e1162128d4537d9be435c6d7cc5534f45a25f61763991550f56824919bd669d2",
+    "suite_core/manager/encyclopedia_acquisition_binding.py": "5684849620e89929d46626ee3aed9a8ff706204e952804718de309af610d5f3e",
+    "suite_core/manager/compiled_encyclopedia_config.py": "2b451027145247c245f1d129bd4e468980ed35440c26d88174e4abe6b42ac42c",
+    "tests/test_encyclopedia_installation.py": "215ea0e23efeb7c26354f403bd19c21221524b47cf514b94c1fc1355ad958fec",
+    ".tmp/hourly-suite03-20261025-0706/SOURCE_DISPOSITION_PROOF.json": "9b455e2062bd16b723ebd5a6cf96db6d17438d32624df476430f2df7029cdcc3",
+    ".tmp/hourly-suite02-20261025-0636/FINAL_MATRIX.json": "f6c8fe8bd603ca5923b7a9daee0f7d1e81b84b25f456e4ec44f9950518a78b38",
+    ".tmp/hourly-suite02-20261025-0636/RESULT.json": "bb1c8573428016db77b37994b30f0acbbf06f8c80c1e51dd196057bdf77bb952"
+  },
+  "source_comparison": {
+    "core/component_acquisition.py": {
+      "matches_suite03": true,
+      "matches_tested_R17": true
+    },
+    "suite_core/manager/encyclopedia_acquisition_binding.py": {
+      "matches_suite03": true,
+      "matches_tested_R17": false
+    },
+    "suite_core/manager/compiled_encyclopedia_config.py": {
+      "matches_suite03": true,
+      "matches_tested_R17": false
+    }
+  },
+  "selection": {
+    "selected": "09 Plan; 03 done and bounded R17 installation/registry admission already accepted",
+    "held": [
+      "C3A no probes/trials",
+      "08C same-owner relay",
+      "07B application qualification"
+    ],
+    "next": "10 Plan"
+  },
+  "native_evidence": "historical exact R17 cohort only",
+  "cancellation_failure": "component contract only; no native latency/crash claim",
+  "current_profile_native_qualification": false,
+  "tests_executed": false,
+  "application_processes": 0,
+  "retained_fixture_operations": false,
+  "public_push": false,
+  "app_update": "up_to_date 26.1023.50603 build22391",
+  "next": "SUITE-10 owner reconciliation plan",
+  "verification": {
+    "documentation_audit": "two documents passed, zero broken links",
+    "source_comparison": "three current acquisition pins match SUITE-03; only generic leaf matches R17",
+    "tests": "not run: planning-only outcome; historical evidence levels retained",
+    "review": "bounded admitted cohort only; current profile/native/cancellation limits explicit"
+  }
+}

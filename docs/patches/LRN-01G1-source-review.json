@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "core/learning_topic_search.py": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+    "core/learning_help_catalog.py": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+    "qt_app/components.py": "94688b4d886064157c35f10c1db9f6f7b7ad6bab777fef4b9bfc9d9f7fb2a90b",
+    "qt_app/learning_help_search.py": "23a48345e38026451f1731527313dc2b211a13f6745ccbd48c1dae7f8c8d3913",
+    "qt_app/learning_library_dialog.py": "54435da9818de0276e9b5034d76fa3d42ed5b1efbb338f28e899f0f986bf5675",
+    "qt_app/automation_page.py": "48cfdc4c2a1308b6f0a80c06698afdfbd6834b976ae3353cb1ca8a33fb82b522",
+    "qt_app/image_data_editor.py": "16ad21023ee139c8ee91a16b496165d58578203b6c7b4cd5ddde00771f9139bd",
+    "qt_app/library_move_dialog.py": "494b9edb023ac7a93fd971e5287163de3d8bd0a39abea323c736549d3590a340",
+    "qt_app/pages.py": "97d4a8eed171105166e9545333f1653789369a02fc6e3b3a5fabaa983d5e9a86",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/help_content.py": "0ffc42c9f8c8baf351b4464a015decbc4d82e15fba4715634668b1cf7b62638c",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305",
+    "suite_core/knowledge/pack_container.py": "45e58cdaf5bc38e24d78a818f48fc4c9490424934feb7f62202565423c5130a6",
+    "resources/learning/bundled_topics.json": "34956bff64397bd40a67b3c66290228ab6e4938a99fa2f82bd4fdf674be226c2",
+    "tests/test_context_help_navigation.py": "a9f13f49e0d7ac9a76f038a4ddbf5982adb9061608b069a4fd7dccbcecc35c4e",
+    "tests/test_learning_bundled_topics.py": "da63333a58a69911af6bd6c4b70f664237b7fe14881a22418bd50afe18245d88",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "tests/test_learning_help_progress_ui.py": "c5c629bedfe1094964906bc2082721abadccfec6b446057e9eb85c3c1ec09d78",
+    "tests/test_learning_help_provenance_ui.py": "b8d85a8be89f4b7ea5e71827ace3117f03587d96f3faad396269ecbf0e8c307b",
+    "tests/test_learning_help_search_ui.py": "5b3748d6cf72bc229797da60628f5e547e547b1e0cd90232867110bfba2249ae",
+    "tests/test_learning_inline_context_ui.py": "b125957d05f237fe185593c28c186d6f30df4bef37bb63bf854126cef58d3843",
+    "tests/test_learning_library.py": "fa9a86527f145c8e2320c6691dfb607a1f36c5070c63098a712533cfd224db99",
+    "tests/test_learning_library_dialog_ui.py": "6f537ce87a6fda95d5ba5a8eb2ed4e2155b2888a64e90e5d82114855199ccfef",
+    "tests/test_learning_library_entry_ui.py": "999fcc695877b4f4fb53d6d4d072480802b821c7a1adaf1d5cd899f40eeb9af1",
+    "tests/test_learning_topic_search.py": "a55a3b33ecc4a6cff21df2947b9f9e189dc5e200772112be95cfeba7818b3f0d"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G1-integration.patch": "18bc6eeb380933d14d94dcd4c5f9acbf4c0d5343924e6bf4f81709b4e0b45da5",
+    ".tmp/lrn-full/context-g1/integration-proof-02.json": "f6d11c144dba2df4cb4edb3a076b01fcb82dd91c66dc470653ab13cc9310a305",
+    ".tmp/lrn-full/context-g1/map-proof-02.json": "b4ca775055ae09b82a5607e1f60c70e600695ca84ddfd6635af96253d502c281",
+    ".tmp/lrn-full/context-g1/capture-comparison.json": "eeeee9c0749f308810a89439efff482e9a9d6885a94c8bd8e3257b73a0d4db1e",
+    ".tmp/lrn-full/export-composition-01/audit.json": "aa82fdd59d860aba9799d93fe5fc25b7ae95c8a03b9473394a96e5a41e801f45",
+    ".tmp/lrn-full/context-g1/captures-qualified-04/dark-ai-descriptions/geometry.json": "a95da01ec4b2745e19688ad3a5c28239dcf75adbce6e1de502a537a39ccf316d",
+    ".tmp/lrn-full/context-g1/captures-qualified-04/dark-ai-tag-models/geometry.json": "4d61d4c7523da7bfc27b93fdafed9500a790dd0c7ac5202471b9976aab963d96",
+    ".tmp/lrn-full/context-g1/captures-qualified-04/dark-image-data/geometry.json": "baa425c399e79568e210d158807073373ed534151dad67e9fe23d8bea25f909b",
+    ".tmp/lrn-full/context-g1/captures-qualified-04/dark-library-move/geometry.json": "1746406c730007ac689e7d0303270329dc2471e9090d4c7f267e808c5268c128",
+    ".tmp/lrn-full/context-g1/captures-qualified-04/dark-related-tags/geometry.json": "0ba0286a4f175d37a7fd00eb5a1de6f9d21d377945378dc08fe66689b8115349",
+    ".tmp/lrn-full/context-g1/captures-qualified-04/light-ai-descriptions/geometry.json": "fe146e355672795e0032ed4bb4d531b53f93c26cc37f308852a3ad77f0b860d3",
+    ".tmp/lrn-full/context-g1/captures-qualified-04/light-ai-tag-models/geometry.json": "b1327b5a8b1ab43ad8f07ea2b603d658ef5d16fce16a24911aead60bcdbea330",
+    ".tmp/lrn-full/context-g1/captures-qualified-04/light-image-data/geometry.json": "8af4e255cb22cd04fbfc6ede937071256871bb940dda0436e6cf9105adeff21e",
+    ".tmp/lrn-full/context-g1/captures-qualified-04/light-library-move/geometry.json": "5ec55250c69bcead161158842d36bf29daf2362a616cdbc2d89bea9440af0822",
+    ".tmp/lrn-full/context-g1/captures-qualified-04/light-related-tags/geometry.json": "d1352413a73f50fd04c103384ea0236173890aaf6533818f5b2246fc1c5b929d",
+    ".tmp/lrn-full/context-g1/unknown-qualified-05/dark-unknown-context/geometry.json": "420954b32bbc7d76ede3476c6aad45395eb7be6a1fd38b8468272943e7d2a79e",
+    ".tmp/lrn-full/context-g1/unknown-qualified-05/light-unknown-context/geometry.json": "31da84064df0cc261a677725342ea2610b26bf5f608c683f6acc9cb3790695dd"
+  },
+  "states": [
+    {
+      "name": "dark-ai-descriptions",
+      "capture_pins": {
+        ".tmp/lrn-full/context-g1/captures-qualified-04/dark-ai-descriptions/01_original_help.png": "bc5b3832c9f56cb1583feb6de3ad73f7a57feaf3ca70177c1458c51d5b6cbd6a",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/dark-ai-descriptions/02_exact_context_library.png": "61b33dca4aebddc484e2a1799fd155686e68bfba24b433ca8aa9ccfa819b5686",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/dark-ai-descriptions/03_exact_article.png": "035ca7e8ce35c9ec7dea33eea9e51894d2b9e735ceaf99071bca230ad1e2da50"
+      },
+      "captures_inspected": true,
+      "supported_scale": "dark; normal logical font, reader 640x520, Library 960x680 within supported 1080p; offscreen source components.",
+      "answers": {
+        "purpose": "Open the exact ai-descriptions instructional task from its declared shared Help context.",
+        "terms": "The article explains the specific task, separates proposed evidence/staged edits/consensus from confirmed facts and qualifies source review and installed compatibility.",
+        "next_action": "Choose Learning Library, read the one exact context result, Return to Library, then Enter to reopen it. Original Help remains available.",
+        "consequences": "Reading records personal history only. No setting, image fact, library move, model execution or source-file change is authorized by guidance.",
+        "progress": "The existing background loading/history/search owner is reused; no new task type or total is invented. Complete slow-phase capture coverage remains untested.",
+        "completion": "Exact topic/revision and active context are asserted against saved synthetic reading history; return retains the selected row and result focus.",
+        "recovery": "Unknown explicit IDs are visibly unmapped rather than borrowing a text match. Return/Close preserve original guidance; existing draft/work Close guards retain their scope.",
+        "primary_action": "Learning Library is the relevant guide-to-article route; Read Topic/Enter is the selected-result action; Return to Library preserves reading continuity.",
+        "action_placement": "Original guide footer, filtered result list and fixed reader footer use the established shared Help placement.",
+        "action_label_outcome": "Read Topic, Return to Library and the exact article title describe their visible outcomes without implying image/model mutation.",
+        "action_reason": "For This Page and the single selected result show why this article is relevant. Source-only limits are visible in the reader.",
+        "secondary_distinction": "Legacy Help search, Source and Review, personal notes and packs remain separate accessible branches, without a second image/settings editor.",
+        "keyboard_scaling": "Return restores result/query focus and Enter reopens the exact topic. Normal logical text is inspected in dark/light; native DPI/CJK/assistive technology remains incomplete.",
+        "visual_clutter": "Existing reader/filter/action hierarchy is reused. One selected context row and optional evidence/notes avoid competing panels; source qualifications remain visible."
+      },
+      "first_run_semantics": "Explicit producer identity names relevance. A first reading is not a source freshness, native support, human review or completed image operation claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-ai-tag-models",
+      "capture_pins": {
+        ".tmp/lrn-full/context-g1/captures-qualified-04/dark-ai-tag-models/01_original_help.png": "0ebf62c7b04d7c23fd056cf82a91627131648bab34887406bd53bac21ea9ed6b",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/dark-ai-tag-models/02_exact_context_library.png": "28103279640b7bcb08fad585f54c658a409ae116b41de944d66b7bfa84eadc15",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/dark-ai-tag-models/03_exact_article.png": "741e30176080c9394d7f7be08a3c6534c1d6b810ba9f762a0dd1b61306d9ea4f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "dark; normal logical font, reader 640x520, Library 960x680 within supported 1080p; offscreen source components.",
+      "answers": {
+        "purpose": "Open the exact ai-tag-models instructional task from its declared shared Help context.",
+        "terms": "The article explains the specific task, separates proposed evidence/staged edits/consensus from confirmed facts and qualifies source review and installed compatibility.",
+        "next_action": "Choose Learning Library, read the one exact context result, Return to Library, then Enter to reopen it. Original Help remains available.",
+        "consequences": "Reading records personal history only. No setting, image fact, library move, model execution or source-file change is authorized by guidance.",
+        "progress": "The existing background loading/history/search owner is reused; no new task type or total is invented. Complete slow-phase capture coverage remains untested.",
+        "completion": "Exact topic/revision and active context are asserted against saved synthetic reading history; return retains the selected row and result focus.",
+        "recovery": "Unknown explicit IDs are visibly unmapped rather than borrowing a text match. Return/Close preserve original guidance; existing draft/work Close guards retain their scope.",
+        "primary_action": "Learning Library is the relevant guide-to-article route; Read Topic/Enter is the selected-result action; Return to Library preserves reading continuity.",
+        "action_placement": "Original guide footer, filtered result list and fixed reader footer use the established shared Help placement.",
+        "action_label_outcome": "Read Topic, Return to Library and the exact article title describe their visible outcomes without implying image/model mutation.",
+        "action_reason": "For This Page and the single selected result show why this article is relevant. Source-only limits are visible in the reader.",
+        "secondary_distinction": "Legacy Help search, Source and Review, personal notes and packs remain separate accessible branches, without a second image/settings editor.",
+        "keyboard_scaling": "Return restores result/query focus and Enter reopens the exact topic. Normal logical text is inspected in dark/light; native DPI/CJK/assistive technology remains incomplete.",
+        "visual_clutter": "Existing reader/filter/action hierarchy is reused. One selected context row and optional evidence/notes avoid competing panels; source qualifications remain visible."
+      },
+      "first_run_semantics": "Explicit producer identity names relevance. A first reading is not a source freshness, native support, human review or completed image operation claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-image-data",
+      "capture_pins": {
+        ".tmp/lrn-full/context-g1/captures-qualified-04/dark-image-data/01_original_help.png": "b78cb1ea563b6bf4db54e2022e3c5d1854ea99aa31b249c2072fa72c30d44403",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/dark-image-data/02_exact_context_library.png": "323a019fd1897473971a640ff4f8b84c52f443123e5fe10cd70d63da222e6e24",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/dark-image-data/03_exact_article.png": "c1bacc55261f8be6edc0bc0c62b51abcbfb1e343663a20825a7e34485489378d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "dark; normal logical font, reader 640x520, Library 960x680 within supported 1080p; offscreen source components.",
+      "answers": {
+        "purpose": "Open the exact image-data instructional task from its declared shared Help context.",
+        "terms": "The article explains the specific task, separates proposed evidence/staged edits/consensus from confirmed facts and qualifies source review and installed compatibility.",
+        "next_action": "Choose Learning Library, read the one exact context result, Return to Library, then Enter to reopen it. Original Help remains available.",
+        "consequences": "Reading records personal history only. No setting, image fact, library move, model execution or source-file change is authorized by guidance.",
+        "progress": "The existing background loading/history/search owner is reused; no new task type or total is invented. Complete slow-phase capture coverage remains untested.",
+        "completion": "Exact topic/revision and active context are asserted against saved synthetic reading history; return retains the selected row and result focus.",
+        "recovery": "Unknown explicit IDs are visibly unmapped rather than borrowing a text match. Return/Close preserve original guidance; existing draft/work Close guards retain their scope.",
+        "primary_action": "Learning Library is the relevant guide-to-article route; Read Topic/Enter is the selected-result action; Return to Library preserves reading continuity.",
+        "action_placement": "Original guide footer, filtered result list and fixed reader footer use the established shared Help placement.",
+        "action_label_outcome": "Read Topic, Return to Library and the exact article title describe their visible outcomes without implying image/model mutation.",
+        "action_reason": "For This Page and the single selected result show why this article is relevant. Source-only limits are visible in the reader.",
+        "secondary_distinction": "Legacy Help search, Source and Review, personal notes and packs remain separate accessible branches, without a second image/settings editor.",
+        "keyboard_scaling": "Return restores result/query focus and Enter reopens the exact topic. Normal logical text is inspected in dark/light; native DPI/CJK/assistive technology remains incomplete.",
+        "visual_clutter": "Existing reader/filter/action hierarchy is reused. One selected context row and optional evidence/notes avoid competing panels; source qualifications remain visible."
+      },
+      "first_run_semantics": "Explicit producer identity names relevance. A first reading is not a source freshness, native support, human review or completed image operation claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-library-move",
+      "capture_pins": {
+        ".tmp/lrn-full/context-g1/captures-qualified-04/dark-library-move/01_original_help.png": "ba6c2e5685d2345600fc6f593f56e4c1a67433b0b95b86cd236a403e0858daf6",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/dark-library-move/02_exact_context_library.png": "fde311e6e0998495a65f2d7b6250ccff74513499fb8abc7299dfca816eb8bd3b",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/dark-library-move/03_exact_article.png": "22458b4ae647c9d72de9d9894890c65c27a393cf0d614d3be39ad471a5b8d558"
+      },
+      "captures_inspected": true,
+      "supported_scale": "dark; normal logical font, reader 640x520, Library 960x680 within supported 1080p; offscreen source components.",
+      "answers": {
+        "purpose": "Open the exact library-move instructional task from its declared shared Help context.",
+        "terms": "The article explains the specific task, separates proposed evidence/staged edits/consensus from confirmed facts and qualifies source review and installed compatibility.",
+        "next_action": "Choose Learning Library, read the one exact context result, Return to Library, then Enter to reopen it. Original Help remains available.",
+        "consequences": "Reading records personal history only. No setting, image fact, library move, model execution or source-file change is authorized by guidance.",
+        "progress": "The existing background loading/history/search owner is reused; no new task type or total is invented. Complete slow-phase capture coverage remains untested.",
+        "completion": "Exact topic/revision and active context are asserted against saved synthetic reading history; return retains the selected row and result focus.",
+        "recovery": "Unknown explicit IDs are visibly unmapped rather than borrowing a text match. Return/Close preserve original guidance; existing draft/work Close guards retain their scope.",
+        "primary_action": "Learning Library is the relevant guide-to-article route; Read Topic/Enter is the selected-result action; Return to Library preserves reading continuity.",
+        "action_placement": "Original guide footer, filtered result list and fixed reader footer use the established shared Help placement.",
+        "action_label_outcome": "Read Topic, Return to Library and the exact article title describe their visible outcomes without implying image/model mutation.",
+        "action_reason": "For This Page and the single selected result show why this article is relevant. Source-only limits are visible in the reader.",
+        "secondary_distinction": "Legacy Help search, Source and Review, personal notes and packs remain separate accessible branches, without a second image/settings editor.",
+        "keyboard_scaling": "Return restores result/query focus and Enter reopens the exact topic. Normal logical text is inspected in dark/light; native DPI/CJK/assistive technology remains incomplete.",
+        "visual_clutter": "Existing reader/filter/action hierarchy is reused. One selected context row and optional evidence/notes avoid competing panels; source qualifications remain visible."
+      },
+      "first_run_semantics": "Explicit producer identity names relevance. A first reading is not a source freshness, native support, human review or completed image operation claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-related-tags",
+      "capture_pins": {
+        ".tmp/lrn-full/context-g1/captures-qualified-04/dark-related-tags/01_original_help.png": "708584f399cf0768260bc9e3e8cfbf5da374265a58b2be9583a861a425ccaecd",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/dark-related-tags/02_exact_context_library.png": "66fc1b03b6acd98755a6d62a04ade809050d12c3049dc5f7aa873563eae20475",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/dark-related-tags/03_exact_article.png": "7d9f792d07b28be32e3569dc471c1f4f8246ab8561bd0a7048ffbcceb724657b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "dark; normal logical font, reader 640x520, Library 960x680 within supported 1080p; offscreen source components.",
+      "answers": {
+        "purpose": "Open the exact related-tags instructional task from its declared shared Help context.",
+        "terms": "The article explains the specific task, separates proposed evidence/staged edits/consensus from confirmed facts and qualifies source review and installed compatibility.",
+        "next_action": "Choose Learning Library, read the one exact context result, Return to Library, then Enter to reopen it. Original Help remains available.",
+        "consequences": "Reading records personal history only. No setting, image fact, library move, model execution or source-file change is authorized by guidance.",
+        "progress": "The existing background loading/history/search owner is reused; no new task type or total is invented. Complete slow-phase capture coverage remains untested.",
+        "completion": "Exact topic/revision and active context are asserted against saved synthetic reading history; return retains the selected row and result focus.",
+        "recovery": "Unknown explicit IDs are visibly unmapped rather than borrowing a text match. Return/Close preserve original guidance; existing draft/work Close guards retain their scope.",
+        "primary_action": "Learning Library is the relevant guide-to-article route; Read Topic/Enter is the selected-result action; Return to Library preserves reading continuity.",
+        "action_placement": "Original guide footer, filtered result list and fixed reader footer use the established shared Help placement.",
+        "action_label_outcome": "Read Topic, Return to Library and the exact article title describe their visible outcomes without implying image/model mutation.",
+        "action_reason": "For This Page and the single selected result show why this article is relevant. Source-only limits are visible in the reader.",
+        "secondary_distinction": "Legacy Help search, Source and Review, personal notes and packs remain separate accessible branches, without a second image/settings editor.",
+        "keyboard_scaling": "Return restores result/query focus and Enter reopens the exact topic. Normal logical text is inspected in dark/light; native DPI/CJK/assistive technology remains incomplete.",
+        "visual_clutter": "Existing reader/filter/action hierarchy is reused. One selected context row and optional evidence/notes avoid competing panels; source qualifications remain visible."
+      },
+      "first_run_semantics": "Explicit producer identity names relevance. A first reading is not a source freshness, native support, human review or completed image operation claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-ai-descriptions",
+      "capture_pins": {
+        ".tmp/lrn-full/context-g1/captures-qualified-04/light-ai-descriptions/01_original_help.png": "7e7438545103c3f6f2b2c212120d8f076849ebe842d6529cd29a1f5c9e914006",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/light-ai-descriptions/02_exact_context_library.png": "38695d471cfc6add18024dbe25e1e091d7013059749e00e8b23af784c45cfde5",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/light-ai-descriptions/03_exact_article.png": "8cd0545adf542fec9348a716f6a3d18cff433adc588fc42cafb1c8f1354f4c4d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "light; normal logical font, reader 640x520, Library 960x680 within supported 1080p; offscreen source components.",
+      "answers": {
+        "purpose": "Open the exact ai-descriptions instructional task from its declared shared Help context.",
+        "terms": "The article explains the specific task, separates proposed evidence/staged edits/consensus from confirmed facts and qualifies source review and installed compatibility.",
+        "next_action": "Choose Learning Library, read the one exact context result, Return to Library, then Enter to reopen it. Original Help remains available.",
+        "consequences": "Reading records personal history only. No setting, image fact, library move, model execution or source-file change is authorized by guidance.",
+        "progress": "The existing background loading/history/search owner is reused; no new task type or total is invented. Complete slow-phase capture coverage remains untested.",
+        "completion": "Exact topic/revision and active context are asserted against saved synthetic reading history; return retains the selected row and result focus.",
+        "recovery": "Unknown explicit IDs are visibly unmapped rather than borrowing a text match. Return/Close preserve original guidance; existing draft/work Close guards retain their scope.",
+        "primary_action": "Learning Library is the relevant guide-to-article route; Read Topic/Enter is the selected-result action; Return to Library preserves reading continuity.",
+        "action_placement": "Original guide footer, filtered result list and fixed reader footer use the established shared Help placement.",
+        "action_label_outcome": "Read Topic, Return to Library and the exact article title describe their visible outcomes without implying image/model mutation.",
+        "action_reason": "For This Page and the single selected result show why this article is relevant. Source-only limits are visible in the reader.",
+        "secondary_distinction": "Legacy Help search, Source and Review, personal notes and packs remain separate accessible branches, without a second image/settings editor.",
+        "keyboard_scaling": "Return restores result/query focus and Enter reopens the exact topic. Normal logical text is inspected in dark/light; native DPI/CJK/assistive technology remains incomplete.",
+        "visual_clutter": "Existing reader/filter/action hierarchy is reused. One selected context row and optional evidence/notes avoid competing panels; source qualifications remain visible."
+      },
+      "first_run_semantics": "Explicit producer identity names relevance. A first reading is not a source freshness, native support, human review or completed image operation claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-ai-tag-models",
+      "capture_pins": {
+        ".tmp/lrn-full/context-g1/captures-qualified-04/light-ai-tag-models/01_original_help.png": "b0928a5eb95f84c23e96caa74996de0d5da36676e2dbd4a3c46f227057989a22",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/light-ai-tag-models/02_exact_context_library.png": "032c348780694ff4b0cf19fddd663ec4a94b6dbbca00d63ece882e1260053ee7",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/light-ai-tag-models/03_exact_article.png": "030289e43cb823279a589451d87b9c39a009cf19ff7ab6c0f0f43d767eba96e2"
+      },
+      "captures_inspected": true,
+      "supported_scale": "light; normal logical font, reader 640x520, Library 960x680 within supported 1080p; offscreen source components.",
+      "answers": {
+        "purpose": "Open the exact ai-tag-models instructional task from its declared shared Help context.",
+        "terms": "The article explains the specific task, separates proposed evidence/staged edits/consensus from confirmed facts and qualifies source review and installed compatibility.",
+        "next_action": "Choose Learning Library, read the one exact context result, Return to Library, then Enter to reopen it. Original Help remains available.",
+        "consequences": "Reading records personal history only. No setting, image fact, library move, model execution or source-file change is authorized by guidance.",
+        "progress": "The existing background loading/history/search owner is reused; no new task type or total is invented. Complete slow-phase capture coverage remains untested.",
+        "completion": "Exact topic/revision and active context are asserted against saved synthetic reading history; return retains the selected row and result focus.",
+        "recovery": "Unknown explicit IDs are visibly unmapped rather than borrowing a text match. Return/Close preserve original guidance; existing draft/work Close guards retain their scope.",
+        "primary_action": "Learning Library is the relevant guide-to-article route; Read Topic/Enter is the selected-result action; Return to Library preserves reading continuity.",
+        "action_placement": "Original guide footer, filtered result list and fixed reader footer use the established shared Help placement.",
+        "action_label_outcome": "Read Topic, Return to Library and the exact article title describe their visible outcomes without implying image/model mutation.",
+        "action_reason": "For This Page and the single selected result show why this article is relevant. Source-only limits are visible in the reader.",
+        "secondary_distinction": "Legacy Help search, Source and Review, personal notes and packs remain separate accessible branches, without a second image/settings editor.",
+        "keyboard_scaling": "Return restores result/query focus and Enter reopens the exact topic. Normal logical text is inspected in dark/light; native DPI/CJK/assistive technology remains incomplete.",
+        "visual_clutter": "Existing reader/filter/action hierarchy is reused. One selected context row and optional evidence/notes avoid competing panels; source qualifications remain visible."
+      },
+      "first_run_semantics": "Explicit producer identity names relevance. A first reading is not a source freshness, native support, human review or completed image operation claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-image-data",
+      "capture_pins": {
+        ".tmp/lrn-full/context-g1/captures-qualified-04/light-image-data/01_original_help.png": "9d31799437c573f7c5c252edba6c6c83ddbd32d439c40aec925613be6f0b8ba7",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/light-image-data/02_exact_context_library.png": "2c6d14e634d1d24c95ed4619e67f0e818e6d6099ec594c23310ca678cc773d26",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/light-image-data/03_exact_article.png": "14679fb96f65f29acacf8821be9e7a1d9a71b40c022e83be107ff514a8d1e38e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "light; normal logical font, reader 640x520, Library 960x680 within supported 1080p; offscreen source components.",
+      "answers": {
+        "purpose": "Open the exact image-data instructional task from its declared shared Help context.",
+        "terms": "The article explains the specific task, separates proposed evidence/staged edits/consensus from confirmed facts and qualifies source review and installed compatibility.",
+        "next_action": "Choose Learning Library, read the one exact context result, Return to Library, then Enter to reopen it. Original Help remains available.",
+        "consequences": "Reading records personal history only. No setting, image fact, library move, model execution or source-file change is authorized by guidance.",
+        "progress": "The existing background loading/history/search owner is reused; no new task type or total is invented. Complete slow-phase capture coverage remains untested.",
+        "completion": "Exact topic/revision and active context are asserted against saved synthetic reading history; return retains the selected row and result focus.",
+        "recovery": "Unknown explicit IDs are visibly unmapped rather than borrowing a text match. Return/Close preserve original guidance; existing draft/work Close guards retain their scope.",
+        "primary_action": "Learning Library is the relevant guide-to-article route; Read Topic/Enter is the selected-result action; Return to Library preserves reading continuity.",
+        "action_placement": "Original guide footer, filtered result list and fixed reader footer use the established shared Help placement.",
+        "action_label_outcome": "Read Topic, Return to Library and the exact article title describe their visible outcomes without implying image/model mutation.",
+        "action_reason": "For This Page and the single selected result show why this article is relevant. Source-only limits are visible in the reader.",
+        "secondary_distinction": "Legacy Help search, Source and Review, personal notes and packs remain separate accessible branches, without a second image/settings editor.",
+        "keyboard_scaling": "Return restores result/query focus and Enter reopens the exact topic. Normal logical text is inspected in dark/light; native DPI/CJK/assistive technology remains incomplete.",
+        "visual_clutter": "Existing reader/filter/action hierarchy is reused. One selected context row and optional evidence/notes avoid competing panels; source qualifications remain visible."
+      },
+      "first_run_semantics": "Explicit producer identity names relevance. A first reading is not a source freshness, native support, human review or completed image operation claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-library-move",
+      "capture_pins": {
+        ".tmp/lrn-full/context-g1/captures-qualified-04/light-library-move/01_original_help.png": "187fa6279687b898e8c62c5d23d2298ea2711209917d29892b69429f904b3218",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/light-library-move/02_exact_context_library.png": "5ea9784acffa6c06acd53f50aeb88e3fa8c9b2da9579a3d98ff924c78d04bc80",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/light-library-move/03_exact_article.png": "462ba4c3c3cb6cff9eb9bbcce5eb842722eac7b4fc94d77e20a9b64bf22ff407"
+      },
+      "captures_inspected": true,
+      "supported_scale": "light; normal logical font, reader 640x520, Library 960x680 within supported 1080p; offscreen source components.",
+      "answers": {
+        "purpose": "Open the exact library-move instructional task from its declared shared Help context.",
+        "terms": "The article explains the specific task, separates proposed evidence/staged edits/consensus from confirmed facts and qualifies source review and installed compatibility.",
+        "next_action": "Choose Learning Library, read the one exact context result, Return to Library, then Enter to reopen it. Original Help remains available.",
+        "consequences": "Reading records personal history only. No setting, image fact, library move, model execution or source-file change is authorized by guidance.",
+        "progress": "The existing background loading/history/search owner is reused; no new task type or total is invented. Complete slow-phase capture coverage remains untested.",
+        "completion": "Exact topic/revision and active context are asserted against saved synthetic reading history; return retains the selected row and result focus.",
+        "recovery": "Unknown explicit IDs are visibly unmapped rather than borrowing a text match. Return/Close preserve original guidance; existing draft/work Close guards retain their scope.",
+        "primary_action": "Learning Library is the relevant guide-to-article route; Read Topic/Enter is the selected-result action; Return to Library preserves reading continuity.",
+        "action_placement": "Original guide footer, filtered result list and fixed reader footer use the established shared Help placement.",
+        "action_label_outcome": "Read Topic, Return to Library and the exact article title describe their visible outcomes without implying image/model mutation.",
+        "action_reason": "For This Page and the single selected result show why this article is relevant. Source-only limits are visible in the reader.",
+        "secondary_distinction": "Legacy Help search, Source and Review, personal notes and packs remain separate accessible branches, without a second image/settings editor.",
+        "keyboard_scaling": "Return restores result/query focus and Enter reopens the exact topic. Normal logical text is inspected in dark/light; native DPI/CJK/assistive technology remains incomplete.",
+        "visual_clutter": "Existing reader/filter/action hierarchy is reused. One selected context row and optional evidence/notes avoid competing panels; source qualifications remain visible."
+      },
+      "first_run_semantics": "Explicit producer identity names relevance. A first reading is not a source freshness, native support, human review or completed image operation claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-related-tags",
+      "capture_pins": {
+        ".tmp/lrn-full/context-g1/captures-qualified-04/light-related-tags/01_original_help.png": "497814661e187e491b1c4de7f14f8fbd78d1ca527461d2657a788f094c00c6be",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/light-related-tags/02_exact_context_library.png": "977a2c4aeb4189858314538291c0cbd98de88be71ca1453f5cc7cf0cc695dc70",
+        ".tmp/lrn-full/context-g1/captures-qualified-04/light-related-tags/03_exact_article.png": "a2c6a701d6d5022cb580410727a37eab1e29b39ee05a24b25066e4c589c8e691"
+      },
+      "captures_inspected": true,
+      "supported_scale": "light; normal logical font, reader 640x520, Library 960x680 within supported 1080p; offscreen source components.",
+      "answers": {
+        "purpose": "Open the exact related-tags instructional task from its declared shared Help context.",
+        "terms": "The article explains the specific task, separates proposed evidence/staged edits/consensus from confirmed facts and qualifies source review and installed compatibility.",
+        "next_action": "Choose Learning Library, read the one exact context result, Return to Library, then Enter to reopen it. Original Help remains available.",
+        "consequences": "Reading records personal history only. No setting, image fact, library move, model execution or source-file change is authorized by guidance.",
+        "progress": "The existing background loading/history/search owner is reused; no new task type or total is invented. Complete slow-phase capture coverage remains untested.",
+        "completion": "Exact topic/revision and active context are asserted against saved synthetic reading history; return retains the selected row and result focus.",
+        "recovery": "Unknown explicit IDs are visibly unmapped rather than borrowing a text match. Return/Close preserve original guidance; existing draft/work Close guards retain their scope.",
+        "primary_action": "Learning Library is the relevant guide-to-article route; Read Topic/Enter is the selected-result action; Return to Library preserves reading continuity.",
+        "action_placement": "Original guide footer, filtered result list and fixed reader footer use the established shared Help placement.",
+        "action_label_outcome": "Read Topic, Return to Library and the exact article title describe their visible outcomes without implying image/model mutation.",
+        "action_reason": "For This Page and the single selected result show why this article is relevant. Source-only limits are visible in the reader.",
+        "secondary_distinction": "Legacy Help search, Source and Review, personal notes and packs remain separate accessible branches, without a second image/settings editor.",
+        "keyboard_scaling": "Return restores result/query focus and Enter reopens the exact topic. Normal logical text is inspected in dark/light; native DPI/CJK/assistive technology remains incomplete.",
+        "visual_clutter": "Existing reader/filter/action hierarchy is reused. One selected context row and optional evidence/notes avoid competing panels; source qualifications remain visible."
+      },
+      "first_run_semantics": "Explicit producer identity names relevance. A first reading is not a source freshness, native support, human review or completed image operation claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-unknown-context",
+      "capture_pins": {
+        ".tmp/lrn-full/context-g1/unknown-qualified-05/dark-unknown-context/01_unmapped_browse.png": "86228f2fe890f5aae2f60f0b39c94ccfd6357079f7287ead2303284d565bb146"
+      },
+      "captures_inspected": true,
+      "supported_scale": "dark; normal logical font, reader 640x520, Library 960x680 within supported 1080p; offscreen source components.",
+      "answers": {
+        "purpose": "Recognize that this explicit Help context has no exact mapping, without inventing topic relevance.",
+        "terms": "No exact guidance mapping means the registry does not identify this page. Matching guide wording does not override that identity.",
+        "next_action": "Browse the 24 installed articles or enter words and Find Topics; select a topic before Read Topic. For This Page stays disabled.",
+        "consequences": "Reading records personal history only. No setting, image fact, library move, model execution or source-file change is authorized by guidance.",
+        "progress": "The existing background loading/history/search owner is reused; no new task type or total is invented. Complete slow-phase capture coverage remains untested.",
+        "completion": "The unmapped message and broad results are visible, with no automatically opened article or claimed exact page context.",
+        "recovery": "Correct the producer identity separately; in this state use broad search and retain the original guide unchanged.",
+        "primary_action": "Find Topics beside the query, followed by explicit selection and Read Topic.",
+        "action_placement": "Original guide footer, filtered result list and fixed reader footer use the established shared Help placement.",
+        "action_label_outcome": "Read Topic, Return to Library and the exact article title describe their visible outcomes without implying image/model mutation.",
+        "action_reason": "For This Page and the single selected result show why this article is relevant. Source-only limits are visible in the reader.",
+        "secondary_distinction": "Legacy Help search, Source and Review, personal notes and packs remain separate accessible branches, without a second image/settings editor.",
+        "keyboard_scaling": "Return restores result/query focus and Enter reopens the exact topic. Normal logical text is inspected in dark/light; native DPI/CJK/assistive technology remains incomplete.",
+        "visual_clutter": "A concise unmapped-status message precedes one bounded result list; no modal error, extra form or false context selection."
+      },
+      "first_run_semantics": "Explicit producer identity names relevance. A first reading is not a source freshness, native support, human review or completed image operation claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-unknown-context",
+      "capture_pins": {
+        ".tmp/lrn-full/context-g1/unknown-qualified-05/light-unknown-context/01_unmapped_browse.png": "0669b1aeae43b878da6bb2198d85deb4177ff880377354572be2001968b95e66"
+      },
+      "captures_inspected": true,
+      "supported_scale": "light; normal logical font, reader 640x520, Library 960x680 within supported 1080p; offscreen source components.",
+      "answers": {
+        "purpose": "Recognize that this explicit Help context has no exact mapping, without inventing topic relevance.",
+        "terms": "No exact guidance mapping means the registry does not identify this page. Matching guide wording does not override that identity.",
+        "next_action": "Browse the 24 installed articles or enter words and Find Topics; select a topic before Read Topic. For This Page stays disabled.",
+        "consequences": "Reading records personal history only. No setting, image fact, library move, model execution or source-file change is authorized by guidance.",
+        "progress": "The existing background loading/history/search owner is reused; no new task type or total is invented. Complete slow-phase capture coverage remains untested.",
+        "completion": "The unmapped message and broad results are visible, with no automatically opened article or claimed exact page context.",
+        "recovery": "Correct the producer identity separately; in this state use broad search and retain the original guide unchanged.",
+        "primary_action": "Find Topics beside the query, followed by explicit selection and Read Topic.",
+        "action_placement": "Original guide footer, filtered result list and fixed reader footer use the established shared Help placement.",
+        "action_label_outcome": "Read Topic, Return to Library and the exact article title describe their visible outcomes without implying image/model mutation.",
+        "action_reason": "For This Page and the single selected result show why this article is relevant. Source-only limits are visible in the reader.",
+        "secondary_distinction": "Legacy Help search, Source and Review, personal notes and packs remain separate accessible branches, without a second image/settings editor.",
+        "keyboard_scaling": "Return restores result/query focus and Enter reopens the exact topic. Normal logical text is inspected in dark/light; native DPI/CJK/assistive technology remains incomplete.",
+        "visual_clutter": "A concise unmapped-status message precedes one bounded result list; no modal error, extra form or false context selection."
+      },
+      "first_run_semantics": "Explicit producer identity names relevance. A first reading is not a source freshness, native support, human review or completed image operation claim.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "G1 adds explicit context IDs, short immutable articles and bounded row/focus alignment only. It reuses existing loading/search/history workers. No new task type; their full delayed-phase capture coverage remains a parent limitation, not claimed by these ordered component captures.",
+  "untested_states": [
+    "Actual owning pages/Root/current-page F1 and unchanged image selection remain held; Move live-plan Help is synthetic here.",
+    "Every status/warning/setting/advanced-term exact link and complete novice comprehension remain unqualified.",
+    "All delayed-phase/theme/scale combinations, native DPI/CJK/assistive technology and actual packaged execution remain incomplete.",
+    "Missing committed shared Pack dependency, private-completeness authority, clean export/package/deployment/recovery and CI remain open."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Codex coordinator; self/editorial and visual heuristic, no independent study",
+    "finding": "Five bounded source joins and captured shared-control states are qualified, including exact Return/Enter continuity. Parent review remains partial for the named untested states; no native/package relabeling.",
+    "report_pins": {
+      "docs/patches/LRN-01G1-review.md": "1c889ec3ad9ac71fc109c307df475c2e641bfefcfcc4b90f0b372083484d6d9b"
+    },
+    "reviewed_pins_sha256": "80baa39558f0eb25623b262e63a3ad5aa54885fa8dc7eaa517f4ccddad44d442"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G1-execution.json": "4eedc7b00590c4ca5faed5ca95bffba486dcc4a7c66b4e2dd6edc88866dbee4f"
+  }
+}

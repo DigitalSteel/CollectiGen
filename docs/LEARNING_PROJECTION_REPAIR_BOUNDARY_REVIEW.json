@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G24D",
+  "phase": "Plan only",
+  "evaluated_head": "9a88eeacc68183ca95b9580cb4b6276e2221b9ca",
+  "source_pins": {
+    "qt_app/automation_page.py": "e25d846fabee33b87e3492622b00b9b7284f2107daee2702c86c2edaa80c0d76",
+    "core/projection_rule_repair.py": "f2ab897a178b86c0c5cac197b2cfe1fd7ffccb9752589612d93c81bb34a937cb",
+    "core/automation_rules.py": "07c1cb9cf1d8f92b75ba158de31cca584b3fad638ac77d8350c15413bfbcc67b",
+    "core/automation_repository.py": "dd3e0beb0d7c800dd2e36f33696f19f1ab67753a55705a2a4ee736a155ff6a3a",
+    "core/operation_journal.py": "03c4869bbd1afb74032bdc9e014a5b2dda9a2f830fa65f425ce6b80d77017088",
+    "core/rule_intent_migration.py": "049a6d6b67bd4fc393d6129831c5428da38244e27179aa95bc1d7baa1013a2a7",
+    "core/rule_intents.py": "37dcc928c49e6388a42667354708366dfa4f2cddaaa5d8ae979cbbbf53ae3f38",
+    "core/tag_database.py": "5873f6f97bdd015575f5ff973cd222914a10a83f89c9135ff35ea6938a3528bc",
+    "core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+    "core/history_legacy.py": "b22ec1f609fede37c521fc1bd079c1a89be8243a33d6c76a99e37bf5fe6a02b1",
+    "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "qt_app/help_content.py": "542835dc553b817bbf3519d88540489a45c620d710c27b8e941cf24ba5c59716",
+    "qt_app/learning_help_search.py": "d92aaf2e8df63e9025478156176036c0ea81310425ebdd3888216a7f58c00768",
+    "tests/test_projection_rule_repair.py": "dc8effca20cd8e2638a2d3977e38d446f4beb9ae088e002c27b59572f732e696",
+    "tests/test_rule_intent_migration.py": "a46b0fd0984dac4f73d3b0173f5b782f014d7dce88334eba862d506b6f7a214e",
+    "resources/learning/bundled_topics.json": "7822e74dfd7ab01a36580f9a21ccf19ec7139e2780e76b23904ed42230686a0b"
+  },
+  "reuse": {
+    "producer": "ProjectionRuleRepairDialog checked rows,before/after summaries,related-rule explanation and parent-owned apply/restore",
+    "proof": "AutomationEngine.analyze_projection_rule exact normalized prerequisite composition;no fuzzy/image evidence",
+    "storage": "ProjectionRuleRepairService and existing verified store backups/journal;repository default-freshness guard already exists but is not called by this apply path",
+    "reading": "Shared Help/F1/Library/Find and proposal guard pattern from accepted C1",
+    "recovery_reference": "RuleIntentMigrationService.recover_interrupted is an existing domain-specific example;generic image-history admission explicitly excludes repair kinds"
+  },
+  "findings": {
+    "proposal": "Dialog returns selected IDs only;parent applies after Accepted and owns restore. No save callback/known-saved state belongs in this dialog.",
+    "candidates": "Explicit training-projection user merge/combine and enabled System Knowledge merge candidates;supporting active rules include current layered defaults/user/system knowledge. Selected detail row differs from checked apply scope.",
+    "proof": "Only exact active prerequisite reductions,with retained target and at least two sources;binding errors/competing warnings exclude candidates. This is not image truth,fuzzy similarity or general duplicate deletion.",
+    "recovery_semantics": "Immediate failed-apply rollback restores captured bytes for earlier acknowledged stores. Completed Undo validates/restores parsed JSON records with normalized serialization.",
+    "BUG-321": "Source-evidenced interrupted-apply recovery gap:sequential two-store saves,catch-only in-process rollback,Restore selects complete only,no repair-specific startup recovery/hold found. Per-store backups may exist;no irrecoverable-loss or native crash claim. The queued evaluation also includes interrupted undo_last under REPAIR_UNDO_KIND;no automatic apply/undo recovery is assumed from another service.",
+    "BUG-322": "Source-evidenced proof-freshness risk:combined() uses loaded layers,repair apply recomputes from that memory then calls store.save_verified directly;the repository default-freshness guard is bypassed. Proof-only stores may not be written/checked. Existing stale test changes the user file only. Component evaluation must discriminate the complete reviewed proof read-set.",
+    "guide_gap": "No existing article/context teaches this exact proof,checked scope,parent repair and conditional restore sequence. New guide is conditional on resolving the safe-use findings;no article is added now."
+  },
+  "decisions": {
+    "next_child": "LRN-01G24D0",
+    "next_scope": "Evaluate BUG-322 with fresh detached default/user/Knowledge fixtures;freeze smallest canonical freshness correction after evidence",
+    "independent_recovery_gap": "BUG-321 stays separate;not a technical dependency of BUG-322 evaluation;both gate a later D1 repair-writing acceptance",
+    "conditional_context": "automation-projection-repair",
+    "conditional_topic": "learning:automation-projection-repair",
+    "implementation_policy": "Do not silently implement backend fixes inside a Help child. Reuse current guards/domain services first;each independent fix needs its own ownership/criteria.",
+    "execution_limits": "No native probes,retained fixtures,Root/Reader,host/first-write/admission qualification or guard reconfiguration. No current source execution."
+  },
+  "application_imports_or_execution": false,
+  "application_tests": "None for Plan;candidate tests inspected only",
+  "corpus": "Unchanged40/revision19/33 contexts",
+  "goal": "FullLRN active/incomplete;safe independent work remains possible",
+  "C3A": "Blocked;G16 and retained fixtures unchanged"
+}

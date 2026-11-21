@@ -1,0 +1,75 @@
+{
+  "item": "LRN-01G72A",
+  "status": "bounded admission/completion source complete;full saved-work workflow and LRN incomplete",
+  "source_base_commit": "b78da5d9186a74f0a2cce0d474e1d3bd6babf5c6",
+  "product_fit": "Keep independently saved generation work and original job ownership safe while users browse,reuse,import,export or review recovery through existing services.",
+  "source_pins": {
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "core/generation_saved_work.py": "5206cdb7c2e0e0f63ea8422f488c9de5810bae620bdceb4b12db1521b7a30cb5",
+    "resources/learning/bundled_topics.json": "4863963836cc58304cece065618c07d812a2d8759439215ca089d2acc5a859e3",
+    "qt_app/help_content.py": "43634a90140e67318d44b66567accc1d7d7a743f8108908f28ff8d25184cb74b",
+    "qt_app/learning_help_search.py": "855b21624e10cd574a2b157cc8ee253cdb33cbe100cccb14586de7294431f4a1",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "0c045b0288cd54164afffa6d0ae89c0c2d2bc83667454fdbfcd791bc5cf3ff0c",
+    "qt_app/generation_saved_work_dialog.py": "190b4668fb15268dc77546c3f55a01ee88eb964e40691a4cf75f1bf19183a68d",
+    "tests/test_learning_saved_work_admission_ui.py": "48278bf9c6d47e5fb71c20594a7fd04efdddef4615461218ac58a0d192ebd91b",
+    "docs/LEARNING_SAVED_GENERATION_WORK_PLAN.json": "9d94bd2050e3ef5381d078ab1466bbbe8c9cfd1795352ad1bd19bb0296a2bef6"
+  },
+  "checks": {
+    "distinct_passes": 19,
+    "results": {
+      ".tmp/lrn-full/g72a/functional-1.xml": "1c321a6915f3d557b200a871a2f5e6daf8801ca344712de6cb45645583aeef1a",
+      ".tmp/lrn-full/g72a/functional-2.xml": "e22d3ef208a53340a9fcf8aefda68bc418a9bb6851ba7b8b9aa6d2a64c55ddbd",
+      ".tmp/lrn-full/g72a/functional-3.xml": "115cc696e67184645f122b58e7c1f00b13cdd9bd197260032923ba6b9afa2a19",
+      ".tmp/lrn-full/g72a/functional-4.xml": "557464f8ee1de2f1a414a8afe8ba0f60ac90b568743ede544545ddba68026471"
+    },
+    "tests": [
+      "tests/test_learning_saved_work_admission_ui.py::test_uncertain_start_retains_exact_task_and_blocks_replacement",
+      "tests/test_learning_saved_work_admission_ui.py::test_exact_stock_rejection_releases_for_deliberate_retry",
+      "tests/test_learning_saved_work_admission_ui.py::test_presentation_failure_before_start_does_not_claim_admission",
+      "tests/test_learning_saved_work_admission_ui.py::test_terminal_delivery_then_start_error_cannot_resurrect_owner",
+      "tests/test_learning_saved_work_admission_ui.py::test_terminal_callback_can_start_replacement_without_old_error_overwriting_it",
+      "tests/test_learning_saved_work_admission_ui.py::test_close_waits_for_original_terminal_and_delivers_once",
+      "tests/test_learning_saved_work_admission_ui.py::test_cancellation_error_keeps_original_observation",
+      "tests/test_learning_saved_work_admission_ui.py::test_destroyed_qt_presentation_does_not_erase_uncertain_task",
+      "tests/test_learning_saved_work_admission_ui.py::test_terminal_during_cancel_can_destroy_presentation",
+      "tests/test_learning_saved_work_admission_ui.py::test_terminal_during_cancel_keeps_terminal_status"
+    ],
+    "retained_failures": [
+      {
+        "result": ".tmp/lrn-full/g72a/functional-1.xml",
+        "case": "tests.test_learning_saved_work_admission_ui::test_terminal_callback_can_start_replacement_without_old_error_overwriting_it"
+      },
+      {
+        "result": ".tmp/lrn-full/g72a/functional-1.xml",
+        "case": "tests.test_learning_saved_work_admission_ui::test_terminal_during_cancel_can_destroy_presentation"
+      }
+    ],
+    "failure_disposition": "19 distinct latest passing memory-task cases. Initial actor selected a reentrant replacement instead of the original task;corrected only its return selection. Reproduced synchronous terminal destruction during cancel exposed deleted-label access;guarded projection by Qt validity and exact original task. Also preserve terminal status after synchronous cancellation. Prior failures retained,only affected cases rerun.",
+    "planner": {
+      "module_count": 380,
+      "unknown_paths": [],
+      "full_checkpoint_required": null,
+      "selection": "Coarse generation/shell mapping;exact memory-task cases cover changed owner lifecycle. No shared interface or runtime writer change;no full-suite claim."
+    },
+    "isolation": "Restoring four existing owned methods and removing new done gives exact original module AST. Shared worker/coordinator/core writer,catalog,Help/corpus and both identity fixtures byte-exact.",
+    "scope": "Real isolated drafts browser initialized from empty memory page;synthetic tasks/jobs/callbacks only. Storage reads,writes,import/export/recovery forbidden. No actual saved-work operation.",
+    "reuse": "Retain 16 unaffected initial passes and corrected2,plus new terminal-status case. Rerun only cancellation-affected cases after final guard. G71 corpus/rendering/identity evidence unchanged.",
+    "visual": "No layout,controls or normal-browser copy changed;new startup exception status has component assertions only. No screenshot,real-entry,saved-state,package or novice acceptance claim."
+  },
+  "review": {
+    "method": "Primary source/lifecycle review;not novice acceptance",
+    "finding": "Unknown or enrolled startup keeps exact task;definite rejection allows deliberate retry;terminal callbacks cannot resurrect or clear replacement work;one result after owned work settles. Cancellation preserves stock manager and observer.",
+    "incidental_findings": [
+      {
+        "state": "Cancel terminal projection",
+        "severity": "In-scope fixed",
+        "finding": "Synchronous cancellation may destroy Qt presentation or finish before cancel returns. Check validity and original task before waiting-status projection."
+      }
+    ],
+    "limits": "Raw effect return custody and guide/reading handoffs remain G72B/C;actual storage,native/package,full-entry and novice acceptance unqualified."
+  },
+  "boundaries": "C3A blocked;retained fixtures,G16/G31/S,Local Only,composition/native/release holds unchanged. No actual saved-work/provider/model/image/reset/private/native operation,Root/Reader trial,deploy/export/push/CI/version claim. Whole LRN remains incomplete.",
+  "next": "G72B:freeze exact raw read/import/export/reconcile return custody before coding;do not replay A checks without changed inputs."
+}

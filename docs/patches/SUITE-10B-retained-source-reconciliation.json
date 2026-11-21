@@ -1,0 +1,556 @@
+{
+  "owner": "SUITE-10B",
+  "scope": "Read-only reconciliation of the 29 discrepancies recorded by SUITE-10A. Compared the reviewed public inventory and retained freeze stage to both historical pins and the later audited bytes.",
+  "audit": {
+    "path": "docs/patches/SUITE-10A-audit.json",
+    "sha256": "b696cfbd7c15870cb3368b54127f14601431ba007c7f4eb74844cbd490738dd6"
+  },
+  "public_inventory_sha256": "c37561dcf3278fcddc1b52ca701c072d83a5e559ff8221962b830e3ce2a7bd84",
+  "stage_sha256": "391106b2ee963ba341ab379b87c82a474394d5c8d5a9bcccdb8d10064fc33fea",
+  "root_package_pin_bound": false,
+  "counts": {
+    "matches_historical_pin": 7,
+    "different_from_both": 12,
+    "matches_audited_drift": 10
+  },
+  "rows": [
+    {
+      "path": "core/catalog_admission.py",
+      "historical_sha256": "18da458a79a2ec5c7b7373b0d01eb0067a2c33e64ce61717b135b65ecc0b3ef4",
+      "audited_sha256": "1349fbfc42953aeda94a2bcdc8b95b90632a5d08460f50833352ccc77cda8d5c",
+      "candidate": {
+        "sha256": "18da458a79a2ec5c7b7373b0d01eb0067a2c33e64ce61717b135b65ecc0b3ef4",
+        "size_bytes": 26671
+      },
+      "in_frozen_stage": true,
+      "disposition": "matches_historical_pin"
+    },
+    {
+      "path": "core/component_release_identity.py",
+      "historical_sha256": "3ec9e9037131d1b61f54b3ae4b6aacb590587be65edeb972ceb9306837ac7ae0",
+      "audited_sha256": "3697bcca20d969d8be5a0371b71ecc6fa940b6017a601d56afc3a68649a1252c",
+      "candidate": {
+        "sha256": "20d4730db277ed2629391dcf64ee84ee4707151112f60608e4f24490e8b05b96",
+        "size_bytes": 8584
+      },
+      "in_frozen_stage": true,
+      "disposition": "different_from_both",
+      "published_manager_source": {
+        "status": "exact_match",
+        "sha256": "20d4730db277ed2629391dcf64ee84ee4707151112f60608e4f24490e8b05b96",
+        "size_bytes": 8584
+      }
+    },
+    {
+      "path": "core/dependencies.py",
+      "historical_sha256": "77a88acf3ebbd7fdc3ebc8c95079c58b4e7c611dc9757c6f0dd11b0670a0482a",
+      "audited_sha256": "ebf3fbfdc1c92842225bee4a85f708286162a92e8bbeafd315865e918bdacd6e",
+      "candidate": {
+        "sha256": "c89575bef905f6c7e219629038f0efcb2475489fc9ed4e31eff28b96d8b585f4",
+        "size_bytes": 144426
+      },
+      "in_frozen_stage": true,
+      "disposition": "different_from_both",
+      "published_manager_source": {
+        "status": "differs",
+        "sha256": "77a88acf3ebbd7fdc3ebc8c95079c58b4e7c611dc9757c6f0dd11b0670a0482a",
+        "size_bytes": 141931
+      }
+    },
+    {
+      "path": "core/knowledge_pack.py",
+      "historical_sha256": "4f8795f9aac7787afd1b11aea5e74cd1ecbaed2c0f6e0f1cdbde77f59deb2df3",
+      "audited_sha256": "e8e82915ac8374ba2e97e03ea33290ebad863893a74483ac63789dd6eb3db670",
+      "candidate": {
+        "sha256": "4f8795f9aac7787afd1b11aea5e74cd1ecbaed2c0f6e0f1cdbde77f59deb2df3",
+        "size_bytes": 249655
+      },
+      "in_frozen_stage": true,
+      "disposition": "matches_historical_pin"
+    },
+    {
+      "path": "core/manager_launch_owner.py",
+      "historical_sha256": "ae7a22b3afb132839657fae96b892f0a9609913ab0dee0a050e844af925634ff",
+      "audited_sha256": "ea68d64cebb4288723d65596bac2fddf50f23078a756f38cb27d0301ee6d7286",
+      "candidate": {
+        "sha256": "ea68d64cebb4288723d65596bac2fddf50f23078a756f38cb27d0301ee6d7286",
+        "size_bytes": 263009
+      },
+      "in_frozen_stage": true,
+      "disposition": "matches_audited_drift",
+      "published_manager_source": {
+        "status": "exact_match",
+        "sha256": "ea68d64cebb4288723d65596bac2fddf50f23078a756f38cb27d0301ee6d7286",
+        "size_bytes": 263009
+      }
+    },
+    {
+      "path": "core/tag_catalog_connection.py",
+      "historical_sha256": "24dd027caf185d2a79718c3e2c1cfbd976a6ea3dd0973dc33b549c6fc960d90f",
+      "audited_sha256": "f3bef662f245d5cde09d9f4e569942336e564ca545da2cbe4b03ca237deab1f4",
+      "candidate": {
+        "sha256": "f3bef662f245d5cde09d9f4e569942336e564ca545da2cbe4b03ca237deab1f4",
+        "size_bytes": 16600
+      },
+      "in_frozen_stage": true,
+      "disposition": "matches_audited_drift",
+      "published_manager_source": {
+        "status": "exact_match",
+        "sha256": "f3bef662f245d5cde09d9f4e569942336e564ca545da2cbe4b03ca237deab1f4",
+        "size_bytes": 16600
+      }
+    },
+    {
+      "path": "suite_core/encyclopedia/RELEASE_PRESENTATION.json",
+      "historical_sha256": "1e685a282e8dad24a387b57a9837a4c75586bc4721e7b7291f63210f46769e2f",
+      "audited_sha256": "ec9d6f5eb392204a84414acd5d531f9d1018e2658fb99b2a0b1ea42eddeab5ec",
+      "candidate": {
+        "sha256": "ec9d6f5eb392204a84414acd5d531f9d1018e2658fb99b2a0b1ea42eddeab5ec",
+        "size_bytes": 249
+      },
+      "in_frozen_stage": false,
+      "disposition": "matches_audited_drift",
+      "published_manager_source": {
+        "status": "exact_match",
+        "sha256": "ec9d6f5eb392204a84414acd5d531f9d1018e2658fb99b2a0b1ea42eddeab5ec",
+        "size_bytes": 249
+      }
+    },
+    {
+      "path": "suite_core/encyclopedia/__main__.py",
+      "historical_sha256": "06648ebc9802f8f47bca832a4f6459962e66e4ff6ee27cf8c41e28189153ca15",
+      "audited_sha256": "bb51f62336fb30ea5e2a54d2ea5eed1629a24ba1b807f2e3030c209d30c9fc72",
+      "candidate": {
+        "sha256": "bb51f62336fb30ea5e2a54d2ea5eed1629a24ba1b807f2e3030c209d30c9fc72",
+        "size_bytes": 26738
+      },
+      "in_frozen_stage": true,
+      "disposition": "matches_audited_drift",
+      "published_manager_source": {
+        "status": "exact_match",
+        "sha256": "bb51f62336fb30ea5e2a54d2ea5eed1629a24ba1b807f2e3030c209d30c9fc72",
+        "size_bytes": 26738
+      }
+    },
+    {
+      "path": "suite_core/encyclopedia/browser.py",
+      "historical_sha256": "58bb502a40635d31a204615c2b4e081c068efb17c5cf2de33e7dc5ccdea84496",
+      "audited_sha256": "3490928c507fb30a10ebbfb9bfb7a170f30dbdc1cee78dae91343c78a86bc6be",
+      "candidate": {
+        "sha256": "21e3f60f172af22b33d1578a4240e51ba66254c157333783d6075e83fadb171a",
+        "size_bytes": 38158
+      },
+      "in_frozen_stage": true,
+      "disposition": "different_from_both",
+      "published_manager_source": {
+        "status": "exact_match",
+        "sha256": "21e3f60f172af22b33d1578a4240e51ba66254c157333783d6075e83fadb171a",
+        "size_bytes": 38158
+      }
+    },
+    {
+      "path": "suite_core/encyclopedia/catalog_ui.py",
+      "historical_sha256": "6f70ff97c37f3b79c06f20bb7c256e5441ad4f396f9c039655f88fd46b49cbd1",
+      "audited_sha256": "4ecc4f5cd8ea028fd44dfe163435b15c0ed2768458443566b7ca1c6cc8e6a7f3",
+      "candidate": {
+        "sha256": "cf7f53a3189cb666c9e98e6499795be799b54e2b63c36904abc46983bd5296a8",
+        "size_bytes": 79683
+      },
+      "in_frozen_stage": true,
+      "disposition": "different_from_both",
+      "published_manager_source": {
+        "status": "differs",
+        "sha256": "894ab55c2e25509cd785adda1da03a775fcaaf515ce729304d9cb9499de3cf7f",
+        "size_bytes": 79444
+      }
+    },
+    {
+      "path": "suite_core/encyclopedia/root_recovery_ui.py",
+      "historical_sha256": "aa3146ca98abe126528d7fe327af1d3d1a67628dfdea5926a3df1b6d88598151",
+      "audited_sha256": "b6862d9b7dcaba7163b4b4caf858baa4e51f906befb8b7c73dfc07fe681b70af",
+      "candidate": {
+        "sha256": "aa3146ca98abe126528d7fe327af1d3d1a67628dfdea5926a3df1b6d88598151",
+        "size_bytes": 29602
+      },
+      "in_frozen_stage": true,
+      "disposition": "matches_historical_pin"
+    },
+    {
+      "path": "suite_core/knowledge/native_tag_catalog_host.py",
+      "historical_sha256": "ce228e586e73d4044c72ef1aa59afb3e65b897e7e0e4a78f7c49cc4e5832374f",
+      "audited_sha256": "1886275c69d80dafa3953ee0e1ddd6482bc39d97178d3e281ec8b71e47a77bf2",
+      "candidate": {
+        "sha256": "ce228e586e73d4044c72ef1aa59afb3e65b897e7e0e4a78f7c49cc4e5832374f",
+        "size_bytes": 18907
+      },
+      "in_frozen_stage": true,
+      "disposition": "matches_historical_pin"
+    },
+    {
+      "path": "suite_core/manager/MODULE_MANIFEST.json",
+      "historical_sha256": "cec84ac6268707ec64e5ba568b82342696d6002fd5baca2ca0ef0dabae4b63cf",
+      "audited_sha256": "cce089a15b64b110d74298c0a9c78ce661d9d8a777b5c932a17f158512f40cf4",
+      "candidate": {
+        "sha256": "eb402be02d52648822a919329e895650c66381fe8bf588824ad9ca3f18664acc",
+        "size_bytes": 34557
+      },
+      "in_frozen_stage": true,
+      "disposition": "different_from_both",
+      "published_manager_source": {
+        "status": "differs",
+        "sha256": "bd8ed62da28edb13f4265f641bb3e1acd2efe39b35f7ce0d5e79cf5b54e482f9",
+        "size_bytes": 33969
+      }
+    },
+    {
+      "path": "suite_core/manager/README.md",
+      "historical_sha256": "a6fe3886d766d509d82a6e284b1d2aad5193a6b983a412b95620e77b48cf5705",
+      "audited_sha256": "c1e2868bced18b4b10646f0e55c707bbaafb036459cf22324149cdbb739c681f",
+      "candidate": {
+        "sha256": "c1e2868bced18b4b10646f0e55c707bbaafb036459cf22324149cdbb739c681f",
+        "size_bytes": 8251
+      },
+      "in_frozen_stage": false,
+      "disposition": "matches_audited_drift",
+      "published_manager_source": {
+        "status": "exact_match",
+        "sha256": "c1e2868bced18b4b10646f0e55c707bbaafb036459cf22324149cdbb739c681f",
+        "size_bytes": 8251
+      }
+    },
+    {
+      "path": "suite_core/manager/RELEASE_HISTORY.json",
+      "historical_sha256": "9e2f3fc7ab8edccb0954722c272d77fbafc21b02d42d22f3ba67b44ed43685f7",
+      "audited_sha256": "9eb4357b478af033a04e4d532981827a49e4e3c49a19ca6d1751ca6a028953ed",
+      "candidate": {
+        "sha256": "b7982f9825aeec4b618ae49a68d0186af51d555412fc946634c51ce57dba2ed5",
+        "size_bytes": 9318
+      },
+      "in_frozen_stage": false,
+      "disposition": "different_from_both",
+      "published_manager_source": {
+        "status": "exact_match",
+        "sha256": "b7982f9825aeec4b618ae49a68d0186af51d555412fc946634c51ce57dba2ed5",
+        "size_bytes": 9318
+      }
+    },
+    {
+      "path": "suite_core/manager/RELEASE_PRESENTATION.json",
+      "historical_sha256": "be3da248bc99d1963664217999252041f987b5e176c118b512b583b758f31622",
+      "audited_sha256": "006f37fbe5d544e114b7ab0e827aa063442de79f2048b60cfbe87b2bdc512c39",
+      "candidate": {
+        "sha256": "7c9018a5763fb5b4c7231b62583d292034f09011d0b19b98b6feccbfa3aae2d2",
+        "size_bytes": 246
+      },
+      "in_frozen_stage": true,
+      "disposition": "different_from_both",
+      "published_manager_source": {
+        "status": "exact_match",
+        "sha256": "7c9018a5763fb5b4c7231b62583d292034f09011d0b19b98b6feccbfa3aae2d2",
+        "size_bytes": 246
+      }
+    },
+    {
+      "path": "suite_core/manager/WHATS_NEW.md",
+      "historical_sha256": "5e042162012fd00f3e3e32854693987451ac9e6eaacbc529827dfd6e5e7fd2a7",
+      "audited_sha256": "bdae0ab35a78427d9914e2fc42a74fe7be008ab7bf5dda0de2db75bbe8f14c91",
+      "candidate": {
+        "sha256": "9c9291225cb445bfaa9da06b2ac0b00c49c585a600dd2042bceae0f7a59960b0",
+        "size_bytes": 19284
+      },
+      "in_frozen_stage": false,
+      "disposition": "different_from_both",
+      "published_manager_source": {
+        "status": "exact_match",
+        "sha256": "9c9291225cb445bfaa9da06b2ac0b00c49c585a600dd2042bceae0f7a59960b0",
+        "size_bytes": 19284
+      }
+    },
+    {
+      "path": "suite_core/manager/bootstrap_entry.py",
+      "historical_sha256": "05b07c0c6b8bb6d08d7677b2ff71fac9a2e00deb34cfe25004da8614d905b139",
+      "audited_sha256": "d9e216082c42d490124fa316f2400b6a88694200eacc8911818fd984095fa42b",
+      "candidate": {
+        "sha256": "d9e216082c42d490124fa316f2400b6a88694200eacc8911818fd984095fa42b",
+        "size_bytes": 102980
+      },
+      "in_frozen_stage": true,
+      "disposition": "matches_audited_drift",
+      "published_manager_source": {
+        "status": "exact_match",
+        "sha256": "d9e216082c42d490124fa316f2400b6a88694200eacc8911818fd984095fa42b",
+        "size_bytes": 102980
+      }
+    },
+    {
+      "path": "suite_core/manager/database_presentation.py",
+      "historical_sha256": "28a879948d2e577814cc9c99f14db6047b79ce743ae601ce18e8fb5ec9c893ac",
+      "audited_sha256": "5c5213d89c9296bc063541a6f2ff62bcfde73ea1c681f38f3b136e4a9a03e579",
+      "candidate": {
+        "sha256": "28a879948d2e577814cc9c99f14db6047b79ce743ae601ce18e8fb5ec9c893ac",
+        "size_bytes": 10690
+      },
+      "in_frozen_stage": true,
+      "disposition": "matches_historical_pin"
+    },
+    {
+      "path": "suite_core/manager/encyclopedia_acquisition_binding.py",
+      "historical_sha256": "22dffc7abbc88f375cd6442c4a55fafbf527df019c21d520f104c74ec3afa0e2",
+      "audited_sha256": "5684849620e89929d46626ee3aed9a8ff706204e952804718de309af610d5f3e",
+      "candidate": {
+        "sha256": "5684849620e89929d46626ee3aed9a8ff706204e952804718de309af610d5f3e",
+        "size_bytes": 5245
+      },
+      "in_frozen_stage": true,
+      "disposition": "matches_audited_drift",
+      "published_manager_source": {
+        "status": "exact_match",
+        "sha256": "5684849620e89929d46626ee3aed9a8ff706204e952804718de309af610d5f3e",
+        "size_bytes": 5245
+      }
+    },
+    {
+      "path": "suite_core/manager/encyclopedia_acquisition_ui.py",
+      "historical_sha256": "6aea8f624a699c8e3f6c7c89d49dc566437b67bf1d781733002ced8c092854b3",
+      "audited_sha256": "89fd72602032b9edb5c2e8e1ee83c8e56cd837b6bff4be82a3f6e105f755b4c7",
+      "candidate": {
+        "sha256": "b679740423772326ffc08cb89f2d32097bac7cb9d4814d74b42e6dc37466c3b6",
+        "size_bytes": 28832
+      },
+      "in_frozen_stage": true,
+      "disposition": "different_from_both",
+      "published_manager_source": {
+        "status": "differs",
+        "sha256": "89fd72602032b9edb5c2e8e1ee83c8e56cd837b6bff4be82a3f6e105f755b4c7",
+        "size_bytes": 27954
+      }
+    },
+    {
+      "path": "suite_core/manager/launcher_main.py",
+      "historical_sha256": "d86568c9b3e8ec98460424209cb8f85747e2f1262bcb00766963b7977838788f",
+      "audited_sha256": "33adf7ee200a23dd52062074697fc2a5a62c5ef611572c38308dada16d9b13e5",
+      "candidate": {
+        "sha256": "33adf7ee200a23dd52062074697fc2a5a62c5ef611572c38308dada16d9b13e5",
+        "size_bytes": 47012
+      },
+      "in_frozen_stage": true,
+      "disposition": "matches_audited_drift",
+      "published_manager_source": {
+        "status": "exact_match",
+        "sha256": "33adf7ee200a23dd52062074697fc2a5a62c5ef611572c38308dada16d9b13e5",
+        "size_bytes": 47012
+      }
+    },
+    {
+      "path": "suite_core/manager/tag_database_controller.py",
+      "historical_sha256": "b48f22136629495d44289408fd8b3758d90992024a79a3eaec9c03892ea1185e",
+      "audited_sha256": "b2f71db97bd4d556226c5a22916d55a8db20f9344d0ff95cd4315abe04496202",
+      "candidate": {
+        "sha256": "b48f22136629495d44289408fd8b3758d90992024a79a3eaec9c03892ea1185e",
+        "size_bytes": 33848
+      },
+      "in_frozen_stage": true,
+      "disposition": "matches_historical_pin"
+    },
+    {
+      "path": "suite_core/manager/tag_database_ui.py",
+      "historical_sha256": "d5a0c4d6ed47c0b601c025bf0203d690eee131820c88aa869f5e088af102065c",
+      "audited_sha256": "79195548072adc45e6fa46d8a34e099dee1ffffe224ac44d7ff0c3ee8115289a",
+      "candidate": {
+        "sha256": "53a748ae5e87c162ef380a68f9e9ff6ecacaa1a43427c54292eb57f92ce877f4",
+        "size_bytes": 24728
+      },
+      "in_frozen_stage": true,
+      "disposition": "different_from_both",
+      "published_manager_source": {
+        "status": "exact_match",
+        "sha256": "53a748ae5e87c162ef380a68f9e9ff6ecacaa1a43427c54292eb57f92ce877f4",
+        "size_bytes": 24728
+      }
+    },
+    {
+      "path": "suite_core/manager/window.py",
+      "historical_sha256": "8b7ce485444fc0246d0af48076816fc2436ae0665c950593eca6a2992e651c6e",
+      "audited_sha256": "f36dd20643832265e4125a5db310bfc3bf83f26887e22e03fee0efde5c9d84dd",
+      "candidate": {
+        "sha256": "be1616b67bd2014ead174a06bb0fda901ee23337f0d398aac0ed8087220483e0",
+        "size_bytes": 184998
+      },
+      "in_frozen_stage": true,
+      "disposition": "different_from_both",
+      "published_manager_source": {
+        "status": "differs",
+        "sha256": "d80a6b3e077e9d0b6199929810cbffb73b5bd3c1d9ae58796bc3d1c72584273c",
+        "size_bytes": 175298
+      }
+    },
+    {
+      "path": "suite_core/media_organizer/RELEASE_PRESENTATION.json",
+      "historical_sha256": "8a30f6b35e74bc6e789e12c6aa301207b873ab0d07b1da1508830c05b0499878",
+      "audited_sha256": "10b7b3a4f7528a540cc30cd032abfc4c445fb419e5c9706286c465b50926ac66",
+      "candidate": {
+        "sha256": "a2fe7e492e35fbb5f255a4b80aec6a102516f4dbc79a18e0938275e9abd87781",
+        "size_bytes": 248
+      },
+      "in_frozen_stage": false,
+      "disposition": "different_from_both",
+      "published_manager_source": {
+        "status": "exact_match",
+        "sha256": "a2fe7e492e35fbb5f255a4b80aec6a102516f4dbc79a18e0938275e9abd87781",
+        "size_bytes": 248
+      }
+    },
+    {
+      "path": "suite_core/media_organizer/version.py",
+      "historical_sha256": "a598be5c74f4e62982324f428e47c24039d132892d9387500e0491f166a62974",
+      "audited_sha256": "7aab96bac27e239d2bb253c6e899b5a5e579bb64c2559487d070f52aae665000",
+      "candidate": {
+        "sha256": "a598be5c74f4e62982324f428e47c24039d132892d9387500e0491f166a62974",
+        "size_bytes": 264
+      },
+      "in_frozen_stage": true,
+      "disposition": "matches_historical_pin"
+    },
+    {
+      "path": "suite_core/manager/organizer_acquisition_binding.py",
+      "historical_sha256": "a51484e4565a040b2b1bf801b1ef6798d739cfa57391057c83014e8e9b7cad54",
+      "audited_sha256": "504396165a71ef920e1ec487bc0fcb89213cb6348b16cf998b7efac4d19e7bb3",
+      "candidate": {
+        "sha256": "504396165a71ef920e1ec487bc0fcb89213cb6348b16cf998b7efac4d19e7bb3",
+        "size_bytes": 9623
+      },
+      "in_frozen_stage": true,
+      "disposition": "matches_audited_drift",
+      "published_manager_source": {
+        "status": "exact_match",
+        "sha256": "504396165a71ef920e1ec487bc0fcb89213cb6348b16cf998b7efac4d19e7bb3",
+        "size_bytes": 9623
+      }
+    },
+    {
+      "path": "suite_core/manager/organizer_acquisition_ui.py",
+      "historical_sha256": "d43aae8b052da7dccff34bfdd65bad9489389a83a5b6d74f8db8686858d3e131",
+      "audited_sha256": "4fed470ac476478f3199641968fabc4f03612da7cf0e6f3346ceeb0cf84fa5b6",
+      "candidate": {
+        "sha256": "4fed470ac476478f3199641968fabc4f03612da7cf0e6f3346ceeb0cf84fa5b6",
+        "size_bytes": 12253
+      },
+      "in_frozen_stage": true,
+      "disposition": "matches_audited_drift",
+      "published_manager_source": {
+        "status": "exact_match",
+        "sha256": "4fed470ac476478f3199641968fabc4f03612da7cf0e6f3346ceeb0cf84fa5b6",
+        "size_bytes": 12253
+      }
+    }
+  ],
+  "verification": "Rehashed and size-checked each of the 29 allowlisted public files and every corresponding frozen file. All present frozen rows matched the public source bytes.",
+  "next": "Review the differing rows by component owner against their admitted contracts. Presence and pin matches alone confer no source admission. Bind the original normal-entry helper actor and grant separately before any production build.",
+  "boundary": "Source-only evidence. No live data, retained runtime fixture, package build, native process, key or release operation.",
+  "manager_detached_bounds_candidate": {
+    "stage_sha256": "f505b64a74c35f32b621ae628ce90b13e5e0bc77512a93c254f64e95ddc1fbad",
+    "patch": "docs/patches/SUITE-MANAGER-DETACHED-BOUNDS.patch",
+    "patch_sha256": "7ce50695d3b127128e491cc3a8f22094980c1a063f163d94f12a1a2e6e3e7354",
+    "scope": "Applies the proposed Manager-only archive, member and detached proof ceilings to compiled acquisition, detached admission, retained prior readers and successor admission. The shared unpacked and metadata ceilings remain in place.",
+    "verification": "The measured 804-source archive reproduced its exact 170642-byte detached proof and parsed all 1137 payload entries. A 262145-byte proof was refused. All four patched modules imported from a scratch replay and the existing signed inert package passed detached admission.",
+    "rollback_reader_verification": "The exact replay of the patch used disposable fixture trust to verify the measured archive and 170642-byte proof through the compiled prior reader, stock hook prior reader and immediate recovery-successor admission. The compiled reader refused a declared 262145-byte proof before reading its nonexistent path. The stock hook produced its expected LaunchHold(prior_metadata_bounds), which the first harness surfaced because it expected ValueError. A separate check confirmed successor_metadata_bounds before reading the nonexistent path.",
+    "boundary_verification": "The exact detached-admission patch accepted 1280 inert payload members plus the three required wrappers, and refused member 1281. The Manager proof parser accepted valid JSON padded to 262144 bytes and refused one byte more. A 96 MiB non-ZIP fixture reached ZIP validation and one byte more refused at archive_size. The shared metadata parser still refused one byte above its original cap.",
+    "ordinary_restart_verification": "The exact patched ordinary successor reader accepted the measured 170642-byte proof and disposable signature on both healthy target and recovery-verified prior paths. Without a locator it preserved the initial contract. It refused a declared 262145-byte proof before reading its nonexistent path and refused a changed installed-file observation. Terminal recovery and installed-file observations were synthetic. No process restarted.",
+    "compiled_offer_verification": "The combined stage with the exact bounds patch used CompiledManagerUpdateProfile.service to construct stock acquisition at 96 MiB. It accepted fixture-signed offers declaring 86562820 and 100663296 bytes and refused 100663297 bytes with artifact_bound, clearing the selected offer. Only listing and metadata requests occurred. The launcher uses ordinary_successor_contract for detached restart readback, separate from the existing bootstrap diagnostic inventory checks.",
+    "measured_acquisition_verification": "The exact bounds patch and combined scoped Manager discovery staged the measured 86562820-byte archive through CompiledManagerUpdateProfile.service, discover, prepare and revalidate. A synthetic signed feed streamed one artifact request into a disposable cache. Archive and 170642-byte detached proof matched their original hashes. Changing a byte in the cached copy caused revalidation to refuse and preserved the original archive.",
+    "combined_bounds_stage": {
+      "scratch": ".tmp/manager-bounds-cohort-806xs0uu",
+      "stage_sha256": "23262149a10b81a7c1df108552cb1c5dd134328fc8ce377d4ca95b676b9efc78",
+      "inventory_sha256": "25f4bafd14f3034277d100d4a79bde980fabe0b81d9e203ee21faa57b06c5215",
+      "subset_sha256": "11dec50ce1633f779c72c4c5bf4dd5c57f42b061f8edcc40bcaca1f251e342dc",
+      "verification": "The scoped review stager replayed the combined candidate with exactly four file replacements and no changes to its 806-path membership. All staged byte pins matched. The four modules imported from the stage and regenerated the exact measured proof. The Manager update profile remains unset, and the Root package pin remains unbound."
+    },
+    "bounded_proof_read_overlay": {
+      "patch": "docs/patches/SUITE-MANAGER-BOUNDED-PROOF-READ.patch",
+      "patch_sha256": "620e9d64390c4b43c776e2ccfd7373d37e5ef6371b169465ef4902550b9a33fc",
+      "parent_stage_sha256": "23262149a10b81a7c1df108552cb1c5dd134328fc8ce377d4ca95b676b9efc78",
+      "verification": "The four-module scratch replay imported successfully. The shared Manager proof reader accepted exact pinned bytes at 256 KiB. It refused a declared excess before path access, an actual larger file, a same-size replacement, and simulated file growth after the size check. The simulated read requested only the declared size plus one byte.",
+      "scope": "Detached proof reads in compiled prior, stock hook and both successor paths. Other metadata limits and signed package admission are unchanged.",
+      "transaction_regression": "31 existing successor admission and update continuation tests passed against the exact scratch replay. Three separate entry factory and UI forwarding tests were deselected. Coverage includes ordinary restart readback, changed installed bytes, changed retained rollback, explicit repair and transaction settlement. One pytest cache_dir warning resulted from disabling the cache provider. Native actors were synthetic."
+    },
+    "admission_review_stage": {
+      "scratch": ".tmp/manager-admission-review-yk85bb12",
+      "stage_sha256": "d8a6b9573cc27f9bf92253991cae67c90758e3e9cda6fef8b0fafa2558f8000e",
+      "inventory_sha256": "ef083e2c636830d0ba1e2863ca55f0a725c3010a96d8cad392d774483835d950",
+      "subset_sha256": "3bf5678edd45bcd015efa70f34916de6425bee39fd7c7597fcdb853402632024",
+      "verification": "The scoped source-review stager replayed the bounded proof and combined Generate Setup patches together from the pinned bounds stage. Exactly five files changed across the same 806 source rows. Every row matched its recorded hash and the five changed modules imported from the new stage.",
+      "krea_visible_review": "The exact stage's Manager Applications action opened a verified synthetic Krea 2 package. The report showed verified base bytes, companion details and the excluded item, kept Trainer readiness unverified, and preserved package bytes through Return and Close. The first harness invocation used the SDXL fixture and timed out without a Krea report. Replaying with the Krea-specific fixture passed. The retained harness SHA-256 is 5f2d6e1dc4314f2f75e40afd3f848390585cf5179dccda5c8dab793471538d68 and the passing scratch directory is .tmp/manager-combined-krea-o3rgq_un.",
+      "boundary": "Source-review stage only. The Krea check used an offscreen window and intercepted folder picker. Production Manager update configuration remains unset, the Root package pin is unbound, and the separate redirect renderer patch remains a build input for review."
+    },
+    "next": "Review the exact combined stage for source admission. Verify the qualified package, ordinary restart and authenticated rollback with real deployment evidence under the existing execution gates.",
+    "boundary": "Source overlay only. Normalize pinned preimages to LF before applying. The measured archive remains unsigned and no update, installation or rollback ran."
+  },
+  "manager_update_transport_review": {
+    "published_asset": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip",
+    "observed": "Anonymous HEAD returned 302 to https://release-assets.githubusercontent.com. No archive body or temporary redirect query was retained.",
+    "verification": "The production profile renderer uses the stock redirect policy with an empty asset-origin list. The policy from the combined stage refused the observed origin with unqualified_asset_redirect_origin. The same stock policy configured with Organizer's one explicit origin accepted the Manager asset redirect while still refusing a redirected listing and foreign asset host.",
+    "candidate_patch": "docs/patches/SUITE-MANAGER-ASSET-REDIRECT-PROFILE.patch",
+    "patch_sha256": "44aab83fa7e898798f78fe0cff61f6996a4244bca32f7331726070d080deffa1",
+    "renderer_before_sha256": "8a33fceb65f0f46b343c23a552b7892a3dc197ed46df0ecf25b8916ec6ab746e",
+    "renderer_after_lf_sha256": "0888d8f88bb0d2282a10820f3e132692f31b2eb822bd486fb530833989ffbaff",
+    "replay": "Check the original renderer hash, normalize its CRLF bytes to LF in a scratch copy, then apply the patch and check the resulting LF hash. Direct patch application to the CRLF preimage refused.",
+    "candidate_verification": "The patched renderer produced a valid child profile with the single opt-in origin. Missing input retained the default refusal. Invalid origins, redirected API listings, a foreign asset host and excess hops were refused. Sealed local qualification refused the opt-in field, and production Root rendering still required the initial prior.",
+    "transport_identity": "The opt-in renderer emits github-release-assets-https-github-cdn-v1. Using the combined stage's child_service, both default-to-opt-in and opt-in-to-default session mismatches refused before any cache creation, despite identical trust, version and channel. The sealed-local transport ID remained unchanged.",
+    "next": "On source admission, review and bind the exact origin in the Manager production profile alongside signing and authenticated prior admission. Verify signed metadata and package readback through that exact route. The current public portable ZIP is transport evidence only."
+  },
+  "normal_entry_actor_review": {
+    "stage_sha256": "f505b64a74c35f32b621ae628ce90b13e5e0bc77512a93c254f64e95ddc1fbad",
+    "source_observation": "The owned-package factory already binds a fresh WindowsOwnedProcess to the original session through prepare_owned_helper_capability before helper birth. EntryHelperAdapter is explicitly candidate-only. The frozen Manager and Root launcher still refuse the owned route under OWNED_HELPER_PRODUCTION_QUALIFIED=False.",
+    "verified_refusals": "The exact staged frozen entry rejected an owned flag before channel creation, SDK startup or Manager launch, with only normal path validation stubbed. A synthetic typed normal session exercised the two independent owned-branch holds: owned_helper_update_binding_unqualified for Manager self-update and owned_helper_training_worker_unqualified for a signed Training worker.",
+    "next": "Under SUITE-10B qualify original helper registration, first reserve, settlement and Close on the owned route. Treat same-session signed Manager update and signed Training-worker admission as distinct compatibility requirements. The current owned branch explicitly refuses each, so actor qualification by itself cannot establish combined parity.",
+    "boundary": "Source inspection and synthetic refusal checks. No qualification flag changed, original process launched, or native Root or Reader trial performed."
+  },
+  "video_contract_stage": {
+    "scratch": ".tmp/manager-video-contract-y56o_ozy",
+    "stage_sha256": "5a5a60c84ae9cbe06776598f8bd9e8e90ffd9028135326a65ab382c9e9130e7e",
+    "subset_sha256": "2b7208d2080768ade4477d7cfd28edd3816297482d2d5ae768a29d3e2f5e1658",
+    "manifest_sha256": "40efbad763a4d78a5aaa8219045eca806c3d17c630ad82690a07321c94946bdf",
+    "inventory_sha256": "8db13ab330c39243c9eb8103cafdb5f7941be353b479e4f3af8a6b4688915893",
+    "stager_sha256": "633a3419f3ffdf3d30d211a36c948c7aca1c880bed5f693addc5b8e27278146a",
+    "verification": "The stock stager initially refused tools paths with outside_stock_application_source_scope. The isolated stager copy adds only the five exact tools paths already in the retained stage and the profile JSON. Readback showed 806 rows, with only MODULE_MANIFEST.json changed and tools/optional-ai-profiles.json added. The staged dependency module resolved the JSON from its normal program-relative path under a simulated frozen flag. Its Video profile remains proposed.",
+    "boundary": "Source-only subset replay. The inventory carries the retained pins and one replacement pin, and the scratch export contains the staged subset. No production stager edit, freeze, runtime registration, decoder activation or release. The allowlist and profile need admission before production use."
+  },
+  "video_store_review": {
+    "path": "core/dependencies.py",
+    "finding": "The Manager-scoped Video store verifier is present but has no consumer in the retained stage. Its required tools/optional-ai-profiles.json exists in the public export but is absent from the Manager manifest and stage. The retained builder derives bundled application data from the stage rows.",
+    "profile_contract_sha256": "4181e1c9bda9e0bbce7006a62442643a88a7c05c45d82c4015aa6e785ab5d393",
+    "verification": "The staged verifier refused a valid synthetic inventory when the profile contract was missing. With a synthetic contract based on the pinned public file, real RECORD verification accepted the exact bytes, refused mismatched Python and changed package bytes, and accepted restored bytes without modifying the inventory.",
+    "next": "At source readmission, explicitly include and pin the profile contract for the Manager Video consumer. Confirm the frozen lookup resolves the bundled resource before wiring the read-only verifier to an admitted owner. Store installation, interpreter ownership and decoder execution require their existing separate gates.",
+    "boundary": "No candidate files were changed. Synthetic distribution and profile contract only. No subprocess, native decoder, package build or activation."
+  },
+  "acquisition_panel_review": {
+    "path": "suite_core/manager/encyclopedia_acquisition_ui.py",
+    "verification": "On the retained Manager stage, the visible Organizer panel discovered and reviewed an inert offer. The confirmation accepted Install once. Injecting ExactOfferHold or AcquisitionCacheFull at the transaction entry cleared the reviewed offer and hid Install. The former showed the approved-build mismatch and the latter directed the user to restart Manager. Both preserved the settings bytes and described the installation as unchanged.",
+    "boundary": "Offscreen Organizer panel and synthetic transaction failures. The underlying typed-error behavior has separate acquisition tests. No installer ran and no Reader or Root trial was performed."
+  },
+  "manifest_review": {
+    "path": "suite_core/manager/MODULE_MANIFEST.json",
+    "candidate_sha256": "eb402be02d52648822a919329e895650c66381fe8bf588824ad9ca3f18664acc",
+    "verified": "Compared runtime and support file sets with the checksum-pinned published Manager archive. The 14 added runtime rows matched the retained public inventory and frozen source byte for byte. No runtime rows were removed and the support set was unchanged.",
+    "training_boundary": "The freeze contains the Krea report and SDXL dataset and verification workers. It omits the trainer execution worker. The default frozen entry supplies no training proof provider, so worker presence does not enable SDXL verification. The Krea report uses the Manager settings registry and has no worker launch dependency.",
+    "remaining_manifest_delta": "The scope text still describes the published Reader-only cohort. Before accepting the successor manifest, reconcile its scope with the actual admitted Organizer, Generate and Training routes. Do not infer admission or startup authority from file membership.",
+    "qualification": "Read-only source membership and entry wiring review. Packaging, helper registration, native execution and rollback remain open."
+  },
+  "published_baseline": {
+    "version": "0.5.1-alpha.1",
+    "source_commit": "8fae47cbc41cd01b0ed2ec3128a36db4495952e7",
+    "source_archive_sha256": "104ab34a0f3e68f5a5d08866598d3db750aa79003f7dfbc95c919a4fea448cf3",
+    "counts_for_22_changed_rows": {
+      "exact_match": 17,
+      "differs": 5
+    },
+    "scope": "Compared exact archive members without extraction. Matching bytes establish published source provenance only. The compiled launch authority still requires independent verification.",
+    "review_groups_for_five_deltas": {
+      "core/dependencies.py": "Generate video dependency owner: review Manager-owned scoped store and inventory checks.",
+      "suite_core/encyclopedia/catalog_ui.py": "Tag Database acquisition owner: review cache-limit status in the Reader source. Retain the Reader execution hold.",
+      "suite_core/manager/MODULE_MANIFEST.json": "Manager distribution owner: review added Training report, worker and policy sources plus Video output worker membership.",
+      "suite_core/manager/encyclopedia_acquisition_ui.py": "Manager acquisition owner: review exact-offer refusal and cache-limit recovery for component installation.",
+      "suite_core/manager/window.py": "Manager shell owner: review the combined acquisition, Generate and Training entry overlays and their Close handling."
+    }
+  }
+}

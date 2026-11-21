@@ -1,0 +1,10 @@
+--- a/suite_core/discovery/component_staging.py
++++ b/suite_core/discovery/component_staging.py
+@@ -426,6 +426,7 @@
+         os.replace(staging, destination)  # same filesystem; absent immutable destination
+         failpoint("version_published")
+         require(active(root, base, component, platform, payload_policy=policy) == before, "active_changed_before_commit")
++        payload(root, target, component, platform, payload_policy=policy)
+         atomic(base / "active.json", target)
+         failpoint("active_reference_replaced")
+         journal["phase"] = "activated"

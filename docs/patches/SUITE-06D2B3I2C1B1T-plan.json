@@ -1,0 +1,48 @@
+{
+  "private_base": "c0ba4b3b7b72e92b06b7c110791eb07c4a118adb",
+  "accepted_public": "39cfa4f3f9ce50f0d05ba107045bbe51d94425ec",
+  "source_sha256": {
+    "core/component_release_transport.py": "7d08de43450d4f0a51f4989c1d85d6e2ea830f8772d69cf1c0fc98df84e78402",
+    "core/application_update.py": "bf0031185fdb381761522cc413b4744ce19568962c2711235e6f7e717dfab7f4",
+    "tests/test_component_acquisition.py": "5fdbca5dfafc56e182d6830dcf8e2d8133b2094fa2c627b15146de5baac5cae9"
+  },
+  "c1b1_wip": {
+    "base": "39cfa4f3f9ce50f0d05ba107045bbe51d94425ec",
+    "candidate_sha256": {
+      "core/component_acquisition.py": "df02831ef8111d5885d8eb8b86cf075968427ad4cd75324b966248fe1d325955",
+      "core/manager_launch_owner.py": "0d3cc8905017fe4323cd60f5660d8f851bccc9e35539d93011ed730984d31f8d",
+      "core/encyclopedia_installation.py": "b6308e2cfea28dc883316c73e5afd0185f83ad324338a51edc60469137e4c420",
+      "suite_core/encyclopedia/bootstrap_entry.py": "97530f881a2085d6064c4004a7f1d2e9b60e77716bb54787e6ca637f7514bced",
+      "tests/test_component_acquisition.py": "5fdbca5dfafc56e182d6830dcf8e2d8133b2094fa2c627b15146de5baac5cae9",
+      "tests/test_standalone_encyclopedia_update.py": "6f70ff27211db964c57db87ed4c778fac915f3b69debf42e67d554cf4f09c471",
+      "tests/test_encyclopedia_installation.py": "7cbd1bd127d58d9033550bb11d73e68b5152e30d42fb4d46b74c7d462aaee10b"
+    },
+    "patch_sha256": "7a3182cb0f6ea7217fa8e5c19f8e230ad2c032af46967833bf48431f007360de",
+    "transport_unchanged": true,
+    "phase": "C1B1 Implement incomplete; no source commit/push/deployment; preserve WIP",
+    "diagnostic_evidence": [
+      "legacy-first.xml: 271 preliminary passes; not final current candidate qualification",
+      "handoff-first.xml: two legacy passes/two malformed schema2 floor fixture failures; floor corrected",
+      "handoff-r2.xml: two legacy passes; two schema2 TransportHold refusals before archive opener; intentional policy gate, not a transport regression"
+    ],
+    "qualification": "AST syntax and reverse-source patch/check pass; full current-candidate/refusal/recovery qualification remains incomplete.",
+    "blocker": "Stock ReleaseTransportPolicy.schema2_metadata_assets admits only signed metadata pair, never schema2 archive. Existing explicit archive-refusal test is authoritative; do not weaken it.",
+    "next": "C1B1T Plan exact one-asset transport policy/factory; C1B1T1 isolated prerequisite implementation from accepted39, then reconcile/reapply WIP and finish C1B1.",
+    "limits": "No Local Only, live library, actual network artifact, environment installation, native/UI/package or production activation."
+  },
+  "phase": "C1B1 incomplete/unpublished; prerequisite C1B1T Plan complete; next C1B1T1 Implement from clean public39.",
+  "scope_correction": "Schema2 metadata-only transport intentionally refuses archives before underlying opener. Preserve existing archive-refusal test; do not widen policy within seven-file handoff scope.",
+  "transport_decision": "Separate exact-artifact ReleaseAssetSource policy/opener; initial URL exclusive before other branches; strict schema2 tag/name/type/size; only existing validated redirect origins and hop bound; no metadata/old opener/CDN enrollment inherited.",
+  "reuse": "Existing ComponentReleaseTransport constructor/redirect handler, ReleaseAssetSource DTO and stock ApplicationUpdateService download_artifact. Ephemeral downloader construction reads no trust/state; composition resumes in C1B1 only after T1.",
+  "review": {
+    "agent": "acquisition_boundary",
+    "model": "gpt-6-astra",
+    "effort": "high",
+    "context": "bounded read-only follow-up on newly evidenced transport gate",
+    "adopted": "Exact artifact mode must be exclusive, not additive. New factory constructs fresh opener/redirect handler and carries only validated origins/bound. Source URL pin is not signed content or installation authority.",
+    "no_edits_tests_downloads": "reviewer read-only; implementation/diagnostic evidence belongs to primary"
+  },
+  "app_update": "up_to_date 26.1021.31345 build21828",
+  "runtime": "No guard/profile/native/environment activation; no artifact network download or Local Only/live library access.",
+  "production": "C NOT_ADMITTED; actual CDN/artifact/root/profile/rollback/toolchain/native/UI/package gates remain open."
+}

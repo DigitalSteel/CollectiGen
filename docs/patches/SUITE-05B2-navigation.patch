@@ -1,0 +1,16 @@
+--- a/.agents/skills/collectigen-navigate/references/development.md
++++ b/.agents/skills/collectigen-navigate/references/development.md
+@@ -304 +304 @@
+-Canonical Manager source-entry stale recipe:
++Canonical Manager source-entry catalog recipes:
+@@ -306,3 +306,7 @@
+-admission; `tools/acceptance/manager_catalog_recipe.py::main` owns a fresh isolated
+-original-entry worker. Checks and explicit native opt-in:
+-`tests/test_manager_catalog_recipe.py::test_original_manager_stale_recipe`.
++admission; `tools/acceptance/manager_catalog_recipe.py::main` owns fresh isolated
++original-entry workers for stale refusal or personal native preservation and
++separately admitted saved reopening. Checks and explicit native opt-in:
++`tests/test_manager_catalog_recipe.py::test_original_manager_stale_recipe` and
++`tests/test_manager_catalog_recipe.py::test_original_manager_personal_preservation_recipe`.
++The second original process reuses only a pinned retired result and saved
++catalog, permitting its existing native read lock but no participant writes.

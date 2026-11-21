@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "journey_id": "history-review-completion",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "This slice guards routing/closing. Existing memory-scope jobs checked;no actual slow history or full elapsed-work acceptance.",
+  "untested_states": [
+    "C2 exact guide Help/F1/offline and connected hosted notes",
+    "Actual full-entry/history/saved-state/native/package/clean composition/scale/accessibility/independent novice acceptance"
+  ],
+  "incidental_findings": [],
+  "source_pins": {
+    "qt_app/history_domain_panel.py": "714472f4186ce26d0eb67fd22aded633cbeef63ae7bd35eb34fe0097e9054137",
+    "qt_app/collection_history_panel.py": "e5e3fcfee9c761ca0e198ed29868298dbcf4256ff6334c5e69cb18b169921140",
+    "tests/test_learning_history_workspace_ui.py": "e4dde84ba6870175d35e85aa2774660f7a2a266ddea589ec57029727f8dd04cf",
+    "tests/test_learning_typed_history_decisions_ui.py": "3a0facb6ae176311bf16a68882cf48035c62e189f4a0a98bac6c18de29377b14",
+    "tests/test_learning_typed_history_lifetime_ui.py": "0afac51de19f0301fd29177e5f13c7325ed205ee74dcc7b5292a4e639ab0c234",
+    "qt_app/history_workspace_dialog.py": "0d68a98445d12d1126f564728a7482dd42197f281c3ed700579950bba4fb1aa5",
+    "qt_app/history_versions_dialog.py": "45e200924a4986587c7a2db757027e9e17116dc6b5a1c3bc74c0147856bd81eb",
+    "qt_app/history_task_lifetime.py": "b81b77917dda0784294b1654682bb6216d1a8081a3dd895d660ccb302823ec74",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "resources/learning/bundled_topics.json": "381114b957ab5bda38f7b259ad98cd6bef0c9ad5a53731465e8cee12556238dc",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g75d/captures-1/typed-decision-refusal/collection-dark.png": "878fe8a1dbb52d6ed04524482593549367bcd98fd1dec28af8223a6a5423a331",
+    ".tmp/lrn-full/g75d/captures-1/typed-decision-refusal/collection-light.png": "b1f85a5db272d7252b34fe6e8626cbd254eb21b1cc348a3738cebb8d2688522c",
+    ".tmp/lrn-full/g75d/captures-1/typed-decision-refusal/organization-dark.png": "fa739855b589eeed955716a8b26b3cda1723a03361b25f304068f9fe16285f5e",
+    ".tmp/lrn-full/g75d/captures-1/typed-decision-refusal/organization-light.png": "778be436d09e6c5ad1a2f89c865343fc2853e7acce91a302dc6d2f4aa46495bc"
+  },
+  "states": [
+    {
+      "name": "Typed history decision refused by independent reading",
+      "capture_pins": {
+        ".tmp/lrn-full/g75d/captures-1/typed-decision-refusal/collection-dark.png": "878fe8a1dbb52d6ed04524482593549367bcd98fd1dec28af8223a6a5423a331",
+        ".tmp/lrn-full/g75d/captures-1/typed-decision-refusal/collection-light.png": "b1f85a5db272d7252b34fe6e8626cbd254eb21b1cc348a3738cebb8d2688522c",
+        ".tmp/lrn-full/g75d/captures-1/typed-decision-refusal/organization-dark.png": "fa739855b589eeed955716a8b26b3cda1723a03361b25f304068f9fe16285f5e",
+        ".tmp/lrn-full/g75d/captures-1/typed-decision-refusal/organization-light.png": "778be436d09e6c5ad1a2f89c865343fc2853e7acce91a302dc6d2f4aa46495bc"
+      },
+      "captures_inspected": true,
+      "supported_scale": "4light/dark typed source frames;original widgets,memory providers",
+      "answers": {
+        "purpose": "Review exact saved history while retaining separate instructional reading and choices.",
+        "terms": "History sections retain separate providers and restore authority;switching is not a restore.",
+        "next_action": "Finish or save independent reading,then deliberately choose the action again.",
+        "consequences": "Refused action changes no proposal and dispatches no request;provider and typed restore authority stay original.",
+        "progress": "A requested close is retained by callers even with no active job;it does not infer permission to cancel or abandon reading.",
+        "completion": "Only actual guarded result sets closed;reading closure alone never retries the refused request.",
+        "recovery": "Destroyed cached view is held with explicit Close/reopen instruction;no restoration or data recovery executed.",
+        "primary_action": "Existing domain selector and child Close retain their homes.",
+        "action_placement": "One concise routing caption near selector;child shared status footer unchanged.",
+        "action_label_outcome": "Plain section/current-view wording replaces technical authority/domain jargon.",
+        "action_reason": "Preserve exact cached provider,comparison and task authority through reading settlement.",
+        "secondary_distinction": "Saving a note or closing reading is not a domain switch,shutdown or restoration.",
+        "keyboard_scaling": "Close/Escape/result routes checked;11current light/dark source frames within1540x930. Full native/accessibility/novice remain unqualified.",
+        "visual_clutter": "No new competing action group;canonical child panels and footers reused."
+      },
+      "first_run_semantics": "Existing controls and shared footer retained. Exact workspace guide and real-entry acceptance pending.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source decision-guard heuristic reviewer",
+    "finding": "249supported cases and4reviewed frames qualify the source decision boundary only;C2 integration and whole journey remain incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G75D-decision-evidence.json": "396f0fb53cc53d6df2604b0a96d066a905d15d85f0cbdb623af9ff791e2c37aa"
+    },
+    "reviewed_pins_sha256": "44f6b7b331abeb5440d8cf4f209c25b480c0df40ad49987fc49479cd69334e9b"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g75d/execution.json": "36b4acb8da477557a5345c970f18b1ddd7716ecdb557fb2b4409dc534e6c96a4"
+  }
+}

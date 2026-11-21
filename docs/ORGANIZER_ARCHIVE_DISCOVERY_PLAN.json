@@ -1,0 +1,120 @@
+{
+  "owner": "REL-02P1L",
+  "phase": "Stock-service admission Plan complete;no implementation",
+  "implementation_child": "REL-02P1L1",
+  "source_owner": "Remaining LRN-01G25B1 public metadata discovery responsiveness",
+  "component": "collectigen.media-organizer",
+  "baseline": {
+    "version": "0.4.21-alpha.1",
+    "source_commit": "7eeebd77f8882440be65d445d754cccf77e67297",
+    "source_file": "qt_app/bug_report_dialog.py",
+    "source_sha256": "095c18c45a9032bb3bc27a052d9766ecdfa5563112f80f0bdaf03ac4ccb6c0db",
+    "public_release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.21-alpha.1"
+  },
+  "product_fit": "Show Archive review and honest read-only loading feedback without blocking input;preserve selected-report/destination authority and existing ZIP/history/recovery semantics.",
+  "selection": {
+    "active_owner": "This CollectiGen chat only;private index empty;195unrelated tracked dirty paths retained",
+    "candidates": [
+      {
+        "id": "LRN-01G25B1",
+        "disposition": "Completed private composite remains partly unshipped. K1known-result guard now21;select independent read-only metadata loading with existing stock services."
+      },
+      {
+        "id": "BUG-325/UI-06",
+        "disposition": "Organizer indicators delivered0.4.7;global other-consumer/native/DPI/AT/novice ownership remains open;no theme adoption or campaign rerun."
+      },
+      {
+        "id": "SUITE-06D2D2C3A",
+        "blocker": "User hold;no additional probe,Root/Reader or retained fixture change"
+      },
+      {
+        "id": "REL-02P1E1",
+        "blocker": "No new clipping discriminator;settled evidence unchanged"
+      },
+      {
+        "id": "TRN-12C/BUG-331",
+        "blocker": "Missing admitted public Training/Merge host and clean public API composition"
+      }
+    ]
+  },
+  "source_findings": [
+    "Public21Archive constructor calls discover_feedback_reports synchronously before creating its widgets;UI cannot paint or respond during that read",
+    "Public21qt_app.workers exports AsyncCallTask/start_qt_delivery_task;their ASTs match private source exactly. Public CharacterRecordEditor already uses QObject-bound task completion/failure slots. No worker port is needed.",
+    "Public components already ship IndeterminateActivityBar with style-controlled motion and bind_status_footer/refresh_status_footer;reuse them,do not add a spinner/progress framework",
+    "Private _FeedbackReadingDialog._report_work is coupled to LearningOwnerDialog,reading settlement and known-write state. Public FeedbackEnabledDialog is a plain feedback-capable QDialog without those owner guards;full helper adoption is not admitted.",
+    "Core discover_feedback_reports reads report.json,privacy metadata and tracking metadata into summaries;attachment payload reads are excluded by the source.is_dir distinction. Keep the service byte-identical.",
+    "Moving ZIP/history writes into an event-pumping worker would require distinct non-detaching write/Close and admission/result policy. L1 does not do that."
+  ],
+  "reuse": {
+    "workers": "qt_app/workers.py::AsyncCallTask,start_qt_delivery_task;AST-identical to private source",
+    "stock_worker_ast_equal": {
+      "start_qt_delivery_task": true,
+      "AsyncCallTask": true
+    },
+    "progress": "qt_app/components.py::IndeterminateActivityBar,bind_status_footer,refresh_status_footer",
+    "consumer": "qt_app/character_record_editor.py::_autosave uses stock task and bound QObject completion/failure slots;reference only,no editor adoption",
+    "discovery": "core/bug_report.py::discover_feedback_reports;read-only tuple of summaries and invalid metadata notices",
+    "owner": "Existing public FeedbackArchiveDialog;owner-local discovery lifecycle only,not a new global coordinator"
+  },
+  "source_reference_pins": {
+    "qt_app/workers.py": "7b0df8b344fa853876412a6b2ea209af65974945286bc590402942bfd40be991",
+    "qt_app/components.py": "0ee14fa1572bf3d2922256c7f85cc6c71a1e52f6a33b14625392496515beb94d",
+    "qt_app/character_record_editor.py": "249f48ba1e0c43fc442416f88d2159a5473a34653b0f1cbdf68bbc15b295a22c",
+    "core/bug_report.py": "24b6e14d2bfb4c6388dd28506b249e297816700a6ee3ae8ee705ba9be162862a",
+    "qt_app/modal_feedback.py": "f3ba20fd3597f199225605c6f477c25ecee4219d182756306c319548677481d5"
+  },
+  "owned_paths": [
+    "qt_app/bug_report_dialog.py::FeedbackArchiveDialog initial metadata-load lifecycle only",
+    "tools/test_archive_discovery_responsiveness.py (new public-only focused checks)",
+    "affected Organizer release metadata/notes/source/README"
+  ],
+  "frozen_scope": "Move only initial report metadata discovery and explicit failed-load retry off the UI thread through existing AsyncCallTask. Build review UI first,show truthful loading/error/empty/result state,gate Export until a current successful result. Preserve destination edits and existing row selection/export-count defaults. No core/worker/theme/parent/base-dialog/Learning or ZIP/history-write changes.",
+  "lifecycle_contract": [
+    "Worker receives an immutable directory snapshot and calls only the canonical read-only discovery service;no Qt/widget access or writes in worker",
+    "Use existing QObject-bound/queued GUI delivery;identify current request/signal source and ignore stale,closed or replaced results/errors. Preserve task/signal lifetime until safe settlement;do not infer finished from signal receipt alone.",
+    "Close/Cancel invalidates and cancels/discards only this read result;it does not interrupt filesystem IO,wait on/shutdown a global pool,detach a write or alter another task. A remaining read may finish silently with no late UI effect.",
+    "Dispatch failures before/after possible admission must not invent no-start proof or permit stale UI delivery. Resolve through existing read-task lifetime/cancellation;no worker-engine changes under this child.",
+    "Retry is explicit after a failed load. No automatic retry,polling reload,export,tracking write,clipboard,folder or network action. Already loaded review is not silently replaced."
+  ],
+  "criteria": [
+    "Archive widgets paint and Qt timer/input continues while generated discovery is held;baseline21synchronous constructor discriminates the gap",
+    "Loading never claims empty or ready;truthful unknown-total activity/elapsed feedback is visible and style motion policy is respected. Export is disabled until a current valid result.",
+    "Generated valid/empty/invalid/unavailable results keep original summary/privacy/selection/export-count semantics;failed-load Retry preserves directory/destination choice and deliberate user recovery",
+    "Close/cancel/queued/running/late complete/late failure/replaced request and before/after dispatch fault checks prevent stale UI delivery and implicit duplicate load/export. Explicit Retry is a new authorized read;an older cancelled read may finish silently. Own task lifetime settles without interfering with other tasks.",
+    "Generated immutable report/tracking/attachment bytes stay exact throughout discovery/cancel/retry;no real reports,provider or write transaction is used for qualification",
+    "Existing21known archive/history guard and synchronous export/tracking functions remain byte-identical. No full B1 responsiveness/reading or asynchronous-write qualification is claimed.",
+    "Focused light/dark loading/loaded/empty/failure/retry states and stock reduced-motion behavior reviewed from existing Archive controls;full ordinary parent/native/DPI/AT/novice stays explicit",
+    "Qualified independent Organizer update with exact source/build,notes,checksums,approved signer,original admitted idle saved-state/Close,authenticated21rollback/stale guard,anonymous assets/feed/CI/defaultREADME links"
+  ],
+  "validation_phase": "Single final phase after bounded UI owner adaptation/tests/notes:stock real read-task proof with generated inputs,finite deterministic ownership/fault cases and affected component frames,then existing package/signature/idle lifecycle/recovery/publication gates. Do not rerun153private B1cases,prior14guard or earlier passing campaigns/full suite.",
+  "additional_gate_triggers": "Any need to edit core/workers/task engine,Learning/base owner/theme or move export/tracking writes is outside L1;retain exact blocker/resume point and continue independent work. Unresolved read-task admission/lifetime or stale-result failures block this candidate;do not lower criteria or claim native safety.",
+  "limits": "Generated new metadata fixtures only;no actual/private reports/inbox/settings/logs/provider/clipboard/Local Only,retained fixtures,C3A,Root/Reader or additional native/alias trial. No global-pool shutdown,unattended install/restart or key copy.",
+  "routing": "Single owner;no delegation;routine adaptation of shipped stock services",
+  "versioning": "No version/binary for Plan. L1 selects the next available compatible identity under VERSIONING only after the actual delivered behavior is qualified;21remains current.",
+  "delivery_route": {
+    "profile": "runtime",
+    "component_id": "collectigen.media-organizer",
+    "module_manifest": "suite_core/media_organizer/MODULE_MANIFEST.json",
+    "package_pending": true,
+    "no_standalone_archive_module": true
+  },
+  "remaining_parent_boundaries": {
+    "async_writes": "Separate admission required for ZIP/history worker,non-detaching Close and known-result completion;not a dependency of read-only discovery",
+    "reading": "Private Learning/reading integration not present/adopted",
+    "indicators": "Organizer source already delivered;global BUG-325 remains open"
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "next_action": "REL-02P1L1: clone exact public0.4.21;reuse shipped AsyncCallTask and activity/footer primitives for owner-local initial read-only discovery plus explicit failed-load retry. Freeze/export/history21code unchanged;write finite generated GUI delivery/cancel/late/admission/metadata tests,then final component/package/recovery/GitHub/README qualification. Do not port private Learning or async writes.",
+  "implementation_delivery": {
+    "owner": "REL-02P1L1",
+    "version": "0.4.22-alpha.1",
+    "source_commit": "1c0b214106caa1950e33b137f79a6dbdebb9b598",
+    "receipt": "docs/patches/REL-02P1L1-archive-discovery-delivery.json",
+    "full_journey_accepted": false,
+    "next_action": "LRN-01G25B1 remaining async ZIP/history admission:inspect existing stock write/task ownership and non-detaching Close before separate bounded admission;retain known-result21guard and delivered22read-only discovery. Do not repeat17passing cases,153private B1campaign,C3A/E1/Merge or native trials."
+  }
+}

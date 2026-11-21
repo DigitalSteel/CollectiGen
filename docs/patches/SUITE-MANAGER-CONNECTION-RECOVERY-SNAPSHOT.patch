@@ -1,0 +1,31 @@
+--- a/core/encyclopedia_installation.py
++++ b/core/encyclopedia_installation.py
+@@ -15,5 +15,5 @@
+     ComponentStageAdmission, active, active_token, canonical, read_json,
+     validate_journal, prior_journal_bytes, stage_and_activate_admitted, finish_or_recover_admitted,
+-    MAX_ARCHIVE, require, atomic, guard,
++    MAX_ARCHIVE, require, atomic, guard, read_metadata_bytes, _json,
+ )
+ 
+@@ -314,5 +314,6 @@
+             guard(pending)
+             if pending.exists():
+-                intent = read_json(pending)
++                publication = read_metadata_bytes(pending)
++                intent = _json(publication, "connection recovery intent")
+                 current = read_json(base / "transaction.json")
+                 validate_journal(current, self.component, owner, self.acquisition.trust)
+@@ -321,5 +322,5 @@
+                         and intent["target"] in [None if value is None else value.mapping() for value in allowed],
+                         "unknown_connection_recovery_intent")
+-                old_publication[0] = pending.read_bytes()
++                old_publication[0] = publication
+         reference = finish_or_recover_admitted(self.admission, component=self.component,
+             trust_bytes=self.acquisition.trust, rollback_approved=True, preflight=preflight, payload_policy=self.payload_policy)
+@@ -332,5 +333,5 @@
+                 # Supersede only the exact previous journal's intent after this
+                 # explicitly reviewed rollback, never an unknown state record.
+-                require(old_publication[0] is not None and pending.read_bytes() == old_publication[0],
++                require(old_publication[0] is not None and read_metadata_bytes(pending) == old_publication[0],
+                         "changed_connection_recovery_intent")
+                 from suite_core.discovery.component_staging import atomic_bytes

@@ -1,0 +1,146 @@
+{
+  "owner": "REL-02P1AD",
+  "boundary": "BUG-314 original recovery-reason Details projection in existing Reader/Manager release source only;no new compiled/native/visual qualification",
+  "evidence_pins": {
+    ".tmp/release-work/manager-github-readiness-20261017/PUBLIC_READER031_PUBLICATION_VERIFIED.json": "2bc5dadde2921c04fc54cb5766b5e6f6e8e9e15c34eabd57dbb183056f6b971c",
+    "dist/candidates/v0.5.1-alpha.1/8fae47cb/PUBLICATION-VERIFIED.json": "cbe316e394f0808c9182d80df26bc3efba256565811b803a3906adab83ccefe3",
+    ".tmp/release-work/manager-github-readiness-20261017/PUBLIC_RECOVERY_DETAILS_FIX.json": "e7f002e12431f1600c8e38898b1357472ad1cb400033f299bdafcc30ddedb2f8",
+    ".tmp/release-work/manager-github-readiness-20261017/PUBLIC_RECOVERY_DETAILS_TEST.json": "f1f3921e367e4b529756b45294449506b4c67feda1f72426862cdd5d6f853a75",
+    "docs/BUG_BACKLOG.md": "08f324337d46ed7a0088c919fa4d03f2c728c98e3cb13e47f633a8a68bd3b16f",
+    "docs/MANAGER_GITHUB_READINESS_2026-10-17.md": "badf3cd4d5fe6a5a40a914f6e447f9428c45291cd6945c32b076185f3542c32f",
+    "dist/candidates/reader-manager-entry-fixed-20261017/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip": "84293ad7d04c7354dd8e180296db5564815f0e34b32c2c29d9bfb04beee1815b",
+    "dist/candidates/reader-manager-entry-fixed-20261017/TagEncyclopediaReader-source-0.3.1-alpha.1.zip": "62b4871994b38f6ff3f2e84c1640ffef0a4ef914075bbfcc9a9805b9ebe029e7",
+    "dist/candidates/v0.5.1-alpha.1/8fae47cb/SuiteManager-0.5.1-alpha.1-windows-x64.zip": "93b98759418a0e16d292ee9bd30d08a91b00ef9ace90dd929076267fb2cbd077",
+    "dist/candidates/v0.5.1-alpha.1/8fae47cb/SuiteManager-source-0.5.1-alpha.1.zip": "104ab34a0f3e68f5a5d08866598d3db750aa79003f7dfbc95c919a4fea448cf3"
+  },
+  "archives": [
+    {
+      "name": "TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip",
+      "sha256": "84293ad7d04c7354dd8e180296db5564815f0e34b32c2c29d9bfb04beee1815b",
+      "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.3.1-alpha.1"
+    },
+    {
+      "name": "TagEncyclopediaReader-source-0.3.1-alpha.1.zip",
+      "sha256": "62b4871994b38f6ff3f2e84c1640ffef0a4ef914075bbfcc9a9805b9ebe029e7",
+      "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.3.1-alpha.1"
+    },
+    {
+      "name": "SuiteManager-0.5.1-alpha.1-windows-x64.zip",
+      "sha256": "93b98759418a0e16d292ee9bd30d08a91b00ef9ace90dd929076267fb2cbd077",
+      "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.5.1-alpha.1"
+    },
+    {
+      "name": "SuiteManager-source-0.5.1-alpha.1.zip",
+      "sha256": "104ab34a0f3e68f5a5d08866598d3db750aa79003f7dfbc95c919a4fea448cf3",
+      "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.5.1-alpha.1"
+    }
+  ],
+  "source_members": [
+    {
+      "component": "Reader0.3.1",
+      "path": "suite_core/manager/encyclopedia_acquisition_ui.py",
+      "module_sha256": "6aea8f624a699c8e3f6c7c89d49dc566437b67bf1d781733002ced8c092854b3",
+      "matches_recorded_postimage": false
+    },
+    {
+      "component": "Manager0.5.1",
+      "path": "suite_core/manager/encyclopedia_acquisition_ui.py",
+      "module_sha256": "89fd72602032b9edb5c2e8e1ee83c8e56cd837b6bff4be82a3f6e105f755b4c7",
+      "matches_recorded_postimage": true
+    }
+  ],
+  "selected_projection": [
+    {
+      "component": "Reader0.3.1",
+      "projection_AST_sha256": "107c601777422902fa7b865db56a8be5d8fb6ccd7a7f7df14c60fc2a45f11855",
+      "source_lines": [
+        312,
+        313,
+        314
+      ],
+      "exact_contiguous_projection": true
+    },
+    {
+      "component": "Manager0.5.1",
+      "projection_AST_sha256": "107c601777422902fa7b865db56a8be5d8fb6ccd7a7f7df14c60fc2a45f11855",
+      "source_lines": [
+        315,
+        316,
+        317
+      ],
+      "exact_contiguous_projection": true
+    }
+  ],
+  "regression_sources": [
+    {
+      "component": "Reader0.3.1",
+      "path": "suite_core/tests/test_encyclopedia_enrollment_ui.py",
+      "module_sha256": "4be32fba13c21d3245a3b31d223df1136fec87dbaa6e599089d9c7448d11545d",
+      "function_AST_sha256": "3451d13cec10f78f12ccfa0a0e9311f20a3211ddbb5ddeff1b08314778f4bd3e",
+      "theme_parameter": false
+    },
+    {
+      "component": "Manager0.5.1",
+      "path": "suite_core/tests/test_encyclopedia_enrollment_ui.py",
+      "module_sha256": "780d14b87f8b5e2369a5d63bb844321579481010742998dc0589bbdc0d1f0f62",
+      "function_AST_sha256": "a1d9174c62773d23fcd79e8452e50f3e0c1500c51eaee26fd79e77060c8b30d6",
+      "theme_parameter": true
+    }
+  ],
+  "components": [
+    {
+      "component": "collectigen.tag-encyclopedia",
+      "version": "0.3.1-alpha.1",
+      "source_commit": "7d4375aa2cfcbae888d41a7ec582dd4e92d5cb0e",
+      "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.3.1-alpha.1"
+    },
+    {
+      "component": "collectigen.suite-manager",
+      "version": "0.5.1-alpha.1",
+      "source_commit": "8fae47cbc41cd01b0ed2ec3128a36db4495952e7",
+      "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.5.1-alpha.1"
+    }
+  ],
+  "observations": [
+    "Both published source ZIPs contain the same contiguous AST sequence:project the friendly installation status,rebuild installed Details,append the original InstallationResult.reason. The Reader whole module differs elsewhere;whole-module equality is not claimed.",
+    "Manager0.5.1 contains the exact recorded corrected module postimage and expanded test postimage. Reader0.3.1 contains an earlier four-state reason regression without the later theme parameter/captures/summary assertions. Those later checks and visual evidence are not transferred to Reader.",
+    "All four exact retained source/runtime ZIP hashes match publication receipts. This is source presence and artifact identity,not fresh PYZ/compiled-origin,timer,normal-app or native execution. The one-line correction has no transaction,connection,retry,recovery or ownership authority change.",
+    "Original44 focused passes,59-pass repair with a separately corrected fixture failure,8 inspected light/dark captures and later8-case follow-up retain their own source/fixture identities and incomplete broader journey. No overlapping counts are summed or earlier failure relabeled.",
+    "Unlike BUG315,this reason projection is present in Reader0.3.1 source. Its pending delivery row must not imply the same missing-source gap. BUG315 split-component evidence remains unchanged.",
+    "Published immutable releases,README/version links,signing/trust and native/Root/Reader/C3A holds remain unchanged;no new fixed build,full visual acceptance or current network availability is advertised."
+  ],
+  "original_qualification": "BUG314 canonical Fixed-awaiting-verification and broader UI06/acquisition journey stay open. Source/archive correspondence does not close original complete public/package/native/novice/DPI/keyboard/fault criteria;Reader earlier regression is distinct from Manager later themes/captures.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1AD-BUG314-details-source.json"
+    ],
+    "scope": "five-path documentation/index only;BUG314 existing source delivery and precise limits",
+    "checks": "four approved ZIP hashes;exact three-statement AST projection in two releases;Manager fix/test postimages;Reader/Manager test-scope distinction;three Markdown audits;grouped inverses;row-only semantic delta/count/status;cached review/postcommit",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "No runtime/source change or actual UI inspection;original compiled-origin/package/native/visual qualification and signing/ownership holds remain"
+  },
+  "selection": {
+    "active_owner": "Other inspected CollectiGen chat idle;no overlapping active implementation",
+    "priority": "BUG295 contained;BUG298/294,SUITE08C,SUITE10B and FLOW01B1S retain recorded item-specific holds. BUG315 Reader successor remains source/admission/package/native gated. C3A no-probe boundary unchanged.",
+    "selected": "Independent next pending BUG314 recovery-details source delivery;new discriminator shows reason projection present in both releases,not the BUG315 missing-source outcome"
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Preserve actionable recovery summaries and exact original diagnostics through the shared acquisition panel while retaining service transaction owners and honest component-specific qualification.",
+  "not_executed": [
+    "No source edits,imports,application tests,timer/UI inspection or compilation",
+    "No native/Root/Reader/C3A/probe or retained fixture access",
+    "No actual/private/default/Local Only data access",
+    "No signing,download,push,release,feed or activation",
+    "No repeated settled build/native/publication/README campaigns"
+  ],
+  "next_action": "REL-02P1: inspect BUG313 release-display mappings against its actual published component source if dependency-safe. Do not rebuild BUG314 solely for source already present,transfer later themes/captures to Reader,repeat BUG315 evidence,or launch native/Root/Reader/C3A trials.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and retained publication/handoff evidence pins pass. No application checks needed for unchanged-runtime delivery reconciliation."
+}

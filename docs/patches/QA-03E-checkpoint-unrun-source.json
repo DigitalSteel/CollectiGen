@@ -1,0 +1,29 @@
+{
+  "owner": "QA-03E",
+  "base_commit": "ae13de64fa8489d4b1a19728fc6bd0426c10e4d3",
+  "scope": "Report commands skipped after an ordinary fail-fast stop. Existing command execution, exit status, cache, and recovery behavior stay in force.",
+  "source_pins": {
+    "tools/test_checkpoint.py": "f09c1ba43ca5e349da108e7815fceb65b9fff4c5990cc8333e77abba56c1b65e",
+    "tests/test_test_checkpoint.py": "f4c4159cb5acf9a276126e01ae256fabd5ab00912192bd4992b27e899f11e0aa"
+  },
+  "checks": "43 tests passed on first run. Windows denied taskkill for one existing synthetic timeout test. Its only rerun passed with process cleanup permission. The new regression verifies no subsequent command starts and the skipped pytest invocation is recorded.",
+  "selection": "Build 25241 current. SUITE-10B awaits immutable source and helper actor/grant. REL-02P1E1 awaits original clipping evidence. TRN-13A awaits separate acquisition authority. LRN-01 remains owned. C3A remains held.",
+  "route": "Allowlisted maintainer source only. No installed runtime component consumes the report; no application version or updater package applies.",
+  "next_action": "Verify public parent and exact allowlisted source cohort before publishing. Production continuation and full-gate cost remain open.",
+  "publication_evaluation": {
+    "source_checkpoint": "4cee4b69572a8895c74f5227b6691204637868f9",
+    "repository": "DigitalSteel/CollectiGen",
+    "default_branch": "manager-a032-source-candidate-20261011",
+    "checked_commits": [
+      "1887ec99b63aaa533e41ba7d8de53f228598851b",
+      "9f880ef2d8462c35d7cab5a8ff89f77c577ab7cc",
+      "15e4e8c512a946861763a956bb0006c2a243fb33",
+      "2ee0b37c294aa94b0a1b2e73333847a1aea87daa",
+      "78910223004405ec98e11a1cf74f9045fdace1af"
+    ],
+    "result": "Anonymous reads returned 404 for both tool and test on each checked cohort. Local full-source allowlisting does not identify an admitted public parent or destination.",
+    "state": "Local source qualified. Public source delivery held. No shipped component consumes the maintainer report and no updater package applies.",
+    "selection": "Build 25241 current. LRN-01 retains ownership. SUITE-10B awaits immutable export and actor/grant admission. REL-02P1E1 lacks clipping evidence. TRN-13A awaits acquisition authority. C3A stays held.",
+    "resume": "Require an admitted maintainer-tool export cohort and verified branch before applying the exact two-file source change. Do not infer a destination from component branches."
+  }
+}

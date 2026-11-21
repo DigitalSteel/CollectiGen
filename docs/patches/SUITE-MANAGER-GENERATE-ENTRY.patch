@@ -1,0 +1,59 @@
+--- a/suite_core/manager/window.py
++++ b/suite_core/manager/window.py
+@@ -554,6 +554,11 @@
+             self.krea_training_review_button.setToolTip("Read a selected package and check its exact registered base. No training starts.")
+             self.krea_training_review_button.clicked.connect(self.open_krea_training_review)
+             applications_layout.addWidget(self.krea_training_review_button, 0, Qt.AlignLeft)
++            self.generate_plan_button = compact_action(QPushButton("Plan an Image…"))
++            self.generate_plan_button.setVisible(not view.synthetic and normal_entry_session is not None)
++            self.generate_plan_button.setToolTip("Create or reopen a generation plan. Generator access is unavailable in this workspace.")
++            self.generate_plan_button.clicked.connect(self.open_generate_plan)
++            applications_layout.addWidget(self.generate_plan_button, 0, Qt.AlignLeft)
+             applications_layout.addWidget(self.direct_model_button,0,Qt.AlignLeft)
+             external = QLabel("Connected endpoints are external instances. Manager does not install or own their Ollama installation.")
+             external.setWordWrap(True)
+@@ -1213,6 +1218,22 @@
+             if self.chat_host is not None: self.chat_host.cancel_load()
+             self.render_ollama_load()
+ 
++        def open_generate_plan(self):
++            session = normal_entry_session
++            if view.synthetic or session is None or session.state != "ready" or self.close_policy.pending:
++                return
++            from pathlib import Path
++            from types import SimpleNamespace
++            from core.background_jobs import BackgroundJobManager
++            from qt_app.generation_workflow import choose_generation_draft, open_generation_workspace
++            if not hasattr(self, "state"):
++                root = Path(session.admitted.layout.data_root) / "Manager"
++                self.state = SimpleNamespace(jobs=BackgroundJobManager(), settings=None,
++                                             generation_data_root=root, generation_runtime_allowed=False)
++            if getattr(self, "_generation_dialog", None) is None:
++                choose_generation_draft(self)
++            else:
++                open_generation_workspace(self)
+         def open_krea_training_review(self):
+             registry_path = krea_registry_path
+             if self.view.synthetic or self.close_policy.pending or registry_path is None or self._krea_review_dialog is not None:
+@@ -1782,6 +1803,21 @@
+             self.render_library()
+ 
+         def closeEvent(self, event):
++            dialog = getattr(self, "_generation_dialog", None)
++            if dialog is not None and dialog.has_active_background_work():
++                self.statusBar().showMessage("Close held: wait for image plan work to finish, then close again.")
++                event.ignore()
++                return
++            if dialog is not None and not dialog.close():
++                event.ignore()
++                return
++            generation_state = getattr(self, "state", None)
++            if generation_state is not None:
++                if not generation_state.jobs.shutdown(wait=False):
++                    self.statusBar().showMessage("Close held: wait for image plan work to finish, then close again.")
++                    event.ignore()
++                    return
++                del self.state
+             if self._krea_review_dialog is not None:
+                 self._close_after_krea_review = True
+                 self._krea_review_dialog.reject()

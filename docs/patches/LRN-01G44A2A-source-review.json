@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "journey_id": "preflight-nested-result-custody",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "qt_app/ingest_page.py": "499d8a1284cd7e28211b5790d0ba2f38d64dc078263d403f6328f29bbc9ecf75",
+    "tests/test_ingest_preflight_custody_ui.py": "f7392471b13858e0690e187d7eea06220383064531ea3a469647b2ac1737af5e",
+    "qt_app/duplicate_preflight_dialog.py": "63526a8ea1c7d28136f1b19aedd08ba505075ba5f374e832abbaab946737ab8c",
+    "qt_app/duplicate_finder_dialog.py": "1f06a58e5b177dc9bf7788cfa1e0a969fd74c058690679e6d26ef7b5461f214e",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "qt_app/history_workflow.py": "7ac8e03412c59ea2b1249e8f69c13b9d5190f2cd3d9df65c62e7aabd0a4be8ed",
+    "qt_app/video_ingest_dialog.py": "571bf443227a0da29baf17eb7b56f0e3c40f91f0fb3d122fca7af92a965939c9",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "docs/LEARNING_DUPLICATE_PREFLIGHT_PLAN.md": "b6ada933f8ecc8dff8c6f1dc33245c60a740d95327ac73af3a455d34f69087e1",
+    "docs/LEARNING_DUPLICATE_PREFLIGHT_CUSTODY_FIX.md": "ef27306554cbd4f9fcae83317ccfaf35f1c1cab26d9afd775323c45d860385ce",
+    "tests/test_duplicate_preflight_custody_ui.py": "201be4b932c517509f1b532f357b1e44655ba68bf2d7302ed2115011b94a03e9",
+    "tests/test_duplicate_review_write_custody_ui.py": "9da6033edb6143b4f3312746103ec4687efb8d7b1f970d2bce3427f4a11fe413",
+    "qt_app/preparation_controls.py": "53b2e96dbde1ea9009de16b08e1bc73ff5674671deed00de823126a9cae7b210",
+    "core/duplicate_preflight.py": "a513f7e1aefc2b8ec96117d1ae56f7b5b44882579ee30173a8f18f7bea6d9dcb",
+    "core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+    "core/duplicate_recycle_batch.py": "85edcc1e1dcbeac376f8f42b19590cfcd2ece2e9de820103f486fc306a0128bb",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "tests/test_learning_duplicate_review_ui.py": "723cf20f4c270a5a6a66efd7bfe0888101d9c4f3d13f1ea5f491e073829843ef",
+    "tests/test_duplicate_preflight_ui.py": "40dee5b777d35f67cbe34d5e0eb27a1a3878d565ca880ff22a800b70115c4a1f",
+    "docs/LEARNING_DUPLICATE_REVIEW_GUIDANCE.md": "6a697793f8f4a8bef3eed0b630741663807621eb52584e3be579b47c602da2ea",
+    "qt_app/learning_help_search.py": "47897642517433bdb7cf347baa5ac95ae8961f2646103887dbf28d2f198b3e8d",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    ".tmp/lrn-full/g44a2a/capture.py": "259745095f3bf6d124dc934dbcbd9bcda584855fb998c3d052a646acac933d23"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G44A2A-integration.patch": "f00d5530732196a4d55f701dcaec33924954f96ebc589bac97698e2ef891d20a"
+  },
+  "states": [
+    {
+      "name": "dark-mark",
+      "capture_pins": {
+        ".tmp/lrn-full/g44a2a/visual01/captures/dark-mark/01_parent_retained.png": "abeb85ea3b6bf77786573f2486cb38f9afa5c4dcdac82c007a26dbfd103aa98e",
+        ".tmp/lrn-full/g44a2a/visual01/captures/dark-mark/02_nested_waiting.png": "ea65a72ed615e90e6f822eed67c69561141ab8c37f770bce0e349553d23e8360",
+        ".tmp/lrn-full/g44a2a/visual01/captures/dark-mark/03_known_result.png": "30cd0a246bbe743a2ddb42e623bca5834dc7c0424e3e76b98fafb3efb23170b5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows supported1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep preflight ownership until nested accepted results and reading allow completion.",
+        "terms": "Outer dialog completion differs from child result;read-only cancellation differs from accepted-write custody;notes independent.",
+        "next_action": "Wait for nested result;deliberately complete preflight. Ingest exit readiness persists until safe completion.",
+        "consequences": "Page sees retained owner even with no own task;reading refusal preserves busy state.",
+        "progress": "Nested accepted write shows scope,elapsed1s,unknown total and stock activity;outer waiting instruction refreshed immediately.",
+        "completion": "Known generated result retained;one queued page notification only after outer completion and registration release.",
+        "recovery": "Reading/accepted operation completes first;deliberate outer completion;source inverse/forward only.",
+        "primary_action": "Existing review/preparation/Cancel homes preserved;no new action.",
+        "action_placement": "Existing status footer uses stock refresh helper;inner stock waiting controls unchanged.",
+        "action_label_outcome": "Concise outer wait instruction;known inner result distinct from later outer result.",
+        "action_reason": "Prevent owner loss while nested close refuses.",
+        "secondary_distinction": "Own/nested read-only observer detach still works;no generic accepted-write cancellation promise.",
+        "keyboard_scaling": "Close/Escape/reject/accept/done generated routes;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new panel. Suppressed kickoff/zero-scope manual nesting is component evidence,not real preflight readiness."
+      },
+      "first_run_semantics": "Original Ingest methods on lightweight synthetic QWidget shell;no full Ingest constructor or real modal/global close. Automatic scan kickoff suppressed/manual nested review/generated no-IO adapters. Normal entry,actual user data,Root/native/package/recovery/accessibility/novice acceptance remain open.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Original Ingest methods on lightweight synthetic QWidget shell;no full Ingest constructor or real modal/global close. Automatic scan kickoff suppressed/manual nested review/generated no-IO adapters. Normal entry,actual user data,Root/native/package/recovery/accessibility/novice acceptance remain open."
+      ]
+    },
+    {
+      "name": "dark-recycle",
+      "capture_pins": {
+        ".tmp/lrn-full/g44a2a/visual01/captures/dark-recycle/01_parent_retained.png": "dce2cf86263252fc670cf81371d8c84868eed08544d429513c8bff234e07fff5",
+        ".tmp/lrn-full/g44a2a/visual01/captures/dark-recycle/02_nested_waiting.png": "912590059098b0f5c0c02dd88d4f839f98291c901aa176e2a315719ef3af9ddc",
+        ".tmp/lrn-full/g44a2a/visual01/captures/dark-recycle/03_known_result.png": "42b77ac0cd84cb41da5ee679658bcc8f53fe157601f73d23dbf2f96717f6b0b5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows supported1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep preflight ownership until nested accepted results and reading allow completion.",
+        "terms": "Outer dialog completion differs from child result;read-only cancellation differs from accepted-write custody;notes independent.",
+        "next_action": "Wait for nested result;deliberately complete preflight. Ingest exit readiness persists until safe completion.",
+        "consequences": "Page sees retained owner even with no own task;reading refusal preserves busy state.",
+        "progress": "Nested accepted write shows scope,elapsed1s,unknown total and stock activity;outer waiting instruction refreshed immediately.",
+        "completion": "Known generated result retained;one queued page notification only after outer completion and registration release.",
+        "recovery": "Reading/accepted operation completes first;deliberate outer completion;source inverse/forward only.",
+        "primary_action": "Existing review/preparation/Cancel homes preserved;no new action.",
+        "action_placement": "Existing status footer uses stock refresh helper;inner stock waiting controls unchanged.",
+        "action_label_outcome": "Concise outer wait instruction;known inner result distinct from later outer result.",
+        "action_reason": "Prevent owner loss while nested close refuses.",
+        "secondary_distinction": "Own/nested read-only observer detach still works;no generic accepted-write cancellation promise.",
+        "keyboard_scaling": "Close/Escape/reject/accept/done generated routes;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new panel. Suppressed kickoff/zero-scope manual nesting is component evidence,not real preflight readiness."
+      },
+      "first_run_semantics": "Original Ingest methods on lightweight synthetic QWidget shell;no full Ingest constructor or real modal/global close. Automatic scan kickoff suppressed/manual nested review/generated no-IO adapters. Normal entry,actual user data,Root/native/package/recovery/accessibility/novice acceptance remain open.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Original Ingest methods on lightweight synthetic QWidget shell;no full Ingest constructor or real modal/global close. Automatic scan kickoff suppressed/manual nested review/generated no-IO adapters. Normal entry,actual user data,Root/native/package/recovery/accessibility/novice acceptance remain open."
+      ]
+    },
+    {
+      "name": "light-mark",
+      "capture_pins": {
+        ".tmp/lrn-full/g44a2a/visual01/captures/light-mark/01_parent_retained.png": "641860126f93c3b42957110850bd3c5acb7c49aec423b86208023ac500c8abbb",
+        ".tmp/lrn-full/g44a2a/visual01/captures/light-mark/02_nested_waiting.png": "ff3c0aca8bd26a92502006ce43e5b262c799193c4d8e58b5b5b51b08f1e04d4e",
+        ".tmp/lrn-full/g44a2a/visual01/captures/light-mark/03_known_result.png": "24eb46ce5bf64589ec4828ffc60ff6b10804271aa9e07c7e25ff92bdf9a57fe6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows supported1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep preflight ownership until nested accepted results and reading allow completion.",
+        "terms": "Outer dialog completion differs from child result;read-only cancellation differs from accepted-write custody;notes independent.",
+        "next_action": "Wait for nested result;deliberately complete preflight. Ingest exit readiness persists until safe completion.",
+        "consequences": "Page sees retained owner even with no own task;reading refusal preserves busy state.",
+        "progress": "Nested accepted write shows scope,elapsed1s,unknown total and stock activity;outer waiting instruction refreshed immediately.",
+        "completion": "Known generated result retained;one queued page notification only after outer completion and registration release.",
+        "recovery": "Reading/accepted operation completes first;deliberate outer completion;source inverse/forward only.",
+        "primary_action": "Existing review/preparation/Cancel homes preserved;no new action.",
+        "action_placement": "Existing status footer uses stock refresh helper;inner stock waiting controls unchanged.",
+        "action_label_outcome": "Concise outer wait instruction;known inner result distinct from later outer result.",
+        "action_reason": "Prevent owner loss while nested close refuses.",
+        "secondary_distinction": "Own/nested read-only observer detach still works;no generic accepted-write cancellation promise.",
+        "keyboard_scaling": "Close/Escape/reject/accept/done generated routes;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new panel. Suppressed kickoff/zero-scope manual nesting is component evidence,not real preflight readiness."
+      },
+      "first_run_semantics": "Original Ingest methods on lightweight synthetic QWidget shell;no full Ingest constructor or real modal/global close. Automatic scan kickoff suppressed/manual nested review/generated no-IO adapters. Normal entry,actual user data,Root/native/package/recovery/accessibility/novice acceptance remain open.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Original Ingest methods on lightweight synthetic QWidget shell;no full Ingest constructor or real modal/global close. Automatic scan kickoff suppressed/manual nested review/generated no-IO adapters. Normal entry,actual user data,Root/native/package/recovery/accessibility/novice acceptance remain open."
+      ]
+    },
+    {
+      "name": "light-recycle",
+      "capture_pins": {
+        ".tmp/lrn-full/g44a2a/visual01/captures/light-recycle/01_parent_retained.png": "c5421edea7b38acba7466ba13a197352f5c4955acfd10f0b0869909042437ca7",
+        ".tmp/lrn-full/g44a2a/visual01/captures/light-recycle/02_nested_waiting.png": "84ff96bc5b0f14b3b7914949a4e0fc47f8058b944bd94992335ce78e8c57d294",
+        ".tmp/lrn-full/g44a2a/visual01/captures/light-recycle/03_known_result.png": "24634ed47fd324157a0713484bb2bd2b006300fe6e04c360bc3a029dd1aed0a5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows supported1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep preflight ownership until nested accepted results and reading allow completion.",
+        "terms": "Outer dialog completion differs from child result;read-only cancellation differs from accepted-write custody;notes independent.",
+        "next_action": "Wait for nested result;deliberately complete preflight. Ingest exit readiness persists until safe completion.",
+        "consequences": "Page sees retained owner even with no own task;reading refusal preserves busy state.",
+        "progress": "Nested accepted write shows scope,elapsed1s,unknown total and stock activity;outer waiting instruction refreshed immediately.",
+        "completion": "Known generated result retained;one queued page notification only after outer completion and registration release.",
+        "recovery": "Reading/accepted operation completes first;deliberate outer completion;source inverse/forward only.",
+        "primary_action": "Existing review/preparation/Cancel homes preserved;no new action.",
+        "action_placement": "Existing status footer uses stock refresh helper;inner stock waiting controls unchanged.",
+        "action_label_outcome": "Concise outer wait instruction;known inner result distinct from later outer result.",
+        "action_reason": "Prevent owner loss while nested close refuses.",
+        "secondary_distinction": "Own/nested read-only observer detach still works;no generic accepted-write cancellation promise.",
+        "keyboard_scaling": "Close/Escape/reject/accept/done generated routes;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new panel. Suppressed kickoff/zero-scope manual nesting is component evidence,not real preflight readiness."
+      },
+      "first_run_semantics": "Original Ingest methods on lightweight synthetic QWidget shell;no full Ingest constructor or real modal/global close. Automatic scan kickoff suppressed/manual nested review/generated no-IO adapters. Normal entry,actual user data,Root/native/package/recovery/accessibility/novice acceptance remain open.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Original Ingest methods on lightweight synthetic QWidget shell;no full Ingest constructor or real modal/global close. Automatic scan kickoff suppressed/manual nested review/generated no-IO adapters. Normal entry,actual user data,Root/native/package/recovery/accessibility/novice acceptance remain open."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-mark",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Scoped write footer,elapsed1s,total not yet known;outer waiting instruction visible.",
+      "phase_scope_before_wait": "Saving reviewed-distinct decision",
+      "elapsed_evidence": "Stock elapsed1s after1100ms held adapter.",
+      "activity_evidence": "Existing stock moving activity;no invented total.",
+      "responsiveness": "tests/test_ingest_preflight_custody_ui.py::test_pending_known_result_and_deliberate_completion",
+      "cancellation": "tests/test_ingest_preflight_custody_ui.py::test_pending_known_result_and_deliberate_completion",
+      "failure_retry": "tests/test_ingest_preflight_custody_ui.py::test_pending_known_result_and_deliberate_completion",
+      "completion": "tests/test_ingest_preflight_custody_ui.py::test_pending_known_result_and_deliberate_completion"
+    }
+  ],
+  "untested_states": [
+    "Original Ingest methods on lightweight synthetic QWidget shell;no full Ingest constructor or real modal/global close. Automatic scan kickoff suppressed/manual nested review/generated no-IO adapters. Normal entry,actual user data,Root/native/package/recovery/accessibility/novice acceptance remain open."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source and visual heuristic;no novice study",
+    "finding": "Ingest source busy/shutdown correction verified in component scope;123cases/12inspected captures. Evaluate partial;no full Ingest/global shutdown acceptance.",
+    "report_pins": {
+      ".tmp/lrn-full/g44a2a/source-recovery.json": "f575c55ab7d787b0cd1b964fb31c119845426263dcf32df4ff233cbc6b5f39ef"
+    },
+    "reviewed_pins_sha256": "dd8929131ff6416a376504b46f755c9a6f6817477f2f8851ec97bed3c44b4321"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g44a2a/execution.json": "e4e76f0b8e2b71fae359408f8302059f721b2f4a302e8829e5b3b9f49f799207"
+  },
+  "self_review": {
+    "boundary": "Only preflight-specific two method hunks;other AST exact;HEAD-based owned delta exact;four unrelated queue lines preserved working/excluded candidate.",
+    "reuse": "Existing QDialog.finished/Qt.QueuedConnection and page notifier;per-dialog connection and waiting state avoids duplicate immediate zero-delay notification;no custom broker.",
+    "failures": "Initial fixture tried to mutate frozen context;use dataclasses.replace. Initial1pass/4fail/6errors retained;corrected11case run and final123case run pass. No product runtime failure in final evidence.",
+    "authority": "No actual reset,data mutation,C3A/Root/Reader/native trial.",
+    "verification_tooling": "Initial inverse/forward check compared raw CRLF bytes;corrected to normalized source identities. Initial map invocation lacked subprocess safe.directory;use process-local Git config,not global configuration. Failed logs retained;final map baseline unchanged."
+  },
+  "incidental_findings": [
+    {
+      "state": "Suppressed kickoff/manual nested review",
+      "severity": "evidence limitation",
+      "finding": "Blank zero-scope parent/search summary and preview-unavailable pairs are generated fixture state.",
+      "disposition": "Component-only;normal entry/novice acceptance incomplete,not a new product defect."
+    },
+    {
+      "state": "Light review previews/borders",
+      "severity": "existing shared-theme acceptance",
+      "finding": "Unchanged weak light preview/table borders.",
+      "disposition": "Existing UI-06/shared-theme owner;no unrelated style edit."
+    }
+  ],
+  "limits": "Original Ingest methods on lightweight synthetic QWidget shell;no full Ingest constructor or real modal/global close. Automatic scan kickoff suppressed/manual nested review/generated no-IO adapters. Normal entry,actual user data,Root/native/package/recovery/accessibility/novice acceptance remain open. C3A/fixtures/G16/G31/privacy/release holds retained;no deploy/export/push/CI.",
+  "retained_runs": {
+    ".tmp/lrn-full/g44a2a/frozen.json": "22aeebcf0aed295a889341d3a556516b5fd3ecb69d318b2e5f54031b35a07730",
+    ".tmp/lrn-full/g44a2a/focused-01.log": "b96901ae135f1af9ee8a63806ef4a6a45354dc5964758c7f2476e148d0d3fd3a",
+    ".tmp/lrn-full/g44a2a/focused-01.xml": "ce112c2741d0e92d795ead6588e598a002d00d650dd4707c0e3d96ce476a0ca5",
+    ".tmp/lrn-full/g44a2a/focused-02.log": "c43fb652fcc3a279bf8fb394f7e3391e76d460c5df5f23d9ceed5323b0757088",
+    ".tmp/lrn-full/g44a2a/focused-02.xml": "dcefb3e3658e26355650c7be4f59098d8d7473dbe8ab85628bfb496dcec0f686",
+    ".tmp/lrn-full/g44a2a/focused-03.log": "7feca52de33a9eca7cf14852c1c98ea4e650e2fa1ec5381f4d7a33999907d73c",
+    ".tmp/lrn-full/g44a2a/focused-03.xml": "dab5b3e59cc60f5e14d2f3c750823c2b4e5ab3facd43bbd3ced1f5fd60c26db0",
+    ".tmp/lrn-full/g44a2a/capture-01.log": "89492331d5204e53c1d99bb5fb7e10a27c7654b9e685a641e30e562273b7e3d8",
+    ".tmp/lrn-full/g44a2a/visual01/RESULT.json": "715bf6570c45c25294fdc0da9b66a04e7abc702c797f093d254a82b93dfe7f9c",
+    ".tmp/lrn-full/g44a2a/source-recovery.json": "f575c55ab7d787b0cd1b964fb31c119845426263dcf32df4ff233cbc6b5f39ef",
+    ".tmp/lrn-full/g44a2a/map-owned.json": "88ffd00b17e95145bcb9898b01b5029902c31f67f2f6176ceb89ac453d04f5ec",
+    ".tmp/lrn-full/g44a2a/review-check.json": "b4f90ed9bdf2fbbcc55913d0ee47654c616a5f710175508dd812cbdbcb7baeed"
+  }
+}

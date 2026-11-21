@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G18",
+  "phase": "Plan",
+  "base_commit": "5a397d1825fb9c5c8b81216abe09b6942054bc9a",
+  "source_pins": {
+    "qt_app/library_profile_dialog.py": "61556eb93f47b2c2b980706247067c1efa9be51139a2d3812eebd15cc472c88b",
+    "core/library_profiles.py": "494945434d31c231a05a0cab7a423fa5edbc02edc20f28895440b3b2cd90501b",
+    "core/share_safety.py": "88c8c66645b8b90af71584fe2433c223b04b287c1315afbf63a9a93bf335b2f1",
+    "qt_app/pages.py": "8299f62f02a55ce4938f7bbdab0d566edd655c9ba5852dafff729af9ff42e977",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_help_search.py": "159b9cc1df150d072b13c2d90e6da2629af5fb2762662c1734eb8cea04156d69",
+    "resources/learning/bundled_topics.json": "ef07b013572630603b9265b572ff36b57c9a54adc059fc7c11f527ecd565e9d2",
+    "tests/test_library_profiles.py": "91df758973dff67c3fedc440891a8811187f23ac468820426b2d579fd041df95"
+  },
+  "deliverable_pins": {
+    "docs/LEARNING_LIBRARY_PROFILE_CONTEXT.md": "30498fb2f835fe6580940876cc522dc5bb9b9eac0801bbf65ba2ccc25f073d3b"
+  },
+  "review": "Coordinator source review only; no application construction/tests, real profile/library data, native owner or probes. Dirty pages.py is pinned reference, not adopted or committed.",
+  "reuse": "Canonical profile registry/role/share labels, ContextHelpButton, LearningOwnerDialog and close_learning_libraries. Current candidate assignment precedes inherited completion: G18A must guard publication before adding reading.",
+  "content_gap": "Move preview and model fast-storage articles do not explain definition/type/share-safety Save handoff. Existing30 articles/23contexts unchanged.",
+  "ownership": "Clean tracked dialog/core/tests; one coordinator. Other profile-module dialogs excluded. G16 hold preserved.",
+  "next_action": "Implement G18A under frozen contract; no repeat planning for unchanged boundary.",
+  "app_update": "up_to_date26.1023.51421/build22530/prod",
+  "limits": "FullLRN/G/H,real persistence,native/font/novice,clean source/export/package gates open;C3A/fixtures/probes/Root/Reader unchanged."
+}

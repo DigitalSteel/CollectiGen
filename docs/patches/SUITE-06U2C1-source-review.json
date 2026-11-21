@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "journey_id": "standalone-encyclopedia-first-database",
+  "status": "accepted",
+  "level": "source_component",
+  "scope": "C1 loaded-empty card, command policy and original feedback placement only. Optional-content workspace redesign/qualification remains C2; no whole-journey or package claim.",
+  "source_pins": {
+    "suite_core/encyclopedia/browser.py": "6a2fad18aab6f90bb2c0256a8435deea4861feec517109c47dc280939c70f4e9",
+    "suite_core/encyclopedia/catalog_ui.py": "cbe02f9bec2a0efb2d7f6a9dd5d2a0598071d08756b5f342ccb423c60ee3282c",
+    "suite_core/manager/resource_executor.py": "e52c23818df4c392eb1f6635e06930d45ac37fc627be627277ce0a46b8fc2ea1",
+    "tests/test_encyclopedia_catalog_creation_ui.py": "904bcc9abcb08739b6f3c62bb0916f1eddaaf0733738ffcc2e23b05f3402827e",
+    "suite_core/tests/test_encyclopedia_catalog_transitions.py": "996f853820eb11c6994371b76bc8c082b6dc48430298b65920bce2f4ff94dd95"
+  },
+  "artifact_pins": {},
+  "guide_sections": [
+    {
+      "path": ".tmp/suite06u2c1-review/guide.md",
+      "section": "## Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "native-ready",
+      "capture_pins": {
+        ".tmp/suite06u2c1-review/native-ready.png": "fc41432ffcdccceddd4e2eafbf3417a669a4c62803dceffc5741a40ebf797189"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source; light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Understand the accepted empty Tag view and choose optional review or another existing Home action.",
+        "terms": "Database/catalog wording follows the accepted source; content setup explicitly chooses its own catalog.",
+        "next_action": "Open empty database is ready; review is optional and uses its own content setup.",
+        "consequences": "Review is navigation to existing content setup, not consent to acquire or import. Export data stays unchanged.",
+        "progress": "Original scoped status, moving activity, monotonic elapsed and safe-stop controls remain together.",
+        "completion": "Open and empty is a valid ready state; populated browsing restores its prior layout.",
+        "recovery": "Cancel/refusal/Close keep original ownership and accepted data; ordinary retry remains available.",
+        "primary_action": "Open empty database is ready; review is optional and uses its own content setup.",
+        "action_placement": "Compact existing review action beside card context; supporting Create/Open/Refresh in Home.",
+        "action_label_outcome": "Open empty database is ready; review is optional and uses its own content setup.",
+        "action_reason": "Review optional content deliberately or keep the existing view; nothing starts automatically.",
+        "secondary_distinction": "All expert commands remain in More/Find; busy/restricted review is disabled.",
+        "keyboard_scaling": "Space invokes original review; supported light/dark720p/1080p card controls wrap and fit.",
+        "visual_clutter": "One grouped card replaces subtitle/instruction/wide-button/footer competition. Original review workspace density remains C2."
+      },
+      "first_run_semantics": "Open empty database is ready; review is optional and uses its own content setup.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "export-ready",
+      "capture_pins": {
+        ".tmp/suite06u2c1-review/export-ready.png": "3a5c753403eb49f59e9563cbb0ea245bbf9a28a69d04c4ee4d430339d6601a02"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source; light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Understand the accepted empty Tag view and choose optional review or another existing Home action.",
+        "terms": "Database/catalog wording follows the accepted source; content setup explicitly chooses its own catalog.",
+        "next_action": "Empty exported catalog is open; no import is implied.",
+        "consequences": "Review is navigation to existing content setup, not consent to acquire or import. Export data stays unchanged.",
+        "progress": "Original scoped status, moving activity, monotonic elapsed and safe-stop controls remain together.",
+        "completion": "Open and empty is a valid ready state; populated browsing restores its prior layout.",
+        "recovery": "Cancel/refusal/Close keep original ownership and accepted data; ordinary retry remains available.",
+        "primary_action": "Empty exported catalog is open; no import is implied.",
+        "action_placement": "Compact existing review action beside card context; supporting Create/Open/Refresh in Home.",
+        "action_label_outcome": "Empty exported catalog is open; no import is implied.",
+        "action_reason": "Review optional content deliberately or keep the existing view; nothing starts automatically.",
+        "secondary_distinction": "All expert commands remain in More/Find; busy/restricted review is disabled.",
+        "keyboard_scaling": "Space invokes original review; supported light/dark720p/1080p card controls wrap and fit.",
+        "visual_clutter": "One grouped card replaces subtitle/instruction/wide-button/footer competition. Original review workspace density remains C2."
+      },
+      "first_run_semantics": "Empty exported catalog is open; no import is implied.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "restricted-component",
+      "capture_pins": {
+        ".tmp/suite06u2c1-review/restricted-component.png": "7e4b8f440cb6204639e18d3170d7bfd5749febe9bc6276e4ea55e152cdf31468"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source; light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Understand the accepted empty Tag view and choose optional review or another existing Home action.",
+        "terms": "Database/catalog wording follows the accepted source; content setup explicitly chooses its own catalog.",
+        "next_action": "Existing capability guard disables review; tooltip explains unavailability. Component projection only.",
+        "consequences": "Review is navigation to existing content setup, not consent to acquire or import. Export data stays unchanged.",
+        "progress": "Original scoped status, moving activity, monotonic elapsed and safe-stop controls remain together.",
+        "completion": "Open and empty is a valid ready state; populated browsing restores its prior layout.",
+        "recovery": "Cancel/refusal/Close keep original ownership and accepted data; ordinary retry remains available.",
+        "primary_action": "Existing capability guard disables review; tooltip explains unavailability. Component projection only.",
+        "action_placement": "Compact existing review action beside card context; supporting Create/Open/Refresh in Home.",
+        "action_label_outcome": "Existing capability guard disables review; tooltip explains unavailability. Component projection only.",
+        "action_reason": "Review optional content deliberately or keep the existing view; nothing starts automatically.",
+        "secondary_distinction": "All expert commands remain in More/Find; busy/restricted review is disabled.",
+        "keyboard_scaling": "Space invokes original review; supported light/dark720p/1080p card controls wrap and fit.",
+        "visual_clutter": "One grouped card replaces subtitle/instruction/wide-button/footer competition. Original review workspace density remains C2."
+      },
+      "first_run_semantics": "Existing capability guard disables review; tooltip explains unavailability. Component projection only.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "populated-return",
+      "capture_pins": {
+        ".tmp/suite06u2c1-review/populated-return.png": "2de3b223cef224f5cc51d80abf4382ae399b41a5fe97447ad54435aac31f3820"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source; light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Understand the accepted empty Tag view and choose optional review or another existing Home action.",
+        "terms": "Database/catalog wording follows the accepted source; content setup explicitly chooses its own catalog.",
+        "next_action": "Prior populated controls and custom Home policy return.",
+        "consequences": "Review is navigation to existing content setup, not consent to acquire or import. Export data stays unchanged.",
+        "progress": "Original scoped status, moving activity, monotonic elapsed and safe-stop controls remain together.",
+        "completion": "Open and empty is a valid ready state; populated browsing restores its prior layout.",
+        "recovery": "Cancel/refusal/Close keep original ownership and accepted data; ordinary retry remains available.",
+        "primary_action": "Prior populated controls and custom Home policy return.",
+        "action_placement": "Compact existing review action beside card context; supporting Create/Open/Refresh in Home.",
+        "action_label_outcome": "Prior populated controls and custom Home policy return.",
+        "action_reason": "Review optional content deliberately or keep the existing view; nothing starts automatically.",
+        "secondary_distinction": "All expert commands remain in More/Find; busy/restricted review is disabled.",
+        "keyboard_scaling": "Space invokes original review; supported light/dark720p/1080p card controls wrap and fit.",
+        "visual_clutter": "One grouped card replaces subtitle/instruction/wide-button/footer competition. Original review workspace density remains C2."
+      },
+      "first_run_semantics": "Prior populated controls and custom Home policy return.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "native-return",
+      "capture_pins": {
+        ".tmp/suite06u2c1-review/native-return.png": "77cc93d344fb394182b81222f2289ecf9745cb300941cb002b323a89cf3a62ea"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source; light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Understand the accepted empty Tag view and choose optional review or another existing Home action.",
+        "terms": "Database/catalog wording follows the accepted source; content setup explicitly chooses its own catalog.",
+        "next_action": "Returning to empty native view restores its card and three Home commands.",
+        "consequences": "Review is navigation to existing content setup, not consent to acquire or import. Export data stays unchanged.",
+        "progress": "Original scoped status, moving activity, monotonic elapsed and safe-stop controls remain together.",
+        "completion": "Open and empty is a valid ready state; populated browsing restores its prior layout.",
+        "recovery": "Cancel/refusal/Close keep original ownership and accepted data; ordinary retry remains available.",
+        "primary_action": "Returning to empty native view restores its card and three Home commands.",
+        "action_placement": "Compact existing review action beside card context; supporting Create/Open/Refresh in Home.",
+        "action_label_outcome": "Returning to empty native view restores its card and three Home commands.",
+        "action_reason": "Review optional content deliberately or keep the existing view; nothing starts automatically.",
+        "secondary_distinction": "All expert commands remain in More/Find; busy/restricted review is disabled.",
+        "keyboard_scaling": "Space invokes original review; supported light/dark720p/1080p card controls wrap and fit.",
+        "visual_clutter": "One grouped card replaces subtitle/instruction/wide-button/footer competition. Original review workspace density remains C2."
+      },
+      "first_run_semantics": "Returning to empty native view restores its card and three Home commands.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "waiting-first",
+      "capture_pins": {
+        ".tmp/suite06u2c1-review/waiting-first.png": "c4394d9aeaceb475f50a008ed2f9216561a012aa6e38a4b5ff2f1a68e1b71705"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source; light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Understand the accepted empty Tag view and choose optional review or another existing Home action.",
+        "terms": "Database/catalog wording follows the accepted source; content setup explicitly chooses its own catalog.",
+        "next_action": "Previous accepted empty view stays visible with current read phase, activity, elapsed and Cancel.",
+        "consequences": "Review is navigation to existing content setup, not consent to acquire or import. Export data stays unchanged.",
+        "progress": "Original scoped status, moving activity, monotonic elapsed and safe-stop controls remain together.",
+        "completion": "Open and empty is a valid ready state; populated browsing restores its prior layout.",
+        "recovery": "Cancel/refusal/Close keep original ownership and accepted data; ordinary retry remains available.",
+        "primary_action": "Previous accepted empty view stays visible with current read phase, activity, elapsed and Cancel.",
+        "action_placement": "Compact existing review action beside card context; supporting Create/Open/Refresh in Home.",
+        "action_label_outcome": "Previous accepted empty view stays visible with current read phase, activity, elapsed and Cancel.",
+        "action_reason": "Review optional content deliberately or keep the existing view; nothing starts automatically.",
+        "secondary_distinction": "All expert commands remain in More/Find; busy/restricted review is disabled.",
+        "keyboard_scaling": "Space invokes original review; supported light/dark720p/1080p card controls wrap and fit.",
+        "visual_clutter": "One grouped card replaces subtitle/instruction/wide-button/footer competition. Original review workspace density remains C2."
+      },
+      "first_run_semantics": "Previous accepted empty view stays visible with current read phase, activity, elapsed and Cancel.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "close-held",
+      "capture_pins": {
+        ".tmp/suite06u2c1-review/close-held.png": "132619d2b8a518517011dca3c9009a503b66f6106202f5db480e097b1dce12f0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source; light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Understand the accepted empty Tag view and choose optional review or another existing Home action.",
+        "terms": "Database/catalog wording follows the accepted source; content setup explicitly chooses its own catalog.",
+        "next_action": "Original Close waits for the read; Cancel Close stays with its status.",
+        "consequences": "Review is navigation to existing content setup, not consent to acquire or import. Export data stays unchanged.",
+        "progress": "Original scoped status, moving activity, monotonic elapsed and safe-stop controls remain together.",
+        "completion": "Open and empty is a valid ready state; populated browsing restores its prior layout.",
+        "recovery": "Cancel/refusal/Close keep original ownership and accepted data; ordinary retry remains available.",
+        "primary_action": "Original Close waits for the read; Cancel Close stays with its status.",
+        "action_placement": "Compact existing review action beside card context; supporting Create/Open/Refresh in Home.",
+        "action_label_outcome": "Original Close waits for the read; Cancel Close stays with its status.",
+        "action_reason": "Review optional content deliberately or keep the existing view; nothing starts automatically.",
+        "secondary_distinction": "All expert commands remain in More/Find; busy/restricted review is disabled.",
+        "keyboard_scaling": "Space invokes original review; supported light/dark720p/1080p card controls wrap and fit.",
+        "visual_clutter": "One grouped card replaces subtitle/instruction/wide-button/footer competition. Original review workspace density remains C2."
+      },
+      "first_run_semantics": "Original Close waits for the read; Cancel Close stays with its status.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "retry-ready",
+      "capture_pins": {
+        ".tmp/suite06u2c1-review/retry-ready.png": "fc41432ffcdccceddd4e2eafbf3417a669a4c62803dceffc5741a40ebf797189"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source; light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Understand the accepted empty Tag view and choose optional review or another existing Home action.",
+        "terms": "Database/catalog wording follows the accepted source; content setup explicitly chooses its own catalog.",
+        "next_action": "Original Refresh retry returns to ready empty state without data change.",
+        "consequences": "Review is navigation to existing content setup, not consent to acquire or import. Export data stays unchanged.",
+        "progress": "Original scoped status, moving activity, monotonic elapsed and safe-stop controls remain together.",
+        "completion": "Open and empty is a valid ready state; populated browsing restores its prior layout.",
+        "recovery": "Cancel/refusal/Close keep original ownership and accepted data; ordinary retry remains available.",
+        "primary_action": "Original Refresh retry returns to ready empty state without data change.",
+        "action_placement": "Compact existing review action beside card context; supporting Create/Open/Refresh in Home.",
+        "action_label_outcome": "Original Refresh retry returns to ready empty state without data change.",
+        "action_reason": "Review optional content deliberately or keep the existing view; nothing starts automatically.",
+        "secondary_distinction": "All expert commands remain in More/Find; busy/restricted review is disabled.",
+        "keyboard_scaling": "Space invokes original review; supported light/dark720p/1080p card controls wrap and fit.",
+        "visual_clutter": "One grouped card replaces subtitle/instruction/wide-button/footer competition. Original review workspace density remains C2."
+      },
+      "first_run_semantics": "Original Refresh retry returns to ready empty state without data change.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "untested_states": [],
+  "delayed_phases": [
+    {
+      "name": "waiting-first",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Same original activity widget, no invented total.",
+      "phase_scope_before_wait": "Opening Tag Database and safe-stop boundary set before submit.",
+      "elapsed_evidence": "After1100ms the same surface shows1s elapsed.",
+      "activity_evidence": "Original moving/reduced-motion-aware activity and live Qt heartbeat.",
+      "responsiveness": "tests/test_encyclopedia_catalog_creation_ui.py::test_native_open_original_feedback_and_recovery",
+      "cancellation": "tests/test_encyclopedia_catalog_creation_ui.py::test_native_open_original_feedback_and_recovery",
+      "failure_retry": "tests/test_encyclopedia_catalog_creation_ui.py::test_native_open_original_feedback_and_recovery",
+      "completion": "tests/test_encyclopedia_catalog_creation_ui.py::test_native_open_original_feedback_and_recovery"
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source-component reviewer",
+    "finding": "Bounded loaded-empty card and original feedback restoration accepted; optional-content workspace and whole goal stay separately unqualified.",
+    "report_pins": {
+      ".tmp/suite06u2c1-review/finding.md": "79a84cf1a384a4524d6235ba792df4aacf62e60f0a5f890c148c2195576131a5"
+    },
+    "reviewed_pins_sha256": "b6ce1de3ac0c84a791119bdfa85665c2ad12c8ae91621d8b35028191d9a38aa8"
+  },
+  "execution_pins": {
+    ".tmp/suite06u2c1-review/execution.json": "85b1737728ec2d7d7bc4967d016b251e5c3c69a83ae155875ef7d476cf45ba3b"
+  }
+}

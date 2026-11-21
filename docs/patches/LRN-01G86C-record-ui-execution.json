@@ -1,0 +1,28 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "60edf32fdd5b6804f300e30052091919cd203586239a219640a0217217eb6a56",
+  "runner": ".tmp/lrn-g86c-record/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-g86c-record/final-validation-20261102T082722Z/captures/light-original-tag-record/01_retained_alpha_draft.png": "5b5002ceef42b4a0eb90b824fdf5fbd95fa08272c6c473c89aa4694ab86fc6c8",
+    ".tmp/lrn-g86c-record/final-validation-20261102T082722Z/captures/light-original-tag-record/02_fresh_beta_selection.png": "9e647b414247c4b082076182dfe566834545a323013201d3c1b43882b9435ec3",
+    ".tmp/lrn-g86c-record/final-validation-20261102T082722Z/captures/dark-original-tag-record/01_retained_alpha_draft.png": "74a185c437c90a205d92c87684cd4afda570a9c0644588b4266b41ae5fd44af6",
+    ".tmp/lrn-g86c-record/final-validation-20261102T082722Z/captures/dark-original-tag-record/02_fresh_beta_selection.png": "addd616e33849391239342bcb85fa2c9fa47c0792b9347c0c67bc9d01df06fe0"
+  },
+  "result_pins": {
+    ".tmp/lrn-g86c-record/final-validation-20261102T081848Z/junit.xml": "f4d5ffed62689de9624c34938ea66e80e1e4bfa825fad1da8a098a14cfe6626e",
+    ".tmp/lrn-g86c-record/final-validation-20261102T082032Z/junit.xml": "bddf523bb09daf2e84aee106d86c12c21bf63eb850cc92193dcb37fa9dbfdd60",
+    ".tmp/lrn-g86c-record/final-validation-20261102T082352Z/junit.xml": "cf6f5a33589c327276e274673faf0138afca602e8917b80d0e88b98f87d54aa4",
+    ".tmp/lrn-g86c-record/final-validation-20261102T082722Z/junit.xml": "8f1cf326ba887ee1f4994196ee45808075a2888f9ad9fbf586f592bb0a13db14"
+  },
+  "tests": [
+    "tests/test_learning_original_tag_record_ui.py::test_pending_draft_and_reading_preserve_selection_then_fresh_click_projects"
+  ],
+  "runs": [
+    ".tmp/lrn-g86c-record/final-validation-20261102T081848Z/run.json",
+    ".tmp/lrn-g86c-record/final-validation-20261102T082032Z/run.json",
+    ".tmp/lrn-g86c-record/final-validation-20261102T082352Z/run.json",
+    ".tmp/lrn-g86c-record/final-validation-20261102T082722Z/run.json"
+  ],
+  "reuse": "Three original projection cases remain valid at original source identity; only failing selection cases and two directly warranted regressions executed after the fix."
+}

@@ -1,0 +1,258 @@
+{
+  "owner": "SUITE-10B / full modular parity objective",
+  "classification": "Current-host source and packaged filename audit; no application implementation or additional trial",
+  "previous_goal_turn": "Progress: Manager0.7.11 delivered and README updated",
+  "accepted_legacy_baseline": "971d9c8f15ce4c8d603c2e438db8a83c5eb5f28e",
+  "current_versions": {
+    "manager": "0.7.11-alpha.1",
+    "organizer": "0.5.8-alpha.1",
+    "reader": "0.3.1-alpha.1",
+    "tag_database": "0.2.1-alpha.1"
+  },
+  "source_bridge": {
+    "Manager": {
+      "prior_inventory": {
+        "path": "C:\\Users\\digit\\AppData\\Local\\Temp\\CollectiGen-manager-sdxl-candidate-29llu0km\\manager-owner-record-079-delivery-20261114\\release-public-source\\public-source.json",
+        "sha256": "686754644445b1a7bfab1a83db323a6316f95b1cd7eb569ec9d9d7a8ec6595d5"
+      },
+      "current_inventory": {
+        "path": "C:\\Users\\digit\\AppData\\Local\\Temp\\CollectiGen-manager-sdxl-candidate-29llu0km\\manager-training-source-0711-delivery-r2-20261114\\release-public-source\\public-source.json",
+        "sha256": "3afcd4efa019b97a326919a4fa7df0869491aed257021c7a76c722b5a849c1ca"
+      },
+      "unchanged_runtime_sources": 834,
+      "changed_runtime_sources": [
+        "core/manager_launch_owner.py",
+        "suite_core/manager/bootstrap_entry.py",
+        "suite_core/manager/version.py"
+      ],
+      "removed_runtime_sources": [],
+      "added_runtime_sources": []
+    },
+    "Organizer": {
+      "prior_inventory": {
+        "path": "C:\\Users\\digit\\AppData\\Local\\Temp\\CollectiGen-manager-sdxl-candidate-29llu0km\\organizer-prompt-catalog-056-delivery-r3-20261113\\release-public-source\\public-source.json",
+        "sha256": "884116901c9f7319b993829f76f2afcf6dbaab30052adac9db437c1559b7aa5a"
+      },
+      "current_inventory": {
+        "path": "C:\\Users\\digit\\AppData\\Local\\Temp\\CollectiGen-manager-sdxl-candidate-29llu0km\\organizer-optional-defaults-058-delivery-20261114\\public-source\\public-source.json",
+        "sha256": "e96a5a30aee54f679169a3d52854a7d1c8ccb9567d070dbce2c26980ad4ae7db"
+      },
+      "unchanged_runtime_sources": 763,
+      "changed_runtime_sources": [
+        "core/projection_rule_repair.py",
+        "qt_app/dataset_page.py",
+        "suite_core/media_organizer/version.py"
+      ],
+      "removed_runtime_sources": [],
+      "added_runtime_sources": []
+    }
+  },
+  "filename_closure": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\trn-04l1-20261114\\PUBLIC_RUNTIME_FILENAME_CLOSURE.json",
+    "sha256": "23951246aa254998ce77730cb44100ec32368c766aee4939a5f76aba6b924e09"
+  },
+  "omission_report": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\trn-04l1-20261114\\LEGACY_OMITTED_MODULE_REFERENCES.json",
+    "sha256": "44878b23150a2934c06c37b7a0a8bef2101e612a9e4bf8ff9f9dd6dd16fb15e5"
+  },
+  "symbol_report": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\trn-04l1-20261114\\LEGACY_OMITTED_SYMBOL_REFERENCES.json",
+    "sha256": "2fcc66251c61ed6c607e43543c84c305d6d98da7c1415779ea8ed19f5b459a00"
+  },
+  "existing_functional_reports": [
+    {
+      "path": "D:\\CollectiGen-Dev\\docs\\patches\\SUITE-FINAL-CONTROLS-EVIDENCE.json",
+      "sha256": "aa9c3b5d94a0c3c8d044091005df793966f4b2da6eed5ef207c3e13fbc34ee22",
+      "bytes": 4571,
+      "fields": [
+        "owner",
+        "classification",
+        "organizer_runtime_source",
+        "scope",
+        "cases",
+        "reports",
+        "runtime_source_pin_counts",
+        "source_pins",
+        "initial_failures_preserved",
+        "resolved_fixture_causes",
+        "blocked_external_attempts",
+        "limits",
+        "goal_complete"
+      ]
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\docs\\patches\\TRN-04L-COMPLETION-AUDIT.json",
+      "sha256": "3ed74edef8c9673540f2361dc6071182130d165464d4d2113d7397ce061d2d89",
+      "bytes": 15681,
+      "fields": [
+        "owner",
+        "decision",
+        "frozen_plan",
+        "delivered_versions",
+        "source_bridge",
+        "unique_cases",
+        "case_results",
+        "report_pins",
+        "UI_review",
+        "delivery_receipts",
+        "criteria",
+        "limits",
+        "full_goal_complete"
+      ]
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\docs\\patches\\MANAGER-0711-TRAINING-SOURCE-DELIVERY.json",
+      "sha256": "715db66621e29aaa5175a3df7a254ab3fdb2060ed6ecb63c8b6a8c6d434a5a0a",
+      "bytes": 19117,
+      "fields": [
+        "owner",
+        "status",
+        "version",
+        "source_commit",
+        "release",
+        "package",
+        "native",
+        "published_asset_feed",
+        "readmes",
+        "readme_links",
+        "ci",
+        "implementation",
+        "source_checks",
+        "exact_runtime_source_closure",
+        "recovery",
+        "evidence",
+        "ui_review",
+        "limits",
+        "product_fit",
+        "goal_complete"
+      ]
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\docs\\patches\\ORGANIZER-057-INSPECTOR-DELIVERY.json",
+      "sha256": "9c3d4140de69c584929332ff25267c6c5cc23acfccf0065f10899ab918f89342",
+      "bytes": 15331,
+      "fields": [
+        "owner",
+        "status",
+        "version",
+        "source_commit",
+        "release",
+        "package",
+        "signed_admission_and_prior",
+        "source_validation",
+        "packaged_workflow",
+        "ui_contract",
+        "ui_acceptance_scope",
+        "feed",
+        "anonymous_assets",
+        "default_readmes",
+        "organizer_source_readme",
+        "ci",
+        "implementation",
+        "product_fit",
+        "limitations",
+        "next",
+        "goal_complete"
+      ]
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\docs\\patches\\SUITE-07B-FINAL-ORGANIZER-CHECK.json",
+      "sha256": "edf5085f87dc4eee08823ba605f1dd7000750786784cf26ecc33d2d01acc60cc",
+      "bytes": 6918,
+      "fields": [
+        "status",
+        "scope",
+        "manager",
+        "organizer",
+        "actions",
+        "pixel_stream_exactly_preserved",
+        "description_in_embedded_png_and_sidecar",
+        "generated_png_sha256",
+        "generated_sidecar_sha256",
+        "native_global_input",
+        "active_desktop_changed",
+        "excluded",
+        "limitations",
+        "findings",
+        "evidence_pins",
+        "manager_final_root_exit_code",
+        "original_harness_exit_code",
+        "reopen_harness_exit_code",
+        "owner_final_status",
+        "owner",
+        "product_fit",
+        "durable_fixture_record",
+        "new_user_workflow_review",
+        "completion_boundary",
+        "private_desktops_restored_and_handles_closed",
+        "new_child_delivery_routes",
+        "published_artifact_sha256",
+        "publication_boundary"
+      ]
+    },
+    {
+      "path": "C:\\Users\\digit\\AppData\\Local\\Temp\\CollectiGen-manager-sdxl-candidate-29llu0km\\connected-final-3c81ca6e\\FUNCTIONAL_LEDGER.json",
+      "sha256": "d23f9731198ddbfe78c1c087bbc24acb91458ed53f90da338fb46f05eaac0742",
+      "bytes": 15685,
+      "fields": [
+        "phase",
+        "distinct_cases",
+        "passed",
+        "original_workflow_cases",
+        "package_compatibility_cases",
+        "cases",
+        "failed_evidence_retained",
+        "corrections",
+        "scope"
+      ]
+    },
+    {
+      "path": "C:\\Users\\digit\\AppData\\Local\\Temp\\CollectiGen-manager-sdxl-candidate-29llu0km\\organizer-rule-recovery-parity-20261113\\PACKAGED_RULE_RECOVERY_RESULT.json",
+      "sha256": "8dd49d97d0339d43ba3e2c4556b7017068bcfd3fc2b370b4bfa9e409e1184ab8",
+      "bytes": 1166,
+      "fields": [
+        "version",
+        "runtime",
+        "executable",
+        "service_file",
+        "service_sha256",
+        "case_source_sha256",
+        "results",
+        "source_campaign_repeated",
+        "no_native_root_reader_models_or_user_data"
+      ]
+    }
+  ],
+  "conclusions": [
+    "All161 Manager and135 Organizer literal references to public Python sources resolve to exact public bytes in current packages. The separate fixed Training loader closure covers variable-composed worker/module paths.",
+    "No runtime source removed since tested Manager0.7.9 or Organizer0.5.6. Organizer changes are Dataset inspector clearing, optional-default rule review and version identity; exact0.5.8 packaged checks close both affected behaviors. Manager changes are delivered owner/performance/source-loader corrections.",
+    "The33 legacy source omissions are not33 missing user features. Most have no original Qt consumer; private maintenance/promotion stays private; Merge inspection uses training_merge_inspection while production execution was already held in the accepted baseline.",
+    "Source and package findings do not establish untested hardware execution or every original UI action. Existing retained functional/native evidence must retain its actual scope."
+  ],
+  "limits": [
+    "No additional native app, Root/Reader/C3A, model/trainer, real-library or Local Only execution",
+    "Crosswalk-derived path enumeration/readback was refused by automatic approval review. Only seven explicit named synthetic/public delivery reports were read back instead; no refusal bypass.",
+    "Generic public symbol names produced false positives in the retained raw omission report; import and explicit module consumers were reviewed separately."
+  ],
+  "next": "Finite nine-workflow disposition completed in SUITE-SOFTWARE-PARITY-COMPLETION.json. No further app probe or passing campaign is required for this software-port objective.",
+  "goal_complete": true,
+  "latest_organizer_full_package": {
+    "source_commit": "3b716d8978d1ffc0b68767aa9a94d4d973ea8ab1",
+    "package_sha256": "2e392703e6aebf099a61771dd5ca084c7890994815ba08f842ea8cb715e200c4",
+    "package_bytes": 117732612,
+    "zip_members": 4518,
+    "manifest_rows_verified": 4516,
+    "exact_python_source_rows": 771,
+    "runtime_manifest_sha256": "29b3c6dc3776a0476ff6295ca3d7a77f0cb68975abaf3366f1eba1cd647e9e3e",
+    "source_companion_sha256": "3b1ecf7df43d169545cf7400464c60806ef69d6624a69eddd4076fc17b8e88fb",
+    "source_members": 867,
+    "all_source_bytes_match_immutable_commit": true,
+    "signed": false,
+    "delivered": false,
+    "qualification": "Exact package/source readback only; native journey receipt is separate."
+  },
+  "latest_organizer_delivery": {
+    "path": "D:\\CollectiGen-Dev\\docs\\patches\\ORGANIZER-058-OPTIONAL-DEFAULTS-DELIVERY.json",
+    "sha256": "459d7b018e7409134584bd7d6c449b3c97727e7baecca28dc848273db56e4b23"
+  }
+}

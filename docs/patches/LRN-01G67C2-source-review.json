@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "exact-model-copy-recovery",
+  "status": "partial",
+  "source_pins": {
+    "qt_app/model_selector_dialog.py": "ffe1af6a4efefb062b7d55b41d656e1963e2529f916513c89d7c07780dba918c",
+    "qt_app/model_resource_dialog.py": "fb1b47a20a5e1be60c661503618f63d0bbc82dcf0a2cecdae99f86ba64e71a29",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "core/model_workspace.py": "6dcfba2217f3730a0f377fb64682dcf1c9f354e38c712d8c231c7f530022b57d",
+    "core/model_resource_registry.py": "c5de7023bb45aa9cee458d4cd914a07446f08415d6f94bdc335d85ff1f38f2a9",
+    "tests/test_model_workspace_ui.py": "c480c6c84890bc73bede311d0e03775ec93ad68bfb736fa1f83a436ca1a1055a",
+    "tests/test_model_selector_ui.py": "9653d1e599dc2d268d08926648eb790e12b299ed442bb7a1583e97aca682e761",
+    "tests/test_learning_known_folders_admission_ui.py": "74f9194e50b9d53534b7947627242d67b64c330f502a45220e042212d9d26212",
+    "qt_app/model_workspace_dialog.py": "b53c02b996d6356d8511a2a5a9bab119afade44601270788c044e8adfc656959",
+    "tests/test_learning_exact_copy_admission_ui.py": "12d5ece6db535dea55e74903fd38397c484de2f539cafbc9c4ae47eb7d548e6f",
+    "tests/test_learning_exact_copy_custody_ui.py": "59a9506c86dcac2a4afb8adb7fea719470ff26abd5d8169ecaa02ea714be623a"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g67c2/visual01/captures/dark-attention/01_uncertain.png": "22557c65af9f9f4a1730ff5c8c0071d02596a6a474cc0aaa43e10e65228995f5",
+    ".tmp/lrn-full/g67c2/visual01/captures/dark-attention/02_close_pending.png": "ca8d6464eab4c5862414e0a7dd960ffd29e3780108ebd9c4ac1461263bb8754d",
+    ".tmp/lrn-full/g67c2/visual01/captures/dark-attention/03_no_identity.png": "405072689716560eece9ba415c46540d0d49c084a777d164185b67180bd99823",
+    ".tmp/lrn-full/g67c2/visual01/captures/dark-attention/04_terminal.png": "004b2af1427b13297a763864e6e3c475af8f6c872b235c1dd9802251f1d760ec",
+    ".tmp/lrn-full/g67c2/visual01/captures/dark-custody/01_returned_attachment.png": "68b8720738678b6ece050cec2023678d886f368d1f131b545b745f3f1a6667c5",
+    ".tmp/lrn-full/g67c2/visual01/captures/dark-custody/02_partial_recovery.png": "94e87cde981a8fc1baea5fddd6e2fb4fd0a92df1925eb5996c84a10faaf67177",
+    ".tmp/lrn-full/g67c2/visual01/captures/dark-custody/03_invalid_return.png": "9810bb30fa5bb05ac6331fd43041b117387dfb91c7658105e082bd5b8a2cec42",
+    ".tmp/lrn-full/g67c2/visual01/captures/light-attention/01_uncertain.png": "13788238230160e00b0e769590244eb6ce1a62d5a1ede85379c1457358104a0d",
+    ".tmp/lrn-full/g67c2/visual01/captures/light-attention/02_close_pending.png": "648f1511dcb7342fc82edd6b2e1c40830b602bc0b6e2abf5f1a5bb348b436f25",
+    ".tmp/lrn-full/g67c2/visual01/captures/light-attention/03_no_identity.png": "4e799ad821a264462a1da7cf2f0a721229e050b3e5a463df0dc7402fe959ed90",
+    ".tmp/lrn-full/g67c2/visual01/captures/light-attention/04_terminal.png": "14d20c55c57d7db24001c909da335a1bd1a8c67503ecbcc08b8450705ef05a79",
+    ".tmp/lrn-full/g67c2/visual01/captures/light-custody/01_returned_attachment.png": "6fbf1d17c54a8f844c64f91d13d3f41c39236d4e6807397f3657c895ad3fa43f",
+    ".tmp/lrn-full/g67c2/visual01/captures/light-custody/02_partial_recovery.png": "302fe29497b69852766df955479cfef327cf634d3181dfdb5775ff02e790a61e",
+    ".tmp/lrn-full/g67c2/visual01/captures/light-custody/03_invalid_return.png": "a8d88b12da54215a470a8dfd6f155191d4000612fff8bbae84f3a9c9693bedfc",
+    ".tmp/lrn-full/g67c2/visual01/captures/dark-attention/geometry.jsonl": "1d587d60356ecfbed68013c2324f548fa74e41a27a887ce6c919b95069c35ca7",
+    ".tmp/lrn-full/g67c2/visual01/captures/dark-custody/geometry.jsonl": "cf05a62ce15b7cdb8511413a22039ea4232aa2a83ef0972f8e190398cee5611f",
+    ".tmp/lrn-full/g67c2/visual01/captures/light-attention/geometry.jsonl": "f1b9b0ecfa7a915367fc02eb18bef29b82d19503150a17728671d9acf109cb4f",
+    ".tmp/lrn-full/g67c2/visual01/captures/light-custody/geometry.jsonl": "f0961ba33c3faaf2b001db3584c01044e863a770d67bf9c8294f03e2666b8767",
+    ".tmp/lrn-full/g67c2/reuse-proof.json": "e375a054efd3c914d7c2532479ffb07138e33bee7da37ca5663677abde3145b2",
+    ".tmp/lrn-full/g67c2/visual-review.json": "523dccc1bf10842d1fb942686104714f2c6a809c7c8cdd5c565b673bcb2c8bfe",
+    ".tmp/lrn-full/g67c2/uncertainty-review.json": "cab68ab29e82bc5c7955b0e1e87a3de78ee64351342056ebe7f05877a2004781"
+  },
+  "states": [
+    {
+      "name": "returned_attachment",
+      "capture_pins": {
+        ".tmp/lrn-full/g67c2/visual01/captures/dark-custody/01_returned_attachment.png": "68b8720738678b6ece050cec2023678d886f368d1f131b545b745f3f1a6667c5",
+        ".tmp/lrn-full/g67c2/visual01/captures/light-custody/01_returned_attachment.png": "6fbf1d17c54a8f844c64f91d13d3f41c39236d4e6807397f3657c895ad3fa43f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source child1000x700 logical,Segoe UI10,dark/light,current DPR2;no physical1080p/native-frame claim.",
+      "answers": {
+        "purpose": "Recover the location of one existing registered model without moving/loading it or redeclaring its facts.",
+        "terms": "Exact copy means matching full identity;Add Verified Location and Recover Registry are separate from choosing a model to use. Unconfirmed launch means original work may still exist.",
+        "next_action": "Read retained-result attention and use Back to refresh the original caller. No replacement operation starts. Known retained publication may offer explicit Recover Registry;partial returned reconciliation cannot repeat here.",
+        "consequences": "A returned location operation may already be a no-op. Cancellation,Rejected or failed display does not erase returned facts. It does not prove new publication or a rollback.",
+        "progress": "Unconfirmed admission remains attention with original Stop. Returned/invalid/partial results are terminal review states,not healthy running activity;C3 normal progress unqualified.",
+        "completion": "Exact data acknowledgement occurs before any acceptance or pending Close. Returned effect,terminal status and navigation remain distinct. Original parent return refreshes even after rejected presentation.",
+        "recovery": "Return to refresh after uncertain effect,invalid receipt or failed presentation. No silent retry. Full canonical reconciliation yields a fresh registry token;known pending receipt offers explicit bounded recovery.",
+        "primary_action": "Back is the deliberate next step for retained/invalid/partial terminal result;Add and chooser remain disabled. During original admission hold,Stop retains cancellation request role.",
+        "action_placement": "Stop stays in the footer;attention directly above it,Back at the existing return position.",
+        "action_label_outcome": "Back keeps Close pending,as visible status explains. Stop requests cancellation,not guaranteed rollback.",
+        "action_reason": "Avoid losing observation or starting duplicate inspection/publication work.",
+        "secondary_distinction": "Add/recovery/chooser cannot replace held work. Existing details show original verified-copy or inspection context.",
+        "keyboard_scaling": "Visible mouse Stop/Back exercised;full keyboard/accessibility and physical scale matrix unqualified.",
+        "visual_clutter": "One details region,one explicit status and existing footer;no extra command or automatic retry. Technical identity/path remain selectable. Current attention and result states reviewed in both themes."
+      },
+      "first_run_semantics": "Recover one existing location,not a model choice or loading action. Terminal status does not erase completed effects;Back refresh is deliberate.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "partial_reconciliation",
+      "capture_pins": {
+        ".tmp/lrn-full/g67c2/visual01/captures/dark-custody/02_partial_recovery.png": "94e87cde981a8fc1baea5fddd6e2fb4fd0a92df1925eb5996c84a10faaf67177",
+        ".tmp/lrn-full/g67c2/visual01/captures/light-custody/02_partial_recovery.png": "302fe29497b69852766df955479cfef327cf634d3181dfdb5775ff02e790a61e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source child1000x700 logical,Segoe UI10,dark/light,current DPR2;no physical1080p/native-frame claim.",
+      "answers": {
+        "purpose": "Recover the location of one existing registered model without moving/loading it or redeclaring its facts.",
+        "terms": "Exact copy means matching full identity;Add Verified Location and Recover Registry are separate from choosing a model to use. Unconfirmed launch means original work may still exist.",
+        "next_action": "Read retained-result attention and use Back to refresh the original caller. No replacement operation starts. Known retained publication may offer explicit Recover Registry;partial returned reconciliation cannot repeat here.",
+        "consequences": "A returned location operation may already be a no-op. Cancellation,Rejected or failed display does not erase returned facts. It does not prove new publication or a rollback.",
+        "progress": "Unconfirmed admission remains attention with original Stop. Returned/invalid/partial results are terminal review states,not healthy running activity;C3 normal progress unqualified.",
+        "completion": "Exact data acknowledgement occurs before any acceptance or pending Close. Returned effect,terminal status and navigation remain distinct. Original parent return refreshes even after rejected presentation.",
+        "recovery": "Return to refresh after uncertain effect,invalid receipt or failed presentation. No silent retry. Full canonical reconciliation yields a fresh registry token;known pending receipt offers explicit bounded recovery.",
+        "primary_action": "Back is the deliberate next step for retained/invalid/partial terminal result;Add and chooser remain disabled. During original admission hold,Stop retains cancellation request role.",
+        "action_placement": "Stop stays in the footer;attention directly above it,Back at the existing return position.",
+        "action_label_outcome": "Back keeps Close pending,as visible status explains. Stop requests cancellation,not guaranteed rollback.",
+        "action_reason": "Avoid losing observation or starting duplicate inspection/publication work.",
+        "secondary_distinction": "Add/recovery/chooser cannot replace held work. Existing details show original verified-copy or inspection context.",
+        "keyboard_scaling": "Visible mouse Stop/Back exercised;full keyboard/accessibility and physical scale matrix unqualified.",
+        "visual_clutter": "One details region,one explicit status and existing footer;no extra command or automatic retry. Technical identity/path remain selectable. Current attention and result states reviewed in both themes."
+      },
+      "first_run_semantics": "Recover one existing location,not a model choice or loading action. Terminal status does not erase completed effects;Back refresh is deliberate.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "invalid_return",
+      "capture_pins": {
+        ".tmp/lrn-full/g67c2/visual01/captures/dark-custody/03_invalid_return.png": "9810bb30fa5bb05ac6331fd43041b117387dfb91c7658105e082bd5b8a2cec42",
+        ".tmp/lrn-full/g67c2/visual01/captures/light-custody/03_invalid_return.png": "a8d88b12da54215a470a8dfd6f155191d4000612fff8bbae84f3a9c9693bedfc"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source child1000x700 logical,Segoe UI10,dark/light,current DPR2;no physical1080p/native-frame claim.",
+      "answers": {
+        "purpose": "Recover the location of one existing registered model without moving/loading it or redeclaring its facts.",
+        "terms": "Exact copy means matching full identity;Add Verified Location and Recover Registry are separate from choosing a model to use. Unconfirmed launch means original work may still exist.",
+        "next_action": "Read retained-result attention and use Back to refresh the original caller. No replacement operation starts. Known retained publication may offer explicit Recover Registry;partial returned reconciliation cannot repeat here.",
+        "consequences": "A returned location operation may already be a no-op. Cancellation,Rejected or failed display does not erase returned facts. It does not prove new publication or a rollback.",
+        "progress": "Unconfirmed admission remains attention with original Stop. Returned/invalid/partial results are terminal review states,not healthy running activity;C3 normal progress unqualified.",
+        "completion": "Exact data acknowledgement occurs before any acceptance or pending Close. Returned effect,terminal status and navigation remain distinct. Original parent return refreshes even after rejected presentation.",
+        "recovery": "Return to refresh after uncertain effect,invalid receipt or failed presentation. No silent retry. Full canonical reconciliation yields a fresh registry token;known pending receipt offers explicit bounded recovery.",
+        "primary_action": "Back is the deliberate next step for retained/invalid/partial terminal result;Add and chooser remain disabled. During original admission hold,Stop retains cancellation request role.",
+        "action_placement": "Stop stays in the footer;attention directly above it,Back at the existing return position.",
+        "action_label_outcome": "Back keeps Close pending,as visible status explains. Stop requests cancellation,not guaranteed rollback.",
+        "action_reason": "Avoid losing observation or starting duplicate inspection/publication work.",
+        "secondary_distinction": "Add/recovery/chooser cannot replace held work. Existing details show original verified-copy or inspection context.",
+        "keyboard_scaling": "Visible mouse Stop/Back exercised;full keyboard/accessibility and physical scale matrix unqualified.",
+        "visual_clutter": "One details region,one explicit status and existing footer;no extra command or automatic retry. Technical identity/path remain selectable. Current attention and result states reviewed in both themes."
+      },
+      "first_run_semantics": "Recover one existing location,not a model choice or loading action. Terminal status does not erase completed effects;Back refresh is deliberate.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "original_admission",
+      "capture_pins": {
+        ".tmp/lrn-full/g67c2/visual01/captures/dark-attention/01_uncertain.png": "22557c65af9f9f4a1730ff5c8c0071d02596a6a474cc0aaa43e10e65228995f5",
+        ".tmp/lrn-full/g67c2/visual01/captures/dark-attention/02_close_pending.png": "ca8d6464eab4c5862414e0a7dd960ffd29e3780108ebd9c4ac1461263bb8754d",
+        ".tmp/lrn-full/g67c2/visual01/captures/light-attention/01_uncertain.png": "13788238230160e00b0e769590244eb6ce1a62d5a1ede85379c1457358104a0d",
+        ".tmp/lrn-full/g67c2/visual01/captures/light-attention/02_close_pending.png": "648f1511dcb7342fc82edd6b2e1c40830b602bc0b6e2abf5f1a5bb348b436f25"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source child1000x700 logical,Segoe UI10,dark/light,current DPR2;no physical1080p/native-frame claim.",
+      "answers": {
+        "purpose": "Recover the location of one existing registered model without moving/loading it or redeclaring its facts.",
+        "terms": "Exact copy means matching full identity;Add Verified Location and Recover Registry are separate from choosing a model to use. Unconfirmed launch means original work may still exist.",
+        "next_action": "Read retained-result attention and use Back to refresh the original caller. No replacement operation starts. Known retained publication may offer explicit Recover Registry;partial returned reconciliation cannot repeat here.",
+        "consequences": "A returned location operation may already be a no-op. Cancellation,Rejected or failed display does not erase returned facts. It does not prove new publication or a rollback.",
+        "progress": "Unconfirmed admission remains attention with original Stop. Returned/invalid/partial results are terminal review states,not healthy running activity;C3 normal progress unqualified.",
+        "completion": "Exact data acknowledgement occurs before any acceptance or pending Close. Returned effect,terminal status and navigation remain distinct. Original parent return refreshes even after rejected presentation.",
+        "recovery": "Return to refresh after uncertain effect,invalid receipt or failed presentation. No silent retry. Full canonical reconciliation yields a fresh registry token;known pending receipt offers explicit bounded recovery.",
+        "primary_action": "Back is the deliberate next step for retained/invalid/partial terminal result;Add and chooser remain disabled. During original admission hold,Stop retains cancellation request role.",
+        "action_placement": "Stop stays in the footer;attention directly above it,Back at the existing return position.",
+        "action_label_outcome": "Back keeps Close pending,as visible status explains. Stop requests cancellation,not guaranteed rollback.",
+        "action_reason": "Avoid losing observation or starting duplicate inspection/publication work.",
+        "secondary_distinction": "Add/recovery/chooser cannot replace held work. Existing details show original verified-copy or inspection context.",
+        "keyboard_scaling": "Visible mouse Stop/Back exercised;full keyboard/accessibility and physical scale matrix unqualified.",
+        "visual_clutter": "One details region,one explicit status and existing footer;no extra command or automatic retry. Technical identity/path remain selectable. Current attention and result states reviewed in both themes."
+      },
+      "first_run_semantics": "Recover one existing location,not a model choice or loading action. Terminal status does not erase completed effects;Back refresh is deliberate.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "no_identity_and_terminal",
+      "capture_pins": {
+        ".tmp/lrn-full/g67c2/visual01/captures/dark-attention/03_no_identity.png": "405072689716560eece9ba415c46540d0d49c084a777d164185b67180bd99823",
+        ".tmp/lrn-full/g67c2/visual01/captures/dark-attention/04_terminal.png": "004b2af1427b13297a763864e6e3c475af8f6c872b235c1dd9802251f1d760ec",
+        ".tmp/lrn-full/g67c2/visual01/captures/light-attention/03_no_identity.png": "4e799ad821a264462a1da7cf2f0a721229e050b3e5a463df0dc7402fe959ed90",
+        ".tmp/lrn-full/g67c2/visual01/captures/light-attention/04_terminal.png": "14d20c55c57d7db24001c909da335a1bd1a8c67503ecbcc08b8450705ef05a79"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source child1000x700 logical,Segoe UI10,dark/light,current DPR2;no physical1080p/native-frame claim.",
+      "answers": {
+        "purpose": "Recover the location of one existing registered model without moving/loading it or redeclaring its facts.",
+        "terms": "Exact copy means matching full identity;Add Verified Location and Recover Registry are separate from choosing a model to use. Unconfirmed launch means original work may still exist.",
+        "next_action": "Read retained-result attention and use Back to refresh the original caller. No replacement operation starts. Known retained publication may offer explicit Recover Registry;partial returned reconciliation cannot repeat here.",
+        "consequences": "A returned location operation may already be a no-op. Cancellation,Rejected or failed display does not erase returned facts. It does not prove new publication or a rollback.",
+        "progress": "Unconfirmed admission remains attention with original Stop. Returned/invalid/partial results are terminal review states,not healthy running activity;C3 normal progress unqualified.",
+        "completion": "Exact data acknowledgement occurs before any acceptance or pending Close. Returned effect,terminal status and navigation remain distinct. Original parent return refreshes even after rejected presentation.",
+        "recovery": "Return to refresh after uncertain effect,invalid receipt or failed presentation. No silent retry. Full canonical reconciliation yields a fresh registry token;known pending receipt offers explicit bounded recovery.",
+        "primary_action": "Back is the deliberate next step for retained/invalid/partial terminal result;Add and chooser remain disabled. During original admission hold,Stop retains cancellation request role.",
+        "action_placement": "Stop stays in the footer;attention directly above it,Back at the existing return position.",
+        "action_label_outcome": "Back keeps Close pending,as visible status explains. Stop requests cancellation,not guaranteed rollback.",
+        "action_reason": "Avoid losing observation or starting duplicate inspection/publication work.",
+        "secondary_distinction": "Add/recovery/chooser cannot replace held work. Existing details show original verified-copy or inspection context.",
+        "keyboard_scaling": "Visible mouse Stop/Back exercised;full keyboard/accessibility and physical scale matrix unqualified.",
+        "visual_clutter": "One details region,one explicit status and existing footer;no extra command or automatic retry. Technical identity/path remain selectable. Current attention and result states reviewed in both themes."
+      },
+      "first_run_semantics": "Recover one existing location,not a model choice or loading action. Terminal status does not erase completed effects;Back refresh is deliberate.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "untested_states": [
+    "C3 exact guide,actual reading-before-intent and normal work progress",
+    "Real Models/selector entry,picker,saved caller state and actual model/hash/location/registry operations",
+    "Physical drain,permanent uncertainty recovery,forced destruction,native/package,full keyboard/accessibility and independent novice acceptance"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Mutation failure attention",
+      "severity": "Owned correction complete",
+      "finding": "Removed unsafe no-location-added assertion when mutation effects are uncertain. Retained returns and explicit recovery scope stay separate."
+    },
+    {
+      "screen": "Preview original-path binding",
+      "severity": "Owned correctness correction complete",
+      "finding": "Use canonical lexical abspath,matching core without filesystem reads. Focused normalization and reentrant-owner cases pass."
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary heuristic source reviewer",
+    "finding": "Bounded custody and attention reviewed through118 distinct memory-actor cases and14 exact current captures. Actual reading is C3;full exact-copy/LRN remains partial.",
+    "report_pins": {
+      ".tmp/lrn-full/g67c2/reuse-proof.json": "e375a054efd3c914d7c2532479ffb07138e33bee7da37ca5663677abde3145b2",
+      ".tmp/lrn-full/g67c2/visual-review.json": "523dccc1bf10842d1fb942686104714f2c6a809c7c8cdd5c565b673bcb2c8bfe",
+      ".tmp/lrn-full/g67c2/uncertainty-review.json": "cab68ab29e82bc5c7955b0e1e87a3de78ee64351342056ebe7f05877a2004781"
+    },
+    "reviewed_pins_sha256": "55003322b6dfac234c8e7634af51bce9e609808072ee2eb45af5028a30321537"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g67c2/execution.json": "ece320b29bc850540dbca87cbad1c62e94dad89bd4b6a9898d01c691d4f45356"
+  },
+  "no_delayed_work_reason": "C2 changes returned-effect custody and terminal attention,not healthy slow-work feedback. Tasks execute memory functions synchronously for result capture;no actual waiting work. C3 owns normal phase/elapsed/activity and actual reading integration."
+}

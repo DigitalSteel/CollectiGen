@@ -1,0 +1,63 @@
+{
+  "item": "LRN-01G75D",
+  "status": "Source guards implemented/checked;C2 hosted-guide note integration and whole LRN remain open",
+  "base": "6db8071deae67dbf760a1259e5f1f0babb579cfc",
+  "source_pins": {
+    "qt_app/history_domain_panel.py": "714472f4186ce26d0eb67fd22aded633cbeef63ae7bd35eb34fe0097e9054137",
+    "qt_app/collection_history_panel.py": "e5e3fcfee9c761ca0e198ed29868298dbcf4256ff6334c5e69cb18b169921140",
+    "tests/test_learning_history_workspace_ui.py": "e4dde84ba6870175d35e85aa2774660f7a2a266ddea589ec57029727f8dd04cf",
+    "tests/test_learning_typed_history_decisions_ui.py": "3a0facb6ae176311bf16a68882cf48035c62e189f4a0a98bac6c18de29377b14",
+    "tests/test_learning_typed_history_lifetime_ui.py": "0afac51de19f0301fd29177e5f13c7325ed205ee74dcc7b5292a4e639ab0c234",
+    "qt_app/history_workspace_dialog.py": "0d68a98445d12d1126f564728a7482dd42197f281c3ed700579950bba4fb1aa5",
+    "qt_app/history_versions_dialog.py": "45e200924a4986587c7a2db757027e9e17116dc6b5a1c3bc74c0147856bd81eb",
+    "qt_app/history_task_lifetime.py": "b81b77917dda0784294b1654682bb6216d1a8081a3dd895d660ccb302823ec74",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "resources/learning/bundled_topics.json": "381114b957ab5bda38f7b259ad98cd6bef0c9ad5a53731465e8cee12556238dc",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08"
+  },
+  "product_fit": "Preserve saved-history choices and independent reading before changing scope or requesting work;reuse canonical reading,typed providers and retained task/transaction/recovery authority.",
+  "checks": {
+    "new_cases": 68,
+    "affected_supported_cases": 181,
+    "distinct_supported_passes": 249,
+    "strict_xfails": 0,
+    "results": {
+      ".tmp/lrn-full/g75d/decisions-1.xml": "51e614dbfec955a6eee905036113f84e11840c6cb9a6174af8fccae23ed844fb",
+      ".tmp/lrn-full/g75d/checkbox-fixed.xml": "14c337a6e346574768b80d7d0d6cdf7b60fb8fd1b7ce1c29386e2b95d39069e8",
+      ".tmp/lrn-full/g75d/affected.xml": "3ec433369f35d182325fc8e476b0bb68f74b0793cce95b2e7ac8de9809c70138",
+      ".tmp/lrn-full/g75d/extended.xml": "2a17b739dfceb63ca424938ccbdb7d7ebf29cde86235e5df93dba85f4d911c78",
+      ".tmp/lrn-full/g75d/raw-context-fixed.xml": "ca6196bc81ccdafe61c1285463cda0e5d0b87773b410bdd63274847465ce4977",
+      ".tmp/lrn-full/g75d/paging-and-cached.xml": "5c679ddec0a2c6a239386c5e306ceb98466c0128114737ae05b6f1767ed29383",
+      ".tmp/lrn-full/g75d/decisions-final.xml": "595b024295d505e2ef05decd6f95a1080bd70f9ef13bb9dfbe46587be5ab7508",
+      ".tmp/lrn-full/g75d/write-retries.xml": "80342b728782fd4932e3e9655535d69277fb7dcd3838870f2e928ac6fc8d0375"
+    },
+    "reuse": "68 final focused source passes plus4 new write/cache cases. Earlier affected cases reused except refreshed follow-on/old strict failure and raw-corruption confirmation cases. Final snapshot extension affects only the tested pre-intent boundary,not the existing completion/task implementation.",
+    "retained_failures": "Initial4 checkbox lambda sender errors fixed with directly bound typed slots;7checkbox cases pass. Two original corruption probes now bypass the user guard explicitly with QSignalBlocker;their original raw-context retention assertions pass. Initial failures retained,not hidden.",
+    "scope": "Command/choice refusal,rollback,deliberate retries,late owner/provider/cache/task/presentation context,reentry/destruction;original widgets and memory/captured requests only.",
+    "verification": {
+      "documentation_audit": "Passed7owned documents;0broken links/duplicates",
+      "map": "No new diagnostics;680inherited errors/616normalized unique unchanged",
+      "journey": "No new errors;whole journey intentionally incomplete",
+      "self_review": "Reviewed complete typed source/consumer changes,checkbox/row rollback handlers and owned test diffs. Canonical workspace reading settlement and strong current/cached context guard precede mutation/dispatch. Programmatic admitted consumers retain their internal follow-on;original task/worker/provider/transaction services unchanged.",
+      "test_evidence": "249distinct supported cases:68new and181affected,including former expected failure now passing. Final68focused source checks plus4new write/cache checks. Earlier affected evidence reused where control-flow remained unchanged;failed probes retained with exact corrections.",
+      "visual": "Four geometry-clean light/dark source captures inspected;existing history/C1 workflow and shared footer hierarchy retained. No independent novice or actual full-entry acceptance claim.",
+      "limits": "Dsource guard checkpoint;C2guide/hosted-note integration/fullLRN incomplete. No actual history/reset/native operation or release qualification."
+    }
+  },
+  "review": {
+    "captures": {
+      ".tmp/lrn-full/g75d/captures-1/typed-decision-refusal/collection-dark.png": "878fe8a1dbb52d6ed04524482593549367bcd98fd1dec28af8223a6a5423a331",
+      ".tmp/lrn-full/g75d/captures-1/typed-decision-refusal/collection-light.png": "b1f85a5db272d7252b34fe6e8626cbd254eb21b1cc348a3738cebb8d2688522c",
+      ".tmp/lrn-full/g75d/captures-1/typed-decision-refusal/organization-dark.png": "fa739855b589eeed955716a8b26b3cda1723a03361b25f304068f9fe16285f5e",
+      ".tmp/lrn-full/g75d/captures-1/typed-decision-refusal/organization-light.png": "778be436d09e6c5ad1a2f89c865343fc2853e7acce91a302dc6d2f4aa46495bc"
+    },
+    "geometry": "No issues",
+    "finding": "Reviewed four light/dark typed source refusal states against existing history workspace/shared footer. Existing controls and hierarchy retained;footer states what stayed unchanged and asks for deliberate retry. No new action/clutter.",
+    "limits": "Primary heuristic review,not independent novice acceptance or a full visible real-entry journey."
+  },
+  "boundaries": "C3A blocked;retained fixtures/corpus unchanged. No actual history/index/compare/observation/restore/recovery/reset/native operation,Root/Reader trial,deploy/export/push/CI or release claim. Dirty worker/coordinator pins are not clean composition qualification.",
+  "remaining": "C2 exact guide,Help/F1/offline and hosted-note-to-decision integration;full history/native/package/novice acceptance.",
+  "next": "Complete C2 exact guide and exercise its connected notes route before closing D or whole history/LRN."
+}

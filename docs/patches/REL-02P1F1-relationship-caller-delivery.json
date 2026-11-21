@@ -1,0 +1,374 @@
+{
+  "owner": "REL-02P1F1 / LRN-01G102B public caller cohort",
+  "public_release": {
+    "passed": true,
+    "release_url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.17-alpha.1",
+    "source_commit": "ffdb18b509f013a59f04e92aa497818375c458fc",
+    "source_branch": "codex/organizer-relationship-caller",
+    "tag_ref_verified": true,
+    "assets_anonymously_verified": {
+      "MediaOrganizer-a.0.4.17-application-source.zip": "fd45cbf57366dd0b211934bffa1248c71e0270c642e2db1c28928834dac54d51",
+      "MediaOrganizer-a.0.4.17-application-source.zip.sha256": "ef6b2fd1ed336239e3ed9af3cc11d8d1983e45385d937f5ca1c66f878199c474",
+      "MediaOrganizer-a.0.4.17-windows-x64.zip": "299527ef65138e85241cae40c11b84b6588f3436c54daf09636a87902bc84172",
+      "MediaOrganizer-a.0.4.17-windows-x64.zip.sha256": "53c40d3be784e9e68cf20a212599b2822b5acdd9e584e52c9ebc11cfce4635ac",
+      "release-manifest.json": "62ce900b1f3f88315ca51f4ae568ec388ca52c6311374b58561e6d1a02c7ffc5",
+      "release-manifest.json.sig": "840e126506c17129d21cd831a29d62d8769d7aacf0ca588cd7837780b4d0e0d0",
+      "RELEASE_NOTES.md": "6fde16648892ab15954a04053fbfcccb361f64f5ed5e8784fe61caa97c70281c",
+      "SOURCE_DELIVERY.json": "2e2b31d32afe6b1308bec5b8c49795904f16744cbdc6f5db8520ed88921dd572",
+      "VALIDATION.json": "9c6d92b11bc07d3a5d235705d928de2b7a49bc035ca05596cf5677165c57cf7f"
+    },
+    "signature_and_artifact_readback_verified": true,
+    "notes_match_signed_manifest_and_release": true,
+    "discovery": {
+      "state": "verification_required",
+      "version": "0.4.17-alpha.1",
+      "current_version": "0.4.16-alpha.1"
+    },
+    "public_source_exact_owned_diff": true,
+    "ci": {
+      "registered_workflows": 0,
+      "runs": 0,
+      "check_runs": 0,
+      "combined_status": "pending",
+      "disposition": "No workflow registered or executed for this source branch; not a CI pass"
+    },
+    "private_data_uploaded": false
+  },
+  "qualified_validation": {
+    "schema_version": 1,
+    "component": "collectigen.media-organizer",
+    "software_version": "0.4.17-alpha.1",
+    "baseline_version": "0.4.16-alpha.1",
+    "fix": "Keep original relationship caller source through dialog return and reentrant callbacks",
+    "public_source_parent": "23870d3ded5fd138c27932aa36cda866d893e473",
+    "artifact": {
+      "passed": true,
+      "component": "collectigen.media-organizer",
+      "version": "0.4.17-alpha.1",
+      "signature_verified": true,
+      "artifact_hash_verified": true,
+      "inventory_verified": true,
+      "tampered_signature_rejected": true,
+      "exact_application_source_correspondence": true,
+      "native_runtime_unchanged": true,
+      "readme_version_source_links_checked": true,
+      "archive_sha256": "299527ef65138e85241cae40c11b84b6588f3436c54daf09636a87902bc84172",
+      "manifest_sha256": "62ce900b1f3f88315ca51f4ae568ec388ca52c6311374b58561e6d1a02c7ffc5",
+      "signature_sha256": "840e126506c17129d21cd831a29d62d8769d7aacf0ca588cd7837780b4d0e0d0",
+      "inventory_sha256": "bf318b892a9e7f5b7480e40ae0694d60cd7600c070a5ef7abc06960c10e93d8d"
+    },
+    "focused_checks": {
+      "passed": true,
+      "return_code": 0,
+      "tests": 34,
+      "failed": [],
+      "skipped": [],
+      "bundled_qt_and_python": true,
+      "stock_pytest_junit": true,
+      "original_test_revision": "REL-02P1F1 pinned public method and generated Qt callback returns; no ordinary Knowledge constructor/transaction",
+      "captures": 0,
+      "actual_store_writer_image_or_Root_execution": false,
+      "private_default_application_data_access": false,
+      "junit_sha256": "87b058ce91ca455091bd07783ab0a115ca540b5289b1614d2927217dbb240e8b"
+    },
+    "discrimination": "17baseline/candidate scenarios,34passes;11stale-source scenarios distinguish original routing from corrected stop. Generated stores/real Qt modal returns; no ordinary KnowledgePage constructor.",
+    "startup": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "pool_drained": true,
+      "jobs_drained": true,
+      "onboarding_repeated": false
+    },
+    "reopen": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "settings_reopened": true,
+      "saved_fields_preserved": true,
+      "pool_drained": true,
+      "jobs_drained": true,
+      "onboarding_repeated": false
+    },
+    "recovery": {
+      "passed": true,
+      "scope": "Generated disposable stock component transaction, no Manager/Root/Reader process",
+      "old_version": "0.4.16-alpha.1",
+      "new_version": "0.4.17-alpha.1",
+      "authenticated_retained_prior": true,
+      "old_journal_healthy": true,
+      "stale_update_rejected": true,
+      "new_signature_inventory_activated": true,
+      "prior_journal_retained": true,
+      "rollback_reference_and_payload_verified": true,
+      "installed_user_profile_access": false
+    },
+    "source_composition": {
+      "passed": true,
+      "public_file_sha256": "c8dc2eeb161cfbc9ca4594303d12f36c801d25a04cac07f9a4f1732a1a20d6db",
+      "one_method_only": true,
+      "all_other_public_source_nodes_and_factories_preserved": true,
+      "private_application_source_untouched": true,
+      "producer_writer_and_native_dependencies_unchanged": true,
+      "exact_pinned_proposal": true,
+      "authenticated_prior_matches_frozen_public_baseline": true
+    },
+    "source_delivery": {
+      "application_source_sha256": "fd45cbf57366dd0b211934bffa1248c71e0270c642e2db1c28928834dac54d51",
+      "native_runtime_unchanged": true,
+      "prior_runtime_sha256": "0486141252c39989bfd7ca932d5137938920d4a3b336d668e5428824f734129b",
+      "unchanged_native_source_companion": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.6-alpha.1/MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_published_checksum": "b9e8b4b820ab6ef962f362a0e15923eb7a947d97e5a0ab34e24bbd5f37705b91  MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_companion_downloaded_or_reverified": false,
+      "exact_application_source_members": 842
+    },
+    "ui_scope": {
+      "journey": "relationship-workbench-result-custody",
+      "status": "partial",
+      "changed": "No controls/layout/labels/widgets changed. Original caller branch only; existing visual/full visible-control journey acceptance is not promoted.",
+      "component": "Actual compiled public caller text with generated collaborators and real Qt modal-return boundary; no actual relationship writer or normal page assembly."
+    },
+    "signing": {
+      "key_id": "tag-manager-release-2026",
+      "existing_active_public_key_verified": true,
+      "no_new_key_or_trust_change": true,
+      "no_private_key_copy": true
+    },
+    "limitations": [
+      "Object-identity fence, not whole-store revision locking or same-object path/content mutation qualification",
+      "Actual relationship Apply/Undo/transaction/recovery, normal caller assembly, parent/native retirement, full Learning, live Manager,DPI/AT and independent novice remain open",
+      "Isolated idle startup/save/reopen/Close and disposable update/rollback do not qualify those actual operations",
+      "No private/default/userdata, Learning export,C3A/retainedfixture or Root/Reader operation; earlier passing campaigns retained without rerun"
+    ],
+    "validation_corrections": {
+      "prebuild_allowlist": "The adapted stock build wrapper retained the prior removal/category path assertion. It correctly stopped before building any artifact. Changed the finite runtime allowlist to the frozen single KnowledgePage path; no source/test/runtime changed and no focused case invalidated."
+    },
+    "assets": {
+      "BOOTSTRAP_INVENTORY.json": {
+        "size_bytes": 811786,
+        "sha256": "bf318b892a9e7f5b7480e40ae0694d60cd7600c070a5ef7abc06960c10e93d8d"
+      },
+      "MediaOrganizer-a.0.4.17-application-source.zip": {
+        "size_bytes": 9598281,
+        "sha256": "fd45cbf57366dd0b211934bffa1248c71e0270c642e2db1c28928834dac54d51"
+      },
+      "MediaOrganizer-a.0.4.17-application-source.zip.sha256": {
+        "size_bytes": 113,
+        "sha256": "ef6b2fd1ed336239e3ed9af3cc11d8d1983e45385d937f5ca1c66f878199c474"
+      },
+      "MediaOrganizer-a.0.4.17-windows-x64.zip": {
+        "size_bytes": 117718719,
+        "sha256": "299527ef65138e85241cae40c11b84b6588f3436c54daf09636a87902bc84172"
+      },
+      "MediaOrganizer-a.0.4.17-windows-x64.zip.sha256": {
+        "size_bytes": 106,
+        "sha256": "53c40d3be784e9e68cf20a212599b2822b5acdd9e584e52c9ebc11cfce4635ac"
+      },
+      "packaging-receipt.json": {
+        "size_bytes": 507,
+        "sha256": "ffcb36a9f5d5fdd40f9b61917145cff6d3093e91f78063461aefbb32a1f77847"
+      },
+      "release-manifest.json": {
+        "size_bytes": 1664,
+        "sha256": "62ce900b1f3f88315ca51f4ae568ec388ca52c6311374b58561e6d1a02c7ffc5"
+      },
+      "release-manifest.json.sig": {
+        "size_bytes": 731,
+        "sha256": "840e126506c17129d21cd831a29d62d8769d7aacf0ca588cd7837780b4d0e0d0"
+      },
+      "RELEASE_NOTES.md": {
+        "size_bytes": 1083,
+        "sha256": "6fde16648892ab15954a04053fbfcccb361f64f5ed5e8784fe61caa97c70281c"
+      },
+      "SOURCE_DELIVERY.json": {
+        "size_bytes": 674,
+        "sha256": "2e2b31d32afe6b1308bec5b8c49795904f16744cbdc6f5db8520ed88921dd572"
+      }
+    },
+    "public_source_commit": "ffdb18b509f013a59f04e92aa497818375c458fc",
+    "public_source_branch": "codex/organizer-relationship-caller"
+  },
+  "readme": {
+    "passed": true,
+    "default_branch": "manager-a032-source-candidate-20261011",
+    "commit": "d939799350a822458b53e19f8b52402cedb5a2cc",
+    "blob": "d7494c1f0ff04a17bafef5a9fb17cd0f0f6b6478",
+    "readme_sha256": "cff4e814458521302a908a0d20b00f2894969e2d2e205ffc3c28bc09a7300e49",
+    "public_links_checked": 15,
+    "organizer_version": "0.4.17-alpha.1",
+    "main_and_module_source_readmes_match": true,
+    "anonymous_readback": true
+  },
+  "links": [
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/issues",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.17-alpha.1/MediaOrganizer-a.0.4.17-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.17-alpha.1/MediaOrganizer-a.0.4.17-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/TagDatabase/v0.2.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.17-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.5.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.2.2-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.3.1-alpha.1",
+      "status": 200
+    }
+  ],
+  "frozen_plan": {
+    "owner": "REL-02P1F",
+    "implementation_child": "REL-02P1F1",
+    "status": "Frozen public source-closure plan complete; no runtime change/build/publication yet",
+    "source_owner": "LRN-01G102B caller-only authorized source fence; actual transaction parent remains held",
+    "component": "collectigen.media-organizer",
+    "interface_version": 1,
+    "product_fit": "Keep original relationship review and saved outcomes bound to their original Knowledge owner; reuse original stores, dialogs and navigation without a new writer or service.",
+    "selection": {
+      "active_owner": "Only this CollectiGen chat active; no other chat messaged; index empty",
+      "held_candidates": {
+        "C3A": "Explicit no additional probe/Root/Reader/retained-fixture boundary",
+        "REL-02P1E1": "Settled source comparison does not reproduce clipping; no unchanged retry",
+        "SUITE-08C": "Explicit same-owner producer relay not admitted",
+        "SUITE-10B": "29 source differences and exact helper/grant contract remain held",
+        "FLOW-01B1": "Missing native evidence after completed diagnosis"
+      },
+      "selected": "Completed source correctness fix with existing public caller; higher correctness precedence than held low-clarity label finding"
+    },
+    "reuse": {
+      "completed_source": "docs/patches/LRN-01G102B-caller-source.json",
+      "evidence": "20 existing projections with16original reproductions and7new Qt callback component cases; retain exact scope, not public package qualification",
+      "public_entry": "KnowledgePage.show_relationship_workspace already opens RelationshipWorkspaceDialog and original Character editor factory; all five source identity fields exist",
+      "stock": "Local object-identity fence only; reuse original Qt callbacks, stores, services, source/export/build/update/signature/rollback owners"
+    },
+    "baseline": {
+      "version": "0.4.16-alpha.1",
+      "source_commit": "23870d3ded5fd138c27932aa36cda866d893e473",
+      "runtime_sha256": "0486141252c39989bfd7ca932d5137938920d4a3b336d668e5428824f734129b",
+      "path": "qt_app/knowledge_page.py",
+      "file_sha256": "a7ae44983c5e0554071f1047641fc4c3f61ed0726d09ba51980d6ad01f16b964",
+      "method_sha256": "e0e21ba396c7b3a785d8ccedb281409147e863ddc3edf05c195834a27b2e2afc"
+    },
+    "proposal": {
+      "path": ".tmp/relationship-delivery-plan-20261104/proposed.patch",
+      "sha256": "4516c0bc32e4f122d268587dcb08f1b2f0e36963fc28d46ed0ddf4af72ef840f",
+      "method_sha256": "8f384b732a213742b308a0be0ec17ec8d0b6b399eb52ca4265fc5257dbbf44fb",
+      "scope": "Only original public caller method; no import, signature, layout, dialog/service/factory/writer changes",
+      "review": "Retain original public Character factory and all original navigation. Do not copy the mixed private KnowledgePage, private factory substitution, Learning guard/content, or prepared contexts."
+    },
+    "criteria": [
+      "All five original source identities retained before main dialog creation",
+      "Replacement during main return or reentrant role reload/changed/record load stops remaining refresh/navigation; saved outcomes not rolled back or replayed",
+      "Stable original changed/unchanged/error/secondary Character completion behavior preserved; only original callbacks once",
+      "Public source diff method-only and exact public factories retained; preserve every unrelated private hunk without modification",
+      "Qualified compatible signed Organizer package with exact source/inventory/notes/checksums, retained16rollback, GitHub assets/feed/CI and default README readback"
+    ],
+    "tests": "Adapt existing finite source/Qt component harness to actual public method and its original collaborator APIs; compare baseline/candidate with generated stores/dialogs only. No normal KnowledgePage constructor, private/default state or actual transaction. Include source replacement of each identity, reentrant callbacks and secondary modal before/after return/load. Do not repeat private20/7 or Learning504 campaign.",
+    "final_checks": [
+      "Preview exact owned public method/test paths; review finite method diff and direct source closure",
+      "One final phase: discriminate original public behavior from corrected behavior; stable-path, refused/error and callback order checks; explicit component UI limits",
+      "Use authenticated0.4.16 runtime, stock component builder; exact changed source/non-native inventory and unchanged native bytes; source/notes/signature/tamper verification",
+      "Only already admitted guarded isolated Organizer idle startup/save/reopen/Close driver; no new native probe or Root/Reader trial",
+      "Disposable signed prior/new/stale transaction and authenticated exact rollback to16",
+      "Narrow source commit/push to verified DigitalSteel/CollectiGen branch; nine correct release assets and anonymous downloads/signed stock feed; check applicable CI",
+      "Update verified actual-version GitHub default README/module download/checksum links and anonymously read them back"
+    ],
+    "release_identity": "Choose the next free compatible patch only in F1 after exact public source delta admitted; no version/tag allocated by Plan. Never reuse isolated unpublished E1 metadata as qualified inputs.",
+    "excluded": [
+      "Actual relationship Apply/Undo/transaction/recovery and native/normal caller/AT/DPI/novice qualification remain open",
+      "No private/default/Local Only data, Learning export or root mixed source adoption",
+      "C3A remains blocked; retained fixtures untouched; no Root/Reader or additional native trial",
+      "No new updater, unattended install/restart or key/custody change"
+    ],
+    "gate": "If public entry depends on missing context/producer services, stop that specific composition and retain exact gap. Do not broaden to whole KnowledgePage/Learning export. No separate approval is needed for the already authorized caller fence or clean public delivery.",
+    "routing": "Single owner; no delegation",
+    "app_update": {
+      "version": "26.1029.61003",
+      "build": 24614,
+      "status": "up_to_date"
+    },
+    "next_action": "REL-02P1F1: apply the pinned one-method public fence, add finite generated baseline/candidate checks, then complete existing signed package and GitHub/README delivery workflow; preserve actual G102B holds.",
+    "owned_source_paths": [
+      "qt_app/knowledge_page.py"
+    ]
+  },
+  "execution_map": {
+    "owner": "REL-02P1F1",
+    "phase": "Implement then one final validation",
+    "owned_runtime": [
+      "qt_app/knowledge_page.py"
+    ],
+    "checks": "Exact public baseline/candidate callback and Qt-return cases; source-only method fence, unchanged helpers/native source, stock package/lifecycle/signature/recovery/download/feed/CI/README gates",
+    "reused": "Existing private20projections/7Qt tests retained; no rerun. Authenticated public16runtime and original guarded idle package driver.",
+    "routing": "Single owner; no delegation",
+    "private_source": "No root application source is modified or exported",
+    "release": "17 free; package only after discriminating public source qualification"
+  },
+  "validation_corrections": {
+    "prebuild_allowlist": "The adapted stock build wrapper retained the prior removal/category path assertion. It correctly stopped before building any artifact. Changed the finite runtime allowlist to the frozen single KnowledgePage path; no source/test/runtime changed and no focused case invalidated."
+  },
+  "private_application_source_unchanged": true,
+  "private_working_source_pin": {
+    "qt_app/knowledge_page.py": "3070b2ddeb0f0f2e1558725560a73a7fa2d21a4a6a1b8e6aea74d172640f17f5"
+  },
+  "unrelated_work_preserved": true,
+  "c3a_blocked": true,
+  "retained_fixtures_untouched": true,
+  "private_default_local_only_access": false,
+  "root_reader_launched": false,
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "ui_scope": "No controls/layout/labels changed; real Qt modal-return source component checks only. Original relationship-workbench-result-custody journey remains partial. No ordinary page constructor/actual transaction/novice claim.",
+  "next_action": "Assess completed BUG-331/TRN-12C portable-metadata fix for an existing public consuming host and exact source closure. Preserve Merge production-operation and original ownership holds; no model/private-data IO, new standalone module, native probe or C3A/fixture work. Do not repeat delivered relationship callback/package checks.",
+  "validation": "Four owned Markdown audits,182canonical rows/profile/area/component counts,seven-path grouped inverse,and unchanged private KnowledgePage source pin pass."
+}

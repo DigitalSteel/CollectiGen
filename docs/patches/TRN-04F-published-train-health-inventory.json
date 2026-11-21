@@ -1,0 +1,38 @@
+{
+  "component": "collectigen.train",
+  "version": "0.2.0-alpha.1",
+  "archive_sha256": "44b080e6211803a56486451f51f5e55de943968ab0049dd6a2df910b60dcb43b",
+  "source_commit": "d33a5f9a1e9998ae9a828df0482715958191bb0a",
+  "release_id": 449326221,
+  "roadmap_id": "TRN-04F",
+  "tested_members": {
+    "suite_core/workflow_modules/controllers.py": "a8cd830e35d3bec9b8c5641e772ec0b2685bacbfd289641f42f443a89ef1a58a",
+    "suite_core/manager/trainer_setup_ui.py": "4be385405a21ce3c96cdb29c4ff0f579b105b24538108ae3f572d92140d5dbd8",
+    "core/manager_trainer_setup.py": "936c99e486b94c69c63358c81865d8e70a8951e2f7cbe217f7d68500d88b6e66",
+    "qt_app/training_setup_queue_controller.py": "db5851b772e86bc2ee67e198230caf1a2f87b089ff97a176fdc022405e8c605c",
+    "tools/trainer_runtime_health_worker.py": "95e9edd0cf8a714a77a964af5e398b9c4640e688ce6671fc0876f9b10c397bac",
+    "tools/training_execution_worker.py": "68f2f83e41b449bb3ae432a9116a6dcb5dc270b7ca4473e5236e1ce63e867c88",
+    "tools/trainer_runtime_profile.json": "895dc409c144e0adc756f233a5998b7197c7bf1cf8872d839e24aee7bf85bc18",
+    "tools/trainer_runtime_catalog.json": "2da6d25b3ae2ded6b4b47aaba8901d09e51c8a2b037539a004f87bfbf0e00bc2",
+    "core/background_jobs.py": "fcd18eb3ef45a43703f5de1a47dc2fafa0e6cbf8434b2d55cce138f9e3198db1",
+    "core/training_source_io.py": "61ce3b30374c7b454c7bf7f7f3b4093f2ece708a5e45ff6dc5c6162e18f69bf5",
+    "core/training_windows_file_identity.py": "3ec95c2119e2208c8685d616570dd106025b5d328520d621b127dde6843b7cb4",
+    "core/training_process_windows.py": "af6368b764be2eb598fc25b13d27133adba3f0362825bdeaa5c5f14a4b35b707",
+    "core/training_file_inventory.py": "22bb17abdefeac188b01504584bf2af2de304326c8c6867e708658d077b71524",
+    "core/training_verification.py": "993d25183e8e5795a4319ede4d501d4c757b09df2fcd8c7d84153998052366fb",
+    "core/training_process.py": "520bcda533d8a8b72790848fc2a1692c16a142d07fc17c3253cef913a774c21c",
+    "core/training_source_loader.py": "b6c91ee1eaac1ea1a70800723e126452f5545efc8b6789ccc2f2a6a3f7bcc1c4",
+    "core/trainer_runtime_health.py": "bfee8d19daeada3db02d5bf71c6d76e4f1bbd155d0a20778e7f7a0ebe0b0d2df",
+    "core/trainer_environment.py": "f6e544b5a6b20399a7a2de675d2cec716dc300f7de5d8ba727e87ff1dca5c8be",
+    "tools/training_runtime_probe.py": "ac4b82610ed3afe39b9c216a620c0dcebe1a358c88d912b06fcb11cb5cc2e585",
+    "tools/training_verification_worker.py": "347399a0512db30103e59562c46d98590e629a3740396c5492f11b3e989cef63"
+  },
+  "test_level": "Exact published Train archive inventory and source binding, with no process launch.",
+  "passed": [
+    "Train package review routes to the stock existing-trainer setup dialog under its ready-session guard",
+    "The health worker, every member returned by stock code_paths(), runtime profile and catalog are present",
+    "Packaged execution bridge digest appears in the health worker allowlist",
+    "Stock setup owner, queue controller and dialog match retained qualified Manager source byte for byte"
+  ],
+  "remaining": "Verify installed Train existing-trainer health after explicit confirmation using a permitted generated fixture, verify Save and Load Saved Trainer against the same software identity, check session expiry and normal Close, and reuse matching rollback evidence."
+}

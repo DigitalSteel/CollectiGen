@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_family_fish_animals_second_pass_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-18T22:30:00+00:00",
+  "research_source": {
+    "name": "Reviewed current community fish vocabulary plus public aquarium and fisheries identification references",
+    "version": "reviewed 2026-08-18",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/fish",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages and public educational zoological references"
+  },
+  "selection": {
+    "description": "Second-pass review of the real-fish neighborhood. A Fish child category organizes exact whole-animal identities without treating Category membership as an image fact. Twenty-six visually distinguishable and prompt-useful identities fill conspicuous gaps among aquarium fish, rays, sharks, billfish, unusual body plans, and common food-name collisions. Exact identity supports identification and training; broad taxonomy remains search structure, while water, action, colors, anatomy, humanoid species, food, objects, toys, and named characters never follow automatically. Flying fish and saury retain documented community compatibility semantics and therefore require review before training export.",
+    "effective_tag_count": 13936,
+    "effective_family_count": 37,
+    "ranked_tags": [
+      "angelfish", "anglerfish", "arowana", "bagged fish", "barracuda",
+      "betta fish", "carp", "catfish", "clownfish", "coelacanth", "eel",
+      "fish", "flying fish", "goldfish", "great white shark", "hammerhead shark",
+      "koi", "lamprey", "lionfish", "manta ray", "moray eel", "oarfish",
+      "ocean sunfish", "piranha", "pufferfish", "ray (fish)", "regal blue tang",
+      "sailfish", "salmon", "saury", "seahorse", "shark", "stingray",
+      "swordfish", "tropical fish", "tuna", "whale shark"
+    ],
+    "category_additions": ["fish_animal"],
+    "missing_tag_additions": [
+      "angelfish", "arowana", "barracuda", "betta fish", "carp", "catfish",
+      "coelacanth", "great white shark", "hammerhead shark", "lamprey",
+      "lionfish", "manta ray", "moray eel", "oarfish", "ocean sunfish",
+      "piranha", "pufferfish", "ray (fish)", "regal blue tang", "sailfish",
+      "salmon", "seahorse", "stingray", "swordfish", "tuna", "whale shark"
+    ],
+    "previously_reviewed_tags": [
+      "anglerfish", "bagged fish", "clownfish", "eel", "fish", "flying fish",
+      "goldfish", "koi", "saury", "shark", "tropical fish"
+    ],
+    "family_companion_tags": [
+      "animal", "fish (food)", "fish print", "fish tail", "fish fins",
+      "gills", "mermaid", "shark girl", "shark tail", "underwater",
+      "water", "swimming", "aquarium", "fish tank", "robot fish"
+    ],
+    "reviewed_graph_anchors": [
+      "animal", "fish", "tropical fish", "carp", "eel", "ray (fish)", "shark"
+    ],
+    "deliberately_unshipped": [
+      {
+        "candidate": "freshwater fish",
+        "reason": "Freshwater habitat is usually not visible from an unresolved fish body, and the former Japanese alias was narrower than generic fish. Exact species or independently visible environment should carry that information."
+      },
+      {
+        "candidate": "automatic split of flying fish or saury",
+        "reason": "Maintained community evidence explicitly spans biological and airborne flying-fish imagery, while saury spans living and prepared-whole presentations. Existing detections cannot be split reliably without per-image review, so both labels remain documented compatibility identities rather than invented migrations."
+      },
+      {
+        "candidate": "trout and marlin",
+        "reason": "These are useful names but frequently overlap salmon and other billfish in stylized images. This pass leaves them unshipped until direct evidence supports notes and boundaries that improve recognition rather than merely extending taxonomy."
+      },
+      {
+        "candidate": "megalodon",
+        "reason": "Most stylized depictions are visually indistinguishable from an oversized great white shark without scale or trusted narrative context, so the extinct identity would encourage unsupported training labels."
+      },
+      {
+        "candidate": "unbounded fish species and color expansion",
+        "reason": "Fish contain tens of thousands of species and highly variable colors. This batch fills common, visually distinctive prompt targets and leaves rarer identities for later direct evidence instead of treating taxonomy or palette alone as sufficient."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "angelfish",
+      "id": "angelfish",
+      "add": true,
+      "aliases": ["angelfish (animal)", "freshwater angelfish"],
+      "category": "fish_animal",
+      "notes": "A living freshwater angelfish is depicted as a tall laterally compressed aquarium fish with long triangular dorsal and anal fins, trailing ventral filaments, and often vertical bands. Marine angelfish, butterflyfish, generic tropical fish, angel motifs, humanoids, toys, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current angelfish community identity and public aquarium identification", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/angelfish", "summary": "The maintained identity and aquarium references support a separate tall, strongly compressed freshwater aquarium-fish form rather than generic colorful fish."}
+    },
+    {
+      "tag": "arowana",
+      "id": "arowana",
+      "add": true,
+      "aliases": ["arowanas"],
+      "category": "fish_animal",
+      "notes": "A living arowana is depicted as a long large-scaled freshwater fish with an upturned mouth, two short chin barbels, and long low dorsal and anal fins near the tail. Arapaima, ordinary elongated fish, dragons, dragonfish, food, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current arowana community identity and Smithsonian fish reference", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/arowana", "summary": "Community and public-zoo references support the elongated large-scaled body, surface-feeding upturned mouth, chin barbels, and rear-set fins."}
+    },
+    {
+      "tag": "barracuda",
+      "id": "barracuda",
+      "add": true,
+      "aliases": ["barracudas"],
+      "category": "fish_animal",
+      "notes": "A living barracuda is depicted as a long torpedo-shaped marine fish with a pointed head, projecting lower jaw, separated dorsal fins, and conspicuous fang-like teeth. Pike, tuna, sharks, generic predatory fish, food, vehicles, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Smithsonian Ocean barracuda identification", "version": "reviewed 2026-08-18", "url": "https://ocean.si.edu/ocean-life/fish/barracuda", "summary": "Smithsonian identification supports the elongated predatory body, pointed head, projecting jaw, and rows of sharp teeth."}
+    },
+    {
+      "tag": "betta fish",
+      "id": "betta_fish",
+      "add": true,
+      "aliases": ["betta", "bettas", "siamese fighting fish"],
+      "category": "fish_animal",
+      "notes": "A living domesticated betta is depicted as a small aquarium fish, commonly a brightly colored male with exceptionally long flowing fins and tail. Short-finned wild forms require stronger context. Guppies, goldfish, generic tropical fish, decorative fish, food, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current Siamese fighting fish community identity", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/siamese_fighting_fish", "summary": "The maintained page identifies Betta splendens and its familiar vividly colored, flowing-finned aquarium form; betta is preserved as an exact alias."}
+    },
+    {
+      "tag": "carp",
+      "id": "carp",
+      "add": true,
+      "aliases": ["carps", "common carp"],
+      "category": "fish_animal",
+      "notes": "A living unresolved carp is depicted as a robust deep-bodied freshwater fish with large scales, a long dorsal fin, and commonly small barbels at the mouth corners. Use koi or goldfish when those domesticated forms are visible. Food, fish prints, carp streamers, and humanoids are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current carp community hierarchy", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/carp", "summary": "The maintained hierarchy treats koi and goldfish as narrower carp-family identities and supports carp as the useful unresolved whole-fish parent."}
+    },
+    {
+      "tag": "catfish",
+      "id": "catfish",
+      "add": true,
+      "aliases": ["catfishes"],
+      "category": "fish_animal",
+      "notes": "A living catfish is depicted as a broad-headed usually scaleless fish with prominent whisker-like barbels around the mouth and often strong pectoral or dorsal spines. Carp, sharks, cat motifs, prepared food, humanoids, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current catfish community identity and Smithsonian fish directory", "version": "reviewed 2026-08-18", "url": "https://nationalzoo.si.edu/animal-types/fish", "summary": "Public-zoo fish references and maintained vocabulary support the broad head and diagnostic mouth barbels as stable catfish identifiers."}
+    },
+    {
+      "tag": "coelacanth",
+      "id": "coelacanth",
+      "add": true,
+      "aliases": ["coelacanths"],
+      "category": "fish_animal",
+      "notes": "A living coelacanth is depicted as a large blue-gray or brown deep-sea fish with fleshy lobed paired fins, pale mottling, and a distinctive three-lobed tail. Ordinary prehistoric fish, fossils, armored fish, food, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Smithsonian Ocean coelacanth identification", "version": "reviewed 2026-08-18", "url": "https://ocean.si.edu/ocean-life/fish/coelacanth", "summary": "Smithsonian material supports the fleshy lobed fins, mottled heavy body, and distinctive tail construction of this living lineage."}
+    },
+    {
+      "tag": "great white shark",
+      "id": "great_white_shark",
+      "add": true,
+      "aliases": ["white shark", "great white sharks"],
+      "category": "fish_animal",
+      "notes": "A living great white shark is depicted as a very large robust shark with a conical snout, gray upper body, sharply white underside, tall triangular dorsal fin, and large triangular serrated teeth when visible. Mako sharks, generic sharks, megalodon, toys, food, and shark people are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "NOAA white shark identification", "version": "reviewed 2026-08-18", "url": "https://www.fisheries.noaa.gov/species/white-shark", "summary": "NOAA supports the massive countershaded shark form and conical snout; the narrower label requires more than a generic shark silhouette."}
+    },
+    {
+      "tag": "hammerhead shark",
+      "id": "hammerhead_shark",
+      "add": true,
+      "aliases": ["hammerhead", "hammerhead sharks"],
+      "category": "fish_animal",
+      "notes": "A living hammerhead shark is depicted with a broad laterally extended hammer-shaped head and an eye at each outer end. Other sharks, hammer-shaped objects, shark people, toys, logos, food, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "NOAA scalloped hammerhead identification", "version": "reviewed 2026-08-18", "url": "https://www.fisheries.noaa.gov/species/scalloped-hammerhead-shark/resources", "summary": "NOAA identifies the unmistakable laterally expanded cephalofoil that makes hammerheads useful exact visual and prompting identities."}
+    },
+    {
+      "tag": "lamprey",
+      "id": "lamprey",
+      "add": true,
+      "aliases": ["lampreys"],
+      "category": "fish_animal",
+      "notes": "A living lamprey is depicted as a jawless eel-like fish with a round sucker mouth lined by concentric teeth and a row of small gill openings behind the head. True eels, leeches, worms, tentacles, suction cups, food, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current lamprey community identity", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/lamprey", "summary": "The maintained identity supports the jawless sucker mouth and paired series of gill openings that separate lampreys from true eels."}
+    },
+    {
+      "tag": "lionfish",
+      "id": "lionfish",
+      "add": true,
+      "aliases": ["lionfishes"],
+      "category": "fish_animal",
+      "notes": "A living lionfish is depicted as a striped reef fish with tall venomous dorsal spines and broad fan-like pectoral fins, commonly red, brown, cream, or black. Scorpionfish, ordinary striped tropical fish, detached spines, food, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Aquarium of the Pacific lionfish identification", "version": "reviewed 2026-08-18", "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/twinspot_lionfish", "summary": "The aquarium reference supports strong banding, elongated venomous dorsal spines, and broad fanlike pectoral fins as stable visible identifiers."}
+    },
+    {
+      "tag": "ray (fish)",
+      "id": "ray_fish",
+      "add": true,
+      "aliases": ["ray fish", "batoid ray"],
+      "category": "fish_animal",
+      "notes": "A living unresolved ray is depicted as a cartilaginous fish with a strongly flattened body, enlarged wing-like pectoral fins forming a disc, and gill slits on the underside. Use manta ray or stingray when supported. Flatfish, sharks, light rays, spacecraft, humanoids, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current ray family usage and NOAA manta-ray anatomy", "version": "reviewed 2026-08-18", "url": "https://www.fisheries.noaa.gov/species/giant-manta-ray/science", "summary": "Public fisheries anatomy and community taxonomy support a broad flattened cartilaginous-fish parent. The qualified name avoids collision with light rays and names while preserving unresolved visual evidence."}
+    },
+    {
+      "tag": "manta ray",
+      "id": "manta_ray",
+      "add": true,
+      "aliases": ["manta", "manta rays"],
+      "category": "fish_animal",
+      "notes": "A living manta ray is depicted as a very large diamond-shaped ray with broad pointed wings and two forward cephalic lobes around a wide filter-feeding mouth. Stingrays, other unresolved rays, flying shapes, humanoids, toys, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "NOAA giant manta ray identification", "version": "reviewed 2026-08-18", "url": "https://www.fisheries.noaa.gov/species/giant-manta-ray/science", "summary": "NOAA supports the enormous wing-like disc, cephalic lobes, and broad forward mouth that distinguish mantas from stingrays."}
+    },
+    {
+      "tag": "moray eel",
+      "id": "moray_eel",
+      "add": true,
+      "aliases": ["moray", "moray eels"],
+      "category": "fish_animal",
+      "notes": "A living moray eel is depicted as a thick muscular eel with a large toothed mouth, small eyes, no visible pectoral fins, and commonly mottled or patterned skin. Other eels, sea snakes, lampreys, tentacles, food, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current moray eel community identity", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/moray_eel", "summary": "The maintained identity supports the heavy eel body, conspicuous jaws, missing pectoral fins, and frequent mottling as useful exact visual evidence."}
+    },
+    {
+      "tag": "oarfish",
+      "id": "oarfish",
+      "add": true,
+      "aliases": ["oarfishes"],
+      "category": "fish_animal",
+      "notes": "A living oarfish is depicted as an extremely long ribbon-like silver fish with a red dorsal crest and a long red dorsal fin running much of the body. Eels, sea serpents, cutlassfish, ribbons, folklore dragons, food, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current oarfish community identity", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/oarfish", "summary": "The maintained identity supports the exceptional silver ribbon body and continuous red crest as a visually distinctive prompt target."}
+    },
+    {
+      "tag": "ocean sunfish",
+      "id": "ocean_sunfish",
+      "add": true,
+      "aliases": ["mola mola", "sunfish (ocean)"],
+      "category": "fish_animal",
+      "notes": "A living ocean sunfish is depicted as an enormous laterally flattened disk-like fish with very tall dorsal and anal fins, tiny pectoral fins, a small mouth, and an abruptly truncated tail. Pufferfish, ordinary sunfish, floating disks, food, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Monterey Bay Aquarium ocean sunfish identification", "version": "reviewed 2026-08-18", "url": "https://www.montereybayaquarium.org/animals/animals-a-to-z/ocean-sunfish", "summary": "The aquarium reference supports the huge compressed body, tall opposing fins, tiny mouth, and shortened tail that distinguish the ocean sunfish."}
+    },
+    {
+      "tag": "piranha",
+      "id": "piranha",
+      "add": true,
+      "aliases": ["piranhas"],
+      "category": "fish_animal",
+      "notes": "A living piranha is depicted as a deep-bodied South American freshwater fish with a blunt head, strong lower jaw, and sharp interlocking triangular teeth when visible. Pacu, ordinary silver fish, blood, attacking, skeletonized prey, food, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current piranha community identity and Smithsonian fish directory", "version": "reviewed 2026-08-18", "url": "https://nationalzoo.si.edu/animal-types/fish", "summary": "Public-zoo and maintained references support the deep body and strong toothed jaw while avoiding automatic aggression or gore stereotypes."}
+    },
+    {
+      "tag": "pufferfish",
+      "id": "pufferfish",
+      "add": true,
+      "aliases": ["puffer fish", "blowfish", "pufferfishes"],
+      "category": "fish_animal",
+      "notes": "A living pufferfish is depicted as a compact round-bodied fish with a beak-like mouth and often small spines, whether normally shaped or visibly inflated into a ball. Porcupinefish when specifically identifiable, ocean sunfish, round toys, prepared fugu, inflation alone, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current puffer fish community identity", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/puffer_fish", "summary": "The maintained page supports the defensive inflation behavior and familiar compact beaked fish form; spaced and blowfish names are retained as aliases."}
+    },
+    {
+      "tag": "regal blue tang",
+      "id": "regal_blue_tang",
+      "add": true,
+      "aliases": ["blue tang", "palette surgeonfish", "regal tang"],
+      "category": "fish_animal",
+      "notes": "A living regal blue tang is depicted as a laterally compressed oval reef fish with a vivid blue body, black palette-shaped marking, and bright yellow tail. Other blue fish, yellowtail fish, generic surgeonfish, clownfish, toys, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current regal blue tang community hierarchy", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/regal_blue_tang", "summary": "The maintained species hierarchy and recognizable blue, black, and yellow palette support a separate exact aquarium and reef-fish identity."}
+    },
+    {
+      "tag": "sailfish",
+      "id": "sailfish",
+      "add": true,
+      "aliases": ["sailfishes"],
+      "category": "fish_animal",
+      "notes": "A living sailfish is depicted as a streamlined billfish with a long spear-like upper jaw and an exceptionally tall sail-shaped dorsal fin extending over much of the back. Swordfish, marlin, ordinary fish, sail motifs, boats, food, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current sailfish identity and NOAA billfish guidance", "version": "reviewed 2026-08-18", "url": "https://www.fisheries.noaa.gov/topic/atlantic-highly-migratory-species", "summary": "NOAA billfish guidance and current vocabulary support the long bill and uniquely enlarged sail-like dorsal fin as exact identifiers."}
+    },
+    {
+      "tag": "salmon",
+      "id": "salmon",
+      "add": true,
+      "aliases": ["salmons"],
+      "category": "fish_animal",
+      "notes": "A living salmon is depicted as a streamlined salmonid with a small adipose fin, silvery body at sea, or a species-appropriate spawning color and hooked jaw when context supports it. Trout can overlap and should remain unresolved without enough evidence. Salmon-colored objects, prepared food, roe, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current salmon community identity and fisheries identification", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/salmon", "summary": "The maintained identity supports living salmon while the explicit note preserves the difficult salmon-trout boundary and separates prepared food usage."}
+    },
+    {
+      "tag": "seahorse",
+      "id": "seahorse",
+      "add": true,
+      "aliases": ["sea horse", "seahorses"],
+      "category": "fish_animal",
+      "notes": "A living seahorse is depicted as a small upright fish with a horse-like head, tubular snout, segmented armored body, tiny fins, and a curled prehensile tail. Sea dragons, ordinary fish, hippocampus monsters, jewelry, toys, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current seahorse community identity", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/seahorse", "summary": "The maintained page supports the upright horse-headed fish form, segmented armor, and curled grasping tail as highly distinctive visual evidence."}
+    },
+    {
+      "tag": "stingray",
+      "id": "stingray",
+      "add": true,
+      "aliases": ["sting ray", "stingrays"],
+      "category": "fish_animal",
+      "notes": "A living stingray is depicted as a flattened ray with a rounded or diamond-shaped disc and a long thin whip-like tail that may carry one or more barbed spines. Manta rays, other unresolved rays, skates, flatfish, vehicles, toys, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current stingray community identity", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/stingray", "summary": "The maintained identity supports the flattened disc and diagnostic long whiplike tail with a defensive barb, separating stingrays from mantas."}
+    },
+    {
+      "tag": "swordfish",
+      "id": "swordfish",
+      "add": true,
+      "aliases": ["sword fish", "swordfishes"],
+      "category": "fish_animal",
+      "notes": "A living swordfish is depicted as a large streamlined fish with an extremely long flat sword-like upper bill, a crescent tail, and no giant sail-like dorsal fin. Sailfish, marlin, sawfish, sword-shaped objects, food, weapons, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current swordfish identity and NOAA billfish guidance", "version": "reviewed 2026-08-18", "url": "https://www.fisheries.noaa.gov/topic/atlantic-highly-migratory-species", "summary": "NOAA guidance supports the flattened sword-like bill and high-speed body plan; the absence of a sail-like dorsal fin preserves the sailfish boundary."}
+    },
+    {
+      "tag": "tuna",
+      "id": "tuna",
+      "add": true,
+      "aliases": ["tunas"],
+      "category": "fish_animal",
+      "notes": "A living unresolved tuna is depicted as a powerful torpedo-shaped ocean fish with a narrow tail base, stiff crescent tail, and a row of small finlets behind the dorsal and anal fins. Exact tuna species require stronger markings. Mackerel, bonito, prepared tuna, cans, logos, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Monterey Bay Aquarium tuna identification", "version": "reviewed 2026-08-18", "url": "https://www.montereybayaquarium.org/animals/animals-a-to-z/pacific-bluefin-tuna", "summary": "The aquarium reference supports the streamlined high-speed body, narrow tail base, crescent tail, and finlets while avoiding unsupported exact tuna species."}
+    },
+    {
+      "tag": "whale shark",
+      "id": "whale_shark",
+      "add": true,
+      "aliases": ["whale sharks"],
+      "category": "fish_animal",
+      "notes": "A living whale shark is depicted as an enormous broad-headed shark with a very wide terminal mouth and a dense pattern of pale spots and stripes over a dark back. Whales, basking sharks, generic spotted sharks, shark people, toys, food, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current whale shark community identity", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/whale_shark", "summary": "The maintained identity supports the enormous broad filter-feeding head and characteristic pale spot-and-stripe pattern as exact visual evidence."}
+    }
+  ],
+  "relationships": [
+    {"kind": "specificity", "source": "angelfish", "targets": ["tropical fish"], "reason": "A freshwater angelfish is an exact tropical aquarium-fish identity."},
+    {"kind": "specificity", "source": "arowana", "targets": ["fish"], "reason": "An arowana is an exact living fish identity."},
+    {"kind": "specificity", "source": "barracuda", "targets": ["fish"], "reason": "A barracuda is an exact predatory fish identity."},
+    {"kind": "specificity", "source": "betta fish", "targets": ["tropical fish"], "reason": "A domesticated betta is an exact tropical aquarium-fish identity."},
+    {"kind": "specificity", "source": "carp", "targets": ["fish"], "reason": "Carp is the broad real-fish identity above koi and goldfish."},
+    {"kind": "specificity", "source": "catfish", "targets": ["fish"], "reason": "A catfish is an exact barbaled fish identity."},
+    {"kind": "specificity", "source": "coelacanth", "targets": ["fish"], "reason": "A coelacanth is an exact lobe-finned fish identity."},
+    {"kind": "specificity", "source": "great white shark", "targets": ["shark"], "reason": "A great white is an exact shark identity."},
+    {"kind": "specificity", "source": "hammerhead shark", "targets": ["shark"], "reason": "A hammerhead is an exact shark identity."},
+    {"kind": "specificity", "source": "lamprey", "targets": ["fish"], "reason": "A lamprey is an exact jawless-fish identity rather than an eel subtype."},
+    {"kind": "specificity", "source": "lionfish", "targets": ["tropical fish"], "reason": "A lionfish is an exact warm-water reef-fish identity."},
+    {"kind": "specificity", "source": "ray (fish)", "targets": ["fish"], "reason": "A ray is a broad flattened cartilaginous-fish identity."},
+    {"kind": "specificity", "source": "manta ray", "targets": ["ray (fish)"], "reason": "A manta is an exact large filter-feeding ray identity."},
+    {"kind": "specificity", "source": "moray eel", "targets": ["eel"], "reason": "A moray is an exact eel identity."},
+    {"kind": "specificity", "source": "oarfish", "targets": ["fish"], "reason": "An oarfish is an exact ribbon-bodied fish identity."},
+    {"kind": "specificity", "source": "ocean sunfish", "targets": ["fish"], "reason": "An ocean sunfish is an exact compressed open-ocean fish identity."},
+    {"kind": "specificity", "source": "piranha", "targets": ["fish"], "reason": "A piranha is an exact freshwater fish identity."},
+    {"kind": "specificity", "source": "pufferfish", "targets": ["fish"], "reason": "A pufferfish is an exact inflation-capable fish identity."},
+    {"kind": "specificity", "source": "regal blue tang", "targets": ["tropical fish"], "reason": "A regal blue tang is an exact tropical reef-fish identity."},
+    {"kind": "specificity", "source": "sailfish", "targets": ["fish"], "reason": "A sailfish is an exact billfish identity."},
+    {"kind": "specificity", "source": "salmon", "targets": ["fish"], "reason": "Salmon is an exact living fish identity when its evidence is supported."},
+    {"kind": "specificity", "source": "seahorse", "targets": ["fish"], "reason": "A seahorse is an exact upright fish identity."},
+    {"kind": "specificity", "source": "stingray", "targets": ["ray (fish)"], "reason": "A stingray is an exact barbed-tail ray identity."},
+    {"kind": "specificity", "source": "swordfish", "targets": ["fish"], "reason": "A swordfish is an exact billfish identity."},
+    {"kind": "specificity", "source": "tuna", "targets": ["fish"], "reason": "Tuna is the broad exact high-speed ocean-fish identity."},
+    {"kind": "specificity", "source": "whale shark", "targets": ["shark"], "reason": "A whale shark is an exact filter-feeding shark identity."}
+  ],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject": "angelfish", "field": "Automation", "candidates": ["striped", "fins", "aquarium"], "reason": "Angelfish identity does not detach pattern, anatomy, or setting facts."},
+    {"subject": "arowana", "field": "Automation", "candidates": ["dragon", "gold", "water", "aquarium"], "reason": "Arowana identity does not establish symbolism, color, unresolved habitat classification, or setting."},
+    {"subject": "barracuda", "field": "Automation", "candidates": ["sharp teeth", "attack", "underwater"], "reason": "Barracuda identity does not detach anatomy or establish action, setting, or multiple fish."},
+    {"subject": "betta fish", "field": "Automation", "candidates": ["colorful", "fins", "fighting", "aquarium"], "reason": "Betta identity does not detach palette or anatomy, establish behavior, or require a tank."},
+    {"subject": "carp", "field": "Automation", "candidates": ["koi", "goldfish", "water", "scales"], "reason": "Unresolved carp does not choose a domesticated child or detach habitat and anatomy facts."},
+    {"subject": "catfish", "field": "Automation", "candidates": ["whiskers", "water", "dirt", "food"], "reason": "Catfish identity does not detach barbels as human whiskers or establish habitat, substrate, or prepared food."},
+    {"subject": "coelacanth", "field": "Automation", "candidates": ["prehistoric animal", "skeleton", "blue", "underwater"], "reason": "A living coelacanth does not establish time theme, fossil material, color, or setting."},
+    {"subject": "great white shark", "field": "Automation", "candidates": ["large animal", "sharp teeth", "attack", "blood"], "reason": "Great-white identity does not establish exaggerated scale, detached anatomy, aggression, or gore."},
+    {"subject": "hammerhead shark", "field": "Automation", "candidates": ["hammer", "large animal", "underwater"], "reason": "The whole shark identity does not establish a tool, detached scale, setting, or multiple subjects."},
+    {"subject": "lamprey", "field": "Automation", "candidates": ["eel", "suction cups", "teeth", "biting"], "reason": "Lamprey is not a true eel and does not detach mouth anatomy or establish attachment behavior."},
+    {"subject": "lionfish", "field": "Automation", "candidates": ["striped", "spines", "colorful"], "reason": "Lionfish identity does not detach pattern, anatomy, toxicity, or a palette judgment."},
+    {"subject": "ray (fish)", "field": "Automation", "candidates": ["manta ray", "stingray", "flying", "underwater"], "reason": "An unresolved ray does not choose a narrower identity or establish action and setting."},
+    {"subject": "manta ray", "field": "Automation", "candidates": ["stingray", "flying", "black", "underwater"], "reason": "Manta identity does not substitute stingray or establish action, color, or setting."},
+    {"subject": "moray eel", "field": "Automation", "candidates": ["snake", "open mouth", "sharp teeth", "coral reef"], "reason": "Moray identity does not substitute a snake or establish pose, anatomy visibility, or habitat."},
+    {"subject": "oarfish", "field": "Automation", "candidates": ["eel", "snake", "red", "underwater"], "reason": "Oarfish identity does not substitute similar long forms or detach color and setting."},
+    {"subject": "ocean sunfish", "field": "Automation", "candidates": ["pufferfish", "fins", "large animal", "sun"], "reason": "Ocean-sunfish identity does not substitute a pufferfish or detach anatomy, deprecated scale, or word association."},
+    {"subject": "piranha", "field": "Automation", "candidates": ["sharp teeth", "attack", "blood", "skeleton"], "reason": "Piranha identity does not automatically establish visible teeth, aggression, gore, or prey remains."},
+    {"subject": "pufferfish", "field": "Automation", "candidates": ["inflation", "spines", "fish (food)"], "reason": "A pufferfish need not be inflated or spiny in the current image, and living identity does not establish prepared food."},
+    {"subject": "regal blue tang", "field": "Automation", "candidates": ["blue", "yellow tail", "aquarium", "clownfish"], "reason": "Exact species identity does not detach colors, establish setting, or add a commonly associated species."},
+    {"subject": "sailfish", "field": "Automation", "candidates": ["swordfish", "fins", "jumping", "ocean"], "reason": "Sailfish identity does not substitute a neighboring billfish or establish detached anatomy, action, or setting."},
+    {"subject": "salmon", "field": "Automation", "candidates": ["pink", "swimming", "fish (food)"], "reason": "Salmon identity does not establish color, migration action, or prepared food."},
+    {"subject": "seahorse", "field": "Automation", "candidates": ["horse", "tail", "underwater", "pregnant"], "reason": "Seahorse identity does not substitute a mammal or detach anatomy, setting, or reproductive state."},
+    {"subject": "stingray", "field": "Automation", "candidates": ["manta ray", "tail", "underwater"], "reason": "Stingray identity does not substitute manta or guarantee visible detached anatomy, setting, or envenomation."},
+    {"subject": "swordfish", "field": "Automation", "candidates": ["sailfish", "sword", "attack", "ocean"], "reason": "Swordfish identity does not substitute sailfish or establish object wordplay, action, or setting."},
+    {"subject": "tuna", "field": "Automation", "candidates": ["salmon", "blue", "fish (food)", "food"], "reason": "Unresolved tuna does not substitute another fish, choose an exact tuna species, or establish prepared food."},
+    {"subject": "whale shark", "field": "Automation", "candidates": ["whale", "white", "large animal", "underwater"], "reason": "A whale shark is not a whale and does not detach pattern colors, deprecated scale, or setting facts."},
+    {"subject": "fish", "field": "Automation", "candidates": ["water", "underwater", "swimming", "fish (food)"], "reason": "Whole-fish identity alone does not establish water type, visible setting, action, or prepared food."},
+    {"subject": "flying fish", "field": "Automation", "candidates": ["wings", "flying", "water", "underwater"], "reason": "The maintained compatibility label spans biological gliding fish and fish swimming through air, so it cannot safely detach anatomy, flight mechanics, or setting."},
+    {"subject": "saury", "field": "Automation", "candidates": ["fish (food)", "grilling", "autumn", "food"], "reason": "The maintained label spans living and prepared-whole saury, so it cannot safely infer food state, cooking, season, or garnish."}
+  ],
+  "identity_reviews": [
+    {"tags": ["fish", "fish (food)"], "decision": "keep_separate", "reason": "A living or unmistakably whole animal identity and prepared edible fish are different facts for identification and training."},
+    {"tags": ["carp", "koi"], "decision": "keep_separate", "reason": "Carp preserves the unresolved family form; koi requires the domesticated ornamental body and markings useful for prompting."},
+    {"tags": ["carp", "goldfish"], "decision": "keep_separate", "reason": "Carp preserves the unresolved family form; goldfish requires the domesticated compact body and ornamental fins."},
+    {"tags": ["angelfish", "clownfish"], "decision": "keep_separate", "reason": "The tall triangular freshwater angelfish and compact barred clownfish have stable different silhouettes and markings."},
+    {"tags": ["angelfish", "regal blue tang"], "decision": "keep_separate", "reason": "Angelfish require a tall triangular form, while regal blue tangs require an oval blue-black-yellow reef-fish form."},
+    {"tags": ["clownfish", "regal blue tang"], "decision": "keep_separate", "reason": "Clownfish require contrasting pale bars; regal blue tangs require the blue body, black palette marking, and yellow tail."},
+    {"tags": ["betta fish", "tropical fish"], "decision": "keep_separate", "reason": "Betta fish requires its familiar compact body and flowing-finned aquarium form; tropical fish remains a broad unresolved identity."},
+    {"tags": ["eel", "moray eel"], "decision": "keep_separate", "reason": "Eel preserves the unresolved true-eel identity, while moray requires the heavy jawed finless-looking subtype."},
+    {"tags": ["eel", "lamprey"], "decision": "keep_separate", "reason": "True eels have ordinary jaws and eel fins; lampreys are jawless sucker-mouthed fish with a row of gill openings."},
+    {"tags": ["moray eel", "lamprey"], "decision": "keep_separate", "reason": "Morays are heavy true eels with large jaws; lampreys have a circular toothed sucker mouth and no true jaws."},
+    {"tags": ["oarfish", "eel"], "decision": "keep_separate", "reason": "Oarfish have a ribbonlike silver body and continuous red dorsal crest; eels have a thicker snake-like true-eel form."},
+    {"tags": ["ray (fish)", "manta ray"], "decision": "keep_separate", "reason": "The qualified broad ray retains unresolved evidence; manta ray requires the giant wing-like disc and forward cephalic lobes."},
+    {"tags": ["ray (fish)", "stingray"], "decision": "keep_separate", "reason": "The qualified broad ray retains unresolved evidence; stingray requires the characteristic whiplike barbed-tail form."},
+    {"tags": ["manta ray", "stingray"], "decision": "keep_separate", "reason": "Mantas require cephalic lobes and a broad filter-feeding mouth, while stingrays require the long thin barbed-tail form."},
+    {"tags": ["ocean sunfish", "pufferfish"], "decision": "keep_separate", "reason": "Ocean sunfish have a huge truncated disc body with tall opposing fins; pufferfish have a compact beaked body that may inflate into a ball."},
+    {"tags": ["swordfish", "sailfish"], "decision": "keep_separate", "reason": "Both have a bill, but swordfish require the long flat sword-like bill while sailfish require the exceptionally enlarged dorsal sail."},
+    {"tags": ["barracuda", "piranha"], "decision": "keep_separate", "reason": "Barracudas are long torpedo-shaped marine predators; piranhas are deep-bodied freshwater fish with a short powerful toothed jaw."},
+    {"tags": ["salmon", "tuna"], "decision": "keep_separate", "reason": "Salmonids have a different softer body, adipose fin, and spawning forms; tuna have a stiff torpedo body, crescent tail, and finlets."},
+    {"tags": ["shark", "great white shark"], "decision": "keep_separate", "reason": "Shark preserves unresolved identity; great white requires the massive conical-snouted gray-and-white form."},
+    {"tags": ["shark", "hammerhead shark"], "decision": "keep_separate", "reason": "Shark preserves unresolved identity; hammerhead requires the unmistakable laterally extended head."},
+    {"tags": ["shark", "whale shark"], "decision": "keep_separate", "reason": "Shark preserves unresolved identity; whale shark requires the enormous broad mouth and pale spot-and-stripe pattern."},
+    {"tags": ["great white shark", "hammerhead shark"], "decision": "keep_separate", "reason": "Great whites have a conventional conical head, while hammerheads have a laterally expanded cephalofoil."},
+    {"tags": ["great white shark", "whale shark"], "decision": "keep_separate", "reason": "Great whites have a conical predatory head and plain countershading; whale sharks have a broad filter-feeding mouth and spotted striped coat."},
+    {"tags": ["hammerhead shark", "whale shark"], "decision": "keep_separate", "reason": "Hammerheads require the expanded head; whale sharks require the broad terminal mouth and pale spot-and-stripe pattern."},
+    {"tags": ["whale shark", "whale"], "decision": "keep_separate", "reason": "A whale shark is a gill-breathing cartilaginous fish; a whale is an air-breathing mammal with horizontal tail flukes."},
+    {"tags": ["saury", "fish"], "decision": "keep_separate", "reason": "Saury preserves a recognizable long silver species identity even though community usage spans living and prepared-whole presentations; generic fish loses that specificity."},
+    {"tags": ["pufferfish", "fish (food)"], "decision": "keep_separate", "reason": "Pufferfish is a living whole-animal identity; fugu or other prepared pufferfish is food and requires separate evidence."}
+  ]
+}

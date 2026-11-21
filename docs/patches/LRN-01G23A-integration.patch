@@ -1,0 +1,138 @@
+--- a/qt_app/generation_manual_setup_dialog.py
++++ b/qt_app/generation_manual_setup_dialog.py
+@@ -7 +7,2 @@
+-from PySide6.QtCore import Qt
++from PySide6.QtCore import QElapsedTimer, QTimer, Qt
++from shiboken6 import isValid
+@@ -16 +17,3 @@
+-from .components import DisclosureButton
++from .components import ContextHelpButton, DisclosureButton, IndeterminateActivityBar
++from .help_content import section_help
++from .learning_help_search import close_learning_libraries
+@@ -58,0 +62 @@
++        self._manual_learning = type(self) is ManualGenerationSetupDialog
+@@ -215,0 +220,8 @@
++        if self._manual_learning:
++            self.save_activity = IndeterminateActivityBar(self)
++            self.save_activity.hide()
++            layout.addWidget(self.save_activity)
++            self._save_elapsed = QElapsedTimer()
++            self._save_timer = QTimer(self)
++            self._save_timer.setInterval(200)
++            self._save_timer.timeout.connect(self._refresh_save_activity)
+@@ -221,0 +234,5 @@
++        if self._manual_learning:
++            self.help_button = ContextHelpButton("Create Generation Setup",
++                section_help("generation-setup-authoring"), self,
++                learning_context="generation-setup-authoring", focus_scope=self)
++            self.buttons.addButton(self.help_button, QDialogButtonBox.HelpRole)
+@@ -322,0 +340,20 @@
++    def _settle_manual_reading(self):
++        if not close_learning_libraries(self):
++            return False
++        guide = self.help_button._help_dialog
++        return guide is None or not isValid(guide) or guide.close()
++
++    def _refresh_save_activity(self):
++        if not self._save_timer.isActive():
++            return
++        elapsed = max(0, self._save_elapsed.elapsed() // 1000)
++        detail = f"Saving reviewed setup • One local setup • Elapsed {elapsed}s"
++        self.status.setText(detail)
++        self.save_activity.set_active(True, detail)
++
++    def _stop_save_activity(self):
++        self._save_timer.stop()
++        self.save_activity.set_active(False)
++        self.save_activity.hide()
++        self._save_elapsed.invalidate()
++
+@@ -325,0 +363,6 @@
++        if self._manual_learning:
++            if not self._settle_manual_reading():
++                return
++            if self.saved_path is not None:
++                self.accept()
++                return
+@@ -332,0 +376,5 @@
++        if self._manual_learning:
++            self._save_elapsed.start()
++            self._save_timer.start()
++            self.save_activity.show()
++            self._refresh_save_activity()
+@@ -360,0 +409,8 @@
++        if self._manual_learning:
++            self._stop_save_activity()
++            self.setup_scroll.setEnabled(False)
++            self.review_button.setEnabled(False)
++            self.save_button.setText("Finish Saved Setup")
++            self.save_button.setEnabled(True)
++            self.buttons.button(QDialogButtonBox.Cancel).setText("Close")
++            self.status.setText("Setup saved. Finish reading, then choose Finish Saved Setup or Close. The saved setup remains available in Generate.")
+@@ -368,0 +425,2 @@
++        if self._manual_learning:
++            self._stop_save_activity()
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -324,0 +325,3 @@
++GENERATION_SETUP_AUTHORING_HELP = "## Author a reusable setup without a source image\n\n**Create Generation Setup** saves a reusable starting point. It does not edit an open request, apply a setup or start generation. Give it a name and choose at least one meaningful item to keep: prompt text, an explicitly included negative prompt, a setting or an exact model component. A prompt-only setup needs no image, generator or installed model.\n\nUse **Character traits**, **Outfit details**, **Scene elements**, **Pose or action**, **Style** and **Other prompt text** for the words you want in future images. Parts can be left empty. Review their displayed combined order rather than assuming the saved name defines a complete image request. Authored wishes are not confirmed Image Knowledge or changes to Character or Outfit records.\n\n## Include only the advanced choices you intend\n\n**Customize Models and Settings** keeps optional controls available. Only checked components and settings enter the setup. Unselected values and components of a later request are retained when that setup is reviewed for application; this is not a full request replacement.\n\n**Choose Model**, **Add LoRA** and **Choose VAE** use exact registered components. A familiar name alone does not establish identity or compatibility. The LoRA **Image strength** and **Text strength** fields record separate selected weights, not a guarantee of image quality. If model choices are unavailable, prompt text and supported setting choices remain usable; reading this guide installs nothing.\n\nCheck **Include image size**, **Include steps**, **Include sampler**, **Include scheduler** or **Include guidance** only when you intend to carry that value. A checked sampler or scheduler needs its exact supported name. Saving a setting does not prove that a later model, adapter or task supports it or fits in memory.\n\n**Include negative prompt** is a separate choice. Unchecked means keep the later request's value. Checked with text proposes that text; checked and blank deliberately proposes clearing it. A named settings-only, component-only or explicitly included negative-prompt setup can be meaningful without a positive prompt part.\n\n## Review the exact proposal before saving\n\nChoose **Review Setup**. Inspect **Proposed reusable setup summary**: the rendered prompt, negative-prompt choice, selected exact components and other included settings. Correct invalid or empty choices, then review again. Editing a field, inclusion choice or resource weight invalidates the old review and disables **Save Reviewed Setup** until you review the current proposal.\n\n**Save Reviewed Setup** publishes the reviewed setup to the local named collection. Applying it later has its own before/after review and fresh resource/readiness checks. Saving or reading does not contact a generator, select a winning model or copy an existing image's facts into a future request.\n\n## Keep reading notes and saving separate\n\nHelp and the Learning Library preserve the current fields and reviewed proposal. Learning notes have their own **Save Note** authority. If an unsaved note, failed note save or active local-guide search prevents the setup action, resolve it or wait for the search to return, then deliberately retry. No refused Save or Close is replayed automatically, and no setup write starts while that reading preflight refuses.\n\nWhile the accepted save is pending, the setup shows scoped activity and elapsed time. Editing, duplicate Save and ordinary Close stay blocked until the save outcome is known. Closing a guide is not cancellation of a setup transaction. This local save is not model-execution progress.\n\n## Recognize the saved outcome and recover deliberately\n\nOn success the setup is saved for reuse. Use **Use Saved Setup** in Generate when you want to review it in a later image draft; it still needs a deliberate Apply and launch review. If another reading window prevents completion after publication, **Setup saved** acknowledges that outcome. **Finish Saved Setup** settles reading and completes the dialog without writing another copy. Closing that already-saved review does not undo its separate saved artifact.\n\nIf saving is not confirmed, keep the reviewed choices and read the exact failure. Correct its cause before deliberately retrying **Save Reviewed Setup**. An unchanged reviewed operation uses its existing identity so an already published matching setup is recognized instead of duplicated. Do not assume an unconfirmed acknowledgement proves that no file exists. Cancelling before Save writes no setup; reading never saves a recipe by itself.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Synthetic authoring, reading and temporary-store save checks do not qualify native application entry, real model selection, runtime compatibility, hardware performance, installed-package recovery or independent novice acceptance. Image-derived, Character/Outfit and SwarmUI setup workflows have their own source and save authority; this guide does not replace them.\n"
++
++
+@@ -325,0 +329 @@
++    "generation-setup-authoring": GENERATION_SETUP_AUTHORING_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "generation-setup-authoring": "learning:generation-setup-authoring",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "13",
++  "revision": "14",
+@@ -1284,0 +1285,41 @@
++    },
++    {
++      "topic_id": "learning:generation-setup-authoring",
++      "revision": "1",
++      "title": "Author, review and save a reusable generation setup",
++      "body": "## Author a reusable setup without a source image\n\n**Create Generation Setup** saves a reusable starting point. It does not edit an open request, apply a setup or start generation. Give it a name and choose at least one meaningful item to keep: prompt text, an explicitly included negative prompt, a setting or an exact model component. A prompt-only setup needs no image, generator or installed model.\n\nUse **Character traits**, **Outfit details**, **Scene elements**, **Pose or action**, **Style** and **Other prompt text** for the words you want in future images. Parts can be left empty. Review their displayed combined order rather than assuming the saved name defines a complete image request. Authored wishes are not confirmed Image Knowledge or changes to Character or Outfit records.\n\n## Include only the advanced choices you intend\n\n**Customize Models and Settings** keeps optional controls available. Only checked components and settings enter the setup. Unselected values and components of a later request are retained when that setup is reviewed for application; this is not a full request replacement.\n\n**Choose Model**, **Add LoRA** and **Choose VAE** use exact registered components. A familiar name alone does not establish identity or compatibility. The LoRA **Image strength** and **Text strength** fields record separate selected weights, not a guarantee of image quality. If model choices are unavailable, prompt text and supported setting choices remain usable; reading this guide installs nothing.\n\nCheck **Include image size**, **Include steps**, **Include sampler**, **Include scheduler** or **Include guidance** only when you intend to carry that value. A checked sampler or scheduler needs its exact supported name. Saving a setting does not prove that a later model, adapter or task supports it or fits in memory.\n\n**Include negative prompt** is a separate choice. Unchecked means keep the later request's value. Checked with text proposes that text; checked and blank deliberately proposes clearing it. A named settings-only, component-only or explicitly included negative-prompt setup can be meaningful without a positive prompt part.\n\n## Review the exact proposal before saving\n\nChoose **Review Setup**. Inspect **Proposed reusable setup summary**: the rendered prompt, negative-prompt choice, selected exact components and other included settings. Correct invalid or empty choices, then review again. Editing a field, inclusion choice or resource weight invalidates the old review and disables **Save Reviewed Setup** until you review the current proposal.\n\n**Save Reviewed Setup** publishes the reviewed setup to the local named collection. Applying it later has its own before/after review and fresh resource/readiness checks. Saving or reading does not contact a generator, select a winning model or copy an existing image's facts into a future request.\n\n## Keep reading notes and saving separate\n\nHelp and the Learning Library preserve the current fields and reviewed proposal. Learning notes have their own **Save Note** authority. If an unsaved note, failed note save or active local-guide search prevents the setup action, resolve it or wait for the search to return, then deliberately retry. No refused Save or Close is replayed automatically, and no setup write starts while that reading preflight refuses.\n\nWhile the accepted save is pending, the setup shows scoped activity and elapsed time. Editing, duplicate Save and ordinary Close stay blocked until the save outcome is known. Closing a guide is not cancellation of a setup transaction. This local save is not model-execution progress.\n\n## Recognize the saved outcome and recover deliberately\n\nOn success the setup is saved for reuse. Use **Use Saved Setup** in Generate when you want to review it in a later image draft; it still needs a deliberate Apply and launch review. If another reading window prevents completion after publication, **Setup saved** acknowledges that outcome. **Finish Saved Setup** settles reading and completes the dialog without writing another copy. Closing that already-saved review does not undo its separate saved artifact.\n\nIf saving is not confirmed, keep the reviewed choices and read the exact failure. Correct its cause before deliberately retrying **Save Reviewed Setup**. An unchanged reviewed operation uses its existing identity so an already published matching setup is recognized instead of duplicated. Do not assume an unconfirmed acknowledgement proves that no file exists. Cancelling before Save writes no setup; reading never saves a recipe by itself.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Synthetic authoring, reading and temporary-store save checks do not qualify native application entry, real model selection, runtime compatibility, hardware performance, installed-package recovery or independent novice acceptance. Image-derived, Character/Outfit and SwarmUI setup workflows have their own source and save authority; this guide does not replace them.\n",
++      "kind": "walkthrough",
++      "source": "qt_app/generation_manual_setup_dialog.py::ManualGenerationSetupDialog; core/generation_recipes.py::make_manual_recipe; core/generation_saved_work.py::save_named_recipe",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-29)",
++      "as_of": "2026-10-29",
++      "synonyms": [
++        "manual generation setup",
++        "source-free setup",
++        "Save Reviewed Setup",
++        "negative prompt clear",
++        "Finish Saved Setup"
++      ],
++      "tags": [
++        "generation",
++        "prompts",
++        "setup",
++        "recovery"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-29"
++        ]
++      ],
++      "links": [
++        "learning:generation",
++        "learning:prompts-vs-captions",
++        "learning:model-compatibility",
++        "learning:recovery"
++      ],
++      "contexts": [
++        "generation-setup-authoring"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 34
++    assert len(content.articles) == 35

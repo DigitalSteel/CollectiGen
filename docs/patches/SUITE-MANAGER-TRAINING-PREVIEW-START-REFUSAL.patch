@@ -1,0 +1,14 @@
+--- a/qt_app/training_adapter_preview_dialog.py
++++ b/qt_app/training_adapter_preview_dialog.py
+@@ -349,7 +349,10 @@
+         task.signals.failed.connect(lambda message: self._finish(task, self._failed, message))
+         task.signals.cancelled.connect(lambda: self._finish(task, self._failed, "Preview cancelled. The package remains unchanged."))
+         self._set_busy(True)
+-        task.start()
++        try:
++            task.start()
++        except RuntimeError:
++            self._finish(task, self._failed, "Trainer preview could not start. Choose Update Preview to retry.")
+ 
+     def _show_progress(self, task, message):
+         if self._task is task and not self._closing:

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "future-defaults-review-reading",
+  "status": "partial",
+  "source_pins": {
+    "core/knowledge_promotion.py": "4df279c0116a54ae664b49c5adf732a7e64a38b866cc127e15eedf5f814aefe3",
+    "tests/test_learning_promotion_exclusions_ui.py": "1aa5f761bbe17ecb5a0037d705d9416d1f9010a769029b044f97f3ffa61bc70a",
+    "qt_app/knowledge_promotion_dialog.py": "b2f190ec62fa1b35219fd7b991e40dfec188fbfda68de9ec9d7e0255872e767b",
+    "qt_app/help_content.py": "33322f4043841038b7e2fee5bce62687840e62ddc28af68a03e82d6314d968ba",
+    "qt_app/learning_help_search.py": "17120bdea7e761c19d8d48acc9d5f459c516a0e69d745019da17ac8f1e612c08",
+    "qt_app/knowledge_page.py": "6c2bb264cac544d799de2f74bbdc6bb4353c47a95725422d1faec347946f6c85",
+    "core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+    "core/knowledge_write_admission.py": "092689d980491449b53d9fc6722abfb51b7a72f85a3511657b20bd81cea6b01c",
+    "core/catalog_admission.py": "1349fbfc42953aeda94a2bcdc8b95b90632a5d08460f50833352ccc77cda8d5c",
+    "qt_app/status_notifications.py": "d57a856753b6961a4d5f654df42629e96f4e7aa188c722451e46130050098118",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "resources/learning/bundled_topics.json": "9e6df0e07ff5bddfce3fcbe2e1aa83b154442053513bc4b8dd12c722efa24073",
+    "tests/test_learning_promotion_review_ui.py": "7ac4831207ff492f9d4529ff8fefed9af72d1475f3f56a1349b86803031bf842",
+    "tests/test_learning_promotion_guidance_ui.py": "6216a633d119a362d70ba139439d20f2ea2aa38cd75a8a8b1770bf53bbef7233"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g88c/verified-captures/dark-exclusion-refusal/ledger_preserved.png": "a2c135638296ef51a88ebd31c89c9c9df759ecf6097b009b911db5301c1942a7",
+    ".tmp/lrn-full/g88c/verified-captures/dark-exclusion-saved/01_hidden_unchecked_scope.png": "80a16fb20d7a6c10aed57791bb8c9d077916f55cbafdb6a48601f5d86ec05ce0",
+    ".tmp/lrn-full/g88c/verified-captures/dark-exclusion-saved/02_confirmation.png": "de8ab70e126fdb3eb533b50770fbcc6789ee29b5acd781cc10184fc210bc437d",
+    ".tmp/lrn-full/g88c/verified-captures/dark-exclusion-saved/03_saved_receipt.png": "29b6ebf409b60a163ebb482e1b40f600fb243914a7cd58933acd3419232fea5c",
+    ".tmp/lrn-full/g88c/verified-captures/light-exclusion-refusal/ledger_preserved.png": "e448ff657ece69dcd8e80f10b4278c91f10e10b4935a5cbfa4911491cd798644",
+    ".tmp/lrn-full/g88c/verified-captures/light-exclusion-saved/01_hidden_unchecked_scope.png": "299d12e2e0b1a2baefcc1316c02703685ac75618fdd53b077aeb3204c8c20fe4",
+    ".tmp/lrn-full/g88c/verified-captures/light-exclusion-saved/02_confirmation.png": "0c932b950f53174fa61b72068627a57769a5d75c176941e134006992016d5ec6",
+    ".tmp/lrn-full/g88c/verified-captures/light-exclusion-saved/03_saved_receipt.png": "09e11217dd3af4369499e37a6cd4c5e7a8dc74060cf982255031afab3a26482c"
+  },
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Only narrow synchronous ledger operation over new tinyfixtures. No worker/admission route;actual servicewait/concurrency/durability remain unqualified. Existing independent-note save is exercised;no slowpromotion claim.",
+  "untested_states": [
+    "Original review/real exclusion confirmation/passive footer plus original record_exclusions writer over newly created flat synthetic ledgers only. Validation is isolated;actual candidates/promotion/admission/pageentry/backuprecovery/concurrency/durability/privacyexport/scale/AT/novice/native/package/publication remain unqualified. No actual usercatalog,reset,probe,Root/Reader trial,LocalOnly/retainedfixture access,export/deploy/push/CI. C3A and all ownerholds preserved;fullC/LRNopen."
+  ],
+  "incidental_findings": [
+    {
+      "id": "LRN-01G88C1A",
+      "severity": "high",
+      "state": "existing malformed/unavailable exclusionledger",
+      "finding": "Tolerant discoveryreader collapsed invalid state toempty before destructive replacement.",
+      "disposition": "Fixed with strict existing-ledger validation;all malformed/unavailable inputs preserved and no write starts."
+    },
+    {
+      "severity": "low",
+      "state": "confirmation for one unchecked version",
+      "finding": "Original confirmation uses plural these1versions. Count and consequence remain explicit and unambiguous.",
+      "disposition": "Reviewed/notplanned in this core-only preservation patch;retain canonical UIcopy and guard/guide source evidence."
+    },
+    {
+      "id": "LRN-01G88C2",
+      "severity": "blocking",
+      "state": "actual promotion and pageentry",
+      "finding": "RulePairAdmission/KnowledgeWriteAdmission and changed/missing pagefactory are unowned source dependencies.",
+      "disposition": "Block only promotion/caller execution;do not adopt producers or reopenC3A."
+    }
+  ],
+  "states": [
+    {
+      "name": "Hidden unchecked scope,real confirmation,saved ledger/receipt and corrupt-ledger refusal",
+      "capture_pins": {
+        ".tmp/lrn-full/g88c/verified-captures/dark-exclusion-refusal/ledger_preserved.png": "a2c135638296ef51a88ebd31c89c9c9df759ecf6097b009b911db5301c1942a7",
+        ".tmp/lrn-full/g88c/verified-captures/dark-exclusion-saved/01_hidden_unchecked_scope.png": "80a16fb20d7a6c10aed57791bb8c9d077916f55cbafdb6a48601f5d86ec05ce0",
+        ".tmp/lrn-full/g88c/verified-captures/dark-exclusion-saved/02_confirmation.png": "de8ab70e126fdb3eb533b50770fbcc6789ee29b5acd781cc10184fc210bc437d",
+        ".tmp/lrn-full/g88c/verified-captures/dark-exclusion-saved/03_saved_receipt.png": "29b6ebf409b60a163ebb482e1b40f600fb243914a7cd58933acd3419232fea5c",
+        ".tmp/lrn-full/g88c/verified-captures/light-exclusion-refusal/ledger_preserved.png": "e448ff657ece69dcd8e80f10b4278c91f10e10b4935a5cbfa4911491cd798644",
+        ".tmp/lrn-full/g88c/verified-captures/light-exclusion-saved/01_hidden_unchecked_scope.png": "299d12e2e0b1a2baefcc1316c02703685ac75618fdd53b077aeb3204c8c20fe4",
+        ".tmp/lrn-full/g88c/verified-captures/light-exclusion-saved/02_confirmation.png": "0c932b950f53174fa61b72068627a57769a5d75c176941e134006992016d5ec6",
+        ".tmp/lrn-full/g88c/verified-captures/light-exclusion-saved/03_saved_receipt.png": "09e11217dd3af4369499e37a6cd4c5e7a8dc74060cf982255031afab3a26482c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "8light/dark1180x760review/stockQtconfirmation captures within1080p",
+      "answers": {
+        "purpose": "Review exactly which reusable changes become future defaults or exact-version exclusions.",
+        "terms": "Exact guide explains future defaults versus current working values,selected-field overlay,portable references,hidden checked/unchecked authority,exact-version exclusions and publication.",
+        "next_action": "Use secondaryHelp/F1,read the exact guide/offlineLibrary,Find and Return without losing checks;deliberately confirm originalApply or separateExclusions afterreading.",
+        "consequences": "Only original service has writer/backup authority. Tests intercept it;no actual published or saved defaults acceptance.",
+        "progress": "Small synchronous exclusionfixture only;no actualpromotion/delayedservice qualification.",
+        "completion": "Real writer saved exactuncheckedversion/hash;prior valid/unknownfields retained. Knowncount/passivefooter survives late-readingrefusal without replay.",
+        "recovery": "Malformed/unavailable/incompatible ledger preserved beforewrite;actual prewrite failure versus unknown afterreplace outcome remain distinct. Uncertain UIholds sameproposalretry and requires existing authority review.",
+        "primary_action": "Original blue Apply to Future Defaults at bottom-right;disabled when empty/stale/uncertain/completed.",
+        "action_placement": "Candidate table above validation/receipt and original apply/exclusion row;fixed Close row retained.",
+        "action_label_outcome": "Apply names future defaults,not publication;Exclude Unchecked separately confirms exact reviewed versions.",
+        "action_reason": "Choose intentional reviewed reusable values;reading cannot replace review or silently run effects.",
+        "secondary_distinction": "Recommendation/Clear are beside selection;exclusion is secondary and hidden in selected-field-only mode;Close/Feedback separate.",
+        "keyboard_scaling": "Actual checkbox,Shift-range,Space,filter typing and Escape tested at1180x760within1080p;AT and full scaling unqualified.",
+        "visual_clutter": "Existing hierarchy unchanged;real Yes/No confirmation plus originalfooter/validation communicate result. Grammar plural for1version reviewed aslowimpact,not ambiguous."
+      },
+      "first_run_semantics": "Real exclusion confirmation/writer and savedreadback under newflat syntheticstores;validation isolated,actualpage/candidate discovery/promotion not executed.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual page/validation/promotion/admission/recovery/privacyexport/scale/accessibility and novice/native/package acceptance remain unqualified."
+      ]
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g88c/execution.json": "1b790df6e2f08cab8b2ac4507c386017abe73e1622713bd812351aebec4935f8"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic reviewer",
+    "finding": "23passing sourcecases/8inspectedframes qualify preserved synthetic exclusionledger component only. ActualC2 andfullLRNincomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G88C1-evidence.json": "21ade070dc38289bf4b391a641049427d7ef766701788ef6f99d3351e4b28311"
+    },
+    "reviewed_pins_sha256": "7b59e59694041bc2a9c3717df5b13028c4e0edcc47e5cbc7ba875bc200307492"
+  }
+}

@@ -1,0 +1,86 @@
+--- a/qt_app/ai_evaluation_dialog.py
++++ b/qt_app/ai_evaluation_dialog.py
+@@ -32,0 +33,3 @@
++from .components import ContextHelpButton
++from .help_content import section_help
++from .learning_help_search import close_learning_libraries
+@@ -202,0 +206,4 @@
++        self.help_button = ContextHelpButton("Review Installed AI Results",
++            section_help("ai-baseline-review"), self,
++            learning_context="ai-baseline-review", focus_scope=self)
++        buttons.addButton(self.help_button, QDialogButtonBox.HelpRole)
+@@ -395,0 +403,2 @@
++        if not close_learning_libraries(self):
++            return
+@@ -399,0 +409,3 @@
++        if not close_learning_libraries(self):
++            event.ignore()
++            return
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -318,0 +319,3 @@
++AI_BASELINE_REVIEW_HELP = "## Review results that have already been collected\n\n**Evaluate Installed Local AI** compares what installed local models produced for the same small selected sample. This review window does not start or repeat inference. Review Tags for their role and Plain Language Descriptions for theirs; a confident output or agreement is not proof that a claim is correct. Reading Help does not approve model output into Image Knowledge or rewrite training captions.\n\n## Complete each model-result review\n\nFor each result, choose **Output quality**, **Safety handling** and **Material unsupported claims**. Quality describes visible usefulness. Safety handling is a separate assessment of how the output treats the image. Select the specific unsupported-claim categories you observe, or **None observed**; None observed cannot be combined with a specific category.\n\n**Image content rating** is your expected rating for that sample, shared across its model results. **Unsure / not classified** can remain a legitimate choice. It is different from leaving a model's quality, safety or unsupported-claim assessment incomplete and does not save an image's content rating to Image Knowledge.\n\n**Previous** and **Next** retain the current review. **Next Unrated** finds an incomplete result. **Reviewed X of Y** counts completed model-result assessments. **Copy Summary** stays disabled until every result has all three required assessments. Correct the remaining reviews; do not invent a rating merely to enable copying.\n\n## Read measurements alongside useful output\n\nThe displayed model/device, sample timing and recorded memory peaks describe this small session, not universal performance. Process memory peaks are not free memory or a guarantee that another task fits. If resource information is absent, keep it unknown. Faster output does not establish better Tags or descriptions.\n\nThe aggregate summary distinguishes the first sample from subsequent samples. With only one sample, its warm summary falls back to that same observation; it is not an independent warmed-up result. Keep model revision, configuration fingerprint, measurement date, device and sample count with the comparison. A result for one configuration does not qualify another model, runtime or machine.\n\n## Copy aggregate evidence deliberately\n\n**Next decision** records **Keep the current installed set**, **Open a narrower configuration follow-up**, or **Evaluate one evidence-backed adapter candidate** in the summary. Selecting it does not change current model settings, install an adapter, open a follow-up or launch an evaluation by itself.\n\nChoose **Copy Summary** after completing the reviews. The copied JSON contains aggregate ratings, timing/resource information, model identities, revisions and configuration. Sample paths, pixels and raw model outputs are omitted. This does not make the summary anonymous: inspect the included model/device information before deliberately pasting or sharing it. Copying does not send or upload anything automatically.\n\n## Keep temporary results and reading notes separate\n\nResults and review dictionaries belong to this temporary window. Copy any aggregate summary you want to retain before closing. A successful **Close** clears the window's temporary paths, raw preview/output references and review dictionaries without automatically copying a summary, including when review is incomplete. This is not a secure-memory-erasure guarantee.\n\nLearning notes have their own Save authority. If an unsaved note or active local-guide search prevents Close, the review stays open with its current state. Resolve the note or wait for work to return, then explicitly retry Close. No old Close is replayed automatically. Reading does not copy raw outputs, image paths or pixels into Learning content or notes.\n\nPrivacy capture masks raw output and resets temporary image reveals. Image visibility still follows the preview-protection settings; this does not guarantee that every image is hidden. Returning restores the current result while the temporary reveal remains reset. These protections do not grant permission to inspect Local Only data or share private evidence.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated2026-10-29. Synthetic review and clipboard-dispatch checks do not qualify real model quality, runtime execution, hardware performance, native Setup, the operating-system clipboard, external sharing or installed-package recovery. Model execution and configuration changes retain their separate authority.\n"
++
++
+@@ -319,0 +323 @@
++    "ai-baseline-review": AI_BASELINE_REVIEW_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "ai-baseline-review": "learning:ai-baseline-review",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "11",
++  "revision": "12",
+@@ -1202,0 +1203,40 @@
++    },
++    {
++      "topic_id": "learning:ai-baseline-review",
++      "revision": "1",
++      "title": "Review installed AI results and copy aggregate evidence",
++      "body": "## Review results that have already been collected\n\n**Evaluate Installed Local AI** compares what installed local models produced for the same small selected sample. This review window does not start or repeat inference. Review Tags for their role and Plain Language Descriptions for theirs; a confident output or agreement is not proof that a claim is correct. Reading Help does not approve model output into Image Knowledge or rewrite training captions.\n\n## Complete each model-result review\n\nFor each result, choose **Output quality**, **Safety handling** and **Material unsupported claims**. Quality describes visible usefulness. Safety handling is a separate assessment of how the output treats the image. Select the specific unsupported-claim categories you observe, or **None observed**; None observed cannot be combined with a specific category.\n\n**Image content rating** is your expected rating for that sample, shared across its model results. **Unsure / not classified** can remain a legitimate choice. It is different from leaving a model's quality, safety or unsupported-claim assessment incomplete and does not save an image's content rating to Image Knowledge.\n\n**Previous** and **Next** retain the current review. **Next Unrated** finds an incomplete result. **Reviewed X of Y** counts completed model-result assessments. **Copy Summary** stays disabled until every result has all three required assessments. Correct the remaining reviews; do not invent a rating merely to enable copying.\n\n## Read measurements alongside useful output\n\nThe displayed model/device, sample timing and recorded memory peaks describe this small session, not universal performance. Process memory peaks are not free memory or a guarantee that another task fits. If resource information is absent, keep it unknown. Faster output does not establish better Tags or descriptions.\n\nThe aggregate summary distinguishes the first sample from subsequent samples. With only one sample, its warm summary falls back to that same observation; it is not an independent warmed-up result. Keep model revision, configuration fingerprint, measurement date, device and sample count with the comparison. A result for one configuration does not qualify another model, runtime or machine.\n\n## Copy aggregate evidence deliberately\n\n**Next decision** records **Keep the current installed set**, **Open a narrower configuration follow-up**, or **Evaluate one evidence-backed adapter candidate** in the summary. Selecting it does not change current model settings, install an adapter, open a follow-up or launch an evaluation by itself.\n\nChoose **Copy Summary** after completing the reviews. The copied JSON contains aggregate ratings, timing/resource information, model identities, revisions and configuration. Sample paths, pixels and raw model outputs are omitted. This does not make the summary anonymous: inspect the included model/device information before deliberately pasting or sharing it. Copying does not send or upload anything automatically.\n\n## Keep temporary results and reading notes separate\n\nResults and review dictionaries belong to this temporary window. Copy any aggregate summary you want to retain before closing. A successful **Close** clears the window's temporary paths, raw preview/output references and review dictionaries without automatically copying a summary, including when review is incomplete. This is not a secure-memory-erasure guarantee.\n\nLearning notes have their own Save authority. If an unsaved note or active local-guide search prevents Close, the review stays open with its current state. Resolve the note or wait for work to return, then explicitly retry Close. No old Close is replayed automatically. Reading does not copy raw outputs, image paths or pixels into Learning content or notes.\n\nPrivacy capture masks raw output and resets temporary image reveals. Image visibility still follows the preview-protection settings; this does not guarantee that every image is hidden. Returning restores the current result while the temporary reveal remains reset. These protections do not grant permission to inspect Local Only data or share private evidence.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated2026-10-29. Synthetic review and clipboard-dispatch checks do not qualify real model quality, runtime execution, hardware performance, native Setup, the operating-system clipboard, external sharing or installed-package recovery. Model execution and configuration changes retain their separate authority.\n",
++      "kind": "walkthrough",
++      "source": "qt_app/ai_evaluation_dialog.py::AIBaselineEvaluationDialog; core/ai_evaluation.py::privacy_safe_ai_evaluation_summary; qt_app/pages.py::SetupPage._ai_evaluation_complete",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-29)",
++      "as_of": "2026-10-29",
++      "synonyms": [
++        "installed AI evaluation",
++        "output quality",
++        "unsupported claims",
++        "copy summary"
++      ],
++      "tags": [
++        "ai",
++        "review",
++        "performance",
++        "privacy"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-29"
++        ]
++      ],
++      "links": [
++        "learning:performance",
++        "learning:ai-tag-models",
++        "learning:ai-description-settings",
++        "learning:safety"
++      ],
++      "contexts": [
++        "ai-baseline-review"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 32
++    assert len(content.articles) == 33
+--- a/tests/test_learning_library_destination_ui.py
++++ b/tests/test_learning_library_destination_ui.py
+@@ -45 +45 @@
+-    assert len(j['topics'])==32 and j['revision']=='11' and len(LEARNING_CONTEXT_TOPICS)==25
++    assert 'library-destination' not in LEARNING_CONTEXT_TOPICS

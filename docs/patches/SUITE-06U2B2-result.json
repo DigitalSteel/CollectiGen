@@ -1,0 +1,49 @@
+{
+  "id": "SUITE-06U2B2",
+  "phase": "Implement",
+  "status": "done_source_component",
+  "baseline": "0e0c5735c76013ede5dfacb95a23bfc4051cb47e",
+  "public_commit": "533a43bf74a1201b052e93b2fbc09414fb7d97c9",
+  "remote": "https://github.com/DigitalSteel/CollectiGen.git",
+  "branch": "codex/reader-host-identity-20261026",
+  "remote_readback_matches": true,
+  "source_pins": {
+    "suite_core/encyclopedia/catalog_ui.py": "cbe02f9bec2a0efb2d7f6a9dd5d2a0598071d08756b5f342ccb423c60ee3282c",
+    "suite_core/encyclopedia/WHATS_NEW.md": "4076cd94e1b70226ee6b480fdc13d87a0e20146828d4c40e14dc9bad2b3ab40d",
+    "tests/test_encyclopedia_catalog_creation_ui.py": "fceeaa73ab465983d3c00cd734e271955121cad53790eb6ac768e195c5496d6f"
+  },
+  "recovery_pins": {
+    "suite_core/encyclopedia/catalog_ui.py": "0d6af318e2467ae3e9b719d5cabefda37408741288137b006ee516c896917919",
+    "suite_core/encyclopedia/WHATS_NEW.md": "bfaefd49d2a8caba62625c268e4cdc434e023acf32ce6ea73302d6c24b0acaed",
+    "tests/test_encyclopedia_catalog_creation_ui.py": "842004aa09536b8d02fee6a9590d7f051a8d0b97535c5d221a7e1751f3361faf"
+  },
+  "recovery": "Exact pre-edit files retained and verified against pre-edit pins; baseline commit retained. Scoped source revert needs no user-data restore.",
+  "checks": {
+    "distinct_passed": 48,
+    "unresolved_in_selected_checks": 0,
+    "results": {
+      "focused-results.xml": "169961f9eed42fe388ff9a837cf3ab6f03054e06aa7342460b01d7f41d0b2486",
+      "handoff-results.xml": "a3fb2fbf4d264a69bf50b05c8c10dbf5093829a56577949f118142cf7f58cb5d"
+    },
+    "coverage": "20 native UI and20 export UI cases,5 transitions,1 original Close drain,2 creation-to-native-open/saved-reopen routes. Synthetic original controls at both themes and720p/1080p.",
+    "reused_limits": "24 baseline fake-Qt hosted-example setup errors remain under U2D; not rerun, resolved or counted as passes."
+  },
+  "product_fit": "Clear native read liveness reuses B1 feedback, original worker, accepted-source generations and safe cancellation/Close; no new data authority.",
+  "source_review": "docs/patches/SUITE-06U2B2-source-review.json",
+  "source_review_validation": "accepted source_component",
+  "evidence_root": "D:\\CollectiGen-Dev\\.tmp\\suite06u2b2-20261027",
+  "ci": {
+    "statuses": 0,
+    "check_runs": 0,
+    "workflow_runs": 0,
+    "meaning": "No registered CI observed; no CI pass inferred."
+  },
+  "update_check": "up_to_date26.1021.31345 build21828",
+  "limits": [
+    "No rebuilt Windows package or native binary acceptance",
+    "No novice study or real-library scale/speed claim",
+    "Whole first-database journey remains partial",
+    "U2C loaded density and U2D mock parity remain open"
+  ],
+  "next": "SUITE-06U2D Plan"
+}

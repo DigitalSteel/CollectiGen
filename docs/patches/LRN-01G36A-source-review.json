@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "journey_id": "image-tag-maintenance-reading-lifetime",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/image_identity_correction_widget.py": "42b595239c0619ad2f4a5e020326054426fe6c7d5d16a4230dbeadc2ca64e3e2",
+    "qt_app/dataset_page.py": "c8a8ad8471821ee151f4b95804c93c40d71eafb3815f500e291c941bf7832b58",
+    "tests/test_learning_image_tag_maintenance_lifetime.py": "aa2c1e158c1396bfc11994fba93efcd4ed35c6535650b95ed360f27142a4af7e",
+    "tests/test_image_identity_correction_ui.py": "990eeccdc4f532becce834ea85e4ff2e116decc27f3bbb0592ab724c2b7c6940",
+    "tests/test_image_identity_correction.py": "fd639fc1ff2ffe9bd5f381adf7d87a9c28fdf0b2596de3f4da66cf7d2fa83c5f",
+    "tests/test_history_identity_correction.py": "69dd0837f40ee0d0fd52aa80a955f5dfc635ffa456f3f9874f54689ee5466bf2",
+    "core/image_identity_correction.py": "d7a523fa2b2c51abffcc2b2377c491558bd1ed61de88ba49927d2195ff5e6681",
+    "qt_app/history_workflow.py": "7ac8e03412c59ea2b1249e8f69c13b9d5190f2cd3d9df65c62e7aabd0a4be8ed",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_help_search.py": "1e836544ef8778582648e561f27d57d021923961c5a281cbe07fc23d0fe47b49",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "resources/learning/bundled_topics.json": "7d786e343672a93bde7277c75a027641aa16e69fbbe6b1248c505517cc11c505",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    ".tmp/lrn-full/g36a/capture_final3.py": "c21fc0f7836d882c231a7ee432a11262e21820c0dd551dda6fa233d76592a88c"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G36A-integration.patch": "b78796ef0ccab13dc5ad4e2ea078b4786f77f0cb63d7f5f844f27546cb0df74a"
+  },
+  "states": [
+    {
+      "name": "dark-maintenance",
+      "capture_pins": {
+        ".tmp/lrn-full/g36a/visual03/captures/dark-maintenance/01_note_refuses_close.png": "b3445670508bfbd656dcaf776acdbb2b813f5bed18a2f33e67527e1972ee0a85",
+        ".tmp/lrn-full/g36a/visual03/captures/dark-maintenance/02_same_checked_scope_after_reading.png": "3076271fcb5406f36b1da1ace460a0c97aca88eb3286654ff9ba81a0e8f577dd"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080 logical Windows,DPR2,Segoe UI10",
+      "answers": {
+        "purpose": "Retain maintenance scope/choices while reading a local guide,note or running search.",
+        "terms": "Stock Learning wording stays separate from Image Knowledge. Fixture-only guide is not the G36B maintenance article.",
+        "next_action": "Finish/Save Note or cancel search,then deliberately retry the intended maintenance action.",
+        "consequences": "Refusal does not capture history,dispatch a new check,open another editor or replace scope. Authorized native callbacks/cancellation remain unchanged.",
+        "progress": "Delayed local search shows phase/scope,elapsed text,unknown-total moving activity and stopping feedback. Native latency qualification remains open.",
+        "completion": "Reading completion releases existing owner drain and refreshes controls;no action replay.",
+        "recovery": "Same checked preview/exact history target retained. Temporary note saved before release;source inverse/forward patch verified.",
+        "primary_action": "Save Note while dirty;Cancel Search during search;Check Matching Images before a preview;Apply checked subset after reviewing exact result.",
+        "action_placement": "Existing fixed actions/status and stock Library/search reused;no layout redesign.",
+        "action_label_outcome": "Reading refusal and later release explicitly explain retry;no misleading promise of a completed correction.",
+        "action_reason": "Retain independent notes and physically active search before retirement or a new external effect.",
+        "secondary_distinction": "History/editor/Close remain separate;fixture Help only demonstrates prerequisite ownership.",
+        "keyboard_scaling": "Source Windows at1920x1080 logical,DPR2,Segoe UI10;Escape/Close component checks. Borrowed F1 belongs to G36B.",
+        "visual_clutter": "Existing split result/detail and footer reused. Dense technical introduction and shared indicator contrast remain preexisting guide/UI review work,not silently accepted."
+      },
+      "first_run_semantics": "Fixture-only stock Help. Real exact maintenance entry/guide remains G36B;no original-host claim.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Existing BUG-325 shared indicator contrast and exact maintenance terminology/entry not accepted in this prerequisite."
+      ]
+    },
+    {
+      "name": "light-maintenance",
+      "capture_pins": {
+        ".tmp/lrn-full/g36a/visual03/captures/light-maintenance/01_note_refuses_close.png": "dda3540a280f4f31eb9f41afe5b31c174cad756f6415a9be64c71b6b840c95ed",
+        ".tmp/lrn-full/g36a/visual03/captures/light-maintenance/02_same_checked_scope_after_reading.png": "7d242fa5b29de012ae02aed735f8e4cfcda2566be68117d999574d4daed322fc"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080 logical Windows,DPR2,Segoe UI10",
+      "answers": {
+        "purpose": "Retain maintenance scope/choices while reading a local guide,note or running search.",
+        "terms": "Stock Learning wording stays separate from Image Knowledge. Fixture-only guide is not the G36B maintenance article.",
+        "next_action": "Finish/Save Note or cancel search,then deliberately retry the intended maintenance action.",
+        "consequences": "Refusal does not capture history,dispatch a new check,open another editor or replace scope. Authorized native callbacks/cancellation remain unchanged.",
+        "progress": "Delayed local search shows phase/scope,elapsed text,unknown-total moving activity and stopping feedback. Native latency qualification remains open.",
+        "completion": "Reading completion releases existing owner drain and refreshes controls;no action replay.",
+        "recovery": "Same checked preview/exact history target retained. Temporary note saved before release;source inverse/forward patch verified.",
+        "primary_action": "Save Note while dirty;Cancel Search during search;Check Matching Images before a preview;Apply checked subset after reviewing exact result.",
+        "action_placement": "Existing fixed actions/status and stock Library/search reused;no layout redesign.",
+        "action_label_outcome": "Reading refusal and later release explicitly explain retry;no misleading promise of a completed correction.",
+        "action_reason": "Retain independent notes and physically active search before retirement or a new external effect.",
+        "secondary_distinction": "History/editor/Close remain separate;fixture Help only demonstrates prerequisite ownership.",
+        "keyboard_scaling": "Source Windows at1920x1080 logical,DPR2,Segoe UI10;Escape/Close component checks. Borrowed F1 belongs to G36B.",
+        "visual_clutter": "Existing split result/detail and footer reused. Dense technical introduction and shared indicator contrast remain preexisting guide/UI review work,not silently accepted."
+      },
+      "first_run_semantics": "Fixture-only stock Help. Real exact maintenance entry/guide remains G36B;no original-host claim.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Existing BUG-325 shared indicator contrast and exact maintenance terminology/entry not accepted in this prerequisite."
+      ]
+    },
+    {
+      "name": "dark-maintenance-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g36a/visual03/captures/dark-maintenance-search/01_delayed_local_search.png": "8709b154a938c8043fee3fff4854452d75521ff444c4cec30a966c784292343d",
+        ".tmp/lrn-full/g36a/visual03/captures/dark-maintenance-search/02_cancelling_retained_search.png": "9b6d05c3ddd04d04f2cd4224444a2a0376d7f18f88f3d19748a9c7183f66e86e",
+        ".tmp/lrn-full/g36a/visual03/captures/dark-maintenance-search/03_retained_owner_no_replay.png": "1c63514dd2ef6b948e45c039f3c19e8c89506cb680c6b18093fa2834bf57964b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080 logical Windows,DPR2,Segoe UI10",
+      "answers": {
+        "purpose": "Retain maintenance scope/choices while reading a local guide,note or running search.",
+        "terms": "Stock Learning wording stays separate from Image Knowledge. Fixture-only guide is not the G36B maintenance article.",
+        "next_action": "Finish/Save Note or cancel search,then deliberately retry the intended maintenance action.",
+        "consequences": "Refusal does not capture history,dispatch a new check,open another editor or replace scope. Authorized native callbacks/cancellation remain unchanged.",
+        "progress": "Delayed local search shows phase/scope,elapsed text,unknown-total moving activity and stopping feedback. Native latency qualification remains open.",
+        "completion": "Reading completion releases existing owner drain and refreshes controls;no action replay.",
+        "recovery": "Same checked preview/exact history target retained. Temporary note saved before release;source inverse/forward patch verified.",
+        "primary_action": "Save Note while dirty;Cancel Search during search;Check Matching Images before a preview;Apply checked subset after reviewing exact result.",
+        "action_placement": "Existing fixed actions/status and stock Library/search reused;no layout redesign.",
+        "action_label_outcome": "Reading refusal and later release explicitly explain retry;no misleading promise of a completed correction.",
+        "action_reason": "Retain independent notes and physically active search before retirement or a new external effect.",
+        "secondary_distinction": "History/editor/Close remain separate;fixture Help only demonstrates prerequisite ownership.",
+        "keyboard_scaling": "Source Windows at1920x1080 logical,DPR2,Segoe UI10;Escape/Close component checks. Borrowed F1 belongs to G36B.",
+        "visual_clutter": "Existing split result/detail and footer reused. Dense technical introduction and shared indicator contrast remain preexisting guide/UI review work,not silently accepted."
+      },
+      "first_run_semantics": "Fixture-only stock Help. Real exact maintenance entry/guide remains G36B;no original-host claim.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Existing BUG-325 shared indicator contrast and exact maintenance terminology/entry not accepted in this prerequisite."
+      ]
+    },
+    {
+      "name": "light-maintenance-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g36a/visual03/captures/light-maintenance-search/01_delayed_local_search.png": "20640027f1f74e2f38ce54c375cc45b80f1c476728d6cc742d318a981ce744fb",
+        ".tmp/lrn-full/g36a/visual03/captures/light-maintenance-search/02_cancelling_retained_search.png": "12fa42522cc5467be940e32e151a80867995a95c68b44d95b1ad8fa6c97b206e",
+        ".tmp/lrn-full/g36a/visual03/captures/light-maintenance-search/03_retained_owner_no_replay.png": "f2f045b91e5c81f0275ad969075ded277d708cfa27deb4e125af3d028ced573f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080 logical Windows,DPR2,Segoe UI10",
+      "answers": {
+        "purpose": "Retain maintenance scope/choices while reading a local guide,note or running search.",
+        "terms": "Stock Learning wording stays separate from Image Knowledge. Fixture-only guide is not the G36B maintenance article.",
+        "next_action": "Finish/Save Note or cancel search,then deliberately retry the intended maintenance action.",
+        "consequences": "Refusal does not capture history,dispatch a new check,open another editor or replace scope. Authorized native callbacks/cancellation remain unchanged.",
+        "progress": "Delayed local search shows phase/scope,elapsed text,unknown-total moving activity and stopping feedback. Native latency qualification remains open.",
+        "completion": "Reading completion releases existing owner drain and refreshes controls;no action replay.",
+        "recovery": "Same checked preview/exact history target retained. Temporary note saved before release;source inverse/forward patch verified.",
+        "primary_action": "Save Note while dirty;Cancel Search during search;Check Matching Images before a preview;Apply checked subset after reviewing exact result.",
+        "action_placement": "Existing fixed actions/status and stock Library/search reused;no layout redesign.",
+        "action_label_outcome": "Reading refusal and later release explicitly explain retry;no misleading promise of a completed correction.",
+        "action_reason": "Retain independent notes and physically active search before retirement or a new external effect.",
+        "secondary_distinction": "History/editor/Close remain separate;fixture Help only demonstrates prerequisite ownership.",
+        "keyboard_scaling": "Source Windows at1920x1080 logical,DPR2,Segoe UI10;Escape/Close component checks. Borrowed F1 belongs to G36B.",
+        "visual_clutter": "Existing split result/detail and footer reused. Dense technical introduction and shared indicator contrast remain preexisting guide/UI review work,not silently accepted."
+      },
+      "first_run_semantics": "Fixture-only stock Help. Real exact maintenance entry/guide remains G36B;no original-host claim.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Existing BUG-325 shared indicator contrast and exact maintenance terminology/entry not accepted in this prerequisite."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-maintenance-search",
+      "progress_mode": "indeterminate",
+      "responsiveness": "tests/test_learning_image_tag_maintenance_lifetime.py::test_real_delayed_search_drain_cancel_and_no_replay",
+      "cancellation": "tests/test_learning_image_tag_maintenance_lifetime.py::test_real_delayed_search_drain_cancel_and_no_replay",
+      "failure_retry": "tests/test_learning_image_tag_maintenance_lifetime.py::test_real_delayed_search_drain_cancel_and_no_replay",
+      "completion": "tests/test_learning_image_tag_maintenance_lifetime.py::test_real_delayed_search_drain_cancel_and_no_replay",
+      "phase_scope_before_wait": "Searching local Help / All local guides before wait",
+      "elapsed_evidence": "Captured Elapsed0s during deliberate held worker;no throughput claim.",
+      "activity_evidence": "Moving stock indicator in search/stopping captures;no invented total",
+      "reviewed_state": "dark-maintenance-search",
+      "progress_evidence": "Captured search phase/scope,elapsed text,indeterminate activity and responsive cancellation before physical drain."
+    }
+  ],
+  "untested_states": [
+    "Actual Dataset/Dashboard/Encyclopedia original entry and future exact guide/F1;native writer/history/data rollback;packaged/global Close;independent novice and shared BUG-325 acceptance."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/visual heuristic;no novice study",
+    "finding": "44 focused passes including31 new cases;4 Windows cases/10 inspected captures. Frozen source prerequisite implemented;full journey remains partial.",
+    "report_pins": {
+      ".tmp/lrn-full/g36a/source-recovery.json": "37ae7534d1adc9de7b450e37f18c58974b59c64a9b4edf047cfbf9c156fc28aa"
+    },
+    "reviewed_pins_sha256": "971aed5290c2f70951395e3cc36d48d92eb7238c0339a8d44743a9471d9d9f2a"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g36a/execution.json": "fb52f5968f816f2a436c71c4af283a0f215bb44e8c1e53320e194c247ceb0f48"
+  },
+  "self_review": {
+    "widget_existing_methods_changed": [
+      "__init__",
+      "_build_ui",
+      "_edit_matching_image",
+      "_return_from_matching_images",
+      "_review_matching_removed_tags",
+      "apply_matching_corrections",
+      "has_active_background_work",
+      "open_scope",
+      "request_background_shutdown",
+      "undo_matching_correction"
+    ],
+    "widget_native_retry_and_terminal_methods": "AST identical",
+    "Dataset": "raw bytes outside two owned classes identical;all existing deferred methods AST identical;dirty Dataset shutdown excluded",
+    "cohort": "unchanged51 topics/revision30;no guide/content increment"
+  },
+  "retained_failures": [
+    "Initial fixture lacked settings;fixed generated fixture.",
+    "affected-01 referenced nonexistent old test path;no tests ran. Correct exact modules retained in final.",
+    "visual01 delivered queued callback after QObject deletion;context-bound timer and destruction regression test fixed it.",
+    "lifetime-03 teardown touched intentionally deleted timer;fixture now respects physical destruction.",
+    "visual02 showed stale finish-reading text after release;fixed owned feedback and asserted it;visual03 clean."
+  ],
+  "incidental_findings": [
+    {
+      "state": "dark-maintenance checked indicator",
+      "severity": "Medium selection/accessibility clarity",
+      "finding": "Existing dark mark contrast matches BUG-325.",
+      "disposition": "Deduplicated to UI-06/shared-theme owner;dirty theme reference-only;no acceptance claimed."
+    },
+    {
+      "state": "maintenance introduction/fixture Help",
+      "severity": "Guide readiness",
+      "finding": "Dense technical terms and no exact production Help remain.",
+      "disposition": "Already frozen G36B;no scope expansion."
+    },
+    {
+      "state": "visual02 released reading footer",
+      "severity": "S3 feedback clarity",
+      "finding": "Finish reading persisted after release despite enabled actions.",
+      "disposition": "Fixed only owned release feedback;final component/visual rerun passed."
+    }
+  ],
+  "limits": "Source only. No Dataset/Root/native trial/retained fixtures/Local Only/private audit/deployment/export/push/CI. Existing composition/recovery/package gates remain;G36A unchecked for remaining Evaluate."
+}

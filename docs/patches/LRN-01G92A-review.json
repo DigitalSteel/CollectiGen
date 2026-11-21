@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "journey_id": "model-cache-reading-completion",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/model_cache_dialog.py": "268257365a2a8c9d345704c2c91fab9bf620c4e0bc0f170478c7f92386e19712",
+    "tests/test_learning_model_cache_completion_ui.py": "cafe18224b4c30a6ae7e47a57e614bd4a04ce87982e3adf54b4f1da993b69a9c",
+    "qt_app/learning_help_search.py": "412eb1f1777141c2e079c024cb26429c978ab6e99caa94d01f8aaddce72a41f4",
+    "core/model_cache.py": "1c3b1d4f6b1106a94a6f1fdd5900e6235b9b0b60d4d6ad017aaae1bddb5172f1",
+    "core/model_use_leases.py": "206542ca66dbd6a120a92ab86dc5999cbfcd13ba2252e661139e31c3385e1c90",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g92a/label-captures/dark-cache-completion/01_reading_hold.png": "a07a6b7d2aea3f4a5ecfb5733d967ed2bf787860191a6cc67962741871b67138",
+    ".tmp/lrn-full/g92a/label-captures/dark-cache-completion/02_controlled_stop.png": "ddc042089853a1fe832ccc9401c507904415f23bd07718c450cd91c600db8bba",
+    ".tmp/lrn-full/g92a/label-captures/light-cache-completion/01_reading_hold.png": "7bae96070041cdd698a8dbc40aeb35b23a3c0d94d37fd2b6a66ddf773a81d3ee",
+    ".tmp/lrn-full/g92a/label-captures/light-cache-completion/02_controlled_stop.png": "3791ded1c0169aee9f59a05261a7d05e58f7982be767344e6346c5a1dadda4b9"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Refusing reading and controlled stop/light and dark",
+      "capture_pins": {
+        ".tmp/lrn-full/g92a/label-captures/dark-cache-completion/01_reading_hold.png": "a07a6b7d2aea3f4a5ecfb5733d967ed2bf787860191a6cc67962741871b67138",
+        ".tmp/lrn-full/g92a/label-captures/dark-cache-completion/02_controlled_stop.png": "ddc042089853a1fe832ccc9401c507904415f23bd07718c450cd91c600db8bba",
+        ".tmp/lrn-full/g92a/label-captures/light-cache-completion/01_reading_hold.png": "7bae96070041cdd698a8dbc40aeb35b23a3c0d94d37fd2b6a66ddf773a81d3ee",
+        ".tmp/lrn-full/g92a/label-captures/light-cache-completion/02_controlled_stop.png": "3791ded1c0169aee9f59a05261a7d05e58f7982be767344e6346c5a1dadda4b9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1080x760 source constructor/protocol within1080p/light and dark",
+      "answers": {
+        "purpose": "Retain independent reading before cache cancellation or return.",
+        "terms": "Status names Cancel Safely/Back to Models and distinguishes closing from recovery/undo;full cache/pin terminology remains B.",
+        "next_action": "Finish/save reading then deliberately retry actual visible control.",
+        "consequences": "No result/cancellation during refusal;controlled task marker stays owned;no real cache effect was executed.",
+        "progress": "Controlled stop shows original status only;original bind_job_progress bypassed by fixture,so no actual latency/progress/drain inference.",
+        "completion": "One controlled result/async callback;idle parent True return;normal closing-task callback remains skipped without replay.",
+        "recovery": "After returned work,review recorded state before another operation;real core recovery remains C.",
+        "primary_action": "Back to Models returns only when reading/task settle;Cancel Safely requests cancellation without releasing the task.",
+        "action_placement": "Original bottom status and cancellation/return controls remain visible.",
+        "action_label_outcome": "Messages now name the exact visible labels.",
+        "action_reason": "Avoid hiding reading or work ownership and avoid replaying preparation-ready behavior after cancellation.",
+        "secondary_distinction": "Existing reload/setup/file-preview controls remain original;their new-intent reading guards and guide are B.",
+        "keyboard_scaling": "All result routes tested;1080x760 light/dark within1080p;DPI/AT/native unqualified.",
+        "visual_clutter": "No added controls or layout rewrite. Existing empty synthetic table,tab terminology and decision hierarchy await B;A is only protocol evidence."
+      },
+      "first_run_semantics": "Unloaded synthetic constructor and controlled task only;no actual cache state or successful copy is implied.",
+      "verdict": "partial",
+      "confusions": [
+        "Full cache decisions/guide remain B;actual progress/drain/save/recovery remains C."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "No producer or actual task ran. Controlled task values bypass original bind_job_progress;real delay/cancel/progress/drain and saved recovery remain C.",
+  "untested_states": [
+    "B file/declaration/preview/prepare/pin/cleanup/recovery/setup reading/guide routes",
+    "C actual sharedworker/sourceclosure,copy/lease/cleanup/save/recovery and slow-work lifecycle",
+    "D normal Models/companion entry,native/package/AT/DPI/novice;C3A/Root/Reader/fixtures preserved"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g92a/execution.json": "d050616cf3ca6f64e001b385b5222075b32e7b2856b0bd1f90007f20049030ff"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic reviewer",
+    "finding": "23focused passes/4inspectedframes qualify A cancellation/result/continuation protocol only;B/C/D and fullLRN stay incomplete.",
+    "report_pins": {
+      "docs/LEARNING_MODEL_CACHE_READING_PLAN.json": "8725830b1838ccc306f3b2bbfe8da7b89aa6760d397c0d753715fc0724a59256"
+    },
+    "reviewed_pins_sha256": "77c4ca3ad68afa0dbbaa587687f58422a8e03ac285f6ce399219224e4ccb6c64"
+  }
+}

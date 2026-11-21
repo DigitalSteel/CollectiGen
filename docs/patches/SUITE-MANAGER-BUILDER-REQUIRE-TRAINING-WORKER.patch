@@ -1,0 +1,11 @@
+--- a/tools/build_manager_distribution.py
++++ b/tools/build_manager_distribution.py
+@@ -405,6 +405,8 @@
+     require(plan.artifact_sha256 == files['archive']['sha256']
+             and resolved['archive'].stat().st_size == files['archive']['size'],
+             'compiled_baseline_archive_pin_changed')
++    if profile.get('enable_training_baseline') is True:
++        require(plan.training_worker_file_rows(proof) is not None, 'compiled_baseline_training_worker_missing')
+     updater, = (row for row in manager_inventory_json(proof)['files'] if row['path'] == 'Squirrel.exe')
+     require(updater['sha256'] == profile['updater_sha256'], 'compiled_baseline_stock_updater_changed')
+     return checkpoint, child, plan

@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "complete-knowledge-pack-export-reading",
+  "source_pins": {
+    ".tmp/lrn-g89c-caller/component-tree/qt_app/knowledge_pack_actions.py": "90df92b29f3d35088838cefb6a5f077b7d4e66e363eee1b1bd23b5bf14817587",
+    ".tmp/lrn-g89c-caller/component-tree/qt_app/knowledge_pack_dialog.py": "6ed9fab7454a2a58eb92d15beef1b2db366dcd6b38b71d888326dc6177e5134d",
+    ".tmp/lrn-g89c-caller/component-tree/core/knowledge_pack.py": "836874d817721d2a199adbd916bac918f30afef06430ff87fa4e645e7d37cf79",
+    ".tmp/lrn-g89c-caller/component-tree/core/catalog_admission.py": "e2a69cdac9f0d7d72c1186ffc2c35bc1f402957d02562b61bcc024a45444264c",
+    ".tmp/lrn-g89c-caller/component-tree/core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+    ".tmp/lrn-g89c-caller/component-tree/tests/test_knowledge_pack_records.py": "7fb4288554d438549da3d735b757ee5ffe67f8cca4c16993e5ddd4a96cf15514",
+    ".tmp/lrn-g89c-caller/component-tree/tests/test_learning_pack_export_legacy_workflow.py": "7ab3c10b856c557cc5b374630dd6561e707e1f870556f5d2ba645d3b85da1d30",
+    "tests/test_learning_pack_export_saved_caller_ui.py": "de282d938b3088d9d8433be97bf8f5e0469d1f0aefe641d627f8e476f1f1d8b0",
+    ".tmp/lrn-g89c-caller/validate_final.py": "4fd4f73190bf41aaf1af2780844360e1fdb2d38d17481d165c9a3f73058ba06a",
+    ".tmp/lrn-g89c-caller/frozen.json": "577490d799c5d1b9652c75b83ee6e3433d50d6ac2f510774b4011ab85feab9ff",
+    ".tmp/lrn-g89c-caller/source-pins.json": "0f798e8382940d6526d31dc23615f45515e6c02ab62013fd943de74a6675d55a",
+    ".tmp/lrn-g89c-caller/component-tree/_g88_data_guard.py": "2801e2fe4b080480bd518fc5092b28fe28b52a05ff9a57b4e7088c1978a30974",
+    ".tmp/lrn-g89c-caller/component-tree/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb",
+    ".tmp/lrn-g89c-caller/executed-test-source.py": "9750d4f6e58fd39929a7696feac6489128c2779cded48357639c8e7f036e4b20",
+    ".tmp/lrn-g89c-caller/runner-admission-proof.json": "a1ac4b71719ac5e5117d75d90f95252ac0fd6ad54ea2a7504da0b5a1426da1bb"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/dark/00_source_entry.png": "895cd860e550f6d6bcacd6cf63b14cee1b5b27e6a2dc590688079f5b3f0b45d9",
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/dark/01_actual_review.png": "e0c6562159e7eb25f2826baca63c882718dcb80e35825dfd113833adbb9b7834",
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/dark/02_widget_destination.png": "d9983026e98d7d8d7ffe8974d71a58e0897f5ceeea6666be3c4c5bbaea0eabb8",
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/dark/04_parent_saved_completion.png": "6aa15085d91b97ce9eb23b0610dd9d2f9e5a7469b01d628fc7e0a2d7d9e92be9",
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/light/00_source_entry.png": "303f88b1c87ad0c2450773a56f88d4404da6cb1b8fa59660c58a03f04ceee3a8",
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/light/01_actual_review.png": "01089f9a44c64abff471a19eb0441daf32c8d53433a714371c9f5cb56136ed7a",
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/light/02_widget_destination.png": "08574b51cf0597c2d72efc6fd8c887034db513cf7afe07aefb1cca1d6efc2998",
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/light/04_parent_saved_completion.png": "35395536550b7b22a59a1a48c201e9aacbf8d6492d4b48cdd3ad45d9d56b33a3"
+  },
+  "states": [
+    {
+      "name": "00_source_entry",
+      "capture_pins": {
+        ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/dark/00_source_entry.png": "895cd860e550f6d6bcacd6cf63b14cee1b5b27e6a2dc590688079f5b3f0b45d9",
+        ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/light/00_source_entry.png": "303f88b1c87ad0c2450773a56f88d4404da6cb1b8fa59660c58a03f04ceee3a8"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Within1080p,light/dark,original review/Qt widget chooser;generated top-level proxy",
+      "answers": {
+        "purpose": "Review and save the complete generated reusable-Knowledge pack.",
+        "terms": "Complete portable user-layer Knowledge excludes images and built-ins.",
+        "next_action": "Export Pack opens a deliberate local destination;no upload or automatic sharing.",
+        "consequences": "Review,choose filename,Save,then observe original saved footer.",
+        "progress": "Synchronous small generated pack;no scale/recovery timing claim.",
+        "completion": "Original parent displays saved filename and exact ZIP readback succeeds.",
+        "recovery": "Prior six real core failure/destination guards retained; no new restore or reset.",
+        "primary_action": "Original Export Pack distinct from Cancel, then standard chooser Save.",
+        "action_placement": "Existing review action row and stock file-dialog save controls.",
+        "action_label_outcome": "Export Pack names complete review;Save names chosen destination.",
+        "action_reason": "Existing original caller/review/core and stock widget chooser reused.",
+        "secondary_distinction": "Full table details remain available in existing selected-details pane.",
+        "keyboard_scaling": "1000x560 source host,original review and widget chooser within1080p;native/DPI/AT unqualified.",
+        "visual_clutter": "Existing primary hierarchy/status;source proxy is not product navigation."
+      },
+      "first_run_semantics": "Original caller/core and visible Qt controls; no normal Root/Ribbon/native picker or independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "01_actual_review",
+      "capture_pins": {
+        ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/dark/01_actual_review.png": "e0c6562159e7eb25f2826baca63c882718dcb80e35825dfd113833adbb9b7834",
+        ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/light/01_actual_review.png": "01089f9a44c64abff471a19eb0441daf32c8d53433a714371c9f5cb56136ed7a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Within1080p,light/dark,original review/Qt widget chooser;generated top-level proxy",
+      "answers": {
+        "purpose": "Review and save the complete generated reusable-Knowledge pack.",
+        "terms": "Complete portable user-layer Knowledge excludes images and built-ins.",
+        "next_action": "Export Pack opens a deliberate local destination;no upload or automatic sharing.",
+        "consequences": "Review,choose filename,Save,then observe original saved footer.",
+        "progress": "Synchronous small generated pack;no scale/recovery timing claim.",
+        "completion": "Original parent displays saved filename and exact ZIP readback succeeds.",
+        "recovery": "Prior six real core failure/destination guards retained; no new restore or reset.",
+        "primary_action": "Original Export Pack distinct from Cancel, then standard chooser Save.",
+        "action_placement": "Existing review action row and stock file-dialog save controls.",
+        "action_label_outcome": "Export Pack names complete review;Save names chosen destination.",
+        "action_reason": "Existing original caller/review/core and stock widget chooser reused.",
+        "secondary_distinction": "Full table details remain available in existing selected-details pane.",
+        "keyboard_scaling": "1000x560 source host,original review and widget chooser within1080p;native/DPI/AT unqualified.",
+        "visual_clutter": "Existing primary hierarchy/status;source proxy is not product navigation."
+      },
+      "first_run_semantics": "Original caller/core and visible Qt controls; no normal Root/Ribbon/native picker or independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "02_widget_destination",
+      "capture_pins": {
+        ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/dark/02_widget_destination.png": "d9983026e98d7d8d7ffe8974d71a58e0897f5ceeea6666be3c4c5bbaea0eabb8",
+        ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/light/02_widget_destination.png": "08574b51cf0597c2d72efc6fd8c887034db513cf7afe07aefb1cca1d6efc2998"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Within1080p,light/dark,original review/Qt widget chooser;generated top-level proxy",
+      "answers": {
+        "purpose": "Review and save the complete generated reusable-Knowledge pack.",
+        "terms": "Complete portable user-layer Knowledge excludes images and built-ins.",
+        "next_action": "Export Pack opens a deliberate local destination;no upload or automatic sharing.",
+        "consequences": "Review,choose filename,Save,then observe original saved footer.",
+        "progress": "Synchronous small generated pack;no scale/recovery timing claim.",
+        "completion": "Original parent displays saved filename and exact ZIP readback succeeds.",
+        "recovery": "Prior six real core failure/destination guards retained; no new restore or reset.",
+        "primary_action": "Original Export Pack distinct from Cancel, then standard chooser Save.",
+        "action_placement": "Existing review action row and stock file-dialog save controls.",
+        "action_label_outcome": "Export Pack names complete review;Save names chosen destination.",
+        "action_reason": "Existing original caller/review/core and stock widget chooser reused.",
+        "secondary_distinction": "Full table details remain available in existing selected-details pane.",
+        "keyboard_scaling": "1000x560 source host,original review and widget chooser within1080p;native/DPI/AT unqualified.",
+        "visual_clutter": "Existing primary hierarchy/status;source proxy is not product navigation."
+      },
+      "first_run_semantics": "Original caller/core and visible Qt controls; no normal Root/Ribbon/native picker or independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "04_parent_saved_completion",
+      "capture_pins": {
+        ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/dark/04_parent_saved_completion.png": "6aa15085d91b97ce9eb23b0610dd9d2f9e5a7469b01d628fc7e0a2d7d9e92be9",
+        ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/light/04_parent_saved_completion.png": "35395536550b7b22a59a1a48c201e9aacbf8d6492d4b48cdd3ad45d9d56b33a3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Within1080p,light/dark,original review/Qt widget chooser;generated top-level proxy",
+      "answers": {
+        "purpose": "Review and save the complete generated reusable-Knowledge pack.",
+        "terms": "Complete portable user-layer Knowledge excludes images and built-ins.",
+        "next_action": "Export Pack opens a deliberate local destination;no upload or automatic sharing.",
+        "consequences": "Review,choose filename,Save,then observe original saved footer.",
+        "progress": "Synchronous small generated pack;no scale/recovery timing claim.",
+        "completion": "Original parent displays saved filename and exact ZIP readback succeeds.",
+        "recovery": "Prior six real core failure/destination guards retained; no new restore or reset.",
+        "primary_action": "Original Export Pack distinct from Cancel, then standard chooser Save.",
+        "action_placement": "Existing review action row and stock file-dialog save controls.",
+        "action_label_outcome": "Export Pack names complete review;Save names chosen destination.",
+        "action_reason": "Existing original caller/review/core and stock widget chooser reused.",
+        "secondary_distinction": "Full table details remain available in existing selected-details pane.",
+        "keyboard_scaling": "1000x560 source host,original review and widget chooser within1080p;native/DPI/AT unqualified.",
+        "visual_clutter": "Existing primary hierarchy/status;source proxy is not product navigation."
+      },
+      "first_run_semantics": "Original caller/core and visible Qt controls; no normal Root/Ribbon/native picker or independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Small synchronous generated export;no new background operation or whole-scale claim.",
+  "untested_states": [
+    "Normal Rules/Ribbon/Root host entry and Windows native-picker/Close behavior",
+    "Enrolled catalog/current-dirty export helpers and actual private/default portability",
+    "True interrupted recovery/concurrency/scale/independent novice/native/package/publication"
+  ],
+  "status": "partial",
+  "execution_pins": {
+    "docs/patches/LRN-01G89C-caller-ui-execution.json": "8f7e6f14aecaf8b3c468a783f7b788f6e0968e130718a036634e0108d6a0fec6"
+  },
+  "acceptance_finding": {
+    "kind": "independent_review",
+    "reviewer": "Coordinator heuristic;not independent novice study",
+    "finding": "Complete review/real widget destination/actual saved filename connect through original caller/core. Original host/native/enrolled/dirty-source gates remain partial.",
+    "report_pins": {
+      "docs/LEARNING_PACK_SAVED_CALLER_EVALUATION.md": "24cd7c5cc3b5976ea2ee0e93968dd6531a5ae5671d24f0a1ab5dc4e89490b130"
+    },
+    "reviewed_pins_sha256": "baf7e1fd9a54efa24f2c01a5c760abc79d4959f40ab13cd832a3e74e506c88da"
+  }
+}

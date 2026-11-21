@@ -1,0 +1,182 @@
+diff --git a/suite_core/encyclopedia/browser.py b/suite_core/encyclopedia/browser.py
+index e3c02a2..9d0649a 100644
+--- a/suite_core/encyclopedia/browser.py
++++ b/suite_core/encyclopedia/browser.py
+@@ -11 +11 @@ from PySide6.QtWidgets import (
+-    QListWidget, QApplication, QCheckBox, QSizePolicy,
++    QListWidget, QApplication, QCheckBox, QSizePolicy, QFrame,
+@@ -52 +52,3 @@ class EncyclopediaWindow(QMainWindow):
+-        layout.addWidget(QLabel("Find and explore Tags from your selected database. Optional default content is reviewed before importing."))
++        self.subtitle = QLabel("Find and explore Tags from your selected database. Optional default content is reviewed before importing.")
++        self.subtitle.setWordWrap(True)
++        layout.addWidget(self.subtitle)
+@@ -72 +74,12 @@ class EncyclopediaWindow(QMainWindow):
+-        self.empty_hint = QLabel("A tag database stores your tags, categories and edits. Choose Home > Create a database for a new collection, or Home > Open Tag Database to use one you already have. Optional default tags can be reviewed separately.")
++        from suite_core.manager.ui_cards import card_style
++        self.start_card = QFrame(root)
++        self.start_card.setObjectName('visualCard')
++        card_style(self.start_card, compact=True)
++        self.start_body = QVBoxLayout(self.start_card)
++        self.start_body.setContentsMargins(16, 16, 16, 16)
++        self.start_body.setSpacing(10)
++        self.start_heading = QLabel('Start with a tag database')
++        self.start_heading.setObjectName('cardTitle')
++        self.start_heading.setWordWrap(True)
++        self.start_body.addWidget(self.start_heading)
++        self.empty_hint = QLabel()
+@@ -74 +87,4 @@ class EncyclopediaWindow(QMainWindow):
+-        layout.addWidget(self.empty_hint)
++        self.start_body.addWidget(self.empty_hint)
++        layout.addWidget(self.start_card)
++        self._start_limit_active = False
++        self._saved_home_limit = None
+@@ -140,0 +157,4 @@ class EncyclopediaWindow(QMainWindow):
++        for label in (self.start_heading, self.empty_hint, self.status):
++            policy = label.sizePolicy()
++            policy.setVerticalPolicy(QSizePolicy.Minimum)
++            label.setSizePolicy(policy)
+@@ -198,0 +219,35 @@ class EncyclopediaWindow(QMainWindow):
++        self.start_card.setVisible(not selected)
++        self.subtitle.setVisible(selected)
++        if not selected:
++            if not self._start_limit_active:
++                self._saved_home_limit = ('Home' in self.bar.visible_limits, self.bar.visible_limits.get('Home'))
++            self._start_limit_active = True
++            self.bar.visible_limits['Home'] = 2
++            self.empty_hint.setText('A database keeps your tags, categories and edits together. Choose Create a database or Open Tag Database from Home. Optional starter tags can be reviewed separately.')
++        elif self._start_limit_active:
++            existed, value = self._saved_home_limit
++            if existed:
++                self.bar.visible_limits['Home'] = value
++            else:
++                self.bar.visible_limits.pop('Home', None)
++            self._start_limit_active = False
++        # Move the original feedback widgets, never copy their state or create
++        # another progress owner. Loaded native/export delivery restores them.
++        outer = self.centralWidget().layout()
++        for widget in (self.empty_hint, self.status, self.database_activity, self.database_elapsed, self.cancel_work_button):
++            parent = self.centralWidget() if selected else self.start_card
++            if widget.parentWidget() is parent:
++                continue
++            shown = not widget.isHidden()
++            outer.removeWidget(widget)
++            self.start_body.removeWidget(widget)
++            if selected:
++                anchor = self.empty_database_action if widget is self.empty_hint else self.cancel_close_button
++                outer.insertWidget(outer.indexOf(anchor), widget)
++            else:
++                if widget is self.cancel_work_button:
++                    self.start_body.addWidget(widget, 0, Qt.AlignLeft)
++                else:
++                    self.start_body.addWidget(widget)
++            widget.setVisible(shown)
++        self.empty_hint.setVisible(not selected or empty)
+diff --git a/tests/test_encyclopedia_catalog_creation_ui.py b/tests/test_encyclopedia_catalog_creation_ui.py
+index f8eac19..bbd1f6f 100644
+--- a/tests/test_encyclopedia_catalog_creation_ui.py
++++ b/tests/test_encyclopedia_catalog_creation_ui.py
+@@ -14,0 +15 @@ from suite_core.tests.test_encyclopedia import app
++from suite_core.tests.test_encyclopedia_downloaded_defaults import content_font
+@@ -49 +50,2 @@ def command(window, label):
+-def test_visible_create_review_cancel_and_saved_completion(app, tmp_path, monkeypatch, theme, decision):
++@pytest.mark.parametrize('viewport', [(1280, 720), (1920, 1080)])
++def test_visible_create_review_cancel_and_saved_completion(app, tmp_path, monkeypatch, theme, decision, viewport):
+@@ -75 +77 @@ def test_visible_create_review_cancel_and_saved_completion(app, tmp_path, monkey
+-    window.resize(1440, 900)
++    window.resize(viewport[0] - 24, viewport[1] - 64)
+@@ -80 +82 @@ def test_visible_create_review_cancel_and_saved_completion(app, tmp_path, monkey
+-    output = Path(os.environ.get('READER_CREATION_VISIBLE_CAPTURE', str(tmp_path/'captures'))) / (theme+'-'+decision)
++    output = Path(os.environ.get('READER_CREATION_VISIBLE_CAPTURE', str(tmp_path/'captures'))) / (theme+'-'+decision+'-'+str(viewport[0]))
+@@ -90,0 +93 @@ def test_visible_create_review_cancel_and_saved_completion(app, tmp_path, monkey
++    reopened = None
+@@ -113,0 +117 @@ def test_visible_create_review_cancel_and_saved_completion(app, tmp_path, monkey
++        assert window.cancel_work_button.parentWidget() is window.start_card
+@@ -138,0 +143,16 @@ def test_visible_create_review_cancel_and_saved_completion(app, tmp_path, monkey
++            assert not window.start_card.isVisible()
++            assert window.status.parentWidget() is window.centralWidget()
++            assert 'Home' not in window.bar.visible_limits
++            original_id = window.publication.catalog_id
++            window.close()
++            pump(app, lambda: host.executor.closed and not host.executor.close_held)
++            reopened = create_window(settings_path=settings)
++            reopened.resize(viewport[0] - 24, viewport[1] - 64)
++            reopened.show(); app.processEvents()
++            command(reopened, 'Open Tag Database')
++            pump(app, lambda: not reopened.catalog_host.busy and reopened.publication is not None)
++            pump(app, lambda: not reopened.cancel_work_button.isVisible())
++            assert reopened.publication.catalog_id == original_id
++            assert reopened.catalog_host.accepted_source.path == catalog
++            assert not reopened.start_card.isVisible() and reopened.empty_database_action.isVisible()
++            capture('saved-reopen', reopened)
+@@ -154,0 +175,3 @@ def test_visible_create_review_cancel_and_saved_completion(app, tmp_path, monkey
++        if reopened is not None:
++            reopened.close()
++            pump(app, lambda: reopened.catalog_host.executor.closed and not reopened.catalog_host.executor.close_held)
+@@ -161,0 +185,67 @@ def test_visible_create_review_cancel_and_saved_completion(app, tmp_path, monkey
++
++
++@pytest.mark.parametrize('theme', ['light', 'dark'])
++@pytest.mark.parametrize('viewport', [(1280, 720), (1920, 1080)])
++def test_first_database_choices_keep_overflow_keyboard_and_loaded_policy(app, content_font, tmp_path, monkeypatch, theme, viewport):
++    from suite_core.manager.command_bar import CommandBar
++    from suite_core.tests.test_encyclopedia import fixture
++    from suite_core.encyclopedia.publication import encode
++    from suite_core.tests.test_encyclopedia_catalog_ui import click
++    apply_theme(app, theme)
++    original_init = CommandBar.__init__
++    def configured_bar(bar, *args, **kwargs):
++        original_init(bar, *args, **kwargs)
++        bar.visible_limits['Home'] = 4
++    monkeypatch.setattr(CommandBar, '__init__', configured_bar)
++    settings = tmp_path / 'settings.json'
++    window = create_window(settings_path=settings)
++    host = window.catalog_host
++    window.resize(viewport[0] - 24, viewport[1] - 64)
++    output = os.environ.get('READER_FIRST_RUN_CAPTURE')
++    def capture(name):
++        app.processEvents(); window.start_body.activate()
++        for label in (window.start_heading, window.empty_hint, window.status):
++            if label.isVisible() and label.hasHeightForWidth():
++                assert label.height() >= label.heightForWidth(label.width()), label.text()
++        if output:
++            dest = Path(output) / f'{theme}-{viewport[0]}'; dest.mkdir(parents=True, exist_ok=True)
++            assert window.grab().save(str(dest / (name+'.png')))
++    try:
++        window.show(); app.processEvents(); window.bar.refresh_state()
++        assert [c.key for c, button in window.bar._buttons if button.isVisible()] == [
++            'encyclopedia:create-database', 'encyclopedia:open-database']
++        assert window.bar.overflow.isVisible() and window.start_card.isVisible()
++        assert not window.subtitle.isVisible() and window.status.parentWidget() is window.start_card
++        assert not window.search.isVisible() and not window.browse_panes.isVisible()
++        assert any(c.key == 'encyclopedia:defaults' for c in window.commands)
++        capture('start')
++        cancelled = []
++        monkeypatch.setattr(QFileDialog, 'getExistingDirectory', lambda *args: (cancelled.append(True) or ''))
++        button = next(button for c, button in window.bar._buttons if c.key == 'encyclopedia:open-database')
++        button.setFocus(); QTest.keyClick(button, Qt.Key_Space); app.processEvents()
++        assert cancelled == [True] and window.publication is None and not host.busy
++        assert not settings.exists()
++        exported = tmp_path / 'synthetic-export.json'; exported.write_bytes(encode(fixture(2)))
++        original_bytes = exported.read_bytes()
++        monkeypatch.setattr(QFileDialog, 'getOpenFileName', lambda *args: (str(exported), ''))
++        click(window, 'Open exported tag catalog')
++        assert window.publication is not None and host.accepted_source.kind == 'export'
++        assert not window.start_card.isVisible() and window.subtitle.isVisible()
++        assert window.status.parentWidget() is window.centralWidget()
++        assert window.bar.visible_limits['Home'] == 4
++        assert window.search.isVisible() and window.browse_panes.isVisible()
++        assert exported.read_bytes() == original_bytes
++        capture('export-open')
++        index = window.model.index(0, 0)
++        QTest.mouseClick(window.table.viewport(), Qt.LeftButton, pos=window.table.visualRect(index).center())
++        selected = window._selected_id; accepted = window.publication
++        bad = tmp_path / 'refused-export.json'; bad.write_text('{"not_a_catalog":true}', encoding='utf-8')
++        monkeypatch.setattr(QFileDialog, 'getOpenFileName', lambda *args: (str(bad), ''))
++        click(window, 'Open exported tag catalog')
++        assert window.publication is accepted and window._selected_id == selected
++        assert 'Previous view is retained' in window.status.text()
++        assert exported.read_bytes() == original_bytes and window.bar.visible_limits['Home'] == 4
++        capture('refused-retained')
++    finally:
++        window.close()
++        pump(app, lambda: host.executor.closed and not host.executor.close_held)

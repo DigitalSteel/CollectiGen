@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "journey_id": "default-overrides-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "qt_app/default_overrides_dialog.py": "fc974418244aae159a41897c03b244306322e6887880ab3685afca3263de83da",
+    "qt_app/help_content.py": "7260c239cd8d53eb884aa2753cb22be2b11cf4a2a9225782b71ad593f945b253",
+    "qt_app/learning_help_search.py": "50c1a012172a2f4700f178cc2d53b3d020988e287d03f450a57615b9af86e537",
+    "resources/learning/bundled_topics.json": "dd128a2000dc13ac3dba3abc59015287d1cd272d22fc817d2e3c90b469e924c0",
+    "tests/test_learning_library.py": "b7c3a87a1dce8c4d69df18d2f80f08010797278d46c1c5a18df65a5143945be5",
+    "tests/test_learning_feedback_report_ui.py": "93563d7a1f86399e342a8d16764e34ddfde590b091be43b7be3ca69733078ecb",
+    "tests/test_learning_feedback_archive_ui.py": "e653ea379941ae2de5aee7160285725f60a87dba3cba81b1c703554fc08032b3",
+    "tests/test_learning_component_management_ui.py": "f0bde26aabf851bca025f607335212c92687e3ef63016aa7d7029f5af498d752",
+    "tests/test_learning_category_base_discovery_ui.py": "22f77ae16ce5128cb929decac1d34d1a987ef5347cf993c5263513db34b7497b",
+    "tests/test_learning_character_tag_links_ui.py": "84d040f04e35ef2cfa3f69de4495d31145c6181f6e1fe24f5d90af28ca041ab6",
+    "tests/test_learning_command_search_ui.py": "98a28242d4a6c9f67ba1a88eaef8d5bebd9d2c0e4c76c69d15726be48d737b67",
+    "tests/test_learning_collections_ui.py": "abce2290d539b7e50b05a1b55bde7f45003d146deea446f361e172382fc4616c",
+    "tests/test_learning_conflict_review_ui.py": "c75c88e65132291b0d5c0f3e15918fd27c7a924c1981ad9a4b6187a4241043ab",
+    "tests/test_learning_conflict_authoring_ui.py": "b34834c84647a5550d9fe77046dba3f1a6fad8ba1b5e01737a984dda05be37a3",
+    "tests/test_learning_remembered_exceptions_ui.py": "8bbfcfbd98ed8f25c346f29ef523f1d2a329fd08e3145ea7a26fe8951c385ddb",
+    "tests/test_learning_image_tag_maintenance_ui.py": "439336680bab4d266f2ffba5fae02900d8fdcaef19be10b3e8232201dc33205b",
+    "tests/test_learning_training_txt_profile_ui.py": "bf80ba98fb37efb6bc72cafcd42a1876a21a7e0fd231b27e7cfadde85b98eb9a",
+    "tests/test_learning_projection_batch_ui.py": "42b284119a6855a87757fc04cca8d5e3a4746cc38b038430762594b51bbbc6cb",
+    "tests/test_learning_default_overrides_ui.py": "4a46c6eb3694035a51c8f360ed6c4ef524df1ca4013e1b5698e04fd5d607890d",
+    "qt_app/knowledge_page.py": "455794eede444f04b062db6d7a0e15cd6ea5e8c22c20e14842f4d43bbe0c4a31",
+    "core/default_overrides.py": "31b48e379aa89ece4b8b5b5bca868031d4e0c69c0687e08ff45622b9505dd2e5",
+    "core/default_sync.py": "3f05d5499c9bc3a0f8d084fe6e1f29ae3408eb137d8df682f15b59647ea84941",
+    "tests/test_default_overrides.py": "ae19dab0fe87baad7cfcb5f59d279d910a7073ba5a17c45275a06325e7bd98c6",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    ".tmp/lrn-full/g39a/capture.py": "a79cd247b4073c4c9191478c6054906dc2fe208a86fc122a263ca9ec386cdb56"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G39A-integration.patch": "fe734746657f714808350d46bfc69801321a3eaef75404ebfe356e4570fa5bcd"
+  },
+  "states": [
+    {
+      "name": "dark-defaults-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g39a/visual02/captures/dark-defaults-guide/01_selected_setting_scope.png": "4ed396e8ad774a5d5a3df06d1825fd7ead1014aa2f32e43d5e404dda1821701b",
+        ".tmp/lrn-full/g39a/visual02/captures/dark-defaults-guide/02_exact_reset_guide.png": "7f4e413f215c079d58e1b1d73f18a9e5e586b9d1018210a9dbed9d8cf0e025da",
+        ".tmp/lrn-full/g39a/visual02/captures/dark-defaults-guide/03_find_intent_boundary.png": "0fb5f297e2861e755aaa4ba2ccade16fafb9a8f4b751a186e36d40a8c31d9ad0",
+        ".tmp/lrn-full/g39a/visual02/captures/dark-defaults-guide/04_same_selection_returned.png": "4ed396e8ad774a5d5a3df06d1825fd7ead1014aa2f32e43d5e404dda1821701b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Compare current reusable settings with shipped alternatives before choosing reset scope.",
+        "terms": "System versus Image Knowledge,current/shipped,ordinary reset candidate,current-only audit,selected-setting/entire-record scope defined.",
+        "next_action": "Review selected choice and consequences,read Help,choose one scope for later confirmation or Close.",
+        "consequences": "Entire-record choice includes additional current-only differences;guide and existing summary show scope. No actual reset executed.",
+        "progress": "Delayed Help search displays scope,elapsed1s and moving indeterminate activity;physical cancellation precedes owner result.",
+        "completion": "Explicit eligible button returns keys/mode only;reading refusal preserves mode and results;no automatic replay.",
+        "recovery": "Save/finish/cancel reading then deliberately retry. Actual stale/default restore/admission/backup/recovery remain separate unexecuted authorities.",
+        "primary_action": "Close retains existing primary styling for non-mutating exit;two reset choices stay secondary and disabled for audit-only selections.",
+        "action_placement": "Existing fixed footer/context summary/disclosure retained;one secondary Help.",
+        "action_label_outcome": "Setting versus entire-record reset labels match the visible consequence text;later confirmation separate.",
+        "action_reason": "Only deliberately replace intentional local settings after comparing values and broader scope.",
+        "secondary_distinction": "Help/Feedback separate;exact technical values read-only;Close never undoes an independently completed reset.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,Escape,visible table Ctrl selection,search and disclosure. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing six-column comparison,paged results,selected-choice summary and advanced audit retained. No extra option pile;shared-theme indicator/accessibility acceptance remains open."
+      },
+      "first_run_semantics": "Actual detached dialog/generated immutable DTOs/fake receiver;scan/restore patched forbidden;real temporary Learning. No actual KnowledgePage/default entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual KnowledgePage entry/confirmation/scan/default refresh/reset/native admission,saved/reopened results/interrupted recovery,global Close,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "dark-defaults-audit",
+      "capture_pins": {
+        ".tmp/lrn-full/g39a/visual02/captures/dark-defaults-audit/01_mixed_audit_refusal.png": "72df8e426a461d79e87d9a011f22b291d5bd2152feb5ee55a1e2e43b8e1a600e",
+        ".tmp/lrn-full/g39a/visual02/captures/dark-defaults-audit/02_extra_record_scope_and_exact_values.png": "c99ef860f9b927e39d73e9c0770ac3af15ae42995768bf8b51b5488eaaf0e574"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Compare current reusable settings with shipped alternatives before choosing reset scope.",
+        "terms": "System versus Image Knowledge,current/shipped,ordinary reset candidate,current-only audit,selected-setting/entire-record scope defined.",
+        "next_action": "Review selected choice and consequences,read Help,choose one scope for later confirmation or Close.",
+        "consequences": "Entire-record choice includes additional current-only differences;guide and existing summary show scope. No actual reset executed.",
+        "progress": "Delayed Help search displays scope,elapsed1s and moving indeterminate activity;physical cancellation precedes owner result.",
+        "completion": "Explicit eligible button returns keys/mode only;reading refusal preserves mode and results;no automatic replay.",
+        "recovery": "Save/finish/cancel reading then deliberately retry. Actual stale/default restore/admission/backup/recovery remain separate unexecuted authorities.",
+        "primary_action": "Close retains existing primary styling for non-mutating exit;two reset choices stay secondary and disabled for audit-only selections.",
+        "action_placement": "Existing fixed footer/context summary/disclosure retained;one secondary Help.",
+        "action_label_outcome": "Setting versus entire-record reset labels match the visible consequence text;later confirmation separate.",
+        "action_reason": "Only deliberately replace intentional local settings after comparing values and broader scope.",
+        "secondary_distinction": "Help/Feedback separate;exact technical values read-only;Close never undoes an independently completed reset.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,Escape,visible table Ctrl selection,search and disclosure. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing six-column comparison,paged results,selected-choice summary and advanced audit retained. No extra option pile;shared-theme indicator/accessibility acceptance remains open."
+      },
+      "first_run_semantics": "Actual detached dialog/generated immutable DTOs/fake receiver;scan/restore patched forbidden;real temporary Learning. No actual KnowledgePage/default entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual KnowledgePage entry/confirmation/scan/default refresh/reset/native admission,saved/reopened results/interrupted recovery,global Close,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "dark-defaults-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g39a/visual02/captures/dark-defaults-note/01_unsaved_independent_note.png": "a38047b1b3c8f6781cb13dc249ef6db37531ed854bf46875ad4f80777e74587f",
+        ".tmp/lrn-full/g39a/visual02/captures/dark-defaults-note/02_deliberate_reset_choice_ready.png": "5781b3fec1967c8477e24d04903ee5e0f0e903def31b641b959b3318b3f86410"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Compare current reusable settings with shipped alternatives before choosing reset scope.",
+        "terms": "System versus Image Knowledge,current/shipped,ordinary reset candidate,current-only audit,selected-setting/entire-record scope defined.",
+        "next_action": "Review selected choice and consequences,read Help,choose one scope for later confirmation or Close.",
+        "consequences": "Entire-record choice includes additional current-only differences;guide and existing summary show scope. No actual reset executed.",
+        "progress": "Delayed Help search displays scope,elapsed1s and moving indeterminate activity;physical cancellation precedes owner result.",
+        "completion": "Explicit eligible button returns keys/mode only;reading refusal preserves mode and results;no automatic replay.",
+        "recovery": "Save/finish/cancel reading then deliberately retry. Actual stale/default restore/admission/backup/recovery remain separate unexecuted authorities.",
+        "primary_action": "Close retains existing primary styling for non-mutating exit;two reset choices stay secondary and disabled for audit-only selections.",
+        "action_placement": "Existing fixed footer/context summary/disclosure retained;one secondary Help.",
+        "action_label_outcome": "Setting versus entire-record reset labels match the visible consequence text;later confirmation separate.",
+        "action_reason": "Only deliberately replace intentional local settings after comparing values and broader scope.",
+        "secondary_distinction": "Help/Feedback separate;exact technical values read-only;Close never undoes an independently completed reset.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,Escape,visible table Ctrl selection,search and disclosure. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing six-column comparison,paged results,selected-choice summary and advanced audit retained. No extra option pile;shared-theme indicator/accessibility acceptance remains open."
+      },
+      "first_run_semantics": "Actual detached dialog/generated immutable DTOs/fake receiver;scan/restore patched forbidden;real temporary Learning. No actual KnowledgePage/default entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual KnowledgePage entry/confirmation/scan/default refresh/reset/native admission,saved/reopened results/interrupted recovery,global Close,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "dark-defaults-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g39a/visual02/captures/dark-defaults-search/01_delayed_local_help.png": "f0c403504e5b20c7e57e2d83370e0641fd88709691657ac9d7d6f7b642135938",
+        ".tmp/lrn-full/g39a/visual02/captures/dark-defaults-search/02_no_reset_choice_replay.png": "5781b3fec1967c8477e24d04903ee5e0f0e903def31b641b959b3318b3f86410"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Compare current reusable settings with shipped alternatives before choosing reset scope.",
+        "terms": "System versus Image Knowledge,current/shipped,ordinary reset candidate,current-only audit,selected-setting/entire-record scope defined.",
+        "next_action": "Review selected choice and consequences,read Help,choose one scope for later confirmation or Close.",
+        "consequences": "Entire-record choice includes additional current-only differences;guide and existing summary show scope. No actual reset executed.",
+        "progress": "Delayed Help search displays scope,elapsed1s and moving indeterminate activity;physical cancellation precedes owner result.",
+        "completion": "Explicit eligible button returns keys/mode only;reading refusal preserves mode and results;no automatic replay.",
+        "recovery": "Save/finish/cancel reading then deliberately retry. Actual stale/default restore/admission/backup/recovery remain separate unexecuted authorities.",
+        "primary_action": "Close retains existing primary styling for non-mutating exit;two reset choices stay secondary and disabled for audit-only selections.",
+        "action_placement": "Existing fixed footer/context summary/disclosure retained;one secondary Help.",
+        "action_label_outcome": "Setting versus entire-record reset labels match the visible consequence text;later confirmation separate.",
+        "action_reason": "Only deliberately replace intentional local settings after comparing values and broader scope.",
+        "secondary_distinction": "Help/Feedback separate;exact technical values read-only;Close never undoes an independently completed reset.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,Escape,visible table Ctrl selection,search and disclosure. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing six-column comparison,paged results,selected-choice summary and advanced audit retained. No extra option pile;shared-theme indicator/accessibility acceptance remains open."
+      },
+      "first_run_semantics": "Actual detached dialog/generated immutable DTOs/fake receiver;scan/restore patched forbidden;real temporary Learning. No actual KnowledgePage/default entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual KnowledgePage entry/confirmation/scan/default refresh/reset/native admission,saved/reopened results/interrupted recovery,global Close,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-defaults-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g39a/visual02/captures/light-defaults-guide/01_selected_setting_scope.png": "704906c92c9768d45ebf033c78828740d51de5ba7ff66683768b38594d12b34b",
+        ".tmp/lrn-full/g39a/visual02/captures/light-defaults-guide/02_exact_reset_guide.png": "ff051c6a8495aee469fa12f9273af9ec4521c3bf358f00428702e35b8b43be30",
+        ".tmp/lrn-full/g39a/visual02/captures/light-defaults-guide/03_find_intent_boundary.png": "49e8bb2da7e9cbaab3c3c179704a1c704187173c329e89c6a22634d33d39b8de",
+        ".tmp/lrn-full/g39a/visual02/captures/light-defaults-guide/04_same_selection_returned.png": "704906c92c9768d45ebf033c78828740d51de5ba7ff66683768b38594d12b34b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Compare current reusable settings with shipped alternatives before choosing reset scope.",
+        "terms": "System versus Image Knowledge,current/shipped,ordinary reset candidate,current-only audit,selected-setting/entire-record scope defined.",
+        "next_action": "Review selected choice and consequences,read Help,choose one scope for later confirmation or Close.",
+        "consequences": "Entire-record choice includes additional current-only differences;guide and existing summary show scope. No actual reset executed.",
+        "progress": "Delayed Help search displays scope,elapsed1s and moving indeterminate activity;physical cancellation precedes owner result.",
+        "completion": "Explicit eligible button returns keys/mode only;reading refusal preserves mode and results;no automatic replay.",
+        "recovery": "Save/finish/cancel reading then deliberately retry. Actual stale/default restore/admission/backup/recovery remain separate unexecuted authorities.",
+        "primary_action": "Close retains existing primary styling for non-mutating exit;two reset choices stay secondary and disabled for audit-only selections.",
+        "action_placement": "Existing fixed footer/context summary/disclosure retained;one secondary Help.",
+        "action_label_outcome": "Setting versus entire-record reset labels match the visible consequence text;later confirmation separate.",
+        "action_reason": "Only deliberately replace intentional local settings after comparing values and broader scope.",
+        "secondary_distinction": "Help/Feedback separate;exact technical values read-only;Close never undoes an independently completed reset.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,Escape,visible table Ctrl selection,search and disclosure. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing six-column comparison,paged results,selected-choice summary and advanced audit retained. No extra option pile;shared-theme indicator/accessibility acceptance remains open."
+      },
+      "first_run_semantics": "Actual detached dialog/generated immutable DTOs/fake receiver;scan/restore patched forbidden;real temporary Learning. No actual KnowledgePage/default entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual KnowledgePage entry/confirmation/scan/default refresh/reset/native admission,saved/reopened results/interrupted recovery,global Close,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-defaults-audit",
+      "capture_pins": {
+        ".tmp/lrn-full/g39a/visual02/captures/light-defaults-audit/01_mixed_audit_refusal.png": "262b13395b68ff8ffb91a6011f2fe002480073ffd588ec403d1cd3756f25f7e7",
+        ".tmp/lrn-full/g39a/visual02/captures/light-defaults-audit/02_extra_record_scope_and_exact_values.png": "17faa47ba9f50eb06b4bfeea5bc3b8770fd2a735c4d42feb4dcb03596228ce70"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Compare current reusable settings with shipped alternatives before choosing reset scope.",
+        "terms": "System versus Image Knowledge,current/shipped,ordinary reset candidate,current-only audit,selected-setting/entire-record scope defined.",
+        "next_action": "Review selected choice and consequences,read Help,choose one scope for later confirmation or Close.",
+        "consequences": "Entire-record choice includes additional current-only differences;guide and existing summary show scope. No actual reset executed.",
+        "progress": "Delayed Help search displays scope,elapsed1s and moving indeterminate activity;physical cancellation precedes owner result.",
+        "completion": "Explicit eligible button returns keys/mode only;reading refusal preserves mode and results;no automatic replay.",
+        "recovery": "Save/finish/cancel reading then deliberately retry. Actual stale/default restore/admission/backup/recovery remain separate unexecuted authorities.",
+        "primary_action": "Close retains existing primary styling for non-mutating exit;two reset choices stay secondary and disabled for audit-only selections.",
+        "action_placement": "Existing fixed footer/context summary/disclosure retained;one secondary Help.",
+        "action_label_outcome": "Setting versus entire-record reset labels match the visible consequence text;later confirmation separate.",
+        "action_reason": "Only deliberately replace intentional local settings after comparing values and broader scope.",
+        "secondary_distinction": "Help/Feedback separate;exact technical values read-only;Close never undoes an independently completed reset.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,Escape,visible table Ctrl selection,search and disclosure. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing six-column comparison,paged results,selected-choice summary and advanced audit retained. No extra option pile;shared-theme indicator/accessibility acceptance remains open."
+      },
+      "first_run_semantics": "Actual detached dialog/generated immutable DTOs/fake receiver;scan/restore patched forbidden;real temporary Learning. No actual KnowledgePage/default entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual KnowledgePage entry/confirmation/scan/default refresh/reset/native admission,saved/reopened results/interrupted recovery,global Close,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-defaults-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g39a/visual02/captures/light-defaults-note/01_unsaved_independent_note.png": "bb64205e040d533529dfc2e6f0aa82a8467adb9f2dfb8655860d2852fc765155",
+        ".tmp/lrn-full/g39a/visual02/captures/light-defaults-note/02_deliberate_reset_choice_ready.png": "81a756152af9b791a2dccc7f232f9f01f4fb23b699154603b3ab4699bc89bbd2"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Compare current reusable settings with shipped alternatives before choosing reset scope.",
+        "terms": "System versus Image Knowledge,current/shipped,ordinary reset candidate,current-only audit,selected-setting/entire-record scope defined.",
+        "next_action": "Review selected choice and consequences,read Help,choose one scope for later confirmation or Close.",
+        "consequences": "Entire-record choice includes additional current-only differences;guide and existing summary show scope. No actual reset executed.",
+        "progress": "Delayed Help search displays scope,elapsed1s and moving indeterminate activity;physical cancellation precedes owner result.",
+        "completion": "Explicit eligible button returns keys/mode only;reading refusal preserves mode and results;no automatic replay.",
+        "recovery": "Save/finish/cancel reading then deliberately retry. Actual stale/default restore/admission/backup/recovery remain separate unexecuted authorities.",
+        "primary_action": "Close retains existing primary styling for non-mutating exit;two reset choices stay secondary and disabled for audit-only selections.",
+        "action_placement": "Existing fixed footer/context summary/disclosure retained;one secondary Help.",
+        "action_label_outcome": "Setting versus entire-record reset labels match the visible consequence text;later confirmation separate.",
+        "action_reason": "Only deliberately replace intentional local settings after comparing values and broader scope.",
+        "secondary_distinction": "Help/Feedback separate;exact technical values read-only;Close never undoes an independently completed reset.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,Escape,visible table Ctrl selection,search and disclosure. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing six-column comparison,paged results,selected-choice summary and advanced audit retained. No extra option pile;shared-theme indicator/accessibility acceptance remains open."
+      },
+      "first_run_semantics": "Actual detached dialog/generated immutable DTOs/fake receiver;scan/restore patched forbidden;real temporary Learning. No actual KnowledgePage/default entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual KnowledgePage entry/confirmation/scan/default refresh/reset/native admission,saved/reopened results/interrupted recovery,global Close,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-defaults-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g39a/visual02/captures/light-defaults-search/01_delayed_local_help.png": "50513ae698188715de0f348f97f472bd79db18d5fa9c530727f53e4148f6e326",
+        ".tmp/lrn-full/g39a/visual02/captures/light-defaults-search/02_no_reset_choice_replay.png": "81a756152af9b791a2dccc7f232f9f01f4fb23b699154603b3ab4699bc89bbd2"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Compare current reusable settings with shipped alternatives before choosing reset scope.",
+        "terms": "System versus Image Knowledge,current/shipped,ordinary reset candidate,current-only audit,selected-setting/entire-record scope defined.",
+        "next_action": "Review selected choice and consequences,read Help,choose one scope for later confirmation or Close.",
+        "consequences": "Entire-record choice includes additional current-only differences;guide and existing summary show scope. No actual reset executed.",
+        "progress": "Delayed Help search displays scope,elapsed1s and moving indeterminate activity;physical cancellation precedes owner result.",
+        "completion": "Explicit eligible button returns keys/mode only;reading refusal preserves mode and results;no automatic replay.",
+        "recovery": "Save/finish/cancel reading then deliberately retry. Actual stale/default restore/admission/backup/recovery remain separate unexecuted authorities.",
+        "primary_action": "Close retains existing primary styling for non-mutating exit;two reset choices stay secondary and disabled for audit-only selections.",
+        "action_placement": "Existing fixed footer/context summary/disclosure retained;one secondary Help.",
+        "action_label_outcome": "Setting versus entire-record reset labels match the visible consequence text;later confirmation separate.",
+        "action_reason": "Only deliberately replace intentional local settings after comparing values and broader scope.",
+        "secondary_distinction": "Help/Feedback separate;exact technical values read-only;Close never undoes an independently completed reset.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,Escape,visible table Ctrl selection,search and disclosure. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing six-column comparison,paged results,selected-choice summary and advanced audit retained. No extra option pile;shared-theme indicator/accessibility acceptance remains open."
+      },
+      "first_run_semantics": "Actual detached dialog/generated immutable DTOs/fake receiver;scan/restore patched forbidden;real temporary Learning. No actual KnowledgePage/default entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual KnowledgePage entry/confirmation/scan/default refresh/reset/native admission,saved/reopened results/interrupted recovery,global Close,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-defaults-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured local Help scope/elapsed1s/moving activity;pre-mode refusal and physical cancellation.",
+      "phase_scope_before_wait": "Searching local Help / All local guides.",
+      "elapsed_evidence": "Monotonic elapsed1s after1100ms deliberate hold.",
+      "activity_evidence": "Stock moving unknown-total activity;no fabricated total.",
+      "responsiveness": "tests/test_learning_default_overrides_ui.py::test_delayed_search_refuses_reset_mode_without_replay",
+      "cancellation": "tests/test_learning_default_overrides_ui.py::test_delayed_search_refuses_reset_mode_without_replay",
+      "failure_retry": "tests/test_learning_default_overrides_ui.py::test_delayed_search_refuses_reset_mode_without_replay",
+      "completion": "tests/test_learning_default_overrides_ui.py::test_delayed_search_refuses_reset_mode_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Actual KnowledgePage entry/confirmation/scan/default refresh/reset/native admission,saved/reopened results/interrupted recovery,global Close,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested.",
+    "Full guide-scroll visual traversal and independent novice comprehension study remain unqualified."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic;no novice study",
+    "finding": "53 distinct focused checks pass;39 new/14 cohort.8 Windows cases/20 inspected captures. Source only;actual resets forbidden.",
+    "report_pins": {
+      ".tmp/lrn-full/g39a/source-recovery.json": "fe2f8c57b000397e5c6b40692fc309be0b8964048ae8e97c7729b2274840afc6"
+    },
+    "reviewed_pins_sha256": "260e756063cdd046c10a546865aeb1c8cb77a5345f9b9f7bd7de28a8c0afae32"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g39a/execution.json": "942fd8400ef114b8c11ab40f2d817e4bc9396f5a17cebe0bc3e37bc836874f82"
+  },
+  "cohort": "55 topics/rev34/48 contexts;54 prior objects unchanged;new topic links resolve",
+  "self_review": {
+    "dialog": "Only __init__/_accept changed plus3 imports and new done/helper;all remaining methods exact. Eligibility retained;reading before mode assignment.",
+    "writers": "Dirty KnowledgePage/tests/default-sync and canonical restore/admission/recovery reference-only;pins unchanged. Scan/restore forbidden in tests/capture.",
+    "failed_evidence": "One phrase-assertion mismatch retained;only that assertion corrected and rerun.52 other tests unchanged and reused;initial exact test module reconstructed and hash checked.",
+    "visual": "Close remains primary;two legitimate reset branches and collateral scope retained;shared theme untouched."
+  },
+  "incidental_findings": [
+    {
+      "state": "ordinary/advanced reset-choice footer",
+      "severity": "reviewed/not planned",
+      "finding": "Close remains primary while two destructive intent choices stay secondary;existing summary explains extra record scope.",
+      "disposition": "Preserved explicit frozen Plan and existing layout;no speculative button redesign."
+    },
+    {
+      "state": "light advanced-audit indicator/exact-values disclosure",
+      "severity": "shared-theme acceptance open",
+      "finding": "Low-distinction indicator/border styling remains in shared theme;enabled labels and disabled reset buttons retain text.",
+      "disposition": "UI-06/shared theme;existing BUG-325 adjacent contrast work retained;no unrelated edits or accessibility pass."
+    }
+  ],
+  "limits": "Actual KnowledgePage entry/confirmation/scan/default refresh/reset/native admission,saved/reopened results/interrupted recovery,global Close,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested. No C3A/fixtures/probes/Root/Reader/LocalOnly/private audit/deploy/export/push/CI."
+}

@@ -1,0 +1,169 @@
+{
+  "owner": "REL-02P1U",
+  "boundary": "BUG-219 diagnostic conflict-form,matching policy and direct editor route shipped-source provenance;merge/ignore template flow and actual execution excluded",
+  "component": "collectigen.media-organizer",
+  "software_version": "0.4.23-alpha.1",
+  "source_commit": "77524c1f187e66b8ec02001592a706cd3955cf27",
+  "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.23-alpha.1",
+  "archive_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+  "application_source_sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2",
+  "source_members_exact_to_downloaded_runtime": true,
+  "source_pins": {
+    "qt_app/conflict_rule_workspace.py": "39cf95d705b2ec616c5323521d533733e34b3f0e01c027eb36c7fb8e47f10b40",
+    "qt_app/rule_tag_editor.py": "c092774fdf6e1a307fd43fb18365ada70647aeee611b08516ec7f059222ef986",
+    "qt_app/automation_page.py": "c9898ddc32df41c42fe258b0a478fdfeca89c7234dd1f3fc5e01801b169ef641",
+    "core/conflict_policy.py": "554fd1e85925b8f7f21d54ea12bb632c3415a4c70e9f3c21279e919c040640bb"
+  },
+  "private_source_pins": {
+    "qt_app/conflict_rule_workspace.py": "a575ed99b8b7e7436e0abf012d1b40cb356f2c26f814336a1324a2f5a8c657ec",
+    "qt_app/rule_tag_editor.py": "c092774fdf6e1a307fd43fb18365ada70647aeee611b08516ec7f059222ef986",
+    "qt_app/automation_page.py": "74b81b462898a44881cafeca4fe5d52f5e709ff87c07bc96a050b38018633cea",
+    "core/conflict_policy.py": "554fd1e85925b8f7f21d54ea12bb632c3415a4c70e9f3c21279e919c040640bb"
+  },
+  "whole_private_public_module_byte_equal": {
+    "qt_app/conflict_rule_workspace.py": false,
+    "qt_app/rule_tag_editor.py": true,
+    "qt_app/automation_page.py": false,
+    "core/conflict_policy.py": true
+  },
+  "selected_nodes": [
+    {
+      "path": "qt_app/conflict_rule_workspace.py",
+      "class_name": "ConflictRuleWorkspaceDialog",
+      "method": "_load_entry",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "b58c0217b54c5da8ff7fb305e96afc91d4ca1885b6e112e682fdbf41f4eede40"
+    },
+    {
+      "path": "qt_app/conflict_rule_workspace.py",
+      "class_name": "ConflictRuleWorkspaceDialog",
+      "method": "_set_subject_clues",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "01d7cf2e57b0323a1ccd155fc3ae97fa3e749fcc4950fc9ea2f335573b4f3f74"
+    },
+    {
+      "path": "qt_app/conflict_rule_workspace.py",
+      "class_name": "ConflictRuleWorkspaceDialog",
+      "method": "_subject_policy",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "b4690e2340a0f6e441f2e2357a45639511f0bdddbcd64f0a8ff9d7d4ce7e3f3f"
+    },
+    {
+      "path": "qt_app/conflict_rule_workspace.py",
+      "class_name": "ConflictRuleWorkspaceDialog",
+      "method": "_policy",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "626e3d130a5ed81a574239b2fe25a2d6acc416160cb900e64137567f163ef64d"
+    },
+    {
+      "path": "qt_app/conflict_rule_workspace.py",
+      "class_name": "ConflictRuleWorkspaceDialog",
+      "method": "_candidate",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "0872a726ddcd10f055d060a2b61761ddeebb53d71a603251693e5492c80e0f4e"
+    },
+    {
+      "path": "qt_app/conflict_rule_workspace.py",
+      "class_name": "ConflictRuleWorkspaceDialog",
+      "method": "_update_preview",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "4029693feca6dd027019d37f55de48e141a74ae1691bd3f258e394bb7ebcd385"
+    },
+    {
+      "path": "qt_app/rule_tag_editor.py",
+      "class_name": "RuleTagEditor",
+      "method": "__init__",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "c29e7f5efa24378dc52a4689180dcb3b420a35ff54fc5aef634b6c49148aafb5"
+    },
+    {
+      "path": "qt_app/rule_tag_editor.py",
+      "class_name": "RuleTagEditor",
+      "method": "values",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "e70fa03cec6019085a4410daf43d7e4bcccf9697c3aa76e3d98740ef1b3cb3b3"
+    },
+    {
+      "path": "qt_app/rule_tag_editor.py",
+      "class_name": "RuleTagEditor",
+      "method": "set_values",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "f1cff9e311144d7dedcfc7e5b5bd70fe5ab72f2b4b2581fc1f8bd5c125811eae"
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "AutomationPage",
+      "method": "open_conflict_rule_workspace",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "e802b725db250a927c0c455f570d2de190187afbde97fbfa77ce04ebdb4d5eb0"
+    },
+    {
+      "path": "qt_app/conflict_rule_workspace.py",
+      "assignment": "_SCOPES",
+      "selected_assignment_AST_equal": true,
+      "AST_sha256": "6a19dd53f5d989071441c17c724c1bfb42e925db483619fd27181f17870ee031"
+    },
+    {
+      "path": "qt_app/conflict_rule_workspace.py",
+      "assignment": "_SCOPE_HELP",
+      "selected_assignment_AST_equal": true,
+      "AST_sha256": "ab59a8d89c40f58a58b946c0bf431fa02727bb93aec0b4448a61b569334afe4c"
+    },
+    {
+      "path": "core/conflict_policy.py",
+      "class_name": "ConflictSubjectPolicy",
+      "whole_class_AST_equal": true,
+      "AST_sha256": "88cb365ec011ed41f5aef2cfac71711861f8ec78e4c6ed4829d2581da3fc7987"
+    },
+    {
+      "path": "core/conflict_policy.py",
+      "class_name": "ConflictAllowPolicy",
+      "whole_class_AST_equal": true,
+      "AST_sha256": "0a3428aad84021fea8e37955eccc5ecdce531918541e17d22bd0474de20b5bff"
+    }
+  ],
+  "observations": [
+    "Published source constructs one selected diagnostic-rule form with explicit examples for image,same-character,same-object and same-context modes. The direct Automation editor route receives the selected relationship identity.",
+    "Unknown matching modes remain present on load and _candidate refuses saving until an explicitly supported mode is chosen.",
+    "Per-rule single/count/multiple-subject clue fields and Any/All exception policies reuse canonical ConflictSubjectPolicy/ConflictAllowPolicy and shared staged RuleTagEditor values. This does not prove evaluator behavior,owner attribution or actual saved recovery.",
+    "Ten methods,two scope/help assignments,two policy classes and four shipped modules match their selected private counterparts. The private dialog constructor differs due to later guidance;whole private module,Learning/layout/result/transaction/native qualification is not transferred.",
+    "Merge/ignore template authoring and its source/format compatibility remain a separate intake;this diagnostic-form record does not close that branch."
+  ],
+  "original_qualification": "BUG-219 stays Fixed-awaiting-verification. Original116seven-module checks,53selector/palette/template checks and earlier conflict-review module/captures keep their original provenance;overlapping modules are not new unique checks and were not rerun. Consolidated user review remains open. Source presence does not qualify actual UI/native/novice/DPI/AT,store/ranking/evaluation/owner attribution,merge/ignore template execution or saved/recovery behavior.",
+  "reused_public_verification": "REL-02P1M1 unchanged23signature/inventory/download/source/README evidence only;Archive-specific behavior checks do not qualify conflict authoring.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1U-BUG219-existing-delivery.json"
+    ],
+    "scope": "five-path documentation/provenance only;no Qt/core/relationship change or launch",
+    "checks": "four exact retained ZIP members/public source;ten method,two assignment,two class AST identities;three Markdown audits;grouped inverses;unchanged pending counts/criteria/bug status;cached diff and postcommit verification",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "Actual rule/identity/store/owner/native/UI trials and any runtime delta require appropriate frozen boundaries;none is performed here"
+  },
+  "selection": {
+    "active_owner": "Other model chat idle;no overlapping active implementation observed",
+    "critical_precedence": "BUG295 production rule conversion contained/held;BUG298/294 lacks native discriminator. No new trial.",
+    "other_candidates": "SUITE08C same-owner relay,SUITE10B immutable source/actor,FLOW01B1S native shell,FLOW04 read/custody and QP/QPR closure,TRN12C host and TRN13A2 resolver/CUDA/mask/authority gates unchanged. QA03A/B/C complete.",
+    "selected": "Independent completed BUG219 diagnostic-form source intake;conversion and template/native branches remain separate. C3A not a global stop."
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Recognize existing focused conflict authoring and canonical staged policy choices while preserving matching/identity,explicit decisions,source authority and recovery without duplicate runtime patch.",
+  "not_executed": [
+    "Application/core/rule/store changes/tests/launch/screenshots or normal UI inspection",
+    "Actual rule save/evaluation/identity/owner attribution or disk recovery",
+    "Actual/private/default/Local Only data or retained fixture access",
+    "New version/build/sign/push/publication",
+    "Root/Reader/C3A/additional native/probe/alias trial",
+    "Model/GPU/server/process access"
+  ],
+  "next_action": "REL-02P1: assess BUG-219 merge/ignore template source and format-preservation route as a separate finite source-delivery intake;retain actual store/native/user-review criteria and BUG295 conversion hold. Do not repeat diagnostic-form,C3A/LLM planning or passing campaigns.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and private/public source pins pass. No application checks needed for unchanged-runtime provenance."
+}

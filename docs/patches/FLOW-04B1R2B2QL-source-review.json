@@ -1,0 +1,92 @@
+{
+  "id": "FLOW-04B1R2B2QL",
+  "status": "SOURCE_OBSERVATION_PRESTAGE_GUIDANCE_COMPLETE_FULL_Q_PARTIAL",
+  "base_commit": "bc8ce741",
+  "source_pins": {
+    "qt_app/refinement_observation.py": "dc78c00f01dba377785f976e16a8a5005fd206c6163c0b9b9c67beffa064ea63",
+    "qt_app/status_notifications.py": "d57a856753b6961a4d5f654df42629e96f4e7aa188c722451e46130050098118",
+    "qt_app/components.py": "e904b9d93b469370974489ccc06205dbceedd53fd0d0ac1609b92a0f028a7f2a",
+    "tests/test_editor_refinement_observation.py": "8bc6314703625320f93de428be3f59ac4eac27a078efab912c0165c0e055ffaa",
+    "tests/test_editor_refinement_revalidation.py": "e06b9862d290cbece533202b5d4e2c2417c9da57ba9da2bd2f83d758d6864902",
+    "qt_app/image_data_editor.py": "9cb3966c078d64534f8db11794dcb3522ad25f475401cfabb12a46efea7cb72c",
+    "docs/PRESTAGING_REFUSAL_GUIDANCE.md": "103e2e96be87c58791c60eaeaaab1b9c7efce00c9f7c6f71bcaf099db227315e"
+  },
+  "artifact_pins": {
+    ".tmp/flow04-prestage-guidance-20261028/dark.log": "2a2ba6a326e6f6ee3d6b4d5d00b942fe1ef0a30c08dc16477ef8cfb11481d6f9",
+    ".tmp/flow04-prestage-guidance-20261028/docs.log": "f0fe016a7c303f3f14a854d4230ae29655c00e5bdc6e9cd12cf68588fad06641",
+    ".tmp/flow04-prestage-guidance-20261028/journey.log": "8ee2c1143082f0c9ecc60d6737fe7fc58417399ff4ccfac8e04c4e11185e80d3",
+    ".tmp/flow04-prestage-guidance-20261028/light.log": "63931ccc8bd5d13eb8ad11b0ddd8c94213a11f71a91ca923a8827b8d99524ab3",
+    ".tmp/flow04-prestage-guidance-20261028/scope.json": "f09d2203d24e3700353e54075d8c23ffb61bb1b1225980da75150740215f2572",
+    ".tmp/flow04-prestage-guidance-20261028/plan.json": "50ec3ed6cf034c9bba01e7ae90b296fcddaf4ee964a48eea9b807c5780d157ba",
+    ".tmp/flow04-prestage-guidance-20261028/refinement_observation.before.py": "e18a81089b61c2d0a515c0372f060edfe2152174f4136f192f809a222e4b5ecd",
+    ".tmp/flow04-prestage-guidance-20261028/source.patch": "95302cab7b78fb8cd1844b110834e1db149dd05385e1e8118d11b527433b8f91",
+    ".tmp/flow04-prestage-guidance-20261028/recovery.json": "9dc0e349845f310832bd72816f9f13f452458724344ef4e6eefa5c535e7dba41",
+    ".tmp/flow04-prestage-guidance-20261028/ROADMAP.index.md": "579d9143d561b036b4f3e784bf96239ffd659cbe1b58f4d28e58db3ab9413fc7",
+    ".tmp/flow04-prestage-guidance-20261028/CHANGELOG.index.md": "3ca9ed9a906d2da95dae9d326c1c84127ff39a8656791278ccbd73c48debf1ab",
+    ".tmp/flow04-prestage-guidance-20261028/UI_JOURNEYS.index.json": "1b6b8acd4a52bdd443fbb33f7e47464a92eae902bbe3c03db67cc9e78ae0df60",
+    ".tmp/flow04-prestage-guidance-20261028/light/07-changed-binding-recovery-guidance.png": "03901738ad09f34ef72b06283e6798ad2d33c1eaa245f460ebecf7e88b693d74",
+    ".tmp/flow04-prestage-guidance-20261028/light/08-preparation-refusal-summary.png": "c895b2308668355f2092e86a2fa22d0eda4109648e6678006214750b474965b1",
+    ".tmp/flow04-prestage-guidance-20261028/light/09-preparation-refusal-details.png": "8fafd49aae4dde7d9b8f74fb9cada7b90512432591f70c18536b707601694162",
+    ".tmp/flow04-prestage-guidance-20261028/light/20-failed-read-recovery-guidance.png": "8906a5d12a39041e669a22c127f575124f8cf17917ff7474bf402cce18493887",
+    ".tmp/flow04-prestage-guidance-20261028/light/21-failed-read-recovery-details.png": "5dade5c43b2f2ee1098574dc4192d1b64f06f93682492774cb9a836a842c9543",
+    ".tmp/flow04-prestage-guidance-20261028/dark/07-changed-binding-recovery-guidance.png": "886044ccb0952aec1a1dd88537917ff943a6158e321ea8809ac662ea87ae768b",
+    ".tmp/flow04-prestage-guidance-20261028/dark/08-preparation-refusal-summary.png": "460c7cdb590ce18cf854f9555d487b1e8e7068afa88ddb2f23c058ba35de8eaa",
+    ".tmp/flow04-prestage-guidance-20261028/dark/09-preparation-refusal-details.png": "abf249db346833960e865dc05ede229f99b62f8de8cc1f85ec71ff9d73136822",
+    ".tmp/flow04-prestage-guidance-20261028/dark/20-failed-read-recovery-guidance.png": "49562aa97d7f44e92622a407b30159024a402f349e0448c25b5d0e4b3eee1761",
+    ".tmp/flow04-prestage-guidance-20261028/dark/21-failed-read-recovery-details.png": "ab4dfa1d24851e602da1d3d7fc9829a59b25995d6790ec555a1e28ca2a5af028"
+  },
+  "recovery": {
+    "forward_exact": true,
+    "inverse_exact": true,
+    "before_sha256": "e18a81089b61c2d0a515c0372f060edfe2152174f4136f192f809a222e4b5ecd",
+    "after_sha256": "dc78c00f01dba377785f976e16a8a5005fd206c6163c0b9b9c67beffa064ea63"
+  },
+  "checks": {
+    "light": "15 passed in 18.75s",
+    "dark": "15 passed in 15.95s",
+    "journey": "candidate manifest passed; full journey remains partial",
+    "docs": "passed; zero broken links or duplicate paragraphs",
+    "self_review": "Only presentation helper extraction and five pre-staging call sites; original comparison/exception/dispatch/write bodies unchanged; cancellation and continuation exception messages remain distinct"
+  },
+  "review": {
+    "method": "reviewer heuristic",
+    "inspected": [
+      "light/08-preparation-refusal-summary.png",
+      "light/09-preparation-refusal-details.png",
+      "dark/07-changed-binding-recovery-guidance.png"
+    ],
+    "mature_reference": "existing QI/preference failure stock footer and More Status",
+    "finding": "Readable summary and exact reason with explicit recovery guidance; original controls reachable; no new owned clipping/confusion observed",
+    "untested": [
+      "independent runtime capture for each snapshot/policy comparison call site (statically reviewed)",
+      "actual object/preview recognition",
+      "full novice/advanced keyboard/scaling",
+      "global owner shutdown",
+      "Save custody/native first-write/package acceptance"
+    ]
+  },
+  "selection": {
+    "no_competing_collectigen_owner": true,
+    "other_active_chat": "different project; no interaction",
+    "chosen": "remaining observation pre-staging F1 refusal presentation, finite single helper outcome",
+    "other_holds": [
+      "C3A explicit no additional probe or retained fixture use",
+      "SUITE-07B visible no-probe qualification",
+      "SUITE-08C missing same-owner relay",
+      "SUITE-10B immutable export/actor hold"
+    ],
+    "next": "Q actual preview/occurrence recognition, then ordered keyboard/scaling/global shutdown"
+  },
+  "limits": [
+    "No eligibility, worker lifetime, staging, admission or writer change",
+    "No new retry/repair/reload authority",
+    "Local helper-only change does not trigger another shared shell/theme smoke",
+    "Private/mixed native closure still holds deployment/export/public CI; no version claim"
+  ],
+  "app_update": "up_to_date 26.1023.51421/build22530",
+  "deployed": false,
+  "public_push": false,
+  "retained_fixture_operations": false,
+  "root_reader_probe_launch": false,
+  "shared_cache_access": false
+}

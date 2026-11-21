@@ -1,0 +1,146 @@
+{
+  "id": "SUITE-06D2D2B",
+  "phase": "Done: read-only fixed-role/path/import trace; full native containment not admitted",
+  "private_base": "6959247ac1233175789630c9ddce612f26357fff",
+  "accepted_public": "ae0950ea0393fc71ef4498682f1f9422fa6289b1",
+  "reader_image_sha256": "5510bc0e3c93d56d22e92c60e31bd182ec4e209fbc59d5c91ef9a6a4a17b37a5",
+  "metadata_parent": "docs/patches/SUITE-06D2D2A-static-review.json",
+  "facts": {
+    "host_flags": [
+      "--encyclopedia-code-root",
+      "--encyclopedia-data-root",
+      "--encyclopedia-settings",
+      "--encyclopedia-context-sha256"
+    ],
+    "reader_noarg_profile_none_return_offset": 618,
+    "reader_hosted_profile_return_offset": 1408,
+    "local_reader_import_offset": 1482,
+    "local_reader_branch_role": "root only; after fixed Reader hosted return",
+    "normal_reader_constraints": [
+      "actual basename TagEncyclopedia.exe",
+      "all four HOST values exactly once; unknown Encyclopedia locators refused",
+      "data=root/Data",
+      "settings=data/Encyclopedia/settings.json",
+      "actual executable inside root/Apps/collectigen.tag-encyclopedia"
+    ],
+    "hosted_admission_edge": "render_compiled_child -> EncyclopediaChildControl.from_inherited_entry -> child_binding -> admit_standalone_binding and original selected/program/context digest equality",
+    "unhosted_fallback": "Reader no arguments -> PROFILE=None -> from_compiled_profile/start_compiled_control return None -> run -> render_compiled_child(main, ()) -> renderer(argv=()) -> main default settings_path via QStandardPaths.AppLocalDataLocation / CollectiGenEncyclopedia/settings.json",
+    "status": "Unhosted launch is outside a fixture containment proof; this is a qualification constraint, not a claim of an ordinary-user defect or actual access."
+  },
+  "loader_comparison": {
+    "reader": {
+      "pyiboot01_bootstrap": {
+        "archived_sha256": "234ac0279e39e67c9a03ca09eaf91df234926ceaa497dec26448f8d0f1a9e6a9",
+        "trusted_source_sha256": "6773bb364344a01f176133f8624ddda9e8f992052eaddad32609b1e90399ef1f",
+        "strict_compiled_equal": true
+      },
+      "pyimod02_importers": {
+        "archived_sha256": "256c10c1f4543e7f593d71523107b2fbf6a4ba5be42cdb23ff027f80cb76a79c",
+        "trusted_source_sha256": "33e786adc20d247cc5acf02eaa021f8629f30b8d3d5bf8a1e651088cca132eef",
+        "strict_compiled_equal": true
+      },
+      "pyimod03_ctypes": {
+        "archived_sha256": "c8deab179ed81927d37cbc936a847a095c4e597e6f77ac9fc3aa8110019e1ab3",
+        "trusted_source_sha256": "a93c2ec1677cc5d77fa4c000136b9da36f61388f9536f2b1a66193b329d1f312",
+        "strict_compiled_equal": true
+      },
+      "pyimod04_pywin32": {
+        "archived_sha256": "2f2af5db444803d63d3450b1d478694c9f4267160b4d24a25dcb47bf5f7d67f4",
+        "trusted_source_sha256": "bc55444d6745a5922ba1ab63d131a90c4d9f00c800553b3cd08423acd1982aec",
+        "strict_compiled_equal": true
+      }
+    },
+    "root": {
+      "pyiboot01_bootstrap": {
+        "archived_sha256": "234ac0279e39e67c9a03ca09eaf91df234926ceaa497dec26448f8d0f1a9e6a9",
+        "trusted_source_sha256": "6773bb364344a01f176133f8624ddda9e8f992052eaddad32609b1e90399ef1f",
+        "strict_compiled_equal": true
+      },
+      "pyimod02_importers": {
+        "archived_sha256": "256c10c1f4543e7f593d71523107b2fbf6a4ba5be42cdb23ff027f80cb76a79c",
+        "trusted_source_sha256": "33e786adc20d247cc5acf02eaa021f8629f30b8d3d5bf8a1e651088cca132eef",
+        "strict_compiled_equal": true
+      },
+      "pyimod03_ctypes": {
+        "archived_sha256": "c8deab179ed81927d37cbc936a847a095c4e597e6f77ac9fc3aa8110019e1ab3",
+        "trusted_source_sha256": "a93c2ec1677cc5d77fa4c000136b9da36f61388f9536f2b1a66193b329d1f312",
+        "strict_compiled_equal": true
+      },
+      "pyimod04_pywin32": {
+        "archived_sha256": "2f2af5db444803d63d3450b1d478694c9f4267160b4d24a25dcb47bf5f7d67f4",
+        "trusted_source_sha256": "bc55444d6745a5922ba1ab63d131a90c4d9f00c800553b3cd08423acd1982aec",
+        "strict_compiled_equal": true
+      }
+    }
+  },
+  "consult": {
+    "agent": "/root/compiled_containment_review",
+    "requested_settings": {
+      "model": "gpt-6-astra",
+      "reasoning_effort": "high",
+      "context": "fresh"
+    },
+    "dispatch": "Explicit supported settings accepted; read-only consult completed",
+    "scope": "Pre-PROFILE import side-effect cut only",
+    "observations": [
+      "Archived core lazy facade; reviewed application-import definitions/decorators/regex showed no demonstrated user-data import-time access. Not a complete transitive proof.",
+      "First unproved loader call was pyiboot01_bootstrap._pyi_bootstrap -> pyimod02_importers.install, offset48; later os.listdir(sys._MEIPASS) at662 and isdir(join(...)) at798. No Local Only access demonstrated."
+    ],
+    "core_raw_sha256": "cab1d70684ede7dc7f670446b962c57c6a80ee296cd3958cc069f5157e35aeeb",
+    "primary_evaluation": "Primary compared all four archived loader scripts to installed trusted PyInstaller sources using the unchanged strict guard: all match for both images. Both archives declare _internal contents dir. This narrows loader source identity only, not actual runtime roots or full transitive I/O.",
+    "no_writes_or_archived_execution": true
+  },
+  "evidence_dir": ".tmp/suite06d2d2b-trace-20261026",
+  "evidence_files": {
+    "TRACE.json": {
+      "sha256": "a9b88f216eae050cb06bb74f3b18a382b776d1ad63ddc1ae3a878acd9b0ddb42",
+      "bytes": 8204
+    },
+    "MAKE_PROFILE_INSTRUCTIONS.json": {
+      "sha256": "711b1028c0c24e3127a0fe911cd0b164c0a3113bae81cdc7053ddedb64640657",
+      "bytes": 48407
+    },
+    "RUN_INSTRUCTIONS.json": {
+      "sha256": "ff1dedef09d30f28a4cde6d2005f43a356bf4e3d739192bccc7c288c8b8ba9ad",
+      "bytes": 21363
+    },
+    "LOADER_OPTIONS.json": {
+      "sha256": "2d27992c5249137c821632c6891761e8e1d70766d138093b4f3c4f2dd490006f",
+      "bytes": 193
+    },
+    "LOADER_COMPARISON.json": {
+      "sha256": "4d3663c3ba6b63bed26c279daa9349b57a59c12eda946483d812271b9abc7d7d",
+      "bytes": 2133
+    },
+    "ASTRA_REVIEW.json": {
+      "sha256": "16c68853a2df737bbdfc62a3072e246324a4a685905791d1fed49f0848df41f9",
+      "bytes": 1165
+    },
+    "RESOLVED_PATHS.json": {
+      "sha256": "d88cd9b97cb8066f38111c1859b34d60e186a3ecd4fea791d5cda51d5cfd075d",
+      "bytes": 1329
+    },
+    "trace.py": {
+      "sha256": "82a13619a42d0f2afcde31d843bbd5d6aac82cc24766d7479e04de15fb7f8e50",
+      "bytes": 2726
+    },
+    "loader_compare.py": {
+      "sha256": "9042e25652593a1078af8ebda691139ce5156aeba22e4b02eeff99f9688b2e57",
+      "bytes": 1463
+    }
+  },
+  "remaining_edges": [
+    "Actual _MEIPASS/runtime search roots in a fresh owned onedir layout not executed/observed.",
+    "Pre-PROFILE application import review is bounded, not complete; only reviewed direct branch has no demonstrated user-data access.",
+    "Hosted child_binding requires an actual synthetic root/Apps installation, original signed/enrolled references and matching context; static custody extraction is not that layout.",
+    "No actual app-level schema7 refusal/read/recovery, native/UI/saved/Close matrix. Inverse authority absence remains unqualified."
+  ],
+  "next_fixture": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c-original-fixture-20261026-1",
+  "next": "SUITE-06D2D2C: prepare a fresh synthetic original-entry layout and stock signed/enrollment/context fixture; retain exact code bytes and verify before any native evaluation. Do not launch unhosted Reader or substitute a source shim.",
+  "limits": [
+    "No binary launch/install/activation, archived module import/exec, catalog/Data access, download, production-source patch or public push.",
+    "Loader code equality is metadata/source evidence, not native path containment or product health.",
+    "Parent D2D2 and usable rollback pair/C remain incomplete and NOT_ADMITTED."
+  ],
+  "app_update": "up_to_date 26.1021.31345 build21828"
+}

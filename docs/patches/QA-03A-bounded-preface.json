@@ -1,0 +1,97 @@
+{
+  "owner": "QA-03A",
+  "bug": "BUG-332",
+  "plan": {
+    "owner": "QA-03A",
+    "bug": "BUG-332",
+    "boundary": "Bound routine planning preface using existing task-line budget;explicit full context remains available",
+    "paths": [
+      "tools/roadmap_slice.py",
+      "tests/test_roadmap_slice.py",
+      "docs/ROADMAP.md",
+      "docs/BUG_BACKLOG.md",
+      "CHANGELOG.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/QA-03A-bounded-preface.json"
+    ],
+    "start_head": "93506826b59985538d25bd169d4fe1741d8ae958",
+    "baseline": {
+      "rendered_lines": 4563,
+      "rendered_bytes": 357004,
+      "sha256": "0e097f1e341e785d97ea87114514b1e28e274ecda3a98cf7cbc66819756aa414",
+      "max_lines": 240
+    },
+    "criteria": [
+      "Small preface unchanged",
+      "Long preface respects selected line budget with omission notice and head/tail",
+      "--full restores exact complete preface",
+      "Task/no-preface/archive behavior unchanged",
+      "No application/package/private-data effects"
+    ],
+    "checks": [
+      "Focused roadmap CLI/archive regression module",
+      "Real maintained CLI bounded output,full readback and source identity",
+      "Owned document audits,backlog entry check,grouped inverse and index/diff checks"
+    ],
+    "routing": "single coordinator;no agent",
+    "reuse": "Existing _bounded_block head/tail algorithm;render_slice and original argparse options",
+    "delivery": "Private maintainer-only tool not in public source manifest;no module,binary,version,push or release",
+    "selection": "Critical BUG295 contained and cross-authority execution held;BUG298/294 requires native discriminator;SUITE10B export/actor,SUITE08C relay and FLOW01B1S native shell held. Other active chat owns model benchmarks;no model/GPU/process work. Independent reproducible maintainer defect selected.",
+    "rollback": "Exact owned source/test preimages retained here;no external deployment or process",
+    "app_update": "26.1029.61003 build24614 up_to_date"
+  },
+  "status": "Evaluate complete",
+  "source_pins": {
+    "tools/roadmap_slice.py": "ec4de23aa3f37c50eb00a0787efb46f49079a3db47b030151dd6ab49e1e237c8",
+    "tests/test_roadmap_slice.py": "642c893c46c4995c186789085ca0d16ab4ff1e00f6c2cc457769df02d1b84894"
+  },
+  "product_fit": "Keep roadmap selection proportional using the existing slicer;preserve canonical text and explicit full readback without accessing application data or changing operation authority.",
+  "authority": "Private maintainer source only;tool is absent from reviewed public-source allowlist. No build/version/sign/push/release or native operation.",
+  "not_executed": [
+    "Application tests/launch",
+    "GPU/model/server/process changes",
+    "Root/Reader/C3A/probe/retained fixture access",
+    "Private/default/Local Only data access"
+  ],
+  "next_action": "QA-03B restore brief budget,then QA-03C preserve hierarchical ID retrieval;both private maintainer ready items. Product/native/C3A/LLM boundaries remain unchanged.",
+  "public_manifest_sha256": "d9ce67ccb5fe15800cd3cf9f50f4e3fdf964cc83ee5b38b6e9584d31b2821843",
+  "independent_failures": {
+    "BUG-333": "HEAD-equal4799byte template exceeds4096budget;QA-03B",
+    "BUG-334": "Preimage/current LRN-01G48B-F1 marker outside unchanged grammar;QA-03C"
+  },
+  "validation": {
+    "focused_tests_passed": 12,
+    "preexisting_module_failures": [
+      "test_all_current_roadmap_task_markers_use_supported_ids",
+      "test_root_instructions_stay_below_context_budget_and_route_details"
+    ],
+    "whole_module_pass": false,
+    "owned_backlog_validation_sha256": "371e72f34d29c26dc6483efcbc1d988a9c442e72085bd8e4d65926bb30e8db40",
+    "maintained_cli": {
+      "default": {
+        "lines": 246,
+        "bytes": 19128,
+        "sha256": "8f073087a80a2850b0d9f02506eb3a511e4e5328164a952702399148450ecbb1"
+      },
+      "custom": {
+        "lines": 26,
+        "bytes": 1467,
+        "sha256": "5442e86ff3941001545daadf6ce7dd399ec7a4c7e5c077cc79b89fd043e03e06"
+      },
+      "full": {
+        "lines": 4563,
+        "bytes": 361567,
+        "sha256": "6ecd73bdf0c6233e3af24c4b6063ec7d62e3f57786a7c5738d152e2c7d594786"
+      }
+    },
+    "documents": "Five owned Markdown audits pass",
+    "preservation": "Grouped inverses,unchanged original pending contracts/bug rows and exact source pins pass;two private follow-ups have explicit routes",
+    "recovery_preimages": {
+      "tools/roadmap_slice.py": "317f0f28877eec34831e16a7fda5afd25a96a81932464543b4cfc47d54d8081f",
+      "tests/test_roadmap_slice.py": "92317f548626ff9c0e2d019c8dcec196d22322a4a6c9d89ad09d78cca69fd24d"
+    },
+    "test_report_sha256": "c88b1aa5faf92bcb90ae21be70a6da3a42b1cdbb0c2f58472584ea271b141c30"
+  }
+}

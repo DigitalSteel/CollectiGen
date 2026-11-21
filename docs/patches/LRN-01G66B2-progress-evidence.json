@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "roadmap_id": "LRN-01G66B2",
+  "phase": "Delayed-work progress and safe Stop source subset",
+  "base": "6c9ff272bc718267dcf37fad5c9ce61616fda305",
+  "source": {
+    "qt_app/model_selector_dialog.py": "89440e1dc5c6da97a9be1ba1f7042c9ba5d60225b3d36bcb91932a3875d5ef23",
+    "tests/test_learning_model_selector_guards_ui.py": "6d5443df70b210d1c505683674dec1d4ef3a7751371d7d59298c1b4683fbb5f5",
+    "tests/test_learning_model_selector_custody_ui.py": "99e24d96397114b1cb8f2517f0ddec93b0a8f371e5e271d9306f6a587817bdf3",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "core/model_selection.py": "1eb83666567a3814122b724f681889c12bf1ce370a1b5c8424ffc2d753cc8789",
+    "qt_app/help_content.py": "81013ea5f4815d8dcbee3b42995f30525063696a0ffaa1740143698e7d285880",
+    "qt_app/learning_help_search.py": "d9708d0e73cc7929787d2200cc395552e90f44e34d3e89bdca87ccaaf2b490dd",
+    "resources/learning/bundled_topics.json": "9f209e925bb6f04c63c990825c79ff41c1519f1a4929c1cdf1069ebd5998683f",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "b00c0c4ea295b888e3f5c6f197af73ec2eb388e6ba1d38806c1ca78099cabfff"
+  },
+  "results": {
+    ".tmp\\lrn-full\\g66b2p\\final-functional.xml": {
+      "sha256": "54f5afe95f0978eb9041f6fca010855fc64f6ef102acdf19f939552cc9bc5d8b",
+      "passed": 93,
+      "failed": 0
+    },
+    ".tmp\\lrn-full\\g66b2p\\visual05\\results.xml": {
+      "sha256": "a2afedeef565e151bf2e8180549a893258c8a398159bfb62acd24ab16487cb53",
+      "passed": 10,
+      "failed": 0
+    },
+    ".tmp\\lrn-full\\g66b2p\\visual07\\results.xml": {
+      "sha256": "d2506f5c73f63e91b1deae36acfeafbd09573bc0c29c43ad902820497061d460",
+      "passed": 2,
+      "failed": 2
+    },
+    ".tmp\\lrn-full\\g66b2p\\visual08\\results.xml": {
+      "sha256": "02f32236938faa005f894445e181c6053e20fe2e5ad4444346c419fc02f5688a",
+      "passed": 2,
+      "failed": 0
+    },
+    ".tmp\\lrn-full\\g66b2p\\startup-final.xml": {
+      "sha256": "6e41cab1d32a8726fef93d7525753597fd7d109e2420bcec71db7a38c2a261ec",
+      "passed": 3,
+      "failed": 0
+    },
+    ".tmp/lrn-full/g66b2p/startup-final.xml": {
+      "sha256": "6e41cab1d32a8726fef93d7525753597fd7d109e2420bcec71db7a38c2a261ec",
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "passed_distinct": 101,
+  "windows_distinct_cases": 12,
+  "reviewed_captures": 18,
+  "reuse": {
+    ".tmp/lrn-full/g66b2p/reuse-proof.json": "7bd8dcdeff0fce00d070b0d2ef891ef21caa0e4cdc331f2f300421749f56643b"
+  },
+  "review": "docs/patches/LRN-01G66B2-progress-review.json",
+  "boundaries": {
+    "scope": "Finish G66B2 affected delayed-work feedback: stock WindowJobProgress and owner reading-guarded Stop; no coordinator/core/guide/data change.",
+    "reuse": "qt_app/job_progress.py::bind_job_progress external cancel_button is already owner-wired; timer provides elapsed, unknown-total activity and real totals. Default cancel bypasses reading guard, so use a selector-owned Stop action.",
+    "checks": "Affected selector51+B1custody38 integration, new delayed/Stop/failure cases and focused Windows busy captures. Reuse core13 and unchanged guide/corpus/30ready captures; do not rerun107 or workspace matrices.",
+    "routing": "Single primary owner; no new agents or model changes.",
+    "limits": "C3A/G16/G31/native/private/release holds, no actual model/preferences/registry/reset/probe/Root/Reader. Unknown coordinator admission G66B2S remains separate; no deploy/export/push/CI.",
+    "product_fit": "Make model verification wait and safe Stop visible while keeping notes, completed effects and final choice independent."
+  },
+  "remaining": [
+    "Actual entry through saved model/preference/component work, real worker/model cancellation and recovery",
+    "Uncertain admission recovery G66B2S",
+    "Other operation-specific delayed states: preferences, managed preview/registration and import proposal; shared binder is adopted but these states lack captured delayed acceptance",
+    "Overall ordinary/recipe density, independent novice/editorial/accessibility/fonts/scales, native/package/private composition"
+  ],
+  "next": "Reconcile shared coordinator ownership and exact admission state for G66B2S; no new native probes/trials. Continue independent LRN work where dependency-safe.",
+  "final_verification": {
+    "documentation": "passed",
+    "source_review": "Full owned source/test/document diff and exact mixed-delta isolation;7changed methods+1private Stop method; B1 acknowledgement/final return/Close/core/guide unchanged",
+    "navigation": "Existing owner and test paths; internal method/presentation edits only, no map rewrite or repeated680-finding audit",
+    "journey": "Partial: four other operation-specific delayed states plus real-entry/unknown admission/native/package/novice limits retained;22expected incompleteness diagnostics, no source/artifact/runner pin errors",
+    "recovery": {
+      ".tmp\\lrn-full\\g66b2p\\recovery.json": "12d7c6e832639c6d2752d2b46a1f7e2e153f46fde9eeacb563269ec2b5feec91"
+    },
+    "latest_startup": "Three focused known/unknown admission cases pass; controls refresh on unknown hold. No recovery qualification claimed.",
+    "planner": {
+      "modules": 333,
+      "full_at_checkpoint": false,
+      "scope_choice": "Exact affected tests only; broad mapped333modules not run."
+    },
+    "version": "Source task commit only; milestone/runnable qualification not achieved, so no application version increment."
+  }
+}

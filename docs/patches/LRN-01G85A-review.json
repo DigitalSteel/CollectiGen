@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "journey_id": "tag-category-change-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "No worker/timer/dispatcher or actual membership transaction. Local choice normalization is synchronous;stock independent reading progress/cancellation reused. Actual parent transaction latency/Saved/Undo remain unqualified.",
+  "untested_states": [
+    "Original source chooser over synthetic records/Categories and real isolated reading only. No actual KnowledgePage/Category Workspace transaction,Saved/Undo/recovery,reset,identity operation,user/private data,probe,Root/Reader,native host/package/export/deploy/push/CI/release. Mixed dirty reference inputs not clean export. C3A/fixtures/G16/G31/S and owner holds preserved;full LRN incomplete."
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Committed completion after typed Category filter",
+      "severity": "high",
+      "finding": "Initial rollback reset the completer prefix/model during native activation and could choose first instead of selected third.",
+      "disposition": "Avoid redundant index/prefix resets and preserve active prefix. Real mouse completion passes;no shared component replacement."
+    },
+    {
+      "screen": "Refused typed draft after Reading Close",
+      "severity": "medium",
+      "finding": "Later stock editingFinished could erase retained contains-search query after refusal.",
+      "disposition": "Local wrapper settles reading before existing normalization;refusal latch survives later events and clears only on fresh successful edit/choice. Ordinary normalization semantics retained."
+    },
+    {
+      "screen": "Keyboard completion evidence",
+      "severity": "evidence",
+      "finding": "Original Down/Return explicitly sent to editor bypassed popup acceptance;stock baseline fails the same path.",
+      "disposition": "Assert highlighted completion and deliver keys to actual popup;stock and original chooser pass. No stock keyboard defect claimed."
+    },
+    {
+      "screen": "Unmatched query Return",
+      "severity": "high",
+      "evidence": ".tmp/lrn-full/g85a/unmatched-key.txt",
+      "finding": "Enter could normalize an unmatched query to old Category and activate Apply in the same event.",
+      "disposition": "Line-edit filter consumes that unmatched Enter after stock normalization;new Return/Escape and five affected completion/result cases pass. No actual transaction ran."
+    }
+  ],
+  "source_pins": {
+    "qt_app/knowledge_page.py": "9364b55c8af9743e18a4cdf7e663cf6dad049b7947d1ade7353d91b343a2ad0d",
+    "qt_app/help_content.py": "3aca33728c659887ac97f883375c1d615a420bbb184dc852e4058fa5f481533f",
+    "qt_app/learning_help_search.py": "692190fc73235d6002dd818ebb095b9e103975b99a6125efa44b435350589134",
+    "resources/learning/bundled_topics.json": "436b8267837137dd7a28c1c8f88e7493a254a5a942008ba668c72f254e3c6c80",
+    "tests/test_learning_tag_category_change_ui.py": "eb9320aa54f91537e7db68ecf20e71c95efd61afec5ff707155e6534d46c5053",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/category_workspace.py": "878af72b1ca9c5b01f76bb43e02267ff044ee7ac65f1ae3461453fbb22eb75cd",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "tests/test_knowledge_workbench.py": "69e2acc19539ee9e7d5d9b45479f7a586602ec8c1d595a7a4d9da9dd6e4a0db3",
+    "docs/patches/LRN-01G84A-reviewed-identity.json": "439bf14440dde1af00d0a0de5fbec55c94d4089fd2d60987576f985483775e84"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/01_choice.png": "342f6df6d2d95c1b376357c7e5f7bc0053730bf104b78ec2c6a51b2ae5fbc4d1",
+    ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/02_help_00.png": "f596ecc44ea072b6ee60c0443a2d15cd88ea87234e03e93e1ea30dfd70878b0c",
+    ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/02_help_01.png": "fbfcb645a8f160374ef3ae5356ee449c4ffde2da93b687fca782ae6ec82f2d57",
+    ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/02_help_02.png": "317e74647b2d3cc4b0d92910aeb0a55857c63e08d4cc7ddd1b6e0a3ffc72d7b3",
+    ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/02_help_03.png": "76dd39b9d213a0dc0770f43850110a0a9a0b8da71d908e4bf7488679f3e52ce4",
+    ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/03_offline_00.png": "4350fdb8250b9b720774098309e03f8bbc67e41bdb31b1abbfaab19d1bf4d11b",
+    ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/03_offline_01.png": "c60a3c535104dad2b93195909e432a639ff7ae588855549cfc7c008897cd7e60",
+    ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/04_find.png": "c708136624c70ee79e526cd494293e55af78368900629a42cf7fc80780be0db5",
+    ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/05_return.png": "621aa8d3cf7f6f9584dc2cde015c7bc013512952efc29e914e72af11e8f94b90",
+    ".tmp/lrn-full/g85a/captures/dark-tag-category-state/empty.png": "ecfa35a07ad6f6d5d07a0daeecc485f1bb9b8f4706a2d6bfce84c2ac47609844",
+    ".tmp/lrn-full/g85a/captures/dark-tag-category-state/mixed.png": "6d1d804883eb16b0b43aa65a1d72b92ffd6a98eaa589a47d9ef0e632ce4bca83",
+    ".tmp/lrn-full/g85a/captures/dark-tag-category-state/no-op.png": "4b26dc5153169a99b35f7bacc15720d6153efba0e6b124bd1055c2bff1d20c04",
+    ".tmp/lrn-full/g85a/captures/dark-tag-category-state/refused.png": "6b7f383465b1d6892b77bcce5a06b616b7a7a84e921485db1a596b704a016b86",
+    ".tmp/lrn-full/g85a/captures/dark-tag-category-state/stale.png": "60e2a4d560e7bffc478e21ca3b6fb423b46a309d4e6a875d1405fbac92c87023",
+    ".tmp/lrn-full/g85a/captures/light-tag-category-guide/01_choice.png": "46f0cb9d699883477df8fe36426d84c615ef9609d76a0423e738a2cad1478d21",
+    ".tmp/lrn-full/g85a/captures/light-tag-category-guide/02_help_00.png": "a9bbc1a5aa7a4054fd9e641ff30d1ae2abb4a3493e84a777ac27bb92f25b8237",
+    ".tmp/lrn-full/g85a/captures/light-tag-category-guide/02_help_01.png": "a456286a035ac8745e063938fb36e40257e65061c91fc38290a5f8655bfa036f",
+    ".tmp/lrn-full/g85a/captures/light-tag-category-guide/02_help_02.png": "9b0a87e84d3ecf8c4529389f579b9e589f4df6d8bcb1b18902c7189f32f30626",
+    ".tmp/lrn-full/g85a/captures/light-tag-category-guide/02_help_03.png": "204cee84e444f699155e366a1ab3b1ce557cc94f288a974dd6f73498b78d3d4e",
+    ".tmp/lrn-full/g85a/captures/light-tag-category-guide/03_offline_00.png": "d41ec41abd5c2123bad2d0e5509628d1ff2bf1376f5423dcf22ecf0978044cbf",
+    ".tmp/lrn-full/g85a/captures/light-tag-category-guide/03_offline_01.png": "4907eb704907cc169d408a6df82e8f6320a43910c17832766b80ed0b42ed6427",
+    ".tmp/lrn-full/g85a/captures/light-tag-category-guide/04_find.png": "0832a9daec2b6076c9e4da1df13256c6e8df272d2fe6474caedd5e9f616f4dbf",
+    ".tmp/lrn-full/g85a/captures/light-tag-category-guide/05_return.png": "7f80df43f117e22d82065aae241e0dd20ea6aeaf9baa9b5f9561432b70167596",
+    ".tmp/lrn-full/g85a/captures/light-tag-category-state/empty.png": "d710c16f10bf7bfb7b92e53170d01bb6f5e7a6727935fd569e120599f84e8125",
+    ".tmp/lrn-full/g85a/captures/light-tag-category-state/mixed.png": "64a445880fc8b696e4c4e9140ee2de4ad730df664deeb740cc5692026c0124f6",
+    ".tmp/lrn-full/g85a/captures/light-tag-category-state/no-op.png": "76615e101ebd97d8418787513be68ecc0f134b3dd1b00589c9e7af1486f742e5",
+    ".tmp/lrn-full/g85a/captures/light-tag-category-state/refused.png": "bede8e1c4576c2146030bcf69350f3eec2b7d7477d8f390ad6609acf8bb2786d",
+    ".tmp/lrn-full/g85a/captures/light-tag-category-state/stale.png": "8275f5232982bd85055ccbc90b541968570412cfaf448cf6949d488f59d07e79"
+  },
+  "states": [
+    {
+      "name": "Fixed Tag batch,destination choice,independent reading and stale recovery",
+      "capture_pins": {
+        ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/01_choice.png": "342f6df6d2d95c1b376357c7e5f7bc0053730bf104b78ec2c6a51b2ae5fbc4d1",
+        ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/02_help_00.png": "f596ecc44ea072b6ee60c0443a2d15cd88ea87234e03e93e1ea30dfd70878b0c",
+        ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/02_help_01.png": "fbfcb645a8f160374ef3ae5356ee449c4ffde2da93b687fca782ae6ec82f2d57",
+        ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/02_help_02.png": "317e74647b2d3cc4b0d92910aeb0a55857c63e08d4cc7ddd1b6e0a3ffc72d7b3",
+        ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/02_help_03.png": "76dd39b9d213a0dc0770f43850110a0a9a0b8da71d908e4bf7488679f3e52ce4",
+        ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/03_offline_00.png": "4350fdb8250b9b720774098309e03f8bbc67e41bdb31b1abbfaab19d1bf4d11b",
+        ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/03_offline_01.png": "c60a3c535104dad2b93195909e432a639ff7ae588855549cfc7c008897cd7e60",
+        ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/04_find.png": "c708136624c70ee79e526cd494293e55af78368900629a42cf7fc80780be0db5",
+        ".tmp/lrn-full/g85a/captures/dark-tag-category-guide/05_return.png": "621aa8d3cf7f6f9584dc2cde015c7bc013512952efc29e914e72af11e8f94b90",
+        ".tmp/lrn-full/g85a/captures/dark-tag-category-state/empty.png": "ecfa35a07ad6f6d5d07a0daeecc485f1bb9b8f4706a2d6bfce84c2ac47609844",
+        ".tmp/lrn-full/g85a/captures/dark-tag-category-state/mixed.png": "6d1d804883eb16b0b43aa65a1d72b92ffd6a98eaa589a47d9ef0e632ce4bca83",
+        ".tmp/lrn-full/g85a/captures/dark-tag-category-state/no-op.png": "4b26dc5153169a99b35f7bacc15720d6153efba0e6b124bd1055c2bff1d20c04",
+        ".tmp/lrn-full/g85a/captures/dark-tag-category-state/refused.png": "6b7f383465b1d6892b77bcce5a06b616b7a7a84e921485db1a596b704a016b86",
+        ".tmp/lrn-full/g85a/captures/dark-tag-category-state/stale.png": "60e2a4d560e7bffc478e21ca3b6fb423b46a309d4e6a875d1405fbac92c87023",
+        ".tmp/lrn-full/g85a/captures/light-tag-category-guide/01_choice.png": "46f0cb9d699883477df8fe36426d84c615ef9609d76a0423e738a2cad1478d21",
+        ".tmp/lrn-full/g85a/captures/light-tag-category-guide/02_help_00.png": "a9bbc1a5aa7a4054fd9e641ff30d1ae2abb4a3493e84a777ac27bb92f25b8237",
+        ".tmp/lrn-full/g85a/captures/light-tag-category-guide/02_help_01.png": "a456286a035ac8745e063938fb36e40257e65061c91fc38290a5f8655bfa036f",
+        ".tmp/lrn-full/g85a/captures/light-tag-category-guide/02_help_02.png": "9b0a87e84d3ecf8c4529389f579b9e589f4df6d8bcb1b18902c7189f32f30626",
+        ".tmp/lrn-full/g85a/captures/light-tag-category-guide/02_help_03.png": "204cee84e444f699155e366a1ab3b1ce557cc94f288a974dd6f73498b78d3d4e",
+        ".tmp/lrn-full/g85a/captures/light-tag-category-guide/03_offline_00.png": "d41ec41abd5c2123bad2d0e5509628d1ff2bf1376f5423dcf22ecf0978044cbf",
+        ".tmp/lrn-full/g85a/captures/light-tag-category-guide/03_offline_01.png": "4907eb704907cc169d408a6df82e8f6320a43910c17832766b80ed0b42ed6427",
+        ".tmp/lrn-full/g85a/captures/light-tag-category-guide/04_find.png": "0832a9daec2b6076c9e4da1df13256c6e8df272d2fe6474caedd5e9f616f4dbf",
+        ".tmp/lrn-full/g85a/captures/light-tag-category-guide/05_return.png": "7f80df43f117e22d82065aae241e0dd20ea6aeaf9baa9b5f9561432b70167596",
+        ".tmp/lrn-full/g85a/captures/light-tag-category-state/empty.png": "d710c16f10bf7bfb7b92e53170d01bb6f5e7a6727935fd569e120599f84e8125",
+        ".tmp/lrn-full/g85a/captures/light-tag-category-state/mixed.png": "64a445880fc8b696e4c4e9140ee2de4ad730df664deeb740cc5692026c0124f6",
+        ".tmp/lrn-full/g85a/captures/light-tag-category-state/no-op.png": "76615e101ebd97d8418787513be68ecc0f134b3dd1b00589c9e7af1486f742e5",
+        ".tmp/lrn-full/g85a/captures/light-tag-category-state/refused.png": "bede8e1c4576c2146030bcf69350f3eec2b7d7477d8f390ad6609acf8bb2786d",
+        ".tmp/lrn-full/g85a/captures/light-tag-category-state/stale.png": "8275f5232982bd85055ccbc90b541968570412cfaf448cf6949d488f59d07e79"
+      },
+      "captures_inspected": true,
+      "supported_scale": "28light/dark frames;920x460chooser and standard readers within1080p",
+      "answers": {
+        "purpose": "Move the same selected reusable Tag identities to an existing Category.",
+        "terms": "Fixed batch versus first8name summary,move versus copy,and chooser result versus Saved explained.",
+        "next_action": "Choose existing path,read changed count,then Apply Change.",
+        "consequences": "Only differing memberships change through parent;Category placement can affect reusable inherited meaning.",
+        "progress": "No actual transaction executed or fabricated saved progress;only source chooser return.",
+        "completion": "One accepted destination is not a Saved acknowledgement;actual workspace remains owning authority.",
+        "recovery": "Refused draft/fallback survive later editingFinished;stale source disables Apply and names Close/reopen.",
+        "primary_action": "Original blue Apply Change beside Cancel in fixed footer.",
+        "action_placement": "Batch/current distribution before destination and changed-count preview;reading status above final actions.",
+        "action_label_outcome": "New category names existing destination;Apply Change initiates parent-owned automatic transaction.",
+        "action_reason": "Inspect complete batch and changed count before choosing a new placement.",
+        "secondary_distinction": "One Help entry and Cancel;no create/restore/merge operation introduced.",
+        "keyboard_scaling": "F1,Find/Return,mouse and correctly targeted popup-keyboard completion verified;full accessibility unqualified. Unmatched Enter cannot Apply fallback in the same event.",
+        "visual_clutter": "Original simple form hierarchy/spacing retained under forced source viewport;no extra selection panel,technical cluster or duplicated primary. Full instructions remain in Help/offline reader."
+      },
+      "first_run_semantics": "Original source chooser over synthetic records/Categories;no actual Category Workspace transaction",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "57focused passes,52new source cases and28inspected frames qualify bounded chooser behavior only;actual parent/saved/native/package/novice and full LRN incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G85A-evidence.json": "f77246616b59a3dea9578539ec9fa15b8b22f583b7a8b5fdb2b40bf21b717595"
+    },
+    "reviewed_pins_sha256": "c2e18947a73bb6408b9389a1b183260777397825e01c784fd7ac42be6c19c832"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g85a/execution.json": "dfd0a7c53f63f03ba73b48dda63ed4030515e783fcfd3f99323d406aab721a48"
+  }
+}

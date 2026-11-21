@@ -1,0 +1,41 @@
+{
+  "id": "GEN-02B",
+  "phase": "Evaluate: delivery-only reconciliation complete; original installed-workflow acceptance remains open",
+  "classification": "Already implemented/published runtime fix; no new implementation, test, build, signing or release",
+  "original_review": {
+    "commit": "5f6c4f8f8c00350e4638657173ad0fb3164c66ce",
+    "url": "https://github.com/DigitalSteel/CollectiGen/commit/5f6c4f8f8c00350e4638657173ad0fb3164c66ce",
+    "blob": "3a20c86df2473bf1206601c9129849d81e54cd64",
+    "accepted_source_record": "Canonical GEN-02B records normal review and both shutdown cases passing with simulated dialog returns and unchanged saved setup. Reused at that recorded source-component level, not re-executed."
+  },
+  "source_bridge": {
+    "source_sha256": "08fdb8a60e314e99f4389fcab3c763a9412298043c0a27977dc8690a3abb20dd",
+    "frozen_stage_sha256": "08fdb8a60e314e99f4389fcab3c763a9412298043c0a27977dc8690a3abb20dd",
+    "source_companion_sha256": "08fdb8a60e314e99f4389fcab3c763a9412298043c0a27977dc8690a3abb20dd",
+    "checkpoint_sha256": "9b3e475b7c662608bdee28fa9b6a04ec8479298e505ebd34a67c43f9f957380e",
+    "file": "qt_app/generation_saved_work_dialog.py",
+    "method": "GenerationSavedWorkDialog.import_swarm_setup",
+    "whole_method_byte_equal": false,
+    "reviewed_delta": "Each of three original closing checks delegates to _can_transfer_file; that helper returns False immediately while closing and additionally refuses an expired Manager file-transfer session. First OR condition reordered without changing the guarded normal path. All remaining method text equals the original reviewed method after these explicit substitutions.",
+    "three_return_boundaries_preserved": true,
+    "normalized_method_matches_original": true,
+    "normal_path_condition": "No shutdown and the existing optional file-transfer callback permits the current session; invalid sessions intentionally gain refusal."
+  },
+  "actual_shipped_host": {
+    "component": "collectigen.suite-manager",
+    "version": "0.7.9-alpha.1",
+    "source_commit": "143f669d6a5e74d0fd1e63f212eb40b751dcb34e",
+    "release_id": 445191689,
+    "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.7.9-alpha.1",
+    "receipt": "docs/patches/MANAGER-079-LAUNCHER-DELIVERY.json",
+    "windows_zip_sha256": "4539968f500307ff51c610538b1d51b23df1b62a1a9b6c21a62b7ad67a36e670",
+    "nupkg_sha256": "c0b71c17f717514308c6dc0c45dbf4f3172d38af390dd04e9a64206dff7938f2",
+    "source_archive_sha256": "5c8b43477da75667f796bc8665b1b7dace0881291aaf509e670ce09684537d27",
+    "README_and_CI": "Actual default-branch link readbacks and CI absence/limits retained in the existing 0.7.9 delivery receipt; no new publication."
+  },
+  "remaining": "Applicable installed SwarmUI import/review/shutdown modal workflow is not proven by this source bridge. GEN-02B remains unchecked; stale unsigned-candidate and publisher/signing instructions are superseded by actual signed0.7.9.",
+  "scope": "Read-only Evaluate of already shipped work while new roadmap implementation remains paused for the pending Codex update.",
+  "holds": "All Organizer app-probe, Reader/C3A, retained-fixture, model/trainer and Local Only restrictions unchanged.",
+  "next_action": "Reconcile GEN-02C existing terminal-session source against actual shipped0.7.9; no rebuild/version for unchanged B evidence. Preserve separate installed-workflow acceptance.",
+  "goal_complete": false
+}

@@ -1,0 +1,148 @@
+{
+  "owner": "QA-02 canonical backlog-state reconciliation",
+  "status": "Five metadata defects corrected; default backlog gate passes",
+  "base": "583030f6393b7b52cc25ac37638c6053e4c0a9a9",
+  "frozen": {
+    "base": "583030f6393b7b52cc25ac37638c6053e4c0a9a9",
+    "owner": "QA-02 existing canonical backlog-state reconciliation",
+    "outcome": "Restore deterministic backlog gate for five noncanonical status labels without promoting any actual/native acceptance",
+    "owned": [
+      "docs/BUG_BACKLOG.md",
+      "docs/ROADMAP.md",
+      "docs/patches/backlog-status-normalization.json"
+    ],
+    "reuse": "Existing canonical status vocabulary and tools/bug_backlog_status.py; no validator weakening or application change",
+    "plan": "Use Fixed — awaiting verification for all five; preserve each exact old narrative as Qualification. Add Open findings heading before327 without moving/deleting entry history.",
+    "checks": "One final default backlog audit, scoped documentation audit, candidate status/section and exact inverse-diff proof. No application tests/captures.",
+    "selection": "Only this active owner; completed indicator source step exposed five reproducible independent documentation gate failures. BUG-295 contained conversion/native admission, BUG-298 ordered native lifetime, F17/Flow native holds and C3A remain separate. This narrow documentary repair is ready independently.",
+    "app_update": "up_to_date26.1027.30824/build22943;single check",
+    "exclusions": "No bug resolved/closed, source/test/code/validator change, history archival/move, runtime/private/default/Local Only/fixture/Root/Reader/probe/reset/recovery/deployment/publication",
+    "product_fit": "Keep acceptance and recovery obligations visible and mechanically checkable without treating source fixes as native completion"
+  },
+  "mapping": {
+    "BUG-317": {
+      "old_qualification": "Fixed — verified for Reader 0.3.1 fresh Manager installation",
+      "status": "Fixed — awaiting verification",
+      "classification": "open"
+    },
+    "BUG-327": {
+      "old_qualification": "Source corrected2026-10-30;connected/native/package acceptance open.",
+      "status": "Fixed — awaiting verification",
+      "classification": "open"
+    },
+    "BUG-328": {
+      "old_qualification": "Close-detachment source corrected2026-10-30;connected/native/package acceptance open.",
+      "status": "Fixed — awaiting verification",
+      "classification": "open"
+    },
+    "BUG-329": {
+      "old_qualification": "Source corrected2026-10-30;connected/native/package/recovery acceptance open.",
+      "status": "Fixed — awaiting verification",
+      "classification": "open"
+    },
+    "BUG-330": {
+      "old_qualification": "Parent completion source corrected2026-10-30;original Ingest/native/package/recovery acceptance open.",
+      "status": "Fixed — awaiting verification",
+      "classification": "open"
+    }
+  },
+  "history": "Every original status narrative retained verbatim under Qualification; all evidence/limits/IDs/order unchanged. New section heading only; no history/archive move.",
+  "audit": {
+    "status": "passed",
+    "entry_count": 325,
+    "errors": [],
+    "open_ids": [
+      "BUG-317",
+      "BUG-316",
+      "BUG-315",
+      "BUG-314",
+      "BUG-313",
+      "BUG-312",
+      "BUG-308",
+      "BUG-309",
+      "BUG-298",
+      "BUG-295",
+      "BUG-294",
+      "BUG-209",
+      "BUG-253",
+      "BUG-311",
+      "BUG-240",
+      "BUG-239",
+      "BUG-238",
+      "BUG-237",
+      "BUG-235",
+      "BUG-234",
+      "BUG-224",
+      "BUG-221",
+      "BUG-220",
+      "BUG-219",
+      "BUG-217",
+      "BUG-208",
+      "BUG-207",
+      "BUG-068",
+      "BUG-325",
+      "BUG-327",
+      "BUG-328",
+      "BUG-329",
+      "BUG-330"
+    ],
+    "strict_mode": false
+  },
+  "rollback": [
+    {
+      "path": "docs/BUG_BACKLOG.md",
+      "preimage_sha256": "e6d991d1c7087121ebeb264632269e1d120c80ab44516edde8c2f0957b5f190f",
+      "changes": [
+        [
+          "- **Status:** Fixed — verified for Reader 0.3.1 fresh Manager installation",
+          "- **Status:** Fixed — awaiting verification\n- **Qualification (retained):** Fixed — verified for Reader 0.3.1 fresh Manager installation"
+        ],
+        [
+          "- **Status:** Source corrected2026-10-30;connected/native/package acceptance open.",
+          "- **Status:** Fixed — awaiting verification\n- **Qualification (retained):** Source corrected2026-10-30;connected/native/package acceptance open."
+        ],
+        [
+          "- **Status:** Close-detachment source corrected2026-10-30;connected/native/package acceptance open.",
+          "- **Status:** Fixed — awaiting verification\n- **Qualification (retained):** Close-detachment source corrected2026-10-30;connected/native/package acceptance open."
+        ],
+        [
+          "- **Status:** Source corrected2026-10-30;connected/native/package/recovery acceptance open.",
+          "- **Status:** Fixed — awaiting verification\n- **Qualification (retained):** Source corrected2026-10-30;connected/native/package/recovery acceptance open."
+        ],
+        [
+          "- **Status:** Parent completion source corrected2026-10-30;original Ingest/native/package/recovery acceptance open.",
+          "- **Status:** Fixed — awaiting verification\n- **Qualification (retained):** Parent completion source corrected2026-10-30;original Ingest/native/package/recovery acceptance open."
+        ],
+        [
+          "### BUG-327 — Closing distinct history detaches an accepted removal outcome",
+          "## Open findings — source corrections awaiting connected verification\n\n### BUG-327 — Closing distinct history detaches an accepted removal outcome"
+        ]
+      ],
+      "working_eol": "\n"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "preimage_sha256": "ba04be78b0a807f29fdf53df852bc32a5ab1ce2a6839c8a76c08be8b1658178e",
+      "changes": [
+        [
+          "  remaining pre-beta backlog as normalized or weaken final `QA-02` review.",
+          "  remaining pre-beta backlog as normalized or weaken final `QA-02` review.\n  Current metadata correction: BUG-317 and BUG-327–BUG-330 now use canonical\n  Fixed — awaiting verification labels, with their exact previous qualification\n  narratives retained. A new Open findings heading prevents source-only fixes\n  being misclassified as resolved. The default backlog-state gate passes; no\n  native/package/user acceptance or broader QA-02 completion is inferred.\n  [Status evidence](patches/backlog-status-normalization.json)."
+        ]
+      ],
+      "working_eol": "\n"
+    }
+  ],
+  "new_application_tests": 0,
+  "new_captures": 0,
+  "C3A": "Blocked; fixtures untouched",
+  "publication": "No deployment/export/push/CI",
+  "remaining": "Original item-specific actual/native/connected/package/recovery criteria and all unchecked roadmap work remain open; no bug closure inferred.",
+  "next": "Continue broader canonical dependency-safe work selection; do not rerun passed indicator/Tag cohorts or treat cleared metadata as release readiness.",
+  "validation_identities": {
+    "validator": "tools/bug_backlog_status.py",
+    "validator_sha256": "c301b985f09c19c9e927f6ed0437ebd932066506815611b24c42eb93ce25f348",
+    "audit": ".tmp/backlog-status-normalization/backlog-status.json",
+    "audit_sha256": "2db4116369dc668c5199383298294f14169f4bd9ef7c300e569e74971941bd8c",
+    "documentation_audit_sha256": "c2b637ddfba4ab16a9f9e44d662aff5a61898290ec6d57461c8908e5d477759d"
+  }
+}

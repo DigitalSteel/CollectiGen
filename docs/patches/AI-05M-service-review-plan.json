@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "AI-05M",
+  "parent": "AI-05",
+  "phase": "Plan complete;no implementation or execution",
+  "deliverable": "docs/LM_STUDIO_SERVICE_REVIEW_JOIN.md",
+  "source_commit": "51b33f18ef6fdd227cf0dfaef883c57747bb8de7",
+  "source_pins": {
+    "core/ai_interrogation.py": "e1743db489f3e5e70eeffa0f26823e88e0c945086b53e52f1572d0312b9968fd",
+    "core/image_record.py": "9cc2183ee4c50081d0e72f3a30c589c38bb06c5ceb85dba824c8b866c63fc75f",
+    "core/image_fact_decisions.py": "5e2f812f3e4b7535d111b55ce3ad7e389a50ea4a1194697b2742c318c767dc27",
+    "core/annotation.py": "9ea4f2e5255ce58a33a74dd7fd41fb814a31dd111a6de38e4724c0c2d1e1b85e",
+    "core/application_profile.py": "da742878518a23e36b8316c3edcf4e289d1df7f2db410220f44442c820e34262",
+    "core/paths.py": "e0d493177dd82e95fd5b35150b25291f44462eaa39c645fa44e669c233be2727",
+    "core/automation_repository.py": "dd3e0beb0d7c800dd2e36f33696f19f1ab67753a55705a2a4ee736a155ff6a3a",
+    "core/automation_rules.py": "07c1cb9cf1d8f92b75ba158de31cca584b3fad638ac77d8350c15413bfbcc67b",
+    "core/lmstudio_backend.py": "1fd1fe4bd190e615ac96833e5cc3d6bcc309dfda4b5302be79b1551d89b40259"
+  },
+  "reuse": "Original analyze_batch/save_evidence/accept_plain_language,ImageRecord guarded sidecar writer/reload,ImageFindingDecisionService,stock bind_profile_root andemptyrule schema;L1backend unchanged.",
+  "unmet_requirement": "L1proves DTOconversion only. Existing persisted analysis and explicit review path hasnotbeen exercised with this external backend. Global profile/default authority mustbe bound before storageimports.",
+  "decisions": [
+    "Use original manualanalyze_batch/save_evidence,ImageRecord guarded writer/reload andaccept_plain_language decision;no new writer/reviewmodel.",
+    "Fresh nonapplicationPythoncomponent process binds generatedprofile beforecore.paths/storageimports;assertpaths andretainfixtures.",
+    "Real injectedL1backend/codec,original service/evidence/evaluator;no canonicalclass/writer stubs.",
+    "Qualify unreviewedpersist,reload,explicitaccept,reload,cache reuse and late sidecar/source/review stale guards.",
+    "Record genericLoading/partialcancel uncertainty gap separately underAI05;component acceptance doesnotclaimUI/provider or actualserver support."
+  ],
+  "inspection_dispositions": [
+    "force=True doesnotbypass ImageRecord loaded-fingerprint guards;no stale-write defect accepted from parametername.",
+    "Activeautomationevaluator uses core.paths defaults/user files;strict freshprofile binding is required,not ordinary devprofile or fakeevaluator.",
+    "Original defaultcancel path rethrows backendexception;partial-return path supplies booleancancelled and needs later uncertainty presentation."
+  ],
+  "implementation_child": {
+    "id": "AI-05M1",
+    "phase": "Ready sourcecomponent qualification",
+    "base": "51b33f18ef6fdd227cf0dfaef883c57747bb8de7",
+    "owned": [
+      "tests/test_lmstudio_service_review_join.py",
+      "affected public inventory/source notes"
+    ],
+    "acceptance": "Original manualservice->persisted unreviewed evidence->reload->explicitdecision->reload,with generatedprofile/images and injecteddispatch only.",
+    "runtime_product_changes_expected": false
+  },
+  "delivery": {
+    "route": "collectigen.media-organizer",
+    "current_shipped": "0.6.0-alpha.1",
+    "new_component_or_version": false,
+    "runtime_delivery_open": true
+  },
+  "selection": {
+    "app": "up_to_date26.1111.21308/build27194",
+    "other_active_owner": false,
+    "L1": "40cases/public51b33f18complete;no repeat",
+    "QA03G": "complete",
+    "C3A": "explicit hold",
+    "FLOW01B1S": "native/ownerhold",
+    "SUITE08C": "produceradmissionabsent",
+    "selected": "Next independent consumer qualification in approvedAI05;actualmodelhold doesnotblock generatedservicewrites."
+  },
+  "component_application_model_or_profile_trials": 0,
+  "source_or_product_changes": false,
+  "holds_changed": false,
+  "next_action": "ImplementM1source qualification under exactisolatedprofile contract. Retain androute genuine frozencriterion failures before claiming pass;do not activateprovider or actualserver.",
+  "product_fit": "Demonstrate existing review/persistence safely consumes local-server descriptions while preserving confirmed facts and image lineage.",
+  "plan_sha256": "c25d9df8625cb226e5e4fc723a9cd969286ec264a00815b26ed1752595beb662",
+  "deliverable_sha256": "ca783265f165f172afa6798bd662fc927d4aea099be85120ae6d1645c5a2b08b",
+  "final_evaluation": {
+    "documentation_audit": "passed3files,no brokenlinks",
+    "unique_ids": true,
+    "explicit_existing_component_route": true,
+    "ready_child": "AI-05M1",
+    "application_code_changed": false,
+    "component_trials": 0,
+    "remaining": "M1qualification;actual provider/UI/progress/partialcancel,server/JIT/model and signedpackage gates remainopen."
+  }
+}

@@ -1,0 +1,78 @@
+--- a/suite_core/tests/test_encyclopedia_acquisition_ui.py
++++ b/suite_core/tests/test_encyclopedia_acquisition_ui.py
+@@ -36,8 +36,8 @@
+     return application
+ 
+ 
+-def wait(panel):
+-    deadline = time.monotonic() + 5
++def wait(panel, timeout=5):
++    deadline = time.monotonic() + timeout
+     while panel.close_held and time.monotonic() < deadline:
+         # QTest's wait does not release the Python GIL on this Windows build.
+         # Yield to the retained Python worker before pumping native Qt events.
+@@ -72,8 +72,8 @@
+     point = group.style().subControlRect(QStyle.CC_GroupBox, option, QStyle.SC_GroupBoxCheckBox, group).center()
+     QTest.mouseClick(group, Qt.LeftButton, pos=point); app().processEvents()
+ 
+-def install_with_confirmation(panel, accepted=True):
+-    queue_confirmation(accepted); click(panel.install); wait(panel)
++def install_with_confirmation(panel, accepted=True, *, timeout=5):
++    queue_confirmation(accepted); click(panel.install); wait(panel, timeout)
+ 
+ 
+ @pytest.mark.parametrize("theme", ["light", "dark"])
+@@ -357,3 +357,53 @@
+             assert panel.refresh.property('primary') is not True
+         finally:
+             panel.timer.stop();panel.close()
++
++
++@pytest.mark.parametrize("component", ["reader", "organizer"])
++def test_download_failure_prompts_fresh_review_and_retry(tmp_path, monkeypatch, component):
++    from core.application_update import UpdateServiceError
++
++    application = app()
++    if component == "organizer":
++        from suite_core.manager.organizer_acquisition_ui import OrganizerAcquisitionPanel
++        from tests.test_organizer_installation import OrganizerFixture
++
++        panel_class, fixture_class, expected = OrganizerAcquisitionPanel, OrganizerFixture, "0.4.6-alpha.1"
++    else:
++        panel_class, fixture_class, expected = EncyclopediaAcquisitionPanel, Fixture, "0.1.0-alpha.8"
++    f = fixture_class(tmp_path, monkeypatch)
++    f.add()
++    original = f.acquisition.acquire
++    calls = []
++
++    def acquire(*args, **kwargs):
++        calls.append(True)
++        if len(calls) == 1:
++            raise UpdateServiceError("synthetic incomplete transfer")
++        return original(*args, **kwargs)
++
++    monkeypatch.setattr(f.acquisition, "acquire", acquire)
++    with executor_scope() as executor:
++        panel = panel_class(f.service, executor)
++        panel.resize(1920, 1080)
++        panel.show()
++        application.processEvents()
++        try:
++            click(panel.refresh)
++            wait(panel)
++            install_with_confirmation(panel, timeout=30)
++            assert panel.status.isVisible()
++            assert "download could not finish" in panel.status.text()
++            assert "Check Again" in panel.status.text()
++            assert panel.refresh.isEnabled() and panel.refresh.text() == "Check Again"
++            assert not panel.install.isEnabled()
++            assert "synthetic incomplete transfer" in panel.details.toPlainText()
++            assert not (f.root / "Apps").exists()
++            click(panel.refresh)
++            wait(panel)
++            install_with_confirmation(panel, timeout=30)
++            assert len(calls) == 2
++            assert f.store.selected(f.store.observe()).version == expected
++        finally:
++            panel.timer.stop()
++            panel.close()

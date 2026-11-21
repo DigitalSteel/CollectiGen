@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "id": "SUITE-12D13C",
+  "bug": "BUG-354",
+  "manager_source_commit": "ef812250af6c04a3bae36a4c98cb1954af58b82f",
+  "source_pushed": true,
+  "product_fit": "Reliable workflow Close/cancellation reuses the terminal handshake and existing original physical cleanup, preserving exclusive ownership, saved work and explicit update/restart authority.",
+  "interpretation": "Successful terminal ACK plus fresh original Root/session/registration recheck enters awaiting-native-drain. Process/Job/output/accounting settlement and zero-exit/visibility/error health predicates remain required.",
+  "source_checks": {
+    "distinct_passed": 111,
+    "initial": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-terminal-ack-20261117\\SOURCE_CHECKS.xml",
+      "sha256": "a68a334d4a23be307f9e7d711d136d5581df148b8abc1b02e562e06f9b4a1218"
+    },
+    "corrected": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-terminal-ack-20261117\\CORRECTED_ROOT_IMAGE_CHECK.xml",
+      "sha256": "cc7408eb3ce1d01e3556cf5c914d978268c1899ffab9da20f155b09b421aca52"
+    },
+    "retained_test_failure": "Initial root-image fixture mutated a dictionary aliased to its own expected identity. Replace the peer dictionary; only the one invalidated case reran and passed. Runtime code did not change after the initial110 passing cases."
+  },
+  "selection": "Planner maps logical owners to201 suite-backend modules; choose the three direct actor/ownership/diagnostic modules. No Qt changes or new navigation entry; unchanged producer/guide180-case evidence retained.",
+  "source_bridge": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-terminal-ack-20261117\\SOURCE_IDENTITY_BRIDGE.json",
+    "sha256": "3fb3b83c5dbb6e4eb01cb35cefe495aa92633446e9dd9f5603b9fa33a951e437"
+  },
+  "remote": {
+    "sha": "ef812250af6c04a3bae36a4c98cb1954af58b82f",
+    "parent": "1d7d9b40e57de6bfe5a219b8fe6ee767a7201d79",
+    "files": [
+      {
+        "path": "suite_core/manager/WHATS_NEW.md",
+        "git_blob": "0768243fee6336aa1bb95d9bec3702c328b0017d"
+      },
+      {
+        "path": "suite_core/workflow_modules/owner_route.py",
+        "git_blob": "cc4948890414c1a8862ddc998b7558d33293cc16"
+      },
+      {
+        "path": "tests/test_workflow_owner_route.py",
+        "git_blob": "b2cd6f8a36775857dad1e98c9324ccef37c9d2f5"
+      },
+      {
+        "path": "tools/manager_build/source-manifest.json",
+        "git_blob": "af18b0bf2025382a5489dcacfe40b09e98ead75a"
+      }
+    ],
+    "anonymous_git_blob_readback": true,
+    "check_runs": 0,
+    "workflow_runs": 0,
+    "ci_interpretation": "Absence of configured CI is not a passing CI claim."
+  },
+  "actual_prior_native_refusal": {
+    "archive_sha256": "3b67bda79e9f773ceaa74cc90b3c4270bf66a7c469f6fbe7e00b342bb848fe66",
+    "source_commit": "1d7d9b40e57de6bfe5a219b8fe6ee767a7201d79",
+    "diagnostic": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-final-qualification-20261117\\qualification-host\\Suite\\Data\\Manager\\logs\\diagnostics-manager.jsonl",
+      "sha256": "6a2f7e5d86afb13201542c1e69aaf4a9bddaca9b7e2ea40a599014286d11bf44"
+    },
+    "workflow": {
+      "error": "native_image_query_failed",
+      "incoming": 243,
+      "local_drain": true,
+      "outgoing": 244,
+      "pending_frame": false,
+      "phase": "peer",
+      "read_bytes": 0,
+      "read_fault": false,
+      "state": "drain-reported",
+      "write_fault": false
+    },
+    "visible_details": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-final-qualification-20261117\\native-reactivated\\uia-053.png",
+      "sha256": "5978b6c79a3da778694778b387b5bde1bb5788cee2e1f0bd2a83becbbb6912f4"
+    },
+    "cancellation_preservation": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-final-qualification-20261117\\native-reactivated\\CANCEL_PRESERVATION.json",
+      "sha256": "b4ad1eb4d60d669cd6b7dcc87569aff4f784fec258b145ee81a23c2f24825782"
+    },
+    "safe_settlement": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-final-qualification-20261117\\native-reactivated\\REFUSAL_SAFE_SETTLEMENT.json",
+      "sha256": "1e070a091eb74d298ffdb12a190e25dce736c7a8fba30d04b297072f216fe304"
+    }
+  },
+  "reusable_native": {
+    "positive_preparation": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-final-qualification-20261117\\native-workflows\\PREPARATION_COMPLETION.json",
+      "sha256": "92df1522786c4a2b7502e319192293da06c1a49fd6fa82f21c85231c14dc05a6"
+    },
+    "healthy_rollback_and_retained_activation": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-final-qualification-20261117\\native-workflows\\RECOVERY.json",
+      "sha256": "6133fc2d0fe1b7ac1865c4ef9867eba70c3da4f9d01641eea43d17f627af2708"
+    },
+    "original_root_settlement": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-final-qualification-20261117\\native-workflows\\CURRENT_ROOT_SETTLEMENT.json",
+      "sha256": "0a19a715ab8ee08571cbae6fec12db70e50ed84b7b7090384535534fffdc448e"
+    },
+    "immutable_readback": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-final-qualification-20261117\\NATIVE_WORKFLOWS_IMMUTABLE_READBACK.json",
+      "sha256": "c06258aafd502df6dfc63b889fa8bde68930b0502aca11fab960daed45488b90"
+    },
+    "qualification_limit": "Two observation-only harness stops retained: already-healthy setup offers no Check app status; rolled-back/absent app offers Check Again and hides Return. Continuations resume original command149 then192; no preparation, recovery or install action replay."
+  },
+  "unchanged_signed_modules": {
+    "generate": {
+      "source_commit": "1d7d9b40e57de6bfe5a219b8fe6ee767a7201d79",
+      "archive": "D:\\CollectiGen-Dev\\.tmp\\workflow-final-guides-20261117\\release-generate\\CollectiGen-Generate-a.0.1.0-windows-x64.zip",
+      "sha256": "219569299ae68071659282ac7f85d237458c4bdfe520bf7e02f7433ec93624e0"
+    },
+    "train": {
+      "source_commit": "1d7d9b40e57de6bfe5a219b8fe6ee767a7201d79",
+      "archive": "D:\\CollectiGen-Dev\\.tmp\\workflow-final-guides-20261117\\release-train\\CollectiGen-Train-a.0.1.0-windows-x64.zip",
+      "sha256": "2ae738adc03af372ab21bc25178bf2e3e0a644302c61188960f53bd070db9304"
+    }
+  },
+  "ui_findings": {
+    "owner": "UI-06",
+    "status": "Retained independent observations; no broader UI acceptance claim",
+    "busy_review": {
+      "capture": {
+        "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-final-qualification-20261117\\native-workflows\\uia-049.png",
+        "sha256": "85f5efd419a5ecfdf77160ecdebf3b3959c42860b6533cef3bb6a837bcd90454"
+      },
+      "finding": "Progress/elapsed/cancellation are explicit; model-family explanation and multiple expert actions remain dense."
+    },
+    "saved_history": {
+      "capture": {
+        "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-final-qualification-20261117\\native-workflows\\uia-073.png",
+        "sha256": "e40546f36883c31cb4820a7bc267dcaec2c91df3e5e609d5af8d368050b3f496"
+      },
+      "finding": "Saved receipt verification is clear; permanent destination/id details and several adjacent actions remain dense."
+    },
+    "applications": {
+      "capture": {
+        "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-final-qualification-20261117\\native-workflows\\uia-031.png",
+        "sha256": "e98f8e7b55fb31ea0804f738075e8e4e07679582e02ea999a494f1f094f7ab94"
+      },
+      "finding": "Primary Open Generate appears edge-cropped in the PrintWindow capture; accessible label remains exact. Capture-specific versus ordinary rendering remains unverified."
+    },
+    "recovery": "Absent/rolled-back app hides Return to Applications; normal window Close or Check Again remains available. Route novice navigation follow-up to existing UI-06."
+  },
+  "review": "Primary full owned diff; existing confirmed Astra/high bounded read-only review identified terminal protocol correction. Root-image negative fixture corrected from discriminating test evidence.",
+  "new_host": "D:\\CollectiGen-Dev\\.tmp\\workflow-terminal-ack-host-20261117",
+  "native_qualified": false,
+  "published": false,
+  "delivered": false,
+  "next": "Finish stock corrected Manager child/package/signature/Root assembly, actual new-host install/admission, then only failed synthetic Cancel/normal Close/fresh health and remaining exact saved Generate draft reopen. Reuse positive preparation/history and healthy rollback/reactivation; modules unchanged. Production HTTPS/public assets/download/feed/README/CI remain parent D."
+}

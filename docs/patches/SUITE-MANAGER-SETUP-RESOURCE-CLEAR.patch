@@ -1,0 +1,23 @@
+--- a/core/swarm_setup_file_import.py
++++ b/core/swarm_setup_file_import.py
+@@ -44,6 +44,8 @@
+     """
+     from .generation_recipes import _validate, render_prompt_parts
+     recipe = _validate(deepcopy(recipe))[0]
++    if recipe["schema_version"] == 2 and recipe.get("resources") == []:
++        raise ValueError("This setup clears model resources. Export it as CollectiGen JSON to preserve that choice.")
+     if (recipe.get("resources") or recipe.get("stages") or recipe.get("source_binding")
+             or recipe.get("source_settings") or recipe.get("finishing")
+             or any(key in recipe["settings"] for key in ("model", "model_hash", "vae"))):
+--- a/core/generation_saved_work.py
++++ b/core/generation_saved_work.py
+@@ -441,7 +441,8 @@
+     if not include_prompts:
+         for field in ("prompts", "prompt_parts", "negative_prompt"):
+             payload.pop(field, None)
+-    if not (payload.get("settings") or payload.get("resources") or payload.get("stages")
++    clears_resources = payload.get("schema_version") == 2 and payload.get("resources") == []
++    if not (clears_resources or payload.get("settings") or payload.get("resources") or payload.get("stages")
+             or payload.get("prompts") or payload.get("prompt_parts")
+             or payload.get("negative_prompt") is not None or payload.get("finishing")):
+         raise ValueError("No reusable choices remain. Include prompt text or cancel this export.")

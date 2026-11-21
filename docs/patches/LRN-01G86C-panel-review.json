@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    ".tmp/lrn-g86c-panel/component-tree/qt_app/knowledge_page.py": "3bad5c84c66f19018bf8961c983b6a731a8d8545c398dac487d2d50a982cb19b",
+    ".tmp/lrn-g86c-panel/component-tree/tests/test_learning_persistent_tag_admission_ui.py": "f74d71542db6195c0f383f41c1e990a709999fea9bf0e40f98eceb2bb83d7fe8",
+    ".tmp/lrn-g86c-panel/component-tree/tests/test_learning_tag_details_factory_ui.py": "716cd106d58fbdca61784db6f307b5685e44d7b59f5f3c434d5feff45d630128",
+    ".tmp/lrn-g86c-panel/component-tree/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb",
+    "tests/test_learning_persistent_tag_admission_ui.py": "f74d71542db6195c0f383f41c1e990a709999fea9bf0e40f98eceb2bb83d7fe8",
+    "tests/test_learning_tag_details_factory_ui.py": "716cd106d58fbdca61784db6f307b5685e44d7b59f5f3c434d5feff45d630128",
+    ".tmp/lrn-g86c-panel/validate_final.py": "61b51269c0899023c8adb75b98da1a2b2bdf591ae3c174a0bdfbb81cee581616"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "Persistent Tag source admission, synthetic fields",
+      "capture_pins": {
+        ".tmp/lrn-g86c-panel/final-validation-20261102T072003Z/captures/light-persistent-tag-admission/01_refused_field.png": "2c666a5f39ab8b1429fcb59c1e57f03960311f239d908ff1e003456d1319e1ae",
+        ".tmp/lrn-g86c-panel/final-validation-20261102T072003Z/captures/light-persistent-tag-admission/02_explicit_flush_admitted.png": "b7490d135fff16c84dda142404e6f1445c41fd8f4f02419b5d45187ee8a9fae7",
+        ".tmp/lrn-g86c-panel/final-validation-20261102T072003Z/captures/dark-persistent-tag-admission/01_refused_field.png": "dd3446dde846c58339f3df0160fe27ed1eca2edec142dc83ce68324bb8593b65",
+        ".tmp/lrn-g86c-panel/final-validation-20261102T072003Z/captures/dark-persistent-tag-admission/02_explicit_flush_admitted.png": "f757c1a1cb962d5fac51164b94d6e931ecacc0270ab4c5864468cc286a7d602e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark component windows fit1920x1080; no native DPI/AT claim",
+      "answers": {
+        "purpose": "Original field intent is retained on reading refusal. Review reading and current Tag, then deliberately retry the original field completion. Temporary notes are independent; synthetic task admission does not establish Saved or recovery. No application layout controls added.",
+        "terms": "Original field intent is retained on reading refusal. Review reading and current Tag, then deliberately retry the original field completion. Temporary notes are independent; synthetic task admission does not establish Saved or recovery. No application layout controls added.",
+        "consequences": "Original field intent is retained on reading refusal. Review reading and current Tag, then deliberately retry the original field completion. Temporary notes are independent; synthetic task admission does not establish Saved or recovery. No application layout controls added.",
+        "next_action": "Original field intent is retained on reading refusal. Review reading and current Tag, then deliberately retry the original field completion. Temporary notes are independent; synthetic task admission does not establish Saved or recovery. No application layout controls added.",
+        "progress": "Original field intent is retained on reading refusal. Review reading and current Tag, then deliberately retry the original field completion. Temporary notes are independent; synthetic task admission does not establish Saved or recovery. No application layout controls added.",
+        "completion": "Original field intent is retained on reading refusal. Review reading and current Tag, then deliberately retry the original field completion. Temporary notes are independent; synthetic task admission does not establish Saved or recovery. No application layout controls added.",
+        "recovery": "Original field intent is retained on reading refusal. Review reading and current Tag, then deliberately retry the original field completion. Temporary notes are independent; synthetic task admission does not establish Saved or recovery. No application layout controls added.",
+        "primary_action": "Original field intent is retained on reading refusal. Review reading and current Tag, then deliberately retry the original field completion. Temporary notes are independent; synthetic task admission does not establish Saved or recovery. No application layout controls added.",
+        "action_placement": "Original field intent is retained on reading refusal. Review reading and current Tag, then deliberately retry the original field completion. Temporary notes are independent; synthetic task admission does not establish Saved or recovery. No application layout controls added.",
+        "action_label_outcome": "Original field intent is retained on reading refusal. Review reading and current Tag, then deliberately retry the original field completion. Temporary notes are independent; synthetic task admission does not establish Saved or recovery. No application layout controls added.",
+        "action_reason": "Original field intent is retained on reading refusal. Review reading and current Tag, then deliberately retry the original field completion. Temporary notes are independent; synthetic task admission does not establish Saved or recovery. No application layout controls added.",
+        "secondary_distinction": "Original field intent is retained on reading refusal. Review reading and current Tag, then deliberately retry the original field completion. Temporary notes are independent; synthetic task admission does not establish Saved or recovery. No application layout controls added.",
+        "keyboard_scaling": "Original field intent is retained on reading refusal. Review reading and current Tag, then deliberately retry the original field completion. Temporary notes are independent; synthetic task admission does not establish Saved or recovery. No application layout controls added.",
+        "visual_clutter": "Original field intent is retained on reading refusal. Review reading and current Tag, then deliberately retry the original field completion. Temporary notes are independent; synthetic task admission does not establish Saved or recovery. No application layout controls added."
+      },
+      "first_run_semantics": "Refusal retains field and stops timer; finish notes and deliberately flush. Accepted submission is not saved acknowledgement.",
+      "verdict": "partial",
+      "confusions": [
+        "Pending synthetic admission retains old root reading notice; full original saved-status route untested."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Only controlled submission markers and temporary Library tasks. Actual application slow writer/retirement states remain untested.",
+  "untested_states": [
+    "Whole original Tag panel visible saved/readback/recovery route and saved-status notice replacement",
+    "Native/package/physical retirement/DPI/AT/independent novice comprehension"
+  ],
+  "status": "partial",
+  "acceptance_finding": {
+    "kind": "independent_review",
+    "reviewer": "Codex coordinator heuristic; no novice study",
+    "finding": "Bounded source admission passes; visible journey and pending/saved status review remain partial.",
+    "report_pins": {
+      "docs/patches/LRN-01G86C-panel-visual-review.md": "ce7753b3e35a0516cc210eeb7a7e1f8da3ed9e44d2b49b086be58b72fd0783d7"
+    },
+    "reviewed_pins_sha256": "b6b012abca314872805ef0f69a8296198484c699201cfaa1e328a0e3871c0a0c"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G86C-panel-ui-execution.json": "d2d9629eb52b4c051529b579cedab3e397c83a69e261e1a9995b0675db797042"
+  }
+}

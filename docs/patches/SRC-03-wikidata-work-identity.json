@@ -1,0 +1,20 @@
+{
+  "owner": "SRC-03",
+  "base_commit": "6a65b12a369e0618b6688e40c32bc6e4585c0395",
+  "reviewed_on": "2026-11-06",
+  "selection": "Codex build 25241 current. LRN-01 retains ownership. FLOW-04B1S requires verified editor custody. QA-03E awaits maintainer export. SUITE-10B awaits exact cohort and actor/grant. Generation, WD and Model Chat harnesses await exact resource admission. C3A stays held.",
+  "question": "Can an external public work identifier help distinguish the source work behind a manually reviewed vocabulary record?",
+  "primary_sources": {
+    "access": "https://www.wikidata.org/wiki/Help:Data_access",
+    "license": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "novel": "https://www.wikidata.org/wiki/Q92640",
+    "film_1951": "https://www.wikidata.org/wiki/Q189875",
+    "film_1972": "https://www.wikidata.org/wiki/Q2096569"
+  },
+  "observations": "The 1865 novel and 1972 film share an English label and have distinct Q identifiers and descriptions. The 1951 adaptation is a third work. These are Wikidata statements reviewed on this date. Matching title alone would conflate distinct works. Structured entity data is CC0 according to the project. Linked media and other content need their own review.",
+  "comparison": "SRC-01 and MOD-01 own explicit provider evidence for model identity and compatibility. A reviewed Wikidata work identifier can support vocabulary provenance but cannot qualify a model, identify the content of an image, or establish truth by itself.",
+  "disposition": "Narrow to a manually reviewed external work reference. Do not add a provider, downloader, automatic alias merge or background refresh from this sample. Preserve user corrections and keep Wikidata attribution as provenance.",
+  "future_admission": "Require a named vocabulary consumer and evidence that existing references cannot resolve its ambiguity. If approved, retain Q identifier, review date/revision and exact claims as optional evidence, support offline and stale inspection, handle redirects/conflicts by review, and prohibit requests derived from private image facts, filenames or prompts.",
+  "next_action": "Reconsider a bounded integration only when a concrete consumer demonstrates the need. Keep SRC-03 open for other candidates.",
+  "delivery": "Research evidence only. Existing harness routes are unchanged. No component, package or publication."
+}

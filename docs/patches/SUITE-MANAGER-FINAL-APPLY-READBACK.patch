@@ -1,0 +1,8 @@
+--- a/core/manager_self_update_recovery.py
++++ b/core/manager_self_update_recovery.py
+@@ -310,0 +311,2 @@
++            self.gate("prepare_admission", j)
++            self.gate("exclusive_owner", j)
+@@ -314,2 +315,0 @@
+-            self.gate("prepare_admission", j)
+-            self.gate("exclusive_owner", j)

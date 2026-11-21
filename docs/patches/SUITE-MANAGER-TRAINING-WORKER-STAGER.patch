@@ -1,0 +1,15 @@
+--- a/tools/prepare_manager_production_stage.py
++++ b/tools/prepare_manager_production_stage.py
+@@ -105 +105,6 @@
+-def safe_source(workspace,name):
++MANAGER_TRAINING_WORKER_SOURCES = frozenset({
++    'tools/training_dataset_profile_worker.py', 'tools/training_runtime_probe.py',
++})
++
++
++def safe_source(workspace,name,*,allow_manager_training_workers=False):
+@@ -111,0 +117 @@
++            (allow_manager_training_workers and name in MANAGER_TRAINING_WORKER_SOURCES) or
+@@ -178 +184 @@
+-        origin=safe_source(source_root,name)
++        origin=safe_source(source_root,name,allow_manager_training_workers=True)

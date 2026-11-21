@@ -1,0 +1,40 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -22,6 +22,7 @@
+         self._verification = None
+         self._handoff_folder = None
+         self._checking_dataset = False
++        self._dataset_overview = None
+         self._checking_handoff = False
+         self._handoff_fingerprint = None
+         self._krea_package = False
+@@ -302,6 +303,7 @@
+             self.status.setText("Package folder could not be opened. Return to Applications and select a current package.")
+ 
+     def _invalidate_package_review(self, message):
++        self._clear_dataset_receipt()
+         self._handoff_folder = None
+         self._verification = None
+         self.tabs.setEnabled(False)
+@@ -329,9 +331,19 @@
+             if self._cancel.is_set():
+                 self.reject()
+ 
++    def _clear_dataset_receipt(self):
++        if self._dataset_overview is not None:
++            self.sections[0].setPlainText(self._dataset_overview)
++            self._dataset_overview = None
++
+     def _verify_dataset(self):
+-        if self._checking_dataset or self._checking_handoff or self._verification is None:
+-            return
++        if (not self.dataset_button.isVisible() or not self.dataset_button.isEnabled()
++                or self._checking_dataset or self._checking_handoff
++                or self._adapter_preview is not None or self._cancel.is_set()
++                or self._verification is None):
++            return
++        self._clear_dataset_receipt()
++        self._dataset_overview = self.sections[0].toPlainText()
+         try:
+             self._future = self._executor.submit(
+                 partial(self._dataset_verifier, self._verification, should_cancel=self._cancel.is_set),

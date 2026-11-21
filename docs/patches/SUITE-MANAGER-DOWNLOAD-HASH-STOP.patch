@@ -1,0 +1,11 @@
+--- a/core/application_update.py
++++ b/core/application_update.py
+@@ -293,7 +293,7 @@
+                 "The update download ended before its signed size and can be resumed."
+             )
+         try:
+-            verify_artifact(part, artifact)
++            verify_artifact(part, artifact, should_cancel=should_cancel)
+         except ReleaseContractError as exc:
+             rejected = part.with_suffix(part.suffix + ".rejected")
+             rejected.unlink(missing_ok=True)

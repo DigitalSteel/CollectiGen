@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "journey_id": "review-caption-comparison",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/gallery.py": "8d767e72b2e6a26472a136309c4f079b9c6f5fc2b46026698b2ac23e4682717f",
+    "qt_app/help_content.py": "6d4a29acb60340b086f9d5303edde78dbea5d765f1ffd900f92ac41e1e5cac42",
+    "qt_app/joy_quality_dialog.py": "debc327aea536a45147ec33f863cd1adfbc04db67a79a2fbb6a4326daf3264d8",
+    "qt_app/learning_help_search.py": "af3f5ecacef41825e480b639aa969482b125f612f37dd9757d58b5ba7a595770",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/pages.py": "8299f62f02a55ce4938f7bbdab0d566edd655c9ba5852dafff729af9ff42e977",
+    "resources/learning/bundled_topics.json": "45176bb96021ead5202491302c999b36ebe70a1fc91428fd0cda2632c96f39e1",
+    "tests/test_joy_quality_comparison.py": "3a94f0a080324c82c61f394b38d0217ed52afd7af36d3ce53a321798caba371a",
+    "tests/test_learning_caption_lifetime_ui.py": "44b1932d5e3001425a89b4bf22e63455b6e3c8783d9cf9e3f4d07da6464bcfe6",
+    "tests/test_learning_dialog_owner_ui.py": "67cc6d3d9b89c66b5723f6057d5bc8373be20eea05f0ae02562e62436681c22d",
+    "tests/test_learning_owner_search_ui.py": "6a8c8f426a6f6859455dd4fee6d8856511d704784050b5a9c662f89a4508b8c4"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G21A-integration.patch": "2dd90b4a45c0a1725b896e2702179edc8cbebf6d6f2cb3156c5303820af4aa7d",
+    "docs/patches/LRN-01G21-plan-review.json": "ca6a30aa4c5c77a79f44b13492aaafb856b9d3421c464035bada45b98a0483d0",
+    ".tmp/lrn-full/caption-lifetime-g21a/scope.json": "ae72cad75909b9ad3367d822db47ccdca50f6f4709bea8aafeb7287771b39feb",
+    ".tmp/lrn-full/caption-lifetime-g21a/retained-pins.json": "4de4f95543733a8278d3517fe238b4a8fdfdbd142a4e549063afe1f2b18105ea",
+    ".tmp/lrn-full/caption-lifetime-g21a/joy_quality_dialog.py.before": "16666364994bb3bb7512f887536b931f7fd7c185b90a983cd35908e652ec153a",
+    ".tmp/lrn-full/caption-lifetime-g21a/discriminator-01.xml": "7900fd4d23f08859c4b6a51657debd6bb30fdd69053b61aba470df0132e27917",
+    ".tmp/lrn-full/caption-lifetime-g21a/discriminator-01.log": "787e1ce5f91f22d6988edb8547b62b107a1df26182f8f05aab1e3c06af0d6cd3",
+    ".tmp/lrn-full/caption-lifetime-g21a/fixed-02.xml": "1e7a649d01259c371eb3dc79fade0afefd4ae7f07a7b95f197f60c157042d2ed",
+    ".tmp/lrn-full/caption-lifetime-g21a/qualified-03.xml": "10b3d2ee2a8cc0f27e1034cd16a8704162e262a97860fc17b4968354befa3fa5",
+    ".tmp/lrn-full/caption-lifetime-g21a/final-04.xml": "7f6c673c68ae621cde75c108d0e6bbd37078e5ca5e6684a1e4778305f4f4ab49",
+    ".tmp/lrn-full/caption-lifetime-g21a/existing-05.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".tmp/lrn-full/caption-lifetime-g21a/existing-06.xml": "90bc32c24f0e5783195436bd780ded0487b8ec916107ee0767701654c7b46abe",
+    ".tmp/lrn-full/caption-lifetime-g21a/source-recovery.json": "4f6522110bec86ff80f4eb02620add9234ac7c9593d23cf1e65182288412eb3a",
+    ".tmp/lrn-full/caption-lifetime-g21a/check-selection.json": "03a3f0c794b6c8e4b3305031f2087c7ea2ee4ef68ba00ca52c5fc20410ffee28",
+    ".tmp/lrn-full/caption-lifetime-g21a/geometry-summary.json": "3c95808717f0989aa015db167ec66e7536de17942c2a79d167340d655dc3a8f9",
+    ".tmp/lrn-full/caption-lifetime-g21a/map-proof.json": "96ee447ad2917f0dfb454d7842251cff76420b1cd824fe8a4fa610b32e7ea323",
+    ".tmp/lrn-full/caption-lifetime-g21a/bug-proof.json": "99c581109763c21ad3018514813f3abeba53027c8ed473940ccc0e86b7d6c07b",
+    ".tmp/lrn-full/caption-lifetime-g21a/journey-validation-02.json": "5f4c4b9c292961745b5137c752fbaedfd8ebfd54a62029f2d3b84b76f93bd784",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-memory_mode/geometry.jsonl": "6a797cb675ae95b3ec225eb0a73c1cb2b82ce548db0d65fd1c5f1d365d148138",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-note/geometry.jsonl": "aa555eebe8bcfbdc27a7fe81d30b2152892caa199b2963e8a21337833fadaab3",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-privacy/geometry.jsonl": "3ab1cb3d9756ad3f800e2fa23cae6adad7ac7686f0e2745bba461bd6fcef1ef7",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-search/geometry.jsonl": "c2ee5742e1ddf136d43680ffe97b48ad1bee38173025dfd12a504f58bd01d63e",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-token_limit/geometry.jsonl": "b159df568a6e8913a6edf62d3dab7ae2fa9cac6065f5004ed41094aa33dbc790",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-memory_mode/geometry.jsonl": "c846d3f221dcd9b3b57e1573bf607d2ac99c9b06d0f4551dd922599458315244",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-note/geometry.jsonl": "8023f3f76925f4736c3b6b3b558f7c70f0637766c4c71a541ba07db089886029",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-privacy/geometry.jsonl": "05b0ea1d693dbdd3a14e5df362aae559959ca76fccb47fda09020cf77bd27b00",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-search/geometry.jsonl": "4632f6e6e2e160801ebc0535d1fd0d62fae3648bd915ce4ecf73178188e280af",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-token_limit/geometry.jsonl": "2ba3eaafb2f9a0fe9629ed64b5b5a9e901d3bc65b477bc5424843bff18a5b8f8",
+    ".tmp/lrn-full/caption-review-plan-g21/verification-plan.json": "89de2cafe55df5a6dd521ecd82805bcee40f94686f1c01f2d43bf6e96cdf29a2",
+    ".tmp/lrn-full/ai-review-g20a/held-source-pins.json": "cd8be18e1edaefd96fb0a998c6d79f2d7d20536fd58c0f686fe5f12f4a002dc1"
+  },
+  "states": [
+    {
+      "name": "dark-memory_mode",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-memory_mode/01_blinded.png": "e7ef27eed3bcd6802be37da5c5b799f3106048ee719f07526dc60ddd4ba51c28",
+        ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-memory_mode/02_revealed.png": "c092c855e36d5dccb8fb3c6f6cb8b4fcbe30e3ef9500375fc675f9c43c7c37c9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760;shared reading/search within1080p;normal logical test font,dark/light. No native Setup.",
+      "answers": {
+        "purpose": "Review supplied blinded captions and close temporary comparison safely.",
+        "terms": "Memory modes and generated-token ceilings are distinct comparisons;Reveal is attribution,not a quality rating.",
+        "next_action": "Compare Caption A/B,deliberately reveal attribution,navigate samples and Close.",
+        "consequences": "Close clears dialog-owned state;no preference,score,Image Knowledge or model setting saved.",
+        "progress": "Review synchronous;synthetic shared search shows scope,elapsed and moving activity until physical return.",
+        "completion": "Visible Close hides the retained-parent dialog;direct assertions prove cleared owned state and unchanged caller/images.",
+        "recovery": "Refused note/failed Save/search preserves caption state;settle and deliberately retry Close;explicit purge unconditional.",
+        "primary_action": "Reveal Modes or Reveal Limits remains primary before attribution.",
+        "action_placement": "Existing Previous/Next,reveal and standard fixed Close/Feedback homes retained.",
+        "action_label_outcome": "Reveal identifies current sample variants;Close clears temporary owned data.",
+        "action_reason": "Compare visible wording before learning which controlled variant produced it.",
+        "secondary_distinction": "Navigation and Close do not score or change model settings;no new Help action in G21A.",
+        "keyboard_scaling": "Escape and ordinary result routes checked;dark/light normal font1260x760;native scaling/accessibility open.",
+        "visual_clutter": "Two caption panels,one controlled summary,protected preview and restrained action rows unchanged;no duplicate controls."
+      },
+      "first_run_semantics": "Already supplied fabricated captions;visible review controls only. Reading attached explicitly by fixture,not a production route.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-note",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-note/01_failed_save_refuses_owner_close.png": "1c705191b7c8a56202d91c541d51e67484ae8929b312d10d26430a5f47703d1e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760;shared reading/search within1080p;normal logical test font,dark/light. No native Setup.",
+      "answers": {
+        "purpose": "Review supplied blinded captions and close temporary comparison safely.",
+        "terms": "Memory modes and generated-token ceilings are distinct comparisons;Reveal is attribution,not a quality rating.",
+        "next_action": "Compare Caption A/B,deliberately reveal attribution,navigate samples and Close.",
+        "consequences": "Close clears dialog-owned state;no preference,score,Image Knowledge or model setting saved.",
+        "progress": "Review synchronous;synthetic shared search shows scope,elapsed and moving activity until physical return.",
+        "completion": "Visible Close hides the retained-parent dialog;direct assertions prove cleared owned state and unchanged caller/images.",
+        "recovery": "Refused note/failed Save/search preserves caption state;settle and deliberately retry Close;explicit purge unconditional.",
+        "primary_action": "Reveal Modes or Reveal Limits remains primary before attribution.",
+        "action_placement": "Existing Previous/Next,reveal and standard fixed Close/Feedback homes retained.",
+        "action_label_outcome": "Reveal identifies current sample variants;Close clears temporary owned data.",
+        "action_reason": "Compare visible wording before learning which controlled variant produced it.",
+        "secondary_distinction": "Navigation and Close do not score or change model settings;no new Help action in G21A.",
+        "keyboard_scaling": "Escape and ordinary result routes checked;dark/light normal font1260x760;native scaling/accessibility open.",
+        "visual_clutter": "Two caption panels,one controlled summary,protected preview and restrained action rows unchanged;no duplicate controls."
+      },
+      "first_run_semantics": "Already supplied fabricated captions;visible review controls only. Reading attached explicitly by fixture,not a production route.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-privacy",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-privacy/01_masked.png": "d14aa4291bd02ab16d2766dd42c50f2d099fd1873e33fbc5e47a9f42994fbeb2",
+        ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-privacy/02_refocus_restored.png": "05a9be6ff5a5bf3927f44d18502185ce61fc32935f99f3b7a6cbc6bf0d198018"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760;shared reading/search within1080p;normal logical test font,dark/light. No native Setup.",
+      "answers": {
+        "purpose": "Review supplied blinded captions and close temporary comparison safely.",
+        "terms": "Memory modes and generated-token ceilings are distinct comparisons;Reveal is attribution,not a quality rating.",
+        "next_action": "Compare Caption A/B,deliberately reveal attribution,navigate samples and Close.",
+        "consequences": "Close clears dialog-owned state;no preference,score,Image Knowledge or model setting saved.",
+        "progress": "Review synchronous;synthetic shared search shows scope,elapsed and moving activity until physical return.",
+        "completion": "Visible Close hides the retained-parent dialog;direct assertions prove cleared owned state and unchanged caller/images.",
+        "recovery": "Refused note/failed Save/search preserves caption state;settle and deliberately retry Close;explicit purge unconditional.",
+        "primary_action": "Reveal Modes or Reveal Limits remains primary before attribution.",
+        "action_placement": "Existing Previous/Next,reveal and standard fixed Close/Feedback homes retained.",
+        "action_label_outcome": "Reveal identifies current sample variants;Close clears temporary owned data.",
+        "action_reason": "Compare visible wording before learning which controlled variant produced it.",
+        "secondary_distinction": "Navigation and Close do not score or change model settings;no new Help action in G21A.",
+        "keyboard_scaling": "Escape and ordinary result routes checked;dark/light normal font1260x760;native scaling/accessibility open.",
+        "visual_clutter": "Two caption panels,one controlled summary,protected preview and restrained action rows unchanged;no duplicate controls."
+      },
+      "first_run_semantics": "Already supplied fabricated captions;visible review controls only. Reading attached explicitly by fixture,not a production route.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-search",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-search/01_owner_close_waits.png": "1340ea7027d9d6f380197457f84b151a46dc4cd51d5e0837005cfe6042c185e5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760;shared reading/search within1080p;normal logical test font,dark/light. No native Setup.",
+      "answers": {
+        "purpose": "Review supplied blinded captions and close temporary comparison safely.",
+        "terms": "Memory modes and generated-token ceilings are distinct comparisons;Reveal is attribution,not a quality rating.",
+        "next_action": "Compare Caption A/B,deliberately reveal attribution,navigate samples and Close.",
+        "consequences": "Close clears dialog-owned state;no preference,score,Image Knowledge or model setting saved.",
+        "progress": "Review synchronous;synthetic shared search shows scope,elapsed and moving activity until physical return.",
+        "completion": "Visible Close hides the retained-parent dialog;direct assertions prove cleared owned state and unchanged caller/images.",
+        "recovery": "Refused note/failed Save/search preserves caption state;settle and deliberately retry Close;explicit purge unconditional.",
+        "primary_action": "Reveal Modes or Reveal Limits remains primary before attribution.",
+        "action_placement": "Existing Previous/Next,reveal and standard fixed Close/Feedback homes retained.",
+        "action_label_outcome": "Reveal identifies current sample variants;Close clears temporary owned data.",
+        "action_reason": "Compare visible wording before learning which controlled variant produced it.",
+        "secondary_distinction": "Navigation and Close do not score or change model settings;no new Help action in G21A.",
+        "keyboard_scaling": "Escape and ordinary result routes checked;dark/light normal font1260x760;native scaling/accessibility open.",
+        "visual_clutter": "Two caption panels,one controlled summary,protected preview and restrained action rows unchanged;no duplicate controls."
+      },
+      "first_run_semantics": "Already supplied fabricated captions;visible review controls only. Reading attached explicitly by fixture,not a production route.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-token_limit",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-token_limit/01_blinded.png": "fd2b41cc2eeda45ad23d8ec2e214ffd052f983ad8035ac15472f6179b1ef073f",
+        ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-token_limit/02_revealed.png": "cc8b48c2b84ffe4370a378bd86fd068c71ce48d9748e6512b0a4a4f9dae32087"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760;shared reading/search within1080p;normal logical test font,dark/light. No native Setup.",
+      "answers": {
+        "purpose": "Review supplied blinded captions and close temporary comparison safely.",
+        "terms": "Memory modes and generated-token ceilings are distinct comparisons;Reveal is attribution,not a quality rating.",
+        "next_action": "Compare Caption A/B,deliberately reveal attribution,navigate samples and Close.",
+        "consequences": "Close clears dialog-owned state;no preference,score,Image Knowledge or model setting saved.",
+        "progress": "Review synchronous;synthetic shared search shows scope,elapsed and moving activity until physical return.",
+        "completion": "Visible Close hides the retained-parent dialog;direct assertions prove cleared owned state and unchanged caller/images.",
+        "recovery": "Refused note/failed Save/search preserves caption state;settle and deliberately retry Close;explicit purge unconditional.",
+        "primary_action": "Reveal Modes or Reveal Limits remains primary before attribution.",
+        "action_placement": "Existing Previous/Next,reveal and standard fixed Close/Feedback homes retained.",
+        "action_label_outcome": "Reveal identifies current sample variants;Close clears temporary owned data.",
+        "action_reason": "Compare visible wording before learning which controlled variant produced it.",
+        "secondary_distinction": "Navigation and Close do not score or change model settings;no new Help action in G21A.",
+        "keyboard_scaling": "Escape and ordinary result routes checked;dark/light normal font1260x760;native scaling/accessibility open.",
+        "visual_clutter": "Two caption panels,one controlled summary,protected preview and restrained action rows unchanged;no duplicate controls."
+      },
+      "first_run_semantics": "Already supplied fabricated captions;visible review controls only. Reading attached explicitly by fixture,not a production route.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-memory_mode",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-memory_mode/01_blinded.png": "9eaeb9a67d88a629924199fe19831979d8437c44a931d19e0c3ccf16bee4c239",
+        ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-memory_mode/02_revealed.png": "9b82b36d6da54834ed55c1c3866581e6634860a7d8ccbfe7761127f28dcb475a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760;shared reading/search within1080p;normal logical test font,dark/light. No native Setup.",
+      "answers": {
+        "purpose": "Review supplied blinded captions and close temporary comparison safely.",
+        "terms": "Memory modes and generated-token ceilings are distinct comparisons;Reveal is attribution,not a quality rating.",
+        "next_action": "Compare Caption A/B,deliberately reveal attribution,navigate samples and Close.",
+        "consequences": "Close clears dialog-owned state;no preference,score,Image Knowledge or model setting saved.",
+        "progress": "Review synchronous;synthetic shared search shows scope,elapsed and moving activity until physical return.",
+        "completion": "Visible Close hides the retained-parent dialog;direct assertions prove cleared owned state and unchanged caller/images.",
+        "recovery": "Refused note/failed Save/search preserves caption state;settle and deliberately retry Close;explicit purge unconditional.",
+        "primary_action": "Reveal Modes or Reveal Limits remains primary before attribution.",
+        "action_placement": "Existing Previous/Next,reveal and standard fixed Close/Feedback homes retained.",
+        "action_label_outcome": "Reveal identifies current sample variants;Close clears temporary owned data.",
+        "action_reason": "Compare visible wording before learning which controlled variant produced it.",
+        "secondary_distinction": "Navigation and Close do not score or change model settings;no new Help action in G21A.",
+        "keyboard_scaling": "Escape and ordinary result routes checked;dark/light normal font1260x760;native scaling/accessibility open.",
+        "visual_clutter": "Two caption panels,one controlled summary,protected preview and restrained action rows unchanged;no duplicate controls."
+      },
+      "first_run_semantics": "Already supplied fabricated captions;visible review controls only. Reading attached explicitly by fixture,not a production route.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-note",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-note/01_failed_save_refuses_owner_close.png": "180670142f133c04d3ae96878e0ba391aaac17bc948222a871fac369a0086718"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760;shared reading/search within1080p;normal logical test font,dark/light. No native Setup.",
+      "answers": {
+        "purpose": "Review supplied blinded captions and close temporary comparison safely.",
+        "terms": "Memory modes and generated-token ceilings are distinct comparisons;Reveal is attribution,not a quality rating.",
+        "next_action": "Compare Caption A/B,deliberately reveal attribution,navigate samples and Close.",
+        "consequences": "Close clears dialog-owned state;no preference,score,Image Knowledge or model setting saved.",
+        "progress": "Review synchronous;synthetic shared search shows scope,elapsed and moving activity until physical return.",
+        "completion": "Visible Close hides the retained-parent dialog;direct assertions prove cleared owned state and unchanged caller/images.",
+        "recovery": "Refused note/failed Save/search preserves caption state;settle and deliberately retry Close;explicit purge unconditional.",
+        "primary_action": "Reveal Modes or Reveal Limits remains primary before attribution.",
+        "action_placement": "Existing Previous/Next,reveal and standard fixed Close/Feedback homes retained.",
+        "action_label_outcome": "Reveal identifies current sample variants;Close clears temporary owned data.",
+        "action_reason": "Compare visible wording before learning which controlled variant produced it.",
+        "secondary_distinction": "Navigation and Close do not score or change model settings;no new Help action in G21A.",
+        "keyboard_scaling": "Escape and ordinary result routes checked;dark/light normal font1260x760;native scaling/accessibility open.",
+        "visual_clutter": "Two caption panels,one controlled summary,protected preview and restrained action rows unchanged;no duplicate controls."
+      },
+      "first_run_semantics": "Already supplied fabricated captions;visible review controls only. Reading attached explicitly by fixture,not a production route.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-privacy",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-privacy/01_masked.png": "b5a1918510f1c278974c57d86bb7cb9034ddef625fea238a81bec865adf8e020",
+        ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-privacy/02_refocus_restored.png": "1a24dd083250db7f810cdb9eb356cf8268a5a6bf2dae577776da59fd8f85cd1d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760;shared reading/search within1080p;normal logical test font,dark/light. No native Setup.",
+      "answers": {
+        "purpose": "Review supplied blinded captions and close temporary comparison safely.",
+        "terms": "Memory modes and generated-token ceilings are distinct comparisons;Reveal is attribution,not a quality rating.",
+        "next_action": "Compare Caption A/B,deliberately reveal attribution,navigate samples and Close.",
+        "consequences": "Close clears dialog-owned state;no preference,score,Image Knowledge or model setting saved.",
+        "progress": "Review synchronous;synthetic shared search shows scope,elapsed and moving activity until physical return.",
+        "completion": "Visible Close hides the retained-parent dialog;direct assertions prove cleared owned state and unchanged caller/images.",
+        "recovery": "Refused note/failed Save/search preserves caption state;settle and deliberately retry Close;explicit purge unconditional.",
+        "primary_action": "Reveal Modes or Reveal Limits remains primary before attribution.",
+        "action_placement": "Existing Previous/Next,reveal and standard fixed Close/Feedback homes retained.",
+        "action_label_outcome": "Reveal identifies current sample variants;Close clears temporary owned data.",
+        "action_reason": "Compare visible wording before learning which controlled variant produced it.",
+        "secondary_distinction": "Navigation and Close do not score or change model settings;no new Help action in G21A.",
+        "keyboard_scaling": "Escape and ordinary result routes checked;dark/light normal font1260x760;native scaling/accessibility open.",
+        "visual_clutter": "Two caption panels,one controlled summary,protected preview and restrained action rows unchanged;no duplicate controls."
+      },
+      "first_run_semantics": "Already supplied fabricated captions;visible review controls only. Reading attached explicitly by fixture,not a production route.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-search",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-search/01_owner_close_waits.png": "b1fe2220f1a6a0f7f6d0a8607c87c2df408f5f0a504739b3cb74c1d811b2145f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760;shared reading/search within1080p;normal logical test font,dark/light. No native Setup.",
+      "answers": {
+        "purpose": "Review supplied blinded captions and close temporary comparison safely.",
+        "terms": "Memory modes and generated-token ceilings are distinct comparisons;Reveal is attribution,not a quality rating.",
+        "next_action": "Compare Caption A/B,deliberately reveal attribution,navigate samples and Close.",
+        "consequences": "Close clears dialog-owned state;no preference,score,Image Knowledge or model setting saved.",
+        "progress": "Review synchronous;synthetic shared search shows scope,elapsed and moving activity until physical return.",
+        "completion": "Visible Close hides the retained-parent dialog;direct assertions prove cleared owned state and unchanged caller/images.",
+        "recovery": "Refused note/failed Save/search preserves caption state;settle and deliberately retry Close;explicit purge unconditional.",
+        "primary_action": "Reveal Modes or Reveal Limits remains primary before attribution.",
+        "action_placement": "Existing Previous/Next,reveal and standard fixed Close/Feedback homes retained.",
+        "action_label_outcome": "Reveal identifies current sample variants;Close clears temporary owned data.",
+        "action_reason": "Compare visible wording before learning which controlled variant produced it.",
+        "secondary_distinction": "Navigation and Close do not score or change model settings;no new Help action in G21A.",
+        "keyboard_scaling": "Escape and ordinary result routes checked;dark/light normal font1260x760;native scaling/accessibility open.",
+        "visual_clutter": "Two caption panels,one controlled summary,protected preview and restrained action rows unchanged;no duplicate controls."
+      },
+      "first_run_semantics": "Already supplied fabricated captions;visible review controls only. Reading attached explicitly by fixture,not a production route.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-token_limit",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-token_limit/01_blinded.png": "f66218895545756b2df57c0f05adb35462156e2e80a4018d473dede356f9ff6d",
+        ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-token_limit/02_revealed.png": "08203e38cb42d5c6663c647fe0ef0b94f882d2e7cbf486e409af60cc6aed9cf1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760;shared reading/search within1080p;normal logical test font,dark/light. No native Setup.",
+      "answers": {
+        "purpose": "Review supplied blinded captions and close temporary comparison safely.",
+        "terms": "Memory modes and generated-token ceilings are distinct comparisons;Reveal is attribution,not a quality rating.",
+        "next_action": "Compare Caption A/B,deliberately reveal attribution,navigate samples and Close.",
+        "consequences": "Close clears dialog-owned state;no preference,score,Image Knowledge or model setting saved.",
+        "progress": "Review synchronous;synthetic shared search shows scope,elapsed and moving activity until physical return.",
+        "completion": "Visible Close hides the retained-parent dialog;direct assertions prove cleared owned state and unchanged caller/images.",
+        "recovery": "Refused note/failed Save/search preserves caption state;settle and deliberately retry Close;explicit purge unconditional.",
+        "primary_action": "Reveal Modes or Reveal Limits remains primary before attribution.",
+        "action_placement": "Existing Previous/Next,reveal and standard fixed Close/Feedback homes retained.",
+        "action_label_outcome": "Reveal identifies current sample variants;Close clears temporary owned data.",
+        "action_reason": "Compare visible wording before learning which controlled variant produced it.",
+        "secondary_distinction": "Navigation and Close do not score or change model settings;no new Help action in G21A.",
+        "keyboard_scaling": "Escape and ordinary result routes checked;dark/light normal font1260x760;native scaling/accessibility open.",
+        "visual_clutter": "Two caption panels,one controlled summary,protected preview and restrained action rows unchanged;no duplicate controls."
+      },
+      "first_run_semantics": "Already supplied fabricated captions;visible review controls only. Reading attached explicitly by fixture,not a production route.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Existing local-guide search Closing state with activity/scope/elapsed.",
+      "phase_scope_before_wait": "All local guides before Event-held synthetic search.",
+      "elapsed_evidence": "Elapsed0s visible;no model timing claimed.",
+      "activity_evidence": "Stock indeterminate activity while Close awaits return.",
+      "responsiveness": "tests/test_learning_caption_lifetime_ui.py::test_physical_search_return_precedes_clear",
+      "cancellation": "tests/test_learning_caption_lifetime_ui.py::test_physical_search_return_precedes_clear",
+      "failure_retry": "tests/test_learning_caption_lifetime_ui.py::test_note_refusal_before_clear_and_failed_save",
+      "completion": "tests/test_learning_caption_lifetime_ui.py::test_physical_search_return_precedes_clear"
+    },
+    {
+      "name": "light-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Existing local-guide search Closing state with activity/scope/elapsed.",
+      "phase_scope_before_wait": "All local guides before Event-held synthetic search.",
+      "elapsed_evidence": "Elapsed0s visible;no model timing claimed.",
+      "activity_evidence": "Stock indeterminate activity while Close awaits return.",
+      "responsiveness": "tests/test_learning_caption_lifetime_ui.py::test_physical_search_return_precedes_clear",
+      "cancellation": "tests/test_learning_caption_lifetime_ui.py::test_physical_search_return_precedes_clear",
+      "failure_retry": "tests/test_learning_caption_lifetime_ui.py::test_note_refusal_before_clear_and_failed_save",
+      "completion": "tests/test_learning_caption_lifetime_ui.py::test_physical_search_return_precedes_clear"
+    }
+  ],
+  "untested_states": [
+    "Actual Setup entry,captioner/model/resources,production Help integration and native parent destruction remain unexecuted.",
+    "CJK/DPI/accessibility,independent novice,Feedback/OS clipboard and live/private data unqualified.",
+    "C3A/retained fixtures/G16 held;fullLRN/G/H/clean source/private completeness/export/package/deploy/push/CI incomplete."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Codex coordinator source/visual heuristic;no independent novice study",
+    "finding": "Accept G21A synthetic retained-parent cleanup and refused-completion boundary only. Actual native/Help/model/package acceptance remains incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G21A-review.md": "774f2e219e1ffcac058153eaec616a62b5e6152993534df277eeba7dbf8404e6"
+    },
+    "reviewed_pins_sha256": "d70046557248306537ea12c05035ac9f9531805d303dfab284e72f2d114019e6"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G21A-execution.json": "aa4f5809081ef58710eda21e7c16cfc57219ddf761f78843e41dead8be803176"
+  }
+}

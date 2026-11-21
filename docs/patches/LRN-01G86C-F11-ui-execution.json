@@ -1,0 +1,37 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "2a238ec3365f323eb7df7a575303afddf599ceeca95fd8250b1a9eb2444a70a3",
+  "runner": ".tmp/lrn-f11/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-f11/final-validation-20261102T211551Z/captures/dark-conflicts-close/00_explicit_action_after_reading.png": "7af02797e90a924df146a44447d01004ad5fdd947c9a4f6330647a5924037dc0",
+    ".tmp/lrn-f11/final-validation-20261102T211551Z/captures/dark-conflicts-explicit-automation/00_explicit_action_after_reading.png": "7af02797e90a924df146a44447d01004ad5fdd947c9a4f6330647a5924037dc0",
+    ".tmp/lrn-f11/final-validation-20261102T211551Z/captures/dark-tag-matching-close/01_explicit_continuation_after_reading.png": "c2050925d0afeef018d816e4ee0dde3cfe32e9734e796659727687fbeda87760",
+    ".tmp/lrn-f11/final-validation-20261102T211551Z/captures/dark-tag-matching-explicit-matching-review/01_explicit_continuation_after_reading.png": "c2050925d0afeef018d816e4ee0dde3cfe32e9734e796659727687fbeda87760",
+    ".tmp/lrn-f11/final-validation-20261102T211551Z/captures/light-conflicts-close/00_explicit_action_after_reading.png": "e956d012ec5b0eed7599265f4dd29d91654387ab052016014ca7f8f42597d6c1",
+    ".tmp/lrn-f11/final-validation-20261102T211551Z/captures/light-conflicts-explicit-automation/00_explicit_action_after_reading.png": "e956d012ec5b0eed7599265f4dd29d91654387ab052016014ca7f8f42597d6c1",
+    ".tmp/lrn-f11/final-validation-20261102T211551Z/captures/light-tag-matching-explicit-matching-review/01_explicit_continuation_after_reading.png": "dfa739e18014b4dbdf56b3d2ccd618d5b2b8f09c0e9f701fdeb33847f8e77349",
+    ".tmp/lrn-f11/final-validation-20261102T211611Z/captures/light-tag-matching-close/01_explicit_continuation_after_reading.png": "dfa739e18014b4dbdf56b3d2ccd618d5b2b8f09c0e9f701fdeb33847f8e77349"
+  },
+  "result_pins": {
+    ".tmp/lrn-f11/final-validation-20261102T211551Z/junit.xml": "e609d63e7154281487e37ce031bf10bfde417ea88449d2e4f45c45ada8d67072",
+    ".tmp/lrn-f11/final-validation-20261102T211611Z/junit.xml": "431c7997dd4d1f677eacb26f2fbb2e130c9c9d7ea51e52b7e6900f6a16149826"
+  },
+  "tests": [
+    "tests/test_learning_explicit_automation_handoff_ui.py::test_conflicts_require_explicit_action_after_reading",
+    "tests/test_learning_explicit_automation_handoff_ui.py::test_retained_matching_scope_or_source_drift_does_not_dispatch"
+  ],
+  "runs": [
+    ".tmp/lrn-f11/final-validation-20261102T211551Z/run.json",
+    ".tmp/lrn-f11/final-validation-20261102T211611Z/run.json"
+  ],
+  "reuse": "Only current final nine plus invalidated light-Close case; no broad/native repeats.",
+  "imported_component_tests": [
+    {
+      "definition": "tests/test_learning_tag_details_factory_ui.py::test_alias_matching_dispatch_requires_actual_completion_after_explicit_retry",
+      "collected_module": "tests.test_learning_explicit_automation_handoff_ui",
+      "case_count": 4,
+      "evidence": "Four matching cases pass in pinned junit; source is pinned in both defining and collecting modules. Validator direct-symbol lookup cannot express imported test collection, so this mapping retains it explicitly."
+    }
+  ]
+}

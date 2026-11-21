@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "journey_id": "modifier-batch-preview-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Preview owns no worker/writer. Actual delayed memory Help search and failed note save tested;policy save and Undo unexecuted/unqualified.",
+  "untested_states": [
+    "Actual outer review/KnowledgePage entry,policy save/projection/acknowledgement/Undo,recovery,clean composition,native/package/scale/accessibility and independent novice acceptance;full LRN open"
+  ],
+  "incidental_findings": [],
+  "source_pins": {
+    "qt_app/knowledge_page.py": "67c9deb2fabeb25cdd2726a0a3527b59d694dda639df9abe0c47403884f27622",
+    "qt_app/help_content.py": "4a364123fab4ee8560caffe4b5d907ae94245aa6e8671a50dc3b9d77e19287e4",
+    "qt_app/learning_help_search.py": "8cf60f8971a372b9becf70ef898e044588c4f9ab7b3d62403bb5910199f0574f",
+    "resources/learning/bundled_topics.json": "b8b3ccf1b0239e42d0df9639571a7f8561cce0988faba6b16fee32da8782f3e6",
+    "tests/test_learning_bundled_topics.py": "9055b6d431e15b963cab6e9a001ae6fb2d37fbb92c64f88647caac48c7d3f716",
+    "tests/test_learning_modifier_batch_preview_ui.py": "f4df4c6e015f23d6629c1c0541d356e7f5327f4f4554b0ad7ce949283c70b733",
+    "docs/patches/LRN-01G82A-reviewed-identity.json": "9778923d4e93e1bc2ccf5a4e31a774c2ddfe0891fd8b00af7ded1902998265c1",
+    "qt_app/browse_components.py": "d3826a7498463bee949b0fafb3e7635e2316e1c66eb8dac0bfe5ea65324c297d",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "docs/patches/LRN-01G81A-reviewed-identity.json": "c801c47724e7d11113ae407719157bc8c2568a21fea7bfb99eb14b8bd3e33c6d"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/01_preview.png": "a554e06ca2796cbde2dc13e8480a80464321bf1227c67734b762b868c3c2e591",
+    ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/02_guide_00.png": "546a0553bac092a5f2801deca21ba0beb923c27abe935c307e5c778800a792cf",
+    ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/02_guide_01.png": "d0112a10c56810fcc56d23c69fbe06b2d5a63c8163c29faad5ec2e12e4627e3e",
+    ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/02_guide_02.png": "5f96246283aa84e60797870e558580907fc84b9d5423105d29cb0618837cd27f",
+    ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/03_offline_00.png": "7b73dd0ca836b167f501f2e82c07210dea59c435d2e6e08b522dc05a519d94ce",
+    ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/03_offline_01.png": "a19b24a8d678ffaf7630a26415ec8fb111f48fdaebc9fd89a948cb2ba54d71d9",
+    ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/04_find.png": "949065b82a5801aa9b9f844f0bf1cd5d3fa52e9fae9467f58dba4e51bc343a12",
+    ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/05_return.png": "749904e825404e11533b227ebb5b669a0372a866cce2e7c202073aa9a19096fa",
+    ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-state/empty.png": "97523a741781b34c5f64852713b7879e5ee0acadfe54327a047e14c51948fd3e",
+    ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-state/loaded.png": "9afd790b595626668c2e33e2410ce5b3704062027acb0fad90cc37dba8a2ddda",
+    ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-state/refused.png": "29e9f870cb6221a5c0f8ec5543d3a4cf3b26858848a6c780696e2d5031fb6db2",
+    ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/01_preview.png": "2e3533ebd0779ddaeb35ef367cd7507f4eacaa448aeb46722e0814b77570cb95",
+    ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/02_guide_00.png": "4ec0f06576350fc7bfaeef1319ecc32bc2740ede5f42d38117715397afac8a98",
+    ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/02_guide_01.png": "6d37a4112708dc0499c07ea2fcceb36190405675b0f63d8af91300c30056107f",
+    ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/02_guide_02.png": "6f2dd660941e1f3aa72e71fb4b46f14f51f7426b641324245bdf7b411d9017fb",
+    ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/03_offline_00.png": "150599eb2b8efd88580fadc65661ff82371d7cde17b21864095f685102f7fea6",
+    ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/03_offline_01.png": "db9be7e624fd9ea8324cc80b029548b5ca09ac801b523065d8b02e3f83bb6d3b",
+    ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/04_find.png": "9232bcdc767c4d22371e6bdc5065e26bf22f618d342b0c41eb2915151ddf5cb9",
+    ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/05_return.png": "c8e329c52fa485c99acee0f33360df86be8f6d50c2a46d0efbc9d8e64330e593",
+    ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-state/empty.png": "86bc96cdf087b595161b34d759a478fe3a4e55260ba1464c0ca2441b9885064a",
+    ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-state/loaded.png": "129999030ad857064b0d90262c9599957bb3c0ff668f822fcd08bb368aa63346",
+    ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-state/refused.png": "bd3cf81795e1ca0461210891b39fdd11e0e987c87869376703b9a30e9b742deb"
+  },
+  "states": [
+    {
+      "name": "Exact compatibility preview,paging and guarded results",
+      "capture_pins": {
+        ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/01_preview.png": "a554e06ca2796cbde2dc13e8480a80464321bf1227c67734b762b868c3c2e591",
+        ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/02_guide_00.png": "546a0553bac092a5f2801deca21ba0beb923c27abe935c307e5c778800a792cf",
+        ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/02_guide_01.png": "d0112a10c56810fcc56d23c69fbe06b2d5a63c8163c29faad5ec2e12e4627e3e",
+        ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/02_guide_02.png": "5f96246283aa84e60797870e558580907fc84b9d5423105d29cb0618837cd27f",
+        ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/03_offline_00.png": "7b73dd0ca836b167f501f2e82c07210dea59c435d2e6e08b522dc05a519d94ce",
+        ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/03_offline_01.png": "a19b24a8d678ffaf7630a26415ec8fb111f48fdaebc9fd89a948cb2ba54d71d9",
+        ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/04_find.png": "949065b82a5801aa9b9f844f0bf1cd5d3fa52e9fae9467f58dba4e51bc343a12",
+        ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/05_return.png": "749904e825404e11533b227ebb5b669a0372a866cce2e7c202073aa9a19096fa",
+        ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-state/empty.png": "97523a741781b34c5f64852713b7879e5ee0acadfe54327a047e14c51948fd3e",
+        ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-state/loaded.png": "9afd790b595626668c2e33e2410ce5b3704062027acb0fad90cc37dba8a2ddda",
+        ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-state/refused.png": "29e9f870cb6221a5c0f8ec5543d3a4cf3b26858848a6c780696e2d5031fb6db2",
+        ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/01_preview.png": "2e3533ebd0779ddaeb35ef367cd7507f4eacaa448aeb46722e0814b77570cb95",
+        ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/02_guide_00.png": "4ec0f06576350fc7bfaeef1319ecc32bc2740ede5f42d38117715397afac8a98",
+        ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/02_guide_01.png": "6d37a4112708dc0499c07ea2fcceb36190405675b0f63d8af91300c30056107f",
+        ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/02_guide_02.png": "6f2dd660941e1f3aa72e71fb4b46f14f51f7426b641324245bdf7b411d9017fb",
+        ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/03_offline_00.png": "150599eb2b8efd88580fadc65661ff82371d7cde17b21864095f685102f7fea6",
+        ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/03_offline_01.png": "db9be7e624fd9ea8324cc80b029548b5ca09ac801b523065d8b02e3f83bb6d3b",
+        ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/04_find.png": "9232bcdc767c4d22371e6bdc5065e26bf22f618d342b0c41eb2915151ddf5cb9",
+        ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/05_return.png": "c8e329c52fa485c99acee0f33360df86be8f6d50c2a46d0efbc9d8e64330e593",
+        ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-state/empty.png": "86bc96cdf087b595161b34d759a478fe3a4e55260ba1464c0ca2441b9885064a",
+        ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-state/loaded.png": "129999030ad857064b0d90262c9599957bb3c0ff668f822fcd08bb368aa63346",
+        ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-state/refused.png": "bd3cf81795e1ca0461210891b39fdd11e0e987c87869376703b9a30e9b742deb"
+      },
+      "captures_inspected": true,
+      "supported_scale": "22light/dark frames;1080x640preview and shared readers within1080p",
+      "answers": {
+        "purpose": "Review the entire exact staged compatibility batch.",
+        "terms": "Base Tag,stable ID,decision,current/result scope explained by exact guide.",
+        "next_action": "Inspect all affected rows,then Apply Exact Batch or Back.",
+        "consequences": "Selected row is not a saved subset;parent owns atomic policy save and Undo.",
+        "progress": "Shown/total count and Load More accurate;reading refusal keeps exact preview.",
+        "completion": "One eligible result;parent saved acknowledgement remains unqualified.",
+        "recovery": "Stale/empty Apply refused;Back reopens outer review after reading.",
+        "primary_action": "Existing blue Apply Exact Batch;disabled for empty preview.",
+        "action_placement": "Original fixed bottom row;Help beside heading,status above actions.",
+        "action_label_outcome": "All exact staged rows;Back returns without claiming Undo.",
+        "action_reason": "Review current/result policy consequences before save intent.",
+        "secondary_distinction": "Load More is inspection;Save Note affects reading only.",
+        "keyboard_scaling": "F1,Find/Return,Escape/windowClose and both themes source tested;full accessibility unqualified.",
+        "visual_clutter": "One contextual Help and status;no new decision panels or duplicated controls."
+      },
+      "first_run_semantics": "Original leaf with351detached immutable rows;outer review and KnowledgePage constructors forbidden",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "51source passes and22inspected frames qualify bounded preview guidance/guards only;full journey incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G82A-evidence.json": "934967f2b6c831820f4bb7156bcd9a14c3bfb1265bcfae6e754e55f53f28eac0"
+    },
+    "reviewed_pins_sha256": "ec7322b9ba10d8c8976f61e62cfb7510d9ed2c6b547a14dbc883570a27f324b8"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g82a/execution.json": "b141dc8bd4608baf68a5dc203279fc4b0c420e1a46c78526d4e57db7d79872f8"
+  }
+}

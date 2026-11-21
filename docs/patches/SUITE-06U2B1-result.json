@@ -1,0 +1,56 @@
+{
+  "id": "SUITE-06U2B1",
+  "phase": "Implement",
+  "status": "done_source_component_with_baseline_test_gap",
+  "baseline": "da78b017165fce2d2bf7f34f7a1ebaff83264446",
+  "public_commit": "0e0c5735c76013ede5dfacb95a23bfc4051cb47e",
+  "remote": "https://github.com/DigitalSteel/CollectiGen.git",
+  "branch": "codex/reader-host-identity-20261026",
+  "remote_readback_matches": true,
+  "source_pins": {
+    "suite_core/encyclopedia/browser.py": "5a2f1286b05b6b41cb050cf43f0a91dba3a831f611cf5d696e23dc23e179ad57",
+    "suite_core/encyclopedia/catalog_ui.py": "0d6af318e2467ae3e9b719d5cabefda37408741288137b006ee516c896917919",
+    "suite_core/encyclopedia/WHATS_NEW.md": "bfaefd49d2a8caba62625c268e4cdc434e023acf32ce6ea73302d6c24b0acaed",
+    "suite_core/tests/test_encyclopedia_catalog_transitions.py": "996f853820eb11c6994371b76bc8c082b6dc48430298b65920bce2f4ff94dd95",
+    "tests/test_encyclopedia_catalog_creation_ui.py": "842004aa09536b8d02fee6a9590d7f051a8d0b97535c5d221a7e1751f3361faf"
+  },
+  "baseline_worktree_recovery_pins": {
+    "suite_core/encyclopedia/browser.py": "802dedee078492264e84f2a27c420c1d195d8069166859aa2ca5cb3711d055a2",
+    "suite_core/encyclopedia/catalog_ui.py": "94a235fb45cf437840487fd4a6be545129f956d1037c233b9e8eb460da680a28",
+    "suite_core/encyclopedia/WHATS_NEW.md": "8b808f8f52a38facb2bceb1559624d2e892a55b07e9eae0988a4e73bb8e977ec",
+    "suite_core/tests/test_encyclopedia_catalog_transitions.py": "e10920b1a4966835b744a20e218063760b42683246838045f50a8ad628bf28c2",
+    "tests/test_encyclopedia_catalog_creation_ui.py": "71e4f0c1ebd5d6b45b6aa9330443b61d5d77ee3b21b94f2af049e925d83759b8"
+  },
+  "recovery": "Retained exact scoped preimages and baseline commit; five-file source revert needs no data restoration. Private divergent sources excluded.",
+  "product_fit": "Responsive catalog browsing reuses original executor, progress controls, accepted delivery and safe Close ownership; export data and settings remain unchanged.",
+  "scope": "Source-only deployment to accepted isolated public checkout; original visible Qt controls with synthetic files. No installed target changed.",
+  "checks": {
+    "distinct_affected_passed": 65,
+    "baseline_blocked": 24,
+    "baseline_probe": "One separate probe reproduces exact QFrame ImportError on unchanged da78b017 browser with original fake Qt fixture; not counted as product pass.",
+    "results": {
+      "first-results.xml": "c1b7679e7b9874498f745b1b4ac3cb0acac6159aa639b3d2d320d4089433abe1",
+      "final-results.xml": "dc99761eab6ad4805eefcfd69c22da8d61486c3621abcfa4def30ad43f466eaf",
+      "retry-results.xml": "080b040fdb84363ed49ed0e061b18d104dcb5b0ef2b488ff6ce30827f06f2dee",
+      "retry2-results.xml": "d8eb007b2a6ab58c24c10ee6eb0414fed4ef9e22f184c5fda6c5a8b22820b92e"
+    },
+    "retained_failures": "24 fake Qt QFrame import setup errors in final-results; first retry command inferred common private root from external probe path and failed collection. Correctly scoped public-root retry2 passes22, including21 current UI/stale cases and1 baseline reproduction. No product assertion failure remains."
+  },
+  "source_review": "docs/patches/SUITE-06U2B1-source-review.json",
+  "source_review_validation": "accepted source_component",
+  "evidence_root": "D:\\CollectiGen-Dev\\.tmp\\suite06u2b1-20261027",
+  "ci": {
+    "statuses": 0,
+    "check_runs": 0,
+    "workflow_runs": 0,
+    "meaning": "No registered CI observed; no CI pass inferred."
+  },
+  "limits": [
+    "24 fake-Qt hosted-example cases remain unqualified under SUITE-06U2D",
+    "No rebuilt package or native visual acceptance",
+    "No novice study or real-library speed/scale claim",
+    "Native progress gap remains U2B2",
+    "Loaded hierarchy remains U2C"
+  ],
+  "next": "SUITE-06U2B2 Implement"
+}

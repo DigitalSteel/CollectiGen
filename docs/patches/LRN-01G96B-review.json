@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-anima-model-preparation-recovery",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/training_anima_dialog.py": "304a915ab9064e9269b9242b1138c0f1d1c59be17eda9a129f6bf35e9b9bab2c",
+    "qt_app/help_content.py": "5ed6eca25c48349d1ec1c596e52a33ecab0587fe9f6b637ce5fa5801f0fd0b11",
+    "qt_app/learning_help_search.py": "0b715d46cc58d4b82399b4761be988427a8e0d96e97c5bbc6f8ec61bbeb6d324",
+    "resources/learning/bundled_topics.json": "4e35871de6435b4d9bcd4a9438b3bfd89f90d43d5d1c1260beb83d33c698c37a",
+    "tests/test_learning_anima_intents_ui.py": "9e51cd23629aa28c089c2cc30af6668cc3402aa45e1a84368936a92c465ec69b",
+    "tests/test_learning_anima_guidance_ui.py": "3a4ea1b4d17dfa462f5be54fdc361d6055c785fca100646f3a85b660b6350654",
+    "tests/test_learning_anima_returns_ui.py": "c0939f3587ae435827bacd17e028bb4c2c369c572eab3536abec89577a08987b",
+    "tests/test_learning_bundled_topics.py": "95388ca977d7dc979c5f949524c3b63414e93fe105e36248a3403ddbc547d324",
+    "tests/test_learning_validation_guidance_ui.py": "eefce65bc9b28a0ecb986cfeaa63367e7d25925024eb32b2ef4dc0794d6bcc79"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g96b/captures/dark-anima-guidance/01_check_readiness.png": "0fde6bb416b2303ace3800660cd40b18f2f06fd08d85f08fa281ac91968268d7",
+    ".tmp/lrn-full/g96b/captures/dark-anima-guidance/02_exact_prepared.png": "11554c496ce76fa40e536155a14886493880c78b2f4229bc79fc717c02b97e82",
+    ".tmp/lrn-full/g96b/captures/dark-anima-guidance/03_fixed_settings.png": "cc5fd8fc4eead1c8214760186ac9e3acba3170ae4f60c0bd3c19075767cbc27a",
+    ".tmp/lrn-full/g96b/captures/dark-anima-guidance/04_owned_run.png": "da1351dede6491050de9101c749326eff3b62642e78a63e527f84a14a60e2248",
+    ".tmp/lrn-full/g96b/captures/dark-anima-guidance/05_registered.png": "4bc653f676e0ddb2714591b2be6143351b93a7b309bf96603904c55a60fe4062",
+    ".tmp/lrn-full/g96b/captures/dark-anima-guidance/06_full_guide_00.png": "11db696a4712b1c158ff8b6f9bf14df11970ce7817f2e19e7cb4799593abf6a6",
+    ".tmp/lrn-full/g96b/captures/dark-anima-guidance/06_full_guide_01.png": "ffffca7a3645192b0c4063a1e0f73d1cfaa42d32614cc48aa59bd07277d43787",
+    ".tmp/lrn-full/g96b/captures/dark-anima-guidance/06_full_guide_02.png": "ec857a0bb62346d6e12d94417e2284ef329b1cee60d74fbfedcc2f02555c3de8",
+    ".tmp/lrn-full/g96b/captures/dark-anima-guidance/06_full_guide_03.png": "7ba1de67d7a92625fc8918d60bc6fb6fb749ddddd8d6352cf31566ed79037f72",
+    ".tmp/lrn-full/g96b/captures/light-anima-guidance/01_check_readiness.png": "c2421cc941867ecf59055384877f0623e3981d5e8586c14487632a13ebe1382b",
+    ".tmp/lrn-full/g96b/captures/light-anima-guidance/02_exact_prepared.png": "3bb3a4511c7faf652249c6ac775f700688b0c5acf96d72303be729e220a46550",
+    ".tmp/lrn-full/g96b/captures/light-anima-guidance/03_fixed_settings.png": "4548ebc1779ad763902360feea51dd9c167cc7291b336f8add68de23edbb03e4",
+    ".tmp/lrn-full/g96b/captures/light-anima-guidance/04_owned_run.png": "0a3b1e7d2e9b6038343937301ebbc5e2fdf7c8862f0fc0b67b156b2992daf632",
+    ".tmp/lrn-full/g96b/captures/light-anima-guidance/05_registered.png": "2222c78108b84774194e3fe94e564f42f1abc6cb4e36e438ce46a5f1b0f69e32",
+    ".tmp/lrn-full/g96b/captures/light-anima-guidance/06_full_guide_00.png": "c49e3daebb98f71d674b9a2713fc7d8ac1fc76b85881c55efca7f235a397eb4d",
+    ".tmp/lrn-full/g96b/captures/light-anima-guidance/06_full_guide_01.png": "4dff1e76d6abc8592956996511777ef6e263a81e46f0286715e16038c405c2f2",
+    ".tmp/lrn-full/g96b/captures/light-anima-guidance/06_full_guide_02.png": "4bc073c611ebbb7f2a8ea2ce0e1d0c0fae46c597a83bc7a6c1d378615d7a88a9",
+    ".tmp/lrn-full/g96b/captures/light-anima-guidance/06_full_guide_03.png": "ebef775d4773d7e57a34a3e4ede18b437ceaf6228be23bb32b1b60a0b2415d0f",
+    ".tmp/lrn-full/g96b/held-captures/dark-anima-held-guidance/01_setup_saved.png": "03c2c84809a749e9579c582fd0977a98d4b11167a344be01e967c6dd36f0f3b3",
+    ".tmp/lrn-full/g96b/held-captures/dark-anima-held-guidance/02_source_held.png": "0a78b3f726112b2ebb363f2905b1c489f94c69c49249ca68a96aaf12b163b6e7",
+    ".tmp/lrn-full/g96b/held-captures/dark-anima-held-guidance/03_exact_reopened.png": "739feb956da5c4d865081cd1cb62146c6d8591a25dfd78f167d9f9f461051afa",
+    ".tmp/lrn-full/g96b/held-captures/light-anima-held-guidance/01_setup_saved.png": "a6a7945a309736c0ca0818000a55013611b37e9ce3849aa9e4f320966a1420b4",
+    ".tmp/lrn-full/g96b/held-captures/light-anima-held-guidance/02_source_held.png": "52b2b7f7241697f93e2f206c8ae9be4fc4d5669acd6168d7b6ba9b82327505dc",
+    ".tmp/lrn-full/g96b/held-captures/light-anima-held-guidance/03_exact_reopened.png": "685d8362f81a440a79ae46aec69f45cb3eed86f0d4fc701aa6d66531e8ccfafc",
+    ".tmp/lrn-full/g96b/source-proof.json": "5667ab7a0c31cb609c1a3fc5227c5ccd48466e535e449e5d921b70dd6564c602",
+    ".tmp/lrn-full/g96b/final-behavior.xml": "46040ae1b6cc8df2b206f5d0df46da2a6bf482a8aa9bb0e5bc1360e3b5ca9e63",
+    ".tmp/lrn-full/g96b/exact-reopen.xml": "da5164f037667e5f244ad6829297ac506a74bc33863ea2d03f21b0d8c30fd67f",
+    ".tmp/lrn-full/g96b/projection-boundary.xml": "70ee1dcebf67989f644901728a8b350dfe4f7d47af247db94a541dac67385b4f",
+    ".tmp/lrn-full/g96b/held-guidance.xml": "a0e1620aff75d06791145e5f75de564f44e4f00caa43494b913b3245c87a0b43",
+    ".tmp/lrn-full/g96b/changed-tests.txt": "5aad506818d8445e59f1ed3ddd02bf3d474e1c4b6d2c2e32bdc0cd2eb3d183fd",
+    ".tmp/lrn-full/g96b/first-tests.txt": "95cc9e2466e227c63ef646c4f1e4df62f925da9f535f4f6163d9c7bc49ab7551",
+    ".tmp/lrn-full/g96b/guide-results.xml": "39c82ec386198513395f998e0b47f29409ad520eae7bb26ed4f14f3cf8fd45bd",
+    ".tmp/lrn-full/g96b/guide-results.txt": "19c3a3eb5fb74a63d71eb1f1d2265370281f1d0572991d74e5947f6f102336de"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Anima readiness,prepared/settings,owned run,registered,Setup/source-hold/exact reopen and full guide in both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g96b/captures/dark-anima-guidance/01_check_readiness.png": "0fde6bb416b2303ace3800660cd40b18f2f06fd08d85f08fa281ac91968268d7",
+        ".tmp/lrn-full/g96b/captures/dark-anima-guidance/02_exact_prepared.png": "11554c496ce76fa40e536155a14886493880c78b2f4229bc79fc717c02b97e82",
+        ".tmp/lrn-full/g96b/captures/dark-anima-guidance/03_fixed_settings.png": "cc5fd8fc4eead1c8214760186ac9e3acba3170ae4f60c0bd3c19075767cbc27a",
+        ".tmp/lrn-full/g96b/captures/dark-anima-guidance/04_owned_run.png": "da1351dede6491050de9101c749326eff3b62642e78a63e527f84a14a60e2248",
+        ".tmp/lrn-full/g96b/captures/dark-anima-guidance/05_registered.png": "4bc653f676e0ddb2714591b2be6143351b93a7b309bf96603904c55a60fe4062",
+        ".tmp/lrn-full/g96b/captures/dark-anima-guidance/06_full_guide_00.png": "11db696a4712b1c158ff8b6f9bf14df11970ce7817f2e19e7cb4799593abf6a6",
+        ".tmp/lrn-full/g96b/captures/dark-anima-guidance/06_full_guide_01.png": "ffffca7a3645192b0c4063a1e0f73d1cfaa42d32614cc48aa59bd07277d43787",
+        ".tmp/lrn-full/g96b/captures/dark-anima-guidance/06_full_guide_02.png": "ec857a0bb62346d6e12d94417e2284ef329b1cee60d74fbfedcc2f02555c3de8",
+        ".tmp/lrn-full/g96b/captures/dark-anima-guidance/06_full_guide_03.png": "7ba1de67d7a92625fc8918d60bc6fb6fb749ddddd8d6352cf31566ed79037f72",
+        ".tmp/lrn-full/g96b/captures/light-anima-guidance/01_check_readiness.png": "c2421cc941867ecf59055384877f0623e3981d5e8586c14487632a13ebe1382b",
+        ".tmp/lrn-full/g96b/captures/light-anima-guidance/02_exact_prepared.png": "3bb3a4511c7faf652249c6ac775f700688b0c5acf96d72303be729e220a46550",
+        ".tmp/lrn-full/g96b/captures/light-anima-guidance/03_fixed_settings.png": "4548ebc1779ad763902360feea51dd9c167cc7291b336f8add68de23edbb03e4",
+        ".tmp/lrn-full/g96b/captures/light-anima-guidance/04_owned_run.png": "0a3b1e7d2e9b6038343937301ebbc5e2fdf7c8862f0fc0b67b156b2992daf632",
+        ".tmp/lrn-full/g96b/captures/light-anima-guidance/05_registered.png": "2222c78108b84774194e3fe94e564f42f1abc6cb4e36e438ce46a5f1b0f69e32",
+        ".tmp/lrn-full/g96b/captures/light-anima-guidance/06_full_guide_00.png": "c49e3daebb98f71d674b9a2713fc7d8ac1fc76b85881c55efca7f235a397eb4d",
+        ".tmp/lrn-full/g96b/captures/light-anima-guidance/06_full_guide_01.png": "4dff1e76d6abc8592956996511777ef6e263a81e46f0286715e16038c405c2f2",
+        ".tmp/lrn-full/g96b/captures/light-anima-guidance/06_full_guide_02.png": "4bc073c611ebbb7f2a8ea2ce0e1d0c0fae46c597a83bc7a6c1d378615d7a88a9",
+        ".tmp/lrn-full/g96b/captures/light-anima-guidance/06_full_guide_03.png": "ebef775d4773d7e57a34a3e4ede18b437ceaf6228be23bb32b1b60a0b2415d0f",
+        ".tmp/lrn-full/g96b/held-captures/dark-anima-held-guidance/01_setup_saved.png": "03c2c84809a749e9579c582fd0977a98d4b11167a344be01e967c6dd36f0f3b3",
+        ".tmp/lrn-full/g96b/held-captures/dark-anima-held-guidance/02_source_held.png": "0a78b3f726112b2ebb363f2905b1c489f94c69c49249ca68a96aaf12b163b6e7",
+        ".tmp/lrn-full/g96b/held-captures/dark-anima-held-guidance/03_exact_reopened.png": "739feb956da5c4d865081cd1cb62146c6d8591a25dfd78f167d9f9f461051afa",
+        ".tmp/lrn-full/g96b/held-captures/light-anima-held-guidance/01_setup_saved.png": "a6a7945a309736c0ca0818000a55013611b37e9ce3849aa9e4f320966a1420b4",
+        ".tmp/lrn-full/g96b/held-captures/light-anima-held-guidance/02_source_held.png": "52b2b7f7241697f93e2f206c8ae9be4fc4d5669acd6168d7b6ba9b82327505dc",
+        ".tmp/lrn-full/g96b/held-captures/light-anima-held-guidance/03_exact_reopened.png": "685d8362f81a440a79ae46aec69f45cb3eed86f0d4fc701aa6d66531e8ccfafc"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1100x900owner;752x720guide;within1080p;light/dark",
+      "answers": {
+        "purpose": "Prepare one exact local Anima run;resource preparation and GPU launch are separate.",
+        "terms": "A terminal label or tree_stopped truthy value is not typed matching stopped-process metadata. Exact guide remains B.",
+        "next_action": "Goal line and one enabled primary advance readiness,preparation,explicit launch,stop,verification and registration;checkbox gates Start.",
+        "consequences": "Picker/question/source snapshots are rechecked after reading. Changed choices abandon old intents;owned facts remain retained.",
+        "progress": "Original progress binding substituted;unknown startup preserves its binding and observer. Actual phases/drain remain C.",
+        "completion": "Synthetic registration is visibly complete with exact lineage and unmeasured quality. Native and normal saved completion remain unqualified.",
+        "recovery": "Source-held unsubmitted preparation offers exact reopen;unresolved launch cannot be replaced. Review Returned Result never repeats the operation.",
+        "primary_action": "Named Training tasks retained. Current enabled action only;Start disabled until explicit acknowledgement,Stop while owned.",
+        "action_placement": "Existing main review above fixed actions carries full blocker;footer short. Existing named Setup/settings/storage tasks preserved.",
+        "action_label_outcome": "Keep original guarded actions;Check Recovery names next action for missing native outcome.",
+        "action_reason": "Avoid losing an unresolved process or known retained review when a dialog result is delivered.",
+        "secondary_distinction": "No new actions or competing workflow;exact guide and ordinary/expert intent review remain B.",
+        "keyboard_scaling": "Close button,Escape,accept/reject/done/close checked with both reading markers;1100x850 both themes;native/AT/DPI unqualified.",
+        "visual_clutter": "24inspected frames:5run/settings/result states and4full-guide pages plus3Setup/source/reopen states in both themes. Scrollbars reach fixed settings/fullguide;Help and current step remain visible. No clipping/overlap. Full fingerprint remains selectable;footer elision has full blocker above actions.",
+        "scope": "Current package fixes exposure/resolution/seed/lr;rank/deadline remain explicit adapter choices. No qualification bypass."
+      },
+      "first_run_semantics": "Source/component with controlled tasks and typed synthetic returns;fixture-prepared local setup,not normal Root/Training entry or uncoached novice study.",
+      "verdict": "partial",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "No new worker implementation. Actual progress/elapsed,admission,drain/resource/native phases remain C;controlled tasks do not qualify real timing.",
+  "untested_states": [
+    "C exact shared-worker/progress/resource/source/service/native admission/drain/recovery",
+    "D normal Training/retained entry,Root/native/package/AT/DPI/novice and saved-state acceptance"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g96b/execution.json": "7829fc0d0d82d9d7d686eb6a86fae911604f8c5c32a128e5e46e442f8c165fa1"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "161distinct passing source/component identities:157focused intent/return/guide/corpus cases,2Help/F1/full-guide theme cases,2Setup/source-hold/reopen theme cases. Four strengthened exact-reopen and four projection-boundary cases rerun after narrow fixes.24fresh inspected light/dark frames;geometry clear. No full-suite/native rerun. Bsource scope only;whole Anima/LRN remains incomplete.",
+    "report_pins": {
+      "docs/LEARNING_ANIMA_PLAN.json": "d1cd20b2a7f114247ecb77284dc579655e324d114d029fb7e102e42130fd469c"
+    },
+    "reviewed_pins_sha256": "1ebd26074321f6c08ad19478ca33ac4f49759afe824acf3ccb0ddac2c8cc8701"
+  },
+  "incidental_findings": [
+    {
+      "id": "G96-source-held-exact-reopen",
+      "severity": "Medium recovery/clarity",
+      "source": "A source-held unsubmitted preparation could advertise Check Recovery although no launch existed. Protected resources also had no exact reopen route.",
+      "disposition": "B offers exact run/preparation reopen;blocks replacement of unresolved original run;new draft-only stale intents are abandoned without permanently locking the draft. Four targeted recovery cases pass."
+    }
+  ],
+  "retained_evidence": [
+    "Initial run:151passes,two test expectation failures and one test teardown error retained. Rank is correctly adjustable before launch;reader mutation patched only within test body;changed3cases pass.",
+    "Guarded draft recovery gap found and fixed with exact reopen;no native recovery used.",
+    "18guide/progression frames match final ordinary-state behavior;6held/Setup/reopen frames captured after exact-reopen fixes. Source-only projection second reading settlement removed;four affected boundary cases pass.",
+    "Receipt validator accepts JUnit XML result pins only. Two guide theme cases rerun once to retain supported XML;raw initial/changed logs remain artifact evidence,not result pins. All161distinct cases now have passing JUnit evidence. Navigation JSON link changed to canonical roadmap link;no new map diagnostic expected."
+  ],
+  "change_to_check_map": "G96B complete source reading/intents/guide:reuse G95reading-before-intent and A2DTO/source snapshots. Guard Setup/saved setup,directory/file pickers/readiness/prepare/start/stop/recover/resources/discard/verify/register/projection review;recheck after picker/question and one-shot late Setup callbacks (including synchronous returns). Preserve current edits and owned metadata on late source changes;accepted return restoration remains distinct from external fact callbacks. Canonical Core qualification still rechecks actual execution;no new file/model/qualification reads. Exact Help/F1/Library and one additive topic/context preserving109prior topic objects/102bindings. Goal step/one enabled primary over existing named Setup/settings/storage tasks;expert controls preserved. Single primary;fresh guards/guide and affected A2cases,corpus/prior guides;both-theme full guide and component workflow. No actual worker/progress/service/resource copy/discard/recovery/process/model/qualification/Root/Reader/probes/resets/LocalOnly/C3Aor fixtures. C/D actual source/native/package/AT/DPI/novice remains held.",
+  "post_evaluation": {
+    "result": "G96B bounded source complete:161distinct passing JUnit identities,24fresh inspected light/dark frames. Full LRN stays active.",
+    "tests": "157focused intent/return/guide/corpus identities plus2guide theme and2held/Setup theme cases. Only changed exact-reopen and projection boundaries rerun after their fixes.61A1andG95matrices not rerun. Original actual worker/progress/service/native tests not executed.",
+    "review": "Full owned runtime diff reviewed;original11Core work/inspect bodies,taskcustody andDTOvalidation AST exact. Help body equals offline Library topic;all109prior topicobjects and102contextbindings exact. Existing named tasks/settings disclosures retained;only enabled next action primary. Native/package/novice acceptance unproven.",
+    "docs": "Targeted documentation audit passed. Map no new diagnostics versus680inherited. Formal source receipt remains partial with same28inherited/incomplete-acceptance errors;no new provenance/pin errors. Two guide cases rerun once to retain validator-supported JUnit evidence;raw failure logs retained.",
+    "recovery": "Current edits preserve owned facts;exact retained reopen resolves a held unsubmitted preparation. Original unresolved run cannot be replaced. No actual reset/resource copy/discard/recovery/process/probe/Root/Reader/C3Aor fixture operation.",
+    "repository": "Narrow local source checkpoint only;no deployment/export/push/build/version/CI. Shared dirty checkout and unowned sources retained. Milestone LRN/native/source-closure gates remain incomplete,so no runnable release/version claim."
+  }
+}

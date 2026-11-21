@@ -1,0 +1,61 @@
+{
+  "id": "FLOW-01B1F",
+  "status": "SOURCE_EVALUATION_COMPLETE_CAUSE_UNCONFIRMED",
+  "base_commit": "5130180774a2be745412732d4777afb1508fec49",
+  "source_evidence_pins": {
+    "docs/TRAINING_REFRESH_NATIVE_FAILURE_DIAGNOSIS.md": "3d3de4c6d6eb7acb6b85f1246362b498534aef677ccb8c13487c703a73e33870",
+    "qt_app/main_window.py": "b1ea51072fee7fcac439a7a2e75baf61902ef3470394a766b96dd58831e24865",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/command_bar.py": "a78dec472ed667d2ce7abed3cfcad356dcdd6fd62b2109e86d2d17a68c71ad90",
+    "tools/qt_test_support.py": "fb75f6e78660356dfec06750fb30cbea44020c97b0988b58b850456669ee9b14",
+    ".agents/skills/collectigen-ui-review/SKILL.md": "587443669a8f88c8907ad4e5ba465a8c6284b6c3d56dbbe7be151097559322de",
+    "tests/test_collection_training_export_shell_ui.py": "698cc889ca4e9a177ed49d2e50e6f8032c8ffeae8308639431033b89b3148bea",
+    "docs/BUG_BACKLOG.md": "de8b86c0c3583f504f6a6e4e80322fb00e8b9c777ca241234ba3625b8933b346",
+    ".tmp/flow01b1s-typed-save-20261028/final.log": "2c60f0395b8cb59704b5e6a9cae8e3009c6d29d9c9982df1fc5ad13fa5378db1",
+    ".tmp/flow01b1s-typed-save-20261028/runner.py": "0e1eb1e84eb3af82edf742414fbbd96edad9282037f45f5b1132b9f6d1a24c95",
+    ".tmp/flow01b1s-typed-save-20261028/focused.xml": "7e5bcd41a3669d07c280fa332861795c025abf8d19052114fd511ef16da6c2d5",
+    ".tmp/flow01b1s-typed-save-20261028/SCOPED_RECOVERY.json": "d24e456c861dcaa243c9fd86650a2d0a92d45332c8a7e13ed84640ea0e0e4fb9"
+  },
+  "discriminating_observations": [
+    "ordinary Dataset Refresh Libraries before typed action",
+    "Python frame at combined QThread/worker construction statement",
+    "no worker constructor/run or typed callback frame in retained stack",
+    "source defines retained owner-bound worker/thread delivery and drain",
+    "BUG-294 is a different Models state; no exact duplicate confirmed"
+  ],
+  "missing_evidence": [
+    "faulting native module and offset",
+    "native stack bound to exact process/source",
+    "fault-time main_window/worker snapshot and exact native exit code"
+  ],
+  "forbidden_inferences": [
+    "last Python frame proves root cause",
+    "previous pass closes intermittent failure",
+    "parent removal/delay/worker substitution is a fix"
+  ],
+  "source_recovery_rechecked": true,
+  "tests_executed": false,
+  "launches": 0,
+  "retained_fixture_operations": false,
+  "public_push": false,
+  "selection": {
+    "selected": "F source-only safety diagnosis; no active competing owner",
+    "held": [
+      "B1/B1S missing native evidence",
+      "FLOW-02 requires FLOW-01 package slice",
+      "C3A no probes/trials",
+      "08C",
+      "07B application",
+      "10B"
+    ],
+    "next": "FLOW-03 independent Plan"
+  },
+  "app_update": "up_to_date 26.1023.50603 build22391",
+  "verification": {
+    "documentation_audit": "two documents passed; zero broken links",
+    "source_recovery": "four earlier owned preimages still exact",
+    "diagnosis": "last Python statement localized; native cause explicitly unknown",
+    "tests_launches": "none; source/evidence-only boundary respected",
+    "review": "missing proof and exact dependent hold retained; FLOW-03 selected independently"
+  }
+}

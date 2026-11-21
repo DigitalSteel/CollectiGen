@@ -1,0 +1,105 @@
+{
+  "status": "BUILD_ONLY_NOT_EXECUTED",
+  "software_version": "0.7.0-alpha.1",
+  "package_sha256": "96bb4b9a9593f101ac3991faf400445379158f4f0831fe0374c2f1a982ab9b3e",
+  "package_bytes": 117762708,
+  "package_manifest_rows": 4525,
+  "source_rows_verified": 779,
+  "source_companion_sha256": "8da2d9985e36f62539dc61b0e8c810b2e889c6b127b9d4bc8d81e070692968eb",
+  "source_companion_members": 894,
+  "source_inventory_sha256": "ccaa784710ffb7c995008661865476ce9425507384f807cc24dc07ec9cee6c57",
+  "stock_builder_sha256": "d15cfc4a19b5da19ccc0f3590d24fdd5a74bfddb4b103b011ec089b78e7a0459",
+  "stock_preparer_sha256": "f7c7a166a15f5f01e6885bcd9bf6e6db635fc6f14402994f8f8d074b9f2969c8",
+  "runner_sha256": "37baa048661f911e2686586ce72fe3c19684837f908c7665c998a0e3ae3fd897",
+  "source_snapshot": "Reviewed local content;immutable commit binding must follow before public source closure",
+  "signed": false,
+  "Manager_admitted": false,
+  "native_health_verified": false,
+  "application_executed": false,
+  "server_or_model_executed": false,
+  "published": false,
+  "schema_version": 1,
+  "id": "AI-05R1",
+  "parent": "AI-05",
+  "phase": "Versioned source and build-only boundary complete;runtime delivery open",
+  "source_commit": "80ba73e76058c4d282e5fb316d49e75704abdb42",
+  "source_branch": "codex/organizer-metadata-candidate-070",
+  "contract": "docs/LM_STUDIO_METADATA_BUILD_CANDIDATE.md",
+  "component": "collectigen.media-organizer",
+  "actual_shipped_version": "0.6.0-alpha.1",
+  "final_attempt": ".tmp/ai05r1-organizer-070-20261115/attempt2",
+  "package_path": ".tmp/ai05r1-organizer-070-20261115/attempt2/package/MediaOrganizer-a.0.7.0-windows-x64.zip",
+  "source_companion_path": ".tmp/ai05r1-organizer-070-20261115/attempt2/package/MediaOrganizer-a.0.7.0-application-source.zip",
+  "commit_binding": {
+    "source_commit": "80ba73e76058c4d282e5fb316d49e75704abdb42",
+    "parent": "81837b5d22519cbfb03fe76525f461bb71338b4c",
+    "public_inventory_sha256": "ccaa784710ffb7c995008661865476ce9425507384f807cc24dc07ec9cee6c57",
+    "committed_members_equal_candidate": 894,
+    "package_sha256": "96bb4b9a9593f101ac3991faf400445379158f4f0831fe0374c2f1a982ab9b3e",
+    "source_companion_sha256": "8da2d9985e36f62539dc61b0e8c810b2e889c6b127b9d4bc8d81e070692968eb",
+    "provenance": "Built from reviewed content snapshot before commit;all894snapshot members now verified byte-for-byte against immutable commit objects. No pre-commit CID claim is made."
+  },
+  "ci": {
+    "source_commit": "80ba73e76058c4d282e5fb316d49e75704abdb42",
+    "workflow_runs": 0,
+    "check_runs": 0,
+    "classic_statuses": 0,
+    "classic_state": "pending",
+    "conclusion": "No attached CI;not a pass"
+  },
+  "retained_failures": [
+    {
+      "evidence": "BUILD.log",
+      "finding": "Stock producer refused non-versioned output directory before assembly",
+      "correction": "Version-named destination;unchanged producer"
+    },
+    {
+      "evidence": "BUILD_RETRY.log",
+      "finding": "Package built;readback driver used software_version instead of canonical runtime feature_version",
+      "correction": "Readback-only correction;no rebuild for this checker fix"
+    },
+    {
+      "evidence": "First BUILD_READBACK.json and artifact retained",
+      "finding": "Self-review found avoidable JSON/notes line-ending churn",
+      "correction": "Preserve original metadata/history formatting;fresh internal attempt2,same0.7version"
+    }
+  ],
+  "qualification_limits": [
+    "Build-only;not an admitted/signed/downloadable update",
+    "No application/server/model/credential/signing-key operation in R1",
+    "Q1 functional source hashes match;96focused source cases reused,not rerun",
+    "Whole prior ZIP and4520baseline rows verified;new target rollback/update pair not qualified",
+    "Root/Reader/C3A and unrelated owner/fixture holds remain",
+    "Default README/feed/tag/releases unchanged"
+  ],
+  "next_action": "Execute the separately approved exact96bb4b9a candidate offscreen qualification under AI-05R2;preserve all other holds,then reconcile remaining signing/update/recovery/publication gates.",
+  "evidence_pins": {
+    "FROZEN_PLAN.json": "9964275c9ff3a9baf3121880e74f0049a937e350265ad1a16b2a9d8a3ec386de",
+    "COMMIT_BINDING.json": "d5189e7f9a92b5c908cd5397bc4bbefab23c648ab8e498e052e72ebe0050c25e",
+    "EXPORT_PRIVACY_CHECK.json": "85752f737f8846bc8dbc8a4dfcddc05383a83522cdbe5ddfff54831a96a028ce",
+    "PUBLIC_READBACK.json": "8524207a441ed265c9c2bd9c1279311194c0747b88699711aaf4d7c65d6198e4",
+    "attempt2/SOURCE_IDENTITY_CHECK.json": "d9f5d5d8b42e86f064a5deb3f0ae6370dd811df3503cbc194149ed0ad1955a0d",
+    "attempt2/ASSEMBLY.json": "72a154ad2f5af544462c0899ce0eeecf9e4a758b56f5ac956c12e73c6d06ccf2",
+    "attempt2/PACKAGE_RESULT.json": "1ef71ef6bb353ac3d1e2ec8de4df3524abe0546f996c472e764a022c5978de47",
+    "attempt2/BASELINE_READBACK.json": "eb3a783dc7a156c5d3579f2c9744d80fa8038868147c497aa74d3cd965e04ec4",
+    "attempt2/BUILD_READBACK.json": "740ad24c8ab9cf7f3fd8f33563a87398a3b90897056b84dc976067ed2f53629a"
+  },
+  "canonical_owned_snapshot": {
+    "roadmap": "- [x] **AI-05R1 — Assemble a versioned metadata-only Organizer candidate.**\n  Parent: `AI-05`; bounded source/build outcome complete. Public80ba73e\n  synchronizes owning0.7.0-alpha.1 identity/history/notes for the actual new\n  metadata workflow;historical formatting and other component identities retained.\n  Stock producers verify779source rows,4525runtime-manifest rows and894source\n  companion members. Exact corrected ZIP SHA25696bb4b9a9593f101ac3991faf400445379158f4f0831fe0374c2f1a982ab9b3e.\n  Seven public files read back;no CI attached. Build-only,unsigned/unlaunched/\n  unpublished;no tag,feed,default README or installed target changed.\n  Route: `collectigen.media-organizer`;shipped Organizer remains0.6.0.\n  [Boundary](LM_STUDIO_METADATA_BUILD_CANDIDATE.md) and\n  [exact artifacts/retained failures](patches/AI-05R1-organizer-070-build-candidate.json).\n\n- [ ] **AI-05R2 — Qualify the exact0.7.0 candidate offscreen.**\n  Parent: `AI-05`; phase: Evaluate; dependency: R1. User approved the exact\n 96bb4b9a9593f101ac3991faf400445379158f4f0831fe0374c2f1a982ab9b3e ZIP\n  for one automated generated-profile/token-response startup,refresh,preference\n  saved/reopen,cancellation and normal Close check. No desktop control,real\n  credentials/server/model,Root/Reader/C3A or other retained fixture operation.\n  Route: `collectigen.media-organizer`;signing/release/update gates stay separate.",
+    "mixed_files_left_unstaged": [
+      "docs/ROADMAP.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json"
+    ]
+  },
+  "post_evaluation": {
+    "result": "Bounded source/build child complete;exact candidate offscreen qualification separately approved and starts as R2",
+    "docs": {
+      "status": "passed",
+      "files": 3,
+      "broken_links": 0
+    },
+    "qualification": "BUILD_ONLY_NOT_EXECUTED at R1;no updater-ready/release claim",
+    "shared_checkout": "Only owned contract/receipt checkpoint;unrelated/mixed work remains unstaged"
+  }
+}

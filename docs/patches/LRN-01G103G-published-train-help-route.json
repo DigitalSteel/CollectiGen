@@ -1,0 +1,38 @@
+{
+  "id": "LRN-01G103G1",
+  "train": {
+    "component": "collectigen.train",
+    "version": "0.2.0-alpha.1",
+    "source_commit": "d33a5f9a1e9998ae9a828df0482715958191bb0a",
+    "release_id": 449326221,
+    "runtime_sha256": "44b080e6211803a56486451f51f5e55de943968ab0049dd6a2df910b60dcb43b"
+  },
+  "train_members": {
+    "suite_core/workflow_modules/window.py": "c31ab54c0a59b8e6ee8e9bed56a227d15bbe4b8e4804e0e297617444fa66c4ef",
+    "suite_core/workflow_modules/controllers.py": "a8cd830e35d3bec9b8c5641e772ec0b2685bacbfd289641f42f443a89ef1a58a",
+    "qt_app/help_content.py": "0a09482db05596ad7703975dec3f8c8b09b873a5f8be817294560a247fed6acd"
+  },
+  "manager": {
+    "component": "collectigen.suite-manager",
+    "version": "0.8.0-alpha.1",
+    "source_commit": "8d305b4085c43306b7325e36fd7c3f76ae70067b",
+    "release_id": 449145668,
+    "windows_zip_sha256": "a21c16807af3ad384133a47c040e811e7842be8ce2aabe21ca3818107b058ab1",
+    "return_handler_sha256": "30b00d502f80d94ba6f48a8a8d1f762257d98d54ecfc5f486da8a06090a5d258"
+  },
+  "scope": "Exact Train archive members with the stock synthetic module wire and offscreen Qt, plus Manager package receiver source inspection.",
+  "results": [
+    "F1 signal opened the packaged Train guide",
+    "Train More > Set Up Trainer sent trainer-settings to Manager and drained normally on the synthetic wire",
+    "Published Manager receives trainer-settings in Settings and opens Trainer Setup",
+    "Train Help says Review Interrupted Training Package; actual More action says Review Interrupted Package"
+  ],
+  "fixture_note": "An initial assertion expected the inherited setup helper to open in-process. The exact published module overrides it and deliberately returns to Manager. Recorded the real boundary.",
+  "remaining": "Implement the single recovery-label Help correction in Train, verify the packaged Help and actual action agree, and deliver through signed Train.",
+  "selection": {
+    "SUITE-09A": "Installed retry and authenticated recovery remain open.",
+    "TRN-01C1": "Shared Organizer UI integration needs its existing owner.",
+    "LRN-01G103G": "Verify the published Train guide and record the concrete action-label mismatch.",
+    "SUITE-06D2D2C3A": "Execution hold."
+  }
+}

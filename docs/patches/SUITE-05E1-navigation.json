@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "path": ".agents/skills/collectigen-navigate/references/development.md",
+  "before_sha256": "7aa2b4dd75c9740cd5d7e1f320a2799c34e79730f341b26b4a5584ebb2bc2a82",
+  "after_sha256": "55edc8aa50db6d2990d1d7b75ae46330e6b20e3bf70794f946101c2463217701",
+  "patch_sha256": "63fbbdc6dcb3443267d0f187d75339d4e6270bad94d74376c6c2d1dd98495853",
+  "scope": "Applied negative-test cleanup navigation only; preserve mixed baseline",
+  "validation": "Before/after existing map error rows identical; no global map-pass claim",
+  "recovery": "Require exact hashes; git apply --reverse --check --unidiff-zero"
+}

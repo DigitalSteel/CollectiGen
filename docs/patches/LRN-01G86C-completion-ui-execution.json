@@ -1,0 +1,22 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "6ac75144b04371db307c8d2ad45f3bc34bb5a2e803e107a9b53cd80be856514b",
+  "runner": ".tmp/lrn-g86c-completion/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-g86c-completion/final-validation-20261102T100235Z/captures/light-tag-verified-completion/01_adopted_synthetic_result.png": "6499d8655d8c3f595a82c01fa8c60cade7882a120d90acafc22b82689ed989c2",
+    ".tmp/lrn-g86c-completion/final-validation-20261102T100235Z/captures/dark-tag-verified-completion/01_adopted_synthetic_result.png": "3aa8c18607d55d5339c18ab00c6a2788e3740a24203421dc1c66d3c02b8ab724"
+  },
+  "result_pins": {
+    ".tmp/lrn-g86c-completion/final-validation-20261102T095911Z/junit.xml": "7528a8071b31be11a71f1d4d82f9a4b18cb10a381989dd25a797ff308280ab77",
+    ".tmp/lrn-g86c-completion/final-validation-20261102T100235Z/junit.xml": "2de346842097cfef074836e532143a75df2b7920d56cd8f6f4cc8f9f52bbb496"
+  },
+  "tests": [
+    "tests/test_learning_tag_verified_completion_ui.py::test_original_completed_source_feedback_uses_adopted_scope"
+  ],
+  "runs": [
+    ".tmp/lrn-g86c-completion/final-validation-20261102T095911Z/run.json",
+    ".tmp/lrn-g86c-completion/final-validation-20261102T100235Z/run.json"
+  ],
+  "reuse": "Two passing counterexamples retain original source identities; only4failed combined-detail cases reran. Primitive assertion formatting prevents large actor dumps without changing semantics."
+}

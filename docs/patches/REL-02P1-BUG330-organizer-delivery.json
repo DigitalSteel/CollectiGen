@@ -1,0 +1,472 @@
+{
+  "owner": "REL-02P1 / BUG-330 / G44A1 and G44A2A public-host slice",
+  "status": "Qualified public-host runtime correction delivered;whole original Learning/parent/native acceptance remains open",
+  "public_release": {
+    "passed": true,
+    "release_url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.13-alpha.1",
+    "source_commit": "e0698de65f086cdca3fa829b763feac152df29eb",
+    "source_branch": "codex/organizer-0.4.13-preflight-custody",
+    "tag_ref_verified": true,
+    "assets_anonymously_verified": {
+      "MediaOrganizer-a.0.4.13-application-source.zip": "47cdbc9ff90944a1c8341fe73c2a3ee392c2aeb85e285d3d0b641c210d28a5b6",
+      "MediaOrganizer-a.0.4.13-application-source.zip.sha256": "be8483a0e8dd5dbadb0589b69df21b34e86b83a75cd5e96f1c2e66c3f624ea29",
+      "MediaOrganizer-a.0.4.13-windows-x64.zip": "85e5c53f0d46dd40dcd5e21868dc4dea4822f9a8c9655d577291270234561ed9",
+      "MediaOrganizer-a.0.4.13-windows-x64.zip.sha256": "cf2ac6f234a0add836ca6a63cc19ec116d2dcec218766a3e0a2c88f892b766d8",
+      "release-manifest.json": "72030f70cac98974b5f56a780564de476d89ba4617fb84911ba6607ac979b027",
+      "release-manifest.json.sig": "af1d26a8252ee9c1eef62242ef60c882f858a5a2c0f5a209410a3dbc0ffb5295",
+      "RELEASE_NOTES.md": "876375406c6d20653f977ebc1e19c8264885f8df6633d55c8c724309965a72f8",
+      "SOURCE_DELIVERY.json": "8aaee105c7502d07c5107db7a52ff4b9eaaeb547dd8767e0ee02c1e535c1a2a5",
+      "VALIDATION.json": "606397d3f0ff1b3a1fb6ff6ddd0bba3781a46b948626e3418abc3320a1d0c54a"
+    },
+    "signature_and_artifact_readback_verified": true,
+    "notes_match_signed_manifest_and_release": true,
+    "discovery": {
+      "state": "verification_required",
+      "version": "0.4.13-alpha.1",
+      "current_version": "0.4.12-alpha.1"
+    },
+    "public_source_exact_owned_diff": true,
+    "ci": {
+      "registered_workflows": 0,
+      "runs": 0,
+      "check_runs": 0,
+      "combined_status": "pending",
+      "disposition": "No workflow registered or executed for this source branch; not a CI pass"
+    },
+    "private_data_uploaded": false
+  },
+  "qualified_validation": {
+    "schema_version": 1,
+    "component": "collectigen.media-organizer",
+    "software_version": "0.4.13-alpha.1",
+    "baseline_version": "0.4.12-alpha.1",
+    "fix": "BUG-330 public-host preflight nested-result custody and necessary Ingest exit-readiness relay",
+    "public_source_parent": "80e8c6562b845fde471b68ff137bad5ee15cd50f",
+    "artifact": {
+      "passed": true,
+      "component": "collectigen.media-organizer",
+      "version": "0.4.13-alpha.1",
+      "signature_verified": true,
+      "artifact_hash_verified": true,
+      "inventory_verified": true,
+      "tampered_signature_rejected": true,
+      "exact_application_source_correspondence": true,
+      "native_runtime_unchanged": true,
+      "readme_version_source_links_checked": true,
+      "archive_sha256": "85e5c53f0d46dd40dcd5e21868dc4dea4822f9a8c9655d577291270234561ed9",
+      "manifest_sha256": "72030f70cac98974b5f56a780564de476d89ba4617fb84911ba6607ac979b027",
+      "signature_sha256": "af1d26a8252ee9c1eef62242ef60c882f858a5a2c0f5a209410a3dbc0ffb5295",
+      "inventory_sha256": "78bbba65ecd1a380eb5d900bc8170859ae51791541f8115c53322dfd52ad8755"
+    },
+    "focused_checks": {
+      "passed": true,
+      "return_code": 0,
+      "tests": 44,
+      "failed": [],
+      "skipped": [],
+      "bundled_qt_and_python": true,
+      "stock_pytest_junit": true,
+      "original_test_revision": "dd780047 and80af5b96 non-Learning subset;public0.4.12 stock inner fixture",
+      "captures": 12,
+      "actual_store_writer_image_or_Root_execution": false,
+      "private_default_application_data_access": false,
+      "junit_sha256": "ec30db6bb14bca62e2bfea2aaff1127b9ca6a17551821c6e1576212d484c6fd0"
+    },
+    "startup": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "pool_drained": true,
+      "jobs_drained": true,
+      "onboarding_repeated": false
+    },
+    "reopen": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "settings_reopened": true,
+      "saved_fields_preserved": true,
+      "pool_drained": true,
+      "jobs_drained": true,
+      "onboarding_repeated": false
+    },
+    "recovery": {
+      "passed": true,
+      "scope": "Generated disposable stock component transaction, no Manager/Root/Reader process",
+      "old_version": "0.4.12-alpha.1",
+      "new_version": "0.4.13-alpha.1",
+      "authenticated_retained_prior": true,
+      "old_journal_healthy": true,
+      "stale_update_rejected": true,
+      "new_signature_inventory_activated": true,
+      "prior_journal_retained": true,
+      "rollback_reference_and_payload_verified": true,
+      "installed_user_profile_access": false
+    },
+    "visual_review": {
+      "all_twelve_captures_inspected": true,
+      "method": "Coordinator heuristic;no independent novice study",
+      "finding": "All12component captures inspected:outer wait/retry footer unelided,nested elapsed/unknown-total activity and exact known outcome retained. Original normal-entry/full Ingest/global/native/real data and independent novice acceptance remain open.",
+      "visual_clutter": "Existing footer/activity and controls reused;no added panel",
+      "scope": "Public host without Learning reader;generated actual constructors and Ingest method shell",
+      "captures": {
+        ".tmp/ship-preflight-20261103/duplicate-validation/captures/dark-preflight-mark/01_owner_waiting.png": "e7c7814c57e3dbee5dbcad2713f9eb2a6cd340367cb906e95d82e4f47eab2fe1",
+        ".tmp/ship-preflight-20261103/duplicate-validation/captures/dark-preflight-mark/02_nested_waiting.png": "ccaa296be651d6984475fb9be9ac9f6f441dc90b8d745463afa8d1616ade6932",
+        ".tmp/ship-preflight-20261103/duplicate-validation/captures/dark-preflight-mark/03_known_result.png": "02ae3855901c9fda49328ea9fca72daa00d96834bd9a239bcf983c330154396f",
+        ".tmp/ship-preflight-20261103/duplicate-validation/captures/dark-preflight-recycle/01_owner_waiting.png": "e7c7814c57e3dbee5dbcad2713f9eb2a6cd340367cb906e95d82e4f47eab2fe1",
+        ".tmp/ship-preflight-20261103/duplicate-validation/captures/dark-preflight-recycle/02_nested_waiting.png": "b853d4323ee86868a32286a80965d564c5308003ee036509a55450acf4a21359",
+        ".tmp/ship-preflight-20261103/duplicate-validation/captures/dark-preflight-recycle/03_known_result.png": "3cf947a9a1a9171ea70226755feb39a7db9e4cf29b05323d30383618a2822d99",
+        ".tmp/ship-preflight-20261103/duplicate-validation/captures/light-preflight-mark/01_owner_waiting.png": "eebca38a43b1384d94b8ee3bc5eab4edf64666637aba8ea1c55c3cc2e2b03bfc",
+        ".tmp/ship-preflight-20261103/duplicate-validation/captures/light-preflight-mark/02_nested_waiting.png": "68b8bd99f55635eaf3be700359c16385b212bd97387e292577bad59974cd16a9",
+        ".tmp/ship-preflight-20261103/duplicate-validation/captures/light-preflight-mark/03_known_result.png": "739ad5cb7ebc7737d02f18338c38f209ccdeeb1e57573b18d0b5fa48796feca1",
+        ".tmp/ship-preflight-20261103/duplicate-validation/captures/light-preflight-recycle/01_owner_waiting.png": "eebca38a43b1384d94b8ee3bc5eab4edf64666637aba8ea1c55c3cc2e2b03bfc",
+        ".tmp/ship-preflight-20261103/duplicate-validation/captures/light-preflight-recycle/02_nested_waiting.png": "e79838dfe86015556798cd3ac84a0b141b1ac1c6f3424d94e27b56dd68aa0793",
+        ".tmp/ship-preflight-20261103/duplicate-validation/captures/light-preflight-recycle/03_known_result.png": "5acbade442c76ba2999a84fb19df6ab4e0df901bca034f1ac2aa5bd8a2db9443"
+      },
+      "inspection_reuse": "Ten final captures are byte-identical to the inspected first run;both changed dark recycle captures freshly inspected after exact-source rerun.",
+      "capture_comparison": {
+        "dark-preflight-mark/01_owner_waiting.png": {
+          "identical_to_inspected_first_run": true,
+          "sha256": "e7c7814c57e3dbee5dbcad2713f9eb2a6cd340367cb906e95d82e4f47eab2fe1"
+        },
+        "dark-preflight-mark/02_nested_waiting.png": {
+          "identical_to_inspected_first_run": true,
+          "sha256": "ccaa296be651d6984475fb9be9ac9f6f441dc90b8d745463afa8d1616ade6932"
+        },
+        "dark-preflight-mark/03_known_result.png": {
+          "identical_to_inspected_first_run": true,
+          "sha256": "02ae3855901c9fda49328ea9fca72daa00d96834bd9a239bcf983c330154396f"
+        },
+        "dark-preflight-recycle/01_owner_waiting.png": {
+          "identical_to_inspected_first_run": true,
+          "sha256": "e7c7814c57e3dbee5dbcad2713f9eb2a6cd340367cb906e95d82e4f47eab2fe1"
+        },
+        "dark-preflight-recycle/02_nested_waiting.png": {
+          "identical_to_inspected_first_run": false,
+          "sha256": "b853d4323ee86868a32286a80965d564c5308003ee036509a55450acf4a21359"
+        },
+        "dark-preflight-recycle/03_known_result.png": {
+          "identical_to_inspected_first_run": false,
+          "sha256": "3cf947a9a1a9171ea70226755feb39a7db9e4cf29b05323d30383618a2822d99"
+        },
+        "light-preflight-mark/01_owner_waiting.png": {
+          "identical_to_inspected_first_run": true,
+          "sha256": "eebca38a43b1384d94b8ee3bc5eab4edf64666637aba8ea1c55c3cc2e2b03bfc"
+        },
+        "light-preflight-mark/02_nested_waiting.png": {
+          "identical_to_inspected_first_run": true,
+          "sha256": "68b8bd99f55635eaf3be700359c16385b212bd97387e292577bad59974cd16a9"
+        },
+        "light-preflight-mark/03_known_result.png": {
+          "identical_to_inspected_first_run": true,
+          "sha256": "739ad5cb7ebc7737d02f18338c38f209ccdeeb1e57573b18d0b5fa48796feca1"
+        },
+        "light-preflight-recycle/01_owner_waiting.png": {
+          "identical_to_inspected_first_run": true,
+          "sha256": "eebca38a43b1384d94b8ee3bc5eab4edf64666637aba8ea1c55c3cc2e2b03bfc"
+        },
+        "light-preflight-recycle/02_nested_waiting.png": {
+          "identical_to_inspected_first_run": true,
+          "sha256": "e79838dfe86015556798cd3ac84a0b141b1ac1c6f3424d94e27b56dd68aa0793"
+        },
+        "light-preflight-recycle/03_known_result.png": {
+          "identical_to_inspected_first_run": true,
+          "sha256": "5acbade442c76ba2999a84fb19df6ab4e0df901bca034f1ac2aa5bd8a2db9443"
+        }
+      },
+      "limits": [
+        "Suppressed kickoff/manual nested attachment and no images are component evidence,not ordinary search/preparation entry",
+        "No actual full Ingest/global shutdown,physical data/native/DPI/AT/novice acceptance"
+      ]
+    },
+    "source_composition": {
+      "passed": true,
+      "owned_runtime_methods": "Preflight completion boundary plus existing two Ingest preflight-specific hunks",
+      "all_other_runtime_code_native_and_defaults_unchanged": true,
+      "learning_role_not_present_in_public_host": true,
+      "whole_private_learning_patch_shipped": false,
+      "private_mixed_ingest_queue_hunks_adopted": false,
+      "pins": {
+        "qt_app/duplicate_preflight_dialog.py": {
+          "before_sha256": "258dc4589a1f29a0c4c145e2a7a08ce76a8a80912d5fcd3d6ec151b1316c7e18",
+          "after_sha256": "7dcb3bf4499cb0d42179c70743c27d42df4ded3843a570aa3f66e33b98e3a055",
+          "unrelated_ast_unchanged": true
+        },
+        "qt_app/ingest_page.py": {
+          "before_sha256": "2b76d4c1a619cc3687a100d1f1874f0d858cf077b4b974d4b217dfca8f724f5b",
+          "after_sha256": "1d1e31b2ecad06c2d6f8ef4e5d23d6b456872aeb64fc7251dea7305d950ad168",
+          "unrelated_ast_unchanged": true
+        },
+        "qt_app/modal_feedback.py": {
+          "unchanged_sha256": "f3ba20fd3597f199225605c6f477c25ecee4219d182756306c319548677481d5"
+        },
+        "qt_app/duplicate_finder_dialog.py": {
+          "unchanged_sha256": "e37407cba6a2a4e512963f6fcf8ac44020023aa84d205121015c6431046c5cd1"
+        },
+        "qt_app/main_window.py": {
+          "unchanged_sha256": "49492c20aa2e682dc96950215d38dc866262cb425ee5ccb088324acfe973f24c"
+        },
+        "core/app_state.py": {
+          "unchanged_sha256": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2"
+        },
+        "core/duplicate_finder.py": {
+          "unchanged_sha256": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab"
+        },
+        "core/recycle_bin.py": {
+          "unchanged_sha256": "4d188f14d4fdd054f98b9a98923e6e0bded503d5bf17134a63dc6f45f6b8a1a0"
+        },
+        "core/background_jobs.py": {
+          "unchanged_sha256": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab"
+        },
+        "qt_app/workers.py": {
+          "unchanged_sha256": "7b0df8b344fa853876412a6b2ea209af65974945286bc590402942bfd40be991"
+        },
+        "qt_app/job_progress.py": {
+          "unchanged_sha256": "ee5906bf39798af8e8fc1894c6a23d3e5e00c96a40970e6900f5287699b834df"
+        }
+      }
+    },
+    "signing": {
+      "key_id": "tag-manager-release-2026",
+      "existing_active_public_key_verified": true,
+      "no_new_key_or_trust_change": true,
+      "no_private_key_copy": true
+    },
+    "source_delivery": {
+      "application_source_sha256": "47cdbc9ff90944a1c8341fe73c2a3ee392c2aeb85e285d3d0b641c210d28a5b6",
+      "native_runtime_unchanged": true,
+      "prior_runtime_sha256": "21659cac6c45ee5e66eabb083c5845b879e430eacba9375883c357471f4c97c3",
+      "unchanged_native_source_companion": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.6-alpha.1/MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_published_checksum": "b9e8b4b820ab6ef962f362a0e15923eb7a947d97e5a0ab34e24bbd5f37705b91  MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_companion_downloaded_or_reverified": false,
+      "exact_application_source_members": 837
+    },
+    "limitations": [
+      "44generated original-case subset:35outer dialog cases and9original Ingest-method cases on QWidget shell; no actual file/store writes",
+      "Public host has no Learning reader/help route. Full G44A1/G44A2A Learning integration and original actual modal/full Ingest/global shutdown/physical data/native/independent novice acceptance remain open",
+      "Original bundled idle offscreen startup/save/reopen/Close; clean-machine/non-elevated/DPI/AT/active native work not claimed",
+      "Disposable signed update/stale refusal/rollback is separate from live Manager/Root/Reader installation",
+      "Unchanged inner custody/accounting and caption campaigns retain earlier scope without rerun",
+      "C3A remains blocked;no retained fixtures,private-default data,mixed queue changes or new updater adopted"
+    ],
+    "assets": {
+      "BOOTSTRAP_INVENTORY.json": {
+        "size_bytes": 811649,
+        "sha256": "78bbba65ecd1a380eb5d900bc8170859ae51791541f8115c53322dfd52ad8755"
+      },
+      "MediaOrganizer-a.0.4.13-application-source.zip": {
+        "size_bytes": 9581202,
+        "sha256": "47cdbc9ff90944a1c8341fe73c2a3ee392c2aeb85e285d3d0b641c210d28a5b6"
+      },
+      "MediaOrganizer-a.0.4.13-application-source.zip.sha256": {
+        "size_bytes": 113,
+        "sha256": "be8483a0e8dd5dbadb0589b69df21b34e86b83a75cd5e96f1c2e66c3f624ea29"
+      },
+      "MediaOrganizer-a.0.4.13-windows-x64.zip": {
+        "size_bytes": 117711843,
+        "sha256": "85e5c53f0d46dd40dcd5e21868dc4dea4822f9a8c9655d577291270234561ed9"
+      },
+      "MediaOrganizer-a.0.4.13-windows-x64.zip.sha256": {
+        "size_bytes": 106,
+        "sha256": "cf2ac6f234a0add836ca6a63cc19ec116d2dcec218766a3e0a2c88f892b766d8"
+      },
+      "packaging-receipt.json": {
+        "size_bytes": 507,
+        "sha256": "187eccc6a999a8089c1b7eda6b966e40d70bd9d07eeb0a15caed5b054cf3b650"
+      },
+      "release-manifest.json": {
+        "size_bytes": 1614,
+        "sha256": "72030f70cac98974b5f56a780564de476d89ba4617fb84911ba6607ac979b027"
+      },
+      "release-manifest.json.sig": {
+        "size_bytes": 731,
+        "sha256": "af1d26a8252ee9c1eef62242ef60c882f858a5a2c0f5a209410a3dbc0ffb5295"
+      },
+      "RELEASE_NOTES.md": {
+        "size_bytes": 1037,
+        "sha256": "876375406c6d20653f977ebc1e19c8264885f8df6633d55c8c724309965a72f8"
+      },
+      "SOURCE_DELIVERY.json": {
+        "size_bytes": 674,
+        "sha256": "8aaee105c7502d07c5107db7a52ff4b9eaaeb547dd8767e0ee02c1e535c1a2a5"
+      }
+    },
+    "public_source_commit": "e0698de65f086cdca3fa829b763feac152df29eb",
+    "public_source_branch": "codex/organizer-0.4.13-preflight-custody"
+  },
+  "readme": {
+    "passed": true,
+    "default_branch": "manager-a032-source-candidate-20261011",
+    "commit": "0afef346f21f78a80d49ad529d7b058074392051",
+    "blob": "9da4acf93bdbed881cbcf7358a47af5b64ea517f",
+    "readme_sha256": "1add1c8285ba7da381452fa3c72d86acf84b11a50f7253fb30fe6c7f49886eee",
+    "public_links_checked": 15,
+    "organizer_version": "0.4.13-alpha.1",
+    "main_and_module_source_readmes_match": true,
+    "anonymous_readback": true
+  },
+  "links": [
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/issues",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.13-alpha.1/MediaOrganizer-a.0.4.13-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.13-alpha.1/MediaOrganizer-a.0.4.13-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/TagDatabase/v0.2.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.13-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.5.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.2.2-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.3.1-alpha.1",
+      "status": 200
+    }
+  ],
+  "frozen_plan": {
+    "owner": "REL-02P1 / BUG-330 / LRN-01G44A1 and G44A2A public-host custody slice",
+    "base_public_commit": "80e8c6562b845fde471b68ff137bad5ee15cd50f",
+    "completed_fixes": {
+      "preflight": "dd78004730000bdd877eb3034f575f4410497588",
+      "ingest": "80af5b967b72249c912ad9e46ded5129d0487aca"
+    },
+    "owned_public_paths": [
+      "qt_app/duplicate_preflight_dialog.py",
+      "qt_app/ingest_page.py",
+      "tools/test_duplicate_preflight_custody_ui.py",
+      "tools/test_ingest_preflight_custody_ui.py",
+      "suite_core/media_organizer/version.py",
+      "suite_core/media_organizer/MODULE_MANIFEST.json",
+      "suite_core/media_organizer/RELEASE_HISTORY.json",
+      "suite_core/media_organizer/RELEASE_PRESENTATION.json",
+      "suite_core/media_organizer/WHATS_NEW.md",
+      "docs/releases/MediaOrganizer-0.4.13.md",
+      "docs/releases/MediaOrganizer-0.4.13-SOURCE.md",
+      "README.md"
+    ],
+    "outcome": "Deliver Organizer0.4.13 preflight nested-result custody and necessary Ingest exit-readiness relay",
+    "assessment_correction": "Whole private G44A1 imports absent Learning helper. Discriminating public source review: FeedbackEnabledDialog is a direct QDialog subclass, no Learning-owned windows/help route exist in preflight/review/base. Therefore port only existing public-host nested-review closure/result cleanup and paired Ingest readiness hunks. No enabled reading settlement removed; full Learning source integration remains undelivered and cannot inherit this qualification.",
+    "source_reuse": "Exact signed0.4.12 public source/runtime; dd780047 completion owner and80af5b96 two preflight-specific Ingest hunks; stock Qt close/done, status footer, queued finished relay and existing notifier. No private mixed queue lines or Learning implementation adopted.",
+    "direct_consumers": "Outer accept/reject/done/Close/Escape; nested accepted Mark Distinct/recycle result; owner/timer/task lifetime; Ingest busy/shutdown/one delayed completion notification; replacement registration and read-only detach",
+    "frozen_checks": [
+      "35 original generated outer component cases excluding unavailable Learning routes;9 original Ingest-method/shell cases excluding unavailable Learning routes; all held workers release/drain once",
+      "Four dark/light mark/recycle states, three captures each: outer wait, nested pending elapsed/activity, known result; inspect all12 captures",
+      "Exact source/signature/inventory/native unchanged; inverse/AST proof only allowed methods/import/hunks changed; no private queue edits",
+      "Original isolated bundled idle startup/save/reopen/Close; signed0.4.12 prior/stale refusal/new/rollback",
+      "Exact public source/tag/nine assets/signature/feed/CI; main README15links and anonymous default readback"
+    ],
+    "reuse_evidence": "Unchanged0.4.11 inner accepted-write/accounting and0.4.12 caption campaigns retain declared scope without rerun; private143/123source cases not represented as current packaged acceptance",
+    "additional_gate_trigger": "Only frozen criterion failure or input change; no expansion to full Ingest/native/real writers",
+    "exclusions": "No Learning help/reader code or claims, mixed private Ingest queue source, actual stores/images/journals/private-default data, Root/Reader/native active trial,C3A,retained fixtures,new updater/scheduler",
+    "routing": "Single coordinator; no agents; connected code/tests/notes review then one final validation",
+    "product_fit": "Keep exact duplicate results and owner registration until deliberate safe completion; preserve scope and existing recovery authorities",
+    "queue_selection": {
+      "BUG-330": "Selected existing public-host nested-review risk plus necessary completed Ingest relay; absent Learning integration is a separate unsatisfied slice, not dependency of an unavailable role",
+      "BUG-295": "Original multi-store/native criteria remain open",
+      "BUG-311": "Mixed AppState Metadata owner outside caller handoff",
+      "BUG-317/312": "Reader/Manager original native route remains excluded; no new trial",
+      "TRN-06": "Exact endpoint/account/runtime/transfer admission missing",
+      "SUITE-08C": "Same-owner producer relay missing",
+      "SUITE-05B": "Whole-journey acceptance open",
+      "UX-01 caption": "Delivered0.4.12; no repeat",
+      "C3A": "Explicit blocked/no probe/no fixtures"
+    }
+  },
+  "ui_contract": {
+    "journey_id": "preflight-nested-result-custody",
+    "level": "source_component",
+    "status": "incomplete",
+    "errors": [
+      "untested states keep this evidence level incomplete",
+      "review not accepted; preserve partial/incomplete disposition"
+    ],
+    "limitation": "Evidence validation does not establish usability, genuine independence or a novice study."
+  },
+  "app_update": {
+    "version": "26.1027.51404",
+    "build": 23880,
+    "status": "up_to_date"
+  },
+  "shared_checkout_application_source_changed": false,
+  "unrelated_dirty_work_preserved": true,
+  "c3a_blocked": true,
+  "retained_fixtures_untouched": true,
+  "private_default_application_data_access": false,
+  "root_reader_launched": false,
+  "next_narrow_action": "Assess remaining completed runtime fixes against current public source,starting BUG-308 optional-runtime readiness;do not treat absent Learning or C3A as blanket dependencies or repeat shipped campaigns.",
+  "validation_corrections": [
+    {
+      "failure": "git diff --check: new blank line at EOF in preflight port",
+      "scope": "One trailing blank line removed;runtime behavior and tests unchanged",
+      "failed_build_retained": "failed-build01-eof",
+      "prior_source_sha256": "2edce29cea94b06581663d637a63c6140dc4b9092aa71bcd04a70b342820158c",
+      "corrected_source_sha256": "7dcb3bf4499cb0d42179c70743c27d42df4ded3843a570aa3f66e33b98e3a055",
+      "checks_invalidated": "Unsigned build/archive/inventory/source hash only;no application campaign had run",
+      "test_source_eof_correction": {
+        "failure": "Staged diff check caught trailing blank lines in two new test files",
+        "changes": {
+          "test_duplicate_preflight_custody_ui.py": {
+            "executed_before_sha256": "765c55d9a831b0fb0fb75c6b9f7cbe5166ee55506733038060d507d0c528348b",
+            "corrected_sha256": "ba13161674e53febb607f1c8b94477b07f4f83cbcb94b5b7c446afc50f60d399",
+            "ast_identical": true
+          },
+          "test_ingest_preflight_custody_ui.py": {
+            "executed_before_sha256": "48527a9a01985578d64d7ec0b16309519dfaf00b4bc48579f0e5beb699539f67",
+            "corrected_sha256": "54c9a0cb940fc792bb0ff6df9e2dc4ba3db55f541b1bac4a836fdd2e79c85507",
+            "ast_identical": true
+          }
+        },
+        "retained_test_run": "test-run01-eof",
+        "retained_source_companion": "failed-source-companion01-test-eof",
+        "scope": "Test-source EOF normalization only;runtime/signature/lifecycle/recovery unchanged. Rebuild source companion and regenerate focused exact-source evidence only."
+      }
+    }
+  ],
+  "local_document_validation": "Four owned Markdown audits,exact182pending criteria/35bug joins,changed host routes/counts and grouped inverse preservation pass. Only source-identity-invalidated focused evidence reran;unchanged signed runtime/lifecycle/recovery evidence retained."
+}

@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    ".tmp/lrn-g86c-f05/component-tree/qt_app/knowledge_page.py": "499201de0c77226198c86e375d4b2b18b23d535d210b9d561bb463c7fd50a32c",
+    ".tmp/lrn-g86c-f05/component-tree/qt_app/help_content.py": "b6f6107ab3d2476b755526c4963d21ff709b7c5c951de90d095f7a99d05ada76",
+    ".tmp/lrn-g86c-f05/component-tree/qt_app/image_data_editor.py": "08de08d2b80bb2fa7e0f0898366d16ee1c14e4e11ea7faf62c85369089bdd993",
+    ".tmp/lrn-g86c-f05/component-tree/qt_app/tag_editor.py": "73a62503f71ca7ecb00319fbe000114d758b03f8cae7d2a390ca3affb39759ec",
+    ".tmp/lrn-g86c-f05/component-tree/core/tag_record_save.py": "ef8b119097d73e5b6946d6e3e63a677af78ea1b6bd91f4413d78841b74a386b2",
+    ".tmp/lrn-g86c-f05/component-tree/core/tag_database.py": "e729ca43dc97b877e756bbc25ad314aa2b76c88e251261689b2572cdbcc0b810",
+    ".tmp/lrn-g86c-f05/component-tree/tests/test_learning_tag_basic_controls_ui.py": "95528066e9a70c6344487b9ff8e370baeca118d27e84e6250af2c8c9ca9d0681",
+    ".tmp/lrn-g86c-f05/component-tree/tests/test_learning_tag_source_return_ui.py": "ddbfef9582f54f785cba858aedde8247b757ae1562575744b9c484c88d82d9ee",
+    ".tmp/lrn-g86c-f05/component-tree/tests/test_learning_tag_created_delivery_ui.py": "f69d072b98a736dc1cf9bd8728ce731797d4eafeda1b3408e11d4c9dd16c9450",
+    ".tmp/lrn-g86c-f05/component-tree/tests/test_learning_tag_details_factory_ui.py": "716cd106d58fbdca61784db6f307b5685e44d7b59f5f3c434d5feff45d630128",
+    ".tmp/lrn-g86c-f05/component-tree/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb",
+    ".tmp/lrn-g86c-f05/component-tree/tests/test_learning_tag_identity_return_ui.py": "5d57080c110f9bd13f3a72c0ddfde4349e6a00c60e16052c749abcdb90b00edb",
+    ".tmp/lrn-g86c-f05/component-tree/tests/test_learning_tag_other_names_ui.py": "07850397db4c40f2fb993e3705fd47e7d2cdc04933c95c0cdba99a8aa3c47b27",
+    ".tmp/lrn-g86c-f05/component-tree/qt_app/tag_relationship_editor.py": "c0b57a0b41d8ec3e51a14ac5650484814432591dd89d17f1bd37b3e90c5c5a54",
+    ".tmp/lrn-g86c-f05/component-tree/qt_app/tag_alias_preflight_dialog.py": "a8198cc524918dae1666954cf60c1fbafd5752de502fc396a1ec55e8903b7ccb",
+    ".tmp/lrn-g86c-f05/component-tree/core/tag_alias_relationships.py": "0db41154f0bd5a7f9c7e5e84af3e3568d50b3fee85e21efa06a87205d1700c7e",
+    ".tmp/lrn-g86c-f05/component-tree/qt_app/components.py": "3e92c0eb2d147b16ebda2306642b419343495eb5d9351dede04dfb3171488351",
+    ".tmp/lrn-g86c-f05/component-tree/tests/test_learning_tag_meaning_links_ui.py": "09d448cfc913eb7696baabad47c3dee5124aa94b7549125cadbfe386a7442f00",
+    ".tmp/lrn-g86c-f05/component-tree/core/tag_semantic_relationships.py": "e8c8d930fd46a03bcbb730cd5ccf4b5d78295240e59507666c4aee10e36a9ffc",
+    "tests/test_learning_tag_meaning_links_ui.py": "09d448cfc913eb7696baabad47c3dee5124aa94b7549125cadbfe386a7442f00",
+    ".tmp/lrn-g86c-f05/validate_final.py": "5a3a16d3309aeef8bea7c03b4f50b4a35e7f4acd045ff7de4dd80858fa43613b",
+    ".tmp/lrn-g86c-f05/initial-test.py": "09d448cfc913eb7696baabad47c3dee5124aa94b7549125cadbfe386a7442f00"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "Original existing-identity semantic picker",
+      "capture_pins": {
+        ".tmp/lrn-g86c-f05/final-validation-20261102T164713Z/captures/light-meaning-links/00_original_picker.png": "57500860d664e52aa84b6cae3428f6e0ccef18b7a50111cc284d14cea34919f0",
+        ".tmp/lrn-g86c-f05/final-validation-20261102T164713Z/captures/dark-meaning-links/00_original_picker.png": "078a4b0fb9b31877fd37b89a40c1b257cfbcf655972d60a56b7641374f039c00"
+      },
+      "captures_inspected": true,
+      "supported_scale": "760x560picker and980x650modal within1080p; no native DPI/AT claim",
+      "answers": {
+        "purpose": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "terms": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "consequences": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "next_action": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "progress": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "completion": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "recovery": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "primary_action": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "action_placement": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "action_label_outcome": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "action_reason": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "secondary_distinction": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "keyboard_scaling": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "visual_clutter": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred."
+      },
+      "first_run_semantics": "Original separate task navigation, existing-identity selection and Save/Close. Known saved state is visible. Generic creation heading and semantic removal glyph remain existing novice-clarity findings.",
+      "verdict": "partial",
+      "confusions": [
+        "Existing UX-01/LRN-01G86C novice-clarity owner: existing-only picker heading still advertises creation; semantic chip x removal requires novice review. Independent of the completed semantic storage/return criteria; no new task or blocking dependency invented."
+      ]
+    },
+    {
+      "name": "Combined semantic draft",
+      "capture_pins": {
+        ".tmp/lrn-g86c-f05/final-validation-20261102T164713Z/captures/light-meaning-links/01_pending_meaning.png": "d9b5cf224bd8fa3d8201abdac6a945b50e5e52171b15831051ee77facf28e8af",
+        ".tmp/lrn-g86c-f05/final-validation-20261102T164713Z/captures/dark-meaning-links/01_pending_meaning.png": "e8c9e944524b30ffb8e86a06f3b3ba65e9bd80d71ac2add51eaab263551320e6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "760x560picker and980x650modal within1080p; no native DPI/AT claim",
+      "answers": {
+        "purpose": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "terms": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "consequences": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "next_action": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "progress": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "completion": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "recovery": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "primary_action": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "action_placement": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "action_label_outcome": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "action_reason": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "secondary_distinction": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "keyboard_scaling": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "visual_clutter": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred."
+      },
+      "first_run_semantics": "Original separate task navigation, existing-identity selection and Save/Close. Known saved state is visible. Generic creation heading and semantic removal glyph remain existing novice-clarity findings.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "Canonical semantic saved and source retained",
+      "capture_pins": {
+        ".tmp/lrn-g86c-f05/final-validation-20261102T164713Z/captures/light-meaning-links/02_saved_meaning.png": "93f771e5488bcdbfa8a2d31da03e5fd3fe0ee02b2a37b30f8256ec1818ee2e20",
+        ".tmp/lrn-g86c-f05/final-validation-20261102T164713Z/captures/dark-meaning-links/02_saved_meaning.png": "c997532ca478a2dec9935614d94baa9640cd466c5b8065becad7436278dfd429"
+      },
+      "captures_inspected": true,
+      "supported_scale": "760x560picker and980x650modal within1080p; no native DPI/AT claim",
+      "answers": {
+        "purpose": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "terms": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "consequences": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "next_action": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "progress": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "completion": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "recovery": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "primary_action": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "action_placement": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "action_label_outcome": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "action_reason": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "secondary_distinction": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "keyboard_scaling": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred.",
+        "visual_clutter": "Reuse original F04 action hierarchy and stock reference picker; specificity under Base & Composition is distinct from Also Means under Meaning Links. Modal edits wait for Save; persistent controls save on selection. Source image edits remain pending. Actual composition/novice/native acceptance is not inferred."
+      },
+      "first_run_semantics": "Original separate task navigation, existing-identity selection and Save/Close. Known saved state is visible. Generic creation heading and semantic removal glyph remain existing novice-clarity findings.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Controlled task delivery only, no native physical-retirement or actual library/model work.",
+  "untested_states": [
+    "Existing UX-01/G86C picker terminology and semantic remove-glyph novice clarity",
+    "Effective-base/composition/constraints presenters outside this transaction and actual relationship workspace",
+    "Installed/private/default/user-data/native/recovery/package/DPI/AT and independent novice acceptance"
+  ],
+  "status": "partial",
+  "acceptance_finding": {
+    "kind": "independent_review",
+    "reviewer": "Coordinator heuristic; no independent novice study",
+    "finding": "Bounded semantic source criteria pass; preserve routed terminology/glyph findings and partial whole-journey disposition.",
+    "report_pins": {
+      "docs/LEARNING_TAG_MEANING_LINKS.md": "d8da7211352d44aa546673504a64c5a1b7965a7bbc1ce4cc1f670d1b0bfaf9f1"
+    },
+    "reviewed_pins_sha256": "03a40133c54dd05394e8f083fd21fd64dcec2dce8fa4729135d4cd049ffa3866"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G86C-F05-ui-execution.json": "58a5e92b33c50e4bb864f6a3a70c583fbed56c6e2ba64059a0e523cfea131c88"
+  }
+}

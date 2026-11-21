@@ -1,0 +1,51 @@
+{
+  "id": "SUITE-08A",
+  "status": "PLAN_COMPLETE_THREAD_APPLICABILITY_DECISION_REQUIRED",
+  "base_commit": "f092d78b83fb5a5ef2fe450e29186295e9c1b381",
+  "source_pins": {
+    "suite_core/manager/lifecycle_controller.py": "94d85571116b3f8a6bf8c529945a1b4311880e80028c6b0869cb46e3c5075924",
+    "suite_core/manager/async_lifecycle_bridge.py": "1fae0bd8419cf8fa6735b7546dfb361cf3e89b085081e753f009b8be6b5246c4",
+    "suite_core/diagnostic_lifecycle_binding.py": "b74470fe25a79876c0e07634282c0bbf854b0b6928cd3d90f990e217ad2cc07d",
+    "suite_core/diagnostic_host_candidate.py": "e94da1a9ade76f5b32d9b9f5d45fd69ad90744316b6123149c09ad9bbd832f3b",
+    "suite_core/diagnostic_review_candidate.py": "de24ae28f00224fe7b700827b95773fd867c06c296e365c7eb9ac772563f26d2",
+    "suite_core/manager/diagnostic_help_provider.py": "fb02667a13858a7fa844a69a7df8fccc376bb30b62b2a508d9bd9e085f8de774",
+    "suite_core/manager/diagnostic_help_candidate.py": "924a4ac86cc63d8d1b3e8867e74f036a4305ffdd000f4d7aa4e5d290eeeb2fe1",
+    "suite_core/manager/__main__.py": "48e7197df53f3588cb2addf643c9e118dd62a25a14c8f70a1c1eabb669d0b0e8",
+    "suite_core/manager/window.py": "f36dd20643832265e4125a5db310bfc3bf83f26887e22e03fee0efde5c9d84dd",
+    "suite_core/diagnostics.py": "e7f2ad92ec0f6b1eef9de6f6143d506212449786ee5228c14dc1ba2f88a2b36e",
+    "suite_core/diagnostic_io.py": "8432dac2833df64f576efb3f6008b33d8f42d540ac834b52ec9fd57cc63bc685",
+    "tests/test_diagnostic_patched_lifecycle.py": "45eb50494e8a492968991a4cfd7cd99b7ddde294521a700be8972d1533872852",
+    "tests/test_diagnostic_bridge_signal.py": "ac41e06ab8b4330a307dc6a97735768375e120ee36f0ec906acfcef770ad4ec7",
+    "tests/test_diagnostic_lifecycle_binding.py": "62de0d88d1cd5c722714f0ed9aa2884895cef1cd5f4e565c1117db93b48f7e77",
+    "tests/test_diagnostic_lifecycle_handoff.py": "557f46ec761bf2a0c3548d7617c7749eb5fee387d1c1cb38a504904cf7084d7c",
+    "tests/test_diagnostic_review_candidate.py": "f93489ad0bbb7c96324dacb51c05dce0c97c67a1e2701ca66d81a0003615a798",
+    "tests/test_diagnostic_manager_help_candidate.py": "24f3e9054a87c82c5e54c7bbb9bb37b4c83719ee868dc4ea6d0de45a7ffc5b61",
+    "docs/DIAGNOSTIC_CANONICAL_BRIDGE_SIGNAL.md": "deb00c1ee9a075b028a49c7e7c9cff237e0ce257649d6593f854e3c8b2b1eca6",
+    "docs/DIAGNOSTIC_MANAGER_HELP_LANDING.md": "0e109526d01e4c23dda2cf5d165649a903559e2c4a54d22e3f01e4eea5a3fd85"
+  },
+  "evidence_pins": {
+    "docs/DIAGNOSTIC_PRODUCER_EXPORT_PLAN.md": "9bb9f65a60b81295f30ccce929d9959b213939604c0b19bc8789981db22e30b5"
+  },
+  "selection": {
+    "C3A": "blocked literal delivery; no retry",
+    "SUITE-07B": "component checkpoint passed; original-entry/UI execution held",
+    "SUITE-08": "first independent ready Plan; SUITE-03 complete"
+  },
+  "finding": "Existing binder requires constructing thread; connected hook tests explicitly have no bridge worker. Actual split-thread producer/export connection needs 08B decision.",
+  "outcome": "One explicit owned poll failure, confirmed same-owned recovery, user-reviewed immutable safe export",
+  "next": "SUITE-08B component Evaluate; 08C queued",
+  "application_checks": false,
+  "launches": 0,
+  "workers_started": 0,
+  "retained_fixture_operations": false,
+  "external_messages": 0,
+  "public_push": false,
+  "app_update": "up_to_date 26.1023.50603 build 22391",
+  "owner": "single coordinator; other roadmap chat notLoaded, no active takeover",
+  "verification": {
+    "current_source": "PASS: exact identity and syntax; disabled-worker fixture and binder thread guard verified",
+    "documentation_audit": "PASS: 2 documents, zero broken links",
+    "roadmap_slice": "PASS: 08A complete Plan; 08B ready; 08C gated",
+    "application_checks": "NOT RUN: planning only; no probes/workers/applications"
+  }
+}

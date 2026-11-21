@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-checkpoint-export-reading",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/training_checkpoint_export_dialog.py": "13b4c1ab02676cd38f6a0c3a2b927de6f588a92501156cc2440092469f954af1",
+    "qt_app/help_content.py": "1b074e9ffe5ca9beca3c7aa1e401cc312105e479169293370461e2c9736e8c08",
+    "qt_app/learning_help_search.py": "6630d905d5f3a644787a52421117a80c7c1c25c633e59bb77c494d0b73a0f5bc",
+    "resources/learning/bundled_topics.json": "e8289f838461292690a8085502fca4fe134fa1322268ee1aa842dd633353faf5",
+    "tests/test_learning_checkpoint_export_guidance_ui.py": "c96b605702751916b4a440ad75620685fb6d74184e0262f79fcdcc9e121f3170",
+    "tests/test_learning_checkpoint_export_outcomes_ui.py": "3660350fd4ecbbf81e80cef93e4fd993e811c0cdc0466f3f043fd416ffd5d654",
+    "tests/test_learning_checkpoint_export_intents_ui.py": "8515662d79e9ffbb1b2006a497cda18a49f88c2eee04064f40540cbd6ec986ed",
+    "tests/test_learning_model_cache_guidance_ui.py": "88a96d1863aadfebb1aa9a679c7794345d51f30a9472d20718872a972c774bb2",
+    "tests/test_learning_bundled_topics.py": "2091111bae3521238e7295fa241643f7690c7600671845acae111e15b24ece38",
+    "core/training_checkpoint_export.py": "5cf9ac90fdfd6083a1d05e167e6fcb01dc8a149715eae4973a9c45b72b51e604",
+    "qt_app/training_workflow_controller.py": "fa54dd70c61f6421044449e5925f6a0085032d8027f1db548da17e2e293581b6",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "tests/test_learning_checkpoint_export_completion_ui.py": "f3a64cd985559cc08afc2470c0929aec3702b6d46b9064625531bbfaec880489",
+    "tests/test_learning_checkpoint_shutdown_ui.py": "14e0310e8b567b0d34bef0edb119e04e93efab6bdd3d8a5d6cbe0b100f03c2e0"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/01_export.png": "c22dc15aa2e4ad384e99fb3de6d18c59c6c33b38a52698c8ca95f692845c9424",
+    ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/02_exported.png": "e34aa2b2a1ec0824b07d3bbf6b298ae64e19a5b679ce8ec2daa4b14377fae75f",
+    ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/03_registration_reviewed.png": "d55a949dc64c9d539c13d767fd7873d4e1a18a75d50090b2cf32c781b68f8e6a",
+    ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/04_registered.png": "c684f3f2233cd2aa5c077978e0adcacbfb5fce0df224035631743e6fe05a4d1e",
+    ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/05_optional.png": "6d75cf2c2300cf718c8be8ba429771301c00fa20026da7f7342607b1ab3bc98f",
+    ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/06_source_held.png": "1daa0d44965bf0aa191ae8a60e8292b217626dd485bf85f7aa8104bce18e298e",
+    ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/07_guide.png": "3322d80238479c2c597fdd0994e3f30f0e091be6a53102b3abea12aea97a61c8",
+    ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/08_guide_find.png": "da6f0de980b096c7929e7ab9ee7780070398dff98bb920fd0fc6abfb2d059a29",
+    ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/01_export.png": "1e93a13cadede1093f12d0a782bae238fada8f8a41c4229ac38d6de8026a2d7e",
+    ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/02_exported.png": "5b515ac307817641f4004a757f9ebb7aacfe659c64f59e8eb7055f6880794706",
+    ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/03_registration_reviewed.png": "a429c73d2ea1ed38a0f3bb98b5316a35b59e1d93fff26bb8bd32481cf10a223d",
+    ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/04_registered.png": "c2b5f7305fe4e6339e16efe22307e60bf5a636cad2b172ece1c22bd8ea7f71b6",
+    ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/05_optional.png": "9d457a0574cac0741dd352b1bc6932ae721406890d1df2604f32417ff25fb17c",
+    ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/06_source_held.png": "6193c4493ad8214bf97112217c222ccff7cb00a0a94efa64fb6ef219062f7d30",
+    ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/07_guide.png": "9930e7d1995b9733305e660dde1c811058ae98cf5e19a6468e9a579dbb1bf95b",
+    ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/08_guide_find.png": "449029a28c0aaad75f3ff85ae291dc3eca3d7215d97192ddd056c77411497ec1"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Goal-led checkpoint export/registration,optional expert actions,source hold and exact guide/search,both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/01_export.png": "c22dc15aa2e4ad384e99fb3de6d18c59c6c33b38a52698c8ca95f692845c9424",
+        ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/02_exported.png": "e34aa2b2a1ec0824b07d3bbf6b298ae64e19a5b679ce8ec2daa4b14377fae75f",
+        ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/03_registration_reviewed.png": "d55a949dc64c9d539c13d767fd7873d4e1a18a75d50090b2cf32c781b68f8e6a",
+        ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/04_registered.png": "c684f3f2233cd2aa5c077978e0adcacbfb5fce0df224035631743e6fe05a4d1e",
+        ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/05_optional.png": "6d75cf2c2300cf718c8be8ba429771301c00fa20026da7f7342607b1ab3bc98f",
+        ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/06_source_held.png": "1daa0d44965bf0aa191ae8a60e8292b217626dd485bf85f7aa8104bce18e298e",
+        ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/07_guide.png": "3322d80238479c2c597fdd0994e3f30f0e091be6a53102b3abea12aea97a61c8",
+        ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/08_guide_find.png": "da6f0de980b096c7929e7ab9ee7780070398dff98bb920fd0fc6abfb2d059a29",
+        ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/01_export.png": "1e93a13cadede1093f12d0a782bae238fada8f8a41c4229ac38d6de8026a2d7e",
+        ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/02_exported.png": "5b515ac307817641f4004a757f9ebb7aacfe659c64f59e8eb7055f6880794706",
+        ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/03_registration_reviewed.png": "a429c73d2ea1ed38a0f3bb98b5316a35b59e1d93fff26bb8bd32481cf10a223d",
+        ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/04_registered.png": "c2b5f7305fe4e6339e16efe22307e60bf5a636cad2b172ece1c22bd8ea7f71b6",
+        ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/05_optional.png": "9d457a0574cac0741dd352b1bc6932ae721406890d1df2604f32417ff25fb17c",
+        ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/06_source_held.png": "6193c4493ad8214bf97112217c222ccff7cb00a0a94efa64fb6ef219062f7d30",
+        ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/07_guide.png": "9930e7d1995b9733305e660dde1c811058ae98cf5e19a6468e9a579dbb1bf95b",
+        ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/08_guide_find.png": "449029a28c0aaad75f3ff85ae291dc3eca3d7215d97192ddd056c77411497ec1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1000x800 source component and760x720 guide within1080p",
+      "answers": {
+        "purpose": "Export a selected checkpoint for evaluation,then register if intended;optional consumers remain separate.",
+        "terms": "Exact guide defines checkpoint,LoRA,FP32 and hash/receipt/registration;no quality claim from export.",
+        "next_action": "One current primary advances export,review,register,Generate;held source instead requires Close/reopen.",
+        "consequences": "Visible workflow projects mocked returns only;notes do not export or authorize consumers. Actual saved outcomes unqualified.",
+        "progress": "Producer work intercepted;existing status and C progress/drain gate remain. No real slow checkpoint phase is claimed.",
+        "completion": "Original UI acknowledges synthetic export/registration;Generate opened confirmation completes once. This is component projection,not saved-file proof.",
+        "recovery": "Source-hold instruction beside disabled actions and footer Close;guide distinguishes stop,known outcome and uncertain recovery.",
+        "primary_action": "Export,Review Model Registration,Register or Use in Generate according to current idle state;none while held.",
+        "action_placement": "Header Help,numbered export/registration groups,paired review/confirm and ordinary Generate;optional expert controls beneath.",
+        "action_label_outcome": "Existing exact command labels retained;guide follows their outcomes and qualification boundaries.",
+        "action_reason": "Prepare a separate evaluation adapter with exact lineage while retaining original run and recovery snapshot.",
+        "secondary_distinction": "Comparison/held-out validation explicitly optional,one disclosure away;Library note Save independent.",
+        "keyboard_scaling": "Visible commands,checkbox,Help,F1,Library,Ctrl+F and note Save exercised at1000x800/both themes;AT/DPI/native unqualified.",
+        "visual_clutter": "Original button stack replaced with two goal-led steps and a passive expert disclosure. Current action visibly primary;held-state text no longer contradicts disabled controls."
+      },
+      "first_run_semantics": "Checkpoint step/epoch and saved-looking return/status values are synthetic original-callback projections,not actual checkpoint verification or saved registration evidence.",
+      "verdict": "partial",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Checkpoint producers and consumers are intercepted;only controlled task returns and real synthetic Library loading/note Save occur. Mature Library progress evidence reused;C retains actual checkpoint slow-phase qualification.",
+  "untested_states": [
+    "C actual source/worker/export/registry/consumer execution/readback/progress/drain/recovery",
+    "D original stopped-run/Root/Dataset entry,native/package/AT/DPI/novice;C3A and fixtures unchanged"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g93b2/execution.json": "abc5a1222505b8a24234be868aeeb27dc29ff315321fd5c3843c2043abda9d10"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic reviewer",
+    "finding": "159distinct passing cases/16inspectedframes qualify B2 bounded source guidance/layout plus affected guards/corpus. Full checkpoint/LRN remains incomplete pending C/D.",
+    "report_pins": {
+      "docs/LEARNING_TRAINING_CHECKPOINT_EXPORT_PLAN.json": "2eda687d17ccecbe2326b1246c8083f84908dde237dd6ef5bd92a4091df9f88a"
+    },
+    "reviewed_pins_sha256": "421ccdd1985bbcd28c94f1402b10f4a7449afcbb156dc0dc4f26d709ac7ec0ea"
+  }
+}

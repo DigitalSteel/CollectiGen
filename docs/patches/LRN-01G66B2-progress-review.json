@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "journey_id": "model-selector-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/model_selector_dialog.py": "89440e1dc5c6da97a9be1ba1f7042c9ba5d60225b3d36bcb91932a3875d5ef23",
+    "tests/test_learning_model_selector_guards_ui.py": "6d5443df70b210d1c505683674dec1d4ef3a7751371d7d59298c1b4683fbb5f5",
+    "tests/test_learning_model_selector_custody_ui.py": "99e24d96397114b1cb8f2517f0ddec93b0a8f371e5e271d9306f6a587817bdf3",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "core/model_selection.py": "1eb83666567a3814122b724f681889c12bf1ce370a1b5c8424ffc2d753cc8789",
+    "qt_app/help_content.py": "81013ea5f4815d8dcbee3b42995f30525063696a0ffaa1740143698e7d285880",
+    "qt_app/learning_help_search.py": "d9708d0e73cc7929787d2200cc395552e90f44e34d3e89bdca87ccaaf2b490dd",
+    "resources/learning/bundled_topics.json": "9f209e925bb6f04c63c990825c79ff41c1519f1a4929c1cdf1069ebd5998683f",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "b00c0c4ea295b888e3f5c6f197af73ec2eb388e6ba1d38806c1ca78099cabfff"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g66b2p/visual05/captures/dark-selector-delayed-held_retry/01_unknown_total.png": "af7aeedde0e59d56a699a7a868e4abc8cf7a11a8a7b174dfecdb6d1c64abe31b",
+    ".tmp/lrn-full/g66b2p/visual05/captures/dark-selector-delayed-held_retry/02_measured_total.png": "79db34de48441e9174f441cd7c48b26a95286bb3ad3b5af6a4937c1627ab2427",
+    ".tmp/lrn-full/g66b2p/visual05/captures/dark-selector-delayed-metadata/01_unknown_total.png": "292f8ab9cbb3d336bd4663bcbb11536e269beb945c61b911f19630afc62f7a5e",
+    ".tmp/lrn-full/g66b2p/visual05/captures/dark-selector-delayed-verification/01_unknown_total.png": "37786245bf1c539c8dc7b63852e417f5e9a0bebb545394ee459231cbaaab50a9",
+    ".tmp/lrn-full/g66b2p/visual05/captures/dark-selector-delayed-verification/02_measured_total.png": "3c0411f2ac4ec3c9c26a52b4b37252f4b9c718ffda1db004461cc151a11d547e",
+    ".tmp/lrn-full/g66b2p/visual05/captures/dark-selector-failure/01_failure.png": "5b7025300e55547607b64aecf1d3bb9b2d07ed7397a44a29c63616c180d9cbaa",
+    ".tmp/lrn-full/g66b2p/visual05/captures/light-selector-delayed-held_retry/01_unknown_total.png": "656aac38b24cc3e353f4a660f88c2357a359c52f4884df20c629fa58ea12750e",
+    ".tmp/lrn-full/g66b2p/visual05/captures/light-selector-delayed-held_retry/02_measured_total.png": "be0084b2cc7e5edc62c434f86ab8a51e30d1ad17c50dbaaf9ae105da9ff3574b",
+    ".tmp/lrn-full/g66b2p/visual05/captures/light-selector-delayed-metadata/01_unknown_total.png": "2727533a7fc0e6f5d150d648daaafc2a3457d89aee82e0631d9638ccb0560ed5",
+    ".tmp/lrn-full/g66b2p/visual05/captures/light-selector-delayed-verification/01_unknown_total.png": "4418f65985e1e604c1f1c57a9923a99b14cb10031f981af87266d380fd532fff",
+    ".tmp/lrn-full/g66b2p/visual05/captures/light-selector-delayed-verification/02_measured_total.png": "43560fc0b572bd653830eebc6e325003d387b87ce81a5b05a765ecfae19a87e8",
+    ".tmp/lrn-full/g66b2p/visual05/captures/light-selector-failure/01_failure.png": "5649b36868b2603fed46146fb7b7b432add749774ba64ac56620646c1df8788f",
+    ".tmp/lrn-full/g66b2p/visual08/captures/dark-selector-stop/01_requested_stop.png": "ba927a9b41a149716648ae0deb62af89ee1f082454e0496b8532befef208b9a8",
+    ".tmp/lrn-full/g66b2p/visual08/captures/dark-selector-stop/02_stopped_effects_retained.png": "a8fdd54f78d16736ad079c696df2fdaee6b7737ee631987f549142290d850ef1",
+    ".tmp/lrn-full/g66b2p/visual08/captures/dark-selector-stop/03_stopped_details.png": "d4e7e5f336bb62785a1dbbef3ac99f6c43f0e6153d7f7db101f6212fca56ebf0",
+    ".tmp/lrn-full/g66b2p/visual08/captures/light-selector-stop/01_requested_stop.png": "be4b31c20d94959e3aaf725a923f7c87bd2e07b1dca3e445f17934499e3d7668",
+    ".tmp/lrn-full/g66b2p/visual08/captures/light-selector-stop/02_stopped_effects_retained.png": "1bd9c716a22c9a0b2470a2ae60ea5c977281b34fb7262d57a22d64c1c79591d0",
+    ".tmp/lrn-full/g66b2p/visual08/captures/light-selector-stop/03_stopped_details.png": "2765e275d41cc6d22c178076d300d0f990bbd82c10eae19e71280f4a473258bd",
+    ".tmp/lrn-full/g66b2p/reuse-proof.json": "7bd8dcdeff0fce00d070b0d2ef891ef21caa0e4cdc331f2f300421749f56643b",
+    ".tmp/lrn-full/g66b2p/visual-review.json": "2ba1d3d7c50d560ddf20b0b19edf240c47ff439f126a22ce07a3c586c34455e8"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "metadata-loading",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2p/visual05/captures/dark-selector-delayed-metadata/01_unknown_total.png": "292f8ab9cbb3d336bd4663bcbb11536e269beb945c61b911f19630afc62f7a5e",
+        ".tmp/lrn-full/g66b2p/visual05/captures/light-selector-delayed-metadata/01_unknown_total.png": "2727533a7fc0e6f5d150d648daaafc2a3457d89aee82e0631d9638ccb0560ed5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets at supported1080p,1180x800,Segoe UI10,dark/light; broader scales/accessibility not qualified",
+      "answers": {
+        "purpose": "Read current exact model operation progress without implying completed execution.",
+        "terms": "Unknown totals have empty progress plus moving activity; measured totals use canonical MiB counters.",
+        "next_action": "Wait, Stop Work to review retained effects, or Stop and Close to request closure. On failure/review, Use Model deliberately retries.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Phase and task visible, monotonic elapsed1s and activity movement tested; supplied25/100MiB shows25percent with activity hidden. No actual model performance claim.",
+        "completion": "Timers/activity clear at terminal delivery. Current stopped status and More Status preserve completed history; explicit retry does not increment again.",
+        "recovery": "Failed work leaves the window ready for explicit retry. Unknown admission remains an attention hold, not proven recovery.",
+        "primary_action": "While busy choose Wait/Stop Work or Stop and Close; Use Model remains disabled. At rest Use Model returns as primary.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "One shared progress row, no custom panel; diagnostics disclosed. Overall dense ordinary action row remains a separate qualification limit."
+      },
+      "first_run_semantics": "Stored choices and recorded selection history are never presented as completed model execution; stop and close consequences are named.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "verification-unknown-total",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2p/visual05/captures/dark-selector-delayed-verification/01_unknown_total.png": "37786245bf1c539c8dc7b63852e417f5e9a0bebb545394ee459231cbaaab50a9",
+        ".tmp/lrn-full/g66b2p/visual05/captures/light-selector-delayed-verification/01_unknown_total.png": "4418f65985e1e604c1f1c57a9923a99b14cb10031f981af87266d380fd532fff"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets at supported1080p,1180x800,Segoe UI10,dark/light; broader scales/accessibility not qualified",
+      "answers": {
+        "purpose": "Read current exact model operation progress without implying completed execution.",
+        "terms": "Unknown totals have empty progress plus moving activity; measured totals use canonical MiB counters.",
+        "next_action": "Wait, Stop Work to review retained effects, or Stop and Close to request closure. On failure/review, Use Model deliberately retries.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Phase and task visible, monotonic elapsed1s and activity movement tested; supplied25/100MiB shows25percent with activity hidden. No actual model performance claim.",
+        "completion": "Timers/activity clear at terminal delivery. Current stopped status and More Status preserve completed history; explicit retry does not increment again.",
+        "recovery": "Failed work leaves the window ready for explicit retry. Unknown admission remains an attention hold, not proven recovery.",
+        "primary_action": "While busy choose Wait/Stop Work or Stop and Close; Use Model remains disabled. At rest Use Model returns as primary.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "One shared progress row, no custom panel; diagnostics disclosed. Overall dense ordinary action row remains a separate qualification limit."
+      },
+      "first_run_semantics": "Stored choices and recorded selection history are never presented as completed model execution; stop and close consequences are named.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "verification-measured",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2p/visual05/captures/dark-selector-delayed-verification/02_measured_total.png": "3c0411f2ac4ec3c9c26a52b4b37252f4b9c718ffda1db004461cc151a11d547e",
+        ".tmp/lrn-full/g66b2p/visual05/captures/light-selector-delayed-verification/02_measured_total.png": "43560fc0b572bd653830eebc6e325003d387b87ce81a5b05a765ecfae19a87e8"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets at supported1080p,1180x800,Segoe UI10,dark/light; broader scales/accessibility not qualified",
+      "answers": {
+        "purpose": "Read current exact model operation progress without implying completed execution.",
+        "terms": "Unknown totals have empty progress plus moving activity; measured totals use canonical MiB counters.",
+        "next_action": "Wait, Stop Work to review retained effects, or Stop and Close to request closure. On failure/review, Use Model deliberately retries.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Phase and task visible, monotonic elapsed1s and activity movement tested; supplied25/100MiB shows25percent with activity hidden. No actual model performance claim.",
+        "completion": "Timers/activity clear at terminal delivery. Current stopped status and More Status preserve completed history; explicit retry does not increment again.",
+        "recovery": "Failed work leaves the window ready for explicit retry. Unknown admission remains an attention hold, not proven recovery.",
+        "primary_action": "While busy choose Wait/Stop Work or Stop and Close; Use Model remains disabled. At rest Use Model returns as primary.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "One shared progress row, no custom panel; diagnostics disclosed. Overall dense ordinary action row remains a separate qualification limit."
+      },
+      "first_run_semantics": "Stored choices and recorded selection history are never presented as completed model execution; stop and close consequences are named.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "held-retry-unknown-total",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2p/visual05/captures/dark-selector-delayed-held_retry/01_unknown_total.png": "af7aeedde0e59d56a699a7a868e4abc8cf7a11a8a7b174dfecdb6d1c64abe31b",
+        ".tmp/lrn-full/g66b2p/visual05/captures/light-selector-delayed-held_retry/01_unknown_total.png": "656aac38b24cc3e353f4a660f88c2357a359c52f4884df20c629fa58ea12750e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets at supported1080p,1180x800,Segoe UI10,dark/light; broader scales/accessibility not qualified",
+      "answers": {
+        "purpose": "Read current exact model operation progress without implying completed execution.",
+        "terms": "Unknown totals have empty progress plus moving activity; measured totals use canonical MiB counters.",
+        "next_action": "Wait, Stop Work to review retained effects, or Stop and Close to request closure. On failure/review, Use Model deliberately retries.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Phase and task visible, monotonic elapsed1s and activity movement tested; supplied25/100MiB shows25percent with activity hidden. No actual model performance claim.",
+        "completion": "Timers/activity clear at terminal delivery. Current stopped status and More Status preserve completed history; explicit retry does not increment again.",
+        "recovery": "Failed work leaves the window ready for explicit retry. Unknown admission remains an attention hold, not proven recovery.",
+        "primary_action": "While busy choose Wait/Stop Work or Stop and Close; Use Model remains disabled. At rest Use Model returns as primary.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "One shared progress row, no custom panel; diagnostics disclosed. Overall dense ordinary action row remains a separate qualification limit."
+      },
+      "first_run_semantics": "Stored choices and recorded selection history are never presented as completed model execution; stop and close consequences are named.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "held-retry-measured",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2p/visual05/captures/dark-selector-delayed-held_retry/02_measured_total.png": "79db34de48441e9174f441cd7c48b26a95286bb3ad3b5af6a4937c1627ab2427",
+        ".tmp/lrn-full/g66b2p/visual05/captures/light-selector-delayed-held_retry/02_measured_total.png": "be0084b2cc7e5edc62c434f86ab8a51e30d1ad17c50dbaaf9ae105da9ff3574b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets at supported1080p,1180x800,Segoe UI10,dark/light; broader scales/accessibility not qualified",
+      "answers": {
+        "purpose": "Read current exact model operation progress without implying completed execution.",
+        "terms": "Unknown totals have empty progress plus moving activity; measured totals use canonical MiB counters.",
+        "next_action": "Wait, Stop Work to review retained effects, or Stop and Close to request closure. On failure/review, Use Model deliberately retries.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Phase and task visible, monotonic elapsed1s and activity movement tested; supplied25/100MiB shows25percent with activity hidden. No actual model performance claim.",
+        "completion": "Timers/activity clear at terminal delivery. Current stopped status and More Status preserve completed history; explicit retry does not increment again.",
+        "recovery": "Failed work leaves the window ready for explicit retry. Unknown admission remains an attention hold, not proven recovery.",
+        "primary_action": "While busy choose Wait/Stop Work or Stop and Close; Use Model remains disabled. At rest Use Model returns as primary.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "One shared progress row, no custom panel; diagnostics disclosed. Overall dense ordinary action row remains a separate qualification limit."
+      },
+      "first_run_semantics": "Stored choices and recorded selection history are never presented as completed model execution; stop and close consequences are named.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "stopping-and-retained-effects",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2p/visual08/captures/dark-selector-stop/01_requested_stop.png": "ba927a9b41a149716648ae0deb62af89ee1f082454e0496b8532befef208b9a8",
+        ".tmp/lrn-full/g66b2p/visual08/captures/dark-selector-stop/02_stopped_effects_retained.png": "a8fdd54f78d16736ad079c696df2fdaee6b7737ee631987f549142290d850ef1",
+        ".tmp/lrn-full/g66b2p/visual08/captures/dark-selector-stop/03_stopped_details.png": "d4e7e5f336bb62785a1dbbef3ac99f6c43f0e6153d7f7db101f6212fca56ebf0",
+        ".tmp/lrn-full/g66b2p/visual08/captures/light-selector-stop/01_requested_stop.png": "be4b31c20d94959e3aaf725a923f7c87bd2e07b1dca3e445f17934499e3d7668",
+        ".tmp/lrn-full/g66b2p/visual08/captures/light-selector-stop/02_stopped_effects_retained.png": "1bd9c716a22c9a0b2470a2ae60ea5c977281b34fb7262d57a22d64c1c79591d0",
+        ".tmp/lrn-full/g66b2p/visual08/captures/light-selector-stop/03_stopped_details.png": "2765e275d41cc6d22c178076d300d0f990bbd82c10eae19e71280f4a473258bd"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets at supported1080p,1180x800,Segoe UI10,dark/light; broader scales/accessibility not qualified",
+      "answers": {
+        "purpose": "Read current exact model operation progress without implying completed execution.",
+        "terms": "Unknown totals have empty progress plus moving activity; measured totals use canonical MiB counters.",
+        "next_action": "Wait, Stop Work to review retained effects, or Stop and Close to request closure. On failure/review, Use Model deliberately retries.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Phase and task visible, monotonic elapsed1s and activity movement tested; supplied25/100MiB shows25percent with activity hidden. No actual model performance claim.",
+        "completion": "Timers/activity clear at terminal delivery. Current stopped status and More Status preserve completed history; explicit retry does not increment again.",
+        "recovery": "Failed work leaves the window ready for explicit retry. Unknown admission remains an attention hold, not proven recovery.",
+        "primary_action": "While busy choose Wait/Stop Work or Stop and Close; Use Model remains disabled. At rest Use Model returns as primary.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "One shared progress row, no custom panel; diagnostics disclosed. Overall dense ordinary action row remains a separate qualification limit."
+      },
+      "first_run_semantics": "Stored choices and recorded selection history are never presented as completed model execution; stop and close consequences are named.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "failure-retry",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2p/visual05/captures/dark-selector-failure/01_failure.png": "5b7025300e55547607b64aecf1d3bb9b2d07ed7397a44a29c63616c180d9cbaa",
+        ".tmp/lrn-full/g66b2p/visual05/captures/light-selector-failure/01_failure.png": "5649b36868b2603fed46146fb7b7b432add749774ba64ac56620646c1df8788f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets at supported1080p,1180x800,Segoe UI10,dark/light; broader scales/accessibility not qualified",
+      "answers": {
+        "purpose": "Read current exact model operation progress without implying completed execution.",
+        "terms": "Unknown totals have empty progress plus moving activity; measured totals use canonical MiB counters.",
+        "next_action": "Wait, Stop Work to review retained effects, or Stop and Close to request closure. On failure/review, Use Model deliberately retries.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Phase and task visible, monotonic elapsed1s and activity movement tested; supplied25/100MiB shows25percent with activity hidden. No actual model performance claim.",
+        "completion": "Timers/activity clear at terminal delivery. Current stopped status and More Status preserve completed history; explicit retry does not increment again.",
+        "recovery": "Failed work leaves the window ready for explicit retry. Unknown admission remains an attention hold, not proven recovery.",
+        "primary_action": "While busy choose Wait/Stop Work or Stop and Close; Use Model remains disabled. At rest Use Model returns as primary.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "One shared progress row, no custom panel; diagnostics disclosed. Overall dense ordinary action row remains a separate qualification limit."
+      },
+      "first_run_semantics": "Stored choices and recorded selection history are never presented as completed model execution; stop and close consequences are named.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [
+    {
+      "name": "metadata-loading",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Pinned source capture and controlled task; measured values supplied through the task job state, not invented model completion.",
+      "phase_scope_before_wait": "Task label set before task.start; queued capacity label gives way to actual running phase on the stock timer.",
+      "elapsed_evidence": "Real1100msQt wait and visibleElapsed1s; no elapsed clock injection.",
+      "activity_evidence": "Existing reduced-motion-aware activity phase changes when motion is enabled; real painting timer active during wait.",
+      "total_source": "Canonical _progress byte-to-MiB adapter; test job supplies25/100MiB to exercise measured UI.",
+      "responsiveness": "tests/test_learning_model_selector_guards_ui.py::test_delayed_selector_widgets_show_phase_elapsed_activity_and_real_totals",
+      "cancellation": "tests/test_learning_model_selector_guards_ui.py::test_stop_settles_reading_retains_observer_and_completed_effect_then_needs_explicit_retry",
+      "failure_retry": "tests/test_learning_model_selector_guards_ui.py::test_failed_task_releases_progress_and_retry_has_one_binding",
+      "completion": "tests/test_learning_model_selector_guards_ui.py::test_delayed_selector_widgets_show_phase_elapsed_activity_and_real_totals"
+    },
+    {
+      "name": "verification-unknown-total",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Pinned source capture and controlled task; measured values supplied through the task job state, not invented model completion.",
+      "phase_scope_before_wait": "Task label set before task.start; queued capacity label gives way to actual running phase on the stock timer.",
+      "elapsed_evidence": "Real1100msQt wait and visibleElapsed1s; no elapsed clock injection.",
+      "activity_evidence": "Existing reduced-motion-aware activity phase changes when motion is enabled; real painting timer active during wait.",
+      "total_source": "Canonical _progress byte-to-MiB adapter; test job supplies25/100MiB to exercise measured UI.",
+      "responsiveness": "tests/test_learning_model_selector_guards_ui.py::test_delayed_selector_widgets_show_phase_elapsed_activity_and_real_totals",
+      "cancellation": "tests/test_learning_model_selector_guards_ui.py::test_stop_settles_reading_retains_observer_and_completed_effect_then_needs_explicit_retry",
+      "failure_retry": "tests/test_learning_model_selector_guards_ui.py::test_failed_task_releases_progress_and_retry_has_one_binding",
+      "completion": "tests/test_learning_model_selector_guards_ui.py::test_delayed_selector_widgets_show_phase_elapsed_activity_and_real_totals"
+    },
+    {
+      "name": "verification-measured",
+      "progress_mode": "measured",
+      "progress_evidence": "Pinned source capture and controlled task; measured values supplied through the task job state, not invented model completion.",
+      "phase_scope_before_wait": "Task label set before task.start; queued capacity label gives way to actual running phase on the stock timer.",
+      "elapsed_evidence": "Real1100msQt wait and visibleElapsed1s; no elapsed clock injection.",
+      "activity_evidence": "Existing reduced-motion-aware activity phase changes when motion is enabled; real painting timer active during wait.",
+      "total_source": "Canonical _progress byte-to-MiB adapter; test job supplies25/100MiB to exercise measured UI.",
+      "responsiveness": "tests/test_learning_model_selector_guards_ui.py::test_delayed_selector_widgets_show_phase_elapsed_activity_and_real_totals",
+      "cancellation": "tests/test_learning_model_selector_guards_ui.py::test_stop_settles_reading_retains_observer_and_completed_effect_then_needs_explicit_retry",
+      "failure_retry": "tests/test_learning_model_selector_guards_ui.py::test_failed_task_releases_progress_and_retry_has_one_binding",
+      "completion": "tests/test_learning_model_selector_guards_ui.py::test_delayed_selector_widgets_show_phase_elapsed_activity_and_real_totals"
+    },
+    {
+      "name": "held-retry-unknown-total",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Pinned source capture and controlled task; measured values supplied through the task job state, not invented model completion.",
+      "phase_scope_before_wait": "Task label set before task.start; queued capacity label gives way to actual running phase on the stock timer.",
+      "elapsed_evidence": "Real1100msQt wait and visibleElapsed1s; no elapsed clock injection.",
+      "activity_evidence": "Existing reduced-motion-aware activity phase changes when motion is enabled; real painting timer active during wait.",
+      "total_source": "Canonical _progress byte-to-MiB adapter; test job supplies25/100MiB to exercise measured UI.",
+      "responsiveness": "tests/test_learning_model_selector_guards_ui.py::test_delayed_selector_widgets_show_phase_elapsed_activity_and_real_totals",
+      "cancellation": "tests/test_learning_model_selector_guards_ui.py::test_stop_settles_reading_retains_observer_and_completed_effect_then_needs_explicit_retry",
+      "failure_retry": "tests/test_learning_model_selector_guards_ui.py::test_failed_task_releases_progress_and_retry_has_one_binding",
+      "completion": "tests/test_learning_model_selector_guards_ui.py::test_delayed_selector_widgets_show_phase_elapsed_activity_and_real_totals"
+    },
+    {
+      "name": "held-retry-measured",
+      "progress_mode": "measured",
+      "progress_evidence": "Pinned source capture and controlled task; measured values supplied through the task job state, not invented model completion.",
+      "phase_scope_before_wait": "Task label set before task.start; queued capacity label gives way to actual running phase on the stock timer.",
+      "elapsed_evidence": "Real1100msQt wait and visibleElapsed1s; no elapsed clock injection.",
+      "activity_evidence": "Existing reduced-motion-aware activity phase changes when motion is enabled; real painting timer active during wait.",
+      "total_source": "Canonical _progress byte-to-MiB adapter; test job supplies25/100MiB to exercise measured UI.",
+      "responsiveness": "tests/test_learning_model_selector_guards_ui.py::test_delayed_selector_widgets_show_phase_elapsed_activity_and_real_totals",
+      "cancellation": "tests/test_learning_model_selector_guards_ui.py::test_stop_settles_reading_retains_observer_and_completed_effect_then_needs_explicit_retry",
+      "failure_retry": "tests/test_learning_model_selector_guards_ui.py::test_failed_task_releases_progress_and_retry_has_one_binding",
+      "completion": "tests/test_learning_model_selector_guards_ui.py::test_delayed_selector_widgets_show_phase_elapsed_activity_and_real_totals"
+    },
+    {
+      "name": "preferences-saving",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Shared binder adoption source-reviewed; operation-specific delayed capture remains unqualified.",
+      "phase_scope_before_wait": "Shared _run sets task label before start.",
+      "elapsed_evidence": "Not independently captured for this operation.",
+      "activity_evidence": "Not independently captured.",
+      "total_source": "Managed inspection callbacks use canonicalMiB; operation-specific delayed capture not retained.",
+      "responsiveness": null,
+      "cancellation": null,
+      "failure_retry": null,
+      "completion": null
+    },
+    {
+      "name": "managed-preview",
+      "progress_mode": "measured",
+      "progress_evidence": "Shared binder adoption source-reviewed; operation-specific delayed capture remains unqualified.",
+      "phase_scope_before_wait": "Shared _run sets task label before start.",
+      "elapsed_evidence": "Not independently captured for this operation.",
+      "activity_evidence": "Not independently captured.",
+      "total_source": "Managed inspection callbacks use canonicalMiB; operation-specific delayed capture not retained.",
+      "responsiveness": null,
+      "cancellation": null,
+      "failure_retry": null,
+      "completion": null
+    },
+    {
+      "name": "managed-registration",
+      "progress_mode": "measured",
+      "progress_evidence": "Shared binder adoption source-reviewed; operation-specific delayed capture remains unqualified.",
+      "phase_scope_before_wait": "Shared _run sets task label before start.",
+      "elapsed_evidence": "Not independently captured for this operation.",
+      "activity_evidence": "Not independently captured.",
+      "total_source": "Managed inspection callbacks use canonicalMiB; operation-specific delayed capture not retained.",
+      "responsiveness": null,
+      "cancellation": null,
+      "failure_retry": null,
+      "completion": null
+    },
+    {
+      "name": "recorded-import-proposal",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Shared binder adoption source-reviewed; operation-specific delayed capture remains unqualified.",
+      "phase_scope_before_wait": "Shared _run sets task label before start.",
+      "elapsed_evidence": "Not independently captured for this operation.",
+      "activity_evidence": "Not independently captured.",
+      "total_source": "Managed inspection callbacks use canonicalMiB; operation-specific delayed capture not retained.",
+      "responsiveness": null,
+      "cancellation": null,
+      "failure_retry": null,
+      "completion": null
+    }
+  ],
+  "untested_states": [
+    "Actual entry through saved model/preference/component work, real worker/model cancellation and recovery",
+    "Uncertain admission recovery G66B2S",
+    "Other operation-specific delayed states: preferences, managed preview/registration and import proposal; shared binder is adopted but these states lack captured delayed acceptance",
+    "Overall ordinary/recipe density, independent novice/editorial/accessibility/fonts/scales, native/package/private composition"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Busy Stop Work beside Cancel",
+      "severity": "Resolved in scope",
+      "finding": "Original Cancel action also requested close. Renamed to Stop and Close while busy; Stop Work retains the observer/window. Closing action disables during closing/unknown admission."
+    },
+    {
+      "screen": "Stopped completed-effect status",
+      "severity": "Resolved in scope",
+      "finding": "Generic stopped text hid already-recorded history. Current status and More Status disclosure explicitly retain the effect and offer read-only retry. Preferences and registered identities have separate two-case status checks."
+    },
+    {
+      "screen": "Ordinary selector footer",
+      "severity": "Remaining broader comprehension limit",
+      "finding": "Dense controls and summary elision remain; stock More Status exposes the full retained outcome. Overall novice/accessibility acceptance stays partial."
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic reviewer",
+    "finding": "Covered delayed metadata/verification/held-retry, Stop/failure and retained-effect disclosure source subset reviewed. Overall journey stays partial; real entry, unknown admission, other operation-specific delayed states and broader acceptance are unverified.",
+    "report_pins": {
+      ".tmp/lrn-full/g66b2p/visual-review.json": "2ba1d3d7c50d560ddf20b0b19edf240c47ff439f126a22ce07a3c586c34455e8",
+      ".tmp/lrn-full/g66b2p/reuse-proof.json": "7bd8dcdeff0fce00d070b0d2ef891ef21caa0e4cdc331f2f300421749f56643b"
+    },
+    "reviewed_pins_sha256": "a0e00be91c7ccd8d41ce334012e77c4816ac42f6b987f80c7755e01e862ab3da"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g66b2p/execution.json": "184d2eb2625cb8f318057d75781fc398a34542ae17993accd2cc5ec4d69d325e"
+  }
+}

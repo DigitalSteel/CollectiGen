@@ -1,0 +1,443 @@
+{
+  "roadmap": "SUITE-09 acquisition follow-through",
+  "manager_trust_source": "8fae47cbc41cd01b0ed2ec3128a36db4495952e7",
+  "offer": {
+    "component_id": "collectigen.media-organizer",
+    "software_version": "0.4.23-alpha.1",
+    "channel": "beta",
+    "os": "windows",
+    "architecture": "x86_64",
+    "key_id": "tag-manager-release-2026",
+    "trust_sha256": "ef58994610d2684cbfbb97ddb29b171d27e4d76aa51339a11a0964367a97b826",
+    "repository_id": 1301951104,
+    "release_id": 434057072,
+    "tag": "collectigen.media-organizer/v0.4.23-alpha.1",
+    "manifest": {
+      "name": "release-manifest.json",
+      "size_bytes": 1874,
+      "sha256": "cf26960230bfd8b0a977367400b03280c95c505143d600b3d16deb9d7c6066a2",
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.23-alpha.1/release-manifest.json",
+      "asset_id": 709859342
+    },
+    "signature": {
+      "name": "release-manifest.json.sig",
+      "size_bytes": 731,
+      "sha256": "6e9a043b3d47f943a22be8c41802c31b20c1a21917b9111cf333b461d48b3e4a",
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.23-alpha.1/release-manifest.json.sig",
+      "asset_id": 709859382
+    },
+    "artifact": {
+      "name": "MediaOrganizer-a.0.4.23-windows-x64.zip",
+      "size_bytes": 117724240,
+      "sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.23-alpha.1/MediaOrganizer-a.0.4.23-windows-x64.zip",
+      "asset_id": 709858531
+    },
+    "repository": "DigitalSteel/CollectiGen"
+  },
+  "passed": [
+    "Anonymous GitHub release metadata and signed manifest readback",
+    "Stock signature verification against the published Manager trust bundle",
+    "Exact release locator and offer validation",
+    "Declared archive digest and size agree with REL-02P1N-BUG311-existing-delivery.json",
+    "Stock exact-offer discovery and revalidation, bounded archive download, and signed digest verification using the explicit GitHub asset redirect origin"
+  ],
+  "remaining": [
+    "Qualify the compiled normal-entry profile, disposable install, Open/Close and authenticated recovery",
+    "Publish only a qualified Manager build and verify default-branch README, release assets, feed admission and applicable CI"
+  ],
+  "production_install_authorized": false,
+  "scope": "Signed metadata, exact offer and stock transport evidence. This run acquired the public archive into an isolated cache without staging or installing it. Native entry, Open/Close, recovery and package delivery remain open.",
+  "transport": {
+    "status": "passed",
+    "requests": [
+      {
+        "initial": "https://api.github.com/repos/DigitalSteel/CollectiGen",
+        "final_origin": "https://api.github.com"
+      },
+      {
+        "initial": "https://api.github.com/repos/DigitalSteel/CollectiGen/releases?per_page=50&page=1",
+        "final_origin": "https://api.github.com"
+      },
+      {
+        "initial": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.23-alpha.1/release-manifest.json",
+        "final_origin": "https://release-assets.githubusercontent.com"
+      },
+      {
+        "initial": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.23-alpha.1/release-manifest.json.sig",
+        "final_origin": "https://release-assets.githubusercontent.com"
+      },
+      {
+        "initial": "https://api.github.com/repos/DigitalSteel/CollectiGen",
+        "final_origin": "https://api.github.com"
+      },
+      {
+        "initial": "https://api.github.com/repos/DigitalSteel/CollectiGen/releases?per_page=50&page=1",
+        "final_origin": "https://api.github.com"
+      },
+      {
+        "initial": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.23-alpha.1/release-manifest.json",
+        "final_origin": "https://release-assets.githubusercontent.com"
+      },
+      {
+        "initial": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.23-alpha.1/release-manifest.json.sig",
+        "final_origin": "https://release-assets.githubusercontent.com"
+      },
+      {
+        "initial": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.23-alpha.1/release-manifest.json",
+        "final_origin": "https://release-assets.githubusercontent.com"
+      },
+      {
+        "initial": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.23-alpha.1/release-manifest.json.sig",
+        "final_origin": "https://release-assets.githubusercontent.com"
+      },
+      {
+        "initial": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.23-alpha.1/MediaOrganizer-a.0.4.23-windows-x64.zip",
+        "final_origin": "https://release-assets.githubusercontent.com"
+      }
+    ],
+    "source_sha256": {
+      "core/component_acquisition.py": "04304db96f595b6d7a1a9f62e6645c506a3ea9ae642d73b2c2efec22172b93ce",
+      "core/component_release_transport.py": "8e2fce2ddb6337712071c311d69875a9a9ba8ab51fed7a499cf3c52576e3ff97",
+      "core/application_update.py": "bf0031185fdb381761522cc413b4744ce19568962c2711235e6f7e717dfab7f4"
+    },
+    "archive_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+    "archive_bytes": 117724240,
+    "generic_discovery_attempt": {
+      "status": "held",
+      "phase": "discover",
+      "error_type": "StagingHold",
+      "reason": "signed_asset_pair_required",
+      "requests": [
+        {
+          "initial": "https://api.github.com/repos/DigitalSteel/CollectiGen/releases?per_page=50&page=1",
+          "final_origin": "https://api.github.com"
+        }
+      ],
+      "source_sha256": {
+        "core/component_acquisition.py": "04304db96f595b6d7a1a9f62e6645c506a3ea9ae642d73b2c2efec22172b93ce",
+        "core/component_release_transport.py": "8e2fce2ddb6337712071c311d69875a9a9ba8ab51fed7a499cf3c52576e3ff97",
+        "core/application_update.py": "bf0031185fdb381761522cc413b4744ce19568962c2711235e6f7e717dfab7f4"
+      }
+    },
+    "production_configuration": "Published Manager 0.5.1-alpha.1 still has no compiled Organizer profile.",
+    "next_action": "Qualify the compiled profile and its original-session stage transaction against this exact offer in a disposable Manager installation, subject to the existing native trial boundary."
+  },
+  "qualification_profile": {
+    "source_sha256": "420a991a726ca2cd0c9f031752a0506ae165b3853914b245246b85fe5c5e11ee",
+    "transport_record_sha256": "14518fac0111875bf1a4f97cdf67ff2db642d68d5c8c2d9c4d7d03a91140d9e4",
+    "transport_record_encoding": "UTF-8 canonical json.dumps(sort_keys=True, separators=(',', ':')) of transport object",
+    "status": "Constructed and round-tripped in the existing typed profile validator",
+    "artifact": ".tmp/organizer-offer-admission/organizer_qualification_config.py",
+    "remaining": "Wire the exact overlay into a disposable signed Manager candidate and qualify original-session staging, install, Open/Close and authenticated rollback within approved trial scope.",
+    "factory_check": {
+      "status": "passed with exact Organizer 0.4.23 overlay and inert normal-entry session",
+      "coverage": [
+        "Rejects unrelated settings path",
+        "Binds pinned offer and actual metadata filenames to stock acquisition",
+        "Creates only a disposable Manager acquisition cache during construction",
+        "Zero network calls or stage grants at construction"
+      ],
+      "source_sha256": {
+        "suite_core/manager/organizer_acquisition_binding.py": "504396165a71ef920e1ec487bc0fcb89213cb6348b16cf998b7efac4d19e7bb3",
+        "suite_core/manager/compiled_organizer_config.py": "4688e9d89e69a9011184fa1d5900b4e0d5375a365a5f8d7cb2966da2a205e7eb",
+        "tools/prepare_manager_production_stage.py": "8a33fceb65f0f46b343c23a552b7892a3dc197ed46df0ecf25b8916ec6ab746e",
+        "suite_core/manager/MODULE_MANIFEST.json": "23249da2df79067291520e89970242928284f927d404eec230d45184b1bf211c",
+        "tools/public-source-manifest.json": "c3a6e34f69f8a792b9d1fcad05681423b7c34aa485717b9e27e75e19d2b53537"
+      },
+      "build_boundary": "The existing public stage requires both inventory and frozen subset hashes to match reviewed source bytes. The overlay must enter a dedicated reviewed candidate export with regenerated pins before any freeze. Production config remains unset."
+    },
+    "public_source_stage": {
+      "status": "passed stock public staging with a one-file qualification overlay",
+      "baseline_source": "8fae47cbc41cd01b0ed2ec3128a36db4495952e7",
+      "baseline_archive_sha256": "104ab34a0f3e68f5a5d08866598d3db750aa79003f7dfbc95c919a4fea448cf3",
+      "stage": ".tmp/organizer-offer-admission/public-candidate-8py6vv6r/production-stage/stage",
+      "admitted_rows": 789,
+      "candidate_inventory_sha256": "13e1dac67b0839009171f9552af6d4f844aec0490fccc2b185053271d8f34d72",
+      "frozen_subset_sha256": "a507f6f079f14f38ce70cacdc75be33b798091cfe96975be003fe4461926ee8e",
+      "stage_receipt_sha256": "f8b3798edca6ac9457f95c83e4975f73f0952c646edeb45b114193504f6d50fe",
+      "limitations": "Qualification source only. Existing software version is retained as the baseline identity. Root package pin is unbound. Freeze, signature, native install/Open/Close, authenticated rollback and publication remain open."
+    },
+    "builder_source_admission": {
+      "status": "passed stock build_manager_distribution.validate_sources",
+      "original_hold": "canonical_manager_entries_required",
+      "correction": "Added the independently inventoried Manager MODULE_MANIFEST.json to the frozen subset. Preserved the original stage and all candidate source bytes.",
+      "source_rows": 790,
+      "stage": ".tmp/organizer-offer-admission/builder-admission-3f_uuw7c/production-stage/stage",
+      "stage_sha256": "a82af832d11845201cebdafbd341d40fc8e7b7bb4c7919f5e3a345267a40d921",
+      "subset_sha256": "81c8b950c98fc228e90f465e97f4a7ed5b0ef9250e0f5f37ffc77171a96b13fb",
+      "public_inventory_sha256": "13e1dac67b0839009171f9552af6d4f844aec0490fccc2b185053271d8f34d72",
+      "boundary": "Source admission only. The build still requires admitted interpreter, SDK, notices and renderer. No executable was built or launched. Signing, native acceptance and authenticated rollback remain open."
+    },
+    "stock_build": {
+      "status": "BUILD_ONLY_NOT_EXECUTED",
+      "local_output": ".tmp/organizer-offer-admission/stock-build-2w9tqu9p/output",
+      "source_stage_sha256": "a82af832d11845201cebdafbd341d40fc8e7b7bb4c7919f5e3a345267a40d921",
+      "sealed_inputs_sha256": "8bdfee8be7f9fccb71cb1df5725ac52f15b8b06f8f1c948f5338bcd17ab1f246",
+      "build_result_sha256": "3365c0801adf20c9aa8a807085c2b1e880c4c7b6a1dfa50c46d0ad4a553986dc",
+      "manager_package_sha256": "39f70c116fc43f92b72802924dd28f8414ce09b6f2cc5332563a1bcd79934791",
+      "inventory_count": 1933,
+      "executables": {
+        "CollectiGen.exe": "f3cbf148d36ce4ba0098bc3585d19b981faf02905c8a28de31b1e5fc895b814a",
+        "Apps/Manager/current/CollectiGenManager.exe": "8d0f9966013c754cc63e872a6ac9758d7bab8227b410cc3d9b741c998d0dee93"
+      },
+      "scope": "Qualification build for Organizer acquisition only. Baseline Manager version is retained for internal evidence. Signed update route, authenticated rollback, and authorized native entry/install/Open/Close must be verified before promotion. This is not a release or a build of the later Generate and Training changes."
+    },
+    "manager_delivery_gate": {
+      "status": "held on authenticated Manager rollback baseline and approved signing route",
+      "github_listing": "https://api.github.com/repos/DigitalSteel/CollectiGen/releases?per_page=50&page=1",
+      "listing_rows": 26,
+      "manager_releases": [
+        {
+          "id": 416550398,
+          "tag": "collectigen.suite-manager/v0.5.1-alpha.1",
+          "assets": [
+            "SuiteManager-0.5.1-alpha.1-windows-x64.zip",
+            "SuiteManager-0.5.1-alpha.1-windows-x64.zip.sha256",
+            "SuiteManager-source-0.5.1-alpha.1.zip",
+            "SuiteManager-source-0.5.1-alpha.1.zip.sha256"
+          ],
+          "stock_signature_pair_present": false
+        },
+        {
+          "id": 416503988,
+          "tag": "collectigen.suite-manager/v0.5.0-alpha.1",
+          "assets": [
+            "SuiteManager-0.5.0-alpha.1-windows-x64.zip",
+            "SuiteManager-0.5.0-alpha.1-windows-x64.zip.sha256",
+            "SuiteManager-source-0.5.0-alpha.1.zip",
+            "SuiteManager-source-0.5.0-alpha.1.zip.sha256"
+          ],
+          "stock_signature_pair_present": false
+        }
+      ],
+      "tagged_components": {
+        "collectigen.media-organizer": 19,
+        "collectigen.suite-manager": 2,
+        "collectigen.tag-encyclopedia": 4
+      },
+      "compiled_update_profile": "Canonical PROFILE = None.",
+      "rollback_contract": "Original root requires a pinned archive, signed manifest, detached signature, trust, proof, inventory and executable before it verifies a retained prior. Public Manager ZIP plus SHA256 sidecar does not satisfy this contract.",
+      "next": "Establish an approved signed first Manager baseline and route with matching recovery evidence, then qualify a successor and rollback within the existing native boundary. Do not infer a prior from the public unsigned releases.",
+      "detached_package_preflight": {
+        "published_zip_result": "Stock detached inventory producer refused the retained Manager 0.5.1 portable ZIP with full_nupkg_required.",
+        "current_build_manager_subtree_files": 966,
+        "current_build_manager_subtree_bytes": 150487231,
+        "stock_detached_limits": {
+          "payload_members": 512,
+          "total_archive_members": 515
+        },
+        "inference": "A full package that carries the Manager subtree as separate archive members will exceed both limits. A final full nupkg from this build was not produced or measured.",
+        "next_action": "Under the existing SUITE-10B exact-cohort gate, choose and verify either an approved smaller payload closure or revised bounded detached admission for the measured stock payload. A retained synthetic package cannot substitute for the signed Manager baseline.",
+        "stock_mapping_readback": {
+          "archive": ".tmp/velopack-manager-trial/feed-v2/CollectiGen.DisposableManagerTrial-2.0.0-trial-win-x64-full.nupkg",
+          "archive_sha256": "b42494316957fea40182a0be5a1d310a11d9190ece77beb42249511381d2432e",
+          "retained_frozen_members_with_exact_payload_matches": 66,
+          "additional_payload_members": [
+            "CollectiGen.DisposableManagerTrial_ExecutionStub.exe",
+            "Squirrel.exe",
+            "sq.version"
+          ],
+          "wrapper_members": [
+            "[Content_Types].xml",
+            "CollectiGen.DisposableManagerTrial.nuspec",
+            "_rels/.rels"
+          ],
+          "finding": "Retained stock Velopack packaging kept each frozen file as its own lib/app member without coalescing. Applying that same mapping to the Organizer-enabled Manager build exceeds the existing detached-admission member limits before any signing.",
+          "scope": "Synthetic retained stock pack, read-only. No new Manager full package or vpk execution. Actual approved Manager cohort and package recipe remain held."
+        },
+        "manager_archive_boundary": {
+          "status": "current boundary reproduced",
+          "test": "docs/patches/SUITE-MANAGER-ARCHIVE-BOUNDARY-test.py",
+          "test_sha256": "688d92a71749ea5a3fae5ffefe8a02d5c37ce446de6f972e4f77af8c516814d4",
+          "source_inventory_sha256": "c1062072a818c404f592ccc29f1fdfdc8cb555d77367e5c8b8d8712f279c0500",
+          "observed": "At 67108865 bytes the stock Manager proof producer refused before hashing or opening ZIP content. At 67108864 bytes it proceeded to the intercepted hash call. No payload or executable was built.",
+          "callers": [
+            "core/manager_update_service.py: acquisition and detached admission",
+            "core/manager_update_host.py: authenticated retained prior",
+            "core/manager_successor_admission.py: successor and ordinary restart",
+            "core/manager_stock_hook_provider.py: original stock-hook prior"
+          ],
+          "decision": "Treat a larger archive as a Manager-specific admission change under SUITE-10B. Preserve the common component policy, the 128 KiB proof and 256 MiB unpacked bounds, and use the same Manager rule for update and rollback. Stock transport's generic download cap is separate. Exact final stock artifact and approved cohort are still needed before choosing or qualifying a new ceiling."
+        },
+        "byte_budget_reconciliation": {
+          "projected_proof_bytes_before_generated_members": 143055,
+          "proof_limit_bytes": 131072,
+          "build_manager_unpacked_bytes": 150487231,
+          "unpacked_limit_bytes": 268435456,
+          "published_051_portable_manager_member_count": 988,
+          "published_051_portable_manager_compressed_bytes": 66109008,
+          "archive_limit_bytes": 67108864,
+          "scope": "Canonical proof size projected from pinned build inventory without stock-generated files. Compression measured on the separate existing portable archive. No full package produced and no limits changed.",
+          "implication": "Review archive bytes, aggregate member count and detached proof bytes together. Changing the count alone cannot qualify the present layout."
+        },
+        "payload_reduction_candidate": {
+          "closure_report_sha256": "08020f663068f9c82c8399879db170cabf1ce3ade1dd5b413c900fd5c6d1acc6",
+          "loose_python_rows_also_in_pyinstaller_analysis": 788,
+          "loose_python_bytes": 20134379,
+          "matched_paths_compressed_bytes_in_separate_051_zip": 4664292,
+          "projected_members_before_velo_wrappers_and_metadata": 178,
+          "projected_detached_proof_bytes_before_generated_members": 26475,
+          "route": "Prefer checking whether the stock Manager recipe can stop collecting Python sources as separate data while retaining all imports in PYZ and all runtime data/SDK/notices. The existing spec collects both and verify_freeze requires loose source readback. The producer and its closure check must move together. Retain source/notices in the separate public source distribution.",
+          "gates": "Verify imported code behavior and audit runtime consumers of loose Python files. Qualify unchanged resources, clean startup/Close, authenticated update/rollback, and final stock archive size under SUITE-10B. No files removed, no build or pack run.",
+          "actual_pyz_module_readback": "Pinned PyInstaller CArchiveReader opened the retained Manager executable as data and found every one of the 788 loose Python module names in its embedded PYZ table of contents.",
+          "runtime_source_consumers": {
+            "verified_dataset_worker_bundle": {
+              "members": 470,
+              "payload_bytes": 10821565,
+              "bundle_sha256": "fe33be0192e170345f595427669e23ba8657a4a687d1735f6851a8d88ecc9070"
+            },
+            "source": "Exact combined Manager staged core/training_dataset_binding.py. Canonical verification_bundle read staged Python source only. Archive kept in memory.",
+            "observed_consumers": [
+              "Training preflight snapshots the core source tree and version.py for its external verifier.",
+              "Comfy video supervision reads its supervisor and Windows process helper as loose source.",
+              "Video decoder and output processing resolve loose worker scripts."
+            ],
+            "consequence": "Embedded import membership does not replace externally read worker source. Blanket removal would break the current Training verification bundle contract. Keeping all loose core sources plus the 178 non-Python members already exceeds the 512-payload limit.",
+            "next": "For the admitted Manager cohort, preserve worker inputs as a separately inventoried bounded resource or reconcile the Manager-specific admission limits. A smaller planning/read-only package cannot establish future Training or Generate parity. Do not build or change the protected recipe under the existing hold."
+          },
+          "training_worker_archive_projection": {
+            "status": "mixed-cohort projection exceeds stock compressed archive cap",
+            "worker_inventory_sha256": "e165ae25bb18f4cd7f5937d661bc41bde4ba22ccf3000a2d8552b5cdf0e414d4",
+            "worker_payload_members": 154,
+            "worker_unpacked_bytes": 35767630,
+            "worker_deflate_level_6_bytes": 17925030,
+            "worker_deflate_level_9_bytes": 17880167,
+            "worker_added_proof_bytes": 25089,
+            "projected_members_before_stock_generated_entries": 333,
+            "projected_unpacked_bytes_before_stock_generated_entries": 177024539,
+            "projected_detached_proof_bytes_before_stock_generated_entries": 51719,
+            "projected_deflated_member_bytes_without_wrappers": 81259220,
+            "archive_limit_bytes": 67108864,
+            "projected_excess_bytes_before_wrappers": 14150356,
+            "essential_worker_lower_bound": {
+              "essential_files_raw_deflate_level_6_bytes": {
+                "python.exe": 55204,
+                "python313.dll": 2513608,
+                "python313.zip": 3780959,
+                "Lib/site-packages/PIL/_imaging.cp313-win_amd64.pyd": 1023203
+              },
+              "essential_subtotal_bytes": 7372974,
+              "remaining_archive_headroom_bytes": 3774674,
+              "essential_excess_bytes": 3598300,
+              "conclusion": "Trimming only optional worker files cannot make the existing Manager projection fit. The reviewed interpreter, standard library archive and Pillow native core alone exceed remaining headroom. This lower bound omits startup files, Python Pillow modules, all optional codecs, stock-generated entries and wrapper overhead. No files removed and no execution."
+            },
+            "scope": "Read-only raw Deflate measurement of the exact reviewed worker. Combined with the retained Training bundle projection, not an actual Manager archive. No builder, stock pack, signing, installation or native launch was performed.",
+            "next": "Under SUITE-10B, compare a smaller complete payload with a separately qualified Manager-specific archive ceiling. Keep shared admission bounds and the approved signing and rollback gates in place."
+          },
+          "training_bundle_projection": {
+            "verified_source_members": 470,
+            "bundle_sha256": "fe33be0192e170345f595427669e23ba8657a4a687d1735f6851a8d88ecc9070",
+            "bundle_bytes": 10904057,
+            "projected_payload_members_before_stock_generated_entries": 179,
+            "projected_unpacked_bytes": 141256909,
+            "projected_deflated_member_bytes_without_wrappers": 63334190,
+            "archive_byte_limit": 67108864,
+            "projected_detached_inventory_bytes": 26630,
+            "detached_inventory_limit": 131072,
+            "scope": "Compared every member of the existing in-memory Training verifier bundle to exact staged sources. Measured raw Deflate sizes of that bundle and retained non-Python build bytes. This is a mixed-cohort feasibility measurement, not a final package or format change.",
+            "remaining": "Preserve original worker and explicit code-pin inputs, including Training preflight, Comfy/video and other loose scripts. Wire bundle only in an admitted recipe, verify signed and stale-resource behavior, and measure stock-generated members and exact package before promotion."
+          }
+        }
+      }
+    },
+    "confirmed_offer_hold_ui": {
+      "status": "offscreen source candidate passed",
+      "tests": 2,
+      "test": "docs/patches/SUITE-MANAGER-ORGANIZER-CONFIRMED-HOLD-test.py",
+      "test_sha256": "020263978467784fca92326cc00eb7dfb5f41ae64302702f413d0a50ade9ae76",
+      "overlay": "docs/patches/SUITE-MANAGER-ORGANIZER-CONFIRMED-HOLD-OVERLAY.zip",
+      "overlay_sha256": "c8d05f33156cfe7fabc23db2aaffad7de492ba038c50a676ddd1f2a7ba68c77c",
+      "candidate_sha256": "3dc42aac3488d44bb7411f8ececc101e440f731ca3383b7109d30b0061324453",
+      "parent_inventory_sha256": "27bfee383633d078dde20786afeac4919bed2afea35245d3e9a3739067c0b94a",
+      "coverage": "The visible Organizer install flow displayed the signed-offer hold after confirmation, cleared the stale offer, hid Install and kept diagnostic details. No recovery observation followed the exact-offer refusal. The existing discovery refusal and network failure cases also passed.",
+      "limits": "Synthetic panel service and intercepted confirmation. Signed transport refusal evidence is separate. Visual acceptance, source restaging, installed Manager and Reader execution remain open.",
+      "restaged_source": {
+        "inventory_sha256": "c1062072a818c404f592ccc29f1fdfdc8cb555d77367e5c8b8d8712f279c0500",
+        "frozen_subset_sha256": "5e4855e73e9e67e3d4c3e4083e25971ecd6692c6668b67167f54fee2d3136f71",
+        "stage_sha256": "a08bca63a7cdf97cedb4f45b29e3154d0832fc746ac7bef66f264b61177f423c",
+        "admitted_sources": 799,
+        "matches_tested_changed_files": true,
+        "verification": "Public inventory and privacy scan passed. Stock source admission read back the exact acquisition panel file from the previously tested overlay. No freeze, package build or native launch."
+      }
+    },
+    "signed_install_stale_offer_refusal": {
+      "status": "passed",
+      "tests": 2,
+      "test": "docs/patches/SUITE-MANAGER-ORGANIZER-STALE-INSTALL-test.py",
+      "test_sha256": "8601278198eaf164fbfa86ed51e9bfd35e63d07dc8d609abe566273a1fa14b37",
+      "source_inventory_sha256": "27bfee383633d078dde20786afeac4919bed2afea35245d3e9a3739067c0b94a",
+      "coverage": "Stock Organizer install used exact publisher-signed offer replay. After review, independent manifest and signature drift each refused at Install, with no archive request, app staging, saved selection or changes to fixture files. The stale confirmation could not be reused.",
+      "limits": "Disposable source service, offline replay and simulated stage authority. No UI, live download, native app or installed Manager was exercised."
+    },
+    "signed_install_transaction": {
+      "status": "passed",
+      "harness": ".tmp/organizer-offer-admission/test_signed_organizer_stage.py",
+      "harness_sha256": "4e6486abaa97ec583a13de04b8c67a7d2e30804e4f4bc7a64157a1ce10a537ce",
+      "coverage": "One case, 108.33 seconds. Replayed retained GitHub bytes from disk through the stock acquisition service with publisher signature verification enabled. Manager's Organizer installation service reviewed and staged the exact public archive, published the selection, withheld launch authority and recovered the signed first-install journal back to no selection. Unknown settings and synthetic user data were preserved.",
+      "test_setup_corrections": "The initial harness needed the Organizer archive bound and a response status method for the replayed ZIP. Both were corrected before the full transaction.",
+      "limits": "Simulated stage grant, disposable suite and offline transport replay. No application, network or live root used. This verifies first-install transaction recovery only. Native Open/Close, prior-version rollback and Manager self-update are separate gates."
+    },
+    "signed_prior_version_rollback": {
+      "status": "passed signed upgrade and prior-version rollback in disposable suite",
+      "prior_version": "0.4.22-alpha.1",
+      "release_id": 433988760,
+      "key_id": "tag-manager-release-2026",
+      "manifest_sha256": "bcde47e53368884a4f673d0be3d7ba20cf1d063b7251456fae26aa0d8033e795",
+      "artifact_sha256": "bb65692d08dc895ca390c7bcf5f54c17a23009faf860fbac001ccaf2dd8cc25d",
+      "artifact_size": 117722307,
+      "portable_manifest_sha256": "04b727255f07fb53e45f2d83cdacb1f3af5b6380b2a670d99394be99a230b89f",
+      "successor_version": "0.4.23-alpha.1",
+      "supported_from": "0.4.6-alpha.1",
+      "harness": ".tmp/organizer-offer-admission/test_signed_organizer_upgrade.py",
+      "harness_sha256": "9404377ace4eedd12a75d51a11a9fecdecb7493a08c20002f388ce0c804a5281",
+      "duration_seconds": 546.21,
+      "coverage": "Downloaded and verified the signed prior archive. Replayed both exact publisher-signed packages offline through Manager's Organizer installation service. The stock prior validation passed. Explicit update selected 0.4.23, and explicit recovery restored 0.4.22 with its exact prior directory, signed manifest and inventory identities, and a fresh binding revision. Synthetic user and unrelated settings were preserved.",
+      "limits": "Stage authority and prior native health were simulated. Signature verification and transaction IO were real. No native Organizer or Root/Reader launch. Native Open/Close and authenticated Manager self-update rollback remain separate."
+    }
+  },
+  "current_review_qualification_stage": {
+    "base_commit": "cd0126cce152280cc3ea126cb9061450c32441fd",
+    "stage": ".tmp/manager-organizer-current-stage-2h2o6cqn/prepared/stage",
+    "inventory_sha256": "13bd46a8974022d54b63eba0ff0484ab089710b087cdc49ffc86140d25361f84",
+    "subset_sha256": "4784008beec7ea971fd12c4958ee1c3501c7ea08f9c52d01598d015f0b227c50",
+    "stage_sha256": "cba4c6074c4969893f170f8611f6f0b25d7dba67ce38fa26dae944b9cb7010d1",
+    "verification": "Stock preflight accepted 808 exact source inputs and unchanged generated Root wrapper. The only source replacement was the previously reviewed compiled Organizer profile. Allowlisted inventory and privacy scans passed. The stock factory imported the staged profile without monkeypatching it, accepted the exact publisher offer and refused wrong session and settings before cache creation. The factory-created acquisition then verified the retained publisher-signed listing, manifest and signature and refused a changed manifest during refresh before requesting the archive. The metadata replay bypassed the installation service observation because an offered session cannot grant a staging scope. No original-session grant was simulated. The factory-created acquisition also transferred the retained publisher-signed 117,724,240-byte archive through the stock download path over offline replay. Verified cache reuse made no second artifact request. Appending bytes to the disposable cache copy caused refusal without another transfer. Explicit retry acquired a fresh verified copy in a new cache attempt and preserved the rejected copy and original archive. The installation service also discovered and reviewed the retained signed offer through the stock OrganizerStageOwner with inert typed session responses. A changed owner generation caused refusal and release of the simulated scope before transfer. The prior confirmation could not be reused, and restoring stable responses allowed a fresh review. No real Root IPC, archive request, Apps directory or settings write occurred during that check.",
+    "scope": "Local qualification stage only. Public review and production profile remain disabled. No build, signing, Root IPC, install or native launch.",
+    "next": "If the exact cohort is admitted for packaging, use this separately pinned profile stage to qualify the original-session Organizer route with existing rollback and native gates.",
+    "reproduce": [
+      ".tmp/prepare-current-organizer-qualification-stage.py",
+      ".tmp/verify-current-organizer-qualification-stage.py",
+      ".tmp/verify-current-organizer-signed-review.py",
+      ".tmp/verify-current-organizer-signed-cache.py",
+      ".tmp/verify-current-organizer-scoped-review.py"
+    ]
+  },
+  "current_scoped_install_recovery": {
+    "stage_sha256": "cba4c6074c4969893f170f8611f6f0b25d7dba67ce38fa26dae944b9cb7010d1",
+    "artifact_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+    "fixture": ".tmp/manager-exact-organizer-binding-xuwhsa7b",
+    "runner": ".tmp/verify-current-organizer-scoped-install.py",
+    "runner_sha256": "380ec23d1a78da28d761d5b4f8c29e8cfa8aadd24175e51dfd8580ba344f1667",
+    "result": "Exact publisher archive transferred once over offline replay. Stock installation verified and staged it, saved the exact selected directory and version, and released every simulated scope. Fresh-install recovery restored no selection and preserved unrelated sentinel bytes.",
+    "boundary": "Disposable typed Manager session with simulated scope replies. No native Root IPC, launch, installed Manager executable, or rollback to an authenticated prior version."
+  },
+  "manager_training_and_organizer_qualification_stage": {
+    "base_commit": "6098bd166b3b9dfd863d3bd51ce8aed772a93697",
+    "stage": ".tmp/manager-organizer-training-stage-7dtqen4u/prepared/stage",
+    "inventory_sha256": "4320e11f2b7fa0ced736a50f7adab15b33bdd8086a7560af94646742785159b4",
+    "subset_sha256": "e4ccd14a98c681e674aa991169ad0eacd7cd7c6f3d9939de52d621e07ba11a80",
+    "stage_sha256": "340ca86b84c610f21dac9ac94946595e662c8cd5d43d6f832dfd21d7795f7389",
+    "result": "Allowlisted privacy, inventory and stock builder source preflight passed for 809 inputs and the unchanged unbound Root wrapper. Only the compiled Organizer profile differs from the current public review stage. Compared with the earlier tested Organizer-enabled stage, one Training worker was added and seven Training/Manager UI or manifest files changed. Organizer acquisition, signed verification, staging and recovery source bytes match. The earlier install fixture is scoped evidence for those unchanged services.",
+    "boundary": "Local combined qualification stage. The pinned child measurement command passed static source, renderer, worker, SDK, notices and template checks. The first dry run found missing builder-adjacent templates; the rerun supplied five byte-exact templates verified against the retained tool profile. It stopped at inspect_tools before any tool invocation and created no build output. Receipt .tmp/manager-combined-build-preflight-awgrjtjm/RESULT.json, SHA-256 fc5bd55bd933c4c3390af438126b3aff409239d1a7d3095ef570f00a15bbfd9f. Production enrollment remains disabled. No build, native trial, signing, or rollback on the successor.",
+    "runner": ".tmp/prepare-manager-organizer-training-stage.py",
+    "measurement_preflight_runner": ".tmp/verify-manager-combined-build-preflight.py",
+    "measurement_recipe": {
+      "receipt": ".tmp/manager-combined-build-preflight-__28w18r/RESULT.json",
+      "sha256": "dc32fea409ad480249ee3bac305e9a5e843f4bdd9f65476c0e45f83579691d3f",
+      "runner": ".tmp/prepare-manager-combined-measurement-recipe.py",
+      "result": "Exact child builder and Velopack commands are pinned. The staged builder includes all five exact templates. The static preflight reached inspect_tools, and neither build nor pack output exists. This receipt supersedes the earlier summary field that accidentally reported the last template digest as the stage digest; the earlier command flag had the correct stage pin.",
+      "boundary": "The build and pack commands were not executed. Exact approval and downstream signed release gates remain separate."
+    }
+  }
+}

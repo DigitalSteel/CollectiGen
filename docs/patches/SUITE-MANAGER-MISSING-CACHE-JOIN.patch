@@ -1,0 +1,29 @@
+--- a/core/component_acquisition.py
++++ b/core/component_acquisition.py
+@@ -354,8 +354,13 @@
+         if cached is not None:
+             guard(cached)
+             try:
++                cached.stat()
+                 verify_component_artifact(cached, verified, should_cancel=should_cancel)
+-            except (ReleaseContractError, FileNotFoundError) as error:
++            except FileNotFoundError:
++                self._check_inflight_offer(offer, should_cancel)
++                if self._acquired.get(verified.manifest_sha256) == cached:
++                    del self._acquired[verified.manifest_sha256]
++            except ReleaseContractError as error:
+                 self._check_inflight_offer(offer, should_cancel)
+                 if self._acquired.get(verified.manifest_sha256) == cached:
+                     self._rejected_cache.add(cached)
+@@ -363,8 +368,9 @@
+                 raise ReleaseContractError(
+                     f"{error} Retry to fetch a fresh copy."
+                 ) from error
+-            self._check_inflight_offer(offer, should_cancel)
+-            return AcquiredComponent(offer, cached)
++            else:
++                self._check_inflight_offer(offer, should_cancel)
++                return AcquiredComponent(offer, cached)
+         used = 0
+         for cached_path in (*self._acquired.values(), *self._rejected_cache):
+             guard(cached_path)

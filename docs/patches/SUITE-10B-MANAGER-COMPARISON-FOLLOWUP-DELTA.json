@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "owner": "SUITE-10B",
+  "frozen_measurement": {
+    "stage": ".tmp/manager-video-source-reconnect-export-7kk3qhbo/stage",
+    "sha256": "9dc401c98b4a6f4d1605036c99004c45fd20bed8be49f287571cfe479665ea11",
+    "inventory_sha256": "343d7a989335c859e604715e21c3d93eef3df7b3ff03dd2255548d7bcf3bc7f1",
+    "subset_sha256": "ea17cd1e5693f4bfc28304d6fdc29ff7c9ebacd6a1f631786edbf48c4266deac"
+  },
+  "comparison_followup": {
+    "stage": ".tmp/manager-training-batch-handoff-20261108/prepared-offline/stage",
+    "sha256": "6ebc9924e4d6950463b0f25c39cb4de1445d472477d6061f1a1eddc7e5a3163f",
+    "inventory_sha256": "53de91dffe69bde6d9d20aaf0fa7af42c72df5eb2c8dbb49a398347c5a6e6017",
+    "subset_sha256": "df87e93fefaa78728cd7b789fdf223268a21f1715c43e7f0e485e91168e504b4"
+  },
+  "builder_sha256": "35aecbec256f7c8bf338fb9bbd10839e9ba051605de7dfb9a698a496a8234a2c",
+  "verified_rows_each": 809,
+  "identical_rows": 785,
+  "changed_sources": {
+    "core/application_update.py": {
+      "frozen_sha256": "bf0031185fdb381761522cc413b4744ce19568962c2711235e6f7e717dfab7f4",
+      "followup_sha256": "1bb68719b752dce1f53afd27f4082e57fe20c95c69944f2dd68aed2f3fc9062b"
+    },
+    "core/generation_experiments.py": {
+      "frozen_sha256": "1505080cdf77b30cd7ebc6516c57a439db9a5898091a5e7ac7cb4f57a05d10b1",
+      "followup_sha256": "72cf7c78a5f3e6adcae55eaea36b28f7b1f28ba96ecaf6b6dcd4eac63cf64ae5"
+    },
+    "core/generation_metadata.py": {
+      "frozen_sha256": "bbf25e000c6402f50b40f6b8ccd4e34566dd4e9f7011918bf692b3cda03c52c2",
+      "followup_sha256": "d9a6103bcca513c9af3581c1e67ea11a5e592fbe31c39bf2c8586b771505980d"
+    },
+    "core/generation_planning.py": {
+      "frozen_sha256": "eaa591c8ca4e62639a13d637a82faf86be1f2c704d163b6f04e04fb9b5c15f61",
+      "followup_sha256": "c36160ddd1f3b6bc540e2031f158eac3aaea6f0829d4f8f0436850f3239ea425"
+    },
+    "core/generation_recipes.py": {
+      "frozen_sha256": "1324637599567d60defd2c2100aeb62ba300e2c15d7ccfc4b3b7d2d8db35f7f2",
+      "followup_sha256": "9a706e11cde1a2acf4524720ff5b31055d62cb2f13f57b50c4372fd187a6d28e"
+    },
+    "core/generation_saved_work.py": {
+      "frozen_sha256": "ccdc6761e9754b2db8bf071679962194eaa6bfcd1d1932219339b792cc8d1ecc",
+      "followup_sha256": "cf355c55c2af1346505d38ad1b460e7978f6dd1ddb4dc5749b1f534ad2095fde"
+    },
+    "core/manager_self_update_recovery.py": {
+      "frozen_sha256": "d8aa5f6b856cc64fcf6e3d690f9722cd1c623563ba5342f740e8ab8ee67397f0",
+      "followup_sha256": "87f36c0d8b45511b98d7a586e75d3dd70f0990e6d2f22e1138556a8da32cbf77"
+    },
+    "core/swarm_setup_file_import.py": {
+      "frozen_sha256": "ee0ddb58c11d37261f7b2c15d4e4b852f1444e02c621f030bc2a541bb0dc5f60",
+      "followup_sha256": "5b79d275e596569c57f343999cfe179a21733ba379c6527be425e6dd28c6a4fb"
+    },
+    "core/training_adapter_preview.py": {
+      "frozen_sha256": "822dbc7c647d1f78f54d690801d0d9504f4028ef803594a76122b66585231ec7",
+      "followup_sha256": "80c2c28286fd8b9043e259387f8cf83ac22accc177b90bfde40a57cd57a65305"
+    },
+    "core/training_dataset_binding.py": {
+      "frozen_sha256": "5d674d1424380272ea2ec8a38ebb51490380d6027e19a1abd56a9db104426604",
+      "followup_sha256": "6be2bab2167a74560f6ce21e2abe733a821731388b79a8f9d6ded90c0d30510e"
+    },
+    "core/training_dataset_preparation.py": {
+      "frozen_sha256": "75181cc40a5effc6b180573ad02fad696ec4f51dcb1667b37dbe8e55f1110601",
+      "followup_sha256": "6008fbdabe3210b4a1ec1d2cb6cf981b17035050f14d7538b7c1176275c7c818"
+    },
+    "core/training_evaluation.py": {
+      "frozen_sha256": "c2efe9647919d10f7806410cf98e8a139f2885261ccca08db7d8d324300784ed",
+      "followup_sha256": "64fc42c18e740eb9b4c80cff194decafa0d9fe7a2baab9e35ab09518a607fb76"
+    },
+    "core/video_generation_draft.py": {
+      "frozen_sha256": "8a23e6d47e6949e11063c7a2e132943b8a083f0763899ac451fd845fea0ac788",
+      "followup_sha256": "03e089d66cbbce00088abed84b98ed5e84e88fd477d135f1bc1815708de73b9b"
+    },
+    "qt_app/generation_image_setup_dialog.py": {
+      "frozen_sha256": "9d960ffaea0f3ac60dd4c88ea46ebf78fd7f958a942623a05279ac98c855d33b",
+      "followup_sha256": "7a6c91b39aeba796ef6958b26b1f7b7b8918698ea71f6cca8a02fa6ba6d48af9"
+    },
+    "qt_app/generation_manual_setup_dialog.py": {
+      "frozen_sha256": "6f655d2a1e825d2e1c85fe795dadb91909dcf4e6838a8de1ce6316479f08139a",
+      "followup_sha256": "85399eb8f6f1f540dcfbb6f6fa5d74dbe454346f5a291b7ec8b6888df2b32c21"
+    },
+    "qt_app/generation_saved_work_dialog.py": {
+      "frozen_sha256": "eb1b281f44c07f8c3ed69c3e7274648f19211598e89c89265087a0f9c87738d3",
+      "followup_sha256": "6ee664898a7b496d6e2e93491872432af053ea43a0b3a148ea03203be8784442"
+    },
+    "qt_app/generation_workflow.py": {
+      "frozen_sha256": "90dc685ef88c32bc40001be7d515a6c1e46601b6d279f115cc7e26efaa9d4e17",
+      "followup_sha256": "71535a9855b4c4247fdce7fdf59ad800023b6044b8a507e3baf5036157cb223a"
+    },
+    "qt_app/model_selector_dialog.py": {
+      "frozen_sha256": "b51b28aa6010bcfc247e51390a6dddf4e3f988472ea29f0ef204222b7a8c6002",
+      "followup_sha256": "e6fed056e10c566809afd70f3b4c6865389ed2ffa6686a80df3c07097cbfef94"
+    },
+    "qt_app/swarm_setup_file_dialog.py": {
+      "frozen_sha256": "aad994837ce2244ef0e36ca2f0477f9808321af1d846fa27ae0e91f3957e9ba0",
+      "followup_sha256": "c7d26645136f6e6f3cb2f7cd224b8a0766376ec17d536fd97ac0b28049331eb8"
+    },
+    "qt_app/training_workflow_controller.py": {
+      "frozen_sha256": "4dd23007eb573cf3aa63833f6feaa27da37ae865945537268fad446d08fcacac",
+      "followup_sha256": "aca3d7406ad394bc82bbfbd14839226846377889399f5c452701880ddc207ce2"
+    },
+    "release_contract.py": {
+      "frozen_sha256": "aa49f93b13f6e6b2f73499805f16a071f09a1bb50b4b88cf38a687b7c7b4c86d",
+      "followup_sha256": "d9ef9f33eb8cfcdbd53b84ebd4b5bca846a93338e5ec940d73bb98fe9905a776"
+    },
+    "suite_core/discovery/component_staging.py": {
+      "frozen_sha256": "e1162128d4537d9be435c6d7cc5534f45a25f61763991550f56824919bd669d2",
+      "followup_sha256": "4383e0008030422103e20c08e6ab53dd4c3f90189697596a57b594de4c93b725"
+    },
+    "suite_core/manager/krea_training_review.py": {
+      "frozen_sha256": "9f0a5fc24d4d9625dfc402133081f23e5f99073e4aa57150304fe1bff6616acc",
+      "followup_sha256": "1aac26f9fd1fefdef5bbe19036b0f158224b28a5b4253e1908686ebe612d3e5a"
+    },
+    "suite_core/manager/window.py": {
+      "frozen_sha256": "ed0c946c0e81ab0bb48b90e967d949a0a674b4305e6b2b09a5d2498b85bd4986",
+      "followup_sha256": "cae90a958daca44f251b6551a3f2265cf4828c99046b6dc1af00dd80308ac6c1"
+    }
+  },
+  "changed_since_rollback_review": [
+    "core/application_update.py",
+    "core/generation_experiments.py",
+    "core/generation_planning.py",
+    "core/training_dataset_binding.py",
+    "core/training_evaluation.py",
+    "core/video_generation_draft.py",
+    "qt_app/training_workflow_controller.py",
+    "suite_core/manager/window.py"
+  ],
+  "verification": "Eight offscreen checks passed on the exact follow-up stage: four Setup-return cases, two Training storage cases and two Manager comparison flows. Both stages passed the pinned source validator. The follow-up already has the Setup-return behavior pushed separately on the public branch.",
+  "disposition": "Keep 9dc401c9 frozen for the next exact measurement admission. Review 6ebc9924 separately, including its additional Generate and Training sources. Production actor/grant, signing and authenticated installed rollback require separate evidence. No build or native execution was attempted."
+}

@@ -1,0 +1,111 @@
+{
+  "owner": "MOD-02R2",
+  "boundary": "Training-example research/contract comparison complete;no translator/runner/export or recipe admitted",
+  "research": {
+    "owner": "MOD-02R2",
+    "boundary": "Private immutable upstream training-example research and neutral-contract comparison only",
+    "upstream_repository": "huggingface/diffusers",
+    "upstream_commit": "2a9417c30ae556b8d8864ad2d5a6068d221dc871",
+    "upstream_paths": [
+      "examples/dreambooth/README_krea2.md",
+      "examples/dreambooth/train_dreambooth_lora_krea2.py"
+    ],
+    "as_of": "2026-11-05",
+    "upstream_text_pins": {
+      ".tmp/mod02-krea-training-20261105/upstream/readme-excerpts.txt": "75e70518864b75345b0183c26afae87bac28b0bd52cca190ffc061690f1258b1",
+      ".tmp/mod02-krea-training-20261105/upstream/train_example.txt": "0a64929ebf3cafb84ce37c876b7aa2dc3c4259c1573796f5d04f0d2305aa61d1"
+    },
+    "normalization": "LF with one final newline;local text snapshot pins are not weight/checkpoint hashes",
+    "local_source_pins": {
+      ".tmp/ai05f1-ui-20261105/public-source/core/training_package.py": "8e937350cb30c79e0a01a2a6b3b997b769f04f13c91adca40335ff4f5f1aec3c",
+      ".tmp/ai05f1-ui-20261105/public-source/core/training_adapter_preview.py": "3c14416e9467ca5c2331ba02cd9151ba167af5d6658d7129700db51ebbf65cd5",
+      ".tmp/ai05f1-ui-20261105/public-source/core/training_runtime_contract.py": "cc4e0793028f9fd1cdcdef78ac6ef969a2392fa6e80822c8942da6b9fc804e8b",
+      ".tmp/ai05f1-ui-20261105/public-source/core/training_configuration.py": "4c12f1d2c7deddaea80d853693f3fb9c416c3ef768467bcf0e01404e78defa05"
+    },
+    "observed_options": {
+      "--pretrained_model_name_or_path": {
+        "default": null,
+        "required": true
+      },
+      "--instance_data_dir": {
+        "default": null
+      },
+      "--caption_column": {
+        "default": null
+      },
+      "--instance_prompt": {
+        "default": null,
+        "required": true
+      },
+      "--validation_model_path": {
+        "default": null
+      },
+      "--validation_num_inference_steps": {
+        "default": 8
+      },
+      "--validation_guidance_scale": {
+        "default": 0.0
+      },
+      "--resolution": {
+        "default": 512
+      },
+      "--resume_from_checkpoint": {
+        "default": null
+      },
+      "--checkpointing_steps": {
+        "default": 500
+      },
+      "--checkpoints_total_limit": {
+        "default": null
+      },
+      "--report_to": {
+        "default": "tensorboard"
+      },
+      "--push_to_hub": {
+        "action": "store_true"
+      }
+    },
+    "static_findings": [
+      "Folder-only branch opens every directory entry as an image;CollectiGen package emits caption TXT beside images. No direct package-folder compatibility or per-image-caption preservation is admitted.",
+      "Per-image captions use dataset-column branch,not a qualified neutral package importer. Dataset roles/exposures/tokenizer/geometry translation need explicit loss report.",
+      "Output directory creation uses exist_ok=True;optional checkpoint limit removes old directories. These semantics are not admitted controller custody/retention.",
+      "Latest-resume selection with no checkpoint can start fresh;do not generalize this to all explicit named-checkpoint failures. Exact no-fallback resume remains required by CollectiGen.",
+      "Validation target is separate;without it upstream uses training checkpoint. Raw/Turbo examples remain publisher guidance,not interchange/quality proof.",
+      "Current public adapter preview keeps exact SDXL family guard;no existing adapter or managed runtime altered."
+    ],
+    "disposition": "Research/manual reference only;no managed runner,automatic translator,adapter ID,export format or recipe admitted",
+    "verification": "Static AST and explicit source comparisons only;never imported/executed upstream or local training code",
+    "next_action": "Under existing TRN01/TRN04 owners,freeze a read-only loss-aware export proposal for exact item/caption staging,roles/geometry/tokens/weights,explicit validation resources and unused output/strict resume authority before selecting any implementation child. Preserve all acquisition/runtime/hardware/native/package gates."
+  },
+  "evidence_pins": {
+    ".tmp/mod02-krea-training-20261105/assessment.json": "88155629e96f4caaa8d3344d3fa9a61a3ad1c523d857bd040f0131ac62bdec0e",
+    "docs/KREA2_TRAINING_BOUNDARY.md": "430beef491549a7655217def74c6d59a031cb276e6601b7e34f8fddade6a5148",
+    "docs/TRAINING_PROCESS_OWNERSHIP.md": "fb32477aaec7de96b5b8d29240412604446359d39403a39ea3f14169d517dc42",
+    ".tmp/ai05f1-ui-20261105/public-source/core/generation_prompt_profiles.py": "d601fde57b892a29db681ef3eee4e67cb846d46f46c30e7ca0fde6b860231ce6"
+  },
+  "change_to_check_map": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/MODEL_WORKFLOW_KNOWLEDGE.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/KREA2_TRAINING_BOUNDARY.md",
+      "docs/patches/MOD-02R2-krea-training-research.json"
+    ],
+    "direct_consumers": "Private research contract and MOD02 delivery record only;future versioned knowledge/recipe and TRN/GEN owners",
+    "checks": "Static upstream AST/CLI and caption/output/resume/retention comparisons,immutable code anchor,unchanged baseline/profile pins;five Markdown audits,exact owned inverse/JSON preservation",
+    "reuse": "Existing model identity,catalog schema,prompt profiles and source research exception;no new store/adapter/updater",
+    "additional_gates": "Model weights/companions/runtime/license/acquisition,adapter/hardware/quality/native/package all unqualified;no execution or catalog adoption",
+    "routing": "Single primary research owner;no agents or private source-owner takeover"
+  },
+  "product_fit": "Make variant/effective-setting and companion evidence explicit for later guidance while preserving current verified routes,Image Knowledge and user resource choices.",
+  "selection": "Codex current26.1029.61003/build24614;other inspected relevant chats idle. Broader queue includes HIST01/COLLAB01/MOD02 beyond existing native/private owner holds. MOD02 explicitly admits source research without installed models/live jobs;bounded Krea2 immutable-source research proceeds independently of C3A/BUG294/server/package gates.",
+  "app_update": {
+    "status": "up_to_date",
+    "installedVersion": "26.1029.61003",
+    "installedBuildVersion": "24614"
+  },
+  "next_action": "Under existing TRN01/TRN04 owners,freeze a read-only loss-aware export proposal for exact item/caption staging,roles/geometry/tokens/weights,explicit validation resources and unused output/strict resume authority before selecting any implementation child. Preserve all acquisition/runtime/hardware/native/package gates.",
+  "validation": "Five owned Markdown audits,exact grouped HEAD/working append inverses,only MOD02 research/action fields and derived joins changed;all counts/statuses/parent criteria/other JSON/baseline/profile/upstream text pins preserved. Static upstream AST/CLI and caption/output/resume/retention comparisons checked without import/execution;no model,GUI/native/probe or package check required by private research boundary."
+}

@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "conftest.py": "7f50b385297e84f7c75189fa14f9cff87d1a0f7fa17c244e8a7b48c81cfb8b55",
+    "core/automation_repository.py": "dd3e0beb0d7c800dd2e36f33696f19f1ab67753a55705a2a4ee736a155ff6a3a",
+    "core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+    "core/automation_rules.py": "07c1cb9cf1d8f92b75ba158de31cca584b3fad638ac77d8350c15413bfbcc67b",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "core/operation_journal.py": "03c4869bbd1afb74032bdc9e014a5b2dda9a2f830fa65f425ce6b80d77017088",
+    "core/rule_intent_migration.py": "049a6d6b67bd4fc393d6129831c5428da38244e27179aa95bc1d7baa1013a2a7",
+    "core/rule_intents.py": "37dcc928c49e6388a42667354708366dfa4f2cddaaa5d8ae979cbbbf53ae3f38",
+    "core/tag_database.py": "5873f6f97bdd015575f5ff973cd222914a10a83f89c9135ff35ea6938a3528bc",
+    "qt_app/automation_page.py": "e25d846fabee33b87e3492622b00b9b7284f2107daee2702c86c2edaa80c0d76",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/help_content.py": "542835dc553b817bbf3519d88540489a45c620d710c27b8e941cf24ba5c59716",
+    "qt_app/learning_help_search.py": "d92aaf2e8df63e9025478156176036c0ea81310425ebdd3888216a7f58c00768",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/status_notifications.py": "d57a856753b6961a4d5f654df42629e96f4e7aa188c722451e46130050098118",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305",
+    "resources/learning/bundled_topics.json": "7822e74dfd7ab01a36580f9a21ccf19ec7139e2780e76b23904ed42230686a0b",
+    "tests/test_automation_ownership.py": "23660526fe48679e268a5fc46d4835c6a04af4f0545a9a2bcaca83bfb6481f47",
+    "tests/test_learning_bundled_topics.py": "bf7293f13ff49199ec1270c72400355c508f4e1cfc893d997e6889d1a5f50f70",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "tests/test_learning_legacy_values_ui.py": "c032fe7727ff14d3019b4d512ae945a916c45ecd1eadbe3d4058b703e8faac0d",
+    "tests/test_learning_library.py": "6e4596ed3c88cb0b4865abb45a0b938abad0a818e22b06365ed7b5d359c05cbb",
+    "tests/test_learning_rule_editor_ui.py": "ebbf3cd8183ee51db7ddd820c2051b9645a0247541429778cc269be96e1a2d73",
+    "tests/test_learning_rule_intent_ui.py": "3f896a4a680d9e1142adb3f4aef41e1728000c32bc37a2dc2ee3af05a0aa2c6d",
+    "tests/test_rule_intent_migration.py": "a46b0fd0984dac4f73d3b0173f5b782f014d7dce88334eba862d506b6f7a214e",
+    "tools/qt_test_support.py": "fb75f6e78660356dfec06750fb30cbea44020c97b0988b58b850456669ee9b14"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G24C1-integration.patch": "a8f11d9e5a4976d4a6b0660f4be94619bc147bc125abef8543e258419b224fdd",
+    "docs/patches/LRN-01G24C1-progress.json": "231c3074a8fac979c16d21b2e3e3216e7ca6b952b196d1f61d1b2d0ff69a093d",
+    ".tmp/lrn-full/intent-g24c1/scope.json": "bf74af5c514b9fbf3479b5dd5dfb923fb7d77b151be6f4281044b3cdf68ad71d",
+    ".tmp/lrn-full/intent-g24c1/frozen-guide.md": "1d8752eeda317a026512e3a18b6abcd07b334452f91428a5ddddf6fbbb73428c",
+    ".tmp/lrn-full/intent-g24c1/editorial-review.json": "88e56492353b39c005aaf50722ea9fa78023e364d432f9e17eef93c6acbab494",
+    ".tmp/lrn-full/intent-g24c1/source-recovery.json": "240988b7696fa635e4eecf295e8bfa7cf3e44acbd8e57a00f1984302917ae55a",
+    ".tmp/lrn-full/intent-g24c1/final-source-pins.json": "2a597da199884fa04c43245e80151427c22ac437e953be88347a61e01d004b90",
+    ".tmp/lrn-full/intent-g24c1/retained-pins.json": "8410d33c5e44c9ea08d743cc04e0202dc97e23360a120b4b1016dab34626a54a",
+    ".tmp/lrn-full/intent-g24c1/check-plan.json": "9ba05942e243d5775b400eb4c75e99d6e6f347cbbfab0169231610a0425f3a7a",
+    ".tmp/lrn-full/intent-g24c1/geometry-summary.json": "f2540797fd76a512564da61dfe58f6a6aa8a44bca112a555559cfffdf4ee5a05",
+    ".tmp/lrn-full/intent-g24c1/visual-inspection-ledger.json": "3cad9ed54e98420201639767ea1fbd697293586f70de9855c616ad7c8f127c9c",
+    ".tmp/lrn-full/intent-g24c1/visual08/results.xml": "19853ea38eb5af29bc324212329fa103f266cf3073b3de269b398320cea0404c",
+    ".tmp/lrn-full/intent-g24c1/visual08-output.txt": "dc200fa6198a425d1660a66bf25bdb6b6a557a357799c5a4a000c6c0e3d875af",
+    ".tmp/lrn-full/intent-g24c1/affected07.xml": "0e0c4d44803d9af5c1b7670fecac221b5e7bd7e1b507ffb2b21b8b90367f37fe",
+    ".tmp/lrn-full/intent-g24c1/affected07-output.txt": "97de102ba7dc23afca93cf640c02dc8b0c7f0b7fc3770fabf3d74f2eaa27820c",
+    ".tmp/lrn-full/intent-g24c1/candidate/CHANGELOG.md": "c65cf948cae3d54f15e6fe4c7eb342f03386bc2c54adf9e145dd608d837d4de5",
+    ".tmp/lrn-full/intent-g24c1/candidate/docs/LEARNING_AUTOMATION_CONTEXT.md": "1f37bb7a92e44e2fc7b206ac60e6aa364b6cb0fa78b93812a0f7cbde53748a3d",
+    ".tmp/lrn-full/intent-g24c1/candidate/docs/LEARNING_CONTEXT_INVENTORY.md": "55d3ae957c5ad0a17030e6c6f60de6a6395a47abeac1fff55794a0faa2522099",
+    ".tmp/lrn-full/intent-g24c1/candidate/docs/LEARNING_LIBRARY_COMPLETION_AUDIT.md": "8ba8bb84b9b47cd414d052e688670711df0089eca8b88d72085e70cfaab366b0",
+    ".tmp/lrn-full/intent-g24c1/candidate/docs/LEARNING_LIBRARY_CONTRACT.md": "9b9cb5036d095488e214abd75c8cfcd927676d5be8aef91db459a5b6992847e1",
+    ".tmp/lrn-full/intent-g24c1/candidate/docs/LEARNING_LIBRARY_EVIDENCE.md": "596938c5bf204f2929c08680deef95ecf407824cbf53a97c64a03626669e5a10",
+    ".tmp/lrn-full/intent-g24c1/candidate/docs/ROADMAP.md": "181eec93ab0a78c31cb8ab2f00c68ae09adfd6ff01ad09408caf4401eb63f962",
+    ".tmp/lrn-full/intent-g24c1/candidate/docs/UI_JOURNEYS.json": "4452cfca67f22691630836f0a64eba91aa84f3416ef53775a31dbbdf3155c855",
+    ".tmp/lrn-full/intent-g24c1/candidate/tools/public-source-manifest.json": "6718f548b224316ee6e213eeff14cbc1d6fc6d67547e407eec7df1837a900fe8",
+    ".tmp/lrn-full/intent-g24c1/candidate/.agents/skills/collectigen-navigate/references/knowledge.md": "26cfa690a62114dcd0989d4f2a5156eb5946ea577a4fd844c5a8cccffb453391"
+  },
+  "states": [
+    {
+      "name": "dark",
+      "capture_pins": {
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/dark/01_migration_entry.png": "f7b2809b133e7c03cb7a5738b7a52fe7d90867a1b45c0ccc4024a35d66d90bda",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/dark/02_subset_and_correction_example.png": "8985c09c56c1e9c0ab4506afc18e78673a34083bb1a9166aa7f9df1b8bcab4ea",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/dark/03_exact_intent_guide.png": "ed522050c6e09a024b1d8cd51f2d9bcf38518e17fa13c897824a7cfa4fb261e2",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/dark/04_find_migration.png": "98194500d120b89c7a5e4da581363af285e67f3cde4bf431dfa1d68ccc8aba8b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal controlled SegoeUI10;default dialog940x660,focused1000x800,lightweight page1100x900 and shared readers within1080p",
+      "answers": {
+        "purpose": "Classify older rule meaning while preserving confirmed facts and separate storage authority.",
+        "terms": "Checked apply scope differs from selected hypothetical example;projection,incoming rejection and correction review have distinct effects.",
+        "next_action": "Review checked meanings,read if needed,then deliberately hand off;the parent reports its actual saved result.",
+        "consequences": "Reading and Save Note do not classify rules;classification never edits confirmed Image Knowledge.",
+        "progress": "Held guide search shows scope/elapsed/indeterminate activity;physical return precedes explicit retry;slow synchronous storage is unqualified.",
+        "completion": "One detached Accepted selection;canonical temporary parent save/readback and separate semantic restore.",
+        "recovery": "Reading veto preserves choices;parent apply failure closes review and requires current-candidate reopen without old-draft rebase or blind uncertain retry.",
+        "primary_action": "Migrate Checked Rules in review;separate parent restore confirmation for eligible completed records.",
+        "action_placement": "Existing table/example/footer retained;the example has enough space to show the chosen meaning explanation.",
+        "action_label_outcome": "Migrate returns exact checked choices for parent apply;restore names the eligible completed rule records.",
+        "action_reason": "Remove ambiguity about older rule behavior without changing confirmed facts or executing a model.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note remain separate from proposal/publication/restore.",
+        "keyboard_scaling": "Visible checkbox Space,combo End,F1 and Find/Return;normal controlled SegoeUI10 in dark/light within1080p;native DPI/accessibility remain open.",
+        "visual_clutter": "One secondary Help;existing compact table and readable example;footer holds result/failure details without another workflow panel."
+      },
+      "first_run_semantics": "Generated source candidates and actual lightweight page;no native Root/Reader. Initial meanings are recommendations;reopened review is current state,not retained failed choices.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-page",
+      "capture_pins": {
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/dark-page/01_review_before_apply.png": "00b83888503495865d90da8ed4249394b18b4e1878e9ce1fe04359492a0e72ef",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/dark-page/02_parent_saved_result.png": "3e0239bf74cb18d5445bc16e3f474a6fdaae5a08021fe66e4ad5096b85222cf4",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/dark-page/03_restore_confirmation.png": "57e0a3de6c4432a09347fb2bac40fe8a516ba1a9a0b2da3bd7252e16d01a0ff2",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/dark-page/04_parent_restored_result.png": "51d575c835d62af8ffb58bd760a30c15e8985e2a639087d755c9187bc89273bb",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/dark-page/05_reopened_candidates.png": "10bb7df41a1cc4bc95c8d262fd918fe99cabf849d5c4525ff94e1aa122ca138f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal controlled SegoeUI10;default dialog940x660,focused1000x800,lightweight page1100x900 and shared readers within1080p",
+      "answers": {
+        "purpose": "Classify older rule meaning while preserving confirmed facts and separate storage authority.",
+        "terms": "Checked apply scope differs from selected hypothetical example;projection,incoming rejection and correction review have distinct effects.",
+        "next_action": "Review checked meanings,read if needed,then deliberately hand off;the parent reports its actual saved result.",
+        "consequences": "Reading and Save Note do not classify rules;classification never edits confirmed Image Knowledge.",
+        "progress": "Held guide search shows scope/elapsed/indeterminate activity;physical return precedes explicit retry;slow synchronous storage is unqualified.",
+        "completion": "One detached Accepted selection;canonical temporary parent save/readback and separate semantic restore.",
+        "recovery": "Reading veto preserves choices;parent apply failure closes review and requires current-candidate reopen without old-draft rebase or blind uncertain retry.",
+        "primary_action": "Migrate Checked Rules in review;separate parent restore confirmation for eligible completed records.",
+        "action_placement": "Existing table/example/footer retained;the example has enough space to show the chosen meaning explanation.",
+        "action_label_outcome": "Migrate returns exact checked choices for parent apply;restore names the eligible completed rule records.",
+        "action_reason": "Remove ambiguity about older rule behavior without changing confirmed facts or executing a model.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note remain separate from proposal/publication/restore.",
+        "keyboard_scaling": "Visible checkbox Space,combo End,F1 and Find/Return;normal controlled SegoeUI10 in dark/light within1080p;native DPI/accessibility remain open.",
+        "visual_clutter": "One secondary Help;existing compact table and readable example;footer holds result/failure details without another workflow panel."
+      },
+      "first_run_semantics": "Generated source candidates and actual lightweight page;no native Root/Reader. Initial meanings are recommendations;reopened review is current state,not retained failed choices.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-reading",
+      "capture_pins": {
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/dark-reading/01_failed_note.png": "05ead8ecf138fb023dc51f321f294c792d12b778fec862005e49de87f0ebe0a5",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/dark-reading/02_wait_for_search_return.png": "7e227c5ec299aac391a006e80b271eac81653cfea18d04b6c0d337c1e5fbc9d1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal controlled SegoeUI10;default dialog940x660,focused1000x800,lightweight page1100x900 and shared readers within1080p",
+      "answers": {
+        "purpose": "Read exact migration guidance and retain an unsaved/failed private note independently.",
+        "terms": "Checked apply scope differs from selected hypothetical example;projection,incoming rejection and correction review have distinct effects.",
+        "next_action": "Resolve/save the note,or wait for physical search return,then retry the owner action explicitly.",
+        "consequences": "Reading and Save Note do not classify rules;classification never edits confirmed Image Knowledge.",
+        "progress": "Held guide search shows scope/elapsed/indeterminate activity;physical return precedes explicit retry;slow synchronous storage is unqualified.",
+        "completion": "Reading saved/returned does not itself accept or apply migration.",
+        "recovery": "Reading veto preserves choices;parent apply failure closes review and requires current-candidate reopen without old-draft rebase or blind uncertain retry.",
+        "primary_action": "Save Note for a reading draft;Close waits for active search return.",
+        "action_placement": "Existing table/example/footer retained;the example has enough space to show the chosen meaning explanation.",
+        "action_label_outcome": "Migrate returns exact checked choices for parent apply;restore names the eligible completed rule records.",
+        "action_reason": "Remove ambiguity about older rule behavior without changing confirmed facts or executing a model.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note remain separate from proposal/publication/restore.",
+        "keyboard_scaling": "Visible checkbox Space,combo End,F1 and Find/Return;normal controlled SegoeUI10 in dark/light within1080p;native DPI/accessibility remain open.",
+        "visual_clutter": "One secondary Help;existing compact table and readable example;footer holds result/failure details without another workflow panel."
+      },
+      "first_run_semantics": "Generated source candidates and actual lightweight page;no native Root/Reader. Initial meanings are recommendations;reopened review is current state,not retained failed choices.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-second-store",
+      "capture_pins": {
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/dark-second-store/01_owner_failure_current_data_preserved.png": "95de94e7e9ead20195540bef22f4808de02b8ecc924d075da5bbd343aefb0e82",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/dark-second-store/02_current_review_not_old_draft.png": "10bb7df41a1cc4bc95c8d262fd918fe99cabf849d5c4525ff94e1aa122ca138f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal controlled SegoeUI10;default dialog940x660,focused1000x800,lightweight page1100x900 and shared readers within1080p",
+      "answers": {
+        "purpose": "Review an owning apply failure and reopen current candidates without overwriting saved data.",
+        "terms": "Checked apply scope differs from selected hypothetical example;projection,incoming rejection and correction review have distinct effects.",
+        "next_action": "Read full footer details,then reopen Review Legacy Rule Intent and review fresh suggestions.",
+        "consequences": "Reading and Save Note do not classify rules;classification never edits confirmed Image Knowledge.",
+        "progress": "Held guide search shows scope/elapsed/indeterminate activity;physical return precedes explicit retry;slow synchronous storage is unqualified.",
+        "completion": "The failed migration has no completed restore operation;current records remain intact.",
+        "recovery": "Reading veto preserves choices;parent apply failure closes review and requires current-candidate reopen without old-draft rebase or blind uncertain retry.",
+        "primary_action": "Review Legacy Rule Intent after checking the owning error;the old dialog is already closed.",
+        "action_placement": "Existing table/example/footer retained;the example has enough space to show the chosen meaning explanation.",
+        "action_label_outcome": "Migrate returns exact checked choices for parent apply;restore names the eligible completed rule records.",
+        "action_reason": "Remove ambiguity about older rule behavior without changing confirmed facts or executing a model.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note remain separate from proposal/publication/restore.",
+        "keyboard_scaling": "Visible checkbox Space,combo End,F1 and Find/Return;normal controlled SegoeUI10 in dark/light within1080p;native DPI/accessibility remain open.",
+        "visual_clutter": "One secondary Help;existing compact table and readable example;footer holds result/failure details without another workflow panel."
+      },
+      "first_run_semantics": "Generated source candidates and actual lightweight page;no native Root/Reader. Initial meanings are recommendations;reopened review is current state,not retained failed choices.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-stale",
+      "capture_pins": {
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/dark-stale/01_owner_failure_current_data_preserved.png": "f5c3abd69a82986490870123b222cb4e6d2dde3616cf9773278bd313198dc730",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/dark-stale/02_current_review_not_old_draft.png": "10bb7df41a1cc4bc95c8d262fd918fe99cabf849d5c4525ff94e1aa122ca138f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal controlled SegoeUI10;default dialog940x660,focused1000x800,lightweight page1100x900 and shared readers within1080p",
+      "answers": {
+        "purpose": "Review an owning apply failure and reopen current candidates without overwriting saved data.",
+        "terms": "Checked apply scope differs from selected hypothetical example;projection,incoming rejection and correction review have distinct effects.",
+        "next_action": "Read full footer details,then reopen Review Legacy Rule Intent and review fresh suggestions.",
+        "consequences": "Reading and Save Note do not classify rules;classification never edits confirmed Image Knowledge.",
+        "progress": "Held guide search shows scope/elapsed/indeterminate activity;physical return precedes explicit retry;slow synchronous storage is unqualified.",
+        "completion": "The failed migration has no completed restore operation;current records remain intact.",
+        "recovery": "Reading veto preserves choices;parent apply failure closes review and requires current-candidate reopen without old-draft rebase or blind uncertain retry.",
+        "primary_action": "Review Legacy Rule Intent after checking the owning error;the old dialog is already closed.",
+        "action_placement": "Existing table/example/footer retained;the example has enough space to show the chosen meaning explanation.",
+        "action_label_outcome": "Migrate returns exact checked choices for parent apply;restore names the eligible completed rule records.",
+        "action_reason": "Remove ambiguity about older rule behavior without changing confirmed facts or executing a model.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note remain separate from proposal/publication/restore.",
+        "keyboard_scaling": "Visible checkbox Space,combo End,F1 and Find/Return;normal controlled SegoeUI10 in dark/light within1080p;native DPI/accessibility remain open.",
+        "visual_clutter": "One secondary Help;existing compact table and readable example;footer holds result/failure details without another workflow panel."
+      },
+      "first_run_semantics": "Generated source candidates and actual lightweight page;no native Root/Reader. Initial meanings are recommendations;reopened review is current state,not retained failed choices.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light",
+      "capture_pins": {
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/light/01_migration_entry.png": "6e5af3ab4c75771d08795d6b895884e4d14bb86e1b3103dff6c38e9397a4aef7",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/light/02_subset_and_correction_example.png": "70faf9acf9d25c7470103aa5f93d4321fe7d5b9b14bc83d6f0b485f05c934e38",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/light/03_exact_intent_guide.png": "1717f8b44db1c3c49a85c6977a8e0c7b80b84b0601babc3f2bd873858a3b68e0",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/light/04_find_migration.png": "d114c68b8fafe81694ca25e86b7fd6f9825031555f44f0dbec7a91ec6a84e85c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal controlled SegoeUI10;default dialog940x660,focused1000x800,lightweight page1100x900 and shared readers within1080p",
+      "answers": {
+        "purpose": "Classify older rule meaning while preserving confirmed facts and separate storage authority.",
+        "terms": "Checked apply scope differs from selected hypothetical example;projection,incoming rejection and correction review have distinct effects.",
+        "next_action": "Review checked meanings,read if needed,then deliberately hand off;the parent reports its actual saved result.",
+        "consequences": "Reading and Save Note do not classify rules;classification never edits confirmed Image Knowledge.",
+        "progress": "Held guide search shows scope/elapsed/indeterminate activity;physical return precedes explicit retry;slow synchronous storage is unqualified.",
+        "completion": "One detached Accepted selection;canonical temporary parent save/readback and separate semantic restore.",
+        "recovery": "Reading veto preserves choices;parent apply failure closes review and requires current-candidate reopen without old-draft rebase or blind uncertain retry.",
+        "primary_action": "Migrate Checked Rules in review;separate parent restore confirmation for eligible completed records.",
+        "action_placement": "Existing table/example/footer retained;the example has enough space to show the chosen meaning explanation.",
+        "action_label_outcome": "Migrate returns exact checked choices for parent apply;restore names the eligible completed rule records.",
+        "action_reason": "Remove ambiguity about older rule behavior without changing confirmed facts or executing a model.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note remain separate from proposal/publication/restore.",
+        "keyboard_scaling": "Visible checkbox Space,combo End,F1 and Find/Return;normal controlled SegoeUI10 in dark/light within1080p;native DPI/accessibility remain open.",
+        "visual_clutter": "One secondary Help;existing compact table and readable example;footer holds result/failure details without another workflow panel."
+      },
+      "first_run_semantics": "Generated source candidates and actual lightweight page;no native Root/Reader. Initial meanings are recommendations;reopened review is current state,not retained failed choices.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-page",
+      "capture_pins": {
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/light-page/01_review_before_apply.png": "886ba2c16424ddfbf43c308a79c4efbf0397afda70a3642a61c0480eef688759",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/light-page/02_parent_saved_result.png": "2940931110c2003818a9dc5f76e14616a9bacd25e7d282e22f053088788f7338",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/light-page/03_restore_confirmation.png": "c91642293eeeeb67d190ccfccc85ae5441fa7fb507dc60020aacdff895c989f3",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/light-page/04_parent_restored_result.png": "41c8135e82835e25d062a18c5b3be1ac082a37a60a65ba3918e7745b32e17124",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/light-page/05_reopened_candidates.png": "6c7bc618fa31d0d56b5054654f9912f55d136dec7c9ba78ad323be3a016439b1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal controlled SegoeUI10;default dialog940x660,focused1000x800,lightweight page1100x900 and shared readers within1080p",
+      "answers": {
+        "purpose": "Classify older rule meaning while preserving confirmed facts and separate storage authority.",
+        "terms": "Checked apply scope differs from selected hypothetical example;projection,incoming rejection and correction review have distinct effects.",
+        "next_action": "Review checked meanings,read if needed,then deliberately hand off;the parent reports its actual saved result.",
+        "consequences": "Reading and Save Note do not classify rules;classification never edits confirmed Image Knowledge.",
+        "progress": "Held guide search shows scope/elapsed/indeterminate activity;physical return precedes explicit retry;slow synchronous storage is unqualified.",
+        "completion": "One detached Accepted selection;canonical temporary parent save/readback and separate semantic restore.",
+        "recovery": "Reading veto preserves choices;parent apply failure closes review and requires current-candidate reopen without old-draft rebase or blind uncertain retry.",
+        "primary_action": "Migrate Checked Rules in review;separate parent restore confirmation for eligible completed records.",
+        "action_placement": "Existing table/example/footer retained;the example has enough space to show the chosen meaning explanation.",
+        "action_label_outcome": "Migrate returns exact checked choices for parent apply;restore names the eligible completed rule records.",
+        "action_reason": "Remove ambiguity about older rule behavior without changing confirmed facts or executing a model.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note remain separate from proposal/publication/restore.",
+        "keyboard_scaling": "Visible checkbox Space,combo End,F1 and Find/Return;normal controlled SegoeUI10 in dark/light within1080p;native DPI/accessibility remain open.",
+        "visual_clutter": "One secondary Help;existing compact table and readable example;footer holds result/failure details without another workflow panel."
+      },
+      "first_run_semantics": "Generated source candidates and actual lightweight page;no native Root/Reader. Initial meanings are recommendations;reopened review is current state,not retained failed choices.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-reading",
+      "capture_pins": {
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/light-reading/01_failed_note.png": "80c009fba25736cfc02648c1b981a91465845b9f99839fa7a6d99c1558cb8b55",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/light-reading/02_wait_for_search_return.png": "640ea6debd8e81a2da92d68012ee1adc5b54f3f01eacba4510f55e26a35c2fc3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal controlled SegoeUI10;default dialog940x660,focused1000x800,lightweight page1100x900 and shared readers within1080p",
+      "answers": {
+        "purpose": "Read exact migration guidance and retain an unsaved/failed private note independently.",
+        "terms": "Checked apply scope differs from selected hypothetical example;projection,incoming rejection and correction review have distinct effects.",
+        "next_action": "Resolve/save the note,or wait for physical search return,then retry the owner action explicitly.",
+        "consequences": "Reading and Save Note do not classify rules;classification never edits confirmed Image Knowledge.",
+        "progress": "Held guide search shows scope/elapsed/indeterminate activity;physical return precedes explicit retry;slow synchronous storage is unqualified.",
+        "completion": "Reading saved/returned does not itself accept or apply migration.",
+        "recovery": "Reading veto preserves choices;parent apply failure closes review and requires current-candidate reopen without old-draft rebase or blind uncertain retry.",
+        "primary_action": "Save Note for a reading draft;Close waits for active search return.",
+        "action_placement": "Existing table/example/footer retained;the example has enough space to show the chosen meaning explanation.",
+        "action_label_outcome": "Migrate returns exact checked choices for parent apply;restore names the eligible completed rule records.",
+        "action_reason": "Remove ambiguity about older rule behavior without changing confirmed facts or executing a model.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note remain separate from proposal/publication/restore.",
+        "keyboard_scaling": "Visible checkbox Space,combo End,F1 and Find/Return;normal controlled SegoeUI10 in dark/light within1080p;native DPI/accessibility remain open.",
+        "visual_clutter": "One secondary Help;existing compact table and readable example;footer holds result/failure details without another workflow panel."
+      },
+      "first_run_semantics": "Generated source candidates and actual lightweight page;no native Root/Reader. Initial meanings are recommendations;reopened review is current state,not retained failed choices.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-second-store",
+      "capture_pins": {
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/light-second-store/01_owner_failure_current_data_preserved.png": "244894fe2fefee9d050510fc3ff7356be74a48c299f0aa73665fb76a57166e5c",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/light-second-store/02_current_review_not_old_draft.png": "6c7bc618fa31d0d56b5054654f9912f55d136dec7c9ba78ad323be3a016439b1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal controlled SegoeUI10;default dialog940x660,focused1000x800,lightweight page1100x900 and shared readers within1080p",
+      "answers": {
+        "purpose": "Review an owning apply failure and reopen current candidates without overwriting saved data.",
+        "terms": "Checked apply scope differs from selected hypothetical example;projection,incoming rejection and correction review have distinct effects.",
+        "next_action": "Read full footer details,then reopen Review Legacy Rule Intent and review fresh suggestions.",
+        "consequences": "Reading and Save Note do not classify rules;classification never edits confirmed Image Knowledge.",
+        "progress": "Held guide search shows scope/elapsed/indeterminate activity;physical return precedes explicit retry;slow synchronous storage is unqualified.",
+        "completion": "The failed migration has no completed restore operation;current records remain intact.",
+        "recovery": "Reading veto preserves choices;parent apply failure closes review and requires current-candidate reopen without old-draft rebase or blind uncertain retry.",
+        "primary_action": "Review Legacy Rule Intent after checking the owning error;the old dialog is already closed.",
+        "action_placement": "Existing table/example/footer retained;the example has enough space to show the chosen meaning explanation.",
+        "action_label_outcome": "Migrate returns exact checked choices for parent apply;restore names the eligible completed rule records.",
+        "action_reason": "Remove ambiguity about older rule behavior without changing confirmed facts or executing a model.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note remain separate from proposal/publication/restore.",
+        "keyboard_scaling": "Visible checkbox Space,combo End,F1 and Find/Return;normal controlled SegoeUI10 in dark/light within1080p;native DPI/accessibility remain open.",
+        "visual_clutter": "One secondary Help;existing compact table and readable example;footer holds result/failure details without another workflow panel."
+      },
+      "first_run_semantics": "Generated source candidates and actual lightweight page;no native Root/Reader. Initial meanings are recommendations;reopened review is current state,not retained failed choices.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-stale",
+      "capture_pins": {
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/light-stale/01_owner_failure_current_data_preserved.png": "92ccff39a321b2494c1e3df3b70619cb60e8ddbeb6909d4d6274e60a53d672e7",
+        ".tmp/lrn-full/intent-g24c1/visual08/captures/light-stale/02_current_review_not_old_draft.png": "6c7bc618fa31d0d56b5054654f9912f55d136dec7c9ba78ad323be3a016439b1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal controlled SegoeUI10;default dialog940x660,focused1000x800,lightweight page1100x900 and shared readers within1080p",
+      "answers": {
+        "purpose": "Review an owning apply failure and reopen current candidates without overwriting saved data.",
+        "terms": "Checked apply scope differs from selected hypothetical example;projection,incoming rejection and correction review have distinct effects.",
+        "next_action": "Read full footer details,then reopen Review Legacy Rule Intent and review fresh suggestions.",
+        "consequences": "Reading and Save Note do not classify rules;classification never edits confirmed Image Knowledge.",
+        "progress": "Held guide search shows scope/elapsed/indeterminate activity;physical return precedes explicit retry;slow synchronous storage is unqualified.",
+        "completion": "The failed migration has no completed restore operation;current records remain intact.",
+        "recovery": "Reading veto preserves choices;parent apply failure closes review and requires current-candidate reopen without old-draft rebase or blind uncertain retry.",
+        "primary_action": "Review Legacy Rule Intent after checking the owning error;the old dialog is already closed.",
+        "action_placement": "Existing table/example/footer retained;the example has enough space to show the chosen meaning explanation.",
+        "action_label_outcome": "Migrate returns exact checked choices for parent apply;restore names the eligible completed rule records.",
+        "action_reason": "Remove ambiguity about older rule behavior without changing confirmed facts or executing a model.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note remain separate from proposal/publication/restore.",
+        "keyboard_scaling": "Visible checkbox Space,combo End,F1 and Find/Return;normal controlled SegoeUI10 in dark/light within1080p;native DPI/accessibility remain open.",
+        "visual_clutter": "One secondary Help;existing compact table and readable example;footer holds result/failure details without another workflow panel."
+      },
+      "first_run_semantics": "Generated source candidates and actual lightweight page;no native Root/Reader. Initial meanings are recommendations;reopened review is current state,not retained failed choices.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-reading",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured stock closing-after-search-return scope,elapsed0s and moving unknown-total activity",
+      "phase_scope_before_wait": "All local Help guides,not migration execution",
+      "elapsed_evidence": "Monotonic source elapsed0s captured during the bounded held worker",
+      "activity_evidence": "Stock moving indeterminate indicator while actual worker awaits explicit release",
+      "responsiveness": "tests/test_learning_rule_intent_ui.py::test_failed_note_and_physical_search_return_require_deliberate_retry",
+      "cancellation": "tests/test_learning_rule_intent_ui.py::test_failed_note_and_physical_search_return_require_deliberate_retry",
+      "failure_retry": "tests/test_learning_rule_intent_ui.py::test_failed_note_and_physical_search_return_require_deliberate_retry",
+      "completion": "tests/test_learning_rule_intent_ui.py::test_failed_note_and_physical_search_return_require_deliberate_retry"
+    },
+    {
+      "name": "light-reading",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured stock closing-after-search-return scope,elapsed0s and moving unknown-total activity",
+      "phase_scope_before_wait": "All local Help guides,not migration execution",
+      "elapsed_evidence": "Monotonic source elapsed0s captured during the bounded held worker",
+      "activity_evidence": "Stock moving indeterminate indicator while actual worker awaits explicit release",
+      "responsiveness": "tests/test_learning_rule_intent_ui.py::test_failed_note_and_physical_search_return_require_deliberate_retry",
+      "cancellation": "tests/test_learning_rule_intent_ui.py::test_failed_note_and_physical_search_return_require_deliberate_retry",
+      "failure_retry": "tests/test_learning_rule_intent_ui.py::test_failed_note_and_physical_search_return_require_deliberate_retry",
+      "completion": "tests/test_learning_rule_intent_ui.py::test_failed_note_and_physical_search_return_require_deliberate_retry"
+    }
+  ],
+  "untested_states": [
+    "Actual user rules/Knowledge/images and native Root/Reader/admission/first-write/host/concurrent recovery excluded;retained fixtures untouched",
+    "Native DPI/fonts/accessibility,independent novice comprehension,real-candidate scale,slow synchronous storage and packages unqualified",
+    "Global journeys/fullLRN/G/H/remaining contexts/repair and source/private completeness/export/deploy/push/CI remain incomplete;C3A/G16 held"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic;no independent novice study",
+    "finding": "Accept frozen C1 temporary migration-reading/proposal/parent-save scope only;global native/package/human/fullLRN remain incomplete",
+    "report_pins": {
+      "docs/patches/LRN-01G24C1-review.md": "897f60541183201462de161ee8cdfd113b636b22955565e9c906ecdcfbdce48e"
+    },
+    "reviewed_pins_sha256": "44f3f4a10c02177d36e74c097d124758f99245d71eb89b326c8b24e946e58c31"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G24C1-execution.json": "b831284eb3413933c3956fbd80927d7d0541d7e71c4f798fe6bec9861e240a64"
+  }
+}

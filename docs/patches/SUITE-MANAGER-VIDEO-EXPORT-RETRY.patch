@@ -1,0 +1,15 @@
+--- a/qt_app/video_generation_dialog.py
++++ b/qt_app/video_generation_dialog.py
+@@ -658,6 +658,12 @@
+             self._task_label = ""
+             self._task_cancelable = False
+             message = str(error)
++            if label == "Export video draft":
++                message = (
++                    "The draft copy could not be exported. Your draft is still open. "
++                    "Choose Export Draft Copy again and select a new filename."
++                    f"\n\n{error}"
++                )
+             if label == "Preview isolated Comfy setup":
+                 for role, name in (("transformer", "transformer"),
+                                    ("text_encoder", "text encoder"),

@@ -1,0 +1,94 @@
+{
+  "owner": "REL-02P1AB",
+  "boundary": "BUG-316 existing Manager runtime-declaration correction delivery only;no fresh compile/import/native execution",
+  "evidence_pins": {
+    "dist\\candidates\\v0.5.1-alpha.1\\8fae47cb\\PUBLICATION-VERIFIED.json": "cbe316e394f0808c9182d80df26bc3efba256565811b803a3906adab83ccefe3",
+    "dist\\candidates\\v0.5.1-alpha.1\\8fae47cb\\SuiteManager-0.5.1-alpha.1-windows-x64.zip": "93b98759418a0e16d292ee9bd30d08a91b00ef9ace90dd929076267fb2cbd077",
+    "dist\\candidates\\v0.5.1-alpha.1\\8fae47cb\\SuiteManager-source-0.5.1-alpha.1.zip": "104ab34a0f3e68f5a5d08866598d3db750aa79003f7dfbc95c919a4fea448cf3",
+    "docs/MANAGER_GITHUB_READINESS_2026-10-17.md": "badf3cd4d5fe6a5a40a914f6e447f9428c45291cd6945c32b076185f3542c32f",
+    "docs/CURRENT_RELEASE_HANDOFF.md": "2e3c9397b8bf3066dd95ad1092678b325807c417c91e5839a41cd67c712684d0",
+    "docs/BUG_BACKLOG.md": "08f324337d46ed7a0088c919fa4d03f2c728c98e3cb13e47f633a8a68bd3b16f"
+  },
+  "component": "collectigen.suite-manager",
+  "software_version": "0.5.1-alpha.1",
+  "source_commit": "8fae47cbc41cd01b0ed2ec3128a36db4495952e7",
+  "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.5.1-alpha.1",
+  "release_id": 416550398,
+  "assets": {
+    "SuiteManager-0.5.1-alpha.1-windows-x64.zip": {
+      "id": 653865164,
+      "name": "SuiteManager-0.5.1-alpha.1-windows-x64.zip",
+      "size": 132656805,
+      "digest": "sha256:93b98759418a0e16d292ee9bd30d08a91b00ef9ace90dd929076267fb2cbd077",
+      "browser_download_url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip"
+    },
+    "SuiteManager-source-0.5.1-alpha.1.zip": {
+      "id": 653866041,
+      "name": "SuiteManager-source-0.5.1-alpha.1.zip",
+      "size": 6196157,
+      "digest": "sha256:104ab34a0f3e68f5a5d08866598d3db750aa79003f7dfbc95c919a4fea448cf3",
+      "browser_download_url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-source-0.5.1-alpha.1.zip"
+    }
+  },
+  "declaration": {
+    "runtime_file_count": 789,
+    "runtime_manifest_sha256": "bd8ed62da28edb13f4265f641bb3e1acd2efe39b35f7ce0d5e79cf5b54e482f9",
+    "finite_descriptor_sha256": "26e010ee12ab7ee3aac4f2b4fda45653546bcd0bcbc2367d721c46a0b3ef14ee",
+    "excluded_runtime_and_finite_paths": [
+      "core/app_state.py",
+      "qt_app/main_window.py",
+      "qt_app/review_page.py"
+    ],
+    "retained_public_source_sha256": {
+      "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2",
+      "qt_app/main_window.py": "b1ea51072fee7fcac439a7a2e75baf61902ef3470394a766b96dd58831e24865",
+      "qt_app/review_page.py": "1ea6cb3e5933f99952f8a6ae678e2d18c3c6f98166ef3883cdd44aba8f1f01b4"
+    },
+    "packaged_manifest_members": [
+      "SuiteManager/Apps/Manager/current/_internal/suite_core/manager/MODULE_MANIFEST.json",
+      "SuiteManager/_bootstrap/suite_core/manager/MODULE_MANIFEST.json"
+    ],
+    "both_packaged_manifests_exact_to_source": true
+  },
+  "observations": [
+    "Both exact local published ZIPs match the retained anonymous publication digests. The source manifest declares789 runtime files;the Manager and bootstrap copies inside the runtime ZIP are byte-identical to it.",
+    "core/app_state.py,qt_app/main_window.py,qt_app/review_page.py are absent from Manager runtime_files and finite source_rows,while present in the public source allowlist and ZIP. This directly discriminates the BUG316 declaration contradiction without widening executable scope.",
+    "This does not prove those modules are absent from every compiled binary or requalify import closure. Original V17 bounded AST,104 affected checks and stock Manager/bootstrap closure/origin/binding evidence retain their original identities and limits;no old failed build is relabeled.",
+    "The later Manager0.5.1 publication and fresh Reader0.3.1 handoff remain separate evidence levels. Manager signing/self-update was not performed;legacy update/rollback,full-host Review and broader journeys remain unqualified.",
+    "Current private Manager declarations are not adopted or repinned. No private dirty source was exported. Existing retained README verification is reused unchanged;no release or links changed and no current network availability claim is made."
+  ],
+  "original_qualification": "Keep BUG316 canonical Fixed-awaiting-verification and ALPHA01/suite parent criteria unchanged. Record existing published correction only;full-host Review execution,legacy Manager update/rollback,Manager self-update and broader native/New User/clean-machine/DPI acceptance are not established.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1AB-BUG316-existing-delivery.json"
+    ],
+    "scope": "five-path documentation/index only;affected BUG316 delivery row gains exact published provenance and bounded next action",
+    "checks": "two approved ZIP hashes;source/runtime manifest byte parity;three excluded finite/runtime rows with public-source preservation;three Markdown audits;grouped inverses;row-only semantic delta/count/status preservation;cached diff/postcommit readback",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "Any compile/import/source change,sign/build/feed/native/Root/Reader or actual fixture/data operation retains original owning gates and is excluded"
+  },
+  "selection": {
+    "active_owner": "Other inspected CollectiGen chat idle;no duplicate active implementation",
+    "priority": "BUG295 conversion and BUG298/294 native discriminators remain held. SUITE08C relay,SUITE10B immutable source/actor and FLOW01B1S native-shell recovery remain exact item blockers;C3A no-probe boundary unchanged.",
+    "selected": "Independent BUG316 exact published declaration intake;BUG317 prior delivery checkpoint reused,not repeated"
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Keep the separately packaged Manager executable scope honest through its existing manifest/build owners while preserving legitimate full-host source,test use and legacy recovery exclusions without duplicate binaries.",
+  "not_executed": [
+    "No source edits,imports,application tests,UI inspection or compilation",
+    "No native/Root/Reader/C3A/probe or retained fixture access",
+    "No actual/private/default/Local Only data access",
+    "No signing,download,push,release,feed or live activation",
+    "No repeated settled build/native/publication/README campaigns"
+  ],
+  "next_action": "REL-02P1: inspect BUG315 optional-content poll enrollment guard against its actual shipped Reader source/package if dependency-safe;preserve original broader UI/frozen/native criteria and do not repeat BUG316/317 or C3A campaigns.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and retained publication/handoff evidence pins pass. No application checks needed for unchanged-runtime delivery reconciliation."
+}

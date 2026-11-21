@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "known-model-folders",
+  "status": "partial",
+  "source_pins": {
+    "qt_app/model_import_plan_dialog.py": "4727796c692c8d524f2511ea7489b23aa17eae535d247f3a7187138568a9e6eb",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "core/model_folder_discovery.py": "9007b8e699757d5eafe88fba6809112b1a2618a29c4c0e118515e3795ba5a444",
+    "tests/test_learning_known_folders_admission_ui.py": "2e41e5d077e57529b45c31bdbecfc302cba72f4dc24f2baf19ffdd7f69687a67",
+    "tests/test_learning_models_reject_consent_ui.py": "e0617dc6866de16247c507a1f49bb75589e9ba14574a1638b29c62cccf006803",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "qt_app/model_workspace_dialog.py": "dfcb33cbd23f0b9835d95d7e3bfb57dd695b5d56d24f595e7c8404172cda5ad4",
+    "qt_app/help_content.py": "06cd9ab19e860820955aae3d88cd7708bf608931497daf0150e1a44220956e56",
+    "qt_app/learning_help_search.py": "61cc08471a66b24617d5c7c2eb875f72d2a1bef63c9266bbe4ccc85b76880201",
+    "resources/learning/bundled_topics.json": "344acad7403cc0378e40691fa89a4ff556962646e2479a8f227e60a90f8914e6",
+    "tests/test_learning_known_folder_guidance_ui.py": "6dd58e630cdc09a9409fcd3a88924a3100d648d3cfcf70803f255327f8ea105a",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "tools/qt_test_support.py": "fb75f6e78660356dfec06750fb30cbea44020c97b0988b58b850456669ee9b14"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g67b2a/visual02/captures/dark-folders/01_captured_source.png": "dbb1f5f1b377cc3aabaa91969232f45559afcd9214b05de5a44972e0a4b1e89b",
+    ".tmp/lrn-full/g67b2a/visual02/captures/dark-folders/02_help.png": "5e11a105abea5e3d2eb5a57f0bfc266f7d626e3850b9f8d20847db1b10fb4b43",
+    ".tmp/lrn-full/g67b2a/visual02/captures/dark-folders/03_article.png": "301f9e393317ab8331eabfd629decf930d6b07d98ed9a26bda8f9f61ed8ab31d",
+    ".tmp/lrn-full/g67b2a/visual02/captures/dark-folders/03_article_scroll_00.png": "0bd719c84cfa6892ce5ea64231436b30d1955dfbcdd9991c7a05d336e5dcbafa",
+    ".tmp/lrn-full/g67b2a/visual02/captures/dark-folders/04_find.png": "d0d1d6d17e8506a8ddf065b9b9162c7b6ef67558a544b5ba1573e69fd4966d96",
+    ".tmp/lrn-full/g67b2a/visual02/captures/dark-folders/05_library.png": "6514bc3ee5c790574d5c937c90c91c9241782676ff0a22f9a334532aef878233",
+    ".tmp/lrn-full/g67b2a/visual02/captures/light-folders/01_captured_source.png": "5bc6f062ecb720a6fc3e9c745826ae5dddcfa8788f1d9439d7fd1c192b44a7e6",
+    ".tmp/lrn-full/g67b2a/visual02/captures/light-folders/02_help.png": "41bd7fad0d30affae2d3c172de04db2ab5bab1365f4d6c0d5b9d361b9e279bd4",
+    ".tmp/lrn-full/g67b2a/visual02/captures/light-folders/03_article.png": "16e3777dbec186db14313fe185d83a83beebb70976bc760038ad214027419426",
+    ".tmp/lrn-full/g67b2a/visual02/captures/light-folders/03_article_scroll_00.png": "fd0c61d2f630c9f1ddff95e49f9544682f711347de0f64a275218fd3c787832a",
+    ".tmp/lrn-full/g67b2a/visual02/captures/light-folders/04_find.png": "53a92eb722bfd82ee31542e0a498769aac8259ad0240cc6243d9d6b38462b5e9",
+    ".tmp/lrn-full/g67b2a/visual02/captures/light-folders/05_library.png": "103b8c89951a1b83fad69f7361963b3efaa4c474f341f7dfb1be5daa2fd7d640",
+    ".tmp/lrn-full/g67b2a/visual01/captures/dark-empty-hold/01_empty.png": "646d2714df6431540d9182376b1d4626788a81733e2af72e711a3ba1913975c0",
+    ".tmp/lrn-full/g67b2a/visual01/captures/dark-empty-hold/02_original_hold.png": "659d079584f1b2d1e65f5e4189c3b2d86fccb5bf589bb7b0a3b52561d1a9aae8",
+    ".tmp/lrn-full/g67b2a/visual01/captures/dark-empty-hold/03_close_pending.png": "4c9d57593251adefc492c22afd7f00f6f5af9cd709851f320e7997ece34eaf63",
+    ".tmp/lrn-full/g67b2a/visual01/captures/light-empty-hold/01_empty.png": "444c6ff0c871b0c18a91c2ba90e0bb01c08e5974c075615e50dd02ed62258a4d",
+    ".tmp/lrn-full/g67b2a/visual01/captures/light-empty-hold/02_original_hold.png": "3c784ff01c7eb7af10d98f67e0574284ecedce207488ef55fe31658eb2767c2e",
+    ".tmp/lrn-full/g67b2a/visual01/captures/light-empty-hold/03_close_pending.png": "be841ba3d00f7c80dce334e726b473a3fbb9bb39e1485f30f5f07284998173e0",
+    ".tmp/lrn-full/g67b2a/visual01/captures/dark-empty-hold/geometry.jsonl": "a79dc5f608944847bec93f309291adaf346a867a738e527dd6794b3dd319e97c",
+    ".tmp/lrn-full/g67b2a/visual01/captures/light-empty-hold/geometry.jsonl": "54495bf9dacacc581bb6c038f3a659b6eb5f834d16a735136223da29a770158b",
+    ".tmp/lrn-full/g67b2a/visual02/captures/dark-folders/geometry.jsonl": "96d9390f15ad890f19bc3f749c1bf72cdb8dbaf35d16a48fd733001e2201546d",
+    ".tmp/lrn-full/g67b2a/visual02/captures/light-folders/geometry.jsonl": "d4817b6da57c3c84b08598209ba244de2677e26f5b0fb0d6c85f76b0588ae7fa",
+    ".tmp/lrn-full/g67b2a/reuse-proof.json": "faa57e0a500761059603ef14b7821a7b574172321df000d5f04b625cf9758fae",
+    ".tmp/lrn-full/g67b2a/visual-review.json": "fa40834d3f1cd5281a5e0384eb3c81db32412efb54f231018a4fec0329718292"
+  },
+  "states": [
+    {
+      "name": "captured-source",
+      "capture_pins": {
+        ".tmp/lrn-full/g67b2a/visual02/captures/dark-folders/01_captured_source.png": "dbb1f5f1b377cc3aabaa91969232f45559afcd9214b05de5a44972e0a4b1e89b",
+        ".tmp/lrn-full/g67b2a/visual02/captures/light-folders/01_captured_source.png": "5bc6f062ecb720a6fc3e9c745826ae5dddcfa8788f1d9439d7fd1c192b44a7e6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets,Segoe UI10,dark/light;1000x700 folder,1000x840 article,960x680 library logical clients. PNGs reflect current device scale;native frame/DPI/physical1080p fit not inferred.",
+      "answers": {
+        "purpose": "Choose one recorded source folder for the separate Models preview,with source provenance and registration/import decisions distinct.",
+        "terms": "Saved Setup/index roots and inventory captured by an import plan are recorded settings,not verified folder contents or model identities.",
+        "next_action": "Select a recorded folder and Preview,or choose an explicit setup/browse/read recovery. On reading refusal,save/discard private notes as intended and deliberately retry.",
+        "consequences": "Source read checks settings only;preview and registration/import approval stay separate. Calling a dialog completion does not dispatch unless actual current acceptance succeeds.",
+        "progress": "Unknown original startup is an attention hold with Stop Read,not healthy running progress. Normal elapsed/activity and physical drain remain unqualified.",
+        "completion": "Stock Learning reading can refuse decisions. Only actual Accepted handoff with a current visible idle owner dispatches once;no automatic replay.",
+        "recovery": "Keep original uncertain task/observer;Stop requests its canonical cancellation. Reload/setup deliberately repair stale context;preview still requires the current cached source token and owning source checks.",
+        "primary_action": "Preview Selected Folder is the existing primary action when a usable row is selected;empty/held states disable it.",
+        "action_placement": "Help beside the source explanation;provenance below the list;source/recovery actions separate from bottom Preview/Back. Standard reading dialogs retain their own controls.",
+        "action_label_outcome": "Preview names the next review,not registration. Captured route heading names import-plan folders;empty/held text states available recovery or original wait.",
+        "action_reason": "Preserve source context and private reading notes before another workflow starts.",
+        "secondary_distinction": "Connected-read choice hidden for captured inventory;setup/reload/browse remain explicit secondary choices. No independent model Save or execution authority added.",
+        "keyboard_scaling": "F1 and article Ctrl+F plus visible mouse/Return path exercised. Full keyboard/accessibility/native scale matrix unverified.",
+        "visual_clutter": "Existing layout retained;one contextual Help button and honest held details. Stock article/library controls provide advanced navigation without adding settings to the folder list."
+      },
+      "first_run_semantics": "Recorded source is not verified model content. Reading notes can hold a decision;source preview and registration/import effects require their own deliberate workflow.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "help",
+      "capture_pins": {
+        ".tmp/lrn-full/g67b2a/visual02/captures/dark-folders/02_help.png": "5e11a105abea5e3d2eb5a57f0bfc266f7d626e3850b9f8d20847db1b10fb4b43",
+        ".tmp/lrn-full/g67b2a/visual02/captures/light-folders/02_help.png": "41bd7fad0d30affae2d3c172de04db2ab5bab1365f4d6c0d5b9d361b9e279bd4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets,Segoe UI10,dark/light;1000x700 folder,1000x840 article,960x680 library logical clients. PNGs reflect current device scale;native frame/DPI/physical1080p fit not inferred.",
+      "answers": {
+        "purpose": "Choose one recorded source folder for the separate Models preview,with source provenance and registration/import decisions distinct.",
+        "terms": "Saved Setup/index roots and inventory captured by an import plan are recorded settings,not verified folder contents or model identities.",
+        "next_action": "Select a recorded folder and Preview,or choose an explicit setup/browse/read recovery. On reading refusal,save/discard private notes as intended and deliberately retry.",
+        "consequences": "Source read checks settings only;preview and registration/import approval stay separate. Calling a dialog completion does not dispatch unless actual current acceptance succeeds.",
+        "progress": "Unknown original startup is an attention hold with Stop Read,not healthy running progress. Normal elapsed/activity and physical drain remain unqualified.",
+        "completion": "Stock Learning reading can refuse decisions. Only actual Accepted handoff with a current visible idle owner dispatches once;no automatic replay.",
+        "recovery": "Keep original uncertain task/observer;Stop requests its canonical cancellation. Reload/setup deliberately repair stale context;preview still requires the current cached source token and owning source checks.",
+        "primary_action": "Preview Selected Folder is the existing primary action when a usable row is selected;empty/held states disable it.",
+        "action_placement": "Help beside the source explanation;provenance below the list;source/recovery actions separate from bottom Preview/Back. Standard reading dialogs retain their own controls.",
+        "action_label_outcome": "Preview names the next review,not registration. Captured route heading names import-plan folders;empty/held text states available recovery or original wait.",
+        "action_reason": "Preserve source context and private reading notes before another workflow starts.",
+        "secondary_distinction": "Connected-read choice hidden for captured inventory;setup/reload/browse remain explicit secondary choices. No independent model Save or execution authority added.",
+        "keyboard_scaling": "F1 and article Ctrl+F plus visible mouse/Return path exercised. Full keyboard/accessibility/native scale matrix unverified.",
+        "visual_clutter": "Existing layout retained;one contextual Help button and honest held details. Stock article/library controls provide advanced navigation without adding settings to the folder list."
+      },
+      "first_run_semantics": "Recorded source is not verified model content. Reading notes can hold a decision;source preview and registration/import effects require their own deliberate workflow.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "article-and-find",
+      "capture_pins": {
+        ".tmp/lrn-full/g67b2a/visual02/captures/dark-folders/03_article.png": "301f9e393317ab8331eabfd629decf930d6b07d98ed9a26bda8f9f61ed8ab31d",
+        ".tmp/lrn-full/g67b2a/visual02/captures/dark-folders/03_article_scroll_00.png": "0bd719c84cfa6892ce5ea64231436b30d1955dfbcdd9991c7a05d336e5dcbafa",
+        ".tmp/lrn-full/g67b2a/visual02/captures/dark-folders/04_find.png": "d0d1d6d17e8506a8ddf065b9b9162c7b6ef67558a544b5ba1573e69fd4966d96",
+        ".tmp/lrn-full/g67b2a/visual02/captures/light-folders/03_article.png": "16e3777dbec186db14313fe185d83a83beebb70976bc760038ad214027419426",
+        ".tmp/lrn-full/g67b2a/visual02/captures/light-folders/03_article_scroll_00.png": "fd0c61d2f630c9f1ddff95e49f9544682f711347de0f64a275218fd3c787832a",
+        ".tmp/lrn-full/g67b2a/visual02/captures/light-folders/04_find.png": "53a92eb722bfd82ee31542e0a498769aac8259ad0240cc6243d9d6b38462b5e9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets,Segoe UI10,dark/light;1000x700 folder,1000x840 article,960x680 library logical clients. PNGs reflect current device scale;native frame/DPI/physical1080p fit not inferred.",
+      "answers": {
+        "purpose": "Choose one recorded source folder for the separate Models preview,with source provenance and registration/import decisions distinct.",
+        "terms": "Saved Setup/index roots and inventory captured by an import plan are recorded settings,not verified folder contents or model identities.",
+        "next_action": "Select a recorded folder and Preview,or choose an explicit setup/browse/read recovery. On reading refusal,save/discard private notes as intended and deliberately retry.",
+        "consequences": "Source read checks settings only;preview and registration/import approval stay separate. Calling a dialog completion does not dispatch unless actual current acceptance succeeds.",
+        "progress": "Unknown original startup is an attention hold with Stop Read,not healthy running progress. Normal elapsed/activity and physical drain remain unqualified.",
+        "completion": "Stock Learning reading can refuse decisions. Only actual Accepted handoff with a current visible idle owner dispatches once;no automatic replay.",
+        "recovery": "Keep original uncertain task/observer;Stop requests its canonical cancellation. Reload/setup deliberately repair stale context;preview still requires the current cached source token and owning source checks.",
+        "primary_action": "Preview Selected Folder is the existing primary action when a usable row is selected;empty/held states disable it.",
+        "action_placement": "Help beside the source explanation;provenance below the list;source/recovery actions separate from bottom Preview/Back. Standard reading dialogs retain their own controls.",
+        "action_label_outcome": "Preview names the next review,not registration. Captured route heading names import-plan folders;empty/held text states available recovery or original wait.",
+        "action_reason": "Preserve source context and private reading notes before another workflow starts.",
+        "secondary_distinction": "Connected-read choice hidden for captured inventory;setup/reload/browse remain explicit secondary choices. No independent model Save or execution authority added.",
+        "keyboard_scaling": "F1 and article Ctrl+F plus visible mouse/Return path exercised. Full keyboard/accessibility/native scale matrix unverified.",
+        "visual_clutter": "Existing layout retained;one contextual Help button and honest held details. Stock article/library controls provide advanced navigation without adding settings to the folder list."
+      },
+      "first_run_semantics": "Recorded source is not verified model content. Reading notes can hold a decision;source preview and registration/import effects require their own deliberate workflow.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "library-return",
+      "capture_pins": {
+        ".tmp/lrn-full/g67b2a/visual02/captures/dark-folders/05_library.png": "6514bc3ee5c790574d5c937c90c91c9241782676ff0a22f9a334532aef878233",
+        ".tmp/lrn-full/g67b2a/visual02/captures/light-folders/05_library.png": "103b8c89951a1b83fad69f7361963b3efaa4c474f341f7dfb1be5daa2fd7d640"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets,Segoe UI10,dark/light;1000x700 folder,1000x840 article,960x680 library logical clients. PNGs reflect current device scale;native frame/DPI/physical1080p fit not inferred.",
+      "answers": {
+        "purpose": "Choose one recorded source folder for the separate Models preview,with source provenance and registration/import decisions distinct.",
+        "terms": "Saved Setup/index roots and inventory captured by an import plan are recorded settings,not verified folder contents or model identities.",
+        "next_action": "Select a recorded folder and Preview,or choose an explicit setup/browse/read recovery. On reading refusal,save/discard private notes as intended and deliberately retry.",
+        "consequences": "Source read checks settings only;preview and registration/import approval stay separate. Calling a dialog completion does not dispatch unless actual current acceptance succeeds.",
+        "progress": "Unknown original startup is an attention hold with Stop Read,not healthy running progress. Normal elapsed/activity and physical drain remain unqualified.",
+        "completion": "Stock Learning reading can refuse decisions. Only actual Accepted handoff with a current visible idle owner dispatches once;no automatic replay.",
+        "recovery": "Keep original uncertain task/observer;Stop requests its canonical cancellation. Reload/setup deliberately repair stale context;preview still requires the current cached source token and owning source checks.",
+        "primary_action": "Preview Selected Folder is the existing primary action when a usable row is selected;empty/held states disable it.",
+        "action_placement": "Help beside the source explanation;provenance below the list;source/recovery actions separate from bottom Preview/Back. Standard reading dialogs retain their own controls.",
+        "action_label_outcome": "Preview names the next review,not registration. Captured route heading names import-plan folders;empty/held text states available recovery or original wait.",
+        "action_reason": "Preserve source context and private reading notes before another workflow starts.",
+        "secondary_distinction": "Connected-read choice hidden for captured inventory;setup/reload/browse remain explicit secondary choices. No independent model Save or execution authority added.",
+        "keyboard_scaling": "F1 and article Ctrl+F plus visible mouse/Return path exercised. Full keyboard/accessibility/native scale matrix unverified.",
+        "visual_clutter": "Existing layout retained;one contextual Help button and honest held details. Stock article/library controls provide advanced navigation without adding settings to the folder list."
+      },
+      "first_run_semantics": "Recorded source is not verified model content. Reading notes can hold a decision;source preview and registration/import effects require their own deliberate workflow.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "empty",
+      "capture_pins": {
+        ".tmp/lrn-full/g67b2a/visual01/captures/dark-empty-hold/01_empty.png": "646d2714df6431540d9182376b1d4626788a81733e2af72e711a3ba1913975c0",
+        ".tmp/lrn-full/g67b2a/visual01/captures/light-empty-hold/01_empty.png": "444c6ff0c871b0c18a91c2ba90e0bb01c08e5974c075615e50dd02ed62258a4d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets,Segoe UI10,dark/light;1000x700 folder,1000x840 article,960x680 library logical clients. PNGs reflect current device scale;native frame/DPI/physical1080p fit not inferred.",
+      "answers": {
+        "purpose": "Choose one recorded source folder for the separate Models preview,with source provenance and registration/import decisions distinct.",
+        "terms": "Saved Setup/index roots and inventory captured by an import plan are recorded settings,not verified folder contents or model identities.",
+        "next_action": "Select a recorded folder and Preview,or choose an explicit setup/browse/read recovery. On reading refusal,save/discard private notes as intended and deliberately retry.",
+        "consequences": "Source read checks settings only;preview and registration/import approval stay separate. Calling a dialog completion does not dispatch unless actual current acceptance succeeds.",
+        "progress": "Unknown original startup is an attention hold with Stop Read,not healthy running progress. Normal elapsed/activity and physical drain remain unqualified.",
+        "completion": "Stock Learning reading can refuse decisions. Only actual Accepted handoff with a current visible idle owner dispatches once;no automatic replay.",
+        "recovery": "Keep original uncertain task/observer;Stop requests its canonical cancellation. Reload/setup deliberately repair stale context;preview still requires the current cached source token and owning source checks.",
+        "primary_action": "Preview Selected Folder is the existing primary action when a usable row is selected;empty/held states disable it.",
+        "action_placement": "Help beside the source explanation;provenance below the list;source/recovery actions separate from bottom Preview/Back. Standard reading dialogs retain their own controls.",
+        "action_label_outcome": "Preview names the next review,not registration. Captured route heading names import-plan folders;empty/held text states available recovery or original wait.",
+        "action_reason": "Preserve source context and private reading notes before another workflow starts.",
+        "secondary_distinction": "Connected-read choice hidden for captured inventory;setup/reload/browse remain explicit secondary choices. No independent model Save or execution authority added.",
+        "keyboard_scaling": "F1 and article Ctrl+F plus visible mouse/Return path exercised. Full keyboard/accessibility/native scale matrix unverified.",
+        "visual_clutter": "Existing layout retained;one contextual Help button and honest held details. Stock article/library controls provide advanced navigation without adding settings to the folder list."
+      },
+      "first_run_semantics": "Recorded source is not verified model content. Reading notes can hold a decision;source preview and registration/import effects require their own deliberate workflow.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "original-hold-and-close",
+      "capture_pins": {
+        ".tmp/lrn-full/g67b2a/visual01/captures/dark-empty-hold/02_original_hold.png": "659d079584f1b2d1e65f5e4189c3b2d86fccb5bf589bb7b0a3b52561d1a9aae8",
+        ".tmp/lrn-full/g67b2a/visual01/captures/dark-empty-hold/03_close_pending.png": "4c9d57593251adefc492c22afd7f00f6f5af9cd709851f320e7997ece34eaf63",
+        ".tmp/lrn-full/g67b2a/visual01/captures/light-empty-hold/02_original_hold.png": "3c784ff01c7eb7af10d98f67e0574284ecedce207488ef55fe31658eb2767c2e",
+        ".tmp/lrn-full/g67b2a/visual01/captures/light-empty-hold/03_close_pending.png": "be841ba3d00f7c80dce334e726b473a3fbb9bb39e1485f30f5f07284998173e0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets,Segoe UI10,dark/light;1000x700 folder,1000x840 article,960x680 library logical clients. PNGs reflect current device scale;native frame/DPI/physical1080p fit not inferred.",
+      "answers": {
+        "purpose": "Choose one recorded source folder for the separate Models preview,with source provenance and registration/import decisions distinct.",
+        "terms": "Saved Setup/index roots and inventory captured by an import plan are recorded settings,not verified folder contents or model identities.",
+        "next_action": "Select a recorded folder and Preview,or choose an explicit setup/browse/read recovery. On reading refusal,save/discard private notes as intended and deliberately retry.",
+        "consequences": "Source read checks settings only;preview and registration/import approval stay separate. Calling a dialog completion does not dispatch unless actual current acceptance succeeds.",
+        "progress": "Unknown original startup is an attention hold with Stop Read,not healthy running progress. Normal elapsed/activity and physical drain remain unqualified.",
+        "completion": "Stock Learning reading can refuse decisions. Only actual Accepted handoff with a current visible idle owner dispatches once;no automatic replay.",
+        "recovery": "Keep original uncertain task/observer;Stop requests its canonical cancellation. Reload/setup deliberately repair stale context;preview still requires the current cached source token and owning source checks.",
+        "primary_action": "Preview Selected Folder is the existing primary action when a usable row is selected;empty/held states disable it.",
+        "action_placement": "Help beside the source explanation;provenance below the list;source/recovery actions separate from bottom Preview/Back. Standard reading dialogs retain their own controls.",
+        "action_label_outcome": "Preview names the next review,not registration. Captured route heading names import-plan folders;empty/held text states available recovery or original wait.",
+        "action_reason": "Preserve source context and private reading notes before another workflow starts.",
+        "secondary_distinction": "Connected-read choice hidden for captured inventory;setup/reload/browse remain explicit secondary choices. No independent model Save or execution authority added.",
+        "keyboard_scaling": "F1 and article Ctrl+F plus visible mouse/Return path exercised. Full keyboard/accessibility/native scale matrix unverified.",
+        "visual_clutter": "Existing layout retained;one contextual Help button and honest held details. Stock article/library controls provide advanced navigation without adding settings to the folder list."
+      },
+      "first_run_semantics": "Recorded source is not verified model content. Reading notes can hold a decision;source preview and registration/import effects require their own deliberate workflow.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "A introduces no new delayed work. Source tests record task submission but never execute connected reads or preview checks;attention states inject original memory actors. B2B owns normal read/check activity,elapsed/cancellation feedback and its delayed-state checks.",
+  "untested_states": [
+    "Normal Models entry,actual source reads/folders/preview and saved parent completion",
+    "Normal read/check elapsed/activity feedback is still B2B",
+    "Physical worker drain,permanent never-entry recovery,native/package/forced destruction,full keyboard/accessibility and independent novice acceptance"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Captured import inventory entry",
+      "severity": "Owned clarity correction complete",
+      "finding": "Old introductory sentence implied saved Setup/index roots for the captured-only route. Current heading names current import-plan captured folders. Guide distinguishes that from another connected read."
+    },
+    {
+      "screen": "Empty original-startup hold",
+      "severity": "Owned clarity correction complete",
+      "finding": "Details now explain original unconfirmed work and no replacement read/preview instead of suggesting disabled source/recovery actions. Stop Read remains reachable through pending Close."
+    },
+    {
+      "screen": "Normal active read/check",
+      "severity": "Separate B2B acceptance",
+      "finding": "A preserves original task and Stop authority but adds no healthy elapsed/activity qualification. B2B owns that explicit remaining state."
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary heuristic source reviewer",
+    "finding": "Bounded A guidance,reading guards and actual Accepted handoff reviewed;18 exact current/retained source captures inspected. Whole journey remains partial pending B2B and real-entry/saved/native/package/novice evidence.",
+    "report_pins": {
+      ".tmp/lrn-full/g67b2a/reuse-proof.json": "faa57e0a500761059603ef14b7821a7b574172321df000d5f04b625cf9758fae",
+      ".tmp/lrn-full/g67b2a/visual-review.json": "fa40834d3f1cd5281a5e0384eb3c81db32412efb54f231018a4fec0329718292"
+    },
+    "reviewed_pins_sha256": "b50dc17672b2052f104414e6a52d478ad25827efc63e67d07f61e26792cfcb5f"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g67b2a/execution.json": "82446d97083fe1221cf2a8ab517c3cb66f1f679993c45073b9d1f8108737db79"
+  }
+}

@@ -1,0 +1,12 @@
+--- a/core/manager_update_service.py
++++ b/core/manager_update_service.py
+@@ -212,7 +212,8 @@
+         # Failed rediscovery also invalidates the preceding review/stage.
+         self._offer = self._prepared = None
+         offers = self.acquisition.discover(channel=self.channel,
+-            installed_versions={MANAGER.value: self.current_version}, should_cancel=should_cancel)
++            installed_versions={MANAGER.value: self.current_version}, should_cancel=should_cancel,
++            component_id=MANAGER)
+         selected = tuple(o for o in offers if o.release.component_id == MANAGER)
+         require(len(selected) <= 1, "ambiguous_manager_offer")
+         if not selected:

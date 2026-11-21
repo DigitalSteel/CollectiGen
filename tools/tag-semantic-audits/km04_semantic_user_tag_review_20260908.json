@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_user_tag_review_20260908",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-09-08T20:47:23+00:00",
+  "research_source": {
+    "name": "Reviewed maintainer Tag additions and corrections",
+    "version": "2026-09-08"
+  },
+  "selection": {
+    "description": "Four user-created Tags, three edited sensitivity records, and the required Zootopia source identity. Preserve stable IDs and separate reusable meaning from image facts."
+  },
+  "decisions": [
+    {
+      "tag": "judy hopps (zootopia)",
+      "category": "character_identity",
+      "notes": "Judy Hopps, the rabbit police officer character from Disney's Zootopia. Identify her from recognizable character design or trusted source context; a generic rabbit, police uniform, or similar color scheme alone is insufficient. Outfit, pose, visible anatomy, and current activity remain separate image facts.",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Disney official Zootopia reference",
+        "version": "2026-09-08",
+        "summary": "Disney identifies Judy Hopps as the rabbit police officer in Zootopia; source identity does not assert a particular visible outfit or activity.",
+        "url": "https://movies.disney.com/zootopia"
+      },
+      "add": true,
+      "id": "judy_hopps_(zootopia)",
+      "aliases": [
+        "judy hopps"
+      ],
+      "content_sensitivity": {
+        "minimum_rating": "general",
+        "content_flags": []
+      }
+    },
+    {
+      "tag": "lavafall",
+      "category": "scene_background",
+      "notes": "Molten lava visibly cascades over a steep ledge or vertical drop, in a real or imagined setting. Ordinary lava pools or gently flowing lava, water waterfalls, fire, and glowing liquid without molten-rock evidence are distinct. The falling shape does not imply water, an outdoor setting, or a named location.",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "USGS Eruptions of Hawaiian Volcanoes",
+        "version": "2026-09-08",
+        "summary": "USGS describes lava cascades or lava falls where lava streams plunge over cliffs or crater walls; falling lava does not entail water.",
+        "url": "https://pubs.usgs.gov/gip/hawaii/page32.html"
+      },
+      "add": true,
+      "id": "lavafall",
+      "aliases": [
+        "lava cascade",
+        "lava waterfall"
+      ],
+      "content_sensitivity": {
+        "minimum_rating": "general",
+        "content_flags": []
+      }
+    },
+    {
+      "tag": "licking breast",
+      "category": "licking",
+      "notes": "A tongue visibly contacts or passes over a breast. Tongue out without contact, kissing, sucking, breastfeeding, and licking another body part are distinct. Do not infer nipple contact, milk, orgasm, consent, or a participant relationship from this action alone.",
+      "research_basis": {
+        "kind": "reviewed_local_concept",
+        "name": "Maintainer reusable Tag review",
+        "version": "2026-09-08",
+        "summary": "Reviewed exact reusable meaning, category, ownership, and sensitivity independently of any image classification."
+      },
+      "add": true,
+      "id": "licking_breast",
+      "aliases": [
+        "breast licking"
+      ],
+      "content_sensitivity": {
+        "minimum_rating": "questionable",
+        "content_flags": []
+      }
+    },
+    {
+      "tag": "yellow platform sandals",
+      "category": "clothing_footwear",
+      "notes": "Sandals with an extra-thick platform sole are visibly yellow. Keep the color attached to the sandals; yellow lighting, yellow socks, ordinary yellow sandals without a platform sole, and closed platform shoes are distinct. Heel height and the wearer's identity require separate evidence.",
+      "research_basis": {
+        "kind": "reviewed_local_concept",
+        "name": "Maintainer reusable Tag review",
+        "version": "2026-09-08",
+        "summary": "Reviewed exact reusable meaning, category, ownership, and sensitivity independently of any image classification."
+      },
+      "add": true,
+      "id": "yellow_platform_sandals",
+      "aliases": [],
+      "content_sensitivity": {
+        "minimum_rating": "general",
+        "content_flags": []
+      }
+    },
+    {
+      "tag": "zootopia (series)",
+      "category": "copyright_series",
+      "notes": "Disney's Zootopia fictional setting and franchise. Use only with recognizable source-specific characters, designs, or trusted source context; generic anthropomorphic animals, cities, and police themes alone do not establish this source.",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Disney official Zootopia reference",
+        "version": "2026-09-08",
+        "summary": "Disney identifies Judy Hopps as the rabbit police officer in Zootopia; source identity does not assert a particular visible outfit or activity.",
+        "url": "https://movies.disney.com/zootopia"
+      },
+      "add": true,
+      "id": "zootopia",
+      "aliases": [
+        "zootopia"
+      ],
+      "content_sensitivity": {
+        "minimum_rating": "general",
+        "content_flags": []
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "kind": "specificity",
+      "source": "lavafall",
+      "targets": [
+        "lava"
+      ],
+      "reason": "A lavafall is specifically lava cascading over a steep drop; it does not imply water."
+    },
+    {
+      "kind": "specificity",
+      "source": "licking breast",
+      "targets": [
+        "licking"
+      ],
+      "reason": "Visible tongue contact with a breast is a specific licking action; sucking and nipple contact are separate."
+    },
+    {
+      "kind": "specificity",
+      "source": "yellow platform sandals",
+      "targets": [
+        "platform sandals"
+      ],
+      "reason": "The yellow compound retains the exact platform-sandal construction on the same footwear."
+    }
+  ],
+  "allowed_dimensions": [
+    {
+      "tag": "platform sandals",
+      "family": "modifier_color",
+      "mode": "only",
+      "values": [
+        "yellow"
+      ],
+      "reason": "This bounded review supports the exact yellow compound without generating unreviewed color combinations."
+    }
+  ],
+  "modifier_values": [
+    {
+      "tag": "yellow platform sandals",
+      "base": "platform sandals",
+      "family": "modifier_color",
+      "value": "yellow"
+    }
+  ]
+}

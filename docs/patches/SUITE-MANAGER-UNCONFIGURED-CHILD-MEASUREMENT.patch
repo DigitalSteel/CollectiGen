@@ -1,0 +1,40 @@
+--- a/tools/build_manager_distribution.py
++++ b/tools/build_manager_distribution.py
+@@ -499 +499,8 @@
+-                       training_worker_root=None, training_worker_inventory_sha256=None):
++                       training_worker_root=None, training_worker_inventory_sha256=None,
++                       measure_unconfigured_child_only=False):
++    require(type(measure_unconfigured_child_only) is bool, 'explicit_child_measurement_required')
++    require(not measure_unconfigured_child_only or (
++        not prepare_compiled_child_only and all(item is None for item in (
++            compiled_profile_input, compiled_profile_sha256, profile_renderer_sha256,
++            child_checkpoint, child_checkpoint_sha256, baseline_root, stock_updater))),
++        'unconfigured_measurement_must_be_isolated')
+@@ -503 +510 @@
+-        require(prepare_compiled_child_only and child_checkpoint is None,
++        require((prepare_compiled_child_only or measure_unconfigured_child_only) and child_checkpoint is None,
+@@ -514,0 +522,10 @@
++    if measure_unconfigured_child_only:
++        config_name = 'suite_core/manager/compiled_update_config.py'
++        require(config_name in sources, 'declared_manager_child_profile_required')
++        body = ast.parse(sources[config_name]).body
++        if ast.get_docstring(ast.Module(body=body, type_ignores=[])) is not None:
++            body = body[1:]
++        require(len(body) == 1 and isinstance(body[0], ast.Assign)
++                and len(body[0].targets) == 1 and isinstance(body[0].targets[0], ast.Name)
++                and body[0].targets[0].id == 'PROFILE' and isinstance(body[0].value, ast.Constant)
++                and body[0].value.value is None, 'unconfigured_child_measurement_requires_no_profile')
+@@ -640 +657 @@
+-        if prepare_compiled_child_only:
++        if prepare_compiled_child_only or measure_unconfigured_child_only:
+@@ -642,2 +659,6 @@
+-            write_new(output / 'COMPILED_CHILD_CHECKPOINT.json', json_bytes({
+-                'schema': 1, 'status': 'BUILD_ONLY_COMPILED_CHILD_AWAITING_BASELINE',
++            receipt_name = ('CHILD_MEASUREMENT_INPUT.json' if measure_unconfigured_child_only
++                            else 'COMPILED_CHILD_CHECKPOINT.json')
++            status = ('BUILD_ONLY_UNCONFIGURED_CHILD_MEASUREMENT' if measure_unconfigured_child_only
++                      else 'BUILD_ONLY_COMPILED_CHILD_AWAITING_BASELINE')
++            write_new(output / receipt_name, json_bytes({
++                'schema': 1, 'status': status,
+@@ -722,0 +744 @@
++    parser.add_argument('--measure-unconfigured-child-only', action='store_true')

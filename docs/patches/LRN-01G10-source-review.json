@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "core/dependencies.py": "ebf3fbfdc1c92842225bee4a85f708286162a92e8bbeafd315865e918bdacd6e",
+    "core/learning_help_catalog.py": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "core/learning_topic_search.py": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+    "core/model_storage_policy.py": "771f27a72414e63be31824240fd54e3d5445acddafdecfa27ba061678077af9e",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dependency_dialog.py": "089a8b7be36b281a094ce7f4c8f857b112f861c73e86ee407ffdff0c3ad9931d",
+    "qt_app/dialog_lifetime.py": "84af350357f209d292e8ebf9438b41f06cc72bd7cacd4c1aa7bef2d9541f225d",
+    "qt_app/folder_locations.py": "e34fd6342de61e516e3e00a17b3443dc0d33c466d6f24bc105e0c42a4ded6473",
+    "qt_app/generation_regions_dialog.py": "0bea36b8bba13e0f2b9c393284300ef404b5d5f055c807a13d3bc5b85ec64eea",
+    "qt_app/help_content.py": "201619ad0376c7a11cc25577c3e9412daf497ca91a8af847d123a228d38846b3",
+    "qt_app/image_data_editor.py": "a8c7bd89d633398fb141337fe4ecae3aaea890080cad9a78501df39b0c44173d",
+    "qt_app/learning_help_search.py": "db959b4354d9d90a4cecaa6a05ea5b862d9e17230674a0e6ec7a55efa687a8ac",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/library_move_dialog.py": "ba14cdfd13e81dd8ce52ee5cd0d7c9d993e82d602d1eb5da6c9d12208164b5f3",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "qt_app/media_library_dialog.py": "6b55a85993fb3995b3b82017af4800f72322836d4dc34d599f7386df03728962",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/model_resource_dialog.py": "63d1606fede3cddb75749b1dd686307da21bbf0ae1b59e26e7bde77e8a53e197",
+    "qt_app/model_storage_policy_editor.py": "c73cb18f1f1f1f4a123a8eb420463011a3692f361ac7c3640f77a4e6a006ea3f",
+    "qt_app/model_workspace_dialog.py": "6388a272f8c27339b38b973f4c2befa4c1778dc44058b4e1d2debe48515e40e7",
+    "qt_app/problems_dialog.py": "3618250cdaed9b02ddc4e05e136600a897975a0398cf01d6302ea0ec264aaa2b",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "qt_app/video_ingest_dialog.py": "571bf443227a0da29baf17eb7b56f0e3c40f91f0fb3d122fca7af92a965939c9",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305",
+    "resources/learning/bundled_topics.json": "d8249ef04ef78fa4d602cf39ed0ca26ee09a5925c7b84f78fc0fa2d2668ca290",
+    "suite_core/knowledge/pack_container.py": "45e58cdaf5bc38e24d78a818f48fc4c9490424934feb7f62202565423c5130a6",
+    "tests/test_bug_reporting.py": "f619349612e8b91d4da9a64fbfa600cdda2b3c7c14563c54ac538a1422299904",
+    "tests/test_context_help_navigation.py": "a9f13f49e0d7ac9a76f038a4ddbf5982adb9061608b069a4fd7dccbcecc35c4e",
+    "tests/test_learning_bundled_topics.py": "da63333a58a69911af6bd6c4b70f664237b7fe14881a22418bd50afe18245d88",
+    "tests/test_learning_components_context_ui.py": "175d3d118637837beec72f65d934b4b80f40002cd498a437137c10ac8ca29318",
+    "tests/test_learning_dialog_owner_ui.py": "67cc6d3d9b89c66b5723f6057d5bc8373be20eea05f0ae02562e62436681c22d",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_guide_completion_ui.py": "409b413864797664877ee8569bdf2d73e4430388f1ae9a5cfe2b220a2e2995a2",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "tests/test_learning_help_progress_ui.py": "c5c629bedfe1094964906bc2082721abadccfec6b446057e9eb85c3c1ec09d78",
+    "tests/test_learning_inline_context_ui.py": "b125957d05f237fe185593c28c186d6f30df4bef37bb63bf854126cef58d3843",
+    "tests/test_learning_library.py": "3cf7f5e2df1a8de344667d9e61dd620471eb05d000d6f14cdc254386204d435d",
+    "tests/test_learning_library_dialog_ui.py": "6f537ce87a6fda95d5ba5a8eb2ed4e2155b2888a64e90e5d82114855199ccfef",
+    "tests/test_learning_library_entry_ui.py": "999fcc695877b4f4fb53d6d4d072480802b821c7a1adaf1d5cd899f40eeb9af1",
+    "tests/test_learning_notice_ui.py": "02aabf2d0f3a12c9e919387960bd19f95c6db6768720997d662ee1dce9aac6f8",
+    "tests/test_learning_page_context_ui.py": "7e9a0a4370bcfd07040ce4fae96cc686ff9fb1639397e9d8ae1a4e29dbbf93bf",
+    "tests/test_learning_plain_owner_ui.py": "40ae02cfa06edaa2c3caa29ccb6c62f3cfc44688b63ee30bef061596ce32f18a",
+    "tests/test_learning_problems_context_ui.py": "5496fd73c692dcb4d7982b2141a0fd4073c57207c9fdf74a06410a05c0e7e0f8",
+    "tests/test_learning_storage_context_ui.py": "98e762a6b031f5f99adc40d4376647ba36332cc03d85a2b2f38177ba7df514ca",
+    "tests/test_learning_topic_search.py": "a55a3b33ecc4a6cff21df2947b9f9e189dc5e200772112be95cfeba7818b3f0d",
+    "tests/test_model_storage_policy_editor.py": "b036713188de968dfa2ef3e071658cbc82f0e77f8341105716799e78bb403965",
+    "tests/test_status_footer.py": "588bee22a4c0a280e9a4ae96094b60700dc686bcaf61f7ee21351baa48fa561b",
+    "tests/test_status_notifications.py": "b606f312db9a2bb1d3c6155c0cbb2d0c07ea301a5077bcfefa50773dc4d3ff35"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G10-integration.patch": "56f690bdb794584c53709de873dc33646459f48c819de4b18bb14b27a53d1b1c",
+    ".tmp/lrn-full/components-g10/source-recovery.json": "eeb5be259aac20ce18f858dcb349dede7e13f9a34342ac487a5fef586c7112f7",
+    ".tmp/lrn-full/components-g10/input-proof.json": "fe6c1fef75bb70bf866da0eb2bbf578f78ebe11742951635c774f3d3663bd00b",
+    ".tmp/lrn-full/components-g10/map-proof.json": "96ee447ad2917f0dfb454d7842251cff76420b1cd824fe8a4fa610b32e7ea323",
+    ".tmp/lrn-full/components-g10/geometry-summary.json": "efac54116a2dcc7498474e0146e68d5234371cf7adc7d910ff6d25a55dae61a7",
+    ".tmp/lrn-full/components-g10/plan.json": "6a2dc93c867884efbbb671fd2d94802463d9c6ad4d7a47d832b6274da1deea3b",
+    ".tmp/lrn-full/components-g10/editorial-review.json": "f5efb741ca4a4121d7aacb80c7d6491ec63ba8d89d45c49f8ef2b8d75c25240a",
+    ".tmp/lrn-full/components-g10/article-draft.json": "ae58dbb8697561452e2176be1d7890328ff5aeed3b4e5ce88972e9bf8962e65e",
+    ".tmp/lrn-full/components-g10/article-body.md": "4e309bdedcf23e2834d09bf5e31ebd11dff71fc7156925abb47476d0c92e6081",
+    ".tmp/lrn-full/components-g10/qualified-01.xml": "c1fb5b73e8d0e33908ffa97389978e6332e23f0d52dda89a1c075393c9beaf08",
+    ".tmp/lrn-full/components-g10/qualified-02.xml": "0ec91c2f2850aefb89294aa508f0ae69907afe46cdfceddcaaaee8f87cb5c025",
+    ".tmp/lrn-full/components-g10/candidate-06.log": "d4838ed0e606a2b449767845a8c84d70492ae829532e387c0871da9ba068374c",
+    ".tmp/lrn-full/components-g10/source-composition-findings.json": "596ee6384c0b8296b1f119de04194354638f1fc162ec048a321df3c41fbb099f",
+    ".tmp/lrn-full/components-g10/candidate-check.py": "b46e3c379e3f7360bbb720a53e7f83fad0ae5f4fd85a324cb019dc31fa01f1f2",
+    ".tmp/lrn-full/components-g10/test_components.before-compatibility.py": "f88775af3520d6471dfcefc1eb64d20c09df5f61b17386d2e22b073d7abce033",
+    ".tmp/lrn-full/components-g10/captures-03/dark-components/geometry.jsonl": "cf8e95bb326df5ea6c9768c9687261dc87df77b155aa1dcc665b6bdf720353a8",
+    ".tmp/lrn-full/components-g10/captures-03/light-components/geometry.jsonl": "cccaf0b29f2d31485af57e56171f28b8261a9e66891fd225a27217dc66a328d3",
+    ".tmp/lrn-full/components-g10/candidate/qt_app/dependency_dialog.py": "82e8447643c764d035d098f1c2aabff676c4c188be2651e28826222b534c2de5",
+    ".tmp/lrn-full/components-g10/candidate/qt_app/help_content.py": "656ac1e24e8d17319407fb96c54fce91bde5c12157180db231c4fd775c4c027d",
+    ".tmp/lrn-full/components-g10/candidate/qt_app/learning_help_search.py": "db959b4354d9d90a4cecaa6a05ea5b862d9e17230674a0e6ec7a55efa687a8ac",
+    ".tmp/lrn-full/components-g10/candidate/resources/learning/bundled_topics.json": "96c5116cd5ea3d8b09441b9d1236388a0c30e52d54badfa2a52823e73bc05cab",
+    ".tmp/lrn-full/components-g10/candidate/tests/test_learning_library.py": "3cf7f5e2df1a8de344667d9e61dd620471eb05d000d6f14cdc254386204d435d",
+    ".tmp/lrn-full/components-g10/dependency_dialog.py.before": "e2e736e3032a15e89147ffb9b933b5005da048686ad3929becde9b9793eba389",
+    ".tmp/lrn-full/components-g10/help_content.py.before": "275922a3dbe8fb55faa56614e1befb014f01b515acdc252d9291b61f29fd7532",
+    ".tmp/lrn-full/components-g10/learning_help_search.py.before": "adc6fa599f0bc8dc3fcabdd349f4583a47d3e06806919aceffd34777bd218bc3",
+    ".tmp/lrn-full/components-g10/bundled_topics.json.before": "70add56d1c33b510e12f3e08c36d070ff86a8ac031946210712b11c88121e17f",
+    ".tmp/lrn-full/components-g10/test_learning_library.py.before": "4570d6512ad4a03a8acda414688b666d2fdde9c810be522ee025e011182ebe99"
+  },
+  "states": [
+    {
+      "name": "dark-components",
+      "capture_pins": {
+        ".tmp/lrn-full/components-g10/captures-03/dark-components/01_install_task.png": "a3a4aa157a687cc2c071279af2b8ec9f0647bc57c102014eee2ea5425f9f0bcd",
+        ".tmp/lrn-full/components-g10/captures-03/dark-components/01_inventory_task.png": "454b1fc044befa90b79cea0dc539463d2c905e1660f9dd4c2b3155567438efef",
+        ".tmp/lrn-full/components-g10/captures-03/dark-components/01_offline_task.png": "7e6968c138432793c3d0f26e00802a2f92e93072936e0916403292043630c703",
+        ".tmp/lrn-full/components-g10/captures-03/dark-components/02_components_guide.png": "d7054ba39beb4b49066f65476e9604418c7e21964a4b2e4d03218c7e780edd6c",
+        ".tmp/lrn-full/components-g10/captures-03/dark-components/03_exact_components_library.png": "f1fb62ab9a93a10206298a770389dbd75b3640e58f1e5472e1e02ffe17c9d36f",
+        ".tmp/lrn-full/components-g10/captures-03/dark-components/04_components_article.png": "08f4cf1e6a52af4654b68502e7bc2d8ca861e2cfb2b84adc30dde9a8c5375f25",
+        ".tmp/lrn-full/components-g10/captures-03/dark-components/05_find_pack_authority.png": "b7cb90255b7359f680f27b5325073ea911757d677019f06d6416703e40c8ab6a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; actual embedded component in synthetic1200x920 host, Library960x680 and article640x520 within1080p. Real modal constructor/native Root not executed.",
+      "answers": {
+        "purpose": "Choose the correct component setup, offline transfer or inspection review before acquisition.",
+        "terms": "Model packs, optional AI environments and Learning Packs have distinct contents and authority.",
+        "next_action": "Choose the named task, use Help/F1, read or Find exact guidance, then return to the unchanged task.",
+        "consequences": "Reading records private history only; acquisition, executable selection and import/export require their own review.",
+        "progress": "Shared Library controllers retain bounded work feedback. Deferred inventory labels show synthetic initial state, not completed/active service evidence.",
+        "completion": "Exact context/topic/history and visible Return precede checks that task selection/status and fake factory call count stay unchanged.",
+        "recovery": "Descendant notes refuse modal-shell Close before unsubscribe/cancel. Embedded pane Close preserves outer reading, whose own guard protects notes.",
+        "primary_action": "Existing task commands retain their authority; Help is one secondary reading control.",
+        "action_placement": "Help shares the complex-section title row; task tabs and existing footer/status remain in their homes.",
+        "action_label_outcome": "Help for Components opens the guide; Learning Library and Return retain exact context without executing setup.",
+        "action_reason": "The guide distinguishes task, pack and execution decisions and directs the user to the exact original failure/review.",
+        "secondary_distinction": "No additional primary setup command or persistent prose panel; one compact Help entry.",
+        "keyboard_scaling": "Focused F1 and Ctrl+F/Return work in source components with normal logical font. Native fonts/assistive scale remain open.",
+        "visual_clutter": "All three tasks stay distinct; advanced inventory remains on its own tab, with shared reading/Find/Return controls."
+      },
+      "first_run_semantics": "Visible task tabs followed by Help/F1 reach exact source-qualified reading; task/status remain unchanged. Pane/outer reading and modal-shell ownership are tested separately.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-components",
+      "capture_pins": {
+        ".tmp/lrn-full/components-g10/captures-03/light-components/01_install_task.png": "cc9423849986f3499b67bdc0b4bd7ae9cc17a8c6931d8f8327930767a66e534d",
+        ".tmp/lrn-full/components-g10/captures-03/light-components/01_inventory_task.png": "1eb3982c0cdf82785739daed24e76fb59ba49dc34224767348cb7a4439c1097e",
+        ".tmp/lrn-full/components-g10/captures-03/light-components/01_offline_task.png": "96c73c14e7ec393734aedf4a7597497203eeb2761c74ac5dd6bea6d7b2e47f98",
+        ".tmp/lrn-full/components-g10/captures-03/light-components/02_components_guide.png": "7ae734e0e077f4649574bcc798da7397ad75d2572260926e0f3670595e48e0c4",
+        ".tmp/lrn-full/components-g10/captures-03/light-components/03_exact_components_library.png": "feee3deb1689111d3fed78e5e0d955b9f84d943886a32146009a71d2eacc7e84",
+        ".tmp/lrn-full/components-g10/captures-03/light-components/04_components_article.png": "d35fcf2bd5ef653b7714f90872cc11aa125da70b4a9924c4d8d05d7d88c56581",
+        ".tmp/lrn-full/components-g10/captures-03/light-components/05_find_pack_authority.png": "c45aa05073fca2d1b0ddb754e772178b6fbd5a2c67b0350fecc45c2fbdb95f6f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; actual embedded component in synthetic1200x920 host, Library960x680 and article640x520 within1080p. Real modal constructor/native Root not executed.",
+      "answers": {
+        "purpose": "Choose the correct component setup, offline transfer or inspection review before acquisition.",
+        "terms": "Model packs, optional AI environments and Learning Packs have distinct contents and authority.",
+        "next_action": "Choose the named task, use Help/F1, read or Find exact guidance, then return to the unchanged task.",
+        "consequences": "Reading records private history only; acquisition, executable selection and import/export require their own review.",
+        "progress": "Shared Library controllers retain bounded work feedback. Deferred inventory labels show synthetic initial state, not completed/active service evidence.",
+        "completion": "Exact context/topic/history and visible Return precede checks that task selection/status and fake factory call count stay unchanged.",
+        "recovery": "Descendant notes refuse modal-shell Close before unsubscribe/cancel. Embedded pane Close preserves outer reading, whose own guard protects notes.",
+        "primary_action": "Existing task commands retain their authority; Help is one secondary reading control.",
+        "action_placement": "Help shares the complex-section title row; task tabs and existing footer/status remain in their homes.",
+        "action_label_outcome": "Help for Components opens the guide; Learning Library and Return retain exact context without executing setup.",
+        "action_reason": "The guide distinguishes task, pack and execution decisions and directs the user to the exact original failure/review.",
+        "secondary_distinction": "No additional primary setup command or persistent prose panel; one compact Help entry.",
+        "keyboard_scaling": "Focused F1 and Ctrl+F/Return work in source components with normal logical font. Native fonts/assistive scale remain open.",
+        "visual_clutter": "All three tasks stay distinct; advanced inventory remains on its own tab, with shared reading/Find/Return controls."
+      },
+      "first_run_semantics": "Visible task tabs followed by Help/F1 reach exact source-qualified reading; task/status remain unchanged. Pane/outer reading and modal-shell ownership are tested separately.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "G10 adds synchronous contextual reading through existing Library controllers. Current affected checks cover their progress/lifetime. Deferred inventory labels are synthetic initial state, not a running/qualified service. No actual setup/transfer/job or native pending state is claimed.",
+  "untested_states": [
+    "Real modal constructor, DependencyService/inventory/install/download/transfer/executable choice, native Root/Reader/layout/startup/Close remain held or unexecuted.",
+    "Dialog/modal warning and full setting/advanced-term coverage, native DPI/CJK/assistive technology and independent novice comprehension remain open.",
+    "Real-profile corpus upgrade, global shared-shell, forced destruction/direct Qt-base done and native runtime recovery remain unqualified.",
+    "Shared Pack committed source/private completeness, clean export/package/deployment/push/CI remain open."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Codex coordinator source self-review and visual heuristic; no independent novice study",
+    "finding": "Accept bounded G10 Components reading and ownership source result. Preserve prior26 records/guides;27 articles/20 contexts. Isolated Components candidate passes17 no-IO cases with other working dependencies. Parent/native/full contexts/package remain open.",
+    "report_pins": {
+      "docs/patches/LRN-01G10-review.md": "a92f46f2867d1595638a8c71c464013783a254c73889f41c673d3bbed07bdee8"
+    },
+    "reviewed_pins_sha256": "bb2c1ea71d7ef1838536a0e4537eeef2303a88ce12fa6c2ba5e875e5c09e7f7d"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G10-execution.json": "8578498d752653690ddfffadc11da3e688e277ae184d24ecc4b2f17b02f34c27"
+  }
+}

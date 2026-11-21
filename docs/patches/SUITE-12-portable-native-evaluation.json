@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "source_commit": "e5a86e256c04250f9587fa5c1c9456855d7e2ca5",
+  "archive_sha256": "d5bbcc27edd41397d6f574dc5bd06b7ddfd454bdcaed3d84387a1e9006900825",
+  "status": "functional_workflow_passed_reinstallation_failed_not_delivered",
+  "both_installs_and_restart": true,
+  "generate_exact_request_and_fingerprint_reopened": true,
+  "generate_close_to_train_open_without_timeout": true,
+  "synthetic_preparation_complete": true,
+  "fresh_train_process_verified_one_saved_receipt": true,
+  "all_three_verifier_phases_retained": true,
+  "cancel_returned_to_train_and_preserved_existing_index": true,
+  "recovery": {
+    "status": "passed",
+    "files": 163,
+    "all_saved_draft_preparation_images_and_preferences_unchanged": true,
+    "only_owned_train_connection_restored_to_no_install": true,
+    "operation": "Original visible Recover installation; first-install rollback to absent state, not a cross-version downgrade",
+    "real_training_claimed": false
+  },
+  "failure": {
+    "bug": "BUG-351",
+    "child": "SUITE-12D10",
+    "operation": "One explicitly confirmed identical signed package reinstall after first rollback",
+    "diagnostic": "immutable_version_already_exists",
+    "evidence": "native-workflows/uia-098.png",
+    "replayed": false,
+    "software_deleted_or_overwritten": false
+  },
+  "terminal": {
+    "root_exit_code": 0,
+    "active_desktop_unchanged": true,
+    "thread_desktop_restored": true,
+    "desktop_handle_closed": true,
+    "immutable_files_unchanged": 2356
+  },
+  "ui_findings": {
+    "source_commit": "e5a86e256c04250f9587fa5c1c9456855d7e2ca5",
+    "findings": [
+      {
+        "screen": "Manage Generate / download-to-verification transition",
+        "evidence": "native-install/uia-011.png and .json",
+        "severity": "P3",
+        "finding": "Elapsed: 1 seconds uses plural grammar for one second.",
+        "disposition": "Existing UI-06 presentation followthrough; outside frozen preparation continuation behavior. No safety/completion issue."
+      },
+      {
+        "screen": "Manage Generate / busy installation",
+        "evidence": "native-install/uia-011.png",
+        "severity": "reviewed",
+        "finding": "Actual phase, moving indeterminate activity, elapsed and one Cancel are visible; technical release detail stays collapsed. Large unused area at physical2106x1470 is a scaling/layout limitation; this capture is not1080p or a clean-machine acceptance claim.",
+        "disposition": "Retain scale limit; source entry captures supply only1920x1080 component evidence. Full applicable journey remains open."
+      },
+      {
+        "screen": "Generate / new image request",
+        "evidence": "native-workflows/uia-007.png and .json",
+        "severity": "P2",
+        "finding": "The introductory goal/status/next summary occupies a large portion of the visible request window before the prompt and model fields. Generator Setup plus unavailable-access wording requires interpretation; the first-time user must scroll for remaining settings.",
+        "disposition": "Existing UI-06 broader request-editor hierarchy/sizing; not silently fixed or accepted as novice-clear in the bounded Train preparation source plan. Functional draft checks do not establish generation execution or full novice acceptance."
+      },
+      {
+        "screen": "Saved SDXL Preparations / selected prepared entry",
+        "evidence": "native-workflows/uia-045.json and uia-049.json",
+        "severity": "P2",
+        "finding": "The shared history intro still describes training runs/checkpoints; the default row label is a preflight UUID and full destination path rather than the package goal. Actual kind Prepared and receipt verification are correct, but novice naming remains technical.",
+        "disposition": "Existing UI-06 broader history presentation followthrough; do not claim this generic history view is fully novice-qualified. Stable saved-history functionality is verified independently."
+      }
+    ]
+  },
+  "published": false,
+  "actual_training_claimed": false,
+  "next": "Narrow original-admission retained workflow reactivation; no test approval wait."
+}

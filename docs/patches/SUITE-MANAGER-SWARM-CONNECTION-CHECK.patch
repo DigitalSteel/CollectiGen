@@ -1,0 +1,36 @@
+--- a/qt_app/swarm_runtime_widget.py
++++ b/qt_app/swarm_runtime_widget.py
+@@ -226,4 +226,5 @@
+             self.task_nav.hide()
+             self.install_button.hide()
++            first_actions.insertWidget(1, self.health_button)
+             self.review_installation_button.hide()
+         snapshot = self.refresh_snapshot()
+@@ -419,7 +420,15 @@
+         if self._task is not None:
+             self._set_busy(True)
++        if self.adoption_only:
++            self.health_button.setEnabled(snapshot.ownership == "adopted" and self._task is None)
+         if self.adoption_only and snapshot.ownership:
+             self.state_label.setText(f"Saved for Manager: {snapshot.endpoint}")
+-            detail = "The running generator has not been checked. Generate remains in planning mode."
++            if not snapshot.last_health_check:
++                detail = "The running generator has not been checked."
++            elif snapshot.control_plane_online and snapshot.compatibility_state == "supported":
++                detail = "Connection checked. SwarmUI reported a compatible backend."
++            else:
++                detail = "Connection check needs attention. " + snapshot.detail
++            detail += " Generate remains in planning mode."
+             self.state_detail.setText(detail)
+             self.state_detail.setAccessibleName(detail)
+@@ -552,4 +561,10 @@
+         endpoint = self.endpoint.text().strip() or DEFAULT_ENDPOINT
+         snapshot = self.manager.snapshot()
++        if self.adoption_only:
++            if snapshot.ownership != "adopted":
++                return
++            if endpoint != snapshot.endpoint:
++                self.state_detail.setText("Review and save the changed endpoint before checking it.")
++                return
+         if snapshot.configured and endpoint != snapshot.endpoint:
+             try:

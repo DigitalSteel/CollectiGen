@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "utc": "2026-11-17T09:56:51.304582+00:00",
+  "owner": "SUITE-12D",
+  "source_commit": "a7637c1f1a53769c5cf885ed8d4bb95a9558a0d9",
+  "candidate_sha256": "1dbfa13658f9b792962f192cbda0d322034a2dcfe9f1215da59ec7ec57dde9a3",
+  "module_artifacts": {
+    "generate": "b6d53282d902fd0dec481aa3025cbd678c90086e5d919c5f6d96fafeb74a7604",
+    "train": "8ef9f432efe83046c8f61b25d433ec6cff58d83cfeb8a505727fcb17f457b466"
+  },
+  "actual_outcomes": [
+    "Both original Applications signed installs and restart guidance",
+    "Canonical generated two-image CPU-only preparation; saved receipt review and fresh Train owner",
+    "First-install rollback preserves generated work and unrelated settings",
+    "Exact retained same-package reactivation succeeds without changing any retained software bytes or timestamps",
+    "Original Manager restart reopens reactivated Train; saved receipt review and bounded cancellation preserve prior records",
+    "Generate visibly reopens exact synthetic prompt; original draft and recovery records unchanged"
+  ],
+  "preserved_generated_files": 156,
+  "retained_software_files": 1025,
+  "immutable_host_files_verified": 2356,
+  "sessions": {
+    "native-install": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-retained-recovery-20261117\\native-install\\FINAL.json",
+      "sha256": "1d7dc86fcb5835b4e2c84f5857f57da5ff5a6fd9e898d5726a95a098ade913b1",
+      "root_exit_code": 0,
+      "active_desktop_unchanged": true,
+      "thread_desktop_restored": true,
+      "desktop_handle_closed": true
+    },
+    "native-workflows": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-retained-recovery-20261117\\native-workflows\\FINAL.json",
+      "sha256": "c34fa5f38a0f6b93bab672693bcc2e17b328ecf1c188f519a1482949c53aa1ed",
+      "root_exit_code": 0,
+      "active_desktop_unchanged": true,
+      "thread_desktop_restored": true,
+      "desktop_handle_closed": true
+    },
+    "native-reactivated": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-retained-recovery-20261117\\native-reactivated\\FINAL.json",
+      "sha256": "ae74f972197a8fb56ec43564603605b6a33f4f55f9d229f02127ac46363c5835",
+      "root_exit_code": 0,
+      "active_desktop_unchanged": true,
+      "thread_desktop_restored": true,
+      "desktop_handle_closed": true
+    }
+  },
+  "pins": {
+    "native-install/INSTALL_JOURNEY.log": "acefff9821743263af8052c38a184a50d8eef1a353d107abc1d4319d7ff1c97d",
+    "native-workflows/FINISH_PREPARATION_RECOVERY.log": "43dcc85b2c8093744239bb537673ef6fa5b25e36eeeee3c00434978578980ecd",
+    "native-workflows/JOURNEY_RESULTS_PREPARATION_RESUME.xml": "380689d7f5ba501b0da753e00db631208eda81bc4e0e77cb58bcd8f2cf9ad042",
+    "native-workflows/GENERATE_CLOSE_FAILURE.json": "d0416f3a96ef956c9a3b9e204340f93438b97bb92354d7370845d9dea4d31bb4",
+    "native-reactivated/CANCEL_PRESERVATION.json": "5dcd7ee47d95bdea094d6d1e76cc43135c552c6c06f4c607ab88c23a1918de71",
+    "native-reactivated/EXACT_DRAFT_REOPEN.json": "9c3a850d602fe8664a38b055ec6506e823e579243d0c42f44ab608eea00800c8",
+    "native-reactivated/JOURNEY_RESULTS.xml": "7d82fb2266397a3e2d4e6b509b82abd8cf2f661a6efc944bba4ae1edd1886078",
+    "native-workflows/uia-074.png": "3c4ec9f9cf9c303393fd256a98a5254e34885306020587092bd32270bfc0dfbb",
+    "native-workflows/uia-085.png": "483e9d424831a9cc605bf343171c9563427205bb5145d1cf78665c7e4b046c80"
+  },
+  "transaction_health": {
+    "collectigen.generate": {
+      "phase": "activated",
+      "sha256": "83cf4ade7719a08308840548907586565d60b5744c4ad726a628e3474798c646"
+    },
+    "collectigen.train": {
+      "phase": "activated",
+      "sha256": "3e195a3d30d5a9a3c596a4a00a20d8f653666ec8161c44b2b46b083db5b75250"
+    }
+  },
+  "health_limit": "Journals remain activated. Actual native launch/Close/drain is observed, but explicit Check app status / persistent healthy transaction acceptance remains a final host gate.",
+  "controller_errors_retained": [
+    "Generate was still open after ordinary dirty Close: product BUG-353, not treated as a harmless controller failure.",
+    "Software-path dialog closes on dispatch; controller resumed observing the original package-review worker without repeating preparation.",
+    "Resume Selected Draft opened the editor; capturing the closed picker failed. Original editor and full draft bytes verified without action replay.",
+    "Preservation snapshot includes draft lock/recovery records; initially overstrict one-file assertion corrected to one top-level draft plus all retained records."
+  ],
+  "ui_review": {
+    "review_type": "Maintainer heuristic, not a novice study",
+    "inspected": [
+      "native-workflows/uia-074.png",
+      "native-workflows/uia-085.png"
+    ],
+    "findings": [
+      {
+        "owner": "SUITE-12D12 / BUG-353",
+        "severity": "High",
+        "finding": "One ordinary dirty Close leaves Generate open after save; release blocker."
+      },
+      {
+        "owner": "UI-06",
+        "severity": "Medium",
+        "finding": "Package review introduction remains wordy with adjacent verify/prepare/settings choices; broader hierarchy work excluded from D9."
+      },
+      {
+        "owner": "UI-06",
+        "severity": "Medium",
+        "finding": "Saved preparation heading/sequence are clearer; long raw path/ID and removal explanation dominate default details. Preserve expert access while simplifying the default in the UI-06 owner."
+      }
+    ],
+    "limits": "Native captures use actual private-window physical dimensions, not a 1080p or clean-machine claim. Reuse separately retained focused source1080p captures; full packaged novice acceptance remains open."
+  },
+  "product_delivered": false,
+  "published": false,
+  "remaining": [
+    "BUG-353 success-signal source fix and exact new Generate single-Close qualification",
+    "Persistent native-health acceptance via original Check app status",
+    "Final production HTTPS Manager/bootstrap; signed public assets/download/feed/admission, README/default readback and applicable CI"
+  ],
+  "boundaries": "No active-desktop control, private libraries/data, real models/training, Reader/C3A, fixture deletion, immutable software replacement or automatic install/restart."
+}

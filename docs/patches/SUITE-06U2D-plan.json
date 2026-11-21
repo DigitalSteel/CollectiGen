@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "SUITE-06U2D",
+  "phase": "Plan",
+  "status": "done_plan_only",
+  "public_baseline": "533a43bf74a1201b052e93b2fbc09414fb7d97c9",
+  "ownership": "Single primary; this chat only active repository owner observed; public tracked source clean. No runtime/index/process ownership taken over.",
+  "deliverable": "docs/READER_FAKE_QT_PARITY_PLAN.md",
+  "source_pins": {
+    "suite_core/tests/test_encyclopedia_media_examples_candidate.py": "2e0703bcb7b2e17b0da086fed2ef03711d9d8c33d7802bc842b54133759d626f",
+    "suite_core/tests/test_encyclopedia_hosted_examples_candidate.py": "52b71116c8e32a6b75e85631161c976ad9492166d9fbc5b42f14411bd66f0d76",
+    "suite_core/encyclopedia/browser.py": "5a2f1286b05b6b41cb050cf43f0a91dba3a831f611cf5d696e23dc23e179ad57",
+    "suite_core/manager/ui_cards.py": "043e79b9c86c3ec1e837a3f2e298a3a0543e2ba11b585d03ed0eed6fe1bfba38",
+    "suite_core/manager/command_bar.py": "2581ed20885e0eb1a354ba22026506f7102db530b1def6b356138b9008c1f14a",
+    "suite_core/encyclopedia/catalog_ui.py": "cbe02f9bec2a0efb2d7f6a9dd5d2a0598071d08756b5f342ccb423c60ee3282c",
+    "tests/test_encyclopedia_catalog_creation_ui.py": "fceeaa73ab465983d3c00cd734e271955121cad53790eb6ac768e195c5496d6f"
+  },
+  "retained_evidence": {
+    ".tmp/suite06u2b1-20261027/final-results.xml": "dc99761eab6ad4805eefcfd69c22da8d61486c3621abcfa4def30ad43f466eaf",
+    ".tmp/suite06u2b1-20261027/retry2-results.xml": "d8eb007b2a6ab58c24c10ee6eb0414fed4ef9e22f184c5fda6c5a8b22820b92e",
+    ".tmp/suite06u2b1-20261027/baseline/browser.py": "802dedee078492264e84f2a27c420c1d195d8069166859aa2ca5cb3711d055a2",
+    ".tmp/suite06u2b1-20261027/baseline/test_mock_baseline.py": "1cf6353b9650c3b8bc388a6e2339aea90cd1504e8f280480e6f8fc90a374f4b7"
+  },
+  "established_failure": "24 hosted-example setup errors in retained XML: fake QtWidgets omits QFrame. Separate unchanged da78b017 probe reproduces the import error; fresh current-source inspection confirms mismatch.",
+  "static_gaps": [
+    "QFrame and AlignLeft",
+    "Policy getter/Minimum and setter",
+    "Per-instance command limits",
+    "Central widget, parent and layout identity",
+    "Ordered widget add/remove/insert/index lookup",
+    "Explicit hidden state",
+    "Presentation-only card_style import substitution"
+  ],
+  "reuse": "Existing Control/Signal/Model/Index and scoped monkeypatch module substitution; no generic emulator or production workaround.",
+  "next": {
+    "id": "SUITE-06U2D1",
+    "phase": "Implement",
+    "owned": [
+      "suite_core/tests/test_encyclopedia_media_examples_candidate.py"
+    ],
+    "checks": [
+      "suite_core/tests/test_encyclopedia_media_examples_candidate.py",
+      "suite_core/tests/test_encyclopedia_hosted_examples_candidate.py"
+    ],
+    "acceptance": "Both current parameterized modules pass including all24 blocked cases, no skips/xfails/assertion weakening; remain fake-only and restore module substitutions. Source/UI evidence reused only for matching pins."
+  },
+  "update_check": "up_to_date26.1021.31345 build21828",
+  "boundaries": [
+    "Documentation only; no new application tests or Qt inspection",
+    "No runtime code/test implementation",
+    "No downloads/builds/deployment/public push",
+    "24 hosted cases remain blocked until D1 passes",
+    "No native binary/package/novice acceptance"
+  ]
+}

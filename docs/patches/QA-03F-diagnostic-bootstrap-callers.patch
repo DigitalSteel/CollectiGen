@@ -1,0 +1,21 @@
+--- a/tests/test_diagnostic_lifecycle_binding.py
++++ b/tests/test_diagnostic_lifecycle_binding.py
+@@ -303,2 +303,2 @@
+-    from test_diagnostic_import_policy import assert_diagnostic_import_boundary
+-    assert_diagnostic_import_boundary(sys.modules)
++    from test_diagnostic_import_policy import assert_pytest_diagnostic_import_boundary
++    assert_pytest_diagnostic_import_boundary(sys.modules)
+--- a/tests/test_diagnostic_bridge_signal.py
++++ b/tests/test_diagnostic_bridge_signal.py
+@@ -261,2 +261,2 @@
+-    from test_diagnostic_import_policy import assert_diagnostic_import_boundary
+-    assert_diagnostic_import_boundary(sys.modules)
++    from test_diagnostic_import_policy import assert_pytest_diagnostic_import_boundary
++    assert_pytest_diagnostic_import_boundary(sys.modules)
+--- a/tests/test_diagnostic_patched_lifecycle.py
++++ b/tests/test_diagnostic_patched_lifecycle.py
+@@ -339,2 +339,2 @@
+-    from test_diagnostic_import_policy import assert_diagnostic_import_boundary
+-    assert_diagnostic_import_boundary(sys.modules)
++    from test_diagnostic_import_policy import assert_pytest_diagnostic_import_boundary
++    assert_pytest_diagnostic_import_boundary(sys.modules)

@@ -1,0 +1,53 @@
+{
+  "id": "FLOW-04B1R2B2QM",
+  "status": "SOURCE_BOUNDARY_EVALUATION_AND_QM1_PLAN_COMPLETE",
+  "base_commit": "34a49458",
+  "source_pins": {
+    "core/confirmed_tag_identity.py": "f087f4443fd94282f417d40adfb23c2cb5331ae1868a6beab56e72fdb40444d9",
+    "core/annotation.py": "9ea4f2e5255ce58a33a74dd7fd41fb814a31dd111a6de38e4724c0c2d1e1b85e",
+    "core/relation_native_snapshot.py": "c75e6d9a0f4032748510f69dc715fb2ba01507befa0f9825beb9b68ef013826c",
+    "qt_app/tag_identity_review.py": "3b4ef9bf52c1301489d4b07517fb2811f5e02b480ebc15b9a84553fcf62d8f2f",
+    "qt_app/image_data_editor.py": "9cb3966c078d64534f8db11794dcb3522ad25f475401cfabb12a46efea7cb72c",
+    "docs/OCCURRENCE_RECOGNITION_BOUNDARY_PLAN.md": "7bf9b3546e4c7410182a2c75ae41fe571690f7324a42d010d3dadcf63c1202ec"
+  },
+  "artifact_pins": {
+    ".tmp/flow04-occurrence-recognition-plan-20261028/scope.json": "a34b4ef80c88c7e8df37aa2853daddd03c4717e2391cabdbb0f06de1bb2115f2",
+    ".tmp/flow04-occurrence-recognition-plan-20261028/ROADMAP.index.md": "9910094de07c7a41f037f8d2c68f89e88cddb55d542a402fab46ed4583249139",
+    ".tmp/flow04-occurrence-recognition-plan-20261028/UI_JOURNEYS.index.json": "543d6bd15b99efdf8fafa691aa234cfefbf07303e5dca3514ee75e42b97503dc",
+    ".tmp/flow04-occurrence-recognition-plan-20261028/journey.log": "0043807b85feeb12850add509f0fa9057350f683291e45da55b327e70bf735bb",
+    ".tmp/flow04-occurrence-recognition-plan-20261028/docs.log": "a485d4f5c8f07c8f73922901da1bb23eba6ee3164839810893e628800161b847"
+  },
+  "finding": "Exact ordinal owner references and existing facts do not provide canonical visual-region mapping; unknown object fields cannot be used as coordinates",
+  "deliverable": "docs/OCCURRENCE_RECOGNITION_BOUNDARY_PLAN.md freezes QM1 ownership, reuse, acceptance, checks, recovery and exclusions",
+  "reuse": "native occurrence combo + immutable values + stock read-only text/disclosure; no new region schema/detector/core transport",
+  "checks": {
+    "documentation": "passed; zero broken links/duplicate paragraphs",
+    "journey": "manifest passed; full journey partial",
+    "application_tests": "not run; bounded source evaluation/document-only change",
+    "self_review": "No application or test code changed; existing QF/QL acceptance not relabelled as recognition"
+  },
+  "selection": {
+    "no_competing_collectigen_owner": true,
+    "chosen": "existing Q actual occurrence recognition gap after QL",
+    "other_holds": [
+      "C3A no additional probe/retainedfixture",
+      "SUITE-07B visible no-probe qualification",
+      "SUITE-08C missing same-owner relay",
+      "SUITE-10B immutable export/actor hold"
+    ],
+    "next": "QM1 finite existing-facts presentation child; no additional planning for unchanged C3A"
+  },
+  "limits": [
+    "actual object recognition remains unqualified",
+    "no Qt screenshot or execution claimed",
+    "no installed target/version/public export/CI claim",
+    "private mixed native closure stays held"
+  ],
+  "app_update": "up_to_date 26.1023.51421/build22530",
+  "application_source_changed": false,
+  "deployed": false,
+  "public_push": false,
+  "retained_fixture_operations": false,
+  "root_reader_probe_launch": false,
+  "shared_cache_access": false
+}

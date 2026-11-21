@@ -1,0 +1,24 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "3e782ae83050b1b1258dbe4bcffc0609cb0b0787ea09a75eeff3c061365609a3",
+  "runner": ".tmp/lrn-g86c-delivery/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-g86c-delivery/final-validation-20261102T093418Z/captures/light-tag-task-delivery/01_busy_original_panel.png": "2df87cffdc83e0db2287fec691542df3a371b72d9a033db71fe7f5dc8f6f3025",
+    ".tmp/lrn-g86c-delivery/final-validation-20261102T093418Z/captures/light-tag-task-delivery/02_draft_retained_after_error.png": "e528acea5452fd5d8af05b08af96bef86107cab5d15e408cc11ccbfcb9e4fca9",
+    ".tmp/lrn-g86c-delivery/final-validation-20261102T093418Z/captures/dark-tag-task-delivery/01_busy_original_panel.png": "a0540f5d867fc2cdaaf73f348f3c40f6c4cda5b00aadde99410f51c541d5505b",
+    ".tmp/lrn-g86c-delivery/final-validation-20261102T093418Z/captures/dark-tag-task-delivery/02_draft_retained_after_error.png": "b2c7c80c2b2484309e347adf1aad218ef361e3ee9ad6dee4558ec11bafa21ac8"
+  },
+  "result_pins": {
+    ".tmp/lrn-g86c-delivery/final-validation-20261102T092551Z/junit.xml": "5a08d23dff863bac5f098b874207a6046789ddcf1bade275d3e8689c158325bc",
+    ".tmp/lrn-g86c-delivery/final-validation-20261102T093418Z/junit.xml": "c2332dca8b1d18a6610150d308305fd6487643bdd54de5064697b5fffe571be5"
+  },
+  "tests": [
+    "tests/test_learning_tag_task_delivery_ui.py::test_busy_and_recovery_error_feedback_on_original_panel"
+  ],
+  "runs": [
+    ".tmp/lrn-g86c-delivery/final-validation-20261102T092551Z/run.json",
+    ".tmp/lrn-g86c-delivery/final-validation-20261102T093418Z/run.json"
+  ],
+  "reuse": "Four unchanged operation/success/known-result passes retain original identity. Only uncertainty presentation consumers plus manual warning regression reran."
+}

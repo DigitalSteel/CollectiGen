@@ -1,0 +1,24 @@
+{
+  "roadmap_id": "TRN-01B",
+  "boundary": "Current shipped review-host binding",
+  "component": "collectigen.train",
+  "version": "0.2.0-alpha.1",
+  "source_commit": "d33a5f9a1e9998ae9a828df0482715958191bb0a",
+  "installed_archive_sha256": "44b080e6211803a56486451f51f5e55de943968ab0049dd6a2df910b60dcb43b",
+  "release_id": 449326221,
+  "checked_runtime_members": {
+    "suite_core/train/surface.py": "b0d859bc6df7dbf69407a649fca1f9041fe201f2ea45a617afb4ada7743d7e7c",
+    "suite_core/workflow_modules/window.py": "c31ab54c0a59b8e6ee8e9bed56a227d15bbe4b8e4804e0e297617444fa66c4ef",
+    "suite_core/workflow_modules/controllers.py": "a8cd830e35d3bec9b8c5641e772ec0b2685bacbfd289641f42f443a89ef1a58a",
+    "core/training_plan_drafts.py": "d9eaa97cc49c661448511d7d5d75d012db418bce2e8f136d2501cb60eb46bd82"
+  },
+  "confirmed_entry": "Manager Applications > Open Train > More > Open Saved Training Draft…",
+  "confirmed_source_chain": [
+    "Train opens one explicit Dataset draft JSON",
+    "Return when chooser is cancelled or authenticated session changes",
+    "Canonical transfer validation checks the saved fingerprint",
+    "Open review in saved-details-only mode and cancel its recheck on Close"
+  ],
+  "scope": "Exact published-byte and source wiring inspection. No executable launch, fixture reuse, data mutation, new package or release.",
+  "remaining": "Connected Organizer export to Train review with identity, stale/tampered refusal, cancel and normal Close remains open. TRN-01C Organizer export was outside this child."
+}

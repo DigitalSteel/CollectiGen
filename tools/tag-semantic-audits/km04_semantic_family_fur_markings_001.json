@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_family_fur_markings_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-16T22:00:00+00:00",
+  "research_source": {
+    "name": "Panthera and Cheetah Conservation Fund reviewed wild-cat coat references",
+    "version": "official pages reviewed 2026-08-16"
+  },
+  "selection": {
+    "description": "The first focused fur-marking pass defines five user-proposed coat-pattern identities, separates biological or character markings from printed surfaces and species identity, and adds only explicit safe broader paths. Species names in a marking Tag describe visual pattern structure rather than confirming the depicted character's species.",
+    "effective_tag_count": 13637,
+    "effective_family_count": 5,
+    "exact_wiki_match_count": 0,
+    "ranked_tags": [],
+    "family_companion_tags": ["body fur", "body markings", "animal print", "leopard print", "jaguar print"],
+    "reviewed_graph_anchors": ["body fur"],
+    "previously_reviewed_tags": ["body fur", "body markings", "animal print", "leopard print", "jaguar print"],
+    "source_less_tags": ["spotted fur", "rosette markings", "leopard rosettes", "jaguar rosettes", "cheetah spots"],
+    "missing_tag_additions": ["spotted fur", "rosette markings", "leopard rosettes", "jaguar rosettes", "cheetah spots"],
+    "existence_review_candidates": ["leopard spots", "jaguar spots", "cheetah markings", "spotted coat"]
+  },
+  "decisions": [
+    {
+      "tag": "spotted fur",
+      "id": "spotted_fur",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_fur",
+      "notes": "Visible fur or an animal-like coat carries repeated contrasting spots. Use a species-pattern Tag when the spot structure is identifiable; printed fabric, bodypaint on bare skin, isolated freckles, and lighting artifacts are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {
+        "kind": "reviewed_multi_source_evidence",
+        "name": "Reviewed wild-cat coat-pattern comparison",
+        "version": "Panthera and Cheetah Conservation Fund pages reviewed 2026-08-16",
+        "url": "https://panthera.org/sites/default/files/science-documents/Panthera_MatchTheSpots.pdf",
+        "summary": "Official conservation references consistently treat spots and rosettes as visible coat-marking structures while distinguishing their species-associated shapes."
+      }
+    },
+    {
+      "tag": "rosette markings",
+      "id": "rosette_markings",
+      "add": true,
+      "aliases": [],
+      "category": "rosette_markings",
+      "notes": "Visible fur or an animal-like coat carries dark ring-shaped spot clusters with lighter centers. Use leopard rosettes or jaguar rosettes when the internal structure is clear; solid cheetah spots, flower imagery, and printed clothing are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Panthera wild-cat spot comparison",
+        "version": "official reference reviewed 2026-08-16",
+        "url": "https://panthera.org/sites/default/files/science-documents/Panthera_MatchTheSpots.pdf",
+        "summary": "Panthera describes leopard and jaguar coat units as rosettes and distinguishes them from the cheetah's solid round or oval spots."
+      }
+    },
+    {
+      "tag": "leopard rosettes",
+      "id": "leopard_rosettes",
+      "add": true,
+      "aliases": [],
+      "category": "rosette_markings",
+      "notes": "Visible fur or an animal-like coat carries densely packed rosettes formed by small dark spots around a mostly unspotted center. Jaguar rosettes with internal spots, solid cheetah spots, leopard species identity, and leopard-print clothing are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {
+        "kind": "reviewed_multi_source_evidence",
+        "name": "Panthera leopard and jaguar coat comparison",
+        "version": "official references reviewed 2026-08-16",
+        "url": "https://panthera.org/blog-post/wild-cats-101-jaguars-vs-leopards",
+        "summary": "Panthera describes leopard rosettes as densely packed clusters whose centers ordinarily lack the distinct internal spots characteristic of jaguar rosettes."
+      }
+    },
+    {
+      "tag": "jaguar rosettes",
+      "id": "jaguar_rosettes",
+      "add": true,
+      "aliases": [],
+      "category": "rosette_markings",
+      "notes": "Visible fur or an animal-like coat carries large or blocky rosettes whose darker centers usually contain one or more small spots. Leopard rosettes without internal spots, solid cheetah spots, jaguar species identity, and printed fabric are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Panthera jaguar and leopard identification guide",
+        "version": "official page reviewed 2026-08-16",
+        "url": "https://panthera.org/blog-post/wild-cats-101-jaguars-vs-leopards",
+        "summary": "Panthera identifies the jaguar's blockier rosettes and distinct internal spots as a visible coat feature that separates them from leopard rosettes."
+      }
+    },
+    {
+      "tag": "cheetah spots",
+      "id": "cheetah_spots",
+      "add": true,
+      "aliases": [],
+      "category": "markings",
+      "notes": "Visible fur or an animal-like coat carries many solid dark round or oval spots rather than open rosettes. Cheetah tear marks, king-cheetah blotches, leopard or jaguar rosettes, cheetah species identity, and printed clothing are separate facts.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Cheetah Conservation Fund markings guide",
+        "version": "official page reviewed 2026-08-16",
+        "url": "https://cheetah.org/learn/about-cheetahs/",
+        "summary": "The Cheetah Conservation Fund describes the ordinary cheetah coat as solid black spots and explicitly contrasts those spots with leopard and jaguar rosettes."
+      }
+    }
+  ],
+  "relationships": [
+    {"kind": "specificity", "source": "spotted fur", "targets": ["body fur"], "reason": "A visibly spotted coat is a specific observable form of body fur."},
+    {"kind": "specificity", "source": "rosette markings", "targets": ["spotted fur"], "reason": "Rosettes are a specific ring-shaped spot structure on visible fur or an animal-like coat."},
+    {"kind": "specificity", "source": "leopard rosettes", "targets": ["rosette markings"], "reason": "The mostly unspotted-center coat pattern is one specific rosette structure."},
+    {"kind": "specificity", "source": "jaguar rosettes", "targets": ["rosette markings"], "reason": "The internal-spotted blocky coat pattern is one specific rosette structure."},
+    {"kind": "specificity", "source": "cheetah spots", "targets": ["spotted fur"], "reason": "The solid round or oval coat pattern is one specific form of spotted fur."}
+  ],
+  "constraints": [],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject": "spotted fur", "field": "Related Tags", "candidates": ["body markings", "animal print", "leopard print", "jaguar print"], "reason": "Spotted fur does not establish whether a design is on bare skin or a separate printed surface and does not choose an exact species-associated structure."},
+    {"subject": "rosette markings", "field": "Automation", "candidates": ["leopard rosettes", "jaguar rosettes", "leopard", "jaguar print"], "reason": "The broad rosette pattern does not choose its internal structure, establish the depicted character's species, or become a separate printed design."},
+    {"subject": "leopard rosettes", "field": "Automation", "candidates": ["leopard", "leopard print", "yellow", "black"], "reason": "A leopard-like coat pattern does not establish species identity, a printed surface, or exact colors independently of the depicted subject."},
+    {"subject": "jaguar rosettes", "field": "Automation", "candidates": ["jaguar print", "animal print", "yellow", "black"], "reason": "A jaguar-like coat pattern does not establish a separate printed surface, a generic animal motif, or exact colors independently of the depicted subject."},
+    {"subject": "cheetah spots", "field": "Automation", "candidates": ["animal print", "body markings", "yellow", "black"], "reason": "Solid cheetah-like coat spots do not establish a separate print, a broader bare-skin marking, species identity, facial markings, or exact colors."}
+  ],
+  "identity_reviews": [
+    {"tags": ["spotted fur", "animal print"], "decision": "keep_separate", "reason": "A visible character coat is a subject trait, while animal print is a design applied to clothing or another surface."},
+    {"tags": ["rosette markings", "leopard print"], "decision": "keep_separate", "reason": "Rosette markings describe visible fur or an animal-like coat, while leopard print remains a separate applied-surface design."},
+    {"tags": ["leopard rosettes", "jaguar rosettes"], "decision": "keep_separate", "reason": "Jaguar rosettes commonly contain internal spots, while leopard rosettes ordinarily retain a mostly unspotted center."},
+    {"tags": ["cheetah spots", "rosette markings"], "decision": "keep_separate", "reason": "Cheetah spots are solid round or oval marks, while rosettes are open ring-shaped clusters with lighter centers."}
+  ],
+  "merge_candidates": []
+}

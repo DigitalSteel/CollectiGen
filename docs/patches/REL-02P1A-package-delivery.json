@@ -1,0 +1,137 @@
+{
+  "frozen": {
+    "owner": "REL-02P1A",
+    "parent": "REL-02P1",
+    "base": "b7d55490ea8720de1d9dca43079109b5c501bcf7",
+    "owned": [
+      "docs/CODEX_EXECUTION_POLICY.md",
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/patches/REL-02P1A-package-delivery.json"
+    ],
+    "request": "User requires versioned packaged downloadable updates consumed automatically by Manager/modules;source-only exception superseded",
+    "phase": "Bounded public-feed/artifact audit and delivery-contract reconciliation",
+    "criteria": [
+      "Verify latest actual public module releases via complete bounded feed and published stock discovery",
+      "Verify actual Reader signature and archive bytes with published canonical verifier/public trust",
+      "Separate downloadable assets from automatic-update admission and retain exact remaining Manager/source/native/signing gates",
+      "Record package-first completion using existing component workflow;do not implement a new updater or source-only privacy bypass"
+    ],
+    "scope": "Public release/source/manifest/signature/archive reads and owned docs only",
+    "routing": "Single coordinator",
+    "exclusions": "No app/model/runtime execution,private/default/LocalOnly/key access,installed profile,Root/Reader/C3A/fixtures,installation or asset/tag publication",
+    "checks": "Read-only public discovery/signature/artifact audit;final scoped docs/ID/JSON and exact owned diff. No application retest."
+  },
+  "status": "Bounded live package/feed audit complete;package-first delivery recorded;REL-02P1 remains open",
+  "public_audit": {
+    "source_commit": "8fae47cbc41cd01b0ed2ec3128a36db4495952e7",
+    "complete_release_count": 9,
+    "components": [
+      {
+        "component": "collectigen.suite-manager",
+        "version": "0.5.1-alpha.1",
+        "tag": "collectigen.suite-manager/v0.5.1-alpha.1",
+        "discovery_state": "verification_required",
+        "channel": "beta",
+        "first_install_locator_only": true,
+        "assets": [
+          "SuiteManager-0.5.1-alpha.1-windows-x64.zip",
+          "SuiteManager-0.5.1-alpha.1-windows-x64.zip.sha256",
+          "SuiteManager-source-0.5.1-alpha.1.zip",
+          "SuiteManager-source-0.5.1-alpha.1.zip.sha256"
+        ],
+        "canonical_component_envelope": false,
+        "installation_authorized": false
+      },
+      {
+        "component": "collectigen.tag-encyclopedia",
+        "version": "0.3.1-alpha.1",
+        "tag": "collectigen.tag-encyclopedia/v0.3.1-alpha.1",
+        "discovery_state": "verification_required",
+        "channel": "beta",
+        "first_install_locator_only": true,
+        "assets": [
+          "TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip",
+          "TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip.sha256",
+          "TagEncyclopediaReader-source-0.3.1-alpha.1.zip",
+          "TagEncyclopediaReader-source-0.3.1-alpha.1.zip.sha256",
+          "collectigen-release.json",
+          "collectigen-release.json.sig"
+        ],
+        "canonical_component_envelope": true,
+        "installation_authorized": false
+      },
+      {
+        "component": "collectigen.media-organizer",
+        "version": "0.4.6-alpha.1",
+        "tag": "collectigen.media-organizer/v0.4.6-alpha.1",
+        "discovery_state": "verification_required",
+        "channel": "beta",
+        "first_install_locator_only": true,
+        "assets": [
+          "MediaOrganizer-a.0.4.6-source-notices.zip",
+          "MediaOrganizer-a.0.4.6-source-notices.zip.sha256",
+          "MediaOrganizer-a.0.4.6-windows-x64.zip",
+          "MediaOrganizer-a.0.4.6-windows-x64.zip.sha256",
+          "SOURCE_DELIVERY_SUPPLEMENT.md",
+          "release-manifest.json",
+          "release-manifest.json.sig"
+        ],
+        "canonical_component_envelope": false,
+        "installation_authorized": false
+      }
+    ],
+    "reader": {
+      "manifest_signature": "verified by published canonical verifier",
+      "artifact_name": "TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip",
+      "artifact_bytes": 45908104,
+      "artifact_sha256": "84293ad7d04c7354dd8e180296db5564815f0e34b32c2c29d9bfb04beee1815b",
+      "expected_sha256": "84293ad7d04c7354dd8e180296db5564815f0e34b32c2c29d9bfb04beee1815b",
+      "archive": "Downloaded and verified only;not extracted or executed",
+      "private_signing_key_access": false
+    },
+    "runtime_launches": 0,
+    "private_data_reads": 0,
+    "installed_enrollment_read": false,
+    "limits": "Live GitHub locators and Reader signed bytes verified. No current installed profile,installation,startup,update,rollback,automatic-install policy or new-release qualification inferred."
+  },
+  "evidence_pins": {
+    ".tmp/package-delivery-20261103/github-releases.json": "4219ec380acfc2f397e287a900c035fdb97318c27fb199fc5f13b98609fe5ac7",
+    ".tmp/package-delivery-20261103/published-source-manifest.json": "e0cc1d29dbda16eb51b4d24d2e1238bceae28726d80c4a78bbe19317ef6515f2",
+    ".tmp/package-delivery-20261103/public-fetch.json": "4b6e1ee0da826620ec9f00a3a2bd2eb250924d4a216b2550e6278addb42353de",
+    ".tmp/package-delivery-20261103/additional-source-pins.json": "fd37e35fa636e89148a1ef6edc117d9f81c0415ba804e9acb33a41eb397bf005",
+    ".tmp/package-delivery-20261103/collectigen-release.json": "19b7f269915316d501a5be87a7314205986647d4666790d5921085b75e8ecf2f",
+    ".tmp/package-delivery-20261103/collectigen-release.json.sig": "ee00308337f3e65cfc973aea127cff85fb46a2a5202424b60aa4801a1a00ec54",
+    ".tmp/package-delivery-20261103/feed-audit.json": "eb716625433e4e501f2895ff98df463b4e6b2505438e6a696be20dc3dd2fdd6c"
+  },
+  "published_verifier_source_pins": {
+    "release_contract.py": "a3b53668035520683e88473383fd2aaa2fa452b1cf2c7bb24083e3eab4a1c647",
+    "suite_core/__init__.py": "18070bcb2ee15bb4a12c651146b19e0e530b8ff31c4cfd71dbce720fb3252b39",
+    "suite_core/version.py": "2235cee9c44d591ec185ba44b85acef2c8be3ba0a8305c7b0762bf603db9b847",
+    "suite_core/backend_contracts.py": "10351ce91e59b2519a64d33473b286170f0a90f094f89dc92d6c1a6166d557ca",
+    "suite_core/installation.py": "39df63e80b87064a11ecfc61c34b761a0e0652b6e085c5d30d30a1eb2673892f",
+    "suite_core/installation_version.py": "ae0ac6fe3a8310487462c3a955f636dfc0a3814ae54028c3e71c1ab166b79fda",
+    "suite_core/discovery/__init__.py": "bdfee7eecdc33ff2379aa925cb23db280aeb8a3d167c7040ea35c41fdfb9d7ca",
+    "suite_core/discovery/github_component_releases.py": "b18b23ba7b4b96df22e1659801694c28742f32ac79651c72416fe354f0263c08",
+    "suite_core/discovery/component_release_signature.py": "1a9b5d28ac4fd5d11de9637d74a191dbed82a8d63bf4dcb61317642206d532e6",
+    "suite_core/manager/public_release_trust.json": "ef58994610d2684cbfbb97ddb29b171d27e4d76aa51339a11a0964367a97b826",
+    "suite_core/discovery/version.py": "9de1295a8b73a55896a4ffdb61376c7d8c3f438872c17592558c714829cf9b41"
+  },
+  "source_only_proposal": "Superseded by packaged delivery;not applied",
+  "new_version_or_release": false,
+  "private_data_reads": 0,
+  "runtime_launches": 0,
+  "actual_installed_update": "Not tested",
+  "remaining": "Exact completed-change source cohort,component version/build/signing inputs and applicable actual native/saved/update/rollback gates. Manager signed automatic update remains unqualified.",
+  "preliminary_diagnostic": "First isolated import identified a missing published discovery/version.py dependency before any feed/verifier execution;exact public inventory pin supplied. One corrected stock verification completed;no runtime trial or mutation retried.",
+  "report_sha256": "1c0ef818fc0c14e8102bacdfdbd95675edecb2685dc1b86135e7216cd0e11715",
+  "new_runtime_builds": 0,
+  "new_public_releases": 0,
+  "final_checks": {
+    "documentation": "Scoped policy/roadmap/package-delivery links/IDs passed;JSON parsed",
+    "read_only_evidence": "Complete9release feed;eleven published source pins;stock Reader manifest signature and45,908,104byte artifact verified;no execution/install/private reads",
+    "review": "Full owned policy/delivery/roadmap/evidence diff reviewed. Source-only proposal explicitly superseded,not implemented;legacy manifest names and source profile observations not overstated as installed readiness.",
+    "isolation": "Policy/roadmap inverse proofs preserve unrelated dirty work. Existing untracked handoff received no retained edit and was not adopted. No version bump for an audit/contract change.",
+    "remaining": "Actual component source/version/build/signing and startup/update/rollback/package gates remain. Manager source locator/unsigned ZIPs are not automatic-update proof;C3A/fixtures and no-Root/Reader boundary unchanged."
+  }
+}

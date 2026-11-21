@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G57",
+  "phase": "Plan",
+  "status": "complete",
+  "evaluated_ref": "8b1a66d47e4c8a087cb856ac8040709053ddad1a",
+  "evidence_level": "static_source_only",
+  "source_pins": {
+    "qt_app/generation_saved_work_dialog.py": "8a7ee58f8fc426ff50bbca222fb04f3303dd8b27f4255805b501ed6e21ccf664",
+    "core/generation_saved_work.py": "5206cdb7c2e0e0f63ea8422f488c9de5810bae620bdceb4b12db1521b7a30cb5",
+    "core/swarm_setup_file_import.py": "acec2b5de36637cb5cbdeac911cb70e9b929b2e23e5e65b90e091597a4ce02fc",
+    "tests/test_generation_saved_work_ui.py": "7f575f8a05afb973adc44d433431ab88b63e831964cee0f1cd35a70c9bedae96",
+    "tests/test_generation_saved_work.py": "8998e50f07cd2e44162c21ff10c4286683784638cb02d08acc2d3a019ddde8ea",
+    "tests/test_swarm_setup_file_import.py": "2b91e824b99affc331c0cf1bb784cf0ec46da593d1f9b65b88822bcab5eba6ef",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/help_content.py": "06cdb1da0a6640757d14f5c041e33da2b47c0a62957e6329b5fbaa6c12f7a743",
+    "qt_app/learning_help_search.py": "11edc854bfc23f7079bb4fb8a3c1d81208d785f2c99bc2e83734707c8430c362",
+    "resources/learning/bundled_topics.json": "54e8cdbbecd57818e967bd991ecd701a6b4a7843c49ce12b160565d62ff7f181",
+    "docs/LEARNING_CONTEXT_CURRENT_RECONCILIATION.json": "69ac98613ebd4c3f9fac64b4860992a871c07def75007abdf1a289537f15ac64",
+    "docs/GENERATION_EXPLORATION_IMPLEMENTATION.md": "2bf3a2925e44a0fcb1f181bd131fdd7207dd0bbb902cd3cf959099c75ba8becb",
+    "core/generation_recipes.py": "493fe03063913913ae3e6876ff5f567d9b4b2a751808194fa9dbed08cd50f818",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17"
+  },
+  "clean_head_inputs": [
+    "qt_app/generation_saved_work_dialog.py",
+    "core/generation_saved_work.py",
+    "core/swarm_setup_file_import.py",
+    "tests/test_generation_saved_work_ui.py",
+    "tests/test_generation_saved_work.py",
+    "tests/test_swarm_setup_file_import.py",
+    "qt_app/dialog_lifetime.py"
+  ],
+  "selection": {
+    "parent": "LRN-01G unfinished contextual coverage",
+    "selected_role": "qt_app.generation_saved_work_dialog.SetupExportReviewDialog",
+    "broader_candidate": "SavedGenerationWorkDialog remains unreviewed;constructor starts background reads and owns four kinds/import/recovery/handoffs. Its lifecycle and source admission must be frozen separately. This is scope separation,not a technical dependency on export guidance.",
+    "precedence": "Current owned G56A source outcome completed;no takeover or new probes. Pure export review is an independent unfinished original193 role adjacent to saved-work browsing.",
+    "holds": {
+      "C3A": "Explicit blocked execution/probe/Root/Reader boundary;fixtures untouched",
+      "G16/G31": "Unresolved ownership/lifetime holds",
+      "full LRN": "Shared Pack/private/source-composition/original-entry/native/package/recovery/novice gates remain open"
+    },
+    "ownership": "Single coordinator;latest app inventory current chat only active repo chat;no messages. notLoaded never releases holds."
+  },
+  "frozen_child": "LRN-01G57A",
+  "reuse": {
+    "existing": "SetupExportReviewDialog already calls canonical setup_export_payload and exposes opt-in prompts,format,exact JSON,error and explicit continuation. Parent _review_setup_export owns filename selection and export_reviewed_setup owns stale/create-only/read-back safeguards.",
+    "stock": "ContextHelpButton/section_help/Library/Find/Return and LearningOwnerDialog.done;no new writer,preflight wrapper,storage adapter or lifecycle framework.",
+    "guide_gap": "Current69topics inspected;generation-request mentions export and mask guide covers mask documents. Neither explains this exact format/prompt-sharing projection,disabled-format recovery or preview versus filename/publication boundary. One focused article justified."
+  },
+  "frozen_changes": [
+    "SetupExportReviewDialog only:stock LearningOwnerDialog base and required imports. Keep SavedGenerationWorkDialog and all other module AST exact.",
+    "One secondary intro Help row beside existing plain-text recipe heading,title Review Setup Export,section/context generation-setup-export,focus_scope self.",
+    "Stock inherited done protects accept/reject/done/Close before result. Existing export_button.clicked.connect(self.accept) stays exact;no earlier intent fields or file writes exist in this class.",
+    "Preserve refresh_preview,prompt default-off,format projection,invalid-format disable/status,exact JSON disclosure,geometry and original parent/core/writer/cancellation semantics."
+  ],
+  "new_guide": {
+    "context": "generation-setup-export",
+    "topic_id": "learning:generation-setup-export",
+    "body": "## Review what the exported file will contain\n\nReview Setup Export previews one selected saved Generation Setup. Choose the format, review the included choices, and use Inspect Exported JSON when exact values matter. Choose New Export File continues to a separate filename decision; this review alone creates no file, changes no saved setup, applies no request and starts no generation. Cancel leaves the saved setup unchanged.\n\n## Decide whether to include prompt text\n\nInclude prompt text in the exported file is off by default. Enable it only when you intend the file to contain the saved positive and negative text. Review the exact JSON after changing this choice. A saved empty negative prompt can mean clearing the receiving negative prompt; an absent field is a different choice.\n\nOmitting prompts is not anonymization. The setup name, settings, exact resource identifiers and other included reusable choices may still disclose information. Read the complete proposed file before choosing a destination or sharing it. If removing prompt text leaves no reusable choices, choose what to include deliberately or cancel; an empty export is not silently invented.\n\n## Choose a format that preserves the intended choices\n\nCollectiGen setup keeps the supported reusable setup choices. Model files, artwork and separate local import-source and omission records are not included. Recorded resource identities are references, not bundled models or proof of readiness. Review the receiving setup and its resources before use.\n\nSwarmUI preset exports only the qualified literal-text and basic-settings subset described by the current application. It does not select or bundle models in SwarmUI. Model-bound, Remix, staged or finishing choices and unsupported dynamic syntax can make this format unavailable; use CollectiGen JSON rather than silently dropping those choices. The recorded qualification is tied to a source revision, not a claim about every installed or future SwarmUI version. No receiving account or runtime is checked here.\n\n## Inspect exact content and resolve an unavailable format\n\nThe included-choice table summarizes the selected format. Inspect Exported JSON shows its exact projected fields; list summaries are not the full values. Changing format or prompt inclusion refreshes this proposal without changing the original recipe. Read any error beside the action. If Choose New Export File is disabled, correct the format or inclusion choice, use the supported native format, or cancel.\n\n## Continue to a new filename and verify the later outcome\n\nChoose New Export File accepts this review and then the owning saved-work workflow asks for a destination. Cancelling that picker creates no export. The canonical writer rechecks the reviewed saved setup, refuses stale changes and existing filenames, creates a new file, and verifies the written bytes. A changed saved setup needs a new Export Selected review; an existing destination needs a new filename. This guide does not bypass those checks.\n\nIf later read-back fails, the new file may already exist. Retain the error and inspect that outcome before retrying with a fresh filename. Closing this preview is not proof of successful publication or recovery. Importing the exported file into another application, choosing models there, sharing or uploading it, and running generation are separate decisions.\n\n## Finish reading before leaving this review\n\nHelp or F1 opens this guide. Library, Find and Return preserve the selected format, prompt inclusion and exact-JSON disclosure when you only read. Save Note stores independent reading notes. Unsaved or failed notes and active Help search can hold Choose New Export File, Cancel and modal completion before any result is emitted. Finish reading and deliberately retry; no refused action is replayed.\n\nOrdinary format, prompt and disclosure edits keep their existing behavior. This guidance describes inspected source dated 2026-10-30. Synthetic preview tests do not qualify actual saved-file access, publication, receiving-application behavior, native packages or independent novice comprehension. Help grants no download, upload, reset, private-data or execution authority.\n",
+    "intended_child_corpus": "70topics/rev50/63contexts;prior69objects exact",
+    "related": [
+      "learning:generation-setup-review",
+      "learning:generation-request",
+      "learning:recovery"
+    ]
+  },
+  "admission": {
+    "constructor": "Canonical synthetic make_manual_recipe dictionary with authored text/scalar settings only;explicit isolated profile,no jobs/store/registry/source/model. setup_export_payload copies and projects validated in-memory content. Prove unchanged review/recipe before further UI work.",
+    "forbidden": "Actual SavedGenerationWorkDialog construction,review_setup_export/export_reviewed_setup,real source/destination/picker,model/registry/provider/resources,user library/settings/private material. No export writes in this child.",
+    "parent": "Static parent method inspected only;source remains unchanged. Modal acceptance returns permission to choose a filename,not proof of file publication. Record this limit in source receipt/journey."
+  },
+  "checks": [
+    "Synthetic constructor admission with canonical in-memory recipe and forbidden file/publication functions;no recipe/review mutation.",
+    "Two marked reading child kinds \u00d7 accept/reject/done/Close preserve result and all draft fields;no automatic continuation/replay.",
+    "Real failed My Note save holds Choose New Export File and Cancel;Save Note/readback then deliberate visible retry.",
+    "Delayed Help search shows scope,elapsed,unknown-total activity,cancel/drain;result held and explicit retry only.",
+    "Native/default-no-prompts,explicit prompt inclusion,qualified scalar/literal Swarm projection,empty-negative semantics,unsupported model/dynamic case disabled and explicit native recovery;original recipe exact.",
+    "Visible Help/F1/Library/full guide/reader/Find/Return preserves format,checkbox,disclosure,JSON and fields;Windows1080p dark/light captures and New User Workflow answers.",
+    "Existing exact owning pure UI test plus targeted pure projection tests;no whole saved-work module or actual file-publication tests without separate scope.",
+    "Whole module AST exact after reversing only imports,SetupExportReviewDialog base and intro Help row. Prior69topic objects,frozen body/links,metadata assertions,source-copy inverse/forward,docs/journey/map/isolated deltas."
+  ],
+  "implementation_ownership": [
+    "qt_app/generation_saved_work_dialog.py::SetupExportReviewDialog only",
+    "qt_app/help_content.py",
+    "qt_app/learning_help_search.py",
+    "resources/learning/bundled_topics.json",
+    "current metadata assertions",
+    "new tests/test_learning_setup_export_review_ui.py",
+    "source guidance/receipt/current audits/roadmap/changelog/journey/existing saved-work map row"
+  ],
+  "counts": {
+    "topics": 69,
+    "revision": "49",
+    "contexts": 62,
+    "original193": {
+      "infrastructure": 9,
+      "source_joins": 53,
+      "legacy": 2,
+      "held": 2,
+      "unreviewed": 127
+    }
+  },
+  "limits": [
+    "Plan only;no app imports,constructor,tests,UI,capture or actual file IO.",
+    "No source join/content revision or application version change.",
+    "C3A blocked;fixtures/G16/G31/Local Only/unrelated work untouched;no resets/probes/Root/Reader.",
+    "Full LRN/G/H/actual parent/native/package/font/novice/receiving runtime/recovery incomplete;no deploy/export/push/CI while shared release gates open."
+  ],
+  "next_action": "G57A synthetic SetupExportReviewDialog constructor admission,then only frozen Help/base join and proportional checks."
+}

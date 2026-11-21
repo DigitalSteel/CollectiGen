@@ -1,0 +1,10 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -306,0 +307,2 @@
++        self._cancel.set()
++        self._executor.begin_close()
+@@ -308,2 +309,0 @@
+-            self._cancel.set()
+-            self._executor.begin_close()
+@@ -312,0 +313 @@
++        self._timer.stop()

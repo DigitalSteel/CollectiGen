@@ -1,0 +1,58 @@
+--- a/suite_core/encyclopedia/catalog_ui.py
++++ b/suite_core/encyclopedia/catalog_ui.py
+@@ -576,0 +577,32 @@
++    def _settle_restore_preview(self):
++        """Honor actual child refusal and keep the exact host/source through settlement."""
++        if getattr(self, "_restore_reading_settling", False):
++            self._restore_reading_reentry = getattr(self, "_restore_reading_reentry", 0) + 1
++            return False
++        preview = self.restore_dialog
++        if preview is None:return True
++        def current():
++            controller = self.controller
++            return (id(self.restore_dialog), id(controller), id(self.executor), id(self.service),
++                id(self.accepted_source), id(self._accepted_native_adapter),
++                id(getattr(self.service, "view", None)), id(getattr(self, "_pending_read_view", None)),
++                id(getattr(controller, "choice", None)), id(getattr(preview, "controller", None)),
++                getattr(self, "_read_generation", None), getattr(self, "_opening_generation", None),
++                self._closing, getattr(self, "_cancelled", None),
++                getattr(self, "_restore_reading_reentry", 0))
++        self._restore_reading_settling = True
++        try:
++            before = current()
++            if not preview.close():
++                self.window.status.setText("Finish independent reading before changing or closing this source. No action is queued.")
++                return False
++            if before != current():
++                self.window.status.setText("The host, source or preview changed while settling. Review the current source and choose again.")
++                return False
++            return True
++        except Exception as error:
++            self.window.status.setText("Completed-import reading could not settle. Retain this source and choose again after review. " + str(error))
++            return False
++        finally:
++            self._restore_reading_settling = False
++
+@@ -579,0 +612 @@
++        if not self._settle_restore_preview():return False
+@@ -583 +615,0 @@
+-            self.restore_dialog.close()
+@@ -683 +715,2 @@
+-            self._clear_read_only_authorities()
++            if not self._clear_read_only_authorities():
++                raise ValueError('Completed-import reading refused retirement; retain the exact original source and retry deliberately')
+@@ -703,0 +737 @@
++        if not self._settle_restore_preview():return False
+@@ -721 +754,0 @@
+-            self.restore_dialog.close()
+@@ -731,0 +765 @@
++        return True
+@@ -1161,0 +1196,5 @@
++        if not self._settle_restore_preview():
++            # Abandon automatic Close retry, not an already-started acknowledgement.
++            self._closing = False
++            self.window.status.setText("Finish independent reading, then choose Close again. The original source stays owned.")
++            return False
+@@ -1182,2 +1220,0 @@
+-        if self.restore_dialog is not None:
+-            self.restore_dialog.close()

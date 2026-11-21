@@ -1,0 +1,83 @@
+--- a/tests/test_application_update_cancel_classification.py
++++ b/tests/test_application_update_cancel_classification.py
+@@ -147,8 +147,12 @@
+ 
+ 
+ class RangeResponse:
+-    def __init__(self, payload, status=200):
++    def __init__(self, payload, status=200, *, content_range=None):
++        from email.message import Message
+         from io import BytesIO
++        self.headers = Message()
++        if content_range is not None:
++            self.headers["Content-Range"] = content_range
+         self.stream = BytesIO(payload)
+         self.status = status
+     def getcode(self):
+@@ -227,12 +231,13 @@
+         calls.append(byte_range)
+         if byte_range and honors_range:
+             offset = int(byte_range.removeprefix('bytes=').removesuffix('-'))
+-            return RangeResponse(PAYLOAD[offset:], 206)
++            return RangeResponse(PAYLOAD[offset:], 206,
++                content_range=f"bytes {offset}-{len(PAYLOAD)-1}/{len(PAYLOAD)}")
+         return RangeResponse(PAYLOAD)
+     invoke, cache, _ = retry_transfer(tmp_path, opener)
+     (cache / 'inert.bin.part').write_bytes(retained)
+     assert invoke().read_bytes() == PAYLOAD
+-    expected = [None] if len(retained) > len(PAYLOAD) else ['bytes=9-'] if honors_range else ['bytes=9-', None]
++    expected = [None] if len(retained) > len(PAYLOAD) else ['bytes=9-'] if honors_range else ['bytes=9-']
+     assert calls == expected
+     assert not (cache / 'inert.bin.part').exists()
+ 
+@@ -240,7 +245,8 @@
+ def test_changed_remote_partial_bytes_fail_signed_hash_and_preserve_prior(tmp_path):
+     def opener(request, timeout):
+         assert request.get_header('Range') == 'bytes=9-'
+-        return RangeResponse(b'X' * (len(PAYLOAD) - 9), 206)
++        return RangeResponse(b'X' * (len(PAYLOAD) - 9), 206,
++            content_range=f"bytes 9-{len(PAYLOAD)-1}/{len(PAYLOAD)}")
+     invoke, cache, _ = retry_transfer(tmp_path, opener)
+     (cache / 'inert.bin.part').write_bytes(PAYLOAD[:9])
+     with pytest.raises(UpdateServiceError, match='quarantined.*SHA-256'):
+@@ -268,9 +274,35 @@
+     assert (cache / 'inert.bin').read_bytes() == b'prior verified fixture'
+ 
+ 
+-def test_truncated_remote_response_is_quarantined_without_replacing_prior(tmp_path):
+-    invoke, cache, _ = retry_transfer(tmp_path, lambda *_args, **_kwargs: RangeResponse(PAYLOAD[:9]))
+-    with pytest.raises(UpdateServiceError, match='quarantined.*size'):
++def test_truncated_remote_response_retains_partial_for_signed_resume(tmp_path):
++    calls = []
++
++    def opener(request, timeout):
++        byte_range = request.get_header("Range")
++        calls.append(byte_range)
++        if byte_range is None:
++            return RangeResponse(PAYLOAD[:9])
++        assert byte_range == "bytes=9-"
++        return RangeResponse(PAYLOAD[9:], 206,
++            content_range=f"bytes 9-{len(PAYLOAD)-1}/{len(PAYLOAD)}")
++
++    invoke, cache, _ = retry_transfer(tmp_path, opener)
++    with pytest.raises(UpdateServiceError, match="ended before its signed size"):
+         invoke()
+-    assert (cache / 'inert.bin').read_bytes() == b'prior verified fixture'
+-    assert (cache / 'inert.bin.part.rejected').read_bytes() == PAYLOAD[:9]
++    assert (cache / "inert.bin").read_bytes() == b"prior verified fixture"
++    assert (cache / "inert.bin.part").read_bytes() == PAYLOAD[:9]
++    assert not (cache / "inert.bin.part.rejected").exists()
++    assert invoke().read_bytes() == PAYLOAD
++    assert calls == [None, "bytes=9-"]
++
++
++@pytest.mark.parametrize("content_range", [None, "bytes 10-19/20"])
++def test_resume_rejects_missing_or_mismatched_content_range(tmp_path, content_range):
++    response = RangeResponse(PAYLOAD[9:], 206, content_range=content_range)
++    invoke, cache, _ = retry_transfer(tmp_path, lambda *_args, **_kwargs: response)
++    (cache / "inert.bin.part").write_bytes(PAYLOAD[:9])
++    with pytest.raises(UpdateServiceError, match="requested signed byte range"):
++        invoke()
++    assert response.stream.closed
++    assert (cache / "inert.bin.part").read_bytes() == PAYLOAD[:9]
++    assert (cache / "inert.bin").read_bytes() == b"prior verified fixture"

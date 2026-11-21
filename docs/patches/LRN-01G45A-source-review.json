@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "journey_id": "gallery-duplicate-options-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "qt_app/duplicate_preflight_dialog.py": "8500ffc553d52fb04ae52f3587a72f4b4cd10b463980de3fd675902f8cdcae73",
+    "qt_app/help_content.py": "3714c7240b04bf1fc11ce3030afa5bfaf326bd9a4501e4804c3511a905297bff",
+    "qt_app/learning_help_search.py": "d7f9dfee5beaf85483030b655346cebb7cf6d97f32a562b3aa921db25beefe25",
+    "resources/learning/bundled_topics.json": "02de09abd38cf241fb68148a89566c20efdacd9c147bef11a4bb1ab2581d0396",
+    "tests/test_learning_library.py": "f396ac6459da066fe6cef7944e0ba4d140aaaee659bb85740b878a90786c0e18",
+    "tests/test_learning_feedback_report_ui.py": "9e303c590d57c675fb6ff3c1211c0c361f42dbb97540010e7153f712b7cd32e7",
+    "tests/test_learning_feedback_archive_ui.py": "c946ae6c05516046545c831fda971fafdb8326cf9a5dc7c006c2c50558a35bf6",
+    "tests/test_learning_component_management_ui.py": "2de488d6e275d8f2e8a9ed1b5fa69b15829192267228f68b3f1606583105ed4b",
+    "tests/test_learning_category_base_discovery_ui.py": "49cea82b2454263444c3db5128c7a9d9c85b098e6220e92e1dd600b4ad88bb28",
+    "tests/test_learning_character_tag_links_ui.py": "04b64c613eccfbfcf2af0d8660067b6600ab54488b6394ed1e9585030381252c",
+    "tests/test_learning_command_search_ui.py": "1acc2afd2290b3990783c32900ca2f74fff0ce94ee0ca3ec96e4fd85f9f57921",
+    "tests/test_learning_collections_ui.py": "7bc6fe485d5b32660420cfe7f342a6aa83e68d7ceba6889ff56cd2baf5357795",
+    "tests/test_learning_conflict_review_ui.py": "7af99d98fe02485d8ba53747150f0667049da308234c3125ec0f761b7ea6c412",
+    "tests/test_learning_conflict_authoring_ui.py": "59dc6f26dab39dbadf070d5508fb76cbb9d005e30c593f53ffdccf6a82f53c25",
+    "tests/test_learning_remembered_exceptions_ui.py": "ad57c48fdc0b5f870dece035e2fbb7ed42bd56ca5b81d86efd10162d1d500c8c",
+    "tests/test_learning_image_tag_maintenance_ui.py": "5426b07a85d79e1adcd82ca3ad8c410b04e56852e4fa5c31017bd55953944d24",
+    "tests/test_learning_training_txt_profile_ui.py": "70f240855e36a5cf2fb7113b2258c5eeea3b9de7828b3aabef947fd348d4532f",
+    "tests/test_learning_projection_batch_ui.py": "0b7d887a09e2c78f51c4e255e5074d88e739933debab5d1e77dc1687053b8518",
+    "tests/test_learning_default_overrides_ui.py": "5510d56d11bd8740246f56ff20f59e9f6ba58dfae0989969b5c65bb8b6ed3997",
+    "tests/test_learning_wd_setup_choice_ui.py": "080c15e2c84cfb8bbe9a94be61bc95a8ad88a393ad001a89411f27c69705297e",
+    "tests/test_learning_related_updates_ui.py": "82df09ed2748fbbb8f3e7343c0704636dd5059760d088b52c3726c5c81520cbb",
+    "tests/test_learning_distinct_history_ui.py": "8fa158ac8bda3eece90efbabed56e9c49fcfdea8d7f04d88b3bab4d53e8a6446",
+    "tests/test_learning_duplicate_review_ui.py": "323d0ab4c40732dcf6a9c87a9bbb09e50d9d503530e042d8b547edb57c9404d5",
+    "tests/test_learning_preflight_ui.py": "6b08491696492040d0ae93e10cb8557ab81d48899385c8781f43d9f100330a72",
+    "tests/test_learning_gallery_options_ui.py": "20dedca24b9b7f35d32054ffc50a693a3d9b68d1a6aec9a08ccc4a40889f50d9",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "tests/test_duplicate_preflight_ui.py": "40dee5b777d35f67cbe34d5e0eb27a1a3878d565ca880ff22a800b70115c4a1f",
+    "docs/LEARNING_CONTEXT_TRIAGE.md": "d097bc051bbddeca21825b789d422e779fac92835dd7628deb9da91a2fd01798",
+    "docs/LEARNING_CONTEXT_CENSUS.json": "4ee25be53682b21f31c913e429841b07ba7cf38937e54994ef456c4b01c3f40f",
+    "docs/LEARNING_SOURCE_COMPOSITION_AUDIT.md": "cf10fa4419fad8ba8cef913d4839215d410ad5d87344e0797dbf64aacb81bd8a",
+    "qt_app/ingest_page.py": "499d8a1284cd7e28211b5790d0ba2f38d64dc078263d403f6328f29bbc9ecf75",
+    "qt_app/duplicate_finder_dialog.py": "1f06a58e5b177dc9bf7788cfa1e0a969fd74c058690679e6d26ef7b5461f214e",
+    "core/duplicate_preflight.py": "a513f7e1aefc2b8ec96117d1ae56f7b5b44882579ee30173a8f18f7bea6d9dcb",
+    "core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "docs/LEARNING_GALLERY_DUPLICATE_OPTIONS_PLAN.md": "c39d66ce9c7d297315de53cf37f67197ae6579dee28c3273679a2f480934cbdd",
+    ".tmp/lrn-full/g45a/capture.py": "46663c0d7e8991ccee1e47fe431796d1ade2973dfab37f95e7404a441d8fa61b"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G45A-integration.patch": "1243258afd5cafdadf554aceae1e348e6a417eb5157c7653ee76239c008073ca"
+  },
+  "states": [
+    {
+      "name": "dark-options-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g45a/visual06/captures/dark-options-guide/01_exact_default.png": "dfbc79575cf075d521425201d78b9a1294bfaaf8ddf9f805fff411420d63c717",
+        ".tmp/lrn-full/g45a/visual06/captures/dark-options-guide/02_visual_range.png": "e0d40f4d557895eaa240529997f83f1979c21292f419da8bbd3fc156a22ed3ec",
+        ".tmp/lrn-full/g45a/visual06/captures/dark-options-guide/03_exact_guide.png": "3d479f2e755a235c2cc5b8d5c7f725d8f9511743148d97b37a79b76126525db7",
+        ".tmp/lrn-full/g45a/visual06/captures/dark-options-guide/03_scroll_help_01.png": "718c24c85ae4724f08066163b051da9fee9cd0e9ec295f4b941d4b040ac5dcd8",
+        ".tmp/lrn-full/g45a/visual06/captures/dark-options-guide/03_scroll_help_02.png": "34a77f30802ca4e956d1b4a0cac5e89ead3526573a7e53769c78d82910ac7610",
+        ".tmp/lrn-full/g45a/visual06/captures/dark-options-guide/03_scroll_help_03.png": "00138e78ba4caa8ca44780888bae763ec816b30beda68b33efc4291960dfcae5",
+        ".tmp/lrn-full/g45a/visual06/captures/dark-options-guide/04_find_endpoints.png": "c78175ae05625066796ae23b765dbac03291f1c7bc62582ef12424ca347d86ef",
+        ".tmp/lrn-full/g45a/visual06/captures/dark-options-guide/04_scroll_library_01.png": "19778f604cce20a695ea0fbd2b0c4db2a89d2aca429570a743dbae7bda6cc270",
+        ".tmp/lrn-full/g45a/visual06/captures/dark-options-guide/04_scroll_library_02.png": "952e331ee34508c36ed72d8797cc6fb1f3a189bcc336fb7f324ea5d591497da9",
+        ".tmp/lrn-full/g45a/visual06/captures/dark-options-guide/04_scroll_library_03.png": "26e0c35875a1c12e7eecc52f4b7357d4e159855570561266852e173436ca0224",
+        ".tmp/lrn-full/g45a/visual06/captures/dark-options-guide/04_scroll_library_04.png": "2ccbb49cacee15165cdc2809442249f3c21340cb6b59ed1b8439d01c8ebd861d",
+        ".tmp/lrn-full/g45a/visual06/captures/dark-options-guide/04_scroll_library_05.png": "4d4eb02eb1beb5a53744cd82bea3dd85ad61cb26325902b6b83e472e2857f700",
+        ".tmp/lrn-full/g45a/visual06/captures/dark-options-guide/05_same_options.png": "47cafa422b9aa77cce778f6b7583941af6adfad46313e66a3d91df88021ff0de"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose exact-only or optional visual candidate evidence before a later gallery duplicate check.",
+        "terms": "Inclusive70..100/default95..100 range;candidate evidence is not permission to recycle.",
+        "next_action": "Keep exact default or explicitly choose visual range;Check returns options,Cancel discards.",
+        "consequences": "No settings/image/preparation write;later frozen scope/currentness/review retains authority.",
+        "progress": "Options are local;delayed local Help search has scoped elapsed1s/unknown-total activity.",
+        "completion": "Actual modal returns exact displayed tuple once after permitted Check;no reading-completion replay.",
+        "recovery": "Failed temporary note save retains draft/options;save separately and deliberately retry;source recovery only.",
+        "primary_action": "Check for Duplicates accepts local options;Cancel separate;Help secondary.",
+        "action_placement": "Existing stock button row and group;single secondary Help/F1.",
+        "action_label_outcome": "Default exact scope explanation;visual toggle enables constrained range.",
+        "action_reason": "Choose evidence before running a check.",
+        "secondary_distinction": "Reading notes save separately;Check is not preparation or recycle execution.",
+        "keyboard_scaling": "Actual modal keyboard range/Tab/Escape/F1/Find/PageDown;Windows1080p/DPR2/SegoeUI10.",
+        "visual_clutter": "No new panel;existing optional range remains disabled by default and available when included."
+      },
+      "first_run_semantics": "Actual options-helper modal source entry is exercised with visible controls,temporary Learning profile and generated delayed search. Full Ingest/original application entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Dynamic factory join is outside193class census.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual options-helper modal source entry is exercised with visible controls,temporary Learning profile and generated delayed search. Full Ingest/original application entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Dynamic factory join is outside193class census."
+      ]
+    },
+    {
+      "name": "dark-options-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g45a/visual06/captures/dark-options-note/01_failed_note.png": "79b9fe70d51cccec03a4aacb864de76438e1b35b45b627529ffd41d7796ea88c",
+        ".tmp/lrn-full/g45a/visual06/captures/dark-options-note/02_deliberate_retry.png": "21dd0e30a2a6d1c28a367e57d3a86378a646dafc6851a17d2fef5e5617fc0c88"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose exact-only or optional visual candidate evidence before a later gallery duplicate check.",
+        "terms": "Inclusive70..100/default95..100 range;candidate evidence is not permission to recycle.",
+        "next_action": "Keep exact default or explicitly choose visual range;Check returns options,Cancel discards.",
+        "consequences": "No settings/image/preparation write;later frozen scope/currentness/review retains authority.",
+        "progress": "Options are local;delayed local Help search has scoped elapsed1s/unknown-total activity.",
+        "completion": "Actual modal returns exact displayed tuple once after permitted Check;no reading-completion replay.",
+        "recovery": "Failed temporary note save retains draft/options;save separately and deliberately retry;source recovery only.",
+        "primary_action": "Check for Duplicates accepts local options;Cancel separate;Help secondary.",
+        "action_placement": "Existing stock button row and group;single secondary Help/F1.",
+        "action_label_outcome": "Default exact scope explanation;visual toggle enables constrained range.",
+        "action_reason": "Choose evidence before running a check.",
+        "secondary_distinction": "Reading notes save separately;Check is not preparation or recycle execution.",
+        "keyboard_scaling": "Actual modal keyboard range/Tab/Escape/F1/Find/PageDown;Windows1080p/DPR2/SegoeUI10.",
+        "visual_clutter": "No new panel;existing optional range remains disabled by default and available when included."
+      },
+      "first_run_semantics": "Actual options-helper modal source entry is exercised with visible controls,temporary Learning profile and generated delayed search. Full Ingest/original application entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Dynamic factory join is outside193class census.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual options-helper modal source entry is exercised with visible controls,temporary Learning profile and generated delayed search. Full Ingest/original application entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Dynamic factory join is outside193class census."
+      ]
+    },
+    {
+      "name": "dark-options-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g45a/visual06/captures/dark-options-search/01_pending_help.png": "9971320c083eb0fe1cfde89ccf400b0d96a57bda56ef2d10774ce5cd013d0362",
+        ".tmp/lrn-full/g45a/visual06/captures/dark-options-search/02_deliberate_cancel.png": "951c65b36c885ce7f7dca3d20ec5568abba886fad864bd4a918167378da7eaec"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose exact-only or optional visual candidate evidence before a later gallery duplicate check.",
+        "terms": "Inclusive70..100/default95..100 range;candidate evidence is not permission to recycle.",
+        "next_action": "Keep exact default or explicitly choose visual range;Check returns options,Cancel discards.",
+        "consequences": "No settings/image/preparation write;later frozen scope/currentness/review retains authority.",
+        "progress": "Options are local;delayed local Help search has scoped elapsed1s/unknown-total activity.",
+        "completion": "Actual modal returns exact displayed tuple once after permitted Check;no reading-completion replay.",
+        "recovery": "Failed temporary note save retains draft/options;save separately and deliberately retry;source recovery only.",
+        "primary_action": "Check for Duplicates accepts local options;Cancel separate;Help secondary.",
+        "action_placement": "Existing stock button row and group;single secondary Help/F1.",
+        "action_label_outcome": "Default exact scope explanation;visual toggle enables constrained range.",
+        "action_reason": "Choose evidence before running a check.",
+        "secondary_distinction": "Reading notes save separately;Check is not preparation or recycle execution.",
+        "keyboard_scaling": "Actual modal keyboard range/Tab/Escape/F1/Find/PageDown;Windows1080p/DPR2/SegoeUI10.",
+        "visual_clutter": "No new panel;existing optional range remains disabled by default and available when included."
+      },
+      "first_run_semantics": "Actual options-helper modal source entry is exercised with visible controls,temporary Learning profile and generated delayed search. Full Ingest/original application entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Dynamic factory join is outside193class census.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual options-helper modal source entry is exercised with visible controls,temporary Learning profile and generated delayed search. Full Ingest/original application entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Dynamic factory join is outside193class census."
+      ]
+    },
+    {
+      "name": "light-options-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g45a/visual06/captures/light-options-guide/01_exact_default.png": "7e12559f8cc7455e3e83b0911b233d11c9b64b36394527732e6e7b27db5470a2",
+        ".tmp/lrn-full/g45a/visual06/captures/light-options-guide/02_visual_range.png": "7500badfe5ea2acd06f75e3c0f23d24421b116a524222907f09aecc7220e3722",
+        ".tmp/lrn-full/g45a/visual06/captures/light-options-guide/03_exact_guide.png": "25cbb4219c67a88d280300de8675c791bc47f696d69f6730da319fedf592bc3c",
+        ".tmp/lrn-full/g45a/visual06/captures/light-options-guide/03_scroll_help_01.png": "0c23eeb0e5eb72ff9762c40ee3334b065551600abb1d8f2e9d768f227baa3f2e",
+        ".tmp/lrn-full/g45a/visual06/captures/light-options-guide/03_scroll_help_02.png": "e0f6e1eed35da0911cec7db0daa3df3e9cdc8420a49d21185c05f4e4df2d33ab",
+        ".tmp/lrn-full/g45a/visual06/captures/light-options-guide/03_scroll_help_03.png": "a9395f95bbf99aa96c7c0ed477b3142cd5c2b9bfec81f67f77b2d5ea68ccec60",
+        ".tmp/lrn-full/g45a/visual06/captures/light-options-guide/04_find_endpoints.png": "c7183b6ba3e4ededf7d84cd33fe34e663667f32e94d095d10127b4fdb4c64fbc",
+        ".tmp/lrn-full/g45a/visual06/captures/light-options-guide/04_scroll_library_01.png": "8ce0cafb20ae2301900eb648c224bf89c5c6b59efbbce7e077d00f88b1f5ef77",
+        ".tmp/lrn-full/g45a/visual06/captures/light-options-guide/04_scroll_library_02.png": "79331bc7cc0bfc8a04917cb91ebeb63fea884d17097c4f3c75968c8f840ffb8e",
+        ".tmp/lrn-full/g45a/visual06/captures/light-options-guide/04_scroll_library_03.png": "66be7bcb476aba75b914c4da5e143a2c6f65b4136e82cb3d647be0b94d17db42",
+        ".tmp/lrn-full/g45a/visual06/captures/light-options-guide/04_scroll_library_04.png": "f7208b7debf87aa13df5470a7ba75822d1de2edc0afe72f756564371388281ad",
+        ".tmp/lrn-full/g45a/visual06/captures/light-options-guide/04_scroll_library_05.png": "f521aae34a5d12e6e9a7751553d4588bcb059c484065fb1192a118aefd042d0c",
+        ".tmp/lrn-full/g45a/visual06/captures/light-options-guide/05_same_options.png": "746a6ece2bed17ef14159ca4d70bcb6dee8c8ec719a3252bf0664d1a88bb8450"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose exact-only or optional visual candidate evidence before a later gallery duplicate check.",
+        "terms": "Inclusive70..100/default95..100 range;candidate evidence is not permission to recycle.",
+        "next_action": "Keep exact default or explicitly choose visual range;Check returns options,Cancel discards.",
+        "consequences": "No settings/image/preparation write;later frozen scope/currentness/review retains authority.",
+        "progress": "Options are local;delayed local Help search has scoped elapsed1s/unknown-total activity.",
+        "completion": "Actual modal returns exact displayed tuple once after permitted Check;no reading-completion replay.",
+        "recovery": "Failed temporary note save retains draft/options;save separately and deliberately retry;source recovery only.",
+        "primary_action": "Check for Duplicates accepts local options;Cancel separate;Help secondary.",
+        "action_placement": "Existing stock button row and group;single secondary Help/F1.",
+        "action_label_outcome": "Default exact scope explanation;visual toggle enables constrained range.",
+        "action_reason": "Choose evidence before running a check.",
+        "secondary_distinction": "Reading notes save separately;Check is not preparation or recycle execution.",
+        "keyboard_scaling": "Actual modal keyboard range/Tab/Escape/F1/Find/PageDown;Windows1080p/DPR2/SegoeUI10.",
+        "visual_clutter": "No new panel;existing optional range remains disabled by default and available when included."
+      },
+      "first_run_semantics": "Actual options-helper modal source entry is exercised with visible controls,temporary Learning profile and generated delayed search. Full Ingest/original application entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Dynamic factory join is outside193class census.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual options-helper modal source entry is exercised with visible controls,temporary Learning profile and generated delayed search. Full Ingest/original application entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Dynamic factory join is outside193class census."
+      ]
+    },
+    {
+      "name": "light-options-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g45a/visual06/captures/light-options-note/01_failed_note.png": "914fc9e15d3f902ab5a66dcaeafcf5d756c23a04156ea7d83530fd9c54ed8f69",
+        ".tmp/lrn-full/g45a/visual06/captures/light-options-note/02_deliberate_retry.png": "9c1d9caa7cba0af9010850f1adc34c0c1944ac0243d2209eb21fb2edfe9dc5b4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose exact-only or optional visual candidate evidence before a later gallery duplicate check.",
+        "terms": "Inclusive70..100/default95..100 range;candidate evidence is not permission to recycle.",
+        "next_action": "Keep exact default or explicitly choose visual range;Check returns options,Cancel discards.",
+        "consequences": "No settings/image/preparation write;later frozen scope/currentness/review retains authority.",
+        "progress": "Options are local;delayed local Help search has scoped elapsed1s/unknown-total activity.",
+        "completion": "Actual modal returns exact displayed tuple once after permitted Check;no reading-completion replay.",
+        "recovery": "Failed temporary note save retains draft/options;save separately and deliberately retry;source recovery only.",
+        "primary_action": "Check for Duplicates accepts local options;Cancel separate;Help secondary.",
+        "action_placement": "Existing stock button row and group;single secondary Help/F1.",
+        "action_label_outcome": "Default exact scope explanation;visual toggle enables constrained range.",
+        "action_reason": "Choose evidence before running a check.",
+        "secondary_distinction": "Reading notes save separately;Check is not preparation or recycle execution.",
+        "keyboard_scaling": "Actual modal keyboard range/Tab/Escape/F1/Find/PageDown;Windows1080p/DPR2/SegoeUI10.",
+        "visual_clutter": "No new panel;existing optional range remains disabled by default and available when included."
+      },
+      "first_run_semantics": "Actual options-helper modal source entry is exercised with visible controls,temporary Learning profile and generated delayed search. Full Ingest/original application entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Dynamic factory join is outside193class census.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual options-helper modal source entry is exercised with visible controls,temporary Learning profile and generated delayed search. Full Ingest/original application entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Dynamic factory join is outside193class census."
+      ]
+    },
+    {
+      "name": "light-options-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g45a/visual06/captures/light-options-search/01_pending_help.png": "944e7ba897874e72f3fd77cf2117db0afb18a4f32955fe1f132bba725ffa834b",
+        ".tmp/lrn-full/g45a/visual06/captures/light-options-search/02_deliberate_cancel.png": "654d698270849e7a30e7ed40947af68555449a29001b4638ce503a6af55a2b95"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose exact-only or optional visual candidate evidence before a later gallery duplicate check.",
+        "terms": "Inclusive70..100/default95..100 range;candidate evidence is not permission to recycle.",
+        "next_action": "Keep exact default or explicitly choose visual range;Check returns options,Cancel discards.",
+        "consequences": "No settings/image/preparation write;later frozen scope/currentness/review retains authority.",
+        "progress": "Options are local;delayed local Help search has scoped elapsed1s/unknown-total activity.",
+        "completion": "Actual modal returns exact displayed tuple once after permitted Check;no reading-completion replay.",
+        "recovery": "Failed temporary note save retains draft/options;save separately and deliberately retry;source recovery only.",
+        "primary_action": "Check for Duplicates accepts local options;Cancel separate;Help secondary.",
+        "action_placement": "Existing stock button row and group;single secondary Help/F1.",
+        "action_label_outcome": "Default exact scope explanation;visual toggle enables constrained range.",
+        "action_reason": "Choose evidence before running a check.",
+        "secondary_distinction": "Reading notes save separately;Check is not preparation or recycle execution.",
+        "keyboard_scaling": "Actual modal keyboard range/Tab/Escape/F1/Find/PageDown;Windows1080p/DPR2/SegoeUI10.",
+        "visual_clutter": "No new panel;existing optional range remains disabled by default and available when included."
+      },
+      "first_run_semantics": "Actual options-helper modal source entry is exercised with visible controls,temporary Learning profile and generated delayed search. Full Ingest/original application entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Dynamic factory join is outside193class census.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual options-helper modal source entry is exercised with visible controls,temporary Learning profile and generated delayed search. Full Ingest/original application entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Dynamic factory join is outside193class census."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-options-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Local Help scope/elapsed1s/unknown total/moving activity.",
+      "phase_scope_before_wait": "Searching local Help/all local guides",
+      "elapsed_evidence": "Elapsed1s after1100ms hold.",
+      "activity_evidence": "Stock moving activity;no invented total.",
+      "responsiveness": "tests/test_learning_gallery_options_ui.py::test_delayed_search_refuses_options_completion",
+      "cancellation": "tests/test_learning_gallery_options_ui.py::test_delayed_search_refuses_options_completion",
+      "failure_retry": "tests/test_learning_gallery_options_ui.py::test_delayed_search_refuses_options_completion",
+      "completion": "tests/test_learning_gallery_options_ui.py::test_delayed_search_refuses_options_completion"
+    }
+  ],
+  "untested_states": [
+    "Actual options-helper modal source entry is exercised with visible controls,temporary Learning profile and generated delayed search. Full Ingest/original application entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Dynamic factory join is outside193class census."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic;no novice study",
+    "finding": "G45A source implemented;98final checks/34inspected Windows captures including full guide scroll;Evaluate partial,fullLRN/G/H open.",
+    "report_pins": {
+      ".tmp/lrn-full/g45a/source-recovery.json": "7d05d9de22fe3dbcf07a96a82a2b21216f508b30d8eadd1078606269c25bf420"
+    },
+    "reviewed_pins_sha256": "f8e5a031c114d6baf82e90e4a4712b20a9ad46be122a934960408dd4195a79d6"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g45a/execution.json": "afcba4e88ff4f5e8a5f23199136d52e3d7eba7b809005725f231bdc7225d280d"
+  },
+  "self_review": {
+    "boundary": "Only options helper/minimal stock owner import;all other top-level function/class ASTs exact,including preflight/result workers. No new declaring class.",
+    "corpus": "61topics/rev40/54contexts;all60prior topic objects exact;20exact corpus-count joins.193class partition unchanged;one additional dynamic factory source join.",
+    "authority": "No real scan/image change/reset/probe/Root/Reader/native/Local Only;temporary Learning notes only.",
+    "failures": "All focused tests passed. Initial native advanced-guide capture clicked blank checkbox space and remained default;test lacked post-click assertion. Target visible indicator,assert checked/enabled/80..100 values,rerun98checks and visual03. Original images retained,not advanced qualification.",
+    "note_route": "Open visible My Note disclosure and type through widget input;generated save failure retains note/options;deliberate successful Save Note is read back from the temporary canonical library before explicit Check.",
+    "scroll_route": "Native Ctrl+Home after Find left reader offset76;Topic-first navigation aligned at document margin4;stock PageUp then reached zero. Final captures assert zero start,monotone overlapping pages and bottom;no shared renderer edits. Earlier incomplete/failing attempts retained."
+  },
+  "incidental_findings": [
+    {
+      "state": "Initial advanced capture",
+      "severity": "test evidence defect",
+      "finding": "Native center click missed checkbox indicator/text region;captured default twice.",
+      "disposition": "Correct visible hit target and assert effective values;final advanced captures inspected."
+    },
+    {
+      "state": "Light disabled group/Library reader",
+      "severity": "existing shared layout/theme acceptance",
+      "finding": "Existing light disabled-state/border contrast is subtle;long topic/provenance leaves shorter reader viewport.",
+      "disposition": "Existing shared Learning/UI-06 owner;full scroll content remains readable;no unrelated style edit."
+    },
+    {
+      "state": "Library reader after Find",
+      "severity": "shared keyboard evidence pending",
+      "finding": "Native Ctrl+Home witness did not return the viewport to zero after clearing Find (offset76). This does not establish every platform/reader is defective.",
+      "disposition": "LRN-01H shared-reader keyboard/accessibility acceptance remains open. Stock Topic/Home/PageUp path supplies current full-body review;no shortcut fix claimed."
+    }
+  ],
+  "limits": "Actual options-helper modal source entry is exercised with visible controls,temporary Learning profile and generated delayed search. Full Ingest/original application entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Dynamic factory join is outside193class census. C3A/fixtures/G16/G31/privacy/release holds retained;no deployment/export/push/CI.",
+  "retained_runs": {
+    ".tmp/lrn-full/g45a/frozen.json": "df7184144091ba68e4b4f0cc778ca8ca4516235804750492b200f1a365e24e85",
+    ".tmp/lrn-full/g45a/focused-01.log": "b44ac0f62a06037748d06ddfde00ec9aac388c6a33313d95417adbc19ff8b44c",
+    ".tmp/lrn-full/g45a/focused-01.xml": "bdbc17b1790e84afbe04def6016638830c15640ff285429c713da248738f7cc1",
+    ".tmp/lrn-full/g45a/focused-02.log": "6abc424a95616c4bf780cb68853efbc277a1201b073c78d618a4463185b68474",
+    ".tmp/lrn-full/g45a/focused-02.xml": "9c9d5fc139291849f863cb2b712afca93aebc6ed632e8e02cb08e4c7359a9b9f",
+    ".tmp/lrn-full/g45a/focused-03.log": "4f63946cb4c54cd94cdea7f6afb1c7e3fc7ccc51ec721774a8d21bdb688e77ea",
+    ".tmp/lrn-full/g45a/focused-03.xml": "186227b6f2dbbad3e293fc6541584a566e6e1cf9428dc0dd4d3d25ac47dbd093",
+    ".tmp/lrn-full/g45a/focused-04.log": "f7f1e355fefd23cd34893ea47e5516fc40ba68381d36d7887b4a7316f8c03f00",
+    ".tmp/lrn-full/g45a/focused-04.xml": "45ab7b5b625d6e942392663b1874483cdbdff314a15a999ed241e4e031039a40",
+    ".tmp/lrn-full/g45a/focused-05.log": "ccfe02ccc0736795c25bd2dadaf865a59c5ba40e7429e376136458424f460ba5",
+    ".tmp/lrn-full/g45a/focused-05.xml": "30bd0eb3036f94aa22d3a2659cda02d98fc054c09635c92b1dad8f2ffccae086",
+    ".tmp/lrn-full/g45a/focused-06.log": "67594be0a365380018b17469787085c092f2d95d502ef0338cce250e0be1d177",
+    ".tmp/lrn-full/g45a/focused-06.xml": "02d403f2a7b9b20a7d3bec098e59a96c24e958442de470f5d4d6487bf73c6f34",
+    ".tmp/lrn-full/g45a/focused-07.log": "4c04ba9af2cb1c4bd5e90ba1c762c3891397d34292c82df0f11c490d3042ad50",
+    ".tmp/lrn-full/g45a/focused-07.xml": "dfcbce9287a7b83591aba355023aec7a0f2eb258f29a9d938724cb4127c864f7",
+    ".tmp/lrn-full/g45a/capture-01.log": "2870e52fd6895cb253cacd2f4f3e921428ea9ccae08e9eeec8662d9d426a7ff8",
+    ".tmp/lrn-full/g45a/capture-02.log": "2870e52fd6895cb253cacd2f4f3e921428ea9ccae08e9eeec8662d9d426a7ff8",
+    ".tmp/lrn-full/g45a/capture-03.log": "2870e52fd6895cb253cacd2f4f3e921428ea9ccae08e9eeec8662d9d426a7ff8",
+    ".tmp/lrn-full/g45a/capture-04.log": "176b153393e34e5048202d66ae0ae8956bf78a7b8a82ba4fb0efff8b430f4375",
+    ".tmp/lrn-full/g45a/capture-05.log": "d1edf3deebf632294ed8cd1b4eb8a1d1822e78f93b7ba8b8ad86df52cd64401c",
+    ".tmp/lrn-full/g45a/capture-06.log": "2870e52fd6895cb253cacd2f4f3e921428ea9ccae08e9eeec8662d9d426a7ff8",
+    ".tmp/lrn-full/g45a/visual06/RESULT.json": "0b4b46e0a771cae813f52c67fca4ebc5042b06f0eeb04a18d7511661464c40c2",
+    ".tmp/lrn-full/g45a/source-recovery.json": "7d05d9de22fe3dbcf07a96a82a2b21216f508b30d8eadd1078606269c25bf420"
+  }
+}

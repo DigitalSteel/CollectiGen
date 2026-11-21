@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "journey_id": "standalone-encyclopedia-first-database",
+  "status": "accepted",
+  "level": "source_component",
+  "scope": "U2B2 original native open/Refresh feedback only; no whole-journey, loaded redesign, novice study or package qualification.",
+  "source_pins": {
+    "suite_core/encyclopedia/browser.py": "5a2f1286b05b6b41cb050cf43f0a91dba3a831f611cf5d696e23dc23e179ad57",
+    "suite_core/encyclopedia/catalog_ui.py": "cbe02f9bec2a0efb2d7f6a9dd5d2a0598071d08756b5f342ccb423c60ee3282c",
+    "suite_core/manager/resource_executor.py": "e52c23818df4c392eb1f6635e06930d45ac37fc627be627277ce0a46b8fc2ea1",
+    "tests/test_encyclopedia_catalog_creation_ui.py": "fceeaa73ab465983d3c00cd734e271955121cad53790eb6ac768e195c5496d6f",
+    "suite_core/tests/test_encyclopedia_catalog_transitions.py": "996f853820eb11c6994371b76bc8c082b6dc48430298b65920bce2f4ff94dd95"
+  },
+  "artifact_pins": {},
+  "guide_sections": [
+    {
+      "path": ".tmp/suite06u2b2-review/guide.md",
+      "section": "## Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "start",
+      "capture_pins": {
+        ".tmp/suite06u2b2-review/start.png": "a79dc30394bb3568e619f6ceebd4ef339c6ce98b80754cd9fe5727492ff427c7"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% synthetic source; light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Open or refresh the chosen native Tag database and keep browsing responsive.",
+        "terms": "Original database and Tag language; stop wording explains that the read must finish.",
+        "next_action": "Choose Open Tag Database in the original Home commands.",
+        "consequences": "Native read alone grants no new editing/import authority; data and settings are retained.",
+        "progress": "Named opening phase, moving activity and monotonic elapsed while Qt continues to process input.",
+        "completion": "Ready empty database is distinct from no database and pending opening; no starter tags are imported.",
+        "recovery": "Cancel/refusal preserve accepted database; original Refresh retries, Close retains physical ownership.",
+        "primary_action": "Choose Open Tag Database in the original Home commands.",
+        "action_placement": "Home/More and Refresh stay original; Cancel remains beside original status/activity.",
+        "action_label_outcome": "Choose Open Tag Database in the original Home commands.",
+        "action_reason": "Wait for validated delivery before replacing accepted database.",
+        "secondary_distinction": "Optional starter content remains secondary; advanced commands stay original.",
+        "keyboard_scaling": "Existing dispatch unchanged; wrapped status and controls fit light/dark720p/1080p work areas at100%.",
+        "visual_clutter": "Same U2A first-run card and original loaded progress location; no extra panel. U2C owns legacy loaded density."
+      },
+      "first_run_semantics": "Choose Open Tag Database in the original Home commands.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "waiting-first",
+      "capture_pins": {
+        ".tmp/suite06u2b2-review/waiting-first.png": "de38e177384f0e27fc518e4a6632218996db21b5f43ed862b9b2cbf2a424ea7e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% synthetic source; light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Open or refresh the chosen native Tag database and keep browsing responsive.",
+        "terms": "Original database and Tag language; stop wording explains that the read must finish.",
+        "next_action": "Opening Tag Database; Cancel stops delivery after current read finishes.",
+        "consequences": "Native read alone grants no new editing/import authority; data and settings are retained.",
+        "progress": "Named opening phase, moving activity and monotonic elapsed while Qt continues to process input.",
+        "completion": "Ready empty database is distinct from no database and pending opening; no starter tags are imported.",
+        "recovery": "Cancel/refusal preserve accepted database; original Refresh retries, Close retains physical ownership.",
+        "primary_action": "Opening Tag Database; Cancel stops delivery after current read finishes.",
+        "action_placement": "Home/More and Refresh stay original; Cancel remains beside original status/activity.",
+        "action_label_outcome": "Opening Tag Database; Cancel stops delivery after current read finishes.",
+        "action_reason": "Wait for validated delivery before replacing accepted database.",
+        "secondary_distinction": "Optional starter content remains secondary; advanced commands stay original.",
+        "keyboard_scaling": "Existing dispatch unchanged; wrapped status and controls fit light/dark720p/1080p work areas at100%.",
+        "visual_clutter": "Same U2A first-run card and original loaded progress location; no extra panel. U2C owns legacy loaded density."
+      },
+      "first_run_semantics": "Opening Tag Database; Cancel stops delivery after current read finishes.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "waiting-saved",
+      "capture_pins": {
+        ".tmp/suite06u2b2-review/waiting-saved.png": "da94aa6243de08ab2c12d41e998b3ce9a1730bfbc65dccfb109d2ca87085668d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% synthetic source; light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Open or refresh the chosen native Tag database and keep browsing responsive.",
+        "terms": "Original database and Tag language; stop wording explains that the read must finish.",
+        "next_action": "The accepted empty database remains visible while Refresh reads it.",
+        "consequences": "Native read alone grants no new editing/import authority; data and settings are retained.",
+        "progress": "Named opening phase, moving activity and monotonic elapsed while Qt continues to process input.",
+        "completion": "Ready empty database is distinct from no database and pending opening; no starter tags are imported.",
+        "recovery": "Cancel/refusal preserve accepted database; original Refresh retries, Close retains physical ownership.",
+        "primary_action": "The accepted empty database remains visible while Refresh reads it.",
+        "action_placement": "Home/More and Refresh stay original; Cancel remains beside original status/activity.",
+        "action_label_outcome": "The accepted empty database remains visible while Refresh reads it.",
+        "action_reason": "Wait for validated delivery before replacing accepted database.",
+        "secondary_distinction": "Optional starter content remains secondary; advanced commands stay original.",
+        "keyboard_scaling": "Existing dispatch unchanged; wrapped status and controls fit light/dark720p/1080p work areas at100%.",
+        "visual_clutter": "Same U2A first-run card and original loaded progress location; no extra panel. U2C owns legacy loaded density."
+      },
+      "first_run_semantics": "The accepted empty database remains visible while Refresh reads it.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "stopping",
+      "capture_pins": {
+        ".tmp/suite06u2b2-review/stopping.png": "644ebb4813f952937e2ee7b48b74ef171fa6a7d3a661469abea934156dcbb74d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% synthetic source; light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Open or refresh the chosen native Tag database and keep browsing responsive.",
+        "terms": "Original database and Tag language; stop wording explains that the read must finish.",
+        "next_action": "Stopping waits for current read; the accepted database stays visible.",
+        "consequences": "Native read alone grants no new editing/import authority; data and settings are retained.",
+        "progress": "Named opening phase, moving activity and monotonic elapsed while Qt continues to process input.",
+        "completion": "Ready empty database is distinct from no database and pending opening; no starter tags are imported.",
+        "recovery": "Cancel/refusal preserve accepted database; original Refresh retries, Close retains physical ownership.",
+        "primary_action": "Stopping waits for current read; the accepted database stays visible.",
+        "action_placement": "Home/More and Refresh stay original; Cancel remains beside original status/activity.",
+        "action_label_outcome": "Stopping waits for current read; the accepted database stays visible.",
+        "action_reason": "Wait for validated delivery before replacing accepted database.",
+        "secondary_distinction": "Optional starter content remains secondary; advanced commands stay original.",
+        "keyboard_scaling": "Existing dispatch unchanged; wrapped status and controls fit light/dark720p/1080p work areas at100%.",
+        "visual_clutter": "Same U2A first-run card and original loaded progress location; no extra panel. U2C owns legacy loaded density."
+      },
+      "first_run_semantics": "Stopping waits for current read; the accepted database stays visible.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "refused",
+      "capture_pins": {
+        ".tmp/suite06u2b2-review/refused.png": "3f8b412b51e0cea3504ed5b594cd59eb9ba07d650f657bc2c0a4140ab7e45f9f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% synthetic source; light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Open or refresh the chosen native Tag database and keep browsing responsive.",
+        "terms": "Original database and Tag language; stop wording explains that the read must finish.",
+        "next_action": "Opening failed; previous database stays selected and Refresh can retry.",
+        "consequences": "Native read alone grants no new editing/import authority; data and settings are retained.",
+        "progress": "Named opening phase, moving activity and monotonic elapsed while Qt continues to process input.",
+        "completion": "Ready empty database is distinct from no database and pending opening; no starter tags are imported.",
+        "recovery": "Cancel/refusal preserve accepted database; original Refresh retries, Close retains physical ownership.",
+        "primary_action": "Opening failed; previous database stays selected and Refresh can retry.",
+        "action_placement": "Home/More and Refresh stay original; Cancel remains beside original status/activity.",
+        "action_label_outcome": "Opening failed; previous database stays selected and Refresh can retry.",
+        "action_reason": "Wait for validated delivery before replacing accepted database.",
+        "secondary_distinction": "Optional starter content remains secondary; advanced commands stay original.",
+        "keyboard_scaling": "Existing dispatch unchanged; wrapped status and controls fit light/dark720p/1080p work areas at100%.",
+        "visual_clutter": "Same U2A first-run card and original loaded progress location; no extra panel. U2C owns legacy loaded density."
+      },
+      "first_run_semantics": "Opening failed; previous database stays selected and Refresh can retry.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "close-held",
+      "capture_pins": {
+        ".tmp/suite06u2b2-review/close-held.png": "886feb7341eb88e32d82f08b3896a696e5097d8b8871cfc0730e5914e0f2acfd"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% synthetic source; light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Open or refresh the chosen native Tag database and keep browsing responsive.",
+        "terms": "Original database and Tag language; stop wording explains that the read must finish.",
+        "next_action": "Original Close waits for current read; Cancel Close keeps the window.",
+        "consequences": "Native read alone grants no new editing/import authority; data and settings are retained.",
+        "progress": "Named opening phase, moving activity and monotonic elapsed while Qt continues to process input.",
+        "completion": "Ready empty database is distinct from no database and pending opening; no starter tags are imported.",
+        "recovery": "Cancel/refusal preserve accepted database; original Refresh retries, Close retains physical ownership.",
+        "primary_action": "Original Close waits for current read; Cancel Close keeps the window.",
+        "action_placement": "Home/More and Refresh stay original; Cancel remains beside original status/activity.",
+        "action_label_outcome": "Original Close waits for current read; Cancel Close keeps the window.",
+        "action_reason": "Wait for validated delivery before replacing accepted database.",
+        "secondary_distinction": "Optional starter content remains secondary; advanced commands stay original.",
+        "keyboard_scaling": "Existing dispatch unchanged; wrapped status and controls fit light/dark720p/1080p work areas at100%.",
+        "visual_clutter": "Same U2A first-run card and original loaded progress location; no extra panel. U2C owns legacy loaded density."
+      },
+      "first_run_semantics": "Original Close waits for current read; Cancel Close keeps the window.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "completion",
+      "capture_pins": {
+        ".tmp/suite06u2b2-review/completion.png": "9df518e246a10b2a2eaf68f85a99e0564d8d3430db5d8cbbbd61ec27ee992088"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% synthetic source; light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Open or refresh the chosen native Tag database and keep browsing responsive.",
+        "terms": "Original database and Tag language; stop wording explains that the read must finish.",
+        "next_action": "Empty database is ready; optional starter tags remain optional.",
+        "consequences": "Native read alone grants no new editing/import authority; data and settings are retained.",
+        "progress": "Named opening phase, moving activity and monotonic elapsed while Qt continues to process input.",
+        "completion": "Ready empty database is distinct from no database and pending opening; no starter tags are imported.",
+        "recovery": "Cancel/refusal preserve accepted database; original Refresh retries, Close retains physical ownership.",
+        "primary_action": "Empty database is ready; optional starter tags remain optional.",
+        "action_placement": "Home/More and Refresh stay original; Cancel remains beside original status/activity.",
+        "action_label_outcome": "Empty database is ready; optional starter tags remain optional.",
+        "action_reason": "Wait for validated delivery before replacing accepted database.",
+        "secondary_distinction": "Optional starter content remains secondary; advanced commands stay original.",
+        "keyboard_scaling": "Existing dispatch unchanged; wrapped status and controls fit light/dark720p/1080p work areas at100%.",
+        "visual_clutter": "Same U2A first-run card and original loaded progress location; no extra panel. U2C owns legacy loaded density."
+      },
+      "first_run_semantics": "Empty database is ready; optional starter tags remain optional.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "retry-ready",
+      "capture_pins": {
+        ".tmp/suite06u2b2-review/retry-ready.png": "0c7c4df2e74c74b1c5865d7bfe67fca649a29a9d6ce2389b93e0a83614d0553d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% synthetic source; light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Open or refresh the chosen native Tag database and keep browsing responsive.",
+        "terms": "Original database and Tag language; stop wording explains that the read must finish.",
+        "next_action": "Original Refresh succeeds after refusal; accepted native identity is retained.",
+        "consequences": "Native read alone grants no new editing/import authority; data and settings are retained.",
+        "progress": "Named opening phase, moving activity and monotonic elapsed while Qt continues to process input.",
+        "completion": "Ready empty database is distinct from no database and pending opening; no starter tags are imported.",
+        "recovery": "Cancel/refusal preserve accepted database; original Refresh retries, Close retains physical ownership.",
+        "primary_action": "Original Refresh succeeds after refusal; accepted native identity is retained.",
+        "action_placement": "Home/More and Refresh stay original; Cancel remains beside original status/activity.",
+        "action_label_outcome": "Original Refresh succeeds after refusal; accepted native identity is retained.",
+        "action_reason": "Wait for validated delivery before replacing accepted database.",
+        "secondary_distinction": "Optional starter content remains secondary; advanced commands stay original.",
+        "keyboard_scaling": "Existing dispatch unchanged; wrapped status and controls fit light/dark720p/1080p work areas at100%.",
+        "visual_clutter": "Same U2A first-run card and original loaded progress location; no extra panel. U2C owns legacy loaded density."
+      },
+      "first_run_semantics": "Original Refresh succeeds after refusal; accepted native identity is retained.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "untested_states": [],
+  "delayed_phases": [
+    {
+      "name": "waiting-first",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Same original activity widget, no invented total.",
+      "phase_scope_before_wait": "Opening Tag Database and safe-stop boundary set before submit.",
+      "elapsed_evidence": "After1100ms the same surface shows1s elapsed.",
+      "activity_evidence": "Original moving/reduced-motion-aware activity and live Qt heartbeat.",
+      "responsiveness": "tests/test_encyclopedia_catalog_creation_ui.py::test_native_open_original_feedback_and_recovery",
+      "cancellation": "tests/test_encyclopedia_catalog_creation_ui.py::test_native_open_original_feedback_and_recovery",
+      "failure_retry": "tests/test_encyclopedia_catalog_creation_ui.py::test_native_open_original_feedback_and_recovery",
+      "completion": "tests/test_encyclopedia_catalog_creation_ui.py::test_native_open_original_feedback_and_recovery"
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source-component reviewer",
+    "finding": "Bounded native-open feedback accepted from real source captures and original-control synthetic checks; full journey/package stays separate.",
+    "report_pins": {
+      ".tmp/suite06u2b2-review/finding.md": "e387db5171d4ab32674a6f4e9e03b731e8f3fdd94b1fea98d6eb015ec0187113"
+    },
+    "reviewed_pins_sha256": "0b515f7f11a51186e0f0c369c69ba9a40ef6bf8d026b07901cd7c547538d3c91"
+  },
+  "execution_pins": {
+    ".tmp/suite06u2b2-review/execution.json": "531477f97464ac00500e7db2958aef6127f846888aabc467481fd7a35b5ce57a"
+  }
+}

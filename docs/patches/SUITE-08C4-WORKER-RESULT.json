@@ -1,0 +1,111 @@
+{
+  "id": "SUITE-08C4",
+  "status": "Actual original fixture-worker component evaluated; no production activation",
+  "frozen_plan": "docs/DIAGNOSTIC_ORIGINAL_WORKER_PLAN.md",
+  "sources": {
+    "suite_core/diagnostic_worker_candidate.py": {
+      "sha256": "0758e5f2329d055d542f646f3a10ea40f653a65b082d7739e5ee264831f761c6",
+      "bytes": 3100
+    },
+    "tests/test_diagnostic_worker_candidate.py": {
+      "sha256": "af374c25ac0ae72423cd9f85ac5f12ab2b92745dbcea038e5a7139ec5bd69d86",
+      "bytes": 12030
+    }
+  },
+  "bridge_delta": {
+    "path": "suite_core/manager/async_lifecycle_bridge.py",
+    "before_sha256": "1fae0bd8419cf8fa6735b7546dfb361cf3e89b085081e753f009b8be6b5246c4",
+    "after_sha256": "42b855962f223272a225cbcaf5355c4f98ce1c74fb8b7b11dc812194e457afae",
+    "artifact": "docs/patches/SUITE-08C4-fixture-worker-bridge.patch",
+    "artifact_sha256": "4170fd6c90fcc7a8d9c8755b3cb97e5a3032d6f8c7891429bca33f13dd222b69",
+    "whole_inherited_file_committed": false,
+    "reverse_check_with_unidiff_zero_passed": true
+  },
+  "final_validation": {
+    "distinct_cases": 33,
+    "all_final_outcomes_passed": true,
+    "new_worker_cases": 17,
+    "original_async_bridge_cases": 16,
+    "per_case_final_origin": {
+      "tests.test_diagnostic_worker_candidate::test_default_does_not_import_capture_or_change_zero_argument_factory": "FINAL.xml",
+      "tests.test_diagnostic_worker_candidate::test_unsupported_mode_refuses_before_factory_or_worker[extra0]": "FINAL.xml",
+      "tests.test_diagnostic_worker_candidate::test_unsupported_mode_refuses_before_factory_or_worker[extra1]": "FINAL.xml",
+      "tests.test_diagnostic_worker_candidate::test_unsupported_mode_refuses_before_factory_or_worker[extra2]": "FINAL.xml",
+      "tests.test_diagnostic_worker_candidate::test_unsupported_mode_refuses_before_factory_or_worker[extra3]": "FINAL.xml",
+      "tests.test_diagnostic_worker_candidate::test_unsupported_mode_refuses_before_factory_or_worker[extra4]": "FINAL.xml",
+      "tests.test_diagnostic_worker_candidate::test_unsupported_mode_refuses_before_factory_or_worker[extra5]": "FINAL.xml",
+      "tests.test_diagnostic_worker_candidate::test_unsupported_mode_refuses_before_factory_or_worker[extra6]": "FINAL.xml",
+      "tests.test_diagnostic_worker_candidate::test_fixture_factory_requires_optional_observer_and_independent_fallback[<lambda>0]": "FINAL.xml",
+      "tests.test_diagnostic_worker_candidate::test_fixture_factory_requires_optional_observer_and_independent_fallback[<lambda>1]": "FINAL.xml",
+      "tests.test_diagnostic_worker_candidate::test_original_worker_captures_authentic_failure_and_explicit_retry[False]": "FAILED_ONLY_R3.xml",
+      "tests.test_diagnostic_worker_candidate::test_original_worker_captures_authentic_failure_and_explicit_retry[True]": "FAILED_ONLY_R3.xml",
+      "tests.test_diagnostic_worker_candidate::test_diagnostic_failures_preserve_original_execution_and_final_ack[factory_error]": "FAILED_ONLY_R2.xml",
+      "tests.test_diagnostic_worker_candidate::test_diagnostic_failures_preserve_original_execution_and_final_ack[receipt_error]": "FAILED_ONLY_R3.xml",
+      "tests.test_diagnostic_worker_candidate::test_diagnostic_failures_preserve_original_execution_and_final_ack[invalid_receipt]": "FAILED_ONLY_R3.xml",
+      "tests.test_diagnostic_worker_candidate::test_pending_result_then_close_is_unresolved_not_physical_recovery": "FAILED_ONLY_R3.xml",
+      "tests.test_diagnostic_worker_candidate::test_cancelled_observation_never_becomes_diagnostic_success": "FAILED_ONLY_R3.xml",
+      "suite_core.tests.test_async_bridge.AsyncBridgeTests::test_all_controller_paths_have_one_noncaller_owner": "FINAL.xml",
+      "suite_core.tests.test_async_bridge.AsyncBridgeTests::test_busy_catalog_cancellation_consumes_no_runner_start": "FINAL.xml",
+      "suite_core.tests.test_async_bridge.AsyncBridgeTests::test_cancel_after_publish_before_drain_keeps_cleanup_hold": "FINAL.xml",
+      "suite_core.tests.test_async_bridge.AsyncBridgeTests::test_cancel_during_admission_prevents_runner_start": "FINAL.xml",
+      "suite_core.tests.test_async_bridge.AsyncBridgeTests::test_cancel_inflight_dispatch_retains_owned_unknown_outcome": "FINAL.xml",
+      "suite_core.tests.test_async_bridge.AsyncBridgeTests::test_cancelled_clean_poll_cannot_clear_known_cleanup": "FINAL.xml",
+      "suite_core.tests.test_async_bridge.AsyncBridgeTests::test_changed_prepared_scope_never_starts_runner": "FINAL.xml",
+      "suite_core.tests.test_async_bridge.AsyncBridgeTests::test_completion_failure_and_unknown_readiness_projection": "FINAL.xml",
+      "suite_core.tests.test_async_bridge.AsyncBridgeTests::test_default_disabled_never_calls_supplied_factory": "FINAL.xml",
+      "suite_core.tests.test_async_bridge.AsyncBridgeTests::test_delayed_clean_poll_cannot_clear_known_cleanup": "FINAL.xml",
+      "suite_core.tests.test_async_bridge.AsyncBridgeTests::test_dispatch_duplicate_and_stale_binding_suppressed": "FINAL.xml",
+      "suite_core.tests.test_async_bridge.AsyncBridgeTests::test_factory_error_is_held_and_worker_stops": "FINAL.xml",
+      "suite_core.tests.test_async_bridge.AsyncBridgeTests::test_poll_error_retains_cleanup_evidence": "FINAL.xml",
+      "suite_core.tests.test_async_bridge.AsyncBridgeTests::test_quiescence_requires_acknowledgement_and_actual_thread_exit": "FINAL.xml",
+      "suite_core.tests.test_async_bridge.AsyncBridgeTests::test_refresh_cancels_old_clean_poll_without_transfer": "FINAL.xml",
+      "suite_core.tests.test_async_bridge.AsyncBridgeTests::test_replayed_foreign_and_malformed_result_rejected": "FINAL.xml"
+    },
+    "initial_report": "D:\\CollectiGen-Dev\\.tmp\\suite-08c4-20261114\\FINAL.xml",
+    "failed_only_reports": [
+      "D:\\CollectiGen-Dev\\.tmp\\suite-08c4-20261114\\FAILED_ONLY_R2.xml",
+      "D:\\CollectiGen-Dev\\.tmp\\suite-08c4-20261114\\FAILED_ONLY_R3.xml"
+    ],
+    "passing_cases_not_repeated": true,
+    "readonly_source_pins_unchanged": true
+  },
+  "implementation": [
+    "None preserves zero-argument factories and skips candidate imports/I/O. Explicit factory rejected outside fixture mode before worker/factory activity; fixture factory must accept both default and optional-observer calls.",
+    "Capture constructed on actual original bridge worker. Existing binder/HostDiagnostics and relay retain error, exact admission, receipt and explicit retry decisions.",
+    "Original validated admission observer remains exception-isolated; only its typed DTO is relayed. Original queue ordering, cancellation, retirement and final acknowledgement remain intact.",
+    "Drain runs before original waiting and after owned operation. Diagnostic retirement precedes owner-exited/final acknowledgement; post-close results remain pending/unresolved, never physical recovery."
+  ],
+  "tested_levels": {
+    "actual_original_bridge_thread": true,
+    "synthetic_runner_only": true,
+    "same_worker_capture_receipt_drain_retirement": true,
+    "authentic_original_RuntimeError_and_explicit_linked_recovery": true,
+    "original_observer_exception_isolation": true,
+    "foreign_and_duplicate_original_result_refusal": true,
+    "default_and_unsupported_mode_refusals": true,
+    "factory_and_receipt_failures_preserve_original_outcomes": true,
+    "cancel_and_close_pending_retirement": true
+  },
+  "initial_failures_retained": [
+    "FINAL:26pass/7 test-driver failures; original poll() queues work and returns None. Test now observes its actual queued ticket without changing product API.",
+    "R2:1 failed-only case passed/6 diagnostic-preview metadata fixture failures. Windows ver request was refused by the subprocess test guard, never executed. Original-style synthetic platform fields fixed only fixture metadata.",
+    "R3:6 remaining failed-only cases pass. Counts are33 unique final cases, not totals across runs."
+  ],
+  "scope_limits": [
+    "Source candidate only: no QApplication/application, real process, network/socket/WinDLL, Reader/C3A, model/trainer, real library or Local Only execution.",
+    "Original fake runner is not physical runtime safety/recovery proof. Test-owned generated recorder release is separate from diagnostic binder retirement.",
+    "Default production modes do not accept this fixture seam. No application factory/profile/public manifest changed.",
+    "Historical bridge source-admission pins remain untouched; the finite candidate delta has its own exact identity. This is not wholesale canonical/public source adoption or full diagnostic-cohort qualification.",
+    "Existing Help Preview/selection/export and production capture admission remain unconnected in this child."
+  ],
+  "product_fit": "Keep authentic owned failure/recovery diagnostics on the original lifecycle worker without changing original operation, Close, privacy or sharing authority.",
+  "delivery_route": "Private source component candidate and finite inherited bridge patch; no binary/version/module ID/public export. Future accepted production08C integration must bind existing Suite Manager and signed delivery.",
+  "next": "Evaluate the same generated capture through the existing immutable reviewed export (08C5), without a new exporter/logger or production activation.",
+  "navigation_validation": {
+    "global_errors": 664,
+    "introduced_errors": [],
+    "removed_errors": [],
+    "whole_shared_map_passed": false,
+    "scope": "Only new candidate classes/test path; inherited bridge source retained as finite patch and not globally admitted"
+  }
+}

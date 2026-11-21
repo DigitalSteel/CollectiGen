@@ -1,0 +1,53 @@
+--- a/qt_app/image_data_editor.py
++++ b/qt_app/image_data_editor.py
+@@ -3761 +3760,0 @@
+-            revalidate()
+@@ -3765,0 +3765,3 @@
++            if self._refinement_job_manager is not None:
++                return self._refinement_observation.stage_after_decisions(value,snapshot,suggestion,decisions)
++            revalidate()
+@@ -4400 +4402,3 @@
+-    def _prepare_tag_additions(self,values,*,prospective_after=None,scoped=False,revalidate=None):
++    def _prepare_tag_additions(self,values,*,prospective_after=None,scoped=False,revalidate=None,defer_existing=None):
++        if defer_existing is not None and revalidate is not None:
++            raise ValueError("Choose one final revalidation owner")
+@@ -4409,7 +4413,13 @@
+-        identity_plan,_restored=self._review_removed_identity_plan(
+-            identity_plan,source="image_editor_confirmation",
+-            continuation=(
+-                "The restored tag or tags will then be staged in this editor; "
+-                "the image remains unchanged until Save Changes."
+-            ),
+-        )
++        if defer_existing is not None:
++            if identity_plan.blockers or identity_plan.new_entries:
++                QMessageBox.warning(self,"Tag Details Need Review",
++                    "This detail no longer has an exact existing identity. Review it again; nothing was staged.")
++                return ()
++        else:
++            identity_plan,_restored=self._review_removed_identity_plan(
++                identity_plan,source="image_editor_confirmation",
++                continuation=(
++                    "The restored tag or tags will then be staged in this editor; "
++                    "the image remains unchanged until Save Changes."
++                ),
++            )
+@@ -4572,0 +4583,3 @@
++        if defer_existing is not None:
++            defer_existing(resolution)
++            return ()
+@@ -4711,0 +4725,4 @@
++        return self._stage_prepared_related_suggestions(suggestions,prepared)
++
++    def _stage_prepared_related_suggestions(self,suggestions,prepared,*,remember_recent=True):
++        suggestions=tuple(suggestions)
+@@ -4748 +4765 @@
+-        self._remember_recent_tags(value for value,_state,_scope,_current in added)
++        if remember_recent:self._remember_recent_tags(value for value,_state,_scope,_current in added)
+@@ -4938 +4955 @@
+-    def _remember_recent_tags(self,values):
++    def _remember_recent_tags(self,values,*,persist=True):
+@@ -4943 +4960,2 @@
+-        self._recent_tags=self._recent_tags[:30]; self._persist_tag_preferences()
++        self._recent_tags=self._recent_tags[:30]
++        if persist:self._persist_tag_preferences()

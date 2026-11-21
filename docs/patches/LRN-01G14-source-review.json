@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "core/dependencies.py": "ebf3fbfdc1c92842225bee4a85f708286162a92e8bbeafd315865e918bdacd6e",
+    "core/generation_prompt_templates.py": "af20bd20725d95fe513a58da8f59144353dd12178e63ac066dbc493e0ad666df",
+    "core/generation_saved_work.py": "5206cdb7c2e0e0f63ea8422f488c9de5810bae620bdceb4b12db1521b7a30cb5",
+    "core/learning_help_catalog.py": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "core/learning_topic_search.py": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+    "core/model_storage_policy.py": "771f27a72414e63be31824240fd54e3d5445acddafdecfa27ba061678077af9e",
+    "core/preferred_caption_preparation.py": "48518ca6cc2c2932cb3d0cd8ede53f23491f830baec2f66f97cb8906662fba3f",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dependency_dialog.py": "089a8b7be36b281a094ce7f4c8f857b112f861c73e86ee407ffdff0c3ad9931d",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/folder_locations.py": "e34fd6342de61e516e3e00a17b3443dc0d33c466d6f24bc105e0c42a4ded6473",
+    "qt_app/generation_dialog.py": "ca3ff8a64748f080141b6e842f57a71c8bb2ff57476dfc8465bca454e4d0e501",
+    "qt_app/generation_prompt_templates_dialog.py": "6dbdaa1367ba054fb99e4bd2c3e39b30b3e3284d69c63e4f942b6e5eef36546f",
+    "qt_app/generation_regions_dialog.py": "0bea36b8bba13e0f2b9c393284300ef404b5d5f055c807a13d3bc5b85ec64eea",
+    "qt_app/help_content.py": "ac7348d3ed68d0aaf2378b6f3e23f834c7a6e074099f0c4db59fc082a7ac5644",
+    "qt_app/image_data_editor.py": "a8c7bd89d633398fb141337fe4ecae3aaea890080cad9a78501df39b0c44173d",
+    "qt_app/learning_help_search.py": "c353d4d8cdb70de610f5abbe65cc5c20e4d38626833a11679bccca5a695c32cf",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/library_move_dialog.py": "ba14cdfd13e81dd8ce52ee5cd0d7c9d993e82d602d1eb5da6c9d12208164b5f3",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "qt_app/media_library_dialog.py": "6b55a85993fb3995b3b82017af4800f72322836d4dc34d599f7386df03728962",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/model_resource_dialog.py": "63d1606fede3cddb75749b1dd686307da21bbf0ae1b59e26e7bde77e8a53e197",
+    "qt_app/model_storage_policy_editor.py": "c73cb18f1f1f1f4a123a8eb420463011a3692f361ac7c3640f77a4e6a006ea3f",
+    "qt_app/model_workspace_dialog.py": "6388a272f8c27339b38b973f4c2befa4c1778dc44058b4e1d2debe48515e40e7",
+    "qt_app/preferred_caption_preparation_dialog.py": "8d448898296e47254701361c6addd4160036a84743922928f44ef2902c54396a",
+    "qt_app/problems_dialog.py": "3618250cdaed9b02ddc4e05e136600a897975a0398cf01d6302ea0ec264aaa2b",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "qt_app/video_ingest_dialog.py": "571bf443227a0da29baf17eb7b56f0e3c40f91f0fb3d122fca7af92a965939c9",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305",
+    "resources/learning/bundled_topics.json": "18775bbc70b1e0a7492ec075c148a6942049a334fc486e017a70b305b6a1514f",
+    "suite_core/knowledge/pack_container.py": "45e58cdaf5bc38e24d78a818f48fc4c9490424934feb7f62202565423c5130a6",
+    "tests/test_bug_reporting.py": "f619349612e8b91d4da9a64fbfa600cdda2b3c7c14563c54ac538a1422299904",
+    "tests/test_context_help_navigation.py": "a9f13f49e0d7ac9a76f038a4ddbf5982adb9061608b069a4fd7dccbcecc35c4e",
+    "tests/test_generation_prompt_collection_workflow_ui.py": "471c34aba0a4f0c45dcbd1c7abdf14f4146414754d5aa3928a4406190c78d3f1",
+    "tests/test_generation_prompt_templates.py": "cb41353e623235d074a0c48a1d2135e150f9ad7ad2f4bc1502b2a890d050c27a",
+    "tests/test_generation_prompt_templates_ui.py": "7d605b378753864710bab002d58a2e8cd100fd93d9cde3df17c45631ef07e7a4",
+    "tests/test_history_ai_dialogs.py": "e7a0ea371ae0707c7597d7462fa1a44383419c02e3d18b5c99ac39aeefe9d612",
+    "tests/test_learning_bundled_topics.py": "da63333a58a69911af6bd6c4b70f664237b7fe14881a22418bd50afe18245d88",
+    "tests/test_learning_components_context_ui.py": "175d3d118637837beec72f65d934b4b80f40002cd498a437137c10ac8ca29318",
+    "tests/test_learning_dialog_owner_ui.py": "67cc6d3d9b89c66b5723f6057d5bc8373be20eea05f0ae02562e62436681c22d",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_guide_completion_ui.py": "409b413864797664877ee8569bdf2d73e4430388f1ae9a5cfe2b220a2e2995a2",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "tests/test_learning_help_entry_ui.py": "f4f98e5c088d6ca78672941bf47135d5acbc0e4ac9132d387552da957a64dba6",
+    "tests/test_learning_help_progress_ui.py": "c5c629bedfe1094964906bc2082721abadccfec6b446057e9eb85c3c1ec09d78",
+    "tests/test_learning_help_search_ui.py": "5b3748d6cf72bc229797da60628f5e547e547b1e0cd90232867110bfba2249ae",
+    "tests/test_learning_inline_context_ui.py": "b125957d05f237fe185593c28c186d6f30df4bef37bb63bf854126cef58d3843",
+    "tests/test_learning_library.py": "19c8dc681fc4d65e8520cb1cdfab1b3de098c75e3695dac8f1ab71528efe9b76",
+    "tests/test_learning_library_dialog_ui.py": "6f537ce87a6fda95d5ba5a8eb2ed4e2155b2888a64e90e5d82114855199ccfef",
+    "tests/test_learning_library_entry_ui.py": "999fcc695877b4f4fb53d6d4d072480802b821c7a1adaf1d5cd899f40eeb9af1",
+    "tests/test_learning_notice_ui.py": "02aabf2d0f3a12c9e919387960bd19f95c6db6768720997d662ee1dce9aac6f8",
+    "tests/test_learning_owner_search_ui.py": "6a8c8f426a6f6859455dd4fee6d8856511d704784050b5a9c662f89a4508b8c4",
+    "tests/test_learning_page_context_ui.py": "7e9a0a4370bcfd07040ce4fae96cc686ff9fb1639397e9d8ae1a4e29dbbf93bf",
+    "tests/test_learning_plain_owner_ui.py": "40ae02cfa06edaa2c3caa29ccb6c62f3cfc44688b63ee30bef061596ce32f18a",
+    "tests/test_learning_preferred_context_ui.py": "fcdbf63f5327b5e49f501867da82274ef773c2308cfb6d09f27f65b0c1cb2684",
+    "tests/test_learning_preset_context_ui.py": "886b435be0ebaa8c6cf5acf32a1fa2dc52d0d8029c3bfddba50b3e4a76e362ed",
+    "tests/test_learning_problems_context_ui.py": "5496fd73c692dcb4d7982b2141a0fd4073c57207c9fdf74a06410a05c0e7e0f8",
+    "tests/test_learning_storage_context_ui.py": "98e762a6b031f5f99adc40d4376647ba36332cc03d85a2b2f38177ba7df514ca",
+    "tests/test_learning_topic_search.py": "a55a3b33ecc4a6cff21df2947b9f9e189dc5e200772112be95cfeba7818b3f0d",
+    "tests/test_model_storage_policy_editor.py": "b036713188de968dfa2ef3e071658cbc82f0e77f8341105716799e78bb403965",
+    "tests/test_preferred_caption_preparation.py": "a4b4501100ac12ee5be35f7fc349798367d6b4d579dc1e07df3e499f2e57f51f",
+    "tests/test_preferred_caption_preparation_ui.py": "eb682e4965477e75f849314b457a51b904dfc6a488d71dd86e51c617cc0b1e3f",
+    "tests/test_prompt_preset_browser.py": "bd7ab74c14a3e6dea40d4baa5cf735feae0341ebf5dac55993d59767ef496169",
+    "tests/test_status_footer.py": "588bee22a4c0a280e9a4ae96094b60700dc686bcaf61f7ee21351baa48fa561b",
+    "tests/test_status_notifications.py": "b606f312db9a2bb1d3c6155c0cbb2d0c07ea301a5077bcfefa50773dc4d3ff35"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G14-integration.patch": "692f5d1315d1bcde9c86815394294e7da5ff2e92ee85cc4eac4fd6ce26dd162f",
+    ".tmp/lrn-full/preferred-g14/source-recovery.json": "d321e91ed779b741489da0648ba978da0590a9f7db2a68ae9a4327818a8716ac",
+    ".tmp/lrn-full/preferred-g14/input-proof.json": "b650e92c2ef4b37c6380973dd1e6638206245efb80679bfd6abad9f8190bdb09",
+    ".tmp/lrn-full/preferred-g14/map-proof.json": "96ee447ad2917f0dfb454d7842251cff76420b1cd824fe8a4fa610b32e7ea323",
+    ".tmp/lrn-full/preferred-g14/geometry-summary.json": "fe99f10cb53b14cea8bf059a055ab84138ce7d1cf5eda49b9dacfe92949353b7",
+    ".tmp/lrn-full/preferred-g14/plan.json": "b7b531eb0503ceee43d53be18f55e375d72f3919c00846bcf95c77855ae7b7e3",
+    ".tmp/lrn-full/preferred-g14/editorial-review.json": "2e92c1a31a7df332bb89b34926bd55ffc18134866469d822cee1bfd64a857973",
+    ".tmp/lrn-full/preferred-g14/article-draft.json": "4ef2e03980be2887fd872dae94e2cab23250727b8484b34b575290171c540581",
+    ".tmp/lrn-full/preferred-g14/article-body.md": "6b26f9cd2cb32b80e21a27dfd09ac0f7e3fa11df4c8da593d7755ffd07dd6bfc",
+    ".tmp/lrn-full/preferred-g14/qualified-01.xml": "a308227d399f626fbc5afdca4280f0a20d24f3adfa6978ddc5971f9043d857c4",
+    ".tmp/lrn-full/preferred-g14/qualified-02.xml": "517a2c580f878a266360074b47371c938cd662d90d152c2cd00d0cdaad717594",
+    ".tmp/lrn-full/preferred-g14/captures-03/dark-pending-preparation/geometry.jsonl": "990068d06d90cd22eddc325542b3671b13191b33ff5f8a1c369120b080049e78",
+    ".tmp/lrn-full/preferred-g14/captures-03/dark-preferred/geometry.jsonl": "33af9bf9fec45a5ac1557932a6b5b255a49dcd36feb09b08268a08c064b3fab4",
+    ".tmp/lrn-full/preferred-g14/captures-03/dark-preferred-search/geometry.jsonl": "87b871ab2e68372d15ecd1c5ed2f6e171c99195edbda302acd1a7c7cf72c2031",
+    ".tmp/lrn-full/preferred-g14/captures-03/light-pending-preparation/geometry.jsonl": "0b8bfc2f00d7a41fc9a29855e7406bda877794b20ac61ceb701ea75062876178",
+    ".tmp/lrn-full/preferred-g14/captures-03/light-preferred/geometry.jsonl": "05ca98953e17ae27543cb5f88c74a473b5457533996a0da116b553678e27fa59",
+    ".tmp/lrn-full/preferred-g14/captures-03/light-preferred-search/geometry.jsonl": "df8b80f4ac010ce3efe124f542f088417812d1f8b94fb9c0a1ef95b948a8d2c2",
+    ".tmp/lrn-full/preferred-g14/candidate/qt_app/preferred_caption_preparation_dialog.py": "8d448898296e47254701361c6addd4160036a84743922928f44ef2902c54396a",
+    ".tmp/lrn-full/preferred-g14/candidate/qt_app/help_content.py": "ac7348d3ed68d0aaf2378b6f3e23f834c7a6e074099f0c4db59fc082a7ac5644",
+    ".tmp/lrn-full/preferred-g14/candidate/qt_app/learning_help_search.py": "c353d4d8cdb70de610f5abbe65cc5c20e4d38626833a11679bccca5a695c32cf",
+    ".tmp/lrn-full/preferred-g14/candidate/resources/learning/bundled_topics.json": "18775bbc70b1e0a7492ec075c148a6942049a334fc486e017a70b305b6a1514f",
+    ".tmp/lrn-full/preferred-g14/candidate/tests/test_learning_library.py": "19c8dc681fc4d65e8520cb1cdfab1b3de098c75e3695dac8f1ab71528efe9b76",
+    ".tmp/lrn-full/preferred-g14/preferred_caption_preparation_dialog.py.before": "f6d41b5610acf60e79cf45b0e5b77708294925c34564b6c23e39e707d5f9076b",
+    ".tmp/lrn-full/preferred-g14/help_content.py.before": "0406c462f8219caf98292e46911935a32cb423aedcc2c5100fc23f7a2f65935c",
+    ".tmp/lrn-full/preferred-g14/learning_help_search.py.before": "f6e584add8decd07abd8dbdb1a1e710b76c03eac0126702b6514a5bbbe86000d",
+    ".tmp/lrn-full/preferred-g14/bundled_topics.json.before": "42e83c61313f449d374d8e780b8b6ecbd2dffe865024c3aa8131ad3da3ee17c4",
+    ".tmp/lrn-full/preferred-g14/test_learning_library.py.before": "1c12f2129ec936f97d9cd9e22553dd545f5b0a4a6408fc0c23b9a8d3611f04da"
+  },
+  "states": [
+    {
+      "name": "dark-pending-preparation",
+      "capture_pins": {
+        ".tmp/lrn-full/preferred-g14/captures-03/dark-pending-preparation/01_preview_pending.png": "5aa7a145d0c5a71bc70293382740890de886b77d32b027cf072957c5b712fb79",
+        ".tmp/lrn-full/preferred-g14/captures-03/dark-pending-preparation/02_note_refuses_cancellation.png": "6aca0642c77f0d41cac4628f12a314b58d80d3031d390e278b426db5b333206b",
+        ".tmp/lrn-full/preferred-g14/captures-03/dark-pending-preparation/03_cancelling_before_physical_return.png": "4ad241d66478af04b28836ff8c5b0137d47482b0a584e60fed7ddeb6a38b900b",
+        ".tmp/lrn-full/preferred-g14/captures-03/dark-pending-preparation/04_stopped_with_no_apply.png": "ee1974f738ea3ba6f39b2db09c4e8c7d8ff98a439f20fa0e7dee00e113354e46"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source dialog1080x740 and shared Library/search/readers within1080p; dark/light normal logical font. No actual native Ingest/Dataset shell or Root/Reader.",
+      "answers": {
+        "purpose": "Review preferred-description eligibility before changing confirmed prose.",
+        "terms": "Fill empty, upgrade prior output, held attribution, unavailable/stale and saved-history review remain distinct.",
+        "next_action": "Read exact Help/F1 and Find guidance, Return, inspect eligibility then explicitly Apply or review the exact history operation.",
+        "consequences": "Learning reading does not run inference or apply descriptions. Synthetic UI service evidence is distinct from real core temporary-file storage tests.",
+        "progress": "Pending preparation has existing phase text but no elapsed/activity; G14A remains required. Shared legacy search shows phase/scope/elapsed/indeterminate activity.",
+        "completion": "Visible Apply returns Saved/Held outcomes and exact captured history callback, preserving selection and original preview. Core tests separately cover real temporary saved records.",
+        "recovery": "Unsaved-note Cancel/failure retains text and refuses cancellation; explicit Save enables cancel. Physical return precedes owner Close; no writes or automatic close are replayed.",
+        "primary_action": "Apply Eligible Descriptions keeps primary authority. Help is a secondary Help-role footer action.",
+        "action_placement": "Existing eligibility table, summary, result/history and shared reading controls retain mature homes.",
+        "action_label_outcome": "Apply Eligible Descriptions and Review Preparation Changes describe separate outcomes; Close does not restore a completed write.",
+        "action_reason": "Exact attributable prior/current evidence controls eligibility; manual corrections stay held.",
+        "secondary_distinction": "One compact Help/F1 entry adds no competing preparation/Undo action.",
+        "keyboard_scaling": "Focused F1 and Ctrl+F/Return work at normal logical test font in both themes; native DPI/CJK/assistive qualification remains open.",
+        "visual_clutter": "Ready attribution/Apply/history and shared reading hierarchy are clear. Existing preparation pending feedback is incomplete under G14A."
+      },
+      "first_run_semantics": "Exact Help/reading/Find/Return preserve eligibility before visible Apply and exact history review callback; separate pending cases preserve notes and wait for physical return.",
+      "verdict": "needs_work",
+      "confusions": [
+        "LRN-01G14A: existing preparation phase lacks elapsed/animated activity while held; cancellation footer retains checking text."
+      ]
+    },
+    {
+      "name": "dark-preferred",
+      "capture_pins": {
+        ".tmp/lrn-full/preferred-g14/captures-03/dark-preferred/01_attribution_preview.png": "d5f83087f277ffb7ad79afcea7a550969009f304de11b5285f07f11a84e9666e",
+        ".tmp/lrn-full/preferred-g14/captures-03/dark-preferred/02_exact_guide.png": "fc6b3e84c0b4cb7f0854415cf638c344b09b34e4896bb9012f02c0d5392773b8",
+        ".tmp/lrn-full/preferred-g14/captures-03/dark-preferred/03_attribution_article.png": "362c159f3739bf5f1ce62ae0aad7603364bfaf5e0941dbe5f927399702aa1e3a",
+        ".tmp/lrn-full/preferred-g14/captures-03/dark-preferred/04_find_caption_boundary.png": "bbcf91138bdde726c9678c35355fea5be08b6b850a2477f7f2d3c1ee48f42904",
+        ".tmp/lrn-full/preferred-g14/captures-03/dark-preferred/05_saved_and_held_result.png": "c02188b5eb446b36e1600599f8e261c6f0c5dc8ff4be65eb2c12b5e7f11a91a2"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source dialog1080x740 and shared Library/search/readers within1080p; dark/light normal logical font. No actual native Ingest/Dataset shell or Root/Reader.",
+      "answers": {
+        "purpose": "Review preferred-description eligibility before changing confirmed prose.",
+        "terms": "Fill empty, upgrade prior output, held attribution, unavailable/stale and saved-history review remain distinct.",
+        "next_action": "Read exact Help/F1 and Find guidance, Return, inspect eligibility then explicitly Apply or review the exact history operation.",
+        "consequences": "Learning reading does not run inference or apply descriptions. Synthetic UI service evidence is distinct from real core temporary-file storage tests.",
+        "progress": "Pending preparation has existing phase text but no elapsed/activity; G14A remains required. Shared legacy search shows phase/scope/elapsed/indeterminate activity.",
+        "completion": "Visible Apply returns Saved/Held outcomes and exact captured history callback, preserving selection and original preview. Core tests separately cover real temporary saved records.",
+        "recovery": "Unsaved-note Cancel/failure retains text and refuses cancellation; explicit Save enables cancel. Physical return precedes owner Close; no writes or automatic close are replayed.",
+        "primary_action": "Apply Eligible Descriptions keeps primary authority. Help is a secondary Help-role footer action.",
+        "action_placement": "Existing eligibility table, summary, result/history and shared reading controls retain mature homes.",
+        "action_label_outcome": "Apply Eligible Descriptions and Review Preparation Changes describe separate outcomes; Close does not restore a completed write.",
+        "action_reason": "Exact attributable prior/current evidence controls eligibility; manual corrections stay held.",
+        "secondary_distinction": "One compact Help/F1 entry adds no competing preparation/Undo action.",
+        "keyboard_scaling": "Focused F1 and Ctrl+F/Return work at normal logical test font in both themes; native DPI/CJK/assistive qualification remains open.",
+        "visual_clutter": "Ready attribution/Apply/history and shared reading hierarchy are clear. Existing preparation pending feedback is incomplete under G14A."
+      },
+      "first_run_semantics": "Exact Help/reading/Find/Return preserve eligibility before visible Apply and exact history review callback; separate pending cases preserve notes and wait for physical return.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-preferred-search",
+      "capture_pins": {
+        ".tmp/lrn-full/preferred-g14/captures-03/dark-preferred-search/01_search_pending.png": "64130f964382cf49854e658dc6368037d7b9a588e5b507ac62612b76c244707f",
+        ".tmp/lrn-full/preferred-g14/captures-03/dark-preferred-search/02_owner_waits_for_search.png": "17e08ea1ee2706ffa2c5a682c5b1f566cf9f6f94dc533a6aab668ce175d60b8d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source dialog1080x740 and shared Library/search/readers within1080p; dark/light normal logical font. No actual native Ingest/Dataset shell or Root/Reader.",
+      "answers": {
+        "purpose": "Review preferred-description eligibility before changing confirmed prose.",
+        "terms": "Fill empty, upgrade prior output, held attribution, unavailable/stale and saved-history review remain distinct.",
+        "next_action": "Read exact Help/F1 and Find guidance, Return, inspect eligibility then explicitly Apply or review the exact history operation.",
+        "consequences": "Learning reading does not run inference or apply descriptions. Synthetic UI service evidence is distinct from real core temporary-file storage tests.",
+        "progress": "Pending preparation has existing phase text but no elapsed/activity; G14A remains required. Shared legacy search shows phase/scope/elapsed/indeterminate activity.",
+        "completion": "Visible Apply returns Saved/Held outcomes and exact captured history callback, preserving selection and original preview. Core tests separately cover real temporary saved records.",
+        "recovery": "Unsaved-note Cancel/failure retains text and refuses cancellation; explicit Save enables cancel. Physical return precedes owner Close; no writes or automatic close are replayed.",
+        "primary_action": "Apply Eligible Descriptions keeps primary authority. Help is a secondary Help-role footer action.",
+        "action_placement": "Existing eligibility table, summary, result/history and shared reading controls retain mature homes.",
+        "action_label_outcome": "Apply Eligible Descriptions and Review Preparation Changes describe separate outcomes; Close does not restore a completed write.",
+        "action_reason": "Exact attributable prior/current evidence controls eligibility; manual corrections stay held.",
+        "secondary_distinction": "One compact Help/F1 entry adds no competing preparation/Undo action.",
+        "keyboard_scaling": "Focused F1 and Ctrl+F/Return work at normal logical test font in both themes; native DPI/CJK/assistive qualification remains open.",
+        "visual_clutter": "Ready attribution/Apply/history and shared reading hierarchy are clear. Existing preparation pending feedback is incomplete under G14A."
+      },
+      "first_run_semantics": "Exact Help/reading/Find/Return preserve eligibility before visible Apply and exact history review callback; separate pending cases preserve notes and wait for physical return.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-pending-preparation",
+      "capture_pins": {
+        ".tmp/lrn-full/preferred-g14/captures-03/light-pending-preparation/01_preview_pending.png": "717297b8c251db0470fa0940e4757803f46ec382bda83d24a46dba9c2bd97aeb",
+        ".tmp/lrn-full/preferred-g14/captures-03/light-pending-preparation/02_note_refuses_cancellation.png": "b729d13aa8a18b8c5e39a9dbc659065445cd43367874e9fc7d007fb97113d438",
+        ".tmp/lrn-full/preferred-g14/captures-03/light-pending-preparation/03_cancelling_before_physical_return.png": "02c85a9784e5e24348d916799e3d074c2024f7c43bc0ba639f99438c302852f7",
+        ".tmp/lrn-full/preferred-g14/captures-03/light-pending-preparation/04_stopped_with_no_apply.png": "dfa08c219f0782c17220a0177f8745b9af30809b855dc3f0ffdd0133eac41881"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source dialog1080x740 and shared Library/search/readers within1080p; dark/light normal logical font. No actual native Ingest/Dataset shell or Root/Reader.",
+      "answers": {
+        "purpose": "Review preferred-description eligibility before changing confirmed prose.",
+        "terms": "Fill empty, upgrade prior output, held attribution, unavailable/stale and saved-history review remain distinct.",
+        "next_action": "Read exact Help/F1 and Find guidance, Return, inspect eligibility then explicitly Apply or review the exact history operation.",
+        "consequences": "Learning reading does not run inference or apply descriptions. Synthetic UI service evidence is distinct from real core temporary-file storage tests.",
+        "progress": "Pending preparation has existing phase text but no elapsed/activity; G14A remains required. Shared legacy search shows phase/scope/elapsed/indeterminate activity.",
+        "completion": "Visible Apply returns Saved/Held outcomes and exact captured history callback, preserving selection and original preview. Core tests separately cover real temporary saved records.",
+        "recovery": "Unsaved-note Cancel/failure retains text and refuses cancellation; explicit Save enables cancel. Physical return precedes owner Close; no writes or automatic close are replayed.",
+        "primary_action": "Apply Eligible Descriptions keeps primary authority. Help is a secondary Help-role footer action.",
+        "action_placement": "Existing eligibility table, summary, result/history and shared reading controls retain mature homes.",
+        "action_label_outcome": "Apply Eligible Descriptions and Review Preparation Changes describe separate outcomes; Close does not restore a completed write.",
+        "action_reason": "Exact attributable prior/current evidence controls eligibility; manual corrections stay held.",
+        "secondary_distinction": "One compact Help/F1 entry adds no competing preparation/Undo action.",
+        "keyboard_scaling": "Focused F1 and Ctrl+F/Return work at normal logical test font in both themes; native DPI/CJK/assistive qualification remains open.",
+        "visual_clutter": "Ready attribution/Apply/history and shared reading hierarchy are clear. Existing preparation pending feedback is incomplete under G14A."
+      },
+      "first_run_semantics": "Exact Help/reading/Find/Return preserve eligibility before visible Apply and exact history review callback; separate pending cases preserve notes and wait for physical return.",
+      "verdict": "needs_work",
+      "confusions": [
+        "LRN-01G14A: existing preparation phase lacks elapsed/animated activity while held; cancellation footer retains checking text."
+      ]
+    },
+    {
+      "name": "light-preferred",
+      "capture_pins": {
+        ".tmp/lrn-full/preferred-g14/captures-03/light-preferred/01_attribution_preview.png": "75f4371c7a279cc4077e3040dfcb1e23010a565ecc96c6a093ebea851de8cbb2",
+        ".tmp/lrn-full/preferred-g14/captures-03/light-preferred/02_exact_guide.png": "46b56e5bc4982cc5215084b04396ef2222ac6de2e21ead6bb64a2910888709de",
+        ".tmp/lrn-full/preferred-g14/captures-03/light-preferred/03_attribution_article.png": "586db5e156d34a2cceebf231843c91fd97096b009837108c80dcac23199f4b0d",
+        ".tmp/lrn-full/preferred-g14/captures-03/light-preferred/04_find_caption_boundary.png": "d226b984a8737a751bd0fe8f162f797db861d85e29b4874b9b6c1939af7df055",
+        ".tmp/lrn-full/preferred-g14/captures-03/light-preferred/05_saved_and_held_result.png": "3b201801c7e1fcffd3370d473c51ebe94a9b355d5f0cd87fead2252a53487eac"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source dialog1080x740 and shared Library/search/readers within1080p; dark/light normal logical font. No actual native Ingest/Dataset shell or Root/Reader.",
+      "answers": {
+        "purpose": "Review preferred-description eligibility before changing confirmed prose.",
+        "terms": "Fill empty, upgrade prior output, held attribution, unavailable/stale and saved-history review remain distinct.",
+        "next_action": "Read exact Help/F1 and Find guidance, Return, inspect eligibility then explicitly Apply or review the exact history operation.",
+        "consequences": "Learning reading does not run inference or apply descriptions. Synthetic UI service evidence is distinct from real core temporary-file storage tests.",
+        "progress": "Pending preparation has existing phase text but no elapsed/activity; G14A remains required. Shared legacy search shows phase/scope/elapsed/indeterminate activity.",
+        "completion": "Visible Apply returns Saved/Held outcomes and exact captured history callback, preserving selection and original preview. Core tests separately cover real temporary saved records.",
+        "recovery": "Unsaved-note Cancel/failure retains text and refuses cancellation; explicit Save enables cancel. Physical return precedes owner Close; no writes or automatic close are replayed.",
+        "primary_action": "Apply Eligible Descriptions keeps primary authority. Help is a secondary Help-role footer action.",
+        "action_placement": "Existing eligibility table, summary, result/history and shared reading controls retain mature homes.",
+        "action_label_outcome": "Apply Eligible Descriptions and Review Preparation Changes describe separate outcomes; Close does not restore a completed write.",
+        "action_reason": "Exact attributable prior/current evidence controls eligibility; manual corrections stay held.",
+        "secondary_distinction": "One compact Help/F1 entry adds no competing preparation/Undo action.",
+        "keyboard_scaling": "Focused F1 and Ctrl+F/Return work at normal logical test font in both themes; native DPI/CJK/assistive qualification remains open.",
+        "visual_clutter": "Ready attribution/Apply/history and shared reading hierarchy are clear. Existing preparation pending feedback is incomplete under G14A."
+      },
+      "first_run_semantics": "Exact Help/reading/Find/Return preserve eligibility before visible Apply and exact history review callback; separate pending cases preserve notes and wait for physical return.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-preferred-search",
+      "capture_pins": {
+        ".tmp/lrn-full/preferred-g14/captures-03/light-preferred-search/01_search_pending.png": "0172724331ff2416453e3f75ff8a4a5f02a4c98f815c5ab00fc0c40ac649c8d2",
+        ".tmp/lrn-full/preferred-g14/captures-03/light-preferred-search/02_owner_waits_for_search.png": "aecdef3e41f8252525458a526902bda58163f115847db8cd8af0a4b3b0091216"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source dialog1080x740 and shared Library/search/readers within1080p; dark/light normal logical font. No actual native Ingest/Dataset shell or Root/Reader.",
+      "answers": {
+        "purpose": "Review preferred-description eligibility before changing confirmed prose.",
+        "terms": "Fill empty, upgrade prior output, held attribution, unavailable/stale and saved-history review remain distinct.",
+        "next_action": "Read exact Help/F1 and Find guidance, Return, inspect eligibility then explicitly Apply or review the exact history operation.",
+        "consequences": "Learning reading does not run inference or apply descriptions. Synthetic UI service evidence is distinct from real core temporary-file storage tests.",
+        "progress": "Pending preparation has existing phase text but no elapsed/activity; G14A remains required. Shared legacy search shows phase/scope/elapsed/indeterminate activity.",
+        "completion": "Visible Apply returns Saved/Held outcomes and exact captured history callback, preserving selection and original preview. Core tests separately cover real temporary saved records.",
+        "recovery": "Unsaved-note Cancel/failure retains text and refuses cancellation; explicit Save enables cancel. Physical return precedes owner Close; no writes or automatic close are replayed.",
+        "primary_action": "Apply Eligible Descriptions keeps primary authority. Help is a secondary Help-role footer action.",
+        "action_placement": "Existing eligibility table, summary, result/history and shared reading controls retain mature homes.",
+        "action_label_outcome": "Apply Eligible Descriptions and Review Preparation Changes describe separate outcomes; Close does not restore a completed write.",
+        "action_reason": "Exact attributable prior/current evidence controls eligibility; manual corrections stay held.",
+        "secondary_distinction": "One compact Help/F1 entry adds no competing preparation/Undo action.",
+        "keyboard_scaling": "Focused F1 and Ctrl+F/Return work at normal logical test font in both themes; native DPI/CJK/assistive qualification remains open.",
+        "visual_clutter": "Ready attribution/Apply/history and shared reading hierarchy are clear. Existing preparation pending feedback is incomplete under G14A."
+      },
+      "first_run_semantics": "Exact Help/reading/Find/Return preserve eligibility before visible Apply and exact history review callback; separate pending cases preserve notes and wait for physical return.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-pending-preparation",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Existing preparation has phase text only; elapsed/activity incomplete under G14A.",
+      "phase_scope_before_wait": "Selected-image preview or All local guides scope is set before synthetic Event-held work.",
+      "elapsed_evidence": "Missing in preparation; retained as G14A gap.",
+      "activity_evidence": "Missing in preparation; G14A frozen reuse of stock IndeterminateActivityBar.",
+      "responsiveness": "tests/test_learning_preferred_context_ui.py::test_preferred_pending_reading_refusal_precedes_cancel_then_physical_return",
+      "cancellation": "tests/test_learning_preferred_context_ui.py::test_preferred_pending_reading_refusal_precedes_cancel_then_physical_return",
+      "failure_retry": "tests/test_learning_preferred_context_ui.py::test_preferred_pending_reading_refusal_precedes_cancel_then_physical_return",
+      "completion": "tests/test_learning_preferred_context_ui.py::test_preferred_pending_reading_refusal_precedes_cancel_then_physical_return"
+    },
+    {
+      "name": "dark-preferred-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Stock search phase/scope/elapsed and indeterminate activity visible before physical return.",
+      "phase_scope_before_wait": "Selected-image preview or All local guides scope is set before synthetic Event-held work.",
+      "elapsed_evidence": "Elapsed0s visible; unchanged shared search timers have existing regression coverage.",
+      "activity_evidence": "Existing stock indeterminate activity visible during pending/Closing.",
+      "responsiveness": "tests/test_learning_preferred_context_ui.py::test_preferred_close_waits_for_real_legacy_search_return",
+      "cancellation": "tests/test_learning_preferred_context_ui.py::test_preferred_close_waits_for_real_legacy_search_return",
+      "failure_retry": "tests/test_learning_preferred_context_ui.py::test_preferred_pending_reading_refusal_precedes_cancel_then_physical_return",
+      "completion": "tests/test_learning_preferred_context_ui.py::test_preferred_close_waits_for_real_legacy_search_return"
+    },
+    {
+      "name": "light-pending-preparation",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Existing preparation has phase text only; elapsed/activity incomplete under G14A.",
+      "phase_scope_before_wait": "Selected-image preview or All local guides scope is set before synthetic Event-held work.",
+      "elapsed_evidence": "Missing in preparation; retained as G14A gap.",
+      "activity_evidence": "Missing in preparation; G14A frozen reuse of stock IndeterminateActivityBar.",
+      "responsiveness": "tests/test_learning_preferred_context_ui.py::test_preferred_pending_reading_refusal_precedes_cancel_then_physical_return",
+      "cancellation": "tests/test_learning_preferred_context_ui.py::test_preferred_pending_reading_refusal_precedes_cancel_then_physical_return",
+      "failure_retry": "tests/test_learning_preferred_context_ui.py::test_preferred_pending_reading_refusal_precedes_cancel_then_physical_return",
+      "completion": "tests/test_learning_preferred_context_ui.py::test_preferred_pending_reading_refusal_precedes_cancel_then_physical_return"
+    },
+    {
+      "name": "light-preferred-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Stock search phase/scope/elapsed and indeterminate activity visible before physical return.",
+      "phase_scope_before_wait": "Selected-image preview or All local guides scope is set before synthetic Event-held work.",
+      "elapsed_evidence": "Elapsed0s visible; unchanged shared search timers have existing regression coverage.",
+      "activity_evidence": "Existing stock indeterminate activity visible during pending/Closing.",
+      "responsiveness": "tests/test_learning_preferred_context_ui.py::test_preferred_close_waits_for_real_legacy_search_return",
+      "cancellation": "tests/test_learning_preferred_context_ui.py::test_preferred_close_waits_for_real_legacy_search_return",
+      "failure_retry": "tests/test_learning_preferred_context_ui.py::test_preferred_pending_reading_refusal_precedes_cancel_then_physical_return",
+      "completion": "tests/test_learning_preferred_context_ui.py::test_preferred_close_waits_for_real_legacy_search_return"
+    }
+  ],
+  "untested_states": [
+    "G14A preparation pending elapsed/activity remains incomplete; G14 not complete.",
+    "Actual native Root/Reader/owning workflow/shared-shell startup and shutdown remain held or unexecuted.",
+    "Full context/setting/warning/advanced-term triage, native DPI/CJK/assistive technology and independent novice comprehension remain open.",
+    "Direct explicit Qt-base done, forced destruction and other unmarked non-instructional worker owners remain outside this bounded source result.",
+    "Clean Pack source closure/private completeness/export/package/deploy/push/CI remain open."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Codex coordinator source/editorial self-review and visual heuristic; no independent novice study",
+    "finding": "Accept bounded preferred-description exact reading, note/cancellation preservation and synthetic Apply/history source behavior only. Keep G14 incomplete for observed G14A pending feedback, and full LRN/G/H/native/package gates open.",
+    "report_pins": {
+      "docs/patches/LRN-01G14-review.md": "69b37f660a8acc053879b3ab5c76faf17ed27db327cf552cc9f4a44647c2c4ce"
+    },
+    "reviewed_pins_sha256": "0ea627734ab3a03552a9b870187d8d95f7b8c9ee36223871a9c6514ff235ef8b"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G14-execution.json": "1606e84aed092a68b00524ec92f02965eb2e023f8b7252a21419ae196740e338"
+  }
+}

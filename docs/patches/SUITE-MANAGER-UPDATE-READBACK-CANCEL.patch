@@ -1,0 +1,36 @@
+--- a/core/manager_stock_apply.py
++++ b/core/manager_stock_apply.py
+@@ -121,14 +121,19 @@
+     return argv
+ 
+ 
+-def readback(path, size=None, expected=None):
++def readback(path, size=None, expected=None, *, should_cancel=None):
+     path = physical(str(path))
+     require(path.is_file(), "regular_payload_file")
+     before = path.stat()
+     require(size is None or before.st_size == size, "changed_payload_size")
+     h = sha256()
+     with path.open("rb") as source:
+-        for block in iter(lambda: source.read(1024 * 1024), b""):
++        while True:
++            if should_cancel is not None and should_cancel():
++                raise InterruptedError("Manager package readback was cancelled.")
++            block = source.read(1024 * 1024)
++            if not block:
++                break
+             h.update(block)
+     after = path.stat()
+     require((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) ==
+--- a/core/manager_update_service.py
++++ b/core/manager_update_service.py
+@@ -178,7 +178,8 @@
+             inventory_sha256=offer.release.artifact.portable_manifest_sha256)
+         require(all(identity[name]==value for name,value in expected.items()), 'changed_reviewed_stage_identity')
+         if should_cancel and should_cancel(): raise InterruptedError('Root update review cancelled safely.')
+-        readback(artifact, expected['artifact_size'], expected['artifact_sha256'])
++        readback(artifact, expected['artifact_size'], expected['artifact_sha256'],
++            should_cancel=should_cancel)
+         proof = produce_detached_inventory(artifact, inventory_profile=PROFILE,
+             expected_version=expected['version'], expected_channel=self.channel, should_cancel=should_cancel)
+         admission = self._admit(artifact, offer, proof, trust_pin=offer.trust_sha256,

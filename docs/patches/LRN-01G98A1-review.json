@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-run-review-orientation",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/training_history_dialog.py": "e92787fc6767d69f916c5c90e0523d3934fd24b5df2f454939f42448f0849c4d",
+    "tests/test_learning_training_history_returns_ui.py": "ac86a316b592a56686d399a809115ff9dd32d88248c393fee9a7395f3b238d40"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g98a1/current-captures/dark-training-history-returns/01_start_unconfirmed.png": "6ef90e095da160705aa5a41bfa51a21ac13c6dea080283b848bee6931e08dfb2",
+    ".tmp/lrn-full/g98a1/current-captures/dark-training-history-returns/02_known_change_held.png": "d144423cc11799999510c0b05d4abb368bba839a273af91da902a7be49a64610",
+    ".tmp/lrn-full/g98a1/current-captures/light-training-history-returns/01_start_unconfirmed.png": "d93ace667a33637516623877aa619900a513d39eb9de6d0f4f44ebe2ada19953",
+    ".tmp/lrn-full/g98a1/current-captures/light-training-history-returns/02_known_change_held.png": "3694ff4332bed6c621042d445098eb1f7031e188664923cadf9ab5ad01d7c95c",
+    ".tmp/lrn-full/g98a1/source-proof.json": "45a02299652e324ed3b29a78ceba3c0effa805605253554d6e0be4d382f06c97",
+    ".tmp/lrn-full/g98a1/results.xml": "b06628e81e67a92f51005672e612adcbf865c3224d8f626e71684332b57a9d9f",
+    ".tmp/lrn-full/g98a1/final-boundaries.xml": "993688ca7b9ef112ce453b3aea64d36cfa2da0d3db2b347fe3b8d264c13194a0",
+    ".tmp/lrn-full/g98a1/source-final.xml": "a1bb0b99ef2df272c0e36fb4202ad46dc21ecfa062b48eb2dbb65e24efaf19b1",
+    ".tmp/lrn-full/g98a1/no-return-final.xml": "da16d98831bdfcd56e0647fe388d2e5aebdd5333facb7c7e736945de2e80e389"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "History uncertain admission and known Forget result held after presentation failure,both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g98a1/current-captures/dark-training-history-returns/01_start_unconfirmed.png": "6ef90e095da160705aa5a41bfa51a21ac13c6dea080283b848bee6931e08dfb2",
+        ".tmp/lrn-full/g98a1/current-captures/dark-training-history-returns/02_known_change_held.png": "d144423cc11799999510c0b05d4abb368bba839a273af91da902a7be49a64610",
+        ".tmp/lrn-full/g98a1/current-captures/light-training-history-returns/01_start_unconfirmed.png": "d93ace667a33637516623877aa619900a513d39eb9de6d0f4f44ebe2ada19953",
+        ".tmp/lrn-full/g98a1/current-captures/light-training-history-returns/02_known_change_held.png": "3694ff4332bed6c621042d445098eb1f7031e188664923cadf9ab5ad01d7c95c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1000x700within1080p,light/dark",
+      "answers": {
+        "purpose": "Find saved training pointers and retain exact list-operation facts without deleting saved run files.",
+        "scope": "Original submitted index/run/revision/pageoffset and manager;replacement index never receives work or cancellation.",
+        "terms": "Typed actual delivery differs from terminalpayload;known Forget/recovery revision does not prove model/process/native outcome.",
+        "next_action": "Uncertain startup waits for original work;projection/source hold preserves result and disables new actions. Explicit projection retry/reading route remains A2.",
+        "consequences": "Close orCancel cannot undo a known index change;only actual captured return may acknowledge it. Saved files remain outside Forget scope.",
+        "progress": "Existing indeterminate progress retained for original task;unknown startup cannot release observer. Actual elapsed/drain/native qualification remains C.",
+        "completion": "51passing controlled cases qualify A1custody only;connected browser/guide/saved-state acceptance incomplete.",
+        "recovery": "Known writes/raw errors surviveClose/late failure;invalidscope/source change prevents adoption. A2must finish reading/projection/followup workflow.",
+        "primary_action": "Existing Open Selected remains source-controlled and disabled during holds;ordinary hierarchy/guide not accepted until B.",
+        "action_placement": "Original bounded table,summary,statusfooter and fixed actions retained. Full hold instruction in main summary;detailed original result/error retained.",
+        "action_label_outcome": "Forget From This List removes pointer only;Recover Saved List returns indexed revision,not process recovery.",
+        "action_reason": "Prevent losing a committed pointer change or redirecting work to a replacement source when the dialog closes.",
+        "secondary_distinction": "No new operation/button or article in A1;original cancel/Close distinct from list mutation and model/workspace authority.",
+        "keyboard_scaling": "Two1000x700themes inspected;result/reading/keyboard and native AT/DPI acceptance remain A2/B/C/D,not claimed.",
+        "visual_clutter": "Fourcurrent frames readable/no clipping or overlap;upper-right summary and footer density recorded under G98-summary-density for B. Full novice workflow remains partial."
+      },
+      "first_run_semantics": "Controlled fake index and task;no actual list/workspace/native or normal Training/history entry. Source heuristic review,not novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Summary/status density and missing full guide/projection-retry path remain explicitly owned by A2/B."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Original indeterminate component retained;actual index/worker timings,drain and readback not executed. Source unknown-start state qualified only.",
+  "untested_states": [
+    "A2reading-before-results/cancel,reentrant projection and one-shot source/read-guarded followup",
+    "Bexactguide/allordinary/expertintents/goalhierarchy",
+    "Cactualworker/controller/source/index/readback/recovery",
+    "DnormalTraining/history/Root/native/package/AT/DPI/novice/saved-state"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g98a1/execution.json": "0ab72f4459b24b61f388d91326a12276b4da2111c0843d4509c37b22e37b5e4a"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "51distinct controlled passing identities and4current inspected frames qualify bounded A1source custody only;wholeTraininghistory/LRN incomplete.",
+    "report_pins": {
+      "docs/LEARNING_TRAINING_HISTORY_PLAN.json": "1c1d0783b65a970ca6358314d808e7426ba4e32cb8e52579a9447a74298e218c"
+    },
+    "reviewed_pins_sha256": "5cf588045642f42aa378b798eb50f41fa2752bce0ae24b1456514a5f94fe4b1f"
+  },
+  "incidental_findings": [
+    {
+      "id": "G98-uncertain-admission",
+      "severity": "High ownership",
+      "source": "Start exception previously fabricated _finish and released original task.",
+      "disposition": "A1retains original task/start diagnostic until original terminal;cancel original manager once;postterminal start exception cannot resurrect."
+    },
+    {
+      "id": "G98-close-delivery-loss",
+      "severity": "High recovery/accounting",
+      "source": "_finish dropped actual delivery onClose;complete signal could supply uncaptured payload.",
+      "disposition": "A1retains raw actual _Delivery/outererror and typed scoped known revisions beforeClose/presentation;forged terminalpayload cannot create outcome."
+    },
+    {
+      "id": "G98-mutable-index-receiver",
+      "severity": "High source authority",
+      "source": "Queued lambdas dereferenced mutable self.index when executing;source changes could redirect work.",
+      "disposition": "A1freezes index/jobs/parent beforeUI invalidation;late source change cannot redirect original work or cancellation. Presentation changes cannot submit a foreign reload orOpen."
+    },
+    {
+      "id": "G98-summary-density",
+      "severity": "Medium clarity",
+      "source": "Current1000x700startup/projection captures place full instruction in existing narrow upper-right summary;footer still elides long diagnostics. Text visible but status/layout remains dense.",
+      "disposition": "Record for Bgoal hierarchy/guide;A1source safety only. A2must add explicit checked projection and read-guarded reload/Close before any full workflow acceptance."
+    }
+  ],
+  "retained_evidence": [
+    "44initial cases passed. Four worker-error/Close-render cases added;three source-during-presentation cases added.21affected source/success and6boundary/visual cases pass;union51distinct identities.",
+    "Preserved old malformed-page error visibility in status;four currentcaptures replace initial footer wording. Later source-only guard leaves those rendered branches unchanged.",
+    "No-captured-return branch now explicitly says no actual result was received and infers no checked list change. Three corresponding cases rerun/pass;no new identities counted. Current captured valid-return/startup branches unchanged."
+  ],
+  "change_to_check_map": "G98Plan/A1 only:TrainingHistoryDialog clean original _Delivery reused,original Core page/forget/recover methods and arguments unchanged;receiver frozen atsubmission beforeUI invalidation. Preserve original task/observer through uncertainstart and originalcancelowner once;actualreturned delivery only,noforgedcompletefallback. Retain rawdelivery and error beforeClose/projection;validate token/action,exactpageoffset and scopedforget revision/targetoffset,recoverrevision;knownlistchanges independent from presentation/cancel/Close. Source drift preventscurrentadoption;presentationfailure retained andholdnewactions. No new guide or operation/persistence/orchestration. Singleprimary,focused controlledTask/fakeIndex/typed DTOs;boththeme startup/projectionhold frames. A2reading/results/explicitprojection/followup guards,Bguide/intents,Cactualsource/worker/indexreadback andDnormal/package/AT/DPI/novice separate. No originalworker/indexfile/workspace/package/process/resource/native,Root/Reader,probe/reset/C3A/fixtures/LocalOnly.",
+  "post_evaluation": {
+    "result": "G98Plan/A1 bounded source complete:51distinct passing controlled cases/4current inspected frames. FullLRN active;A2ready;Bqueued;C/Dheld.",
+    "tests": "Only newhistory controlledTask/fakeIndex/typedDTO module.44initial cases;four workererror/Close-render andthree presentation-source cases added.6boundary/visual and21source/success cases rerun afterrelevantchanges;three no-captured-return wording cases pass. Union51identities,notsumofrepeats. No G97/G96/native/full-suite replay.",
+    "self_review": "Fullowned runtime/test/docs diff reviewed. Original _Delivery,worker returncapture and oldpresentation body ASTexact. Corepage/forget/recover arguments exact;receiver nowfreezes originalindex. Actual delivery/outererror captured beforeClose;scoped knownrevision facts independent fromUI andcancel. Signalpayload cannot invent outcome. Source changes block foreignreload/Open;original manager cancellation attemptedonce. Missingreturn explicitlydiagnostic.",
+    "docs": "Targeted documentationaudit passed. No new map diagnostics versus680inherited. Formal partial source receipt same28historical/incomplete errors;no new pin/provenance errors. Fourcurrent light/dark frames inspected;summarydensity recorded for B,projection/read-safe continuation remains A2.",
+    "boundaries": "No actual indexfile/workspace/package/model/process/resource/native/Root/Reader/probe/reset/C3A/retained-fixture/LocalOnly operation. Original asyncworker/index tests remain C,unexecuted. No newguide/cohort orsharedsource adoption.",
+    "repository": "Eightowned source/test/docs candidates only;allunrelated dirtywork andprotectedpins retained. Local sourcecheckpoint,not runnable milestonecompletion. No version/build/deployment/export/push/CI/nativequalification.",
+    "next_action": "G98A2:reading-before-results/directcancel,reentrantfinish,explicit checkedprojection andone-shot source/read-guarded reload. Keepknownfacts separate from retry/newintent;do not repeat settledA1checks unlesschangedinputs. Bguide andC/Dactual/normal remainopen."
+  }
+}

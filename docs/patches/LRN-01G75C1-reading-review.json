@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "journey_id": "history-review-completion",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Refusal occurs before operation dispatch. Existing B1/B2 memory worker checks retained separately;no full elapsed history-operation acceptance.",
+  "untested_states": [
+    "Exact Image Knowledge guide,Help/F1/offline route and connected review still pending C1",
+    "Typed workspace domain/close guidance C2",
+    "Actual history saved-state/restore/recovery,real entry,native/package/clean composition,scale/accessibility and independent novice acceptance"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Synthetic original history comparison",
+      "severity": "Evidence limitation",
+      "finding": "Zero-image source actor contains injected memory row and ready flag to reach original Restore control. Not actual history/restore readiness. Existing exact guidance and hierarchy review remain C1/C2."
+    }
+  ],
+  "source_pins": {
+    "qt_app/history_versions_dialog.py": "6197ceb68570820df1ee1f69250f77118d2c4d1da7eb2a880f255bcf1632e615",
+    "tests/test_learning_history_intent_ui.py": "ccb3d661549cba2e8b87c3bd7f0d93faa197a56fd160e8da3b4dbd0acc6de510",
+    "qt_app/history_task_lifetime.py": "b81b77917dda0784294b1654682bb6216d1a8081a3dd895d660ccb302823ec74",
+    "qt_app/learning_help_search.py": "139c980bb4d183a38a79efbca8c7bfcb5014c5e0c5914289ed637f1bff0b4410",
+    "qt_app/history_domain_panel.py": "fb1338590bd0309cf10f1f3a10176ab9a9c2f60a42a6f60f24d31011af0af37b",
+    "qt_app/collection_history_panel.py": "e5b7613b508eb869f044f7570c5737ceb4fc8545834487f2591a14636f4110cf",
+    "qt_app/history_workspace_dialog.py": "907f958d6162fa696e6dd5c9fcf673eb0378c96b2633d40d3b7a9bda0844d594",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/history_browser.py": "c91ec365c209363dc1700b75671351278f0a5011b5f1331425cf9c5cf3aec260",
+    "resources/learning/bundled_topics.json": "a1455d7a9c35ef34c40d2a4ba55eec8132ed188d1dfa5d08f21702b7fde3a6e1",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g75c1-reading-v2/captures-final/history-reading/light-reading-refused.png": "3a5f111918f28228decdba4ae74135d9e7411e3aa87fe0ba9e1e61107e823e2d",
+    ".tmp/lrn-full/g75c1-reading-v2/captures-final/history-reading/dark-reading-refused.png": "376413307377fba3c0eb7eb4fc41950b49a8078f66384f18d033ff3fb2be1372"
+  },
+  "states": [
+    {
+      "name": "Original synthetic history comparison after independent reading refuses Restore,light/dark",
+      "capture_pins": {
+        ".tmp/lrn-full/g75c1-reading-v2/captures-final/history-reading/light-reading-refused.png": "3a5f111918f28228decdba4ae74135d9e7411e3aa87fe0ba9e1e61107e823e2d",
+        ".tmp/lrn-full/g75c1-reading-v2/captures-final/history-reading/dark-reading-refused.png": "376413307377fba3c0eb7eb4fc41950b49a8078f66384f18d033ff3fb2be1372"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Two1540x930source refusal frames;memory rows/readiness only.",
+      "answers": {
+        "purpose": "Preserve the exact history choices while independent reading is settled.",
+        "terms": "Reading note,comparison choice and saved Image Knowledge are separate authorities.",
+        "next_action": "Finish or save independent reading,then deliberately choose the history action again.",
+        "consequences": "Refusal restores proposed control values and dispatches no operation;reading does not authorize restore.",
+        "progress": "This capture is a refusal message before work,not an in-progress history operation.",
+        "completion": "A deliberate retry may reach a captured call only after original context still matches.",
+        "recovery": "Original draft and reviewed comparison remain;actual history recovery is not executed.",
+        "primary_action": "Existing Restore/Compare controls retain their homes;no new save or recovery action.",
+        "action_placement": "Existing table controls and shared history footer unchanged.",
+        "action_label_outcome": "Footer explicitly says no history choice or action changed and asks for a deliberate retry.",
+        "action_reason": "Independent notes/readers must settle before changing the reviewed restore intent.",
+        "secondary_distinction": "Closing an article or saving a note is not a history decision or a restore.",
+        "keyboard_scaling": "All affected Aresult checks pass;two1540x930light/dark frames reviewed. Full accessibility/native/novice evidence pending.",
+        "visual_clutter": "No added controls. Dense history hierarchy and exact guidance stay open under C1/C2."
+      },
+      "first_run_semantics": "Synthetic selection and ready comparison;not actual saved-history readiness. Guide/Help and full entry remain pending.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source reading/authority heuristic reviewer",
+    "finding": "203distinct supported cases and2reviewed refusal frames support reading-guard slice only;C1 remains incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G75C1-reading-evidence.json": "ba1b9ee36b8edc154109c421930c4dae83d0db5dd3aa1b434529409e60580d8e",
+      ".tmp/lrn-full/g75c1-reading-v2/reuse-proof.json": "d7f8481cb91fa6d7368ee69b62d1c6e1a69285439538ad6c46a9de0ddb2336c0"
+    },
+    "reviewed_pins_sha256": "1e02b86fcaae4bb9337f3949662ba67d60ff2fd76347e5dda5367c472a7212e9"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g75c1-reading-v2/execution.json": "abec4f3df7a678197523ba0dc3bf9de747cbea3735ff2736a12095f75530c81c"
+  }
+}

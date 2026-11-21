@@ -1,0 +1,63 @@
+{
+  "id": "SUITE-06D2D2C3A1G",
+  "status": "DONE_PLAN_ONLY",
+  "base_commit": "14378068",
+  "evidence_pins": {
+    "docs/patches/SUITE-06D2D2C3A1F-diagnosis.json": "508f30175cc6b6e7c8aefcf334bf5f4d63cf8c1d7526ccecfadfb5a959d46dfe",
+    "docs/NATIVE_WINDOWS_PROFILE_CORRECTION_PLAN.md": "6127575a3612c752a27df3a78f8f5f0781345791493b6e73154675494d55969e",
+    ".tmp/suite06-c3a1f-20261027/ISOLATED_RESULT.json": "566ae285e5a2a49c604953f9b17080b50ccf016b2f62526bd6845adc0ddc3411",
+    ".tmp/suite06-c3a-execution-admission-20261027/PREFLIGHT.json": "68fe24f7af033670b5b53a770a5ecc7d533be84bfd395c452686cc0c5e81c5a6",
+    ".tmp/suite06-c3a-execution-admission-20261027/owned_root_ready.py": "eff26312520f1e2d2ed7811293ac00d3489151c34916df5b5409635ad798d7ff",
+    ".tmp/suite06-c3a-execution-admission-20261027/TRIAL_READBACK.json": "6bcff620cba8fb5b6a0a255ee3e4f45f84c0549269f87ff9cfa18521e29b573f"
+  },
+  "profile_delta": {
+    "add": {
+      "SystemDrive": "drive of independently verified absolute Windows system directory; measured C:"
+    },
+    "inherit_environment": false,
+    "programdata_redirect": false
+  },
+  "common_cache_scope": {
+    "proposed": "Incidental Windows runtime/shell cache use under resolved ProgramData/Microsoft/Windows/Caches during exact separately admitted trial",
+    "measured_subtree": "C:/ProgramData/Microsoft/Windows/Caches",
+    "approved_now": false,
+    "agent_cache_read": false,
+    "agent_cache_write": false,
+    "shared_cache_backup_or_restore": false,
+    "enforcement_claim": false
+  },
+  "proposed_future_native_target": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c3a-profile-qualified-native-20261027-1",
+  "future_target_absent": true,
+  "checks_defined": [
+    "exact_environment_diff_and_pins",
+    "original_missing_variable_refusal",
+    "corrected_fresh_process_queries",
+    "synthetic_programdata_not_redirect",
+    "pure_negative_path_matrix",
+    "authority_split",
+    "base_lifecycle_AST_diff",
+    "retained_input_readback",
+    "no_side_effect_upgrade"
+  ],
+  "retained_F_pins_verified": 10,
+  "retained_host_files_unchanged": 655,
+  "branch_files_unchanged": 80,
+  "application_or_api_tests_rerun": false,
+  "implementation_started": false,
+  "native_fixtures_changed": false,
+  "native_trial_launched": false,
+  "registry_written": false,
+  "shared_cache_accessed": false,
+  "product_source_changed": false,
+  "next": "SUITE-06D2D2C3A1H implement qualification-only profile/preflight and offline checks; no native host preparation, acquisition, launch or common-cache access",
+  "verification": {
+    "plan_pins": 6,
+    "retained_F_pins": 10,
+    "host_files_read_back": 655,
+    "branch_files_read_back": 80,
+    "future_native_target": "Absent; no directory created",
+    "roadmap": "G Done/H Implement ready; exactly one H coverage row, parent gates remain open",
+    "documentation_audit": "Two owned documents pass; zero broken links/duplicate paragraphs",
+    "planner": "No application modules/visual scope; receipt unknown non-executable evidence. Exact document/pin/coverage checks used; no API/application rerun or full-suite claim."
+  }
+}

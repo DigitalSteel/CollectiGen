@@ -1,0 +1,39 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "34a9ea0c82c72d93b924e6621d51bfcf2e09f6cebe37a0d771f7feb147d3e6c9",
+  "runner": ".tmp/lrn-f10/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-f10/final-validation-20261102T204617Z/captures/light-family/00_saved_after_tag_discard.png": "767864eadf42f77f378f1e4f74bf0dbf2c989a9a78b4333049890dc713439cea",
+    ".tmp/lrn-f10/final-validation-20261102T204617Z/captures/dark-family/00_saved_after_tag_discard.png": "187b77cbca8652c1fc5ccf3d3226ad6fee9e4ff64d2e91f775265b82c5f12ebd",
+    ".tmp/lrn-f10/final-validation-20261102T204848Z/captures/light-values/00_exact_value_review.png": "b2fc56b2a3073049f17da80adaca07c6615766760e57f68b56a1552ba2d37ed6",
+    ".tmp/lrn-f10/final-validation-20261102T204848Z/captures/dark-values/00_exact_value_review.png": "cbf0deed2c2fc1290d5dfa274fc449e5d43a5f4964a6f40f19a0cfd7cca918b2",
+    ".tmp/lrn-f10/final-validation-20261102T204848Z/captures/light-values/01_saved_scope_after_tag_discard.png": "883add6aa0f924c19d5a385c1ecdb0aecdbfcf4c1cf4e52d68e232ff000592fe",
+    ".tmp/lrn-f10/final-validation-20261102T204848Z/captures/dark-values/01_saved_scope_after_tag_discard.png": "eab6d9896098306c23e7b49fa5da18d09bda67f833d57cd819f11e08af31f63b",
+    ".tmp/lrn-f10/final-validation-20261102T204617Z/captures/light-batch/00_held_policy_batch.png": "43ddeb9299e381ca85ddbdfa1415b024b2e5dc7f9a6d9e62a03b84ff41da07c4",
+    ".tmp/lrn-f10/final-validation-20261102T204617Z/captures/dark-batch/00_held_policy_batch.png": "c17eb969f5593b45b1279e19ba5fe545305de4f21270949a300bd9e120c740e0",
+    ".tmp/lrn-f10/final-validation-20261102T204617Z/captures/light-batch/01_saved_batch_after_tag_discard.png": "883add6aa0f924c19d5a385c1ecdb0aecdbfcf4c1cf4e52d68e232ff000592fe",
+    ".tmp/lrn-f10/final-validation-20261102T204617Z/captures/dark-batch/01_saved_batch_after_tag_discard.png": "eab6d9896098306c23e7b49fa5da18d09bda67f833d57cd819f11e08af31f63b"
+  },
+  "result_pins": {
+    ".tmp/lrn-f10/final-validation-20261102T204617Z/junit.xml": "c0665be949c0d61e3d092098a8fafb9d1b38cd0fff73de6cb91246acd8501f10",
+    ".tmp/lrn-f10/final-validation-20261102T204848Z/junit.xml": "cc0eda8f9644fd917cc17976ede7f24ad7530bfb57732f2beac3c9f5d68d6039"
+  },
+  "tests": [
+    "tests/test_learning_independent_policy_save_ui.py::test_original_allowed_family_save_is_independent_of_tag_discard",
+    "tests/test_learning_independent_policy_save_ui.py::test_original_value_scope_review_persists_independent_exact_values",
+    "tests/test_learning_independent_policy_save_ui.py::test_original_compatibility_batch_keeps_own_pending_marker",
+    "tests/test_learning_independent_policy_save_ui.py::test_policy_refusal_preserves_separate_tag_draft"
+  ],
+  "runs": [
+    ".tmp/lrn-f10/final-validation-20261102T202826Z/run.json",
+    ".tmp/lrn-f10/final-validation-20261102T203002Z/run.json",
+    ".tmp/lrn-f10/final-validation-20261102T203357Z/run.json",
+    ".tmp/lrn-f10/final-validation-20261102T203625Z/run.json",
+    ".tmp/lrn-f10/final-validation-20261102T203908Z/run.json",
+    ".tmp/lrn-f10/final-validation-20261102T204122Z/run.json",
+    ".tmp/lrn-f10/final-validation-20261102T204617Z/run.json",
+    ".tmp/lrn-f10/final-validation-20261102T204848Z/run.json"
+  ],
+  "reuse": "10distinct Qt-exception-gated passes:4family/batch plus6value/refusal; retain failed and discarded inherited-precondition evidence. No older partial callback result is qualified."
+}

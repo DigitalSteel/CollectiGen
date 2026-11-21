@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_canine_muzzle_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-30T15:15:00-04:00",
+  "research_source": {
+    "name": "Reviewed canine muzzle anatomy sources",
+    "version": "2026-08-30",
+    "sources": [
+      "https://pressbooks.openeducationalberta.ca/veterinarymedicalterminology/chapter/large-animal-anatomy/",
+      "https://www.ckc.ca/en/Files/Breed-Standards/Breed-Standards/Dog-Anatomy",
+      "https://www.ukcdogs.com/canine-glossary"
+    ]
+  },
+  "selection": {
+    "description": "This bounded distribution review promotes the useful local canine-muzzle identity through the evidence-backed semantic path instead of shipping its empty local notes, and keeps broader snout anatomy and complete canine or furry identity separate.",
+    "reviewed_candidate_count": 1,
+    "new_stable_tag_count": 1
+  },
+  "decisions": [
+    {
+      "tag": "canine muzzle",
+      "id": "canine_muzzle",
+      "add": true,
+      "aliases": [
+        "canine snout"
+      ],
+      "category": "appearance_face",
+      "notes": "A character has a visibly canine-style muzzle: the dog- or canid-like foreface containing the nose, mouth, and jaws. A generic animal snout without canine structure, a feline or other species-specific muzzle, a canine nose alone, an animal-mouth restraint, and complete dog, canid, or furry identity are distinct.",
+      "research_basis": {
+        "kind": "reviewed_multi_source_evidence",
+        "name": "Canine muzzle anatomy and visible-identity review",
+        "version": "reviewed 2026-08-30",
+        "url": "https://pressbooks.openeducationalberta.ca/veterinarymedicalterminology/chapter/large-animal-anatomy/",
+        "summary": "Veterinary terminology and two kennel-club anatomy references consistently identify the canine muzzle as the foreface containing the nose, mouth, and jaws; CollectiGen retains it as a canine-specific visible subtype of generic snout anatomy."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "kind": "specificity",
+      "source": "canine muzzle",
+      "targets": [
+        "snout"
+      ],
+      "reason": "A canine muzzle is the dog- or canid-specific visible form of broader snout anatomy."
+    }
+  ],
+  "holds": [],
+  "identity_reviews": []
+}

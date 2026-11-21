@@ -1,0 +1,13 @@
+--- a/core/application_update.py
++++ b/core/application_update.py
+@@ -287,6 +287,10 @@
+                 raise UpdateServiceError(f"The update download was interrupted and can be resumed: {exc}") from exc
+         if should_cancel and should_cancel():
+             raise InterruptedError("The update download was cancelled safely.")
++        if part.stat().st_size < artifact.size_bytes:
++            raise UpdateServiceError(
++                "The update download ended before its signed size and can be resumed."
++            )
+         try:
+             verify_artifact(part, artifact)
+         except ReleaseContractError as exc:

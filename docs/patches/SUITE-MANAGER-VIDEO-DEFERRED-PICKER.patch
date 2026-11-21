@@ -1,0 +1,35 @@
+--- a/qt_app/video_generation_dialog.py
++++ b/qt_app/video_generation_dialog.py
+@@ -168,0 +169 @@
++        self._draft_picker_open = False
+@@ -2081,0 +2083,4 @@
++    @property
++    def draft_picker_open(self):
++        return self._draft_picker_open
++
+@@ -2083,2 +2088,9 @@
+-        path, _ = QFileDialog.getOpenFileName(self, "Load video draft",
+-            str(self.storage_root), "Video draft (*.json)")
++        if self._draft_picker_open:
++            return
++        self._draft_picker_open = True
++        try:
++            path, _ = QFileDialog.getOpenFileName(self, "Load video draft",
++                str(self.storage_root), "Video draft (*.json)")
++        finally:
++            self._draft_picker_open = False
++            self.offline_draft_work_settled.emit()
+@@ -2282,0 +2295,3 @@
++        if self._draft_picker_open:
++            self._set_status("Finish or close the video draft chooser before closing this workspace.")
++            return
+--- a/suite_core/manager/window.py
++++ b/suite_core/manager/window.py
+@@ -1332,0 +1333 @@
++                video.offline_draft_work_settled.connect(self.clear_video_picker_close_notice)
+@@ -2016 +2017,2 @@
+-            if self._video_draft_picker_open:
++            video = getattr(self, "_video_generation_dialog", None)
++            if self._video_draft_picker_open or (video is not None and video.draft_picker_open):
+@@ -2020 +2021,0 @@
+-            video = getattr(self, "_video_generation_dialog", None)

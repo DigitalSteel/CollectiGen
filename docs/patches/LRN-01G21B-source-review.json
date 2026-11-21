@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "journey_id": "review-caption-comparison",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "core/ai_evaluation.py": "3d06fbc93a48deec04f337fb620a062cfe77cc3e3596f4dee286eedb99c87f12",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/gallery.py": "8d767e72b2e6a26472a136309c4f079b9c6f5fc2b46026698b2ac23e4682717f",
+    "qt_app/help_content.py": "b33ecaf617c8b83ac21c4ae38b9a162838d6959f7d22d163b9779ba5b603f9ad",
+    "qt_app/joy_quality_dialog.py": "bee287e563426811db7dc4b00a0d3a7dbd9dffc76ade2ca39dff4797c66edafb",
+    "qt_app/learning_help_search.py": "90b0ff8d5b7aacfd0fd083115467bad484fa9834ceedaed97cae8edff2473d78",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/pages.py": "8299f62f02a55ce4938f7bbdab0d566edd655c9ba5852dafff729af9ff42e977",
+    "resources/learning/bundled_topics.json": "5e4934db541fc3fa9ccefe243128d6b7912c38f038f3fa9fc2f105d792f598d5",
+    "tests/test_ai_evaluation.py": "fb894e72a604bb14d72a45a97aa4c3e45e88c48e1e2ac7a98140e4f697ac2544",
+    "tests/test_description_exclusions.py": "62b517a7a3e698394476c22cd12a3a674d57e60cc63d4e72c6aef0c0c7e30a7b",
+    "tests/test_description_exclusions_dialog.py": "74dd9d560c79e996534d018fc94c5f0976d99323998ba986dd3e096e36c04c05",
+    "tests/test_joy_quality_comparison.py": "3a94f0a080324c82c61f394b38d0217ed52afd7af36d3ce53a321798caba371a",
+    "tests/test_learning_ai_evaluation_ui.py": "416bfb8a8b5bb227fa79f19f38f24eb329bb412f51e7e6d7426cbe9a1c7a08e2",
+    "tests/test_learning_caption_lifetime_ui.py": "44b1932d5e3001425a89b4bf22e63455b6e3c8783d9cf9e3f4d07da6464bcfe6",
+    "tests/test_learning_caption_review_ui.py": "62163f4474fc3349c147d2788fbaebd9c14aa4b63acf39ab6395cdef7d60b345",
+    "tests/test_learning_description_ignores_ui.py": "807eb39af0ccf54150d5badad6720f2b93fc091e408350da79867031d96aa6e6",
+    "tests/test_learning_dialog_owner_ui.py": "67cc6d3d9b89c66b5723f6057d5bc8373be20eea05f0ae02562e62436681c22d",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_guide_completion_ui.py": "409b413864797664877ee8569bdf2d73e4430388f1ae9a5cfe2b220a2e2995a2",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "tests/test_learning_library.py": "3347e38353cb6b0adb97260b248db8c4ce8e971f6fd5b9da2cd4643495f09929",
+    "tests/test_learning_library_destination_ui.py": "e1a82d1d831a2596c3e288a88c787c0d5ca8a46282efd95d416691f44fd274d1",
+    "tests/test_learning_library_dialog_ui.py": "6f537ce87a6fda95d5ba5a8eb2ed4e2155b2888a64e90e5d82114855199ccfef",
+    "tests/test_learning_library_entry_ui.py": "999fcc695877b4f4fb53d6d4d072480802b821c7a1adaf1d5cd899f40eeb9af1",
+    "tests/test_learning_library_profile_ui.py": "18db7483696671e77852810449981ba0cf6700c9afe940565eaa6efa54a6e509",
+    "tests/test_learning_library_scope_ui.py": "6fb26f0a05124945f919e80ae03f5d96680c739786c25f0af6fd0126b7174050",
+    "tests/test_learning_owner_search_ui.py": "6a8c8f426a6f6859455dd4fee6d8856511d704784050b5a9c662f89a4508b8c4",
+    "tests/test_learning_preferred_context_ui.py": "a7a7082b266cf5b1c870f2a7181891b0f6c13d458496461167526ddfc880986f",
+    "tests/test_learning_preset_context_ui.py": "886b435be0ebaa8c6cf5acf32a1fa2dc52d0d8029c3bfddba50b3e4a76e362ed",
+    "tests/test_library_profiles.py": "91df758973dff67c3fedc440891a8811187f23ac468820426b2d579fd041df95"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G21B-integration.patch": "c24d58e6546c9a0b10e220df6389337a76d3236318d8c3e84f1af290ea7eb777",
+    ".tmp/lrn-full/caption-review-g21b/scope.json": "51c8b2bd3ed4657a0feffd76b1824ed7b3b729e211019f98b0cc6c34da8de0e3",
+    ".tmp/lrn-full/caption-review-g21b/article-body.md": "f964a2f53a3497e529e14274661f9c0a8b9e5aa931e7757f8bc86f4c7c010dc5",
+    ".tmp/lrn-full/caption-review-g21b/article-draft.json": "ae1e8108279cf31d394fb0f1176f0e87c6db981dcf028a328f4fd16c261ab929",
+    ".tmp/lrn-full/caption-review-g21b/article-body-before-editorial.md": "5f9b80cc374e25760c68581a80cca2c4f0028f68f897b9a99a6bfe0d3d1b9c07",
+    ".tmp/lrn-full/caption-review-g21b/editorial-review.json": "c8036ac2cd2bee797328700697bdc8617c58c581ab38a6d2e2b21890d249a305",
+    ".tmp/lrn-full/caption-review-g21b/retained-pins.json": "4aa6ad38e9bb6b3d8458966178a0e47cd501f0201ce7427906d63ca6d510879d",
+    ".tmp/lrn-full/caption-review-g21b/verification-plan.json": "79ba8e4ba9f45ae4ab1df15cffd68e6adc316d7cacf15af6be60945a1ed77b18",
+    ".tmp/lrn-full/caption-review-g21b/check-selection.json": "2e9dc12e037a6c8017292ddf41b82c1c3391b245b7df0726a5f138319b06f712",
+    ".tmp/lrn-full/caption-review-g21b/input-proof.json": "559d76dc68a1d114fbd1d3c80d42969f48aabe21ed858642a32e63b000ddb4a4",
+    ".tmp/lrn-full/caption-review-g21b/source-recovery.json": "07603612568701b1d575e2830314ff8f968cab6b086fb3da19c0341f25088367",
+    ".tmp/lrn-full/caption-review-g21b/geometry-summary.json": "499a683d8648f3f9f5833cd78ec63070a61fa1ddf57b3cd3cd9f4ccf4e12b821",
+    ".tmp/lrn-full/caption-review-g21b/map-proof.json": "96ee447ad2917f0dfb454d7842251cff76420b1cd824fe8a4fa610b32e7ea323",
+    ".tmp/lrn-full/caption-review-g21b/qualified-01.xml": "d9e19f8049d82936748527a00329b8f15f253622a33ddd207778e0cccedc828c",
+    ".tmp/lrn-full/caption-review-g21b/frozen-02.xml": "182d6f419c5601a8ffbe1c79d3d11de28ba3905f23df25131178f2ab4a1b0571",
+    ".tmp/lrn-full/caption-review-g21b/metadata-application.json": "2ea7d502a279955ed1203842ce10e025adc5f1561a194993ed873281a542cc30",
+    ".tmp/lrn-full/caption-review-g21b/journey-validation.json": "5f4c4b9c292961745b5137c752fbaedfd8ebfd54a62029f2d3b84b76f93bd784",
+    ".tmp/lrn-full/caption-review-g21b/captures-01/dark-memory_mode/geometry.jsonl": "2d7df424bae9ba29915eaf03c49250ed870da1c6fa50427040d19b01cc03afc1",
+    ".tmp/lrn-full/caption-review-g21b/captures-01/dark-note/geometry.jsonl": "9638158ce13fa6bc54f2a4afb6466b37ff45703b94ea3fbc0b9331cbda685d66",
+    ".tmp/lrn-full/caption-review-g21b/captures-01/dark-search/geometry.jsonl": "9107bcfd0ac519416dce3c6386a5a7a93f93c5dff2975b011ccd8e33da2a1aaa",
+    ".tmp/lrn-full/caption-review-g21b/captures-01/dark-token_limit/geometry.jsonl": "82bc754c63acf1992aa258f4c725d5e16baacb256bf0e68babf5e06f7b5bc615",
+    ".tmp/lrn-full/caption-review-g21b/captures-01/light-memory_mode/geometry.jsonl": "89d64d4360bac5adfb7b45345e79891e5e15cc6255c60fcdc1995b5a4d402faa",
+    ".tmp/lrn-full/caption-review-g21b/captures-01/light-note/geometry.jsonl": "70ef1595f002f2201255021867b20a73c30cdda52b6fb0b078538c5414254825",
+    ".tmp/lrn-full/caption-review-g21b/captures-01/light-search/geometry.jsonl": "d20b71d963118ac5f51e6ab05bc4c133564d71cf3e94dc5b516ab3b45fd26b65",
+    ".tmp/lrn-full/caption-review-g21b/captures-01/light-token_limit/geometry.jsonl": "600ff40ef6059c84b6c839312cf3b78dea232663925e2b6aba89344a989689a0",
+    ".tmp/lrn-full/caption-review-g21b/candidate/qt_app/joy_quality_dialog.py": "f9cb78460c7da9778dcbe8a1ae02c58d2cd7df4fe404f41573869d88cf22c491",
+    ".tmp/lrn-full/caption-review-g21b/candidate/qt_app/help_content.py": "965ed380a8776a11ab872b43423df4145956cbba87db77a9453f56c6c2a86c65",
+    ".tmp/lrn-full/caption-review-g21b/candidate/qt_app/learning_help_search.py": "a93d569e354db519d577b9f61018ad23367545f49e126400c25cc0314123fca4",
+    ".tmp/lrn-full/caption-review-g21b/candidate/resources/learning/bundled_topics.json": "2a0a1e0773bc0b700f5a75e33f35cd61152386799fb47100c70de6ed234c50e0",
+    ".tmp/lrn-full/caption-review-g21b/candidate/tests/test_learning_library.py": "965715d0235645699e451a4a6f7c2c993b035b506e7f05284df5098dc140bb1c",
+    ".tmp/lrn-full/caption-review-g21b/joy_quality_dialog.py.before": "debc327aea536a45147ec33f863cd1adfbc04db67a79a2fbb6a4326daf3264d8",
+    ".tmp/lrn-full/caption-review-g21b/help_content.py.before": "6d4a29acb60340b086f9d5303edde78dbea5d765f1ffd900f92ac41e1e5cac42",
+    ".tmp/lrn-full/caption-review-g21b/learning_help_search.py.before": "af3f5ecacef41825e480b639aa969482b125f612f37dd9757d58b5ba7a595770",
+    ".tmp/lrn-full/caption-review-g21b/bundled_topics.json.before": "45176bb96021ead5202491302c999b36ebe70a1fc91428fd0cda2632c96f39e1",
+    ".tmp/lrn-full/caption-review-g21b/test_learning_library.py.before": "511e6bfe3ff6b050d5d01abc4ee9719032461049402588d60f49d92b1fe581b6",
+    ".tmp/lrn-full/ai-review-g20a/held-source-pins.json": "cd8be18e1edaefd96fb0a998c6d79f2d7d20536fd58c0f686fe5f12f4a002dc1"
+  },
+  "states": [
+    {
+      "name": "dark-memory_mode",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-review-g21b/captures-01/dark-memory_mode/01_blinded_comparison.png": "d7b0b159c56e7bd4ab50a7409bf7f64dc99135456011aa9c2ed6342d01ed38f7",
+        ".tmp/lrn-full/caption-review-g21b/captures-01/dark-memory_mode/02_exact_comparison_guide.png": "3e89371930c1110cd81a7703bd803f4afd193368568f569b8998ae500ffabfaf",
+        ".tmp/lrn-full/caption-review-g21b/captures-01/dark-memory_mode/03_qualified_find_reveal.png": "3bfaf4750f215b8e171ebac6ad4b569ffbeebe32fcc35558d0f08efcd7ead07d",
+        ".tmp/lrn-full/caption-review-g21b/captures-01/dark-memory_mode/04_returned_sample_still_blinded.png": "db951a08fbb89f3d87d21510444b0576770ef9ec4709ad87104bfd5b9ac8613c",
+        ".tmp/lrn-full/caption-review-g21b/captures-01/dark-memory_mode/05_previous_reveal_preserved.png": "c25603ece33305d3ca43d6517d3f08dfd4efb7b2b1b2553521606d5fe1c5be6c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760 and shared Help/reader/notes/search within1080p,dark/light normal logical font;no native Setup.",
+      "answers": {
+        "purpose": "Read exact guidance for supplied caption comparison without losing the current sample or reveal.",
+        "terms": "A/B are display positions;memory modes and token ceilings answer different controlled questions.",
+        "next_action": "Compare,read Help/F1 and Find/Return,then deliberately reveal or Close.",
+        "consequences": "Reading/reveal changes no score,preference,model setting or image fact;Close clears temporary owned state.",
+        "progress": "Review/reading synchronous;actual shared delayed search shows scope/elapsed/activity until return.",
+        "completion": "Exact topic and reading return preserve caption/sample/order/reveal;visible Close plus retained-reference checks prove owned clear only.",
+        "recovery": "Actual Help notes/failed Save/search refuse cleanup and retain state;explicit retry required;existing privacy purge remains unconditional.",
+        "primary_action": "Reveal Modes/Reveal Limits remains primary;Help is secondary.",
+        "action_placement": "Existing comparison navigation/reveal row and platform Close/Help roles retained.",
+        "action_label_outcome": "Help opens exact source-qualified reading;Reveal identifies current sample variants;Close discards owned temporary review.",
+        "action_reason": "Learn what the comparison supports before interpreting attribution or a longer caption.",
+        "secondary_distinction": "Shared reading and Find/Return do not start caption generation or select a winning model.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes1260x760/within1080p with normal logical test font;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help;existing two caption panels and controlled summary unchanged. Qualified reader metadata/cross-links remain readable."
+      },
+      "first_run_semantics": "Visible actual Help/button/F1/reading/Find/Return and sample/reveal/Close;generated inputs only;production caller unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-note",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-review-g21b/captures-01/dark-note/01_failed_save_preserves_comparison.png": "bea1fc64642231e14f7d455d38b13e0e268bcc836220eea69d9e68e1092913c0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760 and shared Help/reader/notes/search within1080p,dark/light normal logical font;no native Setup.",
+      "answers": {
+        "purpose": "Read exact guidance for supplied caption comparison without losing the current sample or reveal.",
+        "terms": "A/B are display positions;memory modes and token ceilings answer different controlled questions.",
+        "next_action": "Compare,read Help/F1 and Find/Return,then deliberately reveal or Close.",
+        "consequences": "Reading/reveal changes no score,preference,model setting or image fact;Close clears temporary owned state.",
+        "progress": "Review/reading synchronous;actual shared delayed search shows scope/elapsed/activity until return.",
+        "completion": "Exact topic and reading return preserve caption/sample/order/reveal;visible Close plus retained-reference checks prove owned clear only.",
+        "recovery": "Actual Help notes/failed Save/search refuse cleanup and retain state;explicit retry required;existing privacy purge remains unconditional.",
+        "primary_action": "Reveal Modes/Reveal Limits remains primary;Help is secondary.",
+        "action_placement": "Existing comparison navigation/reveal row and platform Close/Help roles retained.",
+        "action_label_outcome": "Help opens exact source-qualified reading;Reveal identifies current sample variants;Close discards owned temporary review.",
+        "action_reason": "Learn what the comparison supports before interpreting attribution or a longer caption.",
+        "secondary_distinction": "Shared reading and Find/Return do not start caption generation or select a winning model.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes1260x760/within1080p with normal logical test font;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help;existing two caption panels and controlled summary unchanged. Qualified reader metadata/cross-links remain readable."
+      },
+      "first_run_semantics": "Visible actual Help/button/F1/reading/Find/Return and sample/reveal/Close;generated inputs only;production caller unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-search",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-review-g21b/captures-01/dark-search/01_close_waits_for_physical_return.png": "2f3c18f62a39b74b01ca4270e173f1cb40e7b01343d9ffac4eae2f056a9d8161"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760 and shared Help/reader/notes/search within1080p,dark/light normal logical font;no native Setup.",
+      "answers": {
+        "purpose": "Read exact guidance for supplied caption comparison without losing the current sample or reveal.",
+        "terms": "A/B are display positions;memory modes and token ceilings answer different controlled questions.",
+        "next_action": "Compare,read Help/F1 and Find/Return,then deliberately reveal or Close.",
+        "consequences": "Reading/reveal changes no score,preference,model setting or image fact;Close clears temporary owned state.",
+        "progress": "Review/reading synchronous;actual shared delayed search shows scope/elapsed/activity until return.",
+        "completion": "Exact topic and reading return preserve caption/sample/order/reveal;visible Close plus retained-reference checks prove owned clear only.",
+        "recovery": "Actual Help notes/failed Save/search refuse cleanup and retain state;explicit retry required;existing privacy purge remains unconditional.",
+        "primary_action": "Reveal Modes/Reveal Limits remains primary;Help is secondary.",
+        "action_placement": "Existing comparison navigation/reveal row and platform Close/Help roles retained.",
+        "action_label_outcome": "Help opens exact source-qualified reading;Reveal identifies current sample variants;Close discards owned temporary review.",
+        "action_reason": "Learn what the comparison supports before interpreting attribution or a longer caption.",
+        "secondary_distinction": "Shared reading and Find/Return do not start caption generation or select a winning model.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes1260x760/within1080p with normal logical test font;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help;existing two caption panels and controlled summary unchanged. Qualified reader metadata/cross-links remain readable."
+      },
+      "first_run_semantics": "Visible actual Help/button/F1/reading/Find/Return and sample/reveal/Close;generated inputs only;production caller unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-token_limit",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-review-g21b/captures-01/dark-token_limit/01_blinded_comparison.png": "1753151cf18c2efc488ac7a9983795372a3262b1f24d99ea1538c22c001e3c16",
+        ".tmp/lrn-full/caption-review-g21b/captures-01/dark-token_limit/02_exact_comparison_guide.png": "3e89371930c1110cd81a7703bd803f4afd193368568f569b8998ae500ffabfaf",
+        ".tmp/lrn-full/caption-review-g21b/captures-01/dark-token_limit/03_qualified_find_reveal.png": "3bfaf4750f215b8e171ebac6ad4b569ffbeebe32fcc35558d0f08efcd7ead07d",
+        ".tmp/lrn-full/caption-review-g21b/captures-01/dark-token_limit/04_returned_sample_still_blinded.png": "79898a37914b7bb5e6877b1f27c7e5317d0c5c7b976a4af6a770cb5af17f88e8",
+        ".tmp/lrn-full/caption-review-g21b/captures-01/dark-token_limit/05_previous_reveal_preserved.png": "67e8ad43344c25976aa89403fd85e43f29666c82781a742eef0a4022d5c5b920"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760 and shared Help/reader/notes/search within1080p,dark/light normal logical font;no native Setup.",
+      "answers": {
+        "purpose": "Read exact guidance for supplied caption comparison without losing the current sample or reveal.",
+        "terms": "A/B are display positions;memory modes and token ceilings answer different controlled questions.",
+        "next_action": "Compare,read Help/F1 and Find/Return,then deliberately reveal or Close.",
+        "consequences": "Reading/reveal changes no score,preference,model setting or image fact;Close clears temporary owned state.",
+        "progress": "Review/reading synchronous;actual shared delayed search shows scope/elapsed/activity until return.",
+        "completion": "Exact topic and reading return preserve caption/sample/order/reveal;visible Close plus retained-reference checks prove owned clear only.",
+        "recovery": "Actual Help notes/failed Save/search refuse cleanup and retain state;explicit retry required;existing privacy purge remains unconditional.",
+        "primary_action": "Reveal Modes/Reveal Limits remains primary;Help is secondary.",
+        "action_placement": "Existing comparison navigation/reveal row and platform Close/Help roles retained.",
+        "action_label_outcome": "Help opens exact source-qualified reading;Reveal identifies current sample variants;Close discards owned temporary review.",
+        "action_reason": "Learn what the comparison supports before interpreting attribution or a longer caption.",
+        "secondary_distinction": "Shared reading and Find/Return do not start caption generation or select a winning model.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes1260x760/within1080p with normal logical test font;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help;existing two caption panels and controlled summary unchanged. Qualified reader metadata/cross-links remain readable."
+      },
+      "first_run_semantics": "Visible actual Help/button/F1/reading/Find/Return and sample/reveal/Close;generated inputs only;production caller unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-memory_mode",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-review-g21b/captures-01/light-memory_mode/01_blinded_comparison.png": "c3430b94c0e971ff239b4a9d783936e458027b009baaa07ad20ac5840d3fd1ef",
+        ".tmp/lrn-full/caption-review-g21b/captures-01/light-memory_mode/02_exact_comparison_guide.png": "54156b9b5641e2f2e843e5b57be88ff8a7f9aa0bb998b77864b3f3a668422bb7",
+        ".tmp/lrn-full/caption-review-g21b/captures-01/light-memory_mode/03_qualified_find_reveal.png": "ed4f3213c8b3051f1d2b9f0f3f6d9251a9a79a3dfb7d4ee56e43791acc70c0b4",
+        ".tmp/lrn-full/caption-review-g21b/captures-01/light-memory_mode/04_returned_sample_still_blinded.png": "6de6bfa5d32eaf14aeb1a19c61a58fb18bdf109af3b85fbe17112d87d3bffde5",
+        ".tmp/lrn-full/caption-review-g21b/captures-01/light-memory_mode/05_previous_reveal_preserved.png": "beb36efc7def801fe97b86128d76e5c5a02f2f46fcb46554d91efe554f84a323"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760 and shared Help/reader/notes/search within1080p,dark/light normal logical font;no native Setup.",
+      "answers": {
+        "purpose": "Read exact guidance for supplied caption comparison without losing the current sample or reveal.",
+        "terms": "A/B are display positions;memory modes and token ceilings answer different controlled questions.",
+        "next_action": "Compare,read Help/F1 and Find/Return,then deliberately reveal or Close.",
+        "consequences": "Reading/reveal changes no score,preference,model setting or image fact;Close clears temporary owned state.",
+        "progress": "Review/reading synchronous;actual shared delayed search shows scope/elapsed/activity until return.",
+        "completion": "Exact topic and reading return preserve caption/sample/order/reveal;visible Close plus retained-reference checks prove owned clear only.",
+        "recovery": "Actual Help notes/failed Save/search refuse cleanup and retain state;explicit retry required;existing privacy purge remains unconditional.",
+        "primary_action": "Reveal Modes/Reveal Limits remains primary;Help is secondary.",
+        "action_placement": "Existing comparison navigation/reveal row and platform Close/Help roles retained.",
+        "action_label_outcome": "Help opens exact source-qualified reading;Reveal identifies current sample variants;Close discards owned temporary review.",
+        "action_reason": "Learn what the comparison supports before interpreting attribution or a longer caption.",
+        "secondary_distinction": "Shared reading and Find/Return do not start caption generation or select a winning model.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes1260x760/within1080p with normal logical test font;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help;existing two caption panels and controlled summary unchanged. Qualified reader metadata/cross-links remain readable."
+      },
+      "first_run_semantics": "Visible actual Help/button/F1/reading/Find/Return and sample/reveal/Close;generated inputs only;production caller unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-note",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-review-g21b/captures-01/light-note/01_failed_save_preserves_comparison.png": "346743c2124ee64391e1afc9b280d71dd119dd4f8e2b64611bbbe9b69e5a4d5a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760 and shared Help/reader/notes/search within1080p,dark/light normal logical font;no native Setup.",
+      "answers": {
+        "purpose": "Read exact guidance for supplied caption comparison without losing the current sample or reveal.",
+        "terms": "A/B are display positions;memory modes and token ceilings answer different controlled questions.",
+        "next_action": "Compare,read Help/F1 and Find/Return,then deliberately reveal or Close.",
+        "consequences": "Reading/reveal changes no score,preference,model setting or image fact;Close clears temporary owned state.",
+        "progress": "Review/reading synchronous;actual shared delayed search shows scope/elapsed/activity until return.",
+        "completion": "Exact topic and reading return preserve caption/sample/order/reveal;visible Close plus retained-reference checks prove owned clear only.",
+        "recovery": "Actual Help notes/failed Save/search refuse cleanup and retain state;explicit retry required;existing privacy purge remains unconditional.",
+        "primary_action": "Reveal Modes/Reveal Limits remains primary;Help is secondary.",
+        "action_placement": "Existing comparison navigation/reveal row and platform Close/Help roles retained.",
+        "action_label_outcome": "Help opens exact source-qualified reading;Reveal identifies current sample variants;Close discards owned temporary review.",
+        "action_reason": "Learn what the comparison supports before interpreting attribution or a longer caption.",
+        "secondary_distinction": "Shared reading and Find/Return do not start caption generation or select a winning model.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes1260x760/within1080p with normal logical test font;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help;existing two caption panels and controlled summary unchanged. Qualified reader metadata/cross-links remain readable."
+      },
+      "first_run_semantics": "Visible actual Help/button/F1/reading/Find/Return and sample/reveal/Close;generated inputs only;production caller unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-search",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-review-g21b/captures-01/light-search/01_close_waits_for_physical_return.png": "ff81b5de26daf7d1f45639a67095cab592f13cd874103c9a9316d0b537300938"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760 and shared Help/reader/notes/search within1080p,dark/light normal logical font;no native Setup.",
+      "answers": {
+        "purpose": "Read exact guidance for supplied caption comparison without losing the current sample or reveal.",
+        "terms": "A/B are display positions;memory modes and token ceilings answer different controlled questions.",
+        "next_action": "Compare,read Help/F1 and Find/Return,then deliberately reveal or Close.",
+        "consequences": "Reading/reveal changes no score,preference,model setting or image fact;Close clears temporary owned state.",
+        "progress": "Review/reading synchronous;actual shared delayed search shows scope/elapsed/activity until return.",
+        "completion": "Exact topic and reading return preserve caption/sample/order/reveal;visible Close plus retained-reference checks prove owned clear only.",
+        "recovery": "Actual Help notes/failed Save/search refuse cleanup and retain state;explicit retry required;existing privacy purge remains unconditional.",
+        "primary_action": "Reveal Modes/Reveal Limits remains primary;Help is secondary.",
+        "action_placement": "Existing comparison navigation/reveal row and platform Close/Help roles retained.",
+        "action_label_outcome": "Help opens exact source-qualified reading;Reveal identifies current sample variants;Close discards owned temporary review.",
+        "action_reason": "Learn what the comparison supports before interpreting attribution or a longer caption.",
+        "secondary_distinction": "Shared reading and Find/Return do not start caption generation or select a winning model.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes1260x760/within1080p with normal logical test font;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help;existing two caption panels and controlled summary unchanged. Qualified reader metadata/cross-links remain readable."
+      },
+      "first_run_semantics": "Visible actual Help/button/F1/reading/Find/Return and sample/reveal/Close;generated inputs only;production caller unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-token_limit",
+      "capture_pins": {
+        ".tmp/lrn-full/caption-review-g21b/captures-01/light-token_limit/01_blinded_comparison.png": "a361da5f4bb0a4afb6401189d84f2d6239d9fac1aa3f7172d0b6cfa79517381a",
+        ".tmp/lrn-full/caption-review-g21b/captures-01/light-token_limit/02_exact_comparison_guide.png": "54156b9b5641e2f2e843e5b57be88ff8a7f9aa0bb998b77864b3f3a668422bb7",
+        ".tmp/lrn-full/caption-review-g21b/captures-01/light-token_limit/03_qualified_find_reveal.png": "ed4f3213c8b3051f1d2b9f0f3f6d9251a9a79a3dfb7d4ee56e43791acc70c0b4",
+        ".tmp/lrn-full/caption-review-g21b/captures-01/light-token_limit/04_returned_sample_still_blinded.png": "e826c66c2ae566b2cc3f894479e87af6eb5bef2b7759c59cbcadaba30b94a974",
+        ".tmp/lrn-full/caption-review-g21b/captures-01/light-token_limit/05_previous_reveal_preserved.png": "82787c21d2f428c40c9411a4725592b044aedeebb71b376259a8154b6419c714"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source comparison1260x760 and shared Help/reader/notes/search within1080p,dark/light normal logical font;no native Setup.",
+      "answers": {
+        "purpose": "Read exact guidance for supplied caption comparison without losing the current sample or reveal.",
+        "terms": "A/B are display positions;memory modes and token ceilings answer different controlled questions.",
+        "next_action": "Compare,read Help/F1 and Find/Return,then deliberately reveal or Close.",
+        "consequences": "Reading/reveal changes no score,preference,model setting or image fact;Close clears temporary owned state.",
+        "progress": "Review/reading synchronous;actual shared delayed search shows scope/elapsed/activity until return.",
+        "completion": "Exact topic and reading return preserve caption/sample/order/reveal;visible Close plus retained-reference checks prove owned clear only.",
+        "recovery": "Actual Help notes/failed Save/search refuse cleanup and retain state;explicit retry required;existing privacy purge remains unconditional.",
+        "primary_action": "Reveal Modes/Reveal Limits remains primary;Help is secondary.",
+        "action_placement": "Existing comparison navigation/reveal row and platform Close/Help roles retained.",
+        "action_label_outcome": "Help opens exact source-qualified reading;Reveal identifies current sample variants;Close discards owned temporary review.",
+        "action_reason": "Learn what the comparison supports before interpreting attribution or a longer caption.",
+        "secondary_distinction": "Shared reading and Find/Return do not start caption generation or select a winning model.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes1260x760/within1080p with normal logical test font;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help;existing two caption panels and controlled summary unchanged. Qualified reader metadata/cross-links remain readable."
+      },
+      "first_run_semantics": "Visible actual Help/button/F1/reading/Find/Return and sample/reveal/Close;generated inputs only;production caller unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Existing search Closing scope/elapsed/indeterminate activity before physical return.",
+      "phase_scope_before_wait": "All local guides before Event-held synthetic search.",
+      "elapsed_evidence": "Elapsed0s visible;no model timing claimed.",
+      "activity_evidence": "Stock indeterminate search activity while owner waits.",
+      "responsiveness": "tests/test_learning_caption_review_ui.py::test_real_caption_help_search_physical_return_before_cleanup",
+      "cancellation": "tests/test_learning_caption_review_ui.py::test_real_caption_help_search_physical_return_before_cleanup",
+      "failure_retry": "tests/test_learning_caption_review_ui.py::test_real_caption_help_note_failed_save_refuses_cleanup",
+      "completion": "tests/test_learning_caption_review_ui.py::test_real_caption_help_search_physical_return_before_cleanup"
+    },
+    {
+      "name": "light-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Existing search Closing scope/elapsed/indeterminate activity before physical return.",
+      "phase_scope_before_wait": "All local guides before Event-held synthetic search.",
+      "elapsed_evidence": "Elapsed0s visible;no model timing claimed.",
+      "activity_evidence": "Stock indeterminate search activity while owner waits.",
+      "responsiveness": "tests/test_learning_caption_review_ui.py::test_real_caption_help_search_physical_return_before_cleanup",
+      "cancellation": "tests/test_learning_caption_review_ui.py::test_real_caption_help_search_physical_return_before_cleanup",
+      "failure_retry": "tests/test_learning_caption_review_ui.py::test_real_caption_help_note_failed_save_refuses_cleanup",
+      "completion": "tests/test_learning_caption_review_ui.py::test_real_caption_help_search_physical_return_before_cleanup"
+    }
+  ],
+  "untested_states": [
+    "Actual native Setup entry/captioner/model/resource/hardware behavior unexecuted.",
+    "Native DPI/CJK/accessibility,independent novice,Feedback/OS clipboard,live/private data and package acceptance incomplete.",
+    "C3A/retained fixtures/G16 held;fullLRN/G/H/full contextual census,source/private completeness/export/deploy/push/CI remain open."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Codex coordinator source/editorial and visual heuristic;no independent novice study",
+    "finding": "Accept G21B supplied comparison Help/F1/reading/retained-state boundary only. G21A cleanup remains unchanged. Actual native/model/package/fullLRN acceptance incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G21B-review.md": "1db2b0d16d23f9548ddcff99c472b6f94697928350c2e6ffad03ec4afe3de901"
+    },
+    "reviewed_pins_sha256": "49ed4ad02ccd63bca6b1b193bc633fda9090820552530a4e7a0883fb81712264"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G21B-execution.json": "04c5eebc57f81792e80eeca40f7ac44cf168acbd367a98cdd5a4e65542dac1b9"
+  }
+}

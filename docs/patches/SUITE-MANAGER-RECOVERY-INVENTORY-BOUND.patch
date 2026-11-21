@@ -1,0 +1,11 @@
+--- a/core/manager_self_update_recovery.py
++++ b/core/manager_self_update_recovery.py
+@@ -233,7 +233,7 @@
+             pin(spec["sha256"])
+             p = safe_path(spec["path"])
+             require(within(p, self.paths["recovery"]) and not within(p, self.home), "retained_payload_outside_transaction")
+-            if kind == "proof":
++            if kind in ("proof", "inventory"):
+                 read_manager_inventory_proof(spec)
+             else:
+                 require(observe(p) == {"exists": True, "size": spec["size"], "sha256": spec["sha256"]}, "retained_payload_missing_or_changed")

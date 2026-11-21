@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "category-creation-reading",
+  "status": "partial",
+  "source_pins": {
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/learning_library_dialog.py": "df8817ef28ddc02679fe4662e52120ed83788fec54a1ea20e0f72169527579a8",
+    "tests/test_category_workspace.py": "3b84081d189c587f7c06b3ac93a49e15aaf95cc90c7080a173484dee73637704",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "core/category_registry.py": "b91b9ca81a823741c2e83bf56c0fef6128e4154c59681547a5ce7721ff20db86",
+    "qt_app/category_workspace.py": "b96853d958060b40623c0916608f6e4d9f4eceb85998c603c9b7380ab235404e",
+    "qt_app/help_content.py": "6266d3b02b9e43b37bf69459e9d882ecb59c30b580f6ac2936a786f9f2e9a715",
+    "qt_app/learning_help_search.py": "50f5998c5cdb946aec3525ab5ddf794288aac768ef102c8ee75a1329759ef1f5",
+    "resources/learning/bundled_topics.json": "dcd39afcb222a5e2bb23ad6e9fe57478659b1235d5a5b62f374cd5e631d2bd16",
+    "tests/test_learning_category_creation_ui.py": "c342f0376ef97ac9f08eb1cd2b217013b389c3f5db0d022f6abd8c344211a6fc"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g68a/visual01/captures/dark-category/01_draft.png": "ad3ef6b05ae06042b2cb2cb94c5be29a95719c83aa03f5832ee7286c5f3b215a",
+    ".tmp/lrn-full/g68a/visual01/captures/dark-category/02_help.png": "5547cd4ed587c24e27cfa06900e2a15b89284d9295e59f21e870fd8d30856da7",
+    ".tmp/lrn-full/g68a/visual01/captures/dark-category/03_article.png": "8fdff1e2370a69e95d7605539dffce1c16cccddef9bce7d29b34c1270b72f084",
+    ".tmp/lrn-full/g68a/visual01/captures/dark-category/03_article_scroll_00.png": "211f31017ff6a5cf9599c042f0d5b38e5d02c89582b9741384ab838128f100d6",
+    ".tmp/lrn-full/g68a/visual01/captures/dark-category/04_find.png": "1753407f339f7ccdce7058c0db3fce9c36d81f367800a073a3fd03bc140f2a2f",
+    ".tmp/lrn-full/g68a/visual01/captures/dark-category/05_library.png": "fef4e82898fcd2e4389a7aa0c87ed68f65014127497394cba090b3aaf427e6dd",
+    ".tmp/lrn-full/g68a/visual01/captures/dark-category/06_saving.png": "9fded7e1270457eed05a3054180c9e45f2fde86d8c239bac2be3ae1ab3a4c72e",
+    ".tmp/lrn-full/g68a/visual01/captures/dark-category/07_failure.png": "854accef697d9cd730cdafb1e776e9e5f959d523ab9767ffe46fb81cb2d47b8b",
+    ".tmp/lrn-full/g68a/visual01/captures/dark-category/08_saved_reading_hold.png": "101ea8ad0d986727e2cf571fb8c28557a3d93637b3ff03fa0e266d72610482c3",
+    ".tmp/lrn-full/g68a/visual01/captures/light-category/01_draft.png": "c16fac39e46f1f1e362f9df2282e04d1b4d467142a4eaca0171696446cb1df57",
+    ".tmp/lrn-full/g68a/visual01/captures/light-category/02_help.png": "3b63ddae1dca0fe7cf0e3a80a60283f6ff2a8f41b4a40b38f914d07a12137441",
+    ".tmp/lrn-full/g68a/visual01/captures/light-category/03_article.png": "761f88a06ad1d8c33ea7e3db093ac2cb36e7a35d563ce6c3f93b77e3712f12e7",
+    ".tmp/lrn-full/g68a/visual01/captures/light-category/03_article_scroll_00.png": "b7e62a2cbc341633528eb0c331e0c41262f00a92a8b0d179e4bef01fe6f80d3e",
+    ".tmp/lrn-full/g68a/visual01/captures/light-category/04_find.png": "241cf84bac2edc4e34ca661f56cacd32a137ba2371115b7f8979f4c104b7707a",
+    ".tmp/lrn-full/g68a/visual01/captures/light-category/05_library.png": "e063df139e87df695b314e2b78c3a1ae19e4ad0757538591582ef928ff2f31c3",
+    ".tmp/lrn-full/g68a/visual01/captures/light-category/06_saving.png": "229cfee8c1600b02474fb7fcc1cd8d380c0a684210068cdbcaacd7f34bec215a",
+    ".tmp/lrn-full/g68a/visual01/captures/light-category/07_failure.png": "361cdb995aeccc7506be485a9ee4a5001f109d2b3a6a2253d0ca67332a04b187",
+    ".tmp/lrn-full/g68a/visual01/captures/light-category/08_saved_reading_hold.png": "97258a98469c2e029b802af1fc1ce9fe8c73a946331f8db0f1af4e9a55b0288e",
+    ".tmp/lrn-full/g68a/visual01/captures/dark-category/geometry.jsonl": "3c51a72e25dfee31936950959b0c9d3bf0d15a861ceda7d018a1a7015a9f43d3",
+    ".tmp/lrn-full/g68a/visual01/captures/light-category/geometry.jsonl": "6151feab5e8ff903af05efa80a068c52c001edcffe165d211a41678c6aa51382",
+    ".tmp/lrn-full/g68a/reuse-proof.json": "191af10d3c24e9fa17ea02b541ed2cd7c627f382d66a443c4be188cac8bf546a",
+    ".tmp/lrn-full/g68a/visual-review.json": "9ae14aebbf25cd5c8c31ab81c8b42d13ecf03f7c509ffc81da66578e4edcdd3c"
+  },
+  "states": [
+    {
+      "name": "draft_and_guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g68a/visual01/captures/dark-category/01_draft.png": "ad3ef6b05ae06042b2cb2cb94c5be29a95719c83aa03f5832ee7286c5f3b215a",
+        ".tmp/lrn-full/g68a/visual01/captures/dark-category/02_help.png": "5547cd4ed587c24e27cfa06900e2a15b89284d9295e59f21e870fd8d30856da7",
+        ".tmp/lrn-full/g68a/visual01/captures/dark-category/03_article.png": "8fdff1e2370a69e95d7605539dffce1c16cccddef9bce7d29b34c1270b72f084",
+        ".tmp/lrn-full/g68a/visual01/captures/dark-category/03_article_scroll_00.png": "211f31017ff6a5cf9599c042f0d5b38e5d02c89582b9741384ab838128f100d6",
+        ".tmp/lrn-full/g68a/visual01/captures/dark-category/04_find.png": "1753407f339f7ccdce7058c0db3fce9c36d81f367800a073a3fd03bc140f2a2f",
+        ".tmp/lrn-full/g68a/visual01/captures/dark-category/05_library.png": "fef4e82898fcd2e4389a7aa0c87ed68f65014127497394cba090b3aaf427e6dd",
+        ".tmp/lrn-full/g68a/visual01/captures/light-category/01_draft.png": "c16fac39e46f1f1e362f9df2282e04d1b4d467142a4eaca0171696446cb1df57",
+        ".tmp/lrn-full/g68a/visual01/captures/light-category/02_help.png": "3b63ddae1dca0fe7cf0e3a80a60283f6ff2a8f41b4a40b38f914d07a12137441",
+        ".tmp/lrn-full/g68a/visual01/captures/light-category/03_article.png": "761f88a06ad1d8c33ea7e3db093ac2cb36e7a35d563ce6c3f93b77e3712f12e7",
+        ".tmp/lrn-full/g68a/visual01/captures/light-category/03_article_scroll_00.png": "b7e62a2cbc341633528eb0c331e0c41262f00a92a8b0d179e4bef01fe6f80d3e",
+        ".tmp/lrn-full/g68a/visual01/captures/light-category/04_find.png": "241cf84bac2edc4e34ca661f56cacd32a137ba2371115b7f8979f4c104b7707a",
+        ".tmp/lrn-full/g68a/visual01/captures/light-category/05_library.png": "e063df139e87df695b314e2b78c3a1ae19e4ad0757538591582ef928ff2f31c3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Child760x360,reader1000x840,Library960x680 logical,DPR2;no physical1080p/native frame claim.",
+      "answers": {
+        "purpose": "Create one System Knowledge Category independently of pending Tag decisions.",
+        "terms": "Top level versus complete semantic parent path;Category save versus private Learning Save Note and Save Decisions.",
+        "next_action": "Enter name/parent,Create,then Finish only if reading held a known saved result.",
+        "consequences": "Save is owned by existing Category Workspace;Close after a saved return does not undo it. No image assignment or automatic Tag decision.",
+        "progress": "Saving Category text preserves parent-owned operation;Cancel/results held. Actual transaction elapsed/cancellation unqualified.",
+        "completion": "Retain exact returned Category before guarded acceptance. Finish never emits another Create.",
+        "recovery": "Validation/save error preserves draft;invalid or conflicting return holds Finish for Close/refresh. No automatic replay.",
+        "primary_action": "One Create while draft;one Finish for known saved return.",
+        "action_placement": "Help beside heading;original form and footer retained.",
+        "action_label_outcome": "Create Category requests save;Finish returns known result;Close does not roll back saved data.",
+        "action_reason": "Result guard prevents reading from stranding a saved child or repeating creation.",
+        "secondary_distinction": "Cancel before save;Close after returned result;reading notes have their own Save.",
+        "keyboard_scaling": "F1/Find/Return checked in both themes with SegoeUI10;broader accessibility unqualified.",
+        "visual_clutter": "One name/parent form,one inline status and stable footer. Exact article full scroll inspected;no duplicate command or task owner."
+      },
+      "first_run_semantics": "Create one Category separately from Tag decisions;Finish is navigation after saved acknowledgement.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "saving_and_failure",
+      "capture_pins": {
+        ".tmp/lrn-full/g68a/visual01/captures/dark-category/06_saving.png": "9fded7e1270457eed05a3054180c9e45f2fde86d8c239bac2be3ae1ab3a4c72e",
+        ".tmp/lrn-full/g68a/visual01/captures/dark-category/07_failure.png": "854accef697d9cd730cdafb1e776e9e5f959d523ab9767ffe46fb81cb2d47b8b",
+        ".tmp/lrn-full/g68a/visual01/captures/light-category/06_saving.png": "229cfee8c1600b02474fb7fcc1cd8d380c0a684210068cdbcaacd7f34bec215a",
+        ".tmp/lrn-full/g68a/visual01/captures/light-category/07_failure.png": "361cdb995aeccc7506be485a9ee4a5001f109d2b3a6a2253d0ca67332a04b187"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Child760x360,reader1000x840,Library960x680 logical,DPR2;no physical1080p/native frame claim.",
+      "answers": {
+        "purpose": "Create one System Knowledge Category independently of pending Tag decisions.",
+        "terms": "Top level versus complete semantic parent path;Category save versus private Learning Save Note and Save Decisions.",
+        "next_action": "Enter name/parent,Create,then Finish only if reading held a known saved result.",
+        "consequences": "Save is owned by existing Category Workspace;Close after a saved return does not undo it. No image assignment or automatic Tag decision.",
+        "progress": "Saving Category text preserves parent-owned operation;Cancel/results held. Actual transaction elapsed/cancellation unqualified.",
+        "completion": "Retain exact returned Category before guarded acceptance. Finish never emits another Create.",
+        "recovery": "Validation/save error preserves draft;invalid or conflicting return holds Finish for Close/refresh. No automatic replay.",
+        "primary_action": "One Create while draft;one Finish for known saved return.",
+        "action_placement": "Help beside heading;original form and footer retained.",
+        "action_label_outcome": "Create Category requests save;Finish returns known result;Close does not roll back saved data.",
+        "action_reason": "Result guard prevents reading from stranding a saved child or repeating creation.",
+        "secondary_distinction": "Cancel before save;Close after returned result;reading notes have their own Save.",
+        "keyboard_scaling": "F1/Find/Return checked in both themes with SegoeUI10;broader accessibility unqualified.",
+        "visual_clutter": "One name/parent form,one inline status and stable footer. Exact article full scroll inspected;no duplicate command or task owner."
+      },
+      "first_run_semantics": "Create one Category separately from Tag decisions;Finish is navigation after saved acknowledgement.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "known_saved_reading_hold",
+      "capture_pins": {
+        ".tmp/lrn-full/g68a/visual01/captures/dark-category/08_saved_reading_hold.png": "101ea8ad0d986727e2cf571fb8c28557a3d93637b3ff03fa0e266d72610482c3",
+        ".tmp/lrn-full/g68a/visual01/captures/light-category/08_saved_reading_hold.png": "97258a98469c2e029b802af1fc1ce9fe8c73a946331f8db0f1af4e9a55b0288e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Child760x360,reader1000x840,Library960x680 logical,DPR2;no physical1080p/native frame claim.",
+      "answers": {
+        "purpose": "Create one System Knowledge Category independently of pending Tag decisions.",
+        "terms": "Top level versus complete semantic parent path;Category save versus private Learning Save Note and Save Decisions.",
+        "next_action": "Enter name/parent,Create,then Finish only if reading held a known saved result.",
+        "consequences": "Save is owned by existing Category Workspace;Close after a saved return does not undo it. No image assignment or automatic Tag decision.",
+        "progress": "Saving Category text preserves parent-owned operation;Cancel/results held. Actual transaction elapsed/cancellation unqualified.",
+        "completion": "Retain exact returned Category before guarded acceptance. Finish never emits another Create.",
+        "recovery": "Validation/save error preserves draft;invalid or conflicting return holds Finish for Close/refresh. No automatic replay.",
+        "primary_action": "One Create while draft;one Finish for known saved return.",
+        "action_placement": "Help beside heading;original form and footer retained.",
+        "action_label_outcome": "Create Category requests save;Finish returns known result;Close does not roll back saved data.",
+        "action_reason": "Result guard prevents reading from stranding a saved child or repeating creation.",
+        "secondary_distinction": "Cancel before save;Close after returned result;reading notes have their own Save.",
+        "keyboard_scaling": "F1/Find/Return checked in both themes with SegoeUI10;broader accessibility unqualified.",
+        "visual_clutter": "One name/parent form,one inline status and stable footer. Exact article full scroll inspected;no duplicate command or task owner."
+      },
+      "first_run_semantics": "Create one Category separately from Tag decisions;Finish is navigation after saved acknowledgement.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "untested_states": [
+    "H12 global shipped identity snapshot reconciliation",
+    "Original Category Workspace/Tag decisions entry,actual catalog transaction,saved caller refresh/recovery",
+    "Physical transaction progress,native/package,full keyboard/accessibility and independent novice acceptance"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Global shipped identity contract",
+      "severity": "Independent test evidence gap;H12",
+      "finding": "Historical fixture revision63/count81 differs even from pre-G68A65/83. Preserve historical fixture and add a separately reviewed current snapshot;raw failure retained."
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary heuristic source reviewer",
+    "finding": "Category source behavior and18 exact captures reviewed;35 checks pass. Global snapshot failure retained separately under H12;full LRN incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/g68a/reuse-proof.json": "191af10d3c24e9fa17ea02b541ed2cd7c627f382d66a443c4be188cac8bf546a",
+      ".tmp/lrn-full/g68a/visual-review.json": "9ae14aebbf25cd5c8c31ab81c8b42d13ecf03f7c509ffc81da66578e4edcdd3c"
+    },
+    "reviewed_pins_sha256": "cdd28cbd7f10b2b1ed3469516a6b97a05d08836a68ff1983cfb61d89d00683c6"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g68a/execution.json": "b46c3859c2c7bcdd522685243e1e5ff0005e2fbc04dcee3250c86a30a3ca3590"
+  },
+  "no_delayed_work_reason": "The child emits creation intent;CategoryWorkspace owns its transaction and progress. This source actor invokes only set_saving/finish/error memory callbacks,no delayed physical transaction. Saving/Close preservation checked;actual elapsed/cancel/drain remains unqualified."
+}

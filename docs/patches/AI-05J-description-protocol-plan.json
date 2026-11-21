@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "AI-05J",
+  "parent": "AI-05",
+  "phase": "Plan complete;no implementation or execution",
+  "deliverable": "docs/LM_STUDIO_DESCRIPTION_PROTOCOL.md",
+  "source_commit": "816850c867df0616a9e23d5b4a801316c12af1bd",
+  "source_pins": {
+    "core/ai_interrogation.py": "e1743db489f3e5e70eeffa0f26823e88e0c945086b53e52f1572d0312b9968fd",
+    "core/automatic_ai_analysis.py": "282ec46c931c2811f121abba212762264325ed3d9f74050189bea92282c53627",
+    "core/generation_transport.py": "01476539bcb96bcbe488fbf5c46f42783f3410bcddd7db5bb43c8ee47d17bbd3",
+    "core/lmstudio_discovery.py": "f65940a574daa6d3abad7cd185bd1532700d9a61e269d08db35d7ee5d26c00e0",
+    "core/lmstudio_transport.py": "d43bb2195d528c211ea96943b859ca27022f329aabf6c08724c03bbec708dd3e"
+  },
+  "decision": "NativePOST/api/v1/chat only for first image-description codec;no compatibility/olderAPI/streaming fallback",
+  "discriminating_evidence": "Native route documents inline image input,returned loaded-instance ID andstore=false;JIT/eviction remains a separately admitted execution consequence. No inspected per-request field establishes atomic no-load/no-evict.",
+  "proposed_ready_child": {
+    "id": "AI-05J1",
+    "phase": "Ready source-only implementation",
+    "owned": [
+      "core/lmstudio_description.py",
+      "tests/test_lmstudio_description.py",
+      "only affected public source inventory/notes"
+    ],
+    "base": "816850c867df0616a9e23d5b4a801316c12af1bd",
+    "no_http_or_application_execution": true
+  },
+  "actual_execution_blocker": "Exact server/version policy must prevent implicit model loading/eviction,or separate explicit authority must admit its concrete consequences. Fresh discovery and retrospective load-time metrics do not satisfy this.",
+  "delivery": {
+    "route": "collectigen.media-organizer",
+    "new_standalone_module": false,
+    "new_version_or_binary": false,
+    "current_shipped_version": "0.6.0-alpha.1",
+    "current_runtime_does_not_contain_inference": true,
+    "source_child_may_complete_before_runtime_delivery": true
+  },
+  "official_sources": [
+    {
+      "url": "https://lmstudio.ai/docs/developer/rest/chat",
+      "use": "Selected native request/response/storage contract"
+    },
+    {
+      "url": "https://lmstudio.ai/docs/developer/openai-compat/chat-completions",
+      "use": "Alternative considered;not selected or silently mixed"
+    },
+    {
+      "url": "https://lmstudio.ai/docs/developer/rest/list",
+      "use": "Model key/loaded-instance/configuration distinction"
+    },
+    {
+      "url": "https://lmstudio.ai/docs/developer/core/ttl-and-auto-evict",
+      "use": "Implicit loading/eviction consequences"
+    },
+    {
+      "url": "https://lmstudio.ai/docs/developer/core/server/settings",
+      "use": "Server-side JIT switch;no setting changed"
+    }
+  ],
+  "retrieved_date": "2026-11-15",
+  "selection": {
+    "app": "up_to_date26.1111.21308/build27194",
+    "competing_active_owner": false,
+    "completed": "AI05I delivery and QA03G complete;no passing campaigns repeated",
+    "C3A": "Explicit unresolved hold;fixtures untouched",
+    "FLOW01B1S": "Native shell AV and ownerhold",
+    "SUITE08C": "Producer/normal-host owner admission absent",
+    "BUG295": "Existing DATA01/UI06 multiwriter/recovery boundary;not a ready independent patch",
+    "chosen": "AI05approved partial parent;next exact protocol choice notyetsettled. Jpurecodec plan independent of actualserver/model authority."
+  },
+  "tests_or_application_runs": 0,
+  "private_localonly_model_or_profile_access": false,
+  "held_boundaries_changed": false,
+  "next_action": "ImplementAI-05J1pure codec from exact current clean publicsource;no live POST,provideractivation or modelmanagement.",
+  "product_fit": "Advance reviewed local image-description support through existing evidence/jobs while preserving external runtime ownership and confirmed facts.",
+  "plan_sha256": "8361c2900a35200c6ddd6766794148bd8969051ec4ae994588490561846ed6c1",
+  "deliverable_sha256": "aa02fa7475000eb6dd6929c6f50be3df55c69b3f53bee5898f45cc35af509f9c",
+  "final_evaluation": {
+    "documentation_audit": "passed4files,no broken links",
+    "unique_roadmap_ids": true,
+    "explicit_existing_component_route": true,
+    "source_only_J1_independent_of_live_inference_gate": true,
+    "application_code_changed": false,
+    "tests_run": 0,
+    "remaining": "Implement J1;actual request/secret/server/model/result-review/package qualification remains open"
+  }
+}

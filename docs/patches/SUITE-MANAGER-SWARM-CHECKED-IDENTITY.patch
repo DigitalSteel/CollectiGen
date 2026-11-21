@@ -1,0 +1,9 @@
+--- a/qt_app/swarm_runtime_widget.py
++++ b/qt_app/swarm_runtime_widget.py
+@@ -426,5 +426,5 @@
+             if not snapshot.last_health_check:
+                 detail = "The running generator has not been checked."
+-            elif snapshot.control_plane_online and snapshot.compatibility_state == "supported":
++            elif self.manager.checked_adopted_connection() is not None:
+                 detail = "Connection checked. SwarmUI reported a compatible backend."
+             else:

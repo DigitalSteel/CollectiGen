@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G81",
+  "parent": "LRN-01G",
+  "phase": "G81 Plan and G81A bounded source Implement/Evaluate complete;full journey incomplete",
+  "source_base_commit": "4702ec941a612f5e5839d16dbf135c0fb709c80c",
+  "selection": {
+    "independence": "G80A execution-scope producer closure remains unchanged and unpolled. This chooser uses synchronous metadata and explicit identity review,not the Tag-batch worker/coordinator bridge.",
+    "ownership": "AddTagToCategoryDialog plus documented exact owner callback/pass-through/verified-refresh hunks. All other source bytes and dirty rule-context paths preserved;HEAD-based candidate excludes unrelated changes.",
+    "reference_inputs": "Shared identity review,identity service and Category Workspace remain outside edit scope;some are dirty. Pin exact synthetic test inputs without adopting them or claiming clean export/native behavior.",
+    "queue": "G79A source complete. G80 batch integration remains held by its exact runtime dependency. No unresolved owner hold was treated as released merely because another chat was idle. This independent class does not reopen Organizer G16,Collections G31,S or C3A.",
+    "limits": "Retained fixtures and Local Only untouched;no actual Category move/save,identity creation/restoration/reset/recovery,private defaults,Root/Reader/probe/native/package/deployment/export/push/release work."
+  },
+  "source_pins": {
+    "qt_app/knowledge_page.py": "455794eede444f04b062db6d7a0e15cd6ea5e8c22c20e14842f4d43bbe0c4a31",
+    "qt_app/tag_identity_review.py": "70ea2e95b57683fc725eb3bc1a47d453a8ad62bb9db2765ad91ff04a83dbcbbf",
+    "core/confirmed_tag_identity.py": "f087f4443fd94282f417d40adfb23c2cb5331ae1868a6beab56e72fdb40444d9",
+    "qt_app/category_workspace.py": "878af72b1ca9c5b01f76bb43e02267ff044ee7ac65f1ae3461453fbb22eb75cd",
+    "resources/learning/bundled_topics.json": "6eff6e5cbbd84369723a5d158c8cec60e2e8cb3753b7d00ff9cba9097a83a23f"
+  },
+  "ast_pins": {
+    "AddTagToCategoryDialog": "9823ee6f5d3f0149b34d689daee071a9472266b780f0be4a2cc23e5ca3515a1d",
+    "_add_tags_to_category": "b85529eb8ebe77a36b8743e46b2f3632fe2ed0cee5a2367feda12bcdacb0cfc2",
+    "_new_tag_in_category": "9e747c0f2498c98fa16aaf35a1e8d8c197965b7f80f28e7c0bd1f488a9f33609"
+  },
+  "source_facts": {
+    "search": "Search all known preferred names/aliases;rank exact before prefix/substring. Results capped at200 with refine-search text. Existing rows show current category and ignored status;Already here is not selectable.",
+    "move": "Extended selected stable IDs return Accepted. Parent invokes existing CategoryWorkspace.apply_tag_category_change,which owns automatic System Knowledge persistence/recovery. Move is not copy or a newly confirmed image fact;ignored status is not removed by moving.",
+    "create": "CREATE_RESULT=2 returns the typed query. Parent opens the established editor with name/category prefilled and explicitly says nothing is saved until Create SDXL Tag. Exact preferred/alias or removed identity must not create a duplicate.",
+    "restore": "RESTORE_RESULT=3 follows review_removed_identities. Its restored_ids can represent an already saved identity family;child retains first returned ID for the existing category continuation. Parent reloads workspace from live knowledge before moving it. Restoration and later membership change are separate authorities.",
+    "unavailable": "A removed-name match without complete reviewed recovery details cannot restore or create a replacement identity. Preserve unavailable/blocked/cancelled distinctions and established recovery route.",
+    "reading_gap": "No exact chooser guide/context/Help route. Search refresh replaces result/selection state before independent reading settles;creation/restoration can start before inherited result-only reading guard. A late refused RESTORE_RESULT must retain known saved effects and must not replay restoration.",
+    "existing_guidance": "Category Details covers automatic Category fields,parent/meaning/sensitivity and Close;it does not cover this search/move/new-editor/removed-identity chooser. Character Tag links describe a different typed-record workflow. Use their shared Help/notes and saved-return patterns,not their article as this task."
+  },
+  "reuse": {
+    "stock": "ContextHelpButton,focused F1,offline Library/Find/Return/notes,close_learning_libraries and original review_removed_identities service boundary. Reuse original ranking,query/selected/restored accessors and eligibility semantics;no new identity service,writer,queue or restoration implementation.",
+    "gap": "One exact decision guide and class-local pre-search/selection/create/restore/result reading boundary with phase-aware saved-restoration custody.",
+    "contracts": "Existing System Knowledge stable-ID lifecycle and Category Workspace automatic save/undo/recovery boundaries remain authoritative. Article and synthetic checks cannot qualify actual native transactions."
+  },
+  "child": {
+    "id": "LRN-01G81A",
+    "phase": "bounded source complete;actual parent/saved-state/native/package/novice acceptance incomplete",
+    "scope": "Guide move/create/restore choices and retain query/selection/known saved restoration through independent reading and guarded completion.",
+    "owned": [
+      "qt_app/knowledge_page.py::AddTagToCategoryDialog only",
+      "qt_app/knowledge_page.py::KnowledgePage._add_tags_to_category exact owner callback/pass-through/verified-refresh hunks only",
+      "qt_app/help_content.py",
+      "qt_app/learning_help_search.py",
+      "resources/learning/bundled_topics.json",
+      "tests/test_learning_add_category_tags_ui.py",
+      "tests/test_learning_bundled_topics.py",
+      "docs/patches/LRN-01G81A-reviewed-identity.json",
+      "docs/LEARNING_ADD_CATEGORY_TAGS_PLAN.json",
+      "docs/ROADMAP.md",
+      "CHANGELOG.md",
+      "docs/UI_JOURNEYS.json",
+      "docs/LEARNING_COHORT_TEST_OWNERSHIP.md",
+      ".agents/skills/collectigen-navigate/references/knowledge.md",
+      "docs/patches/LRN-01G81A-restoration-return-decision.json"
+    ],
+    "exclusions": [
+      "KnowledgePage constructor,other methods/imports/classes and dirty rule-context path change;only documented owner callback hunks allowed",
+      "Category Workspace autosave/undo/core persistence or shared restoration algorithms",
+      "Actual Knowledge,private defaults,Category save/move or identity create/restore execution",
+      "G80 runtime source closure and all native/fixture/release holds"
+    ]
+  },
+  "acceptance": [
+    "Exact guide explains preferred names/aliases,current/target Category,Already here,ignored status,200-result limit,multi-select existing move versus new-editor creation and same-ID restoration. No claim that choosing Create saves a new Tag,that move copies it,or that Cancel rolls back already saved restoration.",
+    "Before search refresh or result-selection replacement,restore the actual prior query/selection draft and settle canonical reading. Preserve prior edits through dirty/failed notes,active Help search and explicit retry;never replay refused intent.",
+    "Move Accepted requires current eligible selected stable IDs. CREATE_RESULT requires the current valid unique query. Direct/double-click/accept/reject/done/Escape/Close share one guarded result and preserve original authority distinctions.",
+    "Before shared removed-identity review,settle reading and freeze query,target Category,records/identity mappings,current selection and control/service identities. Revalidate after nested review without mistaking expected saved restoration for an unsaved-draft failure.",
+    "Retain exact returned restoration outcome/full IDs before late refusal. Ordinary search/create/move freeze while pending;no restoration replay. Saved-return Close requires explicit successful owner guarded refresh,Continue additionally validates original destination. Busy/error retains modal,receipt and staged workspace draft;no automatic retry. Reset restoration_refreshed before each attempt and set true only after callback success plus final reading/current-context validation. Preserve parent legacy reload fallback;actual refresh/restore/save remains unqualified.",
+    "Source-context or control changes during reading/review must not move/create under the old query or target. Distinguish saved-effect custody from permission to continue;preserve known return on stale target/late notes and never infer a successful rollback.",
+    "Only original child with synthetic records,Category metadata and fake identity plans/review receipts. Forbid KnowledgePage construction,actual identity plan/store/write/restore and Category flush/save;fake saved receipt is component evidence,not actual saved restoration. Cover alias/exact/removed/unavailable/ignored/already-here/empty/multi-select/limit and late/refused/failed-note/search/reentry/result routes.",
+    "Help/F1/offline full article,Find/Return retain draft;review ordinary/matching/new/removed-unavailable/synthetic retained-restoration/refusal states in both themes within1080p. Actual original parent entry,automatic Category save,real creation/restoration,recovery/native/package/accessibility/independent novice acceptance remain incomplete.",
+    "Extend96topics/rev78/89contexts once;retain96prior topic objects/89bindings and immutable fixtures/predecessors. Preview exact owned checks,new child plus affected corpus only. Prove class-only bytes and parent AST preserved except documented callback/pass-through/verified-refresh delta;review docs/map/partial journey and commit exact HEAD-based candidates. No full suite or release claim."
+  ],
+  "checks": {
+    "planning": "Source/caller semantic comparison and specific existing article inspection only;documentation/diff audit,no app test or actual identity service.",
+    "implementation": "Isolated original child and shared reading/notes;fake metadata/identity-review outcome with forbidden parent/services. Pin dirty reference dependencies and keep source versus actual saved-state qualification explicit.",
+    "additional_gates": "UI behavior=>focused synthetic interaction and actual source captures;additive topic=>affected corpus identity/editorial;changed map=>map check. No automatic parent save/native/packaging tests."
+  },
+  "product_fit": "Find and reuse the correct stable Tag before creating another identity,and distinguish Category membership from already saved restoration without losing reading or user-selected scope.",
+  "next": "Select the next dependency-safe LRN criterion;reuse this source evidence. G80A and existing owner/native/fixture holds remain unchanged.",
+  "scope_correction": {
+    "item": "LRN-01G81A",
+    "kind": "Evidence-based narrow scope correction before application edits",
+    "review": "Bounded read-only gpt-6-astra/high consultation accepted;no agent edits,tests or data operations.",
+    "evidence": {
+      "saved_return": "review_removed_identities restores before returning restored_ids;child stores first ID before done.",
+      "parent": "_add_tags_to_category reloads only for RESTORE_RESULT then moves;Rejected leaves old workspace session.",
+      "guard": "reload_from_live refuses staged/busy state;has_unsaved_changes does not establish live freshness."
+    },
+    "decision": "Explicit owner restoration_reloader(continue_membership) callback before saved-return completion. Guarded refresh required for Close;Continue also validates frozen target metadata. Refusal/error retains chooser+exact receipt,no draft discard or restore replay. Parent avoids duplicate reload only for verified new child flag;legacy fallback preserved.",
+    "owned_parent_delta": "Only _add_tags_to_category:freeze target metadata,provide guarded owner refresh callback,pass it to child and honor restoration_refreshed flag in existing restore branch. Original editor_context rule paths and every unrelated byte preserved.",
+    "checks": [
+      "Close refresh success emits Rejected and zero moves",
+      "Continue validates target,refreshes once and moves once through fake parent",
+      "Busy/error retains draft/modal/receipt and retries refresh only",
+      "Late reading invalidates prior refresh flag",
+      "Multiple restored IDs retained",
+      "Changed/missing target blocks Continue but permits refreshed Close",
+      "Legacy child preserves reload fallback",
+      "No saved receipt never invokes callback"
+    ],
+    "limits": "Source/synthetic adapters only;no actual Category reload/save,identity restoration or private Knowledge access."
+  },
+  "evaluation": {
+    "distinct_passes": 283,
+    "new_child_cases": 74,
+    "corpus_cases": 209,
+    "current_captures": 36,
+    "unique_pixels": 36,
+    "evidence": "docs/patches/LRN-01G81A-evidence.json",
+    "review": "docs/patches/LRN-01G81A-review.json",
+    "limits": "Detached synthetic metadata,returned receipts and owner adapters only;no actual Category move/save/reload or identity creation/restoration. Full original entry/saved acknowledgement/recovery/native/package/accessibility/independent novice acceptance open."
+  }
+}

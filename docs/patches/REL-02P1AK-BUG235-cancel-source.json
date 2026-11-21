@@ -1,0 +1,116 @@
+{
+  "owner": "REL-02P1AK",
+  "boundary": "BUG-235 same-collection goal-cancel/handoff source and current Organizer hook gate only;no connected goal/UI/library/trainer acceptance",
+  "evidence_pins": {
+    ".tmp/ship-archive-write-20261104/postpublication-validation.json": "3803f209c1da5287d72ec677c5a3cbf86c129e7a33d01a7939c72c2ad2eb3af1",
+    ".tmp/ship-archive-write-20261104/readme-final-readback.json": "d84ecd2a59c9ce5c8ead1ead23309893d526eaec094d7be1733aa66a134bbe55",
+    "docs/patches/REL-02P1AJ-BUG237-host-source.json": "ba5ca55b8cb9cfddceffbd488dd35c1aa36c06f104eb1ba2a88a0de4d510aac2",
+    "docs/WORKFLOW_CLARITY_VERIFICATION.md": "7a3dfb09d039cf03be90e955129e9c49cb1bf3a7ca0b276edb2298bad925dbf5",
+    "docs/BUG_BACKLOG.md": "08f324337d46ed7a0088c919fa4d03f2c728c98e3cb13e47f633a8a68bd3b16f",
+    "qt_app/concept_group_dialog.py": "45fc1efad189639161a711a9f26bb5dc43ad57fc5f6ba8c85f0ba18dc3caba3c",
+    "qt_app/dataset_page.py": "eef4fadba5dcb2bc796ad04e7da9a352d25f7043383faf026b8b02764bd46c3d",
+    ".tmp/ship-archive-write-20261104/anonymous-readback/MediaOrganizer-a.0.4.23-windows-x64.zip": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+    ".tmp/ship-archive-write-20261104/anonymous-readback/MediaOrganizer-a.0.4.23-application-source.zip": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2"
+  },
+  "component": "collectigen.media-organizer",
+  "software_version": "0.4.23-alpha.1",
+  "source_commit": "77524c1f187e66b8ec02001592a706cd3955cf27",
+  "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.23-alpha.1",
+  "archive_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+  "application_source_sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2",
+  "runtime_source_member_sha256": {
+    "qt_app/concept_group_dialog.py": "5279d13c774153e52bc71daf50c126f9e1ee48a3f98e52dc768c60f5e6090a27",
+    "qt_app/dataset_page.py": "a1f705d18fd8961bd38355c5b3500c2fc3fb023e1dfa66fb710d0b39c1f797a5"
+  },
+  "whole_private_public_module_byte_equal": {
+    "qt_app/concept_group_dialog.py": false,
+    "qt_app/dataset_page.py": false
+  },
+  "selected_methods": [
+    {
+      "path": "qt_app/concept_group_dialog.py",
+      "class_name": "ConceptGroupDialog",
+      "method": "_prepare_training",
+      "public_AST_sha256": "e9175011e4297da7c385c7b7147b9c9ea630b7a4baec0d75cd78e872d8275432",
+      "whole_private_public_AST_equal": false,
+      "scope": "Public-source body only;private Learning/lifetime changes not adopted"
+    },
+    {
+      "path": "qt_app/concept_group_dialog.py",
+      "class_name": "ConceptGroupDialog",
+      "method": "_emit_training_snapshot",
+      "public_AST_sha256": "f95bd397d90a599cc8af8b9917b04aefb6a7ac0727f7247946038415aa50265f",
+      "whole_private_public_AST_equal": false,
+      "scope": "Public-source body only;private Learning/lifetime changes not adopted"
+    },
+    {
+      "path": "qt_app/concept_group_dialog.py",
+      "class_name": "ConceptGroupDialog",
+      "method": "complete_training_handoff",
+      "public_AST_sha256": "2dc6d84658283d47901d5f3ab15927993e05e7ce0a9e5b16aae6e5fc3f986e83",
+      "whole_private_public_AST_equal": false,
+      "scope": "Public-source body only;private Learning/lifetime changes not adopted"
+    },
+    {
+      "path": "qt_app/dataset_page.py",
+      "class_name": "DatasetPage",
+      "method": "_complete_concept_training_handoff",
+      "public_AST_sha256": "6c53809704860e14ebf87c091a8b665cf7af91ddb47dc708e59c6af3c7ae7250",
+      "whole_private_public_AST_equal": false,
+      "scope": "Public-source body only;private Learning/lifetime changes not adopted"
+    },
+    {
+      "path": "qt_app/dataset_page.py",
+      "class_name": "DatasetPage",
+      "method": "plan_concept_training",
+      "public_AST_sha256": "3ec87a433742d78605917c6abaaaaa73ae316f77c71d5aa0ba9859534cfac1b1",
+      "whole_private_public_AST_equal": true,
+      "scope": "Exact private/public method"
+    }
+  ],
+  "organizer_hook_entry_sha256": "44e626fa73fb02a359da4ee06cf43aae5243f6454ab2a8cf48ab94717af30c71",
+  "organizer_hook_AST_sha256": "e59f09148c2101cf549cd4be76183e2da6988970d13ffe44e2c0ddc2bd52aeec",
+  "reused_host_receipt": "docs/patches/REL-02P1AJ-BUG237-host-source.json",
+  "observations": [
+    "Two public runtime/source members match. plan_concept_training has identical private/public AST;four collection/receiver methods are pinned as public-only because later private Learning/lifetime changes differ. Whole module or private handoff parity is not claimed.",
+    "Public _emit_training_snapshot deep-copies saved group/members,retains the same collection instance while synchronously emitting the goal request,and returns visibility/activation/Build focus when not closed or shutting down. complete_training_handoff closes only on the receiver accepted branch;this source does not execute cancellation,selection or a write.",
+    "Generic plan_concept_training returns false for goal Cancel and rechecks shutdown/dataset identity/generation before starting the frozen plan. Original duplicate/stale/member/library checks remain. This exact fallback method is not proof that the actual component chooses it.",
+    "The current Dataset receiver prefers a callable window.open_training_workspace and only otherwise calls plan_concept_training. Organizer entry provides that callable hook and explicitly returns optional-workflow unavailable. Thus the inspected source route is held before the fallback goal;do not infer a delivered goal-Cancel walkthrough from bundled collection/goal source. Current host-entry identity reuses REL02P1AJ,without repeating its whole host assessment.",
+    "Original64 collection/plan checks and3 synthetic collection states retain September16 source/fixture identities and the timer/cleanup-only regression replacement. Earlier generation/sampling checks belong to BUG234 and are not transferred or counted here. Consolidated normal-app collection/goal walkthrough remains unreported.",
+    "No hook fallback/host enablement or new Trainer identity is implemented. Preserve accepted host exclusions and original TRN07/Training consumer admission;no actual library/image/member change,UI/screenshots,trainer/native/Root/Reader/C3A trial or fixture read occurs. Existing source/signature/README identities do not qualify this connected journey."
+  ],
+  "original_qualification": "BUG235 canonical Fixed-awaiting-verification remains. Same-collection cancellation source is bundled,but actual Organizer goal handoff is host-hook gated. Original visible cancellation/focus,saved selection,frozen membership,shutdown/stale/duplicate/recovery/novice/trainer acceptance remains separate.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1AK-BUG235-cancel-source.json"
+    ],
+    "scope": "five-path docs/index only;BUG235 source versus current actual hook boundary",
+    "checks": "two approved ZIP hashes;two exact runtime/source members;one exact private/public method;four public-only AST pins;receiver callable/fallback and reused Organizer hook identity;three Markdown audits;grouped inverses;row-only delta/count/status;cached/postcommit readback",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "No hook behavior/fallback/host change. Actual collection/goal/library/UI/trainer operation requires original admitted host and acceptance gates;no native/Root/Reader/C3A/fixture access"
+  },
+  "selection": {
+    "active_owner": "Other inspected CollectiGen chat idle;no duplicate active implementation",
+    "priority": "BUG295 contained;BUG298/294,SUITE08C,SUITE10B,FLOW01B1S and BUG315/313/237 delivery retain exact item-specific gates. C3A no-probe boundary unchanged.",
+    "selected": "Next independent BUG235 source/current receiver discriminator;host evidence reused from prior checkpoint rather than replanning Training/C3A"
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Keep collection context and frozen handoff tied to the original collection/Dataset owners while making unavailable actual-host routes explicit and preserving user cancellation and membership authority.",
+  "not_executed": [
+    "No source edits,imports,application tests,UI/screenshots/goal/library/image/member/trainer operation",
+    "No native/Root/Reader/C3A/probe or retained fixture access",
+    "No actual/private/default/Local Only data access",
+    "No signing,download,push,release,feed or activation",
+    "No repeated settled build/native/publication/README campaigns"
+  ],
+  "next_action": "REL-02P1/BUG235: retain exact source/caller/hook pins;resume connected goal-Cancel qualification only under an admitted existing Training host/consumer,without silently enabling Organizer Training or changing fallback ownership. Continue independent pending BUG234 row after its canonical scope is inspected;do not repeat source/host/C3A planning or historical campaigns.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and retained publication/handoff evidence pins pass. No application checks needed for unchanged-runtime delivery reconciliation."
+}

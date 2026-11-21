@@ -1,0 +1,63 @@
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -7 +7 @@
+-from PySide6.QtCore import QEvent, QThreadPool, QTimer, Qt, Slot
++from PySide6.QtCore import QElapsedTimer, QEvent, QThreadPool, QTimer, Qt, Slot
+@@ -16 +16 @@
+-from .components import ContextHelpDialog, DisclosureButton, compact_button
++from .components import ContextHelpDialog, DisclosureButton, IndeterminateActivityBar, compact_button
+@@ -47,0 +48,2 @@
++        self._elapsed = QElapsedTimer()
++        self._active_scope = ""
+@@ -90,0 +93,9 @@
++        self.activity_scope = QLabel()
++        self.activity_scope.setTextFormat(Qt.PlainText)
++        self.activity_scope.setWordWrap(True)
++        self.activity_scope.setAccessibleName("Local Help search phase and elapsed time")
++        self.activity = IndeterminateActivityBar(self)
++        layout.addWidget(self.activity_scope)
++        layout.addWidget(self.activity)
++        self.activity_scope.hide()
++        self.activity.hide()
+@@ -167,0 +179 @@
++        self._update_activity()
+@@ -180,2 +192,2 @@
+-        self._pending = (self._generation, query, self.scope.currentData())
+-        self.status.setText("Searching local Help…")
++        self._pending = (self._generation, query, self.scope.currentData(), self.scope.currentText())
++        self.status.setText("You can change the words or choose Cancel Search.")
+@@ -186,0 +199 @@
++        self._update_activity()
+@@ -193,0 +207 @@
++            self._update_activity()
+@@ -201 +215 @@
+-        generation, query, guide_id = self._pending
++        generation, query, guide_id, scope_name = self._pending
+@@ -204,0 +219,2 @@
++        self._active_scope = scope_name
++        self._elapsed.start()
+@@ -212,0 +229 @@
++        self._update_activity()
+@@ -213,0 +231,20 @@
++
++    def _update_activity(self):
++        busy = self._task is not None
++        if not busy:
++            self.activity.set_active(False)
++            self.activity.hide()
++            self.activity_scope.hide()
++            return
++        phase = "Searching local Help"
++        if self._closing:
++            phase = "Closing after local Help search stops"
++        elif self._cancel is not None and self._cancel.is_set():
++            phase = ("Stopping the previous local Help search" if self._pending is not None
++                     else "Stopping local Help search")
++        seconds = max(0, self._elapsed.elapsed() // 1000) if self._elapsed.isValid() else 0
++        detail = f"{phase} • {self._active_scope} • Elapsed {seconds}s • Total not yet known"
++        self.activity_scope.setText(detail)
++        self.activity_scope.show()
++        self.activity.set_active(True, detail)
++        self.activity.show()
+@@ -276,0 +314 @@
++        self._update_activity()

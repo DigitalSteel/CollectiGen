@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G55",
+  "phase": "Plan",
+  "status": "complete",
+  "evaluated_ref": "1c916d0b1a5a2038df6f6a013014c8bd8459ec3d",
+  "evidence_level": "static_source_only",
+  "source_pins": {
+    "qt_app/generation_mask_dialog.py": "6fad96c937624da7d3c266edf21b9db65bdee772b2b6bb46b709e0785ada3e38",
+    "core/generation_masks.py": "5c55c27d6847f458f3f4abec4804ae47636bf47ba7268e6743227c74fbb79782",
+    "tests/test_generation_mask_ui.py": "d1389b18b1f54931dd78ef372180cb6a075fd8d2e31a5d952a44e916cc7aa668",
+    "tests/test_generation_masks.py": "0ce2b0e859f33de4efda6be0c72548c650cee6fee06e785a09b65df265536b10",
+    "qt_app/generation_dialog.py": "4b4483a919a3c9f104133157b24bf569c1707f7116d0ebf10187f5d5f3f4da2c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/gallery.py": "8d767e72b2e6a26472a136309c4f079b9c6f5fc2b46026698b2ac23e4682717f",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/help_content.py": "672fe7c9cc0ad9b56e2b2b81a1db384c568e5abf9aaded7f428d0fe9f3599ab0",
+    "qt_app/learning_help_search.py": "673c76091680e4b6818f5d4c0b38cb02e84bbb57747d8489dfd0a2a8efd4a27d",
+    "resources/learning/bundled_topics.json": "80e7b838d97957bdada46d7fbf88736a266ba7ab00e7914f713cd98ae927356d",
+    "docs/LEARNING_CONTEXT_CURRENT_RECONCILIATION.json": "69ac98613ebd4c3f9fac64b4860992a871c07def75007abdf1a289537f15ac64"
+  },
+  "clean_head_inputs": [
+    "qt_app/generation_mask_dialog.py",
+    "core/generation_masks.py",
+    "tests/test_generation_mask_ui.py",
+    "tests/test_generation_masks.py",
+    "qt_app/generation_dialog.py",
+    "qt_app/dialog_lifetime.py"
+  ],
+  "selection": {
+    "parent": "LRN-01G unfinished contextual coverage",
+    "role": "qt_app.generation_mask_dialog.GenerationMaskDialog",
+    "ownership": "Refreshed app inventory:current repo chat active,other listed repo chats notLoaded;no messages or owner takeover. G16/G31 holds retained.",
+    "previous_progress": "G54A committed1c916d0b with26focused/46reviewed captures/two-file source recovery;full LRN still incomplete.",
+    "other_blockers": {
+      "C3A": "explicit execution/probe/Root/Reader hold;fixtures untouched",
+      "G16/G31": "unresolved owner/lifetime holds",
+      "full LRN acceptance": "shared Pack/private/source-composition/native/package/actual-entry/recovery/novice gates",
+      "RunAI/category": "source-admission restrictions"
+    }
+  },
+  "frozen_child": "LRN-01G55A",
+  "named_boundaries": {
+    "import_mask_bytes": 467,
+    "export_mask_bytes": 482,
+    "choose_import_mask": 491,
+    "choose_export_mask": 503,
+    "apply_mask": 577
+  },
+  "reuse": {
+    "gap": "Installed67topics contain no exact mask-document/inward-feather/Paint Area guide. Generic image request/setup does not explain painting,protection,crop or exact-source mask transactions. One precise article justified.",
+    "stock": "ContextHelpButton/section_help/Library/Find/Return and LearningOwnerDialog.done;no custom reading/lifetime framework.",
+    "core": "Canonical create/import/export/validate MaskPayload and existing picker/create-only writer/recovery stay unchanged. Canvas,history,crop timer and shared protection stay owners."
+  },
+  "frozen_changes": [
+    "Stock LearningOwnerDialog base/import and one secondary intro Help row;title Paint Area for Remix,context generation-mask.",
+    "Five first-effect guards only:import/export bytes,Import/Export pickers,and Apply. No parent/canvas/core/writer rewrite.",
+    "export_mask_bytes must raise ValueError on reading refusal before creating payload;never return None into writer. Other four keep void refusal.",
+    "Apply guard precedes _payload mutation and accept. Stock done protects accept/reject/done/ordinary Close."
+  ],
+  "return_contracts": {
+    "export_mask_bytes": "bytes on success;ValueError with finish-reading guidance on refusal,handled by existing chooser error path",
+    "others": "None on refusal,no picker/payload/history/model/file effect"
+  },
+  "new_guide": {
+    "context": "generation-mask",
+    "topic_id": "learning:generation-mask",
+    "body": "## Paint where Remix may change the image\n\nPaint Area for Remix edits a separate mask for the already chosen source. The red overlay and white mask mark editable pixels; black protects the rest. Painting here does not change the source image or run generation. Apply Mask returns a source-bound mask to the Remix draft. Review that draft and its readiness before any later generation.\n\n## Reveal the source deliberately\n\nThe source follows the shared content-safety preview controls. A blurred source must be temporarily revealed before painting, importing, exporting or applying a mask. Hiding the window or preparing a privacy capture restores protection. Temporary Reveal does not change your saved content-safety setting. Reading Help grants no new authority to inspect another image.\n\n## Choose the editable area at source resolution\n\nUse Brush, Rectangle or Ellipse to add an editable area. Erase protects an area again. Brush size uses source pixels; zoom and Fit change the view, not the mask resolution. Undo and Redo keep bounded local history. Clear protects the whole image; Invert exchanges editable and protected areas. These are draft edits, not source-image edits. Apply needs at least one editable pixel.\n\nInward feather softens the editable edge inside the painted area, from 0 to 128 source pixels. It does not expand the area you chose. Review the white/black preview as well as the red overlay before applying.\n\n## Review optional crop context\n\nCrop generator context to painted area limits the supplied context around the mask; it does not resize the source or remove the full-resolution mask. Review the displayed crop location and size. Padding is measured in source pixels, from 0 to 1024, and applies only when crop context is enabled. A cropped context is a separate processing choice, not evidence that a model or backend supports the request. Recheck the Remix draft before generation.\n\n## Import or export a mask for this exact source\n\nThe CollectiGen mask document binds the mask and its settings to the exact source identity. Import Saved Mask reads the chosen document into this draft for review; it does not apply the mask to the Remix draft. A document for a different source or invalid mask must be rejected without replacing the current draft.\n\nExport Mask writes a separate document, not a generated image or a changed source. Choose a new filename:the existing export path is never overwritten. Keep the earlier file and the reported error on failure, correct the cause and retry deliberately. A mask label or filename alone is not authority to use a different source.\n\n## Finish reading before a file or Apply decision\n\nHelp or F1 opens this guide. Library, Find and Return preserve the current mask, settings and view when you only read. Save Note stores independent reading notes. An unsaved or failed note or active Help search can hold Import, Export, Apply and modal completion before their intent changes. Finish reading, then deliberately retry; no refused operation is replayed.\n\nOrdinary drawing, tool choices, history, feather/crop previews and zoom retain their existing behavior. Apply Mask returns the reviewed payload only; Cancel leaves the caller draft unchanged. Cancel or Close can wait for owned reading so an unsaved note is not lost. Source protection and ordinary draft editing are not replaced by a blanket reading lock.\n\n## Keep source and execution evidence distinct\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Retain the source identity, mask document and exact error when a request is unavailable. A valid editor payload is not proof of backend support, output quality or completed generation. Synthetic in-memory painting and temporary-document tests do not qualify actual private images, Root/Reader entry, native packages or independent novice comprehension. No reset, download, upload or private-data authority comes from Help.\n",
+    "intended_child_corpus": "68topics/rev48/61contexts;prior67objects exact"
+  },
+  "admission": {
+    "constructor": "Already supplied bytes/QImage only;constructor encodes/copies source,initial mask and overlays. Use generated in-memory colored pixels and mask only,source_path=None,explicit isolated profile and local fallback protection policy;no real file path or global identity/rating resolver.",
+    "local_operations": "Generated image/mask painting and owned temporary .cgmask.json files only. Existing canonical mask functions may process those generated bytes;no actual user/retained source or mask file,model,provider,library,Knowledge,settings or C3A fixture.",
+    "disallow": "No generation/model execution,native Root/Reader trial,actual source acquisition,reset or probe."
+  },
+  "checks": [
+    "First prove synthetic in-memory constructor/unknown protection/reveal without files or global lookup.",
+    "Whole module AST exact after Help/base/five guards;all canvas/history/protection/core/parent/writer bytes unchanged.",
+    "Two marked child kinds \u00d7 five guards:export ValueError;picker calls forbidden on veto;Apply payload/result/undo bytes untouched. Stock direct accept/reject/done/close retain notes.",
+    "Actual failed note save and delayed Help search,scope/elapsed/unknown-total/cancel/drain/no replay,Save Note/readback then explicit Apply/export retry.",
+    "Synthetic brush/shape/history/feather/crop/protection retained;source bytes unchanged,canonical mask payload valid,Cancel parent unchanged.",
+    "Owned temporary document export/import roundtrip,create-only collision,invalid/wrong-source refusal preserve draft/files;retain failed evidence.",
+    "Current metadata assertions,new topic/frozen body/related links,Windows1080p dark/light New User Workflow receipts,source-copy inverse/forward,pins/docs/journey/map/isolated deltas."
+  ],
+  "counts": {
+    "topics": 67,
+    "revision": "47",
+    "contexts": 60,
+    "original193": {
+      "infrastructure": 9,
+      "source_joins": 51,
+      "legacy": 2,
+      "held": 2,
+      "unreviewed": 129
+    }
+  },
+  "limits": [
+    "Static Plan only;no app imports/constructors/tests/UI or image decode.",
+    "C3A/retained fixtures/G16/G31/Local Only/unrelated dirty work preserved.",
+    "Full LRN/G/H/native/package/font/novice/actual source/model/entry/recovery unqualified;no deploy/export/push/CI while shared release gates open.",
+    "Plan adds no source join or content revision;application version unchanged."
+  ]
+}

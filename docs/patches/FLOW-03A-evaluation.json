@@ -1,0 +1,58 @@
+{
+  "id": "FLOW-03A",
+  "status": "SELECTED_GENERATED_COMPONENT_ACCEPTANCE_COMPLETE",
+  "base_commit": "f21e5a380e40f18aaa02c476e9adef794a2dc8fd",
+  "source_pins": {
+    "docs/MERGE_COMPONENT_BOUNDARY_PLAN.md": "a9c92c691264be7a2ad57b86c99507b5ee5235829c1a61e025496875a97b2f54",
+    "docs/TRAINER_MERGE_FOUNDATION.md": "e5b7c9c8627564b83bab3b5f8f81c484557004f291db0491d1f0faf41beeb350",
+    "docs/TRAINER_MERGE_CAPABILITY_CONTRACT.md": "68aa11daad17ece45f93f1cf7e18e0e9dad5e6134723e6368dee4ca818998e90",
+    "core/training_merge.py": "39be9f7dfc18d3fa7eecfbe651ad14ebd542e61dc66b7aec6522f22a12acfef5",
+    "core/training_merge_files.py": "e65b8a564035610cbde1cff6b813ba804f405ccc127434608ce43ae0957890c2",
+    "core/model_resource_registry.py": "c5de7023bb45aa9cee458d4cd914a07446f08415d6f94bdc335d85ff1f38f2a9",
+    "core/training_source_io.py": "84170016c03fc90bce26241865bb35dee8f6ed54661c0f0e53a53690c50a6c66",
+    "core/training_process.py": "de683de03a62b016356277f3e99437cff5acd061c8d11c0c9ab0ad0758de187a",
+    "tests/test_training_experiments_merge.py": "f25064a441ab470e740b362283e07cd89d0bdf63a5800d84b9a4b8a0a44ac290",
+    ".tmp/trainer-merge-20261015/contract-review-pins.json": "6103ca944e2ae5a016d21567c32c0af75d9de7552962670bbe4449c821b6add1",
+    ".tmp/trainer-merge-20261015/file-component-contract-63.xml": "ba6ecdbce6b48c1c42835f4bfc9d53dbe7aeb55a1ab0edb5bbdf80fe1c9317e4"
+  },
+  "report_sha256": "472d6895934e7443b342e84bafe02fd8d41a2db230114411b4689410877a0c8f",
+  "evidence_pins": {
+    ".tmp/flow03a-evaluation-20261028/SCOPE.json": "748b2d4ecc31f2579dbe0a2d4c2f30865c940a6ed9f7ef7450d7990f812ec1a8",
+    ".tmp/flow03a-evaluation-20261028/check-plan.json": "9ac09f4d051401e5a9e2b82c2df9971220410b01bbb6da049cc7cd1a08110bfa",
+    ".tmp/flow03a-evaluation-20261028/focused.xml": "124e1bdc3c130d9b66e8c03da81eab38e74c5eded19925ca67b229dcbe349492",
+    ".tmp/flow03a-evaluation-20261028/focused.log": "cfde2293fa7e264e712f9d86520d27d503442e41a5bd86c9a6b76c50d80ecf98",
+    ".tmp/flow03a-evaluation-20261028/runner.py": "7dfdac917b43242747036aaca0f5f30ae28de4cd195a9a35f866b17b35110bbd"
+  },
+  "artifact_pins": {
+    ".tmp/flow03a-evaluation-20261028/pytest-temp/test_file_inspection_preflight0/new-output/complete.json": "aad3a3c45438d96bc271a292cdccf35ec7ec0b5482079f6fa3a32729f6ea5864",
+    ".tmp/flow03a-evaluation-20261028/pytest-temp/test_file_inspection_preflight0/new-output/prepared.json": "a1ee6b65a79d7c4c83107c54aaed57f7fbd2e22751cdc7884c9bd72711dc8286",
+    ".tmp/flow03a-evaluation-20261028/pytest-temp/test_file_inspection_preflight0/new-output/merged.safetensors": "a80873e113753fea62acb54e1f313347e15a34b2f4ea40178de044c6ba75f122",
+    ".tmp/flow03a-evaluation-20261028/pytest-temp/test_file_inspection_preflight0/left.safetensors": "a3ab2b34b51ea532d8579572fda8f4ae7665f646835a451370aea90567513ea0",
+    ".tmp/flow03a-evaluation-20261028/pytest-temp/test_file_inspection_preflight0/right.safetensors": "6c9cd53fe7e50dcd5dadbe2896a0c33677021f255a4d7d6edf7756f00cd68832"
+  },
+  "selected_output_id": "sha256:a80873e113753fea62acb54e1f313347e15a34b2f4ea40178de044c6ba75f122",
+  "selected_qualification": "component_only; production family qualification pending",
+  "tests": {
+    "passed": 63,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "source_unchanged": true,
+  "production_qualified": false,
+  "ui_qualified": false,
+  "model_actions": false,
+  "application_instances": 0,
+  "retained_fixture_operations": false,
+  "public_push": false,
+  "next": "FLOW-04 Plan",
+  "app_update": "up_to_date 26.1023.50603 build22391",
+  "verification": {
+    "focused": "63 pass; no failures/errors/skips",
+    "selected_artifacts": "two inputs and prepared/output/complete identities verified",
+    "source": "all planned current source/evidence pins unchanged",
+    "documentation_audit": "two documents passed; zero broken links",
+    "review": "selected component parent only completed; production/UI/model gates unqualified",
+    "deployment": "not applicable: evaluation-only; no source patch or distributed output"
+  }
+}

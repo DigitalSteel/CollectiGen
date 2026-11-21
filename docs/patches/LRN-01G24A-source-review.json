@@ -1,0 +1,533 @@
+{
+  "schema_version": 1,
+  "journey_id": "rules-screen-incoming-tags",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "conftest.py": "7f50b385297e84f7c75189fa14f9cff87d1a0f7fa17c244e8a7b48c81cfb8b55",
+    "core/automation_repository.py": "dd3e0beb0d7c800dd2e36f33696f19f1ab67753a55705a2a4ee736a155ff6a3a",
+    "core/automation_rules.py": "07c1cb9cf1d8f92b75ba158de31cca584b3fad638ac77d8350c15413bfbcc67b",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "core/rule_intents.py": "37dcc928c49e6388a42667354708366dfa4f2cddaaa5d8ae979cbbbf53ae3f38",
+    "core/tag_database.py": "5873f6f97bdd015575f5ff973cd222914a10a83f89c9135ff35ea6938a3528bc",
+    "docs/LEARNING_CONTEXT_CENSUS.json": "4ee25be53682b21f31c913e429841b07ba7cf38937e54994ef456c4b01c3f40f",
+    "docs/LEARNING_CONTEXT_RECONCILIATION.json": "fbf4e67f2a6a184b39d33ab91c73d733458f6699eb93f65a49e0a2ac98875a24",
+    "qt_app/automation_page.py": "6c6ca74e38bdfc0c97a8ecfbd43bae442b4080157787d9bf5940a9ed9d92f928",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/help_content.py": "83bcb6670abac892b56df0376fcd065da34b687d950c678b2174daa9819b89c2",
+    "qt_app/learning_help_search.py": "de9edacf0de20f0501ffc65b982c979ff180c733d28f88726595508f7165f0d6",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/rule_tag_editor.py": "c092774fdf6e1a307fd43fb18365ada70647aeee611b08516ec7f059222ef986",
+    "qt_app/tag_editor.py": "f374d2f2630883e62748108afe3e300e42b142e80875d81434b85cf4ea5dfd43",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305",
+    "resources/learning/bundled_topics.json": "f4af0adf48b3fd00ea7ea6dd7960b99a0dc42c28d5bf48b9796c07dee532e542",
+    "tests/test_automation_ownership.py": "23660526fe48679e268a5fc46d4835c6a04af4f0545a9a2bcaca83bfb6481f47",
+    "tests/test_learning_dialog_owner_ui.py": "67cc6d3d9b89c66b5723f6057d5bc8373be20eea05f0ae02562e62436681c22d",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "tests/test_learning_library.py": "f6da4eb37eea2b7e75a3bbce0b9af0d0f9d18a3432540f1dde820e5c715b7303",
+    "tests/test_learning_library_entry_ui.py": "999fcc695877b4f4fb53d6d4d072480802b821c7a1adaf1d5cd899f40eeb9af1",
+    "tests/test_learning_rule_editor_ui.py": "ebbf3cd8183ee51db7ddd820c2051b9645a0247541429778cc269be96e1a2d73",
+    "tests/test_rule_intent_migration.py": "a46b0fd0984dac4f73d3b0173f5b782f014d7dce88334eba862d506b6f7a214e",
+    "tests/test_rules_reusable_values_journey_ui.py": "435a527e7f66b470f2421176a9960af1d630734c27d7150b3d7b13bd4ade4951"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G24A-integration.patch": "3c7696294475c384ccd317baea766510140693a1092f4e9cbfd846cd0c89b7c8",
+    ".tmp/lrn-full/rule-editor-g24a/scope.json": "ef8630b0248a7da89f72faf9a779fc6469067db694ca607c1f9f2647ad722917",
+    ".tmp/lrn-full/rule-editor-g24a/article-body.md": "d8a3943870101675152d26eb30f76b249cae482543283fb0a45104cbaaac99e1",
+    ".tmp/lrn-full/rule-editor-g24a/article-draft.json": "9cc713533d8c39718847d1e6fe67ba546b2da6a34de3befabf90586b942d93af",
+    ".tmp/lrn-full/rule-editor-g24a/editorial-review.json": "1bf2936be2d03460fa5cbdd05614232679b7610d7a2d5a2ebb815400628acc45",
+    ".tmp/lrn-full/rule-editor-g24a/source-proof.json": "f9ec2c6c4d5751ae25e32a551ced921b83bcebc233094582ad34f7af09bee03f",
+    ".tmp/lrn-full/rule-editor-g24a/source-recovery.json": "6ae9bc7cd5ade6fc7ef05acd8c135ec85b0c46cce5a682640e51cd82e4bd81b7",
+    ".tmp/lrn-full/rule-editor-g24a/verification-plan.json": "84fd44f922f63de74d97b2120a82fd2af50c5ea0b459d7698371e77c580a659f",
+    ".tmp/lrn-full/rule-editor-g24a/check-selection.json": "b139e90142a113c9484e433525f0958c278270f8b96aecd65507e358e400d1f2",
+    ".tmp/lrn-full/rule-editor-g24a/tested-before-capture-pins.json": "32f5f8b0dc5644da97d108e4c3a3627da1a976a979fd198cf20a068f27298c8d",
+    ".tmp/lrn-full/rule-editor-g24a/final-source-pins.json": "d4d5e252a97ed0fa6490683b133e0e486ad76a04fa0b773512c82639de7feb7d",
+    ".tmp/lrn-full/rule-editor-g24a/test-evidence-reuse.json": "9d0cbcf3e66181777d563730b055e5816b23b73deff27725f228142193fb0d62",
+    ".tmp/lrn-full/rule-editor-g24a/geometry-summary.json": "da8d9bc0bb6ef7af6f003984c811b36802dc03c86f056c254c5757f83c40ae15",
+    ".tmp/lrn-full/rule-editor-g24a/visual-inspection-ledger.json": "28bd6296ae63cdf1bf7096bd2269b8f31e11b2f089bd9f0fb9d44a101a62011c",
+    ".tmp/lrn-full/rule-editor-g24a/retained-pins.json": "88097ecb84d32c22db572d8b69a7ad1768a07a22df13256ffac81201e1b73463",
+    ".tmp/lrn-full/rule-editor-g24a/focused-01.xml": "7ab1ad5f34c9e71705d8f9c6fbc3e4a4021733ac507de2751a65791db7a8388a",
+    ".tmp/lrn-full/rule-editor-g24a/focused-02.xml": "147cf5def3d894de97f25affb2f11322f2f1495bea3e6624cd2069fd66500f70",
+    ".tmp/lrn-full/rule-editor-g24a/focused-03.xml": "a5afd7eb604def47b7731421f794138363f01ed79c57b41878bb4a9bca2d52fe",
+    ".tmp/lrn-full/rule-editor-g24a/affected.xml": "d045582108f44648c2a7e5703e3919f9a98c22a6c0dbc93c0129f1bf31328a43",
+    ".tmp/lrn-full/rule-editor-g24a/page-completion-04.xml": "a5cdcda85a1cb56c6827d7be0564e46e8d0ef356fc269168974af12220a70cf9",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/CHANGELOG.md": "7c910feb38dbef46cc3db609d3bcf0721bd99ed79609bec3c3be48cb21881c13",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/CHANGELOG.md.working-before": "c792124cdb4c607c33375a57360ef00e4f95a68d4eb36cc191aa7aa0416bb4bc",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/knowledge.md.working-before": "cc73017187900f3e2819d2cc1e0e54f0d1e5f938f0378c0ca0c413501c3ff43c",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/LEARNING_AUTOMATION_CONTEXT.md.working-before": "b738b19ab7e2e2c24aa7c25936c4e87f0795d2117cd121f519b0ca86fc0808a3",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/LEARNING_CONTEXT_INVENTORY.md.working-before": "6a7b9436ad58898806ff19a5383edb9628e6031d10d4a51340c4dcb4f3d02506",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/LEARNING_LIBRARY_COMPLETION_AUDIT.md.working-before": "731c2a780fd77b8f909d47f8d27668090a1377e202d38cc60e717e123841b784",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/LEARNING_LIBRARY_CONTRACT.md.working-before": "2fbeb1fdb4243ecfa76e576401f3e8c84a4b0ebdca1b80e7d9cf2e297426b515",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/LEARNING_LIBRARY_EVIDENCE.md.working-before": "4c0c40140d93ea72d2ffef0ae95303d7e47cdee266313be2e8a65f4a73ec02db",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/public-source-manifest.json.working-before": "66b26c3a6025d2eec6c0495bfaa5eeb724b0fe51f9ba6d32b26890b5c90c5e5a",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/ROADMAP.md.working-before": "15fc62095222605cbafb37e3db6a5249342d75971e92e9586b076da992879759",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/UI_JOURNEYS.json.working-before": "e9ee45b162d8b7907b88d3682c209f9da353e03a3379b634b20cb6442ec5090e",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/docs/LEARNING_AUTOMATION_CONTEXT.md": "27ad0d834c289cd11f8358d4f67bde1eeee1c8db99c417b6cad8c35f65703972",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/docs/LEARNING_CONTEXT_INVENTORY.md": "70cc846a412466556d045dec41d285073461fd247080798fd60fdd7a3ea6ab0a",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/docs/LEARNING_LIBRARY_COMPLETION_AUDIT.md": "b79e711991a10838a5bf13a4eaaa3421b622f4ae711b8f43509482255c910fbf",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/docs/LEARNING_LIBRARY_CONTRACT.md": "a20e71665959342f2f1eae0902ec4e76a7a1fc018f6434035fc43ebfdffd9e53",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/docs/LEARNING_LIBRARY_EVIDENCE.md": "ad6ef3ecb712a0c2fa1e1c0c3610b608d01467812e032cf7115903a717666994",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/docs/ROADMAP.md": "8fbd7de591ae4418f46651f13fd1669ac2182b1f2b58ef8e0028b594d0757dfe",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/docs/UI_JOURNEYS.json": "57fe6e29ab86e6047c8df5e6931a786037a2968422e5b4ef292e164a1e31fc27",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/tools/public-source-manifest.json": "cd57fb31cafd07a0dbac9d7feae4b793ab2681ad288a2ee4e4e0cb6ad9a53d89",
+    ".tmp/lrn-full/rule-editor-g24a/candidate/.agents/skills/collectigen-navigate/references/knowledge.md": "a10d6a8f565663d74ca7949658da1fcef255dd88be4bbf93e6c9a6fd41b2aef8"
+  },
+  "states": [
+    {
+      "name": "dark-advanced",
+      "capture_pins": {
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/dark-advanced/01_template_review_after_reading.png": "941d6da32c620ee146f15a2ab52c157225743c2853355f2acd32303f345a4541"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal font;source1000x800,actual editor/picker and page within1100x900;shared readers within1080p",
+      "answers": {
+        "purpose": "Choose matching Tags and an intent,read exact guidance,then deliberately publish one rule.",
+        "terms": "Merge projection,incoming evidence,legacy templates and confirmed facts stay distinct.",
+        "next_action": "Pick Tags/define supported template,read if needed,Save or Finish an acknowledged rule.",
+        "consequences": "Note save is separate;independent Tag save cannot be undone by cancelling this draft.",
+        "progress": "Real guide-search scope/activity/elapsed and physical return;no new slow-storage qualification.",
+        "completion": "Verified temporary store and saved inventory;known saved locks controls and emits Accepted once.",
+        "recovery": "Resolve notes/search or callback refusal/stale rules;retain correction and deliberately retry without replay.",
+        "primary_action": "Save Automatic/Screening Rule,or Finish Saved Rule after acknowledged publication.",
+        "action_placement": "Existing rule form/optional template editor and footer remain;secondary Help joins existing home.",
+        "action_label_outcome": "Save publishes through owner;Finish/Close acknowledges existing save;proposal-only acceptance is distinct.",
+        "action_reason": "Reuse rules without changing confirmed image facts or silently converting storage authority.",
+        "secondary_distinction": "Help/F1/Library/Find/Save Note cannot invoke rule or Tag save.",
+        "keyboard_scaling": "Focused F1 and Find/Return;both themes normal SegoeUI10 within supported1080p;native scaling/CJK/assistive review open.",
+        "visual_clutter": "One secondary Help;status hidden until refusal/known save;existing mature form/picker hierarchy retained."
+      },
+      "first_run_semantics": "Actual lightweight Rules/RuleEditor/picker and generated stores;late reading and independent Tag callback are explicit component preparations;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-merge",
+      "capture_pins": {
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/dark-merge/01_rule_choices.png": "21290e33b40f44f4dc01b0ccaf998aab11c3c8a6f062e2318d797648729c658f",
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/dark-merge/02_exact_rule_guide.png": "78f1daec133709683c15fcb871cca4da73b7036cb4dc6fd01f26f03a2425336f",
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/dark-merge/03_find_saved_rule.png": "e2c8107ebf732bc3d311882c3d88347515c0ae8eede5e8054effb7284bdf0e25"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal font;source1000x800,actual editor/picker and page within1100x900;shared readers within1080p",
+      "answers": {
+        "purpose": "Choose matching Tags and an intent,read exact guidance,then deliberately publish one rule.",
+        "terms": "Merge projection,incoming evidence,legacy templates and confirmed facts stay distinct.",
+        "next_action": "Pick Tags/define supported template,read if needed,Save or Finish an acknowledged rule.",
+        "consequences": "Note save is separate;independent Tag save cannot be undone by cancelling this draft.",
+        "progress": "Real guide-search scope/activity/elapsed and physical return;no new slow-storage qualification.",
+        "completion": "Verified temporary store and saved inventory;known saved locks controls and emits Accepted once.",
+        "recovery": "Resolve notes/search or callback refusal/stale rules;retain correction and deliberately retry without replay.",
+        "primary_action": "Save Automatic/Screening Rule,or Finish Saved Rule after acknowledged publication.",
+        "action_placement": "Existing rule form/optional template editor and footer remain;secondary Help joins existing home.",
+        "action_label_outcome": "Save publishes through owner;Finish/Close acknowledges existing save;proposal-only acceptance is distinct.",
+        "action_reason": "Reuse rules without changing confirmed image facts or silently converting storage authority.",
+        "secondary_distinction": "Help/F1/Library/Find/Save Note cannot invoke rule or Tag save.",
+        "keyboard_scaling": "Focused F1 and Find/Return;both themes normal SegoeUI10 within supported1080p;native scaling/CJK/assistive review open.",
+        "visual_clutter": "One secondary Help;status hidden until refusal/known save;existing mature form/picker hierarchy retained."
+      },
+      "first_run_semantics": "Actual lightweight Rules/RuleEditor/picker and generated stores;late reading and independent Tag callback are explicit component preparations;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-note",
+      "capture_pins": {
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/dark-note/01_failed_note_retained.png": "918cc7942a3ce0a84f5f1c48e051cb9f7b44bed803e7df89c425ec691077b469"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal font;source1000x800,actual editor/picker and page within1100x900;shared readers within1080p",
+      "answers": {
+        "purpose": "Choose matching Tags and an intent,read exact guidance,then deliberately publish one rule.",
+        "terms": "Merge projection,incoming evidence,legacy templates and confirmed facts stay distinct.",
+        "next_action": "Pick Tags/define supported template,read if needed,Save or Finish an acknowledged rule.",
+        "consequences": "Note save is separate;independent Tag save cannot be undone by cancelling this draft.",
+        "progress": "Real guide-search scope/activity/elapsed and physical return;no new slow-storage qualification.",
+        "completion": "Verified temporary store and saved inventory;known saved locks controls and emits Accepted once.",
+        "recovery": "Resolve notes/search or callback refusal/stale rules;retain correction and deliberately retry without replay.",
+        "primary_action": "Save Automatic/Screening Rule,or Finish Saved Rule after acknowledged publication.",
+        "action_placement": "Existing rule form/optional template editor and footer remain;secondary Help joins existing home.",
+        "action_label_outcome": "Save publishes through owner;Finish/Close acknowledges existing save;proposal-only acceptance is distinct.",
+        "action_reason": "Reuse rules without changing confirmed image facts or silently converting storage authority.",
+        "secondary_distinction": "Help/F1/Library/Find/Save Note cannot invoke rule or Tag save.",
+        "keyboard_scaling": "Focused F1 and Find/Return;both themes normal SegoeUI10 within supported1080p;native scaling/CJK/assistive review open.",
+        "visual_clutter": "One secondary Help;status hidden until refusal/known save;existing mature form/picker hierarchy retained."
+      },
+      "first_run_semantics": "Actual lightweight Rules/RuleEditor/picker and generated stores;late reading and independent Tag callback are explicit component preparations;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-saved",
+      "capture_pins": {
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/dark-saved/01_known_saved_controls_locked.png": "36eeac851c1a179ed4701a07b3072344347fab81be8b9c5f5ab0664e6502d375"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal font;source1000x800,actual editor/picker and page within1100x900;shared readers within1080p",
+      "answers": {
+        "purpose": "Choose matching Tags and an intent,read exact guidance,then deliberately publish one rule.",
+        "terms": "Merge projection,incoming evidence,legacy templates and confirmed facts stay distinct.",
+        "next_action": "Pick Tags/define supported template,read if needed,Save or Finish an acknowledged rule.",
+        "consequences": "Note save is separate;independent Tag save cannot be undone by cancelling this draft.",
+        "progress": "Real guide-search scope/activity/elapsed and physical return;no new slow-storage qualification.",
+        "completion": "Verified temporary store and saved inventory;known saved locks controls and emits Accepted once.",
+        "recovery": "Resolve notes/search or callback refusal/stale rules;retain correction and deliberately retry without replay.",
+        "primary_action": "Save Automatic/Screening Rule,or Finish Saved Rule after acknowledged publication.",
+        "action_placement": "Existing rule form/optional template editor and footer remain;secondary Help joins existing home.",
+        "action_label_outcome": "Save publishes through owner;Finish/Close acknowledges existing save;proposal-only acceptance is distinct.",
+        "action_reason": "Reuse rules without changing confirmed image facts or silently converting storage authority.",
+        "secondary_distinction": "Help/F1/Library/Find/Save Note cannot invoke rule or Tag save.",
+        "keyboard_scaling": "Focused F1 and Find/Return;both themes normal SegoeUI10 within supported1080p;native scaling/CJK/assistive review open.",
+        "visual_clutter": "One secondary Help;status hidden until refusal/known save;existing mature form/picker hierarchy retained."
+      },
+      "first_run_semantics": "Actual lightweight Rules/RuleEditor/picker and generated stores;late reading and independent Tag callback are explicit component preparations;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-screen",
+      "capture_pins": {
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/dark-screen/01_rule_choices.png": "6f3903ca85a0b12c378b20f9fc6d8309aa0e0278b32295968c6beb95d7a71d43",
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/dark-screen/02_exact_rule_guide.png": "78f1daec133709683c15fcb871cca4da73b7036cb4dc6fd01f26f03a2425336f",
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/dark-screen/03_find_saved_rule.png": "e2c8107ebf732bc3d311882c3d88347515c0ae8eede5e8054effb7284bdf0e25"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal font;source1000x800,actual editor/picker and page within1100x900;shared readers within1080p",
+      "answers": {
+        "purpose": "Choose matching Tags and an intent,read exact guidance,then deliberately publish one rule.",
+        "terms": "Merge projection,incoming evidence,legacy templates and confirmed facts stay distinct.",
+        "next_action": "Pick Tags/define supported template,read if needed,Save or Finish an acknowledged rule.",
+        "consequences": "Note save is separate;independent Tag save cannot be undone by cancelling this draft.",
+        "progress": "Real guide-search scope/activity/elapsed and physical return;no new slow-storage qualification.",
+        "completion": "Verified temporary store and saved inventory;known saved locks controls and emits Accepted once.",
+        "recovery": "Resolve notes/search or callback refusal/stale rules;retain correction and deliberately retry without replay.",
+        "primary_action": "Save Automatic/Screening Rule,or Finish Saved Rule after acknowledged publication.",
+        "action_placement": "Existing rule form/optional template editor and footer remain;secondary Help joins existing home.",
+        "action_label_outcome": "Save publishes through owner;Finish/Close acknowledges existing save;proposal-only acceptance is distinct.",
+        "action_reason": "Reuse rules without changing confirmed image facts or silently converting storage authority.",
+        "secondary_distinction": "Help/F1/Library/Find/Save Note cannot invoke rule or Tag save.",
+        "keyboard_scaling": "Focused F1 and Find/Return;both themes normal SegoeUI10 within supported1080p;native scaling/CJK/assistive review open.",
+        "visual_clutter": "One secondary Help;status hidden until refusal/known save;existing mature form/picker hierarchy retained."
+      },
+      "first_run_semantics": "Actual lightweight Rules/RuleEditor/picker and generated stores;late reading and independent Tag callback are explicit component preparations;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-search",
+      "capture_pins": {
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/dark-search/01_wait_for_physical_search_return.png": "7d50334940ab4b1ef1e0a8cba19990c7eaae0b83478500ff95acd3b8abfe68b2"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal font;source1000x800,actual editor/picker and page within1100x900;shared readers within1080p",
+      "answers": {
+        "purpose": "Choose matching Tags and an intent,read exact guidance,then deliberately publish one rule.",
+        "terms": "Merge projection,incoming evidence,legacy templates and confirmed facts stay distinct.",
+        "next_action": "Pick Tags/define supported template,read if needed,Save or Finish an acknowledged rule.",
+        "consequences": "Note save is separate;independent Tag save cannot be undone by cancelling this draft.",
+        "progress": "Real guide-search scope/activity/elapsed and physical return;no new slow-storage qualification.",
+        "completion": "Verified temporary store and saved inventory;known saved locks controls and emits Accepted once.",
+        "recovery": "Resolve notes/search or callback refusal/stale rules;retain correction and deliberately retry without replay.",
+        "primary_action": "Save Automatic/Screening Rule,or Finish Saved Rule after acknowledged publication.",
+        "action_placement": "Existing rule form/optional template editor and footer remain;secondary Help joins existing home.",
+        "action_label_outcome": "Save publishes through owner;Finish/Close acknowledges existing save;proposal-only acceptance is distinct.",
+        "action_reason": "Reuse rules without changing confirmed image facts or silently converting storage authority.",
+        "secondary_distinction": "Help/F1/Library/Find/Save Note cannot invoke rule or Tag save.",
+        "keyboard_scaling": "Focused F1 and Find/Return;both themes normal SegoeUI10 within supported1080p;native scaling/CJK/assistive review open.",
+        "visual_clutter": "One secondary Help;status hidden until refusal/known save;existing mature form/picker hierarchy retained."
+      },
+      "first_run_semantics": "Actual lightweight Rules/RuleEditor/picker and generated stores;late reading and independent Tag callback are explicit component preparations;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-advanced",
+      "capture_pins": {
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/light-advanced/01_template_review_after_reading.png": "a13e37833f0bcd5693374e5c86d0b5855d48a6771d007a88bec0d116782d9e76"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal font;source1000x800,actual editor/picker and page within1100x900;shared readers within1080p",
+      "answers": {
+        "purpose": "Choose matching Tags and an intent,read exact guidance,then deliberately publish one rule.",
+        "terms": "Merge projection,incoming evidence,legacy templates and confirmed facts stay distinct.",
+        "next_action": "Pick Tags/define supported template,read if needed,Save or Finish an acknowledged rule.",
+        "consequences": "Note save is separate;independent Tag save cannot be undone by cancelling this draft.",
+        "progress": "Real guide-search scope/activity/elapsed and physical return;no new slow-storage qualification.",
+        "completion": "Verified temporary store and saved inventory;known saved locks controls and emits Accepted once.",
+        "recovery": "Resolve notes/search or callback refusal/stale rules;retain correction and deliberately retry without replay.",
+        "primary_action": "Save Automatic/Screening Rule,or Finish Saved Rule after acknowledged publication.",
+        "action_placement": "Existing rule form/optional template editor and footer remain;secondary Help joins existing home.",
+        "action_label_outcome": "Save publishes through owner;Finish/Close acknowledges existing save;proposal-only acceptance is distinct.",
+        "action_reason": "Reuse rules without changing confirmed image facts or silently converting storage authority.",
+        "secondary_distinction": "Help/F1/Library/Find/Save Note cannot invoke rule or Tag save.",
+        "keyboard_scaling": "Focused F1 and Find/Return;both themes normal SegoeUI10 within supported1080p;native scaling/CJK/assistive review open.",
+        "visual_clutter": "One secondary Help;status hidden until refusal/known save;existing mature form/picker hierarchy retained."
+      },
+      "first_run_semantics": "Actual lightweight Rules/RuleEditor/picker and generated stores;late reading and independent Tag callback are explicit component preparations;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-merge",
+      "capture_pins": {
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/light-merge/01_rule_choices.png": "57b44eac34b232e38a9f279ef7f77e1603ebf73b781e7ebf3de6012391d6e605",
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/light-merge/02_exact_rule_guide.png": "d28942fe3f67ae05e80e3059f617de51a0a79b9060794b193ca498adcff6cf2b",
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/light-merge/03_find_saved_rule.png": "42f2e3290c400ecc5020dc9be7609ab9cc02a44ace3b939b08094c47e5977a8a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal font;source1000x800,actual editor/picker and page within1100x900;shared readers within1080p",
+      "answers": {
+        "purpose": "Choose matching Tags and an intent,read exact guidance,then deliberately publish one rule.",
+        "terms": "Merge projection,incoming evidence,legacy templates and confirmed facts stay distinct.",
+        "next_action": "Pick Tags/define supported template,read if needed,Save or Finish an acknowledged rule.",
+        "consequences": "Note save is separate;independent Tag save cannot be undone by cancelling this draft.",
+        "progress": "Real guide-search scope/activity/elapsed and physical return;no new slow-storage qualification.",
+        "completion": "Verified temporary store and saved inventory;known saved locks controls and emits Accepted once.",
+        "recovery": "Resolve notes/search or callback refusal/stale rules;retain correction and deliberately retry without replay.",
+        "primary_action": "Save Automatic/Screening Rule,or Finish Saved Rule after acknowledged publication.",
+        "action_placement": "Existing rule form/optional template editor and footer remain;secondary Help joins existing home.",
+        "action_label_outcome": "Save publishes through owner;Finish/Close acknowledges existing save;proposal-only acceptance is distinct.",
+        "action_reason": "Reuse rules without changing confirmed image facts or silently converting storage authority.",
+        "secondary_distinction": "Help/F1/Library/Find/Save Note cannot invoke rule or Tag save.",
+        "keyboard_scaling": "Focused F1 and Find/Return;both themes normal SegoeUI10 within supported1080p;native scaling/CJK/assistive review open.",
+        "visual_clutter": "One secondary Help;status hidden until refusal/known save;existing mature form/picker hierarchy retained."
+      },
+      "first_run_semantics": "Actual lightweight Rules/RuleEditor/picker and generated stores;late reading and independent Tag callback are explicit component preparations;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-note",
+      "capture_pins": {
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/light-note/01_failed_note_retained.png": "3addc5478bee91c8d010768317690203d7d3627afa250829359b85c48ad4ddd0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal font;source1000x800,actual editor/picker and page within1100x900;shared readers within1080p",
+      "answers": {
+        "purpose": "Choose matching Tags and an intent,read exact guidance,then deliberately publish one rule.",
+        "terms": "Merge projection,incoming evidence,legacy templates and confirmed facts stay distinct.",
+        "next_action": "Pick Tags/define supported template,read if needed,Save or Finish an acknowledged rule.",
+        "consequences": "Note save is separate;independent Tag save cannot be undone by cancelling this draft.",
+        "progress": "Real guide-search scope/activity/elapsed and physical return;no new slow-storage qualification.",
+        "completion": "Verified temporary store and saved inventory;known saved locks controls and emits Accepted once.",
+        "recovery": "Resolve notes/search or callback refusal/stale rules;retain correction and deliberately retry without replay.",
+        "primary_action": "Save Automatic/Screening Rule,or Finish Saved Rule after acknowledged publication.",
+        "action_placement": "Existing rule form/optional template editor and footer remain;secondary Help joins existing home.",
+        "action_label_outcome": "Save publishes through owner;Finish/Close acknowledges existing save;proposal-only acceptance is distinct.",
+        "action_reason": "Reuse rules without changing confirmed image facts or silently converting storage authority.",
+        "secondary_distinction": "Help/F1/Library/Find/Save Note cannot invoke rule or Tag save.",
+        "keyboard_scaling": "Focused F1 and Find/Return;both themes normal SegoeUI10 within supported1080p;native scaling/CJK/assistive review open.",
+        "visual_clutter": "One secondary Help;status hidden until refusal/known save;existing mature form/picker hierarchy retained."
+      },
+      "first_run_semantics": "Actual lightweight Rules/RuleEditor/picker and generated stores;late reading and independent Tag callback are explicit component preparations;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-saved",
+      "capture_pins": {
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/light-saved/01_known_saved_controls_locked.png": "2ffeadce4c9e57244d139756bdaac11ed9de9017bc7a866bd32bb14ad7929cd8"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal font;source1000x800,actual editor/picker and page within1100x900;shared readers within1080p",
+      "answers": {
+        "purpose": "Choose matching Tags and an intent,read exact guidance,then deliberately publish one rule.",
+        "terms": "Merge projection,incoming evidence,legacy templates and confirmed facts stay distinct.",
+        "next_action": "Pick Tags/define supported template,read if needed,Save or Finish an acknowledged rule.",
+        "consequences": "Note save is separate;independent Tag save cannot be undone by cancelling this draft.",
+        "progress": "Real guide-search scope/activity/elapsed and physical return;no new slow-storage qualification.",
+        "completion": "Verified temporary store and saved inventory;known saved locks controls and emits Accepted once.",
+        "recovery": "Resolve notes/search or callback refusal/stale rules;retain correction and deliberately retry without replay.",
+        "primary_action": "Save Automatic/Screening Rule,or Finish Saved Rule after acknowledged publication.",
+        "action_placement": "Existing rule form/optional template editor and footer remain;secondary Help joins existing home.",
+        "action_label_outcome": "Save publishes through owner;Finish/Close acknowledges existing save;proposal-only acceptance is distinct.",
+        "action_reason": "Reuse rules without changing confirmed image facts or silently converting storage authority.",
+        "secondary_distinction": "Help/F1/Library/Find/Save Note cannot invoke rule or Tag save.",
+        "keyboard_scaling": "Focused F1 and Find/Return;both themes normal SegoeUI10 within supported1080p;native scaling/CJK/assistive review open.",
+        "visual_clutter": "One secondary Help;status hidden until refusal/known save;existing mature form/picker hierarchy retained."
+      },
+      "first_run_semantics": "Actual lightweight Rules/RuleEditor/picker and generated stores;late reading and independent Tag callback are explicit component preparations;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-screen",
+      "capture_pins": {
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/light-screen/01_rule_choices.png": "506499277932a0e174220ac631712fd8440827f5ec371ad2308b0e882d9911bc",
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/light-screen/02_exact_rule_guide.png": "d28942fe3f67ae05e80e3059f617de51a0a79b9060794b193ca498adcff6cf2b",
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/light-screen/03_find_saved_rule.png": "42f2e3290c400ecc5020dc9be7609ab9cc02a44ace3b939b08094c47e5977a8a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal font;source1000x800,actual editor/picker and page within1100x900;shared readers within1080p",
+      "answers": {
+        "purpose": "Choose matching Tags and an intent,read exact guidance,then deliberately publish one rule.",
+        "terms": "Merge projection,incoming evidence,legacy templates and confirmed facts stay distinct.",
+        "next_action": "Pick Tags/define supported template,read if needed,Save or Finish an acknowledged rule.",
+        "consequences": "Note save is separate;independent Tag save cannot be undone by cancelling this draft.",
+        "progress": "Real guide-search scope/activity/elapsed and physical return;no new slow-storage qualification.",
+        "completion": "Verified temporary store and saved inventory;known saved locks controls and emits Accepted once.",
+        "recovery": "Resolve notes/search or callback refusal/stale rules;retain correction and deliberately retry without replay.",
+        "primary_action": "Save Automatic/Screening Rule,or Finish Saved Rule after acknowledged publication.",
+        "action_placement": "Existing rule form/optional template editor and footer remain;secondary Help joins existing home.",
+        "action_label_outcome": "Save publishes through owner;Finish/Close acknowledges existing save;proposal-only acceptance is distinct.",
+        "action_reason": "Reuse rules without changing confirmed image facts or silently converting storage authority.",
+        "secondary_distinction": "Help/F1/Library/Find/Save Note cannot invoke rule or Tag save.",
+        "keyboard_scaling": "Focused F1 and Find/Return;both themes normal SegoeUI10 within supported1080p;native scaling/CJK/assistive review open.",
+        "visual_clutter": "One secondary Help;status hidden until refusal/known save;existing mature form/picker hierarchy retained."
+      },
+      "first_run_semantics": "Actual lightweight Rules/RuleEditor/picker and generated stores;late reading and independent Tag callback are explicit component preparations;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-search",
+      "capture_pins": {
+        ".tmp/lrn-full/rule-editor-g24a/captures-03/light-search/01_wait_for_physical_search_return.png": "ef80a6de6e0579cee6f079bb060f06f46790042cbe64b7db543968dcb2a42f77"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal font;source1000x800,actual editor/picker and page within1100x900;shared readers within1080p",
+      "answers": {
+        "purpose": "Choose matching Tags and an intent,read exact guidance,then deliberately publish one rule.",
+        "terms": "Merge projection,incoming evidence,legacy templates and confirmed facts stay distinct.",
+        "next_action": "Pick Tags/define supported template,read if needed,Save or Finish an acknowledged rule.",
+        "consequences": "Note save is separate;independent Tag save cannot be undone by cancelling this draft.",
+        "progress": "Real guide-search scope/activity/elapsed and physical return;no new slow-storage qualification.",
+        "completion": "Verified temporary store and saved inventory;known saved locks controls and emits Accepted once.",
+        "recovery": "Resolve notes/search or callback refusal/stale rules;retain correction and deliberately retry without replay.",
+        "primary_action": "Save Automatic/Screening Rule,or Finish Saved Rule after acknowledged publication.",
+        "action_placement": "Existing rule form/optional template editor and footer remain;secondary Help joins existing home.",
+        "action_label_outcome": "Save publishes through owner;Finish/Close acknowledges existing save;proposal-only acceptance is distinct.",
+        "action_reason": "Reuse rules without changing confirmed image facts or silently converting storage authority.",
+        "secondary_distinction": "Help/F1/Library/Find/Save Note cannot invoke rule or Tag save.",
+        "keyboard_scaling": "Focused F1 and Find/Return;both themes normal SegoeUI10 within supported1080p;native scaling/CJK/assistive review open.",
+        "visual_clutter": "One secondary Help;status hidden until refusal/known save;existing mature form/picker hierarchy retained."
+      },
+      "first_run_semantics": "Actual lightweight Rules/RuleEditor/picker and generated stores;late reading and independent Tag callback are explicit component preparations;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-page",
+      "capture_pins": {
+        ".tmp/lrn-full/rule-editor-g24a/captures-04/dark-page/01_exact_tag_picker.png": "a104f367d18633d891d787e472e327eaca31e941b5f99b6ac8ede1ff586f08da",
+        ".tmp/lrn-full/rule-editor-g24a/captures-04/dark-page/01_guided_screening_after_reading.png": "a256d301a353e0b3d2fc60a34a072cb639f8852ba8f373ec02803b3242fb98ca",
+        ".tmp/lrn-full/rule-editor-g24a/captures-04/dark-page/02_saved_screening_rule_inventory.png": "4447be0cc3ec43cc78a7a2de569ec7e02d172789f4b4a8049d178cbc174565c9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal font;source1000x800,actual editor/picker and page within1100x900;shared readers within1080p",
+      "answers": {
+        "purpose": "Choose matching Tags and an intent,read exact guidance,then deliberately publish one rule.",
+        "terms": "Merge projection,incoming evidence,legacy templates and confirmed facts stay distinct.",
+        "next_action": "Pick Tags/define supported template,read if needed,Save or Finish an acknowledged rule.",
+        "consequences": "Note save is separate;independent Tag save cannot be undone by cancelling this draft.",
+        "progress": "Real guide-search scope/activity/elapsed and physical return;no new slow-storage qualification.",
+        "completion": "Verified temporary store and saved inventory;known saved locks controls and emits Accepted once.",
+        "recovery": "Resolve notes/search or callback refusal/stale rules;retain correction and deliberately retry without replay.",
+        "primary_action": "Save Automatic/Screening Rule,or Finish Saved Rule after acknowledged publication.",
+        "action_placement": "Existing rule form/optional template editor and footer remain;secondary Help joins existing home.",
+        "action_label_outcome": "Save publishes through owner;Finish/Close acknowledges existing save;proposal-only acceptance is distinct.",
+        "action_reason": "Reuse rules without changing confirmed image facts or silently converting storage authority.",
+        "secondary_distinction": "Help/F1/Library/Find/Save Note cannot invoke rule or Tag save.",
+        "keyboard_scaling": "Focused F1 and Find/Return;both themes normal SegoeUI10 within supported1080p;native scaling/CJK/assistive review open.",
+        "visual_clutter": "One secondary Help;status hidden until refusal/known save;existing mature form/picker hierarchy retained."
+      },
+      "first_run_semantics": "Actual lightweight Rules/RuleEditor/picker and generated stores;late reading and independent Tag callback are explicit component preparations;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-page",
+      "capture_pins": {
+        ".tmp/lrn-full/rule-editor-g24a/captures-04/light-page/01_exact_tag_picker.png": "4dde8d70d6e6623b6197a315559d2e693f00aa3344c105f0264cec6ef3f53e9e",
+        ".tmp/lrn-full/rule-editor-g24a/captures-04/light-page/01_guided_screening_after_reading.png": "64dd3f46454462ea640dec6d1cbc3922129e7cf8b4c115bc2be81a888ef10bf2",
+        ".tmp/lrn-full/rule-editor-g24a/captures-04/light-page/02_saved_screening_rule_inventory.png": "ea93bb30507ca9c3f354125df2cc0f66a00e8985b6370fb8eff27495ecf3188b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal font;source1000x800,actual editor/picker and page within1100x900;shared readers within1080p",
+      "answers": {
+        "purpose": "Choose matching Tags and an intent,read exact guidance,then deliberately publish one rule.",
+        "terms": "Merge projection,incoming evidence,legacy templates and confirmed facts stay distinct.",
+        "next_action": "Pick Tags/define supported template,read if needed,Save or Finish an acknowledged rule.",
+        "consequences": "Note save is separate;independent Tag save cannot be undone by cancelling this draft.",
+        "progress": "Real guide-search scope/activity/elapsed and physical return;no new slow-storage qualification.",
+        "completion": "Verified temporary store and saved inventory;known saved locks controls and emits Accepted once.",
+        "recovery": "Resolve notes/search or callback refusal/stale rules;retain correction and deliberately retry without replay.",
+        "primary_action": "Save Automatic/Screening Rule,or Finish Saved Rule after acknowledged publication.",
+        "action_placement": "Existing rule form/optional template editor and footer remain;secondary Help joins existing home.",
+        "action_label_outcome": "Save publishes through owner;Finish/Close acknowledges existing save;proposal-only acceptance is distinct.",
+        "action_reason": "Reuse rules without changing confirmed image facts or silently converting storage authority.",
+        "secondary_distinction": "Help/F1/Library/Find/Save Note cannot invoke rule or Tag save.",
+        "keyboard_scaling": "Focused F1 and Find/Return;both themes normal SegoeUI10 within supported1080p;native scaling/CJK/assistive review open.",
+        "visual_clutter": "One secondary Help;status hidden until refusal/known save;existing mature form/picker hierarchy retained."
+      },
+      "first_run_semantics": "Actual lightweight Rules/RuleEditor/picker and generated stores;late reading and independent Tag callback are explicit component preparations;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Stock search activity and explicit closing-after-return state captured",
+      "phase_scope_before_wait": "All local guides,not rule execution",
+      "elapsed_evidence": "Source monotonic search timer0s captured during held worker",
+      "activity_evidence": "Unchanged stock activity shown;real worker held until explicit release",
+      "responsiveness": "tests/test_learning_rule_editor_ui.py::test_failed_note_and_real_search_drain_need_explicit_retry",
+      "cancellation": "tests/test_learning_rule_editor_ui.py::test_failed_note_and_real_search_drain_need_explicit_retry",
+      "failure_retry": "tests/test_learning_rule_editor_ui.py::test_failed_note_and_real_search_drain_need_explicit_retry",
+      "completion": "tests/test_learning_rule_editor_ui.py::test_failed_note_and_real_search_drain_need_explicit_retry"
+    },
+    {
+      "name": "light-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Stock search activity and explicit closing-after-return state captured",
+      "phase_scope_before_wait": "All local guides,not rule execution",
+      "elapsed_evidence": "Source monotonic search timer0s captured during held worker",
+      "activity_evidence": "Unchanged stock activity shown;real worker held until explicit release",
+      "responsiveness": "tests/test_learning_rule_editor_ui.py::test_failed_note_and_real_search_drain_need_explicit_retry",
+      "cancellation": "tests/test_learning_rule_editor_ui.py::test_failed_note_and_real_search_drain_need_explicit_retry",
+      "failure_retry": "tests/test_learning_rule_editor_ui.py::test_failed_note_and_real_search_drain_need_explicit_retry",
+      "completion": "tests/test_learning_rule_editor_ui.py::test_failed_note_and_real_search_drain_need_explicit_retry"
+    }
+  ],
+  "untested_states": [
+    "Actual user rules/images/native paired conversion,Root/Reader and real independent missing-Tag entry unexecuted",
+    "Native DPI/CJK/accessibility/independent novice and package remain open;slow synchronous storage responsiveness not qualified",
+    "FullLRN/G/H/context/source/private completeness/export/deploy/push/CI incomplete;C3A/G16 held"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator primary source/editorial and visual heuristic;no independent novice study",
+    "finding": "Accept frozen G24A temporary rule reading/callback/save scope only;fullLRN/native/package remain incomplete",
+    "report_pins": {
+      "docs/patches/LRN-01G24A-review.md": "ffee48e0a8986d8b1200900b8327bf84571ca1ce5fb3d0ae52917272a04723df"
+    },
+    "reviewed_pins_sha256": "4e6dc2e7b82347cca7d9f0e6f194a8a53884f189dd37049f1516e4dd5495d7c7"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G24A-execution.json": "fd9569f067f20ce8e7fbeadd8ae6e919be565d2c8f40a51ef73c9837898d245c"
+  }
+}

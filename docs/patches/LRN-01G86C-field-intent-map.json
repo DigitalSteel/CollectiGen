@@ -1,0 +1,495 @@
+{
+  "owner": "LRN-01G86C",
+  "phase": "Next source implementation boundary; not evaluated",
+  "source": "qt_app/knowledge_page.py",
+  "source_sha256": "7197278b700a5f832b162a2ea0e0d401216f40b407a34551b861a999688642da",
+  "panel_owner": "KnowledgePage._build_tags",
+  "connections": [
+    {
+      "signal": "self.tag_search.textChanged",
+      "handlers": [
+        "lambda *_: self._tag_search_timer.start()"
+      ],
+      "line": 2664
+    },
+    {
+      "signal": "self.tag_load_more_button.clicked",
+      "handlers": [
+        "self.tag_model.fetch_more"
+      ],
+      "line": 2670
+    },
+    {
+      "signal": "self.tag_change_category_button.clicked",
+      "handlers": [
+        "self.change_selected_tag_categories"
+      ],
+      "line": 2672
+    },
+    {
+      "signal": "self.tag_actions_menu.aboutToShow",
+      "handlers": [
+        "self._refresh_tag_actions_menu"
+      ],
+      "line": 2673
+    },
+    {
+      "signal": "self.tag_list.selectionModel().currentChanged",
+      "handlers": [
+        "self.show_tag"
+      ],
+      "line": 2678
+    },
+    {
+      "signal": "self.tag_list.selectionModel().selectionChanged",
+      "handlers": [
+        "self._tag_selection_changed"
+      ],
+      "line": 2678
+    },
+    {
+      "signal": "self.tag_list.customContextMenuRequested",
+      "handlers": [
+        "self.show_tag_context_menu"
+      ],
+      "line": 2679
+    },
+    {
+      "signal": "self.tag_model.counts_changed",
+      "handlers": [
+        "self._update_tag_result_counts"
+      ],
+      "line": 2680
+    },
+    {
+      "signal": "self.tag_make_category_base.clicked",
+      "handlers": [
+        "self._make_current_tag_category_base"
+      ],
+      "line": 2699
+    },
+    {
+      "signal": "self.tag_broader_review_button.clicked",
+      "handlers": [
+        "self._review_current_tag_broader"
+      ],
+      "line": 2704
+    },
+    {
+      "signal": "provenance_details.clicked",
+      "handlers": [
+        "self.view_tag_provenance"
+      ],
+      "line": 2718
+    },
+    {
+      "signal": "self.tag_editor_tabs.currentChanged",
+      "handlers": [
+        "lambda _index: QTimer.singleShot(0, self._reset_tag_editor_scroll)"
+      ],
+      "line": 2723
+    },
+    {
+      "signal": "self.tag_identity_repair_button.clicked",
+      "handlers": [
+        "self._open_character_knowledge"
+      ],
+      "line": 2733
+    },
+    {
+      "signal": "change_tag_order.clicked",
+      "handlers": [
+        "self.show_caption_order"
+      ],
+      "line": 2736
+    },
+    {
+      "signal": "self.tag_meaning_review_button.clicked",
+      "handlers": [
+        "self._review_current_tag_meanings"
+      ],
+      "line": 2748
+    },
+    {
+      "signal": "self.tag_character_creation_action.currentIndexChanged",
+      "handlers": [
+        "self._refresh_character_creation_decision"
+      ],
+      "line": 2776
+    },
+    {
+      "signal": "self.tag_character_creation_existing.currentIndexChanged",
+      "handlers": [
+        "self._refresh_character_creation_decision"
+      ],
+      "line": 2777
+    },
+    {
+      "signal": "self.tag_character_creation_alias.toggled",
+      "handlers": [
+        "self._update_tag_create_dialog_action"
+      ],
+      "line": 2778
+    },
+    {
+      "signal": "self.tag_name.textChanged",
+      "handlers": [
+        "self._refresh_character_creation_alias_only"
+      ],
+      "line": 2779
+    },
+    {
+      "signal": "self.tag_allowed_modifier_editor.changed",
+      "handlers": [
+        "self._tag_reuse_policy_changed"
+      ],
+      "line": 2786
+    },
+    {
+      "signal": "self.tag_reuse_values.clicked",
+      "handlers": [
+        "self._review_tag_value_scopes"
+      ],
+      "line": 2787
+    },
+    {
+      "signal": "self.tag_reuse_inherit.clicked",
+      "handlers": [
+        "self._reset_tag_reuse_policy"
+      ],
+      "line": 2788
+    },
+    {
+      "signal": "self.tag_modifier_compatibility_button.clicked",
+      "handlers": [
+        "self._show_modifier_compatibility_workspace"
+      ],
+      "line": 2790
+    },
+    {
+      "signal": "self.tag_modifier_compatibility_undo.clicked",
+      "handlers": [
+        "self._undo_last_modifier_compatibility_batch"
+      ],
+      "line": 2791
+    },
+    {
+      "signal": "self.tag_manage_constraints.clicked",
+      "handlers": [
+        "self._open_tag_conflict_rules"
+      ],
+      "line": 2815
+    },
+    {
+      "signal": "manage_relationships.clicked",
+      "handlers": [
+        "lambda: self.show_relationship_workspace()"
+      ],
+      "line": 2817
+    },
+    {
+      "signal": "self.tag_relationship_tasks.currentChanged",
+      "handlers": [
+        "self._show_tag_relationship_task"
+      ],
+      "line": 2846
+    },
+    {
+      "signal": "self.tag_appearance_editor.manage_global_requested",
+      "handlers": [
+        "lambda category_id: self._open_tag_color_workspace(category_id, initial_scope='category')"
+      ],
+      "line": 2858
+    },
+    {
+      "signal": "self.tag_identity_link_existing.clicked",
+      "handlers": [
+        "self._link_tag_identity"
+      ],
+      "line": 2868
+    },
+    {
+      "signal": "self.tag_identity_create_source.clicked",
+      "handlers": [
+        "lambda: self._create_tag_identity('Series')"
+      ],
+      "line": 2872
+    },
+    {
+      "signal": "self.tag_identity_create_character.clicked",
+      "handlers": [
+        "lambda: self._create_tag_identity('Characters')"
+      ],
+      "line": 2872
+    },
+    {
+      "signal": "self.tag_identity_create_outfit.clicked",
+      "handlers": [
+        "lambda: self._create_tag_identity('Outfits')"
+      ],
+      "line": 2872
+    },
+    {
+      "signal": "self.tag_identity_suggest_setup.clicked",
+      "handlers": [
+        "self._suggest_tag_identity_setup"
+      ],
+      "line": 2881
+    },
+    {
+      "signal": "self.tag_identity_tree.currentItemChanged",
+      "handlers": [
+        "self._show_tag_identity_details"
+      ],
+      "line": 2886
+    },
+    {
+      "signal": "self.tag_editor_tabs.currentChanged",
+      "handlers": [
+        "self._character_knowledge_tab_changed"
+      ],
+      "line": 2887
+    },
+    {
+      "signal": "self.tag_new_button.clicked",
+      "handlers": [
+        "self.new_tag"
+      ],
+      "line": 2888
+    },
+    {
+      "signal": "self.tag_create_button.clicked",
+      "handlers": [
+        "self.save_tag"
+      ],
+      "line": 2890
+    },
+    {
+      "signal": "self.tag_gallery.visible_paths_changed",
+      "handlers": [
+        "self.gallery_status.request"
+      ],
+      "line": 2897
+    },
+    {
+      "signal": "self.tag_gallery.visible_paths_changed",
+      "handlers": [
+        "self.content_ratings_requested.emit"
+      ],
+      "line": 2898
+    },
+    {
+      "signal": "self.gallery_status.updated",
+      "handlers": [
+        "self.tag_gallery.refresh_cards"
+      ],
+      "line": 2899
+    },
+    {
+      "signal": "self.tag_gallery.edit_requested",
+      "handlers": [
+        "self.edit_image_data"
+      ],
+      "line": 2900
+    },
+    {
+      "signal": "self.tag_gallery.force_ai_requested",
+      "handlers": [
+        "self.force_ai_requested"
+      ],
+      "line": 2900
+    },
+    {
+      "signal": "self.tag_gallery.open_dataset_requested",
+      "handlers": [
+        "lambda: self.show_dataset_tag.emit(self.tag_name.text().strip()) if self.tag_name.text().strip() else None"
+      ],
+      "line": 2901
+    },
+    {
+      "signal": "self.tag_filter.currentIndexChanged",
+      "handlers": [
+        "self.refresh_tags"
+      ],
+      "line": 2905
+    },
+    {
+      "signal": "self.tag_order_filter.currentIndexChanged",
+      "handlers": [
+        "self.refresh_tags"
+      ],
+      "line": 2905
+    },
+    {
+      "signal": "self.tag_category.currentIndexChanged",
+      "handlers": [
+        "self._suggest_order_group"
+      ],
+      "line": 2905
+    },
+    {
+      "signal": "self.tag_category.currentIndexChanged",
+      "handlers": [
+        "self._refresh_tag_inheritance"
+      ],
+      "line": 2905
+    },
+    {
+      "signal": "self.tag_category.currentIndexChanged",
+      "handlers": [
+        "self._refresh_tag_semantic_role"
+      ],
+      "line": 2905
+    },
+    {
+      "signal": "self.tag_name.textEdited",
+      "handlers": [
+        "self._queue_tag_name_save"
+      ],
+      "line": 2906
+    },
+    {
+      "signal": "self.tag_name.editingFinished",
+      "handlers": [
+        "self._flush_tag_save"
+      ],
+      "line": 2907
+    },
+    {
+      "signal": "self.tag_content_flags.textEdited",
+      "handlers": [
+        "self._queue_tag_save"
+      ],
+      "line": 2908
+    },
+    {
+      "signal": "self.tag_content_flags.editingFinished",
+      "handlers": [
+        "self._flush_tag_save"
+      ],
+      "line": 2909
+    },
+    {
+      "signal": "self.tag_category.lineEdit().textEdited",
+      "handlers": [
+        "self._queue_tag_save"
+      ],
+      "line": 2910
+    },
+    {
+      "signal": "self.tag_category.lineEdit().editingFinished",
+      "handlers": [
+        "self._flush_tag_save"
+      ],
+      "line": 2910
+    },
+    {
+      "signal": "self.tag_category.activated",
+      "handlers": [
+        "self._save_tag_control_change"
+      ],
+      "line": 2910
+    },
+    {
+      "signal": "self.tag_aliases.changed",
+      "handlers": [
+        "lambda *_: self._tag_relationship_changed('aliases')"
+      ],
+      "line": 2911
+    },
+    {
+      "signal": "self.tag_parent.changed",
+      "handlers": [
+        "lambda *_: self._tag_relationship_changed('parent')"
+      ],
+      "line": 2911
+    },
+    {
+      "signal": "self.tag_attributes.changed",
+      "handlers": [
+        "lambda *_: self._tag_relationship_changed('attributes')"
+      ],
+      "line": 2911
+    },
+    {
+      "signal": "self.tag_implies.changed",
+      "handlers": [
+        "lambda *_: self._tag_relationship_changed('implies')"
+      ],
+      "line": 2911
+    },
+    {
+      "signal": "self.tag_sensitivity.activated",
+      "handlers": [
+        "self._refresh_tag_inheritance"
+      ],
+      "line": 2913
+    },
+    {
+      "signal": "self.tag_sensitivity.activated",
+      "handlers": [
+        "self._save_tag_control_change"
+      ],
+      "line": 2913
+    },
+    {
+      "signal": "self.tag_order_group.activated",
+      "handlers": [
+        "self._mark_tag_ordering_edited"
+      ],
+      "line": 2914
+    },
+    {
+      "signal": "self.tag_order_group.activated",
+      "handlers": [
+        "self._save_tag_control_change"
+      ],
+      "line": 2914
+    },
+    {
+      "signal": "self.tag_priority.editingFinished",
+      "handlers": [
+        "self._mark_tag_ordering_edited"
+      ],
+      "line": 2915
+    },
+    {
+      "signal": "self.tag_priority.editingFinished",
+      "handlers": [
+        "self._save_tag_control_change"
+      ],
+      "line": 2915
+    },
+    {
+      "signal": "self.tag_notes.textChanged",
+      "handlers": [
+        "self._queue_tag_notes_save"
+      ],
+      "line": 2916
+    },
+    {
+      "signal": "self.tag_notes.editingFinished",
+      "handlers": [
+        "self._flush_tag_save"
+      ],
+      "line": 2917
+    },
+    {
+      "signal": "editor.edit_requested",
+      "handlers": [
+        "self._navigate_tag_reference"
+      ],
+      "line": 2912
+    }
+  ],
+  "embedded_owner": "KnowledgePage._set_tag_identity_inline_editor -> CharacterRecordEditorDialog(embedded=True)",
+  "exact_remaining_entries": [
+    "KnowledgePage._flush_inline_character_editor",
+    "CharacterRecordEditorDialog._queue_save",
+    "CharacterRecordEditorDialog._flush",
+    "CharacterRecordEditorDialog._autosave",
+    "CharacterRecordEditorDialog._instruction_allowed"
+  ],
+  "acceptance": "Original real panel/embedded editor over synthetic stores, with fresh edit/automatic-save intent, explicit Save/Discard, already-admitted returns, parent reading/currentness, failure/retry and teardown distinguished. No article-only or synthetic-panel substitute.",
+  "exclusions": "No actual native/catalog/identity/image/default/private work, resets, probes, Root/Reader, C3A or retained fixtures. New source finding is not actual-write evidence."
+}

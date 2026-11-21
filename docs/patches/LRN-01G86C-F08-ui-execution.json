@@ -1,0 +1,31 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "bd16e23cab8cae2476bcd628761c1a328c51f3de89190d2454e8a970cd7443ec",
+  "runner": ".tmp/lrn-f08/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-f08/final-validation-20261102T191628Z/captures/light-series/01_saved_after_tag_discard.png": "de8e686f789621324ab85f6e4e512159c0077dad635d5cbf744ea76c91271693",
+    ".tmp/lrn-f08/final-validation-20261102T191628Z/captures/dark-series/01_saved_after_tag_discard.png": "8f67c629d86874e50a80e125e2851c21bb44d0d332f46a70a51a346b8ed67598",
+    ".tmp/lrn-f08/final-validation-20261102T191628Z/captures/light-character/01_saved_after_tag_discard.png": "2bdd557aafde7014101a64cdf16466f5ca170165ec3552485d7c32c615349a53",
+    ".tmp/lrn-f08/final-validation-20261102T191628Z/captures/dark-character/01_saved_after_tag_discard.png": "1349bf43300f0fa630c66a9aa39dcce94cfe45e3026fd8cef713640e1c6c78a8",
+    ".tmp/lrn-f08/final-validation-20261102T191628Z/captures/light-outfit/01_saved_after_tag_discard.png": "1d3892fc6e0bbb2f544d609aafa3e60fbb27061c4280c4ec337d4577d0f413a6",
+    ".tmp/lrn-f08/final-validation-20261102T191628Z/captures/dark-outfit/01_saved_after_tag_discard.png": "0a72afca69814989f3920be359d10c7ea622fa392225bd5021124374c086f857",
+    ".tmp/lrn-f08/final-validation-20261102T191628Z/captures/light-character/00_saving.png": "174614e1c2f8beab107758ecd589956c5a19556de84430403543513916564124",
+    ".tmp/lrn-f08/final-validation-20261102T191628Z/captures/dark-character/00_saving.png": "757d531ef7951c2c16545cd5010f572de428061b82ac313b349ee151ff8b1588"
+  },
+  "result_pins": {
+    ".tmp/lrn-f08/final-validation-20261102T191628Z/junit.xml": "212d9557fd30f3d8129e718d1022183ee5f7190a28be023f56a7c4b9569eac5b"
+  },
+  "tests": [
+    "tests/test_learning_character_independent_save_ui.py::test_original_embedded_save_survives_tag_discard",
+    "tests/test_learning_character_independent_save_ui.py::test_parent_reading_refusal_retains_character_draft",
+    "tests/test_learning_character_independent_save_ui.py::test_invalid_character_draft_does_not_overwrite_store",
+    "tests/test_learning_character_independent_save_ui.py::test_stale_character_store_is_not_overwritten"
+  ],
+  "runs": [
+    ".tmp/lrn-f08/final-validation-20261102T191428Z/run.json",
+    ".tmp/lrn-f08/final-validation-20261102T191531Z/run.json",
+    ".tmp/lrn-f08/final-validation-20261102T191628Z/run.json"
+  ],
+  "reuse": "Nine final distinct passes; two failed harness attempts retained, no prior passing campaigns repeated."
+}

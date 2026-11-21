@@ -1,0 +1,75 @@
+--- a/qt_app/joy_quality_dialog.py
++++ b/qt_app/joy_quality_dialog.py
+@@ -21,0 +22,2 @@
++from .components import ContextHelpButton
++from .help_content import section_help
+@@ -211,0 +214,4 @@
++        self.help_button = ContextHelpButton("Compare Caption Quality",
++            section_help("caption-quality-review"), self,
++            learning_context="caption-quality-review", focus_scope=self)
++        buttons.addButton(self.help_button, QDialogButtonBox.HelpRole)
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -321,0 +322,3 @@
++CAPTION_QUALITY_REVIEW_HELP = "## Compare captions that are already available\n\n**Compare Caption Quality** displays an existing, temporary comparison. Reading this guide does not start or repeat caption generation. Look at the image and compare the visible accuracy, wording and useful detail in **Caption A** and **Caption B** before revealing their attribution. A confident or longer caption is not necessarily more accurate. Do not treat an unsupported detail as an image fact.\n\nA and B are display positions, not quality rankings. The order can differ between samples. **Previous** and **Next** preserve each sample's order and reveal state while this window remains open. Revealing one sample does not reveal the next one.\n\n## Check which controlled comparison you are reviewing\n\nIn a **memory-mode comparison**, the instructions describe the same saved model, instructions, beam count and length controls with **Full BF16** versus **4-bit NF4** memory modes. Choose **Reveal Modes** to show the mode beside each caption for the current sample. A memory-mode label does not establish output quality or prove that another task will fit in memory.\n\nIn a **token-limit comparison**, both captions use the same saved model, instructions, beam count and 4-bit NF4 mode; the generated-token ceiling differs. Choose **Reveal Limits** to show the configured limit beside each caption. Tokens are pieces of text, so a token ceiling is not a sentence or word count. A larger ceiling allows more generated text; it does not guarantee useful extra detail or better accuracy.\n\nUse the **Controlled settings** summary and the displayed comparison kind to understand what was compared. This review does not rerun the comparison or independently verify its supplied results. If the setup does not match your intended question, close the review and revisit that setup deliberately. Reading or revealing does not change a saved model or its settings.\n\n## Keep observation separate from saved decisions\n\nThis window has no quality-score, preference-save or aggregate-copy action. **Reveal Modes** and **Reveal Limits** only expose attribution. They do not select a winning configuration, change a model, approve descriptions into Image Knowledge or rewrite training captions. Compare usefulness for the selected examples without treating one small comparison as a universal model-quality result.\n\nThe separate installed-AI result review has rating and **Copy Summary** controls. Those controls are not part of this caption-comparison window. Use each workflow for its own goal rather than assuming that closing or revealing saves a decision.\n\n## Close temporary review deliberately\n\nA successful **Close** clears this dialog's owned sample paths, captions, attribution labels, preview references and reveal state. It does not save a preference, quality score, Image Knowledge or model setting. This is not a secure-memory-erasure guarantee.\n\nLearning notes have their own **Save Note** authority. If an unsaved note, failed note save or active local-guide search prevents Close, the comparison remains open with its current sample, captions and reveal state. Resolve the note or wait for the search to return, then explicitly retry Close. An earlier refused Close is not replayed automatically. Reading does not copy captions, image paths or pixels into Learning notes or content automatically.\n\n## Understand privacy capture and source scope\n\nPrivacy capture masks caption text and resets temporary image reveals. Image visibility still follows the configured preview-protection settings; this does not guarantee that every image is hidden. Returning restores the current comparison text, while temporary image reveal stays reset. These actions do not authorize access to Local Only data or sharing private results.\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Fabricated comparison and reading checks do not qualify real caption generation, model quality, memory fit, native Setup, external sharing or installed-package recovery. Model execution and configuration keep their separate authority.\n"
++
++
+@@ -322,0 +326 @@
++    "caption-quality-review": CAPTION_QUALITY_REVIEW_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "caption-quality-review": "learning:caption-quality-review",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "12",
++  "revision": "13",
+@@ -1242,0 +1243,42 @@
++    },
++    {
++      "topic_id": "learning:caption-quality-review",
++      "revision": "1",
++      "title": "Compare blinded captions and reveal their controlled variants",
++      "body": "## Compare captions that are already available\n\n**Compare Caption Quality** displays an existing, temporary comparison. Reading this guide does not start or repeat caption generation. Look at the image and compare the visible accuracy, wording and useful detail in **Caption A** and **Caption B** before revealing their attribution. A confident or longer caption is not necessarily more accurate. Do not treat an unsupported detail as an image fact.\n\nA and B are display positions, not quality rankings. The order can differ between samples. **Previous** and **Next** preserve each sample's order and reveal state while this window remains open. Revealing one sample does not reveal the next one.\n\n## Check which controlled comparison you are reviewing\n\nIn a **memory-mode comparison**, the instructions describe the same saved model, instructions, beam count and length controls with **Full BF16** versus **4-bit NF4** memory modes. Choose **Reveal Modes** to show the mode beside each caption for the current sample. A memory-mode label does not establish output quality or prove that another task will fit in memory.\n\nIn a **token-limit comparison**, both captions use the same saved model, instructions, beam count and 4-bit NF4 mode; the generated-token ceiling differs. Choose **Reveal Limits** to show the configured limit beside each caption. Tokens are pieces of text, so a token ceiling is not a sentence or word count. A larger ceiling allows more generated text; it does not guarantee useful extra detail or better accuracy.\n\nUse the **Controlled settings** summary and the displayed comparison kind to understand what was compared. This review does not rerun the comparison or independently verify its supplied results. If the setup does not match your intended question, close the review and revisit that setup deliberately. Reading or revealing does not change a saved model or its settings.\n\n## Keep observation separate from saved decisions\n\nThis window has no quality-score, preference-save or aggregate-copy action. **Reveal Modes** and **Reveal Limits** only expose attribution. They do not select a winning configuration, change a model, approve descriptions into Image Knowledge or rewrite training captions. Compare usefulness for the selected examples without treating one small comparison as a universal model-quality result.\n\nThe separate installed-AI result review has rating and **Copy Summary** controls. Those controls are not part of this caption-comparison window. Use each workflow for its own goal rather than assuming that closing or revealing saves a decision.\n\n## Close temporary review deliberately\n\nA successful **Close** clears this dialog's owned sample paths, captions, attribution labels, preview references and reveal state. It does not save a preference, quality score, Image Knowledge or model setting. This is not a secure-memory-erasure guarantee.\n\nLearning notes have their own **Save Note** authority. If an unsaved note, failed note save or active local-guide search prevents Close, the comparison remains open with its current sample, captions and reveal state. Resolve the note or wait for the search to return, then explicitly retry Close. An earlier refused Close is not replayed automatically. Reading does not copy captions, image paths or pixels into Learning notes or content automatically.\n\n## Understand privacy capture and source scope\n\nPrivacy capture masks caption text and resets temporary image reveals. Image visibility still follows the configured preview-protection settings; this does not guarantee that every image is hidden. Returning restores the current comparison text, while temporary image reveal stays reset. These actions do not authorize access to Local Only data or sharing private results.\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Fabricated comparison and reading checks do not qualify real caption generation, model quality, memory fit, native Setup, external sharing or installed-package recovery. Model execution and configuration keep their separate authority.\n",
++      "kind": "walkthrough",
++      "source": "qt_app/joy_quality_dialog.py::JoyCaptionQualityDialog; qt_app/pages.py::SetupPage._joy_quality_complete",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-29)",
++      "as_of": "2026-10-29",
++      "synonyms": [
++        "caption quality comparison",
++        "blinded captions",
++        "Reveal Modes",
++        "Reveal Limits",
++        "BF16 NF4",
++        "token ceiling"
++      ],
++      "tags": [
++        "ai",
++        "captions",
++        "review",
++        "privacy"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-29"
++        ]
++      ],
++      "links": [
++        "learning:ai-description-settings",
++        "learning:performance",
++        "learning:ai-baseline-review",
++        "learning:safety"
++      ],
++      "contexts": [
++        "caption-quality-review"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 33
++    assert len(content.articles) == 34

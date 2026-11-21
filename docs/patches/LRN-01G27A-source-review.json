@@ -1,0 +1,224 @@
+{
+  "source_pins": {
+    "qt_app/category_base_discovery_dialog.py": "a2f07ced359f2b21f8f6eab963e4fed46c9bd5e952cfd43b84315fc778731c22",
+    "qt_app/help_content.py": "f52439564ae245e11537560fecfc8e688cdc4e06d56128e7896a95e1e84f70a1",
+    "qt_app/learning_help_search.py": "9037a01348e4b06123fabd53f45c6bd04c5831b921c8db8f0cf401b9813895fb",
+    "resources/learning/bundled_topics.json": "55152c51f69eb3b2ee01d961df2aca56aaeed2bd864c66a2891054f9ebbfde4e",
+    "tests/test_learning_library.py": "0996701c86eb1703f6e8b094b97ff1ea0928dec9fc963f4d4349a72865ca0fe0",
+    "tests/test_learning_feedback_report_ui.py": "345e1dd18c94d2222e295684063312061712535ff26e401ee75a21ca9617614d",
+    "tests/test_learning_feedback_archive_ui.py": "0e10546d589aa78a290f4843094e171ec66ca2d25f826a1f7eb6a2d6d8d41432",
+    "tests/test_learning_component_management_ui.py": "360776b84bfdcdc10a0d3e87cd9a0c12fdeb4b49d36c0d5a523ad7ad880fc68e",
+    "tests/test_learning_category_base_discovery_ui.py": "dedab25d04f39bfede73b02d65bf4c1a5881e189eef38eb74a3083af954adbfe",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "qt_app/category_workspace.py": "b3d2097f063def55bb38576672ba58464a6c59c9ab191f5560c08d4872ba7499",
+    "core/category_base_discovery.py": "a2097a280109fbd7ebe31b008bbfc58f341f7b91924e8236eb5fe82bedefcef5",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "tests/test_category_base_discovery_ui.py": "5663cb3f7fe9d5b33149c7e24d163f9147e493925ff66c5bb0ea51e571c0d7be",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_rule_intent_ui.py": "3f896a4a680d9e1142adb3f4aef41e1728000c32bc37a2dc2ee3af05a0aa2c6d",
+    ".tmp/lrn-full/g27a/capture.py": "692d720b7948beb8c90c41fd93cfb3983b3c62f22b239cb4e88bc646f5309f0d",
+    ".tmp/lrn-full/g27a/preimage/tests/test_category_base_discovery_ui.py": "8a8a368c5a4837db3aa56e49047fa648e696986e86a7d79dc4bfa1ce9e4d2706"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G27A-integration.patch": "4ee268c69cc0a0427945f01ed99d8e5496ca72ac7114dc82dc6c8ec1b7aa8763"
+  },
+  "schema_version": 1,
+  "journey_id": "review-category-base-discovery-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "category-base-discovery-reading-handoff",
+      "capture_pins": {
+        ".tmp/lrn-full/g27a/visual03/captures/dark-0/01_report_scope.png": "85873f57c52b9ab6a23e7b0090a31ab42b64d45483483683c55155d191a14a0a",
+        ".tmp/lrn-full/g27a/visual03/captures/dark-0/02_selected_candidate.png": "e7abf53eca7ea80e7b5b6960991175f6a5dcea6fb1dae368d35619b4fbf37f01",
+        ".tmp/lrn-full/g27a/visual03/captures/dark-0/03_downstream_extent.png": "1775ef8423caa085b8523f93b742d05bf1c1b59cd6cfe5e5124c52314fa14f10",
+        ".tmp/lrn-full/g27a/visual03/captures/dark-0/03_exact_discovery_help.png": "7375d06caa63773d116f2f3aeb07e6bd16a38786fdb16dde150dbc70012d2cdd",
+        ".tmp/lrn-full/g27a/visual03/captures/dark-0/04_find_scope.png": "2326b34f14e7dce41e955cb91699a5e11ee4f78409b144fff27221b34e6f71f3",
+        ".tmp/lrn-full/g27a/visual03/captures/dark-1/01_report_scope.png": "85873f57c52b9ab6a23e7b0090a31ab42b64d45483483683c55155d191a14a0a",
+        ".tmp/lrn-full/g27a/visual03/captures/dark-1/02_selected_candidate.png": "76c1920c5f8bc76d7764fd9ee68ae8d840d70f73e86bfc0a99fb300f5b981e49",
+        ".tmp/lrn-full/g27a/visual03/captures/dark-1/03_downstream_extent.png": "a851d77816223921084e11f664ad0527571459fdf21ac3e81d32ee9feee55ce2",
+        ".tmp/lrn-full/g27a/visual03/captures/dark-1/03_exact_discovery_help.png": "7375d06caa63773d116f2f3aeb07e6bd16a38786fdb16dde150dbc70012d2cdd",
+        ".tmp/lrn-full/g27a/visual03/captures/dark-1/04_find_scope.png": "2326b34f14e7dce41e955cb91699a5e11ee4f78409b144fff27221b34e6f71f3",
+        ".tmp/lrn-full/g27a/visual03/captures/dark-2/01_report_scope.png": "85873f57c52b9ab6a23e7b0090a31ab42b64d45483483683c55155d191a14a0a",
+        ".tmp/lrn-full/g27a/visual03/captures/dark-2/02_selected_candidate.png": "50445acc330b6e7f04f1eca99e085bde2bfea21399a87f8d2079ffb987c2edd3",
+        ".tmp/lrn-full/g27a/visual03/captures/dark-2/03_downstream_extent.png": "61e323d044c4037ba02c082f196f0ecf87ff603fd512a65c8f3ed437dc4fd528",
+        ".tmp/lrn-full/g27a/visual03/captures/dark-2/03_exact_discovery_help.png": "7375d06caa63773d116f2f3aeb07e6bd16a38786fdb16dde150dbc70012d2cdd",
+        ".tmp/lrn-full/g27a/visual03/captures/dark-2/04_find_scope.png": "2326b34f14e7dce41e955cb91699a5e11ee4f78409b144fff27221b34e6f71f3",
+        ".tmp/lrn-full/g27a/visual03/captures/dark-empty/01_empty_report.png": "2e9ac7403f185cbb19ebdbaafa8318bd222fcbf6b383b1e31467d9c15eae82fe",
+        ".tmp/lrn-full/g27a/visual03/captures/dark-search/01_delayed_local_guide_search.png": "54b1107e3c736e93add905201dc5f12864d4a8581e23650052b3e666f76525e4",
+        ".tmp/lrn-full/g27a/visual03/captures/dark-search/02_returned_without_handoff.png": "20e1d0fc0291e8ab2a74ba5a632dbb05b5636724128d1c3bb18b0e2a05458610",
+        ".tmp/lrn-full/g27a/visual03/captures/light-0/01_report_scope.png": "c15a84096922e46b91b3f4ee34b5ef4a157292ad87b085a269eadaa69f6a2b43",
+        ".tmp/lrn-full/g27a/visual03/captures/light-0/02_selected_candidate.png": "bccb887ac71be4c70999fbf66dd265b781d3213f586fe264f53a0c5ed68c6cc5",
+        ".tmp/lrn-full/g27a/visual03/captures/light-0/03_downstream_extent.png": "49fb500b24c656d80e54899fc4ddceb3eeeb0c9249a22ae3f3efca84bc565157",
+        ".tmp/lrn-full/g27a/visual03/captures/light-0/03_exact_discovery_help.png": "696521a40249c7337977a64333517118eb73753780f87ae170d8b9babe6b411d",
+        ".tmp/lrn-full/g27a/visual03/captures/light-0/04_find_scope.png": "00542527035f6de88a809eb22b71e579b551b3468099359dc053a7dad9cff45f",
+        ".tmp/lrn-full/g27a/visual03/captures/light-1/01_report_scope.png": "c15a84096922e46b91b3f4ee34b5ef4a157292ad87b085a269eadaa69f6a2b43",
+        ".tmp/lrn-full/g27a/visual03/captures/light-1/02_selected_candidate.png": "88b871f88839422a324215dea601971993f514b6e02d13dc69420b59f2acc80e",
+        ".tmp/lrn-full/g27a/visual03/captures/light-1/03_downstream_extent.png": "f36977d2f5b70297e5cd760883fbe035070a5f90e68e32a33abb7978d92f40ed",
+        ".tmp/lrn-full/g27a/visual03/captures/light-1/03_exact_discovery_help.png": "696521a40249c7337977a64333517118eb73753780f87ae170d8b9babe6b411d",
+        ".tmp/lrn-full/g27a/visual03/captures/light-1/04_find_scope.png": "00542527035f6de88a809eb22b71e579b551b3468099359dc053a7dad9cff45f",
+        ".tmp/lrn-full/g27a/visual03/captures/light-2/01_report_scope.png": "c15a84096922e46b91b3f4ee34b5ef4a157292ad87b085a269eadaa69f6a2b43",
+        ".tmp/lrn-full/g27a/visual03/captures/light-2/02_selected_candidate.png": "7f8e332ea7af17d7333f91196a518cf1508e6e31bc15840464cbc38e92550341",
+        ".tmp/lrn-full/g27a/visual03/captures/light-2/03_downstream_extent.png": "3c71437522696ad873be6a369decc497f75e3b141360e74245192b544d92f662",
+        ".tmp/lrn-full/g27a/visual03/captures/light-2/03_exact_discovery_help.png": "696521a40249c7337977a64333517118eb73753780f87ae170d8b9babe6b411d",
+        ".tmp/lrn-full/g27a/visual03/captures/light-2/04_find_scope.png": "00542527035f6de88a809eb22b71e579b551b3468099359dc053a7dad9cff45f",
+        ".tmp/lrn-full/g27a/visual03/captures/light-empty/01_empty_report.png": "274daca60928118c686ce3390de34b4b7e1dddf889462c8a881c49f617120e0e",
+        ".tmp/lrn-full/g27a/visual03/captures/light-search/01_delayed_local_guide_search.png": "bb26ac95ad0576d24069d6891234a0d3ca3fb231bd50da9394b2729c0952eeae",
+        ".tmp/lrn-full/g27a/visual03/captures/light-search/02_returned_without_handoff.png": "d49a30bc72beb206927874173a8aab09296a7a29431a94981f951b3913ae8f31"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows Qt1920x1080 logical,DPR2,Segoe UI10,dark/light",
+      "answers": {
+        "purpose": "Review one exact Category Base proposal,then open its separate editor.",
+        "terms": "Exact guide defines inherited organization-only Base target,ready/held,scope,overrides and counts versus facts.",
+        "next_action": "Select row,inspect preview,Open/Review;empty report explicitly says Close to return.",
+        "consequences": "Handoff is not Apply;notes/Feedback and image facts retain separate authority.",
+        "progress": "Synchronous row selection needs no activity;delayed shared guide search shows scope/Elapsed1s/unknown-total activity.",
+        "completion": "One accepted exact candidate to fabricated consumer once;Close without choice yields none.",
+        "recovery": "Reading refusal publishes no candidate and never replays;settle note/search then retry. Empty/held/bounded limits explained.",
+        "primary_action": "Open Category Base Editor or Review Held Candidate for selected row;disabled without a candidate.",
+        "action_placement": "One footer opening action beside Close/Help;selected row and detail preview above it.",
+        "action_label_outcome": "Open/Review says next editor;Apply remains separate.",
+        "action_reason": "Inspect exact target and impacts before reviewing authority in the editor;ready is not a completed save.",
+        "secondary_distinction": "Help/Feedback/Close have separate authority;full effects stay in scrollable preview. No new Apply control.",
+        "keyboard_scaling": "F1/Find/Return/Escape and detail scrollbar End exercised;complete focus/fonts/scaling/accessibility and text-edit Ctrl+End unqualified.",
+        "visual_clutter": "Stock table/detail/footer retained;guide heading wraps;all36 final captures inspected. Empty selection prompt corrected. Resizeable columns may elide longer evidence;no universal no-clipping or novice-study claim."
+      },
+      "first_run_semantics": "A captured report and focused first row are not accepted handoff or applied Base;held opens separate scope review. Empty report returns via Close.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "category-base-discovery-reading-handoff",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Fake local guide search held in both themes;report opening refuses until physical return.",
+      "phase_scope_before_wait": "Searching local Help,All local guides,not catalog discovery or editor Apply.",
+      "elapsed_evidence": "Stock monotonic Elapsed1s captured and asserted in both themes.",
+      "activity_evidence": "Visible stock moving activity and Cancel Search;no fake measured percentage.",
+      "responsiveness": "tests/test_learning_category_base_discovery_ui.py::test_physical_guide_search_refuses_then_returns_without_replay",
+      "cancellation": "tests/test_learning_category_base_discovery_ui.py::test_physical_guide_search_refuses_then_returns_without_replay",
+      "failure_retry": "tests/test_learning_category_base_discovery_ui.py::test_physical_guide_search_refuses_then_returns_without_replay",
+      "completion": "tests/test_learning_category_base_discovery_ui.py::test_physical_guide_search_refuses_then_returns_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Actual main-window discovery entry,user catalogs,Category editor,scope/target confirmation,writer persistence and Undo/Redo",
+    "Native Root/Reader,installed/package entry,source closure/private-completeness/export",
+    "Independent novice study,full keyboard/accessibility/fonts/scales,text-edit Ctrl+End",
+    "Other-owner G16 and shared-theme BUG-325;no dirty source adoption"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic",
+    "finding": "Accept bounded G27A source reading and once-only fake-consumer handoff:final72 changed-scope passes,earlier162 regressions overlap;10 Windows cases/36 inspected captures. Full journey remains partial.",
+    "report_pins": {
+      ".tmp/lrn-full/g27a/source-recovery.json": "79b7d7d7350ac354ce9fc9d7716f3558142f7b4cadc024cd75831244f746adc7"
+    },
+    "reviewed_pins_sha256": "f996679a2924b46e23119f2e808736326f266466ca7edcf46903952b68082d10"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g27a/execution.json": "65028f8cde408667ac7b59438ddd5b5872a7beb3f3d4b1817407869f45877219"
+  },
+  "component_results": {
+    "final_changed_scope": {
+      ".tmp/lrn-full/g27a/final-reading-empty.xml": "73e5bb764ae3c8fcb90c5a2e1d92a2e5f304c5c1f4a02971d26510857c18d129"
+    },
+    "earlier_affected": {
+      ".tmp/lrn-full/g27a/affected-final-1.xml": "9fb7179a8d4a267b769609fce3bcad90ac847f96d4e6b06a82dae01424b7adb9"
+    },
+    "windows": {
+      ".tmp/lrn-full/g27a/visual03/RESULT.json": "9321de25b32106fd439afb46b369fddf8db25ce95c80e8b8c2ad370d889435d6"
+    },
+    "reuse_limits": "162 earlier cases and72 final cases overlap. Later new-topic definition,fixture/scroll refinements and empty instruction covered by final72;count-only existing report/archive/manager consumers retain their162-case evidence. Source receipt does not claim one final162 run.",
+    "retained_failed_or_superseded": [
+      "reading-1:21 failed/20 teardown errors from missing immutable Help-map key;corrected",
+      "reading-2:six incorrect no-current-row assertions;stock first-row focus does not publish handoff",
+      "reading-3:21 passed before strengthened search/scroll/fixture/empty evidence",
+      "reading-final:22 passed before scroll/fixture refinement",
+      "reading-final-2 and3:six failed text-edit Ctrl+End scroll assertions each;stock scrollbar End now qualifies extent",
+      "scroll-4:six extent cases passed",
+      "reading-final-4:22 passed before new-topic Base definition and empty instruction",
+      "final-content-reading:72 passed before empty instruction",
+      "visual01:30 retained;new-target fixture contradicted target/after;exact superseded test/runner bytes retained",
+      "visual02:36 retained;new-target effects corrected and empty prompt clarified;exact superseded source/test/runner bytes retained"
+    ]
+  },
+  "self_review": "All44 old topic objects identical. DTO/report/discovery/caller/writer source unchanged;_review_boundary/_selected/selected_candidate AST unchanged. Directly affected legacy test reconciled to fresh dialog per candidate and checked separately;_report fixture AST unchanged. New generated tests and the reconciled direct regression qualify once-only behavior. No native catalog/editor construction.",
+  "limitations": "Unpublished local source checkpoint,no app-version bump/deployment/export/push/CI. Dirty main window/workspace/components/theme reference-only. No live catalogs/profiles/images/Local Only/retained fixtures/probes/Root/Reader. Full LRN/G/H/native/package/human acceptance open.",
+  "validation_results": {
+    "documentation": {
+      "exit": 0,
+      "status": "passed",
+      "errors": []
+    },
+    "journey": {
+      "exit": 0,
+      "status": "passed",
+      "errors": []
+    },
+    "review": {
+      "exit": 1,
+      "status": "failed",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ]
+    },
+    "map": {
+      "current": 680,
+      "baseline": 680,
+      "identical": true,
+      "owned_targets": "valid;semantic owner reviewed"
+    },
+    "harness": {
+      "current": 23,
+      "baseline": 23,
+      "identical": true,
+      "new_test": "existing shell-ui owns discovery report;new journey routed to learning"
+    },
+    "tested_source_artifact_capture_pins": "unchanged",
+    "private_completeness": "not invoked;source-composition/authority holds preserved"
+  },
+  "selection_record": {
+    "selected": "G27A frozen in committed G27;previous goal turn progress",
+    "ownership": "Nine clean-at-start source paths including new test;single coordinator,no delegation",
+    "next": "Review first clean remaining frozen role using existing guidance",
+    "C3A": "Blocked;fixtures untouched,no probes/Root/Reader or new planning",
+    "update": "Prior heartbeat26.1027.30824 build22943 up_to_date;no repeated check in continuation"
+  },
+  "frozen_plan_basis": {
+    "original_plan_pin": {
+      "docs/LEARNING_CATEGORY_BASE_DISCOVERY_PLAN.md": "e50be520a3eca254242476b9486632a58da93e378c91b7f5af25a6d1f18cd80e"
+    },
+    "retained_original": {
+      ".tmp/lrn-full/g27a/preimage/docs/LEARNING_CATEGORY_BASE_DISCOVERY_PLAN.md": "e50be520a3eca254242476b9486632a58da93e378c91b7f5af25a6d1f18cd80e"
+    },
+    "current_document": "Original Plan retained verbatim;source result appended. Historical Plan JSON remains historical."
+  },
+  "reference_pin_timing": "Visual03 used the retained legacy file before its test-body reconciliation;_report fixture AST unchanged. Current legacy test body verified separately;all application/runner sources unchanged."
+}

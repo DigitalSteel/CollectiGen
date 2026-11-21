@@ -1,0 +1,5 @@
+--- a/qt_app/video_generation_dialog.py
++++ b/qt_app/video_generation_dialog.py
+@@ -1024 +1024 @@
+-        chosen, _ = QFileDialog.getOpenFileName(self, "Choose one source image", "",
++        chosen = self._choose_draft_file(QFileDialog.getOpenFileName, "Choose one source image", "",

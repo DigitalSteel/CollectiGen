@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "GEN-06D",
+  "parent": "GEN-06",
+  "goal": "Prove one complete generation workflow in the published suite,from choosing installed model to reviewing actual image in Organizer",
+  "status": "PREPARED_EXECUTION_WAITING_FOR_SUPPORTED_DESKTOP_TOOL",
+  "goal_complete": false,
+  "contract": "docs/PUBLISHED_GENERATION_WORKFLOW.md",
+  "authority": "User Allow this bounded workflow, call_2c2cfe660f1a4c83977743232d27c5c7;Manager0.7.11,Organizer0.6,selected installed checkpoint,benign512x512 image and disposable profiles;ordinary original launcher exception only;no Reader/C3A/retained fixtures/download/private libraries/normal Swarm changes/unrelated unload",
+  "software": {
+    "status": "passed",
+    "archives": [
+      {
+        "role": "manager",
+        "archive": "C:\\Users\\digit\\AppData\\Local\\Temp\\CollectiGen-manager-sdxl-candidate-29llu0km\\manager-training-source-0711-delivery-r2-20261114\\publication\\SuiteManager-a.0.7.11-windows-x64.zip",
+        "sha256": "581b6b54bf749acd590938b6e9cde5fb87081f432d54ec4a961e4e87d867b595",
+        "members": 2466,
+        "extracted": "D:\\CollectiGen-Dev\\.tmp\\gen06d-real-workflow-20261115\\manager"
+      },
+      {
+        "role": "organizer",
+        "archive": "D:\\CollectiGen-Dev\\.tmp\\ai05i-package-20261115\\minor-build\\package\\MediaOrganizer-a.0.6.0-windows-x64.zip",
+        "sha256": "9748283b339c68bc8b27a2f48fa98ae0055b291507bfe873c229afe9a286af0c",
+        "members": 4522,
+        "extracted": "D:\\CollectiGen-Dev\\.tmp\\gen06d-real-workflow-20261115\\organizer"
+      },
+      {
+        "role": "manager-source",
+        "archive": "C:\\Users\\digit\\AppData\\Local\\Temp\\CollectiGen-manager-sdxl-candidate-29llu0km\\manager-training-source-0711-delivery-r2-20261114\\SuiteManager-a.0.7.11-application-source.zip",
+        "sha256": "4709d0e9787cdb83877b5c0e135e663242dedb5058301b9da4e6ee609e26bd80",
+        "members": 1176,
+        "extracted": "D:\\CollectiGen-Dev\\.tmp\\gen06d-real-workflow-20261115\\manager-source"
+      }
+    ],
+    "no_application_executed": true
+  },
+  "model": {
+    "path": "D:\\Forge\\webui\\models\\Stable-Diffusion\\cyberillustriousSemi_playV30.safetensors",
+    "bytes": 6938106022,
+    "sha256": "3d7a8d97ba71cf9f76e6c69eecdb3558441d291cb3541718a8443133ffe0d6cb",
+    "header_bytes": 430276,
+    "declared_architecture": "stable-diffusion-xl-v0_9-base",
+    "declared_resolution": "1024x1024",
+    "declared_prediction_type": null,
+    "unknown_metadata_retained_uninspected": true,
+    "tensor_signature": {
+      "sdxl_second_text_encoder": true,
+      "unet_keys_present": true
+    }
+  },
+  "resume": {
+    "status": "prepared_not_executed",
+    "normal_swarm_configurations_unchanged": true,
+    "approved_scope_retained": true,
+    "computer_use": {
+      "failed_calls": 3,
+      "supported_reset_attempted": true,
+      "error": "failed to write kernel assets: The system cannot find the path specified. (os error 3)",
+      "windows_observed": false,
+      "apps_launched_by_computer_use": false
+    },
+    "published_safety": {
+      "BUG-294": "Generate ModelSelectorDialog embeds ModelResourceBrowser; relevant unresolved native reset defect and existing owner hold retained. No independent selector-safety claim.",
+      "BUG-295": "Published Organizer0.6 source retains conversion warning and pre-write returnFalse;runtime conversion not exercised"
+    },
+    "swarm_readiness": "Not established. Sandbox listener query denied;fixed-port candidate later collided;host-side launch refused occupied7821. No model run or API readiness pass.",
+    "generation": false,
+    "manager_launched": false,
+    "organizer_launched": false,
+    "next_action": "Restore supported Computer Use kernel. Revalidate windows and distinct host-side loopback port;reuse exact prepared packages/model and current user approval. Then bounded published model-picker lifecycle check before actual backend/GPU launch,follow visible saved request/generation/Ingest/review/reopen/cancel/retry/Close.",
+    "organizer_070": "Final candidate2620e191 remains unsigned/unexecuted/not admitted;hold delivery tail rather than repeat docs/builds."
+  },
+  "process_settlement": {
+    "QualificationProcessesRemaining": 0,
+    "UnrelatedSwarmProcessesPreserved": 1
+  },
+  "requirements": {
+    "installed_model_exact_identity": "Pinned original selected SDXL checksum and metadata;isolated copy matches",
+    "published_original_visible_model_choice": "Missing;no window observed. BUG294 relevant,not resolved",
+    "saved_request_and_readiness": "Not exercised",
+    "actual_generation_with_progress_and_cancellation": "Not exercised",
+    "verified_image_lineage_and_Organizer_ingest_review": "Not exercised",
+    "saved_request_result_review_reopen": "Not exercised",
+    "bounded_failure_deliberate_retry_normal_close": "Not exercised for suite;owned failed readiness server handles terminal"
+  },
+  "not_claimed": [
+    "Native/model-browser safety",
+    "Published end-to-end generation",
+    "Server API readiness",
+    "GPU fit/performance/output quality",
+    "Current0.7Organizer delivery",
+    "User acceptance or broader beta readiness"
+  ],
+  "evidence_workspace": ".tmp/gen06d-real-workflow-20261115",
+  "evidence_pins": {
+    "FROZEN_PLAN.json": "4a90e39a06186de6db75c09527a0f9d24958acf4e18eb908ddca09cdd05d5a2c",
+    "PUBLISHED_INPUTS.json": "53da84f70e08b043feee4f640262d0a370d70f9cc4ba31e80a657782fdc464e3",
+    "MODEL_IDENTITY.json": "f70d516c058efdf3c48d9b9231a108c3ca352be9736eec0167d555ef732523b8",
+    "ISOLATED_SWARM_PREPARATION.json": "dbbfa5ecbd296cd551df0bda979ae25cf6f9b419eaa9c41fab6626f7583b8e4e",
+    "RESUME.json": "825cb577461473ca365576c8d18fffe9a2fda8ce3d2050ed0b0038ac3c9e4875",
+    "PROCESS_SETTLEMENT.json": "a5160319806b49e219430731c5e46c406f0e1fddc685a82c12fc56f7faca5977",
+    "prepare.py": "06b764d435c17fe0ea4e5b1614b94f7e9c5bb4de772c2477ea8c0b73eed35a4a",
+    "prepare_swarm.py": "0e7b8d62b2deaaab25f458fdec27de54acd6f2289388ece6a403c6d2ff9775d0",
+    "SWARM_EXIT.json": "f181c8b7e54def23086ce1e712f164a2650edd20b9ba104dc138a4356440f2f6",
+    "SWARM_FIXED_EXIT.json": "120efde7d1d96183d2d64aaaf5198b1446054f9bc5f5248bc8e01d1ec219910a",
+    "SWARM_FIXED2_EXIT.json": "a76b07db02002a46c63de7496dbd3a6901c9d3a34cb5ce17604b8e6e06a17f45",
+    "SWARM_WAITED_STDERR.log": "f9e755d40a731c7b1747ad245d908886b1777f65823a9a3ede449f8482b410cf",
+    "SWARM_FIXED2_STDERR.log": "7e23cefc790e758e05e542523835efb8396704aca0473933c2d50210083c00ae",
+    "DOCUMENTATION_AUDIT.json": "7e4554f8ad86e3960560e39638b2b4b01ded01bdfbcb41274c2cc7fb96345094",
+    "CANONICAL_SNAPSHOT.json": "d6d7b64bf876dd74e775bb8dffa4b71393a56e0f706881b4227b38a30238542d"
+  },
+  "owned_source_pins": {
+    "manager-source\\qt_app\\model_selector_dialog.py": "e6fed056e10c566809afd70f3b4c6865389ed2ffa6686a80df3c07097cbfef94",
+    "manager-source\\qt_app\\model_resource_browser.py": "de66732c812674c2cf8604af26e879d0b50528d9beb096d2836ca918a6c9490a",
+    "organizer\\qt_app\\automation_page.py": "8da6883fff67f9026c0130640c770616c30a86ec8925475e1d6ce5daa9d9193f"
+  },
+  "next_action": "Restore supported Computer Use kernel. Revalidate windows and distinct host-side loopback port;reuse exact prepared packages/model and current user approval. Then bounded published model-picker lifecycle check before actual backend/GPU launch,follow visible saved request/generation/Ingest/review/reopen/cancel/retry/Close.",
+  "product_fit": "Prove original saved creation-to-Ingest/review loop without duplicating resource,job,lineage or recovery owners. Prepared artifacts are not goal completion.",
+  "validation": {
+    "documentation_audit": "passed3affectedMarkdownfiles",
+    "diff_check": "passedreconciledcanonicalpaths;newownedfilescheckedbeforecommit",
+    "scope": "No productcodechange;no model/app/native acceptance test passed;sourceinspection and exact input hashes only",
+    "goal_state": "Active,incomplete;first concrete desktop-tool blocker audit,not marked blocked"
+  }
+}

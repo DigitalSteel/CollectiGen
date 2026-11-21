@@ -1,0 +1,28 @@
+--- a/tools/prepare_manager_production_stage.py
++++ b/tools/prepare_manager_production_stage.py
+@@ -102,13 +102,13 @@
+         "transport_id='github-release-assets-https', opener=ComponentReleaseTransport(ReleaseTransportPolicy()),",
+         "transport_id='sealed-local-qualification', opener=SealedLocalQualificationOpener("+repr(mapping_sha256)+"),")
+ 
+-def safe_source(workspace,name):
++def safe_source(workspace,name,*,declared_runtime_tool=False):
+     relative=Path(name)
+     if relative.is_absolute() or '..' in relative.parts or ':' in name or '\\' in name:
+         raise ValueError('exact_relative_source_required')
+     if any(part.startswith('private_') for part in relative.parts):
+         raise ValueError('private_QA_source_excluded')
+-    if not (name.startswith(('core/','suite_core/','qt_app/','licenses/')) or
++    if not (declared_runtime_tool or name.startswith(('core/','suite_core/','qt_app/','licenses/')) or
+             name in {'LICENSE','LICENSES.md','THIRD_PARTY_NOTICES.md','release_contract.py','runtime_contract.py','version.py'}):
+         raise ValueError('outside_stock_application_source_scope')
+     target=workspace/relative
+@@ -175,7 +175,8 @@
+             raise ValueError('exact_relative_source_required')
+         if name.casefold() in aliases:raise ValueError('duplicate_frozen_source_path')
+         aliases.add(name.casefold())
+-        origin=safe_source(source_root,name)
++        is_runtime_tool=name.startswith('tools/') and name in declared
++        origin=safe_source(source_root,name,declared_runtime_tool=is_runtime_tool)
+         if (inventory['files'].get(name)!={'size_bytes':row['bytes'],'sha256':row['sha256']} or
+                 name.endswith('.py') and name not in declared):
+             raise ValueError('frozen_subset_not_declared_public_source')

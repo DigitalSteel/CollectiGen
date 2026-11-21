@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "complete-knowledge-pack-export-reading",
+  "status": "partial",
+  "source_pins": {
+    "qt_app/knowledge_pack_dialog.py": "545b58c7ea56280c6b7bd64f6ed6d68124456fc21d48ad3aa78300ab0954afe8",
+    "tests/test_learning_pack_export_review_ui.py": "3458a9e1b044bdad753b511c4f54bd40f9bf0a27bbcd1474be94219f3613bc98",
+    "core/knowledge_pack.py": "e8e82915ac8374ba2e97e03ea33290ebad863893a74483ac63789dd6eb3db670",
+    "qt_app/knowledge_pack_actions.py": "da92f722b413f32628158f20c3985176e9e88223f83eb3105e869b2f938537c7",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/browse_components.py": "d3826a7498463bee949b0fafb3e7635e2316e1c66eb8dac0bfe5ea65324c297d",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_help_search.py": "17120bdea7e761c19d8d48acc9d5f459c516a0e69d745019da17ac8f1e612c08",
+    "resources/learning/bundled_topics.json": "9e6df0e07ff5bddfce3fcbe2e1aa83b154442053513bc4b8dd12c722efa24073",
+    "qt_app/knowledge_page.py": "6c2bb264cac544d799de2f74bbdc6bb4353c47a95725422d1faec347946f6c85"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g89a/empty-captures/dark-pack-export/01_complete_review.png": "66b61be16c3df4a8adaa56d9d0a7db1f1eb7064e6537cbf4f4747acf6fbaf4a3",
+    ".tmp/lrn-full/g89a/empty-captures/dark-pack-export/02_refused_export.png": "573421971a373f7fa7b2ae473bf68fdb9caf2295e7cac98885b86c3a7cd1fba1",
+    ".tmp/lrn-full/g89a/empty-captures/dark-pack-export/03_empty.png": "a478a291feac7a457ef4dcc1f33a9200f64144b6dee275db7a7cca4d7227a1fd",
+    ".tmp/lrn-full/g89a/empty-captures/dark-pack-export/04_stale.png": "c39ac7347359806900d6fb4b33065a8054ba4ac44500479ad88898955040d152",
+    ".tmp/lrn-full/g89a/empty-captures/dark-pack-export/05_stale_after_paging.png": "35dd269ae9fec0403535ca34c13e826614f1ca2c1f786ad762a989ac5d783bd1",
+    ".tmp/lrn-full/g89a/empty-captures/light-pack-export/01_complete_review.png": "d6290697297b2bc412f5d2edf4703fb9cab1281edb4d448a81b1cf98e7d22b25",
+    ".tmp/lrn-full/g89a/empty-captures/light-pack-export/02_refused_export.png": "3fbb5c9fa9c06f98f64ddf3ae9eaa80b4d2bdce06730bf5ea058e45be1bfedff",
+    ".tmp/lrn-full/g89a/empty-captures/light-pack-export/03_empty.png": "d6c96af72362bc2bd967bc4c36f5980659e4a6bf75c5dcc1b39ed6c58f065e5b",
+    ".tmp/lrn-full/g89a/empty-captures/light-pack-export/04_stale.png": "ed0174a0f568d267307ea67fa8a1be6f83982ddca21d83ef4fd2403e715d5668",
+    ".tmp/lrn-full/g89a/empty-captures/light-pack-export/05_stale_after_paging.png": "ae3b58fa4ecd5436ae618de665490c5f3f4fe5809664df58f02c168555b8ce68"
+  },
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Review adds no worker/planner/writer/timer. Existing independent helpsearchdrain has one controlledworker test. Actual plan/export/publication waits remainC.",
+  "untested_states": [
+    "Original export review over fabricated frozen DTOs only. Real independent Library notes/failedsave/searchdrain and stockselection/paging tested;no exact export guide yet. Core planning/export/import and destination choosers forbidden. Actual sourcecatalog,packbytes/destination/privacy/sharing/readback/recovery/concurrency/scale/AT/novice/native/package and publication remain unqualified. ImportDialog/unowned relocation and all outsideclass bytes preserved. No reset,probe,Root/Reader trial,LocalOnly/retainedfixture access,export/deploy/push/CI. C3A and all other ownerholds unchanged;fullLRNactive."
+  ],
+  "incidental_findings": [
+    {
+      "severity": "medium",
+      "state": "stale review after LoadMore",
+      "finding": "Counts_changed could overwrite newly introduced stale warning.",
+      "disposition": "Fixed in ownedclass by retaining notice across countpublications;focused regression and light/dark pagedcaptures pass."
+    },
+    {
+      "severity": "fixture correction",
+      "state": "defensive emptyplan",
+      "finding": "Initialzero-summary fixture stillcontained synthetic reviewrows.",
+      "disposition": "Changedfixture tozero findings/effects;onlyaffectedcases/captures refreshed;not a productiondefectclaim."
+    },
+    {
+      "id": "LRN-01G89B",
+      "severity": "medium",
+      "state": "first-time complete exportreview",
+      "finding": "No exact directHelp;content-rating boundary versus privacy and selectedrow versus wholepack scope need explicit guidance.",
+      "disposition": "Frozen B ready;keep fulljourney partial."
+    }
+  ],
+  "states": [
+    {
+      "name": "Complete/refused/empty/stale and paged-stale export review",
+      "capture_pins": {
+        ".tmp/lrn-full/g89a/empty-captures/dark-pack-export/01_complete_review.png": "66b61be16c3df4a8adaa56d9d0a7db1f1eb7064e6537cbf4f4747acf6fbaf4a3",
+        ".tmp/lrn-full/g89a/empty-captures/dark-pack-export/02_refused_export.png": "573421971a373f7fa7b2ae473bf68fdb9caf2295e7cac98885b86c3a7cd1fba1",
+        ".tmp/lrn-full/g89a/empty-captures/dark-pack-export/03_empty.png": "a478a291feac7a457ef4dcc1f33a9200f64144b6dee275db7a7cca4d7227a1fd",
+        ".tmp/lrn-full/g89a/empty-captures/dark-pack-export/04_stale.png": "c39ac7347359806900d6fb4b33065a8054ba4ac44500479ad88898955040d152",
+        ".tmp/lrn-full/g89a/empty-captures/dark-pack-export/05_stale_after_paging.png": "35dd269ae9fec0403535ca34c13e826614f1ca2c1f786ad762a989ac5d783bd1",
+        ".tmp/lrn-full/g89a/empty-captures/light-pack-export/01_complete_review.png": "d6290697297b2bc412f5d2edf4703fb9cab1281edb4d448a81b1cf98e7d22b25",
+        ".tmp/lrn-full/g89a/empty-captures/light-pack-export/02_refused_export.png": "3fbb5c9fa9c06f98f64ddf3ae9eaa80b4d2bdce06730bf5ea058e45be1bfedff",
+        ".tmp/lrn-full/g89a/empty-captures/light-pack-export/03_empty.png": "d6c96af72362bc2bd967bc4c36f5980659e4a6bf75c5dcc1b39ed6c58f065e5b",
+        ".tmp/lrn-full/g89a/empty-captures/light-pack-export/04_stale.png": "ed0174a0f568d267307ea67fa8a1be6f83982ddca21d83ef4fd2403e715d5668",
+        ".tmp/lrn-full/g89a/empty-captures/light-pack-export/05_stale_after_paging.png": "ae3b58fa4ecd5436ae618de665490c5f3f4fe5809664df58f02c168555b8ce68"
+      },
+      "captures_inspected": true,
+      "supported_scale": "10light/dark1080x680sourceframes within1080p",
+      "answers": {
+        "purpose": "Review the complete portableSystemKnowledge pack and its displayed content/rule consequences before approval.",
+        "terms": "Contentboundary and ruleeffect distinctions plus completepack versus selectedrow require exact Bguide;not a novice acceptanceclaim.",
+        "next_action": "Inspect table/fullplaintext details,LoadMore ifneeded,then primaryExportPack or Cancel afterreading settles.",
+        "consequences": "Accepted dialog approves the complete original plan;no file is written here. Parent/core retains source/destination/privacy authority.",
+        "progress": "No new delayedoperation;stockrowfetch is bounded. Actual pack planning/export waits untested.",
+        "completion": "One current Accepted or Cancelled result afterreading;no repeat or queuedintent. No Saved/ZIP/publication claim.",
+        "recovery": "Stale/empty/blocked Exportdisabled;Cancel reopens fresh review path. Readingerror/refusal names deliberate retry;stale notice survivespaging.",
+        "primary_action": "Original blue ExportPack at bottomright with Cancel;disabled for blocked/empty/stale.",
+        "action_placement": "Complete summary/boundary above table,plaintext selecteddetail and status,then fixed original actions.",
+        "action_label_outcome": "ExportPack requests next parent-owned action;rowselection does not choose a smaller pack.",
+        "action_reason": "Review complete proposed portable content/consequences before approving export.",
+        "secondary_distinction": "LoadMore and rowselection inspect only;Feedback secondary;Cancel never requests export.",
+        "keyboard_scaling": "Real rowclick/LoadMore/Escape,notes/search routes tested within1080p;AT/fullscale/native unqualified.",
+        "visual_clutter": "Original single table/details/status/finishright hierarchy retained;no extra control. Both themes and0/206rows have readable bounded layout."
+      },
+      "first_run_semantics": "Fabricated frozenDTOs;defensiveempty/blocked states,not real page/planner entry. Allsource/caller operations forbidden.",
+      "verdict": "partial",
+      "confusions": [
+        "Exact guide and directHelp absentuntilB;actualentry/privacy/destination/export/recovery/novice/native/package remainsC."
+      ]
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g89a/execution.json": "e7d4aa856010641141294b2e1e9ad3e864de5429daa780e9a28780c3c8cefdfb"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic reviewer",
+    "finding": "49passingcases/10inspectedframes qualify Aresultguard only;exactBguide and actualC/novice/native/package incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G89A-evidence.json": "930b4153aa91f67d08994f3e1f4d93b6118e33770562d0d6199f94f28f252776"
+    },
+    "reviewed_pins_sha256": "ceb0072897f45dea3bbdbc4fec2207e3ec30b36caa6a7c5122b8727a2e02aca6"
+  }
+}

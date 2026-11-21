@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G67B",
+  "parent": "LRN-01G67",
+  "phase": "Bounded source readiness evaluation and child freeze complete",
+  "base": "e0421ce19060cfa4df23a34d0a6155629f068e83",
+  "next_child": "LRN-01G67B1",
+  "routing": "Single primary owner;no new agent/core investigation necessary",
+  "source_pins": {
+    "qt_app/model_workspace_dialog.py": "3939701b696dbbe2165d869746f005c5e78746b0e2b91f60fb75091690da50a2",
+    "qt_app/model_selector_dialog.py": "ffe1af6a4efefb062b7d55b41d656e1963e2529f916513c89d7c07780dba918c",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "core/model_folder_discovery.py": "9007b8e699757d5eafe88fba6809112b1a2618a29c4c0e118515e3795ba5a444",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_help_search.py": "539fa0d6987f3248d4f4a2da85135fe8e7bddf7b6de92c575cb0236b2635a056",
+    "tests/test_model_workspace_ui.py": "0ddd81abc67b23b5e9afa78f4d76ce4d8bcbbf81759ea3c4fac8933ec5225be5",
+    "tests/test_learning_models_close_ui.py": "577dfb2620481405790d1f0d78c2d622ca38355f14fc7d78beaa3fd1c67f3a82",
+    "tests/test_learning_models_return_ui.py": "c47ca813e78c6b157ce25e1b4f23e6245123f41904880c6bebc676acd0319b71"
+  },
+  "selection": "G67A committed source subset;known-folder role is next independent declared child. Reuse S/T stock admission and diagnostic facts without new original-worker probes. C3A/G16/G31/fixtures/native/private/release limits unchanged.",
+  "evidence_level": "Static source/caller/test-contract evaluation only;no GUI execution,application checks,actual files,connected settings or native trials in this Plan",
+  "findings": [
+    {
+      "boundary": "KnownModelFoldersDialog._run startup exception",
+      "fact": "Every Exception currently calls task.cancel,disconnects destroyed cancellation and clears _task before offering Retry. CoordinatedCallTask.start now retains its exact job/observer and raises for admission_unconfirmed. cancel unobserves that original task;clearing _task loses the local ownership gate.",
+      "reuse": "Existing selector _run admits only two exact stock pre-enrollment refusal messages with no job id;all other startup uncertainty remains held. S/T core and worker source pins match the preceding implementation. No new scheduler API or launcher proposed."
+    },
+    {
+      "boundary": "KnownModelFoldersDialog.reject",
+      "fact": "Confirmed read-only work intentionally detaches and ignores late results. Existing source tests witness this behavior. It is not proof of original physical drain and must not be broadened to unknown admission.",
+      "decision": "Preserve established detach behavior for confirmed read-only work;unknown admission retains exact task/observer and prevents child/owner retirement pending an original terminal callback. No automatic retry/cleanup inference."
+    },
+    {
+      "boundary": "ModelWorkspaceDialog reject/closeEvent",
+      "fact": "Both ignore child reject refusal. reject closes browser artwork then calls _close_known_folder_review and super.reject;closeEvent calls helper then continues. Adding a child hold alone would fail to preserve the owner.",
+      "decision": "Make helper report successful child closure;reject and closeEvent must stop on refusal before browser-close/parent-hide. Accepted completion already checks remaining visible child after requesting closure;preserve that existing final-field guard."
+    },
+    {
+      "boundary": "KnownModelFoldersDialog._return_to",
+      "fact": "Calls super.accept then action unconditionally. Once stock reading completion can refuse,that sequence can dispatch parent preview/reload/setup despite failed child acceptance.",
+      "decision": "B2 must dispatch only after actual Accepted completion and final owner/context checks;do not include this separate guidance/handoff outcome in B1."
+    },
+    {
+      "boundary": "Existing source test contracts",
+      "fact": "One old start-refusal test invents a generic Synthetic worker capacity refusal. Two memory owner fixtures model the formerly void closure helper.",
+      "decision": "B1 updates only that refusal test to the exact stock pre-enrollment cases and those two fixture returns to explicit successful closure. Do not weaken arbitrary startup errors into capacity rejection to keep old tests green."
+    }
+  ],
+  "children": {
+    "LRN-01G67B1": {
+      "phase": "Ready for bounded source Implement/Evaluate",
+      "outcome": "Retain uncertain original known-folder task and propagate child closure refusal to the parent",
+      "owned_source": {
+        "qt_app/model_workspace_dialog.py": "Only KnownModelFoldersDialog admission/close state,_run,_finish,_update_actions,reject/closeEvent and ModelWorkspaceDialog._close_known_folder_review plus reject/closeEvent refusal gates. No guide,other helper,source-reading/stale-enrollment/picker/preview logic,accepted publication path or core/worker changes.",
+        "tests/test_learning_known_folders_admission_ui.py": "New explicit metadata/task protocol tests;source components only,no actual folder or connected read",
+        "tests/test_model_workspace_ui.py": "Only known-folder startup refusal test uses exact stock non-admission errors;all other tests unchanged",
+        "tests/test_learning_models_close_ui.py": "Only successful known-folder-close fixture returns True",
+        "tests/test_learning_models_return_ui.py": "Only successful known-folder-close fixture returns True"
+      },
+      "frozen_criteria": [
+        "Known stock shutting-down/queue-capacity refusal without job id clears local busy state for explicit retry,without executing the read or disturbing owner selection",
+        "Unexpected startup failure retains exact original task,observer and manager job id when present;no task.cancel/unobserve,replacement,automatic retry or invented drain",
+        "Child Stop/Close during uncertain admission may request canonical cancellation but must retain observation and visible ownership;parent reject/close cannot hide it or close browser artwork while child refuses",
+        "Only matching original terminal delivery may clear that hold;stale/duplicate completion cannot clear a newer task or invoke parent preview after a held Close request",
+        "A Close request may remain pending in the child until authoritative original terminal delivery;no accepted parent choice or automatic retry is implied. No evidence is invented for permanent never-entry",
+        "Confirmed normal read-only Close/deletion keeps existing detach/late-result suppression behavior;do not change settled semantics without a new finding",
+        "Parent closure helper returns an explicit successful-closure result;reject/closeEvent gate on it. Existing accepted completion final visible-child/field guard remains exact",
+        "Definite constructor-failure terminal delivery inside start must not be overwritten by a later startup exception or disconnected twice",
+        "All other workspace AST,dirty provider/repository/parent work,SelectedModelFiles/ExactCopy,core/services/workers/guide/corpus/shipped snapshot remain exact"
+      ],
+      "checks": [
+        "New focused metadata-only task protocol matrix distinguishes known refusal,unexpected no-id/retained-id failure,Stop/Close,original eventual terminal,stale callbacks and normal read detach",
+        "Real parent methods over existing memory Qt owner fixtures test reject/close/direct rejected completion;fixture helper returns updated to explicit bool. Reuse unchanged acceptance tests;no actual parent model operation",
+        "Reuse S/T original coordinator/worker tests only by exact source pins;do not rerun original never-entry or add native probes. Fake terminal signals are UI protocol evidence,not physical original-thread retirement",
+        "Focused existing Models Close/return component modules for affected parent behavior;do not launch broad Models registry/file fixtures. Old capacity test source updated but its actual registry fixture need not run here",
+        "Inspect current Windows source held/retry/Close states in both themes at1080p using explicit memory actor/font;heuristic only,not actual Root/Reader or native recovery",
+        "Exact preimages and HEAD-based candidates isolate dirty source/docs. Planner/docs/map checks,AST isolation and source-copy recovery;no version/distribution/CI claim"
+      ],
+      "completion": "Bounded source/memory guard criteria can complete with exact evidence. G67B broader guidance,indefinite never-entry recovery and actual/native/package/novice acceptance stay incomplete."
+    },
+    "LRN-01G67B2": {
+      "phase": "Source guidance implementation remains dependent on B1 source ownership/parent refusal guard",
+      "outcome": "Exact known-folder Help and reading guards before connected read,picker,preview,page/handoff,Stop and Close",
+      "boundaries": "Freeze guide and exact handoff/startup/result scopes after B1. _return_to must not dispatch merely because accept was attempted. Preloaded source construction and recorded-versus-connected authority require explicit mapping;no actual enrolled read/scan/model/registry work. Source B1 completion does not lift S original-worker or native holds."
+    }
+  },
+  "product_fit": "Keep known-folder review and its owning Models window honest about uncertain background work,so guidance cannot offer unsafe retry or conceal original ownership. Reuse the canonical manager/task rather than creating another dispatcher.",
+  "limits": "No application code/test/capture changes in B Plan;no actual connected/model/folder/registry/profile/provider/reset,Local Only,retained native fixture,probe/Root/Reader,export/deploy/push/CI. No new G67B source-context coverage claim."
+}

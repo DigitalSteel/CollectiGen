@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    ".tmp/lrn-g86c-admission/tested-source/qt_app/character_record_editor.py": "2dc0b73b8abec0be25532bd7647fe7e7ef03c5846620238158d3d6c438992af6",
+    ".tmp/lrn-g86c-admission/tested-source/qt_app/knowledge_page.py": "8524e60a528b33e32e7d6df131e6a0b4e8e09278c2bb9f4d1a301605194e0b81",
+    ".tmp/lrn-g86c-admission/tested-source/qt_app/dialog_lifetime.py": "c15bea910226a03fd4229936ec0efd7ca436a0a19f9a25adba1da037633fe40f",
+    ".tmp/lrn-g86c-admission/tested-source/qt_app/help_content.py": "ce30bbe2d94ab9a9ec01d987c32ca6d5fad693e63ac6f240fa7ede68afce0cf8",
+    ".tmp/lrn-g86c-admission/tested-source/resources/learning/bundled_topics.json": "99ecbc8aa3857129306662eec8a5069fee93b499286eaf896a741041a35f7dd1",
+    ".tmp/lrn-g86c-admission/tested-source/tests/test_learning_embedded_character_admission_ui.py": "4c584a2818f27120a113c074b81a243743e311fa21bfb89514267e4a3d2fcca5",
+    ".tmp/lrn-g86c-admission/tested-source/tests/test_learning_tag_details_factory_ui.py": "716cd106d58fbdca61784db6f307b5685e44d7b59f5f3c434d5feff45d630128",
+    ".tmp/lrn-g86c-admission/tested-source/tests/test_learning_bundled_topics.py": "bb5dfffc3c7342b6b760ef4c827843f73e2a29ea60d7f2f50fcd82ec4e55012f",
+    ".tmp/lrn-g86c-admission/tested-source/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb",
+    "tests/test_learning_embedded_character_admission_ui.py": "4c584a2818f27120a113c074b81a243743e311fa21bfb89514267e4a3d2fcca5",
+    "tests/test_learning_tag_details_factory_ui.py": "716cd106d58fbdca61784db6f307b5685e44d7b59f5f3c434d5feff45d630128",
+    ".tmp/lrn-g86c-admission/validate_final.py": "c1009a11bf8e25df5e11debf18d79192f7c36ba80832df1126cf02e72e488efd"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "G86C original embedded fields and independent save reading",
+      "capture_pins": {
+        ".tmp/lrn-g86c-admission/final-validation-20261102T070501Z/captures/light-real-embedded-character-admission/01_original_fields_refused.png": "4a3c2f625ed3dcd3867e010d3e88be3717cff911c91f48264ac745df256b7234",
+        ".tmp/lrn-g86c-admission/final-validation-20261102T070501Z/captures/light-real-embedded-character-admission/03_explicit_retry_delivered.png": "68c3fa28a5a12f700601c46f2c8f9e009329c8601dce8aa6988a737281fd65fa",
+        ".tmp/lrn-g86c-admission/final-validation-20261102T070501Z/captures/dark-real-embedded-character-admission/01_original_fields_refused.png": "3cca12ec2e98d4d4ba616136b8273ed1d20d03cc8588b59c0c9d8e0c3a8ca232",
+        ".tmp/lrn-g86c-admission/final-validation-20261102T070501Z/captures/dark-real-embedded-character-admission/03_explicit_retry_delivered.png": "cf5b5ccd1a94014ee8ac93fb0b0b090e9238718c31a4a79394e02e47843453ac",
+        ".tmp/lrn-g86c-admission/final-validation-20261102T070501Z/captures/light-real-embedded-character-admission/02_saved_independent_note.png": "9e7ccb25d44d3b24d9f0af30a09ff7f52a6612a16dd6324959f7332611df2902",
+        ".tmp/lrn-g86c-admission/final-validation-20261102T070221Z/captures/light-tag-details-factory/04b_embedded_save_admission.png": "1471be3a08f53a3c646081f94ef128ad0880785e716b34af41434dd2ed3b2aee",
+        ".tmp/lrn-g86c-admission/final-validation-20261102T070221Z/captures/dark-tag-details-factory/04b_embedded_save_admission.png": "86f6755021f4bd228f8abaee946ad2dbf7171a5575a2e9af9b42def8dbbe7d37"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark synthetic source windows fit1920x1080; no native DPI/AT claim",
+      "answers": {
+        "purpose": "Original reusable Character fields retain edits through reading refusal. Fixed feedback names the next deliberate retry; Help/Find/Return reuse mature reading controls. Independent notes and original Character save have separate completion. Actual full-panel/native/novice acceptance remains untested.",
+        "terms": "Original reusable Character fields retain edits through reading refusal. Fixed feedback names the next deliberate retry; Help/Find/Return reuse mature reading controls. Independent notes and original Character save have separate completion. Actual full-panel/native/novice acceptance remains untested.",
+        "consequences": "Original reusable Character fields retain edits through reading refusal. Fixed feedback names the next deliberate retry; Help/Find/Return reuse mature reading controls. Independent notes and original Character save have separate completion. Actual full-panel/native/novice acceptance remains untested.",
+        "next_action": "Original reusable Character fields retain edits through reading refusal. Fixed feedback names the next deliberate retry; Help/Find/Return reuse mature reading controls. Independent notes and original Character save have separate completion. Actual full-panel/native/novice acceptance remains untested.",
+        "progress": "Original reusable Character fields retain edits through reading refusal. Fixed feedback names the next deliberate retry; Help/Find/Return reuse mature reading controls. Independent notes and original Character save have separate completion. Actual full-panel/native/novice acceptance remains untested.",
+        "completion": "Original reusable Character fields retain edits through reading refusal. Fixed feedback names the next deliberate retry; Help/Find/Return reuse mature reading controls. Independent notes and original Character save have separate completion. Actual full-panel/native/novice acceptance remains untested.",
+        "recovery": "Original reusable Character fields retain edits through reading refusal. Fixed feedback names the next deliberate retry; Help/Find/Return reuse mature reading controls. Independent notes and original Character save have separate completion. Actual full-panel/native/novice acceptance remains untested.",
+        "primary_action": "Original reusable Character fields retain edits through reading refusal. Fixed feedback names the next deliberate retry; Help/Find/Return reuse mature reading controls. Independent notes and original Character save have separate completion. Actual full-panel/native/novice acceptance remains untested.",
+        "action_placement": "Original reusable Character fields retain edits through reading refusal. Fixed feedback names the next deliberate retry; Help/Find/Return reuse mature reading controls. Independent notes and original Character save have separate completion. Actual full-panel/native/novice acceptance remains untested.",
+        "action_label_outcome": "Original reusable Character fields retain edits through reading refusal. Fixed feedback names the next deliberate retry; Help/Find/Return reuse mature reading controls. Independent notes and original Character save have separate completion. Actual full-panel/native/novice acceptance remains untested.",
+        "action_reason": "Original reusable Character fields retain edits through reading refusal. Fixed feedback names the next deliberate retry; Help/Find/Return reuse mature reading controls. Independent notes and original Character save have separate completion. Actual full-panel/native/novice acceptance remains untested.",
+        "secondary_distinction": "Original reusable Character fields retain edits through reading refusal. Fixed feedback names the next deliberate retry; Help/Find/Return reuse mature reading controls. Independent notes and original Character save have separate completion. Actual full-panel/native/novice acceptance remains untested.",
+        "keyboard_scaling": "Original reusable Character fields retain edits through reading refusal. Fixed feedback names the next deliberate retry; Help/Find/Return reuse mature reading controls. Independent notes and original Character save have separate completion. Actual full-panel/native/novice acceptance remains untested.",
+        "visual_clutter": "Original reusable Character fields retain edits through reading refusal. Fixed feedback names the next deliberate retry; Help/Find/Return reuse mature reading controls. Independent notes and original Character save have separate completion. Actual full-panel/native/novice acceptance remains untested."
+      },
+      "first_run_semantics": "Retain edits while reading refuses; finish notes then deliberately retry original save. Notes and Tag fields have independent saved authority.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Controlled task delivery and temporary Library note tasks only. Actual slow writer/native states remain untested.",
+  "untested_states": [
+    "Whole original Tag panel visible controls through actual saved/readback/recovery",
+    "Native physical retirement, packaging, DPI/AT and independent novice comprehension"
+  ],
+  "status": "partial",
+  "acceptance_finding": {
+    "kind": "independent_review",
+    "reviewer": "Codex coordinator heuristic, no novice study",
+    "finding": "Bounded synthetic source admission passes; full journey remains partial.",
+    "report_pins": {
+      "docs/patches/LRN-01G86C-admission-visual-review.md": "861d67f47c6777a0b2150058040e715a9ce64561da29b93c5ded4a6ce1dd264c"
+    },
+    "reviewed_pins_sha256": "ad9179e62bbdb1c06bf299a427de32705a7219b6832be1e411f6f69ebec20992"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G86C-admission-ui-execution.json": "8c11d86a309d6554edc143c3bf7f8838630a23376975ff2dc2160f362d437524"
+  }
+}

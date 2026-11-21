@@ -1,0 +1,41 @@
+--- a/qt_app/training_candidate_plan_dialog.py
++++ b/qt_app/training_candidate_plan_dialog.py
+@@ -1734,0 +1735 @@
++        self._refresh_action_emphasis()
+@@ -1787,0 +1789 @@
++        self._refresh_action_emphasis()
+@@ -1788,0 +1791,11 @@
++
++    def _refresh_action_emphasis(self) -> None:
++        retry=getattr(self,"_draft_retry_required",False) and self.save_draft_button.isEnabled()
++        primary=(self.save_draft_button if retry else
++                 self.next_action if not self.next_action.isHidden() else self.package_button)
++        for button in (self.next_action,self.save_draft_button,self.package_button):
++            emphasized=button is primary and button.isEnabled()
++            if button.property("primary")!=emphasized:
++                button.setProperty("primary",emphasized)
++                button.style().unpolish(button); button.style().polish(button)
++                button.update()
+@@ -1909,0 +1923,2 @@
++            self._draft_retry_required=True
++            self._refresh_action_emphasis()
+@@ -1937,0 +1953 @@
++        self._refresh_action_emphasis()
+@@ -1943,0 +1960 @@
++        self._draft_retry_required=False
+@@ -1952,0 +1970 @@
++        self._draft_retry_required=True
+--- a/tests/test_collection_training_export_shell_ui.py
++++ b/tests/test_collection_training_export_shell_ui.py
+@@ -191,0 +192,2 @@
++    assert review.next_action.property("primary") is True
++    assert review.package_button.property("primary") is False
+@@ -231,0 +234,3 @@
++    assert review.save_draft_button.property("primary") is True
++    assert review.next_action.property("primary") is False
++    assert review.package_button.property("primary") is False
+@@ -239,0 +245,2 @@
++    assert review.save_draft_button.property("primary") is False
++    assert review.next_action.property("primary") is True
+@@ -295,0 +303 @@
++    assert reopened.package_button.property("primary") is True

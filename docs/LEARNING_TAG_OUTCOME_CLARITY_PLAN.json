@@ -1,0 +1,107 @@
+{
+  "owner": "LRN-01G86C1 / UX-01; bounded source implementation next",
+  "phase": "Plan complete; ready for connected implementation",
+  "base": "1e2118439cc7018e0ab19302b8381787db960843",
+  "outcome": "Separate ordinary Tag draft action/status from independently saved Character, Allowed Details and appearance outcomes; preserve those outcomes after Tag discard and make saved/image consequences understandable without requiring More Status",
+  "owned_implementation": [
+    "qt_app/knowledge_page.py: owning Tag dialog action presentation, current-record UI outcome projection and independent completion consumers",
+    "qt_app/tag_appearance_editor.py: only if an existing successful appearance signal cannot expose its current-record outcome without reading data; keep profile transaction unchanged",
+    "qt_app/help_content.py: existing Tag Details body only if changed wording needs synchronization",
+    "tests/test_learning_tag_outcome_clarity_ui.py: new generated-source connected presentation cohort",
+    "Affected roadmap/contract/evidence/map references"
+  ],
+  "read_only_dependencies": [
+    "qt_app/components.py::StatusFooter",
+    "core typed save/appearance/policy/Character services and immutable receipts",
+    "Existing F01-F16 generated source fixtures and accepted evidence"
+  ],
+  "stock_reuse": [
+    "Existing dialog Save Tag/Discard Tag Draft/Close and named task tabs; no second editor or duplicate save command",
+    "Existing StatusFooter bindings, footerSummary, details/accessible full text and task-local labels",
+    "Existing verified independent completion signals/typed results; transient current-record UI projection only, no persisted outcome ledger",
+    "Existing scoped reading settlement and known versus uncertain save outcomes"
+  ],
+  "gaps": [
+    "Unconditional primary Save Tag competes with the independently autosaved appearance task (F12 source review)",
+    "Latest footer message can replace independently saved outcome after Tag discard (F08/F10/F12 retained observations)",
+    "Ordinary known-save summary says Full status in Details, hiding novice image/refresh consequences (verified-completion review)"
+  ],
+  "design": [
+    "Keep Save Tag reachable and labelled for its ordinary draft; do not remove or silently save/discard a pending Tag draft while visiting an independent task. On independent tasks, present Save Tag as secondary and expose its scope in the same visible action area. Do not change keyboard dispatch/default semantics without explicit case coverage.",
+    "Show current ordinary Tag draft state separately from the active task outcome. Derive pending/busy/known/uncertain state from existing owner fields/results, not free-text parsing. A successful independent outcome remains attributable to its own authority after Tag draft discard.",
+    "Reuse existing child status and completion signals. If a small transient UI projection is required, bind it to exact stable Tag/current task and clear it on source change. Never manufacture success from a refresh, click, timer, signal dispatch or store availability. Do not add persistent history, a service/controller or another save authority.",
+    "Keep full raw status and diagnostics in stock More Status/accessible description. The concise visible known outcome states what remains unsaved or requires an explicit separate action; error/uncertain messages retain their exact caution and cannot be shortened into success.",
+    "Reuse existing Tag Details Help body/context. Any wording amendment remains exact across Help/offline; no new topic, context, guide or notebook."
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "route": "Ordinary Tag notes draft → known verified Tag save",
+      "assertions": "Save Tag scope/hierarchy clear; pending becomes known saved only after original completion; concise outcome and full diagnostic text retained"
+    },
+    {
+      "id": "S2",
+      "route": "Pending ordinary Tag draft → original Colors task → verified generated appearance save",
+      "assertions": "Independent saved outcome and unsaved Tag draft both visible; Save Tag secondary but reachable; no Tag dispatch"
+    },
+    {
+      "id": "S3",
+      "route": "Pending ordinary Tag draft → original Character Knowledge task → verified generated typed save",
+      "assertions": "Separate Character saved authority attributed without changing ordinary draft; no duplicate writer"
+    },
+    {
+      "id": "S4",
+      "route": "Pending ordinary Tag draft → original Allowed Details task → verified generated policy save",
+      "assertions": "Separate policy outcome attributed and pending Tag draft retained; no cross-authority save/discard"
+    },
+    {
+      "id": "S5",
+      "route": "Independent known saved outcome → explicit original Discard Tag Draft → task return",
+      "assertions": "Only ordinary Tag draft discarded; independent generated saved bytes/outcome remain exact; no actual reset/recovery or Undo"
+    },
+    {
+      "id": "S6",
+      "route": "Independent Reading refuses Save/discard/Close intent then closes",
+      "assertions": "Original draft/task state retained; no queued replay; deliberate new action required; existing reading notice remains scoped"
+    },
+    {
+      "id": "S7",
+      "route": "Known result with follow-up attention versus unconfirmed/failed result",
+      "assertions": "Distinct visible saved-with-attention versus may-have-completed/not-saved caution; no false success or writer replay; full details exact"
+    },
+    {
+      "id": "S8",
+      "route": "Created reusable Tag → original pending source-image return; then select another Tag",
+      "assertions": "Separate image-save consequence visible; stable selection/source authority retained; no stale independent success attributed to new Tag"
+    }
+  ],
+  "validation": {
+    "phase": "One final validation phase after the entire connected patch, documentation and source review",
+    "case_bound": "Eight scenarios in light/dark:16focused exception-gated generated-source cases. Reuse F01-F16 transaction/delivery evidence; do not rerun those campaigns.",
+    "visual": "Inspect affected full visible dialog/footer/task and returned-source states within1080p, including keyboard/action reachability, no clipping, concise outcomes and accessible full details. Source-component/heuristic only; real shell/DPI/AT/independent novice remain incomplete.",
+    "fixtures": "Fresh generated Tag/Character/policy/appearance stores and PNGs only. Use original visible task controls and exact verified outcomes. If a controlled adapter is required, disclose it and qualify only its tested level.",
+    "failure_policy": "Only frozen failures and fix-invalidated cases rerun. Independent themes/lifetime/native issues stay with existing owners; retain failed evidence.",
+    "release": "Source-only local checkpoint unless the separate clean artifact/privacy/export/deployment/rollback gates become qualified. No installed/native/private-data trial inferred."
+  },
+  "dependencies": {
+    "ready": "F01-F16 source contracts and source-only ownership authority retained; existing components/services available",
+    "not_dependencies": "C3A and F17 scheduling/actual-native holds do not block this independent source presentation change",
+    "actual_holds": "C3A, G31 actual host, G66B2S/G83C physical retirement, G88C native admission and G89C artifact/privacy/export/recovery remain exact item-specific holds"
+  },
+  "exclusions": "No writer/receipt/admission semantics, global shared footer behavior, schema, global theme/BUG-325, whole-shell redesign, image Save, actual proposal application, native/model/GPU/Root/Reader/probe/reset/recovery, retained C3A fixtures or Local Only/default/private/user data",
+  "source_pins": {
+    "qt_app/knowledge_page.py": "be8e6d48d311b776159016ebc5b380be76e30c14eb163e72c1824d8ab59a0042",
+    "qt_app/components.py": "3e92c0eb2d147b16ebda2306642b419343495eb5d9351dede04dfb3171488351",
+    "qt_app/tag_appearance_editor.py": "ee53d2fd90d5ad2334f66366caff0d5a279d60b94e8b199251bf54178ddb24a9",
+    "qt_app/help_content.py": "89d13148e2a552409beba5fd21195aa3cc386dd2f028cb13cd4ec664e565b004"
+  },
+  "reused_selection_record": "docs/patches/LRN-01G86C-F16-reconciliation.json",
+  "selection": {
+    "active_owner": "This chat only; no other relevant active owner",
+    "priority": "BUG-295 contained conversion/native dependency and BUG-298 ordered native investigation remain separate. Existing approved incomplete G86C action/outcome scope selected, not a new feature.",
+    "app_update": "up_to_date26.1027.30824/build22943; single check",
+    "retained_evidence": "F08/F10/F12/verified-completion reports retain the exact observed hierarchy/summary findings; no new UI captures inspected or tests run"
+  },
+  "product_fit": "Users can distinguish reusable Tag edits from independently saved knowledge/presentation and pending image work without losing expert detail or recovery authority",
+  "stop": "This Plan ends at its concrete frozen deliverable. Implementation proceeds under LRN-01G86C1 as one connected patch, not another planning child or a passing-source recampaign."
+}

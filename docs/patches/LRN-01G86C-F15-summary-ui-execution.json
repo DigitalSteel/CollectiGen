@@ -1,0 +1,22 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "7f560acc55f015170631413aaa2c4b624da131973e8deb1fc30aaff6fdb62659",
+  "runner": ".tmp/lrn-f15-summary/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-f15-summary/final-validation-20261102T230918Z/captures/dark-empty/00_literal_parent_summary.png": "1aa14bcb4f092b85e75f279f90080439abdeb048e467ef3161d448c68e7ff900",
+    ".tmp/lrn-f15-summary/final-validation-20261102T230918Z/captures/dark-markup/00_literal_parent_summary.png": "097eeec4231e5f63f86da77dde5df4b0e31fff25328a90e664469104c281ecc9",
+    ".tmp/lrn-f15-summary/final-validation-20261102T230918Z/captures/light-empty/00_literal_parent_summary.png": "22f55fbe2b99ebed56a5dcfc5675ed96c76369f2d21ceb79e1f2259bd0402461",
+    ".tmp/lrn-f15-summary/final-validation-20261102T230918Z/captures/light-markup/00_literal_parent_summary.png": "d81bb405f415344bd326b0b2f4be93c0815e0286e5e7ee51a9276528faf5a6f9"
+  },
+  "result_pins": {
+    ".tmp/lrn-f15-summary/final-validation-20261102T230918Z/junit.xml": "77891080c57f395da5f114fdad939491b1a6f5c9f0cfbd6c52e79c84c0955be4"
+  },
+  "tests": [
+    "tests/test_learning_tag_provenance_summary_ui.py::test_original_parent_provenance_summary_is_literal_and_keeps_drafts"
+  ],
+  "runs": [
+    ".tmp/lrn-f15-summary/final-validation-20261102T230918Z/run.json"
+  ],
+  "reuse": "Existing direct viewer method unchanged by AST proof;4prior viewer cases/captures retained without rerun.4current parent cases first-run only."
+}

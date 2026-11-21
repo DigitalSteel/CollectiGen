@@ -1,0 +1,50 @@
+--- a/core/encyclopedia_installation.py
++++ b/core/encyclopedia_installation.py
+@@ -115,12 +115,13 @@
+             installed_versions=versions, should_cancel=should_cancel, component_id=self.component)
+             if offer.release.component_id == self.component)
+ 
+-    def review(self, offer):
++    def review(self, offer, *, should_cancel=None):
+         self._review = None  # failed re-admission cannot retain an earlier confirmation
++        self._cancel(should_cancel)
+         require(type(offer) is ComponentOffer and offer.release.component_id == self.component,
+                 "exact_encyclopedia_offer_required")
+         require(self.acquisition._offers.get(offer.release.manifest_sha256) is offer, "current_signed_offer_required")
+-        self.acquisition.revalidate_offer(offer)
++        self.acquisition.revalidate_offer(offer, should_cancel=should_cancel)
+         with self._scope() as (root, base, owner, check):
+             installed = self._observe(root, base, owner)
+             require(not installed.pending and installed.phase != "activated", "Finish launch checking or recover the current installation first.")
+@@ -131,6 +132,7 @@
+             require(saved is None or saved == installed.selected, "The saved reader is externally managed. Review its managed origin before installing.")
+             destination = root / "Apps" / self.component.value / offer.release.software_version
+             check()
++            self._cancel(should_cancel)
+             self._review = InstallationReview(offer, installed, settings, destination)
+             return self._review
+ 
+--- a/suite_core/manager/encyclopedia_acquisition_ui.py
++++ b/suite_core/manager/encyclopedia_acquisition_ui.py
+@@ -184,8 +184,10 @@
+     def review_installation(self):
+         if self.recovery_only:
+             return
+-        if self.offer is not None:
+-            self._start("Reviewing installation", lambda: self.service.review(self.offer))
++        offer = self.offer
++        if offer is not None:
++            self._start("Reviewing installation", lambda: self.service.review(
++                offer, should_cancel=self.cancel.is_set))
+ 
+     def install_reviewed(self):
+         if self.recovery_only:
+@@ -326,6 +328,8 @@
+                 self.observation_stale = self.installed is not None
+             if operation == "Checking app status":
+                 self.status.setText("App status is unavailable. Close the reader if it is running, then Check app status.")
++            elif isinstance(error, InterruptedError) and operation == "Reviewing installation":
++                self.status.setText("Review cancelled. Your installation is unchanged.")
+             elif isinstance(error, ExactOfferHold) and operation in (
+                     "Refreshing releases", "Reviewing installation", "Installing reviewed package"):
+                 self.offer = None

@@ -1,0 +1,121 @@
+{
+  "item": "LRN-01G81A",
+  "status": "Bounded source complete;full journey acceptance incomplete",
+  "base": "c281ddec4dac582579cce2eaf53bb5602c87469d",
+  "source_pins": {
+    "qt_app/knowledge_page.py": "93e7d2c3d1a399721e180c0406598e7ecdbf4c9a642710eb263a637fb2d7ba6d",
+    "qt_app/help_content.py": "df5da6b810f3f522957b8b9eecf02973a7fe50e6bfff18d878d58968a3e4e00b",
+    "qt_app/learning_help_search.py": "951f4f26e2d40f2ad9160bab2b657e24dde7cb32567e1e92ddb4d62e1aa483bc",
+    "resources/learning/bundled_topics.json": "6e4c66c0bb3bd71cf9f2e744385291d9d3db5704a150a1ee42c9b14bf82fbefe",
+    "tests/test_learning_bundled_topics.py": "5a7863110068dd95fd2f120131abd93510144105e95f7977bd57579547838f27",
+    "docs/LEARNING_ADD_CATEGORY_TAGS_PLAN.json": "2823d1baeb70007e2f946c28e0e081a85600a3a8ad6cca07054d3bd0465c1a90",
+    "tests/test_learning_add_category_tags_ui.py": "d5d6858302f6cd89f3202aceee3ce4bea2f5165858b843cc550d7ef2039d703c",
+    "docs/patches/LRN-01G81A-reviewed-identity.json": "c801c47724e7d11113ae407719157bc8c2568a21fea7bfb99eb14b8bd3e33c6d",
+    "docs/patches/LRN-01G81A-restoration-return-decision.json": "e0e78329b6ee5baaabf472e7716296387e7f6d62b8c7407302ac2c42e815aba9",
+    "qt_app/tag_identity_review.py": "70ea2e95b57683fc725eb3bc1a47d453a8ad62bb9db2765ad91ff04a83dbcbbf",
+    "core/confirmed_tag_identity.py": "f087f4443fd94282f417d40adfb23c2cb5331ae1868a6beab56e72fdb40444d9",
+    "qt_app/category_workspace.py": "878af72b1ca9c5b01f76bb43e02267ff044ee7ac65f1ae3461453fbb22eb75cd",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "docs/patches/LRN-01G79A-reviewed-identity.json": "1b9abd5fc3944eb5d04d5b00d1fb8a5a037844d67b5bcd41954a6c39522761e6"
+  },
+  "product_fit": "Find and reuse the correct stable Tag before creating another identity,and distinguish Category membership from already saved restoration without losing reading or user-selected scope.",
+  "checks": {
+    "distinct_passes": 283,
+    "new_child_cases": 74,
+    "corpus_cases": 209,
+    "result_pins": {
+      ".tmp/lrn-full/g81a/guards.xml": "f87028d4d4375a7c4758db8dd792c8245d38f4e0faa06a66191d237bd9bc60e7",
+      ".tmp/lrn-full/g81a/owner-adapter.xml": "25c4b4b915a58cb01e225e967719bc4c3f6d5edc6cf200f332f8202de03cea72",
+      ".tmp/lrn-full/g81a/eligibility.xml": "72d95a14e02f1d2c61e11e9fa9be00dc97b90516f02884c970bd6ad8b9b9f209",
+      ".tmp/lrn-full/g81a/saved-return.xml": "594cb52b6d77b2cdf864a846e106d058fa82be841b5e6a29cb6722955d71f7c3",
+      ".tmp/lrn-full/g81a/visible-current.xml": "5556919651130cd48732ca53769ecc1093d9a6ae5411b0c99f53857d1f9c2904",
+      ".tmp/lrn-full/g81a/corpus.xml": "91ada7653ee00b98403a653c8649161013641ed51ab20d11e1dd46256161bfb5",
+      ".tmp/lrn-full/g81a/metadata-current.xml": "794c30d6fdc5e28be1bf6554da03115488fecf1307e97f741f10a9294d89a0bd",
+      ".tmp/lrn-full/g81a/receipt-integrity.xml": "d5639cd2a32eeff7f1b28ad1f1ae9dd75d09a5f3bdbfd71eca33db43be23596f"
+    },
+    "source_proof": "Exact original search/ranking/accessor methods and new-editor parent AST retained. Every outside-class byte unchanged except documented parent adapter;HEAD candidate excludes dirty rule-context source change.",
+    "failure_disposition": "guards.xml retains one obsolete [query] assertion:reentrant query proposal is rolled back,so original valid move may complete. Corrected [reentrant-query] test checks original empty query and selected blue ID;passed in owner-adapter.xml. No runtime failure relabelled or failed evidence overwritten.",
+    "reuse": "Deduplicated passing union;209corpus with4metadata checks refreshed after title edit. Latest15receipt-integrity cases exercise final nonvisual guards;36capture appearance inputs unchanged. Prior broad suites,blockers and native trials not repeated."
+  },
+  "identity": {
+    "topics": 97,
+    "revision": 79,
+    "contexts": 90,
+    "prior": "96prior topic objects/89bindings and immutable fixtures/predecessor retained"
+  },
+  "review": {
+    "current_captures": 36,
+    "unique_pixels": 36,
+    "artifact_pins": {
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-guide/01_selection.png": "a69a5cbc7717c4dfeecafab34bf3448e0d7864387520bb81b0b76178a60a2da9",
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-guide/02_guide_00.png": "7c3ac4d74eca06622761e7e51cee089a37a64c42a780d1f3989bb325c7d69f91",
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-guide/02_guide_01.png": "ab927336742de87d38cbf1e637702cbe2bac1301da888a2cfe759a2b8a873ac6",
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-guide/02_guide_02.png": "e185ce6265a07350aff5abe1380743d497301287160f2e20c0ad403b52a5916b",
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-guide/02_guide_03.png": "3ef8f12bc46ec503285ce22fd135774a813a9c3aff880183a1219716036a55b4",
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-guide/02_guide_04.png": "ba0945da64816973a4e30fe2bcd3953fd31378e460c643a6bfe64c0c5a7d3ebd",
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-guide/02_guide_05.png": "62354de54536ac1bec7a9cc5a468f6f3419c4e30a1601431eb1b043d00340868",
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-guide/03_offline_00.png": "05da6a662c15e4229140838e47960ce69f063371cb870bfa9ba41d0f9b36a815",
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-guide/03_offline_01.png": "2afcc277c24bf6fa68f3943c73fe1b9f670e120538987b009219682534c1e285",
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-guide/03_offline_02.png": "f30c253b6d4946be999c0383a02b37e70a4f8f2dc25e83fdee4385d9611fd1f2",
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-guide/03_offline_03.png": "75e08c2b2c308807a5a26aa01bec3e37c30d7ac51c9b76dd543a0bafbde970b8",
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-guide/04_find.png": "173a7acc25d0c0c258c02ed8d2234d7e4a862108d1543593becfe1e034ceddfc",
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-guide/05_return.png": "49ea5cf9cc4c7e68635e4c8a7e02caf607bcc9d2964f80a5a0269f57388a4fe2",
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-state/new.png": "c6cdd16453a3f33031231745d6ca65f53cd62b6e678534cbd915020bda042aa5",
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-state/ordinary.png": "853c41c2eadc5845bb44978d5b4cd36290909c7840d1b63b1baeb1d21f1ffdc5",
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-state/refused.png": "b63556b1e93c3dd4310c4e9e50fb75196a1a98ba320bbb1faa8a785b98a471f0",
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-state/removed-unavailable.png": "aba58a7d1158fd059d65db242dad4b04defa5131b7eb69bce78ce7eb0834acad",
+      ".tmp/lrn-full/g81a/captures-2/dark-category-tag-state/saved-return.png": "0cb10e707dea595b553942ad4d89fd9777cc487b89a168a8105f4e58cebb078c",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-guide/01_selection.png": "bbf67c95972e167fc85fa0af1ec756e4a0ff433cea28203807db401e3017b69b",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-guide/02_guide_00.png": "1e6f1f6f8a6fea694839243221f509e8c5a84d75c4899ffd6e11e494908373a5",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-guide/02_guide_01.png": "6c430097de15170d663abbc6c506150313f509e89b75b26805a652e0e89e72c5",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-guide/02_guide_02.png": "c0aee207f9132c329b6329a5a249da62a99713c6c80f981529acd9482c76b83e",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-guide/02_guide_03.png": "7b9d869d1ebf43921796e1110096ccbf3f681b32f42686be4268fef19276e126",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-guide/02_guide_04.png": "f22d11a227e49977046b25b2acc293c3effa3f6255b5be9ceb66ba94b2c124ec",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-guide/02_guide_05.png": "09888daf39f8c9fb4eef7ce7b7f9cc1131650d7a3ddd47bd95927cc342a0cfc8",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-guide/03_offline_00.png": "b9bd6283abdc37cd11ff00e6c6f549915ae5b66678794aa44110baf5b170774d",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-guide/03_offline_01.png": "5170edc5635000a1792a6e8531894d17da75e443c5a9e993c80168caf9eb6abe",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-guide/03_offline_02.png": "e70c415a64d5c5f608eae8e22a803e96f0525d74e6b5dc8ea4f03d04c3831201",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-guide/03_offline_03.png": "958a347a4681a0b7a0c240fa77c7886d6b01ce16068c064ef04249f758a43945",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-guide/04_find.png": "01ab241997b721d28ce669c99346a4f5949f4c7536105139cc5c9905c9c985e7",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-guide/05_return.png": "b9e0cd860cbd9e4fd71014b4ef87c60c0ec0fcff16a6478e9fc4b6bfa43988b4",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-state/new.png": "b0374bb3b10aeb1c343e4fa802306fbeca45bd0d40dcd102e0952d603f57cd45",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-state/ordinary.png": "2bd53883b3712770c533c69a1c14a277c100034282b646f7f101df5f2829b5f3",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-state/refused.png": "fc030b6c72539720936def1b970065b434880424e2f6eb77ef038a7203f67e06",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-state/removed-unavailable.png": "bddbff2ce06a7ccc83da87e85f8c848d7143b29e3687de945c71416f9cd3ebfb",
+      ".tmp/lrn-full/g81a/captures-2/light-category-tag-state/saved-return.png": "b9478f7cf6ab42a736b87813190a9591d9f4d52a8da8fdc611aee999fd3d97c9"
+    },
+    "geometry": "No issues in retained capture report",
+    "inspection": "All9current contact sheets inspected;full Help/offline scroll,Find/Return and ordinary/new/removed-unavailable/saved-return/refusal states in both themes. Fixed action/status homes and original table retained.",
+    "capture_reuse": "captures-2 precedes final receipt-integrity guards,which alter only invalid owner/identity branches. No valid visible state or text changed afterward;reuse is explicit rather than a needless full recapture.",
+    "incidental_findings": [
+      {
+        "screen": "Saved-restoration return to Category Workspace",
+        "severity": "high",
+        "finding": "Original class-only plan could exit with stale workspace or use RESTORE_RESULT to move implicitly on Close.",
+        "disposition": "Documented before application changes;explicit owner callback requires guarded refresh before Close and validates destination for Continue. Memory-only adapter cases verify distinction;actual saved-state qualification open.",
+        "evidence": "docs/patches/LRN-01G81A-restoration-return-decision.json"
+      },
+      {
+        "screen": "Add Tags introductory text",
+        "severity": "medium",
+        "finding": "Existing Tags move here automatically could imply that selection alone saves.",
+        "evidence_before": ".tmp/lrn-full/g81a/captures-1/dark-category-tag-state/ordinary.png",
+        "disposition": "Clarified Move Selected Here starts workspace automatic save;Create opens separate editor. Current36frames reviewed,prior frames retained."
+      }
+    ]
+  },
+  "limits": "Source/synthetic component evidence in mixed dirty checkout,not clean-export qualification. No actual KnowledgePage construction,Category reload/move/save,identity creation/restoration,private defaults or user image/Knowledge access. No reset,probe,Root/Reader,native/package/deploy/export/push/CI/release execution. C3A,retained fixtures and G16/G31/S holds preserved. Full LRN remains open.",
+  "next": "Next dependency-safe LRN criterion;retain actual saved-state/native/package/novice gates and unchanged source holds.",
+  "verification": {
+    "documentation": "9owned documents pass;0broken links/duplicate paragraphs",
+    "navigation": "No added/removed normalized diagnostics versus G79A;existing680diagnostics remain inherited",
+    "journey": "New Category Tag reading journey partial;all previous objects exact and validator diagnostics unchanged. Original parent/saved-state/native/package/accessibility/independent novice gates remain incomplete.",
+    "self_review": "Reviewed chooser guard/result/receipt paths,owner callback,guide,synthetic tests and exact candidates. Every outside-class byte preserved except documented adapter. Original ranking/search/accessor methods and new-editor parent AST exact. Fresh target/receipt/owner checks cannot turn Close into a move or replay restoration.",
+    "planner": "Existing coarse learning-library/shell-ui/smoke mapping narrowed to original child/owner adapter/reading and affected corpus. Exact named boundary documented in planner.json;no whole dirty module or native/package loop.",
+    "evidence": "283distinct supported cases(74new+209corpus),36reviewed light/dark frames with36unique pixel images. One obsolete test expectation corrected and original failure retained. Final nonvisual receipt guards verified by15targeted cases;unchanged visual inputs reused.",
+    "limits": "Mixed dirty source inputs are not clean-composition qualification. No actual parent construction,Category move/save/reload,identity creation/restoration/reset or user data access. C3A and retained fixtures untouched;whole LRN remains open."
+  }
+}

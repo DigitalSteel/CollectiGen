@@ -1,0 +1,35 @@
+{
+  "id": "GEN-02C",
+  "level": "published runtime identity and reviewed callback equivalence",
+  "actual_shipped_host": {
+    "component": "collectigen.generate",
+    "version": "0.1.0-alpha.1",
+    "source_commit": "1d7d9b40e57de6bfe5a219b8fe6ee767a7201d79",
+    "release_id": 449001119,
+    "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.generate/v0.1.0-alpha.1",
+    "windows_zip_sha256": "219569299ae68071659282ac7f85d237458c4bdfe520bf7e02f7433ec93624e0",
+    "asset_count": 8,
+    "delivery_receipt": "docs/patches/SUITE-12-QUALIFIED-MODULE-DELIVERY.json"
+  },
+  "source_companion_sha256": "0f8c87a5197d039cec6403320f18fd5db8f66a768d75b74b99eec374938d5029",
+  "runtime_members": {
+    "_internal/qt_app/generation_workflow.py": "18b50f39885bf95fdadc7085f15e4537e14d461f0a294da0b4c3b130c5ab2e2d",
+    "_internal/suite_core/workflow_modules/controllers.py": "a8cd830e35d3bec9b8c5641e772ec0b2685bacbfd289641f42f443a89ef1a58a"
+  },
+  "reviewed_callback_ast_exact": true,
+  "callbacks": [
+    "completed",
+    "failed",
+    "cancelled"
+  ],
+  "session_bound_call_sites": [
+    205,
+    228,
+    420,
+    1200
+  ],
+  "application_launched": false,
+  "prior_source_behavior_checks_reused": true,
+  "installed_handoff_verified": false,
+  "next_action": "Verify the installed asynchronous handoff and shutdown under the existing native boundary. No new build needed for this source binding."
+}

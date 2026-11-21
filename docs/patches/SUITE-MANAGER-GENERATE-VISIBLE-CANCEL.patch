@@ -1,0 +1,44 @@
+--- a/qt_app/generation_dialog.py
++++ b/qt_app/generation_dialog.py
+@@ -3265,6 +3265,18 @@
+                      if callable(self.source_image_provider) else "Saved image reference; reconnect the exact original to continue.")
+ 
+         if not self.runtime_allowed:
++            if self._checked_image_submission and self._review_verified_results:
++                active = self._execution_active()
++                self.results_status.setText(
++                    "Manager is tracking this image job. You can cancel submitted work here."
++                    if active else "Refresh Manager's recent jobs, then open and preview a verified result."
++                )
++                if active:
++                    self.workflow_context.update_context(using=using, model=self._chosen_model_summary(),
++                        result="A retained job outcome in Manager.", readiness="Image job in progress.",
++                        next_step="Wait for the outcome or cancel submitted work in Verified Results.")
++                    self._next_step_tab = 3
++                    return
+             if self._checked_connection is not None:
+                 self.workflow_context.update_context(using=using, model=self._chosen_model_summary(),
+                     result="A verified image saved in Manager." if self._checked_image_submission else "A prepared request or draft.",
+@@ -3858,6 +3870,8 @@
+         adapter, prepared = self.adapter, deepcopy(self.prepared)
+         self.receipt = None; self._ingest_issue = ""; self._ingest_folder_recovery = False
+         self.status.setText("Submitting the reviewed request…")
++        if self._checked_image_submission and self._review_verified_results:
++            self.tabs.setCurrentIndex(3)
+         def listener(job) -> None:
+             # The coordinator drops completed results after notifying observers.
+             # Capture the durable receipt now and marshal it onto the Qt thread.
+@@ -3925,7 +3939,12 @@
+         if callable(cancel) and self._submitted_job_id:
+             cancel(self._submitted_job_id)
+             self._cancellation_requested = True
+-        self.cancel_button.setEnabled(False); self.status.setText("Cancellation requested. The eventual outcome will still be verified before Ingest.")
++        self.cancel_button.setEnabled(False)
++        self.status.setText(
++            "Cancellation requested. Manager retains the job outcome."
++            if self._review_verified_results else
++            "Cancellation requested. The eventual outcome will still be verified before Ingest."
++        )
+         self._update_actions()
+ 
+     def _request_submitted_shutdown_cancel(self) -> None:

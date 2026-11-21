@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G94A1",
+  "review_kind": "controlled_source_component",
+  "status": "bounded source complete;full journey partial",
+  "source_pins": {
+    "qt_app/training_evaluation_dialog.py": "40b46112c84a84c74afaad945210da74ec48c34ecf132ad16a7e545d94e0a4ae",
+    "tests/test_learning_evaluation_outcomes_ui.py": "9529ee91be78ed50b7a7506e04287d6d055dc6534cc44aca48e7cd1357c403c4",
+    "core/training_evaluation.py": "c2efe9647919d10f7806410cf98e8a139f2885261ccca08db7d8d324300784ed",
+    "core/generation_planning.py": "eaa591c8ca4e62639a13d637a82faf86be1f2c704d163b6f04e04fb9b5c15f61",
+    "qt_app/training_workflow_controller.py": "fa54dd70c61f6421044449e5925f6a0085032d8027f1db548da17e2e293581b6",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "tests/test_training_evaluation_ui.py": "3f281f3804062e329773b885f5746faee067107f9adedab5c0f3e37373f17837",
+    "qt_app/learning_help_search.py": "6630d905d5f3a644787a52421117a80c7c1c25c633e59bb77c494d0b73a0f5bc",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_guided_review_completion_ui.py": "d7011adea114ca33de317f9402db4d00dbcdf2ada0735baea75afc17667f011b",
+    "tests/test_training_evaluation.py": "696c8a8138ae750afda52b47151449d23c3b0177e3af7b9f6933900d90c075ba"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g94a1/source-proof.json": "4b94aaaa2ee4386b902d5393cf306d24311803b0fbc23c256cf6a871ad559f66",
+    ".tmp/lrn-full/g94a1/accepted-results.xml": "ccc097050db6bfd7ed9dd5906756825157ed1a46f26d1999d3d16427055ad17a",
+    ".tmp/lrn-full/g94a1/final-captures/dark-comparison-custody/01_retained_outcome.png": "2ad3f1c106eaab08c46d6c5ac61e741435b1d9664b5d8d270840a3bfd9f710dd",
+    ".tmp/lrn-full/g94a1/final-captures/dark-comparison-custody/02_start_held.png": "35a5d304d5d36255eb2f348b6779b1b39fa0bce2f4fc6c25071c99089a64db21",
+    ".tmp/lrn-full/g94a1/final-captures/light-comparison-custody/01_retained_outcome.png": "4ca4c7be58770dc076c03bbaabee58031a57c4d576e56b32b11f18eecd8f76c4",
+    ".tmp/lrn-full/g94a1/final-captures/light-comparison-custody/02_start_held.png": "fda0d78858a8e2f1cb3065e01e59a57162ea45603acc710e3df5edb428cecf0e"
+  },
+  "passing_case_identities": [
+    "test_known_return_is_retained_without_replaying_handoffs[False-complete-create]",
+    "test_known_return_is_retained_without_replaying_handoffs[False-complete-recover]",
+    "test_known_return_is_retained_without_replaying_handoffs[False-complete-observation]",
+    "test_known_return_is_retained_without_replaying_handoffs[False-complete-batch]",
+    "test_known_return_is_retained_without_replaying_handoffs[False-failed-create]",
+    "test_known_return_is_retained_without_replaying_handoffs[False-failed-recover]",
+    "test_known_return_is_retained_without_replaying_handoffs[False-failed-observation]",
+    "test_known_return_is_retained_without_replaying_handoffs[False-failed-batch]",
+    "test_known_return_is_retained_without_replaying_handoffs[False-cancelled-create]",
+    "test_known_return_is_retained_without_replaying_handoffs[False-cancelled-recover]",
+    "test_known_return_is_retained_without_replaying_handoffs[False-cancelled-observation]",
+    "test_known_return_is_retained_without_replaying_handoffs[False-cancelled-batch]",
+    "test_known_return_is_retained_without_replaying_handoffs[True-complete-create]",
+    "test_known_return_is_retained_without_replaying_handoffs[True-complete-recover]",
+    "test_known_return_is_retained_without_replaying_handoffs[True-complete-observation]",
+    "test_known_return_is_retained_without_replaying_handoffs[True-complete-batch]",
+    "test_known_return_is_retained_without_replaying_handoffs[True-failed-create]",
+    "test_known_return_is_retained_without_replaying_handoffs[True-failed-recover]",
+    "test_known_return_is_retained_without_replaying_handoffs[True-failed-observation]",
+    "test_known_return_is_retained_without_replaying_handoffs[True-failed-batch]",
+    "test_known_return_is_retained_without_replaying_handoffs[True-cancelled-create]",
+    "test_known_return_is_retained_without_replaying_handoffs[True-cancelled-recover]",
+    "test_known_return_is_retained_without_replaying_handoffs[True-cancelled-observation]",
+    "test_known_return_is_retained_without_replaying_handoffs[True-cancelled-batch]",
+    "test_observation_baseline_is_exact_submitted_draft",
+    "test_acknowledgement_failure_holds_exact_outcome",
+    "test_projection_failure_cannot_erase_saved_acknowledgement",
+    "test_start_exception_keeps_original_observer",
+    "test_known_return_ignores_conflicting_signal_payload",
+    "test_writer_signal_without_return_does_not_invent_success",
+    "test_save_then_navigation_can_start_its_own_task",
+    "test_read_only_completion_during_close_still_skips_projection",
+    "test_duplicate_old_terminal_cannot_finish_next_task",
+    "test_synchronous_completion_then_start_error_is_already_settled",
+    "test_original_storage_arguments_and_scope_remain[create]",
+    "test_original_storage_arguments_and_scope_remain[recover]",
+    "test_original_storage_arguments_and_scope_remain[batch]",
+    "test_original_storage_arguments_and_scope_remain[observation]",
+    "test_mismatched_saved_scope_never_starts_recovery[run]",
+    "test_mismatched_saved_scope_never_starts_recovery[resource]",
+    "test_visible_retained_outcome_and_start_hold[light]",
+    "test_visible_retained_outcome_and_start_hold[dark]"
+  ],
+  "reviewed_frames": [
+    ".tmp/lrn-full/g94a1/final-captures/dark-comparison-custody/01_retained_outcome.png",
+    ".tmp/lrn-full/g94a1/final-captures/dark-comparison-custody/02_start_held.png",
+    ".tmp/lrn-full/g94a1/final-captures/light-comparison-custody/01_retained_outcome.png",
+    ".tmp/lrn-full/g94a1/final-captures/light-comparison-custody/02_start_held.png"
+  ],
+  "review_findings": [
+    {
+      "state": "retained queue after cancelled terminal",
+      "finding": "Generic retained-outcome text did not identify the saved queue or its next action. Replaced with exact reopen guidance;Generate Start remains separate.",
+      "disposition": "fixed in scope;final light/dark frames inspected"
+    },
+    {
+      "state": "saved comparison with no verified images",
+      "finding": "Refresh and Queue Missing Samples have equal emphasis;no exact comparison Help/F1/Library exists.",
+      "severity": "workflow clarity",
+      "disposition": "G94B;not silently included in custody patch"
+    }
+  ],
+  "comparison": "Reuse checkpoint return capture and existing observation Save/Discard/Cancel;do not invoke handoff callbacks during Close. Existing comparison journey retained partial;component frames do not prove normal entry or novice comprehension.",
+  "limits": [
+    "Only substituted tasks/storage and pure synthetic evaluation plans. No original workers,actual storage/recovery,Generate submission,protected preview bytes,Root/Reader,Local Only or retained fixtures.",
+    "No new Learning article in A1. Reading preflight,all completion paths and exact intent guards remain A2/B.",
+    "No package/native/DPI/AT/human acceptance. No version/build/deploy/export/push/CI;full milestone remains open."
+  ],
+  "post_evaluation": {
+    "documentation": "passed;two owned Markdown documents",
+    "navigation": "680 inherited diagnostics,no new diagnostics compared with G93B2;one added test reference",
+    "journey": "same25 inherited manifest errors,no new errors;existing comparison journey partial",
+    "app_tests": "42distinct passing controlled source cases;no original workers/storage",
+    "visual": "4final frames;changed retained text inspected in both themes;unchanged start-hold frames hash exact to inspected first capture",
+    "self_review": "Full dialog diff and frozen acceptance reviewed. Known-return data separated from UI/handoff;mutable observation inputs captured;old task terminals cannot clear next task. Three original writer work bodies AST exact. Partial source engineering review does not establish full journey acceptance.",
+    "release": "Unfinished LRN milestone;source checkpoint only. No app-version increment,runnable package,deployment,public export,push or CI."
+  }
+}

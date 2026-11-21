@@ -1,0 +1,45 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "e7f034aa6002737487e287807ac7032242d003cfef4fe37f7b77e49d641b5d27",
+  "runner": ".tmp/lrn-outcome-clarity/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/dark-appearance/00_separate_saved.png": "689f01fb958f1c30e61645e7b5df2440021b64d7416d8ce3882fc767ee3907eb",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/dark-discard/00_independent_outcome_retained.png": "fdbc8f0819b03c90246c27c0b276375046d2266d2a6fbcd7d3f6b2be897b2182",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/dark-ordinary/00_known_saved.png": "4c04ff786333ba7c79f98bb9ca89d03460bf5067aba0cce700bff747a6aec450",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/dark-policy/00_saved_after_discard.png": "940dc0bad119d3b2f84cf22fd225d12d2dccf40ac28fda884b5ca929220945f6",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/dark-reading/00_refused_no_replay.png": "bdf600f338d10e3a2d83c71f5a4ab41b3a025b07b40e652908252d2cb63ae7b1",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/dark-tag-create-dialog/00_ready.png": "224c51c90325afdbdb15dbe9585bb4b13da76b96d074b29e4f1b888ea853bcff",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/dark-tag-create-dialog/01_returned_pending_source.png": "eefb9d1964f9c41550e5f48a29a579d6b593edc5bb334f3bc9d513c8419b2779",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/dark-uncertain/00_caution_preserved.png": "68db62780b1eb4de4758a9ec075c0489abf992aa498e61be9de9902cf58b46e3",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/light-appearance/00_separate_saved.png": "ba4559f07e138f04162d72806856c953e2932d18b4a8efd4edcedbe5d3348ae4",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/light-discard/00_independent_outcome_retained.png": "81a4c0c3ca0c43cd01ad9ac50a6a1ca320b2df201f05429b01038fa363f3bdad",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/light-ordinary/00_known_saved.png": "56bffc2f2806e6553b4e4215331515f17cdcdcd346671d72041c3df489aef992",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/light-policy/00_saved_after_discard.png": "de9d35790ef8d4cbf8f704367ba65251cb021fc62b7017e8e461f25ecf39f5ce",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/light-reading/00_refused_no_replay.png": "617cc17d236edf7a6934f1ad9b62d79bb6d7e73835510d602538f04ae05c2b19",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/light-tag-create-dialog/00_ready.png": "2d16633c2df6eb2068db7005bafbb85d3d5afa6499a16e79b32dc9576389d53b",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/light-tag-create-dialog/01_returned_pending_source.png": "e183756752054b60c786f139992840e2f32881cf3fa7b5ba810307c9e72c0fe7",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/light-uncertain/00_caution_preserved.png": "62ad260944594253745187cda2c185005d2ed2c2e738e8f17f365d095df1b23c",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005752Z/captures/dark-character/00_saved_after_discard.png": "969f44539d25cff7977c57330084e543e3bf893ecbbea9d96999bdab2063d99d",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005752Z/captures/light-character/00_saved_after_discard.png": "342e29768245380125669b9f04612a84f89affec08b0a5cd9a02bfd9917dde24"
+  },
+  "result_pins": {
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/junit.xml": "e8a28ab3ff18a0b8ec86c4eb3da627daf45f9a54496430d93c493e7c32dcf0b5",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005752Z/junit.xml": "8b41a429775b0415a3324a5f1ff02c13001409e1697cf7be64fa277dddcb9b2f"
+  },
+  "tests": [
+    "tests/test_learning_tag_outcome_clarity_ui.py::test_ordinary_known_save_keeps_scope_and_full_details",
+    "tests/test_learning_tag_outcome_clarity_ui.py::test_appearance_saved_and_tag_draft_are_distinct",
+    "tests/test_learning_tag_outcome_clarity_ui.py::test_character_saved_and_tag_draft_are_distinct",
+    "tests/test_learning_tag_outcome_clarity_ui.py::test_policy_saved_and_tag_draft_are_distinct",
+    "tests/test_learning_tag_outcome_clarity_ui.py::test_discard_retains_saved_appearance_outcome",
+    "tests/test_learning_tag_outcome_clarity_ui.py::test_reading_refusal_keeps_draft_without_replay",
+    "tests/test_learning_tag_outcome_clarity_ui.py::test_attention_and_uncertain_status_never_become_success",
+    "tests/test_learning_tag_outcome_clarity_ui.py::test_created_source_return_and_selection_clear_old_outcome"
+  ],
+  "runs": [
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/run.json",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005752Z/run.json"
+  ],
+  "reuse": "14unaffected cases retained; only2Character cases rerun after acknowledgement identity fix. All other method ASTs and test/dependency pins exact. Prior F01-F16 transaction evidence retained."
+}

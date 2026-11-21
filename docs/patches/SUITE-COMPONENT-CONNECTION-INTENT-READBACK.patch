@@ -1,0 +1,10 @@
+--- a/core/encyclopedia_installation.py
++++ b/core/encyclopedia_installation.py
+@@ -235,6 +235,7 @@
+                         self.store.save(installed.selected, expected=expected)
+                 require(self.store.selected(self.store.observe()) == installed.selected, "connection_publication_readback")
+                 check()
++                require(read_json(path) == intent, "changed_connection_publication_intent")
+                 path.unlink()
+                 require(not path.exists(), "connection_intent_clear_readback")
+                 installed = replace(installed, connection_pending=False)

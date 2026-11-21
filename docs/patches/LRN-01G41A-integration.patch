@@ -1,0 +1,355 @@
+--- a/qt_app/downstream_review_dialog.py
++++ b/qt_app/downstream_review_dialog.py
+@@ -5 +5 @@
+-    QDialogButtonBox, QGroupBox, QHBoxLayout, QLabel, QPushButton, QScrollArea,
++    QDialog, QDialogButtonBox, QGroupBox, QHBoxLayout, QLabel, QPushButton, QScrollArea,
+@@ -8,0 +9,3 @@
++from .components import ContextHelpButton
++from .help_content import section_help
++from .learning_help_search import close_learning_libraries
+@@ -45,0 +49,5 @@
++        self.help_button = ContextHelpButton(
++            "Related Updates", section_help("related-updates"), self,
++            learning_context="related-updates", focus_scope=self,
++        )
++        buttons.addButton(self.help_button, QDialogButtonBox.HelpRole)
+@@ -48,0 +57,22 @@
++
++    def _settle_learning_reading(self):
++        from shiboken6 import isValid
++        if any(child.property("collectigenLearningLibraryOwner")
++               or child.property("collectigenLearningSearchOwner")
++               for child in self.findChildren(QDialog)):
++            if not close_learning_libraries(self):
++                return False
++        guide = self.help_button._help_dialog
++        return guide is None or not isValid(guide) or guide.close()
++
++    def _request_update(self, target, scope):
++        if self._settle_learning_reading():
++            self.requested.emit(target, scope)
++
++    def _dismiss_reminder(self, target, revision):
++        if self._settle_learning_reading():
++            self.dismissal_requested.emit(target, revision)
++
++    def done(self, result):
++        if self._settle_learning_reading():
++            super().done(result)
+@@ -117 +147 @@
+-        button.clicked.connect(lambda: self.requested.emit(target, scope))
++        button.clicked.connect(lambda: self._request_update(target, scope))
+@@ -124 +154 @@
+-            skip.clicked.connect(lambda: self.dismissal_requested.emit(
++            skip.clicked.connect(lambda: self._dismiss_reminder(
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -651,0 +652,32 @@
++RELATED_UPDATES_HELP = """## Review saved follow-ups one step at a time
++
++Review Related Updates is a checklist of saved reminders after System Knowledge changes. Start with the first pending step. Each Check or Review action opens the existing workflow with its saved Tag scope; that workflow checks current included libraries and previews changes before confirmation. Opening a review does not mean images or files were updated. Return here for the remaining steps.
++
++System Knowledge, confirmed Image Knowledge, Training TXT, managed Metadata and folder organization have different authorities. Saving a reusable Tag rule or output order does not silently rewrite confirmed image facts or every derived file. This checklist keeps those follow-ups separate rather than offering a global Apply.
++
++## Read the scope and count before choosing a check
++
++Check Image Tags reviews image Tag identity corrections. Training Captions previews adjacent Training TXT changes. Metadata Backups previews managed Metadata fields and backup protection. Folder Organization audits the affected images against current folder rules. Read Saved changes beside the selected step and review that workflow's exact scope, exclusions and consequences.
++
++A saved index estimate is not a current scan. Zero matching images in that index does not prove the included libraries are current; an unknown count is not zero. A later check may find held, changed, excluded or unavailable images. Use its actual preview and result rather than treating this reminder count as evidence of successful work.
++
++## Dismiss a reminder without claiming files are current
++
++Dismiss Reminder skips only that optional caption, Metadata or organization reminder. It does not update files, confirm that files are current, remove image facts or remove recovery. Identity correction and interrupted recovery are not optional dismissible projection steps. Close leaves reminders pending.
++
++The owning workflow protects the exact saved reminder revision. If saved updates changed, review the refreshed reminder before dismissing. If saving the dismissal fails, the reminder remains pending; read the visible result before trying again. Future Tag changes can create a new reminder, and the original jobs remain available from Dataset.
++
++## Keep previous recovery separate from pending work
++
++Previous Tag Update — Optional Recovery describes completed work, not another pending step. Review Recovery opens the saved record for review; it is not an immediate restore. Newer edits remain protected by the owning recovery workflow. A checklist with no saved update reminders can still show this separate recovery choice.
++
++Use each job's actual confirmed completion, failure, cancellation and recovery record. Partial, blocked, cancelled or newer work may retain a reminder. Neither this guide nor a signal from the checklist verifies actual writes, backups or rollback artifacts.
++
++## Read, save a note and deliberately choose the next action
++
++Help or F1 opens this exact guide. Learning Library, Find and Return preserve the shown checklist and scope. Save Note saves independent Learning notes, not a reminder, image, Training TXT file, Metadata update or recovery request.
++
++Unsaved notes, failed note saves or a running Help search can refuse Check, Review Recovery, Dismiss Reminder, Close or Escape before the checklist emits a request. Finish or save the note, or cancel reading, then deliberately retry. Reading completion does not replay a check, dismissal or recovery action. The destination workflow still owns validation, confirmation and saved results.
++"""
++
++
+@@ -652,0 +685 @@
++    "related-updates": RELATED_UPDATES_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "related-updates": "learning:related-updates",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "35",
++  "revision": "36",
+@@ -2159,0 +2160,39 @@
++    },
++    {
++      "topic_id": "learning:related-updates",
++      "revision": "1",
++      "title": "Review saved Related Updates reminders",
++      "body": "## Review saved follow-ups one step at a time\n\nReview Related Updates is a checklist of saved reminders after System Knowledge changes. Start with the first pending step. Each Check or Review action opens the existing workflow with its saved Tag scope; that workflow checks current included libraries and previews changes before confirmation. Opening a review does not mean images or files were updated. Return here for the remaining steps.\n\nSystem Knowledge, confirmed Image Knowledge, Training TXT, managed Metadata and folder organization have different authorities. Saving a reusable Tag rule or output order does not silently rewrite confirmed image facts or every derived file. This checklist keeps those follow-ups separate rather than offering a global Apply.\n\n## Read the scope and count before choosing a check\n\nCheck Image Tags reviews image Tag identity corrections. Training Captions previews adjacent Training TXT changes. Metadata Backups previews managed Metadata fields and backup protection. Folder Organization audits the affected images against current folder rules. Read Saved changes beside the selected step and review that workflow's exact scope, exclusions and consequences.\n\nA saved index estimate is not a current scan. Zero matching images in that index does not prove the included libraries are current; an unknown count is not zero. A later check may find held, changed, excluded or unavailable images. Use its actual preview and result rather than treating this reminder count as evidence of successful work.\n\n## Dismiss a reminder without claiming files are current\n\nDismiss Reminder skips only that optional caption, Metadata or organization reminder. It does not update files, confirm that files are current, remove image facts or remove recovery. Identity correction and interrupted recovery are not optional dismissible projection steps. Close leaves reminders pending.\n\nThe owning workflow protects the exact saved reminder revision. If saved updates changed, review the refreshed reminder before dismissing. If saving the dismissal fails, the reminder remains pending; read the visible result before trying again. Future Tag changes can create a new reminder, and the original jobs remain available from Dataset.\n\n## Keep previous recovery separate from pending work\n\nPrevious Tag Update — Optional Recovery describes completed work, not another pending step. Review Recovery opens the saved record for review; it is not an immediate restore. Newer edits remain protected by the owning recovery workflow. A checklist with no saved update reminders can still show this separate recovery choice.\n\nUse each job's actual confirmed completion, failure, cancellation and recovery record. Partial, blocked, cancelled or newer work may retain a reminder. Neither this guide nor a signal from the checklist verifies actual writes, backups or rollback artifacts.\n\n## Read, save a note and deliberately choose the next action\n\nHelp or F1 opens this exact guide. Learning Library, Find and Return preserve the shown checklist and scope. Save Note saves independent Learning notes, not a reminder, image, Training TXT file, Metadata update or recovery request.\n\nUnsaved notes, failed note saves or a running Help search can refuse Check, Review Recovery, Dismiss Reminder, Close or Escape before the checklist emits a request. Finish or save the note, or cancel reading, then deliberately retry. Reading completion does not replay a check, dismissal or recovery action. The destination workflow still owns validation, confirmation and saved results.\n",
++      "kind": "decision-guide",
++      "source": "qt_app/downstream_review_dialog.py::DownstreamReviewDialog; core/downstream_updates.py::IdentityCleanupNotice; core/downstream_updates.py::ProjectionUpdateNotice",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
++      "as_of": "2026-10-30",
++      "synonyms": [
++        "Review Related Updates",
++        "Dismiss Reminder",
++        "Previous Tag Update",
++        "Check Image Tags",
++        "Review Recovery"
++      ],
++      "tags": [
++        "knowledge",
++        "safety",
++        "recovery"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-30"
++        ]
++      ],
++      "links": [
++        "learning:foundations",
++        "learning:recovery",
++        "learning:projection-batch"
++      ],
++      "contexts": [
++        "related-updates"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 56
++    assert len(content.articles) == 57
+--- a/tests/test_learning_feedback_report_ui.py
++++ b/tests/test_learning_feedback_report_ui.py
+@@ -53 +53 @@
+-    assert len(d['topics'])==56 and d['revision']=='35' and len(LEARNING_CONTEXT_TOPICS)==49
++    assert len(d['topics'])==57 and d['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
+--- a/tests/test_learning_feedback_archive_ui.py
++++ b/tests/test_learning_feedback_archive_ui.py
+@@ -67 +67 @@
+-    assert len(cohort['topics'])==56 and cohort['revision']=='35' and len(LEARNING_CONTEXT_TOPICS)==49
++    assert len(cohort['topics'])==57 and cohort['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
+--- a/tests/test_learning_component_management_ui.py
++++ b/tests/test_learning_component_management_ui.py
+@@ -72 +72 @@
+-    assert len(j['topics'])==56 and j['revision']=='35' and len(LEARNING_CONTEXT_TOPICS)==49
++    assert len(j['topics'])==57 and j['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
+--- a/tests/test_learning_category_base_discovery_ui.py
++++ b/tests/test_learning_category_base_discovery_ui.py
+@@ -53 +53 @@
+-    assert len(j['topics'])==56 and j['revision']=='35' and len(LEARNING_CONTEXT_TOPICS)==49
++    assert len(j['topics'])==57 and j['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
+--- a/tests/test_learning_character_tag_links_ui.py
++++ b/tests/test_learning_character_tag_links_ui.py
+@@ -111 +111 @@
+-    assert len(j['topics'])==56 and j['revision']=='35' and len(LEARNING_CONTEXT_TOPICS)==49
++    assert len(j['topics'])==57 and j['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
+--- a/tests/test_learning_command_search_ui.py
++++ b/tests/test_learning_command_search_ui.py
+@@ -39 +39 @@
+-    assert len(d['topics'])==56 and d['revision']=='35' and len(LEARNING_CONTEXT_TOPICS)==49
++    assert len(d['topics'])==57 and d['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
+--- a/tests/test_learning_collections_ui.py
++++ b/tests/test_learning_collections_ui.py
+@@ -48 +48 @@
+-    assert len(data['topics'])==56 and data['revision']=='35' and len(LEARNING_CONTEXT_TOPICS)==49
++    assert len(data['topics'])==57 and data['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
+--- a/tests/test_learning_conflict_review_ui.py
++++ b/tests/test_learning_conflict_review_ui.py
+@@ -80 +80 @@
+-    assert len(d['topics'])==56 and d['revision']=='35' and len(LEARNING_CONTEXT_TOPICS)==49
++    assert len(d['topics'])==57 and d['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
+--- a/tests/test_learning_conflict_authoring_ui.py
++++ b/tests/test_learning_conflict_authoring_ui.py
+@@ -28 +28 @@
+-    assert len(d['topics'])==56 and d['revision']=='35' and len(LEARNING_CONTEXT_TOPICS)==49
++    assert len(d['topics'])==57 and d['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
+--- a/tests/test_learning_remembered_exceptions_ui.py
++++ b/tests/test_learning_remembered_exceptions_ui.py
+@@ -41 +41 @@
+-    assert len(d['topics'])==56 and d['revision']=='35' and len(LEARNING_CONTEXT_TOPICS)==49
++    assert len(d['topics'])==57 and d['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
+--- a/tests/test_learning_image_tag_maintenance_ui.py
++++ b/tests/test_learning_image_tag_maintenance_ui.py
+@@ -24 +24 @@
+-    assert len(d['topics'])==56 and d['revision']=='35' and len(LEARNING_CONTEXT_TOPICS)==49
++    assert len(d['topics'])==57 and d['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
+--- a/tests/test_learning_training_txt_profile_ui.py
++++ b/tests/test_learning_training_txt_profile_ui.py
+@@ -81 +81 @@
+-    assert len(cohort['topics'])==56 and cohort['revision']=='35' and len(LEARNING_CONTEXT_TOPICS)==49
++    assert len(cohort['topics'])==57 and cohort['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
+--- a/tests/test_learning_projection_batch_ui.py
++++ b/tests/test_learning_projection_batch_ui.py
+@@ -50 +50 @@
+-    assert len(cohort['topics'])==56 and cohort['revision']=='35' and len(LEARNING_CONTEXT_TOPICS)==49
++    assert len(cohort['topics'])==57 and cohort['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
+--- a/tests/test_learning_default_overrides_ui.py
++++ b/tests/test_learning_default_overrides_ui.py
+@@ -69 +69 @@
+-    assert len(cohort['topics'])==56 and cohort['revision']=='35' and len(LEARNING_CONTEXT_TOPICS)==49
++    assert len(cohort['topics'])==57 and cohort['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
+--- a/tests/test_learning_wd_setup_choice_ui.py
++++ b/tests/test_learning_wd_setup_choice_ui.py
+@@ -68 +68 @@
+-    assert len(cohort['topics'])==56 and cohort['revision']=='35' and len(LEARNING_CONTEXT_TOPICS)==49
++    assert len(cohort['topics'])==57 and cohort['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
+--- /dev/null
++++ b/tests/test_learning_related_updates_ui.py
+@@ -0,0 +1,142 @@
++"""Generated checklist notices and signal receivers; no store, Root or Dataset."""
++from types import SimpleNamespace as NS
++from pathlib import Path
++from threading import Event
++import json
++import pytest
++from PySide6.QtCore import Qt
++from PySide6.QtGui import QShortcut
++from PySide6.QtTest import QTest
++from PySide6.QtWidgets import QApplication,QDialog,QMessageBox,QPushButton,QLabel,QScrollArea
++from shiboken6 import isValid
++from core.downstream_updates import IdentityCleanupNotice,ProjectionUpdateNotice
++from test_learning_focused_help_ui import library,wait_for,capture
++from test_learning_rule_intent_ui import reading
++
++
++def forbid_store(monkeypatch):
++    from core.downstream_updates import DownstreamUpdateStore
++    def forbidden(*a,**k):raise AssertionError('Actual reminder store forbidden in G41A')
++    monkeypatch.setattr(DownstreamUpdateStore,'__init__',forbidden)
++
++
++@pytest.fixture(autouse=True)
++def no_store(monkeypatch):forbid_store(monkeypatch)
++
++
++def notices(count=12):
++    return (IdentityCleanupNotice(active=True,recovery_available=True,stable_ids=('generated-blue',),source_names=('generated old blue',),change_labels=('Generated identity change',),audit_state='audited',remaining_count=3,held_count=1),
++            ProjectionUpdateNotice(active=True,affected_tag_ids=('generated-blue',),changed_category_ids=('generated-category',),captions_pending=True,metadata_pending=True,organization_pending=True,cached_affected_image_count=count,change_labels=('Generated output-order change',),updated_at='generated-revision'))
++
++
++def make(scope):
++    from qt_app.downstream_review_dialog import DownstreamReviewDialog
++    identity,projection=notices();d=DownstreamReviewDialog(identity,projection);scope.show(d,size=(940,780));events=[];d.requested.connect(lambda t,s:events.append(('review',t,s)));d.dismissal_requested.connect(lambda t,r:events.append(('dismiss',t,r)));return NS(d=d,scope=scope,identity=identity,projection=projection,events=events)
++
++
++@pytest.fixture
++def owner(qt_test_scope):
++    o=make(qt_test_scope);yield o
++    if isValid(o.d):
++        for c in o.d.findChildren(Reading):c.refuse=False;c.close()
++        o.d._settle_learning_reading();o.d.close()
++
++
++class Reading(QDialog):
++    def __init__(self,parent,marker):super().__init__(parent);self.setProperty(marker,True);self.refuse=True;self.show()
++    def closeEvent(self,e):
++        if self.refuse:e.ignore()
++        else:super().closeEvent(e)
++
++
++def state(d):return (d.summary.text(),tuple(d.actions),tuple(d.dismiss_actions),tuple(x.text() for x in d.body.findChildren(QLabel)))
++
++
++def click_row(d,button):
++    scroll=d.findChild(QScrollArea);bar=scroll.verticalScrollBar();bar.setFocus();QApplication.processEvents();QTest.keyClick(bar,Qt.Key_End);QApplication.processEvents();QTest.keyClick(bar,Qt.Key_End)
++    assert scroll.viewport().rect().contains(button.mapTo(scroll.viewport(),button.rect().center()))
++    QTest.mouseClick(button,Qt.LeftButton)
++
++
++def test_exact_related_updates_topic_and_context():
++    from qt_app.help_content import SECTION_HELP
++    from qt_app.learning_help_search import LEARNING_CONTEXT_TOPICS
++    c=json.loads(Path('resources/learning/bundled_topics.json').read_bytes());t=next(t for t in c['topics'] if t['topic_id']=='learning:related-updates')
++    assert len(c['topics'])==57 and c['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
++    assert t['body']==SECTION_HELP['related-updates'] and LEARNING_CONTEXT_TOPICS['related-updates']==t['topic_id']
++    assert set(t['links'])<={x['topic_id'] for x in c['topics']}
++    for phrase in ['different authorities','unknown count is not zero','does not update files','exact saved reminder revision','not an immediate restore','does not replay']:assert phrase in t['body']
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_visible_checklist_f1_library_find_return(owner,library,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(owner.scope.app,theme,False);d=owner.d;before=state(d);assert len(d.findChildren(QShortcut))==1
++    capture(d,theme+'-related-guide','01_pending_checklist')
++    bar=d.findChild(QScrollArea).verticalScrollBar();bar.setFocus();owner.scope.app.processEvents();QTest.keyClick(bar,Qt.Key_End);owner.scope.app.processEvents();QTest.keyClick(bar,Qt.Key_End);assert bar.value()==bar.maximum();capture(d,theme+'-related-guide','01b_bottom_recovery_and_actions');QTest.keyClick(bar,Qt.Key_Home)
++    d.activateWindow();d.actions['identity'].setFocus();wait_for(d.actions['identity'].hasFocus);QTest.keyClick(d.actions['identity'],Qt.Key_F1);wait_for(lambda:d.help_button._help_dialog is not None);g=d.help_button._help_dialog;capture(g,theme+'-related-guide','02_exact_guide')
++    QTest.mouseClick(next(b for b in g.findChildren(QPushButton) if b.accessibleName()=='Open offline Learning Library'),Qt.LeftButton);wait_for(lambda:library[1] and library[1][-1]._task is None and library[1][-1]._reader is not None);l=library[1][-1];assert l._context=='related-updates';r=l._reader
++    QTest.keyClick(r.guide,Qt.Key_F,Qt.ControlModifier);QTest.keyClicks(r.find_text,'does not update files');QTest.keyClick(r.find_text,Qt.Key_Return);assert 'Match ' in r.find_status.text();capture(r,theme+'-related-guide','03_find_dismissal_boundary');QTest.mouseClick(next(b for b in r.findChildren(QPushButton) if b.accessibleName()=='Return to Learning Library'),Qt.LeftButton);l.close();g.close();assert state(d)==before and not owner.events;capture(d,theme+'-related-guide','04_unchanged_return')
++
++
++@pytest.mark.parametrize('marker',['collectigenLearningLibraryOwner','collectigenLearningSearchOwner'])
++@pytest.mark.parametrize('route',['identity','captions','metadata','organization','identity_recovery','dismiss_captions','dismiss_metadata','dismiss_organization','done','close','escape'])
++def test_reading_refuses_every_handoff_and_result(owner,marker,route):
++    d=owner.d;before=state(d);c=Reading(d,marker);finished=[];d.finished.connect(finished.append)
++    def act():
++        if route.startswith('dismiss_'):click_row(d,d.dismiss_actions[route.removeprefix('dismiss_')])
++        elif route=='done':d.done(QDialog.Rejected)
++        elif route=='close':d.close()
++        elif route=='escape':QTest.keyClick(d,Qt.Key_Escape)
++        else:click_row(d,d.actions[route])
++    act();assert not owner.events and not finished and d.isVisible() and c.isVisible()
++    c.refuse=False;c.close();QTest.qWait(25);assert not owner.events and not finished and state(d)==before
++    act()
++    if route in ['done','close','escape']:assert finished==[QDialog.Rejected]
++    elif route.startswith('dismiss_'):assert owner.events==[('dismiss',route.removeprefix('dismiss_'),'generated-revision')]
++    else:
++        target,scope=owner.events[0][1:];assert target==route
++        expected=owner.projection.handoff_scope(route) if route in owner.projection.pending_targets else owner.identity.handoff_scope()|{'start_audit':route=='identity'}
++        assert owner.events==[('review',route,expected)]
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_real_note_refusal_then_explicit_dismissal(owner,library,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(owner.scope.app,theme,False);d=owner.d;g,l=reading(d,library);l._reader.close();l.note.setPlainText('Generated reminder reading note');monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel);capture(l,theme+'-related-note','01_unsaved_note');click_row(d,d.dismiss_actions['metadata']);assert not owner.events and d.isVisible()
++    QTest.mouseClick(l.save_note_button,Qt.LeftButton);wait_for(lambda:l._task is None and not l._note_dirty());l.close();g.close();QTest.qWait(25);assert not owner.events
++    def receipt(target,revision):
++        assert (target,revision)==('metadata','generated-revision');d.refresh(owner.identity,ProjectionUpdateNotice(captions_pending=True,organization_pending=True,updated_at=revision));d.summary.setText('Generated receiver retired only the Metadata reminder; no files updated.')
++    d.dismissal_requested.connect(receipt);click_row(d,d.dismiss_actions['metadata']);assert owner.events==[('dismiss','metadata','generated-revision')] and 'metadata' not in d.actions;capture(d,theme+'-related-note','02_fake_receiver_completion')
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_delayed_search_refuses_recovery_without_replay(owner,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    import qt_app.learning_help_search as helper
++    from core.learning_help_catalog import help_guide_topics
++    apply_theme(owner.scope.app,theme,False);d=owner.d;monkeypatch.setattr(helper,'bundled_help_topics',lambda:help_guide_topics([('generated:related','Generated reminder','## Review\n\nScope.','synthetic:G41A')]));entered,release=Event(),Event()
++    def held(*a,**k):entered.set();assert release.wait(10);assert not k['should_continue']();raise InterruptedError('Generated cancellation')
++    monkeypatch.setattr(helper,'search_help_guides',held);QTest.mouseClick(d.help_button,Qt.LeftButton);g=d.help_button._help_dialog;QTest.mouseClick(next(b for b in g.findChildren(QPushButton) if b.accessibleName()=='Search all local Help guides'),Qt.LeftButton);search=g._learning_search_dialog
++    try:
++        QTest.keyClicks(search.query,'reminder');QTest.keyClick(search.query,Qt.Key_Return);wait_for(entered.is_set);QTest.qWait(1100);assert search.activity.active and 'Elapsed 1' in search.activity_scope.text();capture(search,theme+'-related-search','01_delayed_search');click_row(d,d.actions['identity_recovery']);assert not owner.events;release.set();wait_for(lambda:not isValid(search) or not search.isVisible());QTest.qWait(25);assert not owner.events;g.close();click_row(d,d.actions['identity_recovery']);assert len(owner.events)==1 and owner.events[0][2]['start_audit'] is False;capture(d,theme+'-related-search','02_explicit_recovery_request')
++    finally:
++        release.set()
++        if isValid(search):wait_for(lambda:search._task is None)
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_counts_empty_recovery_and_refresh(owner,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(owner.scope.app,theme,False);d=owner.d
++    assert list(d.actions)==['identity','captions','metadata','organization','identity_recovery'] and list(d.dismiss_actions)==['captions','metadata','organization']
++    for count,phrase in [(None,'not known yet'),(0,'No matching images'),(12000,'12,000 matching images')]:
++        identity,projection=notices(count);d.refresh(identity,projection);owner.scope.app.processEvents();assert any(phrase in x.text() for x in d.findChildren(QLabel))
++        if count is None:capture(d,theme+'-related-advanced','01_unknown_count_and_recovery')
++        if count==0:capture(d,theme+'-related-advanced','02_zero_is_not_current')
++    d.refresh(IdentityCleanupNotice(recovery_available=True),ProjectionUpdateNotice());owner.scope.app.processEvents();assert d.summary.text()=='No saved update reminders remain.' and list(d.actions)==['identity_recovery'] and not d.dismiss_actions;capture(d,theme+'-related-advanced','03_recovery_only')
++    d.refresh(IdentityCleanupNotice(),ProjectionUpdateNotice());owner.scope.app.processEvents();assert not d.actions and not d.intro.isVisible();capture(d,theme+'-related-advanced','04_no_reminders');assert not owner.events
++
++
++def test_plain_guide_settles_before_signal_and_done(owner):
++    d=owner.d;QTest.mouseClick(d.help_button,Qt.LeftButton);g=d.help_button._help_dialog;click_row(d,d.actions['captions']);assert len(owner.events)==1 and (not isValid(g) or not g.isVisible());QTest.mouseClick(d.help_button,Qt.LeftButton);g=d.help_button._help_dialog;d.done(QDialog.Rejected);assert not d.isVisible() and (not isValid(g) or not g.isVisible())

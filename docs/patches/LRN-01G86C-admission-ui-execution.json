@@ -1,0 +1,36 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "ad9179e62bbdb1c06bf299a427de32705a7219b6832be1e411f6f69ebec20992",
+  "runner": ".tmp/lrn-g86c-admission/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-g86c-admission/final-validation-20261102T070501Z/captures/light-real-embedded-character-admission/01_original_fields_refused.png": "4a3c2f625ed3dcd3867e010d3e88be3717cff911c91f48264ac745df256b7234",
+    ".tmp/lrn-g86c-admission/final-validation-20261102T070501Z/captures/light-real-embedded-character-admission/03_explicit_retry_delivered.png": "68c3fa28a5a12f700601c46f2c8f9e009329c8601dce8aa6988a737281fd65fa",
+    ".tmp/lrn-g86c-admission/final-validation-20261102T070501Z/captures/dark-real-embedded-character-admission/01_original_fields_refused.png": "3cca12ec2e98d4d4ba616136b8273ed1d20d03cc8588b59c0c9d8e0c3a8ca232",
+    ".tmp/lrn-g86c-admission/final-validation-20261102T070501Z/captures/dark-real-embedded-character-admission/03_explicit_retry_delivered.png": "cf5b5ccd1a94014ee8ac93fb0b0b090e9238718c31a4a79394e02e47843453ac",
+    ".tmp/lrn-g86c-admission/final-validation-20261102T070501Z/captures/light-real-embedded-character-admission/02_saved_independent_note.png": "9e7ccb25d44d3b24d9f0af30a09ff7f52a6612a16dd6324959f7332611df2902",
+    ".tmp/lrn-g86c-admission/final-validation-20261102T070221Z/captures/light-tag-details-factory/04b_embedded_save_admission.png": "1471be3a08f53a3c646081f94ef128ad0880785e716b34af41434dd2ed3b2aee",
+    ".tmp/lrn-g86c-admission/final-validation-20261102T070221Z/captures/dark-tag-details-factory/04b_embedded_save_admission.png": "86f6755021f4bd228f8abaee946ad2dbf7171a5575a2e9af9b42def8dbbe7d37"
+  },
+  "result_pins": {
+    ".tmp/lrn-g86c-admission/final-validation-20261102T070221Z/junit.xml": "d45e6980ab3b258442f839ee095bd8648e0981aaf72ff7fe4eb61529cd907bb0",
+    ".tmp/lrn-g86c-admission/final-validation-20261102T070501Z/junit.xml": "849b0b558c5b0063f8f2b1ba7645c00ce6c0563d2f6ce3546b3d2720f65a8125"
+  },
+  "tests": [
+    "tests/test_learning_embedded_character_admission_ui.py::test_real_embedded_fields_parent_notes_refusal_save_and_explicit_retry",
+    "tests/test_learning_tag_details_factory_ui.py::test_factory_exact_help_f1_offline_find_and_return"
+  ],
+  "runs": [
+    ".tmp/lrn-g86c-admission/final-validation-20261102T070221Z/run.json",
+    ".tmp/lrn-g86c-admission/final-validation-20261102T070501Z/run.json"
+  ],
+  "source_retention": {
+    "tested_source_snapshot": ".tmp/lrn-g86c-admission/tested-source",
+    "path_identity_note": "Runs executed in reused component tree. Exact current source bytes retained before restoring predecessor receipt-pinned source paths. No rerun or changed verdict implied.",
+    "restored_predecessor_source_pins": [
+      "qt_app/help_content.py",
+      "qt_app/knowledge_page.py"
+    ],
+    "fixture_or_data_copy": false
+  }
+}

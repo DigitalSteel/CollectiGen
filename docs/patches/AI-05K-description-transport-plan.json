@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "AI-05K",
+  "parent": "AI-05",
+  "phase": "Plan complete;no implementation or execution",
+  "deliverable": "docs/LM_STUDIO_DESCRIPTION_TRANSPORT.md",
+  "source_commit": "7643f8efdc57bca12a452cabf51b2f275a27074f",
+  "source_pins": {
+    "core/lmstudio_description.py": "9c660232da666146839e386398cd178307a22220e8f9edce42f56bc014f8c101",
+    "core/lmstudio_transport.py": "d43bb2195d528c211ea96943b859ca27022f329aabf6c08724c03bbec708dd3e",
+    "core/generation_transport.py": "01476539bcb96bcbe488fbf5c46f42783f3410bcddd7db5bb43c8ee47d17bbd3",
+    "tests/test_lmstudio_transport.py": "2d039519c69bb92f3e3544f8ec23b43c11a900b605f4d85e87fe1cb990106548",
+    "tests/test_lmstudio_loopback.py": "afd222308e2340804cc7439dc8e5d472a9cd9e95f37849e80878831565d7d5a2"
+  },
+  "decisions": [
+    "Separate fixed nativePOSTclient;existingGETandJ1remainunchanged.",
+    "Construct J1body internally;caller-createdDTOorrawbody isnot anexecutionpayload.",
+    "One stockconnection/POST,no automaticretry,reconnect,redirect,proxy or fallback.",
+    "Preflight/connect failure not_sent;mark outcome_unknown before POST begins and preserve it through cleanup failures.",
+    "Owned timer/watcher/socket/response/connection physically retire before success;no serverstop or modelmemory claim."
+  ],
+  "reuse": "J1codec;C1numeric endpoint/framing helpers and owned deadline/cancellation/cleanup pattern;stdlib HTTPConnection;C2stockloopback fixture patterns. Existing fixedGETremainsunchanged.",
+  "unmet_requirements": "C1onlyGET;SwarmPOSTrewrites/API/ and lacks required whole-request cancellation/non-replay semantics. POST partial writes need outcome_unknown rather than safe retry;new client must not accept arbitrary caller-forged body DTO.",
+  "stock_reference": {
+    "url": "https://docs.python.org/3.13/library/http.client.html",
+    "retrieved": "2026-11-15",
+    "installed_interpreter": "3.13.15",
+    "reference_reports": "3.13.18",
+    "exact_local_stdlib_source_available": false,
+    "limitation": "inspect.getsource unavailable;K1mustprove behavior on actual stockruntime,not assume private flags."
+  },
+  "implementation_child": {
+    "id": "AI-05K1",
+    "phase": "Ready source implementation",
+    "base": "7643f8efdc57bca12a452cabf51b2f275a27074f",
+    "owned": [
+      "core/lmstudio_description_transport.py",
+      "tests/test_lmstudio_description_transport.py",
+      "tests/test_lmstudio_description_transport_loopback.py",
+      "affected public inventory/source notes"
+    ],
+    "final_checks": "Injected semantics and actual generated loopback HTTP/socket cases in one final phase;no user server/application/model trial."
+  },
+  "delivery": {
+    "route": "collectigen.media-organizer",
+    "new_module_id": false,
+    "new_binary_or_version": false,
+    "current_shipped": "0.6.0-alpha.1",
+    "actualserver_JITpolicy_hold_item_specific": true
+  },
+  "selection": {
+    "app": "up_to_date26.1111.21308/build27194",
+    "other_active_owner": false,
+    "QA03G": "complete",
+    "J1": "57distinct cases/public7643f8ecomplete;do not repeat",
+    "C3A": "explicit unresolved hold;fixtures preserved",
+    "FLOW01B1S": "native-shell/owner hold",
+    "SUITE08C": "producer admission absent",
+    "BUG295": "cross-authority owner prerequisites,not ready standalone",
+    "chosen": "AI05approved partial parent;freeze newly required POSTwrite/cleanup boundary,not a repeat of the completed codec plan."
+  },
+  "tests_application_or_network_trials": 0,
+  "source_or_product_changes": false,
+  "held_boundaries_changed": false,
+  "actual_inference_gate": "Existing exact-server/version/JIT policy or separately admitted loading/eviction consequences remains required at future providerconsumer;metadata/source DTO is not authority.",
+  "next_action": "Implement AI-05K1 exactly within frozen transport contract using existing stock HTTP and lifecycle patterns. Do not launch actual LMStudio,Root/Reader/C3A or widen to provider/UI.",
+  "product_fit": "Enable one bounded attributable description request through existing service ownership without duplicate inference or false server-stop claims.",
+  "plan_sha256": "868e3d85d047167b2afade5ed0fde113b4c596138c452d4a7e1ebc0d6e0dbe4e",
+  "deliverable_sha256": "ca09cdda5eba92999f9558234f3a66dca5472d31395d47a5f3564ff0b4d78998",
+  "final_evaluation": {
+    "documentation_audit": "passed3files,no broken links",
+    "unique_ids": true,
+    "explicit_existing_component_route": true,
+    "implementation_child_ready": true,
+    "application_code_changed": false,
+    "tests_or_live_trials": 0,
+    "remaining": "K1source implementation;actualserver/JIT,consumer/review and signed package gates remain open."
+  }
+}

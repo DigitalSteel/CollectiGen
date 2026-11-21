@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "journey_id": "image-review-specific-detail",
+  "status": "partial",
+  "level": "source_component",
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    "qt_app/job_progress.py": "27163079d40295153711f6f6f8b9e899c1f44e01d18586cfaa7696fb09d90137",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/components.py": "e904b9d93b469370974489ccc06205dbceedd53fd0d0ac1609b92a0f028a7f2a",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "tests/test_job_progress_drain.py": "e6b2840cff98b77e35861a008ec1d3ab8b938953c4277465e85fd10f3ef9b208",
+    "tests/test_job_progress_ui.py": "e162ea44652513ee64bab44f8346c660ccd5f056e28d9d252d9e8e81aaf35596",
+    "docs/REFINEMENT_PROGRESS_DRAIN_EVALUATION.md": "f638c347b53de8d668b774e2381e83859521a4420b591b556cf7dc618e764653",
+    ".tmp/flow04b1r2a-20261028/runner.py": "d3fd2f9071a8241336e70f87690f451a09d05c12dc79b34de055bfd57271e5f7",
+    ".tmp/flow04b1r2a-20261028/candidate_runner.py": "8d52f33018de6a58beec5489943b7b05948c2f7ca144c465c1eefb05ffd97c97"
+  },
+  "artifact_pins": {
+    ".tmp/flow04b1r2a-20261028/candidate-captures/cancelled-cleanup-retained.png": "18df9f09f114962ef07f56f322028e8ab6e4e6dfcec2e832d2ed5c871e8869dd",
+    ".tmp/flow04b1r2a-20261028/candidate-captures/cancelled-drained.png": "f2600101bc050787aa624b3553ec3e8e53d55e3e541635cd93bf42e75989a7ab",
+    ".tmp/flow04b1r2a-20261028/candidate-captures/complete-cleanup-retained.png": "93d52629c5cf3a66d302fdc045a8ae3ba0f031b9c82e2fa90e38ccacf4f88759",
+    ".tmp/flow04b1r2a-20261028/candidate-captures/complete-drained.png": "f2600101bc050787aa624b3553ec3e8e53d55e3e541635cd93bf42e75989a7ab",
+    ".tmp/flow04b1r2a-20261028/candidate-captures/failed-cleanup-retained.png": "18df9f09f114962ef07f56f322028e8ab6e4e6dfcec2e832d2ed5c871e8869dd",
+    ".tmp/flow04b1r2a-20261028/candidate-captures/failed-drained.png": "f2600101bc050787aa624b3553ec3e8e53d55e3e541635cd93bf42e75989a7ab",
+    ".tmp/flow04b1r2a-20261028/dark-final-captures/cancelled-cleanup-retained.png": "18df9f09f114962ef07f56f322028e8ab6e4e6dfcec2e832d2ed5c871e8869dd",
+    ".tmp/flow04b1r2a-20261028/dark-final-captures/cancelled-drained.png": "f2600101bc050787aa624b3553ec3e8e53d55e3e541635cd93bf42e75989a7ab",
+    ".tmp/flow04b1r2a-20261028/dark-final-captures/complete-cleanup-retained.png": "93d52629c5cf3a66d302fdc045a8ae3ba0f031b9c82e2fa90e38ccacf4f88759",
+    ".tmp/flow04b1r2a-20261028/dark-final-captures/complete-drained.png": "f2600101bc050787aa624b3553ec3e8e53d55e3e541635cd93bf42e75989a7ab",
+    ".tmp/flow04b1r2a-20261028/dark-final-captures/failed-cleanup-retained.png": "18df9f09f114962ef07f56f322028e8ab6e4e6dfcec2e832d2ed5c871e8869dd",
+    ".tmp/flow04b1r2a-20261028/dark-final-captures/failed-drained.png": "f2600101bc050787aa624b3553ec3e8e53d55e3e541635cd93bf42e75989a7ab",
+    ".tmp/flow04b1r2a-20261028/dark2-captures/cancelled-cleanup-retained.png": "a087c8c434311dae355ab880d4b958630b41043e09bdc27ca4c661562059bb1f",
+    ".tmp/flow04b1r2a-20261028/dark2-captures/cancelled-drained.png": "f2600101bc050787aa624b3553ec3e8e53d55e3e541635cd93bf42e75989a7ab",
+    ".tmp/flow04b1r2a-20261028/dark2-captures/complete-cleanup-retained.png": "f6babe8d6e4e6c334d844cda45601b9e57a830cdb6f3cd9b7ac2b21677321dc9",
+    ".tmp/flow04b1r2a-20261028/dark2-captures/complete-drained.png": "f2600101bc050787aa624b3553ec3e8e53d55e3e541635cd93bf42e75989a7ab",
+    ".tmp/flow04b1r2a-20261028/dark2-captures/failed-cleanup-retained.png": "a087c8c434311dae355ab880d4b958630b41043e09bdc27ca4c661562059bb1f",
+    ".tmp/flow04b1r2a-20261028/dark2-captures/failed-drained.png": "f2600101bc050787aa624b3553ec3e8e53d55e3e541635cd93bf42e75989a7ab",
+    ".tmp/flow04b1r2a-20261028/dark3-captures/cancelled-cleanup-retained.png": "a087c8c434311dae355ab880d4b958630b41043e09bdc27ca4c661562059bb1f",
+    ".tmp/flow04b1r2a-20261028/dark3-captures/cancelled-drained.png": "f2600101bc050787aa624b3553ec3e8e53d55e3e541635cd93bf42e75989a7ab",
+    ".tmp/flow04b1r2a-20261028/dark3-captures/complete-cleanup-retained.png": "f6babe8d6e4e6c334d844cda45601b9e57a830cdb6f3cd9b7ac2b21677321dc9",
+    ".tmp/flow04b1r2a-20261028/dark3-captures/complete-drained.png": "f2600101bc050787aa624b3553ec3e8e53d55e3e541635cd93bf42e75989a7ab",
+    ".tmp/flow04b1r2a-20261028/dark3-captures/failed-cleanup-retained.png": "a087c8c434311dae355ab880d4b958630b41043e09bdc27ca4c661562059bb1f",
+    ".tmp/flow04b1r2a-20261028/dark3-captures/failed-drained.png": "f2600101bc050787aa624b3553ec3e8e53d55e3e541635cd93bf42e75989a7ab",
+    ".tmp/flow04b1r2a-20261028/light-captures/cancelled-cleanup-retained.png": "3f13104fda9ca1a83bc584ca19e5b9a67a7426be867c983c29d2e4ef96ad61fd",
+    ".tmp/flow04b1r2a-20261028/light-captures/cancelled-drained.png": "c3f9068413269495efe84b43d6bf68e4bc983d14c38eb25eea21452aededf699",
+    ".tmp/flow04b1r2a-20261028/light-captures/complete-cleanup-retained.png": "a15345b624a67646c7c107dbdc0d400a0fc154da09911491d65bc6729eec3f4d",
+    ".tmp/flow04b1r2a-20261028/light-captures/complete-drained.png": "c3f9068413269495efe84b43d6bf68e4bc983d14c38eb25eea21452aededf699",
+    ".tmp/flow04b1r2a-20261028/light-captures/failed-cleanup-retained.png": "3f13104fda9ca1a83bc584ca19e5b9a67a7426be867c983c29d2e4ef96ad61fd",
+    ".tmp/flow04b1r2a-20261028/light-captures/failed-drained.png": "c3f9068413269495efe84b43d6bf68e4bc983d14c38eb25eea21452aededf699",
+    ".tmp/flow04b1r2a-20261028/light-final-captures/cancelled-cleanup-retained.png": "2753ed82697555d5ad15d7cd6a0f353046f908a9ae179229ca2d7f5458e17bf6",
+    ".tmp/flow04b1r2a-20261028/light-final-captures/cancelled-drained.png": "c3f9068413269495efe84b43d6bf68e4bc983d14c38eb25eea21452aededf699",
+    ".tmp/flow04b1r2a-20261028/light-final-captures/complete-cleanup-retained.png": "d2e036d74f682ed96f55ae2009d4b61905d8fab2ca4797b7635ad0e1db9d7268",
+    ".tmp/flow04b1r2a-20261028/light-final-captures/complete-drained.png": "c3f9068413269495efe84b43d6bf68e4bc983d14c38eb25eea21452aededf699",
+    ".tmp/flow04b1r2a-20261028/light-final-captures/failed-cleanup-retained.png": "2753ed82697555d5ad15d7cd6a0f353046f908a9ae179229ca2d7f5458e17bf6",
+    ".tmp/flow04b1r2a-20261028/light-final-captures/failed-drained.png": "c3f9068413269495efe84b43d6bf68e4bc983d14c38eb25eea21452aededf699",
+    ".tmp/flow04b1r2a-20261028/candidate.log": "78cbe1b27b676fd2c6df76fafc08c2116a78641e643112fe76e29d7f4afff067",
+    ".tmp/flow04b1r2a-20261028/dark-final.log": "5c17930a27614c201fcec74abdd61ba825d380abbc34d3497e26c22781cd7b10",
+    ".tmp/flow04b1r2a-20261028/dark.log": "f866156de995017c104bb2e96f97dbe89c464481ac1ede42371ff329c141ec97",
+    ".tmp/flow04b1r2a-20261028/dark2.log": "37adbea08baad846ae29d11a425c83c156434e2bff0dc8dd593d6c8070359ed5",
+    ".tmp/flow04b1r2a-20261028/dark3.log": "43567accb25a0d5675f3e36df7198e932ba89cc35a483044c29321853e0df4dd",
+    ".tmp/flow04b1r2a-20261028/light-final.log": "f64c6dbcc719bf09c1ada03291364277a2378f99d1701e8ac9e9f9df8204c621",
+    ".tmp/flow04b1r2a-20261028/light.log": "c812466facb46511bf75a6354a1242c720782a650f4850464ef16a5549721e9a",
+    ".tmp/flow04b1r2a-20261028/candidate.xml": "97a48d9759cbf08546d9f6abeec7df9375784a50f748e6d63da0d2cee7ab7bbf",
+    ".tmp/flow04b1r2a-20261028/dark-final.xml": "dcab7b15baedad2802339b4415bc3e641bce3d0f1c08d562b869cbdd3cef4d7f",
+    ".tmp/flow04b1r2a-20261028/dark.xml": "084ddee492dbd2e60a065a993414324ed062173457ab05fafcf515f37533eba5",
+    ".tmp/flow04b1r2a-20261028/dark2.xml": "a12374215c9c428a3cba8edccad14e2a4b21cc4dfd72bbb7d8d383e97b482f27",
+    ".tmp/flow04b1r2a-20261028/dark3.xml": "f278d66ffe647ce73ab8bb80aa525a880d1d65d2229838417a9ee0d70bd1aa02",
+    ".tmp/flow04b1r2a-20261028/light-final.xml": "a7408b7d77b78aa3935bc3c2fc723b5128fc9bcb2960dcaf0c14e1380497d54e",
+    ".tmp/flow04b1r2a-20261028/light.xml": "ee243261df6db6b5208450847ecd82d411a203d66ec137494ec0dc8ec368ffce",
+    ".tmp/flow04b1r2a-20261028/owned-working.initial.patch": "aff23b648ff270c812daac6fe8787175064bcd587c703ba889b170ec4e8b8595",
+    ".tmp/flow04b1r2a-20261028/owned-working.patch": "c80f01e701ff78eb0cd9d611ae5c6d58fd2eea53ec1a809fc7bcc1f7f35ba869",
+    ".tmp/flow04b1r2a-20261028/job_progress.before.py": "9edd307676f8650c496fe562e5a5e6d45d22df806b99249be53c99618855a56b",
+    ".tmp/flow04b1r2a-20261028/job_progress.index.py": "8ee15131373aa97814a4cf744cc5a28c99582fe8fdf2e9cab33ccfb98d2e31eb",
+    ".tmp/flow04b1r2a-20261028/test.initial.py": "04ad298addd47cbe7f5a0c508bb0495e4bfd5cd710a3683d6b696c401b9f4ad1",
+    ".tmp/flow04b1r2a-20261028/SCOPE.json": "8933f8b938ecc4f524b904d03bdf18cfda23b3bcbd9447c68b4ea230804d3c6c",
+    ".tmp/flow04b1r2a-20261028/check-plan.json": "96d2d639a396a049a8287cd225f6d9afd737d68c633d2d26bcfc9794c4790c54"
+  },
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "## States, accessibility, and layout"
+    }
+  ],
+  "states": [
+    {
+      "name": "dark-final-cleanup",
+      "capture_pins": {
+        ".tmp/flow04b1r2a-20261028/dark-final-captures/complete-cleanup-retained.png": "93d52629c5cf3a66d302fdc045a8ae3ba0f031b9c82e2fa90e38ccacf4f88759"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080 synthetic component",
+      "answers": {
+        "purpose": "Original operation retained while cleanup physically drains",
+        "next_action": "Wait for drain; cancellation disabled after terminal boundary",
+        "progress": "Elapsed 1s, explicit unknown total and moving activity; no invented percent",
+        "visual_clutter": "Existing fixed footer; no extra action row; no clipping/overlap observed",
+        "keyboard_scaling": "Not fully reviewed"
+      },
+      "first_run_semantics": "Terminal result is distinct from physical cleanup, not completed editor work.",
+      "verdict": "partial",
+      "confusions": [
+        "Generic fixture is not actual editor journey; full acceptance unreviewed"
+      ]
+    },
+    {
+      "name": "light-final-cleanup",
+      "capture_pins": {
+        ".tmp/flow04b1r2a-20261028/light-final-captures/complete-cleanup-retained.png": "d2e036d74f682ed96f55ae2009d4b61905d8fab2ca4797b7635ad0e1db9d7268"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080 synthetic component",
+      "answers": {
+        "purpose": "Original operation retained while cleanup physically drains",
+        "next_action": "Wait for drain; cancellation disabled after terminal boundary",
+        "progress": "Elapsed 1s, explicit unknown total and moving activity; no invented percent",
+        "visual_clutter": "Existing fixed footer; no extra action row; no clipping/overlap observed",
+        "keyboard_scaling": "Not fully reviewed"
+      },
+      "first_run_semantics": "Terminal result is distinct from physical cleanup, not completed editor work.",
+      "verdict": "partial",
+      "confusions": [
+        "Generic fixture is not actual editor journey; full acceptance unreviewed"
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "untested_states": [
+    "actual editor read/delayed state and final staging",
+    "editor Close custody and failure/retry",
+    "full ordered novice/keyboard/scaling review"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary coordinator",
+    "finding": "Stock opt-in component qualified by focused tests; full journey NOT ACCEPTED.",
+    "report_pins": {
+      "docs/REFINEMENT_PROGRESS_DRAIN_EVALUATION.md": "f638c347b53de8d668b774e2381e83859521a4420b591b556cf7dc618e764653"
+    },
+    "reviewed_pins_sha256": "641a6b7056ca90fc9b87c2b0b94a8ff0fcccaa54603f21325642b9cffc60e406"
+  },
+  "checks": {
+    "dark-final": "10 passed in 2.77s",
+    "light-final": "10 passed in 2.81s",
+    "candidate": "HEAD plus only owned progress hunks: 10 passed in 2.67s",
+    "recovery": "Owned inverse applied on scratch copy restores exact original shared source bytes",
+    "initial": "3 failed/7 passed; assertion corrected to existing activity/unknown-total design; evidence retained",
+    "navigation": "Whole map: 686 existing shared findings; own new references clean; .tmp/flow04b1r2a-20261028/map-check.log"
+  },
+  "selection": {
+    "selected": "R2A stock physical-drain prerequisite",
+    "next": "FLOW-04B1R2B",
+    "held": [
+      "C3A explicit hold",
+      "FLOW-01B1F native evidence",
+      "FLOW-02 package",
+      "07B application",
+      "08C relay",
+      "10B distribution"
+    ]
+  },
+  "public_push": false,
+  "retained_fixture_operations": false,
+  "app_update": "up_to_date 26.1023.50603 build22391",
+  "execution_pins": {
+    "docs/patches/FLOW-04B1R2A-execution.json": "45476da53b3eedd70021279dcb2efab4219d3463cdc26b82636ddcbd7b6a56ab"
+  }
+}

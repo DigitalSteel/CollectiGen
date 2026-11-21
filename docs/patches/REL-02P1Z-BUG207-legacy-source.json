@@ -1,0 +1,86 @@
+{
+  "owner": "REL-02P1Z",
+  "boundary": "BUG-207 deterministic legacy removed-Tag archive ID source only;real archives/cache/restart/native behavior excluded",
+  "component": "collectigen.media-organizer",
+  "software_version": "0.4.23-alpha.1",
+  "source_commit": "77524c1f187e66b8ec02001592a706cd3955cf27",
+  "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.23-alpha.1",
+  "archive_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+  "application_source_sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2",
+  "source_members_exact_to_downloaded_runtime": true,
+  "source_pins": {
+    "core/tag_database.py": "7dd588310f0d967808821a3ea645feee0bd0195ee87f664c318d8a430af40e6f"
+  },
+  "private_source_pins": {
+    "core/tag_database.py": "5873f6f97bdd015575f5ff973cd222914a10a83f89c9135ff35ea6938a3528bc"
+  },
+  "whole_private_public_module_byte_equal": {
+    "core/tag_database.py": false
+  },
+  "selected_nodes": [
+    {
+      "path": "core/tag_database.py",
+      "class_name": "RemovedTagArchive",
+      "method": "from_dict",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "249d01cb7171f35414900c5704bcdbf9a88ea1398fd2d0ecb9d69265dd1abc9a"
+    },
+    {
+      "path": "core/tag_database.py",
+      "class_name": "RemovedTagArchive",
+      "method": "to_dict",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "e46949f908b16c7c4b6354a6b807146af0bf53412f519b3d310bae27d4403d67"
+    },
+    {
+      "path": "core/tag_database.py",
+      "class_name": "TagDatabase",
+      "method": "load",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "c0e370d5f02bf8e28930e252bd47e066f130d338f8bb4d7d845f3093a6a134dd"
+    }
+  ],
+  "observations": [
+    "RemovedTagArchive.from_dict preserves a truthy explicit ID. Otherwise it derives legacy- plus SHA256 of the complete sorted compact UTF-8 JSON payload, including unknown fields. This is deterministic for the same payload, not an identity guarantee across changed contents.",
+    "TagDatabase.load reserves explicit IDs and assigns successive occurrence suffixes for repeated legacy payloads, skipping IDs already explicit or assigned. Conflicting explicit duplicate payloads raise before the in-memory dictionaries are cleared.",
+    "RemovedTagArchive conversion retains deep-copied recovery payloads and unknown fields. Its serializer and the complete load method have identical ASTs in private and shipped source. The full private module differs elsewhere; no module-wide or unrelated custody/behavior parity is claimed.",
+    "The inspected load body reads/decodes and populates in-memory state without a save call. This is source inspection only: decorators, consumers, actual storage access, archive recovery and restart fingerprint behavior were not executed or qualified.",
+    "No user archive or cache was read. There is no evidence here that the user has archives missing IDs, that all restart invalidations are avoidable, or that old derived semantic receipts satisfy current policy."
+  ],
+  "original_qualification": "BUG-207 retains its canonical status, original six separate-process legacy-ID/reload observations and their scope, native failures and normal-app/combined BUG207/208 criteria. Those campaigns were not rerun. Source identity does not qualify actual archive load/save/restore, cache/restart/rebind, scale, native/UI/novice/DPI/AT or duplicate-archive recovery.",
+  "reused_public_verification": "REL-02P1M1 unchanged signature/inventory/download/source/README identities only. Archive-specific behavior does not qualify Tag archive/restart/native recovery.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1Z-BUG207-legacy-source.json"
+    ],
+    "scope": "five-path documentation/provenance only;no runtime or actual archive/cache operation",
+    "checks": "one exact public/runtime/source module;three private/public method AST identities;three Markdown audits;grouped inverses;unchanged pending counts/criteria/status and prior BUG207 provenance;cached diff and postcommit verification",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "Any actual archive/cache/knowledge access, migration, save/recovery, runtime/UI/native operation requires its owning frozen boundary;none occurs"
+  },
+  "selection": {
+    "active_owner": "Other inspected chats idle;no overlapping active implementation observed",
+    "critical_precedence": "BUG295 production conversion contained/held;BUG298/294 and original BUG207 native failures retain unresolved discriminators. No new trial.",
+    "other_candidates": "SUITE08C same-owner relay;SUITE10B immutable source/actor;FLOW01B1S native-shell recovery;FLOW04 custody/QP/QPR;TRN12C host and TRN13A2 resolver/CUDA/mask/authority gates unchanged. QA03A/B/C complete.",
+    "selected": "Independent completed BUG207 legacy archive-ID source provenance;no C3A dependency or new C3A planning"
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Recognize already shipped stable recovery identity through the existing TagDatabase owner, preserving unknown evidence, duplicate occurrences, explicit identities and all real-data/recovery authority boundaries without another updater or runtime patch.",
+  "not_executed": [
+    "Application tests/launch/screenshots or normal UI inspection",
+    "Actual/private/default/Local Only archive/cache/knowledge reads, migration, save/restore or retained fixtures",
+    "New version/build/sign/push/publication",
+    "Root/Reader/C3A/additional native/probe/alias trial",
+    "Model/GPU/server/process access"
+  ],
+  "next_action": "REL-02P1: inspect the next dependency-safe completed source-delivery gap in canonical order;do not repeat BUG207 cache/legacy provenance or passing campaigns. Actual BUG207 restart/native/normal-app criteria and C3A stay open.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and private/public source pins pass. No application checks needed for unchanged-runtime provenance."
+}

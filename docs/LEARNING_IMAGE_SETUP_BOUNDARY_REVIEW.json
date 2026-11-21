@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G23B",
+  "phase": "Plan only",
+  "base": "78d25d2629e6239dc0360597383e6897dcc458af",
+  "source_pins": {
+    "qt_app/generation_image_setup_dialog.py": "9d960ffaea0f3ac60dd4c88ea46ebf78fd7f958a942623a05279ac98c855d33b",
+    "qt_app/generation_dialog.py": "ca3ff8a64748f080141b6e842f57a71c8bb2ff57476dfc8465bca454e4d0e501",
+    "qt_app/generation_setup_save.py": "88e4ae0cc0db47eb0bd4cd0f62ba16608b702e46f3dd95b5f3f2324b6dc1b511",
+    "qt_app/generation_manual_setup_dialog.py": "c3ced58aff51e15961dff1455d5ae7dacfbf7220e1a3925f1ac65ff8076eb7e8",
+    "qt_app/help_content.py": "bf060b11c3ae32fb8181cfb890de06385e49e9e110cb17adba84d877d7dbb24d",
+    "qt_app/learning_help_search.py": "df0e969bdea7c61781851c2a08ad565556328603c9eea10756b7d7d39a48eeb1",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "core/generation_recipes.py": "493fe03063913913ae3e6876ff5f567d9b4b2a751808194fa9dbed08cd50f818",
+    "core/generation_saved_work.py": "5206cdb7c2e0e0f63ea8422f488c9de5810bae620bdceb4b12db1521b7a30cb5",
+    "tests/test_generation_image_setup_ui.py": "72004769b88c5c9e8ecbf09eed4c0cfc30acbec74aaedc64527d789c60c7e45c",
+    "tests/test_generation_dialog.py": "d240088bb818b791c618862f1c93bf28976c1ef0cc448b84821da6ac8948b6bd",
+    "tests/test_generation_image_setup_journey_ui.py": "bddf3bd4edf89cd89cd08935f73a67f987e044145df743cdcdbafd965b49d5d3",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/LEARNING_GENERATION_SETUP_CONTEXT.md": "aa8176a2f27d8ae4172f2deb2279cd52e9e05c2cc9340fe84244684e07e1f4f1",
+    "resources/learning/bundled_topics.json": "75dab61683ba9ee5aa8f4e89452a6a96077c0f9c75997cb11a0ec4f2f2f0b6d3",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e"
+  },
+  "inspected_without_application_imports": true,
+  "source_facts": {
+    "source_selection": "Reviewed nonempty fragments bounded200;recorded evidence distinct from optional uncertain proposals and explicit authored text.",
+    "save": "Image _save_reviewed disables Save before save_requested;save_callback supplied by GenerationDialog.start_setup_from_image;absent callback accepts proposal only.",
+    "freshness": "Owning callback checks identity before dispatch and inside save_checked.",
+    "known_outcome": "saved callback currently discards path and calls child.accept;new reading can refuse completion after publication.",
+    "cancel": "Image reject/closeEvent cancel and null preview/suggestion references before inherited busy/reading guard.",
+    "owner_delivery": "GenerationDialog._deliver_io_completion suppresses most callbacks while shutdown_requested;_pending physical return alone does not establish child acknowledgement.",
+    "reuse": "Exact manualHelp and stock reader/clock/activity,canonical recipe/save/operationID;parent _run owns IO and must remain canonical."
+  },
+  "decisions": {
+    "one_child": "LRN-01G23B1",
+    "context": "generation-setup-from-image;one role-specific source topic justified by saved-text/uncertain-proposal/recorded evidence and callback authority gap",
+    "scope": "Exact image Help+preflight+local save acknowledgement and narrow owning callback terminal path;no core writer,preview decode or AI engine changes",
+    "native": "unexecuted;no constructors,images,models,resource inventory,knowledge or user storage read",
+    "source_reference_only": [
+      "qt_app/components.py",
+      "qt_app/main_window.py"
+    ]
+  },
+  "tests": "No application tests for Plan-only;existing test definitions inspected,not rerun or credited. Future exact selection frozen in owning contract."
+}

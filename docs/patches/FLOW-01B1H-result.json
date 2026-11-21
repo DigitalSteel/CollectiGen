@@ -1,0 +1,58 @@
+{
+  "id": "FLOW-01B1H",
+  "status": "SOURCE_FIX_COMPLETE_CONNECTED_UI_ACCEPTANCE_OPEN",
+  "base_commit": "0be95e682fdcd77b36c68bfac93c63e9849b1f2a",
+  "source_pins": {
+    "qt_app/training_candidate_plan_dialog.py": "4aec76314e962022822765d29a3b3f248ce21e15767d049c45216444763445cd",
+    "tests/test_collection_training_export_shell_ui.py": "698cc889ca4e9a177ed49d2e50e6f8032c8ffeae8308639431033b89b3148bea",
+    "tests/test_training_candidate_plan_ui.py": "f9102671d7dae82abe853ded661ea3739299fe374533e55476479cd1f7278ecf",
+    "docs/TRAINING_REVIEW_ACTION_EMPHASIS.md": "522662af2ebde9b962074490b1444792b8e44d2b7eb0e6bc6c33a27f15defd1e",
+    "docs/patches/FLOW-01B1H-hierarchy.patch": "bd5e086302cfa351660fefb4474a7ba319c1027f032f410e90831e097c54300c"
+  },
+  "preimage_pins": {
+    "qt_app/training_candidate_plan_dialog.py": "59c70a8320c33148d0894dbbb45a37baa3a13892a808a5947458a34fa1ad9638",
+    "tests/test_collection_training_export_shell_ui.py": "fde55e1dbe241d3c8e63a39a2f5ca578635323db63cf23769b3c1112c7187ecd"
+  },
+  "evidence_pins": {
+    ".tmp/flow01b1h-hierarchy-20261028/SCOPE.json": "66e998524a1be9a8f9a1bfeda1378da0d86a573b230e0a2c1a4d3b7f30950eb4",
+    ".tmp/flow01b1h-hierarchy-20261028/focused.xml": "d723c5b2144295d58aed74fa013127610689fd9e333df4d4d02334252b47d759",
+    ".tmp/flow01b1h-hierarchy-20261028/final.xml": "149fc954ffc0e92fc6ce5c3926d196cecda8b1a714d1bc846a17d748fdb31af2",
+    ".tmp/flow01b1h-hierarchy-20261028/focused.log": "f6b4850a3832ede4bd4733236dfed7c4b07b214e1adf3f4209175d4a633b93d2",
+    ".tmp/flow01b1h-hierarchy-20261028/final.log": "44b301a9e91219dfd296063ac6672d4ad80918717b2f218d89a3551388de1222",
+    ".tmp/flow01b1h-hierarchy-20261028/runner.py": "324df794f8c93f19347cf684dfcd91e56a2f9a930d498fd7e7acd4fd5010ad91",
+    ".tmp/flow01b1h-hierarchy-20261028/check-plan.json": "709eeb2e1e576aa60202349ebbcc8ac2ca0ff1c578aa6ae305d2f5bdebfe6222",
+    ".tmp/flow01b1h-hierarchy-20261028/captures-final/01_training_empty.png": "8dfe4173f3461b7c4c9202204b8da76a60fa33b08c3c6a07be05c2a53c5d1ce2",
+    ".tmp/flow01b1h-hierarchy-20261028/captures-final/02_collection_needs_images.png": "0ec4716d03c433801cb8b3045c7c31d92654046c30eecd95be868bcaac13af75",
+    ".tmp/flow01b1h-hierarchy-20261028/captures-final/03_dataset_selected_image.png": "410e0647592a31e21429c132e4c21b1610c334a97a0ef345ec751296062798d3",
+    ".tmp/flow01b1h-hierarchy-20261028/captures-final/04_exact_collection_members.png": "ac6ff52596715a55e26e643f2225f2c1b18567731eb29439ac3d3923f73876ad",
+    ".tmp/flow01b1h-hierarchy-20261028/captures-final/05_populated_collection.png": "955eafde4f3f65aa71830bd7508ef6e3cc7aab0c54821a427707cf7a4c9fb37a",
+    ".tmp/flow01b1h-hierarchy-20261028/captures-final/06_plain_language_goal.png": "184d9f669f3dad865686382db52df97dafff12efc52cb7e3784442cdc6ff9f1f",
+    ".tmp/flow01b1h-hierarchy-20261028/captures-final/07_exact_plan_details.png": "b8d47fc08f66d7a6a0e0634cde71395b67ebf5d1f89fb64d604363d5c90bf4e4",
+    ".tmp/flow01b1h-hierarchy-20261028/captures-final/07_plan_review.png": "4c5f42d1807491c828a73d1d01b1c9cc56950ab365d0c77665f5de46a5b3304a",
+    ".tmp/flow01b1h-hierarchy-20261028/captures-final/08_failed_draft_retry.png": "9df75b1339983c619661206b3a4293cfc2633fce56650a2679617e5f5432f716",
+    ".tmp/flow01b1h-hierarchy-20261028/captures-final/08_saved_draft.png": "e505fa62b2da35043c6cf13c6a23a41d16c7443edb3d8a56af1c72f458b5dc9a",
+    ".tmp/flow01b1h-hierarchy-20261028/captures-final/09_reopened_draft.png": "742d761012fee325fdd5564502d0e743dda94b85e6815de15c7f9f7f46a5db90"
+  },
+  "tests_final": 4,
+  "failures_final": 0,
+  "inspected": [
+    "07_plan_review.png",
+    "08_failed_draft_retry.png"
+  ],
+  "finding": "B-HIER-01 corrected on inspected dark source-component states; broader review remains B",
+  "rollback": "exact preimage copies in task evidence; guarded postimage check required",
+  "deployment": "local source exercised through synthetic shell only; no distributed artifact",
+  "public_push": false,
+  "publication_hold": "clean allowlisted integration and outstanding connected UI qualification",
+  "native_root_reader_trials": 0,
+  "retained_fixture_operations": false,
+  "next": "FLOW-01B1 typed companion save/reopen integration",
+  "verification": {
+    "focused": "four final tests pass; earlier four pass retained before readiness-order refinement",
+    "visual": "two changed dark 1080p states inspected; primary cue agrees with current instruction",
+    "documentation_audit": "two documents passed; no broken links",
+    "source_diff": "18 owned UI lines; preimage matches HEAD; untracked test retained as finite patch",
+    "navigation": "private internal method only; owners and entrypoints unchanged",
+    "release": "no new runnable package/version; connected acceptance and clean public integration remain open"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-heldout-validation-review",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "core/training_validation.py": "fc95eee6563e625753b39eaa2ad61f98d4122488599d6f2dac75e95bd46f5a5c",
+    "core/training_process.py": "de683de03a62b016356277f3e99437cff5acd061c8d11c0c9ab0ad0758de187a",
+    "qt_app/training_workflow_controller.py": "6ba92c198dc5d2ccdf5211e20f4a5320938955d2b46599b9100ac44966936fd4",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "tests/test_training_validation_ui.py": "831450d49f82ce6532fd4da846ee02a277367572e478b05403d402a4adc3b477",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_guided_review_completion_ui.py": "d7011adea114ca33de317f9402db4d00dbcdf2ada0735baea75afc17667f011b",
+    "tests/test_learning_validation_preparation_ui.py": "b79d6179b1375eaaec047697560ad6b28db03a7e6d62017f6b905072105415aa",
+    "tests/test_learning_validation_process_completion_ui.py": "78b3cb0ed178fe878995cbf766b1984b9fbab98a4ce206094b1ecae17183e3af",
+    "qt_app/training_evaluation_dialog.py": "b6dc7aa7a0587db01c34e654a69ac843f38fdf134246002ff3f0fb59dc9c7a75",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "tests/test_learning_setup_export_review_ui.py": "ccf6668914a06e059183dc2f730103f3f9f8cc7df209fc31d4b5979286b6c930",
+    "qt_app/training_validation_dialog.py": "1f6c444bc02c26c8e16062e91dc40b004edf7c9d189c8073648e96aab933a21a",
+    "qt_app/help_content.py": "9cca355d126e938ab2d4372ea3d32dc68bf0847afc16571f7dc96fa33e71394b",
+    "qt_app/learning_help_search.py": "489fe6471790965f8092ed92091f8c0823a8a20eb575f4e0b2f57949eaa60b06",
+    "resources/learning/bundled_topics.json": "759c1385ff335a5056d4c60a3cbb67f2349686707b6e4e50eacd52cb9f43534d",
+    "tests/test_learning_validation_reading_ui.py": "a2cd7b00a96a5fd46145f8be511b93c765251cf00a9f12a33828258e26728f48",
+    "tests/test_learning_validation_guidance_ui.py": "e7624c4acac4aeb8d207e7903726ed97ed1c39bd462d8842afe497b8a8c8f606",
+    "tests/test_learning_bundled_topics.py": "49fa676ef011e8fe4e7860122bd19877df8fc4335146642b10f23d2c95d00544",
+    "tests/test_learning_evaluation_guidance_ui.py": "34e8565d5626356b086048bc65cb2606e3341c53839d2aa8a290400d0a33133c",
+    "tests/test_learning_validation_returns_ui.py": "d99712cb336de84bf793ee402804c5094d0cc71b0d5e7b66a0fe2ebc388a5ecf",
+    "tests/test_learning_checkpoint_export_guidance_ui.py": "12d163576ac5554e321370e5b6830ef92df302c837b88bcca9f6ee37452b73f2",
+    "tests/test_learning_evaluation_completion_ui.py": "21e6dff761949178a1817b42cc4602858153e79e5fe467b02c5c8296b2b58ace"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g95b/source-proof.json": "cf546a797258f618cb4b06f7c68e63a4d1ab62493ca2bd87c307201de3be4f01",
+    ".tmp/lrn-full/g95b/guards-pinned.xml": "0f12707685179c20522e5c102f5f772f4e6c4934a80bfb3fa740d3d1491016bf",
+    "docs/patches/LRN-01G95B-reviewed-identity.json": "ea8a08ec748b6a3851b3be1d56ae840ac99725cca7453aa332a5b9df693754b6",
+    ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/01_check_readiness.png": "15a4786f718456c9068de4983e790bc79afa1d43fe560b6b5a13ceaf087e9b48",
+    ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/02_prepare_ready.png": "95b0359eb8001a32c96a3c2a2758397bde9cdb802f68e6aed4129e2db81daf26",
+    ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/03_exact_prepared.png": "a44352b667c7463d8a6038a7fad1aa62a27f5e358ec7d8dc8142354cf62b3073",
+    ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/04_owned_work.png": "ddae336cb7a2f3c4cfab2b01f0b9f96d6073c33c24ec7fd692812577c37df9c4",
+    ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/05_measurement_retained.png": "04388057b1d90f18e01557597e9832d23dfc064da15bad8bc7506b01eebda9e0",
+    ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/06_explicit_recovery.png": "1e1b7c5d199ee01de30f2c62ef6221f2ebe7929961802d88189da3182ad67b8d",
+    ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/07_full_guide_00.png": "5b2b9e7858ee869a70b212ba3dac7bb96803fae19e8bc937e4b2bb3322e62b82",
+    ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/07_full_guide_01.png": "9ccf11421c1a72cf6958f877f8772691652b97c8d7c73d66242611def3b61219",
+    ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/07_full_guide_02.png": "6187dae96bc7225a6759ed72207fce03d1f2a497d9a0a9a9c0ced62a6d9eadce",
+    ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/08_guide_find.png": "fad380856507b00d23ca152afc788cfceba5666357615df8c4127e0fe14bdefe",
+    ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/01_check_readiness.png": "ee5169b77bba1728b1060c319ae858aa8677eca0c21d48430a7ddb633f89e4e3",
+    ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/02_prepare_ready.png": "f34de2440d8351f94bbe19686699e5f8eef8a5babd39375d0c5d238fd117d6f4",
+    ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/03_exact_prepared.png": "50845450399375e21b51000e332e780280410dcb2d523cfae84b922240448ed5",
+    ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/04_owned_work.png": "9bdf1635e556eb09b09737e2219c55ba7612ae459715dfe5e92fbcbb34d4b776",
+    ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/05_measurement_retained.png": "b36593db6f61cf90df5a7a15efb9506e08cf6326180ab36110ca1d02cf1fcafe",
+    ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/06_explicit_recovery.png": "c24ed434091ef436cf1cd985d66e902efb59ff36a672be3da3f7be476f089ad5",
+    ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/07_full_guide_00.png": "3c9183a2e8260e2e6a41719955130003080f0ccf204cb36bc61478584224ac82",
+    ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/07_full_guide_01.png": "69f9be417c0f0f62f7467751405e3ff0d3a80c298f7c3559c92a1a0d2a8aade6",
+    ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/07_full_guide_02.png": "a0eeefb618f45dbfb6ee785c08a927156ef1c175a566b33d3e3ccd877a8afe02",
+    ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/08_guide_find.png": "1c1cdacc3e9bd23da6da2b7c14510380aded89e75145dd5c4150c0a1c9f59a6a",
+    ".tmp/lrn-full/g95b/guide-current.xml": "d163b0a6ec472bb5dc3e51f51ee3b81d0f920724c2345e38675e17614e3da205"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Synthetic readiness,prepare,active,result,explicit recovery and full exact guide in both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/01_check_readiness.png": "15a4786f718456c9068de4983e790bc79afa1d43fe560b6b5a13ceaf087e9b48",
+        ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/02_prepare_ready.png": "95b0359eb8001a32c96a3c2a2758397bde9cdb802f68e6aed4129e2db81daf26",
+        ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/03_exact_prepared.png": "a44352b667c7463d8a6038a7fad1aa62a27f5e358ec7d8dc8142354cf62b3073",
+        ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/04_owned_work.png": "ddae336cb7a2f3c4cfab2b01f0b9f96d6073c33c24ec7fd692812577c37df9c4",
+        ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/05_measurement_retained.png": "04388057b1d90f18e01557597e9832d23dfc064da15bad8bc7506b01eebda9e0",
+        ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/06_explicit_recovery.png": "1e1b7c5d199ee01de30f2c62ef6221f2ebe7929961802d88189da3182ad67b8d",
+        ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/07_full_guide_00.png": "5b2b9e7858ee869a70b212ba3dac7bb96803fae19e8bc937e4b2bb3322e62b82",
+        ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/07_full_guide_01.png": "9ccf11421c1a72cf6958f877f8772691652b97c8d7c73d66242611def3b61219",
+        ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/07_full_guide_02.png": "6187dae96bc7225a6759ed72207fce03d1f2a497d9a0a9a9c0ced62a6d9eadce",
+        ".tmp/lrn-full/g95b/final-captures/dark-validation-guidance/08_guide_find.png": "fad380856507b00d23ca152afc788cfceba5666357615df8c4127e0fe14bdefe",
+        ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/01_check_readiness.png": "ee5169b77bba1728b1060c319ae858aa8677eca0c21d48430a7ddb633f89e4e3",
+        ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/02_prepare_ready.png": "f34de2440d8351f94bbe19686699e5f8eef8a5babd39375d0c5d238fd117d6f4",
+        ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/03_exact_prepared.png": "50845450399375e21b51000e332e780280410dcb2d523cfae84b922240448ed5",
+        ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/04_owned_work.png": "9bdf1635e556eb09b09737e2219c55ba7612ae459715dfe5e92fbcbb34d4b776",
+        ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/05_measurement_retained.png": "b36593db6f61cf90df5a7a15efb9506e08cf6326180ab36110ca1d02cf1fcafe",
+        ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/06_explicit_recovery.png": "c24ed434091ef436cf1cd985d66e902efb59ff36a672be3da3f7be476f089ad5",
+        ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/07_full_guide_00.png": "3c9183a2e8260e2e6a41719955130003080f0ccf204cb36bc61478584224ac82",
+        ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/07_full_guide_01.png": "69f9be417c0f0f62f7467751405e3ff0d3a80c298f7c3559c92a1a0d2a8aade6",
+        ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/07_full_guide_02.png": "a0eeefb618f45dbfb6ee785c08a927156ef1c175a566b33d3e3ccd877a8afe02",
+        ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/08_guide_find.png": "1c1cdacc3e9bd23da6da2b7c14510380aded89e75145dd5c4150c0a1c9f59a6a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1000x820 validation and760x720 guide within1080p,light/dark",
+      "answers": {
+        "purpose": "Measure stopped SDXL LoRA noise prediction on fixed Validation-role inputs,not image quality.",
+        "terms": "Exact guide separates MSE,qualification,process stop,retained report and independent Learning Note authority.",
+        "next_action": "One ordinary Check/Prepare/Start primary;recovery primary only while idle and required.",
+        "consequences": "Prepare retains a review;Start explicitly requests GPU measurement. All evaluator services are intercepted here.",
+        "progress": "Active status and always-visible live Cancel;actual process phases/drain remain C. Status text alone lacks activity/elapsed feedback;G95C owns this explicitly incomplete criterion.",
+        "completion": "Known synthetic reports retained despite terminal errors;chart and table present returned measurement. Actual file/service completion remains C.",
+        "recovery": "Optional tools open automatically for idle recovery;every result holds uncertain ownership;source changes require exact-source reopening.",
+        "primary_action": "One enabled ordinary primary or none during work/held source;recovery distinguishes unresolved ownership.",
+        "action_placement": "Header Help,scope and step above actions;status/chart/table then pinned Close;expert tools separated.",
+        "action_label_outcome": "Check Readiness,Prepare Evaluation Review,Start Evaluation and Reopen/Check Recovery state distinct outcomes.",
+        "action_reason": "Keep exact selection and report authority without implicit GPU execution or qualification.",
+        "secondary_distinction": "Recovery disclosure stays closed during ordinary work;Cancel stays reachable while active;Learning Note has separate Save.",
+        "keyboard_scaling": "Both themes at1000x820 within1080p;F1,Ctrl+F,guide search and real synthetic Library note Save exercised. Native/AT/DPI unqualified.",
+        "visual_clutter": "One current primary replaces flat emphasis;full three-page guide scroll reviewed in both themes;no geometry issues."
+      },
+      "first_run_semantics": "Original validation tasks/services/qualification reads substituted. Learning reading and notes use only explicit temporary synthetic Library. No actual evaluator/recovery/process/model/review files read or written.",
+      "verdict": "partial",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Original validation tasks and services substituted;no measured actual evaluator progress/drain claimed. Learning Library uses its explicit temporary synthetic store.",
+  "untested_states": [
+    "C exact worker/source/actual service,qualification/model/request/report/native process/drain/recovery",
+    "D normal Training entry,Root/native/package/AT/DPI/novice acceptance;C3A blocked and retained fixtures untouched",
+    "C canonical activity/elapsed/progress and drain feedback;current source status text alone is insufficient for full acceptance"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g95b/execution.json": "04bdec06ed46c7a7723323bc7af7ec7b64bee7fafcdf7a5b2564589a53a042f2"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "146passing cases/20inspected frames qualify bounded B source reading/intents/guide only;full LRN and normal evaluator journey remain incomplete.",
+    "report_pins": {
+      "docs/LEARNING_TRAINING_VALIDATION_PLAN.json": "47140efe3b74184b64cc973d1e5516d865f7fde039d07cb12ebbc1192be33814"
+    },
+    "reviewed_pins_sha256": "599325ed76f117fa95d3961c0c0e433a4298bfc84828b014ac0f56273b50d327"
+  },
+  "retained_failures": [
+    "reading-results.xml:unknown preparation cannot safely finish;source changes must hold exact recovery;new-reader teardown and queued retained-entry fixture order corrected.",
+    "guide-results.xml:wrong selected test name,no tests ran.",
+    "guide-final.xml:premature recovery disclosure during active work fixed;identity previous path normalized to POSIX."
+  ],
+  "incidental_findings": [
+    {
+      "state": "prepared readiness recheck",
+      "finding": "Readiness could erase the prepared phase and disable Start. Check now unavailable once an exact review exists.",
+      "disposition": "fixed in G95B;synthetic connected workflow verifies progression"
+    },
+    {
+      "state": "ordinary active work",
+      "finding": "Recovery disclosure opened before any recovery need.",
+      "disposition": "fixed;auto-disclosure limited to idle recovery or retained entry;both themes inspected"
+    },
+    {
+      "id": "G95-live-progress-feedback",
+      "screen": "Held-out validation,owned work",
+      "evidence": ".tmp/lrn-full/g95b/final-captures/light-validation-guidance/04_owned_work.png",
+      "severity": "Medium workflow feedback",
+      "finding": "Current owned-work state names the operation and keeps Cancel visible,but lacks an activity indicator/elapsed phase feedback. Synthetic controls do not qualify real progress or drain.",
+      "disposition": "G95C actual worker/progress owner;keep full journey incomplete. Reuse canonical job progress when exact shared-worker/source admission is resolved;no new orchestration."
+    }
+  ],
+  "post_evaluation": {
+    "tests": "146distinct cases pass:136direct guards including53new reading cases,and10guide/corpus/prior-guide cases including5new guidance cases. No broad suite cycle.",
+    "visual": "20inspected light/dark frames;full three-page guide scroll in each theme. Geometry clear. One ordinary primary;Cancel visible only during work;expert recovery one disclosure away. Current guide assertion run reuses identical UI captures after only launch refusal strengthening.",
+    "docs": "Targeted docs audit passed;no new map diagnostics against680 inherited. Formal source_component receipt has no pin/provenance errors;exactly3expected incomplete-acceptance errors beyond25inherited manifest errors.",
+    "source": "Original action bodies AST exact after initial enabled guards;qualification/service/request/report authority unchanged. Prior108topic objects and101bindings preserved.",
+    "self_review": "Full owned diff reviewed. Reading/source refusal precedes intents,cancel/results;known facts retained despite late reading and notification source changes;no replay. Native stop/recovery/qualification not inferred.",
+    "remaining": "C/D actual source/worker/evaluator/normal-entry/native/package/AT/DPI/novice remain held. Missing activity/elapsed feedback recorded underC. Full LRN active.",
+    "release": "Eligible local source checkpoint only;no deploy/export/push/build/version/CI or C3A/retained fixtures/Root/Reader/resets."
+  }
+}

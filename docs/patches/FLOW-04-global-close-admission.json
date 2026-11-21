@@ -1,0 +1,103 @@
+{
+  "base": "af037da2e2f6dc49458a83c18004aacbfb51ad82",
+  "frozen": {
+    "base": "af037da2e2f6dc49458a83c18004aacbfb51ad82",
+    "owner": "Existing FLOW-04B1R2B2Q next global close-owner admission assessment",
+    "outcome": "Evaluate committed versus retained working final Close refusal using exact method AST and inert owners; admit no native/UI host",
+    "scope": [
+      "qt_app/main_window.py::TagManagerWindow.closeEvent",
+      "core/app_state.py::AppState.shutdown_background_jobs"
+    ],
+    "checks": "One final detached source phase: Boolean false producer contract, HEAD false/true caller behavior, working false/true guard behavior and exact guard-only method delta. No QApplication, actual state/store/thread/worker/Metadata reader or native host.",
+    "ownership": "Working guard is reference-only other-owner source; no application hunk adopted or edited",
+    "product_fit": "Prevent loss of pending image/refinement work by preserving truthful global Close/drain authority",
+    "exclusions": "C3A/fixtures/private/default/Local Only/model/GPU/Root/Reader/probe/reset/recovery/source adoption/deployment/publication"
+  },
+  "status": "Detached source counterexample established; no native/product reproduction",
+  "source_pins": {
+    "qt_app/main_window.py": {
+      "head": "01b454d25a76d7903180f1cceb01de85cdb66bf7e6ef95c7a5a73f5dfcdb9bab",
+      "working": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e"
+    },
+    "core/app_state.py": {
+      "head": "14e567c34d9140552064e59704cccbdfe1773c634ede44eb41cc00d17a6302cc",
+      "working": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2"
+    }
+  },
+  "caller_method_ast": {
+    "head": "6ada576f584ac336e88ca02af155968b1a4f2720c2d5edd2b877ee8425bd18b5",
+    "working": "bbb1d5cc472b2d52bc852e6e32fabec5d1b60db81d8cee1769f659b4992afd91"
+  },
+  "method_delta": "Exactly one final shutdown call statement becomes the five-line false-result refusal; all other Close statements match",
+  "producer_false_return": true,
+  "cases": {
+    "head-False": {
+      "accepted": true,
+      "ignored": false,
+      "warnings": 0,
+      "shutdown_calls": [
+        {
+          "wait": true,
+          "timeout": 2.0
+        }
+      ]
+    },
+    "head-True": {
+      "accepted": true,
+      "ignored": false,
+      "warnings": 0,
+      "shutdown_calls": [
+        {
+          "wait": true,
+          "timeout": 2.0
+        }
+      ]
+    },
+    "working-False": {
+      "accepted": false,
+      "ignored": true,
+      "warnings": 1,
+      "shutdown_calls": [
+        {
+          "wait": true,
+          "timeout": 2.0
+        }
+      ]
+    },
+    "working-True": {
+      "accepted": true,
+      "ignored": false,
+      "warnings": 0,
+      "shutdown_calls": [
+        {
+          "wait": true,
+          "timeout": 2.0
+        }
+      ]
+    }
+  },
+  "qualification": "Source seam only. Collaborator imports use inert generated modules; no Qt/application/source store imports or instance. No claim of physical drain, UI focus, child editor result custody or actual shutdown.",
+  "scope_correction": "Do not repeat the unchanged offscreen focus failure. HEAD discards an existing Boolean false result; working guard is not committed or owned by this assessment.",
+  "next": "Exact final MainWindow Close caller-block source handoff, then one connected false-before-cleanup / true-once correction; exclude core Metadata and all unrelated MainWindow source.",
+  "C3A": "Blocked; fixtures untouched",
+  "report": "docs/REFINEMENT_GLOBAL_CLOSE_ADMISSION.md",
+  "patch": "docs/patches/FLOW-04-global-close-guard.patch",
+  "patch_sha256": "90f97d3449dfc1b836c7c71fb8e60dd488d9540e08bc9ac24db30f7d4a8d3a97",
+  "candidate_sha256": "8236832c9e81d4fe3367a4f54822d87bc48aa2e9b4cdb87ee80bab82a4068d18",
+  "evaluator": ".tmp/refinement-global-close/evaluate.py",
+  "evaluator_sha256": "cb6451ff7b41bdb883c3d87489f7fe356a8656cc862e0674e80b2dc382fbd04e",
+  "evaluation_sha256": "d61f4c311c8489dcd80ef55c1b8b9a4b8c8040c713a83dd84eddb0ccc808aee4",
+  "ownership": "Five-line MainWindow guard is still reference-only other-owner source; exact source-only handoff needed. All other MainWindow/AppState/editor hunks excluded.",
+  "remaining": [
+    "Actual editor/global Close custody, physical retirement and native/DPI/AT/novice",
+    "Original MainWindow caller source-only handoff; no whole dirty source adoption"
+  ],
+  "publication": "No application deployment/export/push/CI",
+  "reference_patch_admission": "Not ready to apply: original cleanup precedes late working guard. Preserve this reference comparison; connected correction must veto False before callbacks/actions mutate.",
+  "static_ordering_finding": {
+    "callbacks_unsubscribed_before_drain": true,
+    "pending_dataset_actions_cleared_before_drain": true,
+    "evidence": "Pinned exact method AST ordering; no new runtime/UI test",
+    "qualification": "Guard-alone refusal does not establish retained owner state."
+  }
+}

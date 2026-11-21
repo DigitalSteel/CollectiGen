@@ -1,0 +1,91 @@
+{
+  "id": "SUITE-11",
+  "status": "PLAN_COMPLETE_SEPARATE_ADOPT_NARROW_DEFER_DISPOSITIONS",
+  "base_commit": "8ec60f0c4b86e67b7ae29b62218e8afc7ea611fb",
+  "source_evidence_pins": {
+    "suite_core/manager/metadata_binding.py": "66590635d8890c0fff35674c1bd652e8437fa5a412011ad8ab33b41b425ee0b0",
+    "suite_core/manager/metadata_setup.py": "3de0a969ffe501f3f5f292711a5aad0d4bf69963fa13669cc2825c396355cd19",
+    "core/manager_ollama_runtime.py": "55a033e074efd3ab40b4287245de9018a7d7106ba164d9d04f18ee565b3f4e03",
+    "core/manager_ollama_service.py": "bb0466a13923392633c81da17f7eb6217fa076f8a4a496d99de6a10da254eb6b",
+    "suite_core/shared_backend_routing_candidate.py": "7591b8c9b441195d46ddb3bb7a7d148b7d561b9db8c0b1a125b33baf4850565e",
+    "suite_core/local_resources.py": "45b0f6e6970456ea07f8d46495e39b898d38aea462474e8c49723220bed010e2",
+    "suite_core/linux_resource_metrics_candidate.py": "cfa5b71fd06ae1477d8a9609a2f1420ade30a19cb62000a1b9b09fa25d6a6df3",
+    ".tmp/hourly-suite03-20261025-0706/SOURCE_DISPOSITION_PROOF.json": "9b455e2062bd16b723ebd5a6cf96db6d17438d32624df476430f2df7029cdcc3",
+    "suite_core/local_resources_linux_candidate.patch": "66d08ca7c67e7f12a6e277e5aac84fcdc0ad56a02f1b458fffb354c09711cedc",
+    "suite_core/SHARED_BACKEND_ROUTING_CANDIDATE.md": "f46e6a6a03063e0f185bf64de5d59a733dbdb52ec5fd81be66852230f57cb8af",
+    "suite_core/adapters/swarm_translation.py": "acef13fa6587c7e3c420707839e8f661ef853b8955b5a60da81e62900351213e",
+    "suite_core/adapters/SWARM_TRANSLATION_API.md": "d47185ffb247d52a0c54a29f5fd85628ba3e4bf92d30079f107b5c4136b5f317",
+    "suite_core/LINUX_RESOURCES_CANDIDATE.md": "0f8cbe4bab73490293a8ed957d3d541f4cc5d21b7c8f22dd2b5c6099236f6122",
+    "core/generation_execution.py": "a77dc0dc52465421cfa574436cfdb7ab9931e97372d70e8e85a84b129cfc7b51",
+    "core/swarm_runtime.py": "63a1f4618733f7f8dff5c533fbcc265d59a0c92209279484ae73ea1122c25941",
+    "docs/SHARED_ROUTING_PLATFORM_DISPOSITIONS.md": "482ba0cefa5b3b0698e081d8ac3fb064ba03b6aa5bb333432ce78de87f4763f5"
+  },
+  "adoption_comparison": {
+    "suite_core/manager/metadata_binding.py": {
+      "current_matches_suite03": true,
+      "matches_tested_R17": true
+    },
+    "suite_core/manager/metadata_setup.py": {
+      "current_matches_suite03": true,
+      "matches_tested_R17": true
+    },
+    "core/manager_ollama_runtime.py": {
+      "current_matches_suite03": true,
+      "matches_tested_R17": true
+    },
+    "core/manager_ollama_service.py": {
+      "current_matches_suite03": true,
+      "matches_tested_R17": true
+    },
+    "suite_core/shared_backend_routing_candidate.py": {
+      "current_matches_suite03": true,
+      "matches_tested_R17": true
+    },
+    "suite_core/local_resources.py": {
+      "current_matches_suite03": true,
+      "matches_tested_R17": true
+    },
+    "suite_core/linux_resource_metrics_candidate.py": {
+      "current_matches_suite03": true,
+      "matches_tested_R17": false
+    }
+  },
+  "patch_checks": {
+    "forward": {
+      "exit_code": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reverse": {
+      "exit_code": 1,
+      "output_sha256": "5919b7e788a77d01b9bb416356b3d4c7084175e0e10390a42d449ce1baec060f"
+    }
+  },
+  "dispositions": {
+    "routing": "adopt existing metadata/runtime integration; no duplicate implementation",
+    "translation": "narrow pure interface; runtime consumer deferred absent unmet requirement",
+    "linux": "deferred; patch unapplied, no target-host evidence"
+  },
+  "accepted_new_integrations": [],
+  "tests_executed": false,
+  "native_probes": 0,
+  "retained_fixture_operations": false,
+  "public_push": false,
+  "app_update": "up_to_date 26.1023.50603 build22391",
+  "selection": {
+    "selected": "11 independent Plan; 03 done",
+    "held": [
+      "C3A no probes/trials",
+      "08C same-owner relay",
+      "07B application acceptance",
+      "10B source readmission/actor contract"
+    ],
+    "next": "FLOW-01 Plan"
+  },
+  "verification": {
+    "documentation_audit": "two documents passed; zero broken links",
+    "source": "seven exact SUITE-03 pin matches; no runtime acceptance transfer",
+    "linux_patch": "forward check passed; reverse check refused; canonical bytes unchanged",
+    "tests": "not run: planning-only dispositions",
+    "review": "routing adoption separated from translation and deferred Linux; connected follow-through heading preserved"
+  }
+}

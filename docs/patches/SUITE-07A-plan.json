@@ -1,0 +1,57 @@
+{
+  "id": "SUITE-07A",
+  "status": "PLAN_COMPLETE_SOURCE_RECONCILED",
+  "base_commit": "43ed7355840639239ba95bffe5fd72921c145325",
+  "source_pins": {
+    "suite_core/media_organizer/__main__.py": "3a087c8f0316d53ef3ef43e127771553e29dd2a8071d7b5eaec7a93f850e06aa",
+    "suite_core/media_organizer/entry.py": "44e626fa73fb02a359da4ee06cf43aae5243f6454ab2a8cf48ab94717af30c71",
+    "suite_core/media_organizer/organizer_recovery_entry.py": "b74406e2782cd218f0ac37cbbad17fee81d93e90dc7f6258b14623b0b9048e2f",
+    "suite_core/media_organizer/encyclopedia_native_entry.py": "eb080bb33be92eedac55f392b9a2d50bb7a5d413f5a55dd1a80000d5da0bdb3e",
+    "suite_core/media_organizer/encyclopedia_entry.py": "e5edb7c3e36aa81289ffa2562cf424eab40f8ecf7077d047abfa56a70fb622fe",
+    "suite_core/media_organizer/hosted_encyclopedia_overlay.py": "5a949bf1f026ddf436070b28fad52ea9f07b04572e14ea142eff4777e500d646",
+    "suite_core/media_organizer/encyclopedia_handoff_entry.py": "cd00577654d0d68ab9bfe90df8a2df0d3515cfcaa64b8d26fd19aea1a1d4fbcf",
+    "suite_core/media_organizer/encyclopedia_image_gallery.py": "aafc8242cbf65429d4468a2d1ac32d867c7f09f91e484f782462978e8230ceca",
+    "core/organizer_encyclopedia_admission.py": "5440ebcca5572bda5af205e6fac3c9d6432ad5257cb73b218b85fe780f7d1d5e",
+    "core/organizer_example_images.py": "809bb2ec0a12f7f5a4151ef59ec1b413d12343cb57d71de263fe5df5ed9ca282",
+    "suite_core/knowledge/native_tag_catalog_host.py": "1886275c69d80dafa3953ee0e1ddd6482bc39d97178d3e281ec8b71e47a77bf2",
+    "qt_app/image_identity_correction_widget.py": "59ff78533c19d2a46c960b7381abae5dafc4379fe88b720a70e0499cd2a5a287",
+    "suite_core/tests/test_organizer_encyclopedia_actual_dataset_controls.py": "2e4c21919bff2e25164939092643711699599a050daf31bec0f65f369c1d819d",
+    "suite_core/tests/test_organizer_encyclopedia_admission.py": "43512df9013572a0d84ab3baf783b8987f96ee155a8c267f914a4000f1483c84",
+    "suite_core/tests/test_organizer_encyclopedia_entry.py": "cd0ab61b7dfbc711a5c8fb6614ade2ecb36116780857550fb47af6e13a28363f",
+    "suite_core/tests/test_organizer_encyclopedia_handoffs.py": "bac775e8d36451136368f56dd42a0bf043470c023be0856e487490cacf920b5c",
+    "tests/test_organizer_hosted_native_journey.py": "434965b8d5d97be46b90fdf12cf59fd502c451bf714a9ca2c27073108da4fd7b",
+    "tests/test_image_identity_correction.py": "fd639fc1ff2ffe9bd5f381adf7d87a9c28fdf0b2596de3f4da66cf7d2fa83c5f",
+    "tests/test_image_identity_correction_ui.py": "990eeccdc4f532becce834ea85e4ff2e116decc27f3bbb0592ab724c2b7c6940",
+    "docs/MEDIA_ORGANIZER_SOURCE_LANDING.md": "c52c13967d0a114407ad9aa366ec55a9ca81fda7471fc0fbd02f0c49bca058a3",
+    "docs/ORGANIZER_CORE_IMPORT_ACCEPTANCE.md": "789872646b6ec65b07416619afecf7d13a04b5055c5e764a561e43495ef3a862"
+  },
+  "evidence_pins": {
+    "docs/ORGANIZER_ENCYCLOPEDIA_WORKFLOW_PLAN.md": "e810d7c4bb3763cdeef504b879f40f8366082b0923586b41a2edf1c716c5f8c3",
+    ".tmp/suite07a-plan-20261027/SOURCE_PINS.json": "a0176b246199740409b89ed94110c3011103ba944e733a23a45641d7a08d81cc",
+    ".tmp/suite07a-plan-20261027/SCHEDULE_READBACK.json": "d2979c078397b65486b29e358d9f75d537b58748f662e4d7b6502c78f51e3106",
+    ".tmp/suite07a-plan-20261027/DISPLAY_FAILURE.json": "31de0f41a35aefb76171fe4f67c59f65747baa4bc97646981070c5ea46786bb0"
+  },
+  "selection": {
+    "SUITE-05B": "whole-journey acceptance hold",
+    "SUITE-06": "C3A-dependent rollback-pair hold",
+    "BUG-295": "critical remains open; unsafe writes contained; no conversion enabled",
+    "SUITE-07": "first subsequent suite Plan ready; fresh source reconciliation completed"
+  },
+  "owner": "single coordinator; other roadmap chat completed/notLoaded; no messages",
+  "outcome": "Existing accepted matching-image correction, persisted sidecar and original source reopen",
+  "acceptance_groups": 6,
+  "product_source_changed": false,
+  "application_checks_run": false,
+  "launches": 0,
+  "retained_fixture_operations": false,
+  "public_push": false,
+  "next": "SUITE-07B scoped acceptance coverage; execution hold preserved",
+  "verification": {
+    "source_reconciliation": "PASS: current source hashes and Python syntax; no imports/execution",
+    "schedule_readback": "PASS: active, same thread, intentional 30-minute cadence and blocked queue/C3A guards",
+    "documentation_audit": "PASS: 2 documents, zero broken links",
+    "roadmap_slice": "PASS: 07A complete Plan, 07B pending",
+    "application_tests": "NOT RUN: planning-only; C3A/probe restrictions preserved",
+    "display_failure": "Retained cp1252 display error; direct staged diff reviewed successfully"
+  }
+}

@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "journey_id": "image-finishing-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/generation_finishing_dialog.py": "92d5377e6eef05d241e07308e5ec8ef7c86e6f62874bdf2bc45be888dae7e0c3",
+    "qt_app/help_content.py": "672fe7c9cc0ad9b56e2b2b81a1db384c568e5abf9aaded7f428d0fe9f3599ab0",
+    "qt_app/learning_help_search.py": "673c76091680e4b6818f5d4c0b38cb02e84bbb57747d8489dfd0a2a8efd4a27d",
+    "resources/learning/bundled_topics.json": "80e7b838d97957bdada46d7fbf88736a266ba7ab00e7914f713cd98ae927356d",
+    "tests/test_learning_category_base_discovery_ui.py": "e95816a29ab264c667494a223ca3a528e98f3c93fbefa8dae5b25b54e0f13d13",
+    "tests/test_learning_character_tag_links_ui.py": "e6a08f9f91615c193ad7ae9334f1af76475bbb482e89d2821418e8d5d249d1b5",
+    "tests/test_learning_collections_ui.py": "18abe41b93fd72a19a6468e75e8023213a6833dcb085eef02a054b3caf99ad8e",
+    "tests/test_learning_command_search_ui.py": "07c8931579a880ff79fd59d904aff983d7af9c0684f73b5436d6510a52884fc4",
+    "tests/test_learning_component_management_ui.py": "52736576c4f7093abdd0e812f6dafcc7ff42755367d2daa3f145b1724bdf87cd",
+    "tests/test_learning_conflict_authoring_ui.py": "27bb6767cae37b55896b9293f9ddab5c1a55fa293b03491c41463b8bf9ace716",
+    "tests/test_learning_conflict_review_ui.py": "a2f7da80d0e24cee2d92b85d0b4d7c49640bc8f083a8f9d25b0ec5bc8ae141b4",
+    "tests/test_learning_default_overrides_ui.py": "5fc872827d156b83250e61c5e1daa75118f8688fb93ac29476bd272966716c3b",
+    "tests/test_learning_distinct_history_ui.py": "154e6956b657cfdb04923cb4b701a764910c5dfe29efd5109ad6a4e8e8a74514",
+    "tests/test_learning_duplicate_review_ui.py": "9685b0fc76a53868e0415de19299ebde1de6234f03f2e6bbe0f7f215e16f2273",
+    "tests/test_learning_external_evidence_import_ui.py": "6d7fa36561e8ba4d6e5306fb689c194bb6d5a3dda94009eea27f49a8a9596e30",
+    "tests/test_learning_feedback_archive_ui.py": "024bea67bed7faf799ae6803c2cfec5174571229eb966f91579b7c472d23728e",
+    "tests/test_learning_feedback_report_ui.py": "461d8c869f45d0507ad520b0893c01b1caae752b7536492b80441d46e36ec86b",
+    "tests/test_learning_folder_locations_ui.py": "5b5bbe9296e4321cbd56a45004ce5a0ca9caadd72545624c9861586ee0321e27",
+    "tests/test_learning_gallery_options_ui.py": "6a9b26247e0539e41c047104b45176c7e5056e298919689c16a92479e550ce6b",
+    "tests/test_learning_generation_alternatives_ui.py": "652c14939ee03bd373cb46929d394e79fe1145f4f4212dcb8e86ae409c959af9",
+    "tests/test_learning_image_request_ui.py": "fee0193b5a2c534978d9cbffae2628970f57f3263f36b2506e8069898a2a8e2c",
+    "tests/test_learning_image_tag_maintenance_ui.py": "1e8f31454d16d3f5fbb8ef1342d35503d9ab9f71c4df340c88927865fd405bec",
+    "tests/test_learning_preflight_ui.py": "ec5a16da1a020419a3463b12b5304695b9d65c899bf8b4662ca42349fcb540ff",
+    "tests/test_learning_projection_batch_ui.py": "4e2cb05b3485fd982e0918625df38646a805f2c8514476bc3a9262d776693c3f",
+    "tests/test_learning_projection_repair_ui.py": "75cefbcc9fd6a82fbcae9ea80c6c3a51fd4de63fcc30c7cf53bb7773291b3a55",
+    "tests/test_learning_related_topic_repair_ui.py": "c55b2a6c26327a7bef917b985f7b5e6602ca5b9e003e5a5942799a44a1fcf4b9",
+    "tests/test_learning_related_updates_ui.py": "de2f2c44d23d0b05ed93fc7448560606db114fd321193c0ab71bb0688a70a085",
+    "tests/test_learning_remembered_exceptions_ui.py": "28a52b88ec8d47962c54a85d5a07d2b9e52ad050deb509823a32423d77767142",
+    "tests/test_learning_source_example_ui.py": "3550cfd42c42f5b82dcd1124f9ec9381791c342e7e3fe9038793e2e54e067721",
+    "tests/test_learning_training_profile_manager_ui.py": "b8dae009183cd6fb7861e9b935a4ebc9103d5e91ab384a7fc11c77c34f6d8288",
+    "tests/test_learning_training_txt_profile_ui.py": "105bea4a0d724b2c6547e073c1e8a980c527e249a330b3af25142b7128ee5c74",
+    "tests/test_learning_wd_setup_choice_ui.py": "15620ad057655dcce534b74dbd3cb9342ca8c7578717a39d528c78542c7bbf4d",
+    "tests/test_learning_image_finishing_ui.py": "32e31c62d215bf737adaf10d49de2ac5e2ac50a55ff156575f28ffe979f84df6",
+    "core/generation_finishing.py": "6ef1428007a8419c3d9f999c6ef5979b1dfab84202f5257012cc417619353fa1",
+    "tests/test_generation_finishing_ui.py": "6fb6c8678d1f4b1cff8690c18b5d1d26455fa67606c2bf82a11f4ac6cdfbbbd9",
+    "qt_app/generation_dialog.py": "4b4483a919a3c9f104133157b24bf569c1707f7116d0ebf10187f5d5f3f4da2c",
+    "qt_app/generation_experiment_dialog.py": "2c96f213b6d88feb251caee34b1faf39d9fb651054a0db15223319d015c21aa0",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "docs/LEARNING_CONTEXT_CURRENT_RECONCILIATION.json": "69ac98613ebd4c3f9fac64b4860992a871c07def75007abdf1a289537f15ac64",
+    ".tmp/lrn-full/g53a/capture.py": "5357e81e9e06d78623524056941ff3ed5fb603c60439f8378329749029e7e170"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "dark-finishing-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-guide/01_finishing_choices.png": "62039f44f2c802724a67266bfb9bf9a2ae9489d6abcc5fb6dbee551ccc99004c",
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-guide/02_help_00.png": "ae1ade2af3b94395404241e05baad6a759ccdd3d07a57a4f34cf9bb374d3d95c",
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-guide/02_help_01.png": "e6dbe76c7c8d83305fda2c2080a581929b523aca650ab4930817333ba4b51d57",
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-guide/02_help_02.png": "d3225997639c63789e5f58c291ce508e5def4d4719de7a254496939747746520",
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-guide/02_help_03.png": "72d042e7ad8c7802b0c2335fdc67a04fdaffd1f70d4f4cf164482f3a1014e99b",
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-guide/03_reader_00.png": "58a9feffc50ce1273d1d8514a794e23bd10f26aa3fc8c78dd30ed2c448de838f",
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-guide/03_reader_01.png": "0b8c48f45b141c60ba74cf0eac4805eefd22a165185a1269b573d43d897fa385",
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-guide/03_reader_02.png": "0611d3341b8e24d3e81afbb987d70188ef1e0d938c02e4a8184238335a9450e9",
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-guide/03_reader_03.png": "6125807d8e3ed5009f163b75433ab4ba7fcb476cc4d5c0ada45735ed7ccf95a2",
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-guide/03_reader_04.png": "470fc64dbcae80360dd26f3865923e9bb6b0a2dfefa07576c3498c877268fe01",
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-guide/03_reader_05.png": "890f46f4882a8d7e3820a3689b085be5a74f52e52e6b04e9b3ba32f39496178f",
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-guide/03_reader_06.png": "0d2303092a97f5be047faee7066501f7449a50f4eeff374564d959a41b804aa9",
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-guide/03_reader_07.png": "c285641f92cab0206dcb982865b1780d5fc7cdd69d3239d8ec2fd62c023216da",
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-guide/03_reader_08.png": "88c3ea9646d41516abe32f2a8ed6927edd0a7ae832107c53ca0eb946281542a3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Choose a verified winner and a separate faithful resize or reviewed Remix outcome;reading is independent.",
+        "terms": "Inspect,Review recipe,Create separate version,source/saved preview and Ingest/Remix handoffs have separate effects.",
+        "next_action": "Inspect selected winner before processing;settle reading then explicitly retry the desired operation or Close.",
+        "consequences": "Only independent synthetic notes/history persist in this source test;all actual image/receipt/service/coordinator dispatch forbidden.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity. Controlled terminal sentinel proves note/close state transitions,not real processing/drain/progress.",
+        "completion": "Note saved/readback;owner retained until explicit Close;exactly one terminal signal and no premature hide in controlled case. No image completion claim.",
+        "recovery": "Failed note holds Inspect/Close;terminal note refusal stops timer and retains owner/false finished flag;Save Note alone never replays Close. Explicit retry completes once.",
+        "primary_action": "Existing Inspect Winner starts the goal-led sequence;Help stays secondary.",
+        "action_placement": "Help beside heading;existing dimension/preview/review/action/footer arrangement retained. Close Finishing remains available for explicit drained retry.",
+        "action_label_outcome": "Faithful Resize keeps original;Refinement requests a new Remix draft;Save Note stores reading only.",
+        "action_reason": "Missing verified source disables resize/handoff in this source-only fixture;not evidence of production readiness.",
+        "secondary_distinction": "Cancel/shutdown request independently;ordinary selection/size edits remain separate and invalidate recipe review.",
+        "keyboard_scaling": "F1,Find,full scroll and Return verified at Windows1920x1080logical/DPR2/SegoeUI10,dark/light. Font/accessibility/independent novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing multirow action density/truncated long handoff labels and short Library preview remain full-H/UI-06. Blank protected preview after privacy capture reports Preview Visible despite no pixels;shared-gallery follow-up recorded,not repaired here."
+      },
+      "first_run_semantics": "Explicit nonexistent synthetic source/root/profile;all processing/read/receipt verification/coordinator dispatch forbidden. Visible controls and controlled terminal callback/injected guards remain source component evidence,not original-entry/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/actual processing/coordinator/native/package/novice acceptance incomplete;existing action density/labels/Library preview and blank-preview status remain UI-06/full-H."
+      ]
+    },
+    {
+      "name": "dark-finishing-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-note/01_failed_note_holds_intents.png": "dde987e8be24926b3fe250c0895e24ff7ed7bbcd34a7dfb39e4fe26de71a8aa5",
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-note/02_note_saved_owner_retained.png": "af70f2d9a2482f57dce0216749d070e76b330c3c9d9150d67ee38ba612289358"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Choose a verified winner and a separate faithful resize or reviewed Remix outcome;reading is independent.",
+        "terms": "Inspect,Review recipe,Create separate version,source/saved preview and Ingest/Remix handoffs have separate effects.",
+        "next_action": "Inspect selected winner before processing;settle reading then explicitly retry the desired operation or Close.",
+        "consequences": "Only independent synthetic notes/history persist in this source test;all actual image/receipt/service/coordinator dispatch forbidden.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity. Controlled terminal sentinel proves note/close state transitions,not real processing/drain/progress.",
+        "completion": "Note saved/readback;owner retained until explicit Close;exactly one terminal signal and no premature hide in controlled case. No image completion claim.",
+        "recovery": "Failed note holds Inspect/Close;terminal note refusal stops timer and retains owner/false finished flag;Save Note alone never replays Close. Explicit retry completes once.",
+        "primary_action": "Existing Inspect Winner starts the goal-led sequence;Help stays secondary.",
+        "action_placement": "Help beside heading;existing dimension/preview/review/action/footer arrangement retained. Close Finishing remains available for explicit drained retry.",
+        "action_label_outcome": "Faithful Resize keeps original;Refinement requests a new Remix draft;Save Note stores reading only.",
+        "action_reason": "Missing verified source disables resize/handoff in this source-only fixture;not evidence of production readiness.",
+        "secondary_distinction": "Cancel/shutdown request independently;ordinary selection/size edits remain separate and invalidate recipe review.",
+        "keyboard_scaling": "F1,Find,full scroll and Return verified at Windows1920x1080logical/DPR2/SegoeUI10,dark/light. Font/accessibility/independent novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing multirow action density/truncated long handoff labels and short Library preview remain full-H/UI-06. Blank protected preview after privacy capture reports Preview Visible despite no pixels;shared-gallery follow-up recorded,not repaired here."
+      },
+      "first_run_semantics": "Explicit nonexistent synthetic source/root/profile;all processing/read/receipt verification/coordinator dispatch forbidden. Visible controls and controlled terminal callback/injected guards remain source component evidence,not original-entry/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/actual processing/coordinator/native/package/novice acceptance incomplete;existing action density/labels/Library preview and blank-preview status remain UI-06/full-H."
+      ]
+    },
+    {
+      "name": "dark-finishing-terminal",
+      "capture_pins": {
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-terminal/01_terminal_note_retained.png": "39c1de75ecaa0f880137f7b4020ad621be2290987410c150e719510421d0e2e3",
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-terminal/02_explicit_close_ready.png": "cd24f05a2e4f4439eed913b417fb488acb7f0353b9cd62ca3b95022505e99c64"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Choose a verified winner and a separate faithful resize or reviewed Remix outcome;reading is independent.",
+        "terms": "Inspect,Review recipe,Create separate version,source/saved preview and Ingest/Remix handoffs have separate effects.",
+        "next_action": "Inspect selected winner before processing;settle reading then explicitly retry the desired operation or Close.",
+        "consequences": "Only independent synthetic notes/history persist in this source test;all actual image/receipt/service/coordinator dispatch forbidden.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity. Controlled terminal sentinel proves note/close state transitions,not real processing/drain/progress.",
+        "completion": "Note saved/readback;owner retained until explicit Close;exactly one terminal signal and no premature hide in controlled case. No image completion claim.",
+        "recovery": "Failed note holds Inspect/Close;terminal note refusal stops timer and retains owner/false finished flag;Save Note alone never replays Close. Explicit retry completes once.",
+        "primary_action": "Existing Inspect Winner starts the goal-led sequence;Help stays secondary.",
+        "action_placement": "Help beside heading;existing dimension/preview/review/action/footer arrangement retained. Close Finishing remains available for explicit drained retry.",
+        "action_label_outcome": "Faithful Resize keeps original;Refinement requests a new Remix draft;Save Note stores reading only.",
+        "action_reason": "Missing verified source disables resize/handoff in this source-only fixture;not evidence of production readiness.",
+        "secondary_distinction": "Cancel/shutdown request independently;ordinary selection/size edits remain separate and invalidate recipe review.",
+        "keyboard_scaling": "F1,Find,full scroll and Return verified at Windows1920x1080logical/DPR2/SegoeUI10,dark/light. Font/accessibility/independent novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing multirow action density/truncated long handoff labels and short Library preview remain full-H/UI-06. Blank protected preview after privacy capture reports Preview Visible despite no pixels;shared-gallery follow-up recorded,not repaired here."
+      },
+      "first_run_semantics": "Explicit nonexistent synthetic source/root/profile;all processing/read/receipt verification/coordinator dispatch forbidden. Visible controls and controlled terminal callback/injected guards remain source component evidence,not original-entry/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/actual processing/coordinator/native/package/novice acceptance incomplete;existing action density/labels/Library preview and blank-preview status remain UI-06/full-H."
+      ]
+    },
+    {
+      "name": "dark-finishing-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-search/01_waiting_search.png": "02f58f078631e0cfc131fede831343db720b397f9e6e5613c28f30e3278ce9e1",
+        ".tmp/lrn-full/g53a/visual01/captures/dark-finishing-search/02_deliberate_close_ready.png": "af70f2d9a2482f57dce0216749d070e76b330c3c9d9150d67ee38ba612289358"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Choose a verified winner and a separate faithful resize or reviewed Remix outcome;reading is independent.",
+        "terms": "Inspect,Review recipe,Create separate version,source/saved preview and Ingest/Remix handoffs have separate effects.",
+        "next_action": "Inspect selected winner before processing;settle reading then explicitly retry the desired operation or Close.",
+        "consequences": "Only independent synthetic notes/history persist in this source test;all actual image/receipt/service/coordinator dispatch forbidden.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity. Controlled terminal sentinel proves note/close state transitions,not real processing/drain/progress.",
+        "completion": "Note saved/readback;owner retained until explicit Close;exactly one terminal signal and no premature hide in controlled case. No image completion claim.",
+        "recovery": "Failed note holds Inspect/Close;terminal note refusal stops timer and retains owner/false finished flag;Save Note alone never replays Close. Explicit retry completes once.",
+        "primary_action": "Existing Inspect Winner starts the goal-led sequence;Help stays secondary.",
+        "action_placement": "Help beside heading;existing dimension/preview/review/action/footer arrangement retained. Close Finishing remains available for explicit drained retry.",
+        "action_label_outcome": "Faithful Resize keeps original;Refinement requests a new Remix draft;Save Note stores reading only.",
+        "action_reason": "Missing verified source disables resize/handoff in this source-only fixture;not evidence of production readiness.",
+        "secondary_distinction": "Cancel/shutdown request independently;ordinary selection/size edits remain separate and invalidate recipe review.",
+        "keyboard_scaling": "F1,Find,full scroll and Return verified at Windows1920x1080logical/DPR2/SegoeUI10,dark/light. Font/accessibility/independent novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing multirow action density/truncated long handoff labels and short Library preview remain full-H/UI-06. Blank protected preview after privacy capture reports Preview Visible despite no pixels;shared-gallery follow-up recorded,not repaired here."
+      },
+      "first_run_semantics": "Explicit nonexistent synthetic source/root/profile;all processing/read/receipt verification/coordinator dispatch forbidden. Visible controls and controlled terminal callback/injected guards remain source component evidence,not original-entry/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/actual processing/coordinator/native/package/novice acceptance incomplete;existing action density/labels/Library preview and blank-preview status remain UI-06/full-H."
+      ]
+    },
+    {
+      "name": "light-finishing-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-guide/01_finishing_choices.png": "0a06dff9b35ee3371368f1050131dca94b64c4ad403c05a31cc4128438d5ac0e",
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-guide/02_help_00.png": "13e871d2e72680357d87279ad74403a47e441dfe22ababc4d0fde5f4dedf0ae7",
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-guide/02_help_01.png": "965813c4c59147ce39e58918d1893a88c5e7e863220f10c537f513efb210231f",
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-guide/02_help_02.png": "0f3efd5611616ad45ac568c59ac04ff13d50b0cdf07302151296f347294f6367",
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-guide/02_help_03.png": "225c0205afe7635b3bc8796f9d66dc1a99d158b0948251bd9f7fd2d5d924429d",
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-guide/03_reader_00.png": "bd3b63ddaeae89fff4ff695c7e576f0f3c1b4b0d1336491d72b03114affbcaef",
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-guide/03_reader_01.png": "6e80c0a892098b1fe7cddfe43530007e3d5c75830d80a3df256392e70e81c0f0",
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-guide/03_reader_02.png": "b772d49f89b141c11843884ff814c9c31757576190a97b0f7372436ad3bbfe68",
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-guide/03_reader_03.png": "5862645d39fb75275c9e3d7009314df5683c6cf8e2f0eb50b869d9f87128f019",
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-guide/03_reader_04.png": "ce580789cc969cb19cbe486b7aaa16e8dbe35f9baeb21bb793e7fe98aebae3c8",
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-guide/03_reader_05.png": "6293453f0b6842d8bfa11177ebe73ab79fe24073490698aaebd9c4702a26ea59",
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-guide/03_reader_06.png": "ec6ca4fd1fd57cb33d6142ed899f835be94ad47d11ded6724b3907d82a47a161",
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-guide/03_reader_07.png": "158dce5f1a955f4276976a0c1e69323cfea9938d16d0c309bfe64acc4978a37a",
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-guide/03_reader_08.png": "9a43c6f63bbfb08891605ba83e4fef06121d429c00a9c9e7c614bf1007284bc6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Choose a verified winner and a separate faithful resize or reviewed Remix outcome;reading is independent.",
+        "terms": "Inspect,Review recipe,Create separate version,source/saved preview and Ingest/Remix handoffs have separate effects.",
+        "next_action": "Inspect selected winner before processing;settle reading then explicitly retry the desired operation or Close.",
+        "consequences": "Only independent synthetic notes/history persist in this source test;all actual image/receipt/service/coordinator dispatch forbidden.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity. Controlled terminal sentinel proves note/close state transitions,not real processing/drain/progress.",
+        "completion": "Note saved/readback;owner retained until explicit Close;exactly one terminal signal and no premature hide in controlled case. No image completion claim.",
+        "recovery": "Failed note holds Inspect/Close;terminal note refusal stops timer and retains owner/false finished flag;Save Note alone never replays Close. Explicit retry completes once.",
+        "primary_action": "Existing Inspect Winner starts the goal-led sequence;Help stays secondary.",
+        "action_placement": "Help beside heading;existing dimension/preview/review/action/footer arrangement retained. Close Finishing remains available for explicit drained retry.",
+        "action_label_outcome": "Faithful Resize keeps original;Refinement requests a new Remix draft;Save Note stores reading only.",
+        "action_reason": "Missing verified source disables resize/handoff in this source-only fixture;not evidence of production readiness.",
+        "secondary_distinction": "Cancel/shutdown request independently;ordinary selection/size edits remain separate and invalidate recipe review.",
+        "keyboard_scaling": "F1,Find,full scroll and Return verified at Windows1920x1080logical/DPR2/SegoeUI10,dark/light. Font/accessibility/independent novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing multirow action density/truncated long handoff labels and short Library preview remain full-H/UI-06. Blank protected preview after privacy capture reports Preview Visible despite no pixels;shared-gallery follow-up recorded,not repaired here."
+      },
+      "first_run_semantics": "Explicit nonexistent synthetic source/root/profile;all processing/read/receipt verification/coordinator dispatch forbidden. Visible controls and controlled terminal callback/injected guards remain source component evidence,not original-entry/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/actual processing/coordinator/native/package/novice acceptance incomplete;existing action density/labels/Library preview and blank-preview status remain UI-06/full-H."
+      ]
+    },
+    {
+      "name": "light-finishing-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-note/01_failed_note_holds_intents.png": "9cfb7733ea6c3d0322820f0d9bcf456619620c34bb039228223a883eff82e3a0",
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-note/02_note_saved_owner_retained.png": "2147f3fa78abd906a51a693c2dc2d5d39bd39dfb99588485388cf692635e9bbd"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Choose a verified winner and a separate faithful resize or reviewed Remix outcome;reading is independent.",
+        "terms": "Inspect,Review recipe,Create separate version,source/saved preview and Ingest/Remix handoffs have separate effects.",
+        "next_action": "Inspect selected winner before processing;settle reading then explicitly retry the desired operation or Close.",
+        "consequences": "Only independent synthetic notes/history persist in this source test;all actual image/receipt/service/coordinator dispatch forbidden.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity. Controlled terminal sentinel proves note/close state transitions,not real processing/drain/progress.",
+        "completion": "Note saved/readback;owner retained until explicit Close;exactly one terminal signal and no premature hide in controlled case. No image completion claim.",
+        "recovery": "Failed note holds Inspect/Close;terminal note refusal stops timer and retains owner/false finished flag;Save Note alone never replays Close. Explicit retry completes once.",
+        "primary_action": "Existing Inspect Winner starts the goal-led sequence;Help stays secondary.",
+        "action_placement": "Help beside heading;existing dimension/preview/review/action/footer arrangement retained. Close Finishing remains available for explicit drained retry.",
+        "action_label_outcome": "Faithful Resize keeps original;Refinement requests a new Remix draft;Save Note stores reading only.",
+        "action_reason": "Missing verified source disables resize/handoff in this source-only fixture;not evidence of production readiness.",
+        "secondary_distinction": "Cancel/shutdown request independently;ordinary selection/size edits remain separate and invalidate recipe review.",
+        "keyboard_scaling": "F1,Find,full scroll and Return verified at Windows1920x1080logical/DPR2/SegoeUI10,dark/light. Font/accessibility/independent novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing multirow action density/truncated long handoff labels and short Library preview remain full-H/UI-06. Blank protected preview after privacy capture reports Preview Visible despite no pixels;shared-gallery follow-up recorded,not repaired here."
+      },
+      "first_run_semantics": "Explicit nonexistent synthetic source/root/profile;all processing/read/receipt verification/coordinator dispatch forbidden. Visible controls and controlled terminal callback/injected guards remain source component evidence,not original-entry/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/actual processing/coordinator/native/package/novice acceptance incomplete;existing action density/labels/Library preview and blank-preview status remain UI-06/full-H."
+      ]
+    },
+    {
+      "name": "light-finishing-terminal",
+      "capture_pins": {
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-terminal/01_terminal_note_retained.png": "4f8df5f590b85efd2b7ae3e01960f29e70a441f97de691f552eb4e9c1d1b95c7",
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-terminal/02_explicit_close_ready.png": "87430dc04cb11a1d6537d60ab6a9504134650c7773cc194b76fe68ab939e38af"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Choose a verified winner and a separate faithful resize or reviewed Remix outcome;reading is independent.",
+        "terms": "Inspect,Review recipe,Create separate version,source/saved preview and Ingest/Remix handoffs have separate effects.",
+        "next_action": "Inspect selected winner before processing;settle reading then explicitly retry the desired operation or Close.",
+        "consequences": "Only independent synthetic notes/history persist in this source test;all actual image/receipt/service/coordinator dispatch forbidden.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity. Controlled terminal sentinel proves note/close state transitions,not real processing/drain/progress.",
+        "completion": "Note saved/readback;owner retained until explicit Close;exactly one terminal signal and no premature hide in controlled case. No image completion claim.",
+        "recovery": "Failed note holds Inspect/Close;terminal note refusal stops timer and retains owner/false finished flag;Save Note alone never replays Close. Explicit retry completes once.",
+        "primary_action": "Existing Inspect Winner starts the goal-led sequence;Help stays secondary.",
+        "action_placement": "Help beside heading;existing dimension/preview/review/action/footer arrangement retained. Close Finishing remains available for explicit drained retry.",
+        "action_label_outcome": "Faithful Resize keeps original;Refinement requests a new Remix draft;Save Note stores reading only.",
+        "action_reason": "Missing verified source disables resize/handoff in this source-only fixture;not evidence of production readiness.",
+        "secondary_distinction": "Cancel/shutdown request independently;ordinary selection/size edits remain separate and invalidate recipe review.",
+        "keyboard_scaling": "F1,Find,full scroll and Return verified at Windows1920x1080logical/DPR2/SegoeUI10,dark/light. Font/accessibility/independent novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing multirow action density/truncated long handoff labels and short Library preview remain full-H/UI-06. Blank protected preview after privacy capture reports Preview Visible despite no pixels;shared-gallery follow-up recorded,not repaired here."
+      },
+      "first_run_semantics": "Explicit nonexistent synthetic source/root/profile;all processing/read/receipt verification/coordinator dispatch forbidden. Visible controls and controlled terminal callback/injected guards remain source component evidence,not original-entry/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/actual processing/coordinator/native/package/novice acceptance incomplete;existing action density/labels/Library preview and blank-preview status remain UI-06/full-H."
+      ]
+    },
+    {
+      "name": "light-finishing-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-search/01_waiting_search.png": "a2b2a65914deabdb057adbf789040ebaef76bf9f45afe587336a0ef787728201",
+        ".tmp/lrn-full/g53a/visual01/captures/light-finishing-search/02_deliberate_close_ready.png": "2147f3fa78abd906a51a693c2dc2d5d39bd39dfb99588485388cf692635e9bbd"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Choose a verified winner and a separate faithful resize or reviewed Remix outcome;reading is independent.",
+        "terms": "Inspect,Review recipe,Create separate version,source/saved preview and Ingest/Remix handoffs have separate effects.",
+        "next_action": "Inspect selected winner before processing;settle reading then explicitly retry the desired operation or Close.",
+        "consequences": "Only independent synthetic notes/history persist in this source test;all actual image/receipt/service/coordinator dispatch forbidden.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity. Controlled terminal sentinel proves note/close state transitions,not real processing/drain/progress.",
+        "completion": "Note saved/readback;owner retained until explicit Close;exactly one terminal signal and no premature hide in controlled case. No image completion claim.",
+        "recovery": "Failed note holds Inspect/Close;terminal note refusal stops timer and retains owner/false finished flag;Save Note alone never replays Close. Explicit retry completes once.",
+        "primary_action": "Existing Inspect Winner starts the goal-led sequence;Help stays secondary.",
+        "action_placement": "Help beside heading;existing dimension/preview/review/action/footer arrangement retained. Close Finishing remains available for explicit drained retry.",
+        "action_label_outcome": "Faithful Resize keeps original;Refinement requests a new Remix draft;Save Note stores reading only.",
+        "action_reason": "Missing verified source disables resize/handoff in this source-only fixture;not evidence of production readiness.",
+        "secondary_distinction": "Cancel/shutdown request independently;ordinary selection/size edits remain separate and invalidate recipe review.",
+        "keyboard_scaling": "F1,Find,full scroll and Return verified at Windows1920x1080logical/DPR2/SegoeUI10,dark/light. Font/accessibility/independent novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing multirow action density/truncated long handoff labels and short Library preview remain full-H/UI-06. Blank protected preview after privacy capture reports Preview Visible despite no pixels;shared-gallery follow-up recorded,not repaired here."
+      },
+      "first_run_semantics": "Explicit nonexistent synthetic source/root/profile;all processing/read/receipt verification/coordinator dispatch forbidden. Visible controls and controlled terminal callback/injected guards remain source component evidence,not original-entry/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/actual processing/coordinator/native/package/novice acceptance incomplete;existing action density/labels/Library preview and blank-preview status remain UI-06/full-H."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-finishing-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Held local Help worker with scope,Elapsed1s and moving unknown-total bar;Inspect/Close refuse,cancel/drain,no replay,explicit Close after terminal.",
+      "phase_scope_before_wait": "Search local Help/All local guides published before wait.",
+      "elapsed_evidence": "1100ms hold with monotonic Elapsed1s assertion.",
+      "activity_evidence": "Existing active indeterminate bar;no fabricated total.",
+      "responsiveness": "tests/test_learning_image_finishing_ui.py::test_delayed_finishing_help_search_holds_inspect_and_close_without_replay",
+      "cancellation": "tests/test_learning_image_finishing_ui.py::test_delayed_finishing_help_search_holds_inspect_and_close_without_replay",
+      "failure_retry": "tests/test_learning_image_finishing_ui.py::test_delayed_finishing_help_search_holds_inspect_and_close_without_replay",
+      "completion": "tests/test_learning_image_finishing_ui.py::test_delayed_finishing_help_search_holds_inspect_and_close_without_replay"
+    },
+    {
+      "name": "light-finishing-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Held local Help worker with scope,Elapsed1s and moving unknown-total bar;Inspect/Close refuse,cancel/drain,no replay,explicit Close after terminal.",
+      "phase_scope_before_wait": "Search local Help/All local guides published before wait.",
+      "elapsed_evidence": "1100ms hold with monotonic Elapsed1s assertion.",
+      "activity_evidence": "Existing active indeterminate bar;no fabricated total.",
+      "responsiveness": "tests/test_learning_image_finishing_ui.py::test_delayed_finishing_help_search_holds_inspect_and_close_without_replay",
+      "cancellation": "tests/test_learning_image_finishing_ui.py::test_delayed_finishing_help_search_holds_inspect_and_close_without_replay",
+      "failure_retry": "tests/test_learning_image_finishing_ui.py::test_delayed_finishing_help_search_holds_inspect_and_close_without_replay",
+      "completion": "tests/test_learning_image_finishing_ui.py::test_delayed_finishing_help_search_holds_inspect_and_close_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Original Generate/Alternatives entry,native/package/hardware/global recovery,independent novice/font/accessibility",
+    "Actual source/receipt/pixel verification,resize/publication/discovery/Remix/Ingest services;owning pixel tests inspected only",
+    "Production coordinator cancellation/drain;controlled terminal sentinel and forbidden dispatch only"
+  ],
+  "unique_focused_cases": 64,
+  "retained_files": {
+    ".tmp/lrn-full/g53a/frozen.json": "1b64dea104f9cf703bede3985e7608f46307318625d826c5675a7ae73bbb399c",
+    ".tmp/lrn-full/g53a/constructor-admission.xml": "a825a8b10fab838077d2a7f08139a7b0190dfd4b44af031be549d58177ac19a6",
+    ".tmp/lrn-full/g53a/final-focused.xml": "ffbcab93078e0b09928a72fefa49a3588687b45d7c43a572b5e8bcd84305b93f",
+    ".tmp/lrn-full/g53a/source-proof.json": "0e7da8e418882a833edc3d00c8ff787c7c06818de09f3ffc738dd27b48899cc6",
+    ".tmp/lrn-full/g53a/recovery.json": "9e4654c9b64f39c2912a28d0d96ba0c469833d9a06ed6dd054b3c32e0a364746",
+    ".tmp/lrn-full/g53a/visual01/RESULT.json": "006320ec1277355b0c2918e1b6e9748cfc251260daa5c572ab957c668a01db54"
+  },
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "usability/source evidence limitation",
+      "screen": "Finishing source-only initial and terminal-ready views;shared Library",
+      "evidence": "All40captures inspected in seven contact sheets. Existing action rows contain long truncated handoff labels;short Library preview. light-finishing-terminal/02_explicit_close_ready.png shows blank Preview unavailable plus Preview Visible status after existing prepare_for_privacy_capture.",
+      "disposition": "Route hierarchy/label and empty-preview status to existing UI-06/full-H shared-gallery owner;G53A preserves original preview/privacy bodies. No matching finishing/note/close/Preview Visible backlog item found in bounded search;no new independent task or broad repair. Actual pixels not accessed."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g53a/execution.json": "3021d8bd28049e86f2a87b961dabe097f7109969a9e5cde09e56ab3f30d75a11"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "40captures/8Windows cases inspected;64unique focused passes. Frozen guide/nine preflights and terminal refusal/timer-stop/explicit retry source-verified. Notes saved/readback independently;one terminal signal only after controlled drain and deliberate close. Full original/native/package/actual processing/coordinator/novice acceptance incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/g53a/visual01/RESULT.json": "006320ec1277355b0c2918e1b6e9748cfc251260daa5c572ab957c668a01db54"
+    },
+    "reviewed_pins_sha256": "b60b2acc31c03df43269d84f1805e98f46969a7c8df183015bd5b67080f38a67"
+  }
+}

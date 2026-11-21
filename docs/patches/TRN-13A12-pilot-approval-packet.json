@@ -1,0 +1,27 @@
+{
+  "owner": "TRN-13A12",
+  "base_commit": "5105b5feb2a85df5cfebda6b9f9bfb905e0c707d",
+  "input_pins": {
+    "docs/patches/TRN-13A2-pilot-candidate.json": "ab0f2a68ca15020baad845043b231363ef76cc259fe823a85d68ee187f785180",
+    "docs/patches/TRN-13A7-acquisition-inventory.json": "8b34c4090f75dcd2a7a38284769fc8954b668b4e39fd1f1a1af07a19ee20c633",
+    "docs/patches/TRN-13A9-acquisition-budget.json": "d2bd90b75dfc3ec3247cdb0a9de9f04fd1bf1a3693204b465cb360aae5ec5387",
+    "docs/patches/TRN-13A10-python-point.json": "3d20a0364f1388a1972fe195898aa1357039650cb65685711dcc36e29291ffc5",
+    "docs/patches/TRN-13A11-license-text.json": "28b911adcd61da51e6acc8b057ac0cf0f3e3fdfc215d18c36471347c68b06dff",
+    "docs/LLM_CU130_PILOT_APPROVAL_PACKET.md": "867e6154647bb1ac5199e76ec48940da1908c73dc940f0596893c53716d90095"
+  },
+  "selection": "Codex build 25241 current. SUITE-10B needs the immutable export and helper actor/grant admission. REL-02P1E1 needs the original clipping discriminator. C3A remains held. The stock pilot planning packet advances independently.",
+  "decision_sequence": [
+    "Exact acquisition and notice inspection",
+    "Separately authorized native stock execution after payload, notices and preflight gates"
+  ],
+  "limits": {
+    "acquisition_gib": 4,
+    "disk_gib": 8,
+    "wall_seconds": 300,
+    "additional_gpu_gib": 6,
+    "free_gpu_gib_before_load": 8
+  },
+  "supported_execution_tuples": [],
+  "next_action": "Obtain a separate decision on exact acquisition and notice inspection. Training execution, public Training host identity and signed package delivery remain open.",
+  "checkpoint_validation": "Four Markdown audits passed. Scoped document and JSON inverses preserve unrelated work. Verified source and packet hashes, separate decision gates and unchanged candidate limits."
+}

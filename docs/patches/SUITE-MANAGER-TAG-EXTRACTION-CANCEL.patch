@@ -1,0 +1,26 @@
+--- a/core/tag_default_package.py
++++ b/core/tag_default_package.py
+@@ -101,9 +101,12 @@
+     require(not destination.exists() and destination.parent.is_dir(), "new_disposable_cache_required")
+     require(not destination.is_relative_to(cache_root)
+         and not cache_root.is_relative_to(destination), "disjoint_package_cache_required")
+-    def check():
++    def check_cancelled():
+         if should_cancel is not None and should_cancel():
+             raise InterruptedError("Tag package preparation cancelled; retain partial cache for owner cleanup")
++
++    def check():
++        check_cancelled()
+         guard(destination)
+         guard(artifact)
+     check()
+@@ -112,7 +115,8 @@
+     destination.mkdir()
+     extraction = destination / "Apps"
+     extraction.mkdir()
+-    extract_component_archive(artifact, extraction, member_extracted=check)
++    extract_component_archive(artifact, extraction, member_extracted=check,
++        copy_checkpoint=check_cancelled if should_cancel is not None else None)
+     check()
+     require(tuple(path.name for path in extraction.iterdir()) == ("TagDatabase",),
+         "exact_tag_delivery_root_required")

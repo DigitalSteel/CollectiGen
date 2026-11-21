@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "journey_id": "standalone-encyclopedia-content-download-import",
+  "status": "accepted",
+  "level": "source_component",
+  "scope": "Reader no-connection entry presentation, original keyboard/draft choices, saved-open refusal and return only. Full acquisition/import, connected review, native Windows and whole-goal acceptance remain partial.",
+  "source_pins": {
+    "suite_core/encyclopedia/catalog_ui.py": "2ef668dbf7f4fcaad0aea1e2991ef35fd8f432015c14d5371978dc7ef2bdb55f",
+    "suite_core/manager/tag_database_ui.py": "e33d1067c869c6a79888443d8a5a78c845e5b9ffaea4f4b490cd36e04f419580",
+    "suite_core/manager/tag_database_controller.py": "b2f71db97bd4d556226c5a22916d55a8db20f9344d0ff95cd4315abe04496202",
+    "tests/test_encyclopedia_catalog_creation_ui.py": "65307e2db6d4bbb6ae873b1a271463293786dfc65f036b83e32692af22e8f8a1",
+    "suite_core/tests/test_tag_database_context.py": "aab65d6a94edc5698f623400b8f470d091c8a1e329844b17ad80b120924b3043",
+    "suite_core/tests/test_encyclopedia_catalog_ui.py": "6d869edf4a590225f47508ecbf22a9ce661294e3d543cccb6d16415e3b4efcb9"
+  },
+  "artifact_pins": {},
+  "guide_sections": [
+    {
+      "path": ".tmp/suite06u2c2a-review/guide.md",
+      "section": "## Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "initial-light",
+      "capture_pins": {
+        ".tmp/suite06u2c2a-review/initial-light.png": "1d5e936448fbb460b38e05c97e72029083b582551f55960de89ccf7f8a9e622a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source; light/dark1280x720 and1920x1080 supplied work areas",
+      "answers": {
+        "purpose": "Choose the catalog for optional content review while preserving the browsing view.",
+        "terms": "Catalog for content review is explicitly separate from Reader browsing.",
+        "next_action": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+        "consequences": "Opening review grants no download, connection save or import consent.",
+        "progress": "Existing fixed status/activity/elapsed and cancellation are retained; delayed behavior is regression-tested, not newly captured here.",
+        "completion": "Entry is ready for a deliberate saved-open or reviewed draft. Returning preserves accepted Reader data.",
+        "recovery": "Original error details and fixed recovery groups return on failure; Escape returns without mutation.",
+        "primary_action": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+        "action_placement": "Saved-open and stock draft disclosure in original scroll body; original status/actions stay fixed.",
+        "action_label_outcome": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+        "action_reason": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+        "secondary_distinction": "No dormant Apply/empty recovery controls on first entry. Original advanced disclosure stays accessible.",
+        "keyboard_scaling": "Space toggles original disclosure, Tab reaches source; initial bounds use supplied720p/1080p work areas.",
+        "visual_clutter": "Dormant groups removed from first entry; meaningful fault groups intentionally restored. Connected-phase density is outside this acceptance."
+      },
+      "first_run_semantics": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "initial-dark",
+      "capture_pins": {
+        ".tmp/suite06u2c2a-review/initial-dark.png": "0ce1f91c4967b8762516fc520ea971fd11282142c6a64b66697359feb92b372d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source; light/dark1280x720 and1920x1080 supplied work areas",
+      "answers": {
+        "purpose": "Choose the catalog for optional content review while preserving the browsing view.",
+        "terms": "Catalog for content review is explicitly separate from Reader browsing.",
+        "next_action": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+        "consequences": "Opening review grants no download, connection save or import consent.",
+        "progress": "Existing fixed status/activity/elapsed and cancellation are retained; delayed behavior is regression-tested, not newly captured here.",
+        "completion": "Entry is ready for a deliberate saved-open or reviewed draft. Returning preserves accepted Reader data.",
+        "recovery": "Original error details and fixed recovery groups return on failure; Escape returns without mutation.",
+        "primary_action": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+        "action_placement": "Saved-open and stock draft disclosure in original scroll body; original status/actions stay fixed.",
+        "action_label_outcome": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+        "action_reason": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+        "secondary_distinction": "No dormant Apply/empty recovery controls on first entry. Original advanced disclosure stays accessible.",
+        "keyboard_scaling": "Space toggles original disclosure, Tab reaches source; initial bounds use supplied720p/1080p work areas.",
+        "visual_clutter": "Dormant groups removed from first entry; meaningful fault groups intentionally restored. Connected-phase density is outside this acceptance."
+      },
+      "first_run_semantics": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "draft-dark",
+      "capture_pins": {
+        ".tmp/suite06u2c2a-review/draft-dark.png": "c6f8395b471c4ad25dc5ca7acd7f4589d4cbbfcf7f281203296f4d0c898341ff"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source; light/dark1280x720 and1920x1080 supplied work areas",
+      "answers": {
+        "purpose": "Choose the catalog for optional content review while preserving the browsing view.",
+        "terms": "Catalog for content review is explicitly separate from Reader browsing.",
+        "next_action": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+        "consequences": "Opening review grants no download, connection save or import consent.",
+        "progress": "Existing fixed status/activity/elapsed and cancellation are retained; delayed behavior is regression-tested, not newly captured here.",
+        "completion": "Entry is ready for a deliberate saved-open or reviewed draft. Returning preserves accepted Reader data.",
+        "recovery": "Original error details and fixed recovery groups return on failure; Escape returns without mutation.",
+        "primary_action": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+        "action_placement": "Saved-open and stock draft disclosure in original scroll body; original status/actions stay fixed.",
+        "action_label_outcome": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+        "action_reason": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+        "secondary_distinction": "No dormant Apply/empty recovery controls on first entry. Original advanced disclosure stays accessible.",
+        "keyboard_scaling": "Space toggles original disclosure, Tab reaches source; initial bounds use supplied720p/1080p work areas.",
+        "visual_clutter": "Dormant groups removed from first entry; meaningful fault groups intentionally restored. Connected-phase density is outside this acceptance."
+      },
+      "first_run_semantics": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "draft-light",
+      "capture_pins": {
+        ".tmp/suite06u2c2a-review/draft-light.png": "c0be4440f0b77700faf8f2febe945e5122fc433d5bc2a7856ee7aa92f716daba"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source; light/dark1280x720 and1920x1080 supplied work areas",
+      "answers": {
+        "purpose": "Choose the catalog for optional content review while preserving the browsing view.",
+        "terms": "Catalog for content review is explicitly separate from Reader browsing.",
+        "next_action": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+        "consequences": "Opening review grants no download, connection save or import consent.",
+        "progress": "Existing fixed status/activity/elapsed and cancellation are retained; delayed behavior is regression-tested, not newly captured here.",
+        "completion": "Entry is ready for a deliberate saved-open or reviewed draft. Returning preserves accepted Reader data.",
+        "recovery": "Original error details and fixed recovery groups return on failure; Escape returns without mutation.",
+        "primary_action": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+        "action_placement": "Saved-open and stock draft disclosure in original scroll body; original status/actions stay fixed.",
+        "action_label_outcome": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+        "action_reason": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+        "secondary_distinction": "No dormant Apply/empty recovery controls on first entry. Original advanced disclosure stays accessible.",
+        "keyboard_scaling": "Space toggles original disclosure, Tab reaches source; initial bounds use supplied720p/1080p work areas.",
+        "visual_clutter": "Dormant groups removed from first entry; meaningful fault groups intentionally restored. Connected-phase density is outside this acceptance."
+      },
+      "first_run_semantics": "Choose a separate review catalog via saved-open or the original connection draft; no automatic import.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "unavailable-light",
+      "capture_pins": {
+        ".tmp/suite06u2c2a-review/unavailable-light.png": "e5ca943e259d373d5d327810e6fe9aad21df32cd797b133ff6fbb5e6ef06d4b8"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source; light/dark1280x720 and1920x1080 supplied work areas",
+      "answers": {
+        "purpose": "Choose the catalog for optional content review while preserving the browsing view.",
+        "terms": "Catalog for content review is explicitly separate from Reader browsing.",
+        "next_action": "Saved-open refusal restores original fixed actions and recovery while preserving the draft; details remain scrollable.",
+        "consequences": "Opening review grants no download, connection save or import consent.",
+        "progress": "Existing fixed status/activity/elapsed and cancellation are retained; delayed behavior is regression-tested, not newly captured here.",
+        "completion": "Entry is ready for a deliberate saved-open or reviewed draft. Returning preserves accepted Reader data.",
+        "recovery": "Original error details and fixed recovery groups return on failure; Escape returns without mutation.",
+        "primary_action": "Saved-open refusal restores original fixed actions and recovery while preserving the draft; details remain scrollable.",
+        "action_placement": "Saved-open and stock draft disclosure in original scroll body; original status/actions stay fixed.",
+        "action_label_outcome": "Saved-open refusal restores original fixed actions and recovery while preserving the draft; details remain scrollable.",
+        "action_reason": "Saved-open refusal restores original fixed actions and recovery while preserving the draft; details remain scrollable.",
+        "secondary_distinction": "No dormant Apply/empty recovery controls on first entry. Original advanced disclosure stays accessible.",
+        "keyboard_scaling": "Space toggles original disclosure, Tab reaches source; initial bounds use supplied720p/1080p work areas.",
+        "visual_clutter": "Dormant groups removed from first entry; meaningful fault groups intentionally restored. Connected-phase density is outside this acceptance."
+      },
+      "first_run_semantics": "Saved-open refusal restores original fixed actions and recovery while preserving the draft; details remain scrollable.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "unavailable-dark",
+      "capture_pins": {
+        ".tmp/suite06u2c2a-review/unavailable-dark.png": "b259ee456a0ee2ff55c5a7bc67d769b81c7301b3f9d695f824997e711a6d407a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source; light/dark1280x720 and1920x1080 supplied work areas",
+      "answers": {
+        "purpose": "Choose the catalog for optional content review while preserving the browsing view.",
+        "terms": "Catalog for content review is explicitly separate from Reader browsing.",
+        "next_action": "Saved-open refusal restores original fixed actions and recovery while preserving the draft; details remain scrollable.",
+        "consequences": "Opening review grants no download, connection save or import consent.",
+        "progress": "Existing fixed status/activity/elapsed and cancellation are retained; delayed behavior is regression-tested, not newly captured here.",
+        "completion": "Entry is ready for a deliberate saved-open or reviewed draft. Returning preserves accepted Reader data.",
+        "recovery": "Original error details and fixed recovery groups return on failure; Escape returns without mutation.",
+        "primary_action": "Saved-open refusal restores original fixed actions and recovery while preserving the draft; details remain scrollable.",
+        "action_placement": "Saved-open and stock draft disclosure in original scroll body; original status/actions stay fixed.",
+        "action_label_outcome": "Saved-open refusal restores original fixed actions and recovery while preserving the draft; details remain scrollable.",
+        "action_reason": "Saved-open refusal restores original fixed actions and recovery while preserving the draft; details remain scrollable.",
+        "secondary_distinction": "No dormant Apply/empty recovery controls on first entry. Original advanced disclosure stays accessible.",
+        "keyboard_scaling": "Space toggles original disclosure, Tab reaches source; initial bounds use supplied720p/1080p work areas.",
+        "visual_clutter": "Dormant groups removed from first entry; meaningful fault groups intentionally restored. Connected-phase density is outside this acceptance."
+      },
+      "first_run_semantics": "Saved-open refusal restores original fixed actions and recovery while preserving the draft; details remain scrollable.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "entry",
+      "capture_pins": {
+        ".tmp/suite06u2c2a-review/entry.png": "fc41432ffcdccceddd4e2eafbf3417a669a4c62803dceffc5741a40ebf797189"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source; light/dark1280x720 and1920x1080 supplied work areas",
+      "answers": {
+        "purpose": "Choose the catalog for optional content review while preserving the browsing view.",
+        "terms": "Catalog for content review is explicitly separate from Reader browsing.",
+        "next_action": "The open empty Reader offers optional review and explains its separate catalog choice.",
+        "consequences": "Opening review grants no download, connection save or import consent.",
+        "progress": "Existing fixed status/activity/elapsed and cancellation are retained; delayed behavior is regression-tested, not newly captured here.",
+        "completion": "Entry is ready for a deliberate saved-open or reviewed draft. Returning preserves accepted Reader data.",
+        "recovery": "Original error details and fixed recovery groups return on failure; Escape returns without mutation.",
+        "primary_action": "The open empty Reader offers optional review and explains its separate catalog choice.",
+        "action_placement": "Saved-open and stock draft disclosure in original scroll body; original status/actions stay fixed.",
+        "action_label_outcome": "The open empty Reader offers optional review and explains its separate catalog choice.",
+        "action_reason": "The open empty Reader offers optional review and explains its separate catalog choice.",
+        "secondary_distinction": "No dormant Apply/empty recovery controls on first entry. Original advanced disclosure stays accessible.",
+        "keyboard_scaling": "Space toggles original disclosure, Tab reaches source; initial bounds use supplied720p/1080p work areas.",
+        "visual_clutter": "Dormant groups removed from first entry; meaningful fault groups intentionally restored. Connected-phase density is outside this acceptance."
+      },
+      "first_run_semantics": "The open empty Reader offers optional review and explains its separate catalog choice.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "populated-return",
+      "capture_pins": {
+        ".tmp/suite06u2c2a-review/populated-return.png": "2de3b223cef224f5cc51d80abf4382ae399b41a5fe97447ad54435aac31f3820"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source; light/dark1280x720 and1920x1080 supplied work areas",
+      "answers": {
+        "purpose": "Choose the catalog for optional content review while preserving the browsing view.",
+        "terms": "Catalog for content review is explicitly separate from Reader browsing.",
+        "next_action": "Original populated browsing returns with prior controls and data.",
+        "consequences": "Opening review grants no download, connection save or import consent.",
+        "progress": "Existing fixed status/activity/elapsed and cancellation are retained; delayed behavior is regression-tested, not newly captured here.",
+        "completion": "Entry is ready for a deliberate saved-open or reviewed draft. Returning preserves accepted Reader data.",
+        "recovery": "Original error details and fixed recovery groups return on failure; Escape returns without mutation.",
+        "primary_action": "Original populated browsing returns with prior controls and data.",
+        "action_placement": "Saved-open and stock draft disclosure in original scroll body; original status/actions stay fixed.",
+        "action_label_outcome": "Original populated browsing returns with prior controls and data.",
+        "action_reason": "Original populated browsing returns with prior controls and data.",
+        "secondary_distinction": "No dormant Apply/empty recovery controls on first entry. Original advanced disclosure stays accessible.",
+        "keyboard_scaling": "Space toggles original disclosure, Tab reaches source; initial bounds use supplied720p/1080p work areas.",
+        "visual_clutter": "Dormant groups removed from first entry; meaningful fault groups intentionally restored. Connected-phase density is outside this acceptance."
+      },
+      "first_run_semantics": "Original populated browsing returns with prior controls and data.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "untested_states": [],
+  "delayed_phases": [],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source-component reviewer",
+    "finding": "Bounded Reader entry source-component hierarchy accepted; connected review, native package and whole journey remain partial.",
+    "report_pins": {
+      ".tmp/suite06u2c2a-review/finding.md": "b1469400f62bc56ce0e95173196e69ed7966a9abf1b07657b12ffa3b0601adf1"
+    },
+    "reviewed_pins_sha256": "ddac3dc4067ec18efddb2864a3fda26d0bc01cf8a7ec65e6449214b4efb47bc0"
+  },
+  "execution_pins": {
+    ".tmp/suite06u2c2a-review/execution.json": "5845ae1512020f120213b8cca5f78747b7359798c3ea2e701ec1e7579eac2a76"
+  },
+  "no_delayed_work_reason": "Changed entry presentation starts no job. Original saved-open/refusal and synthetic Apply/cancel are retained regression checks; this receipt accepts static entry and return only, not newly delayed-phase visual qualification."
+}

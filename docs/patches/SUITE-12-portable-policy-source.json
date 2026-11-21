@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "roadmap_ids": [
+    "SUITE-12D8",
+    "SUITE-12D9"
+  ],
+  "phase": "Source implemented and focused checks passed; artifact and complete UI acceptance open",
+  "source_commit": "e5a86e256c04250f9587fa5c1c9456855d7e2ca5",
+  "source_pushed": true,
+  "source_checks": {
+    "distinct_cases": 130,
+    "passed": 130,
+    "initial": "SOURCE_CHECKS.log",
+    "retained_fixture_failures": "SOURCE_FAILED_RERUN.log",
+    "corrected_cases": "SOURCE_FAILED_RERUN2.log"
+  },
+  "export": {
+    "allowlisted": 1252,
+    "inventoried": 1255,
+    "source_stages": {
+      "manager": {
+        "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-portable-delivery-20261117\\sealed-manager-source-final\\stage",
+        "stage_sha256": "18ca1246f14dd36e9a2c3ae28aa498c211979845cbbad23059891e7a7e48eeb4",
+        "source_count": 912,
+        "software_version": "0.8.0-alpha.1",
+        "manifest_sha256": "5fbb06627a1d5ecda2fbcef770776aa0d6913296c9f154edd0dc9b6b84153355",
+        "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+      },
+      "generate": {
+        "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-portable-delivery-20261117\\sealed-generate-source-final\\stage",
+        "stage_sha256": "9b0845dc5f878fdb8a0afe66448bc45e51fbb64c0e0d7bbd2217c749dc352f7b",
+        "source_count": 849,
+        "software_version": "0.1.0-alpha.1",
+        "manifest_sha256": "ee66911a62ff71f9b836fa50e732dd6d4fac76fdd8b2eacc84b328474672cece",
+        "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+      },
+      "train": {
+        "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-portable-delivery-20261117\\sealed-train-source-final\\stage",
+        "stage_sha256": "2185bb1fee3c8cc0e5bb4a729b3a4b19ea66a7a77b1e94441737cf6c8ca83d94",
+        "source_count": 848,
+        "software_version": "0.1.0-alpha.1",
+        "manifest_sha256": "9d9dd1d734c58d8d0388429cb325488f2af405414d317213c44267b64e818f78",
+        "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+      }
+    }
+  },
+  "product_fit": "Independent portable module policies reuse stock producers and original authenticated owners; Train preparation continuation reuses existing stable history and cancellation. No new store/updater, shared source enrollment, unattended installation or new module/version.",
+  "ui": {
+    "level": "source_component",
+    "review": "D:\\CollectiGen-Dev\\.tmp\\workflow-portable-delivery-20261117\\SOURCE_UI_REVIEW.json",
+    "entry_light_dark_1080_inspected": true,
+    "complete_journey_accepted": false,
+    "busy_terminal_native_review_pending": true
+  },
+  "navigation": {
+    "result": "broader shared map failed",
+    "errors": 665,
+    "log": "D:\\CollectiGen-Dev\\.tmp\\workflow-portable-delivery-20261117\\MAP_CHECK.log",
+    "disposition": "Retain broad failure; no whole-checkout repair or passing map claim. Affected reference describes existing original workflow handlers and stock builders."
+  },
+  "github": {
+    "anonymous_files_matched": 15,
+    "check_runs": 0,
+    "workflow_runs": 0,
+    "ci": "No configured run is absence, not passing CI"
+  },
+  "delivery": {
+    "status": "not_delivered",
+    "modules": [
+      "collectigen.generate",
+      "collectigen.train"
+    ],
+    "host": "collectigen.manager",
+    "versions_changed_for_retry": false,
+    "remaining": [
+      "Exact portable native install/lifecycle/preparation/stable history/reopen/recovery",
+      "Complete actual visible busy/terminal UI review",
+      "Qualified signed production assets and anonymous feed/admission",
+      "Default and module README verified qualified download/checksum links"
+    ]
+  },
+  "ordinary_policy_inputs": {
+    "schema": 1,
+    "native_entry_evidence": "D:\\CollectiGen-Dev\\docs\\patches\\SUITE-12-native-preparation-history-evaluation.json",
+    "native_entry_evidence_sha256": "13b076612b4e401412109f31add5decfbdd0cf22c297b2a3cdabb9aaf758658b",
+    "interpretation": "Retained e401 actual Manager-to-Generate Close-to-Train startup and normal Close route. Overall campaign failed saved-history visibility. Pin names route evidence only, not qualification of a new artifact. New portable package exact native checks remain required.",
+    "minimum_manager_version": "0.8.0-alpha.1",
+    "maximum_manager_version_exclusive": "0.9.0-alpha.1",
+    "workspace_contract_version": 1
+  },
+  "module_builds": {
+    "status": "build_only_complete",
+    "runner_pid": 28636,
+    "components": {
+      "generate": {
+        "status": "BUILD_ONLY_NOT_EXECUTED",
+        "output": "D:\\CollectiGen-Dev\\.tmp\\workflow-portable-delivery-20261117\\frozen-generate"
+      },
+      "train": {
+        "status": "BUILD_ONLY_NOT_EXECUTED",
+        "output": "D:\\CollectiGen-Dev\\.tmp\\workflow-portable-delivery-20261117\\frozen-train"
+      }
+    },
+    "apps_launched": false,
+    "signed": false,
+    "published": false,
+    "native_qualified": false,
+    "active_component": null
+  },
+  "signed_module_packages": {
+    "utc": "2026-11-17T07:10:13.172737+00:00",
+    "publisher_key_id": "tag-manager-release-2026",
+    "source_commit": "e5a86e256c04250f9587fa5c1c9456855d7e2ca5",
+    "components": {
+      "generate": {
+        "manifest": "D:\\CollectiGen-Dev\\.tmp\\workflow-portable-delivery-20261117\\signing-handoff\\generate\\collectigen-release.json",
+        "signature": "D:\\CollectiGen-Dev\\.tmp\\workflow-portable-delivery-20261117\\signing-handoff\\generate\\collectigen-release.json.sig",
+        "manifest_sha256": "ac65c6724b98634d80fc7f97f8d84540cc6759896cc7bda389646661ba1e7362",
+        "signature_sha256": "a8efb0446dad491ed20c516b31c73585e910cda9ef03a887d6128ae4c7a7ad76",
+        "artifact_sha256": "c65de9f34303c8a5b165baa679174b3acd093cc466a9655183bd85f3d3d977eb",
+        "artifact_size_bytes": 66313064,
+        "inventory_sha256": "f87e565bbc5ed2c0037a812e9f7e2517e203cf0560453958cd852e55c08afd36",
+        "publisher_signature_verified": true
+      },
+      "train": {
+        "manifest": "D:\\CollectiGen-Dev\\.tmp\\workflow-portable-delivery-20261117\\signing-handoff\\train\\collectigen-release.json",
+        "signature": "D:\\CollectiGen-Dev\\.tmp\\workflow-portable-delivery-20261117\\signing-handoff\\train\\collectigen-release.json.sig",
+        "manifest_sha256": "230f067b014cf3ae61ad14a11e5c93c12cb0fdd6cad4871e0c9df9c7319b495a",
+        "signature_sha256": "489d46ceb902d11ff19b770e4be286852bfb6d3e26f6a67e28310f62696fee2f",
+        "artifact_sha256": "2b865f99b452b177723413926e9aa56664ca4d6cc1c7695928842c1dd6363a8f",
+        "artifact_size_bytes": 66302728,
+        "inventory_sha256": "4aa0aa9dd31f0fc26dd2ff3c861f2725226a54381df7527d36ac360f6812c3cf",
+        "publisher_signature_verified": true
+      }
+    },
+    "signing_authority": "User: use R:\\",
+    "stock_signer_used": true,
+    "private_key_contents_logged_or_copied": false,
+    "native_qualified": false,
+    "published": false
+  },
+  "doc_audit_status": "passed",
+  "exact_resume": "Separate qualification Manager child build in progress; no portable app has run yet. Continue signed current baseline -> original Root -> native workflow/history/recovery, then production HTTPS host/public delivery."
+}

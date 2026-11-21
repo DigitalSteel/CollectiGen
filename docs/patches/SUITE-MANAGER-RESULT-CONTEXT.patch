@@ -1,0 +1,52 @@
+--- a/qt_app/generation_dialog.py
++++ b/qt_app/generation_dialog.py
+@@ -199,12 +199,12 @@
+         self.setWindowTitle("Plan Image Generation")
+         self.resize(1000, 860)
+         layout = QVBoxLayout(self)
+-        heading = QLabel(
++        self.workflow_heading = QLabel(
+             "Review a complete request before any local generator receives it"
+             if self.runtime_allowed else "Plan an image to save as a draft or export as a request"
+         )
+-        heading.setObjectName("sectionTitle")
+-        layout.addWidget(heading)
++        self.workflow_heading.setObjectName("sectionTitle")
++        layout.addWidget(self.workflow_heading)
+         self.workflow_context = WorkflowContextSummary()
+         layout.addWidget(self.workflow_context)
+         self.status = QLabel(self.connection_issue or "You can save or export this request without a generator connection.")
+@@ -3242,6 +3242,33 @@
+ 
+     def _update_workflow_context(self, *, prepared_valid: bool, active: bool,
+                                  input_issue: str = "") -> None:
++        if self._review_verified_results:
++            reviewing = self.tabs.currentIndex() == 3
++            self.workflow_heading.setText(
++                "Review a verified image for Organizer" if reviewing
++                else "Plan an image to save as a draft or export as a request"
++            )
++            if reviewing:
++                opened = self.copy_receipt_path_button.isEnabled()
++                if self._pending:
++                    readiness, next_step = "Checking saved results…", "Wait for the current check."
++                elif opened:
++                    readiness = "Verified result open."
++                    next_step = "Preview the image or copy its receipt path for Organizer."
++                elif self.history_choice.count():
++                    readiness = "Recent results are available."
++                    next_step = "Select a recent job and choose Open Verified Result."
++                else:
++                    readiness = "No verified result is open."
++                    next_step = "Choose Refresh Recent Jobs to look for saved results."
++                self.workflow_context.update_context(
++                    using=self._opened_result_name() if opened else "Saved Manager results.",
++                    model="Read-only receipt review.",
++                    result="A receipt path for copy review in Organizer.",
++                    readiness=readiness, next_step=next_step,
++                )
++                self._next_step_tab = 3
++                return
+         identity = self.plan.source_identity
+         collection = identity.get("collection")
+         count = len(collection) if isinstance(collection, list) else int(bool(identity or self.plan.source))

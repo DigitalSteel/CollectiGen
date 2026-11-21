@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G22",
+  "phase": "Plan only",
+  "evaluated_head": "f6a7b0897c1697c2b3592f3bbb697fcdf3737d8e",
+  "baseline_census_unchanged": true,
+  "source_pins": {
+    "qt_app/ai_evaluation_dialog.py": "474cebeb0a14f821ce2d7815b1f21d61a46c981d001b890098024cc9fb46a759",
+    "qt_app/automation_page.py": "4ee9a42f48f522d364ab3d30ebd25a8cd32daaf0d732a4759c7bbae433888d6f",
+    "qt_app/dependency_dialog.py": "089a8b7be36b281a094ce7f4c8f857b112f861c73e86ee407ffdff0c3ad9931d",
+    "qt_app/description_exclusions_dialog.py": "13e2f7cb07496aefa34d8dfba479abbb1a9bae54486a7c528d80b57531888051",
+    "qt_app/generation_prompt_templates_dialog.py": "6dbdaa1367ba054fb99e4bd2c3e39b30b3e3284d69c63e4f942b6e5eef36546f",
+    "qt_app/generation_regions_dialog.py": "0bea36b8bba13e0f2b9c393284300ef404b5d5f055c807a13d3bc5b85ec64eea",
+    "qt_app/help_content.py": "b33ecaf617c8b83ac21c4ae38b9a162838d6959f7d22d163b9779ba5b603f9ad",
+    "qt_app/image_data_editor.py": "a8c7bd89d633398fb141337fe4ecae3aaea890080cad9a78501df39b0c44173d",
+    "qt_app/joy_quality_dialog.py": "bee287e563426811db7dc4b00a0d3a7dbd9dffc76ade2ca39dff4797c66edafb",
+    "qt_app/learning_help_search.py": "90b0ff8d5b7aacfd0fd083115467bad484fa9834ceedaed97cae8edff2473d78",
+    "qt_app/library_move_dialog.py": "ba14cdfd13e81dd8ce52ee5cd0d7c9d993e82d602d1eb5da6c9d12208164b5f3",
+    "qt_app/library_profile_dialog.py": "86e9e481a06ec13268a3d2e140e5c5383d22da2fd5cac813a522b6cce73ccbb0",
+    "qt_app/media_library_dialog.py": "6b55a85993fb3995b3b82017af4800f72322836d4dc34d599f7386df03728962",
+    "qt_app/model_storage_policy_editor.py": "c73cb18f1f1f1f4a123a8eb420463011a3692f361ac7c3640f77a4e6a006ea3f",
+    "qt_app/model_workspace_dialog.py": "6388a272f8c27339b38b973f4c2befa4c1778dc44058b4e1d2debe48515e40e7",
+    "qt_app/pages.py": "8299f62f02a55ce4938f7bbdab0d566edd655c9ba5852dafff729af9ff42e977",
+    "qt_app/preferred_caption_preparation_dialog.py": "6c3d70bdbddcd69b32edc1c18348b4a89d184774422c35e5f22ecae58d849be6",
+    "qt_app/problems_dialog.py": "3618250cdaed9b02ddc4e05e136600a897975a0398cf01d6302ea0ec264aaa2b",
+    "resources/learning/bundled_topics.json": "5e4934db541fc3fa9ccefe243128d6b7912c38f038f3fa9fc2f105d792f598d5"
+  },
+  "deliverable_pins": {
+    "docs/LEARNING_CONTEXT_RECONCILIATION.json": "fbf4e67f2a6a184b39d33ab91c73d733458f6699eb93f65a49e0a2ac98875a24",
+    "docs/LEARNING_CONTEXT_RECONCILIATION.md": "d31a6e4fed641c5dfa73f48e31c230d7dfb6d0572981f336c482a023cacd13a2"
+  },
+  "reference_pins": {
+    "docs/LEARNING_LIBRARY_CHOOSER_TRIAGE.md": "311f32a023ff4451690dd97b3cc6f1748e63669c5d80079f13d355bcc14bc820",
+    "docs/LEARNING_ORGANIZER_PROMPT_CONTEXT.md": "ad2980a50640bdc7fffeed2ddfdda4742cabfc6d90aa1aa0510b63fe49933f90",
+    "docs/patches/LRN-01G17-source-review.json": "8c577d5fd9bad757f718593f0b41508391caa44f9a0397071ce4825893474860",
+    "docs/patches/LRN-01G18A-source-review.json": "8d6d154220f4c4764a892e8bfb4d03961bcf1e75fead51cbfeda75ba0cccde96",
+    "docs/patches/LRN-01G19A-source-review.json": "6408b64a0416473a146898b65ec8afd471875dfc7a758f3f760bf4e74079edce",
+    "docs/patches/LRN-01G19B1-source-review.json": "50b4f43e702c8dc5b338c7bfe380e27b2208bb6915784b0c67ff2fdc6d7238e0",
+    "docs/patches/LRN-01G20A-source-review.json": "1b7afa5dc049ba270daaa0c3ed2c4bab2f456b6a9e3162ce8b913386f0278ce8",
+    "docs/patches/LRN-01G21B-source-review.json": "b1b3802d0a8a23cb68d871e8275537c65fdbb7d0761068170c50350551a1afc8"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/context-reconciliation-g22/accounting.json": "d5195235e8e02bcb962d2305a4ab1035494742cc927c290ec9ba0d76621eb0e8",
+    ".tmp/lrn-full/context-reconciliation-g22/reconcile.py": "cf94bec284078c63106ba624889bf0826e8602553a9cdf67a75c305de124279e"
+  },
+  "checks": [
+    "193 baseline identities exhaustively partitioned without duplication or loss",
+    "6 changed owners match latest relevant source receipts",
+    "15 current class/context constructor joins exist",
+    "19 known sites plus9 workspace registry rows cover27 context keys and34 revision13 articles;3 unique section fallbacks",
+    "No source/native/runtime imports or application tests",
+    "Pinned builder reproduces reconciliation JSON byte-for-byte,including all15 class joins",
+    "14 direct constructor sites and1 direct constructor-to-UI-builder join distinguished explicitly"
+  ],
+  "limits": [
+    "193 is the preserved G15 baseline,not a fresh census of every current dialog. Unknown rows and runtime factories/non-dialog/status/warning/setting/advanced-term coverage remain unqualified.",
+    "Only16 known producer modules were parsed;15 class declarations/context joins checked. No fresh enumeration/hash refresh of every other baseline module was performed;the six-file G23 selection inspects declarations/busy guard/one Image caller only.",
+    "Original9 exact source sites are not promoted to newly accepted/native workflows. Current19site/27registry joins prove metadata alignment only.",
+    "No application imports,Qt/native construction,model/resource/clipboard/private data,probe or Root/Reader trial. C3A/retained fixtures/G16 untouched.",
+    "LRN/G/H/source closure/private completeness/export/package/font/novice acceptance remains incomplete."
+  ],
+  "next": "LRN-01G23 Plan only:four inherited setup roles,source save base,exact callers/guidance and resource/Close boundaries;no presumed articles or execution.",
+  "next_selection_pins": {
+    "qt_app/generation_setup_save.py": "88e4ae0cc0db47eb0bd4cd0f62ba16608b702e46f3dd95b5f3f2324b6dc1b511",
+    "qt_app/generation_manual_setup_dialog.py": "6f655d2a1e825d2e1c85fe795dadb91909dcf4e6838a8de1ce6316479f08139a",
+    "qt_app/generation_image_setup_dialog.py": "9d960ffaea0f3ac60dd4c88ea46ebf78fd7f958a942623a05279ac98c855d33b",
+    "qt_app/generation_character_setup_dialog.py": "31877c0179f1e6749bc990879980ab0d60abda7a6f34060ac5bd4aafa4077ed0",
+    "qt_app/swarm_setup_file_dialog.py": "aad994837ce2244ef0e36ca2f0477f9808321af1d846fa27ae0e91f3957e9ba0",
+    "qt_app/generation_dialog.py": "ca3ff8a64748f080141b6e842f57a71c8bb2ff57476dfc8465bca454e4d0e501"
+  }
+}

@@ -1,0 +1,14 @@
+--- a/tools/build_manager_distribution.py
++++ b/tools/build_manager_distribution.py
+@@ -127,6 +127,11 @@
+                         'suite_core/manager/entry_binding.py', 'suite_core/manager/frozen_entry.py',
+                         'suite_core/manager/launcher_main.py', 'suite_core/manager/MODULE_MANIFEST.json'}
+     require(required_entries <= expected, 'canonical_manager_entries_required')
++    required_resources = {
++        'suite_core/encyclopedia/RELEASE_HISTORY.json',
++        'suite_core/manager/public_release_trust.json',
++    }
++    require(required_resources <= expected, 'required_manager_runtime_resources_missing')
+     require(all(n.startswith(('core/', 'suite_core/', 'qt_app/', 'licenses/', 'tools/'))
+                 or n in {'LICENSE', 'LICENSES.md', 'THIRD_PARTY_NOTICES.md', 'version.py',
+                          'runtime_contract.py', 'release_contract.py'} for n in expected), 'nonpublic_source_scope')

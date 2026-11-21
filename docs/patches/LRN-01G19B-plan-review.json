@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G19B",
+  "phase": "Plan only",
+  "base_commit": "43a3265e44dfbec5ce086ee4ca251fe63b8092ff",
+  "source_pins": {
+    "qt_app/library_profile_dialog.py": "28e8016ff83675fa85812217fe47fb7fb5f65ae7f0569c7282f343a61db95ec2",
+    "qt_app/library_move_dialog.py": "ba14cdfd13e81dd8ce52ee5cd0d7c9d993e82d602d1eb5da6c9d12208164b5f3",
+    "qt_app/dataset_page.py": "8d8315bb512c22fed7a13c485126b3e5332c9bed3286b4bb60b6950df2bc471f",
+    "qt_app/help_content.py": "b770777d7c1ef6b5c1fed24c6b779ef19f882cc7b4cebc9b67ffec95aac6414b",
+    "qt_app/learning_help_search.py": "b2051b083ff3ff3a1c8a55b0fc25afed55000f3da43b02c07d297897530ad5b1",
+    "resources/learning/bundled_topics.json": "1196a638100a189c5548fb27d6914b57fb61d95ff578bfa914bbe67e3cc1d8cd",
+    "tests/test_library_move_ui.py": "7a0710c3ca761128fbbf9c0b8b174d7372ceeaabf8d6ea721ccaf305fa787c83"
+  },
+  "existing_article": {
+    "topic_id": "learning:library-move",
+    "revision": "1",
+    "contexts": [
+      "library-move"
+    ],
+    "article_sha256": "9079e94fd0b8833e311de012fd834da9a0d89fb4010f006fe435b6d7d348b8db"
+  },
+  "decision": "Reuse existing learning:library-move without article/revision/context-ID changes. Add short exact local destination Help plus focused F1 under G19B1;do not replace plan-specific preview Help.",
+  "source_join": "Dataset returns chosen destination/naming into _begin_library_move_preview;chooser does not plan or execute transfer. Existing inline summary/disclosure explains storage,full SHA256 family naming and operation-only default.",
+  "result_requirement": "Guard before profile and naming_policy publication,using shared reading preflight;ordinary Cancel/result follows minimal owner base.",
+  "ownership": "Chooser/help-content tracked clean;Dataset/existing move-test source dirty and excluded. Preview inspected only,never instantiated.",
+  "app_update": "up_to_date26.1023.51421/build22530/prod",
+  "limits": "No real image/profile/provider/naming operation,transfer,Root/Reader/preview trial or C3A probe;fixtures/G16 held unchanged. FullLRN/native/export/package incomplete.",
+  "deliverable_pins": {
+    "docs/LEARNING_LIBRARY_DESTINATION_CONTEXT.md": "bf40bb1483852e878042c361aae2133725cc59f59ccfe364ce4333d88812d866"
+  }
+}

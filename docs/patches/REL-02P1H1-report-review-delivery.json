@@ -1,0 +1,388 @@
+{
+  "owner": "REL-02P1H1 / BUG-323 current-report effects",
+  "frozen_plan": {
+    "owner": "REL-02P1H",
+    "implementation_child": "REL-02P1H1",
+    "status": "Frozen Implement/Evaluate;public source/package outcome pending",
+    "component": "collectigen.media-organizer",
+    "source_owner": "BUG-323 / LRN-01G25A completed current-review readiness guard",
+    "product_fit": "Copy and Save consume only the current valid privacy review; preserve draft, validation feedback, exact reviewed report and deliberate correction/retry.",
+    "selection": "Only this CollectiGen chat active,index empty. C3A/E1 holds unchanged; Merge classified as missing an admitted Training host. Existing supported Feedback path is independent.",
+    "baseline": {
+      "version": "0.4.17-alpha.1",
+      "source_commit": "ffdb18b509f013a59f04e92aa497818375c458fc",
+      "runtime_sha256": "299527ef65138e85241cae40c11b84b6588f3436c54daf09636a87902bc84172",
+      "path": "qt_app/bug_report_dialog.py",
+      "sha256": "8fb9265e1bebe408c08bfebe492aaa9ca4fc7e913cdf2f75947f247a1b2714b8"
+    },
+    "owned_source_paths": [
+      "qt_app/bug_report_dialog.py"
+    ],
+    "frozen_scope": "Add the existing Save-button readiness check immediately after _refresh_previews in only _copy_report and _save. No preview API,validation rule,provider,Archive,writer,layout or private Learning change.",
+    "reuse": "Completed private G25A gates each effect on save_button.isEnabled after review. Reuse the exact stock public readiness state,original core validator and Feedback dialog;do not port private reading/progress/provider work.",
+    "criteria": [
+      "Current invalid review cannot copy or save the previously prepared report",
+      "Stable valid Copy/Save still work once; deliberate correction/retry succeeds and retains generated draft/error review",
+      "Only two guard statements in public privacy dialog; all core/writer/Archive/provider/UI source unchanged;private bug_report_dialog untouched",
+      "Baseline/candidate discrimination with generated reports, fake clipboard/writer and actual original Qt controls; reviewed light/dark source-component frames",
+      "Exact signed independently versioned package/source/notes/inventory;admitted idle startup/save/reopen/Close,authenticated17rollback,new/stale update,GitHub assets/feed/CI/defaultREADME readback"
+    ],
+    "checks": "One final phase:finite generated actual-dialog cases plus invalid/valid/recovery frames;reuse private105/12 and prior campaigns without rerun. Stock producer/signature/recovery/lifecycle tools. No new native probe.",
+    "limits": "No actual reports/logs/screenshots/clipboard/private inbox,providers/uploads or Local Only/default data;no Archive/core refactor,Root/Reader,C3A/retainedfixture or native trial. Full visible-parent/native/novice acceptance stays open.",
+    "routing": "Single owner;no delegation",
+    "app_update": {
+      "version": "26.1029.61003",
+      "build": 24614,
+      "status": "up_to_date"
+    }
+  },
+  "public_release": {
+    "passed": true,
+    "release_url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.18-alpha.1",
+    "source_commit": "1bdefa21246bb21ef1942f65984659a86ecfde8a",
+    "source_branch": "codex/organizer-current-report-review",
+    "tag_ref_verified": true,
+    "assets_anonymously_verified": {
+      "MediaOrganizer-a.0.4.18-application-source.zip": "cd223416352cc3facbfcaa3d72370998f8ac51c2ebcdf27b1daaca7b35292094",
+      "MediaOrganizer-a.0.4.18-application-source.zip.sha256": "239855a2a8ac7fa89ac28336d2fde4b78d231065072ddedaf11b0d11cfaad9e2",
+      "MediaOrganizer-a.0.4.18-windows-x64.zip": "2df83eb0ca8a013ae6911dfe3d6e6cf63889a3a51b9ab52d3632c317a859129c",
+      "MediaOrganizer-a.0.4.18-windows-x64.zip.sha256": "c88a7f7d4e98eb8e2bafb60260d69b4c8fe785896351afaa48e83821cba5848e",
+      "release-manifest.json": "bf9caa00f64f956a944da3f7feb46f365cd1a8010f6308b941bbea5835ab14cc",
+      "release-manifest.json.sig": "359da0530d93eb07e5561b23307f494065e31a4d7519edf1924bbc5a5999410b",
+      "RELEASE_NOTES.md": "5777507c4ab3fd0d9847659d70a6a366d8278c5a58fec2bc4c6ae7cba9ad1420",
+      "SOURCE_DELIVERY.json": "b62e235b0cb388694d4930e457dd9f35f8c64756c3483f625604d13f34e7cdf9",
+      "VALIDATION.json": "b0545bed8ff0cc4536b80b725313ce3b3517934696899c8609f065fe24e8c449"
+    },
+    "signature_and_artifact_readback_verified": true,
+    "notes_match_signed_manifest_and_release": true,
+    "discovery": {
+      "state": "verification_required",
+      "version": "0.4.18-alpha.1",
+      "current_version": "0.4.17-alpha.1"
+    },
+    "public_source_exact_owned_diff": true,
+    "ci": {
+      "registered_workflows": 0,
+      "runs": 0,
+      "check_runs": 0,
+      "combined_status": "pending",
+      "disposition": "No workflow registered or executed for this source branch; not a CI pass"
+    },
+    "private_data_uploaded": false
+  },
+  "qualified_validation": {
+    "schema_version": 1,
+    "component": "collectigen.media-organizer",
+    "software_version": "0.4.18-alpha.1",
+    "baseline_version": "0.4.17-alpha.1",
+    "fix": "Current privacy review must validate before Copy Report or Save Reviewed Report effects",
+    "public_source_parent": "ffdb18b509f013a59f04e92aa497818375c458fc",
+    "artifact": {
+      "passed": true,
+      "component": "collectigen.media-organizer",
+      "version": "0.4.18-alpha.1",
+      "signature_verified": true,
+      "artifact_hash_verified": true,
+      "inventory_verified": true,
+      "tampered_signature_rejected": true,
+      "exact_application_source_correspondence": true,
+      "native_runtime_unchanged": true,
+      "readme_version_source_links_checked": true,
+      "archive_sha256": "2df83eb0ca8a013ae6911dfe3d6e6cf63889a3a51b9ab52d3632c317a859129c",
+      "manifest_sha256": "bf9caa00f64f956a944da3f7feb46f365cd1a8010f6308b941bbea5835ab14cc",
+      "signature_sha256": "359da0530d93eb07e5561b23307f494065e31a4d7519edf1924bbc5a5999410b",
+      "inventory_sha256": "9bccabf3aa891937dd74110f81c2674e0eb3dd3fa568642c0f2e391de5d9fcdc"
+    },
+    "focused_checks": {
+      "passed": true,
+      "return_code": 0,
+      "tests": 14,
+      "failed": [],
+      "skipped": [],
+      "bundled_qt_and_python": true,
+      "stock_pytest_junit": true,
+      "original_test_revision": "REL-02P1H1 generated current privacy-review Qt controls, fake clipboard/writer; no actual report/private data",
+      "captures": 12,
+      "actual_store_writer_image_or_Root_execution": false,
+      "private_default_application_data_access": false,
+      "junit_sha256": "00b2b15c7a20b591a2af190054d3b611efb709d73b5d8d90296877f93e647cb5"
+    },
+    "discrimination": "Original17 copies/saves prior prepared report after canonical current Summary validation fails;two candidate guards refuse.14paired/stable/retry/visible cases,12reviewed baseline/candidate frames. Fake clipboard/writer only.",
+    "startup": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "pool_drained": true,
+      "jobs_drained": true,
+      "onboarding_repeated": false
+    },
+    "reopen": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "settings_reopened": true,
+      "saved_fields_preserved": true,
+      "pool_drained": true,
+      "jobs_drained": true,
+      "onboarding_repeated": false
+    },
+    "recovery": {
+      "passed": true,
+      "scope": "Generated disposable stock component transaction, no Manager/Root/Reader process",
+      "old_version": "0.4.17-alpha.1",
+      "new_version": "0.4.18-alpha.1",
+      "authenticated_retained_prior": true,
+      "old_journal_healthy": true,
+      "stale_update_rejected": true,
+      "new_signature_inventory_activated": true,
+      "prior_journal_retained": true,
+      "rollback_reference_and_payload_verified": true,
+      "installed_user_profile_access": false
+    },
+    "source_composition": {
+      "passed": true,
+      "two_readiness_guards_only": true,
+      "all_other_public_dialog_archive_writer_provider_and_ui_source_unchanged": true,
+      "authenticated_prior_matches_frozen_public_baseline": true,
+      "public_file_sha256": "3837ffd8fc9aeef2ce3ab666ced88eab2e250d6abb6572b65cfd7f2285a3a43b",
+      "private_application_source_untouched": true
+    },
+    "source_delivery": {
+      "application_source_sha256": "cd223416352cc3facbfcaa3d72370998f8ac51c2ebcdf27b1daaca7b35292094",
+      "native_runtime_unchanged": true,
+      "prior_runtime_sha256": "299527ef65138e85241cae40c11b84b6588f3436c54daf09636a87902bc84172",
+      "unchanged_native_source_companion": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.6-alpha.1/MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_published_checksum": "b9e8b4b820ab6ef962f362a0e15923eb7a947d97e5a0ab34e24bbd5f37705b91  MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_companion_downloaded_or_reverified": false,
+      "exact_application_source_members": 843
+    },
+    "visual_review": {
+      "all_twelve_inspected": true,
+      "frozen_guard_behavior_verified": true,
+      "full_journey_accepted": false,
+      "incidental": "Inherited preview footer says saved locally before Save;independent low-clarity UX-01 follow-through remains open"
+    },
+    "ui_scope": {
+      "journey": "review-local-feedback-report",
+      "status": "partial",
+      "level": "source_component",
+      "scope": "Actual privacy dialog/buttons and canonical generated validation;injected current-draft replacement and fake effects. Full parent,real data,clipboard/writer and independent novice acceptance remain open. Existing preview wording confusion is not silently passed."
+    },
+    "signing": {
+      "key_id": "tag-manager-release-2026",
+      "existing_active_public_key_verified": true,
+      "no_new_key_or_trust_change": true,
+      "no_private_key_copy": true
+    },
+    "limitations": [
+      "No actual reports/logs/settings/screenshots/private inbox/clipboard/writer/provider/upload or Local Only data accessed;only generated review content and inert effects",
+      "Ordinary Feedback parent/draft/attachment/correction,real filesystem/clipboard,private Learning,native/DPI/AT and independent novice/full journey acceptance remain open",
+      "Inherited preview footer wording remains an explicit low-clarity finding;two readiness guards do not constitute whole-form comprehension acceptance",
+      "Original idle startup/save/reopen/Close and disposable signed update/rollback are package evidence,not those actual-data workflows",
+      "C3A and retained fixtures unchanged;no Root/Reader or additional native probe;no unchanged private105/12campaign rerun"
+    ],
+    "assets": {
+      "BOOTSTRAP_INVENTORY.json": {
+        "size_bytes": 811786,
+        "sha256": "9bccabf3aa891937dd74110f81c2674e0eb3dd3fa568642c0f2e391de5d9fcdc"
+      },
+      "MediaOrganizer-a.0.4.18-application-source.zip": {
+        "size_bytes": 9600422,
+        "sha256": "cd223416352cc3facbfcaa3d72370998f8ac51c2ebcdf27b1daaca7b35292094"
+      },
+      "MediaOrganizer-a.0.4.18-application-source.zip.sha256": {
+        "size_bytes": 113,
+        "sha256": "239855a2a8ac7fa89ac28336d2fde4b78d231065072ddedaf11b0d11cfaad9e2"
+      },
+      "MediaOrganizer-a.0.4.18-windows-x64.zip": {
+        "size_bytes": 117719007,
+        "sha256": "2df83eb0ca8a013ae6911dfe3d6e6cf63889a3a51b9ab52d3632c317a859129c"
+      },
+      "MediaOrganizer-a.0.4.18-windows-x64.zip.sha256": {
+        "size_bytes": 106,
+        "sha256": "c88a7f7d4e98eb8e2bafb60260d69b4c8fe785896351afaa48e83821cba5848e"
+      },
+      "packaging-receipt.json": {
+        "size_bytes": 507,
+        "sha256": "329440b131e8c003af2b51f8dbb5ef40f4ce97ff0f5c32463d6734f944bce9a4"
+      },
+      "release-manifest.json": {
+        "size_bytes": 1581,
+        "sha256": "bf9caa00f64f956a944da3f7feb46f365cd1a8010f6308b941bbea5835ab14cc"
+      },
+      "release-manifest.json.sig": {
+        "size_bytes": 731,
+        "sha256": "359da0530d93eb07e5561b23307f494065e31a4d7519edf1924bbc5a5999410b"
+      },
+      "RELEASE_NOTES.md": {
+        "size_bytes": 1001,
+        "sha256": "5777507c4ab3fd0d9847659d70a6a366d8278c5a58fec2bc4c6ae7cba9ad1420"
+      },
+      "SOURCE_DELIVERY.json": {
+        "size_bytes": 674,
+        "sha256": "b62e235b0cb388694d4930e457dd9f35f8c64756c3483f625604d13f34e7cdf9"
+      }
+    },
+    "public_source_commit": "1bdefa21246bb21ef1942f65984659a86ecfde8a",
+    "public_source_branch": "codex/organizer-current-report-review"
+  },
+  "readme": {
+    "passed": true,
+    "default_branch": "manager-a032-source-candidate-20261011",
+    "commit": "b6c715d8e2cb0afc982c31374464ced90c7cd496",
+    "blob": "ecf90bb14cf86c3383a71362e5149dac0eca9c20",
+    "readme_sha256": "5d7484d4bb5727ce5c8066dbe84ba3c7a7fe52368008fe81045ef1a4d2624458",
+    "public_links_checked": 15,
+    "organizer_version": "0.4.18-alpha.1",
+    "main_and_module_source_readmes_match": true,
+    "anonymous_readback": true
+  },
+  "links": [
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/issues",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.18-alpha.1/MediaOrganizer-a.0.4.18-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.18-alpha.1/MediaOrganizer-a.0.4.18-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/TagDatabase/v0.2.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.18-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.5.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.2.2-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.3.1-alpha.1",
+      "status": 200
+    }
+  ],
+  "ui_review": {
+    "all_twelve_inspected": true,
+    "captures": {
+      ".tmp/ship-report-review-20261104/duplicate-validation/captures/baseline-dark/corrected.png": "19142a40bf49915db050ad987eb3b7d1cbe92f36c1bccea93cad64e85c1de22e",
+      ".tmp/ship-report-review-20261104/duplicate-validation/captures/baseline-dark/invalid.png": "418d6630133cf11c053b49e08128e64f7c7bbcd352fdff039db29a8a8d69e89c",
+      ".tmp/ship-report-review-20261104/duplicate-validation/captures/baseline-dark/ready.png": "33bc6a8f76aa052b84cd98397a16eb03ed2422730b1ee2662fc60771c87182fe",
+      ".tmp/ship-report-review-20261104/duplicate-validation/captures/baseline-light/corrected.png": "2d6c44d00b0dcb037c601074b2c59c092018a4c896bc0c021bd2025d3bcfc482",
+      ".tmp/ship-report-review-20261104/duplicate-validation/captures/baseline-light/invalid.png": "f60aada78ffe4c34d96ebbec0894e17a02c0b20a45b184ae0d1fe26d6de7e0ed",
+      ".tmp/ship-report-review-20261104/duplicate-validation/captures/baseline-light/ready.png": "e304aea3d02ca8e25b9f517aa2883fbea71348dd85c1041cc8ae40a48466f2e2",
+      ".tmp/ship-report-review-20261104/duplicate-validation/captures/candidate-dark/corrected.png": "635159897349ea1c64cbede3bf46cf91233ad214227a32a79f15c2b98097355c",
+      ".tmp/ship-report-review-20261104/duplicate-validation/captures/candidate-dark/invalid.png": "f236fd5611cfc0b139671ac3115a62a3e925ba827f36b1625deaf18f96cbbfd0",
+      ".tmp/ship-report-review-20261104/duplicate-validation/captures/candidate-dark/ready.png": "643d4f2e7779394f6415bbf960c4db8354fd1cc4b8d74fce22fd1d33cc7c77d9",
+      ".tmp/ship-report-review-20261104/duplicate-validation/captures/candidate-light/corrected.png": "ade0514c3474a4e7a590280ec18aa74cfa6df66ebd6237b522c23849dcd72f36",
+      ".tmp/ship-report-review-20261104/duplicate-validation/captures/candidate-light/invalid.png": "991639ed9203be1f2f429d3dea964a2c2b364323d0d0b53ab70ba6a6b37d61f4",
+      ".tmp/ship-report-review-20261104/duplicate-validation/captures/candidate-light/ready.png": "537af5a74916a3f2b8919cf22c9f9e34d6d3b4872458a7f776f2d78895be9dd6"
+    },
+    "frozen_guard_criteria_pass": true,
+    "baseline_invalid_effects_reproduced": true,
+    "incidental_findings": [
+      {
+        "id": "UX-01/report-preview-saved-wording",
+        "severity": "low clarity",
+        "screen": "Privacy review Readable Report / ready and invalid generated states",
+        "evidence": "All generated previews inherit PreparedBugReport.human_readable footer saying This report was saved locally before any Save. Review heading and Save Reviewed Report make current state explicit, but the footer is confusing.",
+        "disposition": "Independent existing-template wording follow-through under UX-01;no core/rendering edit in two-guard scope. No actual report loss or privacy exposure observed.",
+        "acceptance": "Use wording true before and after local Save while preserving exact reviewed evidence and existing writer/schema/authority."
+      }
+    ],
+    "full_new_user_workflow_accepted": false
+  },
+  "ui_contract": {
+    "journey_id": "review-local-feedback-report",
+    "level": "source_component",
+    "status": "incomplete",
+    "errors": [
+      "New User Workflow Test failed or unresolved confusion",
+      "New User Workflow Test failed or unresolved confusion",
+      "New User Workflow Test failed or unresolved confusion",
+      "New User Workflow Test failed or unresolved confusion",
+      "New User Workflow Test failed or unresolved confusion",
+      "New User Workflow Test failed or unresolved confusion",
+      "untested states keep this evidence level incomplete",
+      "review not accepted; preserve partial/incomplete disposition"
+    ],
+    "limitation": "Evidence validation does not establish usability, genuine independence or a novice study."
+  },
+  "ui_schema_correction": {
+    "scope": "Evidence-schema correction only; no application/test/artifact input change",
+    "prior_error_transcribed_from_tool_output": "execution captures differ from inspected review captures",
+    "cause": "Initial execution pin set included six baseline comparison frames while the main reviewed-state list contained six candidate states",
+    "correction": "Pin candidate frames in the main execution receipt, retaining all12 inspected comparison frames in the auxiliary review. Replace inherited removal-specific answer prose with report-specific review findings.",
+    "remaining_expected_incomplete": "Inherited report preview footer confusion, untested actual/ordinary/native/novice states and partial acceptance remain explicit; no full UI pass is claimed.",
+    "functional_reruns": 0
+  },
+  "private_application_source_unchanged": true,
+  "private_source_pin": {
+    "qt_app/bug_report_dialog.py": "ef3ac04d58e75c2c949ae5a696a0f1d3fd636601ab9b40f69eddda43e1127d80"
+  },
+  "unrelated_work_preserved": true,
+  "c3a_blocked": true,
+  "retained_fixtures_untouched": true,
+  "actual_reports_clipboard_writes_private_inbox_providers_uploads": 0,
+  "root_reader_or_new_native_probe": false,
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "next_action": "Assess completed BUG-324/LRN-01G25B0 bulk archive destination safety against the exact published0.4.18 host/source before the lower-severity UX-01/report-preview-saved-wording follow-through. Use generated reports only;preserve actual/private report,alias/native and ownership limits. Do not repeat current readiness,private G25A or settled E1/Merge/C3A campaigns.",
+  "validation": "Five owned Markdown audits,182pending-row/profile/area counts,eight-path grouped inverse including preexecution roadmap,and unchanged private source pin pass.",
+  "publication_guard_correction": {
+    "scope": "Wrapper branch identity only; no source/test/artifact change",
+    "original_guard": "codex/organizer-report-review",
+    "actual_intended_branch": "codex/organizer-current-report-review",
+    "result": "Guard stopped before staging/commit/push. Corrected expected branch to the branch explicitly created for this run;no branch rename/history rewrite or package retry."
+  },
+  "publication_create_502_inspection": {
+    "create_error": "HTTP502 on POST/releases before local state acknowledgement; outcome uncertain",
+    "local_state_file": false,
+    "authenticated_repository": "DigitalSteel/CollectiGen",
+    "matching_releases": [],
+    "by_tag": null,
+    "tag_ref": null
+  }
+}

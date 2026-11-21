@@ -1,0 +1,637 @@
+--- a/core/projection_rule_repair.py
++++ b/core/projection_rule_repair.py
+@@ -4,0 +5 @@
++import os
+@@ -11 +12,2 @@
+-from .automation_rules import AutomationEngine
++from .automation_rules import AutomationEngine, AUTOMATION_RULE_SCHEMA_VERSION
++from .history_versions import MAX_SNAPSHOT_BYTES, _reject_reparse
+@@ -14 +16,2 @@
+-from .tag_database import TagDatabase
++from .tag_database import TagDatabase, TagRecord
++from .tag_storage_decode import KnowledgeLifecycleCodec, decode_tag_storage
+@@ -244,0 +248 @@
++        self._require_no_pending()
+@@ -251,0 +256 @@
++        self._require_no_pending()
+@@ -403,0 +409,179 @@
++    def pending_operations(self):
++        """Read-only hold inspection; damaged evidence must not look like idle."""
++        if getattr(self, "_recovery_uncertain", ""):
++            raise RuntimeError(self._recovery_uncertain)
++        _reject_reparse(self.journal.path)
++        if not self.journal.path.exists():
++            return ()
++        try:
++            self.journal.require_intact_events()
++            operations = self.journal.operations()
++        except (OSError, ValueError, TypeError) as exc:
++            raise RuntimeError(
++                "Rule recovery records are unavailable or damaged. Keep the journal "
++                "and backups unchanged; restore access or review a verified backup."
++            ) from exc
++        return tuple(o for o in operations if o.kind in (REPAIR_KIND, REPAIR_UNDO_KIND)
++                     and o.status == "applying")
++
++    def _require_no_pending(self):
++        if self.pending_operations():
++            raise RuntimeError(
++                "An interrupted rule repair or restore needs recovery. "
++                "Choose Review Interrupted Rule Recovery before another repair or restore."
++            )
++
++    def _check_recovery_payload(self, path, value):
++        if not isinstance(value, dict):
++            raise ValueError("Recovery requires an object snapshot.")
++        if path == self.repository.user.path.resolve():
++            version = value.get("schema_version", 1)
++            if type(version) is not int or not 1 <= version <= AUTOMATION_RULE_SCHEMA_VERSION:
++                raise ValueError("Recovery cannot downgrade unsupported rule authority.")
++            for name in ("variables", "variable_overrides"):
++                if name in value and not isinstance(value[name], dict):
++                    raise ValueError("Invalid rule recovery mapping.")
++            for name in ("merge_rules", "combine_rules", "wildcard_rules", "ignore_rules", "tag_templates"):
++                if name in value and (not isinstance(value[name], list)
++                        or any(not isinstance(row, dict) for row in value[name])):
++                    raise ValueError("Invalid rule recovery records.")
++        else:
++            codec = KnowledgeLifecycleCodec("tag", self.knowledge.SCHEMA_VERSION,
++                                            self.knowledge.ENROLLED_SCHEMA_VERSION)
++            decode_tag_storage(json.dumps(value), TagRecord.from_dict, lifecycle_codec=codec)
++            if codec.write_hold or codec.envelope is not None:
++                raise ValueError("Enrolled or invalid Knowledge recovery remains held by its native authority.")
++            if any(name in value and (not isinstance(value[name], list)
++                   or any(not isinstance(row, dict) for row in value[name]))
++                   for name in ("tags", "merge_rules")):
++                raise ValueError("Invalid Knowledge recovery records.")
++
++    @staticmethod
++    def _recovery_bytes(path):
++        _reject_reparse(path)
++        with path.open("rb") as handle:
++            raw = handle.read(MAX_SNAPSHOT_BYTES + 1)
++        if len(raw) > MAX_SNAPSHOT_BYTES:
++            raise ValueError("Rule recovery file exceeds the verified snapshot bound.")
++        return raw
++
++    def _recovery_changes(self, operation):
++        _reject_reparse(self.repository.user.path)
++        _reject_reparse(self.knowledge.path)
++        _reject_reparse(self.journal.snapshot_root)
++        allowed = {self.repository.user.path.resolve(), self.knowledge.path.resolve()}
++        if (len(allowed) != 2 or os.path.samefile(self.repository.user.path, self.knowledge.path)
++                or type(operation.expected) is not int
++                or operation.expected not in (1, 2)
++                or len(operation.changes) != operation.expected):
++            raise ValueError("Incomplete or ambiguous rule recovery records; keep the backups unchanged.")
++        result = []
++        seen = set()
++        for change in operation.changes:
++            path = Path(change["item"])
++            _reject_reparse(path)
++            if (not path.is_absolute() or str(path) != str(path.resolve())
++                    or path.resolve() not in allowed or path.resolve() in seen):
++                raise ValueError("Unexpected, aliased or repeated rule recovery target.")
++            path = path.resolve(); seen.add(path)
++            before = self.journal.load_verified_snapshot(change["before"], max_bytes=MAX_SNAPSHOT_BYTES)
++            after = self.journal.load_verified_snapshot(change["after"], max_bytes=MAX_SNAPSHOT_BYTES)
++            self._check_recovery_payload(path, before)
++            self._check_recovery_payload(path, after)
++            if before == after:
++                raise ValueError("Recovery evidence does not describe a changed rule store.")
++            result.append((path, before, after))
++        return result
++
++    def recover_interrupted(self, progress=lambda *_: None):
++        """Explicit source recovery; never infer admission for enrolled stores.
++
++        Each interrupted operation is rolled back semantically to its own before
++        state. Raw bytes are retained separately for guarded in-process rollback.
++        This is not interprocess locking or a native startup qualification.
++        """
++        with self.journal._lock:
++            progress(0, 0, "Checking interrupted rule records; no changes yet")
++            pending = self.pending_operations()
++            if not pending:
++                return ()
++            if len(pending) != 1:
++                raise RuntimeError("Multiple interrupted rule operations need manual review. Keep all recovery records.")
++            if any(getattr(store, "rule_pair_admission", None) is not None
++                   for store in (self.repository, self.repository.user, self.knowledge)):
++                raise RuntimeError("Enrolled rule recovery remains held by its native authority. Keep the journal and backups unchanged.")
++            operation = pending[0]
++            journal_bytes = self.journal.path.read_bytes()
++            try:
++                changes = self._recovery_changes(operation)
++                if operation.kind == REPAIR_UNDO_KIND:
++                    original = next((o for o in self.journal.operations()
++                                     if o.id == operation.metadata.get("restores")), None)
++                    if original is None or original.kind != REPAIR_KIND or original.status != "complete":
++                        raise ValueError("Interrupted Undo has no eligible original completed repair.")
++                    original_changes = {p: (b, a) for p, b, a in self._recovery_changes(original)}
++                    if {p: (a, b) for p, b, a in changes} != original_changes:
++                        raise ValueError("Interrupted Undo does not match its original repair.")
++                current = {}
++                for path, before, after in changes:
++                    raw = self._recovery_bytes(path)
++                    value = json.loads(raw.decode("utf-8"))
++                    self._check_recovery_payload(path, value)
++                    if value != before and value != after:
++                        raise ValueError("Newer rule data differs from both recovery states; it was left unchanged.")
++                    current[path] = (raw, value)
++            except (OSError, ValueError, KeyError, TypeError) as exc:
++                raise RuntimeError(f"Interrupted rule recovery is held: {exc}") from exc
++            written = []
++            try:
++                progress(0, 0, "Restoring recorded rule definitions; finishing safely")
++                for path, before, _after in changes:
++                    if (self.journal.path.read_bytes() != journal_bytes
++                            or any(self._recovery_bytes(p) != raw for p, (raw, _v) in current.items())):
++                        raise RuntimeError("Rule recovery authority changed; keep the newer data and review again.")
++                    if current[path][1] == before:
++                        continue
++                    raw = current[path][0]
++                    expected = (json.dumps(before, indent=2, ensure_ascii=False) + "\n").replace("\n", os.linesep).encode("utf-8")
++                    self._write_json(path, before)
++                    written.append((path, raw, expected))
++                    if self._recovery_bytes(path) != expected:
++                        raise RuntimeError("Rule recovery read-back differed; newer data was left untouched.")
++                    current[path] = (expected, before)
++                if (self.journal.path.read_bytes() != journal_bytes
++                        or any(self._recovery_bytes(p) != raw for p, (raw, _v) in current.items())):
++                    raise RuntimeError("Rule recovery changed before completion; keep the newer data.")
++                self.repository.load(); self.knowledge.load()
++                self.journal.finish(operation.id, "failed", message="Interrupted rule operation rolled back after explicit recovery.",
++                                    result={"recovered": True, "kind": operation.kind})
++            except BaseException as exc:
++                # An append can become visible before its flush/acknowledgement
++                # fails. Never roll data forward again under a recorded rollback.
++                try:
++                    self.journal.require_intact_events()
++                    recorded = next((o for o in self.journal.operations() if o.id == operation.id), None)
++                    committed = recorded is not None and recorded.status == "failed" and recorded.result.get("recovered") is True
++                except (OSError, ValueError, TypeError):
++                    committed = False
++                if committed:
++                    self._recovery_uncertain = (
++                        "Recovery reached a recorded rollback but its completion acknowledgement failed. "
++                        "Keep current files and backups; reload and review recovery before changing rules."
++                    )
++                    raise RuntimeError(self._recovery_uncertain) from exc
++                rollback_held = False
++                for path, raw, expected in reversed(written):
++                    try:
++                        if self._recovery_bytes(path) != expected:
++                            rollback_held = True; continue
++                        self._restore_bytes(path, raw)
++                        if self._recovery_bytes(path) != raw:
++                            rollback_held = True
++                    except (OSError, ValueError):
++                        rollback_held = True
++                # Do not consume the pending operation or overwrite its snapshots.
++                self.journal.append_checkpoint(operation.id, item="recovery-attempt",
++                    metadata={"failed": True, "rollback_held": rollback_held})
++                raise RuntimeError("Rule recovery remains held. Keep the journal and backups. " + str(exc)) from exc
++            return (operation.id,)
++
+@@ -404,0 +589,2 @@
++        if self.pending_operations():
++            return None
+@@ -407,0 +594 @@
++        self._require_no_pending()
+--- a/qt_app/automation_page.py
++++ b/qt_app/automation_page.py
+@@ -4802,2 +4802,23 @@
+-        candidates=self.projection_repairs.candidates()
+-        undoable=self.projection_repairs.undoable_operation()
++        try:pending=self.projection_repairs.pending_operations(); issue=""
++        except Exception as exc:pending=(); issue=str(exc)
++        held=bool(pending or issue)
++        candidates=() if held else self.projection_repairs.candidates()
++        undoable=None if held else self.projection_repairs.undoable_operation()
++        busy=getattr(self,"_task",None) is not None
++        self.projection_repair_review.setEnabled(not held and not busy)
++        self.projection_repair_undo.setEnabled(not busy)
++        self.projection_repair_undo.setText(
++            "Review Interrupted Rule Recovery…" if held else "Restore Last Rule Repair"
++        )
++        if self.projection_repair_undo.property("primary")!=held:
++            self.projection_repair_undo.setProperty("primary",held)
++            self.projection_repair_undo.style().unpolish(self.projection_repair_undo)
++            self.projection_repair_undo.style().polish(self.projection_repair_undo)
++        if held:
++            self.projection_repair_panel.show()
++            self.projection_repair_review.hide(); self.projection_repair_undo.show()
++            self.projection_repair_status.setText(
++                issue or "An interrupted rule repair or restore needs review. "
++                "Keep the recovery records and backups unchanged."
++            )
++            return
+@@ -4848,0 +4870,41 @@
++        if getattr(self,"_task",None) is not None:
++            show_operation_in_progress(self,"Rule recovery")
++            return
++        try:pending=self.projection_repairs.pending_operations()
++        except Exception as exc:
++            QMessageBox.critical(self,"Rule recovery is held",str(exc)); return
++        if pending:
++            if QMessageBox.question(
++                self,"Review interrupted rule recovery",
++                "Return rule definitions to their saved state before the unfinished "
++                "repair or restore? The interrupted operation will be marked as stopped. "
++                "Newer or invalid data will not be overwritten. Keep the backups.\n\n"
++                "Recovery will check all records first, then finish verified writes "
++                "without cancellation. Image Knowledge will not change.",
++            )!=QMessageBox.Yes:return
++            if not self._start_rule_task(
++                "Checking interrupted rule records; no changes yet",
++                cancellable=False,context="Interrupted rule recovery",
++            ):return
++            self.projection_repair_review.setEnabled(False)
++            self.projection_repair_undo.setEnabled(False)
++            service=self.projection_repairs
++            # _start_rule_task already owns the app-wide visible reservation.
++            # Reuse its worker pattern rather than queueing behind that lease.
++            task=ProgressCallTask(lambda progress:service.recover_interrupted(progress))
++            self._task=task
++            task.signals.progress.connect(self._rule_task_progress)
++            task.signals.complete.connect(self._projection_recovery_complete)
++            task.signals.failed.connect(self._projection_recovery_failed)
++            try:
++                from .job_progress import bind_job_progress
++                task.manager=self.state.jobs
++                task.job_id=self.state._operation_gate["automation"]
++                self._projection_recovery_progress=bind_job_progress(
++                    self,task,title="Recovering interrupted rules",unit="stores",
++                    cancel_button=self.rule_cancel_button,
++                    cancel_tooltip="Verified recovery finishes safely before closing.",
++                )
++                self.pool.start(task)
++            except Exception as exc:self._projection_recovery_failed(str(exc))
++            return
+@@ -4864,0 +4927,15 @@
++
++    def _projection_recovery_complete(self,result):
++        message=("Interrupted rule work was rolled back. Review current rules before applying a new repair."
++                 if result else "No interrupted rule work remains. Review the current rules.")
++        self._finish_rule_task(message)
++        self.state.events.publish("knowledge_changed"); self.knowledge_changed.emit()
++        self.refresh(); self.header.set_status(message)
++        self._notify_background_work_finished()
++
++    def _projection_recovery_failed(self,message):
++        self._finish_rule_task("Rule recovery is held. Keep the recovery records and backups unchanged.")
++        self.refresh()
++        self.header.set_status("Rule recovery is held; review the error before retrying.")
++        QMessageBox.critical(self,"Rule recovery is held",str(message))
++        self._notify_background_work_finished()
+@@ -5504,0 +5582,2 @@
++        self.projection_repair_review.setEnabled(False)
++        self.projection_repair_undo.setEnabled(False)
+@@ -5532,0 +5612 @@
++        self._refresh_projection_rule_repairs()
+@@ -5535,0 +5616,3 @@
++        if self._rule_task_context=="Interrupted rule recovery":
++            self.rule_task_status.setText(name); self.template_task_status.setText(name)
++            return
+--- a/tests/test_projection_rule_repair.py
++++ b/tests/test_projection_rule_repair.py
+@@ -609,0 +610,338 @@
++
++
++def _unfinished_repair(tmp_path, kind="repair", state="partial_after"):
++    from core.projection_rule_repair import REPAIR_UNDO_KIND
++    service, repo, knowledge, user, kp = _repair_service(tmp_path, include_system=True)
++    paths = (user, kp); before_repair = {p: p.read_bytes() for p in paths}
++    review = service.review()
++    original = service.apply([c.id for c in review.candidates], review=review)
++    after_repair = {p: p.read_bytes() for p in paths}
++    if kind == "undo":
++        service.undo_last(); operation = service.journal.latest(kind=REPAIR_UNDO_KIND)
++        before, after = after_repair, {p: p.read_bytes() for p in paths}
++    else:
++        operation = service.journal.latest(kind=REPAIR_KIND)
++        before, after = before_repair, after_repair
++    events = [json.loads(v) for v in service.journal.path.read_text(encoding="utf-8").splitlines()]
++    events = [e for e in events if not (e["operation_id"] == operation.id and e["event"] == "complete")
++              and not (kind == "undo" and e["operation_id"] == original and e["event"] == "undone")]
++    service.journal.path.write_text("".join(json.dumps(e) + "\n" for e in events), encoding="utf-8")
++    for i,p in enumerate(paths):
++        p.write_bytes(before[p] if state == "all_before" or (state != "all_after" and i == 1) else after[p])
++    repo.load(); knowledge.load()
++    return service, repo, knowledge, paths, before, operation.id, original
++
++
++@pytest.mark.parametrize("kind", ("repair", "undo"))
++@pytest.mark.parametrize("state", ("all_before", "partial_after", "all_after"))
++def test_recovery_restores_own_before_state_once(tmp_path, kind, state):
++    svc,repo,knowledge,paths,before,pending,original = _unfinished_repair(tmp_path,kind,state)
++    current = {p:p.read_bytes() for p in paths}
++    for action in (svc.review, svc.undo_last, lambda:svc.apply(("unused",),review=None)):
++        with pytest.raises(RuntimeError,match="recovery"):action()
++    assert svc.undoable_operation() is None
++    assert svc.recover_interrupted() == (pending,)
++    assert all(json.loads(p.read_bytes()) == json.loads(before[p]) for p in paths)
++    if state == "all_before":assert all(p.read_bytes() == current[p] for p in paths)
++    operation = next(o for o in svc.journal.operations() if o.id == pending)
++    assert operation.status == "failed" and operation.result["recovered"] is True
++    journal = svc.journal.path.read_bytes()
++    assert svc.recover_interrupted() == () and svc.journal.path.read_bytes() == journal
++    if kind == "undo":
++        assert svc.undoable_operation().id == original
++        assert svc.undo_last() == original
++    else:assert svc.review().candidates
++    assert json.loads(paths[0].read_bytes())["forward_payload"] == {"keep":True}
++
++
++@pytest.mark.parametrize("kind", ("repair", "undo"))
++@pytest.mark.parametrize("damage", ("diverged","missing","unavailable","unexpected_path",
++    "missing_snapshot","corrupt_snapshot","duplicate_target","incomplete","begin_only",
++    "future_schema","multiple_pending","alias_target","malformed_journal","duplicate_begin","native_bound"))
++def test_unsafe_recovery_evidence_stays_held(tmp_path,monkeypatch,kind,damage):
++    from pathlib import Path
++    svc,repo,knowledge,paths,before,pending,original = _unfinished_repair(tmp_path,kind)
++    events = [json.loads(v) for v in svc.journal.path.read_text(encoding="utf-8").splitlines()]
++    changes = [e for e in events if e["operation_id"] == pending and e["event"] == "change"]
++    sentinel = tmp_path/"unrelated.json"; sentinel.write_text('{"protected":true}',encoding="utf-8")
++    if damage == "diverged":
++        value = json.loads(paths[1].read_bytes()); value["newer"] = True
++        paths[1].write_text(json.dumps(value),encoding="utf-8")
++    elif damage == "missing":paths[1].unlink()
++    elif damage == "unexpected_path":changes[0]["item"] = str(sentinel.resolve())
++    elif damage == "alias_target":changes[0]["item"] = str(paths[0].parent/"sub"/".."/paths[0].name)
++    elif damage in ("missing_snapshot","corrupt_snapshot"):
++        p = svc.journal.snapshot_root/(changes[0]["before"]+".json")
++        if damage == "missing_snapshot":p.unlink()
++        else:p.write_text('{"changed":true}',encoding="utf-8")
++    elif damage == "duplicate_target":changes[1]["item"] = changes[0]["item"]
++    elif damage in ("incomplete","begin_only"):
++        remove = changes[1:] if damage == "incomplete" else changes
++        events = [e for e in events if not any(e is c for c in remove)]
++    elif damage == "future_schema":changes[0]["before"] = svc.journal.store_snapshot({"schema_version":999})
++    elif damage == "duplicate_begin":events.append(next(e.copy() for e in events if e["operation_id"] == pending and e["event"] == "begin"))
++    elif damage == "native_bound":repo.rule_pair_admission = object()  # injected hold only
++    svc.journal.path.write_text("".join(json.dumps(e)+"\n" for e in events),encoding="utf-8")
++    if damage == "multiple_pending":svc.journal.begin(REPAIR_KIND,expected=1)
++    if damage == "malformed_journal":
++        with svc.journal.path.open("a",encoding="utf-8") as f:f.write("{broken")
++    initial = {p:p.read_bytes() if p.exists() else None for p in (*paths,sentinel)}
++    journal = svc.journal.path.read_bytes()
++    with monkeypatch.context() as m:
++        if damage == "unavailable":
++            original_open = Path.open
++            def blocked(p,*a,**kw):
++                if p == paths[1]:raise PermissionError("Synthetic unavailable generated Knowledge")
++                return original_open(p,*a,**kw)
++            m.setattr(Path,"open",blocked)
++        with pytest.raises((RuntimeError,ValueError)):svc.recover_interrupted()
++    assert all((p.read_bytes() if p.exists() else None) == raw for p,raw in initial.items())
++    assert svc.journal.path.read_bytes() == journal
++    if damage not in ("malformed_journal","duplicate_begin"):
++        assert any(o.id == pending for o in svc.pending_operations())
++
++
++@pytest.mark.parametrize("fault", ("second_write","newer_second_store","newer_first_store","journal_changed"))
++def test_failed_recovery_rolls_back_only_acknowledged_owned_bytes(tmp_path,monkeypatch,fault):
++    svc,repo,knowledge,paths,before,pending,original = _unfinished_repair(tmp_path,state="all_after")
++    initial = {p:p.read_bytes() for p in paths}; write = svc._write_json; calls = []
++    def fail(path,payload):
++        calls.append(path)
++        if len(calls) == 2:raise OSError("Synthetic second recovery write failure")
++        write(path,payload)
++        if fault in ("newer_second_store","newer_first_store"):
++            target = paths[1] if fault == "newer_second_store" else paths[0]
++            value = json.loads(target.read_bytes()); value["external_newer"] = True
++            target.write_text(json.dumps(value),encoding="utf-8")
++        if fault == "journal_changed":svc.journal.append_checkpoint(pending,item="external-observation")
++    with monkeypatch.context() as m:
++        m.setattr(svc,"_write_json",fail)
++        with pytest.raises(RuntimeError,match="held"):svc.recover_interrupted()
++    assert svc.pending_operations()[0].id == pending
++    for i,p in enumerate(paths):
++        if fault == ("newer_first_store" if i == 0 else "newer_second_store"):
++            assert json.loads(p.read_bytes())["external_newer"] is True
++        else:assert p.read_bytes() == initial[p]
++    if fault in ("second_write","journal_changed"):assert svc.recover_interrupted() == (pending,)
++
++
++@pytest.mark.parametrize("after_append", (False,True))
++def test_recovery_completion_acknowledgement_failure_preserves_consistent_state(tmp_path,monkeypatch,after_append):
++    svc,repo,knowledge,paths,before,pending,original = _unfinished_repair(tmp_path,state="all_after")
++    initial = {p:p.read_bytes() for p in paths}; finish = svc.journal.finish
++    def fail(*a,**kw):
++        if after_append:finish(*a,**kw)
++        raise OSError("Synthetic recovery receipt acknowledgement failure")
++    with monkeypatch.context() as m:
++        m.setattr(svc.journal,"finish",fail)
++        with pytest.raises(RuntimeError):svc.recover_interrupted()
++    if after_append:
++        assert all(json.loads(p.read_bytes()) == json.loads(before[p]) for p in paths)
++        with pytest.raises(RuntimeError,match="acknowledgement"):svc.review()
++    else:
++        assert all(p.read_bytes() == initial[p] for p in paths)
++        assert svc.pending_operations()[0].id == pending
++
++
++@pytest.mark.parametrize("damage", ("missing_original","contradictory_link"))
++def test_interrupted_undo_requires_matching_original_repair(tmp_path,damage):
++    svc,repo,knowledge,paths,before,pending,original = _unfinished_repair(tmp_path,"undo")
++    events = [json.loads(v) for v in svc.journal.path.read_text(encoding="utf-8").splitlines()]
++    if damage == "missing_original":
++        next(e for e in events if e["operation_id"] == pending and e["event"] == "begin")["metadata"]["restores"] = "missing"
++    else:
++        e = next(e for e in events if e["operation_id"] == pending and e["event"] == "change")
++        payload = svc.journal.load_snapshot(e["before"]);payload["unreviewed_change"] = True
++        e["before"] = svc.journal.store_snapshot(payload)
++    svc.journal.path.write_text("".join(json.dumps(e)+"\n" for e in events),encoding="utf-8")
++    initial = {p:p.read_bytes() for p in paths}
++    with pytest.raises(RuntimeError):svc.recover_interrupted()
++    assert all(p.read_bytes() == initial[p] for p in paths)
++
++
++def test_recovery_rejects_hardlinked_store_alias(tmp_path):
++    import os
++    svc,repo,knowledge,paths,before,pending,original = _unfinished_repair(tmp_path)
++    paths[1].unlink()
++    try:os.link(paths[0],paths[1])
++    except OSError as exc:pytest.skip('Generated hardlink unavailable: '+str(exc))
++    initial={p:p.read_bytes() for p in paths}
++    with pytest.raises(RuntimeError,match='ambiguous'):svc.recover_interrupted()
++    assert all(p.read_bytes()==raw for p,raw in initial.items())
++
++
++def test_recovery_checks_original_store_and_snapshot_path_chains(tmp_path,monkeypatch):
++    import core.projection_rule_repair as module
++    svc,repo,knowledge,paths,before,pending,original = _unfinished_repair(tmp_path)
++    checked=[];check=module._reject_reparse
++    def held(path):
++        checked.append(path)
++        if path==svc.journal.snapshot_root:raise RuntimeError('Injected snapshot path hold')
++        return check(path)
++    initial={p:p.read_bytes() for p in paths}
++    monkeypatch.setattr(module,'_reject_reparse',held)
++    with pytest.raises(RuntimeError,match='snapshot path hold'):svc.recover_interrupted()
++    assert repo.user.path in checked and knowledge.path in checked
++    assert all(p.read_bytes()==raw for p,raw in initial.items())
++
++
++def test_recovery_holds_reported_store_alias_without_writing(tmp_path,monkeypatch):
++    import core.projection_rule_repair as module
++    svc,repo,knowledge,paths,before,pending,original = _unfinished_repair(tmp_path)
++    initial={p:p.read_bytes() for p in paths};journal=svc.journal.path.read_bytes()
++    with monkeypatch.context() as m:
++        m.setattr(module.os.path,'samefile',lambda *_:True)
++        with pytest.raises(RuntimeError,match='ambiguous'):svc.recover_interrupted()
++    assert all(p.read_bytes()==raw for p,raw in initial.items())
++    assert svc.journal.path.read_bytes()==journal
++
++
++@pytest.mark.parametrize("theme", ("dark","light"))
++@pytest.mark.parametrize("kind,outcome", (("repair","recover"),("undo","recover"),
++    ("repair","cancel"),("undo","diverged"),("repair","delay_close")))
++def test_visible_source_recovery_route(qt_test_scope,tmp_path,monkeypatch,theme,kind,outcome):
++    """Real panel/action,source-unbound services;no enrolled/native Root trial."""
++    import os
++    from pathlib import Path
++    from threading import Event, RLock
++    from types import MethodType
++    from PySide6.QtCore import QTimer,Qt
++    from PySide6.QtTest import QTest
++    from PySide6.QtWidgets import QApplication,QMessageBox,QPushButton
++    from core.app_state import AppState
++    from core.background_jobs import BackgroundJobManager
++    from qt_app import automation_page as ui
++    from qt_app.theme import apply_theme
++    from test_automation_ownership import _page
++    defaults=tmp_path/'defaults';defaults.mkdir()
++    for name in ('automation_rules','categories','relationships','conflicts','modifiers','concepts'):
++        (defaults/(name+'.json')).write_text('{}',encoding='utf-8')
++    monkeypatch.setattr(ui,'DEFAULTS_DIR',defaults)
++    apply_theme(qt_test_scope.app,theme,False)
++    app,page,state=_page(monkeypatch,tmp_path)
++    qt_test_scope.show(page,size=(1100,900))
++    svc,repo,knowledge,paths,before,pending,original=_unfinished_repair(tmp_path/'user',kind)
++    old,knowledge_path=paths;canonical=tmp_path/'user/automation_rules.json'
++    canonical.write_bytes(old.read_bytes())
++    events=[json.loads(v) for v in svc.journal.path.read_text(encoding='utf-8').splitlines()]
++    for e in events:
++        if e.get('item')==str(old.resolve()):e['item']=str(canonical.resolve())
++    svc.journal.path.write_text(''.join(json.dumps(e)+'\n' for e in events),encoding='utf-8')
++    repo=AutomationRuleRepository(repo.defaults.path,canonical)
++    svc=ProjectionRuleRepairService(repo,knowledge,journal_path=svc.journal.path)
++    page.repository=repo;page.state.knowledge=knowledge;page.projection_repairs=svc
++    state.jobs=BackgroundJobManager(limits={'cpu':1,'io':1})
++    state._operation_lock=RLock();state._operation_gate={};state._ai_lease_owners=set()
++    for name in ('begin_long_operation','update_long_operation','finish_long_operation','request_long_operation_cancel'):
++        setattr(state,name,MethodType(getattr(AppState,name),state))
++    page.refresh();app.processEvents()
++    paths=(canonical,knowledge_path);expected={canonical:before[old],knowledge_path:before[knowledge_path]}
++    if outcome=='diverged':
++        value=json.loads(knowledge_path.read_bytes());value['newer_visible_correction']=True
++        knowledge_path.write_text(json.dumps(value),encoding='utf-8')
++    initial={p:p.read_bytes() for p in paths};journal=svc.journal.path.read_bytes()
++    def wait(predicate):
++        for _ in range(1000):
++            if predicate():return
++            QTest.qWait(10)
++        assert predicate(),'Source recovery did not settle'
++    def capture(widget,name):
++        root=os.environ.get('REPAIR_RECOVERY_CAPTURE_DIR')
++        selected=os.environ.get('REPAIR_RECOVERY_CAPTURE_STAGES','')
++        if selected and name not in selected.split(','):return
++        if root:
++            target=Path(root)/(theme+'-'+kind+'-'+outcome)/(name+'.png')
++            target.parent.mkdir(parents=True,exist_ok=True);assert not target.exists()
++            app.processEvents();assert widget.grab().save(str(target))
++    errors=[]
++    def choose():
++        box=QApplication.activeModalWidget()
++        try:
++            assert isinstance(box,QMessageBox)
++            capture(box,'02_confirmation')
++            QTest.mouseClick(box.button(QMessageBox.No if outcome=='cancel' else QMessageBox.Yes),Qt.LeftButton)
++        except BaseException as exc:
++            errors.append(exc)
++            if box:box.reject()
++    original_critical=ui.QMessageBox.critical
++    def critical(parent,title,text):
++        errors.append(str(text))
++        original_critical(parent,title,str(text))
++        capture(parent,'04_recovery_held')
++    monkeypatch.setattr(ui.QMessageBox,'critical',critical)
++    drivers=[]
++    def drive_modal(title,action):
++        timer=QTimer(page);timer.setInterval(10);attempts=[0]
++        def tick():
++            attempts[0]+=1;dialog=QApplication.activeModalWidget()
++            if dialog is not None and dialog.isVisible() and dialog.windowTitle()==title:
++                timer.stop()
++                try:action(dialog)
++                except BaseException as exc:
++                    errors.append(exc);dialog.reject()
++            elif attempts[0]>500:
++                timer.stop();errors.append(AssertionError('Expected modal did not appear: '+title))
++                if dialog is not None:dialog.reject()
++        timer.timeout.connect(tick);drivers.append(timer);timer.start()
++    started,release=Event(),Event()
++    if outcome=='delay_close':
++        recover=svc.recover_interrupted
++        def delayed(progress=lambda *_:None):
++            progress(0,0,'Checking interrupted rule records; no changes yet')
++            started.set()
++            if not release.wait(8):raise RuntimeError('Synthetic delay was not released')
++            return recover(progress)
++        monkeypatch.setattr(svc,'recover_interrupted',delayed)
++    try:
++        assert page.projection_repair_panel.isVisible()
++        assert page.projection_repair_undo.text()=='Review Interrupted Rule Recovery…'
++        assert not page.projection_repair_review.isVisible()
++        capture(page,'01_pending_entry')
++        drive_modal('Review interrupted rule recovery',lambda _dialog:choose())
++        QTest.mouseClick(page.projection_repair_undo,Qt.LeftButton)
++        if outcome=='cancel':
++            assert page._task is None and svc.journal.path.read_bytes()==journal
++            assert all(p.read_bytes()==raw for p,raw in initial.items())
++            return
++        if outcome=='delay_close':
++            wait(started.is_set);QTest.qWait(1100)
++            progress=page._projection_recovery_progress
++            assert progress.activity.isVisible() and progress.activity.active
++            assert progress.bar.value()==0 and 'Total not yet known' in progress.bar.format()
++            phase=progress.activity._phase;QTest.qWait(120)
++            if progress.activity._motion_enabled():assert progress.activity._phase!=phase
++            assert 'Elapsed' in progress.bar.format()
++            assert not page.projection_repair_undo.isEnabled()
++            page.rule_search.setFocus();QTest.keyClicks(page.rule_search,'striped')
++            assert page.rule_search.text()=='striped'
++            capture(page,'03_responsive_delayed_phase')
++            assert page.request_background_shutdown() is True
++            assert page.has_active_background_work()
++            assert all(p.read_bytes()==raw for p,raw in initial.items())
++            release.set()
++        wait(lambda:page._task is None)
++        assert not state._operation_gate and not page.has_active_background_work()
++        if outcome=='diverged':
++            assert len(errors)==1 and isinstance(errors[0],str)
++            assert all(p.read_bytes()==raw for p,raw in initial.items())
++            assert svc.pending_operations()
++            capture(page,'05_pending_hold_preserved')
++        else:
++            assert not errors and not svc.pending_operations()
++            assert all(json.loads(p.read_bytes())==json.loads(expected[p]) for p in paths)
++            capture(page,'04_recovered_current_rules')
++            if kind=='undo':
++                drive_modal('Restore related rule definitions',lambda dialog:QTest.mouseClick(dialog.button(QMessageBox.Yes),Qt.LeftButton))
++                QTest.mouseClick(page.projection_repair_undo,Qt.LeftButton)
++                assert svc.journal.latest(kind=REPAIR_KIND).status=='undone'
++            if outcome!='delay_close':
++                def cancel_review(dialog):
++                    capture(dialog,'05_fresh_repair_review')
++                    QTest.mouseClick(next(b for b in dialog.findChildren(QPushButton) if b.text()=='Cancel'),Qt.LeftButton)
++                drive_modal('Review Related Projection Rules',cancel_review)
++                QTest.mouseClick(page.projection_repair_review,Qt.LeftButton)
++    finally:
++        for driver in drivers:driver.stop()
++        release.set()
++        if page._task is not None:wait(lambda:page._task is None)
++        assert state.jobs.shutdown(wait=True,timeout=3)

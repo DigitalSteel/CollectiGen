@@ -1,0 +1,11 @@
+--- a/.agents/skills/collectigen-navigate/references/development.md
++++ b/.agents/skills/collectigen-navigate/references/development.md
+@@ -326,0 +327,8 @@
++
++Expected observer-failure cleanup: the canonical recipe retains failures as
++failures. `tools/acceptance/manager_catalog_recipe.py::expected_failure_cleanup_result`
++qualifies only its explicit negative-test drain/normal-Close/retirement evidence;
++`tests/test_manager_catalog_recipe.py::test_original_observer_failure_cleanup`
++requires its separate pinned opt-in. Rejected Close checkpoints once for
++supervision; no force-exit or automatic replay. Original cancelled-open Close
++diagnosis remains SUITE-05E2, independent of this harness correction.

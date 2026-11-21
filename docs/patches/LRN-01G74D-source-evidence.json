@@ -1,0 +1,24 @@
+{
+  "item": "LRN-01G74D",
+  "status": "bounded documentation correction complete;full LRN incomplete",
+  "source_base_commit": "17acf4fc471b68423b3cb4835819953cd6368353",
+  "source_pins": {
+    "core/guided_review.py": "fc8c60621fcc00ba3f918c0f4fa199a6f8277177a307c0ea97c68d7f021aafad",
+    "qt_app/guided_review_dialog.py": "af05e2115b9604130aeb01689788d98a50c471e0cfb32d3008055aebbe06abaa",
+    "qt_app/review_page.py": "793c2411889a5c3bf6301790777b54816d5d5497946e5fcf5cc66b56fd88d930",
+    "tests/test_guided_review.py": "f96126ef10c20ca19d8e6030e15edc30740549c8e697d318716170aaefc1384a",
+    "tests/test_history_guided_review.py": "fc0bc49bc5a238bf2d38816602b3537b06ed7729592a167a7b0c2ecd0e84a549"
+  },
+  "interpretation": {
+    "current": "core/guided_review.py::GuidedReviewService._mutate_with_history retains verified saved versions on projection_failed;TXT unverified;fact interruption requires exact recovery. No post-commit cancel rollback.",
+    "ui": "qt_app/guided_review_dialog.py::GuidedTagReviewDialog.undo_last opens _history_target via _history_opener;no direct snapshot restore.",
+    "legacy": "core/guided_review.py::GuidedReviewService._mutate without history_operation attempts snapshot recovery;_restore_snapshot regenerates TXT,does not restore exact old TXT bytes;undo has after-state stale guard."
+  },
+  "checks": {
+    "method": "Compare prose with exact existing source;documentation_audit and owned diff check;no application test rerun",
+    "runtime": "No runtime behavior changed or executed;actual saving,cancellation,history restoration and projection recovery remain unqualified by this correction"
+  },
+  "product_fit": "Give image reviewers accurate recovery expectations using existing editor and exact history authority;preserve saved facts and deliberate restoration.",
+  "boundaries": "C3A blocked;fixtures and unrelated work untouched. No actual image,Knowledge,TXT,history,reset,Root/Reader/native operation;no deploy/export/push/release claim.",
+  "next": "G74B:freeze exact foreground lease/admission/terminal/raw-return and physical-drain boundary,then implement focused source coverage;G74C depends on B and D."
+}

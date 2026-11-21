@@ -1,0 +1,11 @@
+--- a/core/swarm_setup_file_import.py
++++ b/core/swarm_setup_file_import.py
+@@ -73,7 +73,7 @@
+         field = reverse[key]
+         if type(value) not in (str, int, float) or type(value) is bool:
+             raise ValueError(f"The {key} setting is outside the qualified SwarmUI subset.")
+-        rendered = str(value)
++        rendered = "0" if key == "cfg_scale" and value == 0 else str(value)
+         if _setting(field, rendered) != value:
+             raise ValueError(f"The {key} setting cannot round-trip exactly. Export CollectiGen JSON instead.")
+         params[field] = rendered

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "journey_id": "external-evidence-import-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "This slice guards routing/closing. Existing memory-scope jobs checked;no actual slow history or full elapsed-work acceptance.",
+  "untested_states": [
+    "Actual Dataset/Ingest original entry/intake,saved effects,native/package/recovery/accessibility and independent novice acceptance;whole LRN incomplete"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Synthetic evidence source capture font",
+      "severity": "Evidence quality",
+      "disposition": "Initial fallback glyph captures excluded;existing pinned-font fixture added only to new frame tests",
+      "evidence": "captures-1retained;captures-2accepted"
+    }
+  ],
+  "source_pins": {
+    "qt_app/external_evidence_import_dialog.py": "12865403d7aa7b9aa4964abebb2e82150e13b67bc1b9f666cd83916cad6d93f0",
+    "tests/test_learning_external_evidence_import_ui.py": "a7c326e847323fdc85b7631da4d6c1a5bf864c78c16d11b9c2a2fffa8d07bc57",
+    "core/external_evidence_import.py": "5927c94008630d08fbd36cf04ff98e5ed9590eb845d7ae121a2ad73045e5bc56",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "resources/learning/bundled_topics.json": "a37f5c739f27acbe2eb4b3cb6e9c56fedf2e0f9c07ecf5d7219fb16671326ffb",
+    "qt_app/help_content.py": "22494f4a81389ad49aa4ee8d8489ccee2d90ff91e1861b455350b3ea52c29015",
+    "qt_app/learning_help_search.py": "d64fa6a4a6befc345892d2784db29fe59af96fee43108f4db2abec6af4a10d9a",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g48b-f1/captures-2/dark-evidence-summary/cancelled.png": "7016fe443209e780b533ae8df5cf96982a58f3ca90236b88629f86189f54781f",
+    ".tmp/lrn-full/g48b-f1/captures-2/dark-evidence-summary/failed.png": "7955bd766bf6393fbebb37ff2f2192d95d6b229de9cf0a37bbd25c34db8d9ef2",
+    ".tmp/lrn-full/g48b-f1/captures-2/dark-evidence-summary/invalidated.png": "f192cb87d7e7886b8b7496a9c181bdbcb33cba412a288746fa9f4f579040b45e",
+    ".tmp/lrn-full/g48b-f1/captures-2/dark-evidence-summary/pending.png": "80e8e0c29d25083f20166ef16f51503054e2559bc4a600d6709ce30910222fb1",
+    ".tmp/lrn-full/g48b-f1/captures-2/light-evidence-summary/cancelled.png": "ac3b2574cf27697c9471f5a1d5f2608d2cf26b5f8cee0f5e13cc2d37c6745676",
+    ".tmp/lrn-full/g48b-f1/captures-2/light-evidence-summary/failed.png": "ab08e66d017d950f88e7d7e35ec13a7f6d1f3e5a4ce79d4bd6313ef107e365ed",
+    ".tmp/lrn-full/g48b-f1/captures-2/light-evidence-summary/invalidated.png": "81593ad04b645c7afe0753da5d49c54529d91dc4a9f0fb18dda924cb3663f60f",
+    ".tmp/lrn-full/g48b-f1/captures-2/light-evidence-summary/pending.png": "eab560ca341dc7f4db4026efa41f3040b691eefd6219c70b6edbf9c99c29fd65"
+  },
+  "states": [
+    {
+      "name": "Evidence preview invalidated,pending,cancelled,failed with exact retained-plan context",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b-f1/captures-2/dark-evidence-summary/cancelled.png": "7016fe443209e780b533ae8df5cf96982a58f3ca90236b88629f86189f54781f",
+        ".tmp/lrn-full/g48b-f1/captures-2/dark-evidence-summary/failed.png": "7955bd766bf6393fbebb37ff2f2192d95d6b229de9cf0a37bbd25c34db8d9ef2",
+        ".tmp/lrn-full/g48b-f1/captures-2/dark-evidence-summary/invalidated.png": "f192cb87d7e7886b8b7496a9c181bdbcb33cba412a288746fa9f4f579040b45e",
+        ".tmp/lrn-full/g48b-f1/captures-2/dark-evidence-summary/pending.png": "80e8e0c29d25083f20166ef16f51503054e2559bc4a600d6709ce30910222fb1",
+        ".tmp/lrn-full/g48b-f1/captures-2/light-evidence-summary/cancelled.png": "ac3b2574cf27697c9471f5a1d5f2608d2cf26b5f8cee0f5e13cc2d37c6745676",
+        ".tmp/lrn-full/g48b-f1/captures-2/light-evidence-summary/failed.png": "ab08e66d017d950f88e7d7e35ec13a7f6d1f3e5a4ce79d4bd6313ef107e365ed",
+        ".tmp/lrn-full/g48b-f1/captures-2/light-evidence-summary/invalidated.png": "81593ad04b645c7afe0753da5d49c54529d91dc4a9f0fb18dda924cb3663f60f",
+        ".tmp/lrn-full/g48b-f1/captures-2/light-evidence-summary/pending.png": "eab560ca341dc7f4db4026efa41f3040b691eefd6219c70b6edbf9c99c29fd65"
+      },
+      "captures_inspected": true,
+      "supported_scale": "8light/dark frames;original980x720 synthetic source",
+      "answers": {
+        "purpose": "Preview only the exact selected source scope before parent intake.",
+        "terms": "Current counts differ from a retained previous completed preview.",
+        "next_action": "Build without a preview;wait while checking;review explicitly retained rows after cancellation/failure.",
+        "consequences": "Summary changes no plan,eligibility or intake decision.",
+        "progress": "Pending summary says counts are not refreshed;task sentinel proves visual state only.",
+        "completion": "Only completed preview produces current counts;preview is not saved intake.",
+        "recovery": "Previous completed rows are identified;no retry or source operation runs automatically.",
+        "primary_action": "Existing Build/Import phase styling retained.",
+        "action_placement": "Summary above exact rows;status footer and buttons stay in their original homes.",
+        "action_label_outcome": "No new action label;summary makes the previous/current distinction explicit.",
+        "action_reason": "Avoid presenting old counts as current after invalidation or incomplete preview.",
+        "secondary_distinction": "Rebuild remains separate from import;retained plan eligibility is unchanged.",
+        "keyboard_scaling": "No new controls;both themes checked within1080p source frames.",
+        "visual_clutter": "Reuse one existing summary label;no new action/status group."
+      },
+      "first_run_semantics": "Detached2image metadata and injected pending state;no source or intake",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source UI heuristic reviewer",
+    "finding": "36passing component cases and8reviewed frames qualify retained-summary source clarity only;whole journey incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G48B-F1-evidence.json": "3c3b6c1f7771962bd060940bdda56138aba5550ea4e5fb746ac9d89bfd281d96"
+    },
+    "reviewed_pins_sha256": "fc13bf7778c8c40b8de13828869e59f06688ba47b6d3f99708e7f652cbc5fe15"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g48b-f1/execution.json": "04ee0039a7fb8e4651c02d0dc760870731dab44115d341528f162a1fb6336bb7"
+  }
+}

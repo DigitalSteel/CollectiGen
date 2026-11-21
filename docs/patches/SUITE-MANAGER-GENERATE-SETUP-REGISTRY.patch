@@ -1,0 +1,58 @@
+--- a/qt_app/generation_workflow.py
++++ b/qt_app/generation_workflow.py
+@@ -46,6 +46,13 @@
+     if not root.is_absolute():
+         raise ValueError("Generation data root must be absolute.")
+     return root
++
++
++def _generation_model_registry(host):
++    """Use the same scoped registry for setup review and image planning."""
++    path = (MODEL_RESOURCES_PATH if getattr(host.state, "generation_data_root", None) is None
++            else _generation_data_root(host) / MODEL_RESOURCES_PATH.name)
++    return ModelResourceRegistry(path)
+ 
+ 
+ def _saved_runtime_connection(setup_window, data_root=None):
+@@ -482,11 +489,7 @@
+         return {"bytes": raw, "sha256": metadata["sha256"]}
+ 
+     data_root = _generation_data_root(host)
+-    registry_path = (
+-        MODEL_RESOURCES_PATH if getattr(state, "generation_data_root", None) is None
+-        else data_root / MODEL_RESOURCES_PATH.name
+-    )
+-    model_registry = ModelResourceRegistry(registry_path)
++    model_registry = _generation_model_registry(host)
+ 
+     def prepare():
+         if initial_plan is not None:
+--- a/suite_core/manager/window.py
++++ b/suite_core/manager/window.py
+@@ -1366,9 +1366,11 @@
+             if state is None or self._generation_setup_dialog is not None:
+                 return
+             from qt_app.generation_manual_setup_dialog import ManualGenerationSetupDialog
++            from qt_app.generation_workflow import _generation_model_registry
+ 
+             dialog = ManualGenerationSetupDialog(
+-                state.jobs, state.generation_data_root / "generation", parent=self,
++                state.jobs, state.generation_data_root / "generation",
++                registry=_generation_model_registry(self), parent=self,
+             )
+             if self.run_generation_setup_dialog(dialog) and dialog.saved_path is not None:
+                 self.statusBar().showMessage(
+@@ -1381,11 +1383,12 @@
+             if state is None or self._generation_setup_dialog is not None:
+                 return
+             from qt_app.generation_saved_work_dialog import SavedGenerationWorkDialog
+-            from qt_app.generation_workflow import open_generation_workspace
++            from qt_app.generation_workflow import _generation_model_registry, open_generation_workspace
+ 
+             browser = SavedGenerationWorkDialog(
+                 state.jobs, state.generation_data_root / "generation", "recipes",
+                 parent=self, selection_only=True, allow_setup_transfer=True,
++                registry=_generation_model_registry(self),
+             )
+             if not self.run_generation_setup_dialog(browser):
+                 return

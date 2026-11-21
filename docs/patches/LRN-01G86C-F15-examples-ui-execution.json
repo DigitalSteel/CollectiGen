@@ -1,0 +1,34 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "2ec7f01e682b26c270d9628d276134347eb47b086b74ec63805aa73e903ea436",
+  "runner": ".tmp/lrn-f15-examples/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/captures/dark-async/00_generated_cached_examples.png": "7146a970ef437a4380e3e5be4b2f3331804ca3a84c18a1c71e133d7ac01916f5",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/captures/dark-coordinated/00_generated_cached_examples.png": "7146a970ef437a4380e3e5be4b2f3331804ca3a84c18a1c71e133d7ac01916f5",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/captures/failure-async/00_current_query_error.png": "191482a3aae9cfe00f5dad2cfa02a400160bf5b8bd8f523bf300ae3652cc86d4",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/captures/failure-coordinated/00_current_query_error.png": "e969fecd182c62912a21972f678cf17e601f10f3977251326bef10b595c28228",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/captures/light-async/00_generated_cached_examples.png": "abe32ecb072ab13411ec94b3561871df905f8eaa1caa2768ba8b6945fbc078e5",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/captures/light-coordinated/00_generated_cached_examples.png": "abe32ecb072ab13411ec94b3561871df905f8eaa1caa2768ba8b6945fbc078e5",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/captures/proposal-meaning/00_pending_draft_guard.png": "999b2a4548c5c381b1d516ac3cb6cd46686dd28153c571ffbcb2493fcfb8f480",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/captures/unavailable/00_missing_generated_index.png": "cbebab5689c766ec6ccc4002b95b2f6214f4606bf4db816c6fc4ab6b5dcb3bde",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234318Z/captures/proposal-broader/00_pending_draft_guard.png": "948d8d6034dfe767a8871402b36ea6d3dc7c9630c7bf2a933b5d48aaca9f117c"
+  },
+  "result_pins": {
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/junit.xml": "bfe5ff332ecf1f699dfadf49a85aa81ffde282746ce60615acf0e6dd766c3ba7",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234318Z/junit.xml": "9f5df613acd1fe2b69cf3b860ca6d472de4d5df3c4f6532bfb5c37ce9fab255b"
+  },
+  "tests": [
+    "tests/test_learning_tag_examples_proposals_ui.py::test_generated_examples_are_read_only_until_explicit_gallery_action",
+    "tests/test_learning_tag_examples_proposals_ui.py::test_stale_example_delivery_does_not_touch_current_gallery",
+    "tests/test_learning_tag_examples_proposals_ui.py::test_current_example_failure_remains_explicit",
+    "tests/test_learning_tag_examples_proposals_ui.py::test_missing_index_stays_unavailable_without_dispatch",
+    "tests/test_learning_tag_examples_proposals_ui.py::test_proposal_review_requires_reading_settle_and_explicit_clean_draft",
+    "tests/test_learning_tag_examples_proposals_ui.py::test_changed_proposal_queue_does_not_emit_stale_task"
+  ],
+  "runs": [
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/run.json",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234318Z/run.json"
+  ],
+  "reuse": "15unaffected cases retained by AST/source parity; only2Broader cases rerun after visible-navigation helper correction. Prior provenance methods unchanged."
+}

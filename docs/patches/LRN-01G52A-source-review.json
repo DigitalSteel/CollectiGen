@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "journey_id": "generation-alternatives-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/generation_experiment_dialog.py": "2c96f213b6d88feb251caee34b1faf39d9fb651054a0db15223319d015c21aa0",
+    "qt_app/help_content.py": "fab6a1bd98ce4ee315c256d11d06d9ae9a9dffe01fe5ecca9c9e856d46c3da90",
+    "qt_app/learning_help_search.py": "24b67bc4251dd0d13bbc85408d33dd3310b9793d1632eecfc8e30484f655d086",
+    "resources/learning/bundled_topics.json": "046e4e8b962a0ca00ddc88645501e8cf8d9fa728efe8e4f4cc465955934636aa",
+    "tests/test_learning_category_base_discovery_ui.py": "96a33ded70e888a71cbff0811405fc8b84b1a00b894ce0e16be40e6bbe19d42e",
+    "tests/test_learning_character_tag_links_ui.py": "72e3b8c33d0721cec59b1e4a9ee11f5c0631011bbc16221f58aecf33395f1bf3",
+    "tests/test_learning_collections_ui.py": "f6d1e8db87dcca57ca27f891b80af10a2954043589290273552817ea8c115dd0",
+    "tests/test_learning_command_search_ui.py": "f19c8dbf2331b71c433db658bbd78fbcf46d82ddb1641444469c3118e6868312",
+    "tests/test_learning_component_management_ui.py": "2bb2d200624a48a7e16d9caa7a35fcd2e51504298a5963c9cc5267b165089952",
+    "tests/test_learning_conflict_authoring_ui.py": "c6f918c7ef9dafacb9c17c94ba496329767a4910de5e30043c32ce6efc5c3933",
+    "tests/test_learning_conflict_review_ui.py": "b67afa33dd263c2108fa2e1f277336f773bb04260893a604b1453af9b990744b",
+    "tests/test_learning_default_overrides_ui.py": "afa1b7efec57d38a19b21e70dfa856f22e5e0fdd7f424c38b5e805cebdadaa48",
+    "tests/test_learning_distinct_history_ui.py": "aad3c6c66e801b42c5d68e9a041f841e323c128236553b5bc37b445fa80d7c25",
+    "tests/test_learning_duplicate_review_ui.py": "d4c5818390adf8b1d37719cedca0d055d92ff16abaa1b79da69f829f14e19c32",
+    "tests/test_learning_external_evidence_import_ui.py": "4c64824b69b79be7dd86f92333b9de948aad1aa208cfff6b61c6e46442214b56",
+    "tests/test_learning_feedback_archive_ui.py": "d40301b5fe9ea32380fd0c8809ea568b9a5576c11fcc0927c6e06a6e8fcad56f",
+    "tests/test_learning_feedback_report_ui.py": "02149551eebddd81a079e8f0bf6d67adba731b5e99f462334544647a1defc098",
+    "tests/test_learning_folder_locations_ui.py": "ab5108dfa51a9815b4a3b9b56e4d8a94933b7f33c11903123c02f4ddc69e4053",
+    "tests/test_learning_gallery_options_ui.py": "78a335a8828a22469e178a2c9f780e2dd91395b37f871881906bf61e53f013f1",
+    "tests/test_learning_image_request_ui.py": "5e9dc031fef82f68212795c2d61d921165491a85fb92f55417c94fe9dd128400",
+    "tests/test_learning_image_tag_maintenance_ui.py": "016d75b20a9cd383e85a0a2ca1fb65acfa7143166a47672f09e8331a09407f13",
+    "tests/test_learning_preflight_ui.py": "c9f0cf6d41ee16904518710bb3e00c62a9a68807332f50c9466466f02527429e",
+    "tests/test_learning_projection_batch_ui.py": "f6a493d653719400d7ba521d6186675342878548fc6ebe4e43b05f9c70efc078",
+    "tests/test_learning_projection_repair_ui.py": "d81a134b72b25607eb6a2641666bc73a52baeca51e8d5589053829b7867fbf47",
+    "tests/test_learning_related_topic_repair_ui.py": "6de46cd42be05787dc990c8d311fd429dee1f69ea7d701300d31f001a19e8ce0",
+    "tests/test_learning_related_updates_ui.py": "79077b97776e63d8b3ccdc495af31996c1c0efb43c42545e5835defaa859cafd",
+    "tests/test_learning_remembered_exceptions_ui.py": "c6051767ecf12f4da05865adc950724a55c3ae7b41a1edbdd41cfd3c71559f6b",
+    "tests/test_learning_source_example_ui.py": "d78b3d2ec9d32c19f4171262d69d4239bf6f4523f4b2e19f7c8b67a2a10b8195",
+    "tests/test_learning_training_profile_manager_ui.py": "13f3eace60c6b6fe6987c7a8ecc69d04ef157b24875ea21584db8b0d18f9a716",
+    "tests/test_learning_training_txt_profile_ui.py": "b778be493db418d1d75d1c168b0e9f8acb936fc90556a04d2ad04f7dfd4d9b1c",
+    "tests/test_learning_wd_setup_choice_ui.py": "c3b7a87006639a19f9a0cdfd1908e05760b9a0987f6cc31ed4496f71a0e46110",
+    "tests/test_generation_experiment_ui.py": "7d819eb7c2e91112b174e8fef7ba5193723658e058d6d1354f1ca0758f4ec321",
+    "core/generation_experiments.py": "273475091b129964df7e84b1827f3ce32802314952464f46026bac4be7277821",
+    "core/generation_execution.py": "a77dc0dc52465421cfa574436cfdb7ab9931e97372d70e8e85a84b129cfc7b51",
+    "tests/test_generation_experiments.py": "fcf0439356745c739b93b92689c5889b3f261cc4cb565dd1e3ee286bfb491f61",
+    "tests/test_generation_alternatives_journey_ui.py": "d140f0946ab50fa36b1d68aa167bcd98aa1940fd4f23615a330a78f652c95b12",
+    "qt_app/generation_dialog.py": "4b4483a919a3c9f104133157b24bf569c1707f7116d0ebf10187f5d5f3f4da2c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "docs/LEARNING_CONTEXT_CURRENT_RECONCILIATION.json": "69ac98613ebd4c3f9fac64b4860992a871c07def75007abdf1a289537f15ac64",
+    "tests/test_learning_generation_alternatives_ui.py": "243488cd77951529891031105600f7d5fd2145a03c17927fbee01755e30927d3",
+    ".tmp/lrn-full/g52a/capture.py": "b99f20ceac4902c5fc04d6ca91da7f501df0ce3e43b8cba2edb310767fc04634"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "dark-alternatives-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/01_create_form.png": "9c4642ff1ad26e4d7d77c275587b26983b481ff5f3ecef0afe9ac465ec9a9118",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/02_help_00.png": "ebe85c229f201ea46a58243806cd5415488d3cba4f641b39968cc3f07bfd1cbb",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/02_help_01.png": "1e39d8926ddb472f78e1f8c6ead031c9a67d2cf641f09c64fbdecf3dabcc5a20",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/02_help_02.png": "54726cf8af8c11c4bccead330eedf931a38b812f5956cf1b9d6e482afd4e827a",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/02_help_03.png": "cf7780b413d137894bdacb136b1607f4617a70ea0fc204492621068db1c0588e",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/02_help_04.png": "d22cd2682cdf0ad9c041a05564d852a2aefce02f16ec351a02100568047292b4",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/02_help_05.png": "33d7969e347f0e7bcd136787ab876e66cd7436bd8f856fcc51d239dd0798b9cd",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/03_reader_00.png": "0a3ff10aabe33d0fa0815340b8511895d50e3fc3bf9d9da819452dd6dd6c7cd2",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/03_reader_01.png": "40ba8ad12f1ba852a952717cd5713acb4c4e3772f1492ff48234fc7d5dde213f",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/03_reader_02.png": "eadb9670aa91a72aac1d19edc842fba71079fef67aba19040cec488fcf25d2f1",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/03_reader_03.png": "8521b1e3fdc31025e542464236eb6cc50f0c3a0b2adb015229a6d294fd003be4",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/03_reader_04.png": "35b66639805d3aa256915f826359418bb1ca5ca5fe77e393103603047c6c3072",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/03_reader_05.png": "f8624fbdf1d9ef44dbb98813968b2b1d457dd6eb1f2278db95ad09071b661d00",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/03_reader_06.png": "4711a58b891e92dcf77ae78aedbe34c047e275773e526e3bea1a7a802bdbd59c",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/03_reader_07.png": "707f6d7f68ecce912cc6e9c6e020479e266f5495f012bc3327a74f82485c0877",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/03_reader_08.png": "e6226a87815550e2b273c611961eec03e6aaf215e35e5c2d9f2471860714714a",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/03_reader_09.png": "3a2148ca791f6430b7de6ddbfdc2fb42cc7f51e671e0578f1ba89b09a56900d7",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/03_reader_10.png": "0a5c64f29fc81af7e9ba27f428e613e21cf989132ff1cba723adf5b47159de15",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/04_two_setting_grid.png": "9c46a89db87404929c67ba2617db6917cba552f31a960f3ddf594b4aa7972602",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-guide/05_two_setting_form_bottom.png": "9c46a89db87404929c67ba2617db6917cba552f31a960f3ddf594b4aa7972602"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except light-only controlled cancel and persistence fault",
+      "answers": {
+        "purpose": "Review a bounded saved candidate group before checking,starting or handing off results.",
+        "terms": "Create versus opened group,two-setting grid,draft-first,Favorite,readiness and submission are distinct.",
+        "next_action": "Review grid/candidate content;finish reading then deliberately retry the intended action.",
+        "consequences": "Help/notes do not check or submit candidates. Only explicit synthetic group and note files persisted.",
+        "progress": "Held Help search shows local scope,Elapsed1s and unknown-total activity. Group IO uses queued synthetic jobs;fake job cancellation capture is availability evidence only.",
+        "completion": "Canonical temporary group/favorite save and readback after explicit retry;not generated-image completion.",
+        "recovery": "Failed note restores Favorite checkbox to current group model and refuses Hide;failed group save retains previous group/file;stale pointer rejected. No replay.",
+        "primary_action": "Existing Create Candidate Group or review-and-check flow;Help secondary.",
+        "action_placement": "Help beside introduction;existing Create/Review tabs,group controls and fixed footer remain.",
+        "action_label_outcome": "Create saves candidate requests;Favorite saves preference;Check/Generate/Finish are distinct deliberate intents.",
+        "action_reason": "Content-safety review and authorization remain separate;source fixture has no real result/model.",
+        "secondary_distinction": "Pause/Cancel/shutdown and accepted sequence remain independent of reading;ordinary editing/selection are not frozen.",
+        "keyboard_scaling": "F1,Find,scroll,Return and actual Space itemChanged at Windows1920x1080logical/DPR2/SegoeUI10;dark/light;general font/accessibility unqualified.",
+        "visual_clutter": "Single secondary Help retains mature shared reader controls. Library preview remains short and broader default/review hierarchy needs full-H/UI-06 novice acceptance;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Source-free owner,explicit isolated root/profile,canonical service constructor path only with operational methods forbidden. Visible controls and injected guard/fault/mock job states remain component evidence,not original-entry/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/real service/coordinator/native/package/independent novice evidence open;Library preview/default hierarchy stays full-H/UI-06."
+      ]
+    },
+    {
+      "name": "dark-alternatives-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-note/01_failed_note_restores_checkbox_holds_hide.png": "c87b331c929b72bf9e5c2416a387914f6690d6375721b1dd54644faaed60b2e1",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-note/02_deliberate_favorite_saved_readback.png": "a547c300cab86f5f4bcca3340f306c856b930cff0de9dc6b2582e403316cc28d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except light-only controlled cancel and persistence fault",
+      "answers": {
+        "purpose": "Review a bounded saved candidate group before checking,starting or handing off results.",
+        "terms": "Create versus opened group,two-setting grid,draft-first,Favorite,readiness and submission are distinct.",
+        "next_action": "Review grid/candidate content;finish reading then deliberately retry the intended action.",
+        "consequences": "Help/notes do not check or submit candidates. Only explicit synthetic group and note files persisted.",
+        "progress": "Held Help search shows local scope,Elapsed1s and unknown-total activity. Group IO uses queued synthetic jobs;fake job cancellation capture is availability evidence only.",
+        "completion": "Canonical temporary group/favorite save and readback after explicit retry;not generated-image completion.",
+        "recovery": "Failed note restores Favorite checkbox to current group model and refuses Hide;failed group save retains previous group/file;stale pointer rejected. No replay.",
+        "primary_action": "Existing Create Candidate Group or review-and-check flow;Help secondary.",
+        "action_placement": "Help beside introduction;existing Create/Review tabs,group controls and fixed footer remain.",
+        "action_label_outcome": "Create saves candidate requests;Favorite saves preference;Check/Generate/Finish are distinct deliberate intents.",
+        "action_reason": "Content-safety review and authorization remain separate;source fixture has no real result/model.",
+        "secondary_distinction": "Pause/Cancel/shutdown and accepted sequence remain independent of reading;ordinary editing/selection are not frozen.",
+        "keyboard_scaling": "F1,Find,scroll,Return and actual Space itemChanged at Windows1920x1080logical/DPR2/SegoeUI10;dark/light;general font/accessibility unqualified.",
+        "visual_clutter": "Single secondary Help retains mature shared reader controls. Library preview remains short and broader default/review hierarchy needs full-H/UI-06 novice acceptance;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Source-free owner,explicit isolated root/profile,canonical service constructor path only with operational methods forbidden. Visible controls and injected guard/fault/mock job states remain component evidence,not original-entry/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/real service/coordinator/native/package/independent novice evidence open;Library preview/default hierarchy stays full-H/UI-06."
+      ]
+    },
+    {
+      "name": "dark-alternatives-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-search/01_waiting_search.png": "0c9b846b564ea77c7a9863871ec3bdf1310208700be7df3e5d530b7e8de3808f",
+        ".tmp/lrn-full/g52a/visual01/captures/dark-alternatives-search/02_deliberate_group_saved_readback.png": "80451469d671cc8e0e4aaa520d198de73346e9865703b93db21114815c6c8509"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except light-only controlled cancel and persistence fault",
+      "answers": {
+        "purpose": "Review a bounded saved candidate group before checking,starting or handing off results.",
+        "terms": "Create versus opened group,two-setting grid,draft-first,Favorite,readiness and submission are distinct.",
+        "next_action": "Review grid/candidate content;finish reading then deliberately retry the intended action.",
+        "consequences": "Help/notes do not check or submit candidates. Only explicit synthetic group and note files persisted.",
+        "progress": "Held Help search shows local scope,Elapsed1s and unknown-total activity. Group IO uses queued synthetic jobs;fake job cancellation capture is availability evidence only.",
+        "completion": "Canonical temporary group/favorite save and readback after explicit retry;not generated-image completion.",
+        "recovery": "Failed note restores Favorite checkbox to current group model and refuses Hide;failed group save retains previous group/file;stale pointer rejected. No replay.",
+        "primary_action": "Existing Create Candidate Group or review-and-check flow;Help secondary.",
+        "action_placement": "Help beside introduction;existing Create/Review tabs,group controls and fixed footer remain.",
+        "action_label_outcome": "Create saves candidate requests;Favorite saves preference;Check/Generate/Finish are distinct deliberate intents.",
+        "action_reason": "Content-safety review and authorization remain separate;source fixture has no real result/model.",
+        "secondary_distinction": "Pause/Cancel/shutdown and accepted sequence remain independent of reading;ordinary editing/selection are not frozen.",
+        "keyboard_scaling": "F1,Find,scroll,Return and actual Space itemChanged at Windows1920x1080logical/DPR2/SegoeUI10;dark/light;general font/accessibility unqualified.",
+        "visual_clutter": "Single secondary Help retains mature shared reader controls. Library preview remains short and broader default/review hierarchy needs full-H/UI-06 novice acceptance;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Source-free owner,explicit isolated root/profile,canonical service constructor path only with operational methods forbidden. Visible controls and injected guard/fault/mock job states remain component evidence,not original-entry/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/real service/coordinator/native/package/independent novice evidence open;Library preview/default hierarchy stays full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-alternatives-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/01_create_form.png": "9eab73a644047ddad633a53c6703a6bc7a51d3ba70905010901b4e08bcf9ae5b",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/02_help_00.png": "c8150702348c97d5aacf5bdf3c272ac0814e2e73cacdad67247c732833602b06",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/02_help_01.png": "f93aa7a58466aa1200026dc41b9fe426a9418095da7395c1c44f6528f6f350d0",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/02_help_02.png": "6a0d0fd3c843a8656e837be884a0a00b6035e22274e54d09bdcb4dd5e9956a76",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/02_help_03.png": "5dcd2380e3d909231ff876f867a65b1283f2906a25291813ee24f265c0f9ab41",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/02_help_04.png": "800028ff83544f61a10874800ba638199b5565a0408ef5af699980ee22e55f32",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/02_help_05.png": "a3b80d9742a0fbb0b2e929f760089d2f0074c330f7728c0abbec614ce864c0d2",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/03_reader_00.png": "41cdd8cd939e8dda8629edf0f68e4676bbbf470c5a9d1d7a6d6322365152d302",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/03_reader_01.png": "67712102915ee7da7a7de0d14cb8315208a1766da95f03b35b121e5b2cc78913",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/03_reader_02.png": "132409a9fd3139776c4ba5ffcdf95a7acb553f88761cc7ea5b3c5fb7f43fccc7",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/03_reader_03.png": "4f830cc1250829e24ab689a23b0e9bfc696017deda8f4e28598652e986c63609",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/03_reader_04.png": "ec82f640b913d2792e2bd2b22a154bd13a0d93c3de11b5589a22edad87fb2cdc",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/03_reader_05.png": "abc9d330b674253fbd0121aa4a4052788811711fd41f4fde52e57703352d63b8",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/03_reader_06.png": "b73582b7c0af1bc978dfed80d4a8b0dffdee05cbd8aa9b47a186525be68b7344",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/03_reader_07.png": "38ac391b78e6362d913e05fea8c60d62c5663295672c6f9c4a36117bbc84108f",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/03_reader_08.png": "851cae843c6694e90d73afa89985aab14184b14371dadb985729a6df21b3ebe3",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/03_reader_09.png": "047667c6be73056ac3f71a6aa974b789379289a1a6c6145bd1c6253bd68ed160",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/03_reader_10.png": "42a7510c5bdf32163319459802c2eaba99efa48a313dfaa1f61d0ff105b762a4",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/04_two_setting_grid.png": "de59292808e3866db6d63fce46cfe099095a954a2d14318cc376aeec22d2a7d6",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-guide/05_two_setting_form_bottom.png": "de59292808e3866db6d63fce46cfe099095a954a2d14318cc376aeec22d2a7d6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except light-only controlled cancel and persistence fault",
+      "answers": {
+        "purpose": "Review a bounded saved candidate group before checking,starting or handing off results.",
+        "terms": "Create versus opened group,two-setting grid,draft-first,Favorite,readiness and submission are distinct.",
+        "next_action": "Review grid/candidate content;finish reading then deliberately retry the intended action.",
+        "consequences": "Help/notes do not check or submit candidates. Only explicit synthetic group and note files persisted.",
+        "progress": "Held Help search shows local scope,Elapsed1s and unknown-total activity. Group IO uses queued synthetic jobs;fake job cancellation capture is availability evidence only.",
+        "completion": "Canonical temporary group/favorite save and readback after explicit retry;not generated-image completion.",
+        "recovery": "Failed note restores Favorite checkbox to current group model and refuses Hide;failed group save retains previous group/file;stale pointer rejected. No replay.",
+        "primary_action": "Existing Create Candidate Group or review-and-check flow;Help secondary.",
+        "action_placement": "Help beside introduction;existing Create/Review tabs,group controls and fixed footer remain.",
+        "action_label_outcome": "Create saves candidate requests;Favorite saves preference;Check/Generate/Finish are distinct deliberate intents.",
+        "action_reason": "Content-safety review and authorization remain separate;source fixture has no real result/model.",
+        "secondary_distinction": "Pause/Cancel/shutdown and accepted sequence remain independent of reading;ordinary editing/selection are not frozen.",
+        "keyboard_scaling": "F1,Find,scroll,Return and actual Space itemChanged at Windows1920x1080logical/DPR2/SegoeUI10;dark/light;general font/accessibility unqualified.",
+        "visual_clutter": "Single secondary Help retains mature shared reader controls. Library preview remains short and broader default/review hierarchy needs full-H/UI-06 novice acceptance;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Source-free owner,explicit isolated root/profile,canonical service constructor path only with operational methods forbidden. Visible controls and injected guard/fault/mock job states remain component evidence,not original-entry/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/real service/coordinator/native/package/independent novice evidence open;Library preview/default hierarchy stays full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-alternatives-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-note/01_failed_note_restores_checkbox_holds_hide.png": "c87a8b8bac1cb714c56379ae2f4a4b504ba58d7ecb0573ade4737b2153394263",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-note/02_deliberate_favorite_saved_readback.png": "ffc5db8e88841384719545d7972134f5a14a8a5a4b8758d2d0777593b1f5ce6d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except light-only controlled cancel and persistence fault",
+      "answers": {
+        "purpose": "Review a bounded saved candidate group before checking,starting or handing off results.",
+        "terms": "Create versus opened group,two-setting grid,draft-first,Favorite,readiness and submission are distinct.",
+        "next_action": "Review grid/candidate content;finish reading then deliberately retry the intended action.",
+        "consequences": "Help/notes do not check or submit candidates. Only explicit synthetic group and note files persisted.",
+        "progress": "Held Help search shows local scope,Elapsed1s and unknown-total activity. Group IO uses queued synthetic jobs;fake job cancellation capture is availability evidence only.",
+        "completion": "Canonical temporary group/favorite save and readback after explicit retry;not generated-image completion.",
+        "recovery": "Failed note restores Favorite checkbox to current group model and refuses Hide;failed group save retains previous group/file;stale pointer rejected. No replay.",
+        "primary_action": "Existing Create Candidate Group or review-and-check flow;Help secondary.",
+        "action_placement": "Help beside introduction;existing Create/Review tabs,group controls and fixed footer remain.",
+        "action_label_outcome": "Create saves candidate requests;Favorite saves preference;Check/Generate/Finish are distinct deliberate intents.",
+        "action_reason": "Content-safety review and authorization remain separate;source fixture has no real result/model.",
+        "secondary_distinction": "Pause/Cancel/shutdown and accepted sequence remain independent of reading;ordinary editing/selection are not frozen.",
+        "keyboard_scaling": "F1,Find,scroll,Return and actual Space itemChanged at Windows1920x1080logical/DPR2/SegoeUI10;dark/light;general font/accessibility unqualified.",
+        "visual_clutter": "Single secondary Help retains mature shared reader controls. Library preview remains short and broader default/review hierarchy needs full-H/UI-06 novice acceptance;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Source-free owner,explicit isolated root/profile,canonical service constructor path only with operational methods forbidden. Visible controls and injected guard/fault/mock job states remain component evidence,not original-entry/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/real service/coordinator/native/package/independent novice evidence open;Library preview/default hierarchy stays full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-alternatives-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-search/01_waiting_search.png": "f5043628a44ea14ebbe5f1275521dcc3af028d06106dcb54964ebd159bc0c5a2",
+        ".tmp/lrn-full/g52a/visual01/captures/light-alternatives-search/02_deliberate_group_saved_readback.png": "2d3b9da36df1a2467306d7c0cd7af86e5028de4879318e58b7f86fd82dfa8128"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except light-only controlled cancel and persistence fault",
+      "answers": {
+        "purpose": "Review a bounded saved candidate group before checking,starting or handing off results.",
+        "terms": "Create versus opened group,two-setting grid,draft-first,Favorite,readiness and submission are distinct.",
+        "next_action": "Review grid/candidate content;finish reading then deliberately retry the intended action.",
+        "consequences": "Help/notes do not check or submit candidates. Only explicit synthetic group and note files persisted.",
+        "progress": "Held Help search shows local scope,Elapsed1s and unknown-total activity. Group IO uses queued synthetic jobs;fake job cancellation capture is availability evidence only.",
+        "completion": "Canonical temporary group/favorite save and readback after explicit retry;not generated-image completion.",
+        "recovery": "Failed note restores Favorite checkbox to current group model and refuses Hide;failed group save retains previous group/file;stale pointer rejected. No replay.",
+        "primary_action": "Existing Create Candidate Group or review-and-check flow;Help secondary.",
+        "action_placement": "Help beside introduction;existing Create/Review tabs,group controls and fixed footer remain.",
+        "action_label_outcome": "Create saves candidate requests;Favorite saves preference;Check/Generate/Finish are distinct deliberate intents.",
+        "action_reason": "Content-safety review and authorization remain separate;source fixture has no real result/model.",
+        "secondary_distinction": "Pause/Cancel/shutdown and accepted sequence remain independent of reading;ordinary editing/selection are not frozen.",
+        "keyboard_scaling": "F1,Find,scroll,Return and actual Space itemChanged at Windows1920x1080logical/DPR2/SegoeUI10;dark/light;general font/accessibility unqualified.",
+        "visual_clutter": "Single secondary Help retains mature shared reader controls. Library preview remains short and broader default/review hierarchy needs full-H/UI-06 novice acceptance;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Source-free owner,explicit isolated root/profile,canonical service constructor path only with operational methods forbidden. Visible controls and injected guard/fault/mock job states remain component evidence,not original-entry/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/real service/coordinator/native/package/independent novice evidence open;Library preview/default hierarchy stays full-H/UI-06."
+      ]
+    },
+    {
+      "name": "alternatives-cancel",
+      "capture_pins": {
+        ".tmp/lrn-full/g52a/visual01/captures/alternatives-cancel/01_controlled_cancel_available_while_reading.png": "9d411477415fed6d0e1b83daa76edee20ed2c8946f0d767c5f7ec17d0291931f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except light-only controlled cancel and persistence fault",
+      "answers": {
+        "purpose": "Review a bounded saved candidate group before checking,starting or handing off results.",
+        "terms": "Create versus opened group,two-setting grid,draft-first,Favorite,readiness and submission are distinct.",
+        "next_action": "Review grid/candidate content;finish reading then deliberately retry the intended action.",
+        "consequences": "Help/notes do not check or submit candidates. Only explicit synthetic group and note files persisted.",
+        "progress": "Held Help search shows local scope,Elapsed1s and unknown-total activity. Group IO uses queued synthetic jobs;fake job cancellation capture is availability evidence only.",
+        "completion": "Canonical temporary group/favorite save and readback after explicit retry;not generated-image completion.",
+        "recovery": "Failed note restores Favorite checkbox to current group model and refuses Hide;failed group save retains previous group/file;stale pointer rejected. No replay.",
+        "primary_action": "Existing Create Candidate Group or review-and-check flow;Help secondary.",
+        "action_placement": "Help beside introduction;existing Create/Review tabs,group controls and fixed footer remain.",
+        "action_label_outcome": "Create saves candidate requests;Favorite saves preference;Check/Generate/Finish are distinct deliberate intents.",
+        "action_reason": "Content-safety review and authorization remain separate;source fixture has no real result/model.",
+        "secondary_distinction": "Pause/Cancel/shutdown and accepted sequence remain independent of reading;ordinary editing/selection are not frozen.",
+        "keyboard_scaling": "F1,Find,scroll,Return and actual Space itemChanged at Windows1920x1080logical/DPR2/SegoeUI10;dark/light;general font/accessibility unqualified.",
+        "visual_clutter": "Single secondary Help retains mature shared reader controls. Library preview remains short and broader default/review hierarchy needs full-H/UI-06 novice acceptance;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Source-free owner,explicit isolated root/profile,canonical service constructor path only with operational methods forbidden. Visible controls and injected guard/fault/mock job states remain component evidence,not original-entry/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/real service/coordinator/native/package/independent novice evidence open;Library preview/default hierarchy stays full-H/UI-06."
+      ]
+    },
+    {
+      "name": "alternatives-save-failure",
+      "capture_pins": {
+        ".tmp/lrn-full/g52a/visual01/captures/alternatives-save-failure/01_previous_group_retained.png": "a700a8a63595f130f791152c4d204c737a4c2e50702e1396f4b83456aedbf5ed",
+        ".tmp/lrn-full/g52a/visual01/captures/alternatives-save-failure/02_deliberate_new_group_saved.png": "724bf0d6eccbf542a9de9fff9fa855e37c9a73a32fe3d4c17c5f3d3aebe04e3a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except light-only controlled cancel and persistence fault",
+      "answers": {
+        "purpose": "Review a bounded saved candidate group before checking,starting or handing off results.",
+        "terms": "Create versus opened group,two-setting grid,draft-first,Favorite,readiness and submission are distinct.",
+        "next_action": "Review grid/candidate content;finish reading then deliberately retry the intended action.",
+        "consequences": "Help/notes do not check or submit candidates. Only explicit synthetic group and note files persisted.",
+        "progress": "Held Help search shows local scope,Elapsed1s and unknown-total activity. Group IO uses queued synthetic jobs;fake job cancellation capture is availability evidence only.",
+        "completion": "Canonical temporary group/favorite save and readback after explicit retry;not generated-image completion.",
+        "recovery": "Failed note restores Favorite checkbox to current group model and refuses Hide;failed group save retains previous group/file;stale pointer rejected. No replay.",
+        "primary_action": "Existing Create Candidate Group or review-and-check flow;Help secondary.",
+        "action_placement": "Help beside introduction;existing Create/Review tabs,group controls and fixed footer remain.",
+        "action_label_outcome": "Create saves candidate requests;Favorite saves preference;Check/Generate/Finish are distinct deliberate intents.",
+        "action_reason": "Content-safety review and authorization remain separate;source fixture has no real result/model.",
+        "secondary_distinction": "Pause/Cancel/shutdown and accepted sequence remain independent of reading;ordinary editing/selection are not frozen.",
+        "keyboard_scaling": "F1,Find,scroll,Return and actual Space itemChanged at Windows1920x1080logical/DPR2/SegoeUI10;dark/light;general font/accessibility unqualified.",
+        "visual_clutter": "Single secondary Help retains mature shared reader controls. Library preview remains short and broader default/review hierarchy needs full-H/UI-06 novice acceptance;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Source-free owner,explicit isolated root/profile,canonical service constructor path only with operational methods forbidden. Visible controls and injected guard/fault/mock job states remain component evidence,not original-entry/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/real service/coordinator/native/package/independent novice evidence open;Library preview/default hierarchy stays full-H/UI-06."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-alternatives-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Held Help worker with local scope,Elapsed1s and active unknown-total bar;group Create refuses;cancel/drain,no replay,explicit retry saves.",
+      "phase_scope_before_wait": "Search local Help/All local guides published before hold.",
+      "elapsed_evidence": "1100ms deliberate hold with monotonic Elapsed1s assertion.",
+      "activity_evidence": "Existing active indeterminate indicator;no invented total.",
+      "responsiveness": "tests/test_learning_generation_alternatives_ui.py::test_delayed_help_search_refuses_group_creation_until_retry",
+      "cancellation": "tests/test_learning_generation_alternatives_ui.py::test_delayed_help_search_refuses_group_creation_until_retry",
+      "failure_retry": "tests/test_learning_generation_alternatives_ui.py::test_delayed_help_search_refuses_group_creation_until_retry",
+      "completion": "tests/test_learning_generation_alternatives_ui.py::test_delayed_help_search_refuses_group_creation_until_retry"
+    },
+    {
+      "name": "light-alternatives-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Held Help worker with local scope,Elapsed1s and active unknown-total bar;group Create refuses;cancel/drain,no replay,explicit retry saves.",
+      "phase_scope_before_wait": "Search local Help/All local guides published before hold.",
+      "elapsed_evidence": "1100ms deliberate hold with monotonic Elapsed1s assertion.",
+      "activity_evidence": "Existing active indeterminate indicator;no invented total.",
+      "responsiveness": "tests/test_learning_generation_alternatives_ui.py::test_delayed_help_search_refuses_group_creation_until_retry",
+      "cancellation": "tests/test_learning_generation_alternatives_ui.py::test_delayed_help_search_refuses_group_creation_until_retry",
+      "failure_retry": "tests/test_learning_generation_alternatives_ui.py::test_delayed_help_search_refuses_group_creation_until_retry",
+      "completion": "tests/test_learning_generation_alternatives_ui.py::test_delayed_help_search_refuses_group_creation_until_retry"
+    }
+  ],
+  "untested_states": [
+    "Original Generate/Image Request entry,native/package/hardware/global recovery,independent novice/font/accessibility",
+    "Actual adapter/model/readiness/generation/results/receipt recovery/child handoffs and real cancellation/drain/progress",
+    "Real coordinator-delayed group IO/close-drain;queued synthetic group IO and fake active-job identity only"
+  ],
+  "unique_focused_cases": 82,
+  "retained_files": {
+    ".tmp/lrn-full/g52a/frozen.json": "a0e7550782d17ff6d41608d1181fcb505c71a91b0261a5109533ccd9c21c84fb",
+    ".tmp/lrn-full/g52a/final-focused-02.xml": "6400d8747d5f7a1b8293203fd97896fb7ad7132783f3912af011e2b766f75811",
+    ".tmp/lrn-full/g52a/bridge-before.xml": "b432cb027cff2696cd2ab1037acff747a01e7c99fb0bf84e6e45a0eedb191e17",
+    ".tmp/lrn-full/g52a/source-proof.json": "a2dd3550db0974f29a0e0a4d9bcccbb4957f03e727aa302035fb692f4a531edf",
+    ".tmp/lrn-full/g52a/recovery.json": "9e4654c9b64f39c2912a28d0d96ba0c469833d9a06ed6dd054b3c32e0a364746",
+    ".tmp/lrn-full/g52a/visual01/RESULT.json": "9641d98b6b1d4db0a70a487411e55c5d97b87445004bedd6c23b7fe6da73e79d"
+  },
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "existing evidence limitation",
+      "screen": "Shared Library preview and alternatives Review/footer",
+      "evidence": "All51captures inspected in nine contact sheets. Library preview is short,full reader separate;mock job witness has pending rows with fake active sentinel.",
+      "disposition": "Keep full-H/novice/default hierarchy incomplete. Mock active-job witness qualifies controls availability only,not real progress coherence. No broad styling or lifecycle rewrite."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g52a/execution.json": "8bc07eced6a01dd5f5a2eab587d6feb089050af337ba069c7eb61c842bbd2eeb"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "51captures/8Windows cases inspected;82unique focused passes. Exact frozen guide and15scoped boundaries source-verified;canonical temporary group save/readback/fault/stale and actual Favorite signal rollback verified. Full original/native/package/real service/coordinator/novice acceptance incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/g52a/visual01/RESULT.json": "9641d98b6b1d4db0a70a487411e55c5d97b87445004bedd6c23b7fe6da73e79d"
+    },
+    "reviewed_pins_sha256": "a31f396b342ceefc125856138f2e499b632862770f2da741f84bc09b5bca2f74"
+  }
+}

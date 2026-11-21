@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "image-review-specific-detail",
+  "source_pins": {
+    ".tmp/global-close-custody/component-tree/qt_app/main_window.py": "2a64392140a48addd567059982afbc4f20aa6c7e948e0f52c7a61a6064c22381",
+    ".tmp/global-close-custody/component-tree/tests/test_global_close_drain_custody.py": "fe525aad808b6aa7f4bacfc1dcb8808a74d47fb1ed33bb8861eef5e291d99bf9",
+    ".tmp/global-close-custody/validate_final.py": "4db502491008c04a738f1d02361141c76a2abbfd43e5e23e559422aa3adeb030",
+    "tests/test_global_close_drain_custody.py": "fe525aad808b6aa7f4bacfc1dcb8808a74d47fb1ed33bb8861eef5e291d99bf9"
+  },
+  "artifact_pins": {
+    ".tmp/global-close-custody/final-validation-20261103T031152Z/captures/dark/00_close_drain_refusal.png": "9202158d3aacd70accd0fc0202a3560e4a3fd5f85a5bd5ada91f1905228653b5",
+    ".tmp/global-close-custody/final-validation-20261103T031152Z/captures/light/00_close_drain_refusal.png": "4ebff2070ac1ced9344d57ba2d58d4422843a91b0ebe7ae5c9cdb5388d398c29"
+  },
+  "states": [
+    {
+      "name": "Refused final Close warning",
+      "capture_pins": {
+        ".tmp/global-close-custody/final-validation-20261103T031152Z/captures/dark/00_close_drain_refusal.png": "9202158d3aacd70accd0fc0202a3560e4a3fd5f85a5bd5ada91f1905228653b5",
+        ".tmp/global-close-custody/final-validation-20261103T031152Z/captures/light/00_close_drain_refusal.png": "4ebff2070ac1ced9344d57ba2d58d4422843a91b0ebe7ae5c9cdb5388d398c29"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Generated stock warning,light/dark; not full-shell1080p",
+      "answers": {
+        "purpose": "Retain pending owners while incomplete global Close is refused.",
+        "terms": "Background work must finish closing before the window closes.",
+        "consequences": "Refusal retains callbacks and queued requests; no automatic retry.",
+        "next_action": "Acknowledge OK and deliberately try Close after drain.",
+        "progress": "Existing final drain; generated fake result, no real timing qualification.",
+        "completion": "False stays open; True deliberate retry closes and cleans once.",
+        "recovery": "Preserve owner identities on refusal; no actual recovery operation.",
+        "primary_action": "OK acknowledges the warning.",
+        "action_placement": "Stock modal action area.",
+        "action_label_outcome": "OK dismisses explanation and does not claim shutdown success.",
+        "action_reason": "Explain refusal and next action using existing warning.",
+        "secondary_distinction": "No extra actions; existing owner controls unchanged.",
+        "keyboard_scaling": "Generated light/dark small warning; full1080p/DPI/AT not qualified.",
+        "visual_clutter": "One stock explanation; no new command."
+      },
+      "first_run_semantics": "Exact caller AST on generated QWidget with inert owner doubles; coordinator heuristic only.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "No new delayed operation; real drain excluded. Fake drain returns bounded outcomes.",
+  "untested_states": [
+    "Original MainWindow/Root entry and actual editor/job/reader drain or physical retirement",
+    "Full-shell1080p/native focus/DPI/AT and independent novice acceptance",
+    "Deployment/runtime rollback/package/privacy/export/CI; C3A blocked and fixtures untouched"
+  ],
+  "status": "partial",
+  "execution_pins": {
+    "docs/patches/FLOW-04B1R2B2QO1-ui-execution.json": "ea3f927da793760e3257cd9aac1f542dbc150705b9c3fc3d23ba0116d753fd85"
+  },
+  "acceptance_finding": {
+    "kind": "independent_review",
+    "reviewer": "Coordinator heuristic; no independent novice study",
+    "finding": "Refusal explains retained window and deliberate next action; actual/native parent acceptance stays incomplete.",
+    "report_pins": {
+      "docs/REFINEMENT_GLOBAL_CLOSE_CUSTODY.md": "cc5fb941b7c70aee48c16d7444871e34d00bee3308c52beebff950d1125fc225"
+    },
+    "reviewed_pins_sha256": "0cd4c68bf72e1946363adc9544d623b7c42aa13bd0cc2987426b0c62a77bbda1"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "SUITE-06U2C2",
+  "phase": "Plan",
+  "status": "done_plan_only",
+  "baseline": "cf995b40c45a7d397f8425d96b712b4bc6ab49bb",
+  "deliverable": "docs/READER_CONTENT_WORKSPACE_CLARITY_PLAN.md",
+  "ownership": "Single primary; sole active repository chat observed; public tracked source clean; private divergent runtime preserved.",
+  "source_pins": {
+    "suite_core/encyclopedia/catalog_ui.py": "cbe02f9bec2a0efb2d7f6a9dd5d2a0598071d08756b5f342ccb423c60ee3282c",
+    "suite_core/manager/tag_database_ui.py": "c17a4631e0522ea9be2f3cba5db5b5b43b9f513f38c32db1616258c5feeccc94",
+    "suite_core/manager/tag_database_controller.py": "b2f71db97bd4d556226c5a22916d55a8db20f9344d0ff95cd4315abe04496202",
+    "suite_core/manager/window.py": "32db432e47c09e1da23038909d78cfe193794447862d033d25394d5f36371358",
+    "suite_core/manager/tag_entry_recovery.py": "8caf43f70a6e16b7031f5e58b56743f49d0d61a6347e321623a3e03a60932e2d",
+    "suite_core/manager/ui_cards.py": "043e79b9c86c3ec1e837a3f2e298a3a0543e2ba11b585d03ed0eed6fe1bfba38",
+    "suite_core/tests/test_tag_database_context.py": "08a16ceb4ae9fccc521565cb5d5cc303a664aef56ab3fe23116952df14ba731e",
+    "suite_core/tests/test_tag_database_apply_delivery.py": "e7aefe647f0145d566653f34807a6d7bd082f5618faadbdea09dbbf7f4e619dc",
+    "tests/test_encyclopedia_catalog_creation_ui.py": "904bcc9abcb08739b6f3c62bb0916f1eddaaf0733738ffcc2e23b05f3402827e"
+  },
+  "capture_pins": {
+    ".tmp/suite06u2c1-20261027/loaded-qualified/light-1280/review-open.png": "01aebddcf7a3e5099baf95ac4d38932ec45337e76148d039894fe4d30c89c22a"
+  },
+  "inspection": {
+    "level": "retained source capture",
+    "method": "reviewer_heuristic",
+    "screen": "Review optional Tag content / no review connection",
+    "finding": "Reader view and review connection are separate; generic Databases framing plus dormant Apply/recovery groups obscure the original catalog choices.",
+    "authority": "No forbidden write observed. Reader selection must not silently become an import connection.",
+    "disposition": "Reader-specific entry presentation child; no shared controller change."
+  },
+  "deduplication": "Preserve settled SUITE-05I/I1 context/draft disclosure, F fixed actions, G1 feedback/guards and L3 fit/reveal. No reorder/wizard rewrite.",
+  "reuse": "Existing TagDatabasePane, controller, selectors, disclosure, scroll/fixed footer and Reader opt-in lifetime. Optional additive Reader context with unchanged Manager/recovery default.",
+  "next": {
+    "id": "SUITE-06U2C2A",
+    "phase": "Implement",
+    "owned": [
+      "suite_core/encyclopedia/catalog_ui.py",
+      "suite_core/manager/tag_database_ui.py",
+      "tests/test_encyclopedia_catalog_creation_ui.py",
+      "suite_core/tests/test_tag_database_context.py",
+      "suite_core/encyclopedia/WHATS_NEW.md"
+    ],
+    "outcome": "Reader-specific scope wording and safe no-connection density reduction; keep meaningful review/recovery and live status/Close reachable; initial stock geometry bounded to owning work area.",
+    "gates": "Source controls/keyboard and both theme/work-area checks; no implicit connection/acquisition/write; default Manager/entry recovery and existing connected guards retained; scoped UI receipt."
+  },
+  "journey": "standalone-encyclopedia-content-download-import",
+  "regression_journey": "manager-tag-database-review",
+  "geometry_limit": "Retained C1 dialog was resized by harness. Default1000x740 has not been qualified for small owning work area; require initial pre-resize proof in implementation, without claiming offscreen is native acceptance.",
+  "update_check": "up_to_date26.1021.31345 build21828",
+  "limits": [
+    "No implementation or new application check",
+    "No acquisition/deployment/build/public push",
+    "No new native/package or whole-workflow acceptance"
+  ]
+}

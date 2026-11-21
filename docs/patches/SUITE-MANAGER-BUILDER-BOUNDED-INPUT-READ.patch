@@ -1,0 +1,18 @@
+--- a/tools/build_manager_distribution.py
++++ b/tools/build_manager_distribution.py
+@@ -54,9 +54,12 @@
+ 
+ def read(path):
+     path = unredirected(path)
+-    require(path.is_file() and path.stat().st_size <= MAX_FILE, 'bounded_input_required')
+-    raw = path.read_bytes()
+-    require(len(raw) <= MAX_FILE, 'bounded_input_required')
++    require(path.is_file(), 'bounded_input_required')
++    size = path.stat().st_size
++    require(size <= MAX_FILE, 'bounded_input_required')
++    with path.open('rb') as stream:
++        raw = stream.read(size + 1)
++    require(len(raw) == size, 'changed_input_size')
+     return raw
+ 
+ 

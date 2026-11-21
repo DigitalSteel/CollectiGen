@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01H8B",
+  "base": "efa43835e4c8ccad65f189174dd518b5d3f971f9",
+  "previous_cohort_revision": "55",
+  "cohort_revision": "56",
+  "records": {
+    "learning:conflict-authoring": {
+      "context": "conflict-authoring",
+      "constant": "CONFLICT_AUTHORING_HELP",
+      "previous_revision": "1",
+      "revision": "2",
+      "addition": "\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Native execution and installed-package behavior remain unqualified. Reading guidance changes no Image Knowledge or reusable rule or saved conflict decision. Use Source and Review in the Learning Library to inspect this guide's authorship, review and applicability; follow the current workflow's readiness and recovery messages before acting.\n",
+      "previous_body_sha256": "b60f5e24e2b6c4f5f5080adeab1399aa48b0cb581c016e9634978aa5f045ae31",
+      "body_sha256": "ad254394acbba6069b507b6dcd0d885b78783b058dc7ef63679ce0bbf441240a",
+      "authority": "Reading guidance changes no Image Knowledge or reusable rule or saved conflict decision.",
+      "metadata": {
+        "source": "qt_app/conflict_rule_workspace.py::ConflictRuleWorkspaceDialog; core/relationship_workspace.py::RelationshipWorkspaceService; docs/KNOWLEDGE_ARCHITECTURE.md",
+        "as_of": "2026-10-30",
+        "applicability": [
+          [
+            "CollectiGen source",
+            "2026-10-30"
+          ]
+        ],
+        "author": "Codex (AI-authored)",
+        "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
+        "review_state": "reviewed-source",
+        "license": "CC-BY-SA-4.0",
+        "links": [
+          "learning:conflict-review",
+          "learning:recovery",
+          "learning:sdxl-tags"
+        ],
+        "contexts": [
+          "conflict-authoring"
+        ]
+      }
+    },
+    "learning:remembered-exceptions": {
+      "context": "remembered-exceptions",
+      "constant": "REMEMBERED_EXCEPTIONS_HELP",
+      "previous_revision": "1",
+      "revision": "2",
+      "addition": "\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Native execution and installed-package behavior remain unqualified. Reading guidance changes no Image Knowledge or remembered image decision. Use Source and Review in the Learning Library to inspect this guide's authorship, review and applicability; follow the current workflow's readiness and recovery messages before acting.\n",
+      "previous_body_sha256": "dadea0bc41dfe40c2350f285226df6a6ec0fb14d58f4d0bc705a4a1a98067bcf",
+      "body_sha256": "66be65aef6731293f8b450e50bc82167fc1eb4e46f20b429009605cae2aae7a3",
+      "authority": "Reading guidance changes no Image Knowledge or remembered image decision.",
+      "metadata": {
+        "source": "qt_app/dataset_page.py::_ExceptionDialog; qt_app/dataset_page.py::DatasetPage.manage_exceptions; core/missing_tag_exceptions.py::MissingTagExceptionStore",
+        "as_of": "2026-10-30",
+        "applicability": [
+          [
+            "CollectiGen source",
+            "2026-10-30"
+          ]
+        ],
+        "author": "Codex (AI-authored)",
+        "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
+        "review_state": "reviewed-source",
+        "license": "CC-BY-SA-4.0",
+        "links": [
+          "learning:conflict-review",
+          "learning:recovery",
+          "learning:sdxl-tags"
+        ],
+        "contexts": [
+          "remembered-exceptions"
+        ]
+      }
+    },
+    "learning:image-tag-maintenance": {
+      "context": "image-tag-maintenance",
+      "constant": "IMAGE_TAG_MAINTENANCE_HELP",
+      "previous_revision": "1",
+      "revision": "2",
+      "addition": "\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Native execution and installed-package behavior remain unqualified. Reading guidance changes no Image Knowledge or confirmed Tag identity. Use Source and Review in the Learning Library to inspect this guide's authorship, review and applicability; follow the current workflow's readiness and recovery messages before acting.\n",
+      "previous_body_sha256": "0ba1513e48f79bf67e79dc3d5d32d2a40ff9dbb7259724d5f4b8c8e010e6d698",
+      "body_sha256": "a994c3a6ef0e1bad5823cb24209658965b05a2332491d5ef40985c9b0f8acb5f",
+      "authority": "Reading guidance changes no Image Knowledge or confirmed Tag identity.",
+      "metadata": {
+        "source": "qt_app/image_identity_correction_widget.py::ImageIdentityCorrectionWidget; core/image_identity_correction.py::ImageIdentityCorrectionService",
+        "as_of": "2026-10-30",
+        "applicability": [
+          [
+            "CollectiGen source",
+            "2026-10-30"
+          ]
+        ],
+        "author": "Codex (AI-authored)",
+        "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
+        "review_state": "reviewed-source",
+        "license": "CC-BY-SA-4.0",
+        "links": [
+          "learning:sdxl-tags",
+          "learning:image-data-editor",
+          "learning:recovery"
+        ],
+        "contexts": [
+          "image-tag-maintenance"
+        ]
+      }
+    },
+    "learning:training-txt-profile": {
+      "context": "training-txt-profile",
+      "constant": "TRAINING_TXT_PROFILE_HELP",
+      "previous_revision": "2",
+      "revision": "3",
+      "addition": "\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Native execution and installed-package behavior remain unqualified. Reading guidance changes no Image Knowledge or profile or exported Training TXT. Use Source and Review in the Learning Library to inspect this guide's authorship, review and applicability; follow the current workflow's readiness and recovery messages before acting.\n",
+      "previous_body_sha256": "ffe72e355a3fece22883e672c7277ba95d98ccfa22e726c7b530acad2afa713c",
+      "body_sha256": "4b55570863cb6bef881be0d774faa5268e25cc8fab59d5f291718cb32bfdb09e",
+      "authority": "Reading guidance changes no Image Knowledge or profile or exported Training TXT.",
+      "metadata": {
+        "source": "qt_app/dataset_page.py::_TrainingTXTExportDialog; core/export_profile.py::ExportProfile; core/dataset_export.py::DatasetCaptionExportService",
+        "as_of": "2026-10-30",
+        "applicability": [
+          [
+            "CollectiGen source",
+            "2026-10-30"
+          ]
+        ],
+        "author": "Codex (AI-authored)",
+        "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
+        "review_state": "reviewed-source",
+        "license": "CC-BY-SA-4.0",
+        "links": [
+          "learning:datasets",
+          "learning:training",
+          "learning:image-data-editor"
+        ],
+        "contexts": [
+          "training-txt-profile"
+        ]
+      }
+    },
+    "learning:projection-batch": {
+      "context": "projection-batch",
+      "constant": "PROJECTION_BATCH_HELP",
+      "previous_revision": "2",
+      "revision": "3",
+      "addition": "\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Native execution and installed-package behavior remain unqualified. Reading guidance changes no Image Knowledge or projection target or history. Use Source and Review in the Learning Library to inspect this guide's authorship, review and applicability; follow the current workflow's readiness and recovery messages before acting.\n",
+      "previous_body_sha256": "3cac50a3e259392cd1a73f69835a4a85eea95d625ccbde2704a17dc7a29c574f",
+      "body_sha256": "1593804ee7f8471d712e217ce8638a20d5cfb3819cce359ed50c3f99d6be9152",
+      "authority": "Reading guidance changes no Image Knowledge or projection target or history.",
+      "metadata": {
+        "source": "qt_app/dataset_page.py::_ProjectionBatchDialog; core/image_knowledge_reconciliation.py::ImageKnowledgeReconciliationService",
+        "as_of": "2026-10-30",
+        "applicability": [
+          [
+            "CollectiGen source",
+            "2026-10-30"
+          ]
+        ],
+        "author": "Codex (AI-authored)",
+        "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
+        "review_state": "reviewed-source",
+        "license": "CC-BY-SA-4.0",
+        "links": [
+          "learning:datasets",
+          "learning:image-data-editor"
+        ],
+        "contexts": [
+          "projection-batch"
+        ]
+      }
+    },
+    "learning:default-overrides": {
+      "context": "default-overrides",
+      "constant": "DEFAULT_OVERRIDES_HELP",
+      "previous_revision": "1",
+      "revision": "2",
+      "addition": "\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Native execution and installed-package behavior remain unqualified. Reading guidance changes no Image Knowledge or shipped setting or restoration history. Use Source and Review in the Learning Library to inspect this guide's authorship, review and applicability; follow the current workflow's readiness and recovery messages before acting.\n",
+      "previous_body_sha256": "b12ff1fff24eff784aa6fb9cd9ecb4581d12e359d59cd45e19734c699862b808",
+      "body_sha256": "ecb7b1e748b348aa1a8d80bd3f91109fe9b9b83c84b733a47dc9778d0eddb40f",
+      "authority": "Reading guidance changes no Image Knowledge or shipped setting or restoration history.",
+      "metadata": {
+        "source": "qt_app/default_overrides_dialog.py::DefaultOverridesDialog; core/default_overrides.py::DefaultOverrideService",
+        "as_of": "2026-10-30",
+        "applicability": [
+          [
+            "CollectiGen source",
+            "2026-10-30"
+          ]
+        ],
+        "author": "Codex (AI-authored)",
+        "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
+        "review_state": "reviewed-source",
+        "license": "CC-BY-SA-4.0",
+        "links": [
+          "learning:foundations",
+          "learning:terminology",
+          "learning:recovery"
+        ],
+        "contexts": [
+          "default-overrides"
+        ]
+      }
+    },
+    "learning:wd-setup-choice": {
+      "context": "wd-setup-choice",
+      "constant": "WD_SETUP_CHOICE_HELP",
+      "previous_revision": "1",
+      "revision": "2",
+      "addition": "\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Native execution and installed-package behavior remain unqualified. Reading guidance changes no Image Knowledge or setup plan or model setting. Use Source and Review in the Learning Library to inspect this guide's authorship, review and applicability; follow the current workflow's readiness and recovery messages before acting.\n",
+      "previous_body_sha256": "acbba3cc0241d59b2557b9cf99645b740a5af3c7e5bff6e56c0fe0ebc9ea2616",
+      "body_sha256": "0bb4cf4adefcd9b24c73bc9ce1a326db1b06a7db21b59a0fa10e9c8203dfd1cc",
+      "authority": "Reading guidance changes no Image Knowledge or setup plan or model setting.",
+      "metadata": {
+        "source": "qt_app/dependency_dialog.py::WdSetupSelectionDialog; core/dependencies.py::WD_SETUP_PRESETS",
+        "as_of": "2026-10-30",
+        "applicability": [
+          [
+            "CollectiGen source",
+            "2026-10-30"
+          ]
+        ],
+        "author": "Codex (AI-authored)",
+        "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
+        "review_state": "reviewed-source",
+        "license": "CC-BY-SA-4.0",
+        "links": [
+          "learning:foundations",
+          "learning:recovery",
+          "learning:model-workflow"
+        ],
+        "contexts": [
+          "wd-setup-choice"
+        ]
+      }
+    },
+    "learning:related-updates": {
+      "context": "related-updates",
+      "constant": "RELATED_UPDATES_HELP",
+      "previous_revision": "1",
+      "revision": "2",
+      "addition": "\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Native execution and installed-package behavior remain unqualified. Reading guidance changes no Image Knowledge or reminder or downstream file. Use Source and Review in the Learning Library to inspect this guide's authorship, review and applicability; follow the current workflow's readiness and recovery messages before acting.\n",
+      "previous_body_sha256": "f666e92312e9c87b4ce5087e577af3aa51401ba80273e86e5989976707059dbd",
+      "body_sha256": "e14a40b768291af3f63cf2b48dfd77bf80db7012516f592985062cba60131241",
+      "authority": "Reading guidance changes no Image Knowledge or reminder or downstream file.",
+      "metadata": {
+        "source": "qt_app/downstream_review_dialog.py::DownstreamReviewDialog; core/downstream_updates.py::IdentityCleanupNotice; core/downstream_updates.py::ProjectionUpdateNotice",
+        "as_of": "2026-10-30",
+        "applicability": [
+          [
+            "CollectiGen source",
+            "2026-10-30"
+          ]
+        ],
+        "author": "Codex (AI-authored)",
+        "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
+        "review_state": "reviewed-source",
+        "license": "CC-BY-SA-4.0",
+        "links": [
+          "learning:foundations",
+          "learning:recovery",
+          "learning:projection-batch"
+        ],
+        "contexts": [
+          "related-updates"
+        ]
+      }
+    },
+    "learning:distinct-history": {
+      "context": "distinct-history",
+      "constant": "DISTINCT_HISTORY_HELP",
+      "previous_revision": "1",
+      "revision": "2",
+      "addition": "\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Native execution and installed-package behavior remain unqualified. Reading guidance changes no Image Knowledge or durable duplicate decision. Use Source and Review in the Learning Library to inspect this guide's authorship, review and applicability; follow the current workflow's readiness and recovery messages before acting.\n",
+      "previous_body_sha256": "691a5cb4ac657c01499e6487e3986a0957188a4ee35e54faed6ee2aa8e8bc12c",
+      "body_sha256": "ce9737c9019c527eb9d5c644fa0a074f534380133e38235c6a724cbe6f114b3e",
+      "authority": "Reading guidance changes no Image Knowledge or durable duplicate decision.",
+      "metadata": {
+        "source": "qt_app/duplicate_finder_dialog.py::DistinctHistoryDialog; core/duplicate_finder.py::DuplicateDecisionStore",
+        "as_of": "2026-10-30",
+        "applicability": [
+          [
+            "CollectiGen source",
+            "2026-10-30"
+          ]
+        ],
+        "author": "Codex (AI-authored)",
+        "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
+        "review_state": "reviewed-source",
+        "license": "CC-BY-SA-4.0",
+        "links": [
+          "learning:image-workflow",
+          "learning:recovery",
+          "learning:related-updates"
+        ],
+        "contexts": [
+          "distinct-history"
+        ]
+      }
+    },
+    "learning:duplicate-review": {
+      "context": "duplicate-review",
+      "constant": "DUPLICATE_REVIEW_HELP",
+      "previous_revision": "1",
+      "revision": "2",
+      "addition": "\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Native execution and installed-package behavior remain unqualified. Reading guidance changes no Image Knowledge or duplicate decision or recycle intent. Use Source and Review in the Learning Library to inspect this guide's authorship, review and applicability; follow the current workflow's readiness and recovery messages before acting.\n",
+      "previous_body_sha256": "f2017ab0ac2e12ce2095c07dcbbde675291a3d5d73976d90503d8545dd3ac75b",
+      "body_sha256": "2c0375f7d2180acd0dd026d9477f2d9f7003f43b2e0e06dee11f8bae9580a926",
+      "authority": "Reading guidance changes no Image Knowledge or duplicate decision or recycle intent.",
+      "metadata": {
+        "source": "qt_app/duplicate_finder_dialog.py::DuplicateFinderDialog; core/duplicate_finder.py; core/recycle_bin.py",
+        "as_of": "2026-10-30",
+        "applicability": [
+          [
+            "CollectiGen source",
+            "2026-10-30"
+          ]
+        ],
+        "author": "Codex (AI-authored)",
+        "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
+        "review_state": "reviewed-source",
+        "license": "CC-BY-SA-4.0",
+        "links": [
+          "learning:distinct-history",
+          "learning:image-workflow",
+          "learning:recovery"
+        ],
+        "contexts": [
+          "duplicate-review"
+        ]
+      }
+    },
+    "learning:duplicate-preflight": {
+      "context": "duplicate-preflight",
+      "constant": "DUPLICATE_PREFLIGHT_HELP",
+      "previous_revision": "1",
+      "revision": "2",
+      "addition": "\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Native execution and installed-package behavior remain unqualified. Reading guidance changes no Image Knowledge or duplicate decision or intake request. Use Source and Review in the Learning Library to inspect this guide's authorship, review and applicability; follow the current workflow's readiness and recovery messages before acting.\n",
+      "previous_body_sha256": "e0731e858ac22357d10fabffd9c7de95cdb0780cd49cb4e7ff438b7c95618ce0",
+      "body_sha256": "1ee790f9670d436642005323f3b34bf52f206d73b7e987362242e244381dcbfd",
+      "authority": "Reading guidance changes no Image Knowledge or duplicate decision or intake request.",
+      "metadata": {
+        "source": "qt_app/duplicate_preflight_dialog.py::DuplicatePreflightDialog; core/duplicate_preflight.py",
+        "as_of": "2026-10-30",
+        "applicability": [
+          [
+            "CollectiGen source",
+            "2026-10-30"
+          ]
+        ],
+        "author": "Codex (AI-authored)",
+        "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
+        "review_state": "reviewed-source",
+        "license": "CC-BY-SA-4.0",
+        "links": [
+          "learning:duplicate-review",
+          "learning:recovery"
+        ],
+        "contexts": [
+          "duplicate-preflight"
+        ]
+      }
+    },
+    "learning:training-profile-manager": {
+      "context": "training-profile-manager",
+      "constant": "TRAINING_PROFILE_MANAGER_HELP",
+      "previous_revision": "1",
+      "revision": "2",
+      "addition": "\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Native execution and installed-package behavior remain unqualified. Reading guidance changes no Image Knowledge or saved export profile. Use Source and Review in the Learning Library to inspect this guide's authorship, review and applicability; follow the current workflow's readiness and recovery messages before acting.\n",
+      "previous_body_sha256": "0977075121b190a43ad2642c208a804ffe10e50b2eb689bc242b745f52b8fa23",
+      "body_sha256": "cdd2554ab1adc789080cd39368ae58c68a1deb1a482c0f5c476184b93ff4aae4",
+      "authority": "Reading guidance changes no Image Knowledge or saved export profile.",
+      "metadata": {
+        "source": "qt_app/export_profile_dialog.py::ExportProfileManagerDialog; core/export_profile_store.py",
+        "as_of": "2026-10-30",
+        "applicability": [
+          [
+            "CollectiGen source",
+            "2026-10-30"
+          ]
+        ],
+        "author": "Codex (AI-authored)",
+        "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
+        "review_state": "reviewed-source",
+        "license": "CC-BY-SA-4.0",
+        "links": [
+          "learning:training-txt-profile",
+          "learning:recovery"
+        ],
+        "contexts": [
+          "training-profile-manager"
+        ]
+      }
+    }
+  },
+  "review": "Source-boundary repair only;prior source/editorial state retained,not promoted. No runtime/original-entry/native/package/novice acceptance.",
+  "criteria": [
+    "Twelve original bodies byte-exact prefixes plus one short source boundary",
+    "All62other topic objects and74IDs/67bindings exact",
+    "Current Help/body equality;recorded reviewer/source/license/date/applicability unchanged",
+    "Global cohort boundary and new affected negative forms pass",
+    "Synthetic restart keeps exact notes/bookmarks/history/generation without relabeling old revisions",
+    "Both-theme new footer Help and reader visible-control captures;generic shared host only,not original parent entry",
+    "No actual owner operations,reset,probe,Root/Reader or retained fixture access"
+  ]
+}

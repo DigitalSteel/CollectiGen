@@ -1,0 +1,46 @@
+--- a/core/component_acquisition.py
++++ b/core/component_acquisition.py
+@@ -350,9 +350,3 @@
+-        self.revalidate_offer(offer, should_cancel=should_cancel)
+-        # Fresh exact metadata prevents mutation between review and transfer.
+-        require(self._fetch(offer.manifest_url, should_cancel) == offer.manifest_bytes
+-                and self._fetch(offer.signature_url, should_cancel) == offer.signature_bytes,
+-                "changed_offer_metadata")
+-        verified = verify_component_release(offer.manifest_bytes, offer.signature_bytes, self.trust,
+-            expected_component=offer.release.component_id, expected_version=offer.release.software_version,
+-            expected_channel=offer.release.channel, expected_os=self.os, expected_architecture=self.arch)
+-        require(verified == offer.release and verified.artifact.size_bytes <= self.maximum, "changed_verified_offer")
++        self.revalidate_offer(offer, should_cancel=should_cancel, refresh_listing=True)
++        verified = offer.release
++        require(verified.artifact.size_bytes <= self.maximum, "artifact_bound")
+--- a/tests/test_component_acquisition.py
++++ b/tests/test_component_acquisition.py
+@@ -154 +154 @@
+-    assert len(feed.calls) == 6 and all(r.closed for r in feed.responses)
++    assert len(feed.calls) == 7 and all(r.closed for r in feed.responses)
+@@ -356 +356 @@
+-    assert len(f.calls)==before+2  # fresh metadata, no second payload transfer
++    assert len(f.calls)==before+3  # fresh listing and metadata, no second payload transfer
+@@ -374,0 +375,22 @@
++
++
++@pytest.mark.parametrize('cached', [False, True])
++def test_withdrawn_offer_refused_before_download_or_cache_reuse(tmp_path, cached):
++    feed = FakeFeed()
++    _, name = feed.add()
++    acquisition = service(tmp_path, feed)
++    offer, = offers(acquisition)
++    acquired = acquisition.acquire(offer) if cached else None
++    row = feed.rows.pop()
++    feed.calls.clear()
++    with pytest.raises(ValueError, match='reviewed release changed'):
++        acquisition.acquire(offer)
++    assert [url for url, _, _ in feed.calls] == [API + '1']
++    if acquired:
++        assert acquired.artifact.read_bytes() == PAYLOAD
++    else:
++        assert list(acquisition.root.iterdir()) == [acquisition._marker]
++    feed.rows.append(row)
++    fresh, = offers(acquisition)
++    artifact = acquisition.acquire(fresh).artifact
++    assert artifact.name == name and artifact.read_bytes() == PAYLOAD

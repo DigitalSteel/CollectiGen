@@ -1,0 +1,28 @@
+{
+  "roadmap_id": "SUITE-09B",
+  "component": "collectigen.suite-manager",
+  "version": "0.8.0-alpha.1",
+  "source_commit": "8d305b4085c43306b7325e36fd7c3f76ae70067b",
+  "release_id": 449145668,
+  "archive_sha256": "a21c16807af3ad384133a47c040e811e7842be8ce2aabe21ca3818107b058ab1",
+  "tested_members": {
+    "suite_core/manager/organizer_acquisition_ui.py": "a141a322f89839c80cbaa3a8846a3d6873ef0acdd22b6d3b5068bbf1299c825d",
+    "suite_core/manager/encyclopedia_acquisition_ui.py": "4f23f9ff771c7e92d513b0b34dad8cbe66232ee75cb39cfe6d2f93d8cf37d654"
+  },
+  "test_level": "Exact published Manager panel and real Qt confirmation dialog offscreen. A synthetic offer, deterministic executor and inert installer bounded the test.",
+  "passed": [
+    "Close during the visible Install Media Organizer dialog set cancellation and reported held",
+    "Clicking Install after resume queued no installer call",
+    "Fresh review and confirmation on the same resumed panel queued and settled exactly one inert install",
+    "Panel Close admitted after the worker result settled"
+  ],
+  "native_executable_live_transfer_or_install": false,
+  "prior_component_evidence": "docs/patches/SUITE-09B-published-manager-cancel-confirmation.json",
+  "remaining": "Verify normal installed Manager Close and resume, and the real transfer and authenticated rollback, using an authorized disposable Organizer lane.",
+  "selection": {
+    "SUITE-09B": "Actual confirmation dialog independently advances the safety criterion beyond injected modal return.",
+    "TRN-01C1": "Existing Organizer integration ownership boundary remains.",
+    "FLOW-04B1R2B2Q": "Ordinary/native qualification and remaining performance acceptance are separate.",
+    "SUITE-06D2D2C3A": "Execution hold."
+  }
+}

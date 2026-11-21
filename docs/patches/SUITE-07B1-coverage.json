@@ -1,0 +1,85 @@
+{
+  "id": "SUITE-07B1",
+  "status": "COMPONENT_COVERAGE_COMPLETE_PARENT_QUALIFICATION_HELD",
+  "base_commit": "824ad74e7be08c65bd7bbb11d0169b092926052b",
+  "evidence_pins": {
+    "tests/test_organizer_correction_save_reopen.py": "b0970acef72c39c0ca70f2ea647c3b19a747f4d2e483959d4ab98b34967cde72",
+    "docs/ORGANIZER_CORRECTION_COVERAGE_RESULT.md": "98fa8349da78705e289bd90859ec24b7eb621de67aaebbb41d89ef0783a907d2",
+    ".tmp/suite07b-coverage-20261027/initial.xml": "03c793a918262ab030cf9eb5e6bb4400d64a4f442a9b5836ec54770fd872b4be",
+    ".tmp/suite07b-coverage-20261027/revised.xml": "bc71b749d9bbb23b30fc8fa6346a47e9dd20e41775f3833f3110e4e483a7d4e2",
+    ".tmp/suite07b-coverage-20261027/focused-final.xml": "d7bfb84e93351637a76d491282ab7515f29337ea20a4e2f198368aa5bd0c31a7",
+    ".tmp/suite07b-coverage-20261027/allowed-focused.xml": "6379352ce2e84c70a8b5a14b59fd78a7c5f565daf913db48c37a44563e651564",
+    ".tmp/suite07b-coverage-20261027/map-before.txt": "ab04cddc14a4e20dc34433e69cb1e3880334eafc18240d1b67cc6062f1150946",
+    ".tmp/suite07b-coverage-20261027/map-after.txt": "fbeebddea797f9918d54390a522e4b8222bf70165d2498ec032e5c21112507ac",
+    ".tmp/suite07b-coverage-20261027/map-result.json": "47cae699cea695a7b8a8c26b5efa8399ab05d7785c3f18537908ef5b2329d8ea"
+  },
+  "dependency_pins": {
+    "core/image_identity_correction.py": "d7a523fa2b2c51abffcc2b2377c491558bd1ed61de88ba49927d2195ff5e6681",
+    "core/image_record.py": "dd5c7bf9e42e90614faf2e67546ca5af0b9ca8992eb615c933419e9c9ac5754c",
+    "core/tag_database.py": "5873f6f97bdd015575f5ff973cd222914a10a83f89c9135ff35ea6938a3528bc",
+    "core/operation_journal.py": "03c4869bbd1afb74032bdc9e014a5b2dda9a2f830fa65f425ce6b80d77017088",
+    "suite_core/media_organizer/encyclopedia_handoff_entry.py": "cd00577654d0d68ab9bfe90df8a2df0d3515cfcaa64b8d26fd19aea1a1d4fbcf",
+    "suite_core/tests/test_organizer_encyclopedia_handoffs.py": "bac775e8d36451136368f56dd42a0bf043470c023be0856e487490cacf920b5c",
+    "suite_core/tests/test_organizer_encyclopedia_admission.py": "43512df9013572a0d84ab3baf783b8987f96ee155a8c267f914a4000f1483c84",
+    "tests/test_image_identity_correction.py": "fd639fc1ff2ffe9bd5f381adf7d87a9c28fdf0b2596de3f4da66cf7d2fa83c5f"
+  },
+  "reports": {
+    "initial.xml": {
+      "tests": 6,
+      "errors": 0,
+      "failures": 6,
+      "skipped": 0
+    },
+    "revised.xml": {
+      "tests": 6,
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0
+    },
+    "focused-final.xml": {
+      "tests": 128,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "allowed-focused.xml": {
+      "tests": 122,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "allowed_cases": 122,
+  "new_cases": 6,
+  "excluded_qt_cases": 6,
+  "initially_broader_in_process_qt_cases": 6,
+  "counts_additive": false,
+  "map": {
+    "code": 1,
+    "new_errors": 0,
+    "baseline_errors": 684,
+    "after_summary": "Navigation map: 7 references, 1183 unique targets, 684 errors.",
+    "baseline_preserved": true
+  },
+  "original_entry_qualified": false,
+  "visible_route_qualified": false,
+  "fresh_process_reopen_qualified": false,
+  "normal_app_close_qualified": false,
+  "source_storage_reload_qualified": true,
+  "admission_seam": "existing fake host/admitted-catalog component fixture",
+  "separate_probe_processes": 0,
+  "root_reader_processes": 0,
+  "retained_fixture_operations": false,
+  "product_changes": false,
+  "public_push": false,
+  "next": "07B original-entry/visible execution held; independently select SUITE-08 Plan",
+  "failure_disposition": "Fixture receiver constructed after Knowledge binding; replay assertion expects original typed hold; all failed XML retained",
+  "verification": {
+    "focused": "PASS: 122 allowed cases, six Qt cases deselected; new six included",
+    "initial_failures": "RETAINED: fixture authority and replay-contract assertion corrected",
+    "documentation_audit": "PASS: result and roadmap, zero broken links",
+    "roadmap_slice": "PASS: parent 07B incomplete, component 07B1 complete",
+    "navigation": "Baseline blocked at 684; exact diagnostics unchanged, zero new errors",
+    "diff_and_review": "Owned paths reviewed; unrelated work excluded"
+  }
+}

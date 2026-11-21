@@ -1,0 +1,814 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G22",
+  "evaluated_head": "f6a7b0897c1697c2b3592f3bbb697fcdf3737d8e",
+  "evidence_level": "bounded_static_source_reconciliation",
+  "baseline": {
+    "path": "docs/LEARNING_CONTEXT_CENSUS.json",
+    "sha256": "4ee25be53682b21f31c913e429841b07ba7cf38937e54994ef456c4b01c3f40f",
+    "evaluated_ref": "6b1928b634814da8e8769c0265c94ad12130f56c",
+    "identity_count": 193,
+    "unchanged": true
+  },
+  "counts": {
+    "baseline_identities": 193,
+    "shared_ui_or_reading_infrastructure": 8,
+    "existing_exact_help_site": 15,
+    "legacy_no_current_static_caller": 1,
+    "frozen_source_ownership_hold": 1,
+    "contextual_review_required": 168
+  },
+  "partitions": {
+    "shared_ui_or_reading_infrastructure": [
+      "qt_app.components.ContextHelpDialog",
+      "qt_app.components.FooterProgressDialog",
+      "qt_app.dialog_lifetime.LearningOwnerDialog",
+      "qt_app.learning_help_search.LearningHelpSearchDialog",
+      "qt_app.learning_library_dialog.LearningLibraryDialog",
+      "qt_app.learning_library_dialog.LearningTopicReader",
+      "qt_app.modal_feedback.FeedbackEnabledDialog",
+      "qt_app.status_notifications.FooterMessageBox"
+    ],
+    "existing_exact_help_site": {
+      "qt_app.ai_evaluation_dialog.AIBaselineEvaluationDialog": {
+        "contexts": [
+          "ai-baseline-review"
+        ],
+        "evidence_owner": "LRN-01G20A",
+        "source_review_receipt": "docs/patches/LRN-01G20A-source-review.json",
+        "latest_shared_file_pin_receipt": "docs/patches/LRN-01G20A-source-review.json",
+        "evidence_level": "bounded source component;native/package/human acceptance incomplete"
+      },
+      "qt_app.dependency_dialog.DependencyDialog": {
+        "contexts": [
+          "components"
+        ],
+        "evidence_owner": "LRN-01G15",
+        "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+      },
+      "qt_app.description_exclusions_dialog.DescriptionExclusionsDialog": {
+        "contexts": [
+          "description-ignores"
+        ],
+        "evidence_owner": "LRN-01G17",
+        "source_review_receipt": "docs/patches/LRN-01G17-source-review.json",
+        "latest_shared_file_pin_receipt": "docs/patches/LRN-01G17-source-review.json",
+        "evidence_level": "bounded source component;native/package/human acceptance incomplete"
+      },
+      "qt_app.generation_prompt_templates_dialog.GenerationPromptTemplatesDialog": {
+        "contexts": [
+          "prompt-presets"
+        ],
+        "evidence_owner": "LRN-01G15",
+        "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+      },
+      "qt_app.generation_regions_dialog.GenerationRegionsDialog": {
+        "contexts": [
+          "generation-regions"
+        ],
+        "evidence_owner": "LRN-01G15",
+        "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+      },
+      "qt_app.image_data_editor.ImageDataEditor": {
+        "contexts": [
+          "image-data"
+        ],
+        "evidence_owner": "LRN-01G15",
+        "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+      },
+      "qt_app.joy_quality_dialog.JoyCaptionQualityDialog": {
+        "contexts": [
+          "caption-quality-review"
+        ],
+        "evidence_owner": "LRN-01G21B",
+        "source_review_receipt": "docs/patches/LRN-01G21B-source-review.json",
+        "latest_shared_file_pin_receipt": "docs/patches/LRN-01G21B-source-review.json",
+        "evidence_level": "bounded source component;native/package/human acceptance incomplete"
+      },
+      "qt_app.library_move_dialog.LibraryMovePreviewDialog": {
+        "contexts": [
+          "library-move"
+        ],
+        "evidence_owner": "LRN-01G15",
+        "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+      },
+      "qt_app.library_profile_dialog.LibraryDestinationDialog": {
+        "contexts": [
+          "library-move"
+        ],
+        "evidence_owner": "LRN-01G19B1",
+        "source_review_receipt": "docs/patches/LRN-01G19B1-source-review.json",
+        "latest_shared_file_pin_receipt": "docs/patches/LRN-01G19B1-source-review.json",
+        "evidence_level": "bounded source component;native/package/human acceptance incomplete"
+      },
+      "qt_app.library_profile_dialog.LibraryProfileDialog": {
+        "contexts": [
+          "library-profile"
+        ],
+        "evidence_owner": "LRN-01G18A",
+        "source_review_receipt": "docs/patches/LRN-01G18A-source-review.json",
+        "latest_shared_file_pin_receipt": "docs/patches/LRN-01G19B1-source-review.json",
+        "evidence_level": "bounded source component;native/package/human acceptance incomplete"
+      },
+      "qt_app.library_profile_dialog.LibraryScopeDialog": {
+        "contexts": [
+          "library-scope"
+        ],
+        "evidence_owner": "LRN-01G19A",
+        "source_review_receipt": "docs/patches/LRN-01G19A-source-review.json",
+        "latest_shared_file_pin_receipt": "docs/patches/LRN-01G19B1-source-review.json",
+        "evidence_level": "bounded source component;native/package/human acceptance incomplete"
+      },
+      "qt_app.media_library_dialog.MediaLibraryDialog": {
+        "contexts": [
+          "review-media"
+        ],
+        "evidence_owner": "LRN-01G15",
+        "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+      },
+      "qt_app.model_workspace_dialog.ModelWorkspaceDialog": {
+        "contexts": [
+          "models"
+        ],
+        "evidence_owner": "LRN-01G15",
+        "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+      },
+      "qt_app.preferred_caption_preparation_dialog.PreferredCaptionPreparationDialog": {
+        "contexts": [
+          "preferred-descriptions"
+        ],
+        "evidence_owner": "LRN-01G15",
+        "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+      },
+      "qt_app.problems_dialog.ProblemsDialog": {
+        "contexts": [
+          "problems"
+        ],
+        "evidence_owner": "LRN-01G15",
+        "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+      }
+    },
+    "legacy_no_current_static_caller": {
+      "qt_app.library_profile_dialog.LibraryOpenDialog": {
+        "owner": "LRN-01G19",
+        "evidence": "docs/LEARNING_LIBRARY_CHOOSER_TRIAGE.md",
+        "limit": "Retained prior static caller disposition;no new global caller scan or deletion authority."
+      }
+    },
+    "frozen_source_ownership_hold": {
+      "qt_app.organizer_prompt_dialog.OrganizerPromptDialog": {
+        "owner": "LRN-01G16",
+        "limit": "Unresolved current roadmap source hold;no new inspection/adoption/native execution."
+      }
+    },
+    "contextual_review_required": [
+      "qt_app.ai_run_dialog.RunAIDialog",
+      "qt_app.automation_page.ProjectionRuleRepairDialog",
+      "qt_app.automation_page.ReusableValueEditorDialog",
+      "qt_app.automation_page.RuleEditorDialog",
+      "qt_app.automation_page.RuleIntentMigrationDialog",
+      "qt_app.bug_report_dialog.BugReportDialog",
+      "qt_app.bug_report_dialog.BugReportPrivacyDialog",
+      "qt_app.bug_report_dialog.FeedbackArchiveDialog",
+      "qt_app.capability_manager_dialog.CapabilityManagerDialog",
+      "qt_app.category_base_discovery_dialog.CategoryBaseDiscoveryDialog",
+      "qt_app.category_workspace.CategoryBroaderTagResetDialog",
+      "qt_app.category_workspace.CategoryCreationDialog",
+      "qt_app.category_workspace.CategoryDetailsDialog",
+      "qt_app.category_workspace.TagIdentityMergeDialog",
+      "qt_app.character_record_editor.CharacterRecordEditorDialog",
+      "qt_app.character_record_editor.CharacterSourcePickerDialog",
+      "qt_app.character_reference_dialog.CharacterReferenceDialog",
+      "qt_app.character_tag_bridge_dialog.CharacterTagBridgeDialog",
+      "qt_app.command_bar.CommandSearchDialog",
+      "qt_app.completed_pack_restore_dialog.CompletedPackRestoreDialog",
+      "qt_app.concept_group_dialog.ConceptGroupDialog",
+      "qt_app.conflict_review_dialog.ConflictReviewDialog",
+      "qt_app.conflict_rule_workspace.ConflictRuleWorkspaceDialog",
+      "qt_app.dataset_page._ExceptionDialog",
+      "qt_app.dataset_page._ImageTagMaintenanceDialog",
+      "qt_app.dataset_page._ProjectionBatchDialog",
+      "qt_app.dataset_page._TrainingTXTExportDialog",
+      "qt_app.default_overrides_dialog.DefaultOverridesDialog",
+      "qt_app.dependency_dialog.WdSetupSelectionDialog",
+      "qt_app.downstream_review_dialog.DownstreamReviewDialog",
+      "qt_app.duplicate_finder_dialog.DistinctHistoryDialog",
+      "qt_app.duplicate_finder_dialog.DuplicateFinderDialog",
+      "qt_app.duplicate_preflight_dialog.DuplicatePreflightDialog",
+      "qt_app.export_profile_dialog.ExportProfileManagerDialog",
+      "qt_app.external_evidence_import_dialog.ExternalEvidenceImportDialog",
+      "qt_app.folder_locations.FolderLocationsDialog",
+      "qt_app.generation_character_setup_dialog.CharacterOutfitSetupDialog",
+      "qt_app.generation_character_setup_dialog.SuggestionSourcePreviewDialog",
+      "qt_app.generation_dialog.GenerationDialog",
+      "qt_app.generation_experiment_dialog.GenerationExperimentDialog",
+      "qt_app.generation_finishing_dialog.GenerationFinishingDialog",
+      "qt_app.generation_image_setup_dialog.ImageGenerationSetupDialog",
+      "qt_app.generation_image_setup_dialog._SavedTextPartDialog",
+      "qt_app.generation_manual_setup_dialog.ManualGenerationSetupDialog",
+      "qt_app.generation_mask_dialog.GenerationMaskDialog",
+      "qt_app.generation_recipe_dialog.GenerationRecipeDialog",
+      "qt_app.generation_saved_work_dialog.SavedGenerationWorkDialog",
+      "qt_app.generation_saved_work_dialog.SetupExportReviewDialog",
+      "qt_app.generation_setup_save.SetupSaveDialog",
+      "qt_app.generation_setup_source_dialog.GenerationSetupSourceDialog",
+      "qt_app.guided_review_dialog.GuidedTagReviewDialog",
+      "qt_app.history_versions_dialog.HistoryVersionsDialog",
+      "qt_app.history_workspace_dialog.HistoryWorkspaceDialog",
+      "qt_app.image_change_goal_dialog.ImageChangeGoalDialog",
+      "qt_app.image_data_editor.CharacterOwnershipDialog",
+      "qt_app.image_data_editor.ImageContextAssignmentDialog",
+      "qt_app.image_data_editor.ImageRecordRecoveryDialog",
+      "qt_app.image_format_details.ImageFormatDetailsDialog",
+      "qt_app.image_tag_batch_dialog.ImageTagBatchDialog",
+      "qt_app.image_tag_removal_dialog.ImageTagRemovalDialog",
+      "qt_app.ingest_add_batch_dialog.SavedAddBatchDialog",
+      "qt_app.ingest_import_dialog.IngestImportPreviewDialog",
+      "qt_app.ingest_page._AddRecoveryReviewDialog",
+      "qt_app.knowledge_maintenance.KnowledgeSafeFixReviewDialog",
+      "qt_app.knowledge_pack_dialog.KnowledgePackExportDialog",
+      "qt_app.knowledge_pack_dialog.KnowledgePackImportDialog",
+      "qt_app.knowledge_page.AddTagToCategoryDialog",
+      "qt_app.knowledge_page.ModifierCompatibilityBatchPreviewDialog",
+      "qt_app.knowledge_page.ModifierCompatibilityDialog",
+      "qt_app.knowledge_page.ModifierValueScopeDialog",
+      "qt_app.knowledge_page.TagCategoryChangeDialog",
+      "qt_app.knowledge_page._TagDetailsDialog",
+      "qt_app.knowledge_promotion_dialog.KnowledgePromotionDialog",
+      "qt_app.main_window.ReleaseNotesDialog",
+      "qt_app.metadata_backup_dialog.MetadataBackupPlanDialog",
+      "qt_app.metadata_backup_dialog.MetadataBackupProtectionDialog",
+      "qt_app.metadata_backup_dialog.MetadataBackupResultDialog",
+      "qt_app.model_artwork_dialog.ModelArtworkDialog",
+      "qt_app.model_cache_dialog.ModelCacheDialog",
+      "qt_app.model_companion_readiness_dialog.ModelCompanionReadinessDialog",
+      "qt_app.model_import_plan_dialog.ModelImportPlanDialog",
+      "qt_app.model_import_plan_dialog.SavedModelImportPicker",
+      "qt_app.model_import_plan_dialog.SplitModelImportChoiceDialog",
+      "qt_app.model_relocation_dialog.ModelRelocationDialog",
+      "qt_app.model_resource_dialog.ModelResourceDialog",
+      "qt_app.model_selector_dialog.ModelSelectorDialog",
+      "qt_app.model_usage_dialog.ModelUsageDialog",
+      "qt_app.model_workflow_guidance_dialog.ModelWorkflowGuidanceDialog",
+      "qt_app.model_workspace_dialog.ExactModelCopyDialog",
+      "qt_app.model_workspace_dialog.KnownModelFoldersDialog",
+      "qt_app.model_workspace_dialog.SelectedModelFilesDialog",
+      "qt_app.onboarding_dialog.FirstRunSetupProgressDialog",
+      "qt_app.onboarding_dialog.OnboardingDialog",
+      "qt_app.preparation_impact_dialog.PreparationImpactDialog",
+      "qt_app.preparation_result_dialog.PreparationResultDialog",
+      "qt_app.recycle_bin_dialog.RecycleBinDialog",
+      "qt_app.relationship_workbench.RelationshipBatchPreviewDialog",
+      "qt_app.relationship_workbench.RelationshipWorkspaceDialog",
+      "qt_app.relationship_workspace.AllowedDetailsPolicyAuditDialog",
+      "qt_app.relationship_workspace.ModifierRoleDecisionDialog",
+      "qt_app.relationship_workspace.RelationshipMigrationReportDialog",
+      "qt_app.relationship_workspace.RelationshipWorkspaceDialog",
+      "qt_app.resolution_dialog.ResolutionDialog",
+      "qt_app.resolution_models_dialog.UpscalerModelsDialog",
+      "qt_app.reusable_value_migration_dialog.ReusableValueAuthorityDecisionDialog",
+      "qt_app.reusable_value_migration_dialog.ReusableValueMigrationPreviewDialog",
+      "qt_app.reusable_value_migration_dialog.ReusableValueSemanticReviewDialog",
+      "qt_app.rule_tag_editor.RuleTagPickerDialog",
+      "qt_app.source_correction_dialog.SourceCorrectionPlanDialog",
+      "qt_app.source_correction_dialog.SourceCorrectionProtectionDialog",
+      "qt_app.source_correction_dialog.SourceCorrectionResultDialog",
+      "qt_app.startup_recovery.StartupRecoveryDialog",
+      "qt_app.swarm_companion_package_dialog.SwarmCompanionPackageDialog",
+      "qt_app.swarm_configuration_backup_dialog.SwarmConfigurationBackupDialog",
+      "qt_app.swarm_model_import_dialog.SwarmModelImportDialog",
+      "qt_app.swarm_model_paths_dialog.SwarmModelPathsDialog",
+      "qt_app.swarm_onboarding_dialog.SwarmOnboardingDialog",
+      "qt_app.swarm_preset_import_dialog.SwarmPresetImportDialog",
+      "qt_app.swarm_setup_file_dialog.SwarmSetupFileDialog",
+      "qt_app.tag_alias_preflight_dialog.TagAliasPreflightDialog",
+      "qt_app.tag_appearance_editor.TagColorWorkspaceDialog",
+      "qt_app.tag_broader_discovery_dialog.TagBroaderDiscoveryDialog",
+      "qt_app.tag_details_host._SelectedCharacterDialog",
+      "qt_app.tag_identity_review.RemovedVocabularyDialog",
+      "qt_app.tag_identity_review.RetiredImageTagDialog",
+      "qt_app.tag_relationship_editor.TagReferencePickerDialog",
+      "qt_app.tag_template_builder_dialog.ForbiddenCombinationDialog",
+      "qt_app.tag_template_builder_dialog.TagTemplateBuilderDialog",
+      "qt_app.tag_template_discovery_dialog.TagTemplateDiscoveryDialog",
+      "qt_app.tag_template_expansion_dialog.TagTemplateExpansionDialog",
+      "qt_app.tag_template_organization_dialog.TagTemplateOrganizationDialog",
+      "qt_app.tag_template_policy_dialog.TagTemplatePolicyDialog",
+      "qt_app.training_adapter_preview_dialog.TrainingAdapterPreviewDialog",
+      "qt_app.training_anima_dialog.AnimaTrainingDialog",
+      "qt_app.training_candidate_plan_dialog.TrainingCandidateGoalDialog",
+      "qt_app.training_candidate_plan_dialog.TrainingCandidateOverrideDialog",
+      "qt_app.training_candidate_plan_dialog.TrainingCandidatePlanDialog",
+      "qt_app.training_candidate_plan_dialog.TrainingConfigurationDialog",
+      "qt_app.training_candidate_plan_dialog.TrainingPermissionDispositionDialog",
+      "qt_app.training_candidate_plan_dialog.TrainingPlanDraftPickerDialog",
+      "qt_app.training_candidate_plan_dialog.TrainingPresetPreviewDialog",
+      "qt_app.training_candidate_plan_dialog.TrainingRecommendationRestoreDialog",
+      "qt_app.training_checkpoint_export_dialog.TrainingCheckpointExportDialog",
+      "qt_app.training_evaluation_dialog.TrainingEvaluationDialog",
+      "qt_app.training_execution_setup_dialog.TrainingExecutionSetupDialog",
+      "qt_app.training_experiments_dialog.TrainingExperimentsDialog",
+      "qt_app.training_history_dialog.TrainingHistoryDialog",
+      "qt_app.training_package_dialog.TrainingPackageComparisonDialog",
+      "qt_app.training_package_dialog.TrainingPackageDestinationDialog",
+      "qt_app.training_package_dialog.TrainingPackagePlanDialog",
+      "qt_app.training_package_dialog.TrainingPackageResultDialog",
+      "qt_app.training_page.TrainingRecoveryFinderDialog",
+      "qt_app.training_restore_dialog.TrainingRestoreDialog",
+      "qt_app.training_run_dialog.TrainingRunDialog",
+      "qt_app.training_setup_dialog.TrainingSetupDialog",
+      "qt_app.training_setup_resources_dialog.TrainingSetupResourcesDialog",
+      "qt_app.training_txt_export_dialog.TrainingTXTExportDestinationDialog",
+      "qt_app.training_txt_export_dialog.TrainingTXTExportPlanDialog",
+      "qt_app.training_validation_dialog.TrainingValidationDialog",
+      "qt_app.training_workflow_controller._RegistrationReview",
+      "qt_app.update_dialog.UpdateAvailableDialog",
+      "qt_app.video_dependency_pack_dialog.VideoDependencyPackDialog",
+      "qt_app.video_finishing_dialog.VideoFinishingDialog",
+      "qt_app.video_generation_dialog.VideoGenerationDialog",
+      "qt_app.video_ingest_dialog.VideoIngestDialog",
+      "qt_app.video_preview_dialog.VideoPreviewDialog",
+      "qt_app.video_runtime_preparation_dialog.VideoRuntimePreparationDialog",
+      "qt_app.vocabulary_dialog.NewVocabularyDialog"
+    ]
+  },
+  "delta_from_G15": {
+    "new_exact_help_owners": [
+      "qt_app.ai_evaluation_dialog.AIBaselineEvaluationDialog",
+      "qt_app.description_exclusions_dialog.DescriptionExclusionsDialog",
+      "qt_app.joy_quality_dialog.JoyCaptionQualityDialog",
+      "qt_app.library_profile_dialog.LibraryDestinationDialog",
+      "qt_app.library_profile_dialog.LibraryProfileDialog",
+      "qt_app.library_profile_dialog.LibraryScopeDialog"
+    ],
+    "prior176_partition": "6 exact source joins +1 legacy disposition +1 held ownership +168 unresolved",
+    "new_articles": "G17,G18A,G19A,G20A,G21B add5;G19B1 reuses existing Move;29to34",
+    "new_contexts": "22to27;destination reuses library-move"
+  },
+  "current_known_producer_join": {
+    "inspected_source_files": 16,
+    "button_sites": 19,
+    "unique_button_contexts": 18,
+    "unique_section_fallbacks": 3,
+    "workspace_registry_rows": {
+      "dashboard": "learning:foundations",
+      "setup": "learning:model-workflow",
+      "ingest": "learning:image-workflow",
+      "dataset": "learning:datasets",
+      "training": "learning:training",
+      "generate": "learning:generation",
+      "knowledge": "learning:sdxl-tags",
+      "review": "learning:sdxl-tags",
+      "automation": "learning:safety"
+    },
+    "registered_contexts": {
+      "caption-quality-review": "learning:caption-quality-review",
+      "ai-baseline-review": "learning:ai-baseline-review",
+      "library-scope": "learning:library-scope",
+      "library-profile": "learning:library-profile",
+      "description-ignores": "learning:description-ignores",
+      "preferred-descriptions": "learning:preferred-descriptions",
+      "dashboard": "learning:foundations",
+      "setup": "learning:model-workflow",
+      "ingest": "learning:image-workflow",
+      "dataset": "learning:datasets",
+      "training": "learning:training",
+      "generate": "learning:generation",
+      "knowledge": "learning:sdxl-tags",
+      "review": "learning:sdxl-tags",
+      "automation": "learning:safety",
+      "models": "learning:model-compatibility",
+      "review-media": "learning:image-workflow",
+      "generation-regions": "learning:generation",
+      "related-tags": "learning:related-tags",
+      "image-data": "learning:image-data-editor",
+      "library-move": "learning:library-move",
+      "ai-descriptions": "learning:ai-description-settings",
+      "ai-tag-models": "learning:ai-tag-models",
+      "problems": "learning:problems-recovery",
+      "fast-storage": "learning:fast-storage",
+      "components": "learning:components",
+      "prompt-presets": "learning:prompt-presets"
+    },
+    "article_count": 34,
+    "cohort_revision": "13",
+    "sites": [
+      {
+        "path": "qt_app/ai_evaluation_dialog.py",
+        "line": 206,
+        "title": "Review Installed AI Results",
+        "context": "ai-baseline-review",
+        "topic_id": "learning:ai-baseline-review",
+        "binding": "explicit"
+      },
+      {
+        "path": "qt_app/automation_page.py",
+        "line": 1105,
+        "title": "Related Tag Suggestions",
+        "context": "related-tags",
+        "topic_id": "learning:related-tags",
+        "binding": "explicit"
+      },
+      {
+        "path": "qt_app/dependency_dialog.py",
+        "line": 278,
+        "title": "Components",
+        "context": "components",
+        "topic_id": "learning:components",
+        "binding": "explicit"
+      },
+      {
+        "path": "qt_app/description_exclusions_dialog.py",
+        "line": 84,
+        "title": "Global Description Ignores",
+        "context": "description-ignores",
+        "topic_id": "learning:description-ignores",
+        "binding": "explicit"
+      },
+      {
+        "path": "qt_app/generation_prompt_templates_dialog.py",
+        "line": 168,
+        "title": "Prompt Presets and Wildcards",
+        "context": "prompt-presets",
+        "topic_id": "learning:prompt-presets",
+        "binding": "explicit"
+      },
+      {
+        "path": "qt_app/generation_regions_dialog.py",
+        "line": 149,
+        "title": "Regional Prompts",
+        "context": "generation-regions",
+        "topic_id": "learning:generation",
+        "binding": "unique_exact_section_fallback"
+      },
+      {
+        "path": "qt_app/image_data_editor.py",
+        "line": 812,
+        "title": "Image Data Editor",
+        "context": "image-data",
+        "topic_id": "learning:image-data-editor",
+        "binding": "explicit"
+      },
+      {
+        "path": "qt_app/joy_quality_dialog.py",
+        "line": 214,
+        "title": "Compare Caption Quality",
+        "context": "caption-quality-review",
+        "topic_id": "learning:caption-quality-review",
+        "binding": "explicit"
+      },
+      {
+        "path": "qt_app/library_move_dialog.py",
+        "line": 496,
+        "title": "Move to Library",
+        "context": "library-move",
+        "topic_id": "learning:library-move",
+        "binding": "explicit"
+      },
+      {
+        "path": "qt_app/library_profile_dialog.py",
+        "line": 110,
+        "title": "Named Library Definition",
+        "context": "library-profile",
+        "topic_id": "learning:library-profile",
+        "binding": "explicit"
+      },
+      {
+        "path": "qt_app/library_profile_dialog.py",
+        "line": 375,
+        "title": "Image Library Filter",
+        "context": "library-scope",
+        "topic_id": "learning:library-scope",
+        "binding": "explicit"
+      },
+      {
+        "path": "qt_app/library_profile_dialog.py",
+        "line": 510,
+        "title": "Choose Move Destination",
+        "context": "library-move",
+        "topic_id": "learning:library-move",
+        "binding": "explicit"
+      },
+      {
+        "path": "qt_app/media_library_dialog.py",
+        "line": 38,
+        "title": "Review Library Media",
+        "context": "review-media",
+        "topic_id": "learning:image-workflow",
+        "binding": "unique_exact_section_fallback"
+      },
+      {
+        "path": "qt_app/model_storage_policy_editor.py",
+        "line": 40,
+        "title": "Fast Storage",
+        "context": "fast-storage",
+        "topic_id": "learning:fast-storage",
+        "binding": "explicit"
+      },
+      {
+        "path": "qt_app/model_workspace_dialog.py",
+        "line": 640,
+        "title": "Models",
+        "context": "models",
+        "topic_id": "learning:model-compatibility",
+        "binding": "unique_exact_section_fallback"
+      },
+      {
+        "path": "qt_app/pages.py",
+        "line": 1015,
+        "title": "AI Descriptions",
+        "context": "ai-descriptions",
+        "topic_id": "learning:ai-description-settings",
+        "binding": "explicit"
+      },
+      {
+        "path": "qt_app/pages.py",
+        "line": 1118,
+        "title": "AI Tag Models",
+        "context": "ai-tag-models",
+        "topic_id": "learning:ai-tag-models",
+        "binding": "explicit"
+      },
+      {
+        "path": "qt_app/preferred_caption_preparation_dialog.py",
+        "line": 98,
+        "title": "Preferred Descriptions",
+        "context": "preferred-descriptions",
+        "topic_id": "learning:preferred-descriptions",
+        "binding": "explicit"
+      },
+      {
+        "path": "qt_app/problems_dialog.py",
+        "line": 87,
+        "title": "Problems",
+        "context": "problems",
+        "topic_id": "learning:problems-recovery",
+        "binding": "explicit"
+      }
+    ],
+    "class_context_joins": [
+      {
+        "identity": "qt_app.ai_evaluation_dialog.AIBaselineEvaluationDialog",
+        "path": "qt_app/ai_evaluation_dialog.py",
+        "class_line": 47,
+        "current_constructor_contexts": [
+          "ai-baseline-review"
+        ],
+        "help_site_methods": [
+          "__init__"
+        ],
+        "constructor_join": "direct __init__ or direct self UI-builder call checked statically",
+        "evidence_level": "static declaration/join only"
+      },
+      {
+        "identity": "qt_app.dependency_dialog.DependencyDialog",
+        "path": "qt_app/dependency_dialog.py",
+        "class_line": 224,
+        "current_constructor_contexts": [
+          "components"
+        ],
+        "help_site_methods": [
+          "__init__"
+        ],
+        "constructor_join": "direct __init__ or direct self UI-builder call checked statically",
+        "evidence_level": "static declaration/join only"
+      },
+      {
+        "identity": "qt_app.description_exclusions_dialog.DescriptionExclusionsDialog",
+        "path": "qt_app/description_exclusions_dialog.py",
+        "class_line": 23,
+        "current_constructor_contexts": [
+          "description-ignores"
+        ],
+        "help_site_methods": [
+          "__init__"
+        ],
+        "constructor_join": "direct __init__ or direct self UI-builder call checked statically",
+        "evidence_level": "static declaration/join only"
+      },
+      {
+        "identity": "qt_app.generation_prompt_templates_dialog.GenerationPromptTemplatesDialog",
+        "path": "qt_app/generation_prompt_templates_dialog.py",
+        "class_line": 30,
+        "current_constructor_contexts": [
+          "prompt-presets"
+        ],
+        "help_site_methods": [
+          "_build_ui"
+        ],
+        "constructor_join": "direct __init__ or direct self UI-builder call checked statically",
+        "evidence_level": "static declaration/join only"
+      },
+      {
+        "identity": "qt_app.generation_regions_dialog.GenerationRegionsDialog",
+        "path": "qt_app/generation_regions_dialog.py",
+        "class_line": 82,
+        "current_constructor_contexts": [
+          "generation-regions"
+        ],
+        "help_site_methods": [
+          "__init__"
+        ],
+        "constructor_join": "direct __init__ or direct self UI-builder call checked statically",
+        "evidence_level": "static declaration/join only"
+      },
+      {
+        "identity": "qt_app.image_data_editor.ImageDataEditor",
+        "path": "qt_app/image_data_editor.py",
+        "class_line": 643,
+        "current_constructor_contexts": [
+          "image-data"
+        ],
+        "help_site_methods": [
+          "__init__"
+        ],
+        "constructor_join": "direct __init__ or direct self UI-builder call checked statically",
+        "evidence_level": "static declaration/join only"
+      },
+      {
+        "identity": "qt_app.joy_quality_dialog.JoyCaptionQualityDialog",
+        "path": "qt_app/joy_quality_dialog.py",
+        "class_line": 32,
+        "current_constructor_contexts": [
+          "caption-quality-review"
+        ],
+        "help_site_methods": [
+          "__init__"
+        ],
+        "constructor_join": "direct __init__ or direct self UI-builder call checked statically",
+        "evidence_level": "static declaration/join only"
+      },
+      {
+        "identity": "qt_app.library_move_dialog.LibraryMovePreviewDialog",
+        "path": "qt_app/library_move_dialog.py",
+        "class_line": 29,
+        "current_constructor_contexts": [
+          "library-move"
+        ],
+        "help_site_methods": [
+          "__init__"
+        ],
+        "constructor_join": "direct __init__ or direct self UI-builder call checked statically",
+        "evidence_level": "static declaration/join only"
+      },
+      {
+        "identity": "qt_app.library_profile_dialog.LibraryDestinationDialog",
+        "path": "qt_app/library_profile_dialog.py",
+        "class_line": 436,
+        "current_constructor_contexts": [
+          "library-move"
+        ],
+        "help_site_methods": [
+          "__init__"
+        ],
+        "constructor_join": "direct __init__ or direct self UI-builder call checked statically",
+        "evidence_level": "static declaration/join only"
+      },
+      {
+        "identity": "qt_app.library_profile_dialog.LibraryProfileDialog",
+        "path": "qt_app/library_profile_dialog.py",
+        "class_line": 24,
+        "current_constructor_contexts": [
+          "library-profile"
+        ],
+        "help_site_methods": [
+          "__init__"
+        ],
+        "constructor_join": "direct __init__ or direct self UI-builder call checked statically",
+        "evidence_level": "static declaration/join only"
+      },
+      {
+        "identity": "qt_app.library_profile_dialog.LibraryScopeDialog",
+        "path": "qt_app/library_profile_dialog.py",
+        "class_line": 291,
+        "current_constructor_contexts": [
+          "library-scope"
+        ],
+        "help_site_methods": [
+          "__init__"
+        ],
+        "constructor_join": "direct __init__ or direct self UI-builder call checked statically",
+        "evidence_level": "static declaration/join only"
+      },
+      {
+        "identity": "qt_app.media_library_dialog.MediaLibraryDialog",
+        "path": "qt_app/media_library_dialog.py",
+        "class_line": 13,
+        "current_constructor_contexts": [
+          "review-media"
+        ],
+        "help_site_methods": [
+          "__init__"
+        ],
+        "constructor_join": "direct __init__ or direct self UI-builder call checked statically",
+        "evidence_level": "static declaration/join only"
+      },
+      {
+        "identity": "qt_app.model_workspace_dialog.ModelWorkspaceDialog",
+        "path": "qt_app/model_workspace_dialog.py",
+        "class_line": 507,
+        "current_constructor_contexts": [
+          "models"
+        ],
+        "help_site_methods": [
+          "__init__"
+        ],
+        "constructor_join": "direct __init__ or direct self UI-builder call checked statically",
+        "evidence_level": "static declaration/join only"
+      },
+      {
+        "identity": "qt_app.preferred_caption_preparation_dialog.PreferredCaptionPreparationDialog",
+        "path": "qt_app/preferred_caption_preparation_dialog.py",
+        "class_line": 31,
+        "current_constructor_contexts": [
+          "preferred-descriptions"
+        ],
+        "help_site_methods": [
+          "__init__"
+        ],
+        "constructor_join": "direct __init__ or direct self UI-builder call checked statically",
+        "evidence_level": "static declaration/join only"
+      },
+      {
+        "identity": "qt_app.problems_dialog.ProblemsDialog",
+        "path": "qt_app/problems_dialog.py",
+        "class_line": 26,
+        "current_constructor_contexts": [
+          "problems"
+        ],
+        "help_site_methods": [
+          "__init__"
+        ],
+        "constructor_join": "direct __init__ or direct self UI-builder call checked statically",
+        "evidence_level": "static declaration/join only"
+      }
+    ]
+  },
+  "source_pins": {
+    "qt_app/ai_evaluation_dialog.py": "474cebeb0a14f821ce2d7815b1f21d61a46c981d001b890098024cc9fb46a759",
+    "qt_app/automation_page.py": "4ee9a42f48f522d364ab3d30ebd25a8cd32daaf0d732a4759c7bbae433888d6f",
+    "qt_app/dependency_dialog.py": "089a8b7be36b281a094ce7f4c8f857b112f861c73e86ee407ffdff0c3ad9931d",
+    "qt_app/description_exclusions_dialog.py": "13e2f7cb07496aefa34d8dfba479abbb1a9bae54486a7c528d80b57531888051",
+    "qt_app/generation_prompt_templates_dialog.py": "6dbdaa1367ba054fb99e4bd2c3e39b30b3e3284d69c63e4f942b6e5eef36546f",
+    "qt_app/generation_regions_dialog.py": "0bea36b8bba13e0f2b9c393284300ef404b5d5f055c807a13d3bc5b85ec64eea",
+    "qt_app/help_content.py": "b33ecaf617c8b83ac21c4ae38b9a162838d6959f7d22d163b9779ba5b603f9ad",
+    "qt_app/image_data_editor.py": "a8c7bd89d633398fb141337fe4ecae3aaea890080cad9a78501df39b0c44173d",
+    "qt_app/joy_quality_dialog.py": "bee287e563426811db7dc4b00a0d3a7dbd9dffc76ade2ca39dff4797c66edafb",
+    "qt_app/learning_help_search.py": "90b0ff8d5b7aacfd0fd083115467bad484fa9834ceedaed97cae8edff2473d78",
+    "qt_app/library_move_dialog.py": "ba14cdfd13e81dd8ce52ee5cd0d7c9d993e82d602d1eb5da6c9d12208164b5f3",
+    "qt_app/library_profile_dialog.py": "86e9e481a06ec13268a3d2e140e5c5383d22da2fd5cac813a522b6cce73ccbb0",
+    "qt_app/media_library_dialog.py": "6b55a85993fb3995b3b82017af4800f72322836d4dc34d599f7386df03728962",
+    "qt_app/model_storage_policy_editor.py": "c73cb18f1f1f1f4a123a8eb420463011a3692f361ac7c3640f77a4e6a006ea3f",
+    "qt_app/model_workspace_dialog.py": "6388a272f8c27339b38b973f4c2befa4c1778dc44058b4e1d2debe48515e40e7",
+    "qt_app/pages.py": "8299f62f02a55ce4938f7bbdab0d566edd655c9ba5852dafff729af9ff42e977",
+    "qt_app/preferred_caption_preparation_dialog.py": "6c3d70bdbddcd69b32edc1c18348b4a89d184774422c35e5f22ecae58d849be6",
+    "qt_app/problems_dialog.py": "3618250cdaed9b02ddc4e05e136600a897975a0398cf01d6302ea0ec264aaa2b",
+    "resources/learning/bundled_topics.json": "5e4934db541fc3fa9ccefe243128d6b7912c38f038f3fa9fc2f105d792f598d5"
+  },
+  "reference_pins": {
+    "docs/LEARNING_LIBRARY_CHOOSER_TRIAGE.md": "311f32a023ff4451690dd97b3cc6f1748e63669c5d80079f13d355bcc14bc820",
+    "docs/LEARNING_ORGANIZER_PROMPT_CONTEXT.md": "ad2980a50640bdc7fffeed2ddfdda4742cabfc6d90aa1aa0510b63fe49933f90",
+    "docs/patches/LRN-01G17-source-review.json": "8c577d5fd9bad757f718593f0b41508391caa44f9a0397071ce4825893474860",
+    "docs/patches/LRN-01G18A-source-review.json": "8d6d154220f4c4764a892e8bfb4d03961bcf1e75fead51cbfeda75ba0cccde96",
+    "docs/patches/LRN-01G19A-source-review.json": "6408b64a0416473a146898b65ec8afd471875dfc7a758f3f760bf4e74079edce",
+    "docs/patches/LRN-01G19B1-source-review.json": "50b4f43e702c8dc5b338c7bfe380e27b2208bb6915784b0c67ff2fdc6d7238e0",
+    "docs/patches/LRN-01G20A-source-review.json": "1b7afa5dc049ba270daaa0c3ed2c4bab2f456b6a9e3162ce8b913386f0278ce8",
+    "docs/patches/LRN-01G21B-source-review.json": "b1b3802d0a8a23cb68d871e8275537c65fdbb7d0761068170c50350551a1afc8"
+  },
+  "next_role_review": {
+    "item": "LRN-01G23",
+    "phase": "Plan only",
+    "family": [
+      "ManualGenerationSetupDialog",
+      "ImageGenerationSetupDialog",
+      "CharacterOutfitSetupDialog",
+      "SwarmSetupFileDialog"
+    ],
+    "source_files": [
+      "qt_app/generation_setup_save.py",
+      "qt_app/generation_manual_setup_dialog.py",
+      "qt_app/generation_image_setup_dialog.py",
+      "qt_app/generation_character_setup_dialog.py",
+      "qt_app/swarm_setup_file_dialog.py",
+      "qt_app/generation_dialog.py"
+    ],
+    "source_pins": {
+      "qt_app/generation_setup_save.py": "88e4ae0cc0db47eb0bd4cd0f62ba16608b702e46f3dd95b5f3f2324b6dc1b511",
+      "qt_app/generation_manual_setup_dialog.py": "6f655d2a1e825d2e1c85fe795dadb91909dcf4e6838a8de1ce6316479f08139a",
+      "qt_app/generation_image_setup_dialog.py": "9d960ffaea0f3ac60dd4c88ea46ebf78fd7f958a942623a05279ac98c855d33b",
+      "qt_app/generation_character_setup_dialog.py": "31877c0179f1e6749bc990879980ab0d60abda7a6f34060ac5bd4aafa4077ed0",
+      "qt_app/swarm_setup_file_dialog.py": "aad994837ce2244ef0e36ca2f0477f9808321af1d846fa27ae0e91f3957e9ba0",
+      "qt_app/generation_dialog.py": "ca3ff8a64748f080141b6e842f57a71c8bb2ff57476dfc8465bca454e4d0e501"
+    },
+    "entry_evidence": "generation_dialog.py has a current ImageGenerationSetupDialog construction;other exact callers/inherited reading require G23 review.",
+    "checks": "Prove callers,existing inline/parent guidance,save/apply authority,custom Close/busy/refusal joins and resource/model boundaries before any implementation child. No automatic new articles.",
+    "limits": "Source-only;no constructors,actual resources/models or runtime execution."
+  },
+  "limits": [
+    "193 is the preserved G15 baseline,not a fresh census of every current dialog. Unknown rows and runtime factories/non-dialog/status/warning/setting/advanced-term coverage remain unqualified.",
+    "Only16 known producer modules were parsed;15 class declarations/context joins checked. No fresh enumeration/hash refresh of every other baseline module was performed;the six-file G23 selection inspects declarations/busy guard/one Image caller only.",
+    "Original9 exact source sites are not promoted to newly accepted/native workflows. Current19site/27registry joins prove metadata alignment only.",
+    "No application imports,Qt/native construction,model/resource/clipboard/private data,probe or Root/Reader trial. C3A/retained fixtures/G16 untouched.",
+    "LRN/G/H/source closure/private completeness/export/package/font/novice acceptance remains incomplete."
+  ]
+}

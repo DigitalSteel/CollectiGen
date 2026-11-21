@@ -1,0 +1,41 @@
+diff --git a/suite_core/manager/krea_training_review.py b/suite_core/manager/krea_training_review.py
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -13,2 +13,6 @@
+ from .resource_executor import ResourceExecutorOwner
++
++
++class _StaleAnimaSetup(ValueError):
++    pass
+ 
+@@ -249,3 +253,3 @@
+             if current != raw or resolver.selection.snapshot()[1] != revision:
+-                raise InterruptedError("The Manager settings or saved trainer setup changed during review.")
++                raise _StaleAnimaSetup
+ 
+@@ -317,9 +321,15 @@
+             self._checking_anima_setup = False
+-            self.anima_setup_button.setEnabled(True)
+-            self.anima_button.setEnabled(True)
++            session_ready = self._anima_review_allowed()
++            self.anima_setup_button.setEnabled(session_ready)
++            self.anima_button.setEnabled(session_ready)
+             self.folder_button.setEnabled(True)
++            if not session_ready:
++                self.status.setText("The Manager session ended. Reopen package review to check the trainer setup again.")
++                return
+             try:
+                 runtime_matches = self._future.result()
++            except _StaleAnimaSetup:
++                self.status.setText("Settings or the saved trainer setup changed. Check Saved Trainer Setup again.")
+             except InterruptedError:
+-                self.status.setText("Trainer setup check stopped. Reopen package review in a ready Manager session.")
++                self.status.setText("The Manager session ended. Reopen package review to check the trainer setup again.")
+             except AnimaError as exc:
+@@ -329,5 +339,3 @@
+             else:
+-                if not self._anima_review_allowed():
+-                    self.status.setText("The Manager session ended. Reopen package review to check the trainer setup again.")
+-                elif runtime_matches:
++                if runtime_matches:
+                     self.status.setText("Saved trainer files and Anima runtime metadata match. Run readiness requires a separate check.")

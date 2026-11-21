@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    ".tmp/lrn-g86c-delivery/component-tree/qt_app/knowledge_page.py": "38300ea40981b2d5b73475a876658d40408baee83ff68d9c9bfaceae2d88b0fc",
+    ".tmp/lrn-g86c-delivery/component-tree/core/tag_record_save.py": "ef8b119097d73e5b6946d6e3e63a677af78ea1b6bd91f4413d78841b74a386b2",
+    ".tmp/lrn-g86c-delivery/component-tree/tests/test_learning_tag_task_delivery_ui.py": "b76c0076fba1d77c6a87700410a94dd93071b6d406c6d765336bb6da8f8fb085",
+    ".tmp/lrn-g86c-delivery/component-tree/tests/test_learning_tag_request_preparation_ui.py": "8a6831618f93a8d3a714ce67f0ff23c04ffe3a9c77a0a7f76b274bcdeea8be79",
+    ".tmp/lrn-g86c-delivery/component-tree/tests/test_learning_original_tag_record_ui.py": "038e5b8757890bcdf46b2775abaac5005576e176aa2723991f41ce5e22e14f62",
+    ".tmp/lrn-g86c-delivery/component-tree/tests/test_learning_original_tag_panel_ui.py": "507500d163597297bb11590fe50ff2f140ddb407bdcf500c7ff5b50d85f514c6",
+    ".tmp/lrn-g86c-delivery/component-tree/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb",
+    "tests/test_learning_tag_task_delivery_ui.py": "b76c0076fba1d77c6a87700410a94dd93071b6d406c6d765336bb6da8f8fb085",
+    ".tmp/lrn-g86c-delivery/validate_final.py": "4b1cd745023f2d76a97af94a57d7cc18eaaf9102f7b56701a6ac20057c5e1174",
+    ".tmp/lrn-g86c-delivery/initial-tested-delivery.py": "7e00f080390fa8f83fee6d14e23af1cb11837933d0bb8f04ed46c82263a37048"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "Original task busy and uncertain-result recovery",
+      "capture_pins": {
+        ".tmp/lrn-g86c-delivery/final-validation-20261102T093418Z/captures/light-tag-task-delivery/01_busy_original_panel.png": "2df87cffdc83e0db2287fec691542df3a371b72d9a033db71fe7f5dc8f6f3025",
+        ".tmp/lrn-g86c-delivery/final-validation-20261102T093418Z/captures/light-tag-task-delivery/02_draft_retained_after_error.png": "e528acea5452fd5d8af05b08af96bef86107cab5d15e408cc11ccbfcb9e4fca9",
+        ".tmp/lrn-g86c-delivery/final-validation-20261102T093418Z/captures/dark-tag-task-delivery/01_busy_original_panel.png": "a0540f5d867fc2cdaaf73f348f3c40f6c4cda5b00aadde99410f51c541d5505b",
+        ".tmp/lrn-g86c-delivery/final-validation-20261102T093418Z/captures/dark-tag-task-delivery/02_draft_retained_after_error.png": "b2c7c80c2b2484309e347adf1aad218ef361e3ee9ad6dee4558ec11bafa21ac8"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark1600x900 original panel with controlled tasks; no installed DPI/AT claim",
+      "answers": {
+        "purpose": "Retain reusable Tag draft and original outcome custody. Busy feedback identifies saving/verification; source controls are disabled while owned. On failure the draft stays editable and status says the save may have completed. Review current authority, resolve storage and deliberately retry. More Status holds technical detail; full recovery navigation and novice/native acceptance stay untested.",
+        "terms": "Retain reusable Tag draft and original outcome custody. Busy feedback identifies saving/verification; source controls are disabled while owned. On failure the draft stays editable and status says the save may have completed. Review current authority, resolve storage and deliberately retry. More Status holds technical detail; full recovery navigation and novice/native acceptance stay untested.",
+        "consequences": "Retain reusable Tag draft and original outcome custody. Busy feedback identifies saving/verification; source controls are disabled while owned. On failure the draft stays editable and status says the save may have completed. Review current authority, resolve storage and deliberately retry. More Status holds technical detail; full recovery navigation and novice/native acceptance stay untested.",
+        "next_action": "Retain reusable Tag draft and original outcome custody. Busy feedback identifies saving/verification; source controls are disabled while owned. On failure the draft stays editable and status says the save may have completed. Review current authority, resolve storage and deliberately retry. More Status holds technical detail; full recovery navigation and novice/native acceptance stay untested.",
+        "progress": "Retain reusable Tag draft and original outcome custody. Busy feedback identifies saving/verification; source controls are disabled while owned. On failure the draft stays editable and status says the save may have completed. Review current authority, resolve storage and deliberately retry. More Status holds technical detail; full recovery navigation and novice/native acceptance stay untested.",
+        "completion": "Retain reusable Tag draft and original outcome custody. Busy feedback identifies saving/verification; source controls are disabled while owned. On failure the draft stays editable and status says the save may have completed. Review current authority, resolve storage and deliberately retry. More Status holds technical detail; full recovery navigation and novice/native acceptance stay untested.",
+        "recovery": "Retain reusable Tag draft and original outcome custody. Busy feedback identifies saving/verification; source controls are disabled while owned. On failure the draft stays editable and status says the save may have completed. Review current authority, resolve storage and deliberately retry. More Status holds technical detail; full recovery navigation and novice/native acceptance stay untested.",
+        "primary_action": "Retain reusable Tag draft and original outcome custody. Busy feedback identifies saving/verification; source controls are disabled while owned. On failure the draft stays editable and status says the save may have completed. Review current authority, resolve storage and deliberately retry. More Status holds technical detail; full recovery navigation and novice/native acceptance stay untested.",
+        "action_placement": "Retain reusable Tag draft and original outcome custody. Busy feedback identifies saving/verification; source controls are disabled while owned. On failure the draft stays editable and status says the save may have completed. Review current authority, resolve storage and deliberately retry. More Status holds technical detail; full recovery navigation and novice/native acceptance stay untested.",
+        "action_label_outcome": "Retain reusable Tag draft and original outcome custody. Busy feedback identifies saving/verification; source controls are disabled while owned. On failure the draft stays editable and status says the save may have completed. Review current authority, resolve storage and deliberately retry. More Status holds technical detail; full recovery navigation and novice/native acceptance stay untested.",
+        "action_reason": "Retain reusable Tag draft and original outcome custody. Busy feedback identifies saving/verification; source controls are disabled while owned. On failure the draft stays editable and status says the save may have completed. Review current authority, resolve storage and deliberately retry. More Status holds technical detail; full recovery navigation and novice/native acceptance stay untested.",
+        "secondary_distinction": "Retain reusable Tag draft and original outcome custody. Busy feedback identifies saving/verification; source controls are disabled while owned. On failure the draft stays editable and status says the save may have completed. Review current authority, resolve storage and deliberately retry. More Status holds technical detail; full recovery navigation and novice/native acceptance stay untested.",
+        "keyboard_scaling": "Retain reusable Tag draft and original outcome custody. Busy feedback identifies saving/verification; source controls are disabled while owned. On failure the draft stays editable and status says the save may have completed. Review current authority, resolve storage and deliberately retry. More Status holds technical detail; full recovery navigation and novice/native acceptance stay untested.",
+        "visual_clutter": "Retain reusable Tag draft and original outcome custody. Busy feedback identifies saving/verification; source controls are disabled while owned. On failure the draft stays editable and status says the save may have completed. Review current authority, resolve storage and deliberately retry. More Status holds technical detail; full recovery navigation and novice/native acceptance stay untested."
+      },
+      "first_run_semantics": "Admitted task holds the window. On uncertain outcome retain draft, review current authority and resolve storage before deliberate retry. Terminal signal is not a physical worker-retirement claim.",
+      "verdict": "partial",
+      "confusions": [
+        "Exact original recovery-navigation/Reload entry and full saved-state workflow not exercised."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Controlled submission/recovery/signal phases only; original worker timing, physical retirement and full application progress are untested.",
+  "untested_states": [
+    "Original backend/verified completion/adoption/saved/readback/recovery/Close and created-record path",
+    "Exact recovery-navigation, physical pool retirement/native/package/DPI/AT/novice acceptance"
+  ],
+  "status": "partial",
+  "acceptance_finding": {
+    "kind": "independent_review",
+    "reviewer": "Coordinator heuristic, no novice study",
+    "finding": "Bounded task/result source criteria pass; full recovery/visible/native workflow remains partial.",
+    "report_pins": {
+      "docs/LEARNING_TAG_TASK_DELIVERY.md": "c13adea2cf358f9ce28b9dcf4d5a5ddb494b6ac9836012c4c7d839a6a54d4879"
+    },
+    "reviewed_pins_sha256": "3e782ae83050b1b1258dbe4bcffc0609cb0b0787ea09a75eeff3c061365609a3"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G86C-delivery-ui-execution.json": "5057124d40748083bd7a3db23121ad92eef5f0b2e6f33160531ab062b4d86dbf"
+  }
+}

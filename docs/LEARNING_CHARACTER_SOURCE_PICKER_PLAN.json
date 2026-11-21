@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G70",
+  "parent": "LRN-01G",
+  "phase": "Bounded Plan complete;implementation belongs to A then B",
+  "selection": "After G69A,review the next H13 roles without another census/test loop. CategoryDetailsDialog is a real autosaving editor assembled by CategoryWorkspace._focus_category_details,not infrastructure or an automatically missing standalone article. It needs a separate autosave/reading boundary. TagIdentityMergeDialog is clean but its parent _merge_membership_tags and _tag_merge_complete differ from HEAD and belong to the retained BUG-029 candidate;reference-only,no takeover. CharacterSourcePickerDialog and CharacterRecordEditorDialog._source_picker match HEAD;the inherited TagReferencePickerDialog and immediate canonical source methods also match HEAD. This is the next independent source leaf.",
+  "authority": {
+    "scope": "One reusable Character Source picker and its exact caller preflight/handoff;not the whole Character editor or generic Tag picker.",
+    "leaf": "qt_app/character_record_editor.py::CharacterSourcePickerDialog",
+    "caller": "qt_app/character_record_editor.py::CharacterRecordEditorDialog._source_picker",
+    "base": "qt_app/tag_relationship_editor.py::TagReferencePickerDialog already inherits FeedbackEnabledDialog/LearningOwnerDialog. Reuse its stock completion/reading boundary;do not replace the base or alter all generic pickers.",
+    "source_pin": "249f48ba1e0c43fc442416f88d2159a5473a34653b0f1cbdf68bbc15b295a22c",
+    "base_pin": "f7ac5e1084f147628335320387633787b90bbae75e743fed7f5113b14dcd42c4",
+    "core_pin": "2499f92e72c0c23a0b16116be08333fddccdcea44c9fd4ff49b129537fda2338",
+    "shared_checkout": "The Character editor module/class contains unrelated dirty work. Preserve every unowned method/import and stage only exact HEAD-based candidates. Clean AST is isolation evidence,not release of a hold.",
+    "chat_status": "Read-only current snapshot lists this chat as the only active CollectiGen chat. notLoaded does not release an unresolved owner. No cross-chat messages."
+  },
+  "facts": [
+    "The picker searches compatible reusable Tag identities,chooses an existing Character Source,or explicitly creates one. Enter focuses the new-source action rather than automatically creating a typed name.",
+    "CharacterRecordEditService.create_source_from_name reuses confirmed identity planning/commit and typed Source creation. A Tag can be durably saved before its typed Source creation fails. Exceptions therefore do not prove no write;preserve canonical error/retry semantics and stale guards.",
+    "The removed-identity branch returns a restoration outcome,then advances the verified Tag guard and may create/use a Source. Restoration,guard advancement,Source return and dialog acceptance are separate facts.",
+    "_create_or_use currently assigns the returned stable ID before inherited acceptance. Reading may refuse that acceptance;returned effects need independent custody and an explicit finish path without repeating creation.",
+    "The caller stops its autosave timer before constructing the picker;finished may open Source Tag Links and resume a pending Character draft timer. Those caller intents require their own reading/stale checks,not a new save queue.",
+    "Base selected_tag_id is a draft-selection query with a row fallback. Do not silently redefine this shared API as a committed-choice result;normal consumers act on Accepted. Keep saved effects,selection and navigation distinct."
+  ],
+  "reuse": "Existing Character source/confirmed identity services,removed-identity review,TagReferencePickerDialog,FeedbackEnabledDialog/LearningOwnerDialog,ContextHelpButton/F1/Library/Find/Return and close_learning_libraries. No new database,writer,worker,task queue,source picker or automatic recovery.",
+  "children": {
+    "LRN-01G70A": {
+      "phase": "Ready for bounded source Implement/Evaluate",
+      "outcome": "Retain exact returned reusable-Source/restoration facts before presentation and prevent a refused completion from repeating a successful operation.",
+      "owned": {
+        "qt_app/character_record_editor.py": "CharacterSourcePickerDialog only,plus strictly required imports. Local per-attempt explicit entered/returned/value/error evidence around existing source and restoration calls;capture restoration before guard advancement. Keep original core calls and synchronous execution. Preserve successful raw stable ID independently of fallible Qt presentation. Held success offers deliberate use/finish of that exact saved Source without another create call;controls cannot switch/replay a pending result. Validate original service/knowledge/identity context before finishing. Known raw results survive invalid/destroyed/replaced presentation owners. Rejected Close does not imply rollback. Other Character editor and generic picker methods exact.",
+        "tests/test_learning_character_source_custody_ui.py": "New typed metadata and memory service/identity/restoration callbacks only. Actual create/commit/restore/readback writers forbidden. Retain existing native tests without executing them.",
+        "documentation": "Frozen outcome/evidence/review,affected journey/navigation/Unreleased/roadmap. No guide/corpus/context/current identity changes in A."
+      },
+      "criteria": [
+        "One source return is recorded before acceptance or display;explicit returned presence handles falsey/invalid values without manufacturing success.",
+        "An actual stock reading veto keeps returned success and explicit finish available. Finishing/rejecting/duplicate or reentrant callbacks never repeat the successful source call or publish a second result.",
+        "Restoration outcome survives a later guard/source-call/presentation failure;do not equate restored Tag with typed Source creation or a new publication.",
+        "Failures record uncertainty and preserve canonical freshness/manual retry rules. Do not classify write outcome from error wording,assert rollback,or add automatic retries.",
+        "Base draft-selection query and original caller contracts stay intact;only accepted navigation triggers ordinary consumers. Pending saved-return attention is legible and distinguishes use/finish from creation.",
+        "Focused memory/reading/invalid owner/reentrant/partial-error cases and applicable dark/light source attention captures;no actual native/catalog write,private source inspection or Root/Reader trial."
+      ],
+      "limits": "A qualifies local custody/completion only. Full guide/pre-intent/parent timer/handoff belongs to B;actual saved transactions,entry/recovery/native/package/novice remain unqualified."
+    },
+    "LRN-01G70B": {
+      "phase": "Depends on accepted bounded A source behavior",
+      "outcome": "Explain one reusable Source decision and settle reading before picker writes,restoration,review handoff and parent timer intent.",
+      "owned": {
+        "qt_app/character_record_editor.py": "Exact Help in CharacterSourcePickerDialog;stock preflight and post-reading checks before create/use/removed-identity/review intent and result publication. Guard only CharacterRecordEditorDialog._source_picker timer-stop and original finished handoff/resume boundary;other editor methods exact. Preserve A's returned facts before navigation;no automatic replay or model/provider/actual catalog operation in checks.",
+        "qt_app/help_content.py": "One exact source-qualified guide/section;all prior bodies exact.",
+        "qt_app/learning_help_search.py": "One exact context binding;prior78bindings exact.",
+        "resources/learning/bundled_topics.json": "One additive topic explaining existing/create/removed/review,independent reusable save versus Character record and image Save Changes. Prior85topic objects exact;increment cohort revision once.",
+        "tests/fixtures/learning_shipped_identity_snapshot_current.json": "Update the separate current snapshot for that one reviewed addition;historical fixture and all prior85IDs/78bindings exact. Label source base versus exact cohort/context hashes honestly.",
+        "tests/test_learning_bundled_topics.py": "Append only the new explicit reviewed historical-extension identity;retain positive/drift/history assertions.",
+        "tests/test_learning_character_source_guidance_ui.py": "Synthetic picker/parent service metadata and isolated Learning note Save Note only;no actual create,restore,Tag-link,Character/image save or native operation.",
+        "documentation": "Affected journey,guide/source evidence/review,navigation,Unreleased and roadmap. No whole-LRN or package promotion."
+      },
+      "criteria": [
+        "Explain search/paging/exact names and existing Source versus reusable Tag/typed Source;preserve reviewed role compatibility and stale guards.",
+        "Explain that reusable saves and restored identities can survive Cancel,while Character creation/edit and image Save Changes have separate authority. A partial failure is not no effect.",
+        "Reading refusal precedes side effects,destructive draft resets,timer-stop/review handoff and Accepted choice. Recheck exact original name/row/service/owner/context afterward;blocked actions are not queued.",
+        "Returned A effects precede reading completion;settle notes/work and explicitly finish without repeating creation or restoration.",
+        "Visible Help/F1/Library/Find/Return,isolated note-save/retry,existing/new/held/removed/review states,both themes/full article scroll. Compare mature Category creation and canonical existing picker;retain advanced identity/source correction without clutter.",
+        "Use project interpreter/stock planner,focused affected checks,metadata/current identity checks because inputs change,exact diff/source recovery/docs/journey/map and narrow local commit. No native or broad suite replay."
+      ],
+      "limits": "Actual Character editor entry,confirmed identity/Source transactions,partial-write recovery,caller persistence,native/package,full accessibility and independent novice acceptance remain separate."
+    }
+  },
+  "boundaries": "C3A remains blocked;retained fixtures,G16/G31/S,Local Only,privacy/source-composition/private/native/release holds unchanged. No actual create/restore/reset/merge/catalog write,model/provider/source operation,probe,Root/Reader trial,deploy/export/push/CI/version claim. Whole LRN remains incomplete.",
+  "product_fit": "Make choosing a reusable Character Source understandable while preserving independently saved knowledge,raw returned evidence,character/image drafts and explicit use authority through canonical services.",
+  "next": "Implement G70A from this frozen boundary. Do not rerun G69A,H12,H13 or settled native holds unless their relevant inputs change.",
+  "evaluated_source_base_commit": "0cfed64d36ab7710513def0929c49465594243cb"
+}

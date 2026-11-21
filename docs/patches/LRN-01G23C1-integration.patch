@@ -1,0 +1,121 @@
+--- a/qt_app/generation_manual_setup_dialog.py
++++ b/qt_app/generation_manual_setup_dialog.py
+@@ -60 +60 @@
+-                 parent=None):
++                 learning_context=None, learning_title=None, parent=None):
+@@ -62,0 +63 @@
++        self._setup_learning = self._manual_learning or learning_context is not None
+@@ -220 +221 @@
+-        if self._manual_learning:
++        if self._setup_learning:
+@@ -234,4 +235,4 @@
+-        if self._manual_learning:
+-            self.help_button = ContextHelpButton("Create Generation Setup",
+-                section_help("generation-setup-authoring"), self,
+-                learning_context="generation-setup-authoring", focus_scope=self)
++        if self._setup_learning:
++            self.help_button = ContextHelpButton(learning_title or "Create Generation Setup",
++                section_help(learning_context or "generation-setup-authoring"), self,
++                learning_context=learning_context or "generation-setup-authoring", focus_scope=self)
+@@ -340 +341 @@
+-    def _settle_manual_reading(self):
++    def _settle_setup_reading(self):
+@@ -363,2 +364,2 @@
+-        if self._manual_learning:
+-            if not self._settle_manual_reading():
++        if self._setup_learning:
++            if not self._settle_setup_reading():
+@@ -376 +377 @@
+-        if self._manual_learning:
++        if self._setup_learning:
+@@ -409 +410 @@
+-        if self._manual_learning:
++        if self._setup_learning:
+@@ -425 +426 @@
+-        if self._manual_learning:
++        if self._setup_learning:
+--- a/qt_app/generation_character_setup_dialog.py
++++ b/qt_app/generation_character_setup_dialog.py
+@@ -110,0 +111,2 @@
++                         learning_context="generation-setup-from-owner",
++                         learning_title="Generation Setup from Character or Outfit",
+@@ -1465,0 +1468,7 @@
++    def _save_complete(self, task, path):
++        if self._task is not task:
++            return
++        self.name.setEnabled(False)
++        self.task_tabs.setEnabled(False)
++        super()._save_complete(task, path)
++
+@@ -1479,0 +1489,2 @@
++        if self.save_in_progress or not self._settle_setup_reading():
++            return
+@@ -1484,0 +1496,3 @@
++        if self.save_in_progress or not self._settle_setup_reading():
++            event.ignore()
++            return
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -329,0 +330,2 @@
++OWNER_SETUP_LEARNING_HELP = "## Make a reusable setup from a Character or Outfit\n\nUse this review to choose details for future images of one exact Character or Outfit. The editable setup is a proposal, not a change to its source record or Image Knowledge. **Review Setup**, **Save Reviewed Setup**, later application and generation remain separate decisions. You can write your own parts without searching image libraries.\n\n## Start with Saved Details or write your own\n\n**Saved Details** shows authored Tags, Descriptions and style details from the selected owner record. These are saved record choices, not counts from images. Check what you want, then choose **Use Selected Saved Details**. The words are copied into **Edit Setup**; the source stays unchanged. Character and Outfit parts keep their intended prompt ordering.\n\nEdit or add independent words on **Edit Setup**. A copied description and an authored wish do not become confirmed image facts. Optional model and setting choices follow the manual setup guide: include only what you intend, and review the exact proposal. A saved choice does not prove model compatibility, memory fit or image quality.\n\nIf no saved details or included image libraries are available, manual authoring remains available. If an expected owner record is missing, unreadable or changed, use the reported refresh or reselection route; do not treat unavailable evidence as current merely because its copied words remain visible.\n\n## Choose the image evidence deliberately\n\n**Image Suggestions** is optional. Only checked, currently included libraries are searched by **Find Suggested Details**. Read the selected scope and **Source coverage (optional)** before interpreting counts. Missing or incomplete coverage is not proof that a detail is absent.\n\nRecurring details, co-observed starter choices, clothing groups, image-wide ideas and individual-image details answer different questions. Repetition is evidence to review, not certainty about every image of the owner. A scene or style seen with a Character is not automatically that Character's identity or appearance. A shared clothing detail is not automatically exclusive to one Outfit.\n\nReview the source labels and unchecked choices. Deliberately use the suggested setup, checked ideas or selected details only when they fit your goal. Exact supporting examples are separate from the full count; **Review Highlighted Idea Sources…** and **View Source Image…** are separate evidence-review actions. Reading this guide opens no image, requests no model and confirms no facts.\n\nOptional look focus and reviewed alternatives narrow evidence; they do not override your authored parts or prove a generating model. Returning to another task should preserve the draft. **Stop Search** stops at the workflow's safe boundary; a stopped or late result is not a completed new review.\n\n## Keep copied words separate from a current review\n\nChanging libraries, owner details, a used source image or reviewed look rules can invalidate source qualification while retaining your editable text. Retained words alone are not a fresh source review. Follow **Refresh Saved Details** or the requested fresh suggestion review, inspect the new evidence, then choose **Review Setup** again. Independent authored corrections stay available.\n\nSimply searching optional images does not make an otherwise saved-record-only setup depend on unused image suggestions. Once image details are used, their freshness checks apply. Do not bypass a source refusal by assuming unchanged-looking text proves the underlying evidence stayed current.\n\n## Review, read and save deliberately\n\nChoose **Review Setup** after the current name, prompt parts and optional settings are ready. Check the displayed order and exact included choices. Editing invalidates the old review; saving the local setup does not apply it to an open request or start generation.\n\nHelp, the Learning Library and Find/Return preserve the current owner choices, authored draft and review. Notes have their own **Save Note**. Unsaved notes, a failed note save or an active guide search can refuse Save or Close before setup or search/session state changes. Resolve reading or wait for its search to return, then deliberately retry. A refused action is not replayed automatically.\n\nDuring an accepted local save, scoped activity and elapsed time describe one setup, not image analysis or model execution. Editing, duplicate Save and ordinary Close stay blocked until its outcome returns. Source readiness and freshness are checked again before publication.\n\n## Recognize the saved outcome and recover\n\n**Setup saved** acknowledges confirmed publication even when reading delays completion. The saved name and authored tasks stay locked. **Finish Saved Setup** settles reading and closes without another publication; closing cannot undo an already-saved artifact. The normal owner workflow can then offer **Use in New Image** or **Keep for Later**. Later Apply and readiness review remain separate.\n\nIf saving is not confirmed, keep the exact error and reviewed choices, correct the cause and deliberately retry **Save Reviewed Setup**. An unchanged reviewed operation keeps its identity so an already published matching setup can be recognized. An uncertain acknowledgement does not prove that no file exists. Cancelling before Save publishes no setup and does not change the source Knowledge.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Generated temporary Knowledge, annotation and save fixtures cannot qualify actual user libraries, native Root/Reader entry, image previews, model execution, hardware performance, package recovery or independent novice comprehension. The manual, selected-image and SwarmUI routes retain their own source and save authority.\n"
++
+@@ -330,0 +333 @@
++    "generation-setup-from-owner": OWNER_SETUP_LEARNING_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "generation-setup-from-owner": "learning:generation-setup-from-owner",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "15",
++  "revision": "16",
+@@ -1366,0 +1367,43 @@
++    },
++    {
++      "topic_id": "learning:generation-setup-from-owner",
++      "revision": "1",
++      "title": "Choose Character or Outfit details for a reusable setup",
++      "body": "## Make a reusable setup from a Character or Outfit\n\nUse this review to choose details for future images of one exact Character or Outfit. The editable setup is a proposal, not a change to its source record or Image Knowledge. **Review Setup**, **Save Reviewed Setup**, later application and generation remain separate decisions. You can write your own parts without searching image libraries.\n\n## Start with Saved Details or write your own\n\n**Saved Details** shows authored Tags, Descriptions and style details from the selected owner record. These are saved record choices, not counts from images. Check what you want, then choose **Use Selected Saved Details**. The words are copied into **Edit Setup**; the source stays unchanged. Character and Outfit parts keep their intended prompt ordering.\n\nEdit or add independent words on **Edit Setup**. A copied description and an authored wish do not become confirmed image facts. Optional model and setting choices follow the manual setup guide: include only what you intend, and review the exact proposal. A saved choice does not prove model compatibility, memory fit or image quality.\n\nIf no saved details or included image libraries are available, manual authoring remains available. If an expected owner record is missing, unreadable or changed, use the reported refresh or reselection route; do not treat unavailable evidence as current merely because its copied words remain visible.\n\n## Choose the image evidence deliberately\n\n**Image Suggestions** is optional. Only checked, currently included libraries are searched by **Find Suggested Details**. Read the selected scope and **Source coverage (optional)** before interpreting counts. Missing or incomplete coverage is not proof that a detail is absent.\n\nRecurring details, co-observed starter choices, clothing groups, image-wide ideas and individual-image details answer different questions. Repetition is evidence to review, not certainty about every image of the owner. A scene or style seen with a Character is not automatically that Character's identity or appearance. A shared clothing detail is not automatically exclusive to one Outfit.\n\nReview the source labels and unchecked choices. Deliberately use the suggested setup, checked ideas or selected details only when they fit your goal. Exact supporting examples are separate from the full count; **Review Highlighted Idea Sources…** and **View Source Image…** are separate evidence-review actions. Reading this guide opens no image, requests no model and confirms no facts.\n\nOptional look focus and reviewed alternatives narrow evidence; they do not override your authored parts or prove a generating model. Returning to another task should preserve the draft. **Stop Search** stops at the workflow's safe boundary; a stopped or late result is not a completed new review.\n\n## Keep copied words separate from a current review\n\nChanging libraries, owner details, a used source image or reviewed look rules can invalidate source qualification while retaining your editable text. Retained words alone are not a fresh source review. Follow **Refresh Saved Details** or the requested fresh suggestion review, inspect the new evidence, then choose **Review Setup** again. Independent authored corrections stay available.\n\nSimply searching optional images does not make an otherwise saved-record-only setup depend on unused image suggestions. Once image details are used, their freshness checks apply. Do not bypass a source refusal by assuming unchanged-looking text proves the underlying evidence stayed current.\n\n## Review, read and save deliberately\n\nChoose **Review Setup** after the current name, prompt parts and optional settings are ready. Check the displayed order and exact included choices. Editing invalidates the old review; saving the local setup does not apply it to an open request or start generation.\n\nHelp, the Learning Library and Find/Return preserve the current owner choices, authored draft and review. Notes have their own **Save Note**. Unsaved notes, a failed note save or an active guide search can refuse Save or Close before setup or search/session state changes. Resolve reading or wait for its search to return, then deliberately retry. A refused action is not replayed automatically.\n\nDuring an accepted local save, scoped activity and elapsed time describe one setup, not image analysis or model execution. Editing, duplicate Save and ordinary Close stay blocked until its outcome returns. Source readiness and freshness are checked again before publication.\n\n## Recognize the saved outcome and recover\n\n**Setup saved** acknowledges confirmed publication even when reading delays completion. The saved name and authored tasks stay locked. **Finish Saved Setup** settles reading and closes without another publication; closing cannot undo an already-saved artifact. The normal owner workflow can then offer **Use in New Image** or **Keep for Later**. Later Apply and readiness review remain separate.\n\nIf saving is not confirmed, keep the exact error and reviewed choices, correct the cause and deliberately retry **Save Reviewed Setup**. An unchanged reviewed operation keeps its identity so an already published matching setup can be recognized. An uncertain acknowledgement does not prove that no file exists. Cancelling before Save publishes no setup and does not change the source Knowledge.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Generated temporary Knowledge, annotation and save fixtures cannot qualify actual user libraries, native Root/Reader entry, image previews, model execution, hardware performance, package recovery or independent novice comprehension. The manual, selected-image and SwarmUI routes retain their own source and save authority.\n",
++      "kind": "walkthrough",
++      "source": "qt_app/generation_character_setup_dialog.py::CharacterOutfitSetupDialog; qt_app/generation_manual_setup_dialog.py::ManualGenerationSetupDialog; core/generation_character_suggestions.py",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-29)",
++      "as_of": "2026-10-29",
++      "synonyms": [
++        "Character setup",
++        "Outfit setup",
++        "Saved Details",
++        "stale copied text",
++        "Find Suggested Details",
++        "Finish Saved Setup"
++      ],
++      "tags": [
++        "generation",
++        "prompts",
++        "setup",
++        "recovery"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-29"
++        ]
++      ],
++      "links": [
++        "learning:generation",
++        "learning:prompts-vs-captions",
++        "learning:model-compatibility",
++        "learning:recovery",
++        "learning:generation-setup-authoring"
++      ],
++      "contexts": [
++        "generation-setup-from-owner"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 36
++    assert len(content.articles) == 37

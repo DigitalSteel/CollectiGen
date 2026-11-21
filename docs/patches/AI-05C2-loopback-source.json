@@ -1,0 +1,53 @@
+{
+  "id": "AI-05C2",
+  "status": "Real generated loopback transport qualification complete;actual LM Studio/app/package acceptance remains open",
+  "public_commit": "e81434dc255b03dc154f8fef228a66fdb260054e",
+  "branch": "codex/lmstudio-loopback-qualification",
+  "source_parent": "0f5764ca56de8cf3101e7b7a8bebce9442ce50e6",
+  "public_url": "https://github.com/DigitalSteel/CollectiGen/commit/e81434dc255b03dc154f8fef228a66fdb260054e",
+  "scope": "Windows stock http.client/socket against disposable stdlib HTTPServer on ephemeral numeric127.0.0.1 and::1 only;no actual LM Studio/model/profile/Qt/native application.",
+  "distinct_cases_passed": 11,
+  "qualified_cases": [
+    "IPv4 and IPv6 exact singleGET and immutable metadata",
+    "Real chunked framing",
+    "Synthetic invocation-only bearer followed by unauthenticated fresh call",
+    "Redirect refusal without follow and401 refusal without retry/raw body",
+    "Truncated Content-Length body refusal",
+    "Cancellation during real blocked response read;at least2stock read calls",
+    "Total0.6srequest budget during trickled progress followed by stall;at least4reads,completion before0.85s",
+    "Independent0.2sIO timeout with longer total budget",
+    "503refusal then explicit second-call retry;no automatic retry"
+  ],
+  "physical_settlement": "Every case asserts actual request connection closed and adapter watcher/timer threads stopped. Every fixture releases,shuts down,closes listening socket and joins its own server thread. No source assertion implies server/model shutdown.",
+  "retained_initial_failure": "Initial10passed/1failed because exact deadline label was over-specified when remaining-budget socket timeout races watcher. Corrected only that fixture:measure total budget across trickled progress;both existing timeout codes valid at clamped boundary. Runtime unchanged;passing10not repeated.",
+  "production_source_changed": false,
+  "existing_source_campaigns_not_repeated": [
+    "parser57",
+    "injected transport74",
+    "connected UI28"
+  ],
+  "public_checks": {
+    "owned_inventory_and_privacy": "passed",
+    "whole_inventory": "Known QA-03G baseline retained;no introduced finding claimed",
+    "remote_blobs": "all3match",
+    "ci": "0workflow runs and0check runs;not a CI pass"
+  },
+  "delivery": {
+    "route": "collectigen.media-organizer",
+    "profile": "source qualification;no new module/version/binary",
+    "current_shipped_host": "Organizer0.5.8 does not contain G1 connected source feature",
+    "runtime_delivery_open": true,
+    "remaining": "Reconcile exact public LM Studio delta/prerequisites into current Organizer exporter;actual server/version/auth policy and applicable packaged startup/saved-state/Close/recovery remain open. No model loading,inference,Root/Reader/C3A or retained-fixture trial admitted."
+  },
+  "retained_evidence_pins": {
+    ".tmp/ai05c2-loopback-20261115/FROZEN_PLAN.json": "1d6d134f4840c0250240642da45adf75950e6e7f464428fc8af687c7be166db5",
+    ".tmp/ai05c2-loopback-20261115/FINAL_INITIAL.xml": "7000c95ecba65bfc060f8dda21a947c491b46a3bccd7e8fdfe1bc2355cbd2c0a",
+    ".tmp/ai05c2-loopback-20261115/INITIAL_FINDING.json": "a5b18c66202a87b0580b566c111a625d096740f41d650927e99ba64c683f76ed",
+    ".tmp/ai05c2-loopback-20261115/DEADLINE_CORRECTED.xml": "549320a28eef46c4937fd8c67991341fcb431904c6304b56ff07a5ae1e6f315e",
+    ".tmp/ai05c2-loopback-20261115/FINAL_SOURCE_CHECKS.json": "b5b21bf1b026baa94080b2b19891aee4920c5375b03357c87a2db37758647d4e",
+    ".tmp/ai05c2-loopback-20261115/PUBLIC_READBACK.json": "6f1a21b60bac2914f20a6c32c9ab7da6e65994f37861f5eb4cdadd9a19da5ec7",
+    ".tmp/ai05c2-loopback-20261115/CI_READBACK.json": "5db12680201ed97ebffd31cd53645bd020985d7dc42f67d474f6c73392220642"
+  },
+  "product_fit": "Resolve real-request settlement and budget uncertainty for deliberate local discovery using existing client;preserve external runtime and private data authority.",
+  "next_action": "Current Organizer source/export integration of completed LM Studio discovery/preferences;keep exact actual-server and later inference gates separate without repeating unchanged campaigns."
+}

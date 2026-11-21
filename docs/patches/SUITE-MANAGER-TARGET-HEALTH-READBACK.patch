@@ -1,0 +1,7 @@
+--- a/core/manager_self_update_recovery.py
++++ b/core/manager_self_update_recovery.py
+@@ -340,0 +341 @@
++            self.check_data(j, "expected_b")
+@@ -341,0 +343,2 @@
++            self.current_code(j["binding"]["target"])
++            self.check_data(j, "expected_b")

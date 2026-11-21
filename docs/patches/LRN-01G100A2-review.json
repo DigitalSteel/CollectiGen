@@ -1,0 +1,1665 @@
+{
+  "schema_version": 1,
+  "journey_id": "preparation-impact-reading-custody",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/preparation_impact_dialog.py": "28ddc84da5fe8e387162f72d93f74c8c8d6f02f2538c15e9ff8fdd65474796ea",
+    "qt_app/help_content.py": "8e76555fe9af30bed81e462957e271ad537e4d37b73327c2aa1b5c5d32fee73a",
+    "qt_app/learning_help_search.py": "e53dbb575542743e20aef291e91ced58221317aaa71d64cb4e14223e54f1553b",
+    "resources/learning/bundled_topics.json": "ecf39dc23c7fd721d8dedb7ebabf984e45f3c9f377075ee22b5b972f73c9ea6c",
+    "tests/test_learning_preparation_impact_guidance_ui.py": "d66713d559baa6e34b133266db68e863d38cde0db2ad27566b5b616595fe745b",
+    "core/preparation_policy_impact.py": "501b27dd0fd9d916b941c8ca5924d6f7c5f72a34d2712797ef0da5df7553349a",
+    "core/preparation_workflow.py": "fc46be0cd5b2f01a8cc6f2c5c8d2ada7b52ba21cc28ccb96599a0035ca7b0db5",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "qt_app/preparation_controls.py": "53b2e96dbde1ea9009de16b08e1bc73ff5674671deed00de823126a9cae7b210",
+    "qt_app/dataset_page.py": "2b9b1a35f1e20feda4b1865275fe5b8e75d3690d5f179408147279eb839bc927",
+    "qt_app/ingest_page.py": "499d8a1284cd7e28211b5790d0ba2f38d64dc078263d403f6328f29bbc9ecf75",
+    "tests/test_learning_preparation_impact_completion_ui.py": "459e2da1fc6d47daf21e1e2214408c9c7845a9cc9973942bd23599337f2b8c5d",
+    "tests/test_preparation_impact_ui.py": "ccb9097f45207aadc4898c79c497bea098883d07e18ca14e93d5dced56b0b8e7",
+    "tests/test_learning_bundled_topics.py": "d49a4017dc8762dbf0d2d949c8b93b51eed228699f858ba9d798c79d90cac255",
+    "tests/test_learning_model_relocation_completion_ui.py": "cc99c511edbde66b18c0909a5f05fb987cc31e43dc0bc1c358aa42845fbfba5b",
+    "docs/patches/LRN-01G100A2-reviewed-identity.json": "ca6b238c2968bf819c5c88e4bddc01e55f7dbfc20f009a8d3950d063c9fc34a6"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g100a2/captures-finalized/dark-preparation-guidance/01_checking.png": "a8028f3709328cd9e91d7e4c8a83f31b29586b748f743357c25c8493aee76c40",
+    ".tmp/lrn-full/g100a2/captures-finalized/dark-preparation-guidance/02_current_assessment.png": "e3fd907e2c7e5f80350cbba1e6c6b420ef2db95beb4c54beacb53ff7a118fd90",
+    ".tmp/lrn-full/g100a2/captures-finalized/dark-preparation-guidance/03_full_guide_00.png": "c9984eee5b27f89b46de40e3093c16fc96e14c1b47b28cd803269aa8e5a0bf59",
+    ".tmp/lrn-full/g100a2/captures-finalized/dark-preparation-guidance/03_full_guide_01.png": "097f15d9b1fa56877799b788c0f3124ec92d1fa7cd07a6e943012b2a9202897a",
+    ".tmp/lrn-full/g100a2/captures-finalized/dark-preparation-guidance/03_full_guide_02.png": "825ab0515d983c35cfd4db0b10199085d87381cc543146ef44594ffe07d4c5b7",
+    ".tmp/lrn-full/g100a2/captures-finalized/dark-preparation-guidance/04_original_assessment.png": "4ae974a5f59842ae811b03efad6fd58357347241a8bd9af9f9710b6d6bf318de",
+    ".tmp/lrn-full/g100a2/captures-finalized/dark-preparation-guidance/05_diagnostic_no_counts.png": "3e5417769e8e049d62747ccf871702a060b35782f4408333bac94588e9ea008e",
+    ".tmp/lrn-full/g100a2/captures-finalized/light-preparation-guidance/01_checking.png": "ff3fa8d20228b951773662fdb4d61037eca9e0eec04a94c945cbef27f6ae703f",
+    ".tmp/lrn-full/g100a2/captures-finalized/light-preparation-guidance/02_current_assessment.png": "35a23d68e5522742ce6cefd47da5390e2ce0294474ecfce920e784fb31a43f71",
+    ".tmp/lrn-full/g100a2/captures-finalized/light-preparation-guidance/03_full_guide_00.png": "1664c632dba2db85ba1737eeb3cf7f742de55ba4b8c1169c71968c4d55ceba18",
+    ".tmp/lrn-full/g100a2/captures-finalized/light-preparation-guidance/03_full_guide_01.png": "67c54bcfa439b31aaaa931c3ccbd1f41a2c57937e85d2b5a34a99b68f15c0712",
+    ".tmp/lrn-full/g100a2/captures-finalized/light-preparation-guidance/03_full_guide_02.png": "8115b00c0b2803c6bb5c167a89f779d5049bdfaf483d0594cf71e5a92cf5fa76",
+    ".tmp/lrn-full/g100a2/captures-finalized/light-preparation-guidance/04_original_assessment.png": "a965e652098b45d4cc20abf58bf5e97d781a83ecfc56d42c7cf0f3e4bd27e0d4",
+    ".tmp/lrn-full/g100a2/captures-finalized/light-preparation-guidance/05_diagnostic_no_counts.png": "29af4ec5912f7cdeffd06cca7558f00b11d76796fd70abe0fe9dd9fb459c53cf",
+    ".tmp/lrn-full/g100a2/connected.xml": "32fc38e851a454fa2d9a250404bc214a8c7f6f6b290bebc214246a0ae08b60d2",
+    ".tmp/lrn-full/g100a2/visible-finalized.xml": "59f684c6babdb2a6b0e78db096308b1e264929157f322d96564d5a5fbefa129a",
+    ".tmp/lrn-full/g100a2/guidance.xml": "91fee2042d1a9d7b6b3d5ed39a23530ae695be4309a2e4f7863495ffd6c364bd",
+    ".tmp/lrn-full/g100a2/guidance-final.xml": "1e1f6afaab62c4f2af41699111fc28b386d1190196617d33b348b9704aab467e",
+    ".tmp/lrn-full/g100a2/result-ledger.json": "cacb15dc4829cc27ad54ccad480c9471f6fef9d05df389aaf07da0e3e6fce1dc"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Current evidence check, light/dark",
+      "capture_pins": {
+        ".tmp/lrn-full/g100a2/captures-finalized/dark-preparation-guidance/01_checking.png": "a8028f3709328cd9e91d7e4c8a83f31b29586b748f743357c25c8493aee76c40",
+        ".tmp/lrn-full/g100a2/captures-finalized/light-preparation-guidance/01_checking.png": "ff3fa8d20228b951773662fdb4d61037eca9e0eec04a94c945cbef27f6ae703f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Owner1000x720,guide752x720 within1080p,light/dark",
+      "answers": {
+        "purpose": "Review current preparation evidence before a separate Start decision.",
+        "scope": "Exact original image scope and draft;original inspection never adopts a new context.",
+        "terms": "Current Description outcomes and planned AI steps differ from unknown generated AI results. Original evidence is transient, not saved history.",
+        "next_action": "Cancel Check while active;Back to Options is primary after settlement;review original evidence or deliberately recheck only unchanged sources.",
+        "consequences": "No image/settings/parent preparation changes;Save Note has independent Learning authority.",
+        "progress": "Scope/check phase and unknown-total progress visible while task held;original A1 cancel/uncertain-start ownership retained. Physical drain not inferred.",
+        "completion": "Current counts from captured typed report;original view labelled read-only. Invalid/cancelled/uncaptured report has no complete counts.",
+        "recovery": "Read-only original inspection retains raw errors and report;changed source permits inspection and return,not retargeted execution. Failed note save/refusal requires a fresh click.",
+        "primary_action": "Back to Options is visually primary when settled;Cancel Check during automatic read.",
+        "action_placement": "Status above original bounded table;stock progress and actions in fixed footer;Help in heading.",
+        "action_label_outcome": "Review Original Assessment displays evidence;Back to Options returns without preparing.",
+        "action_reason": "Inspect current evidence and original diagnostics before choosing preparation separately.",
+        "secondary_distinction": "Filtering and planned steps are inspection;original review is not a rerun;fresh check explicit and source-checked.",
+        "keyboard_scaling": "F1 visible Help,Escape/results inherited A1 checks;1000x720 owner and752x720 guide both themes. Native AT/DPI/novice study unqualified.",
+        "visual_clutter": "Repeated footer and repeated diagnostic text resolved;original detail area only on request,one primary finish-right action,complete guide scroll extent inspected."
+      },
+      "first_run_semantics": "Read-only current evidence,never an implied prior preparation or known future AI result.",
+      "verdict": "partial",
+      "confusions": [
+        "No independent novice study or original native/packaged entry;source-component heuristic only."
+      ]
+    },
+    {
+      "name": "Current assessment, light/dark",
+      "capture_pins": {
+        ".tmp/lrn-full/g100a2/captures-finalized/dark-preparation-guidance/02_current_assessment.png": "e3fd907e2c7e5f80350cbba1e6c6b420ef2db95beb4c54beacb53ff7a118fd90",
+        ".tmp/lrn-full/g100a2/captures-finalized/light-preparation-guidance/02_current_assessment.png": "35a23d68e5522742ce6cefd47da5390e2ce0294474ecfce920e784fb31a43f71"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Owner1000x720,guide752x720 within1080p,light/dark",
+      "answers": {
+        "purpose": "Review current preparation evidence before a separate Start decision.",
+        "scope": "Exact original image scope and draft;original inspection never adopts a new context.",
+        "terms": "Current Description outcomes and planned AI steps differ from unknown generated AI results. Original evidence is transient, not saved history.",
+        "next_action": "Cancel Check while active;Back to Options is primary after settlement;review original evidence or deliberately recheck only unchanged sources.",
+        "consequences": "No image/settings/parent preparation changes;Save Note has independent Learning authority.",
+        "progress": "Scope/check phase and unknown-total progress visible while task held;original A1 cancel/uncertain-start ownership retained. Physical drain not inferred.",
+        "completion": "Current counts from captured typed report;original view labelled read-only. Invalid/cancelled/uncaptured report has no complete counts.",
+        "recovery": "Read-only original inspection retains raw errors and report;changed source permits inspection and return,not retargeted execution. Failed note save/refusal requires a fresh click.",
+        "primary_action": "Back to Options is visually primary when settled;Cancel Check during automatic read.",
+        "action_placement": "Status above original bounded table;stock progress and actions in fixed footer;Help in heading.",
+        "action_label_outcome": "Review Original Assessment displays evidence;Back to Options returns without preparing.",
+        "action_reason": "Inspect current evidence and original diagnostics before choosing preparation separately.",
+        "secondary_distinction": "Filtering and planned steps are inspection;original review is not a rerun;fresh check explicit and source-checked.",
+        "keyboard_scaling": "F1 visible Help,Escape/results inherited A1 checks;1000x720 owner and752x720 guide both themes. Native AT/DPI/novice study unqualified.",
+        "visual_clutter": "Repeated footer and repeated diagnostic text resolved;original detail area only on request,one primary finish-right action,complete guide scroll extent inspected."
+      },
+      "first_run_semantics": "Read-only current evidence,never an implied prior preparation or known future AI result.",
+      "verdict": "partial",
+      "confusions": [
+        "No independent novice study or original native/packaged entry;source-component heuristic only."
+      ]
+    },
+    {
+      "name": "Full exact offline guide, light/dark",
+      "capture_pins": {
+        ".tmp/lrn-full/g100a2/captures-finalized/dark-preparation-guidance/03_full_guide_00.png": "c9984eee5b27f89b46de40e3093c16fc96e14c1b47b28cd803269aa8e5a0bf59",
+        ".tmp/lrn-full/g100a2/captures-finalized/dark-preparation-guidance/03_full_guide_01.png": "097f15d9b1fa56877799b788c0f3124ec92d1fa7cd07a6e943012b2a9202897a",
+        ".tmp/lrn-full/g100a2/captures-finalized/dark-preparation-guidance/03_full_guide_02.png": "825ab0515d983c35cfd4db0b10199085d87381cc543146ef44594ffe07d4c5b7",
+        ".tmp/lrn-full/g100a2/captures-finalized/light-preparation-guidance/03_full_guide_00.png": "1664c632dba2db85ba1737eeb3cf7f742de55ba4b8c1169c71968c4d55ceba18",
+        ".tmp/lrn-full/g100a2/captures-finalized/light-preparation-guidance/03_full_guide_01.png": "67c54bcfa439b31aaaa931c3ccbd1f41a2c57937e85d2b5a34a99b68f15c0712",
+        ".tmp/lrn-full/g100a2/captures-finalized/light-preparation-guidance/03_full_guide_02.png": "8115b00c0b2803c6bb5c167a89f779d5049bdfaf483d0594cf71e5a92cf5fa76"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Owner1000x720,guide752x720 within1080p,light/dark",
+      "answers": {
+        "purpose": "Review current preparation evidence before a separate Start decision.",
+        "scope": "Exact original image scope and draft;original inspection never adopts a new context.",
+        "terms": "Current Description outcomes and planned AI steps differ from unknown generated AI results. Original evidence is transient, not saved history.",
+        "next_action": "Cancel Check while active;Back to Options is primary after settlement;review original evidence or deliberately recheck only unchanged sources.",
+        "consequences": "No image/settings/parent preparation changes;Save Note has independent Learning authority.",
+        "progress": "Scope/check phase and unknown-total progress visible while task held;original A1 cancel/uncertain-start ownership retained. Physical drain not inferred.",
+        "completion": "Current counts from captured typed report;original view labelled read-only. Invalid/cancelled/uncaptured report has no complete counts.",
+        "recovery": "Read-only original inspection retains raw errors and report;changed source permits inspection and return,not retargeted execution. Failed note save/refusal requires a fresh click.",
+        "primary_action": "Back to Options is visually primary when settled;Cancel Check during automatic read.",
+        "action_placement": "Status above original bounded table;stock progress and actions in fixed footer;Help in heading.",
+        "action_label_outcome": "Review Original Assessment displays evidence;Back to Options returns without preparing.",
+        "action_reason": "Inspect current evidence and original diagnostics before choosing preparation separately.",
+        "secondary_distinction": "Filtering and planned steps are inspection;original review is not a rerun;fresh check explicit and source-checked.",
+        "keyboard_scaling": "F1 visible Help,Escape/results inherited A1 checks;1000x720 owner and752x720 guide both themes. Native AT/DPI/novice study unqualified.",
+        "visual_clutter": "Repeated footer and repeated diagnostic text resolved;original detail area only on request,one primary finish-right action,complete guide scroll extent inspected."
+      },
+      "first_run_semantics": "Read-only current evidence,never an implied prior preparation or known future AI result.",
+      "verdict": "partial",
+      "confusions": [
+        "No independent novice study or original native/packaged entry;source-component heuristic only."
+      ]
+    },
+    {
+      "name": "Read-only original report on changed scope, light/dark",
+      "capture_pins": {
+        ".tmp/lrn-full/g100a2/captures-finalized/dark-preparation-guidance/04_original_assessment.png": "4ae974a5f59842ae811b03efad6fd58357347241a8bd9af9f9710b6d6bf318de",
+        ".tmp/lrn-full/g100a2/captures-finalized/light-preparation-guidance/04_original_assessment.png": "a965e652098b45d4cc20abf58bf5e97d781a83ecfc56d42c7cf0f3e4bd27e0d4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Owner1000x720,guide752x720 within1080p,light/dark",
+      "answers": {
+        "purpose": "Review current preparation evidence before a separate Start decision.",
+        "scope": "Exact original image scope and draft;original inspection never adopts a new context.",
+        "terms": "Current Description outcomes and planned AI steps differ from unknown generated AI results. Original evidence is transient, not saved history.",
+        "next_action": "Cancel Check while active;Back to Options is primary after settlement;review original evidence or deliberately recheck only unchanged sources.",
+        "consequences": "No image/settings/parent preparation changes;Save Note has independent Learning authority.",
+        "progress": "Scope/check phase and unknown-total progress visible while task held;original A1 cancel/uncertain-start ownership retained. Physical drain not inferred.",
+        "completion": "Current counts from captured typed report;original view labelled read-only. Invalid/cancelled/uncaptured report has no complete counts.",
+        "recovery": "Read-only original inspection retains raw errors and report;changed source permits inspection and return,not retargeted execution. Failed note save/refusal requires a fresh click.",
+        "primary_action": "Back to Options is visually primary when settled;Cancel Check during automatic read.",
+        "action_placement": "Status above original bounded table;stock progress and actions in fixed footer;Help in heading.",
+        "action_label_outcome": "Review Original Assessment displays evidence;Back to Options returns without preparing.",
+        "action_reason": "Inspect current evidence and original diagnostics before choosing preparation separately.",
+        "secondary_distinction": "Filtering and planned steps are inspection;original review is not a rerun;fresh check explicit and source-checked.",
+        "keyboard_scaling": "F1 visible Help,Escape/results inherited A1 checks;1000x720 owner and752x720 guide both themes. Native AT/DPI/novice study unqualified.",
+        "visual_clutter": "Repeated footer and repeated diagnostic text resolved;original detail area only on request,one primary finish-right action,complete guide scroll extent inspected."
+      },
+      "first_run_semantics": "Read-only current evidence,never an implied prior preparation or known future AI result.",
+      "verdict": "partial",
+      "confusions": [
+        "No independent novice study or original native/packaged entry;source-component heuristic only."
+      ]
+    },
+    {
+      "name": "Original diagnostic without completed counts, light/dark",
+      "capture_pins": {
+        ".tmp/lrn-full/g100a2/captures-finalized/dark-preparation-guidance/05_diagnostic_no_counts.png": "3e5417769e8e049d62747ccf871702a060b35782f4408333bac94588e9ea008e",
+        ".tmp/lrn-full/g100a2/captures-finalized/light-preparation-guidance/05_diagnostic_no_counts.png": "29af4ec5912f7cdeffd06cca7558f00b11d76796fd70abe0fe9dd9fb459c53cf"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Owner1000x720,guide752x720 within1080p,light/dark",
+      "answers": {
+        "purpose": "Review current preparation evidence before a separate Start decision.",
+        "scope": "Exact original image scope and draft;original inspection never adopts a new context.",
+        "terms": "Current Description outcomes and planned AI steps differ from unknown generated AI results. Original evidence is transient, not saved history.",
+        "next_action": "Cancel Check while active;Back to Options is primary after settlement;review original evidence or deliberately recheck only unchanged sources.",
+        "consequences": "No image/settings/parent preparation changes;Save Note has independent Learning authority.",
+        "progress": "Scope/check phase and unknown-total progress visible while task held;original A1 cancel/uncertain-start ownership retained. Physical drain not inferred.",
+        "completion": "Current counts from captured typed report;original view labelled read-only. Invalid/cancelled/uncaptured report has no complete counts.",
+        "recovery": "Read-only original inspection retains raw errors and report;changed source permits inspection and return,not retargeted execution. Failed note save/refusal requires a fresh click.",
+        "primary_action": "Back to Options is visually primary when settled;Cancel Check during automatic read.",
+        "action_placement": "Status above original bounded table;stock progress and actions in fixed footer;Help in heading.",
+        "action_label_outcome": "Review Original Assessment displays evidence;Back to Options returns without preparing.",
+        "action_reason": "Inspect current evidence and original diagnostics before choosing preparation separately.",
+        "secondary_distinction": "Filtering and planned steps are inspection;original review is not a rerun;fresh check explicit and source-checked.",
+        "keyboard_scaling": "F1 visible Help,Escape/results inherited A1 checks;1000x720 owner and752x720 guide both themes. Native AT/DPI/novice study unqualified.",
+        "visual_clutter": "Repeated footer and repeated diagnostic text resolved;original detail area only on request,one primary finish-right action,complete guide scroll extent inspected."
+      },
+      "first_run_semantics": "Read-only current evidence,never an implied prior preparation or known future AI result.",
+      "verdict": "partial",
+      "confusions": [
+        "No independent novice study or original native/packaged entry;source-component heuristic only."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Controlled task explicitly held for checking frame;actual elapsed/animation/native-drain acceptance remains B,not claimed by source-only guide/inspection review.",
+  "untested_states": [
+    "Actual Prepare entry/image/AI evidence and saved-state return",
+    "Original worker physical drain",
+    "Native/package/AT/DPI and independent novice acceptance"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "A2 connected source only:87 UI/component +253 corpus/prior-guide cases;14 inspected frames. Actual B and full LRN incomplete.",
+    "report_pins": {
+      "docs/LEARNING_PREPARATION_IMPACT_PLAN.json": "0fa1ac3da89fe53f3e17310cf12578500174ee9fcd7c7aa441912571696f5391"
+    },
+    "reviewed_pins_sha256": "39690374c691f21cec08046be495bcaca82e7ccb9d46de3ddccbfa3a5ef141f5"
+  },
+  "incidental_findings": [
+    {
+      "id": "G100-footer-duplication",
+      "disposition": "Resolved: one status above table; progress/actions in stock footer."
+    },
+    {
+      "id": "G100-original-filter",
+      "disposition": "Resolved: guarded user gesture and pure internal original-report filter are separate;four initial failures retained and all pass after fix."
+    },
+    {
+      "id": "G100-inspection-failure",
+      "disposition": "Retain captured report on inspection failure; reentrant close/new check blocked while rendering. Two focused cases pass."
+    },
+    {
+      "id": "G100-diagnostic-duplication",
+      "disposition": "Resolved: repeated same diagnostic rendered once;raw recorded fields unchanged."
+    }
+  ],
+  "retained_evidence": {
+    "distinct_cases": 340,
+    "UI_component_cases": 87,
+    "corpus_and_prior_guide_cases": 253,
+    "latest_verdicts": {
+      "tests.test_learning_preparation_impact_guidance_ui::test_exact_impact_guide_preserves_all_prior_topics_and_bindings": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_original_review_uses_actual_captured_report_without_repeating_check[False-complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_original_review_uses_actual_captured_report_without_repeating_check[False-failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_original_review_uses_actual_captured_report_without_repeating_check[False-cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_original_review_uses_actual_captured_report_without_repeating_check[True-complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_original_review_uses_actual_captured_report_without_repeating_check[True-failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_original_review_uses_actual_captured_report_without_repeating_check[True-cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_diagnostic_review_does_not_invent_completed_counts[invalid]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/visible-finalized.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_diagnostic_review_does_not_invent_completed_counts[cancelled-report]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/visible-finalized.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_diagnostic_review_does_not_invent_completed_counts[uncaptured]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/visible-finalized.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_diagnostic_review_does_not_invent_completed_counts[error]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/visible-finalized.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_reading_refusal_requires_new_original_review_click[collectigenLearningLibraryOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_reading_refusal_requires_new_original_review_click[collectigenLearningSearchOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_changes_during_reading_abandon_original_inspection[context]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_changes_during_reading_abandon_original_inspection[row]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_changes_during_reading_abandon_original_inspection[new-reader]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_explicit_current_recheck_resets_original_view_but_keeps_history": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_held_original_view_cannot_dispatch_a_changed_scope": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_failed_note_save_blocks_original_review_until_fresh_click": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_visible_current_original_error_and_exact_guide[light]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/visible-finalized.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_visible_current_original_error_and_exact_guide[dark]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/visible-finalized.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[reject-complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[reject-failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[reject-cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[accept-complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[accept-failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[accept-cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[other-complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[other-failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[other-cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[close-complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[close-failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[close-cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[escape-complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[escape-failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[escape-cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[none-complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[none-failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[none-cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[reject-collectigenLearningLibraryOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[reject-collectigenLearningSearchOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[accept-collectigenLearningLibraryOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[accept-collectigenLearningSearchOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[other-collectigenLearningLibraryOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[other-collectigenLearningSearchOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[close-collectigenLearningLibraryOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[close-collectigenLearningSearchOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[escape-collectigenLearningLibraryOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[escape-collectigenLearningSearchOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_reading_abandons_initial_check_until_explicit_action": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_new_reader_after_close_abandons_pending_result[complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_new_reader_after_close_abandons_pending_result[failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_new_reader_after_close_abandons_pending_result[cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_source_replacement_cannot_redirect_work_or_cancel_or_adopt[context]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_source_replacement_cannot_redirect_work_or_cancel_or_adopt[options]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_source_replacement_cannot_redirect_work_or_cancel_or_adopt[is_current]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_forged_signal_cannot_invent_report": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_malformed_or_partial_reports_never_present_completed_counts[foreign]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_malformed_or_partial_reports_never_present_completed_counts[partial]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_malformed_or_partial_reports_never_present_completed_counts[duplicate]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_malformed_or_partial_reports_never_present_completed_counts[status]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_malformed_or_partial_reports_never_present_completed_counts[cancelled-partial]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_malformed_or_partial_reports_never_present_completed_counts[wrong-type]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_uncertain_start_keeps_original_task_and_cancels_once": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_cancel_failure_does_not_release_or_retry_original_work": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_synchronous_cancel_terminal_delivers_once_after_intent_unwinds": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_error_survives_late_signal_and_display_failure": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_source_mutation_during_reading_abandons_start_and_close": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_new_reader_opened_then_closed_still_abandons_pending_return": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_reentrant_reader_close_cannot_start_cancel_or_return": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_predicate_exception_and_mutation_never_dispatch": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_view_controls_settle_reading_and_consume_old_gesture[filter]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_view_controls_settle_reading_and_consume_old_gesture[steps]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_view_controls_settle_reading_and_consume_old_gesture[next]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_cancel_before_job_identity_keeps_observer_until_later_identity": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_successful_raw_assessment_survives_broken_projection": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_close_display_failure_cannot_drop_actual_result_or_block_return": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_drift_after_presentation_cannot_relabel_old_counts_as_new_scope[predicate]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_drift_after_presentation_cannot_relabel_old_counts_as_new_scope[context]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_checked_return_is_not_acknowledged_as_presented_when_projection_declines[cancelled-report]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_checked_return_is_not_acknowledged_as_presented_when_projection_declines[drift-at-projection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_original_inspection_display_failure_keeps_raw_evidence_and_return": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_original_inspection_cannot_reenter_return_or_new_check": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_preparation_impact_ui::test_impact_pages_keep_exact_scope_and_bound_widgets[10000]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_preparation_impact_ui::test_impact_pages_keep_exact_scope_and_bound_widgets[20000]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_preparation_impact_ui::test_page_shutdown_cancels_owned_impact_dialog[dataset]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_preparation_impact_ui::test_page_shutdown_cancels_owned_impact_dialog[ingest]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_cohort_covers_subjects_kinds_and_observed_help_contexts": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_authorship_license_review_and_execution_limits_are_honest": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_library_help_and_public_guide_are_one_versioned_body": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_every_source_reference_resolves_to_an_explicit_repository_section": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>0]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>1]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>2]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>3]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>4]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>5]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>6]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:ai-baseline-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:automation-legacy-values]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:automation-rule-authoring]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:caption-quality-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:category-details]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:character-source]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:components]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:description-ignores]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:fast-storage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:generation-setup-authoring]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:generation-setup-from-image]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:generation-setup-from-owner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:library-profile]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:library-scope]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:preferred-descriptions]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:prompt-presets]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:training-collections]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.save-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.load-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.Inner.save-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Other.save-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.missing-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Missing.save-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[save-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Imported-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Pretend-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.save()-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[PRESETS-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[ANNOTATED-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[CHAIN_A-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[CHAIN_B-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[Owner.PRESETS-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[Owner.Inner.PRESETS-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[Other.PRESETS-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[Owner.MISSING-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[MISSING-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[DECLARED_ONLY-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[IMPORTED-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[ALIAS-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[COMMENT_ONLY-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[STRING_ONLY-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[DUPLICATE-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[REBOUND-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[TUPLE_A-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[Owner.ATTRIBUTE-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[Owner.method.LOCAL-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[Owner.PRESETS.value-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[lowercase-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[PRESETS()-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[Owner..PRESETS-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[PRESETS.missing-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[relocate-date-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[relocate-date-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[relocate-date-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[paragraph-location-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[paragraph-location-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[paragraph-location-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[unknown-location-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[unknown-location-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[unknown-location-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[source-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[source-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[source-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[as_of-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[as_of-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[as_of-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[applicability-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[applicability-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[applicability-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[author-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[author-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[author-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[reviewer-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[reviewer-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[reviewer-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[review_state-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[review_state-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[review_state-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[license-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[license-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[license-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[First,Second-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[First, Second.save-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[First,PRESETS-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[First,Missing-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[First,First.save-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[First,Imported-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[First,-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[,Second-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[EXIF-learning:metadata]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[data leakage-learning:datasets]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[caption example-learning:plain-language-descriptions]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[prompt versus caption-learning:prompts-vs-captions]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[VRAM-learning:performance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[deprecated-learning:support-levels]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[original-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[original-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[original-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[date-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[date-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[date-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[native-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[native-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[native-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[package-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[package-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[package-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[qualification-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[qualification-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[qualification-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[authority-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[authority-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[authority-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[placement-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[placement-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[placement-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[source-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[source-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[source-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[as_of-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[as_of-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[as_of-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[applicability-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[applicability-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[applicability-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[author-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[author-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[author-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[reviewer-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[reviewer-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[reviewer-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[review_state-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[review_state-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[review_state-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[license-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[license-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[license-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_source_sections_preserve_all_prior_instructions_and_other_articles": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_identity_matches_reviewed_snapshot": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_current_identity_snapshot_preserves_historical_review": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_snapshot_detects_synthetic_drift[revision]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_snapshot_detects_synthetic_drift[dropped-topic]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_snapshot_detects_synthetic_drift[added-topic]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_snapshot_detects_synthetic_drift[duplicate-topic]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_snapshot_detects_synthetic_drift[renamed-topic]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_snapshot_detects_synthetic_drift[missing-context]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_snapshot_detects_synthetic_drift[added-context]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_snapshot_detects_synthetic_drift[retargeted-context]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:conflict-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:external-evidence-import]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:folder-locations]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:gallery-duplicate-options]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:generation-alternatives]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:generation-mask]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:generation-request]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:generation-setup-export]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:generation-setup-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:image-finishing]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:conflict-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:external-evidence-import]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:folder-locations]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:gallery-duplicate-options]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:generation-alternatives]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:generation-mask]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:generation-request]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:generation-setup-export]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:generation-setup-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:image-finishing]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:conflict-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:external-evidence-import]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:folder-locations]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:gallery-duplicate-options]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:generation-alternatives]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:generation-mask]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:generation-request]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:generation-setup-export]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:generation-setup-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:image-finishing]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:conflict-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:external-evidence-import]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:folder-locations]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:gallery-duplicate-options]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:generation-alternatives]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:generation-mask]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:generation-request]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:generation-setup-export]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:generation-setup-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:image-finishing]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:conflict-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:external-evidence-import]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:folder-locations]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:gallery-duplicate-options]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:generation-alternatives]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:generation-mask]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:generation-request]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:generation-setup-export]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:generation-setup-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:image-finishing]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:conflict-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:external-evidence-import]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:folder-locations]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:gallery-duplicate-options]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:generation-alternatives]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:generation-mask]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:generation-request]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:generation-setup-export]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:generation-setup-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:image-finishing]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:conflict-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:external-evidence-import]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:folder-locations]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:gallery-duplicate-options]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:generation-alternatives]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:generation-mask]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:generation-request]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:generation-setup-export]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:generation-setup-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:image-finishing]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      },
+      "tests.test_learning_model_relocation_completion_ui::test_exact_relocation_guide_and_all_prior_objects_and_bindings": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a2/connected.xml"
+      }
+    },
+    "retained_failures": "guidance.xml: missing private _topic_id test assumption, corrected to existing _current.topic identity. guidance-final.xml: internal filter blocked by new inspection intent guard; separated pure internal filter from guarded gestures. connected.xml resolves all cases; later visible-finalized.xml checks primary hierarchy and duplicate diagnostic suppression. No same-input retry used to conceal a runtime failure."
+  },
+  "change_to_check_map": "G100A2 connected source only, single primary. Preserve A1 actual capture/typed validation/original manager cancellation/reader/result guards; add exact ContextHelpButton/F1/one offline article and original-assessment read-only projection. No Core/service replay or parent prepare. Current report remains separate from original view; original scope/diagnostics immutable, explicit retry requires unchanged original sources. Reading refusal/new source/row changes abandon review. Clear original display only after deliberate valid new read. Existing table/paging/steps and stock footer reused; status above table avoids footer duplication. Prior113 topic objects/106bindings exact;cohort98/114/107. Relocation guide test owns own ID, central snapshot owns corpus identity. Targeted A1 consumers, new guidance/Library notes/visiblecontrols, corpus and one affected prior guide test; no broad suites/native/actual image/model/Root/Reader/C3A/fixtures/LocalOnly.",
+  "post_evaluation": {
+    "met": [
+      "Exact focused Help/F1/offline article share one guide body;prior113 topic objects/106bindings exact.",
+      "Read-only original assessment/diagnostics view never calls Core/service/task or parent Start;cancelled/invalid/late errors remain qualified.",
+      "Original view uses original frozen scope, not current projection; filtering/paging/steps and reader settlement safe on stale sources;new read deliberate and original-source checked.",
+      "Source/row changes during reading abandon original inspection;failed note save/refused/new reading never replays old intent.",
+      "Remove duplicate footer status using existing components;review current light/dark states and full guide;actual/native/package/novice remain B."
+    ],
+    "source_proof": "A1 captured-work body, typed validator, source/current guards, original manager cancellation and done/reader/terminal handling ASTs retained; only safe UI reset/sync calls added. Core/callers/shared workers/A1 tests byte-identical. Original inspector calls no execution or old callback.",
+    "visual": "14 light/dark frames:8 owner/check/current/original/error views plus6 full-guide frames. Existing table/footer reused;status above table removes duplication;Back to Options primary when settled. Unknown future AI and transient/original scope explained.",
+    "limits": "Source/component heuristic review only. Original Prepare entry, actual image/AI reads, physical worker drain, saved/native/package/AT/DPI/novice remain B held. No Root/Reader/probe/reset/C3A/fixtures/LocalOnly.",
+    "findings": [
+      {
+        "id": "G100-footer-duplication",
+        "disposition": "Resolved: one status above table; progress/actions in stock footer."
+      },
+      {
+        "id": "G100-original-filter",
+        "disposition": "Resolved: guarded user gesture and pure internal original-report filter are separate;four initial failures retained and all pass after fix."
+      },
+      {
+        "id": "G100-inspection-failure",
+        "disposition": "Retain captured report on inspection failure; reentrant close/new check blocked while rendering. Two focused cases pass."
+      },
+      {
+        "id": "G100-diagnostic-duplication",
+        "disposition": "Resolved: repeated same diagnostic rendered once;raw recorded fields unchanged."
+      }
+    ],
+    "next": "G100B remains held on original caller/shared producer/source closure, actual resource/data authority and native/package/AT/DPI/novice evidence. Select the next dependency-safe unfinished LRN role from the retained queue after checking existing ownership; do not repeat settled G99/G100/C3A evidence."
+  },
+  "capture_reuse": "12 finalized frame byte hashes equal already inspected sealed frames;two changed diagnostic frames inspected separately. Six guide frames already inspected in full.",
+  "execution_pins": {
+    ".tmp/lrn-full/g100a2/execution.json": "8d6656025f07a5f623e29ba7c54b4abbba2f7e33a2583de8df1cb0a31479c34d"
+  },
+  "final_checks": {
+    "result": "G100A2 bounded source connected:340 distinct passes (87UI/component,253corpus/prior guide),14 final frames inspected;actualB/fullLRN open.",
+    "checks": "A1 source/capture/typed-report/cancel/reading/done ASTs preserved except UI reset/sync;Core/caller/sharedworker/A1 tests unchanged;one exact guide/context,prior113topicobjects/106bindings exact.",
+    "self_review": "Full owned runtime/content/test/docs delta reviewed. Original assessment renderer never calls preview/task/parentcallback. Source/row changes during independent reading abandon old inspection. Locked internal rendering separates pure filtering from user intent. Original report and error survive failed or reentrant inspection. Status not duplicated;primary Back to Options;diagnostics deduplicated only for display.",
+    "evidence": "Connected340cases passed;later6affecteddiagnostic/visualcases passed with same caseIDs. Initial missing privatefield test failure and4renderguardfailures retained/resolved with actual source/test changes. Fourteen final frames:8owner states and6byte-identical already inspectedfullguideframes.",
+    "documentation": "Targeted audit passed;680 inherited map diagnostics unchanged;journey partial only for explicitly unqualified actual/native/package/AT/DPI/novice;no execution/pin/provenance errors.",
+    "limits": "No actual image/AI/Prepare entry,physicaldrain/native/package,Root/Reader/probe/reset/C3A/fixtures/LocalOnly. No deploy/export/push/version/release/CI;source-only local task commit.",
+    "next": "G100B held;select next dependency-safe unfinished LRN role without repeating settled evidence."
+  }
+}

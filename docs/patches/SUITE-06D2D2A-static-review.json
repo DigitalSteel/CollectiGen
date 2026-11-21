@@ -1,0 +1,166 @@
+{
+  "id": "SUITE-06D2D2A",
+  "phase": "Done: read-only compiled entry/profile/inverse static review; parent D2D2 held",
+  "private_base": "81c9ff96b8bf50d5fcae7ac0cd2827a874d91a11",
+  "accepted_public": "ae0950ea0393fc71ef4498682f1f9422fa6289b1",
+  "images": {
+    "reader": "5510bc0e3c93d56d22e92c60e31bd182ec4e209fbc59d5c91ef9a6a4a17b37a5",
+    "root": "b513bf91197505545da77b0af1a4a211d2a8f73c7b0c01096e620547a1e4c32f"
+  },
+  "analysis": "Stock PyInstaller CArchive/PYZ reads, bounded raw marshal extraction, matching Python 3.14 metadata/disassembly, and stock compiled_code_equal. No archived module import, exec or native process.",
+  "source_tool_pins": {
+    ".tmp/suite06-floor-f-20261026-2305/public-base/tools/encyclopedia_build/profile_renderer.py": "d33705987bf73e9a5bdc6147466224c17dfa66d279e523f6412938d6b108053f",
+    ".tmp/suite06-floor-f-20261026-2305/public-base/tools/encyclopedia_build/recipe_support.py": "3abde6c66f1e545b94689ac3ef6c7e020ac031788a5eca06d791d4585c9ba2d8",
+    ".tmp/release-work/encyclopedia-toolchain-d2c-20261026-1/venv/Lib/site-packages/PyInstaller/archive/readers.py": "e5cf8a33bc68ed2c94d52da68780094b5c359f4c38cf35af004edc90016a3613",
+    ".tmp/release-work/encyclopedia-toolchain-d2c-20261026-1/venv/Lib/site-packages/PyInstaller/loader/pyimod01_archive.py": "38d2c8b801b6c2165d44bc40f47bc1e230110272003da67d4d4eaa59af4ff397",
+    ".tmp/release-work/encyclopedia-toolchain-d2c-20261026-1/venv/Scripts/python.exe": "9b7bffc26240463c965a2a2a5fada1d8e741c21c25cd2e977728c339b82d9977"
+  },
+  "comparison": {
+    "root": {
+      "profile_compiled_equal": true,
+      "function_comparisons": {
+        "_lexical_path": true,
+        "_local_drive": true,
+        "make_profile": true
+      },
+      "entry_compiled_equal": true,
+      "rendered_input_sha256": "45d1d22e6b320c52c5bdca8d2a80efac0ba3b0a745476c1a981889687f8c5a38",
+      "archived_code_executed": false
+    },
+    "reader": {
+      "profile_compiled_equal": false,
+      "function_comparisons": {
+        "_lexical_path": true,
+        "_local_drive": true,
+        "make_profile": false
+      },
+      "entry_compiled_equal": true,
+      "rendered_input_sha256": "fb5a2fd570092b7c4b91bd23dcc5de7f2ff2f7f16a42de9f5340f10023c668a7",
+      "archived_code_executed": false
+    }
+  },
+  "inverse_symbols": {
+    "reader": {
+      "core.knowledge_pack": {
+        "module_present": true,
+        "sha256": "bac3846713f9707df26ba41e1ef43a5fe994cf6d87aee150d4746eedc94d4b5c",
+        "required_top_level_symbols": {
+          "review_completed_knowledge_pack_import": false,
+          "undo_completed_knowledge_pack_import": false,
+          "recover_completed_knowledge_pack_inverse": false
+        },
+        "receipt_validator_functions": []
+      },
+      "core.catalog_admission": {
+        "module_present": true,
+        "sha256": "fc4fe62099453512f979b798bec82521d95332202f2a31e2142085e3c5c2989b",
+        "required_top_level_symbols": {
+          "selected_completed_pack_inverse": false,
+          "COMPLETED_PACK_UNDO_RECEIPT": false
+        },
+        "receipt_validator_functions": []
+      }
+    },
+    "root": {
+      "core.knowledge_pack": {
+        "module_present": true,
+        "sha256": "bac3846713f9707df26ba41e1ef43a5fe994cf6d87aee150d4746eedc94d4b5c",
+        "required_top_level_symbols": {
+          "review_completed_knowledge_pack_import": false,
+          "undo_completed_knowledge_pack_import": false,
+          "recover_completed_knowledge_pack_inverse": false
+        },
+        "receipt_validator_functions": []
+      },
+      "core.catalog_admission": {
+        "module_present": true,
+        "sha256": "fc4fe62099453512f979b798bec82521d95332202f2a31e2142085e3c5c2989b",
+        "required_top_level_symbols": {
+          "selected_completed_pack_inverse": false,
+          "COMPLETED_PACK_UNDO_RECEIPT": false
+        },
+        "receipt_validator_functions": []
+      }
+    }
+  },
+  "reader_profile_difference": {
+    "fields_equal": {
+      "co_code": false,
+      "co_names": false,
+      "co_varnames": false,
+      "co_firstlineno": true,
+      "co_linetable": false,
+      "co_exceptiontable": true
+    },
+    "archived_only_names": [
+      "core.encyclopedia_local_reader",
+      "manifest",
+      "package",
+      "parse_local_reader_arguments",
+      "signature"
+    ],
+    "current_only_names": [],
+    "archived_only_strings": [
+      "exact_local_reader_file_required",
+      "local_reader_first_install_only"
+    ]
+  },
+  "project_parser_guard": {
+    "python": "3.13.15",
+    "magic": "f30d0d0a",
+    "archive_magic": "2b0e0d0a",
+    "initial_project_parse_refused_before_marshal": true,
+    "resolution": "Use already-admitted native 3.14 interpreter with matching magic; no environment changes or guard relaxation"
+  },
+  "evidence_dir": ".tmp/suite06d2d2-containment-20261026",
+  "evidence_files": {
+    "ARCHIVE_METADATA.json": {
+      "sha256": "ae8e98f503e49089da9cdc0732540c5bbbd1a9ae51c7fd41c8c5fdad4badacff",
+      "bytes": 7840
+    },
+    "STATIC_CODE.json": {
+      "sha256": "2cb21ad9b15f97ae55178e9c908ec25aaab1bef059a2af997f59bcd11c9af704",
+      "bytes": 96894
+    },
+    "COMPARE.json": {
+      "sha256": "dbe76f765d0009d1b6b1d193f6c8641c9e7333795d5535ffc72700705f80b4c6",
+      "bytes": 689
+    },
+    "INVERSE_PROBE.json": {
+      "sha256": "bddd620bca510ae654024c843714ca94268a3be6615fd898fa57a19b47f16596",
+      "bytes": 1521
+    },
+    "READER_PROFILE_DIFFERENCE.json": {
+      "sha256": "3b9027fe89a431baa254b2f28bc13fc1f4da97ed4006bef8c3e7600e9a3d7cea",
+      "bytes": 477
+    },
+    "INITIAL_DIAGNOSTICS.json": {
+      "sha256": "39cedb69df1948f29dd59bfc93d89d6f0b6bbe45cfdf98466f3701b06a39c68a",
+      "bytes": 559
+    },
+    "extract_metadata.py": {
+      "sha256": "4a02891e2d71501853497dfc925ee997da823f565686becc32dfd76959178121",
+      "bytes": 2282
+    },
+    "inspect_code.py": {
+      "sha256": "f50c9ce9e56223d1413018d1cb483b92173f592160b9c37044528b64a48e66f9",
+      "bytes": 1496
+    },
+    "compare.py": {
+      "sha256": "b69dde15b6a3724acba49fdb94d1b561b09f465e50262f0389ce7e0ce0e788e8",
+      "bytes": 2289
+    },
+    "inverse_probe.py": {
+      "sha256": "8b574c0e7eb2419d09195d94d87c431ebb90ac5cd7b47a77198a35ed057890c0",
+      "bytes": 1706
+    }
+  },
+  "limits": [
+    "Normal entry code equality does not establish transitive import side effects or synthetic-only native path resolution.",
+    "Reader make_profile bytecode/names differ materially; current generator profile proof cannot be transferred. No binary or source profile was modified.",
+    "Absent named current inverse authority is static evidence only, not proof of an actual application refusal before writes or a safe rollback.",
+    "Schema7/native/UI/startup/Close/saved/recovery matrix not executed; parent D2D2 remains incomplete and pair/C NOT_ADMITTED.",
+    "No acquired binary launch/install/activation/catalog/Data access, download, product-source change or public push."
+  ],
+  "next": "SUITE-06D2D2B Evaluate: read-only trace archived HOST/Reader fixed-role branch, additional local-package path and pre-profile import effects; pin or hold synthetic containment before any native test."
+}

@@ -1,0 +1,299 @@
+{
+  "owner": "LRN-01G86C1",
+  "status": "Connected source presentation implemented/evaluated; whole acceptance partial",
+  "frozen": {
+    "owner": "LRN-01G86C1 / UX-01; bounded source implementation next",
+    "phase": "Plan complete; ready for connected implementation",
+    "base": "1e2118439cc7018e0ab19302b8381787db960843",
+    "outcome": "Separate ordinary Tag draft action/status from independently saved Character, Allowed Details and appearance outcomes; preserve those outcomes after Tag discard and make saved/image consequences understandable without requiring More Status",
+    "owned_implementation": [
+      "qt_app/knowledge_page.py: owning Tag dialog action presentation, current-record UI outcome projection and independent completion consumers",
+      "qt_app/tag_appearance_editor.py: only if an existing successful appearance signal cannot expose its current-record outcome without reading data; keep profile transaction unchanged",
+      "qt_app/help_content.py: existing Tag Details body only if changed wording needs synchronization",
+      "tests/test_learning_tag_outcome_clarity_ui.py: new generated-source connected presentation cohort",
+      "Affected roadmap/contract/evidence/map references"
+    ],
+    "read_only_dependencies": [
+      "qt_app/components.py::StatusFooter",
+      "core typed save/appearance/policy/Character services and immutable receipts",
+      "Existing F01-F16 generated source fixtures and accepted evidence"
+    ],
+    "stock_reuse": [
+      "Existing dialog Save Tag/Discard Tag Draft/Close and named task tabs; no second editor or duplicate save command",
+      "Existing StatusFooter bindings, footerSummary, details/accessible full text and task-local labels",
+      "Existing verified independent completion signals/typed results; transient current-record UI projection only, no persisted outcome ledger",
+      "Existing scoped reading settlement and known versus uncertain save outcomes"
+    ],
+    "gaps": [
+      "Unconditional primary Save Tag competes with the independently autosaved appearance task (F12 source review)",
+      "Latest footer message can replace independently saved outcome after Tag discard (F08/F10/F12 retained observations)",
+      "Ordinary known-save summary says Full status in Details, hiding novice image/refresh consequences (verified-completion review)"
+    ],
+    "design": [
+      "Keep Save Tag reachable and labelled for its ordinary draft; do not remove or silently save/discard a pending Tag draft while visiting an independent task. On independent tasks, present Save Tag as secondary and expose its scope in the same visible action area. Do not change keyboard dispatch/default semantics without explicit case coverage.",
+      "Show current ordinary Tag draft state separately from the active task outcome. Derive pending/busy/known/uncertain state from existing owner fields/results, not free-text parsing. A successful independent outcome remains attributable to its own authority after Tag draft discard.",
+      "Reuse existing child status and completion signals. If a small transient UI projection is required, bind it to exact stable Tag/current task and clear it on source change. Never manufacture success from a refresh, click, timer, signal dispatch or store availability. Do not add persistent history, a service/controller or another save authority.",
+      "Keep full raw status and diagnostics in stock More Status/accessible description. The concise visible known outcome states what remains unsaved or requires an explicit separate action; error/uncertain messages retain their exact caution and cannot be shortened into success.",
+      "Reuse existing Tag Details Help body/context. Any wording amendment remains exact across Help/offline; no new topic, context, guide or notebook."
+    ],
+    "scenarios": [
+      {
+        "id": "S1",
+        "route": "Ordinary Tag notes draft → known verified Tag save",
+        "assertions": "Save Tag scope/hierarchy clear; pending becomes known saved only after original completion; concise outcome and full diagnostic text retained"
+      },
+      {
+        "id": "S2",
+        "route": "Pending ordinary Tag draft → original Colors task → verified generated appearance save",
+        "assertions": "Independent saved outcome and unsaved Tag draft both visible; Save Tag secondary but reachable; no Tag dispatch"
+      },
+      {
+        "id": "S3",
+        "route": "Pending ordinary Tag draft → original Character Knowledge task → verified generated typed save",
+        "assertions": "Separate Character saved authority attributed without changing ordinary draft; no duplicate writer"
+      },
+      {
+        "id": "S4",
+        "route": "Pending ordinary Tag draft → original Allowed Details task → verified generated policy save",
+        "assertions": "Separate policy outcome attributed and pending Tag draft retained; no cross-authority save/discard"
+      },
+      {
+        "id": "S5",
+        "route": "Independent known saved outcome → explicit original Discard Tag Draft → task return",
+        "assertions": "Only ordinary Tag draft discarded; independent generated saved bytes/outcome remain exact; no actual reset/recovery or Undo"
+      },
+      {
+        "id": "S6",
+        "route": "Independent Reading refuses Save/discard/Close intent then closes",
+        "assertions": "Original draft/task state retained; no queued replay; deliberate new action required; existing reading notice remains scoped"
+      },
+      {
+        "id": "S7",
+        "route": "Known result with follow-up attention versus unconfirmed/failed result",
+        "assertions": "Distinct visible saved-with-attention versus may-have-completed/not-saved caution; no false success or writer replay; full details exact"
+      },
+      {
+        "id": "S8",
+        "route": "Created reusable Tag → original pending source-image return; then select another Tag",
+        "assertions": "Separate image-save consequence visible; stable selection/source authority retained; no stale independent success attributed to new Tag"
+      }
+    ],
+    "validation": {
+      "phase": "One final validation phase after the entire connected patch, documentation and source review",
+      "case_bound": "Eight scenarios in light/dark:16focused exception-gated generated-source cases. Reuse F01-F16 transaction/delivery evidence; do not rerun those campaigns.",
+      "visual": "Inspect affected full visible dialog/footer/task and returned-source states within1080p, including keyboard/action reachability, no clipping, concise outcomes and accessible full details. Source-component/heuristic only; real shell/DPI/AT/independent novice remain incomplete.",
+      "fixtures": "Fresh generated Tag/Character/policy/appearance stores and PNGs only. Use original visible task controls and exact verified outcomes. If a controlled adapter is required, disclose it and qualify only its tested level.",
+      "failure_policy": "Only frozen failures and fix-invalidated cases rerun. Independent themes/lifetime/native issues stay with existing owners; retain failed evidence.",
+      "release": "Source-only local checkpoint unless the separate clean artifact/privacy/export/deployment/rollback gates become qualified. No installed/native/private-data trial inferred."
+    },
+    "dependencies": {
+      "ready": "F01-F16 source contracts and source-only ownership authority retained; existing components/services available",
+      "not_dependencies": "C3A and F17 scheduling/actual-native holds do not block this independent source presentation change",
+      "actual_holds": "C3A, G31 actual host, G66B2S/G83C physical retirement, G88C native admission and G89C artifact/privacy/export/recovery remain exact item-specific holds"
+    },
+    "exclusions": "No writer/receipt/admission semantics, global shared footer behavior, schema, global theme/BUG-325, whole-shell redesign, image Save, actual proposal application, native/model/GPU/Root/Reader/probe/reset/recovery, retained C3A fixtures or Local Only/default/private/user data",
+    "source_pins": {
+      "qt_app/knowledge_page.py": "be8e6d48d311b776159016ebc5b380be76e30c14eb163e72c1824d8ab59a0042",
+      "qt_app/components.py": "3e92c0eb2d147b16ebda2306642b419343495eb5d9351dede04dfb3171488351",
+      "qt_app/tag_appearance_editor.py": "ee53d2fd90d5ad2334f66366caff0d5a279d60b94e8b199251bf54178ddb24a9",
+      "qt_app/help_content.py": "89d13148e2a552409beba5fd21195aa3cc386dd2f028cb13cd4ec664e565b004"
+    },
+    "reused_selection_record": "docs/patches/LRN-01G86C-F16-reconciliation.json",
+    "selection": {
+      "active_owner": "This chat only; no other relevant active owner",
+      "priority": "BUG-295 contained conversion/native dependency and BUG-298 ordered native investigation remain separate. Existing approved incomplete G86C action/outcome scope selected, not a new feature.",
+      "app_update": "up_to_date26.1027.30824/build22943; single check",
+      "retained_evidence": "F08/F10/F12/verified-completion reports retain the exact observed hierarchy/summary findings; no new UI captures inspected or tests run"
+    },
+    "product_fit": "Users can distinguish reusable Tag edits from independently saved knowledge/presentation and pending image work without losing expert detail or recovery authority",
+    "stop": "This Plan ends at its concrete frozen deliverable. Implementation proceeds under LRN-01G86C1 as one connected patch, not another planning child or a passing-source recampaign."
+  },
+  "distinct_passes": 16,
+  "initial_passes": 14,
+  "initial_failures": 2,
+  "retained_unaffected": 14,
+  "affected_rerun_passes": 2,
+  "case_verdicts": {
+    "test_ordinary_known_save_keeps_scope_and_full_details[light]": true,
+    "test_ordinary_known_save_keeps_scope_and_full_details[dark]": true,
+    "test_appearance_saved_and_tag_draft_are_distinct[light]": true,
+    "test_appearance_saved_and_tag_draft_are_distinct[dark]": true,
+    "test_character_saved_and_tag_draft_are_distinct[light]": true,
+    "test_character_saved_and_tag_draft_are_distinct[dark]": true,
+    "test_policy_saved_and_tag_draft_are_distinct[slots0-light]": true,
+    "test_policy_saved_and_tag_draft_are_distinct[slots0-dark]": true,
+    "test_discard_retains_saved_appearance_outcome[light]": true,
+    "test_discard_retains_saved_appearance_outcome[dark]": true,
+    "test_reading_refusal_keeps_draft_without_replay[light]": true,
+    "test_reading_refusal_keeps_draft_without_replay[dark]": true,
+    "test_attention_and_uncertain_status_never_become_success[light]": true,
+    "test_attention_and_uncertain_status_never_become_success[dark]": true,
+    "test_created_source_return_and_selection_clear_old_outcome[light]": true,
+    "test_created_source_return_and_selection_clear_old_outcome[dark]": true
+  },
+  "runs": [
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/run.json",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005752Z/run.json"
+  ],
+  "failed_source": {
+    "path": ".tmp/lrn-outcome-clarity/failed-source.py",
+    "sha256": "bc56d666675811f3e9ae1b68301f9f5c67a513c14dfd5cef959d00ba3f0383a9"
+  },
+  "source_pins": {
+    ".tmp/lrn-outcome-clarity/component-tree/qt_app/knowledge_page.py": "51fc0ed7d28f8fad24d6f3eb6b6a97454e6c5af5398f5afea71fd7280a2df805",
+    ".tmp/lrn-outcome-clarity/component-tree/qt_app/help_content.py": "89d13148e2a552409beba5fd21195aa3cc386dd2f028cb13cd4ec664e565b004",
+    ".tmp/lrn-outcome-clarity/component-tree/qt_app/image_data_editor.py": "08de08d2b80bb2fa7e0f0898366d16ee1c14e4e11ea7faf62c85369089bdd993",
+    ".tmp/lrn-outcome-clarity/component-tree/qt_app/tag_editor.py": "73a62503f71ca7ecb00319fbe000114d758b03f8cae7d2a390ca3affb39759ec",
+    ".tmp/lrn-outcome-clarity/component-tree/core/tag_record_save.py": "ef8b119097d73e5b6946d6e3e63a677af78ea1b6bd91f4413d78841b74a386b2",
+    ".tmp/lrn-outcome-clarity/component-tree/core/tag_database.py": "e729ca43dc97b877e756bbc25ad314aa2b76c88e251261689b2572cdbcc0b810",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_tag_basic_controls_ui.py": "95528066e9a70c6344487b9ff8e370baeca118d27e84e6250af2c8c9ca9d0681",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_tag_source_return_ui.py": "ddbfef9582f54f785cba858aedde8247b757ae1562575744b9c484c88d82d9ee",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_tag_created_delivery_ui.py": "f69d072b98a736dc1cf9bd8728ce731797d4eafeda1b3408e11d4c9dd16c9450",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_tag_details_factory_ui.py": "d2cd4e0365d24dfc0d48b105e042ac6c53fa32d999c3474e6caec21abfac6a1a",
+    ".tmp/lrn-outcome-clarity/component-tree/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_tag_identity_return_ui.py": "5d57080c110f9bd13f3a72c0ddfde4349e6a00c60e16052c749abcdb90b00edb",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_tag_other_names_ui.py": "07850397db4c40f2fb993e3705fd47e7d2cdc04933c95c0cdba99a8aa3c47b27",
+    ".tmp/lrn-outcome-clarity/component-tree/qt_app/tag_relationship_editor.py": "abe9c7b29ffe62c00792b45228fc6f59ef1698eb9555ec13dc98feea172d4cb9",
+    ".tmp/lrn-outcome-clarity/component-tree/qt_app/tag_alias_preflight_dialog.py": "a8198cc524918dae1666954cf60c1fbafd5752de502fc396a1ec55e8903b7ccb",
+    ".tmp/lrn-outcome-clarity/component-tree/core/tag_alias_relationships.py": "0db41154f0bd5a7f9c7e5e84af3e3568d50b3fee85e21efa06a87205d1700c7e",
+    ".tmp/lrn-outcome-clarity/component-tree/qt_app/components.py": "3e92c0eb2d147b16ebda2306642b419343495eb5d9351dede04dfb3171488351",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_tag_meaning_links_ui.py": "09d448cfc913eb7696baabad47c3dee5124aa94b7549125cadbfe386a7442f00",
+    ".tmp/lrn-outcome-clarity/component-tree/core/tag_semantic_relationships.py": "e8c8d930fd46a03bcbb730cd5ccf4b5d78295240e59507666c4aee10e36a9ffc",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_tag_modifier_values_ui.py": "6d33df73fbc749cfdb73cec47f4f582d172d86bb55c8e104443093509d6229cc",
+    ".tmp/lrn-outcome-clarity/component-tree/core/modifier_composition.py": "622e6409a1f3ed1402cab228ea1414350109c76dcdef625bb606f03b84a30803",
+    ".tmp/lrn-outcome-clarity/component-tree/core/allowed_dimension_policy.py": "0c9dc61510a11d86982fa480da7a81c14003c855d61276adae9d9bf5ed5c15fb",
+    ".tmp/lrn-outcome-clarity/component-tree/core/knowledge_engine.py": "7a1891182d369d9ab35c549ef4c2e40ac7fbd6c064b090b7163870ae915e4939",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_tag_picker_mode_heading_ui.py": "b2d4a7667d744c5933ea8a2579184cbcb436d42d8b5e943fc156e9a58b703813",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_tag_reference_picker_layout_ui.py": "e5ddcd69550355654843664935806394096ea7ce9ff68ca0580b5ebba8bca8c4",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_effective_base_read_only_ui.py": "350953e4d28d4c19c9e3086aa8186ba7c36dfe6ccdb16ed43bc86dcf8e40adf2",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_effective_base_layout_ui.py": "fd057f79e51f05853b3eca70c50fe37496ba6b09237e55568159f35eab5d1abb",
+    ".tmp/lrn-outcome-clarity/component-tree/qt_app/character_record_editor.py": "2dc0b73b8abec0be25532bd7647fe7e7ef03c5846620238158d3d6c438992af6",
+    ".tmp/lrn-outcome-clarity/component-tree/core/character_record_edit.py": "2499f92e72c0c23a0b16116be08333fddccdcea44c9fd4ff49b129537fda2338",
+    ".tmp/lrn-outcome-clarity/component-tree/core/character_database.py": "c32eae7a9ed9221683efd774a461a801cf5a3968f00fcfbfce8aecaa6221b376",
+    ".tmp/lrn-outcome-clarity/component-tree/core/character_storage_transaction.py": "f522208187a02b0f214dd7d9cdde483a963f344f0cb0f11d1b2a48cf5e849e77",
+    ".tmp/lrn-outcome-clarity/component-tree/core/character_projection_storage.py": "1e65a30e6ee2c22aa97387c4fd314ade87f10bdf44c9cec6214c2eb03c19d4fc",
+    ".tmp/lrn-outcome-clarity/component-tree/core/character_relationships.py": "5b48e7f24c1321edc46f6bec17e70032464fda3fc38527cb99268d75e780c096",
+    ".tmp/lrn-outcome-clarity/component-tree/qt_app/dialog_lifetime.py": "c15bea910226a03fd4229936ec0efd7ca436a0a19f9a25adba1da037633fe40f",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_character_independent_save_ui.py": "7120ae536ea1d6b118631389d012051adcb361a7421007c0366431e1f72f6c56",
+    ".tmp/lrn-outcome-clarity/component-tree/core/character_tag_bridge.py": "4cc14e17f25c19b695c1764b3aec94b7ce784c7d4eac73679698f1008692f906",
+    ".tmp/lrn-outcome-clarity/component-tree/core/relationship_workspace.py": "d6381b3d81d4046e5547260e5282ae5b05b813f0838d0b7c4264d97de4e2623b",
+    ".tmp/lrn-outcome-clarity/component-tree/core/modifier_role_decisions.py": "82b4f72f52b1b17ffccd541ba9b9e71c0b10b9d08e86a842f9097b9958d4493b",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_character_continuation_ui.py": "a29196f7149368b05aaf616cc4448a575d5c2b78bb1f9e9fae4848796f1299b7",
+    ".tmp/lrn-outcome-clarity/component-tree/qt_app/workers.py": "5e21f72fa0e60c482650ceb0ae3c7fc33f3b03255017ce3134ac032a02f95d9e",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_independent_policy_save_ui.py": "946bcffa066e708340bfd62e24dfad9202ff9e5842bc72d17c40789641fc5397",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_explicit_automation_handoff_ui.py": "f04a680c75e7fe903bc18bd5324154e967374c7b9c15139968a3e34fdeca20a9",
+    ".tmp/lrn-outcome-clarity/component-tree/qt_app/tag_appearance_editor.py": "ee53d2fd90d5ad2334f66366caff0d5a279d60b94e8b199251bf54178ddb24a9",
+    ".tmp/lrn-outcome-clarity/component-tree/core/tag_appearance.py": "e60b77ad5c3d9045b44ececaa938a125e818134237d88ee9ec756cd9690492be",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_independent_appearance_ui.py": "10efce9cf631935f7d9f178f682056971b374439048915daaf9fcbc98d154d8c",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_tag_distinct_outcomes_ui.py": "a6ad18bcf894739ee480d8a6176721f6e6dc2c401bf84342220e5adf6042ecd0",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_tag_guidance_ui.py": "d4c6b07e1c4c236a7958870eb01b7906bb5ebbe7204984521b0472b3c5c2d117",
+    ".tmp/lrn-outcome-clarity/component-tree/resources/learning/bundled_topics.json": "2a2fe737344f681f73c0628d51829570d7c65b8c01fc6d8b629899d8834c2f6c",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_tag_provenance_source_ui.py": "021e94c154e86c5c78a74ea079d342e5dbf08efaab742590f55b1897812eecbd",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_tag_provenance_summary_ui.py": "fe3806004bc8f4b054d9df3ee69c6545d5e37826b316ea8f6112d82200886f0c",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_tag_examples_proposals_ui.py": "5153c9ba36a8f7834b695d12f9af788631c2e75ea45fc032881fbc83444daa58",
+    ".tmp/lrn-outcome-clarity/component-tree/core/evidence_query.py": "90a4e07243c721cdefb8f01e47cc40172b948a83a08d0132c25a30e0ff2489b6",
+    ".tmp/lrn-outcome-clarity/component-tree/core/dataset_index.py": "acf7ba2c5dce371d6e379cc4736ef3212db381723e2522595cc3587fd9125fac",
+    ".tmp/lrn-outcome-clarity/component-tree/core/review_queue.py": "9d61f9dbf24c1acf7e3c1186ba4812581229a0159061764da4ce308a9da76801",
+    ".tmp/lrn-outcome-clarity/component-tree/core/tag_meaning_evidence.py": "1bf6f7b05ca9d09ec6055e6e6584dd8e2217502f591144c407e77b443c25ae27",
+    ".tmp/lrn-outcome-clarity/component-tree/core/tag_broader_discovery.py": "f4c09a6e407e378bea203f499ef72f1468c463d2911e8f4d880d4a4275f780b0",
+    ".tmp/lrn-outcome-clarity/component-tree/qt_app/gallery.py": "ba25a38718bffcd8083e4f1a0217340b396d542d57bac922756ba148a6ec44bd",
+    ".tmp/lrn-outcome-clarity/component-tree/tests/test_learning_tag_outcome_clarity_ui.py": "f247a9ff9dffff4eaa2e0fac377baac19d0bc54638c2b795cc86fa6ead22ad5b",
+    "tests/test_learning_tag_outcome_clarity_ui.py": "f247a9ff9dffff4eaa2e0fac377baac19d0bc54638c2b795cc86fa6ead22ad5b",
+    ".tmp/lrn-outcome-clarity/validate_final.py": "76378887c4041db22e3c3d50bedd67ffb2b6ac61db7026d9b23bc03d9bc2e66d"
+  },
+  "inspected_frames": 18,
+  "captures": {
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/dark-appearance/00_separate_saved.png": "689f01fb958f1c30e61645e7b5df2440021b64d7416d8ce3882fc767ee3907eb",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/dark-discard/00_independent_outcome_retained.png": "fdbc8f0819b03c90246c27c0b276375046d2266d2a6fbcd7d3f6b2be897b2182",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/dark-ordinary/00_known_saved.png": "4c04ff786333ba7c79f98bb9ca89d03460bf5067aba0cce700bff747a6aec450",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/dark-policy/00_saved_after_discard.png": "940dc0bad119d3b2f84cf22fd225d12d2dccf40ac28fda884b5ca929220945f6",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/dark-reading/00_refused_no_replay.png": "bdf600f338d10e3a2d83c71f5a4ab41b3a025b07b40e652908252d2cb63ae7b1",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/dark-tag-create-dialog/00_ready.png": "224c51c90325afdbdb15dbe9585bb4b13da76b96d074b29e4f1b888ea853bcff",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/dark-tag-create-dialog/01_returned_pending_source.png": "eefb9d1964f9c41550e5f48a29a579d6b593edc5bb334f3bc9d513c8419b2779",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/dark-uncertain/00_caution_preserved.png": "68db62780b1eb4de4758a9ec075c0489abf992aa498e61be9de9902cf58b46e3",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/light-appearance/00_separate_saved.png": "ba4559f07e138f04162d72806856c953e2932d18b4a8efd4edcedbe5d3348ae4",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/light-discard/00_independent_outcome_retained.png": "81a4c0c3ca0c43cd01ad9ac50a6a1ca320b2df201f05429b01038fa363f3bdad",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/light-ordinary/00_known_saved.png": "56bffc2f2806e6553b4e4215331515f17cdcdcd346671d72041c3df489aef992",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/light-policy/00_saved_after_discard.png": "de9d35790ef8d4cbf8f704367ba65251cb021fc62b7017e8e461f25ecf39f5ce",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/light-reading/00_refused_no_replay.png": "617cc17d236edf7a6934f1ad9b62d79bb6d7e73835510d602538f04ae05c2b19",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/light-tag-create-dialog/00_ready.png": "2d16633c2df6eb2068db7005bafbb85d3d5afa6499a16e79b32dc9576389d53b",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/light-tag-create-dialog/01_returned_pending_source.png": "e183756752054b60c786f139992840e2f32881cf3fa7b5ba810307c9e72c0fe7",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005613Z/captures/light-uncertain/00_caution_preserved.png": "62ad260944594253745187cda2c185005d2ed2c2e738e8f17f365d095df1b23c",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005752Z/captures/dark-character/00_saved_after_discard.png": "969f44539d25cff7977c57330084e543e3bf893ecbbea9d96999bdab2063d99d",
+    ".tmp/lrn-outcome-clarity/final-validation-20261103T005752Z/captures/light-character/00_saved_after_discard.png": "342e29768245380125669b9f04612a84f89affec08b0a5cd9a02bfd9917dde24"
+  },
+  "review": "docs/patches/LRN-01G86C1-review.json",
+  "execution": "docs/patches/LRN-01G86C1-ui-execution.json",
+  "rollback": {
+    "base": "a9493693b2734b62b4125175b5b0e7331e6be457",
+    "path": "qt_app/knowledge_page.py",
+    "preimage_sha256": "034f8ed7ed2a628f02f1a84942251f74bbb0115dee09425a2991455144ccad11",
+    "changes": [
+      [
+        "self.tag_relationship_tasks.currentChanged.connect(self._show_tag_relationship_task)",
+        "self.tag_relationship_tasks.currentChanged.connect(self._show_tag_relationship_task)\n        self.tag_relationship_tasks.currentChanged.connect(lambda *_:self._refresh_tag_authority_status())"
+      ],
+      [
+        "self.tag_appearance_tab_index=self.tag_editor_tabs.addTab(self.tag_appearance_editor,\"Colors\")",
+        "self.tag_appearance_tab_index=self.tag_editor_tabs.addTab(self.tag_appearance_editor,\"Colors\")\n        self.tag_appearance_editor.appearance_changed.connect(\n            lambda:self._remember_tag_independent_save(\"Appearance\",self.tag_appearance_editor.tag_id)\n        )"
+      ],
+      [
+        "self.tag_editor_tabs.currentChanged.connect(self._character_knowledge_tab_changed)",
+        "self.tag_editor_tabs.currentChanged.connect(self._character_knowledge_tab_changed)\n        self.tag_editor_tabs.currentChanged.connect(lambda *_:self._refresh_tag_authority_status())\n        self._tag_independent_outcomes={}; self._tag_outcome_record_id=\"\""
+      ],
+      [
+        "layout.addWidget(scroll,1)\n        # The persistent Tag panel",
+        "layout.addWidget(scroll,1)\n        dialog.tag_authority_summary=QLabel(dialog)\n        dialog.tag_authority_summary.setWordWrap(True)\n        dialog.tag_authority_summary.setTextFormat(Qt.PlainText)\n        dialog.tag_authority_summary.setAccessibleName(\"Separate Tag draft and saved task outcomes\")\n        layout.addWidget(dialog.tag_authority_summary)\n        # The persistent Tag panel"
+      ],
+      [
+        "save_action.setProperty(\"primary\",True); save_action.setVisible(not creating)",
+        "save_action.setProperty(\"primary\",True); save_action.setVisible(not creating)\n        dialog.tag_draft_save_action=save_action\n        save_action.setToolTip(\"Save only ordinary Tag draft fields. Character Knowledge, Allowed Details and appearance save independently.\")\n        self._refresh_tag_authority_status()"
+      ],
+      [
+        "    def _inline_character_record_saved(self,_kind,_record_id):\n        self.characters.load()",
+        "    def _inline_character_record_saved(self,_kind,_record_id):\n        editor=getattr(self,\"tag_identity_inline_editor\",None)\n        if editor is not None and (editor.kind,editor.record_id)==(_kind,_record_id):\n            self._remember_tag_independent_save(\"Character Knowledge\",self.current_tag_id)\n        self.characters.load()"
+      ],
+      [
+        "self._set_tag_save_status(message); self._refresh_tag_composition()\n        self._set_tag_reuse_feedback(message)",
+        "self._set_tag_save_status(message); self._refresh_tag_composition()\n        self._remember_tag_independent_save(\"Allowed Details\",record.id)\n        self._set_tag_reuse_feedback(message)"
+      ],
+      [
+        "summary=\"Tag saved. Full status in Details.\"",
+        "summary=\"Tag saved. Image edits save separately.\""
+      ],
+      [
+        "summary=\"SDXL Tag created. Full status in Details.\"",
+        "summary=\"SDXL Tag created. Image edits save separately.\""
+      ],
+      [
+        "            dialog_status.setVisible(bool(error))\n\n    def _discard_unsaved_tag_changes",
+        "            dialog_status.setVisible(bool(error))\n        self._refresh_tag_authority_status()\n\n    def _remember_tag_independent_save(self,authority,tag_id):\n        \"\"\"Present only a verified, current-record independent completion.\"\"\"\n        if not tag_id or tag_id!=self.current_tag_id:return\n        self._refresh_tag_authority_status()\n        self._tag_independent_outcomes[authority]=True\n        self._refresh_tag_authority_status()\n\n    def _refresh_tag_authority_status(self):\n        \"\"\"Current-record presentation only; never dispatches or changes a draft.\"\"\"\n        record_id=str(self.current_tag_id or \"\")\n        if getattr(self,\"_tag_outcome_record_id\",None)!=record_id:\n            self._tag_outcome_record_id=record_id; self._tag_independent_outcomes={}\n        dialog=getattr(self,\"_active_tag_editor_dialog\",None)\n        label=getattr(dialog,\"tag_authority_summary\",None) if dialog is not None else None\n        if label is None:return\n        if self._tag_save_task is not None:ordinary=\"Tag draft: save in progress.\"\n        elif self._tag_save_pending:ordinary=\"Tag draft: unsaved. Use Save Tag or Discard Tag Draft.\"\n        elif not record_id:ordinary=\"New Tag: not created yet.\"\n        else:ordinary=\"Tag draft: no pending edits.\"\n        saved=\", \".join(sorted(getattr(self,\"_tag_independent_outcomes\",{})))\n        label.setText(ordinary+(\" Saved independently: \"+saved+\". Tag discard does not undo these saves.\" if saved else \" Character Knowledge, Allowed Details and appearance save independently.\"))\n        action=getattr(dialog,\"tag_draft_save_action\",None)\n        if action is not None:\n            current=self.tag_editor_tabs.currentIndex()\n            independent=(current in (self.tag_appearance_tab_index,self.tag_identity_tab_index)\n                         or self.tag_reuse_group.isVisibleTo(self.tag_editor_panel))\n            action.setProperty(\"primary\",not independent)\n            action.style().unpolish(action); action.style().polish(action)\n\n    def _discard_unsaved_tag_changes"
+      ]
+    ]
+  },
+  "remaining": [
+    "Creation-ready legacy footer elides separate-image explanation: existing UX-01/G86C:create-ready-consequence remains incomplete",
+    "Full shell/native/installed/DPI/AT and independent novice comprehension",
+    "Shared contrast BUG-325 and synthetic Character linked-name projection limit; no new product defect inferred",
+    "Actual image Save/recovery/physical retirement/artifact/privacy/export/CI excluded"
+  ],
+  "planner": "Knowledge/shell mapping is coarse; frozen16case changed-consumer source cohort used, no full campaign",
+  "actual_library_reads": 0,
+  "next": "UX-01/G86C:create-ready-consequence; narrow original ready wording, no repeated save campaign",
+  "publication": "No installed deployment/export/push/CI",
+  "final_gates": {
+    "functional": "16distinct source cases pass;14unaffected retained, only2failed Character cases rerun. Failed source and results retained. No checkpoint tests rerun.",
+    "custody": "Exact HEAD-based candidate equals tested source; inverse hunks restore pre-existing working bytes. Shared dirty checkout not qualified or committed wholesale.",
+    "ui_review": "18source frames inspected; generated known outcomes/read-only return/reading/error boundaries. Ready-footer consequence elision, actual/native/DPI/AT/independent novice remain incomplete.",
+    "documentation": "Scoped5document audit and owned diff-check pass",
+    "navigation": {
+      "global_exit": 1,
+      "global_lines": 672,
+      "owned_reference_errors": [],
+      "disposition": "Retain unrelated existing/untracked map findings."
+    },
+    "release": "Source-only local checkpoint; no approved installed artifact/deployment/runtime rollback/export/push/CI or release version. No native/protected-data/model/probe/reset/recovery trial.",
+    "review": "Full owned12-path diff reviewed. Stock Qt label and existing completion/action/status components only; no transaction/schema/shared-footer change.",
+    "C3A": "Blocked and retained fixtures untouched"
+  }
+}

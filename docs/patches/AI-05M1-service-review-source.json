@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "id": "AI-05M1",
+  "parent": "AI-05",
+  "phase": "Original-service persisted review source-component qualification complete",
+  "public_commit": "da1381c3df338553bfedcc50ae58176911668036",
+  "branch": "codex/lmstudio-service-review-join",
+  "base": "51b33f18ef6fdd227cf0dfaef883c57747bb8de7",
+  "owned_files": [
+    "tests/test_lmstudio_service_review_join.py",
+    "public-source.json",
+    "SOURCE_DELIVERY_SUPPLEMENT.md"
+  ],
+  "component_evidence": {
+    "distinct_passed_cases": 8,
+    "initial_failures": 0,
+    "component_receipts": [
+      {
+        "receipt": ".tmp\\ai05m1-service-20261115\\generated-case-data\\test_original_service_persist_1\\RESULT.json",
+        "sha256": "481e53d78fe210fa0055e66cd803abed725f1013cb9d5869aa578138bc2a29cb",
+        "result": {
+          "cache_reused_without_dispatch": true,
+          "case": "cache_reuse",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "5710ce5fecf27b0575a655430e81b54f7490a4edc61c8f2f1390469ce30e8408",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 1,
+          "generic_loading_phase_observed": true,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp\\ai05m1-service-20261115\\generated-case-data\\test_original_service_persist_3\\RESULT.json",
+        "sha256": "c3ad2192cb1d1d1bc232afc55139f354789e4adbfb4d2c9013d46668a2a5fd95",
+        "result": {
+          "raised_submission_state": "outcome_unknown",
+          "case": "cancel_default",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "665da54c24fbec76f8698cce69a6d48d9eadd7325e57d41ab224d3f23ba86435",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 0,
+          "generic_loading_phase_observed": true,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp\\ai05m1-service-20261115\\generated-case-data\\test_original_service_persist_4\\RESULT.json",
+        "sha256": "fa2585a4d9924497d9d2b28565fdd6a2d9251eca4a90d49ec8b3e4396a045230",
+        "result": {
+          "partial_cancel_uncertainty_gap_retained": true,
+          "case": "cancel_partial",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "665da54c24fbec76f8698cce69a6d48d9eadd7325e57d41ab224d3f23ba86435",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 0,
+          "generic_loading_phase_observed": true,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp\\ai05m1-service-20261115\\generated-case-data\\test_original_service_persist_0\\RESULT.json",
+        "sha256": "54ec65cdfd72243fead6497222406c408608abe120d7fc82708ca623b5d07f69",
+        "result": {
+          "persist_reload_accept_reload": true,
+          "case": "persist_accept",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "c96a3a406d5f2bdd794ccf3c7174db3591db15cddd305660b039e133c412b797",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 1,
+          "generic_loading_phase_observed": true,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp\\ai05m1-service-20261115\\generated-case-data\\test_original_service_persist_5\\RESULT.json",
+        "sha256": "22d6d096b794fe1b3857790b2dea6f6f84318464e164d77cb18ddb99066d96c3",
+        "result": {
+          "newer_authority_preserved": true,
+          "case": "sidecar_race",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "3e9c9d10b3490ef8d3082f99e9657a51a7b246f818863660c8115f3911c47bfa",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 0,
+          "generic_loading_phase_observed": true,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp\\ai05m1-service-20261115\\generated-case-data\\test_original_service_persist_6\\RESULT.json",
+        "sha256": "1d75f2c93f90d21e522d1270347be86763e8dfa374bf49af2a97b131e4e350f0",
+        "result": {
+          "newer_authority_preserved": true,
+          "case": "source_race",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "3d35323d24be5f82ed731e98823ae26a0028118c150d1c1ff5b6dd7b38b9e8e5",
+          "sidecar_sha256": "665da54c24fbec76f8698cce69a6d48d9eadd7325e57d41ab224d3f23ba86435",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 0,
+          "generic_loading_phase_observed": true,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp\\ai05m1-service-20261115\\generated-case-data\\test_original_service_persist_7\\RESULT.json",
+        "sha256": "094ee81f55f1132b70f597460bc12d99c81d79f36d2825ec0cc4fe022fd7be28",
+        "result": {
+          "stale_review_newer_bytes_and_draft_preserved": true,
+          "case": "stale_acceptance",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "cb6c14eab21c9f1ce6a6658704ef53ae281ea1bad065db88eb9bfea849c10789",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 1,
+          "generic_loading_phase_observed": true,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp\\ai05m1-service-20261115\\generated-case-data\\test_original_service_persist_2\\RESULT.json",
+        "sha256": "e944a365323c477236969f4e73333eb111f3592788bafda84a844d207a6cde88",
+        "result": {
+          "no_automatic_retry_before_explicit_second_run": true,
+          "case": "unknown_failure",
+          "passed": true,
+          "dispatch_count": 2,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "80e700df9a3e571842ed3d15c1c34c12a8c021279ecf165aa84836b56926000a",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 1,
+          "generic_loading_phase_observed": true,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      }
+    ],
+    "unchanged_product_source_pins": {
+      "core/lmstudio_backend.py": "1fd1fe4bd190e615ac96833e5cc3d6bcc309dfda4b5302be79b1551d89b40259",
+      "core/lmstudio_image_preparation.py": "bf9a8305e0ae5a08a74cbb870a3a6da76fe480c20be60ed73e3febe8f93f17fe",
+      "core/lmstudio_description.py": "9c660232da666146839e386398cd178307a22220e8f9edce42f56bc014f8c101",
+      "core/lmstudio_description_transport.py": "d6ab33ebe44f117d5472c36b0a9ca40775476ea976cd3368350a5809aec0c6fd",
+      "core/ai_interrogation.py": "e1743db489f3e5e70eeffa0f26823e88e0c945086b53e52f1572d0312b9968fd",
+      "core/image_record.py": "9cc2183ee4c50081d0e72f3a30c589c38bb06c5ceb85dba824c8b866c63fc75f",
+      "core/image_fact_decisions.py": "5e2f812f3e4b7535d111b55ce3ad7e389a50ea4a1194697b2742c318c767dc27",
+      "core/annotation.py": "9ea4f2e5255ce58a33a74dd7fd41fb814a31dd111a6de38e4724c0c2d1e1b85e",
+      "core/application_profile.py": "da742878518a23e36b8316c3edcf4e289d1df7f2db410220f44442c820e34262",
+      "core/paths.py": "e0d493177dd82e95fd5b35150b25291f44462eaa39c645fa44e669c233be2727",
+      "core/automation_repository.py": "dd3e0beb0d7c800dd2e36f33696f19f1ab67753a55705a2a4ee736a155ff6a3a",
+      "core/automation_rules.py": "07c1cb9cf1d8f92b75ba158de31cca584b3fad638ac77d8350c15413bfbcc67b"
+    },
+    "actual_provider_server_model_or_Qt": false,
+    "limitations": [
+      "GenericLoadingphase remains",
+      "Partialcancelreturn lacks structuredsubmissionstate",
+      "Not actual UI or signedpackageacceptance"
+    ]
+  },
+  "stock_public_checks": {
+    "inventory_findings": [],
+    "privacy_findings": [],
+    "selected_members": 890,
+    "new_source_member": "tests/test_lmstudio_service_review_join.py",
+    "new_product_code": false,
+    "new_version_or_binary": false
+  },
+  "public_readback": {
+    "commit": "da1381c3df338553bfedcc50ae58176911668036",
+    "branch": "codex/lmstudio-service-review-join",
+    "files": [
+      {
+        "path": "tests/test_lmstudio_service_review_join.py",
+        "blob": "bace3afa2d70ba41329be98ed29ce781267a0688",
+        "sha256": "82b2bf761d1547fb88c37df4dd3c939d291f2860a45e8046d3e761693402f403",
+        "exact_anonymous_readback": true
+      },
+      {
+        "path": "public-source.json",
+        "blob": "18bbcc467e1aa2da7abfc2fb95c75fbb6a8f87ee",
+        "sha256": "16a402748169a3c1a81eb1beb9dfe8c8fe0accfd3708f87fd12718ff0318c4d1",
+        "exact_anonymous_readback": true
+      },
+      {
+        "path": "SOURCE_DELIVERY_SUPPLEMENT.md",
+        "blob": "8d855aa6354c2012b8de139d7b68d64bc97aa45e",
+        "sha256": "d5d3e7fac31b7e41791d9e5629ef611f3958a07d2009da4c4cad9b383fd436cb",
+        "exact_anonymous_readback": true
+      }
+    ],
+    "ci": {
+      "check_runs": 0,
+      "workflow_runs": 0,
+      "checks": [],
+      "runs": [],
+      "no_attached_ci_is_not_pass": true
+    }
+  },
+  "final_evaluation": {
+    "distinct_passed_cases": 8,
+    "initial_failures": 0,
+    "skipped": 0,
+    "canonical_service_writer_loader_decision_classes": true,
+    "fresh_isolated_generated_profiles": true,
+    "positive": "Original analyze_batch -> guarded unreviewed evidence -> reload -> original explicit acceptance -> reload;prior confirmed/source/unknown data and image/TXT preserved.",
+    "guards": "Original cache avoids dispatch/duplicate evidence;uncertainfailure has noautomaticretry;source/sidecar and stale review guards preserve newerauthority;default cancellation rethrows typedunknown disposition.",
+    "not_visible_or_native": true
+  },
+  "new_gap_owner": {
+    "id": "AI-05N",
+    "severity": "P2 unadmitted external-consumer integration",
+    "evidence": [
+      "Actual component progress emitted genericLoading",
+      "Actual partialcancel returned cancelled boolean without structuredsubmissionstate"
+    ],
+    "scope": "Existing core service/backend progress and partialresult metadata only;no provideractivation,new scheduler or actualservergrant."
+  },
+  "delivery": {
+    "route": "collectigen.media-organizer",
+    "new_product_code": false,
+    "new_version_or_binary": false,
+    "current_shipped": "0.6.0-alpha.1",
+    "current_package_contains_feature": false,
+    "production_provider_active": false,
+    "remaining": "AI-05Nprogress/cancel semantics,explicit provider/visibleworkflow and actualserver/JIT/model/credential qualification,then signed Organizer runtime delivery."
+  },
+  "actual_application_server_model_existingprofile_or_userimage_access": false,
+  "held_C3A_Root_Reader_retained_fixture_boundaries_changed": false,
+  "ci": "No attached workflow or checkruns;not a CI pass.",
+  "next_action": "ImplementAI-05Nexternal request progress and partialcancel submission/cleanup data under existing service/backend,keeping localbehavior and typed defaultcancel exception intact.",
+  "product_fit": "Qualify existing persistence/review authority over external descriptions without overwriting confirmed facts or newer source/sidecar state.",
+  "evidence_pins": {
+    "FROZEN_PLAN.json": "40b0aff7346802e2489c733c2ebb383737555f155a09d2c7f4e8328e25d8f188",
+    "CHECK_PLAN.json": "3aaca4d7c5ad0879ef9c4aad4f489ab7391b44f05979d96d7057b4420da44331",
+    "FINAL_INITIAL.xml": "edf58fa4d0bc3aed78db0e12e85b664d612bf05c45cbac2516dbd0745ee82b36",
+    "FINAL_INITIAL.log": "843d7f2486177ee1fb4f94c84c35d7b3b72f59e5fd3dc564b42f66ee3a0ea593",
+    "COMPONENT_RECEIPTS.json": "f9fd9dec54164565e1b507c2eb2346e930b6c0080849c337d0239c247beb8815",
+    "FINAL_PUBLIC_CHECKS.json": "3c790cda5c3025e7a62810765248fa90559bad08cf75404d96bb74e19a6201d5",
+    "PUBLIC_READBACK_AND_CI.json": "d8628a8b7654e240ba806309a6c5fd81648fbc1c75b166d8169037e1ba8ca45a"
+  }
+}

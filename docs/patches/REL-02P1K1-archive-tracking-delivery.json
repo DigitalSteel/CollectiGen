@@ -1,0 +1,389 @@
+{
+  "owner": "REL-02P1K1",
+  "frozen_plan": {
+    "owner": "REL-02P1K",
+    "phase": "Plan/admission complete;no application change",
+    "implementation_child": "REL-02P1K1",
+    "source_owner": "Completed LRN-01G25B1 known archive/optional history boundary",
+    "component": "collectigen.media-organizer",
+    "baseline": {
+      "version": "0.4.20-alpha.1",
+      "source_commit": "06f88c823e889b7415f49c8bb0904aead5f88ecf",
+      "source_file": "qt_app/bug_report_dialog.py",
+      "source_sha256": "3837ffd8fc9aeef2ce3ab666ced88eab2e250d6abb6572b65cfd7f2285a3a43b",
+      "public_release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.20-alpha.1"
+    },
+    "product_fit": "Preserve one verified local archive outcome when optional history recording fails;reuse existing completion/warning UI without recreating the ZIP or changing user sharing authority.",
+    "selection": {
+      "active_owner": "This CollectiGen chat only;index empty;private mixed checkout preserved",
+      "candidates": [
+        {
+          "id": "BUG-325/UI-06",
+          "disposition": "Organizer indicator cohort already delivered0.4.7;global other-consumer/native/DPI/AT/novice status stays open. No theme adoption or passing campaign rerun."
+        },
+        {
+          "id": "LRN-01G25B1",
+          "disposition": "Completed private composite differs from public20. Select only independent known archive/optional-history exception policy;full responsive work and Learning are not delivered by this guard."
+        },
+        {
+          "id": "SUITE-06D2D2C3A",
+          "blocker": "User execution hold;fixtures retained,no additional probe or Root/Reader trial"
+        },
+        {
+          "id": "REL-02P1E1",
+          "blocker": "Unchanged clipping evidence lacks a new discriminator;do not reopen"
+        },
+        {
+          "id": "TRN-12C/BUG-331",
+          "blocker": "No admitted public Training/Merge host or clean public API composition"
+        }
+      ]
+    },
+    "source_findings": [
+      "Public20FeedbackArchiveDialog._export stores result.path before recording per-report history",
+      "Its optional tracking catch handles only BugReportError/OSError;other ordinary Exception can escape before accept and parent completion UI",
+      "Completed private _record_archive_exports catches ordinary Exception per report;outer tracking dispatch also preserves known archive outcome. This is existing B1 policy,not a new generic exception architecture.",
+      "Public TagManagerWindow.export_collected_feedback already presents verified archive path and separate tracking_warning after accepted dialog. No parent/clipboard/folder action change needed.",
+      "Public20Archive constructor discovery and export remain synchronous;private B1 responsiveness/reading requires separate public composition review and is not part of this one-guard candidate.",
+      "BUG-325 global owner remains open;the signed Organizer indicator runtime is already public and is independent of this guard"
+    ],
+    "reuse": {
+      "known_completion": "Existing archive_path,tracking_warning,accept and original Feedback Archive Ready message",
+      "exception_policy": "Completed B1 _record_archive_exports per-report Exception catch;exclude BaseException",
+      "core": "Existing generated save/load/export/verified ZIP and immutable original preservation",
+      "package": "Existing20component exporter/builder/signer/staging/recovery/publisher/readback;no new updater or native probe"
+    },
+    "owned_paths": [
+      "qt_app/bug_report_dialog.py::FeedbackArchiveDialog._export tracking catch only",
+      "tools/test_archive_tracking_completion.py (new public-only module)",
+      "affected Organizer release metadata/notes/source/README"
+    ],
+    "proposed_patch": {
+      "before": "            except (BugReportError, OSError) as exc:\n                tracking_errors.append(f\"{item.report_id}: {exc}\")",
+      "after": "            except Exception as exc:\n                tracking_errors.append(f\"{item.report_id}: {exc}\")",
+      "scope": "Only optional per-report tracking catch. Initial archive export exception handling stays byte-identical;all core,writer,theme,Learning,modal-completion and parent code unchanged."
+    },
+    "criteria": [
+      "Current ordinary tracking exceptions retain the same verified archive path,record report-specific warning,continue remaining selected report history and reach existing accepted completion",
+      "Stable success and currently handled BugReportError/OSError behavior stay unchanged;BaseException is not swallowed",
+      "Verified ZIP and immutable generated report evidence remain byte-exact;existing mutable tracking.json authority is unchanged. No second archive write or automatic retry/clipboard/upload/open-folder action",
+      "Paired published20/candidate discrimination with generated reports and exact old/new method;faults include RuntimeError,ValueError,OSError,BugReportError plus stable success",
+      "Affected original Qt controls and existing accepted-result/warning carrier inspected in light/dark at source-component level;ordinary full parent/native/DPI/AT/novice remains explicitly incomplete",
+      "Qualified independent signed Organizer update with exact source/build,notes,checksums,existing approved signer,original admitted idle saved-state/Close,authenticated20rollback/stale guard,anonymous assets/feed/CI/default README links"
+    ],
+    "validation_phase": "One final phase after narrow implementation/tests/notes:self-review exact one-catch diff,finite paired generated cases and relevant component frames,then stock signed package and delivery gates. Do not rerun prior153B1cases,whole Learning,readiness/archive destination/wording or full-suite campaigns.",
+    "additional_gate_triggers": "Any need to edit worker/reading/async discovery,writer,core exception policy,theme or parent workflow exceeds this child. Record independent gap before expansion. Unknown archive-creation outcome is distinct from a known ZIP with failed optional history.",
+    "limits": "No actual/private reports,inbox,clipboard,settings/logs/providers/uploads/Local Only,retained fixtures,C3A/Root/Reader or additional native/alias trial. Generated new fixtures only;private source remains untouched. No key copy or unattended install/restart.",
+    "routing": "Single owner;no delegation",
+    "versioning": "No version or binary for admission Plan. K1 selects next available compatible Organizer patch when qualified;0.4.20 remains current.",
+    "delivery_route": {
+      "profile": "runtime",
+      "component_id": "collectigen.media-organizer",
+      "module_manifest": "suite_core/media_organizer/MODULE_MANIFEST.json",
+      "package_pending": true,
+      "no_standalone_archive_module": true
+    },
+    "app_update": {
+      "version": "26.1029.61003",
+      "build": 24614,
+      "status": "up_to_date"
+    },
+    "next_action": "REL-02P1K1: clone exact public0.4.20;change only optional per-report history catch to ordinary Exception as completed B1 policy;write generated baseline/candidate known-result tests and relevant Qt checks;qualify/publish signed package and README links. Preserve full B1/private/native/C3A boundaries."
+  },
+  "public_release": {
+    "passed": true,
+    "release_url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.21-alpha.1",
+    "source_commit": "7eeebd77f8882440be65d445d754cccf77e67297",
+    "source_branch": "codex/organizer-archive-tracking",
+    "tag_ref_verified": true,
+    "assets_anonymously_verified": {
+      "MediaOrganizer-a.0.4.21-application-source.zip": "df216b96fa2e47ae99fc73b84c9e9fd85954e629d2dea541a4ae1f792db910b6",
+      "MediaOrganizer-a.0.4.21-application-source.zip.sha256": "6f92b6dd1468d2664a600e9789ab2dd2f2e4f3861f3fb50474a14e5314c8e59c",
+      "MediaOrganizer-a.0.4.21-windows-x64.zip": "fdf701494f5ae6ce4067932de4ef5e9a4920044b328d908cb25157736fe6025f",
+      "MediaOrganizer-a.0.4.21-windows-x64.zip.sha256": "df7d27c0ec78ca8fcd8834fe3eae67c17880e2fd7dc74ade7c2ee4b1cb3a87fb",
+      "release-manifest.json": "086f65b850d3d687e72d5d90c26b2ac01f31086e0c575c5893479eedf4600937",
+      "release-manifest.json.sig": "e5e4ffbad5df71913a1a7bd3e0fac2191d2f75825d84458102d461d05cd8c925",
+      "RELEASE_NOTES.md": "8e0cd18b6258467663d7819375d296e23935eb7bdbc0cc80c6710f30752fbd1d",
+      "SOURCE_DELIVERY.json": "1187e1388191f449d84243422e23283360249a540ae1130d6572555eb3df8210",
+      "VALIDATION.json": "ace1e10d5c6194e4dbffde7f1f80087584ad7bd8b80e7eced859aeb8f961e0a9"
+    },
+    "signature_and_artifact_readback_verified": true,
+    "notes_match_signed_manifest_and_release": true,
+    "discovery": {
+      "state": "verification_required",
+      "version": "0.4.21-alpha.1",
+      "current_version": "0.4.20-alpha.1"
+    },
+    "public_source_exact_owned_diff": true,
+    "ci": {
+      "registered_workflows": 0,
+      "runs": 0,
+      "check_runs": 0,
+      "combined_status": "pending",
+      "disposition": "No workflow registered or executed for this source branch; not a CI pass"
+    },
+    "private_data_uploaded": false
+  },
+  "qualified_validation": {
+    "schema_version": 1,
+    "component": "collectigen.media-organizer",
+    "software_version": "0.4.21-alpha.1",
+    "baseline_version": "0.4.20-alpha.1",
+    "fix": "Preserve known archive completion after optional per-report history exceptions",
+    "public_source_parent": "06f88c823e889b7415f49c8bb0904aead5f88ecf",
+    "artifact": {
+      "passed": true,
+      "component": "collectigen.media-organizer",
+      "version": "0.4.21-alpha.1",
+      "signature_verified": true,
+      "artifact_hash_verified": true,
+      "inventory_verified": true,
+      "tampered_signature_rejected": true,
+      "exact_application_source_correspondence": true,
+      "native_runtime_unchanged": true,
+      "readme_version_source_links_checked": true,
+      "archive_sha256": "fdf701494f5ae6ce4067932de4ef5e9a4920044b328d908cb25157736fe6025f",
+      "manifest_sha256": "086f65b850d3d687e72d5d90c26b2ac01f31086e0c575c5893479eedf4600937",
+      "signature_sha256": "e5e4ffbad5df71913a1a7bd3e0fac2191d2f75825d84458102d461d05cd8c925",
+      "inventory_sha256": "bdb78dd06b72055a4ab348495520b5536a4bfa5bbdf8a1b1e0784dfb430544f7"
+    },
+    "focused_checks": {
+      "passed": true,
+      "return_code": 0,
+      "tests": 14,
+      "failed": [],
+      "skipped": [],
+      "bundled_qt_and_python": true,
+      "stock_pytest_junit": true,
+      "original_test_revision": "REL-02P1K1 generated original archive/history fault completion; no actual/private data/native aliases",
+      "captures": 4,
+      "actual_user_data_or_Root_execution": false,
+      "generated_report_writer_execution": true,
+      "private_default_application_data_access": false,
+      "junit_sha256": "9935fd39a4a512af46133a37c9d72ac86c2dd13e719865155ad7de24d9f818f7"
+    },
+    "discrimination": "Published20RuntimeError/ValueError escape after verified ZIP and block acceptance;candidate retains path,continues remaining history and returns existing warning/completion.14paired/stable/ordinary-fault/BaseException/visible cases;immutable originals/ZIP remain exact,no second export.",
+    "startup": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "pool_drained": true,
+      "jobs_drained": true,
+      "onboarding_repeated": false
+    },
+    "reopen": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "settings_reopened": true,
+      "saved_fields_preserved": true,
+      "pool_drained": true,
+      "jobs_drained": true,
+      "onboarding_repeated": false
+    },
+    "recovery": {
+      "passed": true,
+      "scope": "Generated disposable stock component transaction, no Manager/Root/Reader process",
+      "old_version": "0.4.20-alpha.1",
+      "new_version": "0.4.21-alpha.1",
+      "authenticated_retained_prior": true,
+      "old_journal_healthy": true,
+      "stale_update_rejected": true,
+      "new_signature_inventory_activated": true,
+      "prior_journal_retained": true,
+      "rollback_reference_and_payload_verified": true,
+      "installed_user_profile_access": false
+    },
+    "source_composition": {
+      "passed": true,
+      "one_optional_history_catch_only": true,
+      "initial_export_handling_core_writer_theme_parent_Learning_unchanged": true,
+      "BaseException_not_caught": true,
+      "private_source_untouched": true,
+      "authenticated_prior_matches_frozen_baseline": true,
+      "public_file_sha256": "095c18c45a9032bb3bc27a052d9766ecdfa5563112f80f0bdaf03ac4ccb6c0db",
+      "planner": "Private planner does not own isolated public paths;finite generated paired archive/history and existing completion-carrier component checks replace unrelated full-suite fallback"
+    },
+    "source_delivery": {
+      "application_source_sha256": "df216b96fa2e47ae99fc73b84c9e9fd85954e629d2dea541a4ae1f792db910b6",
+      "native_runtime_unchanged": true,
+      "prior_runtime_sha256": "eda806cd9cf5d5eaac93f07870fc8e7d8df22847d89b5653f7fac55bfd2b5849",
+      "unchanged_native_source_companion": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.6-alpha.1/MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_published_checksum": "b9e8b4b820ab6ef962f362a0e15923eb7a947d97e5a0ab34e24bbd5f37705b91  MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_companion_downloaded_or_reverified": false,
+      "exact_application_source_members": 846
+    },
+    "visual_review": {
+      "four_generated_frames_inspected": true,
+      "existing_warning_carrier_verified_at_component_level": true,
+      "full_journey_accepted": false
+    },
+    "signing": {
+      "key_id": "tag-manager-release-2026",
+      "existing_active_public_key_verified": true,
+      "no_new_key_or_trust_change": true,
+      "no_private_key_copy": true
+    },
+    "limitations": [
+      "Generated report directories/ZIPs only;optional injected history faults;no actual/private reports,inbox,clipboard,providers,uploads or Local Only data",
+      "Parent completion method is exact compiled-body component seam with generated dialog result and original QMessageBox;full MainWindow/ordinary entry is not executed",
+      "Native/DPI/AT/novice and full private Learning remain open;existing synchronous discovery/export and reading are separate B1 composition work",
+      "BaseException is not swallowed;known ZIP with failed optional history is distinct from unknown export-creation outcome",
+      "C3A blocked,retained fixtures untouched,no Root/Reader or additional native/alias probe"
+    ],
+    "assets": {
+      "BOOTSTRAP_INVENTORY.json": {
+        "size_bytes": 811786,
+        "sha256": "bdb78dd06b72055a4ab348495520b5536a4bfa5bbdf8a1b1e0784dfb430544f7"
+      },
+      "MediaOrganizer-a.0.4.21-application-source.zip": {
+        "size_bytes": 9608488,
+        "sha256": "df216b96fa2e47ae99fc73b84c9e9fd85954e629d2dea541a4ae1f792db910b6"
+      },
+      "MediaOrganizer-a.0.4.21-application-source.zip.sha256": {
+        "size_bytes": 113,
+        "sha256": "6f92b6dd1468d2664a600e9789ab2dd2f2e4f3861f3fb50474a14e5314c8e59c"
+      },
+      "MediaOrganizer-a.0.4.21-windows-x64.zip": {
+        "size_bytes": 117720379,
+        "sha256": "fdf701494f5ae6ce4067932de4ef5e9a4920044b328d908cb25157736fe6025f"
+      },
+      "MediaOrganizer-a.0.4.21-windows-x64.zip.sha256": {
+        "size_bytes": 106,
+        "sha256": "df7d27c0ec78ca8fcd8834fe3eae67c17880e2fd7dc74ade7c2ee4b1cb3a87fb"
+      },
+      "packaging-receipt.json": {
+        "size_bytes": 507,
+        "sha256": "8aca12d78990d97e1d662f25d89cead7a09a6a23b683127dc23df4cb63f410f5"
+      },
+      "release-manifest.json": {
+        "size_bytes": 1828,
+        "sha256": "086f65b850d3d687e72d5d90c26b2ac01f31086e0c575c5893479eedf4600937"
+      },
+      "release-manifest.json.sig": {
+        "size_bytes": 731,
+        "sha256": "e5e4ffbad5df71913a1a7bd3e0fac2191d2f75825d84458102d461d05cd8c925"
+      },
+      "RELEASE_NOTES.md": {
+        "size_bytes": 1245,
+        "sha256": "8e0cd18b6258467663d7819375d296e23935eb7bdbc0cc80c6710f30752fbd1d"
+      },
+      "SOURCE_DELIVERY.json": {
+        "size_bytes": 674,
+        "sha256": "1187e1388191f449d84243422e23283360249a540ae1130d6572555eb3df8210"
+      }
+    },
+    "public_source_commit": "7eeebd77f8882440be65d445d754cccf77e67297",
+    "public_source_branch": "codex/organizer-archive-tracking"
+  },
+  "readme": {
+    "passed": true,
+    "default_branch": "manager-a032-source-candidate-20261011",
+    "commit": "02193396329329cc49e19b0dd58c923088b340cd",
+    "blob": "98f886f309bc685688b23e325aa867c5d587f218",
+    "readme_sha256": "f92237f3b0214cba1d05a5b3a8eef86b1c07bb63e9fcddd51726de07daae1855",
+    "public_links_checked": 15,
+    "organizer_version": "0.4.21-alpha.1",
+    "main_and_module_source_readmes_match": true,
+    "anonymous_readback": true
+  },
+  "links": [
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/issues",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.21-alpha.1/MediaOrganizer-a.0.4.21-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.21-alpha.1/MediaOrganizer-a.0.4.21-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/TagDatabase/v0.2.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.21-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.5.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.2.2-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.3.1-alpha.1",
+      "status": 200
+    }
+  ],
+  "ui_review": {
+    "all_four_inspected": true,
+    "captures": {
+      ".tmp/ship-archive-tracking-20261104/duplicate-validation/captures/dark/known-archive-history-warning.png": "91755145d86b3b22d58307724fa283b0ca6ed0d9d05ee26e64114bb542a5e7b5",
+      ".tmp/ship-archive-tracking-20261104/duplicate-validation/captures/dark/selection.png": "1d7c2e8144b54e0c97365568671aea5213953a1c7119a18e7735f6a21d73a317",
+      ".tmp/ship-archive-tracking-20261104/duplicate-validation/captures/light/known-archive-history-warning.png": "8bfa7e3d1771d076ec0a13532646d2b6ce01936ec1e0d5c3b9a600df866cf99f",
+      ".tmp/ship-archive-tracking-20261104/duplicate-validation/captures/light/selection.png": "01a217c8390944e64754823cbcd3a78ed5a32b14defdde14a9767eeefa2cde13"
+    },
+    "known_archive_warning_clear_at_component_level": true,
+    "incidental_findings": [],
+    "existing_open_boundary": "LRN-01G25B1 responsive discovery/export/reading remains separate;no duration or full journey acceptance",
+    "full_journey_accepted": false
+  },
+  "ui_contract": {
+    "journey_id": "review-feedback-archive",
+    "level": "source_component",
+    "status": "incomplete",
+    "errors": [
+      "untested states keep this evidence level incomplete",
+      "review not accepted; preserve partial/incomplete disposition"
+    ],
+    "limitation": "Evidence validation does not establish usability, genuine independence or a novice study."
+  },
+  "private_source_pin": {
+    "qt_app/bug_report_dialog.py": "ef3ac04d58e75c2c949ae5a696a0f1d3fd636601ab9b40f69eddda43e1127d80",
+    "core/bug_report.py": "7eaef752bea6f34668c916a2fc41d37b1fa9ace3bb9876d157c5763c80963621"
+  },
+  "private_application_unchanged": true,
+  "c3a_blocked": true,
+  "retained_fixtures_untouched": true,
+  "actual_private_reports_clipboard_provider_uploads": 0,
+  "new_Root_Reader_native_probe": false,
+  "broader_UI_native_novice_acceptance": "Open;component rendering heuristic only",
+  "next_action": "LRN-01G25B1 public responsiveness intake: inspect existing public task/progress services before adapting discovery/export work from the completed source. Keep21known-result guard fixed;separate worker,reading and theme ownership. Do not repeat14passing guard cases,153private B1campaign,C3A/E1/Merge evidence or native trials.",
+  "validation": "Four owned Markdown audits,182pending/43runtime/18declared rows and area counts,seven-path grouped inverses,frozen plan preservation,and unchanged private application pins pass."
+}

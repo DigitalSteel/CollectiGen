@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01H12",
+  "base": "3ac9e5647fc0e213196ec73a04b185a4da679c1d",
+  "phase": "Bounded test/fixture Implement/Evaluate complete",
+  "distinct_passing_cases": 10,
+  "results": {
+    ".tmp/lrn-full/h12/identity01.xml": "adeb64e4e4c75bc3c802d5170726934bd1db33d44d157520094cd247cf36acad",
+    ".tmp/lrn-full/h12/identity02.xml": "9f6d73c1f39e31fd5e4a7249a0bfdf0e5edf5d078fc9ebc189fe5de8a539a300"
+  },
+  "failed_origin": ".tmp/lrn-full/g68a/guide-schema01.xml",
+  "review": {
+    "historical_label_ref": "a204500653dd1f0cb3637e1a47f149c4729659b4",
+    "historical_actual_81topic_ref": "e0421ce19060cfa4df23a34d0a6155629f068e83",
+    "historical_label_correction": "Old fixture label points to80-topic pre-change source;actual81-topic source is e0421ce1. Preserve original historical file rather than rewrite it. Initial current snapshot generation refused this mismatch;premature tests then failed on missing new fixture. Both failures retained.",
+    "current_source_commit": "3ac9e5647fc0e213196ec73a04b185a4da679c1d",
+    "prior81topic_objects": "exact",
+    "prior74bindings": "exact",
+    "added_topic_ids": [
+      "learning:known-model-folders",
+      "learning:exact-model-copy",
+      "learning:category-creation"
+    ],
+    "added_contexts": {
+      "category-creation": "learning:category-creation",
+      "exact-model-copy": "learning:exact-model-copy",
+      "known-model-folders": "learning:known-model-folders"
+    },
+    "historical_fixture_sha256": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "current_snapshot_sha256": "c7dbfced95c654463c5015247d27b48f62a1142ccaad877354664eee88987653",
+    "limits": "Source identities only;no runtime/content/actual operation change"
+  },
+  "pins": {
+    "resources/learning/bundled_topics.json": "dcd39afcb222a5e2bb23ad6e9fe57478659b1235d5a5b62f374cd5e631d2bd16",
+    "qt_app/learning_help_search.py": "50f5998c5cdb946aec3525ab5ddf794288aac768ef102c8ee75a1329759ef1f5",
+    "qt_app/help_content.py": "6266d3b02b9e43b37bf69459e9d882ecb59c30b580f6ac2936a786f9f2e9a715",
+    "qt_app/category_workspace.py": "b96853d958060b40623c0916608f6e4d9f4eceb85998c603c9b7380ab235404e",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f"
+  },
+  "owned_test_sha256": "82402c77d2b1de1f163d8306edab0d8b2b1a68e165ea7cb513623b6f850df040",
+  "current_snapshot_sha256": "c7dbfced95c654463c5015247d27b48f62a1142ccaad877354664eee88987653",
+  "reuse": "G68A35passes/18captures and runtime/content pins unchanged;no app/UI/native check rerun.",
+  "limits": "No runtime/content/deploy/export/push/CI/version/native/actual transaction or whole-LRN claim.",
+  "goal": "active;full LRN incomplete"
+}

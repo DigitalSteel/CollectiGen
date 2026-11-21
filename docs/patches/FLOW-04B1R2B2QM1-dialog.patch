@@ -1,0 +1,36 @@
+--- a/qt_app/tag_identity_review.py
++++ b/qt_app/tag_identity_review.py
+@@ -294,0 +295,33 @@
++        self.occurrence_facts_summary=QLabel(); self.occurrence_facts_summary.setTextFormat(Qt.PlainText)
++        self.occurrence_facts_summary.setWordWrap(True); root.addWidget(self.occurrence_facts_summary)
++        self.occurrence_owner_guidance=QLabel(); self.occurrence_owner_guidance.setTextFormat(Qt.PlainText)
++        self.occurrence_owner_guidance.setWordWrap(True); root.addWidget(self.occurrence_owner_guidance)
++        self.occurrence_facts_button=QPushButton("Show All Facts"); self.occurrence_facts_button.setCheckable(True)
++        self.occurrence_facts_button.setAutoDefault(False)
++        root.addWidget(self.occurrence_facts_button,0,Qt.AlignLeft)
++        self.occurrence_facts=QPlainTextEdit(); self.occurrence_facts.setReadOnly(True)
++        self.occurrence_facts.setAccessibleName("All confirmed facts on the selected occurrence")
++        self.occurrence_facts.setMaximumHeight(120); root.addWidget(self.occurrence_facts)
++        def update_occurrence_context(*_):
++            current=self.occurrence.currentData()
++            self.occurrence_facts_button.setVisible(current is not None)
++            expanded=current is not None and self.occurrence_facts_button.isChecked()
++            self.occurrence_facts.setVisible(expanded)
++            self.occurrence_facts_button.setText("Hide All Facts" if expanded else "Show All Facts")
++            if current is None:
++                self.occurrence_facts_summary.setText("Choose an occurrence to inspect its confirmed facts.")
++                self.occurrence_owner_guidance.clear(); self.occurrence_facts.clear(); return
++            values=current.values
++            preview=[self.fontMetrics().elidedText(value.replace('\n',' '),Qt.ElideRight,650) for value in values[:3]]
++            owner_label=self.fontMetrics().elidedText(current.label,Qt.ElideRight,650)
++            self.occurrence_facts_summary.setText(f"{owner_label}: {len(values):,} confirmed fact{'s' if len(values)!=1 else ''}\n"+'\n'.join(preview))
++            keys=frozenset(normalize_tag(value) for value in values)
++            same=any(other.scope_ref!=current.scope_ref and other.owner_kind==current.owner_kind
++                     and frozenset(normalize_tag(value) for value in other.values)==keys for other in occurrences)
++            self.occurrence_owner_guidance.setText(
++                "Another occurrence has the same facts. They do not distinguish this owner. If unsure, choose Keep Original or Cancel."
++                if same else "These confirmed facts provide context, not a visual location. Keep Original or Cancel if you cannot identify the owner.")
++            if expanded:self.occurrence_facts.setPlainText('\n'.join(values))
++        self.occurrence.currentIndexChanged.connect(update_occurrence_context)
++        self.occurrence_facts_button.toggled.connect(update_occurrence_context)
++        update_occurrence_context()

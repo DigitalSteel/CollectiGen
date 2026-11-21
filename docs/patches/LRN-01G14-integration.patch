@@ -1,0 +1,85 @@
+--- a/qt_app/preferred_caption_preparation_dialog.py
++++ b/qt_app/preferred_caption_preparation_dialog.py
+@@ -24 +24,3 @@
+-from .components import bind_status_footer,compact_button,counted_noun,set_progress_bar
++from .components import ContextHelpButton,bind_status_footer,compact_button,counted_noun,set_progress_bar
++from .help_content import section_help
++from .learning_help_search import close_learning_libraries
+@@ -84,0 +87,4 @@
++        self.help_button = ContextHelpButton("Preferred Descriptions",
++            section_help("preferred-descriptions"), self,
++            learning_context="preferred-descriptions", focus_scope=self)
++        self.buttons.addButton(self.help_button, QDialogButtonBox.HelpRole)
+@@ -293,0 +300 @@
++        if not close_learning_libraries(self): return
+@@ -301,0 +309 @@
++        if not close_learning_libraries(self): return
+@@ -305,0 +314,8 @@
++
++    def closeEvent(self, event):
++        if not close_learning_libraries(self): event.ignore(); return
++        if self._task is not None:
++            self._cancel_or_close()
++            event.ignore()
++            return
++        super().closeEvent(event)
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -303,0 +304,3 @@
++PREFERRED_DESCRIPTIONS_HELP = '## Review only the images you selected\n\n**Prepare Preferred Descriptions** checks the selected images against the configured preferred captioner identity. It reuses attributable saved captioner evidence; this action does not run a model or generate fresh evidence. Review **Current source**, **Preferred source** and **Reason** for each image. Model labels are readable names; their tooltips retain exact identity/revision information.\n\n## Understand the preview before applying\n\n**Fill empty** proposes a description where none is confirmed. **Upgrade prior output** proposes replacing exact attributable prior captioner prose with eligible preferred output. **Already preferred** needs no update. **Needs review — held** protects edited, mixed, rejected, stale or uncertain descriptions. **Unavailable** and **Failed** are not permission to invent missing text or force an update.\n\nFor example, an unchanged prior captioner description may be eligible for an upgrade, while a manually corrected description remains held. A preferred model label alone does not prove that a particular image has eligible evidence. Review its exact reason and keep legitimate corrections.\n\n## Apply eligible descriptions deliberately\n\nChoose **Apply Eligible Descriptions** only after reviewing the partition. The service rechecks the preview inputs before saving. **Changed since preview** means the image record no longer matches; review the current record and start a fresh preview rather than forcing the old result.\n\nThis changes confirmed descriptions in **Image Knowledge JSON** only. It preserves raw AI evidence, TXT training data, Metadata and image files. Training captions are separate selective projections of confirmed Image Knowledge. Reading this guide or selecting a preferred captioner does not approve evidence, rewrite captions or authorize model execution.\n\n## Wait for safe cancellation and review the result\n\n**Cancel Safely** requests cooperative cancellation; the current image must settle before the task returns. Completed writes remain saved. Review **Saved**, **Held for review**, **Changed since preview**, **Failed**, **Recovery required** and **Not processed** instead of treating cancellation as a whole-batch rollback. Keep the reported failure or recovery reason; do not automatically repeat an uncertain write.\n\nWhen available, **Review Preparation Changes…** opens the exact captured selection and saved-history operation. It is a review entry, not blind whole-record Undo. If the batch has no proven history target, do not assume older changes can be restored. History storage or interrupted-history problems need the named recovery review before further affected work.\n\n## Source and authority boundary\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Exact installed package/native-shell behavior remains unqualified. Source components use synthetic temporary inputs; they do not qualify real library writes, model inference or native recovery. Learning notes/history remain separate from Image Knowledge, raw model evidence, training captions and saved preparation history.\n'
++
++
+@@ -304,0 +308 @@
++    "preferred-descriptions": PREFERRED_DESCRIPTIONS_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "preferred-descriptions": "learning:preferred-descriptions",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "7",
++  "revision": "8",
+@@ -1052,0 +1053,37 @@
++    },
++    {
++      "topic_id": "learning:preferred-descriptions",
++      "revision": "1",
++      "title": "Review preferred descriptions and attribution holds",
++      "body": "## Review only the images you selected\n\n**Prepare Preferred Descriptions** checks the selected images against the configured preferred captioner identity. It reuses attributable saved captioner evidence; this action does not run a model or generate fresh evidence. Review **Current source**, **Preferred source** and **Reason** for each image. Model labels are readable names; their tooltips retain exact identity/revision information.\n\n## Understand the preview before applying\n\n**Fill empty** proposes a description where none is confirmed. **Upgrade prior output** proposes replacing exact attributable prior captioner prose with eligible preferred output. **Already preferred** needs no update. **Needs review — held** protects edited, mixed, rejected, stale or uncertain descriptions. **Unavailable** and **Failed** are not permission to invent missing text or force an update.\n\nFor example, an unchanged prior captioner description may be eligible for an upgrade, while a manually corrected description remains held. A preferred model label alone does not prove that a particular image has eligible evidence. Review its exact reason and keep legitimate corrections.\n\n## Apply eligible descriptions deliberately\n\nChoose **Apply Eligible Descriptions** only after reviewing the partition. The service rechecks the preview inputs before saving. **Changed since preview** means the image record no longer matches; review the current record and start a fresh preview rather than forcing the old result.\n\nThis changes confirmed descriptions in **Image Knowledge JSON** only. It preserves raw AI evidence, TXT training data, Metadata and image files. Training captions are separate selective projections of confirmed Image Knowledge. Reading this guide or selecting a preferred captioner does not approve evidence, rewrite captions or authorize model execution.\n\n## Wait for safe cancellation and review the result\n\n**Cancel Safely** requests cooperative cancellation; the current image must settle before the task returns. Completed writes remain saved. Review **Saved**, **Held for review**, **Changed since preview**, **Failed**, **Recovery required** and **Not processed** instead of treating cancellation as a whole-batch rollback. Keep the reported failure or recovery reason; do not automatically repeat an uncertain write.\n\nWhen available, **Review Preparation Changes…** opens the exact captured selection and saved-history operation. It is a review entry, not blind whole-record Undo. If the batch has no proven history target, do not assume older changes can be restored. History storage or interrupted-history problems need the named recovery review before further affected work.\n\n## Source and authority boundary\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Exact installed package/native-shell behavior remains unqualified. Source components use synthetic temporary inputs; they do not qualify real library writes, model inference or native recovery. Learning notes/history remain separate from Image Knowledge, raw model evidence, training captions and saved preparation history.\n",
++      "kind": "walkthrough",
++      "source": "qt_app/preferred_caption_preparation_dialog.py::PreferredCaptionPreparationDialog; core/preferred_caption_preparation.py::PreferredCaptionPreparationService",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-29)",
++      "as_of": "2026-10-29",
++      "synonyms": [
++        "preferred captioner",
++        "attributable description",
++        "held description",
++        "preparation history"
++      ],
++      "tags": [
++        "image-knowledge",
++        "preparation",
++        "safety"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-29"
++        ]
++      ],
++      "links": [
++        "learning:prompts-vs-captions",
++        "learning:recovery"
++      ],
++      "contexts": [
++        "preferred-descriptions"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 28
++    assert len(content.articles) == 29

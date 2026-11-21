@@ -1,0 +1,48 @@
+{
+  "source_commit": "54bab2ae3f483fc44193dde85c08fafdcf43beb4",
+  "source_count": 1025,
+  "inventory_sha256": "85660530c7399f615375ffc737fff605016e225e72466dd89516ad0444d41e3c",
+  "every_member_verified": true,
+  "frozen_subset_stale_pins": [
+    "core/component_acquisition.py",
+    "core/component_release_identity.py",
+    "core/component_release_transport.py",
+    "core/encyclopedia_connection.py",
+    "core/encyclopedia_installation.py",
+    "core/encyclopedia_update_binding.py",
+    "core/encyclopedia_update_check.py",
+    "core/manager_launch_owner.py",
+    "release_contract.py",
+    "suite_core/discovery/component_release_signature.py",
+    "suite_core/discovery/component_staging.py",
+    "suite_core/discovery/github_component_releases.py",
+    "suite_core/encyclopedia/bootstrap_entry.py",
+    "suite_core/manager/bootstrap_entry.py"
+  ],
+  "probe": {
+    "acquire": {
+      "held": true,
+      "reason": "schema2_installation_not_admitted"
+    },
+    "revalidate": {
+      "held": true,
+      "reason": "installed_context_held_or_changed"
+    },
+    "additional_requests": 0,
+    "additional_cache_entries": 0,
+    "stale_offer_cleared": true
+  },
+  "evidence_level": "Contained metadata service with real fixture signatures and fake HTTP responses; no native, artifact transfer or original request execution.",
+  "interpretation": "Acquisition guard and pending-context revalidation are distinct holds. Existing original-host test confirms a confirmed request sets pending. No native attempt is admitted.",
+  "reuse": "B2 350 focused checks retained under matching runtime/test hashes; not rerun or added to probe.",
+  "cache_readback": {
+    "exact_previously_authorized_cache_path_present": true,
+    "authority": "Prior human approval covers this wheel cache/hash only; no installation or other download authority inferred.",
+    "native_environment_current_state": "not re-inspected; no actual toolchain admission receipt produced by this audit",
+    "size_bytes": 7237707,
+    "sha256": "fdafc9cce40277e0f7a0feabce0ee50dd2fa1800f3b38015e51296b5e814048d"
+  },
+  "verdict": "NOT_ADMITTED; C remains incomplete",
+  "native_attempted": false,
+  "app_update": "up_to_date 26.1021.31345 build21828"
+}

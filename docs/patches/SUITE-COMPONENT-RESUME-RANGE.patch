@@ -1,0 +1,32 @@
+--- a/core/application_update.py
++++ b/core/application_update.py
+@@ -253,6 +253,13 @@
+                     offset = 0
+                     part.unlink(missing_ok=True)
+                     response = self.opener(urllib.request.Request(source.url, headers={"User-Agent": headers["User-Agent"]}), timeout=60)
++                if offset:
++                    expected_range = f"bytes {offset}-{artifact.size_bytes - 1}/{artifact.size_bytes}"
++                    if response.headers.get_all("Content-Range") != [expected_range]:
++                        response.close()
++                        raise UpdateServiceError(
++                            "The resumed download does not match the requested signed byte range."
++                        )
+                 mode = "ab" if offset else "wb"
+                 with response, part.open(mode) as output:
+                     copied = offset
+--- a/tests/test_application_upgrade.py
++++ b/tests/test_application_upgrade.py
+@@ -267,7 +267,12 @@
+     part=service.state_root/"downloads"/(artifact.name+".part"); part.parent.mkdir(parents=True); part.write_bytes(payload[:9])
+     seen=[]
+     def opener(request,timeout=0):
+-        seen.append(request.headers.get("Range")); return _Response(payload[9:],206)
++        from email.message import Message
++        seen.append(request.headers.get("Range"))
++        response = _Response(payload[9:], 206)
++        response.headers = Message()
++        response.headers["Content-Range"] = f"bytes 9-{len(payload) - 1}/{len(payload)}"
++        return response
+     service.opener=opener
+     result=service._download(source,artifact)
+     assert result.read_bytes()==payload and seen==["bytes=9-"]

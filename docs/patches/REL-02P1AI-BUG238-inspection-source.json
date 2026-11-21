@@ -1,0 +1,149 @@
+{
+  "owner": "REL-02P1AI",
+  "boundary": "BUG-238 original dimension inspection/owned Dataset scan activity source only;later Ingest-root access,resize/generation/automation and actual safety/UI qualification excluded",
+  "evidence_pins": {
+    ".tmp/ship-archive-write-20261104/postpublication-validation.json": "3803f209c1da5287d72ec677c5a3cbf86c129e7a33d01a7939c72c2ad2eb3af1",
+    ".tmp/ship-archive-write-20261104/readme-final-readback.json": "d84ecd2a59c9ce5c8ead1ead23309893d526eaec094d7be1733aa66a134bbe55",
+    "docs/RESOLUTION_WORKFLOW.md": "f5dc600b8600d373a4c1a6d21a7fb718b38d3b5b269014f0e22c320d4f7e4100",
+    "docs/BUG_BACKLOG.md": "08f324337d46ed7a0088c919fa4d03f2c728c98e3cb13e47f633a8a68bd3b16f",
+    "core/resolution_policy.py": "96fe9b02f4ad52f45ae3c32a9b3a13f05657920a39aab8c2a1fdb14896345a02",
+    "qt_app/resolution_filter.py": "f46aa4f8e680f83e42cb356691ad98b39665992586f7dd6dc7b1ba5453e59c35",
+    "qt_app/resolution_dialog.py": "2b76e90814ac2c93120a889319afc0bf12cebebe45442c8db14f61408d777745",
+    "qt_app/dataset_page.py": "eef4fadba5dcb2bc796ad04e7da9a352d25f7043383faf026b8b02764bd46c3d",
+    ".tmp/ship-archive-write-20261104/anonymous-readback/MediaOrganizer-a.0.4.23-windows-x64.zip": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+    ".tmp/ship-archive-write-20261104/anonymous-readback/MediaOrganizer-a.0.4.23-application-source.zip": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2"
+  },
+  "component": "collectigen.media-organizer",
+  "software_version": "0.4.23-alpha.1",
+  "source_commit": "77524c1f187e66b8ec02001592a706cd3955cf27",
+  "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.23-alpha.1",
+  "archive_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+  "application_source_sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2",
+  "runtime_source_member_sha256": {
+    "core/resolution_policy.py": "96fe9b02f4ad52f45ae3c32a9b3a13f05657920a39aab8c2a1fdb14896345a02",
+    "qt_app/resolution_filter.py": "f46aa4f8e680f83e42cb356691ad98b39665992586f7dd6dc7b1ba5453e59c35",
+    "qt_app/resolution_dialog.py": "f9e1334e9a8d7679d8509256b6606d9896c797ccbb28ac361b8cbe26a3f50b7d",
+    "qt_app/dataset_page.py": "a1f705d18fd8961bd38355c5b3500c2fc3fb023e1dfa66fb710d0b39c1f797a5"
+  },
+  "whole_private_public_module_byte_equal": {
+    "core/resolution_policy.py": true,
+    "qt_app/resolution_filter.py": true,
+    "qt_app/resolution_dialog.py": false,
+    "qt_app/dataset_page.py": false
+  },
+  "selected_methods": [
+    {
+      "path": "qt_app/resolution_dialog.py",
+      "class_name": "ResolutionDialog",
+      "method": "_show_records",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "823bffe9570501e5b3f2bbd2b41eaa3f91b20eeff960a6df4def7d2a39cf5c12"
+    },
+    {
+      "path": "qt_app/resolution_dialog.py",
+      "class_name": "ResolutionDialog",
+      "method": "_failure",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "7468201819d0734a7a62e70b9b8aaefb4b21dc48606f5437471e4ee2401e0149"
+    },
+    {
+      "path": "qt_app/resolution_dialog.py",
+      "class_name": "ResolutionDialog",
+      "method": "cancel",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "2e240ea93b90c94c3b20e2ffc6742618d91cbc2f3b51262c663328fc3ebb3a6d"
+    },
+    {
+      "path": "qt_app/resolution_filter.py",
+      "class_name": "ResolutionFilter",
+      "method": "recheck_known",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "78a678185ac3fce906b45dd25482210ad98b79395842d95d8967d3fad89c0012"
+    },
+    {
+      "path": "qt_app/resolution_filter.py",
+      "class_name": "ResolutionFilter",
+      "method": "_start_pending",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "617a240ebc7bccf35d827b30b15976627942f2b578a3fe8aea80279554ad9057"
+    },
+    {
+      "path": "qt_app/resolution_filter.py",
+      "class_name": "ResolutionFilter",
+      "method": "_complete",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "5a435121eedc4077ee8928e25967c22751b57fdf03ed63b27fa0b4f52699821f"
+    },
+    {
+      "path": "qt_app/resolution_filter.py",
+      "class_name": "ResolutionFilter",
+      "method": "_cancelled",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "98d2f3ff965a80bdb8bbf401954bc7fb14eaa30c8a2b0a4436bd02bbb268cbf9"
+    },
+    {
+      "path": "qt_app/dataset_page.py",
+      "class_name": "DatasetPage",
+      "method": "_resolution_status_changed",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "f2e587a9a45fd6a7a42e535d989987ed2b505ffecb7154931f70ab22fd40b2a9"
+    }
+  ],
+  "public_only_methods": [
+    {
+      "path": "qt_app/resolution_dialog.py",
+      "method": "inspect",
+      "public_AST_sha256": "323de05e77a87a589095338470ba99102ee9f72aaa10e2acfccf68318318ffea",
+      "scope": "Public-source body only;not a whole private guard/lifetime or execution claim"
+    },
+    {
+      "path": "qt_app/resolution_dialog.py",
+      "method": "_records",
+      "public_AST_sha256": "eb7b6513d4c2aaed4e53667881cb5c834d5e64d6a9cea0a478312b95b9ea338d",
+      "scope": "Public-source body only;not a whole private guard/lifetime or execution claim"
+    }
+  ],
+  "automatic_inspection_entry_AST_sha256": "ea2fa5008eb9f607dbf431a1b74d6fd619c34198eba73ae944babf9c0c284368",
+  "observations": [
+    "All four selected public runtime/source members match. Entire resolution_policy and resolution_filter modules match private bytes;whole dialog and Dataset modules differ elsewhere and are not adopted or accepted wholesale.",
+    "The public opener calls inspect after show only for a nonempty inspection-purpose scope. inspect publishes Loading dimensions and requests _records with dimensions_only=True;_records selects inspection_guard and the existing shared DimensionCache/ResolutionInspector worker path. Full opener/resize/generation/Ingest branches are not qualified by this entry-clause comparison.",
+    "Eight methods have identical private/public ASTs. recheck_known queues only when no task is active. Completion/cancellation clears its emitted progress;Dataset empties status only when it begins Checking image dimensions,leaving unrelated activity intact. Actual scheduling,races,physical worker settlement and footer presentation were not exercised.",
+    "Public inspect/_records bodies are pinned separately from private guard/lifetime changes. Dimension-only source separation does not waive Local Only,unregistered/redirected-path or resize content-safety requirements. No protected/user file or retained fixture was read. Later BUG238 explicit Ingest-root access is a separate branch,not qualified here.",
+    "Original58 focused checks and4 inspected captures retain their September16 source/fixture/runtime identities. Busy/error captures were injected synthetic states;worker-transition checks remain their own evidence. No prior campaign rerun,count transfer or full-suite/package/normal-app acceptance is claimed.",
+    "The unchanged release/source/signature/README identities are reused. Archive-specific released behavior does not qualify scans,resize/automatic resizing,derivatives,Ingest transfer,AI upscaling or output quality. No new version/build/release or actual UI inspection occurs."
+  ],
+  "original_qualification": "BUG238 canonical Fixed-awaiting-verification remains. Original selected-image report/footer user pass and broader AI02 review are unreported;package-visible/saved/recovery/scale/privacy/native/resize/hardware/trainer/generation criteria remain at their original boundaries.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1AI-BUG238-inspection-source.json"
+    ],
+    "scope": "five-path docs/index only;BUG238 original inspection/progress source intake",
+    "checks": "two approved ZIP hashes;four exact runtime/source members;two full private/public modules;eight method AST identities;two public-only method pins and automatic inspection entry clause;three Markdown audits;grouped inverses;row-only delta/count/status;cached/postcommit readback",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "Any actual scan/cache/library/Qt/resize/Ingest/generation/AI operation triggers its original safety/execution/UI/recovery gates;no native/Root/Reader/C3A trial or fixture/data access"
+  },
+  "selection": {
+    "active_owner": "Other inspected CollectiGen chat idle;no duplicate active implementation",
+    "priority": "BUG295 contained;BUG298/294,SUITE08C,SUITE10B,FLOW01B1S and BUG315/313 component delivery keep exact holds. C3A no-probe boundary unchanged.",
+    "selected": "Next independent unreconciled BUG238 original dimension-inspection/progress source;later Ingest access remains separate,not an expansion"
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Keep dimension review and owned scan feedback traceable through existing shared cache/inspector/filter/status owners while preserving content-safety,privacy and explicit resize authority.",
+  "not_executed": [
+    "No source edits,imports,application tests,UI/screenshots/scans/cache/library/resize/Ingest/generation/AI operation",
+    "No native/Root/Reader/C3A/probe or retained fixture access",
+    "No actual/private/default/Local Only data access",
+    "No signing,download,push,release,feed or activation",
+    "No repeated settled build/native/publication/README campaigns"
+  ],
+  "next_action": "REL-02P1: assess the next independent pending BUG237 delivery row against its actual component and canonical contract if dependency-safe. Keep BUG238 later Ingest-root correction and original report/footer/native/AI02 acceptance separate;do not repeat scans/captures/C3A or passing campaigns.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and retained publication/handoff evidence pins pass. No application checks needed for unchanged-runtime delivery reconciliation."
+}

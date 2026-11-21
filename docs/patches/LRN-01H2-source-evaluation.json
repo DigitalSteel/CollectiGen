@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01H2",
+  "status": "bounded source Evaluate complete;full H incomplete",
+  "base": "9d143c05ffafbd06c71680ccb22618a472c0b2b8",
+  "source_pins": {
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/duplicate_preflight_dialog.py": "8500ffc553d52fb04ae52f3587a72f4b4cd10b463980de3fd675902f8cdcae73",
+    "qt_app/help_content.py": "3714c7240b04bf1fc11ce3030afa5bfaf326bd9a4501e4804c3511a905297bff",
+    "qt_app/learning_help_search.py": "d7f9dfee5beaf85483030b655346cebb7cf6d97f32a562b3aa921db25beefe25",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "resources/learning/bundled_topics.json": "02de09abd38cf241fb68148a89566c20efdacd9c147bef11a4bb1ab2581d0396",
+    "tests/test_learning_gallery_options_ui.py": "20dedca24b9b7f35d32054ffc50a693a3d9b68d1a6aec9a08ccc4a40889f50d9",
+    "docs/LEARNING_LIBRARY_CONTRACT.md": "12eb44c9847c8011e8cabbf576f4fe31d516e5670bf93205ff62a8800ef5324b",
+    ".tmp/lrn-full/h2/evaluate_tail.py": "8baf3961ebc0f59fa235f1f61c9d2c28828cbc5708224440e208e6bdb9664c18"
+  },
+  "runtime": {
+    "qt": "6.11.2",
+    "pyside": "6.11.2",
+    "backend": "windows",
+    "screen": [
+      1920,
+      1080
+    ],
+    "dpr": 2.0
+  },
+  "retained_files": {
+    ".tmp/lrn-full/h2/run01/frozen.json": "1d330494c054442021cd35f56cda94f0cc87b41a836273208742a980583cde72",
+    ".tmp/lrn-full/h2/run01/RESULT.json": "02d9a47502dd07d76c4fb74c77944b7bff1bf7dd66a82651493f63a691e5d496",
+    ".tmp/lrn-full/h2/run02/frozen.json": "f5f71cca2ba7297d93b765ac1bd312d04845d87a2e6f058cbe0b7f1ae7400840",
+    ".tmp/lrn-full/h2/run02/RESULT.json": "bf45d50dffb3b5ac9490fbb2bc33dc7d531770fb78501f5a276e515e9e0b69a0"
+  },
+  "capture_pins": {
+    ".tmp/lrn-full/h2/run02/captures/stock-0-after-home.png": "66cc86ae42147c3df7047956ae0468e4dca422ea9ab5b127899c44e8180d4964",
+    ".tmp/lrn-full/h2/run02/captures/stock-50-after-home.png": "7b3e3ec8ae23bf472b8821999332733e167e14f61aedd30f551f43442dd2adea",
+    ".tmp/lrn-full/h2/run02/captures/stock-keyboard-0-after-home.png": "9e73e76ea7d3bc7b785b05816da1807df8989e5880050d6f934cca59ff13325d",
+    ".tmp/lrn-full/h2/run02/captures/stock-keyboard-50-after-home.png": "7314a391d89692ca9871c404e5e9e965fa167934a7aca251408741c664fa398b",
+    ".tmp/lrn-full/h2/run02/captures/safe-0-after-home.png": "47a7e9a181203ec9fd5f67df87878d25fcde6dfc74e5332cbbdf8c4418cdd715",
+    ".tmp/lrn-full/h2/run02/captures/safe-50-after-home.png": "7b3e3ec8ae23bf472b8821999332733e167e14f61aedd30f551f43442dd2adea",
+    ".tmp/lrn-full/h2/run02/captures/help-0-after-home.png": "7baeb0c1c4ab25a566b553a0b2ad78631a84b68617774743fb06e3d8de2d372d",
+    ".tmp/lrn-full/h2/run02/captures/help-50-after-home.png": "7baeb0c1c4ab25a566b553a0b2ad78631a84b68617774743fb06e3d8de2d372d",
+    ".tmp/lrn-full/h2/run02/captures/reader-0-after-home.png": "a448c3f87c5e891f0be5cbb0bd805a626041fb75c5011fd07dc3f1fe7332882d",
+    ".tmp/lrn-full/h2/run02/captures/reader-50-after-home.png": "a448c3f87c5e891f0be5cbb0bd805a626041fb75c5011fd07dc3f1fe7332882d"
+  },
+  "visually_inspected": [
+    "reader-50-after-home",
+    "stock-keyboard-50-after-home"
+  ],
+  "cases": 10,
+  "outcome": "Eight default cases ignore CtrlHome;two stock keyboard-selection controls reach cursor0/scroll4;settling does not change results.",
+  "next_child": "LRN-01H2A",
+  "limits": "No app source change;source component only;full H/real-entry/package/novice incomplete;all existing holds retained."
+}

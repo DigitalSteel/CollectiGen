@@ -1,0 +1,14 @@
+--- a/qt_app/main_window.py
++++ b/qt_app/main_window.py
+@@ -5299,5 +5299,10 @@
+         if hasattr(self,"knowledge_page"):
+             self.knowledge_page.request_background_shutdown()
+         self._finish_knowledge_editor_wait()
+-        self.state.shutdown_background_jobs(wait=True,timeout=2.0)
++        if not self.state.shutdown_background_jobs(wait=True,timeout=2.0):
++            event.ignore()
++            QMessageBox.warning(self,"Close needs attention",
++                "Background work or Metadata readers have not finished closing. "
++                "The window remains open; try Close again after they have drained.")
++            return
+         super().closeEvent(event)

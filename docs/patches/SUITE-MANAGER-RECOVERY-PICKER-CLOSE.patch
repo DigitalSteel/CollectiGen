@@ -1,0 +1,26 @@
+--- a/qt_app/generation_dialog.py
++++ b/qt_app/generation_dialog.py
+@@ -4251,3 +4251,15 @@
+-        path, _ = QFileDialog.getOpenFileName(
+-            self, "Choose the draft with an interrupted save", str(self.storage_root),
+-            "Generation plan (*.json)")
++
++        def choose_recovery(parent):
++            path, selected_filter = QFileDialog.getOpenFileName(
++                parent, "Choose the draft with an interrupted save", str(self.storage_root),
++                "Generation plan (*.json)",
++            )
++            if path and QMessageBox.question(
++                parent, "Recover interrupted draft save",
++                "Check the selected draft against its recovery receipt? The open draft stays unchanged.",
++                QMessageBox.Yes | QMessageBox.Cancel, QMessageBox.Cancel,
++            ) == QMessageBox.Yes:
++                return path, selected_filter
++            return "", selected_filter
++
++        path = self._choose_plan_file(choose_recovery)
+@@ -4257,4 +4268,0 @@
+-        if QMessageBox.question(self, "Recover interrupted draft save",
+-                "Check the selected draft against its recovery receipt? The open draft stays unchanged.",
+-                QMessageBox.Yes | QMessageBox.Cancel, QMessageBox.Cancel) != QMessageBox.Yes:
+-            return

@@ -1,0 +1,84 @@
+{
+  "item": "LRN-01G75B2",
+  "status": "bounded typed-domain source complete;whole history guidance and LRN incomplete",
+  "source_base_commit": "8f2a5a77c494fae2e5e99b22cb923fd091d3578c",
+  "source_pins": {
+    "qt_app/history_domain_panel.py": "fb1338590bd0309cf10f1f3a10176ab9a9c2f60a42a6f60f24d31011af0af37b",
+    "qt_app/collection_history_panel.py": "e5b7613b508eb869f044f7570c5737ceb4fc8545834487f2591a14636f4110cf",
+    "qt_app/history_workspace_dialog.py": "907f958d6162fa696e6dd5c9fcf673eb0378c96b2633d40d3b7a9bda0844d594",
+    "qt_app/history_task_lifetime.py": "b81b77917dda0784294b1654682bb6216d1a8081a3dd895d660ccb302823ec74",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "tests/test_learning_typed_history_lifetime_ui.py": "100ada22a3e8c24dcfceb1cd1a1e40b50666de0aac79b09592f5b543d05db94b",
+    "tests/test_learning_history_completion_ui.py": "5811bcf7e78a7675918806d46ff9c9ffe29b9354e69a58ff8661f78f2c3ea9bd",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_guided_review_completion_ui.py": "d7011adea114ca33de317f9402db4d00dbcdf2ada0735baea75afc17667f011b",
+    "core/collection_history_browser.py": "121f1c06cf9072ba06d76b63c88bb21bdd939e68bd29d59a3783dd15de1090ac",
+    "core/organization_history_browser.py": "8d3a555fb636fa97177ab847560af61b44dc74742415089fa5722f5bfb5df52f"
+  },
+  "product_fit": "Preserve exact typed saved-history outcomes while original work and GUI consumers finish;reuse shared scope bridge/footer and typed providers,without expanding data or recovery authority.",
+  "checks": {
+    "distinct_latest_passes": 96,
+    "new_cases": 57,
+    "affected_prior_cases": 39,
+    "results": {
+      ".tmp/lrn-full/g75b2/tests-final.txt": "87df558de7764b9ab40442cd1527c1ed71abdd69fd3c77578785b8d9f59c1b31",
+      ".tmp/lrn-full/g75b2/completion-affected.txt": "61921be5ebf9b4209558fa8fc086dbd2611f0b036cb54b6f9ef924bb50b563eb",
+      ".tmp/lrn-full/g75b2/visual.xml": "eb96b40694e53e38a8f96eb23ef4d9ef1c219291f7583bbc5de52dd37e18bb66",
+      ".tmp/lrn-full/g75b2/visual.txt": "14e764259774b4f6ca45c0a6cf17908e195fa7fb27bd7b778c7f4068b07a7d0a"
+    },
+    "coverage": "Real coordinator memory-thread terminal-before-drain;read/write cancellation;7context mutations across2typed domains;consumer/entered-writer/read faults;ambiguous admission;all7parent result routes during consumption;frozen page provider/cursor;original Collection version selection and member consumer;follow-on owner retained even if parent consumer fails.",
+    "retained_failures": "tests-1.txt,diagnostic-1.txt,tests-2.txt retain synthetic fixture failures. Fixed missing member page total,pytest fixture injection and synchronous-return helper selecting original attempt instead of newer child. No same-input retry accepted as a repair.",
+    "scope": "Original empty widgets with automatic activation passively suppressed before construction;memory providers/rows/functions only;no history services run.",
+    "review_ledger": {
+      "changed_methods": {
+        "qt_app/history_domain_panel.py": [
+          "HistoryDomainPanel.__init__",
+          "HistoryDomainPanel._history_context",
+          "HistoryDomainPanel._hold_history_return",
+          "HistoryDomainPanel._provider_key",
+          "HistoryDomainPanel.cancel_work",
+          "HistoryDomainPanel.history_busy_task",
+          "HistoryDomainPanel.launch",
+          "OrganizationHistoryPanel.apply",
+          "OrganizationHistoryPanel.compare",
+          "OrganizationHistoryPanel.load",
+          "OrganizationHistoryPanel.update_actions"
+        ],
+        "qt_app/collection_history_panel.py": [
+          "CollectionHistoryPanel.apply",
+          "CollectionHistoryPanel.compare",
+          "CollectionHistoryPanel.load",
+          "CollectionHistoryPanel.load_members",
+          "CollectionHistoryPanel.record_observation",
+          "CollectionHistoryPanel.review_observation",
+          "CollectionHistoryPanel.update_actions",
+          "CollectionHistoryPanel.update_index"
+        ],
+        "qt_app/history_workspace_dialog.py": [
+          "HistoryWorkspaceDialog._task"
+        ]
+      },
+      "map_diagnostics_unchanged": true,
+      "journey_remaining_errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ],
+      "dependency_pins_unchanged": true,
+      "source_review": "Raw return retained before GUI;one physical-drain consumer;original provider closures;workspace busy token spans consumer and nested follow-on;no shared core/worker/provider edits. Exact no-actual-operation scope retained."
+    },
+    "documentation_audit": "Passed on owned documentation;structural evidence only."
+  },
+  "reuse": {
+    "stock": "Unchanged HistoryTaskLifetime,BackgroundJobManager execution scope,and CoordinatedCallTask;typed core authorities unchanged.",
+    "dependency": "Current dirty core/background_jobs.py and qt_app/workers.py exact source pins required;no clean-HEAD export/package composition qualification."
+  },
+  "review": {
+    "current_captures": 4,
+    "method": "Primary source heuristic;final4frames byte-identical to inspected4frame contact sheet",
+    "finding": "Original exact domain and controls remain visible;footer retains display-attention message and Review required state,cancel disabled. Compare B1 mature footer and busy control placement;no layout departure.",
+    "limits": "No populated-history/real-entry/saved-state/native/package or independent novice acceptance. Full guidance/Help and dense history hierarchy owned by C1/C2."
+  },
+  "boundaries": "C3A blocked,retained fixtures untouched;Local Only and G16/G31/S holds preserved. No actual history/browser/index/compare/restore/observation/recovery/reset/native operation,Root/Reader trial,deployment/export/push/CI/version claim.",
+  "next": "G75C1 exact Image Knowledge history guide and reading-before-intent;coordinate typed workspace C2 next."
+}

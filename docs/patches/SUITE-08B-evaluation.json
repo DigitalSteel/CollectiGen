@@ -1,0 +1,75 @@
+{
+  "id": "SUITE-08B",
+  "status": "EVALUATION_COMPLETE_DIRECT_COMPOSITION_REJECTED",
+  "base_commit": "77ba860cb869afe6b594e90296ad3460ea2b940d",
+  "evidence_pins": {
+    "tests/test_diagnostic_owner_placement.py": "296b0760eda4d0fe4c0a165f0a69acfc000928c6414019ef05c87f906fad11e8",
+    "docs/DIAGNOSTIC_OWNER_PLACEMENT_EVALUATION.md": "9e03f6cc023c144483f0cb9d0385247bbb9aeef15234a0edece121b9c225e45c",
+    ".tmp/suite08b-evaluation-20261027/focused.xml": "b0c805e9bf91049ec0d6d4da4a46a9fb718a57ac1f5c129ab65dad659a42b082",
+    ".tmp/suite08b-evaluation-20261027/baseline.xml": "a09734872b38dd36c0d8c9ba86f6cfc829759a63b911def293289138a5681ed5",
+    ".tmp/suite08b-evaluation-20261027/import-audit.xml": "9a500efb7f6dd8203360212019d98e959c12deb74e421f9cdcae1f9825e7c7a2",
+    ".tmp/suite08b-evaluation-20261027/qualified-subset.xml": "9fbb88277e5980e5de462efc32432b76554e7bee9515f0cd6afa273dd4d34739",
+    ".tmp/suite08b-evaluation-20261027/IMPORT_DIAGNOSIS.json": "bfe1509d0defffedeef846d4d31931d28b9c096282d5992d3b998b4051468292",
+    ".tmp/suite08b-evaluation-20261027/map-before.txt": "fbeebddea797f9918d54390a522e4b8222bf70165d2498ec032e5c21112507ac",
+    ".tmp/suite08b-evaluation-20261027/map-after.txt": "067cc366e720d3e5750672f02f9adc91a3f14b4a11c254f81bf1dd234d6d9550",
+    ".tmp/suite08b-evaluation-20261027/map-result.json": "00f11b4643caa70c31868bb5bcd39ee4f0335e72b60ded8230edd2e216e4077b"
+  },
+  "dependency_pins": {
+    "suite_core/diagnostic_lifecycle_binding.py": "b74470fe25a79876c0e07634282c0bbf854b0b6928cd3d90f990e217ad2cc07d",
+    "suite_core/diagnostic_host_candidate.py": "e94da1a9ade76f5b32d9b9f5d45fd69ad90744316b6123149c09ad9bbd832f3b",
+    "suite_core/manager/lifecycle_controller.py": "94d85571116b3f8a6bf8c529945a1b4311880e80028c6b0869cb46e3c5075924",
+    "suite_core/manager/async_lifecycle_bridge.py": "1fae0bd8419cf8fa6735b7546dfb361cf3e89b085081e753f009b8be6b5246c4",
+    "suite_core/manager/ollama_inventory.py": "9d98f8c270e730c5cfb29a60d6eacb31ac75ac80121e475c1f15dc0bb1dec074",
+    "core/connected_version_observation.py": "3bdb7195dccb8e3e0fc28643353982c081035a9fd7ca333615244102a01a2a2d",
+    "core/connected_version_projection.py": "27426fb612b5c91b06a41ad16f8b9719b56f3da0d9cd931a86734ba3bb77e14e",
+    "tests/test_diagnostic_lifecycle_binding.py": "62de0d88d1cd5c722714f0ed9aa2884895cef1cd5f4e565c1117db93b48f7e77",
+    "tests/test_diagnostic_patched_lifecycle.py": "45eb50494e8a492968991a4cfd7cd99b7ddde294521a700be8972d1533872852"
+  },
+  "reports": {
+    "focused.xml": {
+      "tests": 27,
+      "failures": 1,
+      "errors": 0
+    },
+    "baseline.xml": {
+      "tests": 25,
+      "failures": 1,
+      "errors": 0
+    },
+    "import-audit.xml": {
+      "tests": 25,
+      "failures": 1,
+      "errors": 0
+    },
+    "qualified-subset.xml": {
+      "tests": 26,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "qualified_subset_cases": 26,
+  "excluded_known_baseline_guard": 1,
+  "new_real_thread_cases": 2,
+  "production_worker_qualified": false,
+  "producer_export_qualified": false,
+  "application_processes": 0,
+  "native_probes": 0,
+  "retained_fixture_operations": false,
+  "production_changes": false,
+  "public_push": false,
+  "next": "08B1 exact import-guard maintenance; 08C same-owner relay held",
+  "navigation": {
+    "code": 1,
+    "new_errors": 0,
+    "baseline_errors": 684,
+    "summary": "Navigation map: 7 references, 1184 unique targets, 684 errors."
+  },
+  "verification": {
+    "focused_subset": "PASS: 26, one known baseline guard deselected; two new real-thread cases included",
+    "full_binding_suite": "NOT PASS: existing blanket-core assertion reproduced independently; retained and owned by 08B1",
+    "thread_retirement": "PASS: bounded joins and owner cleanup; no application worker/process qualification",
+    "documentation_audit": "PASS: 2 documents, zero broken links",
+    "roadmap_slice": "PASS: 08B exact blocker, 08B1 ready, 08C held",
+    "navigation": "684 baseline errors retained; exact diagnostics unchanged, zero new errors"
+  }
+}

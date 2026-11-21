@@ -1,0 +1,23 @@
+--- a/suite_core/manager/organizer_acquisition_ui.py
++++ b/suite_core/manager/organizer_acquisition_ui.py
+@@ -102,5 +102,12 @@
+-        self.open_action.setEnabled(ready and self.service.launch_available)
+-        self.open_action.setToolTip('Open your installed Organizer.' if self.service.launch_available else
+-                                   'Opening awaits the original root-owned native launch admission.')
+-        _primary_action(self.open_action,ready and self.service.launch_available)
+-        if ready and self.service.launch_available:_primary_action(self.return_action,False)
++        can_open = ready and not self.observation_stale and self.service.launch_available
++        self.open_action.setEnabled(can_open)
++        if ready and self.observation_stale:
++            self.health_accept.show()
++        self.open_action.setToolTip(
++            'Check app status again before opening Organizer.' if self.observation_stale else
++            'Open your installed Organizer.' if self.service.launch_available else
++            'Opening awaits the original root-owned native launch admission.'
++        )
++        _primary_action(self.open_action, can_open)
++        if can_open:
++            _primary_action(self.return_action, False)
+@@ -159 +166 @@
+-        if self.close_held or self.closing or not self.service.launch_available:return
++        if self.close_held or self.closing or self.observation_stale or not self.service.launch_available:return

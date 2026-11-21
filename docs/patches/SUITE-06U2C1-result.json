@@ -1,0 +1,63 @@
+{
+  "id": "SUITE-06U2C1",
+  "phase": "Implement",
+  "status": "done_source_component",
+  "baseline": "1e16e2437a908175b5ab2d74b957865105cd85ab",
+  "public_commit": "cf995b40c45a7d397f8425d96b712b4bc6ab49bb",
+  "remote": "https://github.com/DigitalSteel/CollectiGen.git",
+  "branch": "codex/reader-host-identity-20261026",
+  "remote_readback_matches": true,
+  "source_pins": {
+    "suite_core/encyclopedia/browser.py": "6a2fad18aab6f90bb2c0256a8435deea4861feec517109c47dc280939c70f4e9",
+    "tests/test_encyclopedia_catalog_creation_ui.py": "904bcc9abcb08739b6f3c62bb0916f1eddaaf0733738ffcc2e23b05f3402827e",
+    "suite_core/encyclopedia/WHATS_NEW.md": "f27862971fd9fc40708141187dce64af6a5cd92bb3eb6fbe15c3d91b6a2fc0d6"
+  },
+  "recovery_pins": {
+    "suite_core/encyclopedia/browser.py": "5a2f1286b05b6b41cb050cf43f0a91dba3a831f611cf5d696e23dc23e179ad57",
+    "tests/test_encyclopedia_catalog_creation_ui.py": "fceeaa73ab465983d3c00cd734e271955121cad53790eb6ac768e195c5496d6f",
+    "suite_core/encyclopedia/WHATS_NEW.md": "4076cd94e1b70226ee6b480fdc13d87a0e20146828d4c40e14dc9bad2b3ab40d"
+  },
+  "recovery": "Exact scoped pre-edit bytes verified against retained pins; baseline commit retained. No user-data restoration needed.",
+  "checks": {
+    "final_source_passed": 64,
+    "components": 56,
+    "final_ui": 8,
+    "prior_wording_ui": 51,
+    "meaning": "56 component/transition and8 final-wording UI cases passed at final source. Earlier51 route cases passed before the final explanatory wording/wrap assertions; retained separately and not added to64.",
+    "results": {
+      "loaded.xml": "fe71936df173c1080ba06642ae9cb8a68ee16acc01af8c79388d32ce7767d25e",
+      "components.xml": "d8b450c59a6fe46bc6c32553b5f93d50b58e2f71d2d2f6b7e48ee839ae8ba98d",
+      "ui-results.xml": "97941edb7fc8daac17e5280cd9e08ce2f04a01e89e659f01287ab2ad9deac0a8",
+      "qualified-ui.xml": "e1aca860cec74779c4a28e890e019063cc78f22cfbb20d39d51b1ed76d3ed2e1",
+      "qualified-components.xml": "c763498999db9c761c8fed6ff44f5188ac29421fe6d5e361b5de6bd9fcb5dbff"
+    },
+    "retained_failure": "Initial4 C1 cases reached optional review but fixture(0) export had invalid alias owners. Replaced with encoded valid empty publication from real core catalog; validation unchanged."
+  },
+  "product_fit": "One empty-view card and compact optional review clarify scope; original consent, capability guard, progress, saved identity and Close ownership retained.",
+  "source_review": "docs/patches/SUITE-06U2C1-source-review.json",
+  "source_review_validation": "accepted source_component",
+  "evidence_root": "D:\\CollectiGen-Dev\\.tmp\\suite06u2c1-20261027",
+  "incidental_finding": {
+    "id": "SUITE-06U2C2",
+    "severity": "minor UX",
+    "state": "Original optional-content workspace",
+    "fingerprint": "Review optional Tag content / separate no-connection draft / Apply and recovery groups",
+    "capture": ".tmp/suite06u2c1-20261027/loaded-qualified/light-1280/review-open.png",
+    "sha256": "01aebddcf7a3e5099baf95ac4d38932ec45337e76148d039894fe4d30c89c22a",
+    "finding": "Original workspace remains dense and starts its own catalog selection. Entry now explains the handoff; full review-workspace comprehension remains unqualified.",
+    "disposition": "Separate Plan child; no shared-host/backend expansion in C1."
+  },
+  "ci": {
+    "statuses": 0,
+    "check_runs": 0,
+    "workflow_runs": 0,
+    "meaning": "No registered CI observed; no CI pass inferred."
+  },
+  "limits": [
+    "No rebuilt Windows package/native binary/novice acceptance",
+    "Restricted state is component capability projection, not read admission",
+    "Whole first-database/content-review workflow remains partial under C2",
+    "No original host, shared command bar, data service or private runtime changed"
+  ],
+  "next": "SUITE-06U2C2 Plan"
+}

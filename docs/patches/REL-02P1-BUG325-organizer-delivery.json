@@ -1,0 +1,239 @@
+{
+  "owner": "REL-02P1 / BUG-325 Organizer delivered runtime patch",
+  "status": "Published and post-publication verified at declared levels; other consumers and whole-suite acceptance remain open",
+  "public_release": {
+    "passed": true,
+    "release_url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.7-alpha.1",
+    "source_commit": "d4f62a269af9028f04d067fa4aa3b3f8e04ce71d",
+    "source_branch": "codex/organizer-0.4.7-indicators",
+    "tag_ref_verified": true,
+    "assets_anonymously_verified": {
+      "MediaOrganizer-a.0.4.7-application-source.zip": "3b5c9dfd124d649192d3c3e06117be29b99ed1a5e04e6556881e7fa14080ad88",
+      "MediaOrganizer-a.0.4.7-application-source.zip.sha256": "6b4f8511b9d4d2a809bdde1ea4d00ec942b90bcfb366224a2ef42bcda9c2fe4e",
+      "MediaOrganizer-a.0.4.7-windows-x64.zip": "c32fd26a936579535e0900e0931be5689d7ec3440984c8bf553d75b3bc869cf7",
+      "MediaOrganizer-a.0.4.7-windows-x64.zip.sha256": "81a1f549bbeb86be324093743aae22611bf0d09c0595300ac696f3f7dae0778c",
+      "release-manifest.json": "68a67326fb465fe005db830eb6270af77b79f56cfac60fe02b0c1a84f30fa3b5",
+      "release-manifest.json.sig": "34173f6c9e6f91de80534e1328b7e5aa2481f8a8ecea31a9aeeaa80d8d786142",
+      "RELEASE_NOTES.md": "71b9cff73799e4c165b41b586804d57b46c0c16d6ef6a0975816dd491839a0d9",
+      "SOURCE_DELIVERY.json": "57628c7528ca4c76c7e1fe9005e09efb2ce59d2c8701283a88911d327c0f6e56",
+      "VALIDATION.json": "e0c86e08ace4f95dc4602f0ad5cee6382400173fd6faf0a0e38d63d4533f87b9"
+    },
+    "signature_and_artifact_readback_verified": true,
+    "notes_match_signed_manifest_and_release": true,
+    "discovery": {
+      "state": "verification_required",
+      "version": "0.4.7-alpha.1",
+      "current_version": "0.4.6-alpha.1"
+    },
+    "public_source_exact_owned_diff": true,
+    "ci": {
+      "registered_workflows": 0,
+      "runs": 0,
+      "check_runs": 0,
+      "combined_status": "pending",
+      "disposition": "No workflow registered or executed for this source branch; not a CI pass"
+    },
+    "private_data_uploaded": false
+  },
+  "qualified_validation": {
+    "schema_version": 1,
+    "component": "collectigen.media-organizer",
+    "software_version": "0.4.7-alpha.1",
+    "baseline_version": "0.4.6-alpha.1",
+    "fix": "Completed shared checkbox/radio/item-view indicator contrast fix; no other runtime behavior change",
+    "public_source_parent": "2ee0b37c294aa94b0a1b2e73333847a1aea87daa",
+    "artifact": {
+      "passed": true,
+      "component": "collectigen.media-organizer",
+      "version": "0.4.7-alpha.1",
+      "signature_verified": true,
+      "artifact_hash_verified": true,
+      "inventory_verified": true,
+      "tampered_signature_rejected": true,
+      "exact_application_source_correspondence": true,
+      "native_runtime_unchanged": true,
+      "readme_version_source_links_checked": true,
+      "archive_sha256": "c32fd26a936579535e0900e0931be5689d7ec3440984c8bf553d75b3bc869cf7",
+      "manifest_sha256": "68a67326fb465fe005db830eb6270af77b79f56cfac60fe02b0c1a84f30fa3b5",
+      "signature_sha256": "34173f6c9e6f91de80534e1328b7e5aa2481f8a8ecea31a9aeeaa80d8d786142",
+      "inventory_sha256": "61ec29eb2d818c5963a38e7a7f2ab9ad333520a969f3e07c789e41b6b47ceaf5"
+    },
+    "indicator_checks": {
+      "passed": true,
+      "themes": [
+        {
+          "theme": "light",
+          "marks_focus_disabled_keyboard": true,
+          "all_six_resources": true
+        },
+        {
+          "theme": "dark",
+          "marks_focus_disabled_keyboard": true,
+          "all_six_resources": true
+        },
+        {
+          "theme": "midnight",
+          "marks_focus_disabled_keyboard": true,
+          "all_six_resources": true
+        }
+      ],
+      "system_native_style_preserved": true,
+      "profile_access": false,
+      "private_data_access": false
+    },
+    "startup": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "pool_drained": true,
+      "pool_active": 0,
+      "jobs_drained": true,
+      "jobs_active": 0,
+      "onboarding_repeated": false,
+      "read_only_exiftool_queries": 3
+    },
+    "reopen": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "settings_reopened": true,
+      "saved_fields_preserved": true,
+      "pool_drained": true,
+      "pool_active": 0,
+      "jobs_drained": true,
+      "jobs_active": 0,
+      "onboarding_repeated": false,
+      "read_only_exiftool_queries": 1
+    },
+    "recovery": {
+      "passed": true,
+      "scope": "Generated disposable stock component transaction, no Manager/Root/Reader process",
+      "old_version": "0.4.6-alpha.1",
+      "new_version": "0.4.7-alpha.1",
+      "authenticated_retained_prior": true,
+      "old_journal_healthy": true,
+      "stale_update_rejected": true,
+      "new_signature_inventory_activated": true,
+      "prior_journal_retained": true,
+      "rollback_reference_and_payload_verified": true,
+      "installed_user_profile_access": false
+    },
+    "visual_review": {
+      "method": "coordinator heuristic on actual pinned generated captures; not novice study",
+      "indicator_states": "Readable hollow checkbox/radio, checked and partial marks, distinct disabled outlines and keyboard focus in light/dark/midnight; item-view checked/mixed remain distinct",
+      "layout": "1050x850 matrices and 1920x1080 Organizer ready; original 980x720 onboarding has visible Skip/Next/Save and scrollable location content",
+      "closest_workflow": "Existing standard Qt controls and original Organizer guided Setup; no entry, layout, data authority or command hierarchy changes",
+      "incidental_findings": "Initial offscreen matrix lacked registered label font; capture-only fix uses the retained Segoe UI harness convention. No new runtime/layout blocker observed.",
+      "whole_journey_or_independent_novice_acceptance": false,
+      "captures": [
+        {
+          "state": "indicator-readable-validation/dark.png",
+          "sha256": "a71680b1783fa48a5f336a3f2e2dd069e0cf57c6689bd590d882aa2324f83283"
+        },
+        {
+          "state": "indicator-readable-validation/light.png",
+          "sha256": "9ec553a7764ade562596a7a9f6d8ce9cca416589fb531cd6bc0ab0c5a40fe983"
+        },
+        {
+          "state": "indicator-readable-validation/midnight.png",
+          "sha256": "7d4ade96f4af0c3938e6182069513d76d6a6075ee61fd03cc65b9bfc8fbdadb9"
+        },
+        {
+          "state": "host-startup-validation/onboarding.png",
+          "sha256": "0147f0756dcabfe2577db2363a562acb7ea63cc78b646ec9323c9d01b362743e"
+        },
+        {
+          "state": "host-startup-validation/ready.png",
+          "sha256": "7a20e5dfaacde8f285df38d853912f95b5f5bc9aa0d934dd3560fda1ffefbc17"
+        },
+        {
+          "state": "host-reopen-validation/ready.png",
+          "sha256": "4eef05a65dc9ff0c3f819a68c34fe66b4af84b269166b36d4ba5d062827eda0b"
+        }
+      ]
+    },
+    "limitations": [
+      "Offscreen UI and elevated host execution; non-elevated/clean-machine/assistive-technology/independent novice acceptance not claimed",
+      "Startup/reopen explicitly select bundled ExifTool through process-local PATH; Windows PATH and production launcher unchanged; default host-tool discovery not requalified",
+      "Disposable stock component transactions prove signature/inventory/stale/ref/rollback behavior; live Manager/Root-managed installation not exercised",
+      "Native/runtime libraries unchanged; corresponding sources remain in the immutable matching prior source/notices companion; this run did not redownload its 1.5GB source archive",
+      "No Root/Reader, C3A, retained fixture, private/default checkout data, model execution or installed user update"
+    ],
+    "retained_failed_evidence": [
+      "Initial matrix glyph/label-font capture, corrected only in harness",
+      "Sandbox startup refused host-PATH ExifTool; sandbox reopen exposed bundled native WinError 623; exact bundled -ver succeeds in host context, followed by fresh host startup/reopen passes",
+      "Initial disposable recovery preflight correctly refused a missing expected-state token; corrected to stock active_token(None) before any staging; prior failed root retained"
+    ],
+    "readme_and_source_delivery_links_verified": true,
+    "signing": {
+      "key_id": "tag-manager-release-2026",
+      "existing_active_public_key_verified": true,
+      "no_new_key_or_trust_change": true,
+      "no_private_key_copy": true
+    },
+    "source_delivery": {
+      "application_source_sha256": "3b5c9dfd124d649192d3c3e06117be29b99ed1a5e04e6556881e7fa14080ad88",
+      "native_runtime_unchanged": true,
+      "prior_runtime_sha256": "d6f32ddaa54b2988c555ec6ff823a02e17492c776b6a7ef77c520561a2cd1749",
+      "unchanged_native_source_companion": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.6-alpha.1/MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_published_checksum": "b9e8b4b820ab6ef962f362a0e15923eb7a947d97e5a0ab34e24bbd5f37705b91  MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_companion_downloaded_or_reverified": false,
+      "exact_application_source_members": 825
+    },
+    "assets": {
+      "MediaOrganizer-a.0.4.7-application-source.zip": {
+        "size_bytes": 9549843,
+        "sha256": "3b5c9dfd124d649192d3c3e06117be29b99ed1a5e04e6556881e7fa14080ad88"
+      },
+      "MediaOrganizer-a.0.4.7-application-source.zip.sha256": {
+        "size_bytes": 112,
+        "sha256": "6b4f8511b9d4d2a809bdde1ea4d00ec942b90bcfb366224a2ef42bcda9c2fe4e"
+      },
+      "MediaOrganizer-a.0.4.7-windows-x64.zip": {
+        "size_bytes": 117705338,
+        "sha256": "c32fd26a936579535e0900e0931be5689d7ec3440984c8bf553d75b3bc869cf7"
+      },
+      "MediaOrganizer-a.0.4.7-windows-x64.zip.sha256": {
+        "size_bytes": 105,
+        "sha256": "81a1f549bbeb86be324093743aae22611bf0d09c0595300ac696f3f7dae0778c"
+      },
+      "release-manifest.json": {
+        "size_bytes": 1388,
+        "sha256": "68a67326fb465fe005db830eb6270af77b79f56cfac60fe02b0c1a84f30fa3b5"
+      },
+      "release-manifest.json.sig": {
+        "size_bytes": 731,
+        "sha256": "34173f6c9e6f91de80534e1328b7e5aa2481f8a8ecea31a9aeeaa80d8d786142"
+      },
+      "RELEASE_NOTES.md": {
+        "size_bytes": 814,
+        "sha256": "71b9cff73799e4c165b41b586804d57b46c0c16d6ef6a0975816dd491839a0d9"
+      },
+      "SOURCE_DELIVERY.json": {
+        "size_bytes": 674,
+        "sha256": "57628c7528ca4c76c7e1fe9005e09efb2ce59d2c8701283a88911d327c0f6e56"
+      }
+    },
+    "public_source_commit": "d4f62a269af9028f04d067fa4aa3b3f8e04ce71d",
+    "public_source_branch": "codex/organizer-0.4.7-indicators"
+  },
+  "signing_custody_summary": {
+    "key_id": "tag-manager-release-2026",
+    "mounted_key_matches_custody": true,
+    "closed_backup_vault_matches_custody": true,
+    "active_public_key_matches": true,
+    "private_key_copied": false,
+    "vault_state_changed": false
+  },
+  "private_checkout_source_modified": false,
+  "unrelated_work_preserved": true,
+  "c3a_blocked": true,
+  "retained_fixtures_untouched": true,
+  "active_default_private_data_access": false,
+  "root_reader_launched": false,
+  "source_only_or_test_only_release": false,
+  "local_document_validation": "passed scoped documentation audit, exact182pending criterion/hash joins, mixed-document inverse preservation and owned diff check",
+  "local_receipt_sha256_public_validation": "e0c86e08ace4f95dc4602f0ad5cee6382400173fd6faf0a0e38d63d4533f87b9"
+}

@@ -1,0 +1,491 @@
+{
+  "schema_version": 1,
+  "journey_id": "source-write-review-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/metadata_backup_dialog.py": "4b5a309857626543b7737227fed2ca0f118e4163131c906bf9d7831d9e41b1fe",
+    "qt_app/source_correction_dialog.py": "413bae61ee05164bafa540fd13a74c06ef863880fbe41a1a3aef2e16334071ba",
+    "qt_app/help_content.py": "a8468e6d0a6e8bbf6b858ac9c3a45dd4a6b42dfafc7c5f4f1bf3778a9d1368a9",
+    "qt_app/learning_help_search.py": "291ef3bc944ab488cc848348185195796ce7399b4587a9c361d3f86a10a1304d",
+    "resources/learning/bundled_topics.json": "f2430b8554a9ce67cca36f786ac5b6158e7af0bb88fd9da46a3c721b71903fe2",
+    "tests/test_learning_category_base_discovery_ui.py": "e738696e71a3f87415226f76acafd6c76300a6c174612a8de9a33b7e33459487",
+    "tests/test_learning_character_tag_links_ui.py": "da23e44a6bce97b94f45b1e1fe612a8ff28620cdae480495eba2259c912bfba3",
+    "tests/test_learning_collections_ui.py": "e455183c02753cdf76206855971fd8c8dc477e3bd30eb35fe5cd904b9dfcd922",
+    "tests/test_learning_command_search_ui.py": "c6438e26c4ba0f63eee0623239abe9ec6ed4fc0459ae0cdcc3ff8be0faf9dec4",
+    "tests/test_learning_component_management_ui.py": "47aa9f162c7ec390b7e0036f28045fcee86bdf1aa991c693ab90d8c314e08642",
+    "tests/test_learning_conflict_authoring_ui.py": "77b9c29de415f08f89f499e1ef1eba57d45a99ac80ee3165da7bb87f4b779b51",
+    "tests/test_learning_conflict_review_ui.py": "5fb42fe03828e584f7c61bb73cb035aaa2dab3808cf1ce9f2cd6b246fa940513",
+    "tests/test_learning_default_overrides_ui.py": "373362cbb49efc5a7e5850d290ed7f94533b87e6dee88beb2fda8f209dc6551d",
+    "tests/test_learning_distinct_history_ui.py": "2e2b25e2d13bb63f7f0a5cd854f6aa5a7e5fb0b0b3907846594438f8c8d0cd90",
+    "tests/test_learning_duplicate_review_ui.py": "733d57f377defe92cc83114a65a794b6d47eb22b8ef0511df0f35d9ba089fe51",
+    "tests/test_learning_external_evidence_import_ui.py": "e8c2dcec6c701cc40b6810dba6e62d5559da9e61032c4d74ce7ae165f8d0a5d1",
+    "tests/test_learning_feedback_archive_ui.py": "7e57de7401b5d1df443f20bc3ae2c7d4a65bc1a813fb74bcf1cd8be31149d4e3",
+    "tests/test_learning_feedback_report_ui.py": "d1a0cf7c7ee474f4557d9a8590fe2a0c029368802690bbbd5cea24883cd944bf",
+    "tests/test_learning_folder_locations_ui.py": "b974764ad34e311aa823affa88690184ccedf4616de1b09c7a33fc7722414430",
+    "tests/test_learning_gallery_options_ui.py": "ba090e038794c119e4010d9df84537aa6de65c0d3f9a1dd25d9b26364c4e9b26",
+    "tests/test_learning_generation_alternatives_ui.py": "2459c4a04fe6aa311d72691c3667005691267901fd8cb243486d291bac949cba",
+    "tests/test_learning_image_finishing_ui.py": "5deb4679d61b2727e630544da52703c6d667f78b3f8b4c2046389a7a648d9769",
+    "tests/test_learning_image_request_ui.py": "70523ec62a0884f853c033402a586d088ed0fc52c11a9f1065927e8855219950",
+    "tests/test_learning_image_tag_maintenance_ui.py": "6ac4e46c8c09c3f226a0b3c29afac4818a31f3b8349d275cda0116f87820c19c",
+    "tests/test_learning_legacy_value_review_batch_ui.py": "dba02d6bc7f7c1d8ac41caa47e1289688ca66352826ac398a93107aed1273ccc",
+    "tests/test_learning_preflight_ui.py": "8ee83b134f7cc6461019d4284f1ff6d598c3ab7056f5b1af17259b444bd501a9",
+    "tests/test_learning_projection_batch_ui.py": "24db8ead2feedd2d6f140c06f246153a3a5c973ae7900c6407f8c88ac6f24700",
+    "tests/test_learning_projection_repair_ui.py": "81b3a1d3aef73d73f09dd33f67262023e54c6b317bedcc0b6c4982a1698e318f",
+    "tests/test_learning_related_topic_repair_ui.py": "adc2230e498c63b12404c3b422ffe230a968e0671e200a5a8ef6976362fa9309",
+    "tests/test_learning_related_updates_ui.py": "903fdcb19233317312a0f8daccddf94a813f694c6cd95dc8420530a711755674",
+    "tests/test_learning_remembered_exceptions_ui.py": "1c1765e0a1853cd7a41e0e0ed1215bc8aa96c952b29316c635e8429bf8ed6ba9",
+    "tests/test_learning_remix_mask_ui.py": "7419b6fe88d0361a58042d6884da32ea726eb19eac649ecd9ea0ddf85577a1b1",
+    "tests/test_learning_saved_text_copy_ui.py": "220bb7bb29f2b58ba5918201fd27317d8a25a33ac9db4deb8ff37369635aabd6",
+    "tests/test_learning_setup_export_review_ui.py": "f860588b4094aff71c3aea42fc4b12eded72f77a761eaf6e5689513ff522fb10",
+    "tests/test_learning_setup_review_ui.py": "99ef29f3149f7723e84d9a8dd735373ffff82e94f2b5b357a13608afd2bde6ec",
+    "tests/test_learning_source_example_ui.py": "7c9ac80e01517db26c11d8a6036cf5e112460ab851bfe58609b780e1be73a98b",
+    "tests/test_learning_training_profile_manager_ui.py": "83eaa6175b0eacbe0389fbb7fb15fbe4ad41ce0678af61e8ce70630cfb0f6913",
+    "tests/test_learning_training_review_batch_ui.py": "92855464d0086c6a2c10a4b81960cf56d3234bf09df28170cc328267cca70037",
+    "tests/test_learning_training_txt_profile_ui.py": "f2c05336245773811f95ad722ada85414e628f274ff9d60ea0c39006ce50a64c",
+    "tests/test_learning_wd_setup_choice_ui.py": "17c94d5d5eee228c8bf82144e25d53199f24fc64f7806bcd0f6753591675cc25",
+    "core/metadata_backup.py": "b308feb1c909a1f8408aabcccb740c02cfa4eb48d4df2ac1959e4a1e9aac2267",
+    "core/source_correction.py": "fafd9ce518a6dff5ad0efdb4dac10d223e81ebd79792b21fbbd85ef7b35882e7",
+    "core/external_write_policy.py": "f856ce23e12462baa09e1fdef35169ccbe21608f7983e01b59577495381e17b3",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "tests/test_learning_source_write_review_batch_ui.py": "8c4bb48b4be9ed8e605ff7834f27471a525a44dc99cb7d3175f602e0208f85bc",
+    ".tmp/lrn-full/g60a/capture.py": "dead478235164025f269d318198040912bef703fe299c47bc2ebb11c8cf88a72",
+    ".tmp\\lrn-full\\g60a\\tested-test-source.py": "e49ff20c7b6a53501bd63a1605fc986e1ff2c0715d96f1f71752d1727b8105f8"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "metadata-protection-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-metadata-protection/01_default.png": "45df6401db9083bcab2a15e4a1880170010c5ed28cf2ed0f1fc3b91a9a380007",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-metadata-protection/02_choice.png": "687c4aaf339c52cc35159a6a16669bbbfb793f1329f35123cc036ba6ba5e4c45",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-metadata-protection/01_default.png": "883e1edb2ba21cba091b0e8ec01b2b6e6867d900a6155c968af8502ef65bf673",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-metadata-protection/02_choice.png": "caa3f0cfb6b9784aeb4f93c69a0d0a77283a6208ee135766e97ded0e97ea3602"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Review source-write protection,exact planned changes and reported recovery before requesting an owning operation.",
+        "terms": "Full managed Metadata projection,exact source removal,paired fact correction and training exclusion remain distinct.",
+        "next_action": "Read exact scope and readiness,settle reading,then deliberately choose the current named review action.",
+        "consequences": "Modal intention/result only in this evidence;actual source/fact writes,backups,restores and parents unexecuted.",
+        "progress": "Static supplied preview/result;one local Help search representative shows scope,Elapsed1s and unknown-total activity.",
+        "completion": "Dark functional Help/intent hold tested;light captures cover layout/choices only,without repeating all functional cases.",
+        "recovery": "Failed notes/active Help hold intent before assignment;no replay. Actual data restore is separate and unqualified.",
+        "primary_action": "Preview Exact Metadata Targets",
+        "action_placement": "Stock secondary heading Help;existing form,preview/result tables and action rail retained.",
+        "action_label_outcome": "Read current title/action:preview,configure,apply,projection,paired correction,restore or close are separate results.",
+        "action_reason": "Existing policy,destination,privacy,space,source availability and recovery holds remain decisive.",
+        "secondary_distinction": "Save Note stores reading notes;Help cannot authorize actual writes,restore or paired Image Knowledge changes.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll,Return;Windows1920x1080logical/DPR2/SegoeUI10,both themes. Broader font/accessibility/novice acceptance open.",
+        "visual_clutter": "Six small heading Help rows fit. Existing shared Library short preview/reader viewport remains UI-06/full-H;no layout rewrite."
+      },
+      "first_run_semantics": "Named real dialogs with isolated synthetic records and forbidden service constructors/live destination checks;original entry unqualified.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry/parent/data/native/package/novice and separate editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "metadata-plan-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-metadata-plan/01_default.png": "763a7ffd0dba3ef889adffc21de0ac39c6a29a255a2af19a69df4296a20ae698",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-metadata-plan/02_choice.png": "763a7ffd0dba3ef889adffc21de0ac39c6a29a255a2af19a69df4296a20ae698",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-metadata-plan/01_default.png": "a87b97e89c08461a248ee8403fbfd6c3e1e75b5af4e9680e44af7bb2033664fa",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-metadata-plan/02_choice.png": "a87b97e89c08461a248ee8403fbfd6c3e1e75b5af4e9680e44af7bb2033664fa"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Review source-write protection,exact planned changes and reported recovery before requesting an owning operation.",
+        "terms": "Full managed Metadata projection,exact source removal,paired fact correction and training exclusion remain distinct.",
+        "next_action": "Read exact scope and readiness,settle reading,then deliberately choose the current named review action.",
+        "consequences": "Modal intention/result only in this evidence;actual source/fact writes,backups,restores and parents unexecuted.",
+        "progress": "Static supplied preview/result;one local Help search representative shows scope,Elapsed1s and unknown-total activity.",
+        "completion": "Dark functional Help/intent hold tested;light captures cover layout/choices only,without repeating all functional cases.",
+        "recovery": "Failed notes/active Help hold intent before assignment;no replay. Actual data restore is separate and unqualified.",
+        "primary_action": "Back Up Tags for the displayed image count",
+        "action_placement": "Stock secondary heading Help;existing form,preview/result tables and action rail retained.",
+        "action_label_outcome": "Read current title/action:preview,configure,apply,projection,paired correction,restore or close are separate results.",
+        "action_reason": "Existing policy,destination,privacy,space,source availability and recovery holds remain decisive.",
+        "secondary_distinction": "Save Note stores reading notes;Help cannot authorize actual writes,restore or paired Image Knowledge changes.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll,Return;Windows1920x1080logical/DPR2/SegoeUI10,both themes. Broader font/accessibility/novice acceptance open.",
+        "visual_clutter": "Six small heading Help rows fit. Existing shared Library short preview/reader viewport remains UI-06/full-H;no layout rewrite."
+      },
+      "first_run_semantics": "Named real dialogs with isolated synthetic records and forbidden service constructors/live destination checks;original entry unqualified.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry/parent/data/native/package/novice and separate editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "metadata-result-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-metadata-result/01_default.png": "6a58d91a653413af9acdab77f1293b06d60d0495d4a34023611d6e564326165d",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-metadata-result/02_choice.png": "6a58d91a653413af9acdab77f1293b06d60d0495d4a34023611d6e564326165d",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-metadata-result/01_default.png": "9b37a8e861ae7139dd6467fdf95e418ae17e7137c326888ce8affa033c2c34ca",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-metadata-result/02_choice.png": "9b37a8e861ae7139dd6467fdf95e418ae17e7137c326888ce8affa033c2c34ca"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Review source-write protection,exact planned changes and reported recovery before requesting an owning operation.",
+        "terms": "Full managed Metadata projection,exact source removal,paired fact correction and training exclusion remain distinct.",
+        "next_action": "Read exact scope and readiness,settle reading,then deliberately choose the current named review action.",
+        "consequences": "Modal intention/result only in this evidence;actual source/fact writes,backups,restores and parents unexecuted.",
+        "progress": "Static supplied preview/result;one local Help search representative shows scope,Elapsed1s and unknown-total activity.",
+        "completion": "Dark functional Help/intent hold tested;light captures cover layout/choices only,without repeating all functional cases.",
+        "recovery": "Failed notes/active Help hold intent before assignment;no replay. Actual data restore is separate and unqualified.",
+        "primary_action": "Close the per-image results",
+        "action_placement": "Stock secondary heading Help;existing form,preview/result tables and action rail retained.",
+        "action_label_outcome": "Read current title/action:preview,configure,apply,projection,paired correction,restore or close are separate results.",
+        "action_reason": "Existing policy,destination,privacy,space,source availability and recovery holds remain decisive.",
+        "secondary_distinction": "Save Note stores reading notes;Help cannot authorize actual writes,restore or paired Image Knowledge changes.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll,Return;Windows1920x1080logical/DPR2/SegoeUI10,both themes. Broader font/accessibility/novice acceptance open.",
+        "visual_clutter": "Six small heading Help rows fit. Existing shared Library short preview/reader viewport remains UI-06/full-H;no layout rewrite."
+      },
+      "first_run_semantics": "Named real dialogs with isolated synthetic records and forbidden service constructors/live destination checks;original entry unqualified.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry/parent/data/native/package/novice and separate editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "correction-protection-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-correction-protection/01_default.png": "2a597c45f7fc57fa2ebf20af6ededdc67c1f7cc153fed59a9e0799962ca2a7f6",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-correction-protection/02_choice.png": "2076b138dcfbfaa4123724354d2ad2869a21d394aa0519e9890fc45a1900605f",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-correction-protection/01_default.png": "b4fdbf8cab5a24d99cb93d8e0ed6376f8b757cb0653796fd0a2ac475fba48045",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-correction-protection/02_choice.png": "aadaa00d47fc482ad359b94b353a3226d0dc884a67941c8b557fb93b2855a438"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Review source-write protection,exact planned changes and reported recovery before requesting an owning operation.",
+        "terms": "Full managed Metadata projection,exact source removal,paired fact correction and training exclusion remain distinct.",
+        "next_action": "Read exact scope and readiness,settle reading,then deliberately choose the current named review action.",
+        "consequences": "Modal intention/result only in this evidence;actual source/fact writes,backups,restores and parents unexecuted.",
+        "progress": "Static supplied preview/result;one local Help search representative shows scope,Elapsed1s and unknown-total activity.",
+        "completion": "Dark functional Help/intent hold tested;light captures cover layout/choices only,without repeating all functional cases.",
+        "recovery": "Failed notes/active Help hold intent before assignment;no replay. Actual data restore is separate and unqualified.",
+        "primary_action": "Preview Exact Training TXT Correction",
+        "action_placement": "Stock secondary heading Help;existing form,preview/result tables and action rail retained.",
+        "action_label_outcome": "Read current title/action:preview,configure,apply,projection,paired correction,restore or close are separate results.",
+        "action_reason": "Existing policy,destination,privacy,space,source availability and recovery holds remain decisive.",
+        "secondary_distinction": "Save Note stores reading notes;Help cannot authorize actual writes,restore or paired Image Knowledge changes.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll,Return;Windows1920x1080logical/DPR2/SegoeUI10,both themes. Broader font/accessibility/novice acceptance open.",
+        "visual_clutter": "Six small heading Help rows fit. Existing shared Library short preview/reader viewport remains UI-06/full-H;no layout rewrite."
+      },
+      "first_run_semantics": "Named real dialogs with isolated synthetic records and forbidden service constructors/live destination checks;original entry unqualified.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry/parent/data/native/package/novice and separate editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "correction-plan-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-correction-plan/01_default.png": "dc70feabaca436f27f72e0719b16ccfcf92d358d349f5544e90227a98a3c8018",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-correction-plan/02_choice.png": "dc70feabaca436f27f72e0719b16ccfcf92d358d349f5544e90227a98a3c8018",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-correction-plan/01_default.png": "11463bde783534463f9d0cbd3c99a6704ed166cce7e23702ce40859f8c17eef7",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-correction-plan/02_choice.png": "11463bde783534463f9d0cbd3c99a6704ed166cce7e23702ce40859f8c17eef7"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Review source-write protection,exact planned changes and reported recovery before requesting an owning operation.",
+        "terms": "Full managed Metadata projection,exact source removal,paired fact correction and training exclusion remain distinct.",
+        "next_action": "Read exact scope and readiness,settle reading,then deliberately choose the current named review action.",
+        "consequences": "Modal intention/result only in this evidence;actual source/fact writes,backups,restores and parents unexecuted.",
+        "progress": "Static supplied preview/result;one local Help search representative shows scope,Elapsed1s and unknown-total activity.",
+        "completion": "Dark functional Help/intent hold tested;light captures cover layout/choices only,without repeating all functional cases.",
+        "recovery": "Failed notes/active Help hold intent before assignment;no replay. Actual data restore is separate and unqualified.",
+        "primary_action": "Remove from Training TXT;paired/projection alternatives separate",
+        "action_placement": "Stock secondary heading Help;existing form,preview/result tables and action rail retained.",
+        "action_label_outcome": "Read current title/action:preview,configure,apply,projection,paired correction,restore or close are separate results.",
+        "action_reason": "Existing policy,destination,privacy,space,source availability and recovery holds remain decisive.",
+        "secondary_distinction": "Save Note stores reading notes;Help cannot authorize actual writes,restore or paired Image Knowledge changes.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll,Return;Windows1920x1080logical/DPR2/SegoeUI10,both themes. Broader font/accessibility/novice acceptance open.",
+        "visual_clutter": "Six small heading Help rows fit. Existing shared Library short preview/reader viewport remains UI-06/full-H;no layout rewrite."
+      },
+      "first_run_semantics": "Named real dialogs with isolated synthetic records and forbidden service constructors/live destination checks;original entry unqualified.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry/parent/data/native/package/novice and separate editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "correction-result-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-correction-result/01_default.png": "1738c4501eee02059a2a270b32625997e3206055e0936dac4a298025ea5a40f6",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-correction-result/02_choice.png": "1738c4501eee02059a2a270b32625997e3206055e0936dac4a298025ea5a40f6",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-correction-result/01_default.png": "12947521833bfa95a79d60f81cd4de28b6cf9e13554948e625b5087ebd6f3aac",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-correction-result/02_choice.png": "12947521833bfa95a79d60f81cd4de28b6cf9e13554948e625b5087ebd6f3aac"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Review source-write protection,exact planned changes and reported recovery before requesting an owning operation.",
+        "terms": "Full managed Metadata projection,exact source removal,paired fact correction and training exclusion remain distinct.",
+        "next_action": "Read exact scope and readiness,settle reading,then deliberately choose the current named review action.",
+        "consequences": "Modal intention/result only in this evidence;actual source/fact writes,backups,restores and parents unexecuted.",
+        "progress": "Static supplied preview/result;one local Help search representative shows scope,Elapsed1s and unknown-total activity.",
+        "completion": "Dark functional Help/intent hold tested;light captures cover layout/choices only,without repeating all functional cases.",
+        "recovery": "Failed notes/active Help hold intent before assignment;no replay. Actual data restore is separate and unqualified.",
+        "primary_action": "Restore Original Training TXT only if offered;Close ends review",
+        "action_placement": "Stock secondary heading Help;existing form,preview/result tables and action rail retained.",
+        "action_label_outcome": "Read current title/action:preview,configure,apply,projection,paired correction,restore or close are separate results.",
+        "action_reason": "Existing policy,destination,privacy,space,source availability and recovery holds remain decisive.",
+        "secondary_distinction": "Save Note stores reading notes;Help cannot authorize actual writes,restore or paired Image Knowledge changes.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll,Return;Windows1920x1080logical/DPR2/SegoeUI10,both themes. Broader font/accessibility/novice acceptance open.",
+        "visual_clutter": "Six small heading Help rows fit. Existing shared Library short preview/reader viewport remains UI-06/full-H;no layout rewrite."
+      },
+      "first_run_semantics": "Named real dialogs with isolated synthetic records and forbidden service constructors/live destination checks;original entry unqualified.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry/parent/data/native/package/novice and separate editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "shared-guide-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-guide/01_help_00.png": "ae3fb3a7cf5dfb60639605f44f4cf5f23a5487aa33119463ae9065861ac025bb",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-guide/01_help_01.png": "35ca6a4f7e0938d0510b511fc3ff1c0d99532b7ecac217eae7d738a2d798761e",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-guide/01_help_02.png": "bc47c478d669b47c53d98f05ff30fa74dfdcadcc0aad0855c097becb2122a09e",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-guide/01_help_03.png": "9e2b004e8b464cbfaeed780e62126c5a9f0c555fb1ea49728dbc80caf1da2eee",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-guide/01_help_04.png": "cb09245b60ce120259f99bf70a6787500896346f39132569e47dbdae3c973e3b",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-guide/02_reader_00.png": "fe5aef705aa3540ba89d99fde6d2fa16103ccbd57a8ffaa135d44febdb28f528",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-guide/02_reader_01.png": "79ad9ee30f9edb5691ace1f1ca43484a42a21e62de98d778c57ce89cab64ad62",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-guide/02_reader_02.png": "8cfc975baf8600d34bd3df2f206dc9db9da539542bff6ee76a2daeaf20172537",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-guide/02_reader_03.png": "fff3241ab0313470cda588f8559f248303b2471468a6927462b33c37e6fe6f77",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-guide/02_reader_04.png": "14b51e1180749b50e0106eacb01159589159c043dcd53c149f9bdd52d8af4caf",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-guide/02_reader_05.png": "f7821f7b37c547e6ce0ce9f7bbdfd752a58c1505955262325bbb916b7fda7b12",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-guide/02_reader_06.png": "b94d6e96dedfb37dc9b5027b5b2d96cad8e126efa1baa9a7da3cd6f08b9a4c02",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-guide/02_reader_07.png": "8ff2863b3d4e1778b562b76cb5d4d7132f4e45f17b6cd3c011f593bdafd6e2dc",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-guide/01_help_00.png": "a8b1da1876e69956b44acd6c95e69b7f1b5414d07265673d7696803639f3f82f",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-guide/01_help_01.png": "6cbfff7bec32ecc02b096841a3329180593502c6829f92b2d9ea180dc243ddf7",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-guide/01_help_02.png": "2a69b438a30400c453dbf81693979fa99bed5106fa86ce13317a890b3494a9f8",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-guide/01_help_03.png": "71651a1527c58f2974ed2f667e15f5f97164f3a98a242e6a921b561477e5bd83",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-guide/01_help_04.png": "25680d30617e5fde867ce724d1c633a40b0e727bfcc4d07874938ce83cb4443e",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-guide/02_reader_00.png": "7ec274d64d3d4df5ff8f410992de15f9eda9775aa0256519860fff6d29e3f552",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-guide/02_reader_01.png": "c09e8c2a64271ab479be81660c397ebddf4c0c47988595be4856e0041c472dd0",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-guide/02_reader_02.png": "8027415f0caaa994b2d1f9c929615aa271e700215eab1192f42c1daaaf4fbc2f",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-guide/02_reader_03.png": "e2ce19393d5bc8624059e12117a8be4c05f06dee70e271c15e3ca6b4676c6116",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-guide/02_reader_04.png": "9ae880d790c191147a4d26b2c3618ba98d9b840e5074b7e657209e6cb8118983",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-guide/02_reader_05.png": "47ddb9608102eb261a420a4c2eb5df3f26470012c3012241f634eab860e83c1b",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-guide/02_reader_06.png": "8e61e54915198822c7754b35ff6ad3df9454eb1235ad3c7e34a7bf27a681f829",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-guide/02_reader_07.png": "3578386c031de4957774d168156c754df376d522f25cadd98b245c83f45d6327"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Review source-write protection,exact planned changes and reported recovery before requesting an owning operation.",
+        "terms": "Full managed Metadata projection,exact source removal,paired fact correction and training exclusion remain distinct.",
+        "next_action": "Read exact scope and readiness,settle reading,then deliberately choose the current named review action.",
+        "consequences": "Modal intention/result only in this evidence;actual source/fact writes,backups,restores and parents unexecuted.",
+        "progress": "Static supplied preview/result;one local Help search representative shows scope,Elapsed1s and unknown-total activity.",
+        "completion": "Full guide/reader/Find/Return preserves exact review state in both themes.",
+        "recovery": "Failed notes/active Help hold intent before assignment;no replay. Actual data restore is separate and unqualified.",
+        "primary_action": "Close or Return to Library;no source operation.",
+        "action_placement": "Stock secondary heading Help;existing form,preview/result tables and action rail retained.",
+        "action_label_outcome": "Read current title/action:preview,configure,apply,projection,paired correction,restore or close are separate results.",
+        "action_reason": "Existing policy,destination,privacy,space,source availability and recovery holds remain decisive.",
+        "secondary_distinction": "Save Note stores reading notes;Help cannot authorize actual writes,restore or paired Image Knowledge changes.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll,Return;Windows1920x1080logical/DPR2/SegoeUI10,both themes. Broader font/accessibility/novice acceptance open.",
+        "visual_clutter": "Six small heading Help rows fit. Existing shared Library short preview/reader viewport remains UI-06/full-H;no layout rewrite."
+      },
+      "first_run_semantics": "Named real dialogs with isolated synthetic records and forbidden service constructors/live destination checks;original entry unqualified.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry/parent/data/native/package/novice and separate editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "correction-failed-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-note/01_failed_note_holds_result.png": "e34b06a75899202c8c2e00031b50dd1700984934a184473515bafe1d424ce24b",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-note/02_explicit_retry_ready.png": "4eaaf6ae0daaebeeb7df460ebb1190204efd79b41e90b7881c2c942bab55ef62"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Review source-write protection,exact planned changes and reported recovery before requesting an owning operation.",
+        "terms": "Full managed Metadata projection,exact source removal,paired fact correction and training exclusion remain distinct.",
+        "next_action": "Read exact scope and readiness,settle reading,then deliberately choose the current named review action.",
+        "consequences": "Modal intention/result only in this evidence;actual source/fact writes,backups,restores and parents unexecuted.",
+        "progress": "Static supplied preview/result;one local Help search representative shows scope,Elapsed1s and unknown-total activity.",
+        "completion": "Owner review returns only after settled explicit retry;canonical inputs and independent parent draft unchanged.",
+        "recovery": "Real synthetic save failure,successful exact readback,then deliberate owner retry.",
+        "primary_action": "Save Note stores independent reading text;source Apply held.",
+        "action_placement": "Stock secondary heading Help;existing form,preview/result tables and action rail retained.",
+        "action_label_outcome": "Read current title/action:preview,configure,apply,projection,paired correction,restore or close are separate results.",
+        "action_reason": "Existing policy,destination,privacy,space,source availability and recovery holds remain decisive.",
+        "secondary_distinction": "Save Note stores reading notes;Help cannot authorize actual writes,restore or paired Image Knowledge changes.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll,Return;Windows1920x1080logical/DPR2/SegoeUI10,both themes. Broader font/accessibility/novice acceptance open.",
+        "visual_clutter": "Six small heading Help rows fit. Existing shared Library short preview/reader viewport remains UI-06/full-H;no layout rewrite."
+      },
+      "first_run_semantics": "Named real dialogs with isolated synthetic records and forbidden service constructors/live destination checks;original entry unqualified.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry/parent/data/native/package/novice and separate editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "correction-delayed-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-search/01_waiting_search.png": "c817e7466120179847c9a5b12d1b99271735895b5409d7c6b744d3fbcd1d21b3",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-search/02_explicit_retry_ready.png": "1af125f9a454e3c831293784182cb67d59f4506ab02a0dcbb40b90f9d515543d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Review source-write protection,exact planned changes and reported recovery before requesting an owning operation.",
+        "terms": "Full managed Metadata projection,exact source removal,paired fact correction and training exclusion remain distinct.",
+        "next_action": "Read exact scope and readiness,settle reading,then deliberately choose the current named review action.",
+        "consequences": "Modal intention/result only in this evidence;actual source/fact writes,backups,restores and parents unexecuted.",
+        "progress": "Scope/Elapsed1s/unknown-total activity;cancel/drain,no replay.",
+        "completion": "Owner review returns only after settled explicit retry;canonical inputs and independent parent draft unchanged.",
+        "recovery": "Failed notes/active Help hold intent before assignment;no replay. Actual data restore is separate and unqualified.",
+        "primary_action": "Cancel Search stays responsive;owner Apply held.",
+        "action_placement": "Stock secondary heading Help;existing form,preview/result tables and action rail retained.",
+        "action_label_outcome": "Read current title/action:preview,configure,apply,projection,paired correction,restore or close are separate results.",
+        "action_reason": "Existing policy,destination,privacy,space,source availability and recovery holds remain decisive.",
+        "secondary_distinction": "Save Note stores reading notes;Help cannot authorize actual writes,restore or paired Image Knowledge changes.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll,Return;Windows1920x1080logical/DPR2/SegoeUI10,both themes. Broader font/accessibility/novice acceptance open.",
+        "visual_clutter": "Six small heading Help rows fit. Existing shared Library short preview/reader viewport remains UI-06/full-H;no layout rewrite."
+      },
+      "first_run_semantics": "Named real dialogs with isolated synthetic records and forbidden service constructors/live destination checks;original entry unqualified.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry/parent/data/native/package/novice and separate editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "protection-privacy-readiness-and-result-branches",
+      "capture_pins": {
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-branches/correction-plan-confirmation.png": "7b866bd74b0d54363d3ba4a58b4f6235ebf6f307f223eba91f530a1bd5483fd5",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-branches/metadata-plan-confirmation.png": "f8cefce646b2d38ddaa036890645e69bce952ad6701efd8ec06cd8c14b78d74d",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-branches/no-change.png": "097c7805d8b672f86c450b32fdece86a249cac10bda68247f0add48c0faf943c",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-branches/no-space.png": "177b5c0956f6184b22f18b4d0bbfeeb8bfd203ea4b5e6503551a0e7beecc0d29",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-branches/partial-metadata-result.png": "36924d6746e12307e3ec7d55f2694aa486e4561cc1e49d42099b889c8c2941a8",
+        ".tmp/lrn-full/g60a/visual01/captures/dark-source-write-branches/recovery-hold.png": "bbffdcadcc020c0fbd4e309b92332e0261faea72dcb6e782f44a447565d8bba1",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-branches/correction-protection-missing-destination.png": "767d5fabf1825ec886bb73133f941e696406fa351d74e4afdac9c20a3dfc343a",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-branches/failed-result-no-restore.png": "f8669441d96e3c51a8341c11499a0e01365e4e832665c8a3ddeafdf71e4d8872",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-branches/held-metadata-plan.png": "3a772218922b4dbad072f5022955447c56a00f75db687c68a4c9e39a51b3b705",
+        ".tmp/lrn-full/g60a/visual01/captures/light-source-write-branches/metadata-protection-missing-destination.png": "f0b28bafb675a42d61eb160d774b47b11820ff0d189bb9fe7efd12e1ad3e8fc5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Review source-write protection,exact planned changes and reported recovery before requesting an owning operation.",
+        "terms": "Full managed Metadata projection,exact source removal,paired fact correction and training exclusion remain distinct.",
+        "next_action": "Read exact scope and readiness,settle reading,then deliberately choose the current named review action.",
+        "consequences": "Modal intention/result only in this evidence;actual source/fact writes,backups,restores and parents unexecuted.",
+        "progress": "Static supplied preview/result;one local Help search representative shows scope,Elapsed1s and unknown-total activity.",
+        "completion": "Distinct completed/failed/not-processed outcomes remain visible;no data operation performed.",
+        "recovery": "Failed notes/active Help hold intent before assignment;no replay. Actual data restore is separate and unqualified.",
+        "primary_action": "Missing protection exposes settings;privacy needs acknowledgement;no-change/no-space/recovery/held plan cannot Apply;failed result has no Restore.",
+        "action_placement": "Stock secondary heading Help;existing form,preview/result tables and action rail retained.",
+        "action_label_outcome": "Read current title/action:preview,configure,apply,projection,paired correction,restore or close are separate results.",
+        "action_reason": "Existing policy,destination,privacy,space,source availability and recovery holds remain decisive.",
+        "secondary_distinction": "Save Note stores reading notes;Help cannot authorize actual writes,restore or paired Image Knowledge changes.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll,Return;Windows1920x1080logical/DPR2/SegoeUI10,both themes. Broader font/accessibility/novice acceptance open.",
+        "visual_clutter": "Six small heading Help rows fit. Existing shared Library short preview/reader viewport remains UI-06/full-H;no layout rewrite."
+      },
+      "first_run_semantics": "Named real dialogs with isolated synthetic records and forbidden service constructors/live destination checks;original entry unqualified.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry/parent/data/native/package/novice and separate editorial acceptance incomplete."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "correction-delayed-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Local Help scope,Elapsed1s,active unknown-total activity,cancel/drain,no replay.",
+      "phase_scope_before_wait": "Search local Help,All local guides.",
+      "elapsed_evidence": "1100ms held worker and Elapsed1s assertion.",
+      "activity_evidence": "Existing active indeterminate progress;no invented total.",
+      "responsiveness": "tests/test_learning_source_write_review_batch_ui.py::test_correction_representative_delayed_search_cancels_without_replay",
+      "cancellation": "tests/test_learning_source_write_review_batch_ui.py::test_correction_representative_delayed_search_cancels_without_replay",
+      "failure_retry": "tests/test_learning_source_write_review_batch_ui.py::test_correction_representative_delayed_search_cancels_without_replay",
+      "completion": "tests/test_learning_source_write_review_batch_ui.py::test_correction_representative_delayed_search_cancels_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Original Dataset/Automation entry,live policy and destination validation,actual source/Metadata/paired fact/projection operations,stale revalidation and exact recovery",
+    "Native/package/private/shared source composition,hardware/global recovery and independent novice/font/accessibility acceptance",
+    "Separate editorial review of new prose remains pending;review-needed retained"
+  ],
+  "unique_focused_cases": 25,
+  "retained_files": {
+    ".tmp\\lrn-full\\g60a\\frozen.json": "6132925d727d6f3eb14615c6553b8080b41f4ec435233e86ead557c7eebd3e90",
+    ".tmp\\lrn-full\\g60a\\constructor-admission.xml": "823b1d6c6715d223e5d6966331f1c3dca39ba7ccf692d04a9b66e4bf04f097b3",
+    ".tmp\\lrn-full\\g60a\\focused-01.xml": "cd9986e24c6f78080b4ab1358f8e73eaa20567a370faaa6da554aeb052314490",
+    ".tmp\\lrn-full\\g60a\\focused-02.xml": "ba71d15c2e51b9370a076dad8585184ad395482ceeb2a56314d75b0336562f5b",
+    ".tmp\\lrn-full\\g60a\\focused-03.xml": "17501b8b79a5c6d6b5b83ff0655568fc280f73aa3c8fa501895160ee4e73e110",
+    ".tmp\\lrn-full\\g60a\\focused-04.xml": "78a713bb1448d016bb9fa2b2e24a4d13e1ba1f0b2fee4d60e4bdf1f574ea8abc",
+    ".tmp\\lrn-full\\g60a\\source-proof.json": "8081c1061fbd9422668cc81841a3ec2036832778cf2c9961d8c97881dcc493b5",
+    ".tmp\\lrn-full\\g60a\\reuse-proof.json": "3471209e22ef45805d7cdaab991727e2a8c1f26af1a9e8ef78a8209afac717ae",
+    ".tmp\\lrn-full\\g60a\\recovery.json": "586294ccda54c55dfa5155cf615fce38d050f5e60ab8985706df54b79c57ae9b",
+    ".tmp\\lrn-full\\g60a\\visual01\\RESULT.json": "87105ae68b9148f01d77b350ac2ae6d87423a611ca4f5f895e80b5080cfff8c0",
+    ".tmp\\lrn-full\\g60a\\format-proof.json": "90a38ebd5d3f2bdae49a818f77927b39a3b27dc17d14c8a09211764218c2686d"
+  },
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "existing layout/evidence limit",
+      "screen": "Shared Learning Library/full reader",
+      "evidence": "64captures reviewed in11sheets;owner Help rows fit,full guide readable by scroll. Shared preview/reader viewport remains short.",
+      "disposition": "Keep existing shared-layout owner and full novice/package criterion incomplete."
+    },
+    {
+      "owner": "LRN-01G60A",
+      "severity": "synthetic fidelity boundary",
+      "screen": "Held Metadata plan and protection/result fixtures",
+      "evidence": "Synthetic records deliberately supply a generic choice bank,blank managed field and symbolic recovery/destination paths. No source bytes or destination existence checked.",
+      "disposition": "These prove presentation/intent/readiness branches only,not actual choice eligibility,destination qualification,successful backup or restore. Real entry/transaction criteria remain open."
+    }
+  ],
+  "capture_document_boundary": "Execution pins exclude documentary reconciliation after capture;original RESULT retains pre-reconciliation documentation snapshot.",
+  "execution_pins": {
+    ".tmp\\lrn-full\\g60a\\execution.json": "6018f616f85e50ffcc056349f8d7ea822ea8a9fd320e5a90cd25d83c61b58489"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "Six source joins/11intent preflights;25unique post-change cases after resolved generator/helper failures;24Windows cases/64reviewed captures. Six pre-edit admissions separate. Full entry/parent/native/package/novice/editorial/data recovery acceptance incomplete.",
+    "report_pins": {
+      ".tmp\\lrn-full\\g60a\\visual01\\RESULT.json": "87105ae68b9148f01d77b350ac2ae6d87423a611ca4f5f895e80b5080cfff8c0"
+    },
+    "reviewed_pins_sha256": "105078b13e012a8bb3e2e287609a773ad5991d0d976f8b148a85329bbb410c71"
+  },
+  "post_capture_format": {
+    "change": "Remove extra blank line at EOF only",
+    "tested_source_snapshot": ".tmp\\lrn-full\\g60a\\tested-test-source.py",
+    "snapshot_sha256": "e49ff20c7b6a53501bd63a1605fc986e1ff2c0715d96f1f71752d1727b8105f8",
+    "current_source": "tests/test_learning_source_write_review_batch_ui.py",
+    "current_sha256": "8c4bb48b4be9ed8e605ff7834f27471a525a44dc99cb7d3175f602e0208f85bc",
+    "AST": "exact",
+    "checks": "No test rerun for EOF whitespace;captured test source retained byte-for-byte,application inputs unchanged",
+    "failed_stage": "First cached diffcheck rejected trailing blank;retained tool output,owned index corrected only"
+  }
+}

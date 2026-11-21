@@ -1,0 +1,400 @@
+{
+  "owner": "REL-02P1 / LRN-01G71A public-host completion slice",
+  "public_release": {
+    "passed": true,
+    "release_url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.14-alpha.1",
+    "source_commit": "7dd9579fbdf3839e8286fea27ddd2640a25bbe9d",
+    "source_branch": "codex/organizer-0.4.14-category-readiness",
+    "tag_ref_verified": true,
+    "assets_anonymously_verified": {
+      "MediaOrganizer-a.0.4.14-application-source.zip": "f76573c872ff10e2bb19bb9b6b931a250e51ca0a393532a5eb2e756fa515d112",
+      "MediaOrganizer-a.0.4.14-application-source.zip.sha256": "d24b93c7f13cd508c76ea497017c718c970e4fc08b1bdac846f04f1e2acfa277",
+      "MediaOrganizer-a.0.4.14-windows-x64.zip": "b0527b3a715389c24cdd25cca40bdd020da59302cfef697bee5467d91345e035",
+      "MediaOrganizer-a.0.4.14-windows-x64.zip.sha256": "d0763ec2a2552f7510daa8ce192e42b37922cc13e7469a4d9f20d856bc4d730a",
+      "release-manifest.json": "0622e10f1d03a7803caf71cc6fc4f455ba25aee970f0f5b98875f439bf33e65c",
+      "release-manifest.json.sig": "9f248246a572234eecee4eed7052dfb15bf682678bb30c2b849effea3c8f426a",
+      "RELEASE_NOTES.md": "f83730e55d5effed6a3305a98dede04809647c6b73487af8eaf88fae33ddd1d2",
+      "SOURCE_DELIVERY.json": "b46731bce409aa9acec3b81841e7ba38c5e7de9918cf8c36824eb7b12eecd18d",
+      "VALIDATION.json": "33c40a1364f47fe10db7f67f5f97d80ed5ec3589707354bfabd6a0490c7c95b2"
+    },
+    "signature_and_artifact_readback_verified": true,
+    "notes_match_signed_manifest_and_release": true,
+    "discovery": {
+      "state": "verification_required",
+      "version": "0.4.14-alpha.1",
+      "current_version": "0.4.13-alpha.1"
+    },
+    "public_source_exact_owned_diff": true,
+    "ci": {
+      "registered_workflows": 0,
+      "runs": 0,
+      "check_runs": 0,
+      "combined_status": "pending",
+      "disposition": "No workflow registered or executed for this source branch; not a CI pass"
+    },
+    "private_data_uploaded": false
+  },
+  "qualified_validation": {
+    "schema_version": 1,
+    "component": "collectigen.media-organizer",
+    "software_version": "0.4.14-alpha.1",
+    "baseline_version": "0.4.13-alpha.1",
+    "fix": "G71A public-host Category Details original save-readiness callback governs every completion route",
+    "public_source_parent": "e0698de65f086cdca3fa829b763feac152df29eb",
+    "artifact": {
+      "passed": true,
+      "component": "collectigen.media-organizer",
+      "version": "0.4.14-alpha.1",
+      "signature_verified": true,
+      "artifact_hash_verified": true,
+      "inventory_verified": true,
+      "tampered_signature_rejected": true,
+      "exact_application_source_correspondence": true,
+      "native_runtime_unchanged": true,
+      "readme_version_source_links_checked": true,
+      "archive_sha256": "b0527b3a715389c24cdd25cca40bdd020da59302cfef697bee5467d91345e035",
+      "manifest_sha256": "0622e10f1d03a7803caf71cc6fc4f455ba25aee970f0f5b98875f439bf33e65c",
+      "signature_sha256": "9f248246a572234eecee4eed7052dfb15bf682678bb30c2b849effea3c8f426a",
+      "inventory_sha256": "89ddef55e6cfd047f291773c92d8539d7006102940a1ca4f113a58fa390e43e1"
+    },
+    "focused_checks": {
+      "passed": true,
+      "return_code": 0,
+      "tests": 16,
+      "failed": [],
+      "skipped": [],
+      "bundled_qt_and_python": true,
+      "stock_pytest_junit": true,
+      "original_test_revision": "66cec19c non-Learning callback-only subset plus generated visible boundary",
+      "captures": 8,
+      "actual_store_writer_image_or_Root_execution": false,
+      "private_default_application_data_access": false,
+      "junit_sha256": "ce1d60148870b784348df6aa82871169bac141922f143587ef93a6c0a08bcc64"
+    },
+    "startup": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "pool_drained": true,
+      "jobs_drained": true,
+      "onboarding_repeated": false
+    },
+    "reopen": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "settings_reopened": true,
+      "saved_fields_preserved": true,
+      "pool_drained": true,
+      "jobs_drained": true,
+      "onboarding_repeated": false
+    },
+    "recovery": {
+      "passed": true,
+      "scope": "Generated disposable stock component transaction, no Manager/Root/Reader process",
+      "old_version": "0.4.13-alpha.1",
+      "new_version": "0.4.14-alpha.1",
+      "authenticated_retained_prior": true,
+      "old_journal_healthy": true,
+      "stale_update_rejected": true,
+      "new_signature_inventory_activated": true,
+      "prior_journal_retained": true,
+      "rollback_reference_and_payload_verified": true,
+      "installed_user_profile_access": false
+    },
+    "visual_review": {
+      "all_eight_inspected": true,
+      "method": "Coordinator heuristic;callback fixture evidence only",
+      "finding": "All8callback-only fixture captures inspected:readiness refusal retains dialog,deliberate retry completes once. No actual Category editor/flush/save/discard or novice acceptance claimed.",
+      "captures": {
+        ".tmp/ship-category-20261104/duplicate-validation/captures/dark-close/01_pending_readiness.png": "a0823a6f5bbfd078e7e02879c4a579448839833db00394adf0495341e1af8b1d",
+        ".tmp/ship-category-20261104/duplicate-validation/captures/dark-close/02_ready_for_deliberate_completion.png": "d08eb86c9697ec6bd1e030f95a234cc8ce362d29338eec57f15e97e918181f6b",
+        ".tmp/ship-category-20261104/duplicate-validation/captures/dark-done_accept/01_pending_readiness.png": "a0823a6f5bbfd078e7e02879c4a579448839833db00394adf0495341e1af8b1d",
+        ".tmp/ship-category-20261104/duplicate-validation/captures/dark-done_accept/02_ready_for_deliberate_completion.png": "d08eb86c9697ec6bd1e030f95a234cc8ce362d29338eec57f15e97e918181f6b",
+        ".tmp/ship-category-20261104/duplicate-validation/captures/light-close/01_pending_readiness.png": "8f456946526a48d3755bd28c38dbc321c59e3786831b64d97fb2618d15af0c69",
+        ".tmp/ship-category-20261104/duplicate-validation/captures/light-close/02_ready_for_deliberate_completion.png": "6d29779ab4fdb14651b9f0b0503147728cc8b80df98ab8bc7a9cbda16b582c2d",
+        ".tmp/ship-category-20261104/duplicate-validation/captures/light-done_accept/01_pending_readiness.png": "8f456946526a48d3755bd28c38dbc321c59e3786831b64d97fb2618d15af0c69",
+        ".tmp/ship-category-20261104/duplicate-validation/captures/light-done_accept/02_ready_for_deliberate_completion.png": "6d29779ab4fdb14651b9f0b0503147728cc8b80df98ab8bc7a9cbda16b582c2d"
+      },
+      "visual_clutter": "No clipped fixture content;product editor layout unchanged",
+      "full_editor_or_novice_acceptance": false,
+      "inspection_reuse": "All8final captures are byte-identical to inspected first-attempt captures;no substituted or edited image.",
+      "capture_comparison": {
+        "dark-close/01_pending_readiness.png": {
+          "sha256": "a0823a6f5bbfd078e7e02879c4a579448839833db00394adf0495341e1af8b1d",
+          "identical_to_inspected_first_attempt": true
+        },
+        "dark-close/02_ready_for_deliberate_completion.png": {
+          "sha256": "d08eb86c9697ec6bd1e030f95a234cc8ce362d29338eec57f15e97e918181f6b",
+          "identical_to_inspected_first_attempt": true
+        },
+        "dark-done_accept/01_pending_readiness.png": {
+          "sha256": "a0823a6f5bbfd078e7e02879c4a579448839833db00394adf0495341e1af8b1d",
+          "identical_to_inspected_first_attempt": true
+        },
+        "dark-done_accept/02_ready_for_deliberate_completion.png": {
+          "sha256": "d08eb86c9697ec6bd1e030f95a234cc8ce362d29338eec57f15e97e918181f6b",
+          "identical_to_inspected_first_attempt": true
+        },
+        "light-close/01_pending_readiness.png": {
+          "sha256": "8f456946526a48d3755bd28c38dbc321c59e3786831b64d97fb2618d15af0c69",
+          "identical_to_inspected_first_attempt": true
+        },
+        "light-close/02_ready_for_deliberate_completion.png": {
+          "sha256": "6d29779ab4fdb14651b9f0b0503147728cc8b80df98ab8bc7a9cbda16b582c2d",
+          "identical_to_inspected_first_attempt": true
+        },
+        "light-done_accept/01_pending_readiness.png": {
+          "sha256": "8f456946526a48d3755bd28c38dbc321c59e3786831b64d97fb2618d15af0c69",
+          "identical_to_inspected_first_attempt": true
+        },
+        "light-done_accept/02_ready_for_deliberate_completion.png": {
+          "sha256": "6d29779ab4fdb14651b9f0b0503147728cc8b80df98ab8bc7a9cbda16b582c2d",
+          "identical_to_inspected_first_attempt": true
+        }
+      }
+    },
+    "source_composition": {
+      "passed": true,
+      "class_only_change": true,
+      "all_other_category_editor_callback_autosave_flush_discard_code_ast_unchanged": true,
+      "no_learning_or_private_source_adopted": true,
+      "before_sha256": "b3d2097f063def55bb38576672ba58464a6c59c9ab191f5560c08d4872ba7499",
+      "after_sha256": "3bfcbd81fcbd32c48ab248ecb3c3f49f8d709fb71426cf736e1431d1bbec37c3",
+      "new_owned_source_eof_and_trailing_whitespace_reviewed": true
+    },
+    "source_delivery": {
+      "application_source_sha256": "f76573c872ff10e2bb19bb9b6b931a250e51ca0a393532a5eb2e756fa515d112",
+      "native_runtime_unchanged": true,
+      "prior_runtime_sha256": "85e5c53f0d46dd40dcd5e21868dc4dea4822f9a8c9655d577291270234561ed9",
+      "unchanged_native_source_companion": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.6-alpha.1/MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_published_checksum": "b9e8b4b820ab6ef962f362a0e15923eb7a947d97e5a0ab34e24bbd5f37705b91  MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_companion_downloaded_or_reverified": false,
+      "exact_application_source_members": 838
+    },
+    "signing": {
+      "key_id": "tag-manager-release-2026",
+      "existing_active_public_key_verified": true,
+      "no_new_key_or_trust_change": true,
+      "no_private_key_copy": true
+    },
+    "limitations": [
+      "16generated callback-only cases:11original non-Learning routes/owner/error cases,4visible fixture cases and1Close-event error admission case;no actual autosave/flush/discard/store IO",
+      "Eight actual small-dialog captures contain explicitly generated readiness content;not original Category editor or novice workflow qualification",
+      "Public host has no Learning integration;full G71 source reading,original Category editor/parent/native/actual data/DPI/AT/independent novice criteria remain open",
+      "Original bundled idle offscreen startup/save/reopen/Close and disposable prior/new/stale/rollback do not qualify active Category editor writes or live Manager/Root/Reader",
+      "No C3A/retained fixtures/private-default data or installed profiles;all previous unrelated campaigns retain original scope without rerun"
+    ],
+    "assets": {
+      "BOOTSTRAP_INVENTORY.json": {
+        "size_bytes": 811649,
+        "sha256": "89ddef55e6cfd047f291773c92d8539d7006102940a1ca4f113a58fa390e43e1"
+      },
+      "MediaOrganizer-a.0.4.14-application-source.zip": {
+        "size_bytes": 9583561,
+        "sha256": "f76573c872ff10e2bb19bb9b6b931a250e51ca0a393532a5eb2e756fa515d112"
+      },
+      "MediaOrganizer-a.0.4.14-application-source.zip.sha256": {
+        "size_bytes": 113,
+        "sha256": "d24b93c7f13cd508c76ea497017c718c970e4fc08b1bdac846f04f1e2acfa277"
+      },
+      "MediaOrganizer-a.0.4.14-windows-x64.zip": {
+        "size_bytes": 117712426,
+        "sha256": "b0527b3a715389c24cdd25cca40bdd020da59302cfef697bee5467d91345e035"
+      },
+      "MediaOrganizer-a.0.4.14-windows-x64.zip.sha256": {
+        "size_bytes": 106,
+        "sha256": "d0763ec2a2552f7510daa8ce192e42b37922cc13e7469a4d9f20d856bc4d730a"
+      },
+      "packaging-receipt.json": {
+        "size_bytes": 507,
+        "sha256": "543a11ee3da572cc9b85f42ddcfbe9e8b17d51ea0e6f5d32568eda3c159591df"
+      },
+      "release-manifest.json": {
+        "size_bytes": 1697,
+        "sha256": "0622e10f1d03a7803caf71cc6fc4f455ba25aee970f0f5b98875f439bf33e65c"
+      },
+      "release-manifest.json.sig": {
+        "size_bytes": 731,
+        "sha256": "9f248246a572234eecee4eed7052dfb15bf682678bb30c2b849effea3c8f426a"
+      },
+      "RELEASE_NOTES.md": {
+        "size_bytes": 1118,
+        "sha256": "f83730e55d5effed6a3305a98dede04809647c6b73487af8eaf88fae33ddd1d2"
+      },
+      "SOURCE_DELIVERY.json": {
+        "size_bytes": 674,
+        "sha256": "b46731bce409aa9acec3b81841e7ba38c5e7de9918cf8c36824eb7b12eecd18d"
+      }
+    },
+    "validation_corrections": {
+      "failure": "Readiness callback exception leaves QCloseEvent accepted in initial completed-source port",
+      "failed_evidence": "close-event-diagnostic/RESULT.json and JUnit;attempt01-close-event-error retains the unpublished first signed package and passing initial gates",
+      "correction": "Ignore Close event before invoking existing readiness guard;no save/flush/callback/owner policy change",
+      "before_source_sha256": "ef3ed384c4568d87ee20290d20362f22445ee4ac69fa3943671cc38a24cb5ebc",
+      "after_source_sha256": "3bfcbd81fcbd32c48ab248ecb3c3f49f8d709fb71426cf736e1431d1bbec37c3",
+      "rerun_scope": "Changed class/runtime/source/signature/notes invalidate focused16cases and applicable exact-package lifecycle/update/recovery;do not repeat unrelated campaigns",
+      "private_source_followthrough": "LRN-01G71A/close-event-callback-error:public fix owned here;do not adopt or claim fixed mixed private class without exact reconciliation"
+    },
+    "public_source_commit": "7dd9579fbdf3839e8286fea27ddd2640a25bbe9d",
+    "public_source_branch": "codex/organizer-0.4.14-category-readiness"
+  },
+  "readme": {
+    "passed": true,
+    "default_branch": "manager-a032-source-candidate-20261011",
+    "commit": "1e1c648c5e27136d95d109a3cf04e9a5971b8675",
+    "blob": "ec2cf4f374ccbf77d05dfc836bb6175825684f93",
+    "readme_sha256": "943e1198bf079711e01184fdc39d81a33342d86644d52fd0e8c516cd62b4f086",
+    "public_links_checked": 15,
+    "organizer_version": "0.4.14-alpha.1",
+    "main_and_module_source_readmes_match": true,
+    "anonymous_readback": true
+  },
+  "links": [
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/issues",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.14-alpha.1/MediaOrganizer-a.0.4.14-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.14-alpha.1/MediaOrganizer-a.0.4.14-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/TagDatabase/v0.2.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.14-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.5.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.2.2-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.3.1-alpha.1",
+      "status": 200
+    }
+  ],
+  "plan": {
+    "owner": "REL-02P1 / LRN-01G71A public-host Category Details completion readiness",
+    "base_public_commit": "e0698de65f086cdca3fa829b763feac152df29eb",
+    "completed_fix": "66cec19ccb6c627b82e53df125dbc7502d090bf3",
+    "owned_public_paths": [
+      "qt_app/category_workspace.py",
+      "tools/test_category_completion.py",
+      "suite_core/media_organizer/version.py",
+      "suite_core/media_organizer/MODULE_MANIFEST.json",
+      "suite_core/media_organizer/RELEASE_HISTORY.json",
+      "suite_core/media_organizer/RELEASE_PRESENTATION.json",
+      "suite_core/media_organizer/WHATS_NEW.md",
+      "docs/releases/MediaOrganizer-0.4.14.md",
+      "docs/releases/MediaOrganizer-0.4.14-SOURCE.md",
+      "README.md"
+    ],
+    "outcome": "Ship Organizer0.4.14 Category Details done/accept/reject/Close/Escape readiness and one-result guard",
+    "source_reuse": "Public CategoryDetailsDialog is exact pre-correction QDialog class. Port completed readiness/reentrance/original-owner/result checks,retain QDialog base. Public host has no Learning route;do not copy its absent Learning settlement/base imports. All CategoryWorkspace editor/autosave/flush/discard/writer methods remain byte/AST unchanged.",
+    "direct_consumers": "CategoryDetailsDialog completion routes and original _can_close callback;public CategoryWorkspace._can_close_category_details authority remains unchanged",
+    "frozen_checks": [
+      "Eleven original non-Learning completion cases: six routes, callback/parent/destruction/reentrance drift and callback error/retry; plus four generated light/dark pending and deliberate completion feedback cases;one additional in-scope fault case proves Qt Close event is not admitted when readiness raises",
+      "Inspect eight captures over actual dialog with explicitly generated callback-only content;not full editor/native/saved-category acceptance",
+      "Exact class-only/unchanged owning callback source proof;signature/hash/inventory/source/native unchanged",
+      "Original isolated idle host startup/save/reopen/Close;stock authenticated0.4.13 prior/stale refusal/new/rollback",
+      "Public source/tag/nine assets signature/feed/CI;README15links and anonymous default readback"
+    ],
+    "reuse_evidence": "Earlier shipped safety/caption/preflight campaigns retain exact original scope without rerun. Private21case source evidence is not upgraded to this package.",
+    "additional_gate_trigger": "Only frozen failure or actual invalidated source/artifact;no broad private/editor/native scope expansion",
+    "routing": "Single coordinator;no agents",
+    "product_fit": "Retain Category edit/save readiness until safe deliberate completion through the existing callback;preserve independent authority,recovery and user data",
+    "exclusions": "No actual autosave/store/invalid-draft discard/reset/private/default data/Learning integration/Root/Reader/C3A/retained fixtures or new scheduler/updater",
+    "queue_selection": {
+      "BUG-309": "Released shell already implements phase/model/provider/elapsed/completed-step age. Real-batch peak/memory/original journey criteria stay open;not selected for duplicate patch",
+      "BUG-308": "Existing source delivery reconciled;optional runtime/model acceptance remains open",
+      "BUG-295": "Original multi-store/native criteria",
+      "BUG-311": "Mixed AppState Metadata outside caller handoff",
+      "G71A": "Selected next completed safety correction;exact public class preimage,independent of absent Learning role",
+      "TRN-06": "Endpoint/account/runtime/transfer admission missing",
+      "SUITE-08C": "Same-owner producer relay missing",
+      "C3A": "Explicit blocked/no probe/no fixtures"
+    },
+    "criterion_failure": "Direct QCloseEvent diagnostic failed on callback exception;initial15cases did not cover event admission. Add pre-callback ignore,retain error propagation and test original authority."
+  },
+  "ui_contract": {
+    "journey_id": "category-details-completion",
+    "level": "source_component",
+    "status": "incomplete",
+    "errors": [
+      "untested states keep this evidence level incomplete",
+      "review not accepted; preserve partial/incomplete disposition"
+    ],
+    "limitation": "Evidence validation does not establish usability, genuine independence or a novice study."
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "source_shared_checkout_changed": false,
+  "unrelated_dirty_work_preserved": true,
+  "c3a_blocked": true,
+  "retained_fixtures_untouched": true,
+  "private_default_data_access": false,
+  "root_reader_launched": false,
+  "original_callback_editor_autosave_store_unchanged": true,
+  "next_action": "Assess the next completed Category restore/result-return boundary against current public source and exact owning services;preserve full original editor/native/actual-write criteria. BUG-309 real-batch/memory acceptance remains open.",
+  "validation": "Three owned Markdown audits,182canonical criterion joins,changed G71A host route/count and grouped inverse unrelated-work preservation pass;no unrelated campaign repeated.",
+  "validation_corrections": {
+    "failure": "Readiness callback exception leaves QCloseEvent accepted in initial completed-source port",
+    "failed_evidence": "close-event-diagnostic/RESULT.json and JUnit;attempt01-close-event-error retains the unpublished first signed package and passing initial gates",
+    "correction": "Ignore Close event before invoking existing readiness guard;no save/flush/callback/owner policy change",
+    "before_source_sha256": "ef3ed384c4568d87ee20290d20362f22445ee4ac69fa3943671cc38a24cb5ebc",
+    "after_source_sha256": "3bfcbd81fcbd32c48ab248ecb3c3f49f8d709fb71426cf736e1431d1bbec37c3",
+    "rerun_scope": "Changed class/runtime/source/signature/notes invalidate focused16cases and applicable exact-package lifecycle/update/recovery;do not repeat unrelated campaigns",
+    "private_source_followthrough": "LRN-01G71A/close-event-callback-error:public fix owned here;do not adopt or claim fixed mixed private class without exact reconciliation"
+  },
+  "private_source_followthrough": {
+    "id": "LRN-01G71A/close-event-callback-error",
+    "component": "collectigen.media-organizer",
+    "public_guard_delivered": "0.4.14-alpha.1",
+    "scope": "Current mixed private class also calls reject before refusing QCloseEvent;source-only parity evaluation under original G71A ownership,without adopting unrelated cleanup/Learning hunks",
+    "acceptance": "Private readiness-error event remains refused,no result/owner cleanup;preserve existing reading/cleanup decisions. Public guard is already in0.4.14;do not manufacture another binary for identical parity/evidence."
+  }
+}

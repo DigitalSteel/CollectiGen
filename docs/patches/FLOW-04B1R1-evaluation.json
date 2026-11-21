@@ -1,0 +1,68 @@
+{
+  "id": "FLOW-04B1R1",
+  "status": "CORE_COMPONENT_COMPLETE_UI_NOT_ACTIVATED",
+  "base_commit": "6334f95f",
+  "source_pins": {
+    "core/refinement_observation_request.py": "8d2d9d2fa17c0618e2eb1abc9e43380f2148c899b2c44291e57c85b75a1f22a9",
+    "tests/test_refinement_observation_request.py": "2f8c468ac05217eb3d851b3b5f41260f17d49665508f178a85f521e7f6a2e463",
+    "core/relation_native_snapshot.py": "ac68240397e4d64138d887a9fe7472a6f159b3dc92cb0f8fa26499c2d79782f6",
+    "tests/test_relation_native_snapshot.py": "cb06f08b32fb50b17f013be312dc3723f25e7c83500670bb1aaf304644780e43",
+    "core/relation_rule_service.py": "79c5835f2e3a787ce4700cbfa6a01900fbaaba325ff67238986e09c2692d9b39",
+    "core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+    "core/knowledge_write_admission.py": "092689d980491449b53d9fc6722abfb51b7a72f85a3511657b20bd81cea6b01c",
+    "core/tag_semantic_relationships.py": "e8c8d930fd46a03bcbb730cd5ccf4b5d78295240e59507666c4aee10e36a9ffc",
+    "docs/REFINEMENT_READ_REQUEST_EVALUATION.md": "b62b53675e07c0c62b97d684e0d0abe0c277b30e898220f905c3cd6cd7d7dae5"
+  },
+  "artifact_pins": {
+    ".tmp/flow04b1r1-20261028/core.log": "087e9830d9a5af89366589b76324565112af2b44efb26cead51562e5008e929c",
+    ".tmp/flow04b1r1-20261028/core2.log": "8cffcf492491166af42caea6dde88aa27479aea1cd6ed6638dee47577f97ff97",
+    ".tmp/flow04b1r1-20261028/final.log": "93e8b8bf20831132794e9be464d76418cd9294d80aae767886ce48299a085baa",
+    ".tmp/flow04b1r1-20261028/map-check-configured.log": "af332166255613f2f16b81152d3db6a652d9749449576e6cafe9fdf7071c4588",
+    ".tmp/flow04b1r1-20261028/map-check.log": "ad95c380202210120daa5e553fc4d01c96670d1aca96debcb883511f94205767",
+    ".tmp/flow04b1r1-20261028/verified.log": "4ef24afbd9257eb5de1ee380a1ee1101a0ec7ba4f6462cd7a15d1fd8d378521d",
+    ".tmp/flow04b1r1-20261028/core.xml": "d1954ebe1d245e4515bf7d63d007cb645bab3eeac051665d6e3243093e815419",
+    ".tmp/flow04b1r1-20261028/core2.xml": "1159163cf99d94a033202b6b610639702ca64b6a874ea99b99bd7c5c86a5bf3f",
+    ".tmp/flow04b1r1-20261028/final.xml": "605cc8f015e928c13c2064d62357fd94db2b2230ae0a4e657c684f0a192a9da8",
+    ".tmp/flow04b1r1-20261028/verified.xml": "d7471754ded4bdb6dddd5f4a50a86b60b5e713240e0644480607425d918c4568",
+    ".tmp/flow04b1r1-20261028/request.initial.py": "527360c0dc7685cb828675d380a8b53be0b0489e26edf2b32f1afdde9aa3ed86",
+    ".tmp/flow04b1r1-20261028/SCOPE.json": "e2aaea49cf32fa8bb1ef8d0e693e0a566b3adedac49f2bcc84f41fdced2a383e",
+    ".tmp/flow04b1r1-20261028/check-plan.json": "8979a252183ffa8f552d43bcfffecb7bc858d535a23b9366e4363105cad006e4",
+    ".tmp/flow04b1r1-20261028/runner.py": "498cbe16be56e5d1480972854d154264cc2a2c1bc2a1a49db12ccef06def75bd",
+    ".tmp/flow04b1r1-20261028/map-final.log": "32aa86a17cec528355b5b4a529896b2fe2fbda147c7caf4a398ca21b4e9abbc2"
+  },
+  "checks": {
+    "final": "27 passed in 1.88s; 15 new cases + 12 original native snapshot cases",
+    "initial": "13 failed/13 passed; tuple-vs-JSON serialization corrected; failed evidence retained",
+    "intermediate": "26 passed before added admitted-cancellation drain case; 27 passed after addition; final exact source 27 passed",
+    "plan": "coarse core-smoke/full-checkpoint rule; only new component and original parity module warranted",
+    "navigation": "Owned symbols/targets verified; global map has 686 existing shared-map findings, none in new references"
+  },
+  "selection": {
+    "selected": "FLOW-04B1R1 bounded detached core implementation",
+    "next": "FLOW-04B1R2 Qt task/delivery integration",
+    "held": [
+      "C3A user execution hold",
+      "FLOW-01B1F missing native evidence",
+      "FLOW-02 package dependency",
+      "07B application qualification",
+      "08C diagnostic relay",
+      "10B distribution"
+    ]
+  },
+  "recovery": {
+    "activation": "none; additive component only",
+    "deployment": "none; no runtime call site changed",
+    "public_export": "incomplete native foundation source closure; do not absorb preexisting untracked dependencies"
+  },
+  "ui_launched": false,
+  "retained_fixture_operations": false,
+  "public_push": false,
+  "app_update": "up_to_date 26.1023.50603 build22391",
+  "limits": [
+    "No visible/responsiveness/native/package acceptance",
+    "Cancellation cannot interrupt an individual OS read/lock wait; retain drain custody",
+    "Live draft/catalog may change after detachment; R2 must generation-check and reobserve",
+    "Large-catalog extraction CPU unmeasured",
+    "F1 remains open; S save custody not implemented"
+  ]
+}

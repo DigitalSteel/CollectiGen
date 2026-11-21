@@ -1,0 +1,59 @@
+{
+  "item": "LRN-01G72C",
+  "status": "bounded source guidance and scale Implement/Evaluate complete;full LRN and real workflow gates incomplete",
+  "source_base_commit": "922c03ad38a48cad6d7e06b3f1c33978f04c78d8",
+  "product_fit": "Keep offline reading,source review,private note and pending work usable at1080p while preserving exact topic/filter choices and original write/Close authority.",
+  "source_pins": {
+    "qt_app/generation_saved_work_dialog.py": "0afc100eb64727e69d8c6ce9d4a01de91649011b687caefbfbe7e9dea4e901a0",
+    "qt_app/learning_help_search.py": "78b39645b6a60bd42f1fb3d664dc17cf3f4e96bc305d4245ca3ec6c31f402f49",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "resources/learning/bundled_topics.json": "f99d60039d44507a1f58d91fa1c7740a01b1ecf71d29667fea2b0769a4c75e75",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "c1bbef2ad8a088579959078ee321f5afcf81d7aa3fecba39989cf16e0f9c8220",
+    "tests/test_learning_saved_work_guidance_ui.py": "52ac37902503d64bdaf948c68c2e7188263d517e652e8e07cc8373884f882f7d",
+    "qt_app/learning_library_dialog.py": "214a9291144498416461e4e987db5388b0f144b04a40468839cb1d17aff9f31f",
+    "tests/test_learning_library_scale_ui.py": "169f686ceed15ca856c780b70fa9efc65706dc6c32ee4ca72e23cf42ed62c7e3",
+    "tests/test_learning_library_dialog_ui.py": "6f537ce87a6fda95d5ba5a8eb2ed4e2155b2888a64e90e5d82114855199ccfef",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_category_creation_ui.py": "c342f0376ef97ac9f08eb1cd2b217013b389c3f5db0d022f6abd8c344211a6fc"
+  },
+  "checks": {
+    "distinct_passes": 13,
+    "results": {
+      ".tmp/lrn-full/g72c-scale/measure-sealed/results.xml": "9e9f65cd01aef8592955644956566ce800ab859f3208c8fe1c01aff2549b316e",
+      ".tmp/lrn-full/g72c-scale/source-end/results.xml": "790019e1c666a727bf9148bccf665fbb83090832ac0218b0a7b3c08f54b49358",
+      ".tmp/lrn-full/g72c-scale/visual/results.xml": "8e3352a54924e0ff39c8b8e06112b30131647dba3ad302579e1e2cb2afaa09d9",
+      ".tmp/lrn-full/g72c-scale/regression.xml": "168d2f5739100d1c3c9e13551029197dbf836a55d5d3af550493220b12dac490"
+    },
+    "review": "docs/patches/LRN-01G72C-scale-review.json",
+    "captures": {
+      ".tmp/lrn-full/g72c-scale/source-end/captures/dark-library-scale/busy-note.png": "7bd2277c83f7e2ae59c9ed603b4ddf35d16647e7545dad9d9b8609b79d4ae57d",
+      ".tmp/lrn-full/g72c-scale/source-end/captures/dark-library-scale/busy-source.png": "8bbef48511d57fa610d60eb4a3f87b28a269a190b730bf42e59b446109e69262",
+      ".tmp/lrn-full/g72c-scale/source-end/captures/dark-library-scale/busy.png": "ef008cf16f3f99fd83ee46a280ed655299f5a0fb96a265bdcdf90c1c58d12720",
+      ".tmp/lrn-full/g72c-scale/source-end/captures/dark-library-scale/default.png": "c5133737fafa49bb8afb0a0f5ba066d4fa30de43f7be2b2d7fc45c996d9cb7e1",
+      ".tmp/lrn-full/g72c-scale/source-end/captures/dark-library-scale/note.png": "98741880d9f47146e57a108bc4455f59b5370e9b81f2177c214939b4361bf31d",
+      ".tmp/lrn-full/g72c-scale/source-end/captures/dark-library-scale/return.png": "54fda92452af5fb895f9ac62243bb5b236c58361e5366f4ca4d0f76c538b4e76",
+      ".tmp/lrn-full/g72c-scale/source-end/captures/dark-library-scale/source.png": "2cd7872a0216d00f1fe06739d2031fc5cf04a28a5133f3aa337024fd641edb82",
+      ".tmp/lrn-full/g72c-scale/source-end/captures/dark-library-scale/source_end.png": "8df47cfdbaf490fa7dbbc29059e255368a66e950d8a3e5f1add756e321721f7e",
+      ".tmp/lrn-full/g72c-scale/source-end/captures/light-library-scale/busy-note.png": "e9eae1550caab1c1d04c8c47d794d9673dbfff6727e31f95c675683bbc229a28",
+      ".tmp/lrn-full/g72c-scale/source-end/captures/light-library-scale/busy-source.png": "09f6ca8a5de68344af1d09dd8b2d607b799f724564fcc047ea7d53dc2d84f248",
+      ".tmp/lrn-full/g72c-scale/source-end/captures/light-library-scale/busy.png": "2004d462110c6910770c1f918d68405fa5b1c57f1fa18838422117e5d70286ec",
+      ".tmp/lrn-full/g72c-scale/source-end/captures/light-library-scale/default.png": "1651de31125ad165c438c6ba6bf64e3d927dede4faa77dbf8cf575d4902b76c3",
+      ".tmp/lrn-full/g72c-scale/source-end/captures/light-library-scale/note.png": "64cbc909d5ad40aac6a2eb70ea34a9a9838963a372e7f1f643f1c5b7988e31c0",
+      ".tmp/lrn-full/g72c-scale/source-end/captures/light-library-scale/return.png": "d301fc45cf51c6f67e939f7756330818e7c49b08637f6160e28e77e040866316",
+      ".tmp/lrn-full/g72c-scale/source-end/captures/light-library-scale/source.png": "8184f009bc981fe1da181b93c2a3f27de5e2fba12c58d258474fb641a6f42285",
+      ".tmp/lrn-full/g72c-scale/source-end/captures/light-library-scale/source_end.png": "3e63edd6e51753ddb7f63ba2bae5ca0e24adaa6eda0d7f11f298ab65598dc62f"
+    },
+    "reuse": ".tmp/lrn-full/g72c-scale/reuse-proof.json",
+    "isolation": "Only LearningLibraryDialog __init__/_set_busy AST changed. All reader,search,save,submission/settlement,Close,core,guide/corpus/current and historical identity fixtures exact.",
+    "planner": "312coarse modules;unknown empty/full false. Focused Library layout/note/regression ledger only.",
+    "map": "680diagnostics/616normalized unique identities unchanged;one existing Library row updated."
+  },
+  "limits": [
+    "Full application entry and actual saved-work IO/recovery",
+    "Installed-package/native frame,full accessibility and independent novice acceptance"
+  ],
+  "boundaries": "C3A blocked;retained fixtures,G16/G31/S,Local Only,composition/native/release holds unchanged. No actual saved-work import/export/reconcile/provider/model/reset operation,Root/Reader trial,deploy/export/push/CI/version claim.",
+  "next": "Repair confirmed Character Source/Category Details generic editorial-marker mismatch under existing G70B/G71B2 ownership;retain all unchanged UI/corpus evidence."
+}

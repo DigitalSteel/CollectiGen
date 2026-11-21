@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "complete-knowledge-pack-export-reading",
+  "status": "partial",
+  "source_pins": {
+    "qt_app/knowledge_pack_dialog.py": "e58ffa41284951d528abb6dd23fc15d63d06d6e43eaf16fccf23064fd011ecaa",
+    "tests/test_learning_pack_export_guidance_ui.py": "0c80256ab937f515902ffe570a3738790483dfa16ec46f34bda3539f069922ca",
+    "qt_app/help_content.py": "b4c3d17250ebe6cc150aaee611f011e9d59aef9963d9e5ee527bc35f8c6d1586",
+    "qt_app/learning_help_search.py": "64795a0f98d21cd2564437077843b27aabb1ca9c149dadd0489d965497bd4b51",
+    "resources/learning/bundled_topics.json": "e07d3c44e5e2d934ad1ad01437325f643a1f37c6cf0b3c1da4199a03c049d4be",
+    "tests/test_learning_bundled_topics.py": "03576451bc63d59df1d3d0b152f5c6e5403cea51507087530a7dd26b457e26fd",
+    "core/knowledge_pack.py": "e8e82915ac8374ba2e97e03ea33290ebad863893a74483ac63789dd6eb3db670",
+    "qt_app/knowledge_pack_actions.py": "da92f722b413f32628158f20c3985176e9e88223f83eb3105e869b2f938537c7",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/browse_components.py": "d3826a7498463bee949b0fafb3e7635e2316e1c66eb8dac0bfe5ea65324c297d",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "tests/test_learning_pack_export_review_ui.py": "3458a9e1b044bdad753b511c4f54bd40f9bf0a27bbcd1474be94219f3613bc98",
+    "docs/patches/LRN-01G89A-evidence.json": "930b4153aa91f67d08994f3e1f4d93b6118e33770562d0d6199f94f28f252776",
+    "docs/patches/LRN-01G88B-reviewed-identity.json": "bc17bb3b777f4cd9f7c10d13f0406b37d1cd7d11ee119562598b2192200dc307"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/01_complete_paged_scope.png": "42b5c0475e6c7d0eb309575e7654e74cba7356581d5084d4e4b49a1ff5940326",
+    ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/02_help_00.png": "3554e19a01561eb4ea0a89b1404894c8c578ede4cdca67ff3a1a2fa5ba0e535c",
+    ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/02_help_01.png": "e1c8d5a5c05522e077538891de9f3e56e9a2721e2bd2675fbbcbf36cc5c5b158",
+    ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/02_help_02.png": "d91561b73bedfe71c16d63530648a4a3ebd176adeb6f20436ec2522577563ff6",
+    ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/02_help_03.png": "7f562c1b77c29f66b231eaafc79e65801ad365a9a973421cc38fa42817fa2d55",
+    ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/03_offline_00.png": "f5589bcdbb56f2017d89c8e59d686bf6128865c27722c829dc88053afd76fd5b",
+    ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/03_offline_01.png": "862d88f342cc491001dcc456bfed84e53d0887ba9666b31d3d541eb7f4e527a2",
+    ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/03_offline_02.png": "397f23a76847e498020f9751672cb30de7df15d681fe702423d322b941c04cdd",
+    ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/04_find.png": "6169d11f790e037492b31521929fded7b532d56f82570fb6d7aec7dccdb4daab",
+    ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/05_return.png": "5865abc8297d43942c8c602a71a9133899f3c4d8618857af0b906bffbbe2ec4d",
+    ".tmp/lrn-full/g89b/captures/dark-pack-export-header/01_review.png": "75df4d0949005147f1fc17118f272be10536606ed376a5427066a7cc3f03d220",
+    ".tmp/lrn-full/g89b/captures/dark-pack-export-header/02_reading_refusal.png": "f1aa1c55f40d595b124221a09dfab3d78d86a046df9da46ea15c5d07d5f65d29",
+    ".tmp/lrn-full/g89b/captures/dark-pack-export-header/03_empty.png": "c6edb9716cdde7da5b83581c0e2dd48440c73cec883b710b3cb655eff3dbd53e",
+    ".tmp/lrn-full/g89b/captures/dark-pack-export-header/04_stale_paged.png": "6d611ec7600ad0d4e4bedaa313bb21198a7778bed17e3e43876f23e26db2b301",
+    ".tmp/lrn-full/g89b/captures/light-pack-export-guide/01_complete_paged_scope.png": "918b12999a91f0f70e95fdd9a14571845c13b52e2502bfcf3a461aad09651c7d",
+    ".tmp/lrn-full/g89b/captures/light-pack-export-guide/02_help_00.png": "781ab93d6b49b355d60c824adcfa653d55989543fe1a459e3d29f415b20a6ac1",
+    ".tmp/lrn-full/g89b/captures/light-pack-export-guide/02_help_01.png": "18fd0449388611c8054b58646f5618b76e7b79730900e7a8d33caf1dd0799419",
+    ".tmp/lrn-full/g89b/captures/light-pack-export-guide/02_help_02.png": "1781971d2b40430711cf36cc8d843ca68a1b5a4f4820d21910f80f3d7e28124d",
+    ".tmp/lrn-full/g89b/captures/light-pack-export-guide/02_help_03.png": "f5079f18a213c8241278a29adaa3bd885e35d6d78e367f99214b6193c968b562",
+    ".tmp/lrn-full/g89b/captures/light-pack-export-guide/03_offline_00.png": "5f1bb3d6764d80eb540a47f9ab2bec0c549fd9c0b408f87e5f18c75af21615cf",
+    ".tmp/lrn-full/g89b/captures/light-pack-export-guide/03_offline_01.png": "c039971bcf20eed407703fe9fa74efc28f2adf3d6630473cc7f5c8b5c1b1a24a",
+    ".tmp/lrn-full/g89b/captures/light-pack-export-guide/03_offline_02.png": "dd3e51770adb1dbe7bca39d38d4ee9024ea1754bd782c30b9ae5d5c75a39b992",
+    ".tmp/lrn-full/g89b/captures/light-pack-export-guide/04_find.png": "1b7b52a48c0626f85a1d11d25352850eb4d8e916f8dbdb66db1996aca64a6318",
+    ".tmp/lrn-full/g89b/captures/light-pack-export-guide/05_return.png": "27371bb794e465ad35a0a7b64c32c14e9c837d24296079ae6e26b6b0398c2dbe",
+    ".tmp/lrn-full/g89b/captures/light-pack-export-header/01_review.png": "abcee34f4ec65c544e9490f3c42bd5412d83a86d172b7f397a0223c99106cdd5",
+    ".tmp/lrn-full/g89b/captures/light-pack-export-header/02_reading_refusal.png": "a41c620e83a4208f48a5a688f0bdd89c89418c9071d36e6a079399a16b992a7f",
+    ".tmp/lrn-full/g89b/captures/light-pack-export-header/03_empty.png": "bb942efe13b255467494d56019419fcc1f625a186db08677031e175325f146df",
+    ".tmp/lrn-full/g89b/captures/light-pack-export-header/04_stale_paged.png": "f7a1f59055decbc4b6e54ed28eb76ba8f30109cf11ffce67e51de4ddd75dbf2d"
+  },
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Badds no planner/exporter/worker/timer. ExistingrealHelp/Library/readernote operations exercised;Asearchdrain reused via unchangedfunctions. Actual plan/export waits remainC.",
+  "untested_states": [
+    "Original exportdialog over fabricated frozenDTOs;real exact Help/F1/offlineLibrary/Find/Return and isolatednote/save only. Actualplanner/source/privacy/destination/ZIP/publication/readback/recovery/recipient/scale/AT/novice/native/package remain unqualified underC. Coreplan/export/import/destinationcalls forbidden;no actualfileexport/sharing. Import/unownedrelocation/otherownerbytes preserved. No reset,probe,Root/Reader trial,LocalOnly/retainedfixture access,deployment/push/CI;C3A/allholds unchanged;fullLRNactive."
+  ],
+  "incidental_findings": [
+    {
+      "screen": "completeexportreview and guide",
+      "severity": "reviewed",
+      "finding": "Exactguide now distinguishes completeplan/rowdetails,conservativecontentrating/privacyrights,independentnote authority and post-review destination/exportacknowledgement.",
+      "disposition": "Bbounded source wording/route resolved;actualprivacy/entry/export/recipient/novice qualification staysC."
+    }
+  ],
+  "states": [
+    {
+      "name": "Exact Help/F1/fulloffline/Find/Return,pagedscope and changedheaderstates",
+      "capture_pins": {
+        ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/01_complete_paged_scope.png": "42b5c0475e6c7d0eb309575e7654e74cba7356581d5084d4e4b49a1ff5940326",
+        ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/02_help_00.png": "3554e19a01561eb4ea0a89b1404894c8c578ede4cdca67ff3a1a2fa5ba0e535c",
+        ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/02_help_01.png": "e1c8d5a5c05522e077538891de9f3e56e9a2721e2bd2675fbbcbf36cc5c5b158",
+        ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/02_help_02.png": "d91561b73bedfe71c16d63530648a4a3ebd176adeb6f20436ec2522577563ff6",
+        ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/02_help_03.png": "7f562c1b77c29f66b231eaafc79e65801ad365a9a973421cc38fa42817fa2d55",
+        ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/03_offline_00.png": "f5589bcdbb56f2017d89c8e59d686bf6128865c27722c829dc88053afd76fd5b",
+        ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/03_offline_01.png": "862d88f342cc491001dcc456bfed84e53d0887ba9666b31d3d541eb7f4e527a2",
+        ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/03_offline_02.png": "397f23a76847e498020f9751672cb30de7df15d681fe702423d322b941c04cdd",
+        ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/04_find.png": "6169d11f790e037492b31521929fded7b532d56f82570fb6d7aec7dccdb4daab",
+        ".tmp/lrn-full/g89b/captures/dark-pack-export-guide/05_return.png": "5865abc8297d43942c8c602a71a9133899f3c4d8618857af0b906bffbbe2ec4d",
+        ".tmp/lrn-full/g89b/captures/dark-pack-export-header/01_review.png": "75df4d0949005147f1fc17118f272be10536606ed376a5427066a7cc3f03d220",
+        ".tmp/lrn-full/g89b/captures/dark-pack-export-header/02_reading_refusal.png": "f1aa1c55f40d595b124221a09dfab3d78d86a046df9da46ea15c5d07d5f65d29",
+        ".tmp/lrn-full/g89b/captures/dark-pack-export-header/03_empty.png": "c6edb9716cdde7da5b83581c0e2dd48440c73cec883b710b3cb655eff3dbd53e",
+        ".tmp/lrn-full/g89b/captures/dark-pack-export-header/04_stale_paged.png": "6d611ec7600ad0d4e4bedaa313bb21198a7778bed17e3e43876f23e26db2b301",
+        ".tmp/lrn-full/g89b/captures/light-pack-export-guide/01_complete_paged_scope.png": "918b12999a91f0f70e95fdd9a14571845c13b52e2502bfcf3a461aad09651c7d",
+        ".tmp/lrn-full/g89b/captures/light-pack-export-guide/02_help_00.png": "781ab93d6b49b355d60c824adcfa653d55989543fe1a459e3d29f415b20a6ac1",
+        ".tmp/lrn-full/g89b/captures/light-pack-export-guide/02_help_01.png": "18fd0449388611c8054b58646f5618b76e7b79730900e7a8d33caf1dd0799419",
+        ".tmp/lrn-full/g89b/captures/light-pack-export-guide/02_help_02.png": "1781971d2b40430711cf36cc8d843ca68a1b5a4f4820d21910f80f3d7e28124d",
+        ".tmp/lrn-full/g89b/captures/light-pack-export-guide/02_help_03.png": "f5079f18a213c8241278a29adaa3bd885e35d6d78e367f99214b6193c968b562",
+        ".tmp/lrn-full/g89b/captures/light-pack-export-guide/03_offline_00.png": "5f1bb3d6764d80eb540a47f9ab2bec0c549fd9c0b408f87e5f18c75af21615cf",
+        ".tmp/lrn-full/g89b/captures/light-pack-export-guide/03_offline_01.png": "c039971bcf20eed407703fe9fa74efc28f2adf3d6630473cc7f5c8b5c1b1a24a",
+        ".tmp/lrn-full/g89b/captures/light-pack-export-guide/03_offline_02.png": "dd3e51770adb1dbe7bca39d38d4ee9024ea1754bd782c30b9ae5d5c75a39b992",
+        ".tmp/lrn-full/g89b/captures/light-pack-export-guide/04_find.png": "1b7b52a48c0626f85a1d11d25352850eb4d8e916f8dbdb66db1996aca64a6318",
+        ".tmp/lrn-full/g89b/captures/light-pack-export-guide/05_return.png": "27371bb794e465ad35a0a7b64c32c14e9c837d24296079ae6e26b6b0398c2dbe",
+        ".tmp/lrn-full/g89b/captures/light-pack-export-header/01_review.png": "abcee34f4ec65c544e9490f3c42bd5412d83a86d172b7f397a0223c99106cdd5",
+        ".tmp/lrn-full/g89b/captures/light-pack-export-header/02_reading_refusal.png": "a41c620e83a4208f48a5a688f0bdd89c89418c9071d36e6a079399a16b992a7f",
+        ".tmp/lrn-full/g89b/captures/light-pack-export-header/03_empty.png": "bb942efe13b255467494d56019419fcc1f625a186db08677031e175325f146df",
+        ".tmp/lrn-full/g89b/captures/light-pack-export-header/04_stale_paged.png": "f7a1f59055decbc4b6e54ed28eb76ba8f30109cf11ffce67e51de4ddd75dbf2d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "28dark/light sourceframes within1080p;original1080x680review and stockreaders",
+      "answers": {
+        "purpose": "Review the complete portableSystemKnowledge pack and its displayed content/rule consequences before approval.",
+        "terms": "Exactguide distinguishes complete portablepack from image/model/setup archives;rowdetails from selectedexport;contentrating from privacy/sharingrights;approval from destination/exportacknowledgement.",
+        "next_action": "Inspect fullscope/rowdetails,read Help/F1/offline guide and Find/Return,then deliberately approve completecurrentreview or Cancel afterreading.",
+        "consequences": "Accepted dialog approves the complete original plan;no file is written here. Parent/core retains source/destination/privacy authority.",
+        "progress": "No new delayedoperation;stockrowfetch is bounded. Actual pack planning/export waits untested.",
+        "completion": "Paging/selection/details/completeplan remain exact through reading;one deliberateAccepted result tested with nofile creation.",
+        "recovery": "Stale/empty/blocked Exportdisabled;Cancel reopens fresh review path. Readingerror/refusal names deliberate retry;stale notice survivespaging.",
+        "primary_action": "Original blue ExportPack at bottomright with Cancel;disabled for blocked/empty/stale.",
+        "action_placement": "Complete summary/boundary above table,plaintext selecteddetail and status,then fixed original actions.",
+        "action_label_outcome": "ExportPack requests next parent-owned action;rowselection does not choose a smaller pack.",
+        "action_reason": "Review complete proposed portable content/consequences before approving export.",
+        "secondary_distinction": "LoadMore and rowselection inspect only;Feedback secondary;Cancel never requests export.",
+        "keyboard_scaling": "Real rowclick/LoadMore/Escape,notes/search routes tested within1080p;AT/fullscale/native unqualified.",
+        "visual_clutter": "One secondaryHelp atheading;originaltable/details/status and fixedExport/Cancel actions retained. Fullguide scroll and two-line offline title are legible,unclipped in both themes."
+      },
+      "first_run_semantics": "Exactgoal-led guide over fabricatedplans;actualsource/planner/destination/ZIP path not executed.",
+      "verdict": "partial",
+      "confusions": [
+        "Actualentry/privacy/ZIP/recipient/recovery,accessibility and independent novice/native/package acceptance remain unqualified."
+      ]
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g89b/execution.json": "4793530c9213d9e58abf76c114eb61a32c43db8b597c4ba053c5a5f09bc8b156"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "12passingchecks/28inspectedframes qualify exactsourceguide only;actualC/privacy/novice/native/package incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G89B-evidence.json": "cfa6781dcbdf134dcfb20110e884cb0a27804e92dfbbbce79bb01be5806260ac"
+    },
+    "reviewed_pins_sha256": "020c3ffb25cc0a7073d220970bbb048de5817b039b05bd6363e098f7d382d9d1"
+  }
+}

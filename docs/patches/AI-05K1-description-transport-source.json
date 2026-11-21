@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "id": "AI-05K1",
+  "parent": "AI-05",
+  "phase": "Bounded source implementation/evaluation complete",
+  "public_commit": "12acc83b8eaf1c2cf53e962f146cdedf08b3d049",
+  "branch": "codex/lmstudio-description-transport",
+  "base": "7643f8efdc57bca12a452cabf51b2f275a27074f",
+  "owned_files": [
+    "core/lmstudio_description_transport.py",
+    "tests/test_lmstudio_description_transport.py",
+    "tests/test_lmstudio_description_transport_loopback.py",
+    "public-source.json",
+    "SOURCE_DELIVERY_SUPPLEMENT.md"
+  ],
+  "implementation": {
+    "route": "POST /api/v1/chat",
+    "body": "Constructed internally through unchangedJ1codec;no caller rawbody/headers/route input.",
+    "connection": "One fresh stockHTTPConnection with guarded connect;numeric loopback only,no retry/redirect/proxy/reconnect.",
+    "failure": "Stable content-free code,not_sent beforePOSTattempt,outcome_unknown afterattempt;cleanupfailure distinct and primarycode preserved.",
+    "cleanup": "Owned watcher/timer joined,response/connection/duplicate/directsocket closed before success;no external generation or GPU stop claim.",
+    "credentials": "Optional request-local token only;fixed headers,debug disabled,no persistence or secret-echo failure."
+  },
+  "test_identity": {
+    "distinct_passed_cases": 53,
+    "injected_cases": 46,
+    "actual_loopback_cases": 7,
+    "skipped": 0,
+    "unchanged_reused_owners": {
+      "core/lmstudio_description.py": "9c660232da666146839e386398cd178307a22220e8f9edce42f56bc014f8c101",
+      "core/lmstudio_transport.py": "d43bb2195d528c211ea96943b859ca27022f329aabf6c08724c03bbec708dd3e",
+      "core/generation_transport.py": "01476539bcb96bcbe488fbf5c46f42783f3410bcddd7db5bb43c8ee47d17bbd3"
+    },
+    "owned_source_pins": {
+      "core/lmstudio_description_transport.py": "d6ab33ebe44f117d5472c36b0a9ca40775476ea976cd3368350a5809aec0c6fd",
+      "tests/test_lmstudio_description_transport.py": "e9eadc4aa8b06e3d5864c6dc2a0d61c3e8ae8b917b34d5d93bdbb1c50a5d163e",
+      "tests/test_lmstudio_description_transport_loopback.py": "624900a7aa9dfee589e5989256cf8e7d28a5169f2b467d96478949f9e150371d"
+    }
+  },
+  "stock_public_checks": {
+    "inventory_findings": [],
+    "privacy_findings": [],
+    "selected_members": 885,
+    "additional_members": 3,
+    "new_version_or_binary": false
+  },
+  "loopback_evidence": {
+    "cases": [
+      {
+        "case": "test_exact_stock_post_and_no_second_connection[ipv4]",
+        "connections": 1,
+        "post_requests": 1,
+        "server_retired": true,
+        "client_workers_and_sockets_settled": true,
+        "evidence": "Passing exact pinned test asserts actual fixture counts and retirement;counts derived from these assertions,not additional telemetry or a rerun."
+      },
+      {
+        "case": "test_exact_stock_post_and_no_second_connection[ipv6]",
+        "connections": 1,
+        "post_requests": 1,
+        "server_retired": true,
+        "client_workers_and_sockets_settled": true,
+        "evidence": "Passing exact pinned test asserts actual fixture counts and retirement;counts derived from these assertions,not additional telemetry or a rerun."
+      },
+      {
+        "case": "test_received_body_disconnect_or_redirect_never_replays[disconnect-transport_unavailable]",
+        "connections": 1,
+        "post_requests": 1,
+        "server_retired": true,
+        "client_workers_and_sockets_settled": true,
+        "evidence": "Passing exact pinned test asserts actual fixture counts and retirement;counts derived from these assertions,not additional telemetry or a rerun."
+      },
+      {
+        "case": "test_received_body_disconnect_or_redirect_never_replays[redirect-redirect_refused]",
+        "connections": 1,
+        "post_requests": 1,
+        "server_retired": true,
+        "client_workers_and_sockets_settled": true,
+        "evidence": "Passing exact pinned test asserts actual fixture counts and retirement;counts derived from these assertions,not additional telemetry or a rerun."
+      },
+      {
+        "case": "test_stock_pending_io_cancellation_and_budgets[cancel]",
+        "connections": 1,
+        "post_requests": 1,
+        "server_retired": true,
+        "client_workers_and_sockets_settled": true,
+        "evidence": "Passing exact pinned test asserts actual fixture counts and retirement;counts derived from these assertions,not additional telemetry or a rerun."
+      },
+      {
+        "case": "test_stock_pending_io_cancellation_and_budgets[trickle]",
+        "connections": 1,
+        "post_requests": 1,
+        "server_retired": true,
+        "client_workers_and_sockets_settled": true,
+        "evidence": "Passing exact pinned test asserts actual fixture counts and retirement;counts derived from these assertions,not additional telemetry or a rerun."
+      },
+      {
+        "case": "test_stock_pending_io_cancellation_and_budgets[io]",
+        "connections": 1,
+        "post_requests": 1,
+        "server_retired": true,
+        "client_workers_and_sockets_settled": true,
+        "evidence": "Passing exact pinned test asserts actual fixture counts and retirement;counts derived from these assertions,not additional telemetry or a rerun."
+      }
+    ],
+    "ipv4_and_ipv6_qualified": true,
+    "actual_lmstudio_or_model_contact": false
+  },
+  "public_readback": {
+    "commit": "12acc83b8eaf1c2cf53e962f146cdedf08b3d049",
+    "branch": "codex/lmstudio-description-transport",
+    "files": [
+      {
+        "path": "core/lmstudio_description_transport.py",
+        "blob": "55c9779734be58a0341d3edb5772777cf9c4be68",
+        "sha256": "d6ab33ebe44f117d5472c36b0a9ca40775476ea976cd3368350a5809aec0c6fd",
+        "exact_anonymous_readback": true
+      },
+      {
+        "path": "tests/test_lmstudio_description_transport.py",
+        "blob": "547b1b08aff9e8d63b40ce0cce8715bbea4f641e",
+        "sha256": "e9eadc4aa8b06e3d5864c6dc2a0d61c3e8ae8b917b34d5d93bdbb1c50a5d163e",
+        "exact_anonymous_readback": true
+      },
+      {
+        "path": "tests/test_lmstudio_description_transport_loopback.py",
+        "blob": "cb710428d5535ccba1fa8ec59167d3d879ec7121",
+        "sha256": "624900a7aa9dfee589e5989256cf8e7d28a5169f2b467d96478949f9e150371d",
+        "exact_anonymous_readback": true
+      },
+      {
+        "path": "public-source.json",
+        "blob": "8be6ebdcc9285e8d96d9909095c15853f55548de",
+        "sha256": "59adb5c36f66f909a16439e3e1c6a562e3ce6e867af815abc50d377cff699764",
+        "exact_anonymous_readback": true
+      },
+      {
+        "path": "SOURCE_DELIVERY_SUPPLEMENT.md",
+        "blob": "170547463a2c7547348286dba4b44a26a0f6d323",
+        "sha256": "130505f3e8d6c59d265ed8def3d937cc29c0d1d1b677de2bcb437fa8f4bc2c1f",
+        "exact_anonymous_readback": true
+      }
+    ],
+    "ci": {
+      "check_runs": 0,
+      "workflow_runs": 0,
+      "checks": [],
+      "runs": [],
+      "no_attached_ci_is_not_pass": true
+    }
+  },
+  "final_evaluation": {
+    "distinct_passed_cases": 53,
+    "injected": 46,
+    "actual_stock_loopback": 7,
+    "ipv4_and_ipv6": true,
+    "skipped": 0,
+    "initial_failures": 0,
+    "passing_campaigns_repeated": false
+  },
+  "maps": "Public component checkout has no private navigation map;no private app service,entrypoint or ownership adopted.",
+  "delivery": {
+    "route": "collectigen.media-organizer",
+    "new_binary_or_version": false,
+    "current_shipped": "0.6.0-alpha.1",
+    "current_package_contains_change": false,
+    "actual_provider_consumer": false,
+    "remaining": "Actualserver/version/JIT admission,image preparation and existing InterrogationResult/job/evidence review integration;then existing Organizer signed package/update delivery."
+  },
+  "actual_lmstudio_server_model_or_user_data_access": false,
+  "C3A_Root_Reader_or_retained_fixture_boundary_changed": false,
+  "ci": "No attached workflow or check runs;not a CI pass.",
+  "next_action": "Bound the existing InterrogationResult/review consumer and exact image-preparation ownership for the completed codec/client. Preserve actualserver/JIT/model policy before any actual inference;do not repeat passing transport/package campaigns.",
+  "product_fit": "Supply one attributable description request without duplicate inference after uncertain IO,while retaining external runtime ownership and existing review authority.",
+  "evidence_pins": {
+    "FROZEN_PLAN.json": "4218a0ea3f1809836a8516f4336b40537f59621ee4fcd7209fddee919ae1789f",
+    "CHECK_PLAN.json": "27bf9e432985a4abb417645ba18802f2141a26bd59ff7e9c0296981c124b21cb",
+    "FINAL_INITIAL.xml": "1dc0ab5f8d80dfb2c1f65c1f48cd11a6f58b5303c411389959b9ff3140a5766c",
+    "FINAL_INITIAL.log": "ed06e2a3a0a7382729b302adcf6a6ac2f0941d6117e460ca0e32b4d487ec2810",
+    "SOURCE_TEST_IDENTITY.json": "5c76191d30e0f714453dae2ca2f4eafb28f775de7acd174e701b021a495fc276",
+    "LOOPBACK_ASSERTION_LEDGER.json": "e45be7e8ffc795e9c23f1b6f37915b21fc25d28192dae744c09d252435b8ee48",
+    "FINAL_PUBLIC_CHECKS.json": "8447319accaec49da1d9f5e7e20f4e0d3458103e72c2b704b0c56a3f5601dd32",
+    "PUBLIC_READBACK_AND_CI.json": "6ac66384eb8d6651d7bf772e94dcd8a3c20a044e719d1bfe305a9783e5321f89"
+  }
+}

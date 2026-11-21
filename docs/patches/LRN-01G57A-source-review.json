@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "journey_id": "setup-export-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/generation_saved_work_dialog.py": "f7a9cd482080a19fd4bda17ace36fac53b715563fc22278181f33c999f3c556c",
+    "qt_app/help_content.py": "dce89fe8357d2b19c5182a353f84082f73e01fe02b91838452ea385efd3a8ba0",
+    "qt_app/learning_help_search.py": "f70edcc8babfbc83ce495115df149b8dbef667a128450394fc0756bc3d4d94ac",
+    "resources/learning/bundled_topics.json": "e07b772eb0415f2912c76dcbc6cf785a6a149bd6cb3e50a4dedb10b5f942352e",
+    "tests/test_learning_category_base_discovery_ui.py": "dae6f5d2a60ebe48ea05d36039aa48fdf28a1855cf1b52f022f004ed69a9c69a",
+    "tests/test_learning_character_tag_links_ui.py": "bbc7d7e47c898db0cb08f7b20c78eda400fa007671edfeb2951f7b5ed72afc3f",
+    "tests/test_learning_collections_ui.py": "245e6d4fe4cf85c47de23f31213508bc0795f2a65c7444e8be2890f4b10e0877",
+    "tests/test_learning_command_search_ui.py": "b584e68dff0b8870596c2be99a588adec39a0b8dc6ef6ce249ffbbf468112a04",
+    "tests/test_learning_component_management_ui.py": "2e9b63e4cca7b4e64d738a90833d835a80ed66910054c64a65b9a6f08fc45d8f",
+    "tests/test_learning_conflict_authoring_ui.py": "569ef52bd1531ff246ce8195c97fa16c45cc131b88a5c80bef99a28579379d03",
+    "tests/test_learning_conflict_review_ui.py": "4f9461d3f54faefd84ac49f5314fc386ab426f1a65c4bf483aa1235c54193765",
+    "tests/test_learning_default_overrides_ui.py": "3cf2433c786dc8803723d6974b8612851da8995baff130485b0d7517f2a8d73b",
+    "tests/test_learning_distinct_history_ui.py": "6d6d6ca45358e08065998900ca8e94ab4ce62c94561f9ac8bfad7096f7e6917a",
+    "tests/test_learning_duplicate_review_ui.py": "239bf7086bd543eaa3a078c45fdfe2a0829e26edc463ee1b5e4dec3fee8ae5a5",
+    "tests/test_learning_external_evidence_import_ui.py": "fdabb93b9edaf147b8be1dce075fb3e0a64ee61b3e50deaa9892bc830a719fe9",
+    "tests/test_learning_feedback_archive_ui.py": "f7e5607eecdbd7e2610902ac0e4f466b6df9ead00448966ae8130c46593df1ec",
+    "tests/test_learning_feedback_report_ui.py": "7048afa5687d446f9befa6803915725cb7ff5c132167b153b1d155d122d78ad9",
+    "tests/test_learning_folder_locations_ui.py": "a86d20d5979f6da89a48be294e62ea3145c42490e7800748eca8bed935b557ba",
+    "tests/test_learning_gallery_options_ui.py": "77a00175f994c27684e4f560dd94fb2a6714fa28b54b6e60ad9d30e8c153995f",
+    "tests/test_learning_generation_alternatives_ui.py": "faba5ba3d88750b61cda6736b85b5d739ab507624905a0363f658d50ed40d110",
+    "tests/test_learning_image_finishing_ui.py": "618f7a22edeb1a176cea2643c45e6b355c3a92560536b44325fb7f44d3d85836",
+    "tests/test_learning_image_request_ui.py": "07d9d30605c9d639f4729636597a7389a7e92e2cc2b5f3453a451e69f23c225a",
+    "tests/test_learning_image_tag_maintenance_ui.py": "018fe6a10ac44c42ef04013d01050951379050558e83f3e207cde76ffa4cf79b",
+    "tests/test_learning_preflight_ui.py": "7617da1034d8fbad69adff169a8307fc3e3efa9b04dbf8bd86add08d19d69621",
+    "tests/test_learning_projection_batch_ui.py": "46d933ba632fac2e40c794098a1b5265410eaa7779ab4cc9cfdb6224237ad207",
+    "tests/test_learning_projection_repair_ui.py": "6281829bfa123b4e3f68f80327015f9e3f71c5a1545db4a96031aa521a47e53a",
+    "tests/test_learning_related_topic_repair_ui.py": "0e76818ff4b658ce5097a1146e04261d34b5a5c16d7d243dca379338c4e370de",
+    "tests/test_learning_related_updates_ui.py": "f1dd8876c0b0322c3bf6d7cb542e5f34543699124a5810e51a10ffde5da15a5f",
+    "tests/test_learning_remembered_exceptions_ui.py": "790f336db4cec3d27d36d9c683e664510a284b85cda2470e25279d8048d6260a",
+    "tests/test_learning_remix_mask_ui.py": "5e53dfec576ab7bd523fb5b512732d57bf7a67928335ef4d888897a6051ccc3d",
+    "tests/test_learning_saved_text_copy_ui.py": "7d335a556d6dc813629f62ab19d5c30d736f2d02880551cccbb66482cd38bbd1",
+    "tests/test_learning_setup_review_ui.py": "c9e8dbe48c538a7fb0aa2c53e8c113ed87c44f8629033534dbd8739e39c4d416",
+    "tests/test_learning_source_example_ui.py": "5dc2aa739110fb4c673c59ac07bdce406bdc2ffd5b4312ac3dc75414968b5c50",
+    "tests/test_learning_training_profile_manager_ui.py": "937c2e941c3cfa9e6b47dbed17fb2299b8f772d5063f320d4b264b064838e3a1",
+    "tests/test_learning_training_txt_profile_ui.py": "036c13f8cba0892a04fbbd00ca374f3a24150bc7acbc747d3ced9889cb04a86c",
+    "tests/test_learning_wd_setup_choice_ui.py": "36b344cd4780f1eb4f65d653b06d7a3c69551e45cc91f9a5ccfbe4d21534dd49",
+    "tests/test_learning_setup_export_review_ui.py": "ddfe248c0d18db294a68c53751f9b2ea23b3cd72485937737efd241b3d5e707e",
+    "core/generation_saved_work.py": "5206cdb7c2e0e0f63ea8422f488c9de5810bae620bdceb4b12db1521b7a30cb5",
+    "core/swarm_setup_file_import.py": "acec2b5de36637cb5cbdeac911cb70e9b929b2e23e5e65b90e091597a4ce02fc",
+    "tests/test_generation_saved_work_ui.py": "7f575f8a05afb973adc44d433431ab88b63e831964cee0f1cd35a70c9bedae96",
+    "tests/test_generation_saved_work.py": "8998e50f07cd2e44162c21ff10c4286683784638cb02d08acc2d3a019ddde8ea",
+    "tests/test_swarm_setup_file_import.py": "2b91e824b99affc331c0cf1bb784cf0ec46da593d1f9b65b88822bcab5eba6ef",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "docs/LEARNING_CONTEXT_CURRENT_RECONCILIATION.json": "69ac98613ebd4c3f9fac64b4860992a871c07def75007abdf1a289537f15ac64",
+    "docs/GENERATION_EXPLORATION_IMPLEMENTATION.md": "2bf3a2925e44a0fcb1f181bd131fdd7207dd0bbb902cd3cf959099c75ba8becb",
+    "core/generation_recipes.py": "493fe03063913913ae3e6876ff5f567d9b4b2a751808194fa9dbed08cd50f818",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    ".tmp/lrn-full/g57a/capture.py": "18cdb364c50105ae60413d5473372819bc7defeee07a9d30f1429cf129a1732e"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "setup-export-guide-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-guide/01_default_no_prompt_sharing.png": "0415231e431f601def21255dd0d200c7db4e5eaaabb4b9ebfb980b2eaf171716",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-guide/02_exact_swarm_prompt_opt_in.png": "5d3254f8abc0b062add42777c3054b1bbf8ac397307160cc0f5231ed3959b150",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-guide/03_help_00.png": "a44d093be62670666fd5e21469a81faa640e90374072cbcf9d8af339e30233c8",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-guide/03_help_01.png": "b89308a6da6ac7e5302b2b10341368d0672180f536ac08f476f0f4711f71dad6",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-guide/03_help_02.png": "4bcb0346eaded59545f932bd4672610c234591663931460c16730851325a5d0c",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-guide/03_help_03.png": "7831deb751578db4dbcc1af084490c27540f9da293f559a19ba9c21b80138b38",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-guide/03_help_04.png": "812d30297875d09e6b298d04245991d9deab0174ffe5612d4307df864da87fa2",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-guide/04_reader_00.png": "2f89595d1dd17daec72a0a02efe5a3f83fb96cac07ff4990ab3f83ac7c1ed90f",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-guide/04_reader_01.png": "74f3f86421b13e5cacbc5538f2df619817117a0497567c772b58567921a781af",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-guide/04_reader_02.png": "6f845bc3b96a147987e7ff06402afc5e3a7f40c9a85f878a1ac5787013bc3cc8",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-guide/04_reader_03.png": "533685eb5bbb1d24688bfe3b775c76a3e84191017ae2152c7d4811993e7dc779",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-guide/04_reader_04.png": "0b078a0b4465e9f997b3d9192b5e75f2f7fbddfa09abe385b1dbc5acd4562ad4",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-guide/04_reader_05.png": "78b1f52f9918708a72fcb1279e2d183c2b133cece1df0b12956790c14cde51f4",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-guide/04_reader_06.png": "59a0819eeeda9f2eee3b181d30ba403458eda7124424eb949012a05544bce6c9",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-guide/04_reader_07.png": "e7b82036273821308dc5a60ae31166158ddf3313900bcaa13261f7ca30a5b9ac",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-guide/04_reader_08.png": "e4dafb8d9f5fe8152c7a65db4f5ff3a1206e4add33ca1fcd136bd4de12c4ebfd",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-guide/01_default_no_prompt_sharing.png": "0582279fb50fe7cdf8b313871c06dff28eaec3c421067c768bbb8ffa026529cd",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-guide/02_exact_swarm_prompt_opt_in.png": "91bd3900ee8f94551d5de428ecd01e3842ace07d30dba101d0c3ae70259c5f97",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-guide/03_help_00.png": "aa54dbeb7925495bf8ba5e8c99af886c7820e2df0c48cd8bc95c0bd3c79f3682",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-guide/03_help_01.png": "47e5ab628e3f554f96a4f24b0f77896abb417d1136e13f11c8f4ea8fc92a45ea",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-guide/03_help_02.png": "c927abd6ad5c25f38f763593dfa4218b91d56be96ae4c87c23b4f27de0ac8e62",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-guide/03_help_03.png": "2578b7a01dd5dffc7f9eaff09aae117221ded7c4ee6b7471cdea273061e8b954",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-guide/03_help_04.png": "032e8c986979a3b5e30b201c4bbe4e1661d7941e01348ced9ebe07962b94ebd9",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-guide/04_reader_00.png": "d35154205861a133e3bc545e451422123330b837ecf89874a17bc77790f16238",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-guide/04_reader_01.png": "3692dd06157d4645783df42ac45666179033aafacc2e525f86b52ef409a98b4d",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-guide/04_reader_02.png": "b18bc2d27572750eb04f0d417758e3da7985e58d88d069b36dc299c2eebc91de",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-guide/04_reader_03.png": "a1bb3391f5eb4c51e658cfaf19d42d67e597a985943f46650f50c442db595997",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-guide/04_reader_04.png": "4e198730a2b5cfd08d9c6b61b82be1e2032193d542bde4e9b3e1dffd3ff4685b",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-guide/04_reader_05.png": "382c782789c3bbd6d6f9e9b0773cea0c60265f36ffab2a890729ae3d1ed6f2d4",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-guide/04_reader_06.png": "417c52fe64999cfb0166c6df9298430921623166882da7fba1ed21693c3b0631",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-guide/04_reader_07.png": "346f792657f4e10f26e92312a0f6f4ce96c35cef304664fb7a17fe33e99aaf05",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-guide/04_reader_08.png": "25c65c8fcfb519ebe4fe5704d1abcddc5b4f7f1a1a7ced70b88ba51758d76c4c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Review exported content and sharing before a separate filename choice.",
+        "terms": "Prompt opt-in,native versus qualified Swarm subset,exact JSON and preview versus publication explained.",
+        "next_action": "Choose format and prompt inclusion,inspect content,finish reading then Choose New Export File or Cancel.",
+        "consequences": "Accept returns preview result only;no file/job/recipe mutation here. Saved setup and later publication stay separate.",
+        "progress": "Held Help search shows local scope,Elapsed1s and unknown-total activity;cancel/drain,no replay. Actual publication progress untested.",
+        "completion": "Visible accept/cancel emits only the expected result after note settlement and explicit retry;no actual picker/writer called.",
+        "recovery": "Failed note preserves review;Save Note/readback then explicit retry. Unsupported Swarm format disables continuation;native selection restores valid preview.",
+        "primary_action": "Choose New Export File is primary and names the next filename decision,not completed export.",
+        "action_placement": "Secondary Help beside recipe heading;format/prompt/table/JSON disclosure/status and bottom action rail retained.",
+        "action_label_outcome": "Choose New Export File continues to parent;Cancel leaves setup unchanged. Inspect Exported JSON reveals projected content.",
+        "action_reason": "Invalid/unsupported format displays reason and disables continuation;prompt inclusion is deliberate.",
+        "secondary_distinction": "Format,prompt and disclosure edits remain independent of reading;stock done protects completion without rewriting the writer.",
+        "keyboard_scaling": "F1,keyboard format/prompt choices,Find,scroll and Return at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;general scaling/novice acceptance open.",
+        "visual_clutter": "One secondary Help fits unchanged review layout. Shared Library short preview/reader viewport remains UI-06/full-H;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real export preview with canonical synthetic manual recipe and isolated profile;actual browser/read/write/picker functions forbidden. Accepted modal result only,not publication.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry/actual publication/receiver/native/package/novice evidence incomplete;existing shared Library density retained."
+      ]
+    },
+    {
+      "name": "setup-export-accept-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-accept/01_failed_note_holds_result.png": "1fdc97b8edc286baa9b914c28bbf17972e32d90df4999a100e15db98bdbefa1f",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-accept/02_deliberate_retry_ready.png": "459cab0e93d64f9169cb94e47a634db1c5f334d809286d7848cad307d12f7af6",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-accept/01_failed_note_holds_result.png": "43ee6d8d58ffa30b0abfcbb298e931725c82a69e7a6db8f2e2763d4d2403ae64",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-accept/02_deliberate_retry_ready.png": "cd01102a8f501d339d613b30566351333c2b0522f032150200e892bbd2b814c0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Review exported content and sharing before a separate filename choice.",
+        "terms": "Prompt opt-in,native versus qualified Swarm subset,exact JSON and preview versus publication explained.",
+        "next_action": "Choose format and prompt inclusion,inspect content,finish reading then Choose New Export File or Cancel.",
+        "consequences": "Accept returns preview result only;no file/job/recipe mutation here. Saved setup and later publication stay separate.",
+        "progress": "Held Help search shows local scope,Elapsed1s and unknown-total activity;cancel/drain,no replay. Actual publication progress untested.",
+        "completion": "Visible accept/cancel emits only the expected result after note settlement and explicit retry;no actual picker/writer called.",
+        "recovery": "Failed note preserves review;Save Note/readback then explicit retry. Unsupported Swarm format disables continuation;native selection restores valid preview.",
+        "primary_action": "Choose New Export File is primary and names the next filename decision,not completed export.",
+        "action_placement": "Secondary Help beside recipe heading;format/prompt/table/JSON disclosure/status and bottom action rail retained.",
+        "action_label_outcome": "Choose New Export File continues to parent;Cancel leaves setup unchanged. Inspect Exported JSON reveals projected content.",
+        "action_reason": "Invalid/unsupported format displays reason and disables continuation;prompt inclusion is deliberate.",
+        "secondary_distinction": "Format,prompt and disclosure edits remain independent of reading;stock done protects completion without rewriting the writer.",
+        "keyboard_scaling": "F1,keyboard format/prompt choices,Find,scroll and Return at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;general scaling/novice acceptance open.",
+        "visual_clutter": "One secondary Help fits unchanged review layout. Shared Library short preview/reader viewport remains UI-06/full-H;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real export preview with canonical synthetic manual recipe and isolated profile;actual browser/read/write/picker functions forbidden. Accepted modal result only,not publication.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry/actual publication/receiver/native/package/novice evidence incomplete;existing shared Library density retained."
+      ]
+    },
+    {
+      "name": "setup-export-cancel-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-cancel/01_failed_note_holds_result.png": "1fdc97b8edc286baa9b914c28bbf17972e32d90df4999a100e15db98bdbefa1f",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-cancel/02_deliberate_retry_ready.png": "9f0080bf483980347a28109eba5de3f5b18dc2377eb208fa87ee24c36d5ed37a",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-cancel/01_failed_note_holds_result.png": "43ee6d8d58ffa30b0abfcbb298e931725c82a69e7a6db8f2e2763d4d2403ae64",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-cancel/02_deliberate_retry_ready.png": "f104e9522d484835c61b54312ae351ec92564c2f662f105e0499dd42829c229a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Review exported content and sharing before a separate filename choice.",
+        "terms": "Prompt opt-in,native versus qualified Swarm subset,exact JSON and preview versus publication explained.",
+        "next_action": "Choose format and prompt inclusion,inspect content,finish reading then Choose New Export File or Cancel.",
+        "consequences": "Accept returns preview result only;no file/job/recipe mutation here. Saved setup and later publication stay separate.",
+        "progress": "Held Help search shows local scope,Elapsed1s and unknown-total activity;cancel/drain,no replay. Actual publication progress untested.",
+        "completion": "Visible accept/cancel emits only the expected result after note settlement and explicit retry;no actual picker/writer called.",
+        "recovery": "Failed note preserves review;Save Note/readback then explicit retry. Unsupported Swarm format disables continuation;native selection restores valid preview.",
+        "primary_action": "Choose New Export File is primary and names the next filename decision,not completed export.",
+        "action_placement": "Secondary Help beside recipe heading;format/prompt/table/JSON disclosure/status and bottom action rail retained.",
+        "action_label_outcome": "Choose New Export File continues to parent;Cancel leaves setup unchanged. Inspect Exported JSON reveals projected content.",
+        "action_reason": "Invalid/unsupported format displays reason and disables continuation;prompt inclusion is deliberate.",
+        "secondary_distinction": "Format,prompt and disclosure edits remain independent of reading;stock done protects completion without rewriting the writer.",
+        "keyboard_scaling": "F1,keyboard format/prompt choices,Find,scroll and Return at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;general scaling/novice acceptance open.",
+        "visual_clutter": "One secondary Help fits unchanged review layout. Shared Library short preview/reader viewport remains UI-06/full-H;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real export preview with canonical synthetic manual recipe and isolated profile;actual browser/read/write/picker functions forbidden. Accepted modal result only,not publication.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry/actual publication/receiver/native/package/novice evidence incomplete;existing shared Library density retained."
+      ]
+    },
+    {
+      "name": "setup-export-search-accept-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-search-accept/01_waiting_search.png": "1e47e3ca6042050b2757e291b909343f7b8a68ddb258edbd6301063851483af0",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-search-accept/02_deliberate_retry_ready.png": "4db04a64e97eb2305d6fb49052a97bf0ef006f651622d3363f42f19b8c91abc4",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-search-accept/01_waiting_search.png": "0fb6aaceb53bbdfdfa5f7a1eb81617eccd1c4778e250eac3bfcc8d9a69a6fc5c",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-search-accept/02_deliberate_retry_ready.png": "d5b81fd6dc0cb0224c9f250ff7f28132636c9e4c26db84d38fcba339632a5bc4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Review exported content and sharing before a separate filename choice.",
+        "terms": "Prompt opt-in,native versus qualified Swarm subset,exact JSON and preview versus publication explained.",
+        "next_action": "Choose format and prompt inclusion,inspect content,finish reading then Choose New Export File or Cancel.",
+        "consequences": "Accept returns preview result only;no file/job/recipe mutation here. Saved setup and later publication stay separate.",
+        "progress": "Held Help search shows local scope,Elapsed1s and unknown-total activity;cancel/drain,no replay. Actual publication progress untested.",
+        "completion": "Visible accept/cancel emits only the expected result after note settlement and explicit retry;no actual picker/writer called.",
+        "recovery": "Failed note preserves review;Save Note/readback then explicit retry. Unsupported Swarm format disables continuation;native selection restores valid preview.",
+        "primary_action": "Choose New Export File is primary and names the next filename decision,not completed export.",
+        "action_placement": "Secondary Help beside recipe heading;format/prompt/table/JSON disclosure/status and bottom action rail retained.",
+        "action_label_outcome": "Choose New Export File continues to parent;Cancel leaves setup unchanged. Inspect Exported JSON reveals projected content.",
+        "action_reason": "Invalid/unsupported format displays reason and disables continuation;prompt inclusion is deliberate.",
+        "secondary_distinction": "Format,prompt and disclosure edits remain independent of reading;stock done protects completion without rewriting the writer.",
+        "keyboard_scaling": "F1,keyboard format/prompt choices,Find,scroll and Return at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;general scaling/novice acceptance open.",
+        "visual_clutter": "One secondary Help fits unchanged review layout. Shared Library short preview/reader viewport remains UI-06/full-H;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real export preview with canonical synthetic manual recipe and isolated profile;actual browser/read/write/picker functions forbidden. Accepted modal result only,not publication.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry/actual publication/receiver/native/package/novice evidence incomplete;existing shared Library density retained."
+      ]
+    },
+    {
+      "name": "setup-export-search-cancel-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-search-cancel/01_waiting_search.png": "1e47e3ca6042050b2757e291b909343f7b8a68ddb258edbd6301063851483af0",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-search-cancel/02_deliberate_retry_ready.png": "d7254d99caf11fc6704a8588bddc8e3b5a27fe527bc95fdcd4ad93e33aa1ba37",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-search-cancel/01_waiting_search.png": "878b65126481ae5eb28ce5e11f67825a149b92fd8548a4adcd1e67b26c69184f",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-search-cancel/02_deliberate_retry_ready.png": "35f61d8d7b749bf62562d34379a4c0b996517f1db173050cffb0b451a9b4d520"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Review exported content and sharing before a separate filename choice.",
+        "terms": "Prompt opt-in,native versus qualified Swarm subset,exact JSON and preview versus publication explained.",
+        "next_action": "Choose format and prompt inclusion,inspect content,finish reading then Choose New Export File or Cancel.",
+        "consequences": "Accept returns preview result only;no file/job/recipe mutation here. Saved setup and later publication stay separate.",
+        "progress": "Held Help search shows local scope,Elapsed1s and unknown-total activity;cancel/drain,no replay. Actual publication progress untested.",
+        "completion": "Visible accept/cancel emits only the expected result after note settlement and explicit retry;no actual picker/writer called.",
+        "recovery": "Failed note preserves review;Save Note/readback then explicit retry. Unsupported Swarm format disables continuation;native selection restores valid preview.",
+        "primary_action": "Choose New Export File is primary and names the next filename decision,not completed export.",
+        "action_placement": "Secondary Help beside recipe heading;format/prompt/table/JSON disclosure/status and bottom action rail retained.",
+        "action_label_outcome": "Choose New Export File continues to parent;Cancel leaves setup unchanged. Inspect Exported JSON reveals projected content.",
+        "action_reason": "Invalid/unsupported format displays reason and disables continuation;prompt inclusion is deliberate.",
+        "secondary_distinction": "Format,prompt and disclosure edits remain independent of reading;stock done protects completion without rewriting the writer.",
+        "keyboard_scaling": "F1,keyboard format/prompt choices,Find,scroll and Return at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;general scaling/novice acceptance open.",
+        "visual_clutter": "One secondary Help fits unchanged review layout. Shared Library short preview/reader viewport remains UI-06/full-H;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real export preview with canonical synthetic manual recipe and isolated profile;actual browser/read/write/picker functions forbidden. Accepted modal result only,not publication.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry/actual publication/receiver/native/package/novice evidence incomplete;existing shared Library density retained."
+      ]
+    },
+    {
+      "name": "setup-export-format-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-format/01_unsupported_swarm_held.png": "d60a67acd992823051e2c32d5539fcd2a67c0efe0263e1a0d373d6e93f956603",
+        ".tmp/lrn-full/g57a/visual01/captures/dark-setup-export-format/02_native_recovery.png": "a7dcc9efed4dfaa98713e5421acba98bf7910ed480383d151b79fb5ae725628f",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-format/01_unsupported_swarm_held.png": "b7426d8f427a34bc13b39b61bc3e0ee4f0f6dace67d17c1561af687b8402f19a",
+        ".tmp/lrn-full/g57a/visual01/captures/light-setup-export-format/02_native_recovery.png": "9f7a872eec821d53082bf0397e50b51460ad09d8331baf5cd570b87202986131"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Review exported content and sharing before a separate filename choice.",
+        "terms": "Prompt opt-in,native versus qualified Swarm subset,exact JSON and preview versus publication explained.",
+        "next_action": "Choose format and prompt inclusion,inspect content,finish reading then Choose New Export File or Cancel.",
+        "consequences": "Accept returns preview result only;no file/job/recipe mutation here. Saved setup and later publication stay separate.",
+        "progress": "Held Help search shows local scope,Elapsed1s and unknown-total activity;cancel/drain,no replay. Actual publication progress untested.",
+        "completion": "Visible accept/cancel emits only the expected result after note settlement and explicit retry;no actual picker/writer called.",
+        "recovery": "Failed note preserves review;Save Note/readback then explicit retry. Unsupported Swarm format disables continuation;native selection restores valid preview.",
+        "primary_action": "Choose New Export File is primary and names the next filename decision,not completed export.",
+        "action_placement": "Secondary Help beside recipe heading;format/prompt/table/JSON disclosure/status and bottom action rail retained.",
+        "action_label_outcome": "Choose New Export File continues to parent;Cancel leaves setup unchanged. Inspect Exported JSON reveals projected content.",
+        "action_reason": "Invalid/unsupported format displays reason and disables continuation;prompt inclusion is deliberate.",
+        "secondary_distinction": "Format,prompt and disclosure edits remain independent of reading;stock done protects completion without rewriting the writer.",
+        "keyboard_scaling": "F1,keyboard format/prompt choices,Find,scroll and Return at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;general scaling/novice acceptance open.",
+        "visual_clutter": "One secondary Help fits unchanged review layout. Shared Library short preview/reader viewport remains UI-06/full-H;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real export preview with canonical synthetic manual recipe and isolated profile;actual browser/read/write/picker functions forbidden. Accepted modal result only,not publication.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry/actual publication/receiver/native/package/novice evidence incomplete;existing shared Library density retained."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "setup-export-search-accept-both-themes",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Both themes show scope,Elapsed1s and active unknown-total bar;result held,cancel/drain,no replay,explicit retry only.",
+      "phase_scope_before_wait": "Search local Help/All local guides visible before wait.",
+      "elapsed_evidence": "1100ms held worker with Elapsed1s assertion.",
+      "activity_evidence": "Stock indeterminate indicator,unknown total.",
+      "responsiveness": "tests/test_learning_setup_export_review_ui.py::test_delayed_export_help_holds_result_without_replay",
+      "cancellation": "tests/test_learning_setup_export_review_ui.py::test_delayed_export_help_holds_result_without_replay",
+      "failure_retry": "tests/test_learning_setup_export_review_ui.py::test_delayed_export_help_holds_result_without_replay",
+      "completion": "tests/test_learning_setup_export_review_ui.py::test_delayed_export_help_holds_result_without_replay"
+    },
+    {
+      "name": "setup-export-search-cancel-both-themes",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Both themes show scope,Elapsed1s and active unknown-total bar;result held,cancel/drain,no replay,explicit retry only.",
+      "phase_scope_before_wait": "Search local Help/All local guides visible before wait.",
+      "elapsed_evidence": "1100ms held worker with Elapsed1s assertion.",
+      "activity_evidence": "Stock indeterminate indicator,unknown total.",
+      "responsiveness": "tests/test_learning_setup_export_review_ui.py::test_delayed_export_help_holds_result_without_replay",
+      "cancellation": "tests/test_learning_setup_export_review_ui.py::test_delayed_export_help_holds_result_without_replay",
+      "failure_retry": "tests/test_learning_setup_export_review_ui.py::test_delayed_export_help_holds_result_without_replay",
+      "completion": "tests/test_learning_setup_export_review_ui.py::test_delayed_export_help_holds_result_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Original Generate/Saved Work entry,actual saved setup acquisition,filename picker/publication/stale/collision/read-back recovery and receiver runtime",
+    "Native/package/hardware/independent novice/font/global recovery and shared private/source-composition qualification"
+  ],
+  "unique_focused_cases": 61,
+  "retained_files": {
+    ".tmp/lrn-full/g57a/frozen.json": "0063e870d24da2169d3dbbc3d33603a9b39b8c20b01f4ad4518ac80c1b781017",
+    ".tmp/lrn-full/g57a/constructor-admission.xml": "59c5cbd2abef443ca9c5aee7a0c9777182e758b78ce40f62c6c1660cb1b856b9",
+    ".tmp/lrn-full/g57a/focused-01.xml": "7933ac676fadde18c7778bd42c9b6b62539bfc61b2b2a6c15d5f267a591be847",
+    ".tmp/lrn-full/g57a/final-focused.xml": "88fdb1a6e881b5982ffcb8b165ab2d8982570d33bd043981d0a223e0ae51432d",
+    ".tmp/lrn-full/g57a/source-proof.json": "a4b64e9938aabcf18de0f2a3ecd079abb6a33b64d001a4fc75cfca53fc0c6286",
+    ".tmp/lrn-full/g57a/recovery.json": "4f66a406811c25c38a5a4557d6a814ca8a7454419f22764040af2cae1bba6106",
+    ".tmp/lrn-full/g57a/visual01/RESULT.json": "23c9108aa762a15f59419e9dc0e53e6987324a55d2393b8972813a19c71fb1f3"
+  },
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "existing evidence limitation",
+      "screen": "Shared Library/full reader and setup export",
+      "evidence": "All52captures reviewed in nine sheets. Help fits unchanged preview;exact guide readable by scrolling. Shared Library preview/reader viewport remains short.",
+      "disposition": "Retain shared-layout/novice acceptance gap;no unrelated layout rewrite. No new owned defect found."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g57a/execution.json": "9d52ff319bdbd531522ee5c0399cd274314005701917dc4e64611027f3a2d8f4"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "52captures/12Windows cases reviewed;61focused passes. Exact export guide,stock result settlement,projection/default-off sharing and explicit format recovery source-verified. Actual publication/receiver/original/native/package/novice acceptance incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/g57a/visual01/RESULT.json": "23c9108aa762a15f59419e9dc0e53e6987324a55d2393b8972813a19c71fb1f3"
+    },
+    "reviewed_pins_sha256": "e93eec3a7ef2d005edded1a2492652c53ec86a581f189f8ce3afa864e2040a41"
+  }
+}

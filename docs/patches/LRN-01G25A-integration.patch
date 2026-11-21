@@ -1,0 +1,652 @@
+--- a/qt_app/bug_report_dialog.py
++++ b/qt_app/bug_report_dialog.py
+@@ -5,0 +6 @@
++import time
+@@ -10 +11 @@
+-from PySide6.QtCore import Qt
++from PySide6.QtCore import Qt, QEventLoop, QThreadPool, QTimer
+@@ -36 +37,6 @@
+-from .components import bind_status_footer,counted_noun
++from .components import bind_status_footer,refresh_status_footer,counted_noun,ContextHelpButton,IndeterminateActivityBar
++from .dialog_lifetime import LearningOwnerDialog
++from .help_content import section_help
++from .learning_help_search import close_learning_libraries
++from .workers import AsyncCallTask,start_qt_delivery_task
++from shiboken6 import isValid
+@@ -87 +93,80 @@
+-class BugReportPrivacyDialog(QDialog):
++class _FeedbackReadingDialog(LearningOwnerDialog):
++    """Local report owner using stock reading, modal wait and worker primitives."""
++
++    def __init__(self,parent=None):
++        super().__init__(parent)
++        self._report_busy=False; self._known_saved=False; self._delivered=False
++        self._finishing=False; self._report_task=None; self._active_privacy=None; self._opening_privacy=False
++        self.finished.connect(lambda _result:setattr(self,"_delivered",True))
++
++    def _add_report_help(self,buttons,title):
++        self.help_button=ContextHelpButton(title,section_help("feedback-report"),self,
++            learning_context="feedback-report",focus_scope=self)
++        buttons.addButton(self.help_button,QDialogButtonBox.HelpRole)
++        self._work_phase=QLabel(self); self._work_phase.setWordWrap(True); self._work_activity=IndeterminateActivityBar(self)
++        self._work_phase.hide(); self._work_activity.hide()
++        self._work_binding=bind_status_footer(self,self._work_phase,self._work_activity,follow_visibility=True)
++
++    def _settle_report_reading(self):
++        if self._report_busy or self._opening_privacy or (self._active_privacy is not None and self._active_privacy.isVisible()):return False
++        if not close_learning_libraries(self):return False
++        guide=self.help_button._help_dialog
++        return guide is None or not isValid(guide) or guide.close()
++
++    def _report_work(self,label,call):
++        # Keep existing modal-call return semantics while Qt continues painting
++        # and processing input. Never cancel/detach a known filesystem write.
++        self._report_busy=True; self._set_report_editable(False)
++        loop=QEventLoop(self); result=[]; errors=[];received=[]
++        task=AsyncCallTask(call); self._report_task=task
++        def complete(value):result.append(value);received.append(True)
++        def failed(message):errors.append(message);received.append(True)
++        task.signals.complete.connect(complete);task.signals.failed.connect(failed)
++        started=time.monotonic();timer=QTimer(self);timer.setInterval(100)
++        def poll():
++            elapsed=int(time.monotonic()-started)
++            self._work_phase.setText(f"{label} · Elapsed {elapsed}s · Total not yet known. Close waits; choose again after completion.")
++            if received and task.is_finished():loop.quit()
++        timer.timeout.connect(poll);poll()
++        self._work_phase.show();self._work_activity.set_active(True,label);self._work_activity.show()
++        try:
++            timer.start();start_qt_delivery_task(QThreadPool.globalInstance(),task);loop.exec()
++        finally:
++            timer.stop();timer.deleteLater();loop.deleteLater()
++            self._work_activity.set_active(False);self._work_activity.hide();self._work_phase.hide()
++            self._report_task=None;self._report_busy=False;self._set_report_editable(not self._known_saved)
++        if errors:raise BugReportError(errors[0])
++        return result[0]
++
++    def done(self,result):
++        if self._finishing or self._delivered:return
++        self._finishing=True
++        try:
++            if not self._settle_report_reading():return
++            if result==QDialog.Accepted and not self._known_saved:return
++            super().done(QDialog.Accepted if self._known_saved else result)
++        finally:self._finishing=False
++
++    def closeEvent(self,event):
++        if self._finishing or not self._settle_report_reading():event.ignore()
++        else:super().closeEvent(event)
++
++
++def _publish_reviewed_report(prepared,destination,create_zip):
++    """Coordinate canonical writers; a valid report survives optional ZIP errors."""
++    saved=save_bug_report(prepared,destination)
++    result={"saved":saved,"zip_path":None,"zip_error":"","tracking_warning":""}
++    if create_zip:
++        try:
++            path=export_bug_report_zip(saved.directory,destination/f"CollectiGen_Report_{saved.directory.name}.zip")
++            result["zip_path"]=path
++            try:
++                digest=hashlib.sha256(path.read_bytes()).hexdigest()
++                record_report_export(saved.directory,package_id=f"CFR-{digest[:16].upper()}",
++                    package_sha256=digest,package_kind="individual")
++            except Exception as exc:result["tracking_warning"]=str(exc)
++        except Exception as exc:result["zip_error"]=str(exc)
++    return result
++
++
++class BugReportPrivacyDialog(_FeedbackReadingDialog):
+@@ -253 +338 @@
+-        cancel = buttons.addButton(QDialogButtonBox.Cancel)
++        self.cancel_button = buttons.addButton(QDialogButtonBox.Cancel)
+@@ -256 +341,2 @@
+-        cancel.clicked.connect(self.reject)
++        self.cancel_button.clicked.connect(self.reject)
++        self._add_report_help(buttons,"Review Local Feedback Privacy")
+@@ -290 +376 @@
+-    def _rebuild_prepared(self) -> PreparedBugReport:
++    def _rebuild_prepared(self,attachments=None) -> PreparedBugReport:
+@@ -302 +388 @@
+-            self._included_attachments(),
++            self._included_attachments() if attachments is None else attachments,
+@@ -307,0 +394 @@
++        if self._report_busy or self._known_saved:return
+@@ -309 +396,3 @@
+-            self._prepared = self._rebuild_prepared()
++            attachments=self._included_attachments()
++            self._prepared=self._report_work("Checking the reviewed report and privacy manifest",
++                lambda:self._rebuild_prepared(attachments))
+@@ -410,0 +500 @@
++        if self._known_saved or self._delivered or not self._settle_report_reading():return
+@@ -411,0 +502 @@
++        if not self._settle_report_reading() or not self.save_button.isEnabled():return
+@@ -416,0 +508,10 @@
++    def _set_report_editable(self,enabled):
++        for widget in (self.attachment_list,self.attachment_text,self.destination,
++                       self.browse_button,self.use_development_inbox,self.create_zip,self.copy_button):
++            widget.setEnabled(enabled)
++        destination_editable=enabled and not self.use_development_inbox.isChecked()
++        self.destination.setEnabled(destination_editable)
++        self.browse_button.setEnabled(destination_editable)
++        self.save_button.setEnabled(not self._report_busy)
++        self.cancel_button.setEnabled(not self._report_busy)
++
+@@ -417,0 +519,2 @@
++        if self._known_saved:self.accept();return
++        if self._delivered or not self._settle_report_reading():return
+@@ -419 +522,2 @@
+-        destination_text = self.destination.text().strip()
++        if not self._settle_report_reading() or not self.save_button.isEnabled():return
++        destination_text=self.destination.text().strip()
+@@ -421 +525,8 @@
+-            self._set_validation_status("Choose a local report folder before saving.")
++            self._set_validation_status("Choose a local report folder before saving.");return
++        prepared=self._prepared;destination=Path(destination_text);create_zip=self.create_zip.isChecked()
++        try:
++            result=self._report_work("Saving reviewed local report and optional ZIP",
++                lambda:_publish_reviewed_report(prepared,destination,create_zip))
++        except (BugReportError,OSError) as exc:
++            self._set_operation_status("Saving could not be confirmed. This does not prove the report was not saved; "
++                "review the destination before deliberately retrying.\n"+str(exc),error=True)
+@@ -423,33 +534,14 @@
+-        destination = Path(destination_text)
+-        try:
+-            saved = save_bug_report(self._prepared, destination)
+-        except (BugReportError, OSError) as exc:
+-            self._set_operation_status(
+-                "The report was not saved. Choose another writable folder or try again.\n"
+-                + str(exc),
+-                error=True,
+-            )
+-            return
+-        self.saved_directory = saved.directory
+-        self.duplicate_of_report_id = saved.duplicate_of_report_id
+-        if self.create_zip.isChecked():
+-            try:
+-                self.zip_path = export_bug_report_zip(
+-                    saved.directory,
+-                    destination
+-                    / f"CollectiGen_Report_{saved.directory.name}.zip",
+-                )
+-                package_sha256 = hashlib.sha256(
+-                    self.zip_path.read_bytes()
+-                ).hexdigest()
+-                try:
+-                    record_report_export(
+-                        saved.directory,
+-                        package_id=f"CFR-{package_sha256[:16].upper()}",
+-                        package_sha256=package_sha256,
+-                        package_kind="individual",
+-                    )
+-                except (BugReportError, OSError) as exc:
+-                    self.tracking_warning = str(exc)
+-            except (BugReportError, OSError) as exc:
+-                self.zip_error = str(exc)
++        self.saved_directory=result["saved"].directory
++        self.duplicate_of_report_id=result["saved"].duplicate_of_report_id
++        self.zip_path=result["zip_path"];self.zip_error=result["zip_error"]
++        self.tracking_warning=result["tracking_warning"]
++        self._known_saved=True;self._set_report_editable(False)
++        self.save_button.setText("Finish Saved Report");self.cancel_button.setText("Close")
++        message="Report saved locally. Finish reading, then choose Finish Saved Report or Close. Nothing is uploaded."
++        if self.zip_error:message+=" Optional ZIP was not created: "+self.zip_error
++        if self.tracking_warning:message+=" ZIP was created; export history could not be recorded: "+self.tracking_warning
++        summary="Report saved locally."
++        if self.zip_error:summary+=" Optional ZIP failed; open More Status for details."
++        elif self.tracking_warning:summary+=" Export history failed; open More Status for details."
++        self.status.setProperty("footerSummary",summary)
++        self._set_operation_status(message,error=False)
+@@ -470,0 +563 @@
++        refresh_status_footer(self)
+@@ -692 +785 @@
+-class BugReportDialog(QDialog):
++class BugReportDialog(_FeedbackReadingDialog):
+@@ -823,4 +916,5 @@
+-        review = buttons.addButton("Review and Save…", QDialogButtonBox.AcceptRole)
+-        cancel = buttons.addButton(QDialogButtonBox.Cancel)
+-        review.clicked.connect(self._review)
+-        cancel.clicked.connect(self.reject)
++        self.review_button = buttons.addButton("Review and Save…", QDialogButtonBox.AcceptRole)
++        self.cancel_button = buttons.addButton(QDialogButtonBox.Cancel)
++        self.review_button.clicked.connect(self._review)
++        self.cancel_button.clicked.connect(self.reject)
++        self._add_report_help(buttons,"Prepare Local Feedback")
+@@ -861 +955,7 @@
+-    def _optional_attachments(self) -> tuple[BugReportAttachment, ...]:
++    def _attachment_snapshot(self):
++        return {"settings":dict(self.settings_provider()) if self.include_settings.isChecked() else None,
++                "screenshot":bytes(self.screenshot_provider() or b"") if self.include_screenshot.isChecked() else None,
++                "logs":self.include_logs.isChecked()}
++
++    def _optional_attachments(self,snapshot=None) -> tuple[BugReportAttachment, ...]:
++        snapshot=self._attachment_snapshot() if snapshot is None else snapshot
+@@ -863,2 +963,2 @@
+-        if self.include_settings.isChecked():
+-            payload = sanitized_settings(dict(self.settings_provider()))
++        if snapshot["settings"] is not None:
++            payload = sanitized_settings(snapshot["settings"])
+@@ -877 +977 @@
+-        if self.include_logs.isChecked():
++        if snapshot["logs"]:
+@@ -888,2 +988,2 @@
+-        if self.include_screenshot.isChecked():
+-            screenshot = bytes(self.screenshot_provider() or b"")
++        if snapshot["screenshot"] is not None:
++            screenshot = snapshot["screenshot"]
+@@ -904,0 +1005,6 @@
++    def _set_report_editable(self,enabled):
++        for widget in (self.summary,self.feedback_type,self.current_context,self.desired_result,
++                       self.steps_or_example,self.include_settings,self.include_logs,
++                       self.include_screenshot,self.include_selected_image):widget.setEnabled(enabled)
++        self.review_button.setEnabled(not self._report_busy);self.cancel_button.setEnabled(not self._report_busy)
++
+@@ -905,0 +1012,2 @@
++        if self._known_saved:self.accept();return
++        if self._delivered or not self._settle_report_reading():return
+@@ -907,25 +1015,25 @@
+-            prepared = prepare_bug_report(
+-                self._draft(),
+-                self.context_provider(self.include_selected_image.isChecked()),
+-                self._optional_attachments(),
+-            )
+-        except (BugReportError, OSError) as exc:
+-            self._set_validation_status(str(exc))
+-            return
+-        privacy = BugReportPrivacyDialog(
+-            prepared,
+-            app_root=self.app_root,
+-            development_inbox=private_development_inbox(self.app_root),
+-            parent=self,
+-        )
+-        if privacy.exec() != QDialog.Accepted:
+-            self._set_operation_status("No report was saved.")
+-            return
+-        self.saved_directory = privacy.saved_directory
+-        self.zip_path = privacy.zip_path
+-        self.zip_error = privacy.zip_error
+-        self.tracking_warning = privacy.tracking_warning
+-        self.duplicate_of_report_id = privacy.duplicate_of_report_id
+-        self.report_id = privacy.report_id
+-        self.report_summary = privacy.report_summary
+-        self.report_text = privacy.report_text
++            # These adapters can query Qt; snapshot them on the GUI thread only
++            # after reading consent. Filesystem sanitizing/preparation runs below.
++            draft=self._draft();context=self.context_provider(self.include_selected_image.isChecked())
++            snapshot=self._attachment_snapshot()
++            prepared=self._report_work("Preparing the selected local feedback details",
++                lambda:prepare_bug_report(draft,context,self._optional_attachments(snapshot)))
++        except (BugReportError,OSError) as exc:
++            self._set_validation_status(str(exc));return
++        if not self._settle_report_reading():return
++        self._opening_privacy=True
++        try:
++            privacy=BugReportPrivacyDialog(prepared,app_root=self.app_root,
++                development_inbox=private_development_inbox(self.app_root),parent=self)
++            self._active_privacy=privacy
++            result=privacy.exec()
++        finally:
++            self._active_privacy=None;self._opening_privacy=False
++        if result!=QDialog.Accepted or privacy.saved_directory is None:
++            self._set_operation_status("No report was saved.");return
++        for name in ("saved_directory","zip_path","zip_error","tracking_warning",
++                     "duplicate_of_report_id","report_id","report_summary","report_text"):
++            setattr(self,name,getattr(privacy,name))
++        self._known_saved=True;self._set_report_editable(False)
++        self.review_button.setText("Finish Saved Report");self.cancel_button.setText("Close")
++        self._set_operation_status("Report saved locally. Finish reading before returning;the report will not be saved again.")
+@@ -943,0 +1052 @@
++        refresh_status_footer(self)
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -336,0 +337 @@
++    "feedback-report": "## Prepare feedback without sharing it\n\nUse Feedback Report to describe a bug, a workflow difficulty or a feature goal. Summary and the prompts change with the feedback type. Opening the form, reading Help and saving a Learning note do not save or send a report. **Review and Save…** first prepares a separate privacy review; it is not an upload.\n\n## Choose optional details deliberately\n\nAll diagnostic options start excluded. Selected image identity, sanitized settings, bounded sanitized logs and a current-window screenshot are different attachments. Sanitizing is not proof that all private text is safe. A screenshot may contain visible images or private text; inspect the exact image and exclude it unless it is safe to share. Content-safety controls and Local Only authority remain separate. A path fingerprint is not an image, and a hidden preview does not prove a screenshot is harmless.\n\n## Inspect the privacy review\n\nReview Feedback Privacy shows the readable report, Technical Details, Privacy Manifest and optional attachments. Uncheck attachments to remove them; editable text can be redacted further. Those changes affect the prepared report, not original logs, images or settings. **Copy Report** copies readable text only, not an attachment ZIP, and uploads nothing. Inspect that text before pasting it anywhere.\n\nChoose a local destination and whether to create a shareable ZIP, then choose **Save Reviewed Report**. This saves the reviewed report through the canonical verified writer. The optional ZIP and export-history record are separate results. A report may be saved even when ZIP creation or tracking fails; keep the saved location and exact message instead of blindly saving again. Cancel before saving discards this review without applying a report save. Closing the original form does not automatically save its draft.\n\n## Keep reading and saving separate\n\nHelp or F1 opens this guide. Library, Find and Return preserve the report draft, optional choices and privacy redactions. **Save Note** saves private reading notes, not report content. Unsaved notes or failed note saves can refuse Review, Copy, Save or Close. An active guide search must physically return first; wait, then deliberately choose the action again. Refused actions are never replayed automatically.\n\nPreparing selected details and saving local files show scoped elapsed/activity with an unknown total. Authored controls are locked while verified work finishes. Close waits; it does not detach a write or cancel a published report. After work returns, choose the intended action again. GUI-only provider snapshots occur before the worker; actual native provider performance is not qualified by generated source checks.\n\n## Recognize one saved result\n\nWhen the report is saved, its authored controls stay locked even if reading keeps the window open. **Finish Saved Report** or **Close** settles reading and returns that known saved result once, without another report, ZIP or tracking write. Closing a saved result does not undo it. An unconfirmed write error does not prove nothing was saved; review the destination and exact error before any deliberate retry.\n\nThe owning application may then offer a GitHub form, Copy Path or Open Folder as separate choices. A local Save or ZIP is not permission to publish it. Nothing is uploaded automatically. Export Collected Feedback is a different selected-reports workflow; this guide does not execute or qualify that archive route. Retain original report folders and apply the exact sharing review when you choose to transmit anything.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Native providers and installed-package behavior remain separately unqualified. Generated temporary reports and fabricated providers qualify only their named source route;actual user reports/logs/screenshots/clipboard/uploads,Local Only,Root/Reader and independent novice comprehension remain unqualified. Reading guidance changes no Image Knowledge, System Knowledge or automation rule. Private Learning notes,local report Save,optional ZIP,archive export and external sharing retain separate authority.\n",
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "feedback-report": "learning:feedback-report",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4,2 +4,2 @@
+-  "revision": "20",
+-  "as_of": "2026-10-29",
++  "revision": "21",
++  "as_of": "2026-10-30",
+@@ -1577,0 +1578,39 @@
++    },
++    {
++      "topic_id": "learning:feedback-report",
++      "revision": "1",
++      "title": "Review local feedback",
++      "body": "## Prepare feedback without sharing it\n\nUse Feedback Report to describe a bug, a workflow difficulty or a feature goal. Summary and the prompts change with the feedback type. Opening the form, reading Help and saving a Learning note do not save or send a report. **Review and Save…** first prepares a separate privacy review; it is not an upload.\n\n## Choose optional details deliberately\n\nAll diagnostic options start excluded. Selected image identity, sanitized settings, bounded sanitized logs and a current-window screenshot are different attachments. Sanitizing is not proof that all private text is safe. A screenshot may contain visible images or private text; inspect the exact image and exclude it unless it is safe to share. Content-safety controls and Local Only authority remain separate. A path fingerprint is not an image, and a hidden preview does not prove a screenshot is harmless.\n\n## Inspect the privacy review\n\nReview Feedback Privacy shows the readable report, Technical Details, Privacy Manifest and optional attachments. Uncheck attachments to remove them; editable text can be redacted further. Those changes affect the prepared report, not original logs, images or settings. **Copy Report** copies readable text only, not an attachment ZIP, and uploads nothing. Inspect that text before pasting it anywhere.\n\nChoose a local destination and whether to create a shareable ZIP, then choose **Save Reviewed Report**. This saves the reviewed report through the canonical verified writer. The optional ZIP and export-history record are separate results. A report may be saved even when ZIP creation or tracking fails; keep the saved location and exact message instead of blindly saving again. Cancel before saving discards this review without applying a report save. Closing the original form does not automatically save its draft.\n\n## Keep reading and saving separate\n\nHelp or F1 opens this guide. Library, Find and Return preserve the report draft, optional choices and privacy redactions. **Save Note** saves private reading notes, not report content. Unsaved notes or failed note saves can refuse Review, Copy, Save or Close. An active guide search must physically return first; wait, then deliberately choose the action again. Refused actions are never replayed automatically.\n\nPreparing selected details and saving local files show scoped elapsed/activity with an unknown total. Authored controls are locked while verified work finishes. Close waits; it does not detach a write or cancel a published report. After work returns, choose the intended action again. GUI-only provider snapshots occur before the worker; actual native provider performance is not qualified by generated source checks.\n\n## Recognize one saved result\n\nWhen the report is saved, its authored controls stay locked even if reading keeps the window open. **Finish Saved Report** or **Close** settles reading and returns that known saved result once, without another report, ZIP or tracking write. Closing a saved result does not undo it. An unconfirmed write error does not prove nothing was saved; review the destination and exact error before any deliberate retry.\n\nThe owning application may then offer a GitHub form, Copy Path or Open Folder as separate choices. A local Save or ZIP is not permission to publish it. Nothing is uploaded automatically. Export Collected Feedback is a different selected-reports workflow; this guide does not execute or qualify that archive route. Retain original report folders and apply the exact sharing review when you choose to transmit anything.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Native providers and installed-package behavior remain separately unqualified. Generated temporary reports and fabricated providers qualify only their named source route;actual user reports/logs/screenshots/clipboard/uploads,Local Only,Root/Reader and independent novice comprehension remain unqualified. Reading guidance changes no Image Knowledge, System Knowledge or automation rule. Private Learning notes,local report Save,optional ZIP,archive export and external sharing retain separate authority.\n",
++      "kind": "walkthrough",
++      "source": "qt_app/bug_report_dialog.py::BugReportDialog; qt_app/bug_report_dialog.py::BugReportPrivacyDialog; core/bug_report.py::save_bug_report",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
++      "as_of": "2026-10-30",
++      "synonyms": [
++        "Feedback Report",
++        "Review Feedback Privacy",
++        "Save Reviewed Report",
++        "Copy Report",
++        "optional ZIP failure"
++      ],
++      "tags": [
++        "safety",
++        "recovery",
++        "feedback"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-30"
++        ]
++      ],
++      "links": [
++        "learning:safety",
++        "learning:common-errors",
++        "learning:recovery"
++      ],
++      "contexts": [
++        "feedback-report"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 41
++    assert len(content.articles) == 42
+--- /dev/null
++++ b/tests/test_learning_feedback_report_ui.py
+@@ -0,0 +1,292 @@
++"""Generated report/privacy reading route; no actual clipboard/providers/Root."""
++import json
++from pathlib import Path
++from threading import Event
++from types import SimpleNamespace
++
++import pytest
++from PySide6.QtCore import Qt,QTimer
++from PySide6.QtTest import QTest
++from PySide6.QtWidgets import QApplication,QDialog,QMessageBox,QPushButton
++from shiboken6 import isValid
++from core.bug_report import BugReportDraft,prepare_bug_report,load_bug_report
++from qt_app import bug_report_dialog as ui
++from test_learning_focused_help_ui import library,wait_for,capture
++from test_learning_rule_intent_ui import reading
++
++
++@pytest.fixture
++def safe(monkeypatch):
++    copied=[];monkeypatch.setattr(ui,'private_development_inbox',lambda *_:None)
++    monkeypatch.setattr(ui.QApplication,'clipboard',lambda:SimpleNamespace(setText=copied.append))
++    monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel)
++    return copied
++
++
++def prepared():
++    return prepare_bug_report(BugReportDraft(summary='Synthetic feedback',current_context='Synthetic observed result',desired_result='Synthetic expected result',steps_or_example='Generated fixture',feedback_type='bug'),{})
++
++
++def form(scope,tmp_path):
++    calls=[]
++    def context(include):calls.append(('context',include));return {}
++    def settings():calls.append(('settings',));return {'ui_theme':'dark'}
++    def screenshot():calls.append(('screenshot',));raise AssertionError('No screenshot provider expected')
++    d=ui.BugReportDialog(app_root=tmp_path,context_provider=context,settings_provider=settings,
++        screenshot_provider=screenshot,logs_dir=tmp_path/'no-real-logs',summary='Synthetic feedback')
++    d.current_context.setPlainText('Generated observed behavior');d.desired_result.setPlainText('Generated expected behavior')
++    scope.show(d,size=(900,800));return d,calls
++
++
++def privacy(scope,tmp_path):
++    return scope.show(ui.BugReportPrivacyDialog(prepared(),app_root=tmp_path),size=(1000,800))
++
++
++def finish_note(lib):
++    QTest.mouseClick(lib.save_note_button,Qt.LeftButton);wait_for(lambda:lib._task is None);assert not lib._note_dirty()
++
++
++def test_feedback_topic_is_exact_and_source_qualified():
++    from qt_app.help_content import SECTION_HELP
++    from qt_app.learning_help_search import LEARNING_CONTEXT_TOPICS
++    d=json.loads(Path('resources/learning/bundled_topics.json').read_bytes());t=next(x for x in d['topics'] if x['topic_id']=='learning:feedback-report')
++    assert len(d['topics'])==42 and d['revision']=='21' and len(LEARNING_CONTEXT_TOPICS)==35
++    assert t['body']==SECTION_HELP['feedback-report'] and LEARNING_CONTEXT_TOPICS['feedback-report']==t['topic_id']
++    for text in ['Copy Report','Save Note','Save Reviewed Report','Finish Saved Report','ZIP creation','Nothing is uploaded','Source scope']:
++        assert text.casefold() in t['body'].casefold()
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_form_f1_find_return_preserves_draft_and_opt_ins(qt_test_scope,library,tmp_path,safe,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);d,calls=form(qt_test_scope,tmp_path)
++    d.current_context.setPlainText('Generated retained draft');d.include_settings.setChecked(True)
++    before=(d.summary.text(),d.current_context.toPlainText(),d.include_settings.isChecked());capture(d,theme,'01_feedback_form')
++    d.activateWindow();d.summary.setFocus();QTest.keyClick(d,Qt.Key_F1);wait_for(lambda:d.help_button._help_dialog is not None)
++    guide,lib=reading(d,library);reader=lib._reader;assert lib._context=='feedback-report';capture(guide,theme,'02_exact_feedback_help')
++    QTest.keyClick(reader.guide,Qt.Key_F,Qt.ControlModifier);QTest.keyClicks(reader.find_text,'ZIP');QTest.keyClick(reader.find_text,Qt.Key_Return);assert 'Match ' in reader.find_status.text();capture(reader,theme,'03_find_zip_outcome')
++    QTest.mouseClick(next(b for b in reader.findChildren(QPushButton) if b.accessibleName()=='Return to Learning Library'),Qt.LeftButton);wait_for(lambda:not isValid(reader) or not reader.isVisible());lib.close();guide.close()
++    assert (d.summary.text(),d.current_context.toPlainText(),d.include_settings.isChecked())==before and not calls and not safe
++    QTest.mouseClick(d.cancel_button,Qt.LeftButton);assert d.result()==QDialog.Rejected
++
++
++@pytest.mark.parametrize('route',['review','reject','close','escape','done-accept','done-reject'])
++def test_form_note_veto_precedes_providers_and_completion(qt_test_scope,library,tmp_path,safe,route):
++    d,calls=form(qt_test_scope,tmp_path);d.summary.clear();finished=[];d.finished.connect(finished.append)
++    guide,lib=reading(d,library);lib._reader.close();lib.note.setPlainText('Generated private Learning note')
++    if route=='review':QTest.mouseClick(d.review_button,Qt.LeftButton)
++    elif route.startswith('done'):d.done(QDialog.Accepted if route=='done-accept' else QDialog.Rejected)
++    elif route=='escape':d.activateWindow();QTest.keyClick(d,Qt.Key_Escape)
++    else:getattr(d,route)()
++    assert d.isVisible() and not calls and not finished and lib._note_dirty()
++    finish_note(lib);assert not calls and not finished
++    QTest.mouseClick(d.cancel_button,Qt.LeftButton);assert finished==[QDialog.Rejected] and not calls
++
++
++@pytest.mark.parametrize('route',['copy','save','accept','reject','close','escape','done'])
++def test_privacy_note_veto_precedes_copy_save_or_result(qt_test_scope,library,tmp_path,safe,route):
++    d=privacy(qt_test_scope,tmp_path);finished=[];d.finished.connect(finished.append)
++    guide,lib=reading(d,library);lib._reader.close();lib.note.setPlainText('Generated privacy review note')
++    if route=='copy':QTest.mouseClick(d.copy_button,Qt.LeftButton)
++    elif route=='save':QTest.mouseClick(d.save_button,Qt.LeftButton)
++    elif route=='done':d.done(QDialog.Accepted)
++    elif route=='escape':d.activateWindow();QTest.keyClick(d,Qt.Key_Escape)
++    else:getattr(d,route)()
++    assert d.isVisible() and not safe and not finished and d.saved_directory is None
++    assert not (tmp_path/'feedback').exists();finish_note(lib);assert not finished and not safe
++    QTest.mouseClick(d.cancel_button,Qt.LeftButton);assert finished==[QDialog.Rejected]
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++@pytest.mark.parametrize('zip_failure',[False,True])
++def test_visible_form_privacy_reading_and_saved_result(qt_test_scope,library,tmp_path,monkeypatch,safe,theme,zip_failure):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);d,calls=form(qt_test_scope,tmp_path);errors=[];seen=[]
++    if zip_failure:monkeypatch.setattr(ui,'export_bug_report_zip',lambda *_:(_ for _ in ()).throw(OSError('Generated optional ZIP failure')))
++    timer=QTimer(d);timer.setInterval(10)
++    def drive():
++        p=QApplication.activeModalWidget()
++        if not isinstance(p,ui.BugReportPrivacyDialog) or p._report_busy:return
++        timer.stop()
++        try:
++            seen.append(p);guide,lib=reading(p,library);lib._reader.close();lib.close();guide.close()
++            capture(p,theme+('-zip-failure' if zip_failure else '-save'),'01_privacy_review')
++            QTest.mouseClick(p.save_button,Qt.LeftButton)
++            assert p.saved_directory is not None and p._known_saved
++        except BaseException as exc:
++            errors.append(exc);p.reject()
++    timer.timeout.connect(drive);timer.start()
++    try:QTest.mouseClick(d.review_button,Qt.LeftButton)
++    finally:timer.stop()
++    assert not errors,errors
++    assert d.result()==QDialog.Accepted and d._known_saved and len(seen)==1
++    assert load_bug_report(d.saved_directory)['report']['summary']=='Synthetic feedback'
++    assert bool(d.zip_error)==zip_failure and (d.zip_path is None)==zip_failure
++    assert calls==[('context',False)] and not safe
++    d.accept();d.reject();assert d._delivered
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++@pytest.mark.parametrize('zip_failure',[False,True])
++def test_save_waits_for_worker_and_preserves_known_save_during_notes(qt_test_scope,library,tmp_path,monkeypatch,safe,theme,zip_failure):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);d=privacy(qt_test_scope,tmp_path);entered,release=Event(),Event();write=ui._publish_reviewed_report;calls=[];errors=[];opened=[];finished=[];d.finished.connect(finished.append)
++    group=theme+('-pending-zip-failure' if zip_failure else '-pending')
++    if zip_failure:monkeypatch.setattr(ui,'export_bug_report_zip',lambda *_:(_ for _ in ()).throw(OSError('Generated optional ZIP failure after report save')))
++    def held(*args):
++        calls.append(args);result=write(*args);entered.set()
++        if not release.wait(10):raise RuntimeError('Generated report wait not released')
++        return result
++    monkeypatch.setattr(ui,'_publish_reviewed_report',held)
++    timer=QTimer(d);timer.setInterval(10)
++    def during():
++        if not entered.is_set():return
++        timer.stop()
++        try:
++            QTest.qWait(1100);assert d._report_busy and d._work_activity.isVisible() and d._work_activity.active
++            assert 'Elapsed' in d._work_phase.text() and 'Total not yet known' in d._work_phase.text()
++            assert not d.close() and d.isVisible();d._save();assert len(calls)==1
++            capture(d,group,'01_physical_save_wait')
++            guide,lib=reading(d,library);lib._reader.close();lib.note.setPlainText('Generated note after physical publication');opened.append((guide,lib))
++        except BaseException as exc:errors.append(exc)
++        finally:release.set()
++    timer.timeout.connect(during);timer.start()
++    try:QTest.mouseClick(d.save_button,Qt.LeftButton)
++    finally:release.set();timer.stop()
++    assert not errors,errors
++    assert d._known_saved and d.saved_directory.is_dir() and d.isVisible() and not finished
++    assert not d.destination.isEnabled() and not d.attachment_list.isEnabled() and d.save_button.text()=='Finish Saved Report'
++    assert bool(d.zip_error)==zip_failure
++    from qt_app.components import window_status_footer
++    footer=window_status_footer(d)
++    wait_for(lambda:'Report saved locally' in footer.context_summary.completeText())
++    assert footer.context_summary.isVisible()
++    if zip_failure:
++        assert 'Optional ZIP failed' in footer.context_summary.completeText()
++        assert 'Optional ZIP was not created' in footer.context_summary.toolTip()
++    capture(d,group,'02_known_saved_waiting_for_note')
++    guide,lib=opened[0];finish_note(lib);lib.close();guide.close();QTest.mouseClick(d.save_button,Qt.LeftButton)
++    assert finished==[QDialog.Accepted] and len(calls)==1
++    d._save();d.reject();d.done(QDialog.Accepted);assert len(calls)==1 and finished==[QDialog.Accepted]
++
++
++@pytest.mark.parametrize('stage',['prepare','save'])
++def test_refused_worker_keeps_draft_and_requires_explicit_retry(qt_test_scope,tmp_path,monkeypatch,safe,stage):
++    if stage=='save':
++        d=privacy(qt_test_scope,tmp_path);original=ui._publish_reviewed_report;name='_publish_reviewed_report';before=d.report_text
++        monkeypatch.setattr(ui,name,lambda *_:(_ for _ in ()).throw(OSError('Generated save refusal before mutation')))
++        QTest.mouseClick(d.save_button,Qt.LeftButton);assert not d._known_saved and d.saved_directory is None and d.report_text==before and d.destination.isEnabled()
++        monkeypatch.setattr(ui,name,original);QTest.mouseClick(d.save_button,Qt.LeftButton);assert d._known_saved
++    else:
++        d,calls=form(qt_test_scope,tmp_path);original=ui.prepare_bug_report
++        monkeypatch.setattr(ui,'prepare_bug_report',lambda *_:(_ for _ in ()).throw(OSError('Generated preparation refusal')))
++        QTest.mouseClick(d.review_button,Qt.LeftButton);assert not d._known_saved and d.summary.text()=='Synthetic feedback' and d.summary.isEnabled() and len(calls)==1
++        assert not (tmp_path/'feedback').exists();monkeypatch.setattr(ui,'prepare_bug_report',original)
++        QTest.mouseClick(d.cancel_button,Qt.LeftButton);assert d.result()==QDialog.Rejected
++
++
++def test_copy_uses_only_fake_clipboard_after_review(qt_test_scope,tmp_path,safe):
++    d=privacy(qt_test_scope,tmp_path);QTest.mouseClick(d.copy_button,Qt.LeftButton)
++    assert len(safe)==1 and 'Synthetic feedback' in safe[0] and d.saved_directory is None
++
++
++def test_preparation_preserves_generated_destination_choice(qt_test_scope,tmp_path,safe):
++    # Fabricated opt-in path only; no private inbox resolver or real content.
++    selected=tmp_path/'generated-inbox'
++    d=qt_test_scope.show(ui.BugReportPrivacyDialog(prepared(),app_root=tmp_path,
++        development_inbox=selected),size=(1000,800))
++    d.use_development_inbox.setFocus();QTest.keyClick(d.use_development_inbox,Qt.Key_Space)
++    assert d.destination.text()==str(selected) and not d.destination.isEnabled()
++    QTest.mouseClick(d.copy_button,Qt.LeftButton)
++    assert d.use_development_inbox.isChecked() and d.destination.text()==str(selected)
++    assert not d.destination.isEnabled() and not d.browse_button.isEnabled()
++    assert not selected.exists() and len(safe)==1
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_preparation_worker_keeps_input_and_close_guarded(qt_test_scope,tmp_path,monkeypatch,safe,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);d,calls=form(qt_test_scope,tmp_path)
++    entered,release=Event(),Event();original=ui.prepare_bug_report;first=[True];errors=[]
++    def held(*a,**k):
++        if first[0]:
++            first[0]=False;entered.set()
++            if not release.wait(10):raise RuntimeError('Generated preparation wait was not released')
++        return original(*a,**k)
++    monkeypatch.setattr(ui,'prepare_bug_report',held)
++    timer=QTimer(d);timer.setInterval(10);cancel=QTimer(d);cancel.setInterval(10)
++    def during():
++        if not entered.is_set():return
++        timer.stop()
++        try:
++            QTest.qWait(1100);assert d._report_busy and not d.summary.isEnabled() and not d.close()
++            assert d._work_activity.active and 'Elapsed' in d._work_phase.text()
++            QTest.mouseClick(d.help_button,Qt.LeftButton);guide=d.help_button._help_dialog
++            QTest.keyClicks(guide.find_text,'privacy');assert guide.find_text.text()=='privacy';guide.close()
++            capture(d,theme+'-prepare','01_responsive_preparation')
++        except BaseException as exc:errors.append(exc)
++        finally:release.set()
++    def decline():
++        p=QApplication.activeModalWidget()
++        if isinstance(p,ui.BugReportPrivacyDialog) and not p._report_busy:
++            cancel.stop();QTest.mouseClick(p.cancel_button,Qt.LeftButton)
++    timer.timeout.connect(during);cancel.timeout.connect(decline);timer.start();cancel.start()
++    try:QTest.mouseClick(d.review_button,Qt.LeftButton)
++    finally:release.set();timer.stop();cancel.stop()
++    assert not errors,errors
++    assert not d._known_saved and d.summary.isEnabled() and not (tmp_path/'feedback').exists()
++
++
++@pytest.mark.parametrize('route',['copy','save'])
++def test_note_opened_during_preflight_worker_vetoes_later_mutation(qt_test_scope,library,tmp_path,monkeypatch,safe,route):
++    d=privacy(qt_test_scope,tmp_path);entered,release=Event(),Event();original=ui.prepare_bug_report;first=[True];opened=[];errors=[]
++    def held(*a,**k):
++        if first[0]:
++            first[0]=False;entered.set()
++            if not release.wait(10):raise RuntimeError('Generated review wait not released')
++        return original(*a,**k)
++    monkeypatch.setattr(ui,'prepare_bug_report',held)
++    timer=QTimer(d);timer.setInterval(10)
++    def during():
++        if not entered.is_set():return
++        timer.stop()
++        try:
++            guide,lib=reading(d,library);lib._reader.close();lib.note.setPlainText('Generated note during review');opened.append((guide,lib))
++        except BaseException as exc:errors.append(exc)
++        finally:release.set()
++    timer.timeout.connect(during);timer.start()
++    try:QTest.mouseClick(d.copy_button if route=='copy' else d.save_button,Qt.LeftButton)
++    finally:release.set();timer.stop()
++    assert not errors,errors
++    assert not safe and not d._known_saved and not (tmp_path/'feedback').exists()
++    guide,lib=opened[0];finish_note(lib);lib.close();guide.close();assert not safe and not d._known_saved
++    QTest.mouseClick(d.copy_button if route=='copy' else d.save_button,Qt.LeftButton)
++    assert len(safe)==1 if route=='copy' else d._known_saved
++
++
++def test_failed_learning_note_keeps_privacy_draft(qt_test_scope,library,tmp_path,monkeypatch,safe):
++    d=privacy(qt_test_scope,tmp_path);guide,lib=reading(d,library);lib._reader.close();lib.note.setPlainText('Generated failing note')
++    write=library[0].save_note;monkeypatch.setattr(library[0],'save_note',lambda *a,**k:(_ for _ in ()).throw(ValueError('Generated note refusal')))
++    QTest.mouseClick(lib.save_note_button,Qt.LeftButton);wait_for(lambda:lib._task is None)
++    before=d.report_text;QTest.mouseClick(d.save_button,Qt.LeftButton)
++    assert lib._note_dirty() and d.report_text==before and not d._known_saved and not (tmp_path/'feedback').exists()
++    monkeypatch.setattr(library[0],'save_note',write);finish_note(lib);lib.close();guide.close()
++    assert not d._known_saved;QTest.mouseClick(d.cancel_button,Qt.LeftButton)
++
++
++def test_copy_refuses_failed_current_review_validation(qt_test_scope,tmp_path,monkeypatch,safe):
++    d=privacy(qt_test_scope,tmp_path);old=d.report_text
++    monkeypatch.setattr(ui,'prepare_bug_report',lambda *a,**k:(_ for _ in ()).throw(ui.BugReportError('Generated current privacy review refusal')))
++    QTest.mouseClick(d.copy_button,Qt.LeftButton)
++    assert not safe and d.report_text==old and not d.save_button.isEnabled()
++
++
++@pytest.mark.parametrize('fault',['zip','tracking'])
++def test_unexpected_optional_failure_retains_known_report(qt_test_scope,tmp_path,monkeypatch,safe,fault):
++    d=privacy(qt_test_scope,tmp_path)
++    name='export_bug_report_zip' if fault=='zip' else 'record_report_export'
++    monkeypatch.setattr(ui,name,lambda *a,**k:(_ for _ in ()).throw(RuntimeError('Generated optional acknowledgement refusal')))
++    QTest.mouseClick(d.save_button,Qt.LeftButton)
++    assert d._known_saved and d.saved_directory.is_dir()
++    assert d.zip_error if fault=='zip' else d.tracking_warning
++    assert load_bug_report(d.saved_directory)['report']['summary']=='Synthetic feedback'

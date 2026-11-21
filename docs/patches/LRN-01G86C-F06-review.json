@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    ".tmp/lrn-g86c-f06/component-tree/qt_app/knowledge_page.py": "499201de0c77226198c86e375d4b2b18b23d535d210b9d561bb463c7fd50a32c",
+    ".tmp/lrn-g86c-f06/component-tree/qt_app/help_content.py": "b6f6107ab3d2476b755526c4963d21ff709b7c5c951de90d095f7a99d05ada76",
+    ".tmp/lrn-g86c-f06/component-tree/qt_app/image_data_editor.py": "08de08d2b80bb2fa7e0f0898366d16ee1c14e4e11ea7faf62c85369089bdd993",
+    ".tmp/lrn-g86c-f06/component-tree/qt_app/tag_editor.py": "73a62503f71ca7ecb00319fbe000114d758b03f8cae7d2a390ca3affb39759ec",
+    ".tmp/lrn-g86c-f06/component-tree/core/tag_record_save.py": "ef8b119097d73e5b6946d6e3e63a677af78ea1b6bd91f4413d78841b74a386b2",
+    ".tmp/lrn-g86c-f06/component-tree/core/tag_database.py": "e729ca43dc97b877e756bbc25ad314aa2b76c88e251261689b2572cdbcc0b810",
+    ".tmp/lrn-g86c-f06/component-tree/tests/test_learning_tag_basic_controls_ui.py": "95528066e9a70c6344487b9ff8e370baeca118d27e84e6250af2c8c9ca9d0681",
+    ".tmp/lrn-g86c-f06/component-tree/tests/test_learning_tag_source_return_ui.py": "ddbfef9582f54f785cba858aedde8247b757ae1562575744b9c484c88d82d9ee",
+    ".tmp/lrn-g86c-f06/component-tree/tests/test_learning_tag_created_delivery_ui.py": "f69d072b98a736dc1cf9bd8728ce731797d4eafeda1b3408e11d4c9dd16c9450",
+    ".tmp/lrn-g86c-f06/component-tree/tests/test_learning_tag_details_factory_ui.py": "716cd106d58fbdca61784db6f307b5685e44d7b59f5f3c434d5feff45d630128",
+    ".tmp/lrn-g86c-f06/component-tree/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb",
+    ".tmp/lrn-g86c-f06/component-tree/tests/test_learning_tag_identity_return_ui.py": "5d57080c110f9bd13f3a72c0ddfde4349e6a00c60e16052c749abcdb90b00edb",
+    ".tmp/lrn-g86c-f06/component-tree/tests/test_learning_tag_other_names_ui.py": "07850397db4c40f2fb993e3705fd47e7d2cdc04933c95c0cdba99a8aa3c47b27",
+    ".tmp/lrn-g86c-f06/component-tree/qt_app/tag_relationship_editor.py": "c0b57a0b41d8ec3e51a14ac5650484814432591dd89d17f1bd37b3e90c5c5a54",
+    ".tmp/lrn-g86c-f06/component-tree/qt_app/tag_alias_preflight_dialog.py": "a8198cc524918dae1666954cf60c1fbafd5752de502fc396a1ec55e8903b7ccb",
+    ".tmp/lrn-g86c-f06/component-tree/core/tag_alias_relationships.py": "0db41154f0bd5a7f9c7e5e84af3e3568d50b3fee85e21efa06a87205d1700c7e",
+    ".tmp/lrn-g86c-f06/component-tree/qt_app/components.py": "3e92c0eb2d147b16ebda2306642b419343495eb5d9351dede04dfb3171488351",
+    ".tmp/lrn-g86c-f06/component-tree/tests/test_learning_tag_meaning_links_ui.py": "09d448cfc913eb7696baabad47c3dee5124aa94b7549125cadbfe386a7442f00",
+    ".tmp/lrn-g86c-f06/component-tree/core/tag_semantic_relationships.py": "e8c8d930fd46a03bcbb730cd5ccf4b5d78295240e59507666c4aee10e36a9ffc",
+    ".tmp/lrn-g86c-f06/component-tree/tests/test_learning_tag_modifier_values_ui.py": "6b3388bfe2509147161e6ebc704171a63a81fd0e116fd9bfbb07737ff88671cd",
+    ".tmp/lrn-g86c-f06/component-tree/core/modifier_composition.py": "622e6409a1f3ed1402cab228ea1414350109c76dcdef625bb606f03b84a30803",
+    ".tmp/lrn-g86c-f06/component-tree/core/allowed_dimension_policy.py": "0c9dc61510a11d86982fa480da7a81c14003c855d61276adae9d9bf5ed5c15fb",
+    ".tmp/lrn-g86c-f06/component-tree/core/knowledge_engine.py": "7a1891182d369d9ab35c549ef4c2e40ac7fbd6c064b090b7163870ae915e4939",
+    ".tmp/lrn-g86c-f06/initial-test.py": "67956a04f7cfe001d47f144ea4d9992cd72704b7fa5e45fc4e0e03c163d0500f",
+    ".tmp/lrn-g86c-f06/final-test.py": "6b3388bfe2509147161e6ebc704171a63a81fd0e116fd9bfbb07737ff88671cd",
+    "tests/test_learning_tag_modifier_values_ui.py": "6b3388bfe2509147161e6ebc704171a63a81fd0e116fd9bfbb07737ff88671cd",
+    ".tmp/lrn-g86c-f06/validate_final.py": "e901e7b8ff302580aa436607e8e635009363cd46aa83a435a0ecb22a2d5fe1b0"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "Original named Color slot draft",
+      "capture_pins": {
+        ".tmp/lrn-g86c-f06/final-validation-20261102T172250Z/captures/light-modifier-values/00_pending_value.png": "5d75382d9c41be43d9ba4f5865c3d7c342dbbfc47152937e7262c5e7a8cd6752",
+        ".tmp/lrn-g86c-f06/final-validation-20261102T172250Z/captures/dark-modifier-values/00_pending_value.png": "ddddee4535a5f178b07e68ab9e7d99104b7dc2ba2df228d089850ced38e44f11"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark1100x880original modal within1080p; no native DPI/AT claim",
+      "answers": {
+        "purpose": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "terms": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "consequences": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "next_action": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "progress": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "completion": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "recovery": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "primary_action": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "action_placement": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "action_label_outcome": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "action_reason": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "secondary_distinction": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "keyboard_scaling": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "visual_clutter": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete."
+      },
+      "first_run_semantics": "Original reviewed Color slot, explicit Base, preserved unknown value and composition preview are visible. Unsaved versus Tag saved is distinct. Effective-base card removal affordance remains an existing-owner clarity finding.",
+      "verdict": "partial",
+      "confusions": [
+        "Existing UX-01/LRN-01G86C: effective-base result card shows an x removal affordance while authored Base override is separate. Its read-only removal behavior is not qualified. Retain F05 existing-only picker creation-heading finding as the next bounded correction."
+      ]
+    },
+    {
+      "name": "Canonical Blue saved and composition shown",
+      "capture_pins": {
+        ".tmp/lrn-g86c-f06/final-validation-20261102T172250Z/captures/light-modifier-values/01_saved_blue.png": "a45cba3b9f7a4f5f6602474266912e2b8e30e3095de5a336eb94b349758c9438",
+        ".tmp/lrn-g86c-f06/final-validation-20261102T172250Z/captures/dark-modifier-values/01_saved_blue.png": "33e8c5bfba51ab3769dce92d94b84a5a4bf790ad9c066ff827ad000ac950b329"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark1100x880original modal within1080p; no native DPI/AT claim",
+      "answers": {
+        "purpose": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "terms": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "consequences": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "next_action": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "progress": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "completion": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "recovery": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "primary_action": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "action_placement": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "action_label_outcome": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "action_reason": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "secondary_distinction": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "keyboard_scaling": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "visual_clutter": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete."
+      },
+      "first_run_semantics": "Original reviewed Color slot, explicit Base, preserved unknown value and composition preview are visible. Unsaved versus Tag saved is distinct. Effective-base card removal affordance remains an existing-owner clarity finding.",
+      "verdict": "partial",
+      "confusions": [
+        "Existing UX-01/LRN-01G86C: effective-base result card shows an x removal affordance while authored Base override is separate. Its read-only removal behavior is not qualified. Retain F05 existing-only picker creation-heading finding as the next bounded correction."
+      ]
+    },
+    {
+      "name": "Explicit Not set retains unknown values",
+      "capture_pins": {
+        ".tmp/lrn-g86c-f06/final-validation-20261102T172250Z/captures/light-modifier-values/02_saved_not_set.png": "35518d748d51542e21a7d1bac070d0491529d5c18239fe551ca4b606f021a3dd",
+        ".tmp/lrn-g86c-f06/final-validation-20261102T172250Z/captures/dark-modifier-values/02_saved_not_set.png": "65dd84fa9249e44585eb779d02ae4086d38b71d562313d299771d73e399fc984"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark1100x880original modal within1080p; no native DPI/AT claim",
+      "answers": {
+        "purpose": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "terms": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "consequences": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "next_action": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "progress": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "completion": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "recovery": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "primary_action": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "action_placement": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "action_label_outcome": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "action_reason": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "secondary_distinction": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "keyboard_scaling": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete.",
+        "visual_clutter": "Reuse mature F04/F05 action and task hierarchy. Manual values, exact-name suggestions, deliberate Not set and unresolved future values stay distinct. Original Base/composition projection now participates; separate Allowed Details and image Save do not. Result-card x affordance and independent novice interpretation remain incomplete."
+      },
+      "first_run_semantics": "Original reviewed Color slot, explicit Base, preserved unknown value and composition preview are visible. Unsaved versus Tag saved is distinct. Effective-base card removal affordance remains an existing-owner clarity finding.",
+      "verdict": "partial",
+      "confusions": [
+        "Existing UX-01/LRN-01G86C: effective-base result card shows an x removal affordance while authored Base override is separate. Its read-only removal behavior is not qualified. Retain F05 existing-only picker creation-heading finding as the next bounded correction."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Controlled task delivery only; no native physical retirement, library scan or model operation.",
+  "untested_states": [
+    "UX-01/G86C effective-base read-only card removal affordance and existing-only picker heading",
+    "Separate Allowed Details/policy/Character/appearance transactions and actual image effects",
+    "Installed/default/private/user-data/native/retirement/recovery/package/DPI/AT and independent novice acceptance"
+  ],
+  "status": "partial",
+  "acceptance_finding": {
+    "kind": "independent_review",
+    "reviewer": "Coordinator heuristic; no independent novice study",
+    "finding": "Bounded modifier transaction criteria pass. Preserve result-card/picker findings and partial whole-journey acceptance.",
+    "report_pins": {
+      "docs/LEARNING_TAG_MODIFIER_VALUES.md": "07c79b53cc9dbf811d14cccab94fd72651ee71798b9223775086589b36541eec"
+    },
+    "reviewed_pins_sha256": "18c9f4cd2b9e214d21e1f3c76df30f51b0d1eed901e70afa5bc94393609a7861"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G86C-F06-ui-execution.json": "71fcc41c2165b1e009e56a4f1737ccb5cd6004a849ffd61b754e9d8c5ffad713"
+  }
+}

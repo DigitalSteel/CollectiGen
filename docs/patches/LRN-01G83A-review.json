@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "journey_id": "modifier-compatibility-loading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "Compatibility loading,cancel wait and retained outcomes",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Stock activity/elapsed check in status-current.xml and pinned loading/cancel-wait captures;no invented total.",
+      "phase_scope_before_wait": "Named exact modifier and Loading compatible Base Tag policies are published before pool.start.",
+      "elapsed_evidence": "Source monotonic start/difference with nonnegative bound;moving/elapsed check waits160ms and checks reported elapsed status.",
+      "activity_evidence": "Stock reduced-motion-aware activity checked active/visible and phase advances when animation enabled,stops at terminal;current light/dark captures inspected.",
+      "responsiveness": "tests/test_learning_modifier_load_custody_ui.py::test_real_stock_task_uses_only_bounded_memory_callable_and_keeps_ui_responsive",
+      "cancellation": "tests/test_learning_modifier_load_custody_ui.py::test_result_routes_cannot_complete_before_callable_terminal",
+      "failure_retry": "tests/test_learning_modifier_load_custody_ui.py::test_projection_failure_retains_raw_and_keeps_partial_controls_inert",
+      "completion": "tests/test_learning_modifier_load_custody_ui.py::test_dispatch_freezes_original_query_and_retains_task_through_callable_marker"
+    }
+  ],
+  "no_delayed_work_reason": "",
+  "untested_states": [
+    "G83B full outer guidance/action intent;G83C bounded ambiguous-admission recovery;physical pool drain/forced destruction;actual KnowledgePage entry,policy read/write/save/Undo,clean composition,native/package/scale/accessibility and independent novice acceptance;whole LRN open"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Compatibility startup/Close",
+      "severity": "high",
+      "finding": "Queued constructor startup could submit after successful Close.",
+      "disposition": "Completion/reading guards precede dispatch;Reject-before-start case passes with zero submissions."
+    },
+    {
+      "screen": "Failed row projection",
+      "severity": "medium",
+      "finding": "Partial result rows could re-enable staging through selection callbacks.",
+      "disposition": "Projecting/hold readiness gates actions and disables partial rows;before/after/source-drift projection cases pass."
+    },
+    {
+      "screen": "Loading footer",
+      "severity": "medium",
+      "evidence_before": ".tmp/lrn-full/g83a/captures-1/dark-modifier-load/cancel-wait.png",
+      "finding": "Internal callable/dispatch language and no moving unknown-length activity.",
+      "disposition": "Plain user-facing load wording and stock IndeterminateActivityBar added;motion/elapsed check passes.8affected visible cases refreshed,4unaffected result/error frames reused;4new expanded-status captures reviewed."
+    }
+  ],
+  "source_pins": {
+    "qt_app/knowledge_page.py": "738d832fbc34c15de3eff0e6e2f51f7295f1ec70d5e6ad4ed6a88838a60d3722",
+    "tests/test_learning_modifier_load_custody_ui.py": "f44197648937879f813b3572ec37f048a21ec50441a9edf0c3e2dd9fc07a34e2",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/browse_components.py": "d3826a7498463bee949b0fafb3e7635e2316e1c66eb8dac0bfe5ea65324c297d",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/help_content.py": "4a364123fab4ee8560caffe4b5d907ae94245aa6e8671a50dc3b9d77e19287e4",
+    "qt_app/learning_help_search.py": "8cf60f8971a372b9becf70ef898e044588c4f9ab7b3d62403bb5910199f0574f",
+    "resources/learning/bundled_topics.json": "b8b3ccf1b0239e42d0df9639571a7f8561cce0988faba6b16fee32da8782f3e6",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "docs/patches/LRN-01G82A-reviewed-identity.json": "9778923d4e93e1bc2ccf5a4e31a774c2ddfe0891fd8b00af7ded1902998265c1",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g83a/captures-2/dark-modifier-load/cancel-wait.png": "70d74889c8614ebb70493d686b08d0994b5ed1105e6aafec66dadcadd50e5025",
+    ".tmp/lrn-full/g83a/captures-1/dark-modifier-load/failed.png": "35bf12177f62ec3376c63523fc8f0ba299582316e0caf8f21c5c5d793195dda8",
+    ".tmp/lrn-full/g83a/captures-2/dark-modifier-load/loading.png": "8e3d91fe9746b16370733e646ed6b95ad465d1fc7433509b371ae27e3ca5429c",
+    ".tmp/lrn-full/g83a/captures-2/dark-modifier-load/reading-refused-details.png": "d91e0b3f5a777b8f836d4295c9aa0295b8c6ebadaafe4205b16916c48bbb08a6",
+    ".tmp/lrn-full/g83a/captures-2/dark-modifier-load/reading-refused.png": "9c5c7299abbc9568e717d2673db712ae7f7c4bc81b9a6ac8550b2efdaa9787e1",
+    ".tmp/lrn-full/g83a/captures-1/dark-modifier-load/result.png": "74bda135584e5bd1060a8eaebee042c886775cce9b3c2cfd18579484fc588786",
+    ".tmp/lrn-full/g83a/captures-2/dark-modifier-load/uncertain-details.png": "704e6bbd1586d9343358c82a5ca300e6a36821f54ef6ac7c92f6e54408dd2774",
+    ".tmp/lrn-full/g83a/captures-2/dark-modifier-load/uncertain.png": "b1d4856f7cad83d1fc86a6850b78cc096010efada12511e210d8810bff2b01d4",
+    ".tmp/lrn-full/g83a/captures-2/light-modifier-load/cancel-wait.png": "dd4ad9c492e5f659e4893410d088e3d24e22f3e3f77d0bc45b4561ccd8226926",
+    ".tmp/lrn-full/g83a/captures-1/light-modifier-load/failed.png": "a3269bf59730d2c56981a2301ac8e5cbaa13aa1cb1c36a1879b933226d369d01",
+    ".tmp/lrn-full/g83a/captures-2/light-modifier-load/loading.png": "e311d3a2bca3f4755d6a94774389d9264e15f3f79a9e69ad8a643bc5c8a8a54c",
+    ".tmp/lrn-full/g83a/captures-2/light-modifier-load/reading-refused-details.png": "a10c10c1fb031318fd6674deb326cee2329baa4a7bd01e639c5889221cebb73f",
+    ".tmp/lrn-full/g83a/captures-2/light-modifier-load/reading-refused.png": "913726c0a45fa8396f49bf4759f4c13f8f524d3a87380a2899865f7b530620e6",
+    ".tmp/lrn-full/g83a/captures-1/light-modifier-load/result.png": "c9846876fe2fac0ef261be134087d6bcb227ccecff5d16077db6f4a0f69dd60a",
+    ".tmp/lrn-full/g83a/captures-2/light-modifier-load/uncertain-details.png": "ae355f14ec840411c225b719320b32cb30ef2b5ce6821cfa5f763be860f464a5",
+    ".tmp/lrn-full/g83a/captures-2/light-modifier-load/uncertain.png": "155f226ee9e1f426c7daa45be56b02c249da336475d50987abed4c7f62f2819d"
+  },
+  "states": [
+    {
+      "name": "Compatibility loading,cancel wait and retained outcomes",
+      "capture_pins": {
+        ".tmp/lrn-full/g83a/captures-2/dark-modifier-load/cancel-wait.png": "70d74889c8614ebb70493d686b08d0994b5ed1105e6aafec66dadcadd50e5025",
+        ".tmp/lrn-full/g83a/captures-1/dark-modifier-load/failed.png": "35bf12177f62ec3376c63523fc8f0ba299582316e0caf8f21c5c5d793195dda8",
+        ".tmp/lrn-full/g83a/captures-2/dark-modifier-load/loading.png": "8e3d91fe9746b16370733e646ed6b95ad465d1fc7433509b371ae27e3ca5429c",
+        ".tmp/lrn-full/g83a/captures-2/dark-modifier-load/reading-refused-details.png": "d91e0b3f5a777b8f836d4295c9aa0295b8c6ebadaafe4205b16916c48bbb08a6",
+        ".tmp/lrn-full/g83a/captures-2/dark-modifier-load/reading-refused.png": "9c5c7299abbc9568e717d2673db712ae7f7c4bc81b9a6ac8550b2efdaa9787e1",
+        ".tmp/lrn-full/g83a/captures-1/dark-modifier-load/result.png": "74bda135584e5bd1060a8eaebee042c886775cce9b3c2cfd18579484fc588786",
+        ".tmp/lrn-full/g83a/captures-2/dark-modifier-load/uncertain-details.png": "704e6bbd1586d9343358c82a5ca300e6a36821f54ef6ac7c92f6e54408dd2774",
+        ".tmp/lrn-full/g83a/captures-2/dark-modifier-load/uncertain.png": "b1d4856f7cad83d1fc86a6850b78cc096010efada12511e210d8810bff2b01d4",
+        ".tmp/lrn-full/g83a/captures-2/light-modifier-load/cancel-wait.png": "dd4ad9c492e5f659e4893410d088e3d24e22f3e3f77d0bc45b4561ccd8226926",
+        ".tmp/lrn-full/g83a/captures-1/light-modifier-load/failed.png": "a3269bf59730d2c56981a2301ac8e5cbaa13aa1cb1c36a1879b933226d369d01",
+        ".tmp/lrn-full/g83a/captures-2/light-modifier-load/loading.png": "e311d3a2bca3f4755d6a94774389d9264e15f3f79a9e69ad8a643bc5c8a8a54c",
+        ".tmp/lrn-full/g83a/captures-2/light-modifier-load/reading-refused-details.png": "a10c10c1fb031318fd6674deb326cee2329baa4a7bd01e639c5889221cebb73f",
+        ".tmp/lrn-full/g83a/captures-2/light-modifier-load/reading-refused.png": "913726c0a45fa8396f49bf4759f4c13f8f524d3a87380a2899865f7b530620e6",
+        ".tmp/lrn-full/g83a/captures-1/light-modifier-load/result.png": "c9846876fe2fac0ef261be134087d6bcb227ccecff5d16077db6f4a0f69dd60a",
+        ".tmp/lrn-full/g83a/captures-2/light-modifier-load/uncertain-details.png": "ae355f14ec840411c225b719320b32cb30ef2b5ce6821cfa5f763be860f464a5",
+        ".tmp/lrn-full/g83a/captures-2/light-modifier-load/uncertain.png": "155f226ee9e1f426c7daa45be56b02c249da336475d50987abed4c7f62f2819d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "16current light/dark frames;1120x720outer review within1080p",
+      "answers": {
+        "purpose": "Load compatible Base Tags for the exact displayed modifier.",
+        "terms": "Loading,Cancel and retained result use plain language;full exact outer policy guide remains B.",
+        "next_action": "Wait for current load,finish/save reading,or request Cancel.",
+        "consequences": "Cancel discards use of a result but does not interrupt a running load;no policy is saved.",
+        "progress": "Stock moving unknown activity and elapsed time;no fabricated percentage or completion.",
+        "completion": "Rows only after delivered outcome+callable marker;one guarded result.",
+        "recovery": "Retain raw result/task on source drift,display failure or reading refusal;unknown start remains G83C.",
+        "primary_action": "Existing Cancel available during load;Review and Save disabled until normal loaded/staged readiness.",
+        "action_placement": "Existing footer and fixed actions retained;More Status shows full state.",
+        "action_label_outcome": "Close request can wait;closed review is not physical pool-drain proof.",
+        "action_reason": "Avoid lost outcomes or partially usable policy rows.",
+        "secondary_distinction": "Undo Staged/save remain existing policy actions;reading note independent.",
+        "keyboard_scaling": "Escape/windowClose source checked,both themes and expanded feedback inspected;full accessibility unqualified.",
+        "visual_clutter": "Reuse one stock activity/status footer;no extra competing panels or invented progress."
+      },
+      "first_run_semantics": "Original owner constructed with detached synthetic metadata/service;fake pools/stock tasks and bounded memory worker;parent and writers forbidden",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "53source cases and16inspected frames qualify only bounded loading/callable custody. B/C and full lifecycle/parent/native/package/novice incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G83A-evidence.json": "e7b87d6788e65b09db1335e5eece68607e8373a2c480245f0c86141fa55c7a56"
+    },
+    "reviewed_pins_sha256": "d325f8fdc41712de79259f3de479a800276b7647c766fadfa255ad699dc2fbb2"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g83a/execution.json": "b10a48efc63ec5ffaf3b36b5f6b83abb1c36f09c7f478d54550fdba5d6966ee0"
+  }
+}

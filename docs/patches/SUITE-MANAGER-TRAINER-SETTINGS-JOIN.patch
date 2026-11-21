@@ -1,0 +1,408 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -2,16 +2,17 @@
+ from functools import partial
+ from threading import Event
+ 
+-from PySide6.QtCore import Qt, QTimer
++from PySide6.QtCore import Qt, QTimer, QUrl
++from PySide6.QtGui import QDesktopServices
+ from PySide6.QtWidgets import (
+-    QDialog, QLabel, QPlainTextEdit, QPushButton, QTabWidget, QVBoxLayout,
++    QDialog, QHBoxLayout, QLabel, QPlainTextEdit, QPushButton, QTabWidget, QVBoxLayout,
+ )
+ 
+ from .resource_executor import ResourceExecutorOwner
+ 
+ 
+ class KreaTrainingReviewDialog(QDialog):
+-    def __init__(self, package_path, registry_path, parent, *, dataset_verifier=None):
++    def __init__(self, package_path, registry_path, parent, *, dataset_verifier=None, preview_jobs=None):
+         super().__init__(parent)
+         self.setWindowTitle("Training Package Review")
+         self.resize(850, 630)
+@@ -19,15 +20,24 @@
+         self._cancel = Event()
+         self._dataset_verifier = dataset_verifier
+         self._verification = None
++        self._handoff_folder = None
+         self._checking_dataset = False
++        self._checking_handoff = False
++        self._handoff_fingerprint = None
++        self._krea_package = False
++        self._preview_jobs = preview_jobs
++        self._registry_path = registry_path
++        self._adapter_preview = None
+ 
+         layout = QVBoxLayout(self)
+         heading = QLabel("Review a training package")
+         heading.setObjectName("sectionTitle")
+         layout.addWidget(heading)
+-        guidance = ["Review a verified SDXL LoRA or collection-bound package for manual handoff."]
++        guidance = ["Review a verified SDXL LoRA, Krea 2 LoRA, or collection-bound package for manual handoff."]
+         if registry_path is not None:
+             guidance.append("Krea 2 LoRA packages also get a registered-base check.")
++        else:
++            guidance.append("A Krea 2 registered-base check needs an admitted model registry.")
+         if dataset_verifier is not None:
+             guidance.append("When available, Verify SDXL Dataset inspects the package in an isolated worker.")
+         guidance.append("Training cannot start here.")
+@@ -51,11 +61,23 @@
+         self.dataset_button.hide()
+         self.dataset_button.clicked.connect(self._verify_dataset)
+         layout.addWidget(self.dataset_button, 0, Qt.AlignLeft)
++        self.adapter_button = QPushButton("Review SDXL Trainer Settings?")
++        self.adapter_button.hide()
++        self.adapter_button.clicked.connect(self._open_adapter_preview)
++        layout.addWidget(self.adapter_button, 0, Qt.AlignLeft)
+         layout.addWidget(self.tabs, 1)
++        actions = QHBoxLayout()
++        self.folder_button = QPushButton("Open Package Folder")
++        self.folder_button.setToolTip("Find the verified package for use in your external trainer.")
++        self.folder_button.hide()
++        self.folder_button.clicked.connect(self._open_package_folder)
++        actions.addWidget(self.folder_button)
++        actions.addStretch()
+         self.return_button = QPushButton("Cancel Check and Return")
+         self.return_button.setMinimumWidth(self.return_button.fontMetrics().horizontalAdvance('Return to Applications') + 32)
+         self.return_button.clicked.connect(self.reject)
+-        layout.addWidget(self.return_button, 0, Qt.AlignRight)
++        actions.addWidget(self.return_button)
++        layout.addLayout(actions)
+ 
+         self._future = self._executor.submit(self._review, package_path, registry_path)
+         self._timer = QTimer(self)
+@@ -91,7 +113,7 @@
+                 raise ValueError("Return to Applications and choose " + " or ".join(available) + ".")
+             return verification, configuration, None
+         if registry_path is None:
+-            raise ValueError("Krea 2 review needs an admitted model registry. Return to Applications and choose a package supported in this session.")
++            return verification, configuration, None
+         report = KreaTrainingCompatibilityService().report(
+             verification, ModelResourceRegistry(registry_path), should_cancel=self._cancel.is_set, limits=limits,
+         )
+@@ -106,8 +128,13 @@
+             super().reject()
+             return
+         self.return_button.setText("Return to Applications")
++        if self._checking_handoff:
++            self._finish_package_handoff()
++            return
+         if self._checking_dataset:
+             self._checking_dataset = False
++            self.adapter_button.setEnabled(True)
++            self.folder_button.setEnabled(True)
+             self._show_dataset_receipt()
+             return
+         try:
+@@ -118,16 +145,34 @@
+         except Exception:
+             self.status.setText("Compatibility review could not finish. Return to Applications and select a current package.")
+             return
++        self._handoff_folder = verification.destination
++        self._handoff_fingerprint = verification.package_fingerprint
++        self._krea_package = (configuration.target_model_family.casefold() in {"krea 2", "krea2"}
++                              and configuration.output_kind == "lora")
++        if self._krea_package:
++            self.folder_button.setToolTip(
++                "Inspect the verified package files. The Krea 2 trainer cannot use this folder directly."
++            )
++        self.folder_button.show()
+         identity = f"Package fingerprint: {verification.package_fingerprint}"
+         binding = verification.manifest.get("collection_version")
+         if binding is not None:
+             identity += (f"\nCollection version: {binding['version_id']}"
+                          f"\nCandidate plan: {binding['candidate_plan_fingerprint']}")
+         if report is None:
+-            self.status.setText("Package verified for manual handoff. Trainer readiness is unverified.")
++            self.status.setText(
++                "Package verified for manual handoff. Krea 2 compatibility review needs an admitted model registry."
++                if self._krea_package else "Package verified for manual handoff. Trainer readiness is unverified."
++            )
+             self.tabs.setTabText(2, "Dataset")
+             self.sections[2].setAccessibleName("Training dataset")
+-            self.sections[0].setPlainText(identity)
++            self.sections[0].setPlainText(identity + (
++                "\n\nRegistered base and trainer readiness are unverified." if self._krea_package else ""))
++            if (self._registry_path is not None and self._preview_jobs is not None
++                    and configuration.target_model_family.casefold() == "sdxl"
++                    and configuration.output_kind == "lora"):
++                self._verification = verification
++                self.adapter_button.show()
+             if (self._dataset_verifier is not None
+                            and configuration.target_model_family.casefold() == "sdxl"
+                            and configuration.output_kind == "lora"):
+@@ -209,8 +254,83 @@
+                 "\nRecorded model companions (verify in your Trainer)\n" + "\n".join(rows)
+             )
+ 
++    def _open_package_folder(self):
++        if (self._handoff_folder is None or self._checking_dataset or self._checking_handoff
++                or self._adapter_preview is not None or self._cancel.is_set()):
++            return
++        from core.training_package import TrainingPackageService, TrainingPackageVerificationLimits
++
++        try:
++            self._future = self._executor.submit(
++                partial(TrainingPackageService().verify, self._handoff_folder,
++                        should_cancel=self._cancel.is_set, limits=TrainingPackageVerificationLimits()),
++            )
++        except (RuntimeError, ValueError):
++            self.status.setText("Package recheck could not start. Return to Applications and review it again.")
++            return
++        self._checking_handoff = True
++        for button in (self.folder_button, self.adapter_button, self.dataset_button):
++            button.setEnabled(False)
++        self.status.setText("Rechecking the reviewed package before opening its folder…")
++        self.return_button.setText("Cancel Check and Return")
++        self._timer.start(50)
++
++    def _finish_package_handoff(self):
++        self._checking_handoff = False
++        try:
++            current = self._future.result()
++            if (not current.valid or current.inspection_limited
++                    or current.package_fingerprint != self._handoff_fingerprint):
++                raise ValueError("Package identity changed")
++            from core.training_source_io import _assert_unredirected
++
++            _assert_unredirected(self._handoff_folder)
++        except (OSError, RuntimeError, ValueError):
++            self._invalidate_package_review(
++                "Package changed or could not be rechecked. Return to Applications and review it again."
++            )
++            return
++        for button in (self.folder_button, self.adapter_button, self.dataset_button):
++            button.setEnabled(True)
++        if QDesktopServices.openUrl(QUrl.fromLocalFile(str(self._handoff_folder))):
++            self.status.setText(
++                "Package folder opened for inspection. The Krea 2 trainer cannot use this folder directly."
++                if self._krea_package else
++                "Package folder opened for manual handoff. Trainer readiness is unverified."
++            )
++        else:
++            self.status.setText("Package folder could not be opened. Return to Applications and select a current package.")
++
++    def _invalidate_package_review(self, message):
++        self._handoff_folder = None
++        self._verification = None
++        self.tabs.setEnabled(False)
++        for button in (self.folder_button, self.adapter_button, self.dataset_button):
++            button.setEnabled(False)
++        self.status.setText(message)
++
++    def _open_adapter_preview(self):
++        if (not self.adapter_button.isEnabled() or not self.adapter_button.isVisible() or self._checking_dataset
++                or self._adapter_preview is not None or self._cancel.is_set()):
++            return
++        from core.model_resource_registry import ModelResourceRegistry
++        from qt_app.training_adapter_preview_dialog import TrainingAdapterPreviewDialog
++
++        preview = TrainingAdapterPreviewDialog(
++            self._verification, ModelResourceRegistry(self._registry_path),
++            self._preview_jobs, self, availability=lambda _package, _recipe: False,
++        )
++        self._adapter_preview = preview
++        try:
++            preview.exec()
++        finally:
++            self._adapter_preview = None
++            preview.deleteLater()
++            if self._cancel.is_set():
++                self.reject()
++
+     def _verify_dataset(self):
+-        if self._checking_dataset or self._verification is None:
++        if self._checking_dataset or self._checking_handoff or self._verification is None:
+             return
+         try:
+             self._future = self._executor.submit(
+@@ -221,6 +341,8 @@
+             return
+         self._checking_dataset = True
+         self.dataset_button.setEnabled(False)
++        self.adapter_button.setEnabled(False)
++        self.folder_button.setEnabled(False)
+         self.return_button.setText("Cancel Check and Return")
+         self.status.setText("Verifying the selected dataset in the isolated worker…")
+         self._timer.start(50)
+@@ -279,7 +401,10 @@
+             reason = result.get("reason")
+             holds = summary.get("holds") if isinstance(summary, dict) else None
+             if reason == "package_unavailable_or_changed":
+-                detail = "The selected package changed or could not be read. Return to Applications and choose a current package."
++                self._invalidate_package_review(
++                    "The selected package changed or could not be read. Return to Applications and choose a current package."
++                )
++                return
+             elif reason == "policy_held" and isinstance(holds, dict):
+                 labels = {
+                     "dataset_recipe_unmeasured": "The selected recipe is outside the verified SDXL dataset profile.",
+@@ -346,6 +471,9 @@
+ 
+     def reject(self):
+         self._cancel.set()
++        if self._adapter_preview is not None:
++            self._adapter_preview.reject()
++            return
+         self._executor.begin_close()
+         if self._executor.close_held:
+             self.status.setText("Stopping the package check. Waiting for the review worker to finish…")
+@@ -355,7 +483,7 @@
+         super().reject()
+ 
+     def closeEvent(self, event):
+-        if self._executor.close_held:
++        if self._adapter_preview is not None or self._executor.close_held:
+             event.ignore()
+             self.reject()
+         else:
+--- a/suite_core/manager/window.py
++++ b/suite_core/manager/window.py
+@@ -1552,7 +1552,11 @@
+                     self.statusBar().clearMessage()
+             if not destination or self.close_policy.pending:
+                 return
+-            dialog = KreaTrainingReviewDialog(destination, registry_path, self, dataset_verifier=dataset_verifier)
++            state = self.generation_state() if registry_path is not None else None
++            dialog = KreaTrainingReviewDialog(
++                destination, registry_path, self, dataset_verifier=dataset_verifier,
++                preview_jobs=state.jobs if state is not None else None,
++            )
+             self._krea_review_dialog = dialog
+             try:
+                 dialog.exec()
+--- a/qt_app/training_adapter_preview_dialog.py
++++ b/qt_app/training_adapter_preview_dialog.py
+@@ -71,6 +71,7 @@
+         self._filtered = ()
+         self._image_search = ()
+         self._image_task = None
++        self._superseded_image_tasks = set()
+         self._image_selection = None
+         self.setWindowTitle("Review Trainer Settings")
+         self.resize(1080, 790)
+@@ -294,6 +295,8 @@
+             self.images.setCurrentItem(self.images.topLevelItem(0))
+ 
+     def _changed(self, *_):
++        if self._closing:
++            return
+         self._clear()
+         self.summary.setText("Recipe changed — update the preview")
+         self.status.setText("The previous proposal is no longer current. Package and base-model bytes will be checked again.")
+@@ -343,12 +346,20 @@
+             return preview, search, recipe, availability_error
+         task = CoordinatedCallTask(self.jobs, "Review trainer settings", work, resource="io")
+         self._task = task
+-        task.signals.progress.connect(lambda _done, _total, message: self.status.setText(message))
++        task.signals.progress.connect(
++            lambda _done, _total, message: self._show_progress(task, message))
+         task.signals.complete.connect(lambda value: self._finish(task, self._completed, value))
+         task.signals.failed.connect(lambda message: self._finish(task, self._failed, message))
+         task.signals.cancelled.connect(lambda: self._finish(task, self._failed, "Preview cancelled. The package remains unchanged."))
+         self._set_busy(True)
+-        task.start()
++        try:
++            task.start()
++        except RuntimeError:
++            self._finish(task, self._failed, "Trainer preview could not start. Choose Update Preview to retry.")
++
++    def _show_progress(self, task, message):
++        if self._task is task and not self._closing:
++            self.status.setText(message)
+ 
+     def _finish(self, task, callback, value):
+         if self._task is not task:
+@@ -356,7 +367,8 @@
+         self._task = None
+         self._set_busy(False)
+         if self._closing:
+-            super().reject(); return
++            self._finish_close()
++            return
+         callback(value)
+ 
+     def _completed(self, result):
+@@ -464,6 +476,8 @@
+         self.next.setEnabled(start + self.PAGE_SIZE < len(self._filtered))
+ 
+     def _select_image(self):
++        if self._closing:
++            return
+         self._clear_image_preview()
+         item = self.images.currentItem()
+         if item is None or self.preview is None:
+@@ -482,22 +496,39 @@
+         task.signals.complete.connect(lambda path: self._finish_image(task, path=path))
+         task.signals.failed.connect(lambda message: self._finish_image(task, error=message))
+         task.signals.cancelled.connect(lambda: self._finish_image(task, error="Image preview cancelled."))
+-        task.start()
++        try:
++            task.start()
++        except RuntimeError:
++            self._image_task = None
++            self._clear_image_preview()
++            self.caption.set_text("Image check could not start. Choose Update Preview, then select the image again.")
+ 
+     def _clear_image_preview(self):
++        if self._closing and self._image_task is not None:
++            return
+         if self._image_task is not None:
+-            self.jobs.cancel(self._image_task.job_id)
++            task = self._image_task
++            self._superseded_image_tasks.add(task)
+             self._image_task = None
++            self.jobs.cancel(task.job_id)
+         self._image_selection = None
+         self.image_preview.set_unavailable("Choose a packaged image to review it beside its exact caption.",
+                                            "Packaged training image")
+ 
+     def _finish_image(self, task, *, path=None, error=None):
++        if task in self._superseded_image_tasks:
++            self._superseded_image_tasks.remove(task)
++            if self._closing:
++                self._finish_close()
++            return
+         if self._image_task is not task:
+             return
+         self._image_task = None
++        if self._closing:
++            self._finish_close()
++            return
+         selection = self._image_selection
+-        if self._closing or selection is None or selection[0] is not self.preview:
++        if selection is None or selection[0] is not self.preview:
+             return
+         item = self.images.currentItem()
+         if item is None or item.data(0, Qt.UserRole) != selection[1]:
+@@ -535,17 +566,23 @@
+         value = self.preview.settings[item.data(0, Qt.UserRole)]
+         self.setting_detail.set_text(f"{value.field}\nTreatment: {value.disposition}\nRequested: {value.requested}\nProposed: {value.proposed}\n\n{value.reason}")
+ 
++    def _finish_close(self):
++        if self._task is None and self._image_task is None and not self._superseded_image_tasks:
++            self._clear_image_preview()
++            super().reject()
++
+     def reject(self):
+         self._closing = True
+-        self._clear_image_preview()
+-        if self._task is not None:
+-            self.jobs.cancel(self._task.job_id)
++        if self._task is not None or self._image_task is not None or self._superseded_image_tasks:
+             self.status.setText("Stopping the read-only preview at a safe boundary…")
+-            return
+-        super().reject()
++            for task in (self._task, self._image_task):
++                if task is not None:
++                    self.jobs.cancel(task.job_id)
++            return
++        self._finish_close()
+ 
+     def closeEvent(self, event):
+-        if self._task is not None:
++        if self._task is not None or self._image_task is not None or self._superseded_image_tasks:
+             event.ignore(); self.reject()
+         else:
+             self._closing = True

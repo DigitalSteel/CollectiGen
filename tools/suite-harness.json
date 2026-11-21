@@ -1,0 +1,1269 @@
+{
+  "schema_version": 1,
+  "aspects": [
+    "functional",
+    "persistence",
+    "startup-shutdown",
+    "cancellation",
+    "concurrency",
+    "recovery",
+    "migration",
+    "offline-privacy",
+    "visual-accessibility",
+    "performance-scale",
+    "packaging",
+    "updates",
+    "external-integration",
+    "hardware-ai",
+    "lineage",
+    "security-license",
+    "cross-app",
+    "diagnostics"
+  ],
+  "areas": [
+    {
+      "id": "manager",
+      "title": "Suite Manager",
+      "roadmap_ids": [
+        "SUITE-02",
+        "ALPHA-01",
+        "UI-06",
+        "SUITE-05B1"
+      ],
+      "suites": [
+        "suite-component-lifecycle",
+        "suite-shared-settings",
+        "suite-backend-contracts"
+      ],
+      "journeys": [
+        "manager-encyclopedia-acquisition",
+        "manager-existing-encyclopedia-connection",
+        "manager-local-resource-refresh",
+        "manager-ollama-inspect-and-recover-metadata",
+        "manager-disposable-module-install-recover",
+        "manager-local-ollama-backend-setup",
+        "manager-applications-category-browse",
+        "manager-owned-runner-start-recovery",
+        "manager-tag-database-review",
+        "manager-existing-organizer-connection",
+        "manager-ollama-load-existing-model",
+        "manager-selected-repository-inspection-entry",
+        "manager-tag-content-acquisition-entry",
+        "manager-organizer-acquisition"
+      ],
+      "aspects": [
+        "functional",
+        "startup-shutdown",
+        "cancellation",
+        "recovery",
+        "updates",
+        "packaging"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "tests/test_manager_component_stage_scope.py",
+            "tests/test_guided_setup_categories.py",
+            "suite_core/tests/test_application_categories.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "visual",
+          "harnesses": [
+            "qt_visual_test.py",
+            "tools/ui_journey_contract.py"
+          ],
+          "requires": "Affected goal-led entry/decision/completion/recovery, supported 1080p, reviewed pinned captures and required accessibility/novice evaluation. Text is not pixels.",
+          "mode": "visual_runner"
+        },
+        {
+          "level": "native",
+          "harnesses": [
+            "tools/acceptance/runner.py",
+            "tools/acceptance/binding.py",
+            "tools/acceptance/window_capture.ps1"
+          ],
+          "requires": "Fresh original-supervisor binding, exact synthetic fixture/application identity and finite semantic recipe; never desktop input or historical PID adoption.",
+          "mode": "semantic_driver"
+        },
+        {
+          "level": "packaged",
+          "harnesses": [
+            "tools/build_manager_distribution.py"
+          ],
+          "requires": "Exact allowlisted source/artifact/runtime, admitted component profiles, native startup/Close, saved completion, original Job/EOF/worker retirement and update/rollback. Build-only results are insufficient.",
+          "mode": "package_producer"
+        },
+        {
+          "level": "source_entry",
+          "harnesses": [
+            "tools/acceptance/manager_catalog_recipe.py",
+            "tests/test_manager_catalog_recipe.py"
+          ],
+          "requires": "Explicit pinned default-free Manager export, generated input receipt and interpreter; fresh disjoint workspace fixture. Original main constructs its host/controller. Windows Qt source stale-review route only; no controller injection, desktop control, model or packaged acceptance. Default test run skips native execution without explicit admission.",
+          "mode": "source_entry"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners."
+      ],
+      "components": [
+        "suite_core/manager/MODULE_MANIFEST.json"
+      ]
+    },
+    {
+      "id": "encyclopedia",
+      "title": "Standalone Encyclopedia and Reader",
+      "roadmap_ids": [
+        "SUITE-07",
+        "KM-04"
+      ],
+      "suites": [
+        "standalone-encyclopedia",
+        "suite-catalog-admission",
+        "offline-encyclopedia-export"
+      ],
+      "journeys": [
+        "standalone-encyclopedia-content-download-import",
+        "standalone-encyclopedia-selected-editing",
+        "encyclopedia-organizer-search-review",
+        "standalone-encyclopedia-root-recovery",
+        "standalone-encyclopedia-first-setup",
+        "standalone-encyclopedia-confirmed-update",
+        "standalone-encyclopedia-preowner-startup-failure"
+      ],
+      "aspects": [
+        "functional",
+        "persistence",
+        "startup-shutdown",
+        "recovery",
+        "updates",
+        "migration"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "suite_core/tests/test_catalog_migration_preview.py",
+            "tests/test_catalog_capabilities.py",
+            "suite_core/tests/test_offline_encyclopedia_export.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "visual",
+          "harnesses": [
+            "qt_visual_test.py",
+            "tools/ui_journey_contract.py"
+          ],
+          "requires": "Affected goal-led entry/decision/completion/recovery, supported 1080p, reviewed pinned captures and required accessibility/novice evaluation. Text is not pixels.",
+          "mode": "visual_runner"
+        },
+        {
+          "level": "native",
+          "harnesses": [
+            "tools/acceptance/runner.py",
+            "tools/acceptance/binding.py"
+          ],
+          "requires": "Fresh original-supervisor binding, exact synthetic fixture/application identity and finite semantic recipe; never desktop input or historical PID adoption.",
+          "mode": "semantic_driver"
+        },
+        {
+          "level": "packaged",
+          "harnesses": [
+            "tools/encyclopedia_build/qt_qualification_driver.py"
+          ],
+          "requires": "Exact allowlisted source/artifact/runtime, admitted component profiles, native startup/Close, saved completion, original Job/EOF/worker retirement and update/rollback. Build-only results are insufficient.",
+          "mode": "package_producer"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners."
+      ],
+      "components": [
+        "suite_core/encyclopedia/MODULE_MANIFEST.json"
+      ]
+    },
+    {
+      "id": "organizer",
+      "title": "Media Organizer",
+      "roadmap_ids": [
+        "SUITE-07",
+        "LIB-01"
+      ],
+      "suites": [
+        "organizer-save-close",
+        "organizer-runtime-source",
+        "organizer-help-setup",
+        "suite-hosted-journeys"
+      ],
+      "journeys": [
+        "organizer-review-package-receipt",
+        "organizer-author-prompt-from-image",
+        "organizer-hosted-encyclopedia-examples"
+      ],
+      "aspects": [
+        "functional",
+        "persistence",
+        "startup-shutdown",
+        "cancellation",
+        "cross-app"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "tests/test_content_safety_close_callback.py",
+            "tests/test_organizer_portable_runtime.py",
+            "suite_core/tests/test_media_organizer_help_identity.py",
+            "tests/test_hosted_journey_failure_gates.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "visual",
+          "harnesses": [
+            "qt_visual_test.py",
+            "tools/ui_journey_contract.py"
+          ],
+          "requires": "Affected goal-led entry/decision/completion/recovery, supported 1080p, reviewed pinned captures and required accessibility/novice evaluation. Text is not pixels.",
+          "mode": "visual_runner"
+        },
+        {
+          "level": "native",
+          "harnesses": [
+            "tools/acceptance/runner.py",
+            "tools/acceptance/binding.py"
+          ],
+          "requires": "Fresh original-supervisor binding, exact synthetic fixture/application identity and finite semantic recipe; never desktop input or historical PID adoption.",
+          "mode": "semantic_driver"
+        },
+        {
+          "level": "source_entry",
+          "harnesses": [
+            "tests/test_organizer_hosted_native_journey.py"
+          ],
+          "requires": "Explicit disposable source-entry profile/catalog and original failure/drain gates. Opt-in actual source entry is separate from fixture tests.",
+          "mode": "source_entry"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners."
+      ],
+      "components": [
+        "suite_core/media_organizer/MODULE_MANIFEST.json"
+      ]
+    },
+    {
+      "id": "library-preparation",
+      "title": "Ingest Dataset and preparation",
+      "roadmap_ids": [
+        "PERF-03",
+        "AUT-05",
+        "DATA-01"
+      ],
+      "suites": [
+        "ingest-dataset",
+        "core-smoke"
+      ],
+      "journeys": [
+        "ingest-serial-preparation-requests",
+        "dataset-serial-preparation-requests",
+        "dataset-find-images-in-another-stage",
+        "first-library-to-image-review",
+        "saved-add-images-remainder",
+        "prepare-images-model-setup-return",
+        "run-ai-model-setup-return",
+        "run-ai-retry-failed-images"
+      ],
+      "aspects": [
+        "functional",
+        "persistence",
+        "concurrency",
+        "cancellation",
+        "lineage",
+        "performance-scale"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "tests/test_dataset_batch_responsiveness.py",
+            "test_core.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "visual",
+          "harnesses": [
+            "qt_visual_test.py",
+            "tools/ui_journey_contract.py"
+          ],
+          "requires": "Affected goal-led entry/decision/completion/recovery, supported 1080p, reviewed pinned captures and required accessibility/novice evaluation. Text is not pixels.",
+          "mode": "visual_runner"
+        },
+        {
+          "level": "scale",
+          "harnesses": [
+            "tests/test_image_interaction_performance.py"
+          ],
+          "requires": "Representative synthetic large-library/no-op/incremental bounds and measured latency/cancellation; small fixtures do not establish scale.",
+          "mode": "source_fixture"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners."
+      ],
+      "components": []
+    },
+    {
+      "id": "knowledge",
+      "title": "Tag Database taxonomy identities and packs",
+      "roadmap_ids": [
+        "KM-04",
+        "KM-07",
+        "DATA-01"
+      ],
+      "suites": [
+        "knowledge-tags",
+        "knowledge-characters",
+        "relation-native",
+        "relation-rules",
+        "default-compatibility",
+        "shared-pack-preview",
+        "shared-tag-lookup",
+        "suite-catalog-admission"
+      ],
+      "journeys": [
+        "remove-confirmed-tag-everywhere",
+        "startup-knowledge-pack-recovery-assistance",
+        "knowledge-pack-review-and-sharing",
+        "tag-details-relationship-tasks",
+        "image-create-character-source-return",
+        "image-review-different-subjects-pair",
+        "image-review-specific-detail",
+        "image-editor-retired-tag-replacement"
+      ],
+      "aspects": [
+        "functional",
+        "persistence",
+        "migration",
+        "recovery",
+        "offline-privacy",
+        "cross-app"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "tests/test_allowed_dimension_policy.py",
+            "tests/test_character_collection_discovery.py",
+            "tests/test_relation_native_editor_ui.py",
+            "tests/test_relation_rule_service.py",
+            "suite_core/tests/test_catalog_migration_preview.py",
+            "suite_core/tests/test_pack_preview.py",
+            "suite_core/tests/test_shared_tag_lookup.py",
+            "tests/test_catalog_capabilities.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "visual",
+          "harnesses": [
+            "qt_visual_test.py",
+            "tools/ui_journey_contract.py"
+          ],
+          "requires": "Affected goal-led entry/decision/completion/recovery, supported 1080p, reviewed pinned captures and required accessibility/novice evaluation. Text is not pixels.",
+          "mode": "visual_runner"
+        },
+        {
+          "level": "recovery",
+          "harnesses": [
+            "tests/test_allowed_dimension_policy.py",
+            "tests/test_character_collection_discovery.py"
+          ],
+          "requires": "Exact synthetic preimages, under-lock stale checks, cancellation, interruption/restart, rollback/read-back and retained later corrections. No live mutation.",
+          "mode": "source_fixture"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners."
+      ],
+      "components": []
+    },
+    {
+      "id": "history-storage",
+      "title": "Storage moves history and collaboration",
+      "roadmap_ids": [
+        "HIST-01",
+        "LIB-01",
+        "COLLAB-01",
+        "DATA-01"
+      ],
+      "suites": [
+        "history-versions",
+        "storage-recovery",
+        "folder-locations"
+      ],
+      "journeys": [
+        "contextual-folder-location-tasks",
+        "setup-library-storage-tasks",
+        "guided-setup-location-tasks"
+      ],
+      "aspects": [
+        "persistence",
+        "concurrency",
+        "recovery",
+        "migration",
+        "performance-scale",
+        "offline-privacy"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "tests/test_collection_history.py",
+            "tests/test_duplicate_finder.py",
+            "tests/test_external_write_policy.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "visual",
+          "harnesses": [
+            "qt_visual_test.py",
+            "tools/ui_journey_contract.py"
+          ],
+          "requires": "Affected goal-led entry/decision/completion/recovery, supported 1080p, reviewed pinned captures and required accessibility/novice evaluation. Text is not pixels.",
+          "mode": "visual_runner"
+        },
+        {
+          "level": "recovery",
+          "harnesses": [
+            "tests/test_collection_history.py",
+            "tests/test_duplicate_finder.py"
+          ],
+          "requires": "Exact synthetic preimages, under-lock stale checks, cancellation, interruption/restart, rollback/read-back and retained later corrections. No live mutation.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "scale",
+          "harnesses": [
+            "tests/test_image_interaction_performance.py"
+          ],
+          "requires": "Representative synthetic large-library/no-op/incremental bounds and measured latency/cancellation; small fixtures do not establish scale.",
+          "mode": "source_fixture"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners."
+      ],
+      "components": []
+    },
+    {
+      "id": "trainer",
+      "title": "Trainer collections experiments and Merge",
+      "roadmap_ids": [
+        "TRN-01",
+        "TRN-04",
+        "TRN-08",
+        "TRN-12",
+        "FLOW-01"
+      ],
+      "suites": [
+        "training-experiments",
+        "concept-groups",
+        "ingest-dataset"
+      ],
+      "journeys": [
+        "dataset-review-entire-training-txt-export",
+        "dataset-review-caption-rule-effects",
+        "dataset-collection-to-training",
+        "training-cleanup-incomplete-package",
+        "training-local-setup-return",
+        "training-create-fixed-comparison",
+        "training-run-review-orientation",
+        "training-anima-model-preparation-recovery",
+        "trainer-setup-retained-generation-recovery"
+      ],
+      "aspects": [
+        "functional",
+        "persistence",
+        "lineage",
+        "hardware-ai",
+        "recovery"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "tests/test_collection_training_drafts.py",
+            "tests/test_collection_rules.py",
+            "tests/test_dataset_batch_responsiveness.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "visual",
+          "harnesses": [
+            "qt_visual_test.py",
+            "tools/ui_journey_contract.py"
+          ],
+          "requires": "Affected goal-led entry/decision/completion/recovery, supported 1080p, reviewed pinned captures and required accessibility/novice evaluation. Text is not pixels.",
+          "mode": "visual_runner"
+        },
+        {
+          "level": "hardware",
+          "harnesses": [
+            "tools/qualify_training_runtime.py",
+            "tools/qualify_training_anima.py",
+            "tools/qualify_training_reference.py"
+          ],
+          "requires": "Exact admitted runtime/model/family/method/resources and authorized synthetic data, real completion/output, memory/cancellation/drain proof. These source/qualifier entry points do not themselves establish hardware support; no automatic download or execution.",
+          "mode": "explicit_qualifier"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners.",
+        "SDXL, Anima, Krea 2, MiniMax H3, Wan2.2, LTX and Hunyuan support remain exact-family/method claims; no qualification transfers between them."
+      ],
+      "components": []
+    },
+    {
+      "id": "generation-image",
+      "title": "Image generation regeneration and outcomes",
+      "roadmap_ids": [
+        "GEN-05",
+        "GEN-06",
+        "GEN-07",
+        "GEN-14"
+      ],
+      "suites": [
+        "generation",
+        "model-workflows"
+      ],
+      "journeys": [
+        "dataset-image-remix-or-animate",
+        "ingest-image-remix-or-animate",
+        "generate-image-from-request",
+        "generate-review-retained-results",
+        "generate-send-verified-result-to-ingest",
+        "generate-outfit-fragment-browser",
+        "generate-reopen-image-draft",
+        "generate-reusable-setup-manually",
+        "generate-reusable-setup-from-image",
+        "generate-compose-imported-swarm-presets",
+        "generate-reuse-saved-setup",
+        "generate-choose-setup-source",
+        "generate-setup-from-character-outfit",
+        "generate-compare-alternatives",
+        "generation-swarm-setup-return"
+      ],
+      "aspects": [
+        "functional",
+        "lineage",
+        "cancellation",
+        "external-integration",
+        "hardware-ai"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "test_generation_adapters.py",
+            "tests/test_managed_model_identity.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "visual",
+          "harnesses": [
+            "qt_visual_test.py",
+            "tools/ui_journey_contract.py"
+          ],
+          "requires": "Affected goal-led entry/decision/completion/recovery, supported 1080p, reviewed pinned captures and required accessibility/novice evaluation. Text is not pixels.",
+          "mode": "visual_runner"
+        },
+        {
+          "level": "hardware",
+          "harnesses": [
+            "tests/test_generation_execution.py"
+          ],
+          "requires": "An unattended exact-resource execution recipe is not yet registered. Current references are source/admission or metadata-only proofs, not live inference executors. Adapt the existing original runtime owner with explicit synthetic inputs, settings/output/identity, cancellation and drain; do not invent a second runtime or scan private resources.",
+          "mode": "live_recipe_needed"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners.",
+        "SDXL, Anima, Krea 2, MiniMax H3, Wan2.2, LTX and Hunyuan support remain exact-family/method claims; no qualification transfers between them."
+      ],
+      "components": []
+    },
+    {
+      "id": "video",
+      "title": "Video ingestion playback generation and temporal training",
+      "roadmap_ids": [
+        "VID-02",
+        "VID-03",
+        "VID-05",
+        "VID-06",
+        "VID-09"
+      ],
+      "suites": [
+        "generation",
+        "organizer-video-qualification"
+      ],
+      "journeys": [
+        "generate-video-from-request",
+        "generate-reopen-video-draft"
+      ],
+      "aspects": [
+        "functional",
+        "lineage",
+        "cancellation",
+        "hardware-ai",
+        "performance-scale"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "test_generation_adapters.py",
+            "tests/test_organizer_video_connected_native.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "visual",
+          "harnesses": [
+            "qt_visual_test.py",
+            "tools/ui_journey_contract.py"
+          ],
+          "requires": "Affected goal-led entry/decision/completion/recovery, supported 1080p, reviewed pinned captures and required accessibility/novice evaluation. Text is not pixels.",
+          "mode": "visual_runner"
+        },
+        {
+          "level": "hardware",
+          "harnesses": [
+            "tools/qualify_protected_video.py",
+            "tools/qualify_video_offline.py"
+          ],
+          "requires": "The protected-video planner is inert. The separate offline tool executes only its exact previously reviewed Wan bindings and owned interpreter; it has explicit firewall/runtime authority and original cleanup prerequisites. Other video families and temporal training need their own accepted recipes. Neither file grants execution readiness by its name.",
+          "mode": "explicit_qualifier"
+        },
+        {
+          "level": "scale",
+          "harnesses": [
+            "tests/test_image_interaction_performance.py"
+          ],
+          "requires": "Representative synthetic large-library/no-op/incremental bounds and measured latency/cancellation; small fixtures do not establish scale.",
+          "mode": "source_fixture"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners.",
+        "SDXL, Anima, Krea 2, MiniMax H3, Wan2.2, LTX and Hunyuan support remain exact-family/method claims; no qualification transfers between them."
+      ],
+      "components": []
+    },
+    {
+      "id": "models-ai",
+      "title": "Models acquisition placement and local AI",
+      "roadmap_ids": [
+        "MOD-01",
+        "MOD-02",
+        "AI-01",
+        "AI-04"
+      ],
+      "suites": [
+        "hf-repository-inspection",
+        "model-workflows",
+        "setup-ai",
+        "ollama-owned-runtime",
+        "module-management-ui"
+      ],
+      "journeys": [
+        "first-run-ai-setup-safe-stop",
+        "setup-model-locations",
+        "models-register-existing-model",
+        "models-browse-registered",
+        "models-register-folder",
+        "models-resolve-generation-resources",
+        "models-plan-generation",
+        "models-import-swarm-setup",
+        "models-reclaim-fast-storage",
+        "models-review-placement-and-use-history",
+        "models-recover-interrupted-operation",
+        "setup-select-ai-tag-models",
+        "setup-configure-ai-descriptions",
+        "components-offline-transfer",
+        "models-selected-repository-inspection"
+      ],
+      "aspects": [
+        "functional",
+        "hardware-ai",
+        "external-integration",
+        "cancellation",
+        "recovery",
+        "offline-privacy"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "tests/test_huggingface_repository_inspection.py",
+            "tests/test_managed_model_identity.py",
+            "tests/test_ai_benchmark.py",
+            "tests/test_first_live_cleanup.py",
+            "tests/test_module_card.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "visual",
+          "harnesses": [
+            "qt_visual_test.py",
+            "tools/ui_journey_contract.py"
+          ],
+          "requires": "Affected goal-led entry/decision/completion/recovery, supported 1080p, reviewed pinned captures and required accessibility/novice evaluation. Text is not pixels.",
+          "mode": "visual_runner"
+        },
+        {
+          "level": "hardware",
+          "harnesses": [
+            "tools/qualify_local_components.py"
+          ],
+          "requires": "An unattended exact-resource execution recipe is not yet registered. Current references are source/admission or metadata-only proofs, not live inference executors. Adapt the existing original runtime owner with explicit synthetic inputs, settings/output/identity, cancellation and drain; do not invent a second runtime or scan private resources.",
+          "mode": "live_recipe_needed"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners.",
+        "SDXL, Anima, Krea 2, MiniMax H3, Wan2.2, LTX and Hunyuan support remain exact-family/method claims; no qualification transfers between them."
+      ],
+      "components": []
+    },
+    {
+      "id": "derivatives",
+      "title": "Image formats resizing editing and enhancement",
+      "roadmap_ids": [
+        "AI-02",
+        "EDIT-01",
+        "EDIT-02"
+      ],
+      "suites": [
+        "resolution"
+      ],
+      "journeys": [
+        "image-enlarge-selected",
+        "choose-image-change-goal",
+        "inspect-image-file-format"
+      ],
+      "aspects": [
+        "functional",
+        "lineage",
+        "recovery",
+        "hardware-ai"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "tests/test_image_derivatives.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "visual",
+          "harnesses": [
+            "qt_visual_test.py",
+            "tools/ui_journey_contract.py"
+          ],
+          "requires": "Affected goal-led entry/decision/completion/recovery, supported 1080p, reviewed pinned captures and required accessibility/novice evaluation. Text is not pixels.",
+          "mode": "visual_runner"
+        },
+        {
+          "level": "hardware",
+          "harnesses": [
+            "tools/qualify_resolution_ai.py"
+          ],
+          "requires": "Exact admitted runtime/model/family/method/resources and authorized synthetic data, real completion/output, memory/cancellation/drain proof. These source/qualifier entry points do not themselves establish hardware support; no automatic download or execution.",
+          "mode": "explicit_qualifier"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners."
+      ],
+      "components": []
+    },
+    {
+      "id": "shell-setup",
+      "title": "Shell settings startup and onboarding",
+      "roadmap_ids": [
+        "ONB-01",
+        "UX-01",
+        "UI-06"
+      ],
+      "suites": [
+        "shell-ui",
+        "settings-startup",
+        "folder-locations",
+        "module-management-ui",
+        "suite-shared-settings"
+      ],
+      "journeys": [
+        "setup-modules-inspection"
+      ],
+      "aspects": [
+        "functional",
+        "startup-shutdown",
+        "persistence",
+        "recovery",
+        "visual-accessibility"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "tests/test_aut04_ui.py",
+            "tests/test_application_profile.py",
+            "tests/test_external_write_policy.py",
+            "tests/test_module_card.py",
+            "tests/test_guided_setup_categories.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "visual",
+          "harnesses": [
+            "qt_visual_test.py",
+            "tools/ui_journey_contract.py"
+          ],
+          "requires": "Affected goal-led entry/decision/completion/recovery, supported 1080p, reviewed pinned captures and required accessibility/novice evaluation. Text is not pixels.",
+          "mode": "visual_runner"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners."
+      ],
+      "components": []
+    },
+    {
+      "id": "automation-safety",
+      "title": "Automation review and content safeguards",
+      "roadmap_ids": [
+        "AUT-03",
+        "REV-03",
+        "SAFE-05",
+        "DATA-01"
+      ],
+      "suites": [
+        "automation",
+        "review-safety"
+      ],
+      "journeys": [
+        "review-one-pending-tag",
+        "review-include-library-for-saved-question",
+        "review-complete-question-without-image-review",
+        "rules-ai-preset-setup-return",
+        "rules-export-content-and-file-protection",
+        "rules-screen-incoming-tags",
+        "rules-edit-legacy-reusable-values",
+        "build-reusable-tag-pattern-and-review-limits",
+        "customize-tag-and-review-rules"
+      ],
+      "aspects": [
+        "functional",
+        "offline-privacy",
+        "concurrency",
+        "security-license"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "tests/test_aut04_ui.py",
+            "tests/test_content_sensitivity_scope.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "visual",
+          "harnesses": [
+            "qt_visual_test.py",
+            "tools/ui_journey_contract.py"
+          ],
+          "requires": "Affected goal-led entry/decision/completion/recovery, supported 1080p, reviewed pinned captures and required accessibility/novice evaluation. Text is not pixels.",
+          "mode": "visual_runner"
+        },
+        {
+          "level": "offline",
+          "harnesses": [
+            "tests/test_public_source.py"
+          ],
+          "requires": "Synthetic no-network/declined/unavailable paths, raw evidence and private-data boundaries; no Local Only or live library inspection.",
+          "mode": "source_fixture"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners."
+      ],
+      "components": []
+    },
+    {
+      "id": "learning",
+      "title": "Learning Library Help and guidance",
+      "roadmap_ids": [
+        "LRN-01",
+        "MOD-02"
+      ],
+      "suites": [
+        "learning-library"
+      ],
+      "journeys": [
+        "find-local-workspace-help",
+        "review-feedback-archive",
+        "manage-installed-ai-components-reading",
+        "review-category-base-discovery-reading",
+        "review-character-tag-links-reading",
+        "find-commands-reading"
+      ],
+      "aspects": [
+        "functional",
+        "offline-privacy",
+        "visual-accessibility"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "tests/test_learning_help_catalog.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "visual",
+          "harnesses": [
+            "qt_visual_test.py",
+            "tools/ui_journey_contract.py"
+          ],
+          "requires": "Affected goal-led entry/decision/completion/recovery, supported 1080p, reviewed pinned captures and required accessibility/novice evaluation. Text is not pixels.",
+          "mode": "visual_runner"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners."
+      ],
+      "components": []
+    },
+    {
+      "id": "shared-foundations",
+      "title": "Contracts resources jobs and cross-app handoffs",
+      "roadmap_ids": [
+        "PERF-03",
+        "OFF-01",
+        "SUITE-11"
+      ],
+      "suites": [
+        "app-capability-contracts",
+        "suite-installation-registry",
+        "suite-backend-contracts",
+        "connected-version",
+        "shared-distribution",
+        "core-smoke"
+      ],
+      "journeys": [],
+      "aspects": [
+        "functional",
+        "concurrency",
+        "cancellation",
+        "cross-app",
+        "external-integration",
+        "offline-privacy"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "tests/test_app_availability.py",
+            "suite_core/tests/test_installation_registry.py",
+            "suite_core/tests/test_application_categories.py",
+            "tests/test_connected_version_observation.py",
+            "suite_core/tests/test_shared_distribution.py",
+            "test_core.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "offline",
+          "harnesses": [
+            "tests/test_public_source.py"
+          ],
+          "requires": "Synthetic no-network/declined/unavailable paths, raw evidence and private-data boundaries; no Local Only or live library inspection.",
+          "mode": "source_fixture"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners."
+      ],
+      "components": []
+    },
+    {
+      "id": "release",
+      "title": "Packaging deployment update and public release",
+      "roadmap_ids": [
+        "ALPHA-01",
+        "PKG-01",
+        "QA-02"
+      ],
+      "suites": [
+        "release",
+        "shared-distribution",
+        "suite-component-lifecycle"
+      ],
+      "journeys": [],
+      "aspects": [
+        "packaging",
+        "updates",
+        "migration",
+        "offline-privacy",
+        "recovery",
+        "security-license"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "tests/test_application_update_cancel_classification.py",
+            "suite_core/tests/test_shared_distribution.py",
+            "tests/test_manager_component_stage_scope.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "packaged",
+          "harnesses": [
+            "tools/build_manager_distribution.py"
+          ],
+          "requires": "Exact allowlisted source/artifact/runtime, admitted component profiles, native startup/Close, saved completion, original Job/EOF/worker retirement and update/rollback. Build-only results are insufficient.",
+          "mode": "package_producer"
+        },
+        {
+          "level": "public_release",
+          "harnesses": [
+            "tools/public_source.py",
+            "tests/test_public_source.py"
+          ],
+          "requires": "Exact privacy/license/trust/source/runtime inventory, clean-machine/offline/migration/recovery gates and explicit publication authority. Never push the dirty maintainer checkout.",
+          "mode": "release_gate"
+        },
+        {
+          "level": "offline",
+          "harnesses": [
+            "tests/test_public_source.py"
+          ],
+          "requires": "Synthetic no-network/declined/unavailable paths, raw evidence and private-data boundaries; no Local Only or live library inspection.",
+          "mode": "source_fixture"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners."
+      ],
+      "components": []
+    },
+    {
+      "id": "model-chat",
+      "title": "Model Chat and direct GGUF consumer",
+      "roadmap_ids": [
+        "AI-01",
+        "SUITE-10"
+      ],
+      "suites": [
+        "suite-backend-contracts",
+        "ollama-owned-runtime"
+      ],
+      "journeys": [
+        "manager-local-model-chat",
+        "manager-direct-gguf-chat"
+      ],
+      "aspects": [
+        "functional",
+        "cancellation",
+        "external-integration",
+        "hardware-ai",
+        "offline-privacy"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "suite_core/tests/test_application_categories.py",
+            "tests/test_first_live_cleanup.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "visual",
+          "harnesses": [
+            "qt_visual_test.py",
+            "tools/ui_journey_contract.py"
+          ],
+          "requires": "Affected goal-led entry/decision/completion/recovery, supported 1080p, reviewed pinned captures and required accessibility/novice evaluation. Text is not pixels.",
+          "mode": "visual_runner"
+        },
+        {
+          "level": "native",
+          "harnesses": [
+            "tools/acceptance/runner.py",
+            "tools/acceptance/binding.py"
+          ],
+          "requires": "Fresh original-supervisor binding, exact synthetic fixture/application identity and finite semantic recipe; never desktop input or historical PID adoption.",
+          "mode": "semantic_driver"
+        },
+        {
+          "level": "hardware",
+          "harnesses": [
+            "suite_core/tests/test_model_chat_controller.py"
+          ],
+          "requires": "An unattended exact-resource execution recipe is not yet registered. Current references are source/admission or metadata-only proofs, not live inference executors. Adapt the existing original runtime owner with explicit synthetic inputs, settings/output/identity, cancellation and drain; do not invent a second runtime or scan private resources.",
+          "mode": "live_recipe_needed"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners.",
+        "SDXL, Anima, Krea 2, MiniMax H3, Wan2.2, LTX and Hunyuan support remain exact-family/method claims; no qualification transfers between them."
+      ],
+      "components": []
+    },
+    {
+      "id": "diagnostics",
+      "title": "Diagnostics and support export",
+      "roadmap_ids": [
+        "SUITE-08",
+        "DATA-01"
+      ],
+      "suites": [
+        "suite-backend-contracts"
+      ],
+      "journeys": [
+        "manager-diagnostic-review-export"
+      ],
+      "aspects": [
+        "diagnostics",
+        "offline-privacy",
+        "recovery"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "suite_core/tests/test_application_categories.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "visual",
+          "harnesses": [
+            "qt_visual_test.py",
+            "tools/ui_journey_contract.py"
+          ],
+          "requires": "Affected goal-led entry/decision/completion/recovery, supported 1080p, reviewed pinned captures and required accessibility/novice evaluation. Text is not pixels.",
+          "mode": "visual_runner"
+        },
+        {
+          "level": "native",
+          "harnesses": [
+            "tools/acceptance/runner.py",
+            "tools/acceptance/binding.py"
+          ],
+          "requires": "Fresh original-supervisor binding, exact synthetic fixture/application identity and finite semantic recipe; never desktop input or historical PID adoption.",
+          "mode": "semantic_driver"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners."
+      ],
+      "components": []
+    },
+    {
+      "id": "tooling",
+      "title": "Agent roadmap harness and verification tools",
+      "roadmap_ids": [
+        "QA-02",
+        "SUITE-02H"
+      ],
+      "suites": [
+        "tooling",
+        "acceptance-harness"
+      ],
+      "journeys": [],
+      "aspects": [
+        "functional",
+        "diagnostics",
+        "security-license"
+      ],
+      "gates": [
+        {
+          "level": "source",
+          "harnesses": [
+            "tests/test_bug_backlog_status.py",
+            "tests/test_acceptance_runner.py"
+          ],
+          "requires": "Use the named source suites with synthetic fixtures. Registration and test selection do not assert that a run passed.",
+          "mode": "source_fixture"
+        },
+        {
+          "level": "native",
+          "harnesses": [
+            "tests/test_acceptance_windows_native.py"
+          ],
+          "requires": "Explicit disposable native fixture opt-in; exact original child identity, no production data/model runs, no input injection and normal Close. Not application acceptance.",
+          "mode": "semantic_driver"
+        }
+      ],
+      "limitations": [
+        "Routing/reference integrity is distinct from executed acceptance; audit does not run any test or application.",
+        "Native, source-entry, packaged, visual, hardware and recovery gates retain exact inputs, failures and original owners."
+      ],
+      "components": []
+    }
+  ]
+}

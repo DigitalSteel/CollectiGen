@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G66A2B",
+  "kind": "source_component_implementation_evidence",
+  "status": "partial",
+  "base": "eea037f1cf3794c9b0e94eec45dd3c8856b10fc5",
+  "tested_working": {
+    "qt_app/model_resource_dialog.py": "fb1b47a20a5e1be60c661503618f63d0bbc82dcf0a2cecdae99f86ba64e71a29",
+    "qt_app/model_workspace_dialog.py": "3774559b86a0f4a3acb71f1d61068e0cc7c2a9ee0e4c2022fcad537bedcd1766"
+  },
+  "candidate_sources": {
+    "qt_app/model_resource_dialog.py": "fb1b47a20a5e1be60c661503618f63d0bbc82dcf0a2cecdae99f86ba64e71a29",
+    "qt_app/model_workspace_dialog.py": "1ef23a183fed8ed754c6285de32037d67723d8b56badb804dd317122777caec6"
+  },
+  "test_sources": {
+    "tests/test_learning_models_return_ui.py": "c47ca813e78c6b157ce25e1b4f23e6245123f41904880c6bebc676acd0319b71",
+    "tests/test_learning_models_close_ui.py": "577dfb2620481405790d1f0d78c2d622ca38355f14fc7d78beaa3fd1c67f3a82",
+    "tests/test_model_registration_custody.py": "ef0d56389480170043bb8102c44234d41535c0abc39d902ec21cdc56e6f6a945"
+  },
+  "result": {
+    "path": ".tmp/lrn-full/g66a2b/focused-final-02.xml",
+    "sha256": "09a03ccb06ac474e6ed1d44f7a9df536ae730ba5df2899e6bb77920479094ee1",
+    "passed": 83,
+    "new_return_cases": 35,
+    "close_cases": 22,
+    "custody_cases": 26
+  },
+  "affected_journeys": [
+    "models-register-existing-model",
+    "models-register-folder",
+    "models-plan-generation"
+  ],
+  "preservation": "Named methods match tested working composition; _update_actions only one owned readiness expression, exact inverse proof; other methods/module structure and mixed residuals preserved",
+  "boundaries": [
+    "Memory-only synthetic metadata and actual Qt completion signals; no submitted registry/model/provider callable executes",
+    "No new Help, layout, guide or core/worker/consumer changes",
+    "No full visible-control/entry, screenshots, novice, fonts/accessibility, private composition, native/package, actual mutation or data recovery qualification",
+    "Source-copy inverse/forward only; release/composition holds prohibit deploy/export/push/CI; C3A and fixtures untouched"
+  ],
+  "next": "Independent G66B selector reading scope",
+  "goal": "Full LRN remains active and incomplete"
+}

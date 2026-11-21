@@ -1,0 +1,27 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "aeac23fee1ae04c3e4304f2f8e84060429d24a54205a4a5bd51f94af70c0472f",
+  "runner": ".tmp/flow04b1r2b2a-20261028/runner.py",
+  "capture_pins": {
+    ".tmp/flow04b1r2b2a-20261028/dark-final-captures/02-post-decision-wait-success.png": "35ad8307160f842ad16d34ed0d81d203cfc1ea82f2b2c5db49c9a47724462bb8",
+    ".tmp/flow04b1r2b2a-20261028/light-final-captures/02-post-decision-wait-success.png": "d2a36fdf1cc2ecc4492207cf1eb8313b76dca2652a32318ffa76a0c4b91f9024",
+    ".tmp/flow04b1r2b2a-20261028/light-final-captures/09-post-decision-refusal-stale.png": "ffddaddb9dc9bf0c29d4192776da9198aa2829b7f2162f8c2ce2e47e27f4485d"
+  },
+  "result_pins": {
+    ".tmp/flow04b1r2b2a-20261028/dark-final.xml": "69edbda4572480c7ba568573ed76066c028ca5b5d220f8faff2f28edbd67d173",
+    ".tmp/flow04b1r2b2a-20261028/light-final.xml": "9bcf366f094aaa9f34411074743d630cb3d35a6bf61e86fbdbeb1219ffc3911b",
+    ".tmp/flow04b1r2b2a-20261028/consumer.xml": "5409aa8562382c934d755353a8866252cde7f33457f7fbc6a8f38786fb2939a0"
+  },
+  "tests": [
+    "tests/test_editor_refinement_revalidation.py::test_final_observation_after_visible_conflict_choice",
+    "tests/test_editor_refinement_revalidation.py::test_deferred_preparation_cannot_create_global_identity",
+    "tests/test_editor_refinement_revalidation.py::test_failed_final_observation_requires_explicit_retry",
+    "tests/test_tag_active_refinement.py::test_connected_controller_native_stage_scope_undo_and_synthetic_reload",
+    "tests/test_tag_active_refinement.py::test_native_image_staging_and_sidecar_save_reload_keep_scope_and_evidence",
+    "tests/test_editor_refinement_revalidation.py::test_cancelled_review_preserves_existing_pending_draft_and_undo"
+  ],
+  "additional_runners": [
+    ".tmp/flow04b1r2b2a-20261028/consumer_runner.py"
+  ]
+}

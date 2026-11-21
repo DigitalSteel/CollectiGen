@@ -1,0 +1,17 @@
+--- a/suite_core/manager/tag_database_controller.py
++++ b/suite_core/manager/tag_database_controller.py
+@@ -605 +605,10 @@
+-            self.reason = "Catalog connected. Preview approved content or recover the selected interrupted import."
++            self.reason = "Catalog connected."
++            if not self.closed and not self.faulted:
++                if (self.apply_authorized and result.choice.observation_status == "recovery_pending"
++                        and result.choice.recovery_receipts and (result.choice.native_adapter is None
++                        or len(result.choice.recovery_receipts) == 1)):
++                    self.reason += " Choose an approved receipt, then Recover selected import."
++                elif result.choice.observation_status not in {"supplied", "current"}:
++                    self.reason += " Refresh host observations before reviewing content."
++                else:
++                    self.reason += " Choose Preview approved content to review available changes."
+@@ -607 +616 @@
+-                self.reason += " Cancellation arrived after admission; the saved connection is retained."
++                self.reason += " The connection check had already started; the saved connection is retained."

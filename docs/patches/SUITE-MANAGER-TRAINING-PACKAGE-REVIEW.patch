@@ -1,0 +1,59 @@
+--- a/suite_core/manager/window.py
++++ b/suite_core/manager/window.py
+@@ -552 +552 @@
+-            self.krea_training_review_button = compact_action(QPushButton("Review Krea 2 Training Package…"))
++            self.krea_training_review_button = compact_action(QPushButton("Review Training Package…"))
+@@ -554 +554 @@
+-            self.krea_training_review_button.setToolTip("Read a selected package and check its exact registered base. No training starts.")
++            self.krea_training_review_button.setToolTip("Verify a selected package for manual handoff. Krea 2 also checks the registered base.")
+@@ -1243 +1243 @@
+-            destination = QFileDialog.getExistingDirectory(self, "Select the Krea 2 training package")
++            destination = QFileDialog.getExistingDirectory(self, "Select the training package")
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -15 +15 @@
+-        self.setWindowTitle("Krea 2 Training Package Review")
++        self.setWindowTitle("Training Package Review")
+@@ -21 +21 @@
+-        heading = QLabel("Review Krea 2 compatibility")
++        heading = QLabel("Review a training package")
+@@ -24 +24 @@
+-        note = QLabel("This review reads the selected package and checks its exact registered base when available. It cannot start training.")
++        note = QLabel("Review the verified package for manual handoff. Krea 2 LoRA packages also get a registered-base check. Training cannot start here.")
+@@ -53,0 +54 @@
++        from core.training_configuration import TrainingConfiguration
+@@ -58,2 +59,7 @@
+-            raise ValueError("The selected package could not be verified. Reopen a current Krea 2 package.")
+-        return KreaTrainingCompatibilityService().report(
++            raise ValueError("The selected package could not be verified. Choose a current training package.")
++        configuration = TrainingConfiguration.from_dict(verification.manifest["training_configuration"])
++        if configuration.target_model_family.casefold() not in {"krea 2", "krea2"} or configuration.output_kind != "lora":
++            if "collection_version" not in verification.manifest:
++                raise ValueError("Choose a collection-bound package or a Krea 2 LoRA package.")
++            return verification, configuration, None
++        report = KreaTrainingCompatibilityService().report(
+@@ -61,0 +68,2 @@
++
++        return verification, configuration, report
+@@ -72 +80 @@
+-            report = self._future.result()
++            verification, configuration, report = self._future.result()
+@@ -77,0 +86,18 @@
++            return
++        if report is None:
++            binding = verification.manifest["collection_version"]
++            counts = verification.manifest["counts"]
++            self.status.setText("Package verified for manual handoff. Trainer readiness is unverified.")
++            self.tabs.setTabText(2, "Dataset")
++            self.sections[2].setAccessibleName("Training dataset")
++            self.sections[0].setPlainText(
++                f"Package fingerprint: {verification.package_fingerprint}\n"
++                f"Collection version: {binding['version_id']}\n"
++                f"Candidate plan: {binding['candidate_plan_fingerprint']}")
++            self.sections[1].setPlainText(
++                f"Model family: {configuration.target_model_family}\n"
++                f"Registered base reference: {configuration.base_model_id}\n"
++                f"Expected output: {configuration.output_kind}")
++            self.sections[2].setPlainText(
++                "\n".join(f"{role.title()}: {counts[role]}" for role in ("training", "validation", "holdout")))
++            self.tabs.setEnabled(True)

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "complete-knowledge-pack-export-reading",
+  "status": "partial",
+  "source_pins": {
+    "qt_app/knowledge_pack_actions.py": "7c713f26ee8078cf5d302c09ac4f7d478186e56f8d380c582ed6dee6bea9dff9",
+    "tests/test_learning_pack_export_caller_ui.py": "e28433dd3cf7c93b46e28464139f61af0c010d94a839970d635e98470a27a20f",
+    "qt_app/help_content.py": "f8518975ce3100cc4b97f69c6c5b7ab10db587c3599451401cd515ee1377191c",
+    "resources/learning/bundled_topics.json": "5f06542ba5e1efe737795fb962f27a956904a86f88fbf8c56a396c9fcaa02c0f",
+    "tests/test_learning_bundled_topics.py": "49ca8a9fc80927a0c8b1c69aec11353c8b6cd0bb8335173fe0354ffb494ac90a",
+    "docs/patches/LRN-01G89C1-reviewed-identity.json": "eefcd9bbfee27a996daee26069872cbc082411d817f798790feee90c1ca20702",
+    "core/knowledge_pack.py": "e8e82915ac8374ba2e97e03ea33290ebad863893a74483ac63789dd6eb3db670",
+    "core/catalog_admission.py": "1349fbfc42953aeda94a2bcdc8b95b90632a5d08460f50833352ccc77cda8d5c",
+    "core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+    "core/knowledge_write_admission.py": "092689d980491449b53d9fc6722abfb51b7a72f85a3511657b20bd81cea6b01c",
+    "qt_app/knowledge_pack_dialog.py": "e58ffa41284951d528abb6dd23fc15d63d06d6e43eaf16fccf23064fd011ecaa",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/browse_components.py": "d3826a7498463bee949b0fafb3e7635e2316e1c66eb8dac0bfe5ea65324c297d",
+    "qt_app/learning_help_search.py": "64795a0f98d21cd2564437077843b27aabb1ca9c149dadd0489d965497bd4b51",
+    "tests/test_learning_pack_export_review_ui.py": "3458a9e1b044bdad753b511c4f54bd40f9bf0a27bbcd1474be94219f3613bc98",
+    "tests/test_learning_pack_export_guidance_ui.py": "0c80256ab937f515902ffe570a3738790483dfa16ec46f34bda3539f069922ca"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g89c/guide-captures/dark-caller-reading-phases/exact_retry_guidance.png": "d9d07e6bdd17b211202fb847e3b2b6f8921eda75f30f5c97ee19c0403b2f6a70",
+    ".tmp/lrn-full/g89c/guide-captures/dark-pack-caller/01_original_review.png": "d7b00726781483bbc4b5caaceb630783b0ce73c432694ed8c70051104de98b4f",
+    ".tmp/lrn-full/g89c/guide-captures/dark-pack-caller/02_intercepted_acknowledgement.png": "df03cd5b7a98b635e6acdc866ed954d4ed73e85ddc7b87ce6593b11e525cca23",
+    ".tmp/lrn-full/g89c/guide-captures/dark-pack-caller/03_reading_error.png": "ed16748c8a14eda855511b3f5cf875a07bac66602aaa5976726d311a019dcec4",
+    ".tmp/lrn-full/g89c/guide-captures/light-caller-reading-phases/exact_retry_guidance.png": "1e1c2ba095d63f1bf369a0cb55b131fa90efd401d23103a616749faeef954de0",
+    ".tmp/lrn-full/g89c/guide-captures/light-pack-caller/01_original_review.png": "9b729cee18fabd238e2b71a7ea6a610d3cd6625a0121c0e74320c91bbcf2127c",
+    ".tmp/lrn-full/g89c/guide-captures/light-pack-caller/02_intercepted_acknowledgement.png": "24eb9f665a8c1b87addf62570784054c9aa7bfad2201a357dd2d0893c438f9eb",
+    ".tmp/lrn-full/g89c/guide-captures/light-pack-caller/03_reading_error.png": "b2705951c2c50fb78db369845c73352ddec7330d2e5770e5d740a9fcf0f97a4c",
+    ".tmp/lrn-full/g89c/retry-captures/dark-caller-reading-phases/exact_retry_guidance_tail.png": "37416b62619db521afb40037c19b91af45fa02b61b875aeda7aa93b89a1b8d90",
+    ".tmp/lrn-full/g89c/retry-captures/light-caller-reading-phases/exact_retry_guidance_tail.png": "ef967456b554903c983a02c847d3903ddaabe7d474f3f3b0c94928759330bf48"
+  },
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Originalsynchronouscaller with intercepted instantaneous inspection/chooser/publisher;no newworker. RealLibrary/notes exercised;actualinspection/exportlatency/readback/recovery unqualified underC2.",
+  "untested_states": [
+    "Source caller/realreview/guide/Library/notes/footer over synthetic parent-page proxy and fabricated DTOs only. Inspection,destinationchooser and publisher intercepted;acknowledgement is a callbackreceipt,not saved ZIP evidence. Actualcoreplanner/exporter/catalogadmission/sourceprivacy/destination/ZIPreadback/recovery/concurrency/scale/AT/novice/native/package/publication remainC2unqualified. No actualdata/export/reset/probe/Root/Reader trial,LocalOnly/retainedfixtures,deploy/push/CI. Allownerholds/C3A preserved;fullC/LRNactive."
+  ],
+  "incidental_findings": [
+    {
+      "id": "LRN-01G89C1",
+      "severity": "medium",
+      "state": "parentreading before/aftermodal",
+      "finding": "Review-local guard did not cover parent-ownedreading or late destination-return reading.",
+      "disposition": "Sourcecaller now settles exactwindow reading at allthree boundaries and drops nested samewindowintent."
+    },
+    {
+      "id": "LRN-01G89C1B",
+      "severity": "wording",
+      "state": "reading afterclosedreview",
+      "finding": "Prior modalguide sentence alwayssaid review staysopen.",
+      "disposition": "Corrected one paragraph/versionedtopic;Find/tail captures and corpuschecks pass."
+    },
+    {
+      "id": "LRN-01G89C2",
+      "severity": "blocking",
+      "state": "actualproducer source",
+      "finding": "Coreplan/export functions differHEAD and enter held untrackedcatalogadmission.",
+      "disposition": "Do notexecute/adopt;exactsourceclosure precedes actualsyntheticZIPqualification."
+    }
+  ],
+  "states": [
+    {
+      "name": "Originalcaller modal review,interceptedacknowledgement,readingerror and exact phase retryguide",
+      "capture_pins": {
+        ".tmp/lrn-full/g89c/guide-captures/dark-caller-reading-phases/exact_retry_guidance.png": "d9d07e6bdd17b211202fb847e3b2b6f8921eda75f30f5c97ee19c0403b2f6a70",
+        ".tmp/lrn-full/g89c/guide-captures/dark-pack-caller/01_original_review.png": "d7b00726781483bbc4b5caaceb630783b0ce73c432694ed8c70051104de98b4f",
+        ".tmp/lrn-full/g89c/guide-captures/dark-pack-caller/02_intercepted_acknowledgement.png": "df03cd5b7a98b635e6acdc866ed954d4ed73e85ddc7b87ce6593b11e525cca23",
+        ".tmp/lrn-full/g89c/guide-captures/dark-pack-caller/03_reading_error.png": "ed16748c8a14eda855511b3f5cf875a07bac66602aaa5976726d311a019dcec4",
+        ".tmp/lrn-full/g89c/guide-captures/light-caller-reading-phases/exact_retry_guidance.png": "1e1c2ba095d63f1bf369a0cb55b131fa90efd401d23103a616749faeef954de0",
+        ".tmp/lrn-full/g89c/guide-captures/light-pack-caller/01_original_review.png": "9b729cee18fabd238e2b71a7ea6a610d3cd6625a0121c0e74320c91bbcf2127c",
+        ".tmp/lrn-full/g89c/guide-captures/light-pack-caller/02_intercepted_acknowledgement.png": "24eb9f665a8c1b87addf62570784054c9aa7bfad2201a357dd2d0893c438f9eb",
+        ".tmp/lrn-full/g89c/guide-captures/light-pack-caller/03_reading_error.png": "b2705951c2c50fb78db369845c73352ddec7330d2e5770e5d740a9fcf0f97a4c",
+        ".tmp/lrn-full/g89c/retry-captures/dark-caller-reading-phases/exact_retry_guidance_tail.png": "37416b62619db521afb40037c19b91af45fa02b61b875aeda7aa93b89a1b8d90",
+        ".tmp/lrn-full/g89c/retry-captures/light-caller-reading-phases/exact_retry_guidance_tail.png": "ef967456b554903c983a02c847d3903ddaabe7d474f3f3b0c94928759330bf48"
+      },
+      "captures_inspected": true,
+      "supported_scale": "10dark/light sourceframes within1080p;originalreview/readers plus explicitlysyntheticcallerproxy",
+      "answers": {
+        "purpose": "Review the complete portableSystemKnowledge pack and its displayed content/rule consequences before approval.",
+        "terms": "Exactguide distinguishes complete portablepack from image/model/setup archives;rowdetails from selectedexport;contentrating from privacy/sharingrights;approval from destination/exportacknowledgement.",
+        "next_action": "Finish/save independentreading beforecalleradvances. Anopen review retainschoices;anendedaction needs a fresh ExportKnowledgePack click. No continuation installed.",
+        "consequences": "Accepted dialog approves the complete original plan;no file is written here. Parent/core retains source/destination/privacy authority.",
+        "progress": "No new delayedoperation;stockrowfetch is bounded. Actual pack planning/export waits untested.",
+        "completion": "Only interceptedpublisheracknowledgement and realpassivefooter tested;fixture asserts noZIP. Originalcoreargs and exactplan retained;not savedartifactevidence.",
+        "recovery": "Refusal/error ends intent before nextstage;allreturns release windowmarker. Cancel/nodestination/sourceerrors do notresume. Exactchangedguideparagraph reviewed throughFind/tail.",
+        "primary_action": "Original blue ExportPack at bottomright with Cancel;disabled for blocked/empty/stale.",
+        "action_placement": "Complete summary/boundary above table,plaintext selecteddetail and status,then fixed original actions.",
+        "action_label_outcome": "ExportPack requests next parent-owned action;rowselection does not choose a smaller pack.",
+        "action_reason": "Review complete proposed portable content/consequences before approving export.",
+        "secondary_distinction": "LoadMore and rowselection inspect only;Feedback secondary;Cancel never requests export.",
+        "keyboard_scaling": "Real rowclick/LoadMore/Escape,notes/search routes tested within1080p;AT/fullscale/native unqualified.",
+        "visual_clutter": "Originalreview/guide and stockpassivefooter retained. Syntheticpageproxy hasonebutton solely forcomponententry;no productlayout/redesign or actualpage acceptanceclaim."
+      },
+      "first_run_semantics": "Callerproxysurface tests originalfunction/realmodal,not actualRules/Setup page or nativechooser;fakepublisher createsnofile.",
+      "verdict": "partial",
+      "confusions": [
+        "Realproductentry/sourceprivacy/nativechooser/ZIP/readback/recovery/novice/native/package remainC2unqualified."
+      ]
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g89c/execution.json": "93f67e9643a6090cbcdf7cfe54ac31f7db1df1eca71a83bdb163ea54235dc37d"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic/editorial reviewer",
+    "finding": "26passingchecks/10inspectedframes qualify C1caller boundary andC1Bguide clarification only;actualC2/privacy/native/package/novice incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G89C1-evidence.json": "fbac73e323f842e4451aad1ac58dcfb4559b6ec7a450d7a3e24c251193013b8f"
+    },
+    "reviewed_pins_sha256": "35e0fbb4f0b2c2700b31ccf170217fb9196b78fc9e124731bf2646975bba9bae"
+  }
+}

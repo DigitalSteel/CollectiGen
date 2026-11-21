@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "items": {
+    "LRN-01G31": "Evaluate complete; restore reading integration held",
+    "LRN-01G32": "Plan complete",
+    "LRN-01G32A": "Implement/Evaluate held on exact caller lifetime readiness"
+  },
+  "base": "be09e31731cf9e05306b4f358a7a816a526e8a10",
+  "source_pins": {
+    "qt_app/completed_pack_restore_dialog.py": "c0e04cb0501077085572404da48721a270c669faec0568bc5f7e509fcfc6e6d1",
+    "suite_core/encyclopedia/catalog_ui.py": "4ecc4f5cd8ea028fd44dfe163435b15c0ed2768458443566b7ca1c6cc8e6a7f3",
+    "qt_app/concept_group_dialog.py": "5279d13c774153e52bc71daf50c126f9e1ee48a3f98e52dc768c60f5e6090a27",
+    "qt_app/dataset_page.py": "8d8315bb512c22fed7a13c485126b3e5332c9bed3286b4bb60b6950df2bc471f",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_help_search.py": "abef0b73266549ce44d998aaa5fa66b7e77e3a310b3580ec0a30384d7f22bfa0",
+    "tests/test_concept_group_dialog.py": "a8aa0ed10c01814071634ff2ced900eef695bfe5c18f7c2b5cb443b56172575a",
+    "resources/learning/bundled_topics.json": "9af93215b67ee5f6eb84377d1e41797d8ab8efe4aa9f6d5130ee84c99664f638"
+  },
+  "reference_only": [
+    "suite_core/encyclopedia/catalog_ui.py",
+    "qt_app/dataset_page.py"
+  ],
+  "counts": {
+    "identities": 193,
+    "infrastructure": 9,
+    "source_joins": 30,
+    "legacy": 2,
+    "holds": 2,
+    "reviewed_open": 1,
+    "initial_review": 149
+  },
+  "no_application_execution": true,
+  "no_probes_or_native_trials": true,
+  "next": "Resolve G32A clean owner/caller lifetime prerequisite; independently inspect ConflictReviewDialog if held",
+  "document_pin": {
+    "docs/LEARNING_COLLECTIONS_PLAN.md": "0879c8d1ce33749acc51ff9141d7f15382617ccf416b06c2e4a262b0b7cbb5f5"
+  }
+}

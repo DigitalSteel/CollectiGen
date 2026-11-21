@@ -1,0 +1,28 @@
+{
+  "component": "collectigen.train",
+  "version": "0.2.1-alpha.1",
+  "source_commit": "3c2f637325a153ea57cd13b2ed238c8bc0ddb29f",
+  "archive_sha256": "0fc5d0b82d6db159ad4cabcb9d33a393646c5c8dbc62b828adae20b24c141bba",
+  "manifest_sha256": "c873424d598152551099fe867b87d0c36cd9cd824758f137aea0778a90ca614e",
+  "public_trust_sha256": "ef58994610d2684cbfbb97ddb29b171d27e4d76aa51339a11a0964367a97b826",
+  "publisher_key_id": "tag-manager-release-2026",
+  "rollback_version": "0.2.0-alpha.1",
+  "rollback_sha256": "44b080e6211803a56486451f51f5e55de943968ab0049dd6a2df910b60dcb43b",
+  "id": "LRN-01G103G1",
+  "handoff": ".tmp/train-help-candidate-021-r2/signing-handoff/SIGNING_HANDOFF.json",
+  "signed": false,
+  "checks": [
+    "Candidate ZIP and checksum matched the exact manifest",
+    "Manifest portable inventory hash matched its embedded bootstrap inventory",
+    "Previous Train signature was refused for the new manifest",
+    "Current published rollback archive and signature verified with shipped trust"
+  ],
+  "test_correction": "The stock manifest pins BOOTSTRAP_INVENTORY.json rather than RUNTIME_MANIFEST.json. Corrected the evidence check without changing candidate bytes.",
+  "gate": "Production signing requires separate approval for this exact candidate under docs/PUBLIC_RELEASE_PROCESS.md production signing-key custody. Prior Train 0.2.0 approval and signature do not cover these bytes.",
+  "next_action": "Use the existing stock signer only after approval for the pinned manifest and signing medium. Then qualify installed Train update, Help, saved-state, normal Close and rollback before publication and readback.",
+  "selection": {
+    "LRN-01G103G1": "Complete the deterministic signing handoff without opening signing media or launching a native app.",
+    "TRN-01C1": "Organizer file ownership and coordination requirements remain.",
+    "SUITE-09B": "Installed acquisition and recovery require a distinct permitted lane."
+  }
+}

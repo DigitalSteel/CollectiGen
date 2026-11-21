@@ -1,0 +1,57 @@
+name: CollectiGen feedback
+description: Submit a reviewed local report for a bug, difficult workflow, or improvement.
+title: "[Feedback] "
+labels: ["feedback", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use **Help → Feedback…** in CollectiGen first. Review the readable report and every optional attachment before submitting.
+
+        This is a public issue. Files attached here are uploaded to GitHub and may be publicly accessible. A screenshot containing Questionable or Explicit images is allowed only when the exact attachment keeps every such image fully blurred. Never attach unblurred pixels, original images, or videos with that content. Do not include private images, Local Only data, paths, credentials, signing material, unredacted diagnostics, or security-vulnerability details. A text-only report can still describe a content-safety problem. Use the private security-reporting link for vulnerabilities.
+
+        If CollectiGen opened this form, the readable report is already on your clipboard. Paste it below, then attach the matching `CollectiGen_Report_CBR-*.zip` if you want to include its reviewed technical context.
+  - type: dropdown
+    id: feedback_type
+    attributes:
+      label: Feedback type
+      description: Choose the closest description. Maintainers will investigate before assigning a final disposition.
+      options:
+        - Something is not working
+        - A workflow is difficult or confusing
+        - Feature or improvement request
+    validations:
+      required: true
+  - type: textarea
+    id: readable_report
+    attributes:
+      label: Readable CollectiGen report
+      description: Paste the complete readable report copied by CollectiGen. It contains the stable report ID, version, summary, and content fingerprint.
+      placeholder: Paste the CollectiGen report here.
+    validations:
+      required: true
+  - type: upload
+    id: reviewed_package
+    attributes:
+      label: Reviewed feedback package
+      description: Optionally attach the matching CollectiGen_Report_CBR-*.zip. Attach only the package you reviewed in CollectiGen.
+    validations:
+      required: false
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Add anything learned after creating the report. Do not repeat private or security-sensitive information.
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public submission check
+      options:
+        - label: I reviewed the exact attachment; it contains no unblurred Questionable or Explicit pixels or original image files, and I removed private images, Local Only data, paths, credentials, signing material, and unredacted diagnostics.
+          required: true
+        - label: I understand that files attached to this public issue are uploaded to GitHub and may be publicly accessible.
+          required: true
+        - label: This is not a security-vulnerability report.
+          required: true

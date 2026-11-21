@@ -1,0 +1,41 @@
+{
+  "id": "SUITE-09A",
+  "status": "Current signed delivery reconciled; installed damaged-cache retry acceptance remains open",
+  "date": "2026-11-14",
+  "frozen_boundary": ".tmp\\suite-09a-current-delivery-20261114\\FROZEN_PLAN.json",
+  "published_manager": {
+    "version": "0.7.11-alpha.1",
+    "source": "3896bd5e4d2a86e1f454fa89fce02f501e9f3a7f",
+    "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.7.11-alpha.1",
+    "delivery_receipt": "docs/patches/MANAGER-0711-TRAINING-SOURCE-DELIVERY.json",
+    "source_archive_sha256": "4709d0e9787cdb83877b5c0e135e663242dedb5058301b9da4e6ee609e26bd80",
+    "nupkg_sha256": "f95e54288dfbd0d14cf76b75bf9bb180375eb78eb212a446248a32fcad5cd285"
+  },
+  "current_owner": {
+    "path": "core/component_acquisition.py",
+    "sha256": "8f9622ecafb2f3cf6f950006c4c5666409f81c9114ecf572c5918718d10b9342",
+    "source_archive_member": "core/component_acquisition.py",
+    "nupkg_member": "lib/app/_internal/core/component_acquisition.py",
+    "reviewed_behavior": [
+      "Damaged cached artifact is verified before reuse.",
+      "Failed cached verification retains the rejected path and removes it from reusable acquired entries.",
+      "First failed attempt raises explicit Retry guidance; it does not fetch automatically.",
+      "Next deliberate acquire revalidates the current signed offer and creates a new owned attempt.",
+      "Reusable and rejected entries both contribute to quota; a full cache refuses the fresh attempt."
+    ]
+  },
+  "historical_reuse": {
+    "overlay": "docs/patches/SUITE-MANAGER-GENERATE-TRAINING-OVERLAY.json",
+    "original_organizer_result": ".tmp/manager-organizer-cache-retry-28cc5bcf/RESULT.json",
+    "original_organizer_scope": "Synthetic component grant; visible confirmed installation/saved connection; native_launched=false.",
+    "current_owner_matches_original_overlay_bytes": false,
+    "tests_repeated": 0,
+    "claim": "Historical59/61/83-case passes remain attached to their original cohorts. No unchanged-whole-file or current installed acceptance claim is made."
+  },
+  "scope_correction": "The item is no longer waiting for the old unsigned archive, manifest signature379127a4 or generic Manager source admission. Current Manager already ships the reviewed retry behavior. Do not request another signing key or rebuild for this evidence-only correction.",
+  "remaining_acceptance": "Within applicable execution authority, exercise deliberate damaged-cache refusal/fresh retry through the installed current Manager for Organizer and Tag Database, preserving rejected bytes/quota, and bind results to the exact installed source/package. Reuse applicable authenticated recovery evidence; do not claim the generated old grant was a native install. Reader/C3A and retained-fixture holds remain.",
+  "no_new_runtime_delivery": true,
+  "broader_goal_already_completed": "docs/patches/SUITE-SOFTWARE-PARITY-COMPLETION.json",
+  "selection_record": ".tmp\\suite-09a-current-delivery-20261114\\FROZEN_PLAN.json",
+  "post_evaluation": "Current delivery blocker corrected without a repeated download/build/test campaign; parent stays unchecked."
+}

@@ -1,0 +1,20 @@
+--- a/tools/build_manager_distribution.py
++++ b/tools/build_manager_distribution.py
+@@ -345,7 +345,7 @@
+     """Join a reviewed Root profile to exact signed bytes and a sealed child."""
+     from suite_core.discovery.component_staging import MAX_METADATA_BYTES
+     from suite_core.discovery.manager_runtime_detached_admission import (
+-        MANAGER_MAX_ARCHIVE, MANAGER_MAX_PROOF_BYTES, admit_checkpointed_baseline,
++        MANAGER_MAX_ARCHIVE, MANAGER_MAX_PROOF_BYTES, admit_checkpointed_baseline, manager_inventory_json,
+     )
+ 
+     checkpoint, child = verify_compiled_child_checkpoint(output, checkpoint_sha256)
+@@ -397,6 +397,8 @@
+     require(plan.artifact_sha256 == files['archive']['sha256']
+             and resolved['archive'].stat().st_size == files['archive']['size'],
+             'compiled_baseline_archive_pin_changed')
++    updater, = (row for row in manager_inventory_json(proof)['files'] if row['path'] == 'Squirrel.exe')
++    require(updater['sha256'] == profile['updater_sha256'], 'compiled_baseline_stock_updater_changed')
+     return checkpoint, child, plan
+ 
+ 

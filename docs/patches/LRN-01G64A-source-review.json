@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "journey_id": "companion-resource-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/model_companion_readiness_dialog.py": "43ed1c7ba6e46035875db4aed4ade6c61030d3b5023df62a49dc8023e013447d",
+    "qt_app/help_content.py": "dae5e77ff24e45fb8d6616827edec6352646f84ee2661856deecfd3beeb01386",
+    "qt_app/learning_help_search.py": "6a7c021455931f222d2b2f565adb9c258f3c6ba33cbeaceb9f4c4bf13ab6bfcc",
+    "resources/learning/bundled_topics.json": "7df506c77ea5ef01531fb613c5c3eb983612a3210f9472a1d31f304650a2e250",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "87e3a5d7017ac1fd9f7bc5eed8d1580354054a3dbfe90cd7cf6aa896ffa6e2cc",
+    "tests/test_learning_companion_resources_ui.py": "03d4dcc0fa5dce58ed3466a74be013e2c8c1bee0c256e4b952ccea9bea47c88c",
+    "core/model_companion_readiness.py": "b15ec96b3a6bb0eb207c669f3425fe97d07f0b2300d5ebc19eeb6eaee69b6d48",
+    "tests/test_model_companion_readiness_ui.py": "4f4056116a95f0de3a1984afa777a8b039a7711585790be85436e954b005502c",
+    "core/model_resource_registry.py": "c5de7023bb45aa9cee458d4cd914a07446f08415d6f94bdc335d85ff1f38f2a9",
+    "qt_app/model_companion_workflow.py": "ade8113ecdc4c77fa96b92557629c10c68da5ee8b181a9376a53217c317b5524",
+    "qt_app/model_selector_dialog.py": "b51b28aa6010bcfc247e51390a6dddf4e3f988472ea29f0ef204222b7a8c6002",
+    "qt_app/model_workflow_guidance_dialog.py": "0e8cdc42c5417cf8608767868e00f143241a8e78bf324529f9789c42f7061e29",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "tests/test_model_storage_recommendations.py": "7595779922f38ea03b55c59f50589e58cd090846a7209927a14e461b7ce76b87",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_ingest_import_review_ui.py": "675396ec8f4598fc2725e8686858aeb88f16aa46f80c4f23aea32b994990b8de",
+    ".tmp/lrn-full/g64/capture.py": "45cb5b2f7ba5023026532f86563ecebc7f026ea1c4f478d969a551298cf37773",
+    "core/training_anima.py": "4368627fccab95e9d5d3bc38ad1fea4ddbbdc5d82483bf7e70f7c19c3040894d"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "modes-and-exact-return",
+      "capture_pins": {
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-guidance/01_mode_choices.png": "135916edfc83b1dafbb1b5ea9cd43ee2b1930bc87c5e1f7b92b17fc63eb8c9e5",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-guidance/02_exact_return.png": "135916edfc83b1dafbb1b5ea9cd43ee2b1930bc87c5e1f7b92b17fc63eb8c9e5",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-import/01_mode_choices.png": "e985da96ef6441a106d4c05039b2e581fb24d0a28db642e3f8dcab9a0d825af0",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-import/02_exact_return.png": "e985da96ef6441a106d4c05039b2e581fb24d0a28db642e3f8dcab9a0d825af0",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/01_recorded_choices.png": "0d7ab7b7bb0e1d77164732c746d9c54e58dab428d4d7171555b7f9a337ecbaf0",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/05_exact_choice_return.png": "0d7ab7b7bb0e1d77164732c746d9c54e58dab428d4d7171555b7f9a337ecbaf0",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-guidance/01_mode_choices.png": "c5587e60373f87b6f28de4ea2c4674ddbb5b5ffe058bfcbd117ac212febb3102",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-guidance/02_exact_return.png": "c5587e60373f87b6f28de4ea2c4674ddbb5b5ffe058bfcbd117ac212febb3102",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-import/01_mode_choices.png": "b3c0e7f963764301d7bb8de4c470cf9e26a57a530b431f0dba021d7085fea496",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-import/02_exact_return.png": "b3c0e7f963764301d7bb8de4c470cf9e26a57a530b431f0dba021d7085fea496",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/01_recorded_choices.png": "3ac2c025b95ab33703b9257135d020c6f70e8fca2321cd622c991509b46a1ec8",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/05_exact_choice_return.png": "3ac2c025b95ab33703b9257135d020c6f70e8fca2321cd622c991509b46a1ec8"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes except dark-only controlled late worker",
+      "answers": {
+        "purpose": "Review exact model resource choices without confusing stored declarations with verification or execution readiness.",
+        "terms": "Goal/profile/slot,availability,verification,compatibility,Import collection and recommendation return have distinct authority.",
+        "next_action": "Read the exact scope and settle notes/work,then deliberately retry the named review or choice handoff.",
+        "consequences": "Pure metadata projection and injected memory/signal fixtures only;no actual files,verification,requirements/resolver,acquisition or preparation executed.",
+        "progress": "Controlled preparation-eligibility hold publishes local phase before wait,Elapsed1s and active unknown-total activity;Cancel Safely remains independent.",
+        "completion": "No Import signal or recommendation callback while reading refuses. Accepted selector/provider choices and exact drafts retained;late eligibility needs explicit retry.",
+        "recovery": "Before parent/final Close preserve flags and once-only continuation;cancel/failure retain choices and need fresh explicit review. Source-copy recovery only.",
+        "primary_action": "Use Choices in Recommendation is the existing filled action;ordinary recheck/preparation and Import collection retain existing rails.",
+        "action_placement": "One secondary Help beside heading;existing row details,goal/profile,choice and footer actions unchanged.",
+        "action_label_outcome": "Import returns selections for later approval;recommendation returns unverified bindings;ordinary preparation is a later review,not copying or running.",
+        "action_reason": "Current profile/source,chosen resource scope and separate readiness determine allowed handoffs;reading grants no operation authority.",
+        "secondary_distinction": "Save Note does not write registry records or verify files. Draft clear/profile/row controls stay independent;resource cancellation is not blocked by notes.",
+        "keyboard_scaling": "F1,Find,full guide scroll extents,Library/Return;Windows1920x1080logical,DPR2,SegoeUI10,both themes. Full font/accessibility/novice acceptance open.",
+        "visual_clutter": "Secondary Help fits. Dense path/identity details,neutral ordinary/Import actions and short shared reader retain H/UI-06 findings;injected late scene is ordering-only."
+      },
+      "first_run_semantics": "Named owner,pure canonical metadata projection and isolated Library. Direct child/report/task fixtures qualify component ordering only;not real verification/readiness or original parents.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual parents/resource operations,novice/layout/native/package/private/recovery and real eligible-readiness presentation incomplete."
+      ]
+    },
+    {
+      "name": "full-help-and-reader",
+      "capture_pins": {
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/02_help_00.png": "d5a4df9c6bb9d82bec8b51dfd0bfb934007bfa8182d9ea42039920d678bc1a41",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/02_help_01.png": "136235167ef4808961dd3db984b6b2c364cb4e8f2765407f05baf2f257a5061e",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/02_help_02.png": "d1093653383b12a4e1c57cf7bceb06c40fc2e2e7add57584f7cc7eb56301de14",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/02_help_03.png": "b773dbe58e9640bd59c08480bca213939604f07c3989269738896a0320546eda",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/02_help_04.png": "4b8215b64b536931e18bf8f22a5177868d33eb626a9ab6c04af3f4491a52b465",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/02_help_05.png": "a9947ff57387354060b0fc9ef398b8f6534ef0e208977122e0fedb09897d487b",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/03_reader_00.png": "1cd38b2aed4f1efbbe50f684ef397384d16481f8d109807a1aee7f56b0db5ea7",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/03_reader_01.png": "b8f0043956085f52da577c163d2afd45af946107e4f2a54595dadc4735e827ca",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/03_reader_02.png": "1b2a3129bdfd57e45717db9302bb397ef059eebe2a61a39b61a0e8568c0251f7",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/03_reader_03.png": "9ac15fac2bf2240680b54f18c98380d08b4387f5da7660b47c848bf943079dab",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/03_reader_04.png": "bb33a34a171ffd96ac7f57df5ab3d38ffab8468e5e496c89c0f895c9a1ca8301",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/03_reader_05.png": "d46409974d539993a31e2a47e67808310cf20c707ef5e95da5f20b1ec0269031",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/03_reader_06.png": "5a36e626570b1bf27409464cf84a8cbe7dec5fdc053fa1acf2f8765ee18b3500",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/03_reader_07.png": "6e3b4f56da05551030447b0aaf56f611b150a684f8eb6037900431eaac862475",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/03_reader_08.png": "207ac458d31ed25cd718fda6a701ddd87b5c815878426991f6105d701b6fd73b",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/03_reader_09.png": "8c83349a289d52edbaa06bfbbce6db1fa4c537c4c5c2628f1063538fbc48356e",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/03_reader_10.png": "a1fdb31c115f0b9ffd7804e7742db48bf0c95c0f480255daba357eabdc72b524",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/02_help_00.png": "2f208280217ed4766bf599cc166e422604e593d2debe08e40bde305cf301405f",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/02_help_01.png": "0ce38be451bb26097c6c8535076817c05f8bfc67041602f9e556ff624389f063",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/02_help_02.png": "15c8d93018591a9d7b8477902bb72f79e433cac2c64a87296192559d8c3d0dd3",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/02_help_03.png": "a6b759aaf90458fbfe540de4f496bf7712468c843c094bfd012bfffabf748ea6",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/02_help_04.png": "aad2e0f0f73580c8ea9054f82f20b12dfc0a564cbf449391715a072d98069491",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/02_help_05.png": "22bcff85b61e64104b2af55e69bf17fdadbe987be972420832e4cf0aa06f45e2",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/03_reader_00.png": "27686001edcb8aa308b7c85414fc2e42da2be8f70123b29589341bd8af82b465",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/03_reader_01.png": "645b57ac8b6740452651d4a3f1d07a7f7860fd1e352daefc8c716679acb4cf3c",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/03_reader_02.png": "e55de96806eb9bb22f1c8e96bdd02587e31fc5413327a8ee03aa2b7e5e4339cc",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/03_reader_03.png": "3e8bfbecf90c769db7ed89f383b11600791e71420d96fa03c0d8727a0a38b9c3",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/03_reader_04.png": "1f2523cf6eb8e0c392ead9e54ccf5df5d486a62c4a3cd907146c0b693acbbafc",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/03_reader_05.png": "25b52fe5f4a12489a2c35b5679539531199794554dca28c79362002b638ccbaf",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/03_reader_06.png": "a750abc462669e91cca5701f56c47e98e74132adb18c0544b8ec972926ff4b2b",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/03_reader_07.png": "c338c985f2b37ff350db359705b84b7be6392e04e22463f37903735f68801720",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/03_reader_08.png": "f5f5d74899aabf995e3e53df6971e7cf2f22ba285723efd906476a12b3d08f24",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/03_reader_09.png": "3b4c8cdcf7103897e62b2c027d24ecb56c3722aa11727da35846f78a72164111",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/03_reader_10.png": "0c373258871b050dd1e26f8c00bf5676176b97ed9bcfc12cc2bfdfdf484007c0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes except dark-only controlled late worker",
+      "answers": {
+        "purpose": "Review exact model resource choices without confusing stored declarations with verification or execution readiness.",
+        "terms": "Goal/profile/slot,availability,verification,compatibility,Import collection and recommendation return have distinct authority.",
+        "next_action": "Read the exact scope and settle notes/work,then deliberately retry the named review or choice handoff.",
+        "consequences": "Pure metadata projection and injected memory/signal fixtures only;no actual files,verification,requirements/resolver,acquisition or preparation executed.",
+        "progress": "Controlled preparation-eligibility hold publishes local phase before wait,Elapsed1s and active unknown-total activity;Cancel Safely remains independent.",
+        "completion": "No Import signal or recommendation callback while reading refuses. Accepted selector/provider choices and exact drafts retained;late eligibility needs explicit retry.",
+        "recovery": "Before parent/final Close preserve flags and once-only continuation;cancel/failure retain choices and need fresh explicit review. Source-copy recovery only.",
+        "primary_action": "Use Choices in Recommendation is the existing filled action;ordinary recheck/preparation and Import collection retain existing rails.",
+        "action_placement": "One secondary Help beside heading;existing row details,goal/profile,choice and footer actions unchanged.",
+        "action_label_outcome": "Import returns selections for later approval;recommendation returns unverified bindings;ordinary preparation is a later review,not copying or running.",
+        "action_reason": "Current profile/source,chosen resource scope and separate readiness determine allowed handoffs;reading grants no operation authority.",
+        "secondary_distinction": "Save Note does not write registry records or verify files. Draft clear/profile/row controls stay independent;resource cancellation is not blocked by notes.",
+        "keyboard_scaling": "F1,Find,full guide scroll extents,Library/Return;Windows1920x1080logical,DPR2,SegoeUI10,both themes. Full font/accessibility/novice acceptance open.",
+        "visual_clutter": "Secondary Help fits. Dense path/identity details,neutral ordinary/Import actions and short shared reader retain H/UI-06 findings;injected late scene is ordering-only."
+      },
+      "first_run_semantics": "Named owner,pure canonical metadata projection and isolated Library. Direct child/report/task fixtures qualify component ordering only;not real verification/readiness or original parents.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual parents/resource operations,novice/layout/native/package/private/recovery and real eligible-readiness presentation incomplete."
+      ]
+    },
+    {
+      "name": "saved-independent-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-review/04_saved_note.png": "00f45147da460be7ab1f48dc8f13e0d81a6967ebef0222a6d2c523cca985d9bc",
+        ".tmp/lrn-full/g64/visual01/captures/light-companion-review/04_saved_note.png": "d692fe3a7015ce464ef5cfe9202619af046c03fc4ab919a9af322b05cb8a8a90"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes except dark-only controlled late worker",
+      "answers": {
+        "purpose": "Review exact model resource choices without confusing stored declarations with verification or execution readiness.",
+        "terms": "Goal/profile/slot,availability,verification,compatibility,Import collection and recommendation return have distinct authority.",
+        "next_action": "Read the exact scope and settle notes/work,then deliberately retry the named review or choice handoff.",
+        "consequences": "Pure metadata projection and injected memory/signal fixtures only;no actual files,verification,requirements/resolver,acquisition or preparation executed.",
+        "progress": "Controlled preparation-eligibility hold publishes local phase before wait,Elapsed1s and active unknown-total activity;Cancel Safely remains independent.",
+        "completion": "No Import signal or recommendation callback while reading refuses. Accepted selector/provider choices and exact drafts retained;late eligibility needs explicit retry.",
+        "recovery": "Before parent/final Close preserve flags and once-only continuation;cancel/failure retain choices and need fresh explicit review. Source-copy recovery only.",
+        "primary_action": "Use Choices in Recommendation is the existing filled action;ordinary recheck/preparation and Import collection retain existing rails.",
+        "action_placement": "One secondary Help beside heading;existing row details,goal/profile,choice and footer actions unchanged.",
+        "action_label_outcome": "Import returns selections for later approval;recommendation returns unverified bindings;ordinary preparation is a later review,not copying or running.",
+        "action_reason": "Current profile/source,chosen resource scope and separate readiness determine allowed handoffs;reading grants no operation authority.",
+        "secondary_distinction": "Save Note does not write registry records or verify files. Draft clear/profile/row controls stay independent;resource cancellation is not blocked by notes.",
+        "keyboard_scaling": "F1,Find,full guide scroll extents,Library/Return;Windows1920x1080logical,DPR2,SegoeUI10,both themes. Full font/accessibility/novice acceptance open.",
+        "visual_clutter": "Secondary Help fits. Dense path/identity details,neutral ordinary/Import actions and short shared reader retain H/UI-06 findings;injected late scene is ordering-only."
+      },
+      "first_run_semantics": "Named owner,pure canonical metadata projection and isolated Library. Direct child/report/task fixtures qualify component ordering only;not real verification/readiness or original parents.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual parents/resource operations,novice/layout/native/package/private/recovery and real eligible-readiness presentation incomplete."
+      ]
+    },
+    {
+      "name": "late-eligibility-reading-hold",
+      "capture_pins": {
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-late/01_waiting_eligibility.png": "5ce16431a8cee03a8f7a3da2bf43e1e110752d09536f2c317c00df55402f01b9",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-late/02_reading_holds_handoff.png": "0519ac7ec601e8fbba781edf78a647ec3510cf23a4a694ab22e0f4979481a34d",
+        ".tmp/lrn-full/g64/visual01/captures/dark-companion-late/03_explicit_memory_handoff.png": "cd88dd49d106e2af879b82d03db525870ebd569e2dae2d67e8e5d04779c4b2e9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes except dark-only controlled late worker",
+      "answers": {
+        "purpose": "Review exact model resource choices without confusing stored declarations with verification or execution readiness.",
+        "terms": "Goal/profile/slot,availability,verification,compatibility,Import collection and recommendation return have distinct authority.",
+        "next_action": "Read the exact scope and settle notes/work,then deliberately retry the named review or choice handoff.",
+        "consequences": "Pure metadata projection and injected memory/signal fixtures only;no actual files,verification,requirements/resolver,acquisition or preparation executed.",
+        "progress": "Controlled preparation-eligibility hold publishes local phase before wait,Elapsed1s and active unknown-total activity;Cancel Safely remains independent.",
+        "completion": "No Import signal or recommendation callback while reading refuses. Accepted selector/provider choices and exact drafts retained;late eligibility needs explicit retry.",
+        "recovery": "Before parent/final Close preserve flags and once-only continuation;cancel/failure retain choices and need fresh explicit review. Source-copy recovery only.",
+        "primary_action": "Use Choices in Recommendation is the existing filled action;ordinary recheck/preparation and Import collection retain existing rails.",
+        "action_placement": "One secondary Help beside heading;existing row details,goal/profile,choice and footer actions unchanged.",
+        "action_label_outcome": "Import returns selections for later approval;recommendation returns unverified bindings;ordinary preparation is a later review,not copying or running.",
+        "action_reason": "Current profile/source,chosen resource scope and separate readiness determine allowed handoffs;reading grants no operation authority.",
+        "secondary_distinction": "Save Note does not write registry records or verify files. Draft clear/profile/row controls stay independent;resource cancellation is not blocked by notes.",
+        "keyboard_scaling": "F1,Find,full guide scroll extents,Library/Return;Windows1920x1080logical,DPR2,SegoeUI10,both themes. Full font/accessibility/novice acceptance open.",
+        "visual_clutter": "Secondary Help fits. Dense path/identity details,neutral ordinary/Import actions and short shared reader retain H/UI-06 findings;injected late scene is ordering-only."
+      },
+      "first_run_semantics": "Named owner,pure canonical metadata projection and isolated Library. Direct child/report/task fixtures qualify component ordering only;not real verification/readiness or original parents.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual parents/resource operations,novice/layout/native/package/private/recovery and real eligible-readiness presentation incomplete."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "late-eligibility-reading-hold",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Controlled memory-only eligibility worker,local phase,Elapsed1s and active activity;no invented total.",
+      "phase_scope_before_wait": "Reviewing resource preparation eligibility",
+      "elapsed_evidence": "1100ms controlled hold and Elapsed1s assertion.",
+      "activity_evidence": "Stock activity active and timer active;current busy capture. No actual file verification progress qualification.",
+      "responsiveness": "tests/test_learning_companion_resources_ui.py::test_late_preparation_handoff_requires_deliberate_retry",
+      "cancellation": "tests/test_learning_companion_resources_ui.py::test_cancel_safely_does_not_wait_for_reading",
+      "failure_retry": "tests/test_learning_companion_resources_ui.py::test_failed_context_keeps_choices_and_requires_refresh_retry",
+      "completion": "tests/test_learning_companion_resources_ui.py::test_late_preparation_handoff_requires_deliberate_retry"
+    }
+  ],
+  "untested_states": [
+    "Actual Models/Import/recommendation parents and controller child workflows",
+    "Real model bytes,verification/capability issuance,preparation/acquisition,registration or external-child drain",
+    "Native/package/private/source composition,data/global recovery and independent novice/editorial/full keyboard/font/layout",
+    "Real eligible-readiness presentation;controlled late scene retains original unverified table and is ordering-only"
+  ],
+  "retained_files": {
+    ".tmp/lrn-full/g64/baseline-test.py": "31b798891732480839b6529cfa033b08593e8cfca0cf77e43dd3bd49c92fe82e",
+    ".tmp/lrn-full/g64/admission.xml": "ade7a653bea60948eab46cea969021fc08285fc3e9a1ab719099c587726a80c3",
+    ".tmp/lrn-full/g64/admission.log": "695057c2fe74b46efc7965564820a20cdd487ade95c218608996bb32b066f787",
+    ".tmp/lrn-full/g64/focused-01.xml": "28a78c0593d4d8da26440b1af476f9ad0d98bd619ee3deb6d182d8be04971a41",
+    ".tmp/lrn-full/g64/source-proof.json": "ac68ba1b3447647e07b6eda7387c946a0e6d412996835374ac7dec76ed324385",
+    ".tmp/lrn-full/g64/recovery.json": "48e6fe15313cc5145d48c85693dc427b98581ac03dd330393f2014a90ad7e879",
+    ".tmp/lrn-full/g64/visual01/RESULT.json": "adcf220be971108798fd94c31097b598dfcaa4f78c2482952884ded544547f48",
+    ".tmp/lrn-full/g64/visual-review.json": "c2e5f56289c94a88c2387fdb97af5791e2195d8ea74f3ee03119c6ac563a906c"
+  },
+  "unique_focused_cases": 32,
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "existing hierarchy/density limitation",
+      "screen": "Resource details,ordinary/Import footer and shared reader",
+      "evidence": "51captures/9sheets inspected;dense exact IDs/paths,neutral ordinary/Import action rails and short reader retained.",
+      "disposition": "Keep novice/layout/editorial criteria open;new Help fits without broad layout changes."
+    },
+    {
+      "owner": "LRN-01G64A",
+      "severity": "controlled synthetic evidence boundary",
+      "screen": "Late eligibility ordering fixture",
+      "evidence": "Supplied report permits the controlled handoff while the ordinary table still says Not checked;no real verification was performed.",
+      "disposition": "Only progress/guard/retry ordering is qualified. Real verified-readiness scene and capability issuance remain explicitly untested,not product acceptance."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g64/execution.json": "75d12a1b6eca19ec522cc8d688ac3c7eba48a4019ff7a325796178e0f11817d6"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source reviewer",
+    "finding": "G64 Plan/G64A source reading and handoff guards:32unique passes,7Windows cases/51reviewed captures,6file source-copy recovery.76oldarticles exact;77topics/rev59/70contexts. Full LRN and actual parents/resource/native/package/private/novice/data recovery incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/g64/visual01/RESULT.json": "adcf220be971108798fd94c31097b598dfcaa4f78c2482952884ded544547f48",
+      ".tmp/lrn-full/g64/visual-review.json": "c2e5f56289c94a88c2387fdb97af5791e2195d8ea74f3ee03119c6ac563a906c"
+    },
+    "reviewed_pins_sha256": "ff83e1dcfb1e71e957f0500c5e4bd2a09640350126ee37ad29a9d97c89a692e2"
+  }
+}

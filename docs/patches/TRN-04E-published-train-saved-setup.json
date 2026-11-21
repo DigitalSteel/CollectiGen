@@ -1,0 +1,23 @@
+{
+  "component": "collectigen.train",
+  "version": "0.2.0-alpha.1",
+  "archive_sha256": "44b080e6211803a56486451f51f5e55de943968ab0049dd6a2df910b60dcb43b",
+  "source_commit": "d33a5f9a1e9998ae9a828df0482715958191bb0a",
+  "release_id": 449326221,
+  "tested_members": {
+    "suite_core/manager/krea_training_review.py": "e889f21d41728216c97cb26b6ab4fb0e42be612dd943262e6ee779406f2d70b0",
+    "suite_core/workflow_modules/controllers.py": "a8cd830e35d3bec9b8c5641e772ec0b2685bacbfd289641f42f443a89ef1a58a"
+  },
+  "roadmap_id": "TRN-04E",
+  "test_level": "Offscreen published Train Qt preparation dialog. The package state and executor results were supplied. Actual buttons and the packaged completion logic ran.",
+  "passed": [
+    "Loaded exactly the three software choices",
+    "Missing setup preserved choices and offered Browse",
+    "A late load preserved intervening manual edits",
+    "Close during load and session expiry discarded the result",
+    "Only explicit Prepare Dataset queued the preparation callback, using the three selected choices",
+    "Generated package and settings bytes were unchanged"
+  ],
+  "native_executable_resolver_or_worker_started": false,
+  "remaining": "Verify installed Train with a generated saved setup and generated package through actual resolver, explicit Prepare, History and normal Close. Reuse the verified prior signed artifact and recovery evidence where it matches."
+}

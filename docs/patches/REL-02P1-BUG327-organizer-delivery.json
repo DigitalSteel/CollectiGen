@@ -1,0 +1,947 @@
+{
+  "owner": "REL-02P1 / completed BUG-327 runtime delivery and GitHub README follow-through",
+  "status": "Completed fixes shipped; actual parent/history/image/native/novice and formal whole-journey acceptance remains open",
+  "public_release": {
+    "passed": true,
+    "release_url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.10-alpha.1",
+    "source_commit": "cc82a84aefddc2cae219670ac000e3e8d7599333",
+    "source_branch": "codex/organizer-0.4.10-history-custody",
+    "tag_ref_verified": true,
+    "assets_anonymously_verified": {
+      "MediaOrganizer-a.0.4.10-application-source.zip": "1a70476cf655bbd01c4c4d74c05020f4340f4608f4d2a1a0f4361f148bb16693",
+      "MediaOrganizer-a.0.4.10-application-source.zip.sha256": "cd109ee2f1d6717d0d578cb544a563ad46fbffba0231efe8eff156e1a1e242d4",
+      "MediaOrganizer-a.0.4.10-windows-x64.zip": "09fd94b622dfccbcb47dcd92a98a559992f04533b88002b98f27f3ddab609e46",
+      "MediaOrganizer-a.0.4.10-windows-x64.zip.sha256": "d19b64bb378a8bce1458a6d43e424c19ed56706c5dfebad0f276b206196151b6",
+      "release-manifest.json": "f6c4217f53d922ac162a320d3cb66c75c3be6b7f8cff27bb63f9635ef9d4446f",
+      "release-manifest.json.sig": "932e1b006ce9319630aa54c8d9a3de44b385844616d5637ca06e631ca28d5fd4",
+      "RELEASE_NOTES.md": "6a3bdf96ae1d5f0718717281964148a1b255861ed52e0b8129d31b68ffdf15b4",
+      "SOURCE_DELIVERY.json": "f833119ba1b79d58ea19158d077ba1fb29ea5cb78308e9f3652024fd72178149",
+      "VALIDATION.json": "120520cc493cd62ef34b8d87d946f3222a4f575b684395c576ec77f98cb73054"
+    },
+    "signature_and_artifact_readback_verified": true,
+    "notes_match_signed_manifest_and_release": true,
+    "discovery": {
+      "state": "verification_required",
+      "version": "0.4.10-alpha.1",
+      "current_version": "0.4.9-alpha.1"
+    },
+    "public_source_exact_owned_diff": true,
+    "ci": {
+      "registered_workflows": 0,
+      "runs": 0,
+      "check_runs": 0,
+      "combined_status": "pending",
+      "disposition": "No workflow registered or executed for this source branch; not a CI pass"
+    },
+    "private_data_uploaded": false
+  },
+  "qualified_validation": {
+    "schema_version": 1,
+    "component": "collectigen.media-organizer",
+    "software_version": "0.4.10-alpha.1",
+    "baseline_version": "0.4.9-alpha.1",
+    "fix": "Completed BUG-327 history accepted-result custody and required optional progress tooltip support",
+    "public_source_parent": "a53b1d422cefc26f7137e109e1aa16dc755f279c",
+    "artifact": {
+      "passed": true,
+      "component": "collectigen.media-organizer",
+      "version": "0.4.10-alpha.1",
+      "signature_verified": true,
+      "artifact_hash_verified": true,
+      "inventory_verified": true,
+      "tampered_signature_rejected": true,
+      "exact_application_source_correspondence": true,
+      "native_runtime_unchanged": true,
+      "readme_version_source_links_checked": true,
+      "archive_sha256": "09fd94b622dfccbcb47dcd92a98a559992f04533b88002b98f27f3ddab609e46",
+      "manifest_sha256": "f6c4217f53d922ac162a320d3cb66c75c3be6b7f8cff27bb63f9635ef9d4446f",
+      "signature_sha256": "932e1b006ce9319630aa54c8d9a3de44b385844616d5637ca06e631ca28d5fd4",
+      "inventory_sha256": "bd676017d45a7e4e235b054a485a83fb8800cbf409c6e9cfdf023245d09168dc"
+    },
+    "history_custody_checks": {
+      "passed": true,
+      "cases": [
+        "light-success-custody-result",
+        "light-failure-custody-result",
+        "light-absent-custody-result",
+        "light-cancelled-custody-result",
+        "light-default-confirmation-cancel",
+        "dark-success-custody-result",
+        "dark-failure-custody-result",
+        "dark-absent-custody-result",
+        "dark-cancelled-custody-result",
+        "dark-default-confirmation-cancel",
+        "progress-False-complete",
+        "progress-False-failed",
+        "progress-False-cancelled",
+        "progress-True-complete",
+        "progress-True-failed",
+        "progress-True-cancelled"
+      ],
+      "actual_history_dialog_and_confirmation": true,
+      "original_task_coordinator": true,
+      "pending_close_escape_reject_done_refused": true,
+      "accepted_result_observer_retained": true,
+      "exact_success_identity_once": true,
+      "remaining_selection_reason_action_synchronized": true,
+      "failure_and_cancellation_uncertainty_truthful": true,
+      "default_confirmation_cancel_preserved": true,
+      "optional_tooltip_terminal_restore_and_default_compatibility": true,
+      "all_owned_managers_and_previews_drained": true,
+      "images": "generated in-memory pixels only",
+      "decision_store": "inert generated records; no persistence operation",
+      "actual_parent_store_image_recovery_or_Root_execution": false,
+      "private_default_application_data_access": false
+    },
+    "other_duplicate_dialog_class_writers_workers_coordinator_close_app_state_and_theme_unchanged": true,
+    "startup": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "pool_drained": true,
+      "pool_active": 0,
+      "jobs_drained": true,
+      "jobs_active": 0,
+      "onboarding_repeated": false,
+      "read_only_exiftool_queries": 3
+    },
+    "reopen": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "settings_reopened": true,
+      "saved_fields_preserved": true,
+      "pool_drained": true,
+      "pool_active": 0,
+      "jobs_drained": true,
+      "jobs_active": 0,
+      "onboarding_repeated": false,
+      "read_only_exiftool_queries": 1
+    },
+    "recovery": {
+      "passed": true,
+      "scope": "Generated disposable stock component transaction, no Manager/Root/Reader process",
+      "old_version": "0.4.9-alpha.1",
+      "new_version": "0.4.10-alpha.1",
+      "authenticated_retained_prior": true,
+      "old_journal_healthy": true,
+      "stale_update_rejected": true,
+      "new_signature_inventory_activated": true,
+      "prior_journal_retained": true,
+      "rollback_reference_and_payload_verified": true,
+      "installed_user_profile_access": false
+    },
+    "visual_review": {
+      "method": "Coordinator heuristic; no independent novice study",
+      "scope": "Actual packaged DistinctHistoryDialog, original visible confirmation and task/coordinator over generated records/pixels in light/dark; original Organizer idle startup/reopen",
+      "finding": "Pending Close waits with scoped progress and truthful tooltip; success/absence and uncertainty remain visible. Remove Mark remains primary, default confirmation Cancel retained. Remaining selection/reason agree. Actual parent cache/regroup and independent novice acceptance remain unqualified.",
+      "whole_active_job_or_editor_journey_claimed": false,
+      "captures": [
+        {
+          "state": "history-validation/dark-absent-outcome.png",
+          "sha256": "931f64f9954f336993c3d3618467c577fe1b4d861a6423133b552f7dc5747a5e"
+        },
+        {
+          "state": "history-validation/dark-absent-pending.png",
+          "sha256": "fd8f7e39d964b969c7f64cdef25711dcd22e782e07b55303a067fc90cdbb4c8c"
+        },
+        {
+          "state": "history-validation/dark-cancelled-outcome.png",
+          "sha256": "91a302debf07e0b5a4dfc062328aa88e8adeff9384f17bde5526a1218f7da1b5"
+        },
+        {
+          "state": "history-validation/dark-cancelled-pending.png",
+          "sha256": "fd8f7e39d964b969c7f64cdef25711dcd22e782e07b55303a067fc90cdbb4c8c"
+        },
+        {
+          "state": "history-validation/dark-failure-outcome.png",
+          "sha256": "bcb128c7460ce1d6773bde836a9c50501884f0d8fee6eecd19627d11c70942aa"
+        },
+        {
+          "state": "history-validation/dark-failure-pending.png",
+          "sha256": "fd8f7e39d964b969c7f64cdef25711dcd22e782e07b55303a067fc90cdbb4c8c"
+        },
+        {
+          "state": "history-validation/dark-success-outcome.png",
+          "sha256": "83db18d58c6f7a72413212b6926f306768ac1cda08790acb315c6d3f10bed8d1"
+        },
+        {
+          "state": "history-validation/dark-success-pending.png",
+          "sha256": "fd8f7e39d964b969c7f64cdef25711dcd22e782e07b55303a067fc90cdbb4c8c"
+        },
+        {
+          "state": "history-validation/light-absent-outcome.png",
+          "sha256": "2d3de78785d80825f4933abb18a56b6e291d74b9533058146fd5637eca3d1d44"
+        },
+        {
+          "state": "history-validation/light-absent-pending.png",
+          "sha256": "2a5c7981a5cedb20b75d1fd63a27cb5933719bdcd2e3e3de5276bf7758582055"
+        },
+        {
+          "state": "history-validation/light-cancelled-outcome.png",
+          "sha256": "b2ba43b2e942d5571d11f10b32be29d7fdab448e798dfa0b0cf64badfab248f1"
+        },
+        {
+          "state": "history-validation/light-cancelled-pending.png",
+          "sha256": "2a5c7981a5cedb20b75d1fd63a27cb5933719bdcd2e3e3de5276bf7758582055"
+        },
+        {
+          "state": "history-validation/light-failure-outcome.png",
+          "sha256": "682c87dda9bf29bc1bd2c1bd7a883179d92df04809cdabc167a7ed30fa3dbd59"
+        },
+        {
+          "state": "history-validation/light-failure-pending.png",
+          "sha256": "2a5c7981a5cedb20b75d1fd63a27cb5933719bdcd2e3e3de5276bf7758582055"
+        },
+        {
+          "state": "history-validation/light-success-outcome.png",
+          "sha256": "a7801ef0fa01c565778d778bb6ec31b3fd7370f49bf100f09dfa6b5f0600b89b"
+        },
+        {
+          "state": "history-validation/light-success-pending.png",
+          "sha256": "2a5c7981a5cedb20b75d1fd63a27cb5933719bdcd2e3e3de5276bf7758582055"
+        },
+        {
+          "state": "host-startup-validation/onboarding.png",
+          "sha256": "0147f0756dcabfe2577db2363a562acb7ea63cc78b646ec9323c9d01b362743e"
+        },
+        {
+          "state": "host-startup-validation/ready.png",
+          "sha256": "7a20e5dfaacde8f285df38d853912f95b5f5bc9aa0d934dd3560fda1ffefbc17"
+        },
+        {
+          "state": "host-reopen-validation/ready.png",
+          "sha256": "4eef05a65dc9ff0c3f819a68c34fe66b4af84b269166b36d4ba5d062827eda0b"
+        }
+      ]
+    },
+    "reuse": "Unchanged 0.4.7 indicator/theme and 0.4.9 Close evidence retained without rerun; earlier F15 query/proposal and 0.4.9 guard evidence retain original limits",
+    "limitations": [
+      "Actual dialog/task checks use generated in-memory decisions and pixels: actual persisted history/images, parent regroup/cache, native active work and novice acceptance remain unqualified",
+      "Original Organizer idle startup/save/reopen/Close runs offscreen in elevated host context with process-local bundled ExifTool PATH; non-elevated/clean-machine/DPI/AT/independent novice acceptance not claimed",
+      "Stock disposable old/new/stale/rollback transactions are separate from live Manager/Root/Reader installation; no installed profile or update policy changed",
+      "Native/runtime libraries remain byte-exact; their corresponding-source companion remains the immutable 0.4.6 native cohort referenced by SOURCE_DELIVERY.json",
+      "No C3A/retained fixtures/private-default checkout data/model execution, key copy or trust change"
+    ],
+    "signing": {
+      "key_id": "tag-manager-release-2026",
+      "existing_active_public_key_verified": true,
+      "no_new_key_or_trust_change": true,
+      "no_private_key_copy": true
+    },
+    "source_delivery": {
+      "application_source_sha256": "1a70476cf655bbd01c4c4d74c05020f4340f4608f4d2a1a0f4361f148bb16693",
+      "native_runtime_unchanged": true,
+      "prior_runtime_sha256": "f14a11fb991c2ec4423199cbf22adfd073710d4e5a69f0564312b0d81f4d1cff",
+      "unchanged_native_source_companion": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.6-alpha.1/MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_published_checksum": "b9e8b4b820ab6ef962f362a0e15923eb7a947d97e5a0ab34e24bbd5f37705b91  MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_companion_downloaded_or_reverified": false,
+      "exact_application_source_members": 828
+    },
+    "assets": {
+      "MediaOrganizer-a.0.4.10-application-source.zip": {
+        "size_bytes": 9560872,
+        "sha256": "1a70476cf655bbd01c4c4d74c05020f4340f4608f4d2a1a0f4361f148bb16693"
+      },
+      "MediaOrganizer-a.0.4.10-application-source.zip.sha256": {
+        "size_bytes": 113,
+        "sha256": "cd109ee2f1d6717d0d578cb544a563ad46fbffba0231efe8eff156e1a1e242d4"
+      },
+      "MediaOrganizer-a.0.4.10-windows-x64.zip": {
+        "size_bytes": 117707335,
+        "sha256": "09fd94b622dfccbcb47dcd92a98a559992f04533b88002b98f27f3ddab609e46"
+      },
+      "MediaOrganizer-a.0.4.10-windows-x64.zip.sha256": {
+        "size_bytes": 106,
+        "sha256": "d19b64bb378a8bce1458a6d43e424c19ed56706c5dfebad0f276b206196151b6"
+      },
+      "release-manifest.json": {
+        "size_bytes": 1666,
+        "sha256": "f6c4217f53d922ac162a320d3cb66c75c3be6b7f8cff27bb63f9635ef9d4446f"
+      },
+      "release-manifest.json.sig": {
+        "size_bytes": 731,
+        "sha256": "932e1b006ce9319630aa54c8d9a3de44b385844616d5637ca06e631ca28d5fd4"
+      },
+      "RELEASE_NOTES.md": {
+        "size_bytes": 1106,
+        "sha256": "6a3bdf96ae1d5f0718717281964148a1b255861ed52e0b8129d31b68ffdf15b4"
+      },
+      "SOURCE_DELIVERY.json": {
+        "size_bytes": 674,
+        "sha256": "f833119ba1b79d58ea19158d077ba1fb29ea5cb78308e9f3652024fd72178149"
+      }
+    },
+    "process_query_count_meaning": "Permitted read-only attempts, not independent component readiness proof",
+    "formal_ui_journey": {
+      "journey": "distinct-history-result-custody",
+      "status": "incomplete",
+      "scope": "Sixteen actual generated dialog captures reviewed heuristically; parent entry, persistence, native, novice, longer-wait elapsed presentation and formal pytest/JUnit journey binding remain open",
+      "passing_whole_journey_claimed": false
+    },
+    "source_composition": {
+      "stopped_at": "Progress helper exact newline join",
+      "cause": "Public helper uses CRLF; old recipe matched LF only",
+      "resolution": "Preserve original helper line endings; resume only unfinished composition",
+      "prior_signature_inventory_proof_reused": true,
+      "package_built_or_tests_run_before_correction": false
+    },
+    "public_source_commit": "cc82a84aefddc2cae219670ac000e3e8d7599333",
+    "public_source_branch": "codex/organizer-0.4.10-history-custody",
+    "source_composition_correction": "Retained exact history class; preserve CRLF helper joins when porting existing optional tooltip support; no physical-drain changes adopted."
+  },
+  "readme_previous_release": {
+    "passed": true,
+    "default_branch": "manager-a032-source-candidate-20261011",
+    "commit": "b37343503f20c9976f2fff3d86469cb8baa4eae4",
+    "blob": "a69deed1c3b5ad0cde1d826e446d034f10449b3e",
+    "readme_sha256": "34e9a24a894de9e7d9c3ecff5f7bac6000e128242dd9715a09cdc810a6b133e5",
+    "public_links_checked": 15,
+    "organizer_version": "0.4.9-alpha.1",
+    "main_and_module_source_readmes_match": true,
+    "anonymous_readback": true
+  },
+  "readme_after_release": {
+    "passed": true,
+    "default_branch": "manager-a032-source-candidate-20261011",
+    "commit": "009d335ea3aa79699b5ea240744bedb45568cb44",
+    "blob": "75193e5e0193197a3af51e6853fdf9355b971d8a",
+    "readme_sha256": "caced566bfc4e7b90abd5d18b4eebff2bbbe1827f711e621ed2a0b79c6350286",
+    "public_links_checked": 15,
+    "organizer_version": "0.4.10-alpha.1",
+    "main_and_module_source_readmes_match": true,
+    "anonymous_readback": true
+  },
+  "public_links": [
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/issues",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.10-alpha.1/MediaOrganizer-a.0.4.10-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.10-alpha.1/MediaOrganizer-a.0.4.10-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/TagDatabase/v0.2.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.10-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.5.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.2.2-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.3.1-alpha.1",
+      "status": 200
+    }
+  ],
+  "automation": {
+    "id": "advance-collectigen-roadmap-hourly",
+    "readme_rule_persisted": true,
+    "schedule_target_and_notification_intent_preserved": true
+  },
+  "selection": {
+    "app_update": "up_to_date;26.1027.30824/build22943",
+    "active_ownership": "This chat owns isolated public patch; completed source commits adopted without dirty shared source",
+    "selected": "BUG-327: exact completed history-class preimage matches public source; optional stock tooltip port excludes physical-drain changes",
+    "other_candidates": {
+      "C3A": "Explicit blocked/no-probe/retained-fixture hold",
+      "G102B": "Released caller lacks required reading settlement APIs; unrelated source remains excluded",
+      "SUITE-08C": "Same-owner producer result relay missing",
+      "SUITE-05B": "Whole-journey review remains open"
+    }
+  },
+  "shared_checkout_application_source_changed": false,
+  "unrelated_dirty_work_preserved": true,
+  "c3a_blocked": true,
+  "retained_fixtures_untouched": true,
+  "root_reader_launched": false,
+  "private_default_application_data_access": false,
+  "local_document_validation": "passed scoped documentation audit, exact182pending-ID/criterion joins and inverse mixed-file preservation",
+  "frozen_selection": {
+    "BUG-295": "Contained conversion remains gated by existing multi-store/native/result-publication criteria",
+    "BUG-327": "High accepted-result risk; completed exact public preimage and compatible stock task available; selected",
+    "BUG-328/329/330": "Separate duplicate-family/preflight writer and orchestration closure; excluded",
+    "G102B": "Public reading settlement APIs absent; excluded",
+    "TRN-06A": "Design complete; worker pilot needs endpoint/account/runtime/transfer admission; no host contacted",
+    "SUITE-08C": "Same-owner producer relay missing",
+    "SUITE-05B": "Whole-journey review incomplete",
+    "C3A": "Explicit no-probe/retained-fixture hold unchanged"
+  },
+  "source_composition": {
+    "stopped_at": "Progress helper exact newline join",
+    "cause": "Public helper uses CRLF; old recipe matched LF only",
+    "resolution": "Preserve original helper line endings; resume only unfinished composition",
+    "prior_signature_inventory_proof_reused": true,
+    "package_built_or_tests_run_before_correction": false
+  },
+  "ui_review": {
+    "schema_version": 1,
+    "journey_id": "distinct-history-result-custody",
+    "status": "partial",
+    "level": "source_component",
+    "guide_sections": [
+      {
+        "path": "docs/UI_AND_DATA_DESIGN.md",
+        "section": "Design from the user's job and authority"
+      },
+      {
+        "path": "docs/UI_AND_DATA_DESIGN.md",
+        "section": "States, accessibility, and layout"
+      }
+    ],
+    "source_pins": {
+      ".tmp/ship-history-20261103/qualified-package/qt_app/duplicate_finder_dialog.py": "630b7a2c072b1ed3b183d285edabed6900b38411851ff449b769d33632c2b345",
+      ".tmp/ship-history-20261103/qualified-package/qt_app/job_progress.py": "ee5906bf39798af8e8fc1894c6a23d3e5e00c96a40970e6900f5287699b834df",
+      ".tmp/ship-history-20261103/qualified-package/core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+      ".tmp/ship-history-20261103/qualified-package/qt_app/workers.py": "7b0df8b344fa853876412a6b2ea209af65974945286bc590402942bfd40be991",
+      ".tmp/ship-history-20261103/qualified-package/core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+      ".tmp/ship-history-20261103/public-repo/tools/test_history_custody.py": "e883a1535a0780d6769bb735837df6ee38a45c282ae078f615e62c5cdb745353"
+    },
+    "artifact_pins": {
+      ".tmp/ship-history-20261103/candidate/MediaOrganizer-a.0.4.10-windows-x64.zip": "09fd94b622dfccbcb47dcd92a98a559992f04533b88002b98f27f3ddab609e46"
+    },
+    "states": [
+      {
+        "name": "dark-absent-outcome",
+        "capture_pins": {
+          ".tmp/ship-history-20261103/history-validation/dark-absent-outcome.png": "931f64f9954f336993c3d3618467c577fe1b4d861a6423133b552f7dc5747a5e"
+        },
+        "captures_inspected": true,
+        "supported_scale": "1080x790 offscreen generated component, Segoe UI10",
+        "answers": {
+          "purpose": "Review the selected kept-distinct mark without changing an image fact.",
+          "terms": "Intro and result distinguish a reviewed mark from image/Image Knowledge.",
+          "next_action": "Select pair, Remove Mark, deliberately confirm; wait for accepted result, then Close or select another pair.",
+          "consequences": "Close does not detach or undo accepted work. Generated in-memory records only.",
+          "progress": "Pending text, phase and activity are visible. Tooltip describes waiting Close. Immediate captures do not establish elapsed-duration text or native responsiveness.",
+          "completion": "Known removed and already-absent differ from not-confirmed failure/cancellation; remaining reason/action agree.",
+          "recovery": "Review exact uncertainty/current history before deliberate retry; no automatic replay or cancellation-as-rollback claim.",
+          "primary_action": "Remove Mark primary; disabled pending. Existing confirmation defaults to Cancel.",
+          "action_placement": "Existing bottom-right Remove Mark/Close retained; scoped stock footer immediately adjacent.",
+          "action_label_outcome": "Remove Mark removes only the reviewed distinct decision.",
+          "action_reason": "Existing confirmation explains return to duplicate results; known outcome explicitly states no image/Image Knowledge changed.",
+          "secondary_distinction": "Close is secondary and refuses while an accepted result is pending.",
+          "keyboard_scaling": "Actual Escape refuses pending; 1080x790 offscreen with Segoe UI10. Other DPI/AT/native focus not qualified.",
+          "visual_clutter": "No new command; one wrapping outcome label retains completion. Stock footer layout unchanged."
+        },
+        "first_run_semantics": "Selected generated mark, pending ownership or exact terminal outcome; no claim that scripted clicks prove independent novice understanding.",
+        "verdict": "pass",
+        "confusions": []
+      },
+      {
+        "name": "dark-absent-pending",
+        "capture_pins": {
+          ".tmp/ship-history-20261103/history-validation/dark-absent-pending.png": "fd8f7e39d964b969c7f64cdef25711dcd22e782e07b55303a067fc90cdbb4c8c"
+        },
+        "captures_inspected": true,
+        "supported_scale": "1080x790 offscreen generated component, Segoe UI10",
+        "answers": {
+          "purpose": "Review the selected kept-distinct mark without changing an image fact.",
+          "terms": "Intro and result distinguish a reviewed mark from image/Image Knowledge.",
+          "next_action": "Select pair, Remove Mark, deliberately confirm; wait for accepted result, then Close or select another pair.",
+          "consequences": "Close does not detach or undo accepted work. Generated in-memory records only.",
+          "progress": "Pending text, phase and activity are visible. Tooltip describes waiting Close. Immediate captures do not establish elapsed-duration text or native responsiveness.",
+          "completion": "Known removed and already-absent differ from not-confirmed failure/cancellation; remaining reason/action agree.",
+          "recovery": "Review exact uncertainty/current history before deliberate retry; no automatic replay or cancellation-as-rollback claim.",
+          "primary_action": "Remove Mark primary; disabled pending. Existing confirmation defaults to Cancel.",
+          "action_placement": "Existing bottom-right Remove Mark/Close retained; scoped stock footer immediately adjacent.",
+          "action_label_outcome": "Remove Mark removes only the reviewed distinct decision.",
+          "action_reason": "Existing confirmation explains return to duplicate results; known outcome explicitly states no image/Image Knowledge changed.",
+          "secondary_distinction": "Close is secondary and refuses while an accepted result is pending.",
+          "keyboard_scaling": "Actual Escape refuses pending; 1080x790 offscreen with Segoe UI10. Other DPI/AT/native focus not qualified.",
+          "visual_clutter": "No new command; one wrapping outcome label retains completion. Stock footer layout unchanged."
+        },
+        "first_run_semantics": "Selected generated mark, pending ownership or exact terminal outcome; no claim that scripted clicks prove independent novice understanding.",
+        "verdict": "pass",
+        "confusions": []
+      },
+      {
+        "name": "dark-cancelled-outcome",
+        "capture_pins": {
+          ".tmp/ship-history-20261103/history-validation/dark-cancelled-outcome.png": "91a302debf07e0b5a4dfc062328aa88e8adeff9384f17bde5526a1218f7da1b5"
+        },
+        "captures_inspected": true,
+        "supported_scale": "1080x790 offscreen generated component, Segoe UI10",
+        "answers": {
+          "purpose": "Review the selected kept-distinct mark without changing an image fact.",
+          "terms": "Intro and result distinguish a reviewed mark from image/Image Knowledge.",
+          "next_action": "Select pair, Remove Mark, deliberately confirm; wait for accepted result, then Close or select another pair.",
+          "consequences": "Close does not detach or undo accepted work. Generated in-memory records only.",
+          "progress": "Pending text, phase and activity are visible. Tooltip describes waiting Close. Immediate captures do not establish elapsed-duration text or native responsiveness.",
+          "completion": "Known removed and already-absent differ from not-confirmed failure/cancellation; remaining reason/action agree.",
+          "recovery": "Review exact uncertainty/current history before deliberate retry; no automatic replay or cancellation-as-rollback claim.",
+          "primary_action": "Remove Mark primary; disabled pending. Existing confirmation defaults to Cancel.",
+          "action_placement": "Existing bottom-right Remove Mark/Close retained; scoped stock footer immediately adjacent.",
+          "action_label_outcome": "Remove Mark removes only the reviewed distinct decision.",
+          "action_reason": "Existing confirmation explains return to duplicate results; known outcome explicitly states no image/Image Knowledge changed.",
+          "secondary_distinction": "Close is secondary and refuses while an accepted result is pending.",
+          "keyboard_scaling": "Actual Escape refuses pending; 1080x790 offscreen with Segoe UI10. Other DPI/AT/native focus not qualified.",
+          "visual_clutter": "No new command; one wrapping outcome label retains completion. Stock footer layout unchanged."
+        },
+        "first_run_semantics": "Selected generated mark, pending ownership or exact terminal outcome; no claim that scripted clicks prove independent novice understanding.",
+        "verdict": "pass",
+        "confusions": []
+      },
+      {
+        "name": "dark-cancelled-pending",
+        "capture_pins": {
+          ".tmp/ship-history-20261103/history-validation/dark-cancelled-pending.png": "fd8f7e39d964b969c7f64cdef25711dcd22e782e07b55303a067fc90cdbb4c8c"
+        },
+        "captures_inspected": true,
+        "supported_scale": "1080x790 offscreen generated component, Segoe UI10",
+        "answers": {
+          "purpose": "Review the selected kept-distinct mark without changing an image fact.",
+          "terms": "Intro and result distinguish a reviewed mark from image/Image Knowledge.",
+          "next_action": "Select pair, Remove Mark, deliberately confirm; wait for accepted result, then Close or select another pair.",
+          "consequences": "Close does not detach or undo accepted work. Generated in-memory records only.",
+          "progress": "Pending text, phase and activity are visible. Tooltip describes waiting Close. Immediate captures do not establish elapsed-duration text or native responsiveness.",
+          "completion": "Known removed and already-absent differ from not-confirmed failure/cancellation; remaining reason/action agree.",
+          "recovery": "Review exact uncertainty/current history before deliberate retry; no automatic replay or cancellation-as-rollback claim.",
+          "primary_action": "Remove Mark primary; disabled pending. Existing confirmation defaults to Cancel.",
+          "action_placement": "Existing bottom-right Remove Mark/Close retained; scoped stock footer immediately adjacent.",
+          "action_label_outcome": "Remove Mark removes only the reviewed distinct decision.",
+          "action_reason": "Existing confirmation explains return to duplicate results; known outcome explicitly states no image/Image Knowledge changed.",
+          "secondary_distinction": "Close is secondary and refuses while an accepted result is pending.",
+          "keyboard_scaling": "Actual Escape refuses pending; 1080x790 offscreen with Segoe UI10. Other DPI/AT/native focus not qualified.",
+          "visual_clutter": "No new command; one wrapping outcome label retains completion. Stock footer layout unchanged."
+        },
+        "first_run_semantics": "Selected generated mark, pending ownership or exact terminal outcome; no claim that scripted clicks prove independent novice understanding.",
+        "verdict": "pass",
+        "confusions": []
+      },
+      {
+        "name": "dark-failure-outcome",
+        "capture_pins": {
+          ".tmp/ship-history-20261103/history-validation/dark-failure-outcome.png": "bcb128c7460ce1d6773bde836a9c50501884f0d8fee6eecd19627d11c70942aa"
+        },
+        "captures_inspected": true,
+        "supported_scale": "1080x790 offscreen generated component, Segoe UI10",
+        "answers": {
+          "purpose": "Review the selected kept-distinct mark without changing an image fact.",
+          "terms": "Intro and result distinguish a reviewed mark from image/Image Knowledge.",
+          "next_action": "Select pair, Remove Mark, deliberately confirm; wait for accepted result, then Close or select another pair.",
+          "consequences": "Close does not detach or undo accepted work. Generated in-memory records only.",
+          "progress": "Pending text, phase and activity are visible. Tooltip describes waiting Close. Immediate captures do not establish elapsed-duration text or native responsiveness.",
+          "completion": "Known removed and already-absent differ from not-confirmed failure/cancellation; remaining reason/action agree.",
+          "recovery": "Review exact uncertainty/current history before deliberate retry; no automatic replay or cancellation-as-rollback claim.",
+          "primary_action": "Remove Mark primary; disabled pending. Existing confirmation defaults to Cancel.",
+          "action_placement": "Existing bottom-right Remove Mark/Close retained; scoped stock footer immediately adjacent.",
+          "action_label_outcome": "Remove Mark removes only the reviewed distinct decision.",
+          "action_reason": "Existing confirmation explains return to duplicate results; known outcome explicitly states no image/Image Knowledge changed.",
+          "secondary_distinction": "Close is secondary and refuses while an accepted result is pending.",
+          "keyboard_scaling": "Actual Escape refuses pending; 1080x790 offscreen with Segoe UI10. Other DPI/AT/native focus not qualified.",
+          "visual_clutter": "No new command; one wrapping outcome label retains completion. Stock footer layout unchanged."
+        },
+        "first_run_semantics": "Selected generated mark, pending ownership or exact terminal outcome; no claim that scripted clicks prove independent novice understanding.",
+        "verdict": "pass",
+        "confusions": []
+      },
+      {
+        "name": "dark-failure-pending",
+        "capture_pins": {
+          ".tmp/ship-history-20261103/history-validation/dark-failure-pending.png": "fd8f7e39d964b969c7f64cdef25711dcd22e782e07b55303a067fc90cdbb4c8c"
+        },
+        "captures_inspected": true,
+        "supported_scale": "1080x790 offscreen generated component, Segoe UI10",
+        "answers": {
+          "purpose": "Review the selected kept-distinct mark without changing an image fact.",
+          "terms": "Intro and result distinguish a reviewed mark from image/Image Knowledge.",
+          "next_action": "Select pair, Remove Mark, deliberately confirm; wait for accepted result, then Close or select another pair.",
+          "consequences": "Close does not detach or undo accepted work. Generated in-memory records only.",
+          "progress": "Pending text, phase and activity are visible. Tooltip describes waiting Close. Immediate captures do not establish elapsed-duration text or native responsiveness.",
+          "completion": "Known removed and already-absent differ from not-confirmed failure/cancellation; remaining reason/action agree.",
+          "recovery": "Review exact uncertainty/current history before deliberate retry; no automatic replay or cancellation-as-rollback claim.",
+          "primary_action": "Remove Mark primary; disabled pending. Existing confirmation defaults to Cancel.",
+          "action_placement": "Existing bottom-right Remove Mark/Close retained; scoped stock footer immediately adjacent.",
+          "action_label_outcome": "Remove Mark removes only the reviewed distinct decision.",
+          "action_reason": "Existing confirmation explains return to duplicate results; known outcome explicitly states no image/Image Knowledge changed.",
+          "secondary_distinction": "Close is secondary and refuses while an accepted result is pending.",
+          "keyboard_scaling": "Actual Escape refuses pending; 1080x790 offscreen with Segoe UI10. Other DPI/AT/native focus not qualified.",
+          "visual_clutter": "No new command; one wrapping outcome label retains completion. Stock footer layout unchanged."
+        },
+        "first_run_semantics": "Selected generated mark, pending ownership or exact terminal outcome; no claim that scripted clicks prove independent novice understanding.",
+        "verdict": "pass",
+        "confusions": []
+      },
+      {
+        "name": "dark-success-outcome",
+        "capture_pins": {
+          ".tmp/ship-history-20261103/history-validation/dark-success-outcome.png": "83db18d58c6f7a72413212b6926f306768ac1cda08790acb315c6d3f10bed8d1"
+        },
+        "captures_inspected": true,
+        "supported_scale": "1080x790 offscreen generated component, Segoe UI10",
+        "answers": {
+          "purpose": "Review the selected kept-distinct mark without changing an image fact.",
+          "terms": "Intro and result distinguish a reviewed mark from image/Image Knowledge.",
+          "next_action": "Select pair, Remove Mark, deliberately confirm; wait for accepted result, then Close or select another pair.",
+          "consequences": "Close does not detach or undo accepted work. Generated in-memory records only.",
+          "progress": "Pending text, phase and activity are visible. Tooltip describes waiting Close. Immediate captures do not establish elapsed-duration text or native responsiveness.",
+          "completion": "Known removed and already-absent differ from not-confirmed failure/cancellation; remaining reason/action agree.",
+          "recovery": "Review exact uncertainty/current history before deliberate retry; no automatic replay or cancellation-as-rollback claim.",
+          "primary_action": "Remove Mark primary; disabled pending. Existing confirmation defaults to Cancel.",
+          "action_placement": "Existing bottom-right Remove Mark/Close retained; scoped stock footer immediately adjacent.",
+          "action_label_outcome": "Remove Mark removes only the reviewed distinct decision.",
+          "action_reason": "Existing confirmation explains return to duplicate results; known outcome explicitly states no image/Image Knowledge changed.",
+          "secondary_distinction": "Close is secondary and refuses while an accepted result is pending.",
+          "keyboard_scaling": "Actual Escape refuses pending; 1080x790 offscreen with Segoe UI10. Other DPI/AT/native focus not qualified.",
+          "visual_clutter": "No new command; one wrapping outcome label retains completion. Stock footer layout unchanged."
+        },
+        "first_run_semantics": "Selected generated mark, pending ownership or exact terminal outcome; no claim that scripted clicks prove independent novice understanding.",
+        "verdict": "pass",
+        "confusions": []
+      },
+      {
+        "name": "dark-success-pending",
+        "capture_pins": {
+          ".tmp/ship-history-20261103/history-validation/dark-success-pending.png": "fd8f7e39d964b969c7f64cdef25711dcd22e782e07b55303a067fc90cdbb4c8c"
+        },
+        "captures_inspected": true,
+        "supported_scale": "1080x790 offscreen generated component, Segoe UI10",
+        "answers": {
+          "purpose": "Review the selected kept-distinct mark without changing an image fact.",
+          "terms": "Intro and result distinguish a reviewed mark from image/Image Knowledge.",
+          "next_action": "Select pair, Remove Mark, deliberately confirm; wait for accepted result, then Close or select another pair.",
+          "consequences": "Close does not detach or undo accepted work. Generated in-memory records only.",
+          "progress": "Pending text, phase and activity are visible. Tooltip describes waiting Close. Immediate captures do not establish elapsed-duration text or native responsiveness.",
+          "completion": "Known removed and already-absent differ from not-confirmed failure/cancellation; remaining reason/action agree.",
+          "recovery": "Review exact uncertainty/current history before deliberate retry; no automatic replay or cancellation-as-rollback claim.",
+          "primary_action": "Remove Mark primary; disabled pending. Existing confirmation defaults to Cancel.",
+          "action_placement": "Existing bottom-right Remove Mark/Close retained; scoped stock footer immediately adjacent.",
+          "action_label_outcome": "Remove Mark removes only the reviewed distinct decision.",
+          "action_reason": "Existing confirmation explains return to duplicate results; known outcome explicitly states no image/Image Knowledge changed.",
+          "secondary_distinction": "Close is secondary and refuses while an accepted result is pending.",
+          "keyboard_scaling": "Actual Escape refuses pending; 1080x790 offscreen with Segoe UI10. Other DPI/AT/native focus not qualified.",
+          "visual_clutter": "No new command; one wrapping outcome label retains completion. Stock footer layout unchanged."
+        },
+        "first_run_semantics": "Selected generated mark, pending ownership or exact terminal outcome; no claim that scripted clicks prove independent novice understanding.",
+        "verdict": "pass",
+        "confusions": []
+      },
+      {
+        "name": "light-absent-outcome",
+        "capture_pins": {
+          ".tmp/ship-history-20261103/history-validation/light-absent-outcome.png": "2d3de78785d80825f4933abb18a56b6e291d74b9533058146fd5637eca3d1d44"
+        },
+        "captures_inspected": true,
+        "supported_scale": "1080x790 offscreen generated component, Segoe UI10",
+        "answers": {
+          "purpose": "Review the selected kept-distinct mark without changing an image fact.",
+          "terms": "Intro and result distinguish a reviewed mark from image/Image Knowledge.",
+          "next_action": "Select pair, Remove Mark, deliberately confirm; wait for accepted result, then Close or select another pair.",
+          "consequences": "Close does not detach or undo accepted work. Generated in-memory records only.",
+          "progress": "Pending text, phase and activity are visible. Tooltip describes waiting Close. Immediate captures do not establish elapsed-duration text or native responsiveness.",
+          "completion": "Known removed and already-absent differ from not-confirmed failure/cancellation; remaining reason/action agree.",
+          "recovery": "Review exact uncertainty/current history before deliberate retry; no automatic replay or cancellation-as-rollback claim.",
+          "primary_action": "Remove Mark primary; disabled pending. Existing confirmation defaults to Cancel.",
+          "action_placement": "Existing bottom-right Remove Mark/Close retained; scoped stock footer immediately adjacent.",
+          "action_label_outcome": "Remove Mark removes only the reviewed distinct decision.",
+          "action_reason": "Existing confirmation explains return to duplicate results; known outcome explicitly states no image/Image Knowledge changed.",
+          "secondary_distinction": "Close is secondary and refuses while an accepted result is pending.",
+          "keyboard_scaling": "Actual Escape refuses pending; 1080x790 offscreen with Segoe UI10. Other DPI/AT/native focus not qualified.",
+          "visual_clutter": "No new command; one wrapping outcome label retains completion. Stock footer layout unchanged."
+        },
+        "first_run_semantics": "Selected generated mark, pending ownership or exact terminal outcome; no claim that scripted clicks prove independent novice understanding.",
+        "verdict": "pass",
+        "confusions": []
+      },
+      {
+        "name": "light-absent-pending",
+        "capture_pins": {
+          ".tmp/ship-history-20261103/history-validation/light-absent-pending.png": "2a5c7981a5cedb20b75d1fd63a27cb5933719bdcd2e3e3de5276bf7758582055"
+        },
+        "captures_inspected": true,
+        "supported_scale": "1080x790 offscreen generated component, Segoe UI10",
+        "answers": {
+          "purpose": "Review the selected kept-distinct mark without changing an image fact.",
+          "terms": "Intro and result distinguish a reviewed mark from image/Image Knowledge.",
+          "next_action": "Select pair, Remove Mark, deliberately confirm; wait for accepted result, then Close or select another pair.",
+          "consequences": "Close does not detach or undo accepted work. Generated in-memory records only.",
+          "progress": "Pending text, phase and activity are visible. Tooltip describes waiting Close. Immediate captures do not establish elapsed-duration text or native responsiveness.",
+          "completion": "Known removed and already-absent differ from not-confirmed failure/cancellation; remaining reason/action agree.",
+          "recovery": "Review exact uncertainty/current history before deliberate retry; no automatic replay or cancellation-as-rollback claim.",
+          "primary_action": "Remove Mark primary; disabled pending. Existing confirmation defaults to Cancel.",
+          "action_placement": "Existing bottom-right Remove Mark/Close retained; scoped stock footer immediately adjacent.",
+          "action_label_outcome": "Remove Mark removes only the reviewed distinct decision.",
+          "action_reason": "Existing confirmation explains return to duplicate results; known outcome explicitly states no image/Image Knowledge changed.",
+          "secondary_distinction": "Close is secondary and refuses while an accepted result is pending.",
+          "keyboard_scaling": "Actual Escape refuses pending; 1080x790 offscreen with Segoe UI10. Other DPI/AT/native focus not qualified.",
+          "visual_clutter": "No new command; one wrapping outcome label retains completion. Stock footer layout unchanged."
+        },
+        "first_run_semantics": "Selected generated mark, pending ownership or exact terminal outcome; no claim that scripted clicks prove independent novice understanding.",
+        "verdict": "pass",
+        "confusions": []
+      },
+      {
+        "name": "light-cancelled-outcome",
+        "capture_pins": {
+          ".tmp/ship-history-20261103/history-validation/light-cancelled-outcome.png": "b2ba43b2e942d5571d11f10b32be29d7fdab448e798dfa0b0cf64badfab248f1"
+        },
+        "captures_inspected": true,
+        "supported_scale": "1080x790 offscreen generated component, Segoe UI10",
+        "answers": {
+          "purpose": "Review the selected kept-distinct mark without changing an image fact.",
+          "terms": "Intro and result distinguish a reviewed mark from image/Image Knowledge.",
+          "next_action": "Select pair, Remove Mark, deliberately confirm; wait for accepted result, then Close or select another pair.",
+          "consequences": "Close does not detach or undo accepted work. Generated in-memory records only.",
+          "progress": "Pending text, phase and activity are visible. Tooltip describes waiting Close. Immediate captures do not establish elapsed-duration text or native responsiveness.",
+          "completion": "Known removed and already-absent differ from not-confirmed failure/cancellation; remaining reason/action agree.",
+          "recovery": "Review exact uncertainty/current history before deliberate retry; no automatic replay or cancellation-as-rollback claim.",
+          "primary_action": "Remove Mark primary; disabled pending. Existing confirmation defaults to Cancel.",
+          "action_placement": "Existing bottom-right Remove Mark/Close retained; scoped stock footer immediately adjacent.",
+          "action_label_outcome": "Remove Mark removes only the reviewed distinct decision.",
+          "action_reason": "Existing confirmation explains return to duplicate results; known outcome explicitly states no image/Image Knowledge changed.",
+          "secondary_distinction": "Close is secondary and refuses while an accepted result is pending.",
+          "keyboard_scaling": "Actual Escape refuses pending; 1080x790 offscreen with Segoe UI10. Other DPI/AT/native focus not qualified.",
+          "visual_clutter": "No new command; one wrapping outcome label retains completion. Stock footer layout unchanged."
+        },
+        "first_run_semantics": "Selected generated mark, pending ownership or exact terminal outcome; no claim that scripted clicks prove independent novice understanding.",
+        "verdict": "pass",
+        "confusions": []
+      },
+      {
+        "name": "light-cancelled-pending",
+        "capture_pins": {
+          ".tmp/ship-history-20261103/history-validation/light-cancelled-pending.png": "2a5c7981a5cedb20b75d1fd63a27cb5933719bdcd2e3e3de5276bf7758582055"
+        },
+        "captures_inspected": true,
+        "supported_scale": "1080x790 offscreen generated component, Segoe UI10",
+        "answers": {
+          "purpose": "Review the selected kept-distinct mark without changing an image fact.",
+          "terms": "Intro and result distinguish a reviewed mark from image/Image Knowledge.",
+          "next_action": "Select pair, Remove Mark, deliberately confirm; wait for accepted result, then Close or select another pair.",
+          "consequences": "Close does not detach or undo accepted work. Generated in-memory records only.",
+          "progress": "Pending text, phase and activity are visible. Tooltip describes waiting Close. Immediate captures do not establish elapsed-duration text or native responsiveness.",
+          "completion": "Known removed and already-absent differ from not-confirmed failure/cancellation; remaining reason/action agree.",
+          "recovery": "Review exact uncertainty/current history before deliberate retry; no automatic replay or cancellation-as-rollback claim.",
+          "primary_action": "Remove Mark primary; disabled pending. Existing confirmation defaults to Cancel.",
+          "action_placement": "Existing bottom-right Remove Mark/Close retained; scoped stock footer immediately adjacent.",
+          "action_label_outcome": "Remove Mark removes only the reviewed distinct decision.",
+          "action_reason": "Existing confirmation explains return to duplicate results; known outcome explicitly states no image/Image Knowledge changed.",
+          "secondary_distinction": "Close is secondary and refuses while an accepted result is pending.",
+          "keyboard_scaling": "Actual Escape refuses pending; 1080x790 offscreen with Segoe UI10. Other DPI/AT/native focus not qualified.",
+          "visual_clutter": "No new command; one wrapping outcome label retains completion. Stock footer layout unchanged."
+        },
+        "first_run_semantics": "Selected generated mark, pending ownership or exact terminal outcome; no claim that scripted clicks prove independent novice understanding.",
+        "verdict": "pass",
+        "confusions": []
+      },
+      {
+        "name": "light-failure-outcome",
+        "capture_pins": {
+          ".tmp/ship-history-20261103/history-validation/light-failure-outcome.png": "682c87dda9bf29bc1bd2c1bd7a883179d92df04809cdabc167a7ed30fa3dbd59"
+        },
+        "captures_inspected": true,
+        "supported_scale": "1080x790 offscreen generated component, Segoe UI10",
+        "answers": {
+          "purpose": "Review the selected kept-distinct mark without changing an image fact.",
+          "terms": "Intro and result distinguish a reviewed mark from image/Image Knowledge.",
+          "next_action": "Select pair, Remove Mark, deliberately confirm; wait for accepted result, then Close or select another pair.",
+          "consequences": "Close does not detach or undo accepted work. Generated in-memory records only.",
+          "progress": "Pending text, phase and activity are visible. Tooltip describes waiting Close. Immediate captures do not establish elapsed-duration text or native responsiveness.",
+          "completion": "Known removed and already-absent differ from not-confirmed failure/cancellation; remaining reason/action agree.",
+          "recovery": "Review exact uncertainty/current history before deliberate retry; no automatic replay or cancellation-as-rollback claim.",
+          "primary_action": "Remove Mark primary; disabled pending. Existing confirmation defaults to Cancel.",
+          "action_placement": "Existing bottom-right Remove Mark/Close retained; scoped stock footer immediately adjacent.",
+          "action_label_outcome": "Remove Mark removes only the reviewed distinct decision.",
+          "action_reason": "Existing confirmation explains return to duplicate results; known outcome explicitly states no image/Image Knowledge changed.",
+          "secondary_distinction": "Close is secondary and refuses while an accepted result is pending.",
+          "keyboard_scaling": "Actual Escape refuses pending; 1080x790 offscreen with Segoe UI10. Other DPI/AT/native focus not qualified.",
+          "visual_clutter": "No new command; one wrapping outcome label retains completion. Stock footer layout unchanged."
+        },
+        "first_run_semantics": "Selected generated mark, pending ownership or exact terminal outcome; no claim that scripted clicks prove independent novice understanding.",
+        "verdict": "pass",
+        "confusions": []
+      },
+      {
+        "name": "light-failure-pending",
+        "capture_pins": {
+          ".tmp/ship-history-20261103/history-validation/light-failure-pending.png": "2a5c7981a5cedb20b75d1fd63a27cb5933719bdcd2e3e3de5276bf7758582055"
+        },
+        "captures_inspected": true,
+        "supported_scale": "1080x790 offscreen generated component, Segoe UI10",
+        "answers": {
+          "purpose": "Review the selected kept-distinct mark without changing an image fact.",
+          "terms": "Intro and result distinguish a reviewed mark from image/Image Knowledge.",
+          "next_action": "Select pair, Remove Mark, deliberately confirm; wait for accepted result, then Close or select another pair.",
+          "consequences": "Close does not detach or undo accepted work. Generated in-memory records only.",
+          "progress": "Pending text, phase and activity are visible. Tooltip describes waiting Close. Immediate captures do not establish elapsed-duration text or native responsiveness.",
+          "completion": "Known removed and already-absent differ from not-confirmed failure/cancellation; remaining reason/action agree.",
+          "recovery": "Review exact uncertainty/current history before deliberate retry; no automatic replay or cancellation-as-rollback claim.",
+          "primary_action": "Remove Mark primary; disabled pending. Existing confirmation defaults to Cancel.",
+          "action_placement": "Existing bottom-right Remove Mark/Close retained; scoped stock footer immediately adjacent.",
+          "action_label_outcome": "Remove Mark removes only the reviewed distinct decision.",
+          "action_reason": "Existing confirmation explains return to duplicate results; known outcome explicitly states no image/Image Knowledge changed.",
+          "secondary_distinction": "Close is secondary and refuses while an accepted result is pending.",
+          "keyboard_scaling": "Actual Escape refuses pending; 1080x790 offscreen with Segoe UI10. Other DPI/AT/native focus not qualified.",
+          "visual_clutter": "No new command; one wrapping outcome label retains completion. Stock footer layout unchanged."
+        },
+        "first_run_semantics": "Selected generated mark, pending ownership or exact terminal outcome; no claim that scripted clicks prove independent novice understanding.",
+        "verdict": "pass",
+        "confusions": []
+      },
+      {
+        "name": "light-success-outcome",
+        "capture_pins": {
+          ".tmp/ship-history-20261103/history-validation/light-success-outcome.png": "a7801ef0fa01c565778d778bb6ec31b3fd7370f49bf100f09dfa6b5f0600b89b"
+        },
+        "captures_inspected": true,
+        "supported_scale": "1080x790 offscreen generated component, Segoe UI10",
+        "answers": {
+          "purpose": "Review the selected kept-distinct mark without changing an image fact.",
+          "terms": "Intro and result distinguish a reviewed mark from image/Image Knowledge.",
+          "next_action": "Select pair, Remove Mark, deliberately confirm; wait for accepted result, then Close or select another pair.",
+          "consequences": "Close does not detach or undo accepted work. Generated in-memory records only.",
+          "progress": "Pending text, phase and activity are visible. Tooltip describes waiting Close. Immediate captures do not establish elapsed-duration text or native responsiveness.",
+          "completion": "Known removed and already-absent differ from not-confirmed failure/cancellation; remaining reason/action agree.",
+          "recovery": "Review exact uncertainty/current history before deliberate retry; no automatic replay or cancellation-as-rollback claim.",
+          "primary_action": "Remove Mark primary; disabled pending. Existing confirmation defaults to Cancel.",
+          "action_placement": "Existing bottom-right Remove Mark/Close retained; scoped stock footer immediately adjacent.",
+          "action_label_outcome": "Remove Mark removes only the reviewed distinct decision.",
+          "action_reason": "Existing confirmation explains return to duplicate results; known outcome explicitly states no image/Image Knowledge changed.",
+          "secondary_distinction": "Close is secondary and refuses while an accepted result is pending.",
+          "keyboard_scaling": "Actual Escape refuses pending; 1080x790 offscreen with Segoe UI10. Other DPI/AT/native focus not qualified.",
+          "visual_clutter": "No new command; one wrapping outcome label retains completion. Stock footer layout unchanged."
+        },
+        "first_run_semantics": "Selected generated mark, pending ownership or exact terminal outcome; no claim that scripted clicks prove independent novice understanding.",
+        "verdict": "pass",
+        "confusions": []
+      },
+      {
+        "name": "light-success-pending",
+        "capture_pins": {
+          ".tmp/ship-history-20261103/history-validation/light-success-pending.png": "2a5c7981a5cedb20b75d1fd63a27cb5933719bdcd2e3e3de5276bf7758582055"
+        },
+        "captures_inspected": true,
+        "supported_scale": "1080x790 offscreen generated component, Segoe UI10",
+        "answers": {
+          "purpose": "Review the selected kept-distinct mark without changing an image fact.",
+          "terms": "Intro and result distinguish a reviewed mark from image/Image Knowledge.",
+          "next_action": "Select pair, Remove Mark, deliberately confirm; wait for accepted result, then Close or select another pair.",
+          "consequences": "Close does not detach or undo accepted work. Generated in-memory records only.",
+          "progress": "Pending text, phase and activity are visible. Tooltip describes waiting Close. Immediate captures do not establish elapsed-duration text or native responsiveness.",
+          "completion": "Known removed and already-absent differ from not-confirmed failure/cancellation; remaining reason/action agree.",
+          "recovery": "Review exact uncertainty/current history before deliberate retry; no automatic replay or cancellation-as-rollback claim.",
+          "primary_action": "Remove Mark primary; disabled pending. Existing confirmation defaults to Cancel.",
+          "action_placement": "Existing bottom-right Remove Mark/Close retained; scoped stock footer immediately adjacent.",
+          "action_label_outcome": "Remove Mark removes only the reviewed distinct decision.",
+          "action_reason": "Existing confirmation explains return to duplicate results; known outcome explicitly states no image/Image Knowledge changed.",
+          "secondary_distinction": "Close is secondary and refuses while an accepted result is pending.",
+          "keyboard_scaling": "Actual Escape refuses pending; 1080x790 offscreen with Segoe UI10. Other DPI/AT/native focus not qualified.",
+          "visual_clutter": "No new command; one wrapping outcome label retains completion. Stock footer layout unchanged."
+        },
+        "first_run_semantics": "Selected generated mark, pending ownership or exact terminal outcome; no claim that scripted clicks prove independent novice understanding.",
+        "verdict": "pass",
+        "confusions": []
+      }
+    ],
+    "evaluation_method": "reviewer_heuristic",
+    "delayed_phases": [
+      {
+        "name": "light-success-pending",
+        "progress_mode": "indeterminate",
+        "progress_evidence": "Owned pending message, phase and moving activity; known task retained",
+        "phase_scope_before_wait": "One reviewed-distinct mark removal",
+        "elapsed_evidence": "Not established in immediate captures",
+        "activity_evidence": "Stock activity visible; native/reduced-motion unqualified"
+      }
+    ],
+    "untested_states": [
+      "Actual parent entry/regroup/badges, persisted histories/images/protection policy, process interruption, native active work, DPI/AT and independent novice acceptance remain open.",
+      "Formal journey requires pytest/JUnit binding; this bounded standalone packaged-component CLI supplies actual JSON only. No fabricated test-result conversion or passing campaign rerun.",
+      "Elapsed presentation during a longer pending wait is not established; retain under existing UI-06 shared progress acceptance."
+    ],
+    "acceptance_finding": {
+      "kind": "explicit_acceptance",
+      "reviewer": "Coordinator visual heuristic; no novice study",
+      "finding": "Sixteen reviewed captures support known versus uncertain outcomes, selected reason, primary action and pending result custody at component level only.",
+      "report_pins": {
+        ".tmp/ship-history-20261103/history-validation/RESULT.json": "10b6b6ecfac25d734a7d87a3c2332632b135ccf2d41be30a48a2822cfa04015a"
+      },
+      "reviewed_pins_sha256": "a53fc8f0f1725332f3b71c62fb7cf92fa67fb383f69f11fe053092e5d86f1648"
+    },
+    "execution_pins": {
+      ".tmp/ship-history-20261103/ui-execution.json": "bad7bed367f34de17c938e60636d7ba1013ec4ec1df588099b1461b8cfbe5fb5"
+    },
+    "limits": "Formal whole-journey acceptance stays incomplete; no new C3A/Root/Reader/retained fixture or actual image/store operation.",
+    "self_review": "Existing Remove Mark and default Cancel pattern retained; no new layout or control workflow.",
+    "incidental_findings": [
+      {
+        "owner": "UI-06",
+        "state": "Immediate pending footer",
+        "severity": "unverified presentation boundary",
+        "disposition": "No new defect inferred from immediate capture; elapsed/long wait native presentation remains unqualified, outside accepted-result/tooltip patch"
+      }
+    ]
+  },
+  "ui_contract_disposition": {
+    "journey_id": "distinct-history-result-custody",
+    "level": "source_component",
+    "status": "incomplete",
+    "errors": [
+      "delayed responsiveness must be non-empty text",
+      "delayed cancellation must be non-empty text",
+      "delayed failure_retry must be non-empty text",
+      "delayed completion must be non-empty text",
+      "untested states keep this evidence level incomplete",
+      "invalid pinned JUnit result: not well-formed (invalid token): line 1, column 0",
+      "execution must identify tested references",
+      "review not accepted; preserve partial/incomplete disposition"
+    ],
+    "limitation": "Evidence validation does not establish usability, genuine independence or a novice study."
+  },
+  "next_narrow_action": "Assess completed BUG-328 custody against public source and prerequisites; do not start broad real-image, parent or C3A qualification.",
+  "validation_corrections": [
+    {
+      "stopped_at": "Progress helper exact newline join",
+      "cause": "Public helper uses CRLF; old recipe matched LF only",
+      "resolution": "Preserve original helper line endings; resume only unfinished composition",
+      "prior_signature_inventory_proof_reused": true,
+      "package_built_or_tests_run_before_correction": false
+    }
+  ],
+  "formal_ui_gate": "Explicitly incomplete; retained strict validator output and original full acceptance limits, no fake JUnit or passing campaign rerun",
+  "document_check_scope": "Owned three Markdown documents audited; planner JSON paths verified by explicit JSON/reference/182-ID criterion joins, without expanding into unrelated dirty application tests",
+  "public_index_whitespace_check": "Passed with Git blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol: valid Windows CRLF retained while actual whitespace errors remain checked. Default first index check retained as an EOL-only diagnostic; no artifact or passing application check changed."
+}

@@ -1,0 +1,52 @@
+{
+  "source": {
+    "parent": "edf2e3b915180cf55215dd89e9cc7b457abf39f6",
+    "source_count": 1019,
+    "inventory_sha256": "773c33100932a66e75be1195f72ad0145f96760c1897b8eace80eba238718c39",
+    "changed_export_paths": [
+      "docs/COMPONENT_MATURITY_LOCATORS.md",
+      "suite_core/discovery/github_component_releases.py",
+      "suite_core/tests/test_github_component_releases.py",
+      "tools/component-source-manifest.json"
+    ],
+    "full_inventory_verified": true,
+    "legacy_test_preimage": "7bde1c4369f88eb11105c3f5d08145790e7bb4c18a9e9a89ea505d497826dd42",
+    "private_test_unchanged": true,
+    "recovery": "scoped source revert, parent owner/allowlist preimages retained; no user Data restore",
+    "no_crypto_selection_transport_or_profile_activation": true
+  },
+  "focused_exported_cases": 166,
+  "executing_origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b3a-20261026-1535\\public-export\\suite_core\\discovery\\github_component_releases.py",
+  "executing_sha256": "783ab446660129e96c30cf7c9a68ab05ec3da7b7b0a56b8832447bd694530291",
+  "frozen_subset_stale_pins": [
+    "core/component_release_identity.py",
+    "release_contract.py",
+    "suite_core/discovery/component_release_signature.py",
+    "suite_core/discovery/github_component_releases.py"
+  ],
+  "self_review": "shared original asset guards extracted without changing legacy defaults; only explicit pure new parsing accepts schema2. No crypto ranking or transport/acquisition activation; actual stock policy still rejects schema2 URL. Test enrollment reviewed and private preimage unchanged.",
+  "no_native_or_visual_claim": true,
+  "commit": "e762b31fa3ddd89ecf95e6efd197b93765ae5091",
+  "branch": "codex/maturity-locators-20261026",
+  "pushed_sha_verified": true,
+  "reverse_source_patch_check": true,
+  "public_diff_sha256": "7e5d975f3f3d63738677055608df150b89c21e81f5f0138bf8b28cf7f653355a",
+  "ci": {
+    "commit": "e762b31fa3ddd89ecf95e6efd197b93765ae5091",
+    "status": {
+      "state": "pending",
+      "total_count": 0,
+      "statuses": []
+    },
+    "checks": {
+      "total_count": 0,
+      "runs": []
+    },
+    "actions": {
+      "total_count": 0,
+      "runs": []
+    },
+    "interpretation": "No configured check/status/action entries is no CI execution, not a CI pass."
+  },
+  "private_sources": "untouched; legacy private test preimage verified"
+}

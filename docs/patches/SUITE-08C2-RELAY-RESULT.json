@@ -1,0 +1,74 @@
+{
+  "id": "SUITE-08C2",
+  "status": "Disconnected component boundary complete; production wiring remains unadmitted",
+  "frozen_plan": "docs/DIAGNOSTIC_ADMISSION_RELAY_PLAN.md",
+  "sources": {
+    "suite_core/diagnostic_admission_relay.py": {
+      "sha256": "ab73362d48cfac64b73ec02899f25a429ab04ce04c04f141b7cb619ef3aca8d9",
+      "bytes": 6690
+    },
+    "tests/test_diagnostic_admission_relay.py": {
+      "sha256": "a185bb9fd865213f7174249dbdf03b489214cf4a78312d70376c30ce6a7947fa",
+      "bytes": 10352
+    }
+  },
+  "implementation": "Default-off bounded stock Queue. Only exact value DTOs cross threads; original binder owns association/outcome. Owner-only bounded drain/retire, nonblocking capacity refusal, sticky incomplete capture and single retirement attempt. No worker or I/O created.",
+  "final_validation": {
+    "passed": 45,
+    "failed": 1,
+    "new_cases_passed": 19,
+    "existing_owner_placement_passed": 2,
+    "existing_binding_passed": 24,
+    "global_pytest_import_assertion": "Failed on pre-existing core.profile_paths bootstrap import; reproduced without new relay/test",
+    "isolated_actual_module_import_policy": "Passed original unchanged strict diagnostic import policy without pytest bootstrap",
+    "all_selected_tests_passed": false,
+    "original_six_source_pins_unchanged": true,
+    "report": "D:\\CollectiGen-Dev\\.tmp\\suite-08c2-20261114\\FINAL.xml",
+    "baseline_report": "D:\\CollectiGen-Dev\\.tmp\\suite-08c2-20261114\\BASELINE_IMPORT_FAILURE.xml",
+    "isolated_import_report": "D:\\CollectiGen-Dev\\.tmp\\suite-08c2-20261114\\ISOLATED_IMPORT_RESULT.json"
+  },
+  "frozen_criteria": {
+    "default_off": "Passed no callback/queue/I/O default",
+    "actual_two_thread_failure_retry": "Passed original caught RuntimeError, exact accepted bridge result on foreign thread and same-owner linked succeeded recovery",
+    "thread_and_association": "Wrong-thread drain/retire, foreign generation/session/request and duplicate delivery retain original binder refusal",
+    "overflow": "Capacity refusal keeps older values until owner retires all pending unresolved; capture remains incomplete; no false recovery",
+    "callback_failure": "Original bridge admission still succeeds while diagnostic receiver fails and pending receipt retires unresolved",
+    "close": "Explicit close discards pending DTOs, refuses late publication; uncertain retirement is not retried/claimed confirmed",
+    "imports": "Actual new module passes original strict policy in fresh interpreter; independent global-bootstrap failure tracked separately",
+    "retirement": "All synthetic threads joined normally; original source bytes unchanged"
+  },
+  "self_review": [
+    "A forwarded count means callback delivery, not admitted/successful recovery; binder remains authority.",
+    "A value already claimed by drain is in flight; later overflow makes aggregate capture incomplete and withholds subsequent values. No transaction rollback is invented for a completed diagnostic callback.",
+    "Retirement confirmation refers only to the supplied binder close, never physical process cleanup.",
+    "Disabled mode retains neither callbacks nor a queue. No raw exception/host/receipt is transported."
+  ],
+  "independent_finding": {
+    "id": "QA-03F",
+    "cause": "conftest.py -> tools.test_profile_isolation -> core.profile_paths preloads the standard-library test-directory helper before global import assertion",
+    "disposition": "Separate maintainer-only guard reconciliation; preserve strict product import policy and rejected heavy/unreviewed imports. No existing test/policy edited here."
+  },
+  "initial_failures_retained": [
+    "FINAL.xml:45pass/1 inherited import assertion",
+    "BASELINE_IMPORT_FAILURE.xml: same failure without new relay",
+    "Initial isolated-import script lacked project sys.path; corrected only harness path before passing strict policy"
+  ],
+  "delivery_route": "Private disconnected experiment only; no binary, version, public export or deployment. Future production integration stays SUITE-08C through existing collectigen.suite-manager after actual-worker and reviewed-export qualification.",
+  "limits": [
+    "Disabled original bridge fixture plus two real synthetic threads; not original bridge worker lifetime qualification",
+    "No Qt/app/Root/Reader/C3A/model/trainer/process/socket/native/real-library/Local Only execution",
+    "No Help UI, actual-worker producer activation, packaging, signed-release or physical recovery claim"
+  ],
+  "product_fit": "Return authentic admitted failure/retry evidence to the existing diagnostic owner without changing action, original retirement or sharing decisions.",
+  "next": "Resolve independent QA-03F bootstrap/import assertion at its own boundary. Then qualify relay drain/retirement on the original fake-runtime bridge worker before any08C producer activation; preserve late-after-exit incomplete outcome.",
+  "navigation_validation": {
+    "command": "tools/codebase_map.py with two exact task-owned untracked source allowances",
+    "global_errors": 664,
+    "unchanged_existing_errors": true,
+    "introduced_errors": [],
+    "removed_errors": [],
+    "whole_shared_map_passed": false,
+    "scope": "Exact new source/test definitions and semantic private-component ownership; global baseline map errors retained, not broadened or represented as passing"
+  },
+  "documentation_failures_retained": "Initial duplicate QA-03D candidate caught before any roadmap write; existing nestedQA-03D/E preserved and unusedQA-03F selected. Initial shell edit quoting refused; only owned reconciliation harness corrected. No source or test result altered."
+}

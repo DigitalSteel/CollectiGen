@@ -1,0 +1,341 @@
+--- a/qt_app/duplicate_preflight_dialog.py
++++ b/qt_app/duplicate_preflight_dialog.py
+@@ -20,0 +21 @@
++from .dialog_lifetime import LearningOwnerDialog
+@@ -31 +32 @@
+-    dialog=QDialog(parent if isinstance(parent,QWidget) else None)
++    dialog=LearningOwnerDialog(parent if isinstance(parent,QWidget) else None)
+@@ -60,0 +62,5 @@
++    dialog.help_button=ContextHelpButton(
++        "Choose Duplicate Evidence",section_help("gallery-duplicate-options"),dialog,
++        learning_context="gallery-duplicate-options",focus_scope=dialog,
++    )
++    buttons.addButton(dialog.help_button,QDialogButtonBox.HelpRole)
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -757,0 +758,2 @@
++GALLERY_DUPLICATE_OPTIONS_HELP = '## Choose evidence for this gallery check\n\nCheck for Duplicates accepts these local options and continues to the gallery duplicate check. Cancel or Escape discards them and starts no check. This window does not save a preference,  edit an image or start preparation. Reading Help or saving a Learning note accepts no options.\n\nThe default is exact evidence: byte-identical files and images with identical decoded pixels. Leave Also include visually similar candidates unchecked for that default. The disabled range does not affect exact-only checking.\n\n## Include visual candidates deliberately\n\nCheck Also include visually similar candidates to enable the Inclusive similarity range. Both endpoints are included. The displayed minimum and maximum stay between 70 and 100 percent and cannot be inverted; the initial range is 95 to 100 percent. Choose the range shown on this screen, not a remembered value. A wider range can produce more candidates and take longer.\n\nVisual similarity is candidate evidence for review, not a confirmed image fact, proof of interchangeability or permission to recycle. Exact matches remain part of the check. Changing this range does not filter the selected incoming images or change their Image Knowledge, Metadata, TXT or organization.\n\n## Review the later scope and result\n\nAfter Check for Duplicates, the owning gallery workflow freezes the submitted incoming images and explicitly included Dataset libraries, then checks currentness before showing preflight. That later window displays the exact scope, coverage and evidence. Only incoming-to-Dataset pairs are included; unavailable coverage is not no matches. These options alone do not prove a current result or complete Dataset coverage.\n\nOpen Duplicate Review is a later, separate decision workflow. Mark Distinct and a reviewed complete-family Recycle move have their own confirmation, result and recovery. This guide grants no private-data access, storage crossing, actual reset or image operation. No preparation starts from this gallery-options window.\n\n## Keep notes and completing options separate\n\nUse Help or F1 for this guide, Learning Library for offline reading, and Find within the guide; Return to Learning Library keeps your checkbox and range. Notes have their own Save Note authority. Unsaved notes, a failed note save or a running local-guide search can refuse Check, Cancel, Escape or Close until reading settles. Save or finish reading independently, then deliberately retry the options action. A refused action is not replayed automatically.\n\nThis describes the CollectiGen source snapshot dated 2026-10-30. Source/modal fixture checks do not establish full Ingest entry, actual-data safety, global shutdown, native/package recovery, hardware or independent novice acceptance. The subsequent preflight and review retain their own authority and qualified limits.\n'
++
+@@ -758,0 +761 @@
++    "gallery-duplicate-options": GALLERY_DUPLICATE_OPTIONS_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "gallery-duplicate-options": "learning:gallery-duplicate-options",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "39",
++  "revision": "40",
+@@ -2314,0 +2315,38 @@
++    },
++    {
++      "topic_id": "learning:gallery-duplicate-options",
++      "revision": "1",
++      "title": "Choose exact or visual gallery duplicate evidence",
++      "body": "## Choose evidence for this gallery check\n\nCheck for Duplicates accepts these local options and continues to the gallery duplicate check. Cancel or Escape discards them and starts no check. This window does not save a preference,  edit an image or start preparation. Reading Help or saving a Learning note accepts no options.\n\nThe default is exact evidence: byte-identical files and images with identical decoded pixels. Leave Also include visually similar candidates unchecked for that default. The disabled range does not affect exact-only checking.\n\n## Include visual candidates deliberately\n\nCheck Also include visually similar candidates to enable the Inclusive similarity range. Both endpoints are included. The displayed minimum and maximum stay between 70 and 100 percent and cannot be inverted; the initial range is 95 to 100 percent. Choose the range shown on this screen, not a remembered value. A wider range can produce more candidates and take longer.\n\nVisual similarity is candidate evidence for review, not a confirmed image fact, proof of interchangeability or permission to recycle. Exact matches remain part of the check. Changing this range does not filter the selected incoming images or change their Image Knowledge, Metadata, TXT or organization.\n\n## Review the later scope and result\n\nAfter Check for Duplicates, the owning gallery workflow freezes the submitted incoming images and explicitly included Dataset libraries, then checks currentness before showing preflight. That later window displays the exact scope, coverage and evidence. Only incoming-to-Dataset pairs are included; unavailable coverage is not no matches. These options alone do not prove a current result or complete Dataset coverage.\n\nOpen Duplicate Review is a later, separate decision workflow. Mark Distinct and a reviewed complete-family Recycle move have their own confirmation, result and recovery. This guide grants no private-data access, storage crossing, actual reset or image operation. No preparation starts from this gallery-options window.\n\n## Keep notes and completing options separate\n\nUse Help or F1 for this guide, Learning Library for offline reading, and Find within the guide; Return to Learning Library keeps your checkbox and range. Notes have their own Save Note authority. Unsaved notes, a failed note save or a running local-guide search can refuse Check, Cancel, Escape or Close until reading settles. Save or finish reading independently, then deliberately retry the options action. A refused action is not replayed automatically.\n\nThis describes the CollectiGen source snapshot dated 2026-10-30. Source/modal fixture checks do not establish full Ingest entry, actual-data safety, global shutdown, native/package recovery, hardware or independent novice acceptance. The subsequent preflight and review retain their own authority and qualified limits.\n",
++      "kind": "decision-guide",
++      "source": "qt_app/duplicate_preflight_dialog.py::_gallery_duplicate_options; core/duplicate_preflight.py",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
++      "as_of": "2026-10-30",
++      "synonyms": [
++        "Choose duplicate evidence",
++        "Also include visually similar candidates",
++        "Inclusive similarity range",
++        "Check for Duplicates"
++      ],
++      "tags": [
++        "knowledge",
++        "safety",
++        "recovery"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-30"
++        ]
++      ],
++      "links": [
++        "learning:duplicate-preflight",
++        "learning:duplicate-review",
++        "learning:recovery"
++      ],
++      "contexts": [
++        "gallery-duplicate-options"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 60
++    assert len(content.articles) == 61
+--- a/tests/test_learning_feedback_report_ui.py
++++ b/tests/test_learning_feedback_report_ui.py
+@@ -53 +53 @@
+-    assert len(d['topics'])==60 and d['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(d['topics'])==61 and d['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_feedback_archive_ui.py
++++ b/tests/test_learning_feedback_archive_ui.py
+@@ -67 +67 @@
+-    assert len(cohort['topics'])==60 and cohort['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(cohort['topics'])==61 and cohort['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_component_management_ui.py
++++ b/tests/test_learning_component_management_ui.py
+@@ -72 +72 @@
+-    assert len(j['topics'])==60 and j['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(j['topics'])==61 and j['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_category_base_discovery_ui.py
++++ b/tests/test_learning_category_base_discovery_ui.py
+@@ -53 +53 @@
+-    assert len(j['topics'])==60 and j['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(j['topics'])==61 and j['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_character_tag_links_ui.py
++++ b/tests/test_learning_character_tag_links_ui.py
+@@ -111 +111 @@
+-    assert len(j['topics'])==60 and j['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(j['topics'])==61 and j['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_command_search_ui.py
++++ b/tests/test_learning_command_search_ui.py
+@@ -39 +39 @@
+-    assert len(d['topics'])==60 and d['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(d['topics'])==61 and d['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_collections_ui.py
++++ b/tests/test_learning_collections_ui.py
+@@ -48 +48 @@
+-    assert len(data['topics'])==60 and data['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(data['topics'])==61 and data['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_conflict_review_ui.py
++++ b/tests/test_learning_conflict_review_ui.py
+@@ -80 +80 @@
+-    assert len(d['topics'])==60 and d['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(d['topics'])==61 and d['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_conflict_authoring_ui.py
++++ b/tests/test_learning_conflict_authoring_ui.py
+@@ -28 +28 @@
+-    assert len(d['topics'])==60 and d['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(d['topics'])==61 and d['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_remembered_exceptions_ui.py
++++ b/tests/test_learning_remembered_exceptions_ui.py
+@@ -41 +41 @@
+-    assert len(d['topics'])==60 and d['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(d['topics'])==61 and d['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_image_tag_maintenance_ui.py
++++ b/tests/test_learning_image_tag_maintenance_ui.py
+@@ -24 +24 @@
+-    assert len(d['topics'])==60 and d['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(d['topics'])==61 and d['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_training_txt_profile_ui.py
++++ b/tests/test_learning_training_txt_profile_ui.py
+@@ -81 +81 @@
+-    assert len(cohort['topics'])==60 and cohort['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(cohort['topics'])==61 and cohort['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_projection_batch_ui.py
++++ b/tests/test_learning_projection_batch_ui.py
+@@ -50 +50 @@
+-    assert len(cohort['topics'])==60 and cohort['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(cohort['topics'])==61 and cohort['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_default_overrides_ui.py
++++ b/tests/test_learning_default_overrides_ui.py
+@@ -69 +69 @@
+-    assert len(cohort['topics'])==60 and cohort['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(cohort['topics'])==61 and cohort['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_wd_setup_choice_ui.py
++++ b/tests/test_learning_wd_setup_choice_ui.py
+@@ -68 +68 @@
+-    assert len(cohort['topics'])==60 and cohort['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(cohort['topics'])==61 and cohort['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_related_updates_ui.py
++++ b/tests/test_learning_related_updates_ui.py
+@@ -65 +65 @@
+-    assert len(c['topics'])==60 and c['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(c['topics'])==61 and c['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_distinct_history_ui.py
++++ b/tests/test_learning_distinct_history_ui.py
+@@ -40 +40 @@
+-    assert len(c['topics'])==60 and c['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(c['topics'])==61 and c['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_duplicate_review_ui.py
++++ b/tests/test_learning_duplicate_review_ui.py
+@@ -39 +39 @@
+-    assert len(c['topics'])==60 and c['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(c['topics'])==61 and c['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- a/tests/test_learning_preflight_ui.py
++++ b/tests/test_learning_preflight_ui.py
+@@ -41 +41 @@
+-    assert len(c['topics'])==60 and c['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert len(c['topics'])==61 and c['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
+--- /dev/null
++++ b/tests/test_learning_gallery_options_ui.py
+@@ -0,0 +1,170 @@
++"""Actual modal options helper;visible synthetic choices and private reading fixtures."""
++from pathlib import Path
++from threading import Event
++import json
++import pytest
++from PySide6.QtCore import Qt,QTimer,QPoint
++from PySide6.QtGui import QShortcut
++from PySide6.QtWidgets import QApplication,QDialog,QDialogButtonBox,QMessageBox,QPushButton
++from PySide6.QtTest import QTest
++from shiboken6 import isValid
++from qt_app.duplicate_preflight_dialog import _gallery_duplicate_options
++from test_learning_distinct_history_ui import Reading
++from test_learning_focused_help_ui import library,wait_for,capture
++
++
++def modal(action):
++    errors=[];finished=[]
++    def visit():
++        d=QApplication.activeModalWidget()
++        try:
++            assert d is not None and hasattr(d,'include_similar_check')
++            d.finished.connect(finished.append);action(d)
++        except BaseException as e:
++            errors.append(e)
++            if d is not None:QDialog.done(d,QDialog.Rejected)
++    QTimer.singleShot(0,visit)
++    result=_gallery_duplicate_options()
++    if errors:raise errors[0]
++    assert len(finished)==1
++    return result
++
++
++def values(d):return d.include_similar_check.isChecked(),float(d.lower_similarity.value()),float(d.upper_similarity.value())
++def check(d):QTest.mouseClick(next(b for b in d.findChildren(QPushButton) if b.text()=='Check for Duplicates'),Qt.LeftButton)
++def cancel(d):QTest.mouseClick(d.findChild(QDialogButtonBox).button(QDialogButtonBox.Cancel),Qt.LeftButton)
++def visual(d):
++    c=d.include_similar_check;QTest.mouseClick(c,Qt.LeftButton,pos=QPoint(10,c.height()//2))
++    assert c.isChecked() and d.lower_similarity.isEnabled()
++def edit(spin,text):
++    spin.setFocus();QTest.keyClick(spin,Qt.Key_A,Qt.ControlModifier);QTest.keyClicks(spin,text);QTest.keyClick(spin,Qt.Key_Tab)
++
++
++def full_scroll(d,group,prefix):
++    browser=d.guide;d.activateWindow();d.raise_()
++    # Use the visible Topic navigation to select the first heading. Ctrl+Home
++    # after clearing Find did not reach zero in the native reader witness.
++    d.topics.setFocus();QTest.keyClick(d.topics,Qt.Key_End);QTest.keyClick(d.topics,Qt.Key_Home)
++    browser.setFocus();wait_for(browser.hasFocus);QTest.keyClick(browser,Qt.Key_PageUp);QTest.qWait(20)
++    bar=browser.verticalScrollBar();previous=-1;pages=0
++    assert bar.value()==0,(group,prefix,'full scroll must begin at top',bar.value())
++    while True:
++        value=bar.value();assert value>previous
++        if pages:assert value<=previous+browser.viewport().height()
++        capture(d,group,prefix+'_'+str(pages+1).zfill(2))
++        if value==bar.maximum():break
++        previous=value;QTest.keyClick(browser,Qt.Key_PageDown);QTest.qWait(15);pages+=1;assert pages<40
++
++
++def test_exact_options_topic_context_and_corpus():
++    from qt_app.help_content import SECTION_HELP
++    from qt_app.learning_help_search import LEARNING_CONTEXT_TOPICS
++    c=json.loads(Path('resources/learning/bundled_topics.json').read_bytes());t=next(t for t in c['topics'] if t['topic_id']=='learning:gallery-duplicate-options')
++    assert len(c['topics'])==61 and c['revision']=='40' and len(LEARNING_CONTEXT_TOPICS)==54
++    assert t['body']==SECTION_HELP['gallery-duplicate-options'] and LEARNING_CONTEXT_TOPICS['gallery-duplicate-options']==t['topic_id']
++    assert set(t['links'])<={t['topic_id'] for t in c['topics']}
++    for word in ['95 to 100','70 and 100','both endpoints','not replayed','Save Note','incoming-to-Dataset','actual reset']:
++        assert word.lower() in t['body'].lower(),word
++
++
++@pytest.mark.parametrize('advanced',[False,True])
++@pytest.mark.parametrize('finish',['check','cancel','escape'])
++def test_real_modal_default_advanced_and_exact_return(qt_test_scope,advanced,finish):
++    expected=[]
++    def action(d):
++        assert values(d)==(False,95.,100.) and not d.lower_similarity.isEnabled()
++        if advanced:
++            visual(d)
++            edit(d.lower_similarity,'70');edit(d.upper_similarity,'80')
++            assert values(d)==(True,70.,80.)
++            edit(d.lower_similarity,'100');assert 70<=d.lower_similarity.value()<=d.upper_similarity.value()<=100
++            edit(d.lower_similarity,'70');assert values(d)==(True,70.,80.)
++        expected.append(values(d))
++        if finish=='check':check(d)
++        elif finish=='cancel':cancel(d)
++        else:QTest.keyClick(d,Qt.Key_Escape)
++    result=modal(action);assert result==(expected[0] if finish=='check' else None)
++
++
++@pytest.mark.parametrize('marker',['collectigenLearningLibraryOwner','collectigenLearningSearchOwner'])
++@pytest.mark.parametrize('route',['check','cancel','escape','close','accept','reject','done'])
++def test_reading_refuses_modal_result_without_replay(qt_test_scope,marker,route):
++    def action(d):
++        visual(d);before=values(d);results=[];d.finished.connect(results.append)
++        child=Reading(d,marker)
++        actions={'check':lambda:check(d),'cancel':lambda:cancel(d),'escape':lambda:QTest.keyClick(d,Qt.Key_Escape),'close':d.close,'accept':d.accept,'reject':d.reject,'done':lambda:d.done(QDialog.Accepted)}
++        actions[route]();assert d.isVisible() and child.isVisible() and not results and values(d)==before
++        child.refuse=False;child.close();QTest.qWait(20);assert not results and d.isVisible()
++        cancel(d)
++    assert modal(action) is None
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_visible_options_f1_library_find_return(qt_test_scope,library,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False)
++    def action(d):
++        group=theme+'-options-guide';assert sum(s.key().toString()=='F1' for s in d.findChildren(QShortcut))==1
++        before=values(d);capture(d,group,'01_exact_default');visual(d)
++        edit(d.lower_similarity,'80');assert values(d)==(True,80.,100.);before=values(d);capture(d,group,'02_visual_range')
++        d.activateWindow();d.raise_();d.setFocus();wait_for(d.hasFocus);QTest.keyClick(d,Qt.Key_F1)
++        wait_for(lambda:d.help_button._help_dialog is not None);g=d.help_button._help_dialog;capture(g,group,'03_exact_guide')
++        full_scroll(g,group,'03_scroll_help')
++        QTest.mouseClick(next(b for b in g.findChildren(QPushButton) if b.accessibleName()=='Open offline Learning Library'),Qt.LeftButton)
++        wait_for(lambda:library[1] and library[1][-1]._task is None and library[1][-1]._reader is not None)
++        l=library[1][-1];assert l._context=='gallery-duplicate-options';r=l._reader
++        QTest.keyClick(r.guide,Qt.Key_F,Qt.ControlModifier);QTest.keyClicks(r.find_text,'both endpoints');QTest.keyClick(r.find_text,Qt.Key_Return)
++        assert 'Match ' in r.find_status.text();capture(r,group,'04_find_endpoints')
++        r.find_text.clear();full_scroll(r,group,'04_scroll_library')
++        QTest.mouseClick(next(b for b in r.findChildren(QPushButton) if b.accessibleName()=='Return to Learning Library'),Qt.LeftButton)
++        l.close();g.close();assert values(d)==before;capture(d,group,'05_same_options');cancel(d)
++    assert modal(action) is None
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_failed_note_save_retains_options_then_explicit_check(qt_test_scope,library,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);accepted=[]
++    def action(d):
++        QTest.mouseClick(d.help_button,Qt.LeftButton);g=d.help_button._help_dialog
++        QTest.mouseClick(next(b for b in g.findChildren(QPushButton) if b.accessibleName()=='Open offline Learning Library'),Qt.LeftButton)
++        wait_for(lambda:library[1] and library[1][-1]._task is None and library[1][-1]._reader is not None)
++        l=library[1][-1];l._reader.close();QTest.mouseClick(l.notes_button,Qt.LeftButton)
++        assert l.note.isVisible();QTest.keyClicks(l.note,'Generated gallery-options note');before=values(d);results=[];d.finished.connect(results.append)
++        monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel)
++        real=library[0].save_note
++        def fail(*a,**k):raise OSError('Generated note save refusal')
++        monkeypatch.setattr(library[0],'save_note',fail);QTest.mouseClick(l.save_note_button,Qt.LeftButton)
++        wait_for(lambda:l._task is None);assert l._note_dirty() and 'failed' in l.status.text()
++        capture(l,theme+'-options-note','01_failed_note');check(d);assert not results and d.isVisible() and values(d)==before
++        monkeypatch.setattr(library[0],'save_note',real);QTest.mouseClick(l.save_note_button,Qt.LeftButton)
++        wait_for(lambda:l._task is None and not l._note_dirty())
++        assert library[0].note('learning:gallery-duplicate-options')=='Generated gallery-options note'
++        l.close();g.close();QTest.qWait(20);assert not results
++        capture(d,theme+'-options-note','02_deliberate_retry');accepted.append(values(d));check(d)
++    assert modal(action)==accepted[0]
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_delayed_search_refuses_options_completion(qt_test_scope,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    import qt_app.learning_help_search as helper
++    from core.learning_help_catalog import help_guide_topics
++    apply_theme(qt_test_scope.app,theme,False);entered,release=Event(),Event()
++    monkeypatch.setattr(helper,'bundled_help_topics',lambda:help_guide_topics([('generated:options','Generated options','## Range\n\nCandidates.','synthetic:G45A')]))
++    def held(*a,**k):entered.set();assert release.wait(10);assert not k['should_continue']();raise InterruptedError('Generated Help cancellation')
++    monkeypatch.setattr(helper,'search_help_guides',held)
++    def action(d):
++        QTest.mouseClick(d.help_button,Qt.LeftButton);g=d.help_button._help_dialog
++        QTest.mouseClick(next(b for b in g.findChildren(QPushButton) if b.accessibleName()=='Search all local Help guides'),Qt.LeftButton);search=g._learning_search_dialog
++        try:
++            QTest.keyClicks(search.query,'options');QTest.keyClick(search.query,Qt.Key_Return);wait_for(entered.is_set);QTest.qWait(1100)
++            capture(search,theme+'-options-search','01_pending_help');before=values(d);results=[];d.finished.connect(results.append)
++            check(d);assert not results and values(d)==before and d.isVisible()
++            release.set();wait_for(lambda:not isValid(search) or not search.isVisible());QTest.qWait(20);assert not results
++            g.close();capture(d,theme+'-options-search','02_deliberate_cancel');cancel(d)
++        finally:
++            release.set()
++            if isValid(search):wait_for(lambda:search._task is None)
++    try:assert modal(action) is None
++    finally:release.set()

@@ -1,0 +1,24 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "b8a0edaa21573222764aa94915f43286fba867602a4a26369b81809b816ea798",
+  "runner": ".tmp/lrn-g86c-original-panel/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-g86c-original-panel/final-validation-20261102T074941Z/captures/light-original-tag-panel/01_original_panel_retained.png": "a4b21a65c1f2103dc9964493c09d05667ff2077c0dd4a0755580b6a3c9193640",
+    ".tmp/lrn-g86c-original-panel/final-validation-20261102T074941Z/captures/light-original-tag-panel/02_original_field_submitted.png": "a4b21a65c1f2103dc9964493c09d05667ff2077c0dd4a0755580b6a3c9193640",
+    ".tmp/lrn-g86c-original-panel/final-validation-20261102T074941Z/captures/dark-original-tag-panel/01_original_panel_retained.png": "a093cb72fb5b0d9cba1a027bfea0422f60449618b844a312e08cf02e4409da75",
+    ".tmp/lrn-g86c-original-panel/final-validation-20261102T074941Z/captures/dark-original-tag-panel/02_original_field_submitted.png": "a093cb72fb5b0d9cba1a027bfea0422f60449618b844a312e08cf02e4409da75"
+  },
+  "result_pins": {
+    ".tmp/lrn-g86c-original-panel/final-validation-20261102T074802Z/junit.xml": "c99359583eeb4bd5b61948e8664267a53fc05dd830855687c0f83e8ad4f5e131",
+    ".tmp/lrn-g86c-original-panel/final-validation-20261102T074941Z/junit.xml": "d51f248c1f4c52f57f24eac52d81fe5d64136ab2445d0231e02481eb0cad9f0e"
+  },
+  "tests": [
+    "tests/test_learning_original_tag_panel_ui.py::test_original_panel_with_independent_notes_and_visible_field_completion"
+  ],
+  "runs": [
+    ".tmp/lrn-g86c-original-panel/final-validation-20261102T074802Z/run.json",
+    ".tmp/lrn-g86c-original-panel/final-validation-20261102T074941Z/run.json"
+  ],
+  "reused_verdicts": "Three unchanged name/flags/notes field-signal cases retain initial fixture identity. Mode projection/status changes required only constructor and two UI cases. Initial exact fixture source retained."
+}

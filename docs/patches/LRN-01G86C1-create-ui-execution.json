@@ -1,0 +1,22 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "cda23d5d8bf84b6590e68b82564181aedbcaca74858aa9c017604bf607b36a0f",
+  "runner": ".tmp/lrn-create-consequence/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-create-consequence/final-validation-20261103T012303Z/captures/dark-tag-create-dialog/00_ready.png": "38ee18b07c48cd65c2043f90caf45a7ce64b0ab2e73e83453904dcce710aadab",
+    ".tmp/lrn-create-consequence/final-validation-20261103T012303Z/captures/dark-tag-create-dialog/01_returned_pending_source.png": "eefb9d1964f9c41550e5f48a29a579d6b593edc5bb334f3bc9d513c8419b2779",
+    ".tmp/lrn-create-consequence/final-validation-20261103T012303Z/captures/light-tag-create-dialog/00_ready.png": "7c3aceaa6786f51f8f9c98de3f11b69536beab550cfaf6300bd9db69c583bc34",
+    ".tmp/lrn-create-consequence/final-validation-20261103T012303Z/captures/light-tag-create-dialog/01_returned_pending_source.png": "e183756752054b60c786f139992840e2f32881cf3fa7b5ba810307c9e72c0fe7"
+  },
+  "result_pins": {
+    ".tmp/lrn-create-consequence/final-validation-20261103T012303Z/junit.xml": "ab298a7adc472fa3804851f12b22fd6916f8af6b8682fd913129ddd021f689bd"
+  },
+  "tests": [
+    "tests/test_learning_tag_create_consequence_ui.py::test_original_creation_explains_separate_image_save"
+  ],
+  "runs": [
+    ".tmp/lrn-create-consequence/final-validation-20261103T012303Z/run.json"
+  ],
+  "reuse": "All other owning method ASTs unchanged; original16case outcome evidence retained without rerun or new qualification."
+}

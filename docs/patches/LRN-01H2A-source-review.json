@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "journey_id": "gallery-duplicate-options-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/learning_library_dialog.py": "7dedba4bc805b5bd2d777cdf7396026045ed32803fdd1aefe609c3bcc6fd456c",
+    "qt_app/duplicate_preflight_dialog.py": "8500ffc553d52fb04ae52f3587a72f4b4cd10b463980de3fd675902f8cdcae73",
+    "qt_app/help_content.py": "3714c7240b04bf1fc11ce3030afa5bfaf326bd9a4501e4804c3511a905297bff",
+    "qt_app/learning_help_search.py": "d7f9dfee5beaf85483030b655346cebb7cf6d97f32a562b3aa921db25beefe25",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "resources/learning/bundled_topics.json": "02de09abd38cf241fb68148a89566c20efdacd9c147bef11a4bb1ab2581d0396",
+    "tests/test_learning_gallery_options_ui.py": "3c2429a77235bbe90d637d23ebb15304f4c91d60c716eb6e03ad7b282f285317",
+    "docs/LEARNING_LIBRARY_CONTRACT.md": "12eb44c9847c8011e8cabbf576f4fe31d516e5670bf93205ff62a8800ef5324b",
+    ".tmp/lrn-full/h2a/visual.py": "a47423a3297f0d7a24996b7e1cb77518ce287e375cc17cc395734142c8d78467",
+    "tests/test_learning_keyboard_reading_ui.py": "01691681f799c006dad4abaa98509079fabb0a42fa8b88cc003cdb14c42bed4f"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01H2A-integration.patch": "bc38ce1abe103fa0401cbe9ed828e5e0ef488d596df33e043edd8d1233cf5981"
+  },
+  "states": [
+    {
+      "name": "help-dark",
+      "capture_pins": {
+        ".tmp/lrn-full/h2a/visual01/captures/help-dark-after-home.png": "a62fff6c494c89b08b289ef10be174c8885911ee220671db1e349eb1053ce155",
+        ".tmp/lrn-full/h2a/visual01/captures/help-dark-selection.png": "d1c635c04f8729bc8ea87cca6a77cbaad1bc66b76dcf4f405e9f3846fe023591",
+        ".tmp/lrn-full/h2a/visual01/captures/help-dark-end.png": "18a349ca3efd7944546431cad621153c02bea3167e65c069298768217f9a2c7b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical/DPR2/SegoeUI10;dark",
+      "answers": {
+        "purpose": "Read the guide and navigate after Find.",
+        "terms": "Topic and Find are reading controls;notes and options retain separate authority.",
+        "next_action": "Ctrl+Home returns to the first heading;Shift+Right selects text;Ctrl+End reaches the last passage.",
+        "consequences": "Reading cannot edit content or accept gallery options.",
+        "progress": "Local key navigation is synchronous;no new delayed work.",
+        "completion": "Cursor reaches zero with first heading visible;end cursor reaches document end.",
+        "recovery": "Existing Close/Return and independent note-saving authority remain.",
+        "primary_action": "Read,then existing Close/Return;no new action buttons.",
+        "action_placement": "Unchanged Topic/Find and fixed footer.",
+        "action_label_outcome": "Existing labels retain their action outcomes.",
+        "action_reason": "Keyboard reading without a pointer or lost first heading.",
+        "secondary_distinction": "Selection changes the reading cursor only.",
+        "keyboard_scaling": "Windows1920x1080 logical/DPR2/SegoeUI10;dark and light source components.",
+        "visual_clutter": "No controls added. Existing Library header density and empty related selector remain routed to full H workflow review."
+      },
+      "first_run_semantics": "Isolated component construction inside actual options helper parent;not full Ingest entry or novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Full entry/package/independent novice/accessibility acceptance incomplete;existing Library density finding retained."
+      ]
+    },
+    {
+      "name": "help-light",
+      "capture_pins": {
+        ".tmp/lrn-full/h2a/visual01/captures/help-light-after-home.png": "164495d0643018236000e44c205c85af79069c756ddc92480136819aa7f3fc46",
+        ".tmp/lrn-full/h2a/visual01/captures/help-light-selection.png": "7da66966652abbd64ec1bc5103b4d49dc6e74369d54ffa26b412232efd5b84a1",
+        ".tmp/lrn-full/h2a/visual01/captures/help-light-end.png": "aed034e403815ff8009bb947220c805b42f3d6cb23addfd0f9702a87dccd4b7c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical/DPR2/SegoeUI10;light",
+      "answers": {
+        "purpose": "Read the guide and navigate after Find.",
+        "terms": "Topic and Find are reading controls;notes and options retain separate authority.",
+        "next_action": "Ctrl+Home returns to the first heading;Shift+Right selects text;Ctrl+End reaches the last passage.",
+        "consequences": "Reading cannot edit content or accept gallery options.",
+        "progress": "Local key navigation is synchronous;no new delayed work.",
+        "completion": "Cursor reaches zero with first heading visible;end cursor reaches document end.",
+        "recovery": "Existing Close/Return and independent note-saving authority remain.",
+        "primary_action": "Read,then existing Close/Return;no new action buttons.",
+        "action_placement": "Unchanged Topic/Find and fixed footer.",
+        "action_label_outcome": "Existing labels retain their action outcomes.",
+        "action_reason": "Keyboard reading without a pointer or lost first heading.",
+        "secondary_distinction": "Selection changes the reading cursor only.",
+        "keyboard_scaling": "Windows1920x1080 logical/DPR2/SegoeUI10;dark and light source components.",
+        "visual_clutter": "No controls added. Existing Library header density and empty related selector remain routed to full H workflow review."
+      },
+      "first_run_semantics": "Isolated component construction inside actual options helper parent;not full Ingest entry or novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Full entry/package/independent novice/accessibility acceptance incomplete;existing Library density finding retained."
+      ]
+    },
+    {
+      "name": "reader-dark",
+      "capture_pins": {
+        ".tmp/lrn-full/h2a/visual01/captures/reader-dark-after-home.png": "dead645ef9ac30dc285a90cfa6019ecf83e1042e8978ce8cdcade33331b71f50",
+        ".tmp/lrn-full/h2a/visual01/captures/reader-dark-selection.png": "b2fbbe0ffd6717eea27d116fb2aaa6df714c7f53bd86c583c76647426473c766",
+        ".tmp/lrn-full/h2a/visual01/captures/reader-dark-end.png": "78978e3709f093c1221cd9694b28c34646cc92a15e32ceeed3ceb3bd1d4167b9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical/DPR2/SegoeUI10;dark",
+      "answers": {
+        "purpose": "Read the guide and navigate after Find.",
+        "terms": "Topic and Find are reading controls;notes and options retain separate authority.",
+        "next_action": "Ctrl+Home returns to the first heading;Shift+Right selects text;Ctrl+End reaches the last passage.",
+        "consequences": "Reading cannot edit content or accept gallery options.",
+        "progress": "Local key navigation is synchronous;no new delayed work.",
+        "completion": "Cursor reaches zero with first heading visible;end cursor reaches document end.",
+        "recovery": "Existing Close/Return and independent note-saving authority remain.",
+        "primary_action": "Read,then existing Close/Return;no new action buttons.",
+        "action_placement": "Unchanged Topic/Find and fixed footer.",
+        "action_label_outcome": "Existing labels retain their action outcomes.",
+        "action_reason": "Keyboard reading without a pointer or lost first heading.",
+        "secondary_distinction": "Selection changes the reading cursor only.",
+        "keyboard_scaling": "Windows1920x1080 logical/DPR2/SegoeUI10;dark and light source components.",
+        "visual_clutter": "No controls added. Existing Library header density and empty related selector remain routed to full H workflow review."
+      },
+      "first_run_semantics": "Isolated component construction inside actual options helper parent;not full Ingest entry or novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Full entry/package/independent novice/accessibility acceptance incomplete;existing Library density finding retained."
+      ]
+    },
+    {
+      "name": "reader-light",
+      "capture_pins": {
+        ".tmp/lrn-full/h2a/visual01/captures/reader-light-after-home.png": "bb81e06ea4e42903186868a8921a3f1ecf6484bf42c52bbe6aa137d0db0f656d",
+        ".tmp/lrn-full/h2a/visual01/captures/reader-light-selection.png": "c95728ee7bf6879efd3bab4c7531c9cd2bdb23539c27bfb104b3d17cef8f82c2",
+        ".tmp/lrn-full/h2a/visual01/captures/reader-light-end.png": "c969b1b1e6fe3946f671ce2a30e8f6bb5dfa3a28e79cef691bafa490fe725c8c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical/DPR2/SegoeUI10;light",
+      "answers": {
+        "purpose": "Read the guide and navigate after Find.",
+        "terms": "Topic and Find are reading controls;notes and options retain separate authority.",
+        "next_action": "Ctrl+Home returns to the first heading;Shift+Right selects text;Ctrl+End reaches the last passage.",
+        "consequences": "Reading cannot edit content or accept gallery options.",
+        "progress": "Local key navigation is synchronous;no new delayed work.",
+        "completion": "Cursor reaches zero with first heading visible;end cursor reaches document end.",
+        "recovery": "Existing Close/Return and independent note-saving authority remain.",
+        "primary_action": "Read,then existing Close/Return;no new action buttons.",
+        "action_placement": "Unchanged Topic/Find and fixed footer.",
+        "action_label_outcome": "Existing labels retain their action outcomes.",
+        "action_reason": "Keyboard reading without a pointer or lost first heading.",
+        "secondary_distinction": "Selection changes the reading cursor only.",
+        "keyboard_scaling": "Windows1920x1080 logical/DPR2/SegoeUI10;dark and light source components.",
+        "visual_clutter": "No controls added. Existing Library header density and empty related selector remain routed to full H workflow review."
+      },
+      "first_run_semantics": "Isolated component construction inside actual options helper parent;not full Ingest entry or novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Full entry/package/independent novice/accessibility acceptance incomplete;existing Library density finding retained."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Stock synchronous keyboard configuration only;existing async reading guards tested separately.",
+  "untested_states": [
+    "Full application entry",
+    "Packaged runtime",
+    "Independent novice and accessibility acceptance"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "Two stock flag additions satisfy bounded keyboard behavior;full H remains incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/h2a/visual01/RESULT.json": "8377305a513900def25173c580ab963ff21dc5957aee7c05502446afa0003a4e"
+    },
+    "reviewed_pins_sha256": "954f6778f9f5be51f7c1105966301a1b395ce749a94dee2bf4022b2f870668e9"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/h2a/execution.json": "5c17633e4f68468d5398a9700dc780031f763e06feb4c7b6f8c8c5bf8db19ea4"
+  },
+  "retained_evidence": {
+    ".tmp/lrn-full/h2a/frozen.json": "30a8ce185c1ee47c370e7c5df1a5c2645ee90fa7df200f075207097bdef26659",
+    ".tmp/lrn-full/h2a/recovery.json": "eafbe04bee54e2bf2ee0c5ec90805330863dad0e11bd8ab03979313a8310a76d"
+  },
+  "focused_passes": 117
+}

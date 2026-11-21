@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "SUITE-12D",
+  "as_of": "2026-11-16T20:54:49.004664+00:00",
+  "status": "INSTALL_AND_RESTART_ADMISSION_PASSED_GENERATE_STARTUP_FAILED",
+  "candidate_sha256": "d53e2840445c2425c1ba2e95bc804a18197d5f2a1be9e0aaf67eccfd8985f5b4",
+  "manager_source": "3fa31dfbcde1ca88667bf996691ab4ced02e4df3",
+  "module_source": "9e98b366958381d597080ed9b8c720a05c0cb13a",
+  "actual_generate_install_passed": true,
+  "actual_train_install_passed": true,
+  "actual_packaged_progress_names_passed": [
+    "Saving the Generate connection",
+    "Saving the Train connection",
+    "Verifying the downloaded Train",
+    "Installing Train files"
+  ],
+  "ordinary_restart_admits_both_Open_controls": true,
+  "generate_launch_attempts": 1,
+  "generate_workflow_window_seen": false,
+  "generate_failure_status": "Opening Generate could not finish. Choose Check Again for a fresh review, or recover a pending installation.",
+  "actor_diagnostic_present_at_canonical_owned_path": false,
+  "train_launch_attempts": 0,
+  "startup_root_cause": "Unclassified; no captured first exception/actor snapshot. Do not assume same cause as BUG342 Train idle-timeout.",
+  "new_findings": {
+    "BUG-343": "First Open failure hides existing Details and shows Find instead of instructed Check Again; source-backed check_attempted omission; corrective source in progress.",
+    "BUG-344": "Installed Generate first launch fails before its workflow UI; first diagnostic must be captured after BUG343 correction; no retry or timing change."
+  },
+  "unchanged_original_host_fixture_members": 2357,
+  "runs": {
+    "native-install": {
+      "root_pid": 66904,
+      "root_exit_code": 0,
+      "all_windows_drained": true,
+      "desktop_restored_and_released": true,
+      "active_desktop_unchanged": true,
+      "generated_marker_preserved": true,
+      "receipt_sha256": "1d51795e544802228975997bb63850b8e16dfd3fd1d1983dd2942f7675de9785"
+    },
+    "native-train-install": {
+      "root_pid": 46088,
+      "root_exit_code": 0,
+      "all_windows_drained": true,
+      "desktop_restored_and_released": true,
+      "active_desktop_unchanged": true,
+      "generated_marker_preserved": true,
+      "receipt_sha256": "e33bbc023aaa1f73fc068febf78107e8e46cf922c537172d9405e4055cbd0765"
+    },
+    "native-workflow": {
+      "root_pid": 38264,
+      "root_exit_code": 0,
+      "all_windows_drained": true,
+      "desktop_restored_and_released": true,
+      "active_desktop_unchanged": true,
+      "generated_marker_preserved": true,
+      "receipt_sha256": "ea048c30c8285db0f3eba4eb752c946b4c5676a09c3c7aa07ec253e34ee4b8e8"
+    }
+  },
+  "all_owned_operations_terminal": true,
+  "ui_journey": "manager-disposable-module-install-recover remains partial; current native failure blocks workflow/recovery completion",
+  "UI-06_findings": [
+    "Applications catalogue/cards/setup buttons compete",
+    "Cached pre-install state remains under live progress; final installed/restart guidance is clear"
+  ],
+  "no_private_data_models_Reader_C3A_or_active_desktop_access": true,
+  "remaining": [
+    "Capture exact Generate launch failure and fix actual cause",
+    "Train preparation-worker/saved-reopen/Cancel",
+    "Original native health and scoped recovery",
+    "Public portable packages/download/feed/default README/CI checks"
+  ],
+  "delivered": false,
+  "full_suite_goal_complete": false,
+  "evidence": {
+    ".tmp\\workflow-modules-20261115\\qualification-host-3fa-20261116\\native-install\\uia-011.json": "3d025843be0505f2c59800fc6e4ad04386562f4e7e8b53e764ac982517489954",
+    ".tmp\\workflow-modules-20261115\\qualification-host-3fa-20261116\\native-install\\uia-014.json": "16a8ebc28b772fbf8465eb99b98d14527a2865db3eb1958131b9af535f68913c",
+    ".tmp\\workflow-modules-20261115\\qualification-host-3fa-20261116\\native-train-install\\uia-012.json": "98b70e7253af7600835c368ca968a044bb86d854c58a5f5068a8486f08df4dc8",
+    ".tmp\\workflow-modules-20261115\\qualification-host-3fa-20261116\\native-train-install\\uia-013.json": "67e48b3bbb4e0a91518c9151f3449467f87f2713c69108a58589d66e11fc53b6",
+    ".tmp\\workflow-modules-20261115\\qualification-host-3fa-20261116\\native-workflow\\uia-003.json": "4405287c36aff96886f5451856db119867afd1c844151bc305956a095320bf24",
+    ".tmp\\workflow-modules-20261115\\qualification-host-3fa-20261116\\native-workflow\\uia-006.json": "61146310bcea776c45222f2831d1471af5234b3d44967677276f963a2bcbb87d",
+    ".tmp\\workflow-modules-20261115\\qualification-host-3fa-20261116\\native-workflow\\uia-008.json": "415560eb384a8f732bc6f4bf425754d8550edf4c464a4ec94e13c6af83ba7dc0",
+    ".tmp\\workflow-modules-20261115\\qualification-host-3fa-20261116\\native-workflow\\uia-008.png": "841dd9b013f1d9bb078d564db5ed205882e6c91794158d0fe7f10a8f65e49aca"
+  },
+  "harness_notes": [
+    "Two read-only observations were refused locally before dispatch while window snapshot lagged the prior completed action; bounded prior-result/window settlement wait added. No product action replay.",
+    "One observation status read encountered incomplete own JSON; bounded read retry added before any command dispatch. Not a product failure.",
+    "Prior goal-clear run stopped normally; new explicit20:36 heartbeat authorized saved-candidate continuation."
+  ]
+}

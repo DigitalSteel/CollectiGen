@@ -1,0 +1,22 @@
+--- a/core/manager_self_update_recovery.py
++++ b/core/manager_self_update_recovery.py
+@@ -226,12 +226,17 @@
+         require(release["channel"] in ("stable", "beta"), "release_channel")
+         require(release["platform"] == {"os": "windows", "architecture": "x86_64"}, "platform_unqualified")
+         require(set(release["files"]) == {"archive", "manifest", "signature", "trust", "proof", "inventory", "executable"}, "release_pins")
+-        for spec in release["files"].values():
++        from suite_core.discovery.manager_runtime_detached_admission import read_manager_inventory_proof
++
++        for kind, spec in release["files"].items():
+             require(set(spec) == {"path", "size", "sha256"}, "retained_file_pin")
+             pin(spec["sha256"])
+             p = safe_path(spec["path"])
+             require(within(p, self.paths["recovery"]) and not within(p, self.home), "retained_payload_outside_transaction")
+-            require(observe(p) == {"exists": True, "size": spec["size"], "sha256": spec["sha256"]}, "retained_payload_missing_or_changed")
++            if kind == "proof":
++                read_manager_inventory_proof(spec)
++            else:
++                require(observe(p) == {"exists": True, "size": spec["size"], "sha256": spec["sha256"]}, "retained_payload_missing_or_changed")
+ 
+     def retained_context(self, j):
+         self.release(j["binding"]["prior"])

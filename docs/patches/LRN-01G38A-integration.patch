@@ -1,0 +1,342 @@
+--- a/qt_app/dataset_page.py
++++ b/qt_app/dataset_page.py
+@@ -838 +838 @@
+-        note=QLabel("This writes confirmed Image Knowledge outward. It does not import external evidence or confirm pending findings. Every changed target is backed up, read back, and automatically restored if verification fails.")
++        note=QLabel("This writes confirmed Image Knowledge outward. It does not import external evidence or confirm pending findings. Changed targets use backup and read-back verification. If verification or restoration fails, review the exact result and recovery instructions before retrying.")
+@@ -862 +862,22 @@
+-        buttons=QDialogButtonBox(QDialogButtonBox.Apply|QDialogButtonBox.Cancel); buttons.button(QDialogButtonBox.Apply).setText("Sync Selected Targets"); buttons.button(QDialogButtonBox.Apply).clicked.connect(self.accept); buttons.rejected.connect(self.reject); layout.addWidget(buttons)
++        from .components import ContextHelpButton
++        from .help_content import section_help
++        self.help_button=ContextHelpButton(
++            "Confirmed Data Synchronization",section_help("projection-batch"),self,
++            learning_context="projection-batch",focus_scope=self,
++        )
++        buttons=QDialogButtonBox(QDialogButtonBox.Apply|QDialogButtonBox.Cancel); buttons.button(QDialogButtonBox.Apply).setText("Sync Selected Targets"); buttons.button(QDialogButtonBox.Apply).setProperty("primary",True); buttons.button(QDialogButtonBox.Apply).clicked.connect(self.accept); buttons.rejected.connect(self.reject); buttons.addButton(self.help_button,QDialogButtonBox.HelpRole); layout.addWidget(buttons)
++
++    def _settle_learning_reading(self):
++        if any(child.property("collectigenLearningLibraryOwner")
++               or child.property("collectigenLearningSearchOwner")
++               for child in self.findChildren(QDialog)):
++            from .learning_help_search import close_learning_libraries
++            if not close_learning_libraries(self):
++                return False
++        from shiboken6 import isValid
++        guide=self.help_button._help_dialog
++        return guide is None or not isValid(guide) or guide.close()
++
++    def done(self,result):
++        if self._settle_learning_reading():
++            super().done(result)
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -543,0 +544,34 @@
++PROJECTION_BATCH_HELP = """## Review confirmed facts before synchronizing
++
++This window reviews outward copies of confirmed Image Knowledge. TXT captions and embedded Metadata are separate targets; neither is the complete confirmed record. Synchronizing does not import external evidence, confirm pending findings or run a model. The preview lists only records already inspected by the owning workflow.
++
++The heading counts previewed authoritative records, skipped records without usable data and preview errors. Skipped or failed records are not completed work. Review each image row and its TXT and Metadata status before choosing targets. A difference count describes the proposed projection, not a count of images already saved.
++
++## Understand each target and status
++
++TXT captions write derived caption text beside an image. Embedded Metadata updates the fields owned by the existing Metadata workflow inside the image file. Confirmed Image Knowledge remains separate. An omitted caption fact is not permission to delete a meaningful confirmed image fact.
++
++Current means the inspected target needs no change. Not inspected means this preview has no target result; it is not proof that a target is current. Unavailable means an inspection error or missing capability needs attention. Read the preview problems and target scope rather than treating an unavailable target as an empty successful write.
++
++Choose TXT captions, Embedded Metadata or both when those choices are offered. The calling workflow supplies the preferred target scope; choices outside that scope stay hidden. Metadata can be disabled when no usable target is available, and unavailable targets are skipped by the synchronization workflow. Reading Help does not change those defaults or target choices. You can keep reviewing and deliberately change the available checkboxes.
++
++## Sync returns your choice before synchronization writes
++
++Sync Selected Targets returns the checked targets to the owning synchronization workflow. It is not a saved completion result. That workflow records the operation, rechecks targets and reports what actually changed, stayed current, failed or was not processed. An all-current preview can still be accepted. With no checked target, the synchronization workflow reports no target selected and performs no write.
++
++Cancel before returning a choice leaves this review without starting synchronization. Once synchronization starts, its own cancellation and result rules apply. Completed images may remain saved when later work stops; cancelling is not whole-batch rollback. Keep the exact result and recovery information instead of repeating an uncertain write.
++
++## Re-preview stale data and use the owning recovery
++
++The existing service checks the confirmed record, TXT and image fingerprints before writes. A changed input needs a fresh preview, not a forced old decision. Changed targets use the existing backup and read-back verification path. Its history and recovery authorities remain separate from this dialog and from Learning notes.
++
++A failed verification or interrupted history operation can require recovery review. Automatic restoration is not guaranteed when recovery itself fails. Use the owning workflow's exact verified backup, result and recovery route. Do not infer recoverability from this preview, a prior application version or successful Help navigation. This guide does not qualify native writes, concurrent changes or installed-package recovery.
++
++## Read a guide or save an independent note
++
++Help or F1 opens this exact guide. Learning Library, Find and Return retain the preview and your current target choices. Save Note saves independent reading notes; it neither synchronizes targets nor saves projection history.
++
++Unsaved notes, failed note saves or a running Help search can refuse Sync Selected Targets, Cancel or Close before any owner result is delivered. Finish or save the note, or cancel reading, then deliberately retry the intended action. Reading completion does not replay Sync or Cancel. Reading never grants new write authority or freezes ordinary target selection.
++"""
++
++
+@@ -544,0 +579 @@
++    "projection-batch": PROJECTION_BATCH_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "projection-batch": "learning:projection-batch",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "32",
++  "revision": "33",
+@@ -2042,0 +2043,39 @@
++    },
++    {
++      "topic_id": "learning:projection-batch",
++      "revision": "1",
++      "title": "Review confirmed-data synchronization targets",
++      "body": "## Review confirmed facts before synchronizing\n\nThis window reviews outward copies of confirmed Image Knowledge. TXT captions and embedded Metadata are separate targets; neither is the complete confirmed record. Synchronizing does not import external evidence, confirm pending findings or run a model. The preview lists only records already inspected by the owning workflow.\n\nThe heading counts previewed authoritative records, skipped records without usable data and preview errors. Skipped or failed records are not completed work. Review each image row and its TXT and Metadata status before choosing targets. A difference count describes the proposed projection, not a count of images already saved.\n\n## Understand each target and status\n\nTXT captions write derived caption text beside an image. Embedded Metadata updates the fields owned by the existing Metadata workflow inside the image file. Confirmed Image Knowledge remains separate. An omitted caption fact is not permission to delete a meaningful confirmed image fact.\n\nCurrent means the inspected target needs no change. Not inspected means this preview has no target result; it is not proof that a target is current. Unavailable means an inspection error or missing capability needs attention. Read the preview problems and target scope rather than treating an unavailable target as an empty successful write.\n\nChoose TXT captions, Embedded Metadata or both when those choices are offered. The calling workflow supplies the preferred target scope; choices outside that scope stay hidden. Metadata can be disabled when no usable target is available, and unavailable targets are skipped by the synchronization workflow. Reading Help does not change those defaults or target choices. You can keep reviewing and deliberately change the available checkboxes.\n\n## Sync returns your choice before synchronization writes\n\nSync Selected Targets returns the checked targets to the owning synchronization workflow. It is not a saved completion result. That workflow records the operation, rechecks targets and reports what actually changed, stayed current, failed or was not processed. An all-current preview can still be accepted. With no checked target, the synchronization workflow reports no target selected and performs no write.\n\nCancel before returning a choice leaves this review without starting synchronization. Once synchronization starts, its own cancellation and result rules apply. Completed images may remain saved when later work stops; cancelling is not whole-batch rollback. Keep the exact result and recovery information instead of repeating an uncertain write.\n\n## Re-preview stale data and use the owning recovery\n\nThe existing service checks the confirmed record, TXT and image fingerprints before writes. A changed input needs a fresh preview, not a forced old decision. Changed targets use the existing backup and read-back verification path. Its history and recovery authorities remain separate from this dialog and from Learning notes.\n\nA failed verification or interrupted history operation can require recovery review. Automatic restoration is not guaranteed when recovery itself fails. Use the owning workflow's exact verified backup, result and recovery route. Do not infer recoverability from this preview, a prior application version or successful Help navigation. This guide does not qualify native writes, concurrent changes or installed-package recovery.\n\n## Read a guide or save an independent note\n\nHelp or F1 opens this exact guide. Learning Library, Find and Return retain the preview and your current target choices. Save Note saves independent reading notes; it neither synchronizes targets nor saves projection history.\n\nUnsaved notes, failed note saves or a running Help search can refuse Sync Selected Targets, Cancel or Close before any owner result is delivered. Finish or save the note, or cancel reading, then deliberately retry the intended action. Reading completion does not replay Sync or Cancel. Reading never grants new write authority or freezes ordinary target selection.\n",
++      "kind": "decision-guide",
++      "source": "qt_app/dataset_page.py::_ProjectionBatchDialog; core/image_knowledge_reconciliation.py::ImageKnowledgeReconciliationService",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
++      "as_of": "2026-10-30",
++      "synonyms": [
++        "Sync Selected Targets",
++        "TXT captions",
++        "Embedded Metadata",
++        "Not inspected",
++        "Current",
++        "preview problems"
++      ],
++      "tags": [
++        "knowledge",
++        "safety",
++        "recovery"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-30"
++        ]
++      ],
++      "links": [
++        "learning:datasets",
++        "learning:image-knowledge"
++      ],
++      "contexts": [
++        "projection-batch"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 53
++    assert len(content.articles) == 54
+--- a/tests/test_learning_feedback_report_ui.py
++++ b/tests/test_learning_feedback_report_ui.py
+@@ -53 +53 @@
+-    assert len(d['topics'])==53 and d['revision']=='32' and len(LEARNING_CONTEXT_TOPICS)==46
++    assert len(d['topics'])==54 and d['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
+--- a/tests/test_learning_feedback_archive_ui.py
++++ b/tests/test_learning_feedback_archive_ui.py
+@@ -67 +67 @@
+-    assert len(cohort['topics'])==53 and cohort['revision']=='32' and len(LEARNING_CONTEXT_TOPICS)==46
++    assert len(cohort['topics'])==54 and cohort['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
+--- a/tests/test_learning_component_management_ui.py
++++ b/tests/test_learning_component_management_ui.py
+@@ -72 +72 @@
+-    assert len(j['topics'])==53 and j['revision']=='32' and len(LEARNING_CONTEXT_TOPICS)==46
++    assert len(j['topics'])==54 and j['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
+--- a/tests/test_learning_category_base_discovery_ui.py
++++ b/tests/test_learning_category_base_discovery_ui.py
+@@ -53 +53 @@
+-    assert len(j['topics'])==53 and j['revision']=='32' and len(LEARNING_CONTEXT_TOPICS)==46
++    assert len(j['topics'])==54 and j['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
+--- a/tests/test_learning_character_tag_links_ui.py
++++ b/tests/test_learning_character_tag_links_ui.py
+@@ -111 +111 @@
+-    assert len(j['topics'])==53 and j['revision']=='32' and len(LEARNING_CONTEXT_TOPICS)==46
++    assert len(j['topics'])==54 and j['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
+--- a/tests/test_learning_command_search_ui.py
++++ b/tests/test_learning_command_search_ui.py
+@@ -39 +39 @@
+-    assert len(d['topics'])==53 and d['revision']=='32' and len(LEARNING_CONTEXT_TOPICS)==46
++    assert len(d['topics'])==54 and d['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
+--- a/tests/test_learning_collections_ui.py
++++ b/tests/test_learning_collections_ui.py
+@@ -48 +48 @@
+-    assert len(data['topics'])==53 and data['revision']=='32' and len(LEARNING_CONTEXT_TOPICS)==46
++    assert len(data['topics'])==54 and data['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
+--- a/tests/test_learning_conflict_review_ui.py
++++ b/tests/test_learning_conflict_review_ui.py
+@@ -80 +80 @@
+-    assert len(d['topics'])==53 and d['revision']=='32' and len(LEARNING_CONTEXT_TOPICS)==46
++    assert len(d['topics'])==54 and d['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
+--- a/tests/test_learning_conflict_authoring_ui.py
++++ b/tests/test_learning_conflict_authoring_ui.py
+@@ -28 +28 @@
+-    assert len(d['topics'])==53 and d['revision']=='32' and len(LEARNING_CONTEXT_TOPICS)==46
++    assert len(d['topics'])==54 and d['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
+--- a/tests/test_learning_remembered_exceptions_ui.py
++++ b/tests/test_learning_remembered_exceptions_ui.py
+@@ -41 +41 @@
+-    assert len(d['topics'])==53 and d['revision']=='32' and len(LEARNING_CONTEXT_TOPICS)==46
++    assert len(d['topics'])==54 and d['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
+--- a/tests/test_learning_image_tag_maintenance_ui.py
++++ b/tests/test_learning_image_tag_maintenance_ui.py
+@@ -24 +24 @@
+-    assert len(d['topics'])==53 and d['revision']=='32' and len(LEARNING_CONTEXT_TOPICS)==46
++    assert len(d['topics'])==54 and d['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
+--- a/tests/test_learning_training_txt_profile_ui.py
++++ b/tests/test_learning_training_txt_profile_ui.py
+@@ -81 +81 @@
+-    assert len(cohort['topics'])==53 and cohort['revision']=='32' and len(LEARNING_CONTEXT_TOPICS)==46
++    assert len(cohort['topics'])==54 and cohort['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
+--- /dev/null
++++ b/tests/test_learning_projection_batch_ui.py
+@@ -0,0 +1,157 @@
++"""Detached preview/result authority with real temporary Learning; no writers."""
++from types import SimpleNamespace as NS
++from pathlib import Path
++from threading import Event
++import json
++import pytest
++from PySide6.QtCore import Qt,QPoint
++from PySide6.QtGui import QShortcut
++from PySide6.QtTest import QTest
++from PySide6.QtWidgets import QDialog,QDialogButtonBox,QMessageBox,QPushButton,QTreeWidget
++from shiboken6 import isValid
++from test_learning_focused_help_ui import library,wait_for,capture
++from test_learning_rule_intent_ui import reading
++
++
++def preview(name='generated.png',*,metadata=True,current=False,error='',missing=False):
++    differences={'txt':NS(will_write=not current,available=True,error='',summary='txt: 2 differences'),
++                 'metadata':NS(will_write=metadata and not current,available=metadata,error=error,summary='metadata: 1 difference')}
++    return NS(image=Path(name),difference=lambda target:None if missing else differences[target])
++
++
++@pytest.fixture
++def owner(qt_test_scope):
++    from qt_app.dataset_page import _ProjectionBatchDialog
++    records=[preview()];d=_ProjectionBatchDialog(records,[],[])
++    qt_test_scope.show(d,size=(960,700));yield NS(d=d,records=records,scope=qt_test_scope)
++    if isValid(d):
++        for child in d.findChildren(Reading):child.refuse=False;child.close()
++        d._settle_learning_reading();d.reject()
++
++
++class Reading(QDialog):
++    def __init__(self,parent,marker):
++        super().__init__(parent);self.setProperty(marker,True);self.refuse=True;self.show()
++    def closeEvent(self,e):
++        if self.refuse:e.ignore()
++        else:super().closeEvent(e)
++
++
++def buttons(d):return d.findChild(QDialogButtonBox)
++def snapshot(d):
++    t=d.findChild(QTreeWidget)
++    return (d.targets(),d.txt.isChecked(),d.metadata.isChecked(),d.metadata.isEnabled(),tuple(tuple(t.topLevelItem(i).text(c) for c in range(3)) for i in range(t.topLevelItemCount())))
++
++
++def test_exact_projection_batch_topic_and_context():
++    from qt_app.help_content import SECTION_HELP
++    from qt_app.learning_help_search import LEARNING_CONTEXT_TOPICS
++    cohort=json.loads(Path('resources/learning/bundled_topics.json').read_bytes());topic=next(t for t in cohort['topics'] if t['topic_id']=='learning:projection-batch')
++    assert len(cohort['topics'])==54 and cohort['revision']=='33' and len(LEARNING_CONTEXT_TOPICS)==47
++    assert topic['body']==SECTION_HELP['projection-batch'] and LEARNING_CONTEXT_TOPICS['projection-batch']==topic['topic_id']
++    for term in ['not a saved completion','Not inspected','Unavailable','Current','no checked target','whole-batch rollback','recovery itself fails','does not replay','confirmed Image Knowledge']:assert term in topic['body'],term
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_visible_target_choice_exact_f1_library_find_and_return(owner,library,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(owner.scope.app,theme,False);d=owner.d
++    assert len(d.findChildren(QShortcut))==1 and d.targets()==('txt','metadata') and buttons(d).button(QDialogButtonBox.Apply).property('primary')
++    QTest.mouseClick(d.metadata,Qt.LeftButton,pos=QPoint(8,d.metadata.height()//2));assert d.targets()==('txt',);before=snapshot(d)
++    capture(d,theme+'-projection-guide','01_target_review')
++    d.activateWindow();d.txt.setFocus();wait_for(d.txt.hasFocus);QTest.keyClick(d.txt,Qt.Key_F1);wait_for(lambda:d.help_button._help_dialog is not None)
++    g=d.help_button._help_dialog;assert g.windowTitle()=='Confirmed Data Synchronization Help'
++    capture(g,theme+'-projection-guide','02_exact_sync_guide')
++    QTest.mouseClick(next(b for b in g.findChildren(QPushButton) if b.accessibleName()=='Open offline Learning Library'),Qt.LeftButton)
++    wait_for(lambda:library[1] and library[1][-1]._task is None and library[1][-1]._reader is not None)
++    l=library[1][-1];r=l._reader;assert l._context=='projection-batch'
++    QTest.keyClick(r.guide,Qt.Key_F,Qt.ControlModifier);QTest.keyClicks(r.find_text,'not a saved completion');QTest.keyClick(r.find_text,Qt.Key_Return)
++    assert 'Match ' in r.find_status.text();capture(r,theme+'-projection-guide','03_find_result_boundary')
++    QTest.mouseClick(next(b for b in r.findChildren(QPushButton) if b.accessibleName()=='Return to Learning Library'),Qt.LeftButton)
++    l.close();g.close();assert snapshot(d)==before
++    capture(d,theme+'-projection-guide','04_same_targets_returned')
++
++
++@pytest.mark.parametrize('marker',['collectigenLearningLibraryOwner','collectigenLearningSearchOwner'])
++@pytest.mark.parametrize('route',['apply','done','reject','close','escape'])
++def test_reading_refuses_owner_result_without_replay(owner,marker,route):
++    d=owner.d;child=Reading(d,marker);before=snapshot(d);results=[];d.finished.connect(results.append)
++    if route=='apply':QTest.mouseClick(buttons(d).button(QDialogButtonBox.Apply),Qt.LeftButton)
++    elif route=='done':d.done(QDialog.Accepted)
++    elif route=='escape':QTest.keyClick(d,Qt.Key_Escape)
++    else:getattr(d,route)()
++    assert d.isVisible() and child.isVisible() and not results and snapshot(d)==before
++    QTest.mouseClick(d.txt,Qt.LeftButton,pos=QPoint(8,d.txt.height()//2));assert d.targets()==('metadata',)
++    child.refuse=False;child.close();QTest.qWait(25);assert not results
++    d.reject();assert results==[QDialog.Rejected]
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_real_note_refusal_then_deliberate_sync_choice(owner,library,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(owner.scope.app,theme,False);d=owner.d;QTest.mouseClick(d.metadata,Qt.LeftButton,pos=QPoint(8,d.metadata.height()//2));before=snapshot(d);g,l=reading(d,library);l._reader.close()
++    l.note.setPlainText('Generated synchronization reading note');results=[];d.accepted.connect(lambda:results.append(d.targets()))
++    monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel)
++    capture(l,theme+'-projection-note','01_unsaved_reading_note')
++    QTest.mouseClick(buttons(d).button(QDialogButtonBox.Apply),Qt.LeftButton);assert not results and d.isVisible() and snapshot(d)==before
++    QTest.mouseClick(l.save_note_button,Qt.LeftButton);wait_for(lambda:l._task is None and not l._note_dirty());l.close();g.close();QTest.qWait(25)
++    assert not results;capture(d,theme+'-projection-note','02_deliberate_sync_choice_ready')
++    QTest.mouseClick(buttons(d).button(QDialogButtonBox.Apply),Qt.LeftButton);assert results==[('txt',)]
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_delayed_search_refuses_result_without_replay(owner,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    import qt_app.learning_help_search as helper
++    from core.learning_help_catalog import help_guide_topics
++    apply_theme(owner.scope.app,theme,False);d=owner.d;before=snapshot(d);results=[];d.finished.connect(results.append)
++    topics=help_guide_topics([('generated:projection','Generated projection','## Projection\n\nTarget choice.','synthetic:G38A')]);monkeypatch.setattr(helper,'bundled_help_topics',lambda:topics)
++    entered,release=Event(),Event()
++    def held(*a,**k):entered.set();assert release.wait(10);assert not k['should_continue']();raise InterruptedError('Generated delayed search')
++    monkeypatch.setattr(helper,'search_help_guides',held)
++    QTest.mouseClick(d.help_button,Qt.LeftButton);g=d.help_button._help_dialog
++    QTest.mouseClick(next(b for b in g.findChildren(QPushButton) if b.accessibleName()=='Search all local Help guides'),Qt.LeftButton);search=g._learning_search_dialog
++    try:
++        QTest.keyClicks(search.query,'projection');QTest.keyClick(search.query,Qt.Key_Return);wait_for(entered.is_set);QTest.qWait(1100)
++        assert search.activity.active and 'Elapsed 1' in search.activity_scope.text();capture(search,theme+'-projection-search','01_delayed_search')
++        QTest.mouseClick(buttons(d).button(QDialogButtonBox.Apply),Qt.LeftButton);assert not results and snapshot(d)==before
++        release.set();wait_for(lambda:not isValid(search) or not search.isVisible());QTest.qWait(25);assert not results
++        g.close();capture(d,theme+'-projection-search','02_no_sync_replay')
++    finally:
++        release.set()
++        if isValid(search):wait_for(lambda:search._task is None)
++
++
++@pytest.mark.parametrize('result',[QDialog.Accepted,QDialog.Rejected])
++def test_plain_guide_settles_before_result(owner,result):
++    d=owner.d;QTest.mouseClick(d.help_button,Qt.LeftButton);g=d.help_button._help_dialog;d.done(result)
++    assert d.result()==result and not d.isVisible() and (not isValid(g) or not g.isVisible())
++
++
++@pytest.mark.parametrize('scope',[('txt',),('metadata',),('txt','metadata')])
++def test_preferred_scope_and_current_targets_retain_explicit_acceptance(qt_test_scope,scope):
++    from qt_app.dataset_page import _ProjectionBatchDialog
++    d=_ProjectionBatchDialog([preview(current=True)],[],[],preferred_targets=scope);qt_test_scope.show(d)
++    assert d.targets()==scope and d.txt.isVisible()==('txt' in scope) and d.metadata.isVisible()==('metadata' in scope)
++    assert snapshot(d)[-1]==(('generated.png','Current','Current'),)
++    QTest.mouseClick(buttons(d).button(QDialogButtonBox.Apply),Qt.LeftButton);assert d.result()==QDialog.Accepted
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_unavailable_missing_and_error_states_are_honest(qt_test_scope,theme):
++    from qt_app.theme import apply_theme
++    from qt_app.dataset_page import _ProjectionBatchDialog
++    apply_theme(qt_test_scope.app,theme,False)
++    d=_ProjectionBatchDialog([preview(metadata=False,error='Generated missing Metadata capability'),preview('not-inspected.png',missing=True)],['skipped'],['Generated preview error'])
++    qt_test_scope.show(d,size=(960,700));assert not d.metadata.isEnabled() and not d.metadata.isChecked() and d.targets()==('txt',)
++    assert snapshot(d)[-1]==(('generated.png','2 differences','Unavailable'),('not-inspected.png','Not inspected','Not inspected'))
++    capture(d,theme+'-projection-states','01_unavailable_and_not_inspected')
++    QTest.mouseClick(d.txt,Qt.LeftButton,pos=QPoint(8,d.txt.height()//2));assert d.targets()==();results=[];d.accepted.connect(lambda:results.append(d.targets()))
++    QTest.mouseClick(buttons(d).button(QDialogButtonBox.Apply),Qt.LeftButton);assert results==[()]
++
++
++def test_empty_preview_and_cancel_return_no_sync_result(qt_test_scope):
++    from qt_app.dataset_page import _ProjectionBatchDialog
++    d=_ProjectionBatchDialog([],[],[]);qt_test_scope.show(d);results=[];d.accepted.connect(lambda:results.append(d.targets()))
++    QTest.mouseClick(buttons(d).button(QDialogButtonBox.Cancel),Qt.LeftButton)
++    assert not results and d.result()==QDialog.Rejected

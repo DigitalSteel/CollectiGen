@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "known-model-folders",
+  "status": "partial",
+  "source_pins": {
+    "qt_app/model_workspace_dialog.py": "337c751e0437ef5345281d97b0011c55862396a161e1478f7d9d18de2f4a68a3",
+    "tests/test_learning_known_folders_admission_ui.py": "2e41e5d077e57529b45c31bdbecfc302cba72f4dc24f2baf19ffdd7f69687a67",
+    "tests/test_learning_models_close_ui.py": "a07fa1669c5319696d74d5f685feb39399051459e72ae11f05364b8cc3557611",
+    "tests/test_learning_models_return_ui.py": "56e91b452ae91436877a0786d35a9da1cd926464fdb767b562413b94c76a75eb",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "core/model_folder_discovery.py": "9007b8e699757d5eafe88fba6809112b1a2618a29c4c0e118515e3795ba5a444"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g67b1/visual01/captures/dark-uncertain/01_original_held.png": "dac7ba5ca11b8df0e493f02a9141e4fac4a34d5088bff35234a0faa24a68d744",
+    ".tmp/lrn-full/g67b1/visual01/captures/dark-uncertain/02_close_pending.png": "d1e047beb29bf1b0adebd563636f0631ef466d2d9b640ef32a8394415a8def64",
+    ".tmp/lrn-full/g67b1/visual01/captures/light-uncertain/01_original_held.png": "d19c09931a78009428528db2bcd4db143c3da8e18b153765b1204c52ed81fffc",
+    ".tmp/lrn-full/g67b1/visual01/captures/light-uncertain/02_close_pending.png": "aba197f127f0632de84eaffeebd86e9772a72ca83e5db7853be6138241186d5d",
+    ".tmp/lrn-full/g67b1/visual01/captures/dark-uncertain/geometry.jsonl": "eb8070670f5a76315735e15706ba8fa680fb9ab4801fd689e749f8fe9090d3ce",
+    ".tmp/lrn-full/g67b1/visual01/captures/light-uncertain/geometry.jsonl": "9f0d8d7324fa387c7a30d530f5100fa2076f583299f652531349d1d60ac9fcc9",
+    ".tmp/lrn-full/g67b1/reuse-proof.json": "a5b7fe846703944fc0aef14d859ba2e3e3ed302bb3cf2a3e516cb01dba988975",
+    ".tmp/lrn-full/g67b1/visual-review.json": "6bafc65a42fdb78e4f6cab439eb9d622321f49d206430be4b6fa3e753c4d73e7",
+    ".tmp/lrn-full/g67b1f/captures/dark-error-format/01_original_held.png": "8f69e585410f2d04213cfeca0597e08083ee3991c30593142b4bab2f76df4535",
+    ".tmp/lrn-full/g67b1f/captures/light-error-format/01_original_held.png": "01293d9b8fd022f0b22fb8687969bf5e22acd0169a299c2a3c143b00cd051768",
+    ".tmp/lrn-full/g67b1f/captures/dark-error-format/geometry.jsonl": "d31743acb3713d2bbe61e8ae3e114c31be565f800d7c21363172e9ea58293877",
+    ".tmp/lrn-full/g67b1f/captures/light-error-format/geometry.jsonl": "3138f23b73ace1b5ae35a756a965f9b4c57e4a5df0c4343f2e5308633b8303cc",
+    ".tmp/lrn-full/g67b1f/reuse-proof.json": "fb41fcb2a04a4471b0ee093f2877f96b22c890d7557fa688062489aaa8cca1b9",
+    ".tmp/lrn-full/g67b1f/visual-review.json": "7f60d4c784e99e839516e537c77ef68979b858ba7182593edcd2537a0654ce02"
+  },
+  "states": [
+    {
+      "name": "original_held",
+      "capture_pins": {
+        ".tmp/lrn-full/g67b1/visual01/captures/dark-uncertain/01_original_held.png": "dac7ba5ca11b8df0e493f02a9141e4fac4a34d5088bff35234a0faa24a68d744",
+        ".tmp/lrn-full/g67b1/visual01/captures/light-uncertain/01_original_held.png": "d19c09931a78009428528db2bcd4db143c3da8e18b153765b1204c52ed81fffc"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets,Segoe UI10,dark/light,1000x700 within supported1080p;native frame/DPR and broader scales not qualified.",
+      "answers": {
+        "purpose": "Keep the original uncertain known-folder task and its owning review instead of offering an unsafe new read or hiding its parent.",
+        "terms": "Recorded folders are preferences,not scanned contents. Unconfirmed startup means this review cannot prove non-launch or safely replace the original task.",
+        "next_action": "Keep the original review open;Stop Read requests cancellation of the known original id when available. Back/Close remains pending until the original terminal signal.",
+        "consequences": "Retry cannot create a replacement task;Close cannot discard observation or parent ownership. A missing id cannot justify cancellation of another job.",
+        "progress": "This is an attention hold after uncertain admission,not healthy measured/indeterminate work. Original worker/drain and actual delay feedback remain unqualified.",
+        "completion": "Only the exact original task terminal signal clears the UI hold. Pending child Close can then finish;parent accepted choice still requires explicit retry and existing final guards.",
+        "recovery": "Two exact stock rejections with no id allow explicit retry. Other errors stay held;permanent never-entry recovery is not claimed.",
+        "primary_action": "Wait with the existing review or request Stop Read;no new source/preview action is enabled.",
+        "action_placement": "Existing status above footer/recovery controls;Stop Read and Back to Models remain in their original footer positions.",
+        "action_label_outcome": "Pending Close status explicitly says observation retained and no retry/preview started. Back does not falsely report completed closure.",
+        "action_reason": "Prevent losing the original operation or applying a second source read while its launch remains uncertain.",
+        "secondary_distinction": "Source settings,folder picker,reload and preview controls disabled until resolution. No new registry/recovery/execution action.",
+        "keyboard_scaling": "Visible Stop/Close source routes and parent methods checked;complete keyboard/accessibility/native scaling remain unverified.",
+        "visual_clutter": "Original layout unchanged;one explicit status names the hold. Empty details retain secondary instructions for disabled actions;full role clarity remains a B2 acceptance limit."
+      },
+      "first_run_semantics": "Unknown startup is a retained attention hold,not a completed cancellation or safe retry. A pending Close does not accept a model or dispatch a folder preview.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "close_pending",
+      "capture_pins": {
+        ".tmp/lrn-full/g67b1/visual01/captures/dark-uncertain/02_close_pending.png": "d1e047beb29bf1b0adebd563636f0631ef466d2d9b640ef32a8394415a8def64",
+        ".tmp/lrn-full/g67b1/visual01/captures/light-uncertain/02_close_pending.png": "aba197f127f0632de84eaffeebd86e9772a72ca83e5db7853be6138241186d5d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets,Segoe UI10,dark/light,1000x700 within supported1080p;native frame/DPR and broader scales not qualified.",
+      "answers": {
+        "purpose": "Keep the original uncertain known-folder task and its owning review instead of offering an unsafe new read or hiding its parent.",
+        "terms": "Recorded folders are preferences,not scanned contents. Unconfirmed startup means this review cannot prove non-launch or safely replace the original task.",
+        "next_action": "Keep the original review open;Stop Read requests cancellation of the known original id when available. Back/Close remains pending until the original terminal signal.",
+        "consequences": "Retry cannot create a replacement task;Close cannot discard observation or parent ownership. A missing id cannot justify cancellation of another job.",
+        "progress": "This is an attention hold after uncertain admission,not healthy measured/indeterminate work. Original worker/drain and actual delay feedback remain unqualified.",
+        "completion": "Only the exact original task terminal signal clears the UI hold. Pending child Close can then finish;parent accepted choice still requires explicit retry and existing final guards.",
+        "recovery": "Two exact stock rejections with no id allow explicit retry. Other errors stay held;permanent never-entry recovery is not claimed.",
+        "primary_action": "Wait with the existing review or request Stop Read;no new source/preview action is enabled.",
+        "action_placement": "Existing status above footer/recovery controls;Stop Read and Back to Models remain in their original footer positions.",
+        "action_label_outcome": "Pending Close status explicitly says observation retained and no retry/preview started. Back does not falsely report completed closure.",
+        "action_reason": "Prevent losing the original operation or applying a second source read while its launch remains uncertain.",
+        "secondary_distinction": "Source settings,folder picker,reload and preview controls disabled until resolution. No new registry/recovery/execution action.",
+        "keyboard_scaling": "Visible Stop/Close source routes and parent methods checked;complete keyboard/accessibility/native scaling remain unverified.",
+        "visual_clutter": "Original layout unchanged;one explicit status names the hold. Empty details retain secondary instructions for disabled actions;full role clarity remains a B2 acceptance limit."
+      },
+      "first_run_semantics": "Unknown startup is a retained attention hold,not a completed cancellation or safe retry. A pending Close does not accept a model or dispatch a folder preview.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "error_details_unavailable",
+      "capture_pins": {
+        ".tmp/lrn-full/g67b1f/captures/dark-error-format/01_original_held.png": "8f69e585410f2d04213cfeca0597e08083ee3991c30593142b4bab2f76df4535",
+        ".tmp/lrn-full/g67b1f/captures/light-error-format/01_original_held.png": "01293d9b8fd022f0b22fb8687969bf5e22acd0169a299c2a3c143b00cd051768"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets,Segoe UI10,dark/light,1000x700 within supported1080p;native frame/DPR and broader scales not qualified.",
+      "answers": {
+        "purpose": "Keep the original uncertain known-folder task and its owning review instead of offering an unsafe new read or hiding its parent.",
+        "terms": "Missing startup error text is not proof of non-admission. The original task remains unconfirmed even when its exception cannot be formatted.",
+        "next_action": "Keep the original review open;Stop Read requests cancellation of the known original id when available. Back/Close remains pending until the original terminal signal.",
+        "consequences": "Retry cannot create a replacement task;Close cannot discard observation or parent ownership. A missing id cannot justify cancellation of another job.",
+        "progress": "This is an attention hold after uncertain admission,not healthy measured/indeterminate work. Original worker/drain and actual delay feedback remain unqualified.",
+        "completion": "Only the exact original task terminal signal clears the UI hold. Pending child Close can then finish;parent accepted choice still requires explicit retry and existing final guards.",
+        "recovery": "Two exact stock rejections with no id allow explicit retry. Other errors stay held;permanent never-entry recovery is not claimed.",
+        "primary_action": "Wait with the existing review or request Stop Read;no new source/preview action is enabled.",
+        "action_placement": "Existing status above footer/recovery controls;Stop Read and Back to Models remain in their original footer positions.",
+        "action_label_outcome": "Pending Close status explicitly says observation retained and no retry/preview started. Back does not falsely report completed closure.",
+        "action_reason": "Prevent losing the original operation or applying a second source read while its launch remains uncertain.",
+        "secondary_distinction": "Source settings,folder picker,reload and preview controls disabled until resolution. No new registry/recovery/execution action.",
+        "keyboard_scaling": "Visible Stop/Close source routes and parent methods checked;complete keyboard/accessibility/native scaling remain unverified.",
+        "visual_clutter": "Original layout unchanged;one explicit status names the hold. Empty details retain secondary instructions for disabled actions;full role clarity remains a B2 acceptance limit."
+      },
+      "first_run_semantics": "Error details unavailable still retains original work;it does not offer a replacement read or declare safe cancellation.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Covered states are admission-failure attention holds,not confirmed running work or a new delayed phase. Current tests intentionally do not execute the read. Actual delayed folder/source progress and source-reading guidance remain G67B2 acceptance;no worker timing/drain qualification is invented.",
+  "untested_states": [
+    "Actual parent entry,connected/source folder reads and selected-folder preview;current actors never execute supplied read functions",
+    "Original physical worker launch/drain,permanent never-entry retirement,native/package/private/recovery qualification remain unproven",
+    "Full known-folder Help/reading/handoff and source-progress/novice/accessibility acceptance await G67B2",
+    "Other parent child-refusal note-consent paths require G66A2C;C3A/G16/G31 and retained-fixture holds remain unchanged"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Uncertain startup and pending Close",
+      "severity": "Covered bounded source guard",
+      "finding": "Status names unconfirmed original startup and pending Close;retry/preview/source controls remain disabled,Stop requests canonical cancellation,original review stays visible. No healthy progress or drain success is implied."
+    },
+    {
+      "screen": "Known-folder empty details during hold",
+      "severity": "G67B2 broader workflow clarity open",
+      "finding": "Existing empty-list details still describe folder setup/browse/read actions disabled during hold. Bottom status explains the current wait;B2 must review goal-led empty/held guidance and actual delayed-source feedback without pretending this is full novice acceptance."
+    },
+    {
+      "screen": "Parent Accept/reject/Close and later note edits",
+      "severity": "Resolved owned B1 routes;separate C evaluation retained",
+      "finding": "Task state guards parent closure even if child was hidden;owned hold expires discarded-note permission. A different earlier child-refusal branch retains the old permission in an independent source witness;G66A2C owns reachability and exact consent lifetime evaluation."
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic reviewer",
+    "finding": "B1 attention holds plus unavailable diagnostic text reviewed;overall known-folder workflow remains partial.86unchanged cases retained,two new cases pass;no physical/native/package/novice qualification.",
+    "report_pins": {
+      ".tmp/lrn-full/g67b1/visual-review.json": "6bafc65a42fdb78e4f6cab439eb9d622321f49d206430be4b6fa3e753c4d73e7",
+      ".tmp/lrn-full/g67b1/reuse-proof.json": "a5b7fe846703944fc0aef14d859ba2e3e3ed302bb3cf2a3e516cb01dba988975",
+      ".tmp/lrn-full/g67b1f/reuse-proof.json": "fb41fcb2a04a4471b0ee093f2877f96b22c890d7557fa688062489aaa8cca1b9",
+      ".tmp/lrn-full/g67b1f/visual-review.json": "7f60d4c784e99e839516e537c77ef68979b858ba7182593edcd2537a0654ce02"
+    },
+    "reviewed_pins_sha256": "3dbaeb45eada2c582cc19e14d1532f10e298e65356deaecfd8ab8b55fda516cf"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g67b1f/execution.json": "d248e7470c8c5a7ba30c26076798f8972e3c93383f71d21452e38afe341f899d"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "changes": [
+    {
+      "after": "A small blue ceramic cup on a plain white table, soft diffuse light.",
+      "before": "",
+      "consequence": "",
+      "path": "request.positive_prompt",
+      "revision": 1,
+      "source": "synthetic qualification preparation"
+    },
+    {
+      "after": 42123,
+      "before": null,
+      "consequence": "",
+      "path": "request.seed",
+      "revision": 1,
+      "source": "synthetic qualification preparation"
+    },
+    {
+      "after": 1024,
+      "before": null,
+      "consequence": "",
+      "path": "request.width",
+      "revision": 1,
+      "source": "synthetic qualification preparation"
+    },
+    {
+      "after": 1024,
+      "before": null,
+      "consequence": "",
+      "path": "request.height",
+      "revision": 1,
+      "source": "synthetic qualification preparation"
+    }
+  ],
+  "digest": "1545062a30decc32bef582b6f37cab59075cd2802933dfef032075393a9649b9",
+  "goal": "One synthetic text-to-image qualification output",
+  "intent": "new",
+  "knowledge_fragments": [],
+  "plan_id": "generation-plan.9b36fd03ea2a489aa02595c89dc79555",
+  "request": {
+    "adapter_report": [],
+    "cfg_scale": null,
+    "denoising_strength": null,
+    "extras": {},
+    "format": "unknown",
+    "generator_name": "",
+    "generator_version": "",
+    "height": 1024,
+    "id": "request_9b36fd03ea2a",
+    "loras": [],
+    "model": "",
+    "model_hash": "",
+    "negative_prompt": "",
+    "positive_prompt": "A small blue ceramic cup on a plain white table, soft diffuse light.",
+    "raw": null,
+    "resources": [],
+    "sampler": "",
+    "scheduler": "",
+    "seed": 42123,
+    "source": "",
+    "source_field": "",
+    "stages": [],
+    "steps": null,
+    "vae": "",
+    "width": 1024
+  },
+  "request_fingerprint": "7cfa8ea0049a7db445d339981229bef5783c8d484d83ab166d191593b5c32911",
+  "revision": 1,
+  "safety_policy": {
+    "consequence": "Execution remains blocked until content safety is reviewed.",
+    "policy_version": 1,
+    "reviewed": false,
+    "source": "default",
+    "state": "review_required"
+  },
+  "schema_version": 1,
+  "source_fingerprint": "",
+  "source_identity": {},
+  "source_identity_fingerprint": "",
+  "source_record": null,
+  "target_context": {}
+}

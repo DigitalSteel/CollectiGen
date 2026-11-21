@@ -1,0 +1,225 @@
+{
+  "owner": "REL-02P1 / QO1 Organizer Close-custody delivery",
+  "status": "Completed runtime fix packaged, published and anonymously verified; full active editor/reader/native parent acceptance remains open",
+  "public_release": {
+    "passed": true,
+    "release_url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.8-alpha.1",
+    "source_commit": "f9e832457aa4dd62690f533c0e84f2850fe95bdd",
+    "source_branch": "codex/organizer-0.4.8-close-custody",
+    "tag_ref_verified": true,
+    "assets_anonymously_verified": {
+      "MediaOrganizer-a.0.4.8-application-source.zip": "ff4940e6a6bc88b7fff36bdb72f7eab1a5a8bf8310dbea6953ee42c90ec9c18a",
+      "MediaOrganizer-a.0.4.8-application-source.zip.sha256": "3134c60b2b53fbd23b261dc16d9be858c4cdaefa6912c3590566dab32d6e9141",
+      "MediaOrganizer-a.0.4.8-windows-x64.zip": "65a16eb65bc4126f41e02a2b514176e94cc90abbbb72660f191901a860974822",
+      "MediaOrganizer-a.0.4.8-windows-x64.zip.sha256": "dfdff5c1060d7bd4849cd49b84d50c8b295e10a30698d5370dcdd77ba445d784",
+      "release-manifest.json": "6ab3c0585545ab9edbfcee59d8d8d9a697150f47ce0ae435ca158f3b86dd2151",
+      "release-manifest.json.sig": "65d62182d28bd942e27dceafde2f9cfcd29751b4480e0da204ff94aaf0b140d7",
+      "RELEASE_NOTES.md": "fef31121feeecdff4b0b1452a9b6f79c71f0dc8b63e209689c9a019757fca927",
+      "SOURCE_DELIVERY.json": "5cc025aa5833c9d1a11ea5f0af69083907db056a2780623c9538085ae088cd62",
+      "VALIDATION.json": "80b97c490aab7a35760162c784e93af119c11d22ec5916c826ea1edbc9f0530c"
+    },
+    "signature_and_artifact_readback_verified": true,
+    "notes_match_signed_manifest_and_release": true,
+    "discovery": {
+      "state": "verification_required",
+      "version": "0.4.8-alpha.1",
+      "current_version": "0.4.7-alpha.1"
+    },
+    "public_source_exact_owned_diff": true,
+    "ci": {
+      "registered_workflows": 0,
+      "runs": 0,
+      "check_runs": 0,
+      "combined_status": "pending",
+      "disposition": "No workflow registered or executed for this source branch; not a CI pass"
+    },
+    "private_data_uploaded": false
+  },
+  "qualified_validation": {
+    "schema_version": 1,
+    "component": "collectigen.media-organizer",
+    "software_version": "0.4.8-alpha.1",
+    "baseline_version": "0.4.7-alpha.1",
+    "fix": "Completed final-Close caller ordering correction: refuse before owner cleanup; preserve callbacks/tasks/actions on False/None, clean once on explicit successful retry",
+    "public_source_parent": "d4f62a269af9028f04d067fa4aa3b3f8e04ce71d",
+    "artifact": {
+      "passed": true,
+      "component": "collectigen.media-organizer",
+      "version": "0.4.8-alpha.1",
+      "signature_verified": true,
+      "artifact_hash_verified": true,
+      "inventory_verified": true,
+      "tampered_signature_rejected": true,
+      "exact_application_source_correspondence": true,
+      "native_runtime_unchanged": true,
+      "readme_version_source_links_checked": true,
+      "archive_sha256": "65a16eb65bc4126f41e02a2b514176e94cc90abbbb72660f191901a860974822",
+      "manifest_sha256": "6ab3c0585545ab9edbfcee59d8d8d9a697150f47ce0ae435ca158f3b86dd2151",
+      "signature_sha256": "65d62182d28bd942e27dceafde2f9cfcd29751b4480e0da204ff94aaf0b140d7",
+      "inventory_sha256": "0b6afe8b54689e361c0a274077674145575b7400784ea42b9e27b452c5e83c29"
+    },
+    "close_caller_checks": {
+      "passed": true,
+      "cases": [
+        "retain-False",
+        "retain-None",
+        "true-once",
+        "explicit-retry",
+        "visible-light",
+        "visible-dark"
+      ],
+      "exact_packaged_caller_ast": true,
+      "real_Qt_warning": true,
+      "actual_worker_reader_or_Root_execution": false,
+      "private_data_access": false
+    },
+    "earlier_vetoes_cleanup_and_app_state_unchanged": true,
+    "startup": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "pool_drained": true,
+      "pool_active": 0,
+      "jobs_drained": true,
+      "jobs_active": 0,
+      "onboarding_repeated": false,
+      "read_only_exiftool_queries": 3
+    },
+    "reopen": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "settings_reopened": true,
+      "saved_fields_preserved": true,
+      "pool_drained": true,
+      "pool_active": 0,
+      "jobs_drained": true,
+      "jobs_active": 0,
+      "onboarding_repeated": false,
+      "read_only_exiftool_queries": 1
+    },
+    "recovery": {
+      "passed": true,
+      "scope": "Generated disposable stock component transaction, no Manager/Root/Reader process",
+      "old_version": "0.4.7-alpha.1",
+      "new_version": "0.4.8-alpha.1",
+      "authenticated_retained_prior": true,
+      "old_journal_healthy": true,
+      "stale_update_rejected": true,
+      "new_signature_inventory_activated": true,
+      "prior_journal_retained": true,
+      "rollback_reference_and_payload_verified": true,
+      "installed_user_profile_access": false
+    },
+    "visual_review": {
+      "method": "Coordinator heuristic; no independent novice study",
+      "scope": "Exact packaged caller on generic QWidget with inert owners; light/dark stock warning; original Organizer idle startup/reopen",
+      "finding": "Warning explains incomplete background shutdown, retained window and deliberate later Close; OK acknowledges without replay. Existing page-level warning pattern retained; no command/layout clutter added.",
+      "whole_active_job_or_editor_journey_claimed": false,
+      "captures": [
+        {
+          "state": "close-validation/dark.png",
+          "sha256": "ff89f8dcaedf9d59d9bbdca0dfcb9b3998d4eae142c59ed5d476a7af871d11bb"
+        },
+        {
+          "state": "close-validation/light.png",
+          "sha256": "c77ac4e67211491e4fce93df8a493ddb1cc4769890d54ba7c9db675ba7b50d66"
+        },
+        {
+          "state": "host-startup-validation/onboarding.png",
+          "sha256": "0147f0756dcabfe2577db2363a562acb7ea63cc78b646ec9323c9d01b362743e"
+        },
+        {
+          "state": "host-startup-validation/ready.png",
+          "sha256": "7a20e5dfaacde8f285df38d853912f95b5f5bc9aa0d934dd3560fda1ffefbc17"
+        },
+        {
+          "state": "host-reopen-validation/ready.png",
+          "sha256": "4eef05a65dc9ff0c3f819a68c34fe66b4af84b269166b36d4ba5d062827eda0b"
+        }
+      ]
+    },
+    "reuse": "Unchanged 0.4.7 indicator/theme/native-runtime evidence retained without rerun",
+    "limitations": [
+      "Close refusal/retry component tests use inert owners: actual active editor/job/reader retirement, native focus and parent workflow acceptance remain unqualified",
+      "Original Organizer idle startup/save/reopen/Close runs offscreen in elevated host context with process-local bundled ExifTool PATH; non-elevated/clean-machine/DPI/AT/independent novice acceptance not claimed",
+      "Stock disposable old/new/stale/rollback transactions are separate from live Manager/Root/Reader installation; no installed profile or update policy changed",
+      "Native/runtime libraries remain byte-exact; their corresponding-source companion remains the immutable 0.4.6 native cohort referenced by SOURCE_DELIVERY.json",
+      "No C3A/retained fixtures/private-default checkout data/model execution, key copy or trust change"
+    ],
+    "signing": {
+      "key_id": "tag-manager-release-2026",
+      "existing_active_public_key_verified": true,
+      "no_new_key_or_trust_change": true,
+      "no_private_key_copy": true
+    },
+    "source_delivery": {
+      "application_source_sha256": "ff4940e6a6bc88b7fff36bdb72f7eab1a5a8bf8310dbea6953ee42c90ec9c18a",
+      "native_runtime_unchanged": true,
+      "prior_runtime_sha256": "c32fd26a936579535e0900e0931be5689d7ec3440984c8bf553d75b3bc869cf7",
+      "unchanged_native_source_companion": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.6-alpha.1/MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_published_checksum": "b9e8b4b820ab6ef962f362a0e15923eb7a947d97e5a0ab34e24bbd5f37705b91  MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_companion_downloaded_or_reverified": false,
+      "exact_application_source_members": 826
+    },
+    "assets": {
+      "MediaOrganizer-a.0.4.8-application-source.zip": {
+        "size_bytes": 9552930,
+        "sha256": "ff4940e6a6bc88b7fff36bdb72f7eab1a5a8bf8310dbea6953ee42c90ec9c18a"
+      },
+      "MediaOrganizer-a.0.4.8-application-source.zip.sha256": {
+        "size_bytes": 112,
+        "sha256": "3134c60b2b53fbd23b261dc16d9be858c4cdaefa6912c3590566dab32d6e9141"
+      },
+      "MediaOrganizer-a.0.4.8-windows-x64.zip": {
+        "size_bytes": 117705684,
+        "sha256": "65a16eb65bc4126f41e02a2b514176e94cc90abbbb72660f191901a860974822"
+      },
+      "MediaOrganizer-a.0.4.8-windows-x64.zip.sha256": {
+        "size_bytes": 105,
+        "sha256": "dfdff5c1060d7bd4849cd49b84d50c8b295e10a30698d5370dcdd77ba445d784"
+      },
+      "release-manifest.json": {
+        "size_bytes": 1328,
+        "sha256": "6ab3c0585545ab9edbfcee59d8d8d9a697150f47ce0ae435ca158f3b86dd2151"
+      },
+      "release-manifest.json.sig": {
+        "size_bytes": 731,
+        "sha256": "65d62182d28bd942e27dceafde2f9cfcd29751b4480e0da204ff94aaf0b140d7"
+      },
+      "RELEASE_NOTES.md": {
+        "size_bytes": 756,
+        "sha256": "fef31121feeecdff4b0b1452a9b6f79c71f0dc8b63e209689c9a019757fca927"
+      },
+      "SOURCE_DELIVERY.json": {
+        "size_bytes": 674,
+        "sha256": "5cc025aa5833c9d1a11ea5f0af69083907db056a2780623c9538085ae088cd62"
+      }
+    },
+    "process_query_count_meaning": "Permitted read-only attempts, not independent component readiness proof",
+    "public_source_commit": "f9e832457aa4dd62690f533c0e84f2850fe95bdd",
+    "public_source_branch": "codex/organizer-0.4.8-close-custody"
+  },
+  "selection": {
+    "app_update": "up_to_date;26.1027.30824/build22943",
+    "active_ownership": "Only this CollectiGen chat active; source caller handoff already authorized/completed in323d3a32; public clone isolated",
+    "candidates": {
+      "SUITE-06D2D2C3A": "Explicit blocked/no-probe/fixture boundary unchanged",
+      "SUITE-08C": "Explicit same-owner producer result relay missing",
+      "SUITE-05B": "Whole-journey review open",
+      "TRN-12C": "Source read-only Merge qualified; actual family/native/package gates remain",
+      "LRN-01G103": "Source cohort qualified; original producer/native/private/acceptance holds separate",
+      "QO1/REL-02P1": "First selected independent completed safety fix with matching shipped Boolean producer and late caller guard; exact public patch now delivered"
+    }
+  },
+  "source_cohort": "323d3a32 caller correction applied only to existing public Close guard ordering; no dirty MainWindow or AppState adoption",
+  "source_files_in_shared_checkout_modified": false,
+  "retained_fixtures_untouched": true,
+  "c3a_blocked": true,
+  "root_reader_launched": false,
+  "local_document_validation": "passed scoped document audit, exact182pending-ID/criterion joins, inverse mixed-file/append preservation and owned diff check",
+  "private_or_default_application_data_access": false,
+  "authorized_existing_signing_key_used": true
+}

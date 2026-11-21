@@ -1,0 +1,68 @@
+--- a/tools/build_manager_distribution.py
++++ b/tools/build_manager_distribution.py
+@@ -337,6 +337,65 @@
+             and tree_inventory(child.parent) == checkpoint['child_tree'],
+             'compiled_child_checkpoint_tree_changed')
+     return checkpoint, child
++
++
++def verify_compiled_child_baseline(output, checkpoint_sha256, baseline_root, profile):
++    """Join a reviewed Root profile to exact signed bytes and a sealed child."""
++    from suite_core.discovery.component_staging import MAX_METADATA_BYTES
++    from suite_core.discovery.manager_runtime_detached_admission import (
++        MANAGER_MAX_ARCHIVE, MANAGER_MAX_PROOF_BYTES, admit_checkpointed_baseline,
++    )
++
++    checkpoint, child = verify_compiled_child_checkpoint(output, checkpoint_sha256)
++    prior = profile['initial_prior']
++    require(type(prior) is dict and prior['version'] == checkpoint['software_version']
++            and prior['channel'] == profile['channel']
++            and prior['platform'] == {'os': 'windows', 'architecture': 'x86_64'},
++            'compiled_baseline_release_identity_changed')
++    root = unredirected(baseline_root)
++    files = prior['files']
++    limits = {'manifest': MAX_METADATA_BYTES, 'signature': MAX_METADATA_BYTES,
++              'trust': MAX_METADATA_BYTES, 'proof': MANAGER_MAX_PROOF_BYTES,
++              'inventory': MANAGER_MAX_PROOF_BYTES, 'archive': MANAGER_MAX_ARCHIVE,
++              'executable': MAX_FILE}
++    require(type(files) is dict and set(files) == set(limits), 'exact_compiled_baseline_files_required')
++    resolved = {}
++    for role, row in files.items():
++        name = safe_path(row['path'])
++        require(name.startswith('Recovery/') and type(row['size']) is int
++                and 0 < row['size'] <= limits[role], 'compiled_baseline_file_scope_changed')
++        path = unredirected(root / name)
++        require(path.is_file() and path.stat().st_size == row['size'], 'compiled_baseline_file_size_changed')
++        resolved[role] = path
++    require(len({str(path).casefold() for path in resolved.values()}) == len(resolved),
++            'compiled_baseline_duplicate_files')
++
++    def metadata(role):
++        row = files[role]
++        with resolved[role].open('rb') as stream:
++            raw = stream.read(row['size'] + 1)
++        require(len(raw) == row['size'] and digest(raw) == row['sha256'],
++                'compiled_baseline_metadata_changed')
++        return raw
++
++    proof = metadata('proof')
++    require(proof == metadata('inventory'), 'compiled_baseline_inventory_changed')
++    trust = metadata('trust')
++    require(trust == bytes.fromhex(profile['trust_hex']) and digest(trust) == profile['trust_sha256'],
++            'compiled_baseline_trust_changed')
++    require(files['executable']['sha256'] == checkpoint['child_executable_sha256']
++            and files['executable']['size'] == checkpoint['child_executable_bytes'],
++            'compiled_baseline_executable_changed')
++    pinned(resolved['executable'], files['executable']['sha256'])
++    plan = admit_checkpointed_baseline(
++        resolved['archive'], checkpoint=checkpoint, detached_inventory_bytes=proof,
++        expected_channel=profile['channel'], expected_trust_sha256=profile['trust_sha256'],
++        expected_inventory_sha256=files['inventory']['sha256'], manifest_bytes=metadata('manifest'),
++        signature_bytes=metadata('signature'), trust_bytes=trust)
++    require(plan.artifact_sha256 == files['archive']['sha256']
++            and resolved['archive'].stat().st_size == files['archive']['size'],
++            'compiled_baseline_archive_pin_changed')
++    return checkpoint, child, plan
+ 
+ 
+ def build_distribution(source_stage, output, *, stage_sha256, public_inventory, interpreter, sdk_root,

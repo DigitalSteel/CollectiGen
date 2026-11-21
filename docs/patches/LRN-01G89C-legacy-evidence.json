@@ -1,0 +1,101 @@
+{
+  "owner": "LRN-01G89C",
+  "status": "Committed-source generated legacy core branch qualified;fullCpartial",
+  "base": "f3ca41d1dd142da9bc87ff9adcee4dd85892cf86",
+  "frozen": {
+    "base": "f3ca41d1dd142da9bc87ff9adcee4dd85892cf86",
+    "owner": "LRN-01G89C",
+    "outcome": "Qualify existing non-enrolled legacy core export, reviewed plan, local ZIP/readback and guarded failures on generated stores only",
+    "scope": "Test/evidence-only; no production writer/caller change or whole dirty Pack adoption",
+    "owned": [
+      "tests/test_learning_pack_export_legacy_workflow.py",
+      "docs/LEARNING_PACK_LEGACY_EXPORT_EVALUATION.md",
+      "docs/patches/LRN-01G89C-legacy-evidence.json",
+      "docs/ROADMAP.md",
+      ".agents/skills/collectigen-navigate/references/knowledge.md"
+    ],
+    "reuse": "Original plan_knowledge_pack_export/export_knowledge_pack/catalog_admission plus generated test_knowledge_pack_records._root; source shows no-enrollment legacy admission is supported without Root.",
+    "checks": "Single final6case cohort: reviewed new ZIP, explicit old-output replacement, stale-source refusal, archive-verification failure preserving prior output/failed evidence, raced-in destination retention, protected destination refusal. ZIP CRC/manifest/tags/readback and exact source-byte preservation. Scoped docs/map/diff gates; no UI or whole-suite campaign.",
+    "source_identity": "Clean committed graph only; working Pack contains other-owner Foundation/import/verification helper changes and is not adopted or qualified. Full original/enrolled/current-dirty/private/package/UI acceptance stays open.",
+    "exclusions": "No actual private/default/Local Only data; new generated data/defaults only. No enrollment/actor fabrication, imports/recovery mutation, Root/Reader/probe, C3A/retained-fixture access, publication/export to others or deployment/push/CI.",
+    "routing": "Single coordinator",
+    "product_fit": "Prove reviewed reusable Knowledge can reach a verified local ZIP with truthful stale/failure/destination guards through the existing offline branch"
+  },
+  "distinct_passes": 6,
+  "first_execution": true,
+  "case_verdicts": {
+    "test_reviewed_legacy_export_has_verified_local_zip_readback": true,
+    "test_deliberate_existing_output_replacement_preserves_source": true,
+    "test_stale_source_refuses_and_preserves_prior_output": true,
+    "test_archive_verification_failure_retains_old_output_and_evidence": true,
+    "test_raced_destination_survives_without_overwrite": true,
+    "test_managed_destination_is_refused_without_source_mutation": true
+  },
+  "run": ".tmp/lrn-g89c-legacy/final-validation-20261103T083355Z/run.json",
+  "junit": {
+    ".tmp/lrn-g89c-legacy/final-validation-20261103T083355Z/junit.xml": "3b899fa63b9ce65ec2f441d526ae960a05f85d1fa6351cfec5a22145a5f9f6cd"
+  },
+  "source_pins": {
+    ".tmp/lrn-g89c-legacy/component-tree/core/knowledge_pack.py": "836874d817721d2a199adbd916bac918f30afef06430ff87fa4e645e7d37cf79",
+    ".tmp/lrn-g89c-legacy/component-tree/core/catalog_admission.py": "e2a69cdac9f0d7d72c1186ffc2c35bc1f402957d02562b61bcc024a45444264c",
+    ".tmp/lrn-g89c-legacy/component-tree/core/catalog_identity_codec.py": "6f75f8e5b3ffe07052e7ad768b74aaee6ec8265e70dcefde779395ec588d1159",
+    ".tmp/lrn-g89c-legacy/component-tree/core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+    ".tmp/lrn-g89c-legacy/component-tree/core/knowledge_write_admission.py": "092689d980491449b53d9fc6722abfb51b7a72f85a3511657b20bd81cea6b01c",
+    ".tmp/lrn-g89c-legacy/component-tree/tests/test_knowledge_pack_records.py": "7fb4288554d438549da3d735b757ee5ffe67f8cca4c16993e5ddd4a96cf15514",
+    "tests/test_learning_pack_export_legacy_workflow.py": "4ee31c13de5c19e96b43c9f5218495a6c4973bceb1d74b0e62e109d86446b052",
+    ".tmp/lrn-g89c-legacy/validate_final.py": "584d1236b0d054baaff7f268aaefb3dbcf56edac506472bb0abd4dbd432f21bf",
+    ".tmp/lrn-g89c-legacy/frozen.json": "bb6d5775cbc5f674103db0e8251711daa9e2ba3ae32f2915e3d939f397c1464a",
+    ".tmp/lrn-g89c-legacy/source-pins.json": "5311f8613cb5c5549ba505bc9d2bdad2510845456cd76b62a2a7cd841c22f25d",
+    ".tmp/lrn-g89c-legacy/component-tree/_g88_data_guard.py": "2801e2fe4b080480bd518fc5092b28fe28b52a05ff9a57b4e7088c1978a30974",
+    ".tmp/lrn-g89c-legacy/component-tree/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb"
+  },
+  "store_receipts": {
+    ".tmp/lrn-g89c-legacy/final-validation-20261103T083355Z/store-test_archive_verification_fail0.json": "e3605afe632f529b67d05aea0cfd1575c80a570c48c52fef56bcfe3f35d5f939",
+    ".tmp/lrn-g89c-legacy/final-validation-20261103T083355Z/store-test_deliberate_existing_outpu0.json": "802b1c4c5e59ec2d6531ab4bd8f6b8d0825b1f0ef977c1c7c010d27179c81c76",
+    ".tmp/lrn-g89c-legacy/final-validation-20261103T083355Z/store-test_managed_destination_is_re0.json": "31a14b74bde505619d9ddacb4d348fe88dec338ae21e9bf3a5190a08d0bb587a",
+    ".tmp/lrn-g89c-legacy/final-validation-20261103T083355Z/store-test_raced_destination_survive0.json": "3ebc2f52fce5d73599f1bc2ab8b3a63eb478bda7c03aca13a3fa38ac5ebcee2a",
+    ".tmp/lrn-g89c-legacy/final-validation-20261103T083355Z/store-test_reviewed_legacy_export_ha0.json": "7d922d202564bcaf7547e9e1de75527555550e89e9a994011f446685539b816e",
+    ".tmp/lrn-g89c-legacy/final-validation-20261103T083355Z/store-test_stale_source_refuses_and_0.json": "ecdb41b655f4e84a575bc936c816782fda39e67749901ea30c90f2578befdc9c"
+  },
+  "artifacts": {
+    ".tmp/lrn-g89c-legacy/component-tree/.tmp/final-validation-20261103T083355Z/tmp/test_archive_verification_fail0/generated-failed-stage.zip": "f8bdc02a4196d32a89f276a57119efd4492552a4f6b9729fd235b4cf24fead86",
+    ".tmp/lrn-g89c-legacy/component-tree/.tmp/final-validation-20261103T083355Z/tmp/test_archive_verification_fail0/generated-output.zip": "2214ecdc156a6e78253e048a0797aaae2329dc7253db000fedfa5729c8af6c32",
+    ".tmp/lrn-g89c-legacy/component-tree/.tmp/final-validation-20261103T083355Z/tmp/test_deliberate_existing_outpu0/generated-output.zip": "f8bdc02a4196d32a89f276a57119efd4492552a4f6b9729fd235b4cf24fead86",
+    ".tmp/lrn-g89c-legacy/component-tree/.tmp/final-validation-20261103T083355Z/tmp/test_raced_destination_survive0/generated-output.zip": "1c4081829c8d68ab1cae98c12138b3dace313e07e3c1ceaa5fada6c8ca06b078",
+    ".tmp/lrn-g89c-legacy/component-tree/.tmp/final-validation-20261103T083355Z/tmp/test_reviewed_legacy_export_ha0/generated-output.zip": "f8bdc02a4196d32a89f276a57119efd4492552a4f6b9729fd235b4cf24fead86",
+    ".tmp/lrn-g89c-legacy/component-tree/.tmp/final-validation-20261103T083355Z/tmp/test_stale_source_refuses_and_0/generated-output.zip": "2214ecdc156a6e78253e048a0797aaae2329dc7253db000fedfa5729c8af6c32"
+  },
+  "working_source": {
+    "path": "core/knowledge_pack.py",
+    "sha256": "e8e82915ac8374ba2e97e03ea33290ebad863893a74483ac63789dd6eb3db670",
+    "unchanged_from_prior_owned_plan": true,
+    "disposition": "Unrelated dirty Foundation/import/recovery and archive-verification/authority helper changes remain unadopted and unqualified;tests use exact committed module."
+  },
+  "scope_correction": "Stock ordinary legacy admission supports this independent core workflow without Root/Reader; prior broad admission hold did not technically block it.",
+  "remaining": "OriginalUI/enrolled/currentdirty/private/default/physicalrecovery/concurrency/scale/novice/native/package/publication",
+  "publication": "Only temporary generated localZIPs;no upload/deployment/push/CI",
+  "C3A": "Blocked;retainedfixtures untouched",
+  "candidate_test_normalization": {
+    "executed_sha256": "4ee31c13de5c19e96b43c9f5218495a6c4973bceb1d74b0e62e109d86446b052",
+    "committed_sha256": "7ab3c10b856c557cc5b374630dd6561e707e1f870556f5d2ba645d3b85da1d30",
+    "change": "One final CRLF normalized to LF;executed/root input bytes retained",
+    "AST_exact": true,
+    "rerun": "Not invalidated by EOL-only normalization;no application rerun"
+  },
+  "final_gates": {
+    "functional": "6first-execution cases pass;real unpatched committed planner/exporter/admission,exact source and destination preservation,CRC/readback and retained failed stage",
+    "source": "No production source changed or unrelated dirty Pack/helper hunk adopted. Qualification binds committed f3ca41d1.",
+    "review": "Full6path owned diff reviewed;legacy scheduling boundary corrected without widening enrolled/UI/private/publication claims",
+    "documentation": "Scoped3document audit passed;plan append preserves prior fields",
+    "navigation": {
+      "global_exit": 1,
+      "global_lines": 672,
+      "owned_reference_errors": [],
+      "disposition": "Retain unrelated existing/untracked map findings."
+    },
+    "scope": "Core only;no Qt inspection/screenshot/journey-completion claim",
+    "recovery": "Prior generated destination bytes preserved on failures;failed staged ZIP retained. No production deployment/rollback artifact or physical recovery qualified.",
+    "publication": "Local temporary generated ZIP only;no upload/deployment/export to others/push/CI",
+    "C3A": "Blocked;fixtures untouched"
+  }
+}

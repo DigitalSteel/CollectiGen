@@ -1,0 +1,30 @@
+--- a/qt_app/training_workflow_controller.py
++++ b/qt_app/training_workflow_controller.py
+@@ -482,13 +482,13 @@
+         from pathlib import Path
+         from core.generation_experiments import load_experiment
+         from core.generation_planning import GenerationPlan
+-        from core.paths import USER_DATA_DIR
+-        from .generation_workflow import open_generation_workspace
++        from .generation_workflow import _generation_data_root, _host, open_generation_workspace
+         try:
+             group, path, digest = selection
+             group_id = group['id']
+             selected = Path(path).absolute()
+-            if selected.parent != (USER_DATA_DIR / 'generation' / 'experiments').absolute():
++            directory = _generation_data_root(_host(self.parent())) / 'generation' / 'experiments'
++            if selected.parent != directory:
+                 raise ValueError('The saved comparison group is outside the generation workspace.')
+         except (KeyError, TypeError, ValueError) as exc:
+             source.status.setText('The selected comparison group is invalid: ' + str(exc)[:1000]); return
+@@ -510,6 +510,10 @@
+                 source.status.setText(str(error)[:2000]); return
+             def opened(generation_dialog):
+                 if self._closing or source not in self.dialogs: return
++                if not generation_dialog.runtime_allowed:
++                    source.status.setText('Comparison batch saved. Its first sample opened as an offline draft. '
++                                          'Batch execution requires an available generator.')
++                    return
+                 generation_dialog.open_experiment()
+                 experiment = getattr(generation_dialog, '_experiment_dialog', None)
+                 if experiment is None or not callable(getattr(experiment, 'open_exact_group', None)):

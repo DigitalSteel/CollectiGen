@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "id": "AI-05N",
+  "parent": "AI-05",
+  "phase": "Source implementation qualified; runtime delivery open",
+  "public_commit": "2c02668df4538e7188426b227ba320b109b08d0f",
+  "branch": "codex/lmstudio-external-progress-cancel",
+  "base": "da1381c3df338553bfedcc50ae58176911668036",
+  "owned_files": [
+    "core/ai_interrogation.py",
+    "core/lmstudio_backend.py",
+    "tests/test_lmstudio_service_review_join.py",
+    "public-source.json",
+    "SOURCE_DELIVERY_SUPPLEMENT.md"
+  ],
+  "product_fit": "Honest external analysis progress and cancellation preserve existing review authority and external resource ownership.",
+  "verification": {
+    "passed": 36,
+    "initial_failures": 0,
+    "service_cases": 13,
+    "backend_cases": 23,
+    "junit": ".tmp\\ai05n-progress-20261115\\FINAL_INITIAL.xml",
+    "component_receipts": [
+      {
+        "receipt": ".tmp/ai05n-progress-20261115/generated-case-data/test_original_service_persist_0/RESULT.json",
+        "sha256": "9e105b13f556f5c0bb23145ad33a9289ca68650d556f3b2ac52fd1d69b7a265f",
+        "result": {
+          "persist_reload_accept_reload": true,
+          "case": "persist_accept",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "5dfeb508d97faa21d60e501f589bd0705bf15f427ced527f56cd9c05527a6c93",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 1,
+          "generic_loading_phase_observed": false,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05n-progress-20261115/generated-case-data/test_original_service_persist_1/RESULT.json",
+        "sha256": "be3bb7aafd06f05fc78a5af698157d07e9b058d25f011b8cc30159e602092638",
+        "result": {
+          "cache_reused_without_dispatch": true,
+          "case": "cache_reuse",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "48e04d52962ca441a829b48cd848435958d827997c8354751e33ea27d574caed",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 1,
+          "generic_loading_phase_observed": false,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05n-progress-20261115/generated-case-data/test_original_service_persist_10/RESULT.json",
+        "sha256": "0597c31a612444240abfca4183b1310fdec3a67559c834b3ed027de43e5a73d9",
+        "result": {
+          "case": "local_progress",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "4f5a0ed317e1d8f3417e9c799ddcb0c525bacadb8eaf20069a6a77254f1a7ae0",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 1,
+          "generic_loading_phase_observed": true,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05n-progress-20261115/generated-case-data/test_original_service_persist_11/RESULT.json",
+        "sha256": "16413e2575ebf0b0664d3898200fe8a95862cd79c9d1755b0bdae8ca7344be9b",
+        "result": {
+          "partial_cancel_uncertainty_gap_retained": false,
+          "case": "local_cancel",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "665da54c24fbec76f8698cce69a6d48d9eadd7325e57d41ab224d3f23ba86435",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 0,
+          "generic_loading_phase_observed": true,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05n-progress-20261115/generated-case-data/test_original_service_persist_12/RESULT.json",
+        "sha256": "24b1be9fe563cf87a1a811f90e9d7c4fd9e0278d43ce0660ee26aa4ab481a443",
+        "result": {
+          "partial_cancel_uncertainty_gap_retained": false,
+          "case": "local_bad_metadata_cancel",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "665da54c24fbec76f8698cce69a6d48d9eadd7325e57d41ab224d3f23ba86435",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 0,
+          "generic_loading_phase_observed": true,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05n-progress-20261115/generated-case-data/test_original_service_persist_2/RESULT.json",
+        "sha256": "8de95edd958f57e75673ba7fed481edaec7710ad77539c02d54cfe100f8726d0",
+        "result": {
+          "no_automatic_retry_before_explicit_second_run": true,
+          "case": "unknown_failure",
+          "passed": true,
+          "dispatch_count": 2,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "1aa765f744096c31d14f23231f6c418c5baed5155c4cf0790791e5cd20aaa566",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 1,
+          "generic_loading_phase_observed": false,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05n-progress-20261115/generated-case-data/test_original_service_persist_3/RESULT.json",
+        "sha256": "b312aebd4617771708c6e96d817772197e1d89bd9a9cefc3fad03ceea89656db",
+        "result": {
+          "raised_submission_state": "outcome_unknown",
+          "case": "cancel_default",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "665da54c24fbec76f8698cce69a6d48d9eadd7325e57d41ab224d3f23ba86435",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 0,
+          "generic_loading_phase_observed": false,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05n-progress-20261115/generated-case-data/test_original_service_persist_4/RESULT.json",
+        "sha256": "ff7f626d1791df3b0bb6b7f2e20b56b486c4bc10ecbf96016e77fb973ca087b7",
+        "result": {
+          "external_request_outcome": {
+            "submission_state": "outcome_unknown",
+            "cleanup_failed": false
+          },
+          "partial_cancel_uncertainty_gap_retained": false,
+          "case": "cancel_partial",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "665da54c24fbec76f8698cce69a6d48d9eadd7325e57d41ab224d3f23ba86435",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 0,
+          "generic_loading_phase_observed": false,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05n-progress-20261115/generated-case-data/test_original_service_persist_5/RESULT.json",
+        "sha256": "4bd7e0dd6a3cffd0bc887f564f1527ce045937af09899a16aa129d12c82a12de",
+        "result": {
+          "newer_authority_preserved": true,
+          "case": "sidecar_race",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "3e9c9d10b3490ef8d3082f99e9657a51a7b246f818863660c8115f3911c47bfa",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 0,
+          "generic_loading_phase_observed": false,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05n-progress-20261115/generated-case-data/test_original_service_persist_6/RESULT.json",
+        "sha256": "df9b19fbfcdf5180361292e9a4707ccac0dae57b2be26e6b717efd43ec520be6",
+        "result": {
+          "newer_authority_preserved": true,
+          "case": "source_race",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "3d35323d24be5f82ed731e98823ae26a0028118c150d1c1ff5b6dd7b38b9e8e5",
+          "sidecar_sha256": "665da54c24fbec76f8698cce69a6d48d9eadd7325e57d41ab224d3f23ba86435",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 0,
+          "generic_loading_phase_observed": false,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05n-progress-20261115/generated-case-data/test_original_service_persist_7/RESULT.json",
+        "sha256": "d3271c4ab1b3b8c0ab603a341383c9f2657278704b514dffaa01fab7424e8a12",
+        "result": {
+          "stale_review_newer_bytes_and_draft_preserved": true,
+          "case": "stale_acceptance",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "e9f4542ab34b4ea575c7d66cbcce03bbb82057f5994b7d0044bdec3be3855ddb",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 1,
+          "generic_loading_phase_observed": false,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05n-progress-20261115/generated-case-data/test_original_service_persist_8/RESULT.json",
+        "sha256": "3b4be8446c393eeb02e1efffefe0be64f557c9e0d7d09f77970839c9cfaa8283",
+        "result": {
+          "external_request_outcome": {
+            "submission_state": "not_sent",
+            "cleanup_failed": false
+          },
+          "partial_cancel_uncertainty_gap_retained": false,
+          "case": "external_not_sent_cancel",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "665da54c24fbec76f8698cce69a6d48d9eadd7325e57d41ab224d3f23ba86435",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 0,
+          "generic_loading_phase_observed": false,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05n-progress-20261115/generated-case-data/test_original_service_persist_9/RESULT.json",
+        "sha256": "6fe20982d26d9e11f3184ae7fddbdd895e6eb4c86d34d47094aa50817400e99e",
+        "result": {
+          "external_request_outcome": {
+            "submission_state": "outcome_unknown",
+            "cleanup_failed": true
+          },
+          "partial_cancel_uncertainty_gap_retained": false,
+          "case": "external_cleanup_cancel",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "665da54c24fbec76f8698cce69a6d48d9eadd7325e57d41ab224d3f23ba86435",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 0,
+          "generic_loading_phase_observed": false,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      }
+    ],
+    "public_export": {
+      "members": 890,
+      "inventory": [],
+      "privacy": []
+    },
+    "anonymous_readback": {
+      "commit": "2c02668df4538e7188426b227ba320b109b08d0f",
+      "branch": "codex/lmstudio-external-progress-cancel",
+      "files": [
+        {
+          "path": "core/ai_interrogation.py",
+          "blob": "55e54e2be9c21f0836564887702429a67acd9c19",
+          "sha256": "ba6f06b122cc4f3e1d5c7c4126a3c357d0e11530d7cd8461d9a666687c7826b7",
+          "exact_anonymous_readback": true
+        },
+        {
+          "path": "core/lmstudio_backend.py",
+          "blob": "ac887798797e974c2a7fa1e653752780763a3e3c",
+          "sha256": "3c5bed007fab678ccf48462b010840dfad59fd119fc74dbc21fff0183af118c5",
+          "exact_anonymous_readback": true
+        },
+        {
+          "path": "tests/test_lmstudio_service_review_join.py",
+          "blob": "99df9e3e1535a9f281cf0ca7d297af3817bc131a",
+          "sha256": "3aba9b9f92738240dde8451d28d402aeadf14c4e7e683ebf79ad462b98f39d74",
+          "exact_anonymous_readback": true
+        },
+        {
+          "path": "public-source.json",
+          "blob": "5a79a50e9f2ef9f64b86e4174986f8d80453e4a1",
+          "sha256": "8658b5777d7d3f99dd742ec0096fb4d6e2a05426a0ed78fc0795ca1e3eb4851b",
+          "exact_anonymous_readback": true
+        },
+        {
+          "path": "SOURCE_DELIVERY_SUPPLEMENT.md",
+          "blob": "07f4fa84a5802f806d34153c6153c70c0ad5f761",
+          "sha256": "0e04059b38e529b17989f51440ca8cc397195ab736eb6fe076307d7f0ecd5c0c",
+          "exact_anonymous_readback": true
+        }
+      ],
+      "ci": {
+        "check_runs": 0,
+        "workflow_runs": 0,
+        "checks": [],
+        "runs": [],
+        "no_attached_ci_is_not_pass": true
+      }
+    },
+    "planner": "Isolated public paths unmapped; explicit affected service/backend checks selected; unchanged codec, preparation, transport and packaged campaigns reused."
+  },
+  "delivery": {
+    "component": "collectigen.media-organizer",
+    "current_shipped": "0.6.0-alpha.1",
+    "published_package_contains_feature": false,
+    "new_binary_or_version": false,
+    "runtime_delivery_open": true
+  },
+  "limitations": [
+    "No Qt/provider activation or visible workflow qualification",
+    "No actual server/model/JIT or native execution",
+    "No claim of server cancellation or model loading",
+    "C3A/Root/Reader holds and retained fixtures unchanged"
+  ],
+  "next_action": "Integrate the opt-in provider configuration and visible saved-review workflow under AI-05 with explicit actual-server/resource qualification; reuse qualified source owners."
+}

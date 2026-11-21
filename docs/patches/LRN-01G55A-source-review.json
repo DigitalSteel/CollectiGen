@@ -1,0 +1,464 @@
+{
+  "schema_version": 1,
+  "journey_id": "remix-mask-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/generation_mask_dialog.py": "10689da8f3481531ec9a6d2fb0bde504c79a10a6ba7fed4f236f77c8167c1b67",
+    "qt_app/help_content.py": "a1b009b502a1b0159c91f208694ba88bc1de963d9a22a6c03c662d0f9865d46d",
+    "qt_app/learning_help_search.py": "ac81a7bbfde2ef81d042158178823c39d4281d3fc611bc505370c5662c501eea",
+    "resources/learning/bundled_topics.json": "eb31e733dcafe01b611f63b826cfcdd2350711c7a1bdfbceac286ee0b09af9ce",
+    "tests/test_learning_category_base_discovery_ui.py": "d60abeec0f5ec59c9b3daf6d2343279dfb0daf52f93f9f533961f41e357a42d0",
+    "tests/test_learning_character_tag_links_ui.py": "de67539be33d79a81aca1245de0248a2802d537056a69393c13486c80e6bff3f",
+    "tests/test_learning_collections_ui.py": "ad8f17f6d2c1b49fddf138b48ce4e4d4efa54afe22a358738e23ebb717c5701f",
+    "tests/test_learning_command_search_ui.py": "0373df3d87b6ca10e399b92c78368e9573d9ede2ae7cb9802ab63ce81902a740",
+    "tests/test_learning_component_management_ui.py": "0ab21df4a1999f15da796ac7cb447e986a1a89696b9568ff74a40e833449a982",
+    "tests/test_learning_conflict_authoring_ui.py": "ee765213d834dfd09b436f885d49fc5c9772c22741f1dbe4e08d878768ec124f",
+    "tests/test_learning_conflict_review_ui.py": "3d0b030eec04f3ef0a61912f06e562365111128e8ba33e4a4550ab0182484595",
+    "tests/test_learning_default_overrides_ui.py": "54e84734254647b0a41f30c17751b8710914011f1776e4f1d5867425c0f5f4ea",
+    "tests/test_learning_distinct_history_ui.py": "fb8168507678705f94b0da6ced0bcc1c98a9789f18c3931ff35317f03fd53b4e",
+    "tests/test_learning_duplicate_review_ui.py": "c9fd329b6957eb388ca93c0d9d335aacbf1ac4a497f0118f37c3a606f77d3c86",
+    "tests/test_learning_external_evidence_import_ui.py": "81ebe40c5f8c4c7ca689a87d05ef7f670b123786fc990683296ef6d9956a7674",
+    "tests/test_learning_feedback_archive_ui.py": "d993f20af647ef595e0b4563f13bb00691c4c1ce279dfe1538d1265a373f0e82",
+    "tests/test_learning_feedback_report_ui.py": "90fa4c7413b897f02547ce72575afb3b39b6cc0657855278878a992867c3f919",
+    "tests/test_learning_folder_locations_ui.py": "81c92856cdee3f33e01ee29ed818bb3ca2c0e37532a4ff33221b66beafff8152",
+    "tests/test_learning_gallery_options_ui.py": "804c7b95ae66032118785a7d778f11dd702a7f7b37abe3f36640d6f8deba30fa",
+    "tests/test_learning_generation_alternatives_ui.py": "fa349c9fc2199e4c96450a6242bb390974d36cfa05825f1f577e63f7d2fb83e6",
+    "tests/test_learning_image_finishing_ui.py": "6537884b8b4334e4e184779224fe2f22c97ab5031b9d6d1ab2f4c123b2c9c384",
+    "tests/test_learning_image_request_ui.py": "217f1b1bba1789f608787beea12af7ca32a2f6c96a10e31562154fcc62a4671e",
+    "tests/test_learning_image_tag_maintenance_ui.py": "e947ec3b377fcf8b9ff760722212edef4375fa590d484e07393f8d22002c0018",
+    "tests/test_learning_preflight_ui.py": "bf41c00c40fd2c9b303e92b7c1d34b71f82a7bf683b04759e37a0564b48bd422",
+    "tests/test_learning_projection_batch_ui.py": "63e15f393d71252cee6fd49f4be0d85cc348f1a84ab3e8ffeee914044361d8e0",
+    "tests/test_learning_projection_repair_ui.py": "602b1e14e652b03dde1ad72815af2b699de3425025c5b53804e490af5b933f39",
+    "tests/test_learning_related_topic_repair_ui.py": "3f6f1336e3722cced14c5eeb0881bc0e8b6cdc7e079bde93f03904563c6b7a3e",
+    "tests/test_learning_related_updates_ui.py": "9175034bd7c2b153d9f9ab20b619e3e2dd641ff1844345de9e8ed5ff3c8beaa8",
+    "tests/test_learning_remembered_exceptions_ui.py": "8c6a3512af294b3affe6d627dbfea0b1fdcb4f8fdd2f7b28302421b608884d8f",
+    "tests/test_learning_saved_text_copy_ui.py": "4685204692fc656fc5017b8b999d5a369fd3bb43e5199c0b39cd2f57665d1fdb",
+    "tests/test_learning_source_example_ui.py": "f56e3bbd85039be939ee5098b6c8aae671d170656ac95b22b0dfccbc8a4099ee",
+    "tests/test_learning_training_profile_manager_ui.py": "f3164d85403a50a2d439826bf292653d3883ba4b6ce7fd5644f6bbf3bbc6439f",
+    "tests/test_learning_training_txt_profile_ui.py": "629bc58540f98d4523f510793c064d6786d92524b6596d6a900996dfc6202ed2",
+    "tests/test_learning_wd_setup_choice_ui.py": "d144795de9453a485076ba75f4156569aeac29d64670a640c375b6ce9dfc7f0b",
+    "tests/test_learning_remix_mask_ui.py": "0574c2e2f46d3df7b9c13e42bfe165532e625898c1bbc851018367da5eb131aa",
+    "core/generation_masks.py": "5c55c27d6847f458f3f4abec4804ae47636bf47ba7268e6743227c74fbb79782",
+    "tests/test_generation_mask_ui.py": "d1389b18b1f54931dd78ef372180cb6a075fd8d2e31a5d952a44e916cc7aa668",
+    "tests/test_generation_masks.py": "0ce2b0e859f33de4efda6be0c72548c650cee6fee06e785a09b65df265536b10",
+    "qt_app/generation_dialog.py": "4b4483a919a3c9f104133157b24bf569c1707f7116d0ebf10187f5d5f3f4da2c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/gallery.py": "8d767e72b2e6a26472a136309c4f079b9c6f5fc2b46026698b2ac23e4682717f",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "docs/LEARNING_CONTEXT_CURRENT_RECONCILIATION.json": "69ac98613ebd4c3f9fac64b4860992a871c07def75007abdf1a289537f15ac64",
+    ".tmp/lrn-full/g55a/capture.py": "9adb7354174477a7d2d3bcff013d21491d4ecbe106caa290fe094b41b43ca06b"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "dark-mask-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-guide/01_protected_generated_source.png": "6a12ef995337d61ac2f5bbbf0d0f09aabfd575bc89bdcb9a8bbf426229d155c2",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-guide/02_authored_mask.png": "6745638d190f37c618af232e8a1ced68df551df8f9b446dd812792f907d1c7e2",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-guide/03_help_00.png": "75c42935910eb958f90986e856418424b5bb340b51b87d1f971bc54884aaf4a3",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-guide/03_help_01.png": "49c9597dd654fcb5f90a8db973089cf53eb19007715d12fbb9c52e92207f18b5",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-guide/03_help_02.png": "595da26e59e12e4e43013d53a1c9130b65b35f48446368aa0cb78fd6ba7498ea",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-guide/03_help_03.png": "e7ddb043bc00d45b202d88020fb2baa3b24ba2cb922278128247c78f696c00a1",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-guide/04_reader_00.png": "66af388af7462f07b6bcc46a7c40c49b3fb5497d55c0f05fc263348285a65d2b",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-guide/04_reader_01.png": "05c1f22f33f44a845645beae3f0a6032569c89c56aaffb299fab0432761c6828",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-guide/04_reader_02.png": "8dc541804ec00f1ad07311403ea075c5d4c69ff08dc765f89676a9fe1c1e72b6",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-guide/04_reader_03.png": "b6c7c3a4000b3f093cf5cb71791293f36904cb7121d91e1189fd7bab5b62937f",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-guide/04_reader_04.png": "09f7c595d5cd58549c74558f281cc106f02d5873be745b84dc0d90c7dcf884d4",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-guide/04_reader_05.png": "3f5cf5ffe70f73d32a56e6f5e804fa38760f1c17ee7ce62bfca66b0f32f9c5c3",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-guide/04_reader_06.png": "6f7e80b39166d087645396345a9030b73804bd839ca61ff8b176fae3ebef8295",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-guide/04_reader_07.png": "f64d5fef314ea8f2bfb7e9c5e5797120b06d93b998ee10a8a71be09e30fba16a",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-guide/04_reader_08.png": "3b13fca7009d90f9c1fa5ad293cc2dd0d0ae73b507cd15cb3d42241368cc0f9e",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-guide/05_reprotected_mask.png": "86171e381d47d587985795f09817b864f122026f6b7bf393cbafd1b276969f40"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Paint an editable area for one exact source and review mask/document decisions before returning to Remix.",
+        "terms": "Red/white editable,black protected;inward feather,crop context,exact-source document and Apply versus generation explained.",
+        "next_action": "Reveal generated source deliberately,paint/review mask,finish reading and explicitly Apply/import/export.",
+        "consequences": "Apply returns a source-bound payload;owned export writes a separate temporary document. Source bytes and independent parent draft remain unchanged;no generation.",
+        "progress": "Delayed local Help shows scope,Elapsed1s and unknown-total activity;Apply refuses then cancellation/drain leaves no replay.",
+        "completion": "Canonical generated payload validates;owned exported document readback and imported review status verified after explicit retry. No backend/native picker/publication claim.",
+        "recovery": "Failed note holds Apply/import/export before payload/picker/file;byte export raises ValueError,never None. Collision/invalid/wrong-source refusal preserves files,draft/history;explicit retry only.",
+        "primary_action": "Apply Mask names final editor decision;tool choices and document actions remain separate;Help secondary.",
+        "action_placement": "Help beside intro;source protection/tool rows,canvas,mask/settings side panel and fixed result footer retained.",
+        "action_label_outcome": "Apply returns mask only;Import Saved Mask changes editor draft;Export Mask writes exact-source document,not generated image or changed source.",
+        "action_reason": "Unknown source remains protected until temporary Reveal;empty mask cannot Apply;valid drawn mask and exact source required.",
+        "secondary_distinction": "Ordinary drawing/history/feather/crop/zoom retain existing behavior;stock completion protects notes without blanket canvas lock.",
+        "keyboard_scaling": "F1,Find,full Help/reader scroll,Return at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing toolbar/side-panel density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real mask widget with generated96x64pixels,source_path=None,local unknown policy and forbidden global lookup. Native picker return injected to exact owned temporary paths. Component payload/document evidence,not actual source/backend/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual original entry/source/backend/native/package/novice and native picker evidence incomplete;existing toolbar/side-panel/Library density stays full-H/UI-06."
+      ]
+    },
+    {
+      "name": "dark-mask-apply",
+      "capture_pins": {
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-apply/01_failed_note_holds_intent.png": "80ae5500a9239997d17fc8f1d59017589a87bd7323bace465be8fcc50bb783c6",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-apply/02_deliberate_retry_ready.png": "ce374ca073a7af66b7c568fa0cb79afc2dee295d58c494ff3dfa9b38f550ad5e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Paint an editable area for one exact source and review mask/document decisions before returning to Remix.",
+        "terms": "Red/white editable,black protected;inward feather,crop context,exact-source document and Apply versus generation explained.",
+        "next_action": "Reveal generated source deliberately,paint/review mask,finish reading and explicitly Apply/import/export.",
+        "consequences": "Apply returns a source-bound payload;owned export writes a separate temporary document. Source bytes and independent parent draft remain unchanged;no generation.",
+        "progress": "Delayed local Help shows scope,Elapsed1s and unknown-total activity;Apply refuses then cancellation/drain leaves no replay.",
+        "completion": "Canonical generated payload validates;owned exported document readback and imported review status verified after explicit retry. No backend/native picker/publication claim.",
+        "recovery": "Failed note holds Apply/import/export before payload/picker/file;byte export raises ValueError,never None. Collision/invalid/wrong-source refusal preserves files,draft/history;explicit retry only.",
+        "primary_action": "Apply Mask names final editor decision;tool choices and document actions remain separate;Help secondary.",
+        "action_placement": "Help beside intro;source protection/tool rows,canvas,mask/settings side panel and fixed result footer retained.",
+        "action_label_outcome": "Apply returns mask only;Import Saved Mask changes editor draft;Export Mask writes exact-source document,not generated image or changed source.",
+        "action_reason": "Unknown source remains protected until temporary Reveal;empty mask cannot Apply;valid drawn mask and exact source required.",
+        "secondary_distinction": "Ordinary drawing/history/feather/crop/zoom retain existing behavior;stock completion protects notes without blanket canvas lock.",
+        "keyboard_scaling": "F1,Find,full Help/reader scroll,Return at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing toolbar/side-panel density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real mask widget with generated96x64pixels,source_path=None,local unknown policy and forbidden global lookup. Native picker return injected to exact owned temporary paths. Component payload/document evidence,not actual source/backend/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual original entry/source/backend/native/package/novice and native picker evidence incomplete;existing toolbar/side-panel/Library density stays full-H/UI-06."
+      ]
+    },
+    {
+      "name": "dark-mask-export",
+      "capture_pins": {
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-export/01_failed_note_holds_intent.png": "80ae5500a9239997d17fc8f1d59017589a87bd7323bace465be8fcc50bb783c6",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-export/02_deliberate_retry_ready.png": "d3d0b3c1765efcb1a59e132d594977549c0985efe8c4e4f8a6caf97cfd1e8fff",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-export/03_owned_export_readback.png": "8ec5061c2dcc43bfe6534f308689df36e27971f4b413513ff9b4fc2000d2de2e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Paint an editable area for one exact source and review mask/document decisions before returning to Remix.",
+        "terms": "Red/white editable,black protected;inward feather,crop context,exact-source document and Apply versus generation explained.",
+        "next_action": "Reveal generated source deliberately,paint/review mask,finish reading and explicitly Apply/import/export.",
+        "consequences": "Apply returns a source-bound payload;owned export writes a separate temporary document. Source bytes and independent parent draft remain unchanged;no generation.",
+        "progress": "Delayed local Help shows scope,Elapsed1s and unknown-total activity;Apply refuses then cancellation/drain leaves no replay.",
+        "completion": "Canonical generated payload validates;owned exported document readback and imported review status verified after explicit retry. No backend/native picker/publication claim.",
+        "recovery": "Failed note holds Apply/import/export before payload/picker/file;byte export raises ValueError,never None. Collision/invalid/wrong-source refusal preserves files,draft/history;explicit retry only.",
+        "primary_action": "Apply Mask names final editor decision;tool choices and document actions remain separate;Help secondary.",
+        "action_placement": "Help beside intro;source protection/tool rows,canvas,mask/settings side panel and fixed result footer retained.",
+        "action_label_outcome": "Apply returns mask only;Import Saved Mask changes editor draft;Export Mask writes exact-source document,not generated image or changed source.",
+        "action_reason": "Unknown source remains protected until temporary Reveal;empty mask cannot Apply;valid drawn mask and exact source required.",
+        "secondary_distinction": "Ordinary drawing/history/feather/crop/zoom retain existing behavior;stock completion protects notes without blanket canvas lock.",
+        "keyboard_scaling": "F1,Find,full Help/reader scroll,Return at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing toolbar/side-panel density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real mask widget with generated96x64pixels,source_path=None,local unknown policy and forbidden global lookup. Native picker return injected to exact owned temporary paths. Component payload/document evidence,not actual source/backend/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual original entry/source/backend/native/package/novice and native picker evidence incomplete;existing toolbar/side-panel/Library density stays full-H/UI-06."
+      ]
+    },
+    {
+      "name": "dark-mask-import",
+      "capture_pins": {
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-import/01_failed_note_holds_intent.png": "80ae5500a9239997d17fc8f1d59017589a87bd7323bace465be8fcc50bb783c6",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-import/02_deliberate_retry_ready.png": "9fe0c2f4f4ec1f1e98c9fd00ca893414478af731d1b5374cbb2ea1f95c7024c2",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-import/03_owned_import_review.png": "8d286e06182eaf290f5f616cc77127b6844e2dd09cb6779cea3a01cfbf9b067a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Paint an editable area for one exact source and review mask/document decisions before returning to Remix.",
+        "terms": "Red/white editable,black protected;inward feather,crop context,exact-source document and Apply versus generation explained.",
+        "next_action": "Reveal generated source deliberately,paint/review mask,finish reading and explicitly Apply/import/export.",
+        "consequences": "Apply returns a source-bound payload;owned export writes a separate temporary document. Source bytes and independent parent draft remain unchanged;no generation.",
+        "progress": "Delayed local Help shows scope,Elapsed1s and unknown-total activity;Apply refuses then cancellation/drain leaves no replay.",
+        "completion": "Canonical generated payload validates;owned exported document readback and imported review status verified after explicit retry. No backend/native picker/publication claim.",
+        "recovery": "Failed note holds Apply/import/export before payload/picker/file;byte export raises ValueError,never None. Collision/invalid/wrong-source refusal preserves files,draft/history;explicit retry only.",
+        "primary_action": "Apply Mask names final editor decision;tool choices and document actions remain separate;Help secondary.",
+        "action_placement": "Help beside intro;source protection/tool rows,canvas,mask/settings side panel and fixed result footer retained.",
+        "action_label_outcome": "Apply returns mask only;Import Saved Mask changes editor draft;Export Mask writes exact-source document,not generated image or changed source.",
+        "action_reason": "Unknown source remains protected until temporary Reveal;empty mask cannot Apply;valid drawn mask and exact source required.",
+        "secondary_distinction": "Ordinary drawing/history/feather/crop/zoom retain existing behavior;stock completion protects notes without blanket canvas lock.",
+        "keyboard_scaling": "F1,Find,full Help/reader scroll,Return at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing toolbar/side-panel density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real mask widget with generated96x64pixels,source_path=None,local unknown policy and forbidden global lookup. Native picker return injected to exact owned temporary paths. Component payload/document evidence,not actual source/backend/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual original entry/source/backend/native/package/novice and native picker evidence incomplete;existing toolbar/side-panel/Library density stays full-H/UI-06."
+      ]
+    },
+    {
+      "name": "dark-mask-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-search/01_waiting_search.png": "0ea65830d34bd02e2cf2e895094883c570e7d999f92333f076778dd94c877779",
+        ".tmp/lrn-full/g55a/visual01/captures/dark-mask-search/02_explicit_apply_ready.png": "ce374ca073a7af66b7c568fa0cb79afc2dee295d58c494ff3dfa9b38f550ad5e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Paint an editable area for one exact source and review mask/document decisions before returning to Remix.",
+        "terms": "Red/white editable,black protected;inward feather,crop context,exact-source document and Apply versus generation explained.",
+        "next_action": "Reveal generated source deliberately,paint/review mask,finish reading and explicitly Apply/import/export.",
+        "consequences": "Apply returns a source-bound payload;owned export writes a separate temporary document. Source bytes and independent parent draft remain unchanged;no generation.",
+        "progress": "Delayed local Help shows scope,Elapsed1s and unknown-total activity;Apply refuses then cancellation/drain leaves no replay.",
+        "completion": "Canonical generated payload validates;owned exported document readback and imported review status verified after explicit retry. No backend/native picker/publication claim.",
+        "recovery": "Failed note holds Apply/import/export before payload/picker/file;byte export raises ValueError,never None. Collision/invalid/wrong-source refusal preserves files,draft/history;explicit retry only.",
+        "primary_action": "Apply Mask names final editor decision;tool choices and document actions remain separate;Help secondary.",
+        "action_placement": "Help beside intro;source protection/tool rows,canvas,mask/settings side panel and fixed result footer retained.",
+        "action_label_outcome": "Apply returns mask only;Import Saved Mask changes editor draft;Export Mask writes exact-source document,not generated image or changed source.",
+        "action_reason": "Unknown source remains protected until temporary Reveal;empty mask cannot Apply;valid drawn mask and exact source required.",
+        "secondary_distinction": "Ordinary drawing/history/feather/crop/zoom retain existing behavior;stock completion protects notes without blanket canvas lock.",
+        "keyboard_scaling": "F1,Find,full Help/reader scroll,Return at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing toolbar/side-panel density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real mask widget with generated96x64pixels,source_path=None,local unknown policy and forbidden global lookup. Native picker return injected to exact owned temporary paths. Component payload/document evidence,not actual source/backend/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual original entry/source/backend/native/package/novice and native picker evidence incomplete;existing toolbar/side-panel/Library density stays full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-mask-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-guide/01_protected_generated_source.png": "283eef3016b4b51adfd2d7a740c516d4cba037eb04fecbabf988af8551edb99f",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-guide/02_authored_mask.png": "80e257c371459bec90498dd484898d03965f88a9475a7c58aeda9da536efa14e",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-guide/03_help_00.png": "e579f2772ad0518d9bc68a7cb4c050229be386f41d36d1eaf6e97320d2a9de99",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-guide/03_help_01.png": "0c887e9bdb5eaa9c0d81392d0e4b33eb97da7beb3a6c4f4c3ae26b9af6924d8b",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-guide/03_help_02.png": "291bc0d1468511c30edda87f41b54d727804a498d0e71e20ff6014bcbbc108aa",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-guide/03_help_03.png": "3bcadcb14c82a903ce301a0046d4060837f749427289fce8936efdeb74553bd3",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-guide/04_reader_00.png": "73b2ee64c827d32df88a2432ec0663c7c3ab3225eceaf5d6b1b0dd22f974aa61",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-guide/04_reader_01.png": "457247c2352027ce5c575235df14858c682003105bbc3b9f09ca6c066045f0c5",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-guide/04_reader_02.png": "ee3b3cd8d1f4973cb6d54e5838116b8fe3e510b6c494c072a3fb552a39c06997",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-guide/04_reader_03.png": "ace9f74ddb67ff435d783ad324c3441ef48813785095daa4fb27f172ca8e1e32",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-guide/04_reader_04.png": "54967088992b298cb97a1522eed95c238a23524d271c6bebfaa63b98bf8e81fa",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-guide/04_reader_05.png": "f3b0e89b72ba5e3edf49d54a2f98d1c66e1073c22c082e8dd3f059ea2981b8f7",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-guide/04_reader_06.png": "fb50a242560913493dd7acd2f37134615cd9d1c4d0e8589f2b99fd831477db55",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-guide/04_reader_07.png": "a05f588d8276ffd55286378a325f3d8546de0f29cf6a136fd590f9c464e066e7",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-guide/04_reader_08.png": "b39636a390eb4257fc70d0e33952c7a7a972ee498cb14a4b01168040b33de5ae",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-guide/05_reprotected_mask.png": "9143a7dad91fc37417f6a8eb790f1500dd73342a9b6d5269e88f7f1f63a86cb5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Paint an editable area for one exact source and review mask/document decisions before returning to Remix.",
+        "terms": "Red/white editable,black protected;inward feather,crop context,exact-source document and Apply versus generation explained.",
+        "next_action": "Reveal generated source deliberately,paint/review mask,finish reading and explicitly Apply/import/export.",
+        "consequences": "Apply returns a source-bound payload;owned export writes a separate temporary document. Source bytes and independent parent draft remain unchanged;no generation.",
+        "progress": "Delayed local Help shows scope,Elapsed1s and unknown-total activity;Apply refuses then cancellation/drain leaves no replay.",
+        "completion": "Canonical generated payload validates;owned exported document readback and imported review status verified after explicit retry. No backend/native picker/publication claim.",
+        "recovery": "Failed note holds Apply/import/export before payload/picker/file;byte export raises ValueError,never None. Collision/invalid/wrong-source refusal preserves files,draft/history;explicit retry only.",
+        "primary_action": "Apply Mask names final editor decision;tool choices and document actions remain separate;Help secondary.",
+        "action_placement": "Help beside intro;source protection/tool rows,canvas,mask/settings side panel and fixed result footer retained.",
+        "action_label_outcome": "Apply returns mask only;Import Saved Mask changes editor draft;Export Mask writes exact-source document,not generated image or changed source.",
+        "action_reason": "Unknown source remains protected until temporary Reveal;empty mask cannot Apply;valid drawn mask and exact source required.",
+        "secondary_distinction": "Ordinary drawing/history/feather/crop/zoom retain existing behavior;stock completion protects notes without blanket canvas lock.",
+        "keyboard_scaling": "F1,Find,full Help/reader scroll,Return at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing toolbar/side-panel density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real mask widget with generated96x64pixels,source_path=None,local unknown policy and forbidden global lookup. Native picker return injected to exact owned temporary paths. Component payload/document evidence,not actual source/backend/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual original entry/source/backend/native/package/novice and native picker evidence incomplete;existing toolbar/side-panel/Library density stays full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-mask-apply",
+      "capture_pins": {
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-apply/01_failed_note_holds_intent.png": "cdadfc54f820b7dc23dd3687e2c5f822ed3b6ea27c33c17999a94f589d8e5b52",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-apply/02_deliberate_retry_ready.png": "779eb257c2905e2ed80b55de8752c424539762174b89ec583f76c8544232920e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Paint an editable area for one exact source and review mask/document decisions before returning to Remix.",
+        "terms": "Red/white editable,black protected;inward feather,crop context,exact-source document and Apply versus generation explained.",
+        "next_action": "Reveal generated source deliberately,paint/review mask,finish reading and explicitly Apply/import/export.",
+        "consequences": "Apply returns a source-bound payload;owned export writes a separate temporary document. Source bytes and independent parent draft remain unchanged;no generation.",
+        "progress": "Delayed local Help shows scope,Elapsed1s and unknown-total activity;Apply refuses then cancellation/drain leaves no replay.",
+        "completion": "Canonical generated payload validates;owned exported document readback and imported review status verified after explicit retry. No backend/native picker/publication claim.",
+        "recovery": "Failed note holds Apply/import/export before payload/picker/file;byte export raises ValueError,never None. Collision/invalid/wrong-source refusal preserves files,draft/history;explicit retry only.",
+        "primary_action": "Apply Mask names final editor decision;tool choices and document actions remain separate;Help secondary.",
+        "action_placement": "Help beside intro;source protection/tool rows,canvas,mask/settings side panel and fixed result footer retained.",
+        "action_label_outcome": "Apply returns mask only;Import Saved Mask changes editor draft;Export Mask writes exact-source document,not generated image or changed source.",
+        "action_reason": "Unknown source remains protected until temporary Reveal;empty mask cannot Apply;valid drawn mask and exact source required.",
+        "secondary_distinction": "Ordinary drawing/history/feather/crop/zoom retain existing behavior;stock completion protects notes without blanket canvas lock.",
+        "keyboard_scaling": "F1,Find,full Help/reader scroll,Return at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing toolbar/side-panel density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real mask widget with generated96x64pixels,source_path=None,local unknown policy and forbidden global lookup. Native picker return injected to exact owned temporary paths. Component payload/document evidence,not actual source/backend/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual original entry/source/backend/native/package/novice and native picker evidence incomplete;existing toolbar/side-panel/Library density stays full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-mask-export",
+      "capture_pins": {
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-export/01_failed_note_holds_intent.png": "cdadfc54f820b7dc23dd3687e2c5f822ed3b6ea27c33c17999a94f589d8e5b52",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-export/02_deliberate_retry_ready.png": "7f9f709796cb6309bb04ca99d3c1dda28f2b0ec8c68bbd7db89971917c633457",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-export/03_owned_export_readback.png": "219e02b095962f3e64deef669a0f6a9f7c600e4e179124d1eaf1e42137af5bb0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Paint an editable area for one exact source and review mask/document decisions before returning to Remix.",
+        "terms": "Red/white editable,black protected;inward feather,crop context,exact-source document and Apply versus generation explained.",
+        "next_action": "Reveal generated source deliberately,paint/review mask,finish reading and explicitly Apply/import/export.",
+        "consequences": "Apply returns a source-bound payload;owned export writes a separate temporary document. Source bytes and independent parent draft remain unchanged;no generation.",
+        "progress": "Delayed local Help shows scope,Elapsed1s and unknown-total activity;Apply refuses then cancellation/drain leaves no replay.",
+        "completion": "Canonical generated payload validates;owned exported document readback and imported review status verified after explicit retry. No backend/native picker/publication claim.",
+        "recovery": "Failed note holds Apply/import/export before payload/picker/file;byte export raises ValueError,never None. Collision/invalid/wrong-source refusal preserves files,draft/history;explicit retry only.",
+        "primary_action": "Apply Mask names final editor decision;tool choices and document actions remain separate;Help secondary.",
+        "action_placement": "Help beside intro;source protection/tool rows,canvas,mask/settings side panel and fixed result footer retained.",
+        "action_label_outcome": "Apply returns mask only;Import Saved Mask changes editor draft;Export Mask writes exact-source document,not generated image or changed source.",
+        "action_reason": "Unknown source remains protected until temporary Reveal;empty mask cannot Apply;valid drawn mask and exact source required.",
+        "secondary_distinction": "Ordinary drawing/history/feather/crop/zoom retain existing behavior;stock completion protects notes without blanket canvas lock.",
+        "keyboard_scaling": "F1,Find,full Help/reader scroll,Return at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing toolbar/side-panel density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real mask widget with generated96x64pixels,source_path=None,local unknown policy and forbidden global lookup. Native picker return injected to exact owned temporary paths. Component payload/document evidence,not actual source/backend/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual original entry/source/backend/native/package/novice and native picker evidence incomplete;existing toolbar/side-panel/Library density stays full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-mask-import",
+      "capture_pins": {
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-import/01_failed_note_holds_intent.png": "cdadfc54f820b7dc23dd3687e2c5f822ed3b6ea27c33c17999a94f589d8e5b52",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-import/02_deliberate_retry_ready.png": "3ca7d1ee935d8cb7a4e7431fc498c285cb5cf230b7bb51d2cc027c1dcd937456",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-import/03_owned_import_review.png": "7a256a83475e9b7d1143ab5691c3f4664e57b4c966562210b1110a269ec075c0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Paint an editable area for one exact source and review mask/document decisions before returning to Remix.",
+        "terms": "Red/white editable,black protected;inward feather,crop context,exact-source document and Apply versus generation explained.",
+        "next_action": "Reveal generated source deliberately,paint/review mask,finish reading and explicitly Apply/import/export.",
+        "consequences": "Apply returns a source-bound payload;owned export writes a separate temporary document. Source bytes and independent parent draft remain unchanged;no generation.",
+        "progress": "Delayed local Help shows scope,Elapsed1s and unknown-total activity;Apply refuses then cancellation/drain leaves no replay.",
+        "completion": "Canonical generated payload validates;owned exported document readback and imported review status verified after explicit retry. No backend/native picker/publication claim.",
+        "recovery": "Failed note holds Apply/import/export before payload/picker/file;byte export raises ValueError,never None. Collision/invalid/wrong-source refusal preserves files,draft/history;explicit retry only.",
+        "primary_action": "Apply Mask names final editor decision;tool choices and document actions remain separate;Help secondary.",
+        "action_placement": "Help beside intro;source protection/tool rows,canvas,mask/settings side panel and fixed result footer retained.",
+        "action_label_outcome": "Apply returns mask only;Import Saved Mask changes editor draft;Export Mask writes exact-source document,not generated image or changed source.",
+        "action_reason": "Unknown source remains protected until temporary Reveal;empty mask cannot Apply;valid drawn mask and exact source required.",
+        "secondary_distinction": "Ordinary drawing/history/feather/crop/zoom retain existing behavior;stock completion protects notes without blanket canvas lock.",
+        "keyboard_scaling": "F1,Find,full Help/reader scroll,Return at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing toolbar/side-panel density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real mask widget with generated96x64pixels,source_path=None,local unknown policy and forbidden global lookup. Native picker return injected to exact owned temporary paths. Component payload/document evidence,not actual source/backend/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual original entry/source/backend/native/package/novice and native picker evidence incomplete;existing toolbar/side-panel/Library density stays full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-mask-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-search/01_waiting_search.png": "81d9bbd5c56ae451a1772f23093aa24399ceba43805005528bbdd89a407d8afe",
+        ".tmp/lrn-full/g55a/visual01/captures/light-mask-search/02_explicit_apply_ready.png": "779eb257c2905e2ed80b55de8752c424539762174b89ec583f76c8544232920e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Paint an editable area for one exact source and review mask/document decisions before returning to Remix.",
+        "terms": "Red/white editable,black protected;inward feather,crop context,exact-source document and Apply versus generation explained.",
+        "next_action": "Reveal generated source deliberately,paint/review mask,finish reading and explicitly Apply/import/export.",
+        "consequences": "Apply returns a source-bound payload;owned export writes a separate temporary document. Source bytes and independent parent draft remain unchanged;no generation.",
+        "progress": "Delayed local Help shows scope,Elapsed1s and unknown-total activity;Apply refuses then cancellation/drain leaves no replay.",
+        "completion": "Canonical generated payload validates;owned exported document readback and imported review status verified after explicit retry. No backend/native picker/publication claim.",
+        "recovery": "Failed note holds Apply/import/export before payload/picker/file;byte export raises ValueError,never None. Collision/invalid/wrong-source refusal preserves files,draft/history;explicit retry only.",
+        "primary_action": "Apply Mask names final editor decision;tool choices and document actions remain separate;Help secondary.",
+        "action_placement": "Help beside intro;source protection/tool rows,canvas,mask/settings side panel and fixed result footer retained.",
+        "action_label_outcome": "Apply returns mask only;Import Saved Mask changes editor draft;Export Mask writes exact-source document,not generated image or changed source.",
+        "action_reason": "Unknown source remains protected until temporary Reveal;empty mask cannot Apply;valid drawn mask and exact source required.",
+        "secondary_distinction": "Ordinary drawing/history/feather/crop/zoom retain existing behavior;stock completion protects notes without blanket canvas lock.",
+        "keyboard_scaling": "F1,Find,full Help/reader scroll,Return at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "One secondary Help fits. Existing toolbar/side-panel density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real mask widget with generated96x64pixels,source_path=None,local unknown policy and forbidden global lookup. Native picker return injected to exact owned temporary paths. Component payload/document evidence,not actual source/backend/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual original entry/source/backend/native/package/novice and native picker evidence incomplete;existing toolbar/side-panel/Library density stays full-H/UI-06."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-mask-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Held Help worker with local scope,Elapsed1s and active unknown-total bar;Apply refuses,cancel/drain,no replay,explicit Apply returns valid generated payload.",
+      "phase_scope_before_wait": "Search local Help/All local guides published before wait.",
+      "elapsed_evidence": "1100ms hold with monotonic Elapsed1s assertion.",
+      "activity_evidence": "Existing active indeterminate indicator;no invented total.",
+      "responsiveness": "tests/test_learning_remix_mask_ui.py::test_delayed_mask_help_search_holds_apply_without_replay",
+      "cancellation": "tests/test_learning_remix_mask_ui.py::test_delayed_mask_help_search_holds_apply_without_replay",
+      "failure_retry": "tests/test_learning_remix_mask_ui.py::test_delayed_mask_help_search_holds_apply_without_replay",
+      "completion": "tests/test_learning_remix_mask_ui.py::test_delayed_mask_help_search_holds_apply_without_replay"
+    },
+    {
+      "name": "light-mask-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Held Help worker with local scope,Elapsed1s and active unknown-total bar;Apply refuses,cancel/drain,no replay,explicit Apply returns valid generated payload.",
+      "phase_scope_before_wait": "Search local Help/All local guides published before wait.",
+      "elapsed_evidence": "1100ms hold with monotonic Elapsed1s assertion.",
+      "activity_evidence": "Existing active indeterminate indicator;no invented total.",
+      "responsiveness": "tests/test_learning_remix_mask_ui.py::test_delayed_mask_help_search_holds_apply_without_replay",
+      "cancellation": "tests/test_learning_remix_mask_ui.py::test_delayed_mask_help_search_holds_apply_without_replay",
+      "failure_retry": "tests/test_learning_remix_mask_ui.py::test_delayed_mask_help_search_holds_apply_without_replay",
+      "completion": "tests/test_learning_remix_mask_ui.py::test_delayed_mask_help_search_holds_apply_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Original Generate/Remix entry,native/package/hardware/global recovery,independent novice/font/accessibility",
+    "Actual user source/mask acquisition,model/backend execution/output quality and real native file-picker interaction",
+    "Full parent publication/application/generation and actual private-source qualification;generated pixels/temp documents only"
+  ],
+  "unique_focused_cases": 74,
+  "retained_files": {
+    ".tmp/lrn-full/g55a/frozen.json": "af036aacb716a8a2233613e58d4c1e2af9a84cfc35899347638417b7755f0e0d",
+    ".tmp/lrn-full/g55a/constructor-admission.xml": "92351ce2844847155907479cd5d1d28804c75d4f726061610e6c91741d19284c",
+    ".tmp/lrn-full/g55a/focused-01.xml": "e34c7a0981b30bbf7bbee26dad7a39c9609729d5f06c1809f850e4dceae57fad",
+    ".tmp/lrn-full/g55a/final-focused.xml": "7f2dde402965dbaa2d938e7b16943c5e3146d88c79727253bce42394f0d3e347",
+    ".tmp/lrn-full/g55a/source-proof.json": "d84ab63abccf6d2019ab7f0df5241d54349cb271fd0c85c2c19a16abd738d4c3",
+    ".tmp/lrn-full/g55a/recovery.json": "883d709855bcb4b5c929b75f08ab5400853f94ae4160b40469376f064219db07",
+    ".tmp/lrn-full/g55a/visual01/RESULT.json": "7ac12e88711a478d05b4874daa127837d7572a5e6141e7687561d5fae9beb8ed"
+  },
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "existing evidence limitation",
+      "screen": "Mask editor generated source/side panel and shared Library",
+      "evidence": "All52captures inspected in nine contact sheets. Exact guide readable;Help fits intro;tool and side-panel density retained. Library preview remains short with full reader separate.",
+      "disposition": "No new owned defect observed. Retain full parent/default/independent novice and shared Library review limits;no canvas/protection/layout rewrite."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g55a/execution.json": "3326746d439187a1b82b2cc675aabeb1f3cb5ffca2a3056f9c863fbd971356ff"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "52captures/10Windows cases inspected;74unique focused passes. Exact frozen guide/five preflights and stock completion source-verified. Generated drawing/protection/payload and owned temporary documents roundtrip/refusal/readback verified;notes/search no replay. Full actual source/backend/native/package/novice/native picker acceptance incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/g55a/visual01/RESULT.json": "7ac12e88711a478d05b4874daa127837d7572a5e6141e7687561d5fae9beb8ed"
+    },
+    "reviewed_pins_sha256": "43b27824b86e3439420bb3ade889bac3979d83ac090262cd94a8862cde081c67"
+  }
+}

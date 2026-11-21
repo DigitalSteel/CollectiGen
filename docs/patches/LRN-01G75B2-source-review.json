@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "journey_id": "history-review-completion",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Physical drain and consumer handoff tested with bounded memory work;full history operation latency and elapsed feedback remain unqualified.",
+  "untested_states": [
+    "Full exact selected-image and typed history guidance/reading C1/C2",
+    "Actual history IO,saved-state/recovery,real entry,native/package/clean composition,scale/accessibility and independent novice acceptance"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Original empty typed History & Versions retained-result attention",
+      "severity": "C2 owned follow-through",
+      "finding": "Exact domains remain separate and existing controls remain in place;dense history hierarchy and missing exact Help stay C1/C2 scope. Review required is an attention hold,not recovery qualification."
+    },
+    {
+      "screen": "B2 synthetic task fixtures",
+      "severity": "Test-only correction",
+      "finding": "tests-1.txt,diagnostic-1.txt,tests-2.txt retain synthetic fixture failures. Fixed missing member page total,pytest fixture injection and synchronous-return helper selecting original attempt instead of newer child. No same-input retry accepted as a repair."
+    }
+  ],
+  "source_pins": {
+    "qt_app/history_domain_panel.py": "fb1338590bd0309cf10f1f3a10176ab9a9c2f60a42a6f60f24d31011af0af37b",
+    "qt_app/collection_history_panel.py": "e5b7613b508eb869f044f7570c5737ceb4fc8545834487f2591a14636f4110cf",
+    "qt_app/history_workspace_dialog.py": "907f958d6162fa696e6dd5c9fcf673eb0378c96b2633d40d3b7a9bda0844d594",
+    "qt_app/history_task_lifetime.py": "b81b77917dda0784294b1654682bb6216d1a8081a3dd895d660ccb302823ec74",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "tests/test_learning_typed_history_lifetime_ui.py": "100ada22a3e8c24dcfceb1cd1a1e40b50666de0aac79b09592f5b543d05db94b",
+    "tests/test_learning_history_completion_ui.py": "5811bcf7e78a7675918806d46ff9c9ffe29b9354e69a58ff8661f78f2c3ea9bd",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_guided_review_completion_ui.py": "d7011adea114ca33de317f9402db4d00dbcdf2ada0735baea75afc17667f011b",
+    "core/collection_history_browser.py": "121f1c06cf9072ba06d76b63c88bb21bdd939e68bd29d59a3783dd15de1090ac",
+    "core/organization_history_browser.py": "8d3a555fb636fa97177ab847560af61b44dc74742415089fa5722f5bfb5df52f"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g75b2/captures-final/typed-history-organization/light-retained-result.png": "e4466174302bd716e2b2730ee4b780c7c20604d9b4f0b71f1119ee2dfcfbc72a",
+    ".tmp/lrn-full/g75b2/captures-final/typed-history-organization/dark-retained-result.png": "f168eb8581ae4a99b7a7260ba74bbac031e3aa3d0f3f9b2d8dddd421b32bf04a",
+    ".tmp/lrn-full/g75b2/captures-final/typed-history-collection/light-retained-result.png": "24e48102b09abe06528b778aad682a5c9fcb61643ba15a1eaa202dc8c035814a",
+    ".tmp/lrn-full/g75b2/captures-final/typed-history-collection/dark-retained-result.png": "c598268b6b06d0bf1bc4760f1136c6082c301b883da3aa9a55afc2e55d631718"
+  },
+  "states": [
+    {
+      "name": "Original empty image history with memory worker finishing,synthetic returned row and retained-result attention in both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g75b2/captures-final/typed-history-organization/light-retained-result.png": "e4466174302bd716e2b2730ee4b780c7c20604d9b4f0b71f1119ee2dfcfbc72a",
+        ".tmp/lrn-full/g75b2/captures-final/typed-history-organization/dark-retained-result.png": "f168eb8581ae4a99b7a7260ba74bbac031e3aa3d0f3f9b2d8dddd421b32bf04a",
+        ".tmp/lrn-full/g75b2/captures-final/typed-history-collection/light-retained-result.png": "24e48102b09abe06528b778aad682a5c9fcb61643ba15a1eaa202dc8c035814a",
+        ".tmp/lrn-full/g75b2/captures-final/typed-history-collection/dark-retained-result.png": "c598268b6b06d0bf1bc4760f1136c6082c301b883da3aa9a55afc2e55d631718"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Four1540x930original empty typed workspace frames,light/dark;synthetic retained result only.",
+      "answers": {
+        "purpose": "Keep original typed-domain history result and consumer owned.",
+        "terms": "Terminal notification differs from physical completion;retained result is not a promise of restoration or rollback.",
+        "next_action": "Wait for original work;retained-result attention requires review before repeating the action.",
+        "consequences": "Cancellation preserves returned facts. No actual history operation is executed by these component actors.",
+        "progress": "Existing footer shows working,finishing original worker,and determinate Review required for completed attention holds.",
+        "completion": "Consume once after original scope drain;Collection version selection may start its original member load while workspace remains busy.",
+        "recovery": "Raw receipt and original context persist before rendering. Writer uncertainty and presentation failure hold against replay;full recovery UI remains unqualified.",
+        "primary_action": "Original Reload History and reviewed restore controls retain their homes;no new write action.",
+        "action_placement": "Existing history tables,comparison choices and fixed status/footer unchanged.",
+        "action_label_outcome": "Cancel requests cooperative stop;Review required describes a retained result needing attention,not success.",
+        "action_reason": "Keep reviewed saved-state evidence and independent worker ownership through delayed delivery.",
+        "secondary_distinction": "Cancellation is disabled after completed-result attention;Close cannot abandon a known held owner.",
+        "keyboard_scaling": "All7parent results blocked during consumer phase. Four1540x930light/dark source frames;populated/native/accessibility acceptance remains open.",
+        "visual_clutter": "No new control group or layout;existing typed history hierarchy and Help remain C2 work."
+      },
+      "first_run_semantics": "Synthetic retained-result attention only. No actual saved-history entry,decision,restore or recovery route qualified.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source lifecycle heuristic reviewer",
+    "finding": "96distinct latest cases and4reviewed source frames establish bounded B2 integration only. Whole history/LRN remains incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G75B2-source-evidence.json": "ef54f17ce3c348e1f97e71f3f86da8b38bd1ed4b858798d5c74fe1fe7586213b"
+    },
+    "reviewed_pins_sha256": "091775dd75ad53d6ed46e080f27f0208de4bda6f99509dc0c938bf295ba317aa"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g75b2/execution.json": "47ad37db4af6eb03fd82ae9cc0e2d7697093c7c5cfe8e103fedabb3befe3e1fe"
+  }
+}

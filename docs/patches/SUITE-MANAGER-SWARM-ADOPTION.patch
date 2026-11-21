@@ -1,0 +1,144 @@
+--- a/core/swarm_runtime.py
++++ b/core/swarm_runtime.py
+@@ -19,5 +19,6 @@
+ from .external_write_transaction import file_fingerprint, write_verified_json
+ from .generation_execution import SwarmCompatibilityError, SwarmLocalAdapter
+-from .generation_transport import LocalTransport, local_endpoint
++from .generation_transport import LocalTransport, local_endpoint, strict_json
++from .training_source_io import read_stable_training_source
+ from .swarm_companion_inventory import review_companion_inventory
+ from .paths import SWARM_RUNTIME_PATH
+@@ -29,4 +30,5 @@
+ 
+ SCHEMA_VERSION = 1
++_MAX_RECORD_BYTES = 1024 * 1024
+ DEFAULT_ENDPOINT = "http://127.0.0.1:7801"
+ SWARM_SOURCE = "https://github.com/mcmonkeyprojects/SwarmUI.git"
+@@ -187,8 +189,9 @@
+     def _load(self) -> tuple[dict[str, Any], str]:
+         try:
+-            payload = json.loads(self.record_path.read_text(encoding="utf-8"))
++            raw, _ = read_stable_training_source(self.record_path, max_bytes=_MAX_RECORD_BYTES)
++            payload = strict_json(raw.decode("utf-8"))
+         except FileNotFoundError:
+             return {}, ""
+-        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
++        except (OSError, ValueError, RuntimeError) as exc:
+             return {}, f"The saved SwarmUI connection could not be read: {_safe_message(exc)}"
+         if not isinstance(payload, dict) or payload.get("schema_version") != SCHEMA_VERSION:
+--- a/qt_app/swarm_runtime_widget.py
++++ b/qt_app/swarm_runtime_widget.py
+@@ -25,7 +25,8 @@
+     return_requested = Signal()
+ 
+-    def __init__(self, settings, parent=None, *, manager=None):
++    def __init__(self, settings, parent=None, *, manager=None, adoption_only=False):
+         super().__init__("Local Generation (SwarmUI)", parent)
+         self.settings = settings
++        self.adoption_only = adoption_only
+         self.manager = manager or SwarmRuntimeManager()
+         self.pool = QThreadPool.globalInstance()
+@@ -220,6 +221,12 @@
+         tasks.addWidget(self.task_stack, 1)
+         layout.addLayout(tasks, 1)
++        if adoption_only:
++            intro.setText("Review an existing local installation and save its connection for Manager.")
++            connect_note.setText("This checks the selected installation files. Generate stays in planning mode.")
++            self.task_nav.hide()
++            self.install_button.hide()
++            self.review_installation_button.hide()
+         snapshot = self.refresh_snapshot()
+-        self.select_task("run" if snapshot.configured else "connect")
++        self.select_task("run" if snapshot.configured and not adoption_only else "connect")
+ 
+     def select_task(self, task: str) -> None:
+@@ -228,5 +235,5 @@
+         if index is None:
+             raise ValueError("Choose a Local Generation setup task.")
+-        self.task_nav.setCurrentRow(index)
++        self.task_nav.setCurrentRow(0 if self.adoption_only else index)
+ 
+     def select_default_task(self) -> None:
+@@ -412,4 +419,9 @@
+         if self._task is not None:
+             self._set_busy(True)
++        if self.adoption_only and snapshot.ownership:
++            self.state_label.setText(f"Saved for Manager: {snapshot.endpoint}")
++            detail = "The running generator has not been checked. Generate remains in planning mode."
++            self.state_detail.setText(detail)
++            self.state_detail.setAccessibleName(detail)
+         self.status_changed.emit(snapshot)
+         return snapshot
+@@ -432,5 +444,5 @@
+         self._run(
+             "Inspecting the selected SwarmUI…",
+-            lambda: self.manager.inspect_existing(root, endpoint),
++            lambda: self.manager.inspect_existing(root, endpoint, probe=not self.adoption_only),
+             self._confirm_existing,
+         )
+@@ -462,4 +474,10 @@
+             "which folders were added or removed. Activation and extension file changes remain unverified."
+         )
++        if self.adoption_only:
++            details = (
++                f"Folder: {inspection.install_root}\nEndpoint: {inspection.endpoint}\n\n"
++                "Save this installation for Manager. This does not check the running server "
++                "or enable generation. Your models, outputs and SwarmUI settings are unchanged."
++            )
+         if inspection.issue:
+             details += "\n\nCurrent issue: " + inspection.issue
+--- a/suite_core/manager/window.py
++++ b/suite_core/manager/window.py
+@@ -566,4 +566,5 @@
+                 ("Create Generation Setup…", self.create_generation_setup),
+                 ("Use Saved Setup…", self.use_saved_generation_setup),
++                ("Review Generator Connection…", self.review_generator_connection),
+             ):
+                 button = compact_action(QPushButton(label))
+@@ -1367,4 +1368,46 @@
+                 dialog.deleteLater()
+ 
++        def review_generator_connection(self):
++            state = self.generation_state()
++            if state is None or self._generation_setup_dialog is not None:
++                return
++            from core.paths import SWARM_RUNTIME_PATH
++            from core.swarm_runtime import SwarmRuntimeManager
++            from core.training_source_io import _assert_unredirected
++            from qt_app.swarm_runtime_widget import SwarmRuntimeWidget
++
++            record_path = state.generation_data_root / SWARM_RUNTIME_PATH.name
++            try:
++                _assert_unredirected(record_path)
++            except (OSError, RuntimeError):
++                self.statusBar().showMessage("Manager's generator connection path is unavailable.", 12000)
++                return
++
++            class ConnectionDialog(QDialog):
++                def reject(dialog):
++                    if dialog.review._task is None:
++                        super().reject()
++                    else:
++                        dialog.review.state_detail.setText("Wait for the current connection check or save to finish.")
++
++                def closeEvent(dialog, event):
++                    if dialog.review._task is not None:
++                        event.ignore()
++                        dialog.reject()
++                    else:
++                        super().closeEvent(event)
++
++            dialog = ConnectionDialog(self)
++            dialog.setWindowTitle("Review Generator Connection")
++            layout = QVBoxLayout(dialog)
++            dialog.review = SwarmRuntimeWidget(
++                None, dialog, manager=SwarmRuntimeManager(record_path), adoption_only=True,
++            )
++            layout.addWidget(dialog.review)
++            buttons = QDialogButtonBox(QDialogButtonBox.Close)
++            buttons.rejected.connect(dialog.reject)
++            layout.addWidget(buttons)
++            self.run_generation_setup_dialog(dialog)
++
+         def create_generation_setup(self):
+             state = self.generation_state()

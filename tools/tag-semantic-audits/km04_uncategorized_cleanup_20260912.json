@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_uncategorized_cleanup_20260912",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-09-12T19:00:00+00:00",
+  "research_source": {
+    "name": "Reviewed System Knowledge organization and exact alternate names",
+    "version": "2026-09-12"
+  },
+  "selection": {
+    "description": "67 existing category placements, four reusable additions, and three exact aliases from the approved local cleanup. Source Year differs from depicted time. Existing category/alias decisions are updated in their original authoritative cohorts. Eight unresolved local fragments or composite descriptions remain private review records and are excluded from default additions. No observations, image references or private source context is promoted. Keyboard, mouse and o-ring-swimsuit names already resolve to existing default identities; the extra metallic-luster typo donor uses explicit identity reconciliation.",
+    "existing_category_count": 67,
+    "reusable_addition_count": 4,
+    "alias_review_count": 3,
+    "local_review_exclusion_count": 8
+  },
+  "decisions": [
+    {
+      "tag": "high-waist",
+      "id": "high-waist",
+      "add": true,
+      "category": "apparel_modifiers",
+      "notes": "A garment-construction detail: its waistband or waistline sits high on the torso relative to the usual position for that garment. The garment type remains unspecified. Prefer the exact high-waist pants, shorts, skirt or other reviewed garment when known; this detail does not imply a particular body shape, exposed skin, or a high-leg opening.",
+      "research_basis": {
+        "kind": "reviewed_local_concept",
+        "name": "Maintainer-requested uncategorized vocabulary review",
+        "version": "2026-09-12",
+        "summary": "Reviewed exact reusable wording and existing semantic definitions for organization, preserving distinct meanings and consumer authority; no per-image evidence used."
+      }
+    },
+    {
+      "tag": "oversaturated",
+      "id": "oversaturated",
+      "add": true,
+      "category": "color_theme",
+      "notes": "An image-level color treatment with excessively intense chroma relative to a natural or intended appearance. Keep distinct from the broader saturated Tag, which need not imply excess. Color variety, isolated vivid accents, brightness, contrast, and exposure alone do not establish this treatment; whether it is undesirable depends on the intended style.",
+      "research_basis": {
+        "kind": "reviewed_local_concept",
+        "name": "Maintainer-requested uncategorized vocabulary review",
+        "version": "2026-09-12",
+        "summary": "Reviewed exact reusable wording and existing semantic definitions for organization, preserving distinct meanings and consumer authority; no per-image evidence used."
+      }
+    },
+    {
+      "tag": "thick hair",
+      "id": "thick_hair",
+      "add": true,
+      "category": "appearance_hair",
+      "notes": "Hair with visibly substantial density or volume. The wording does not specify individual strand diameter, length, curl, style, species, or identity. Use it only for the supported visible fullness of hair; long hair, thick eyebrows, a single thick braid, and hair enlarged solely by perspective are separate meanings.",
+      "research_basis": {
+        "kind": "reviewed_local_concept",
+        "name": "Maintainer-requested uncategorized vocabulary review",
+        "version": "2026-09-12",
+        "summary": "Reviewed exact reusable wording and existing semantic definitions for organization, preserving distinct meanings and consumer authority; no per-image evidence used."
+      }
+    },
+    {
+      "tag": "wearing a purple crop top",
+      "id": "wearing_a_purple_crop_top",
+      "add": true,
+      "category": "crop_top",
+      "notes": "A purple crop top is worn: a short upper-body garment whose visible fabric is purple. Preserve the attached garment/color meaning; this is not equivalent to crop top alone, purple alone, or purple shirt of unspecified length. Do not infer the wearer identity, pose, other garments, or nudity.",
+      "research_basis": {
+        "kind": "reviewed_local_concept",
+        "name": "Maintainer-requested uncategorized vocabulary review",
+        "version": "2026-09-12",
+        "summary": "Reviewed exact reusable wording and existing semantic definitions for organization, preserving distinct meanings and consumer authority; no per-image evidence used."
+      }
+    }
+  ],
+  "identity_reviews": [
+    {
+      "tags": [
+        "metalic luster",
+        "metallic luster"
+      ],
+      "decision": "merge_candidate",
+      "reason": "The separate misspelled surface-finish identity denotes the existing exact metallic luster concept; preserve the donor spelling and stable-ID redirect through the reviewed merge compiler."
+    }
+  ]
+}

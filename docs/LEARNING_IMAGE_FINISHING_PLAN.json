@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G53",
+  "phase": "Plan",
+  "status": "complete",
+  "evaluated_ref": "518638a882c4ccac6f64aa77d10d65b3fb7a2247",
+  "evidence_level": "static_source_only",
+  "source_pins": {
+    "qt_app/generation_finishing_dialog.py": "2b4dffc08f4a98d580b4e3a2d1c4380c939ff97c1dd68970147ecfec8ae898ac",
+    "core/generation_finishing.py": "6ef1428007a8419c3d9f999c6ef5979b1dfab84202f5257012cc417619353fa1",
+    "tests/test_generation_finishing_ui.py": "6fb6c8678d1f4b1cff8690c18b5d1d26455fa67606c2bf82a11f4ac6cdfbbbd9",
+    "qt_app/generation_dialog.py": "4b4483a919a3c9f104133157b24bf569c1707f7116d0ebf10187f5d5f3f4da2c",
+    "qt_app/generation_experiment_dialog.py": "2c96f213b6d88feb251caee34b1faf39d9fb651054a0db15223319d015c21aa0",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/learning_help_search.py": "24b67bc4251dd0d13bbc85408d33dd3310b9793d1632eecfc8e30484f655d086",
+    "resources/learning/bundled_topics.json": "046e4e8b962a0ca00ddc88645501e8cf8d9fa728efe8e4f4cc465955934636aa",
+    "docs/LEARNING_CONTEXT_CURRENT_RECONCILIATION.json": "69ac98613ebd4c3f9fac64b4860992a871c07def75007abdf1a289537f15ac64"
+  },
+  "clean_head_inputs": [
+    "qt_app/generation_finishing_dialog.py",
+    "core/generation_finishing.py",
+    "tests/test_generation_finishing_ui.py",
+    "qt_app/generation_dialog.py",
+    "qt_app/generation_experiment_dialog.py",
+    "qt_app/dialog_lifetime.py"
+  ],
+  "selection": {
+    "parent": "LRN-01G unfinished contextual coverage",
+    "role": "qt_app.generation_finishing_dialog.GenerationFinishingDialog",
+    "ownership": "Current chat remains owner of LRN source work;refreshed app inventory lists no other active repo chat;no messages or takeover. G16/G31 holds preserved.",
+    "previous_progress": "G52A committed518638a8;82focused passes/51reviewed captures/33source recovery;full LRN not accepted.",
+    "blocked_candidates": {
+      "C3A": "explicit execution hold;no probes or Root/Reader trials;fixtures untouched",
+      "G16/G31": "unresolved owner/lifetime holds",
+      "previous full acceptance": "original-entry/native/package/real service/coordinator/novice criteria missing;independent source coverage remains available",
+      "RunAI/category": "retained source-admission restrictions"
+    }
+  },
+  "reuse": {
+    "guide_gap": "Generic image request/alternatives guidance does not cover exact-aspect resize versus separate Remix,protected previews,source-bound saved version recovery or terminal note retention. One exact guide needed.",
+    "components": "Stock ContextHelpButton/section_help/Library/Find/Return and LearningOwnerDialog.done;existing timer/closing flags and Close Finishing control. No custom close framework.",
+    "source": "Canonical core/generation_finishing.py owns exact receipt/source checks,recipe,DerivativeStore publication,verification and bounded discovery;all unchanged."
+  },
+  "frozen_child": "LRN-01G53A",
+  "named_boundaries": {
+    "inspect_winner": 294,
+    "preview_finish": 356,
+    "load_saved_versions": 369,
+    "preview_original_image": 408,
+    "preview_saved_image": 411,
+    "create_version": 419,
+    "send_to_ingest": 439,
+    "refine_winner": 450,
+    "closeEvent": 489
+  },
+  "terminal_close": {
+    "reason": "Current _advance_close marks finished and emits before QDialog.reject. Merely inheriting the reading-aware done can veto after those flags,leaving a stranded owner;timer polling may repeat prompts.",
+    "frozen_change": "Before terminal flags/emission,settle stock reading. On refusal stop existing timer and return without finished flag/emission/hide;enable only deliberate Close Finishing retry while closing and drained. Retain ordinary _update_actions behavior otherwise.",
+    "retry": "Save Note alone must not restart close or an operation. Explicit Close restarts the existing shutdown/advance path;no repeated automatic prompt.",
+    "safety": "Cancel Work/request_background_shutdown remain callable and cancel/drain independently. Do not put a reading veto ahead of cancellation. Do not hide owner before operation drain and note settlement.",
+    "base": "Use LearningOwnerDialog for direct accept/reject/done note protection;retain request_background_shutdown/reject signal contracts and existing task coordinator.",
+    "guard_details": "closeEvent preflight after _finished_close fast path and before request_background_shutdown;terminal _advance_close preflight before flags/emission. Other eight methods first effect. reject routes through guarded close. No global _run guard or processing callback rewrite."
+  },
+  "preserve_exact": [
+    "core processing/verification/discovery services",
+    "_winner_changed and ordinary size/saved-version selection semantics",
+    "_run/_complete/_failed and existing cancellation request paths",
+    "privacy capture and protected image handling",
+    "all existing candidate/request/receipt/source facts"
+  ],
+  "new_guide": {
+    "context": "image-finishing",
+    "topic_id": "learning:image-finishing",
+    "body": "## Choose a verified winner and a separate outcome\n\nFinish Selected Image keeps the generated original and its history. Choose one of the selected winners. Faithful Resize creates a separate image at an exact size. Generative Refinement opens a new source-bound Remix draft for review; it does not generate an image here. Enlarging pixels with faithful resize adds no true detail.\n\n## Inspect before choosing the final size\n\nInspect Winner rechecks the exact generation receipt and reads the selected PNG. It is an image operation, not a text-only preview. Changing the winner clears the previous resize review and schedules a fresh inspection. Reading Help itself does not inspect a winner.\n\nFinal width and height preserve the exact source aspect ratio. Each side must be from 64 to 8192 pixels and the image must be at most 40 megapixels. Quick size offers convenient choices within these bounds. Native 1\u00d7 is a reference: faithful resize requires a different size. A native-size goal can still be reviewed for a new Remix draft.\n\n## Review the recipe before creating a version\n\nReview Faithful Resize rechecks the source and prepares the local processing recipe and estimated space; it does not create the version. Changing the winner or size invalidates that review. Check the dimensions and estimate, then deliberately choose Create Separate Version. The original stays intact; a completed version is useful only after its finishing and generation evidence verifies.\n\n## Preview and recover the exact saved version\n\nPreview Original Winner and Preview Saved Version read verified image bytes. Unknown-image protection follows your content-safety setting; temporary Reveal is not a change to that setting. Find Saved Versions performs a bounded, cancellable search for the exact selected sources. Unavailable entries or a search limit are reported; a saved label alone is not proof of a usable result. Choose the intended saved version before previewing or handing it off.\n\n## Keep result handoffs deliberate\n\nReview Finished Version in Ingest rechecks the selected finished version and requests explicit Ingest review. It does not confirm Image Knowledge. Generative Refinement in New Remix Draft rechecks the original winner and chosen goal, then requests a separate draft. Review that draft and its source/model requirements before any later generation. Neither handoff overwrites the original winner.\n\n## Finish reading before a new operation\n\nHelp or F1 opens this guide. Library, Find and Return keep your choices when you only read. Save Note stores independent reading notes. Unsaved or failed notes and running Help search can hold inspection,resize review,preview,version creation,discovery,handoffs and ordinary Close before they start. Finish reading,then deliberately retry;refused operations are not replayed. Ordinary selection and size edits remain separate and can invalidate an earlier review.\n\nCancel Work remains available while reading. Shutdown can request cancellation independently;it must still wait for the exact background operation. A pending note must not disappear when that work becomes terminal. If reading refuses the final close,automatic close polling stops. Save or otherwise settle the note,then deliberately choose Close Finishing again. A cancellation request alone does not prove that processing stopped or that no version was published.\n\n## Retain evidence when an operation fails\n\nKeep the reported error,original winner and earlier saved versions. Correct the cause and retry the intended action deliberately;do not treat an unavailable source or stale recipe as a successful version. This guide describes source behavior dated 2026-10-30. Component reading tests do not qualify real image processing,production job drain,installed packages,Root/Reader entry or independent novice comprehension. Help grants no new reset,download,upload or private-data authority.\n",
+    "intended_child_corpus": "67topics/rev47/60contexts;prior66objects exact"
+  },
+  "constructor_admission": {
+    "source": "Constructor adds supplied path labels before connecting winner changes;ends in _update_actions without filesystem/service call. It normalizes supplied paths only.",
+    "child_proof": "Assert every supplied source/storage/profile path lies under a new explicit owned synthetic root and no paths exist. verified_source and every imported processing/read method forbidden. Record task calls;none at construction or Help.",
+    "execution": "Source-only guards/notes/search/control tests with queued synthetic completion. No actual PNG,receipt,output or image processing. Owning pixel-processing tests inspected but not authorized execution evidence for this slice."
+  },
+  "checks": {
+    "static": "Whole class AST exact after permitted Help/base/preflight/terminal/Close-action changes;service pins exact,prior66topics/frozen body/related links,current metadata assertions.",
+    "component": "Two reading markers \u00d7 eight operation boundaries;close/refusal return,actual note fault/save/no replay,delayed Help search/cancel/drain;direct done/accept/reject;ordinary selection and size retained.",
+    "terminal": "Controlled task sentinel cancellation independent;terminal callback with dirty note retains owner and false finished flag,stops timer and emits no premature terminal event;no repeated prompt/no automatic replay. Explicit note settlement + Close yields one terminal completion. Active-work Close cannot finish early.",
+    "visual": "Admitted source constructor/Help/F1/full reader/Find/Return,notes/failed close/explicit retry/delayed Help,existing layout and source-free choices;Windows1080p dark/light;New User Workflow receipt partial.",
+    "recovery": "Disposable source-copy inverse/forward only;no retained/user/global/package recovery claim.",
+    "gates": "Original entry,actual services/pixels/receipts/coordinator drain,hardware/native/package/novice/font and shared release gates stay open."
+  },
+  "counts": {
+    "topics": 66,
+    "revision": "46",
+    "contexts": 59,
+    "original193": {
+      "infrastructure": 9,
+      "source_joins": 49,
+      "legacy": 2,
+      "held": 2,
+      "unreviewed": 131
+    }
+  },
+  "limits": [
+    "No app imports/constructors/tests/UI or service/history/pixel execution in Plan.",
+    "No actual finishing/model/media/library/Knowledge/user settings/reset/probe/Root/Reader;no retained fixture reads.",
+    "C3A/G16/G31/Local Only and unrelated dirty work preserved.",
+    "No deployment/export/push/CI while shared Pack/private/source-composition/native/package/recovery gates open."
+  ]
+}

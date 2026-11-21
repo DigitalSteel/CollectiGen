@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G102",
+  "parent": "LRN-01G",
+  "phase": "A1/A2P/A2/A2M bounded source complete;A3 retained root S5 source evidence evaluated partial;B held",
+  "selection_record": {
+    "G80": "Existing Tag batch/removal producer source hold retained;no duplicate planning.",
+    "G99/G100/G101": "Bounded source children complete;actual B held,not rechecked.",
+    "selected": "Next retained clean unjoined roles:relationship_workbench.RelationshipBatchPreviewDialog and RelationshipWorkspaceDialog. Source clean at pinned HEAD;no existing Learning child found.",
+    "excluded_roles": "relationship_workspace.py audit/modifier/migration/older Workspace classes remain separate;no silent role convergence."
+  },
+  "reuse_evidence": [
+    "qt_app/relationship_workbench.py::RelationshipBatchPreviewDialog is a pure supplied-plan view using stock200row IncrementalResultModel;no service invocation.",
+    "qt_app/relationship_workbench.py::RelationshipWorkspaceDialog.preview owns original batch.apply(plan),then saved result/changed/Undo and refresh;undo_last_batch owns canonical undo. No alternative writer.",
+    "core/relationship_batch.py::RelationshipBatchPlan is frozen but payload may contain mutable nested objects;Core.apply admission/transaction remains canonical.",
+    "Existing stock close_learning_libraries and mature reading guards protect independent note lifetimes.",
+    "KnowledgePage imports relationship_workbench.RelationshipWorkspaceDialog;same-named relationship_workspace class is not this caller."
+  ],
+  "children": [
+    {
+      "id": "LRN-01G102A1",
+      "phase": "bounded preview source complete;A2/A3/B open",
+      "scope": "Freeze preview consent/plan/parent source and reading/results/load-more intent. Explicit default Cancel;no operation.",
+      "acceptance": [
+        "All completion routes and Load200More settle stock reading first;refusal/new reader/plan or source changes abandon old gesture.",
+        "Accept only exact original changed plan;preserve original plan object and nested values,selection and row paging. No deferred replay.",
+        "No Core/service operation;all other classes/methods and protected source exact. Focused synthetic source tests and inspected light/dark bounded states."
+      ],
+      "evidence": "docs/patches/LRN-01G102A1-review.json",
+      "post_evaluation": {
+        "result": "37distinct controlled cases pass;6current light/dark frames inspected. No relationship service operation executed.",
+        "met": [
+          "Original plan identity/deep value and parent/source/apply callback refs retained for consent. Changed plan/source cannot accept;fresh Cancel remains available. No changed original rows cannot accept.",
+          "Stock reading settlement precedes all seven result routes,default Return and Load200More. Refusal/new hidden or visible reader/reentrancy/plan/source/count change abandons original intent;closing reading never replays it.",
+          "Default Cancel applied after button-box attachment;Return verified. Original model grows200/400/420without changing plan. Stale reading message clears only on fresh valid intent.",
+          "Reading exceptions retained;mutable child changes never rolled back. Core/service/caller/all other class ASTs unchanged;current115topics/108bindings unchanged."
+        ],
+        "remaining": [
+          "A2 parent apply/Undo,source/saved-return custody and parent/sibling reading;no writer authority inferred from this child consent.",
+          "A3 exact Help/F1/offline guidance,original-return inspection and actual Learning Note Save/return;A1 uses synthetic marked readers only.",
+          "B actual app entry/System Knowledge transaction/recovery/native/package/AT/DPI/novice acceptance held. No original/private catalog access,actual apply/Undo/reset,Root/Reader/C3A/retainedfixture/LocalOnly."
+        ],
+        "visual": "940x620 both themes;exact420row summary,200then400loaded counts,readable before/after/outcome table,visible Cancel/Apply and local hold notice. No geometry issues. New-user finding:stale finish-reading message after successful retry corrected and re-inspected. Apply is the explicit consequence;Cancel is keyboard default. Exact terms/guide and parent saved completion remain A3/A2."
+      }
+    },
+    {
+      "id": "LRN-01G102A2P",
+      "phase": "bounded producer source complete;parent A2 consumption pending",
+      "depends_on": [
+        "LRN-01G102A1"
+      ],
+      "scope": "Retain public Apply/Undo actual returned transaction receipt across following service reload and original admission-exit errors;no native writer change.",
+      "finding": {
+        "fingerprint": "core/relationship_batch.py:apply+undo:receipt-before-reload-and-admission-exit",
+        "severity": "high outcome-custody gap",
+        "evidence": "_apply_admitted/_undo_admitted construct RelationshipBatchResult,then _reload_services before returning. Public with-admission returns directly,so later exit failure also discards the value. No current receipt channel found. Existing caller reports unconfirmed but cannot inspect known result."
+      },
+      "reuse": "Existing RelationshipBatchResult/Undo and canonical admissions/writers. Standard RuntimeError subclass with result and original cause;no new service,observer,history or serializer.",
+      "acceptance": [
+        "Success returns same result after exactly one reload inside original admission;writer arguments and operation dispatch unchanged.",
+        "Reload/exit failure after returned result exposes exact actual result and original exception cause;no automatic retry/rollback.",
+        "Entry/writer failure before result produces no fabricated receipt and propagates original exception.",
+        "Real public/private branch flow tested with fake nested writers/admissions only;Qt/source/corpus and original transaction implementations unchanged."
+      ],
+      "evidence": "docs/patches/LRN-01G102A2P-evaluation.json",
+      "post_evaluation": {
+        "result": "103controlled producer-dispatch cases pass;pre-change fault reproduced without actual writes.",
+        "met": [
+          "Successful calls return the exact generated RelationshipBatchResult after one service reload inside original admission;all writer arguments and operation branches unchanged.",
+          "Following reload or admission-exit errors carry exact actual result plus apply/undo action in RelationshipBatchCompletionError;original __cause__ and nested context retained. No retry or rollback introduced.",
+          "Before-result entry/writer errors propagate unchanged with no fabricated receipt. Private branch ASTs exact except relocated final reload;admission expressions/signatures unchanged.",
+          "Qt/A1/caller and nested writer/admission/corpus source bytes unchanged;no actual System Knowledge/catalog/reset operation."
+        ],
+        "remaining": [
+          "A2 must consume/capture the exact error result before UI/status/refresh/handoff,and separately retain errors with no returned receipt as unconfirmed. Current parent still reports completion unconfirmed;no UI source completion claimed.",
+          "A3 exact guidance and original evidence inspection pending;B actual transaction/recovery/source/native/package/AT/DPI/novice held.",
+          "Failures inside a nested writer before it returns remain unconfirmed. This producer boundary cannot invent an unreturned native receipt or qualify admission cleanup."
+        ],
+        "product_fit": "Keep a known relationship transaction receipt available for recovery review when later publication fails,using the canonical transaction and result type without repeating writes."
+      }
+    },
+    {
+      "id": "LRN-01G102A2",
+      "phase": "Bounded source complete;connected guidance/Note Save and actual acceptance remain A3/B",
+      "scope": "Original workbench plan/apply/Undo/save-return/reading/source custody and parent handoffs;retain actual returned outcomes before fallible display. No alternate transaction or actual write trial.",
+      "depends_on": [
+        "LRN-01G102A2P"
+      ],
+      "checkpoint_acceptance": [
+        "Capture actual successful/error-carried Apply/Undo raw result before copying/display;validate original operation/IDs/type without manifest IO. Preserve original Undo argument and no replay.",
+        "Bind original service callbacks and freeze plan/source/result across stock reading/modal. Refusal/new reading or changed source/plan abandons original request without rollback.",
+        "Unknown/invalid/publication/source uncertainty holds writes. Pure following display failure retains known save and offers explicit original Undo;never repeats Apply automatically.",
+        "Reentrant Close and handoff/migration cannot finish or change handoff flags during owned call. Parent/caller and broader draft/migration/read guards remain same A2 unfinished.",
+        "Core/producer/A1/other roles and corpus unchanged. New controlled parent tests and focused light/dark status evidence only;no actual writer or native qualification."
+      ],
+      "custody_checkpoint": {
+        "evidence": "docs/patches/LRN-01G102A2-custody-review.json",
+        "result": "39controlled parent cases pass;4inspected light/dark status frames.",
+        "met": [
+          "Successful and producer-error-carried raw Apply/Undo results retained before copying/widgets/status/refresh. Exact result shape,operation/IDs and isolated snapshot checked without manifest IO. Original raw object remains Undo input.",
+          "Publication/unreturned/invalid/source uncertainty blocks further writes;known pure display failure retains saved metadata and explicit original Undo,while further Apply held. Successful explicit Undo clears old Apply hold;known Undo is never repeated.",
+          "Basic stock reading before modal/write and modal return/source/plan checks. Refusal/new reader/reentrant action cannot replay Apply/Undo. New reading after return holds display but retains original metadata for explicit next action.",
+          "Busy Close and four direct handoff/migration/audit reentries refuse before changing flags. Known source/result drift holds completion rather than handing original outcomes to a changed owner. Canonical footer warning channel and original diagnostics retained.",
+          "A1 preview AST and producer/Core/caller/corpus bytes unchanged. Other tab class ASTs exact except explicit busy handoff prefixes.",
+          "A payload-copy failure preserves actual typed return,immutable checked receipt fields and known original metadata;raw Undo input retained but further writes held without isolated payload snapshot.",
+          "Uncertain or display-held work cannot escape through four handoff actions or migration. Real direct-consumer methods,not fake Tab aliases,checked before any flag mutation;known result required after reentry test."
+        ],
+        "remaining": [
+          "Same A2:pre-intent draft/filter/scope/choice and plan-creation guards in the three batch tabs;idle handoff flags and every idle completion route must settle reading before intent.",
+          "Same A2:migration child-return/changed custody,readonly audit/source continuity and complete source/parent/sibling reading return. Do not infer them from Apply/Undo checks.",
+          "A3 exact guides,original evidence viewer and real temporary Learning Note Save/return remain pending.",
+          "B original KnowledgePage caller consumes changed/handoff fields after exec without its own source fence;existing source/caller closure gate retains this gap. Actual transaction/recovery/native/package/AT/DPI/novice remains unqualified."
+        ],
+        "visual": "4frames inspected at1180x760 light/dark. Actual parent shell uses visibly synthetic tab fixtures. Saved count/original result and Undo-disabled-after-known-return remain visible;following display diagnostic uses existing footer and stays reachable. No geometry issues. Receipt terminology/exact guide and real entry/novice hierarchy remain A3/B,not accepted here.",
+        "product_fit": "Keep exact original relationship outcomes and useful recovery choices when following UI work fails,using canonical batch service/result and stock reading/footer;no alternate transaction or authority."
+      },
+      "plan_creation_evidence": {
+        "evidence": "docs/patches/LRN-01G102A2-intent-review.json",
+        "result": "30new controlled intent cases;39direct parent receipt cases pass after shared consent refactor. No actual writes or resets.",
+        "met": [
+          "All three original tab builders run only after stock reading settlement in the parent intent;refusal consumes no target lookup or planner call. Closing reading alone does not replay.",
+          "Original initiating-tab choices,selection/model and planner callbacks stay current before planning,after planning and through consent before Apply. Independent dialog fields excluded;child changes retained.",
+          "New hidden/visible reading,changed source/draft/planner,detached tab,cancellation,errors and reentrancy cannot dispatch a stale plan. Original plan and canonical service remain authorities."
+        ],
+        "remaining": [
+          "Other draft/filter/scope/token gestures need pre-intent guards;this is not completion of those controls.",
+          "Idle handoff/Close,readonly audit and migration child-return/source guards remain in the same A2.",
+          "A3 exact guidance/Note Save andB actual app/caller/native/package/novice acceptance remain open."
+        ],
+        "product_fit": "Keep relationship choices and independent reading intact before preparing and consenting to a batch,using existing planners,preview and reading service;no alternative transaction or added mutation authority."
+      },
+      "return_audit_migration_evidence": {
+        "evidence": "docs/patches/LRN-01G102A2-return-review.json",
+        "result": "58new controlled cases plus69direct parent/plan cases;127distinct latest passes.4inspected1180x760light/dark frames. No actual transaction or reset.",
+        "met": [
+          "All six idle result/Close routes and four original handoff handlers settle reading before target builders or flags. Original source/choices/selected relationship preserved;refusal/changes never replay.",
+          "Native completion attempts retained before result delivery. Failed/no-finished return restores only unchanged owner-staged flags,preserves observer changes and holds further completion. Clean stale source may cancel;original batch/migration outcomes cannot switch owners.",
+          "Readonly audits bind source,workspace,readers and row publishers before effect. Raw entries retained before projection;partial/foreign presentation stays incomplete. Audit-only routing hold clears only after an explicit successful audit;independent batch writes are not globally blocked.",
+          "Migration assessment/inventory/report stages bind original callbacks/source. Child exec return/error/exact-bool changed captured before reload. Same-owner reportedTrue retained even on Cancel/late error;unknown/foreign/still-visible child holds completion without retry. Constructor drift retains unexecuted child. No synthetic transaction receipt invented."
+        ],
+        "remaining": [
+          "Same A2:pre-intent native and direct draft/filter/scope/token gestures,plus complete parent/sibling/source reading return. Existing guards do not establish those routes.",
+          "A3 exact workbench/preview guides,original evidence viewer and actual temporary Learning Note Save/return remain open.",
+          "A2M distinct modifier decision producer/child completion gap must close before native qualification. Parent changed bool remains a reported fact,not a transaction receipt.",
+          "B actual app/caller/transaction/recovery/native/package/AT/DPI/novice acceptance remains held."
+        ],
+        "visual": "4new frames inspected;real Character audit controls and synthetic rows inside explicitly synthetic tab. Hold diagnostic and original action placement readable at1180x760in both themes. No geometry issue/new clutter. Actual entry/novice understanding and exact Help/original-return viewer remain A3/B;no visible saved-authority acceptance.",
+        "product_fit": "Keep independent reading,editor routing and original migration/audit facts intact,using existing QDialog and stock reading plus canonical callbacks. No new writer,reset or global block for an audit-only display failure."
+      },
+      "gesture_closure": {
+        "evidence": "docs/patches/LRN-01G102A2-gesture-review.json",
+        "result": "28new gesture cases plus127parent compatibility cases pass on final source;155distinct latest passes.4inspected1180x760light/darkframes. No actual transaction/reset.",
+        "met": [
+          "Nearest-dialog Qt event guard consumes native keys/clicks/combo wheel/tab gestures before reading-sensitive changes. Independent child-dialog input remains usable during parent work;F1 is not intercepted.",
+          "Direct/debounced filter,family/action,paging/focus and token Add/remove routes use stock reading boundaries. Held requests never replay;Enter explicitly retries filters and pending-only combo activation avoids duplicate resets.",
+          "Filter tickets retain source/query/reader lifetime. Reader open/close or Note-close callback cannot replay an old timer. Pending or still-debouncing projections cannot define All filtered Tags for Preview/handoff.",
+          "Only original guarded post-save refresh may project summaries while busy. Pending filters hold display without losing known receipt/Undo. Returning from a view hold cannot erase later known/unknown write or original-source diagnostics.",
+          "Only descendant reading is settled,following stock LearningOwnerDialog ownership. Parent/sibling readers and their independent Note fields remain untouched;child workbench completion leaves its parent reader alive. No extra parent/sibling closure service introduced.",
+          "New User Workflow Test:held filter is visibly qualified by footer and requires Enter;explicit retry updates420scope to1and clears stale guard text. Existing task/table/actions remain readable in both themes."
+        ],
+        "reuse": "A1 consent and allCore/batch/modifier producer/caller/shared editor sources unchanged.127parent cases rerun once after final dispatch/timer/cache changes;unrelated suites not rerun.",
+        "limits": [
+          "Synthetic real controls and fake services/consent only;not real application entry,actual saved knowledge or novice acceptance.",
+          "Private handler/injected scope setup remains source_component evidence. A3 must add exact guides,F1/offline and actual temporary Learning Note Save/return plus original-evidence inspection.",
+          "Actual System Knowledge transaction/recovery,caller/source composition,native/package/AT/DPI/novice acceptance remains B. C3A/fixtures/Root/Reader/actual resets/LocalOnly unchanged."
+        ],
+        "product_fit": "Keep large-batch scope and independent reading coherent before user intent,using stock Qt controls,existing token removal hook and canonical reading service;no alternate writer,shared widget rewrite or data rollback."
+      }
+    },
+    {
+      "id": "LRN-01G102A2M",
+      "parent": "LRN-01G102",
+      "phase": "Bounded source complete;actual and complete UI workflow acceptance remain A3/B",
+      "scope": "Retain original ModifierRoleDecisionService save_override outcome across semantic read-back failure and RelationshipMigrationReportDialog inventory/display/return failures. Exact disjoint producer/child boundary;no actual modifier decision or workspace transaction.",
+      "depends_on": [
+        "LRN-01G102"
+      ],
+      "finding": {
+        "fingerprint": "modifier-role:save_override->semantic-readback->result;report:apply->inventory->changed",
+        "severity": "saved-outcome/recovery custody",
+        "evidence": [
+          "core/modifier_role_decisions.py::ModifierRoleDecisionService.apply currently calls save_override before resolutions semantic verification/result creation.",
+          "qt_app/relationship_workspace.py::RelationshipMigrationReportDialog._review_selected discards apply return;following inventory runs before changed=True and generic exception says unchanged."
+        ],
+        "dedup": "Bounded BUG_BACKLOG migration/receipt/inventory search found no matching outcome-custody owner. Separate from G102A2P batch producer and G102A2 parent bool receiver."
+      },
+      "owned_boundaries": [
+        "core/modifier_role_decisions.py::ModifierRoleDecisionService.apply and explicit typed outcome-error contract only",
+        "qt_app/relationship_workspace.py::RelationshipMigrationReportDialog original modifier apply-return path only",
+        "Focused synthetic producer/child fault tests and affected contracts/map/changelog"
+      ],
+      "acceptance": [
+        "Capture exact original save_override return immediately. Preserve it across following verification/error;distinguish returned write evidence from a verified semantic result. Never fabricate success or rollback.",
+        "Capture successful/error-carried modifier result before inventory/UI;retain changed/uncertainty and original source/recovery facts. A late failure cannot report unchanged or replay Apply.",
+        "Use fake workspace/decision operations with explicit no-real-writer guards;exercise before-return failure,post-save verification,inventory/display/source drift and original child return. Preserve other relationship_workspace roles and dirty callers.",
+        "Check active ownership once before edits,scope exact producer/child methods,run focused fault tests and applicable source UI review;record tested identities and narrow local commit. No actual reset/catalog/Root/Reader/C3A/native/package trial."
+      ],
+      "exclusions": [
+        "No generic relationship-workspace refactor,other modifier editors or actual admission/transaction trial.",
+        "Source-only close does not remove B native/caller/package/novice limits."
+      ],
+      "evaluation": {
+        "evidence": "docs/patches/LRN-01G102A2M-review.json",
+        "result": "8producer+28UI cases pass;36distinct latest passes and4inspected1180x760light/darkframes. Initial13UI fixture setup errors retained and repaired by supplying counts_by_group;no actual writes.",
+        "met": [
+          "Original public save_override return retained immediately;following semantic read-back errors carry exact write_return,requested relationship/action/family and original verification_error/cause. verified_result remainsNone;unreturned failures are not fabricated as writes.",
+          "Original successful typed modifier result captured before inventory/UI;known changed fact precedes fallible display. Late inventory/summary/refresh/status failure cannot claim unchanged or repeat Apply.",
+          "Report-opening source/callback identity retained through consent,write,display and completion. Reading refusal,new reader,source drift,reentrant calls and failed native handoff cannot replay Apply or switch owners. Clean stale report may cancel without a write.",
+          "Unverified/invalid/foreign/unreturned outcome blocks Apply and completion. Known result with pure display failure may return deliberately to its original owner;only report-owned routing flags restored after failed native completion.",
+          "New User Workflow Test found enabled-looking blocked Review/Close actions;fixed their state and re-inspected both themes. Existing controls and wrapped local diagnostic remain reachable;no new button pile."
+        ],
+        "limits": [
+          "No actual modifier save,admission,relationship transaction,reset,Root/Reader,C3A fixture or LocalOnly inspection. Existing real-write integration tests not executed under this boundary.",
+          "Public workspace failure before returning its manifest remains unknown,including possible inner admission-exit uncertainty. No receipt or rollback inferred;native/source closure remains B.",
+          "Source/component captures use synthetic rows/services/consent,not real application entry. Stale inventory counts after display failure remain qualified by diagnostic;exact evidence viewer/guidance and actual novice/AT/DPI/package acceptance remain A3/B."
+        ],
+        "product_fit": "Preserve exact recoverable modifier decision outcomes and independent reading while reusing canonical service/workspace returns and existing report controls;no alternate writer or mutation authority."
+      }
+    },
+    {
+      "id": "LRN-01G102A3",
+      "phase": "Evaluate partial:retained source cohort executed/reviewed;current composition and actual/native acceptance not inferred",
+      "scope": "Exact workbench and batch-preview Help/F1/offline guidance,original-return inspection and connected source reading/Note Save/return. Preserve current115topics/108bindings until this owned content change.",
+      "implementation_record": {
+        "source": "Exact parent/preview ContextHelpButton/F1and2offlinearticles;named50entrypagedOriginalOutcomes with explicit retained-fact snapshot refresh.",
+        "authority": "No planner/writer/audit/migration/Undo callback invoked by inspection. Only synthetic/temporaryLearningNoteflow definitions written;no actual knowledge operation.",
+        "tests": "Executed during the root S5 final phase;retained exact nodes/results,not a new child test campaign.",
+        "evidence_status": "Root S5 review records visible source Help/F1,complete guide extents,temporary Note Save/read-back,original evidence and deliberate return. Retained reviews remain incomplete for their named actual/unseen/independent states."
+      },
+      "evaluation": {
+        "report": "docs/LEARNING_RELATIONSHIP_GUIDANCE_EVALUATION.md",
+        "evidence": "docs/patches/LRN-01G102A3-evaluation.json",
+        "result": "Obsolete authored/unexecuted blocker removed;source-component evidence retained without rerun. No checkbox/native/actual promotion.",
+        "remaining": "Four shared review inputs have since changed;historical identities stay frozen. Original Knowledge caller/transaction/recovery and current composition,normal entry,delayed/native/package/AT/DPI/independent novice gates remain open under G102B and LRN/H."
+      }
+    },
+    {
+      "id": "LRN-01G102B",
+      "phase": "held",
+      "scope": "Actual app entry,System Knowledge transaction/recovery,source/producer/caller closure,native/package/drain/AT/DPI/novice acceptance.",
+      "blocker": "No actual relationship apply,Undo/reset or original Knowledge/native trial under source-only boundary. Existing shared Knowledge/source authority and C3A holds retained.",
+      "caller_limit": "Bounded original-source caller fence is integrated and component-qualified under the explicit handoff. This resolves the earlier no-fence source finding;ordinary page/caller composition and actual transaction/recovery/native/package acceptance remain open.",
+      "child_source_limit": "A2M bounded source fix now retains public workspace write returns across semantic errors and child Apply results before inventory/UI. Workspace failures before a public return remain unknown;actual admission/transaction/caller/native/package qualification still required.",
+      "prepared_caller_handoff": {
+        "report": "docs/RELATIONSHIP_CALLER_HANDOFF.md",
+        "receipt": "docs/patches/LRN-01G102B-caller-handoff.json",
+        "status": "Authorized caller source reconciled;seven first-run real-method/Qt callback component cases pass.20projections retained without rerun.",
+        "scope": "Only show_relationship_workspace original identity and reentrant completion fences;all other KnowledgePage work excluded",
+        "authority": "Explicit caller-only source handoff authorized;all other source/actual/native gates retained",
+        "acceptance": "No actual transaction/native/package/normal-entry acceptance;B remains held"
+      },
+      "caller_source_reconciliation": {
+        "receipt": "docs/patches/LRN-01G102B-caller-source.json",
+        "scope": "Only original show_relationship_workspace method;no other KnowledgePage/source adoption",
+        "status": "Bounded caller source complete;full G102B remains held for actual source/producer/transaction/recovery and normal/native/package/AT/DPI/novice acceptance",
+        "remaining": "Actual caller construction,original producer/transaction/recovery and native/package/AT/DPI/novice B acceptance remain open"
+      }
+    }
+  ],
+  "boundaries": [
+    "C3A blocked;retainedfixtures untouched;no Root/Reader/probe/reset/LocalOnly.",
+    "No original catalog/privateData inspection or application launch. Synthetic plans/temp Learning Notes only.",
+    "No build/deploy/export/push/release or source-to-native promotion.",
+    "Plan complete means frozen children only;full LRN and actual B remain open."
+  ],
+  "product_fit": "Explain and protect an exact recoverable multi-Tag relationship decision while preserving independent notes,System Knowledge transaction authority and Image Knowledge separation.",
+  "next_action": "Do not rerun root S5 or treat A3 as unexecuted. At the actual G102B boundary,establish exact original KnowledgePage caller/source closure and admitted generated transaction/recovery scope before execution. Historical review drift is explicit in A3 evaluation;no current-composition proof is inferred.",
+  "root_execution_plan": "docs/LEARNING_MILESTONE_EXECUTION_PLAN.json"
+}

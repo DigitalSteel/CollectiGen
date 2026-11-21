@@ -1,0 +1,49 @@
+--- a/qt_app/generation_workflow.py
++++ b/qt_app/generation_workflow.py
+@@ -67,7 +67,7 @@
+         return "", "Saved generator connection is unavailable. Review it in Setup before checking it."
+ 
+ 
+-def _connect_setup_return(window, dialog):
++def _connect_setup_return(window, dialog, *, generator_setup_allowed=True):
+     """Route one retained dialog through the existing Setup workspace."""
+     def open_setup():
+         if (getattr(window, "_generation_setup_return", None) is not None
+@@ -113,7 +113,8 @@
+         panel.set_request_return_available(True)
+         dialog.hide()
+ 
+-    dialog.setup_requested.connect(open_setup)
++    if generator_setup_allowed:
++        dialog.setup_requested.connect(open_setup)
+ 
+     def open_image_description_setup(review):
+         if (getattr(window, "_generation_setup_return", None) is not None
+@@ -415,8 +416,7 @@
+             dialog = getattr(host, "_generation_dialog", None)
+             if dialog is not None and not dialog._closed:
+                 dialog.status.setText("The requested source or model was not applied. Finish, save, or close this generation workspace, then choose it again.")
+-        if not requested_scope:
+-            return
++        return
+     dialog = getattr(host, "_generation_dialog", None)
+     if dialog is not None and not dialog._closed:
+         if not requested_scope:
+@@ -542,7 +542,7 @@
+             protected_model_roots=protected_model_roots(settings),
+             settings=settings,
+             ingest_history=getattr(state, "moves", None),
+-            setup_available=setup_window is not None,
++            setup_available=setup_window is not None and runtime_allowed,
+             initial_endpoint=endpoint, connection_issue=connection_issue,
+             prompt_knowledge=getattr(state, "knowledge", None),
+             characters=characters, outfits=outfits, runtime_allowed=runtime_allowed, parent=host)
+@@ -587,7 +587,7 @@
+                 dialog.source_current_provider = dialog._reference_current
+             dialog._refresh_from_plan("Created an independent iteration. Review its seed and prepare it before submitting.")
+         if setup_window is not None:
+-            _connect_setup_return(setup_window, dialog)
++            _connect_setup_return(setup_window, dialog, generator_setup_allowed=runtime_allowed)
+         if resource is not None:
+             resources = [item.to_dict() for item in dialog.plan.request.resources
+                          if item.hashes.get("sha256") != resource.hashes["sha256"]]

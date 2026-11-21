@@ -1,0 +1,713 @@
+{
+  "schema": 1,
+  "owner": "SUITE-10B",
+  "frozen_measurement": {
+    "stage": ".tmp/manager-video-source-reconnect-export-7kk3qhbo/stage",
+    "stage_sha256": "9dc401c98b4a6f4d1605036c99004c45fd20bed8be49f287571cfe479665ea11",
+    "inventory_sha256": "343d7a989335c859e604715e21c3d93eef3df7b3ff03dd2255548d7bcf3bc7f1",
+    "subset_sha256": "ea17cd1e5693f4bfc28304d6fdc29ff7c9ebacd6a1f631786edbf48c4266deac"
+  },
+  "followup_source": {
+    "stage": ".tmp/manager-rollback-cleanup-z1e5ygbu/prepared/stage",
+    "stage_sha256": "062f4246127475b7f33b8eec2cf02b34e004cc54e19d85d900b523b01336c3dd",
+    "inventory_sha256": "dfb9dc9454600dbe52b82df1af323c3dffa443634839c1cf970e733c35b7d7c2",
+    "subset_sha256": "0f9060f3a3abf044fc7140718d3d5ba0884b1792b7b91af1a09db062bc7328dc"
+  },
+  "builder_sha256": "35aecbec256f7c8bf338fb9bbd10839e9ba051605de7dfb9a698a496a8234a2c",
+  "verified_rows_each": 809,
+  "identical_rows": 790,
+  "changed_sources": {
+    "core/generation_metadata.py": {
+      "frozen_sha256": "bbf25e000c6402f50b40f6b8ccd4e34566dd4e9f7011918bf692b3cda03c52c2",
+      "followup_sha256": "d9a6103bcca513c9af3581c1e67ea11a5e592fbe31c39bf2c8586b771505980d"
+    },
+    "core/generation_recipes.py": {
+      "frozen_sha256": "1324637599567d60defd2c2100aeb62ba300e2c15d7ccfc4b3b7d2d8db35f7f2",
+      "followup_sha256": "9a706e11cde1a2acf4524720ff5b31055d62cb2f13f57b50c4372fd187a6d28e"
+    },
+    "core/generation_saved_work.py": {
+      "frozen_sha256": "ccdc6761e9754b2db8bf071679962194eaa6bfcd1d1932219339b792cc8d1ecc",
+      "followup_sha256": "cf355c55c2af1346505d38ad1b460e7978f6dd1ddb4dc5749b1f534ad2095fde"
+    },
+    "core/manager_self_update_recovery.py": {
+      "frozen_sha256": "d8aa5f6b856cc64fcf6e3d690f9722cd1c623563ba5342f740e8ab8ee67397f0",
+      "followup_sha256": "87f36c0d8b45511b98d7a586e75d3dd70f0990e6d2f22e1138556a8da32cbf77"
+    },
+    "core/swarm_setup_file_import.py": {
+      "frozen_sha256": "ee0ddb58c11d37261f7b2c15d4e4b852f1444e02c621f030bc2a541bb0dc5f60",
+      "followup_sha256": "5b79d275e596569c57f343999cfe179a21733ba379c6527be425e6dd28c6a4fb"
+    },
+    "core/training_adapter_preview.py": {
+      "frozen_sha256": "822dbc7c647d1f78f54d690801d0d9504f4028ef803594a76122b66585231ec7",
+      "followup_sha256": "80c2c28286fd8b9043e259387f8cf83ac22accc177b90bfde40a57cd57a65305"
+    },
+    "core/training_dataset_binding.py": {
+      "frozen_sha256": "5d674d1424380272ea2ec8a38ebb51490380d6027e19a1abd56a9db104426604",
+      "followup_sha256": "ab0eee1e7767224dcceda0f4887a8dc63cc500d73fffd8e0b757013c070ccfdb"
+    },
+    "core/training_dataset_preparation.py": {
+      "frozen_sha256": "75181cc40a5effc6b180573ad02fad696ec4f51dcb1667b37dbe8e55f1110601",
+      "followup_sha256": "6008fbdabe3210b4a1ec1d2cb6cf981b17035050f14d7538b7c1176275c7c818"
+    },
+    "core/video_generation_draft.py": {
+      "frozen_sha256": "8a23e6d47e6949e11063c7a2e132943b8a083f0763899ac451fd845fea0ac788",
+      "followup_sha256": "d80808bbeca17581e82a2200c8f52df3865dd35e9c8620ed61eba6b347ce9e45"
+    },
+    "qt_app/generation_image_setup_dialog.py": {
+      "frozen_sha256": "9d960ffaea0f3ac60dd4c88ea46ebf78fd7f958a942623a05279ac98c855d33b",
+      "followup_sha256": "7a6c91b39aeba796ef6958b26b1f7b7b8918698ea71f6cca8a02fa6ba6d48af9"
+    },
+    "qt_app/generation_manual_setup_dialog.py": {
+      "frozen_sha256": "6f655d2a1e825d2e1c85fe795dadb91909dcf4e6838a8de1ce6316479f08139a",
+      "followup_sha256": "85399eb8f6f1f540dcfbb6f6fa5d74dbe454346f5a291b7ec8b6888df2b32c21"
+    },
+    "qt_app/generation_saved_work_dialog.py": {
+      "frozen_sha256": "eb1b281f44c07f8c3ed69c3e7274648f19211598e89c89265087a0f9c87738d3",
+      "followup_sha256": "6ee664898a7b496d6e2e93491872432af053ea43a0b3a148ea03203be8784442"
+    },
+    "qt_app/generation_workflow.py": {
+      "frozen_sha256": "90dc685ef88c32bc40001be7d515a6c1e46601b6d279f115cc7e26efaa9d4e17",
+      "followup_sha256": "71535a9855b4c4247fdce7fdf59ad800023b6044b8a507e3baf5036157cb223a"
+    },
+    "qt_app/model_selector_dialog.py": {
+      "frozen_sha256": "b51b28aa6010bcfc247e51390a6dddf4e3f988472ea29f0ef204222b7a8c6002",
+      "followup_sha256": "e6fed056e10c566809afd70f3b4c6865389ed2ffa6686a80df3c07097cbfef94"
+    },
+    "qt_app/swarm_setup_file_dialog.py": {
+      "frozen_sha256": "aad994837ce2244ef0e36ca2f0477f9808321af1d846fa27ae0e91f3957e9ba0",
+      "followup_sha256": "c7d26645136f6e6f3cb2f7cd224b8a0766376ec17d536fd97ac0b28049331eb8"
+    },
+    "release_contract.py": {
+      "frozen_sha256": "aa49f93b13f6e6b2f73499805f16a071f09a1bb50b4b88cf38a687b7c7b4c86d",
+      "followup_sha256": "d9ef9f33eb8cfcdbd53b84ebd4b5bca846a93338e5ec940d73bb98fe9905a776"
+    },
+    "suite_core/discovery/component_staging.py": {
+      "frozen_sha256": "e1162128d4537d9be435c6d7cc5534f45a25f61763991550f56824919bd669d2",
+      "followup_sha256": "4383e0008030422103e20c08e6ab53dd4c3f90189697596a57b594de4c93b725"
+    },
+    "suite_core/manager/krea_training_review.py": {
+      "frozen_sha256": "9f0a5fc24d4d9625dfc402133081f23e5f99073e4aa57150304fe1bff6616acc",
+      "followup_sha256": "1aac26f9fd1fefdef5bbe19036b0f158224b28a5b4253e1908686ebe612d3e5a"
+    },
+    "suite_core/manager/window.py": {
+      "frozen_sha256": "ed0c946c0e81ab0bb48b90e967d949a0a674b4305e6b2b09a5d2498b85bd4986",
+      "followup_sha256": "aaf892be140dbcdfa6b2491b8916ccdc24e6d813e5d3a53c1e4c56f9686d3250"
+    }
+  },
+  "additions_to_earlier_delta": [
+    "core/generation_metadata.py",
+    "qt_app/generation_image_setup_dialog.py",
+    "qt_app/generation_workflow.py",
+    "release_contract.py",
+    "suite_core/discovery/component_staging.py",
+    "suite_core/manager/window.py"
+  ],
+  "build_disposition": "Keep the frozen measurement identity. The follow-up needs separate exact cohort admission and measurement. Both child profiles are unconfigured and both Root wrappers are unbound.",
+  "release_disposition": "No toolchain, package, signing, native execution or authenticated rollback was exercised. Production actor/grant, signing route and authenticated rollback remain independent gates.",
+  "current_source_admission_delta": {
+    "stage": ".tmp/manager-connection-recovery-stage-8ngr6gjo/prepared/stage",
+    "stage_sha256": "14dc1413503e39ce0e3dcc2b57544fe50b4684a1e32004576a03dd3a6d202e87",
+    "frozen_rows": 809,
+    "candidate_rows": 809,
+    "unchanged_rows": 765,
+    "added_sources": {},
+    "removed_sources": {},
+    "changed_sources": {
+      "core/application_update.py": {
+        "frozen_sha256": "bf0031185fdb381761522cc413b4744ce19568962c2711235e6f7e717dfab7f4",
+        "candidate_sha256": "a59b6bc655202b6a0fc20c6edc5bdf02b624e52da50fbfa04580999009112bae"
+      },
+      "core/component_acquisition.py": {
+        "frozen_sha256": "6f5a848e230de1209ca0e8fdbc5787a7dfdfbdf61e4c83b23a33ae635a6bcd31",
+        "candidate_sha256": "10b5e2ac3ea512ecd82b71000f069acb5d569135b7c594dbca815a3c38164203"
+      },
+      "core/encyclopedia_installation.py": {
+        "frozen_sha256": "574a1f13b0907a658bece0a915a99008db4b7df90e2f1bfd1739b1ead61d6363",
+        "candidate_sha256": "2f3c64dcb24053ec1c47b7dd82ec2d8e2d8a95a412f225937186668167da9c06"
+      },
+      "core/generation_execution.py": {
+        "frozen_sha256": "672c1ecbd5e8091c802210e121ba41d4865892a33cf63597f8a6fe446d750428",
+        "candidate_sha256": "0da545d202fa1011619dcc360a20501f64e0d57b6c929f223519c1fcdc977a83"
+      },
+      "core/generation_experiments.py": {
+        "frozen_sha256": "1505080cdf77b30cd7ebc6516c57a439db9a5898091a5e7ac7cb4f57a05d10b1",
+        "candidate_sha256": "85eb4c7e68279d18f380346ae294035b6c6d0c9edba274aa2cccd8a424c6ba13"
+      },
+      "core/generation_metadata.py": {
+        "frozen_sha256": "bbf25e000c6402f50b40f6b8ccd4e34566dd4e9f7011918bf692b3cda03c52c2",
+        "candidate_sha256": "d9a6103bcca513c9af3581c1e67ea11a5e592fbe31c39bf2c8586b771505980d"
+      },
+      "core/generation_planning.py": {
+        "frozen_sha256": "eaa591c8ca4e62639a13d637a82faf86be1f2c704d163b6f04e04fb9b5c15f61",
+        "candidate_sha256": "c36160ddd1f3b6bc540e2031f158eac3aaea6f0829d4f8f0436850f3239ea425"
+      },
+      "core/generation_recipes.py": {
+        "frozen_sha256": "1324637599567d60defd2c2100aeb62ba300e2c15d7ccfc4b3b7d2d8db35f7f2",
+        "candidate_sha256": "44ceec1849ba1544280e72df618bc8fba97de69f95a4f4895b6090350cc30d04"
+      },
+      "core/generation_saved_work.py": {
+        "frozen_sha256": "ccdc6761e9754b2db8bf071679962194eaa6bfcd1d1932219339b792cc8d1ecc",
+        "candidate_sha256": "6647bd6d0d82c400b21cef42eee111eee85784a15a23ac725b273000c047c7ba"
+      },
+      "core/ingest_import.py": {
+        "frozen_sha256": "5a53aaabc22c28194849937fe81a69a24836f439bf525822729ca375c98e5f3a",
+        "candidate_sha256": "118688c777c7b7ed0bcc4438a920cd7bc140fe12e099da74c0cdcf6d8be609ce"
+      },
+      "core/manager_self_update_recovery.py": {
+        "frozen_sha256": "d8aa5f6b856cc64fcf6e3d690f9722cd1c623563ba5342f740e8ab8ee67397f0",
+        "candidate_sha256": "87f36c0d8b45511b98d7a586e75d3dd70f0990e6d2f22e1138556a8da32cbf77"
+      },
+      "core/manager_stock_apply.py": {
+        "frozen_sha256": "888d0b64e7ca4be0129177b94806287b22ba3b202e505138d90fd24bee96befe",
+        "candidate_sha256": "0acaf212a13471cd6a5f2fdacbb34f7d5e84afef955bc4fe57842afad5164dae"
+      },
+      "core/manager_update_service.py": {
+        "frozen_sha256": "555950014e090f8c74449894491e2ace56a9fd263c6513d687e8dda5ea6ad9ae",
+        "candidate_sha256": "7554654027a15aa668cd05fb572227f4fb64a904e51318aa22150c724f1381ce"
+      },
+      "core/swarm_runtime.py": {
+        "frozen_sha256": "63a1f4618733f7f8dff5c533fbcc265d59a0c92209279484ae73ea1122c25941",
+        "candidate_sha256": "622010cbcc6f69bfcdb237ff9e43b512469cd13273aba952669e696aa3dbe387"
+      },
+      "core/swarm_setup_file_import.py": {
+        "frozen_sha256": "ee0ddb58c11d37261f7b2c15d4e4b852f1444e02c621f030bc2a541bb0dc5f60",
+        "candidate_sha256": "5b79d275e596569c57f343999cfe179a21733ba379c6527be425e6dd28c6a4fb"
+      },
+      "core/tag_default_package.py": {
+        "frozen_sha256": "a89e4decb91089715001df0ed4ec28b90fcd48e00024be57b556bf98b4939d1b",
+        "candidate_sha256": "e375dca29f6b50d5445bf814a33d1bdb6a2549233e48d893dfc82f4f625a3699"
+      },
+      "core/training_adapter_preview.py": {
+        "frozen_sha256": "822dbc7c647d1f78f54d690801d0d9504f4028ef803594a76122b66585231ec7",
+        "candidate_sha256": "80c2c28286fd8b9043e259387f8cf83ac22accc177b90bfde40a57cd57a65305"
+      },
+      "core/training_dataset_binding.py": {
+        "frozen_sha256": "5d674d1424380272ea2ec8a38ebb51490380d6027e19a1abd56a9db104426604",
+        "candidate_sha256": "6be2bab2167a74560f6ce21e2abe733a821731388b79a8f9d6ded90c0d30510e"
+      },
+      "core/training_dataset_preparation.py": {
+        "frozen_sha256": "75181cc40a5effc6b180573ad02fad696ec4f51dcb1667b37dbe8e55f1110601",
+        "candidate_sha256": "6008fbdabe3210b4a1ec1d2cb6cf981b17035050f14d7538b7c1176275c7c818"
+      },
+      "core/training_evaluation.py": {
+        "frozen_sha256": "c2efe9647919d10f7806410cf98e8a139f2885261ccca08db7d8d324300784ed",
+        "candidate_sha256": "66ad56fb32e4bfa921bbc5ec4708bde6a235673fa92640c75ca3e402abceb441"
+      },
+      "core/training_source_io.py": {
+        "frozen_sha256": "84170016c03fc90bce26241865bb35dee8f6ed54661c0f0e53a53690c50a6c66",
+        "candidate_sha256": "61ce3b30374c7b454c7bf7f7f3b4093f2ece708a5e45ff6dc5c6162e18f69bf5"
+      },
+      "core/video_generation_draft.py": {
+        "frozen_sha256": "8a23e6d47e6949e11063c7a2e132943b8a083f0763899ac451fd845fea0ac788",
+        "candidate_sha256": "54eb2be08feced8c94e4eda0fc1a447be96c010020a9cb014541604464f578b6"
+      },
+      "qt_app/generation_dialog.py": {
+        "frozen_sha256": "4591ca507260c0294032abeed73a20b16f094fd4c834da02f18a6465a2263e69",
+        "candidate_sha256": "ff4e52db77970636f262ee7adf7c09253dcc2556b7a1caffdf8ce4725f89f7ca"
+      },
+      "qt_app/generation_image_setup_dialog.py": {
+        "frozen_sha256": "9d960ffaea0f3ac60dd4c88ea46ebf78fd7f958a942623a05279ac98c855d33b",
+        "candidate_sha256": "7a6c91b39aeba796ef6958b26b1f7b7b8918698ea71f6cca8a02fa6ba6d48af9"
+      },
+      "qt_app/generation_manual_setup_dialog.py": {
+        "frozen_sha256": "6f655d2a1e825d2e1c85fe795dadb91909dcf4e6838a8de1ce6316479f08139a",
+        "candidate_sha256": "85399eb8f6f1f540dcfbb6f6fa5d74dbe454346f5a291b7ec8b6888df2b32c21"
+      },
+      "qt_app/generation_saved_work_dialog.py": {
+        "frozen_sha256": "eb1b281f44c07f8c3ed69c3e7274648f19211598e89c89265087a0f9c87738d3",
+        "candidate_sha256": "6ee664898a7b496d6e2e93491872432af053ea43a0b3a148ea03203be8784442"
+      },
+      "qt_app/generation_workflow.py": {
+        "frozen_sha256": "90dc685ef88c32bc40001be7d515a6c1e46601b6d279f115cc7e26efaa9d4e17",
+        "candidate_sha256": "b35886e0bfc0dbcc2355fe9299df6e491143dcef1024edc544ca016a6b4c7193"
+      },
+      "qt_app/ingest_page.py": {
+        "frozen_sha256": "2b76d4c1a619cc3687a100d1f1874f0d858cf077b4b974d4b217dfca8f724f5b",
+        "candidate_sha256": "b34e3b022caea2d25da898db583a79bc92333c620e1342da48e94a6dc9890ae2"
+      },
+      "qt_app/model_selector_dialog.py": {
+        "frozen_sha256": "b51b28aa6010bcfc247e51390a6dddf4e3f988472ea29f0ef204222b7a8c6002",
+        "candidate_sha256": "e6fed056e10c566809afd70f3b4c6865389ed2ffa6686a80df3c07097cbfef94"
+      },
+      "qt_app/swarm_runtime_widget.py": {
+        "frozen_sha256": "b4a709b98eea787aff85b45ee42f831f8d37474eb1b3b7576f948cc9b5dcb284",
+        "candidate_sha256": "00508177439bd7a2e33c62fadd08eee3417d319a6bf894cb06fcf80dd20414a4"
+      },
+      "qt_app/swarm_setup_file_dialog.py": {
+        "frozen_sha256": "aad994837ce2244ef0e36ca2f0477f9808321af1d846fa27ae0e91f3957e9ba0",
+        "candidate_sha256": "c7d26645136f6e6f3cb2f7cd224b8a0766376ec17d536fd97ac0b28049331eb8"
+      },
+      "qt_app/training_adapter_preview_dialog.py": {
+        "frozen_sha256": "459c1ee9a982eb3e25b3dd41a4ac3979d13ba12afb36620318e3ac76e4cecc36",
+        "candidate_sha256": "39174a3e01f93435418a7aac085ebd60598639c82f169eb89eca808e07e17122"
+      },
+      "qt_app/training_evaluation_dialog.py": {
+        "frozen_sha256": "d4cb44276d561569fb4961d034d96c9306b3b6457e1497e23fb13311024e9a66",
+        "candidate_sha256": "3c3e45dbbbbbf063ec199659c7db21a4b8b3496582d189aee2ba557cc17d79cb"
+      },
+      "qt_app/training_workflow_controller.py": {
+        "frozen_sha256": "4dd23007eb573cf3aa63833f6feaa27da37ae865945537268fad446d08fcacac",
+        "candidate_sha256": "cf63c48380bad5495987604fdd1b12aff4a40b85ee06fc3d2b09ef908224c60a"
+      },
+      "qt_app/video_generation_dialog.py": {
+        "frozen_sha256": "8643806f3e590cbe4fdb7a6c97c73a0a3e4188a7b055fcb9adc7f53248fba2d7",
+        "candidate_sha256": "e1c2c7a1d1cd81fab61b3541dc4f95e3fbc1cf0041956261e10271c6045d4c94"
+      },
+      "qt_app/video_generation_workflow.py": {
+        "frozen_sha256": "15358a4665e4958eb396bd913da8d493dd10cdbe905f3ac6f3eae33b28c73d42",
+        "candidate_sha256": "5f37b39439b8cb99506211c99a9a3d3842ee5da572db378b4ae657a01f36a071"
+      },
+      "release_contract.py": {
+        "frozen_sha256": "aa49f93b13f6e6b2f73499805f16a071f09a1bb50b4b88cf38a687b7c7b4c86d",
+        "candidate_sha256": "d9ef9f33eb8cfcdbd53b84ebd4b5bca846a93338e5ec940d73bb98fe9905a776"
+      },
+      "suite_core/discovery/component_staging.py": {
+        "frozen_sha256": "e1162128d4537d9be435c6d7cc5534f45a25f61763991550f56824919bd669d2",
+        "candidate_sha256": "64987017e83d08f7901128ec52cf08a7c9176e6c7b9db1dd33c02ac8ab660d9d"
+      },
+      "suite_core/discovery/manager_runtime_detached_admission.py": {
+        "frozen_sha256": "19e7471565d4f2084baac0e591437ed847f1465afc905e1e96610db5d5aafe48",
+        "candidate_sha256": "893e46fa4a6fa59182c5f10d3bb3e1ef830a6c20c7d1cc1153fa9a03fe845754"
+      },
+      "suite_core/encyclopedia/tag_data_feed_entry.py": {
+        "frozen_sha256": "941c7f6a23cc6a74a1333ba5bc4a2b6ffc9592a33abeb9ab2b455808f33a9635",
+        "candidate_sha256": "6059a6c09a7bacdf2335bb5d6c8b1ba862e3c9c02f969b51ea7f4dfa15a06e10"
+      },
+      "suite_core/manager/encyclopedia_acquisition_ui.py": {
+        "frozen_sha256": "e36980ab4086b0e23603a03c6ffb22c9047561db1af897abcdab91f5a31106d2",
+        "candidate_sha256": "57a66e6d25340f5fbb206b251e9f1bd36578d92638835ce4983ce60aaf9c8f10"
+      },
+      "suite_core/manager/krea_training_review.py": {
+        "frozen_sha256": "9f0a5fc24d4d9625dfc402133081f23e5f99073e4aa57150304fe1bff6616acc",
+        "candidate_sha256": "b94513033e85521f3a0d21205338d982c9b3f240cf49cfd3b2171a6c4e75dcae"
+      },
+      "suite_core/manager/tag_database_ui.py": {
+        "frozen_sha256": "53a748ae5e87c162ef380a68f9e9ff6ecacaa1a43427c54292eb57f92ce877f4",
+        "candidate_sha256": "60711f2c59084c664a91053cf9225bb7f3524d298fe561d401110634fb0bfcf8"
+      },
+      "suite_core/manager/window.py": {
+        "frozen_sha256": "ed0c946c0e81ab0bb48b90e967d949a0a674b4305e6b2b09a5d2498b85bd4986",
+        "candidate_sha256": "068ba118f5db42ab90ce60f30189bbbb18f5ae6ff710a098aa77d6ad83e71470"
+      }
+    },
+    "rollback_followup_dispositions": {
+      "core/generation_metadata.py": "retained exactly",
+      "core/generation_recipes.py": "changed again; atomic recipe publication verified",
+      "core/generation_saved_work.py": "changed again; review current pin",
+      "core/manager_self_update_recovery.py": "retained exactly",
+      "core/swarm_setup_file_import.py": "retained exactly",
+      "core/training_adapter_preview.py": "retained exactly",
+      "core/training_dataset_binding.py": "changed again; review current pin",
+      "core/training_dataset_preparation.py": "retained exactly",
+      "core/video_generation_draft.py": "changed again; review current pin",
+      "qt_app/generation_image_setup_dialog.py": "retained exactly",
+      "qt_app/generation_manual_setup_dialog.py": "retained exactly",
+      "qt_app/generation_saved_work_dialog.py": "retained exactly",
+      "qt_app/generation_workflow.py": "changed again; review current pin",
+      "qt_app/model_selector_dialog.py": "retained exactly",
+      "qt_app/swarm_setup_file_dialog.py": "retained exactly",
+      "release_contract.py": "retained exactly",
+      "suite_core/discovery/component_staging.py": "changed again; review current pin",
+      "suite_core/manager/krea_training_review.py": "changed again; review current pin",
+      "suite_core/manager/window.py": "changed again; review current pin"
+    },
+    "original_29_row_readback": {
+      "reference": "docs/patches/SUITE-10B-retained-source-reconciliation.json",
+      "reference_sha256": "5ead7c8ea476e97be6ef2958f439bfa6e2f364f1a172b0ca07911076aac3bf31",
+      "stage_sha256": "14dc1413503e39ce0e3dcc2b57544fe50b4684a1e32004576a03dd3a6d202e87",
+      "counts": {
+        "historical_pin": 6,
+        "audited_pin": 6,
+        "published_source_pin": 3,
+        "retained_candidate_pin": 2,
+        "outside_runtime_subset": 5,
+        "new_pin_review": 7
+      },
+      "paths": {
+        "historical_pin": [
+          "core/catalog_admission.py",
+          "core/knowledge_pack.py",
+          "suite_core/encyclopedia/root_recovery_ui.py",
+          "suite_core/knowledge/native_tag_catalog_host.py",
+          "suite_core/manager/database_presentation.py",
+          "suite_core/media_organizer/version.py"
+        ],
+        "audited_pin": [
+          "core/manager_launch_owner.py",
+          "core/tag_catalog_connection.py",
+          "suite_core/encyclopedia/__main__.py",
+          "suite_core/manager/encyclopedia_acquisition_binding.py",
+          "suite_core/manager/launcher_main.py",
+          "suite_core/manager/organizer_acquisition_binding.py"
+        ],
+        "published_source_pin": [
+          "core/component_release_identity.py",
+          "suite_core/encyclopedia/browser.py",
+          "suite_core/manager/RELEASE_PRESENTATION.json"
+        ],
+        "retained_candidate_pin": [
+          "core/dependencies.py",
+          "suite_core/encyclopedia/catalog_ui.py"
+        ],
+        "outside_runtime_subset": [
+          "suite_core/encyclopedia/RELEASE_PRESENTATION.json",
+          "suite_core/manager/README.md",
+          "suite_core/manager/RELEASE_HISTORY.json",
+          "suite_core/manager/WHATS_NEW.md",
+          "suite_core/media_organizer/RELEASE_PRESENTATION.json"
+        ],
+        "new_pin_review": [
+          "suite_core/manager/MODULE_MANIFEST.json",
+          "suite_core/manager/bootstrap_entry.py",
+          "suite_core/manager/encyclopedia_acquisition_ui.py",
+          "suite_core/manager/tag_database_controller.py",
+          "suite_core/manager/tag_database_ui.py",
+          "suite_core/manager/window.py",
+          "suite_core/manager/organizer_acquisition_ui.py"
+        ]
+      },
+      "omitted_file_disposition": {
+        "suite_core/encyclopedia/RELEASE_PRESENTATION.json": "Standalone Encyclopedia release presentation metadata. Embedded Manager Help uses the staged Encyclopedia WHATS_NEW.md and RELEASE_HISTORY.json through core/encyclopedia_help_content.py. No staged Python consumer reads the omitted presentation manifest.",
+        "suite_core/manager/README.md": "Declared Manager support document. Its omission from the frozen runtime subset does not waive the version-specific README required inside a distributed build by docs/WINDOWS_DISTRIBUTION.md.",
+        "suite_core/manager/RELEASE_HISTORY.json": "Declared Manager support document. The staged Manager window serves its own embedded release notes and supplied release rows without loading this JSON. Reconcile displayed release history when qualifying a new version.",
+        "suite_core/manager/WHATS_NEW.md": "Declared Manager support document. The staged Manager window uses its embedded NOTES for Manager history. Use qualified version notes for release handoff.",
+        "suite_core/media_organizer/RELEASE_PRESENTATION.json": "Organizer package presentation metadata. Keep it with the independent Organizer producer and package probe. Manager uses its own compiled signed offer and does not read this file in the staged runtime."
+      },
+      "bootstrap_entry_review": {
+        "candidate_sha256": "2356912d476d420df584224bdb75128c99bef70622553c1bccd5ac8534614af0",
+        "verification": "The candidate bootstrap entry is byte-identical to the retained 809-row comparison stage. All 97 component-stage scope and readiness deadline cases passed against the staged bootstrap and launch owner. Synthetic peers exercised the existing request and dispatcher paths.",
+        "junit": ".tmp/manager-entry-scope-review-ajlzqmrr/results.xml",
+        "junit_sha256": "418092a1c0a540d5578bab1ce9b95b4ed38e01b1b3cc0b1d61a9887f333d5f9f",
+        "boundary": "Source protocol evidence. No native Manager, Root or Reader, protected install, or production owned-helper registration ran."
+      },
+      "compiled_install_binding_review": {
+        "verification": "On the exact stage, both unmodified compiled profiles used the original synthetic session and admitted INI's JSON sidecar. A foreign settings path was refused before any file was created for either route. The accepted factories created only scoped caches, retained each profile's exact manifest and signature asset names, and left the settings paths absent.",
+        "organizer": "collectigen.media-organizer/v0.4.23-alpha.1, archive asset 709858531",
+        "reader": "collectigen.tag-encyclopedia/v0.3.1-alpha.1, archive asset 652187393",
+        "boundary": "Factory binding only, with network denied. The initial check incorrectly expected the second route's data directory to remain absent after the first route created its cache. The corrected check compared file sets around each refusal. No download, install, component launch or production admission ran."
+      },
+      "boundary": "Source pin classification, runtime-consumer review and bounded bootstrap and install binding evidence. The changed pins remain subject to source admission. Owned-helper actor/grant and build admission remain open."
+    },
+    "exact_cohort_readback": {
+      "verification": "Recomputed both STAGE.json hashes and independently checked the size and SHA-256 of all 1,618 declared source files. Membership matched exactly. The recomputed 43 changed hash pairs matched this ledger, with 766 unchanged rows.",
+      "owned_helper": "The generated Root entry and Manager frozen entry, entry binding and launcher are byte-identical to the measured input. Both Root package pins are unbound. The candidate still has OWNED_HELPER_PRODUCTION_QUALIFIED set to false and retains separate refusal paths for signed Manager updates and signed Training workers on the owned route.",
+      "next": "Review the changed source pins for admission and keep owned-helper qualification separate. This readback establishes exact source identity only."
+    },
+    "component_acquisition_source_review": {
+      "profile": "The exact candidate contains the same compiled Organizer acquisition profile bytes as the retained SUITE-09A stage. This is source evidence for enrollment, before normal-entry qualification.",
+      "verification": "65 signed-fixture acquisition checks passed, including fallback, exact range validation and signed transfer bounds. The checkout fixture expected two older request counts. The same two cases passed with the SUITE-09A fixture, which expects one additional listing refresh to revalidate the offer and still verifies no second payload transfer on cache reuse. Application update, component acquisition and release-contract imports were verified against the exact candidate. The exported source omits test packages, so the runner exposed only the checkout test fixture namespace.",
+      "boundary": "Disposable signing trust and simulated responses only. Production feed admission, component launch, signed Manager delivery and authenticated rollback remain open."
+    },
+    "download_final_hash_stop_followup": {
+      "patch": "docs/patches/SUITE-MANAGER-DOWNLOAD-HASH-STOP.patch",
+      "source_sha256": "e95c9330401f0283c02e60e02dd81dc11bce08964ae9c45158bf435f2851800d",
+      "parent_stage_sha256": "a8546a31922de64915592b73013053ae7d36520ded0247c0a19af8f103496488",
+      "inventory_sha256": "100b7d29a9def6ecaedf16f3a5818fd845854fa16839abb9d148960289ab07bc",
+      "subset_sha256": "348d9e65ba2871bb1098cbcf88924aec5b414a93d9babd0db5d93f8f1b5a5f47",
+      "verification": "11 targeted cases passed on the isolated source replay. Stop after the first hash block preserved the complete partial without publishing it. Retry verified and promoted it with zero network requests. The staged file matches that tested source byte for byte. Only this file changed among the same 809 rows. The scoped stager and builder source preflight with the mandatory-resource guard passed.",
+      "next": "Retained as the parent of the atomic promotion successor."
+    },
+    "atomic_download_promotion_followup": {
+      "patch": "docs/patches/SUITE-MANAGER-DOWNLOAD-ATOMIC.patch",
+      "source_sha256": "a59b6bc655202b6a0fc20c6edc5bdf02b624e52da50fbfa04580999009112bae",
+      "parent_stage_sha256": "2b8c7318ba8d06987199f5370ddea31a0359eee8f45926d4248c0b5ff4cd5d2b",
+      "inventory_sha256": "308bed87176c7ae0ce6eea48cfa394057d9178d4aae2327edd532a82719ccf32",
+      "subset_sha256": "3a7657cbf90342e5a91fc06bef062474bfd10893965f6b729d953614d211122b",
+      "verification": "12 cases passed on isolated replay. Simulated promotion failure preserved the previous completed file and the signed partial. Retry verified and atomically replaced the completed file without a request. The successor contains the exact tested bytes and changes only this file among 809 rows. The retained stager and mandatory-resource builder source preflight passed.",
+      "next": "Retained as the parent of the saved comparison recovery successor."
+    },
+    "saved_comparison_recovery_stage": {
+      "source_commit": "2fe46a98",
+      "parent_stage_sha256": "6814612965a607e6b83057c65431b8d324a64d80f6e6494777e66c6e134cc6d6",
+      "inventory_sha256": "5b5028370a90822b862737b7730b36d2875d9d1eedf84ca2e37bffe2fed816a5",
+      "subset_sha256": "909a065d50ff45a42b111b04f847e0e133cdf7f8496e260007c0d40a15e4ce7b",
+      "verification": "Only the shared experiment validator changed among 809 rows. Stager and mandatory-resource source preflight passed. All 37 Generate experiment and Training evaluation tests passed with the staged modules.",
+      "next": "Use this successor for SUITE-10B source admission. Package production, signing and authenticated rollback remain separate gates."
+    },
+    "training_comparison_stop_stage": {
+      "source_commit": "c6050d7e",
+      "parent_stage_sha256": "e93089768470189cd5064c343f2ff35b59a750c7a6b9cb4b131c9f236ff82ace",
+      "inventory_sha256": "0066d208081f57cf8446b29ea45a0b345b01588dd1795e3e73cd48866f294d0a",
+      "subset_sha256": "84a2a10dc154a223ceda861aecb2837a5a774fcd43a2b20073e48ebea68066e2",
+      "verification": "Only the Training evaluator changed among 809 rows. Stager and mandatory-resource source preflight passed. All 39 focused Generate and Training comparison checks passed with the staged modules."
+    },
+    "training_comparison_reopen_stage": {
+      "source_commit": "c7347872",
+      "parent_stage_sha256": "af0a998b2f534363363c2583add087e43ae5bf67415fbd07347d9ed6f8ddd5b2",
+      "inventory_sha256": "d7810da6042fe5d3dabf64eed7ae3b149fecae20726761eff9024b081721aef3",
+      "subset_sha256": "d836ee95318f48ba2734d8e8dca014e0150738c952f9ae210abc8daaaaa9a3d6",
+      "verification": "Only the Training evaluator changed among 809 rows. Stager and mandatory-resource source preflight passed. All 40 focused staged checks passed, including cancellation of retained queue reopening, file preservation and retry."
+    },
+    "generate_history_bound_stage": {
+      "source_commit": "98804236",
+      "parent_stage_sha256": "69eeabc98b0463274a7f3253a8e456c6569a6f4031be57eb47aa3349ac729f74",
+      "inventory_sha256": "ba43e23bdf53404995ac9c7cf774ccdda3127526fc06253d0a76fc7704fe2ace",
+      "subset_sha256": "3bddfb0125e6aff6d2cbcae42c0f402411cf5f29ea40a8ffcc1059d0b17d0a33",
+      "verification": "Only the shared Generate history reader changed among 809 rows. Stager and mandatory-resource source preflight passed. All 22 focused staged checks passed, including the history receipt limit and Training comparison recovery."
+    },
+    "generate_history_path_guard_stage": {
+      "source_commit": "7f48189d",
+      "parent_stage_sha256": "308244543e318e617e2c9eebe1591bc8821f5764b32d455c3b028246f4885da5",
+      "inventory_sha256": "95a065090cedaada8126276cf794e300dd2679427e3ebb1cf95f032c074ec57e",
+      "subset_sha256": "7cc522dd7458d52239f7881e6d6beb1d690d8084ae7967a54d92cc363f03f893",
+      "verification": "Only the shared Generate history reader changed among 809 rows. Stager and mandatory-resource source preflight passed. All 24 focused staged checks passed, covering redirected receipt paths, the receipt limit and Training comparison."
+    },
+    "training_comparison_identity_stage": {
+      "source_commit": "2a2c6cc0",
+      "parent_stage_sha256": "43367422ee30bf5ab4c7fecee0f4326c5956d1bb7d4538adbff727c5899aaefb",
+      "inventory_sha256": "48967e84c97bd5aed98c0e75dc85309897b605fd4d206ba2c2ab9f3b9c9917f8",
+      "subset_sha256": "066398ade98c9b1715fe58c0345527e55b85d7401026b4af4c5c6a8f91ddc675",
+      "verification": "Only the Training evaluator changed among 809 rows. Mandatory-resource source preflight and all 43 focused staged checks passed, including malformed comparison and run identities."
+    },
+    "generate_history_byte_budget_stage": {
+      "source_commit": "eb886f68",
+      "parent_stage_sha256": "d1b644d7976dba57238b33fa885e9404744b7e035c4b4e9b12cf3b97e16cab0a",
+      "inventory_sha256": "ebd7aafc72f02a1f6ca88a9149d62b1bb0f2f03ccf11e724e6a4d43705e9b9f4",
+      "subset_sha256": "f927f7a48db59656704beb7b54065c7b4e541ba2d7de989c88ab68406ba871a6",
+      "verification": "Only the shared Generate history reader changed among 809 rows. Mandatory-resource source preflight and all 28 focused staged history and Training comparison checks passed."
+    },
+    "component_acquisition_overlap_stage": {
+      "source_commit": "0e5e4f61",
+      "parent_stage_sha256": "ebf1bfc370b6bf21e335ab1c47bfc18ce6fc04c1df62656a5bc789c58c2bf456",
+      "inventory_sha256": "85bd744116209766f15016706edd8354affb835e66e38ea0bbe23cd53e1b8a6c",
+      "subset_sha256": "b4ff3df46e3365afac9794f5b66542edbc110611a32da0524c33c816a8d1ae59",
+      "verification": "Only component acquisition changed among 809 rows. Mandatory-resource source preflight passed. The overlap refusal and cache quota and reuse checks passed against the exact stage using disposable signed fixtures."
+    },
+    "tag_data_trust_read_stage": {
+      "source_commit": "1d98dd8d",
+      "parent_stage_sha256": "3271d99b36cccc50a6971e44aefb5d6faf00415741e3424fb66f35acf46f5b84",
+      "inventory_sha256": "e6a2ad84076cb6aa5ec8d19fd2c5e2e4fc7d0f00b445e0c83c1f356996f4d7e8",
+      "subset_sha256": "d82d1744b0c068575edd8d5f388edcffa1a8b802f3802a03114e48a3ba7e9492",
+      "verification": "Only the Tag Database opt-in entry changed among 809 rows. Mandatory-resource source preflight passed. The focused staged regression refused a growing trust file before registration and cache creation."
+    },
+    "generate_setup_export_stop_stage": {
+      "source_commit": "cc1d2a67",
+      "parent_stage_sha256": "777ac0b78b41642235eac220846464c46d0037566d92df4c0f326ad05d334c04",
+      "inventory_sha256": "b48deaa1114b3602e568b74e2e076bac3e74222914bfbb84d3fb372ff120f0f7",
+      "subset_sha256": "d293b7a401785b8a5cb94de436e426b34bbc96f1cf2dc1fb0ca18b05a26652a2",
+      "verification": "Applied only the cancellation hunk, retaining the staged Windows path guards. Only the saved-work exporter changed among 809 rows. Mandatory-resource source preflight and all eight focused reviewed-export tests passed against the exact stage."
+    },
+    "generate_recipe_atomic_save_stage": {
+      "source_commit": "51850451",
+      "parent_stage_sha256": "531dc57b348ae907b938380c0e8594966b0d69b5f9c3513cbc53ba19f3057044",
+      "inventory_sha256": "c3cbfb5dee4bcd30c2627b3022ea694a05c642f2085c83f6ea72b770a4650bcb",
+      "subset_sha256": "f8b090cf3b26e7442103b9a123834403613ebe9e91083de209ee678a129b80f7",
+      "verification": "Only the Generate recipe module changed among 809 rows. Mandatory-resource source preflight and all 106 focused recipe and saved-work tests passed against the stage."
+    },
+    "component_connection_recovery_snapshot_stage": {
+      "source_commit": "e189e5c2",
+      "parent_stage_sha256": "c4d03ac25c1a9d540ca347d3efbe510d24af30b8a887994d585fb91a3fe37ccc",
+      "inventory_sha256": "dd2e172a4308b9d9c21d842fc6b0cfdd14eca9bfddff569c926d5c8b52ac3d84",
+      "subset_sha256": "612493e2a567a8c02a4bc9f6c1e843cbe9d68f3f586ae1bc29cb7a0aef36faba",
+      "verification": "Only the shared connection recovery module changed among 809 rows. Source preflight and the replacement-record preservation regression passed against the exact stage. Native recovery remains held."
+    },
+    "krea_artifact_budget_stage": {
+      "source_commit": "c88eaf1f",
+      "stage": ".tmp/manager-krea-budget-stage-ls6hsimi/prepared/stage",
+      "stage_sha256": "bba773299339372845c0a2411380c4325ef142fcbe04adfd3e95daf8f709323e",
+      "parent_stage_sha256": "14dc1413503e39ce0e3dcc2b57544fe50b4684a1e32004576a03dd3a6d202e87",
+      "changed_member": "core/krea_training_compatibility.py",
+      "changed_sha256": "b42db6f5a60be9d587badbd007207925213ec207a8a3d6213496e267c13f89f5",
+      "inventory_sha256": "ebc24b4e973f85dc1af47291952894727e7851127571ce46a5b1679c162582e8",
+      "subset_sha256": "ca460ddecdcb5a5253efa4ad9b0ff9823e60bb948a8cd62c1189062aa31e584b",
+      "verification": "The retained stager and builder source preflight passed. Exactly one of 809 member hashes changed. Nineteen Krea tests passed with the staged report, verifier and adapter preview modules. The remaining test asserted the shared verifier wording and passed on isolated replay with the expected Manager budget refusal. No build or installed execution was run."
+    },
+    "training_comparison_history_and_workspace_stage": {
+      "source_commits": ["e6bfa64f", "5ae0e321"],
+      "stage": ".tmp/manager-comparison-stage-f9_8ccys/prepared/stage",
+      "stage_sha256": "5e9d4907156177d7ebfbc9ac18b5c9e39e4ed9583037c2f948c08f1fefffc794",
+      "parent_stage_sha256": "bba773299339372845c0a2411380c4325ef142fcbe04adfd3e95daf8f709323e",
+      "subset_sha256": "c02c6089c006f20962e63154a0c8a4be6c2b215069b5267d6e17de4446cc9c12",
+      "inventory_sha256": "84324b98c364976b682b9a06713cb772abef6980eb887cca85f893ea85fba557",
+      "changed_members": {
+        "core/generation_execution.py": "d06fda478acc133074d6572c24a1785bd300d658bc156b77724d343c1e8fb87e",
+        "core/training_evaluation.py": "0d20b16ac30ff9b143b7b86ab454045a473e2e464b655caac86980376caabd84",
+        "qt_app/training_workflow_controller.py": "1bb4bc2a47cb4f5e99de2d60d19294528bc33ce51f20d760f42dccb2c889613d"
+      },
+      "verification": "Retained stager and distribution source preflight passed. Same 809 rows, three member hashes changed. Twenty-eight focused history and comparison cases passed with exact staged modules. One staged controller test used a synthetic Generate workspace to verify repeat handoff, a single callback per return, and Close recovery.",
+      "comparison_dialog_reconciliation": {
+        "dialog_sha256": "3c3e45dbbbbbf063ec199659c7db21a4b8b3496582d189aee2ba557cc17d79cb",
+        "test": ".tmp/manager-comparison-stage-f9_8ccys/test_manager_comparison_dialog.py",
+        "test_sha256": "06c9d7f823712e4951f61703742dbeb848cf42b97ece1cd6c3ba6d8470df1b61",
+        "result": "Four offscreen component tests passed against the staged dialog and evaluator. The reopened comparison's visible selected-image action emitted the second row's exact draft without changing the saved file. Save before switch persisted the note only for the old cell and moved to the requested cell. Cancel and stale save preserved the editor draft. The test used synthetic results and intercepted the picker and save-choice prompt.",
+        "disposition": "The staged dialog already meets these specific behavior checks. It presents the action in the action row and has no shared-dialog disclosure or completion source guard. The shared fixes dc4b0417 and 99f679cf do not require a source port for these behaviors."
+      },
+      "boundary": "Source admission, production helper qualification, installed connected behavior, build, signing, and authenticated rollback remain open."
+    },
+    "signed_artifact_verification_stage": {
+      "source_commit": "d9ebc867",
+      "stage": ".tmp/manager-artifact-verification-stage-cq1iqbsx/prepared/stage",
+      "stage_sha256": "ad3698b29c537647b61c7adda0d0d68cb0a20815fd25807c099be51a0810f982",
+      "parent_stage_sha256": "5e9d4907156177d7ebfbc9ac18b5c9e39e4ed9583037c2f948c08f1fefffc794",
+      "changed_member": "release_contract.py",
+      "member_sha256": "f321c9939a963bf330f177b0b27827a23d6106c3d20a90150e23b336ed0fc6f3",
+      "subset_sha256": "830fd7a196f385b7c965cdcf0e1837a3bc721eb89b9a9b0a0b05acc548d23259",
+      "inventory_sha256": "77f35c7ae02dc53a7ceba9b58582cfd13dd49c40efd6283bc2fefc3f775ba028",
+      "verification": "Stager and builder source preflight passed. Exactly one of 809 member hashes changed. The same-size mutation regression failed on the parent and passed on the successor. The initial parent reported 56 passed and six failed; the successor reported 57 passed and five failed. No component install, native execution, package, signing or rollback occurred.",
+      "download_contract_reconciliation": {
+        "test": ".tmp/manager-artifact-verification-stage-cq1iqbsx/test_manager_stage_download_contract.py",
+        "test_sha256": "70a27ae5dd227ad9dcdccced1ecbce7f7ac298265ac45e2c8ab261ed0fd4748d",
+        "result": "67 passed against the exact staged verifier and transport. The adapted fixture supplies Content-Range for 206, forwards verifier cancellation, expects one full response when the server ignores Range, and confirms a truncated response preserves the prior completed file and resumes on retry. The retained malformed-range suite rejects five invalid headers and succeeds on explicit retry. Stage bytes did not change."
+      }
+    },
+    "component_connection_publication_stage": {
+      "source_commit": "a5220340",
+      "stage": ".tmp/manager-connection-publication-stage-8zl2x4uk/prepared/stage",
+      "stage_sha256": "65374fb60f9d597d407b9b83fcee20d495ebe80f842773d2ad30b340dc4999ee",
+      "parent_stage_sha256": "ad3698b29c537647b61c7adda0d0d68cb0a20815fd25807c099be51a0810f982",
+      "changed_member": "core/encyclopedia_installation.py",
+      "member_sha256": "d1a6210d21b7ad489d543147f29cc6f611cfc7d32f5d07a6ca461b8feb46e8c6",
+      "subset_sha256": "cb3b24898193dcdf0cbbf8813ee889fc13df2b40cea15da06db774f070092638",
+      "inventory_sha256": "b4a26261a1789522aa20847c16c2ee53c83a5ab2b2757f3e7e1b451aeeb9dab7",
+      "verification": "Source preflight passed with one changed member among 809. Eleven cases passed against the pinned installer modules using synthetic transaction data and no native execution. Two historical signed replay cases rejected the successor path at their old-cohort assertion before exercising installation; those cases were not counted or rebound."
+    },
+    "component_pending_handoff_stage": {
+      "source_commit": "8ff0400f",
+      "stage": ".tmp/manager-pending-handoff-stage-6jry803p/prepared/stage",
+      "stage_sha256": "95bfb3ffa381b3c4214ce7c39fbdbab1d0f73e947f1fcae042968f8b1bf2e334",
+      "parent_stage_sha256": "65374fb60f9d597d407b9b83fcee20d495ebe80f842773d2ad30b340dc4999ee",
+      "changed_member": "suite_core/discovery/component_staging.py",
+      "member_sha256": "696966eb31878dd2bb0834cf003c68e78d77d9d51dd34befe9374f388fb4dbbe",
+      "subset_sha256": "5e192e1a7858b0973dda63fa72cfcaefde3cf7822570f24fa6b85ad5f2764b36",
+      "inventory_sha256": "d4a2455448518c945ec2072d619ad984307aeb7671abf7c8fc22212dfcc76b5f",
+      "verification": "Source preflight passed with one changed member among 809. All 31 synthetic transaction order, Organizer installation and journal handoff cases passed with the exact staged modules. No build, native execution, signed delivery or authenticated installed rollback was exercised.",
+      "tag_database_apply_recovery_replay": {
+        "release": "TagDatabase/v0.2.1-alpha.1",
+        "harness": "docs/patches/SUITE-MANAGER-TAG-DATABASE-PUBLIC-RECOVERY-test.py",
+        "harness_sha256": "1f9bf9d789575644d3253e7e9b59e5571b0ad39bc95ddd520e903a4228d7f254",
+        "result": ".tmp/organizer-offer-admission/tag-data-transaction-qaejrp1n/RESULT.json",
+        "result_sha256": "dd63367abb391be381786fbb69cf4eb3db231ca5eb422485f8c711e6ad688aa3",
+        "verification": "One test passed in 429.64 seconds with exact staged catalog, transaction and inventory modules. Interruption before completion receipt was recoverable. Recovery restored seven JSON hashes. Explicit retry reopened foundation 3019a499b0aa7cf6f1fc176439d4d9cfd80aa56b82061c658286644099624735 and preserved seven protected user JSON hashes.",
+        "boundary": "Retained prepared public content verified by inventory. No download, native process, installed Manager entry or signed delivery was exercised."
+      },
+      "organizer_signed_install_replay": {
+        "release": "collectigen.media-organizer/v0.4.23-alpha.1",
+        "harness": ".tmp/organizer-offer-admission/test_signed_organizer_stage.py",
+        "harness_sha256": "4e6486abaa97ec583a13de04b8c67a7d2e30804e4f4bc7a64157a1ce10a537ce",
+        "junit": ".tmp/manager-signed-organizer-current-4txtsm59/results.xml",
+        "junit_sha256": "f908fe5cf7d4bc2d2691644daab20e216e5aad7fd5ff74c97816731cb912cf55",
+        "result": "One test passed in 180.91 seconds with exact staged acquisition, installer and transaction modules. The publisher-signed archive was verified, staged and connected. First-install recovery cleared the selection and retained unrelated settings and synthetic user data. Launch remained held.",
+        "boundary": "Offline replay of public release bytes with a simulated stage grant in a disposable suite. No native launch, installed Manager, prior-version rollback or new signed delivery."
+      },
+      "organizer_stale_offer_replay": {
+        "release": "collectigen.media-organizer/v0.4.23-alpha.1",
+        "original_harness": "docs/patches/SUITE-MANAGER-ORGANIZER-STALE-INSTALL-test.py",
+        "rebound_harness": ".tmp/manager-pending-handoff-stage-6jry803p/test_organizer_stale_signed_offer.py",
+        "rebound_harness_sha256": "e31c41759d42524a42baba64c72f053b22d2747eb564f9d9c2bba043600f5e91",
+        "result": "Two cases passed. The replay changed only the source and fixture path anchors and retained archive hash and publisher signature verification. Manifest and signature drift independently refused before archive access, Apps creation or settings changes. The stale confirmation was consumed.",
+        "boundary": "Retained public bytes, offline transport and disposable simulated stage grant. No live download, installed Manager, native launch or rollback."
+      }
+    },
+    "training_output_stop_stage": {
+      "source_commit": "757ef680",
+      "stage": ".tmp/manager-training-output-stop-stage-s_0f1c3p/prepared/stage",
+      "stage_sha256": "4a1ed320bbb57f69aa2c81c3cb55668a1fac1e4e3b147afefe9500e0f969ba10",
+      "parent_stage_sha256": "95bfb3ffa381b3c4214ce7c39fbdbab1d0f73e947f1fcae042968f8b1bf2e334",
+      "subset_sha256": "ff03916973f814deffd840e5b19e7abe230faad82a7d31990eca17dca696b1c4",
+      "inventory_sha256": "5806c315f4aad1a852c41f5eab09342babb8f1b8b879d64093d29b88f85a7099",
+      "changed_members": {
+        "core/generation_execution.py": "9b3445f46574a30df27ee0a42a0d5f7c17651921e0db3b29402b2b69b2090928",
+        "core/training_evaluation.py": "d27bce568819083c77aa380a1aa713e02fb81267098f05a2853ba1eafd613481"
+      },
+      "verification": "Stager and distribution source preflight passed. Two of 809 member hashes changed. All 43 focused Generate output, history and Training comparison checks passed against the exact staged modules. No installed execution or build occurred."
+    },
+    "training_preview_stop_stage": {
+      "source_commit": "41c10153",
+      "stage": ".tmp/manager-training-preview-stop-stage-69l3mpdo/prepared/stage",
+      "stage_sha256": "c7b9a262cea3960fd4570dbf5fdf44ff6aef74b410d3d70e826c25a733eac8d9",
+      "parent_stage_sha256": "4a1ed320bbb57f69aa2c81c3cb55668a1fac1e4e3b147afefe9500e0f969ba10",
+      "subset_sha256": "e2f0290067787bfba0703d1c8e14e12e5e55aa692123b428e80175732421723b",
+      "inventory_sha256": "c6342d46d9820bfb29a3dde199f062ee76d3cfed347cec2f86584b826152297a",
+      "changed_members": {
+        "core/training_process.py": "8e915481150f8a74ede53f21588936fd419dee4937b7e73cd43f3d98daf5e627",
+        "qt_app/training_evaluation_dialog.py": "61ea54959c865b39f48b8cfb5daf33d5c544c1efcf47f6648e88e4a5fe406a1b"
+      },
+      "verification": "Source preflight passed. Two of 809 member hashes changed from the parent, and 46 differ from the measured cohort. The exact staged reader regression and offscreen preview Cancel Check and retry passed. The dialog test supplied a synthetic verified result and paused the first read block. No installed Manager or native generation was exercised."
+    },
+    "training_preview_pair_stage": {
+      "source_commit": "5c2f1bdc",
+      "stage": ".tmp/manager-preview-pair-stage-oiq0c6ud/prepared/stage",
+      "stage_sha256": "ac463606e6c33a40b246091e942fdb0cef05c50c7071e094b73177ad02639769",
+      "parent_stage_sha256": "c7b9a262cea3960fd4570dbf5fdf44ff6aef74b410d3d70e826c25a733eac8d9",
+      "subset_sha256": "f9d7c4539028914272f67d015c5eeb2b1d4d950628d0e8ec77c772d46e9478d1",
+      "inventory_sha256": "b25b2ce47d8f8153a56c5c6b6530254ccb3b5860c6c237a069ef3ed434d09b7f",
+      "changed_member": "qt_app/training_evaluation_dialog.py",
+      "member_sha256": "328ebda487c37299b982978274b1633b979738b21a64beee43a7c96bc22eada6",
+      "verification": "Source preflight passed. One of 809 member hashes changed. Both staged offscreen checks passed: second-image decode failure leaves both previews hidden and retry displays both; cancellation during a preview read preserves the saved image and supports retry. Synthetic results and controlled failure were used. Installed verification remains open."
+    },
+    "generate_setup_import_evidence_stage": {
+      "source_commit": "6da49d0c",
+      "stage": ".tmp/manager-setup-evidence-stage-0ezpktzx/prepared/stage",
+      "stage_sha256": "5f8a380025865db55db3bfa490ee1439fba4f4316b0b8eeae024bca4284ffa60",
+      "parent_stage_sha256": "ac463606e6c33a40b246091e942fdb0cef05c50c7071e094b73177ad02639769",
+      "subset_sha256": "cb84ae5277c06512da0f45ab7a233a59fc47b2b86ad7d892104e70296d90a28c",
+      "inventory_sha256": "54b2ceb760158a87084c61e2f40b427341a3ec36f0ae7c6b7f47f679288ada8f",
+      "changed_member": "core/generation_saved_work.py",
+      "member_sha256": "6371d0c285168914edc1fa2c4385a34ec4139baa9cecb28fb3ad6a2d908b847f",
+      "verification": "Source preflight passed. One of 809 member hashes changed. All 139 Saved Work and Swarm Setup import cases passed against the exact staged modules, including refusal of added or omitted import evidence and recovery with the original evidence. Installed verification remains open."
+    },
+    "generate_setup_save_lock_stage": {
+      "source_commit": "38259770",
+      "stage": ".tmp/manager-setup-save-lock-stage-3dycso2h/prepared/stage",
+      "stage_sha256": "ed731b578627fbef178bc1f7140e54abe840db725311a57aa108aa540a797a7b",
+      "parent_stage_sha256": "5f8a380025865db55db3bfa490ee1439fba4f4316b0b8eeae024bca4284ffa60",
+      "subset_sha256": "765507b41b152054f9805a76dbeddfa62e8e96bc3338728c9073f4573ec9f01e",
+      "inventory_sha256": "fe391d5c977bd7827cf346d213448a0d801db3a8f7f782e80399eca1653bef5d",
+      "changed_member": "core/generation_saved_work.py",
+      "member_sha256": "ab609fd82de620fb7b1fc18a9501f2e678823c289c2c1d6992283528f83530d9",
+      "verification": "Source preflight passed. One of 809 member hashes changed. All 139 Saved Work and Swarm Setup import cases passed with exact staged modules, including refusal of overlapping saves for the same operation and retry with the original import evidence. Installed verification remains open."
+    },
+    "generate_swarm_title_guard_stage": {
+      "source_commit": "83106d63",
+      "stage": ".tmp/manager-swarm-title-stage-pe8lb607/prepared/stage",
+      "stage_sha256": "c9725867767e0788c292268a2a8c295543b610a88d1d7cfd6f749d4266973fd4",
+      "parent_stage_sha256": "ed731b578627fbef178bc1f7140e54abe840db725311a57aa108aa540a797a7b",
+      "subset_sha256": "fe4a26935a9ffa560e3974260fa16bee7ca37b416846e643b42005487b44130a",
+      "inventory_sha256": "cb5fb020ffeada10c55c563d6ff50ab1491420826717cbe0f27f8033f1ec3027",
+      "changed_member": "core/swarm_setup_file_import.py",
+      "member_sha256": "8af4718d534abd9050833f1c4191368b7c8f2115b42736f17e0e778f253ba6f4",
+      "verification": "Source preflight passed with one changed member among 809. All 148 offline Saved Work and Swarm Setup checks passed using exact staged modules. The tests cover refusal of receiver-rewritten titles and preservation of Unicode and grouping. Receiver execution and installed Manager verification remain open."
+    },
+    "training_krea_inventory_budget_stage": {
+      "source_commit": "9ff462d1",
+      "stage": ".tmp/manager-krea-inventory-stage-ax8dn0do/prepared/stage",
+      "stage_sha256": "7b107ba200e96a625ca45eeab536533d458839d816f9ded6ce711a84968c0d4f",
+      "parent_stage_sha256": "c9725867767e0788c292268a2a8c295543b610a88d1d7cfd6f749d4266973fd4",
+      "subset_sha256": "dc0360a66614487c30df8742829722aef4f1a16a960ee04e46cb215f8a3176e9",
+      "inventory_sha256": "71101d2126148595fd4a213c870a3b1a86e41fc0aa7454efb5b07e098eaca650",
+      "changed_member": "core/krea_training_compatibility.py",
+      "member_sha256": "e3b0550004b4fd6557e2f4538950095957c153f0912c8385d9fe9f0619d4d2b7",
+      "verification": "Source preflight passed. One of 809 member hashes changed. All 22 Krea cases passed using exact staged modules, including candidate count, artifact count and depth refusal before filesystem inspection. An isolated copy of the test adjusted one assertion to the existing Manager-specific refusal message. Installed verification remains open.",
+      "applications_review_retry": {
+        "test": ".tmp/manager-krea-inventory-stage-ax8dn0do/test_krea_inventory_visible_retry.py",
+        "test_sha256": "4246d67c1e65c02deb17e177c586d1e837009e72f619198114a6d96e255fcec5",
+        "result": "One offscreen test passed with the staged Manager window, report dialog and service. A one-candidate budget injected into the first report produced the visible limit refusal. Return cleared the dialog, reopening with the normal budget enabled the report tabs, and the package bytes remained exact.",
+        "boundary": "Synthetic package and registry, intercepted folder picker, injected budget and offscreen source execution. No installed Manager, training worker or signed delivery."
+      }
+    },
+    "latest_admission_readback": {
+      "stage_sha256": "95bfb3ffa381b3c4214ce7c39fbdbab1d0f73e947f1fcae042968f8b1bf2e334",
+      "frozen_measurement_sha256": "9dc401c98b4a6f4d1605036c99004c45fd20bed8be49f287571cfe479665ea11",
+      "previous_queue_stage_sha256": "14dc1413503e39ce0e3dcc2b57544fe50b4684a1e32004576a03dd3a6d202e87",
+      "rows_each": 809,
+      "frozen_differences": 45,
+      "previous_queue_differences": [
+        "core/encyclopedia_installation.py",
+        "core/generation_execution.py",
+        "core/krea_training_compatibility.py",
+        "core/training_evaluation.py",
+        "qt_app/training_workflow_controller.py",
+        "release_contract.py",
+        "suite_core/discovery/component_staging.py"
+      ],
+      "verification": "Read every listed file from all three pinned stages and verified size and SHA-256. Path sets match. None of the seven follow-up members reverted to its measured source hash.",
+      "boundary": "Use this pin for source review. Build permission for the previously measured cohort does not cover this successor. Owned-helper actor/grant qualification, signing and authenticated rollback remain open."
+    },
+    "generate_training_source_review": {
+      "imports": "Parsed the 43 changed Python files in both cohorts. All 16 newly referenced internal modules were present in the candidate. This checks static import membership only.",
+      "component_tests": "156 passed against the exact candidate in five modules covering Generate saved work, experiments and recipes, Training evaluation and Krea compatibility. Collection checked the five application module origins against the pinned stage. The initial invocation was rejected during conftest loading because application modules were imported before test-profile isolation. The corrected invocation established a disposable owned profile before application imports and completed with one pytest cache configuration warning.",
+      "boundary": "Component evidence using synthetic inputs. Connected UI, actual generation and training, signed package admission, installation and rollback are outside this check."
+    },
+    "boundary": "Byte and membership comparison against the retained frozen measurement input. No previous rollback-follow-up row reverted to its frozen pin. Measurement, signing, production helper actor/grant and authenticated rollback remain open."
+  }
+}

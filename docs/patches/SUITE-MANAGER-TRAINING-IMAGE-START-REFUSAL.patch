@@ -1,0 +1,16 @@
+--- a/qt_app/training_adapter_preview_dialog.py
++++ b/qt_app/training_adapter_preview_dialog.py
+@@ -490,7 +490,12 @@
+         task.signals.complete.connect(lambda path: self._finish_image(task, path=path))
+         task.signals.failed.connect(lambda message: self._finish_image(task, error=message))
+         task.signals.cancelled.connect(lambda: self._finish_image(task, error="Image preview cancelled."))
+-        task.start()
++        try:
++            task.start()
++        except RuntimeError:
++            self._image_task = None
++            self._clear_image_preview()
++            self.caption.set_text("Image check could not start. Choose Update Preview, then select the image again.")
+ 
+     def _clear_image_preview(self):
+         if self._image_task is not None:

@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-create-fixed-comparison",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/training_evaluation_dialog.py": "b6dc7aa7a0587db01c34e654a69ac843f38fdf134246002ff3f0fb59dc9c7a75",
+    "qt_app/training_workflow_controller.py": "6ba92c198dc5d2ccdf5211e20f4a5320938955d2b46599b9100ac44966936fd4",
+    "qt_app/help_content.py": "255f7ec97fcd306ed5f92df762d8827cdcaf3628a62652603895f4527159e244",
+    "qt_app/learning_help_search.py": "af5e864601b6072f4f75a9e39ee5c32ed6f1d1f98645f2f53ce500b386b8a86f",
+    "resources/learning/bundled_topics.json": "06ed3562f0e9ba11e77ca758ff53be1a61aa0bc34ae385b5e638283a9c8e3df7",
+    "tests/test_learning_evaluation_guidance_ui.py": "600f757dc78bc93e8edb91b2a8ba0604d76f0a3a432b8e1e9d2a57ab4c34b2eb",
+    "tests/test_learning_evaluation_intents_ui.py": "67f78619bbb0dab716febb4a7718743d989341daa66cdbff1a0b0944641e0afb",
+    "tests/test_learning_checkpoint_export_guidance_ui.py": "12d163576ac5554e321370e5b6830ef92df302c837b88bcca9f6ee37452b73f2",
+    "tests/test_learning_bundled_topics.py": "2904113177c8bfd982b39e3419fdf1ae8642e17521b7dce92af934f70b336746",
+    "core/training_evaluation.py": "c2efe9647919d10f7806410cf98e8a139f2885261ccca08db7d8d324300784ed",
+    "core/generation_planning.py": "eaa591c8ca4e62639a13d637a82faf86be1f2c704d163b6f04e04fb9b5c15f61",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "tests/test_learning_evaluation_outcomes_ui.py": "9529ee91be78ed50b7a7506e04287d6d055dc6534cc44aca48e7cd1357c403c4",
+    "tests/test_learning_evaluation_completion_ui.py": "21e6dff761949178a1817b42cc4602858153e79e5fe467b02c5c8296b2b58ace",
+    "tests/test_training_evaluation.py": "696c8a8138ae750afda52b47151449d23c3b0177e3af7b9f6933900d90c075ba",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_setup_export_review_ui.py": "ccf6668914a06e059183dc2f730103f3f9f8cc7df209fc31d4b5979286b6c930",
+    "tests/test_learning_guided_review_completion_ui.py": "d7011adea114ca33de317f9402db4d00dbcdf2ada0735baea75afc17667f011b"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g94b2/source-proof.json": "d4bfe8d610b07c146e8861c934ee5059abb2211048e862957c47991f436d723f",
+    ".tmp/lrn-full/g94b2/final-results.xml": "66ad395fff3745738172db44a1c2ef14ac4da4da6fed7aff4c6cb9eb3cf93a4c",
+    ".tmp/lrn-full/g94b2/corpus-final-results.xml": "15101b49e14d564af8c60cdbbac3c148a76bc2fda35f3328d33f2b6314c15e0f",
+    "docs/patches/LRN-01G94B2-reviewed-identity.json": "bd25f5b678f0097e8eb95d70fbeb631f0f2b49f456da21f7017dc651bc5f6851",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-custody/01_retained_outcome.png": "c7ce368bba3ffc82bc378dce73df93faa93a4d6bed54a34b7ca1148955a43207",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-custody/02_start_held.png": "7e14e3cc0e1f0bc0b4d75c84944b3979245c1540b2fe894fb9f26d43083ee6e5",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/01_template_start.png": "a16c27360d77d271edb6b5fa6fdcd53ab11016e8f7117e1738fe47d20f4a2fde",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/02_adopted_template.png": "38519cede40581396eab25eae6b2b1213dc1b22d4a67399563a62126da3ae261",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/03_saved_comparison.png": "92352741b7c54adf2456349a7b1bf91a6c1ef543aaddf10b30b25ef86fd2daa2",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/04_verified_selection.png": "2aa46b7edb0979a8c22601f1270373e35d9f29604ebb3d551124f8a1cbb24253",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/05_observation_draft.png": "64df0c3e3113ae152810c5814521ba85154b00e8d78c4bcd0f539332f19417ae",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/06_observation_saved.png": "567ee5d050d50591056ff28df5fd13e1c7b9a4f7a2ef2fa22f0089cd6e140907",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/07_expert_tools.png": "79e0413d2c8a02b53ae58c9bae1a6ac00ebe2344c11aa6d8703c518d7d4b938f",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/08_full_guide_00.png": "c1172b7b3701705e24d549e39eb09adf8238c9a6228879dcc419864655e9d903",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/08_full_guide_01.png": "67232318f3c16d364cad1208c0bb96b913e59a2ca5cc795f7dc5ed06bfa74ba4",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/08_full_guide_02.png": "4153619c6e6f5a8fa400f9288f7e9f269db2991e264f99c4597dc944f3292e84",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/08_full_guide_03.png": "e1d3c02d76ff3781a590796e12156318aa361b277b94ac2210a07c784a26f3ce",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/08_full_guide_04.png": "c3e838a8cb1037c3f46c15c60f7868faee2ec14b2483cb6756c9e96e04f4bbe7",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/08_full_guide_05.png": "90e53ebe468b1ead0aa9b349b256bfe25a94ce3a2f1a34e88116faea76092ce9",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/09_guide_find.png": "4ebe71f068c63837407a9b3bb01f2cb1419020c989935b215b9b47c07ae3adaf",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-intents/01_reading_refused.png": "76a15c5f2d8e2b6573be71bff363119e8a0334c7b97ca61db10cc925843ca5e3",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-intents/02_source_held.png": "50052d459fd1630dc0e1a1ce79e58e5c80389625b7734fe3991d7f87dac10a97",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-reading/01_late_reading.png": "7f8885f2f22042f171563792f85ace3bd5bce67de6fc628d773d1be02b5dd05e",
+    ".tmp/lrn-full/g94b2/final-captures/dark-comparison-reading/02_draining.png": "3286102bea00623b55e7a5fe0eee5b07d5bcd5e4135efa8416950be4a2249374",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-custody/01_retained_outcome.png": "abb51f13ccea3866b7c768ef60a1bf919e4d04c9b18c0bc69b3eedc7071ca475",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-custody/02_start_held.png": "5b8a9294f9cb52bcbb1bca9d23dbb3f2ae7e90796ef5edc224822af50511b7c5",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/01_template_start.png": "c17716693eeda1c4de7512817679de48f3e29d0a22fbe9f2ffd78692f1bd6bf9",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/02_adopted_template.png": "56c957e12c013a3d9bd1504ad25769b07278b245e1fb73c1677f94800f0f4b78",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/03_saved_comparison.png": "db28dd18c1ca4ad1105913e8c513d26199579046de2aa0cf7f8ca9374c0de10f",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/04_verified_selection.png": "57a2e8ce46534233da5030c7133da0a47b63d5d6cbb671bc5e930c85ff99e9d2",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/05_observation_draft.png": "e91f0d6f6973e9de994035207a2333214a9c092812fa282310efd327067055de",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/06_observation_saved.png": "7fd4e3d00430ab4fbaf28cb37ecf423debc618a97adc97cdc7f0e2bb2b5104cf",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/07_expert_tools.png": "789b05b86e9cec1132b4d53421276b1db461bd997ca98890ed64d6cd57adc4f7",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/08_full_guide_00.png": "2b8bf334d8ced83b5a9235fad761acbf260028fa63e9438725cb5ddff0ff7b3b",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/08_full_guide_01.png": "5279a8068cfd8e4115c5fef836f54fe4f06c8d35f4e1a803b4e5a994f2fb94f8",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/08_full_guide_02.png": "a1b1293750eb65ed14fbbd1c840ac3a44476b74cf1cb29351f31c2e1ada08e1a",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/08_full_guide_03.png": "77d8d833f908fe81be973b3fb0898ca1c964557cc5c08d055e4c3285f507a082",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/08_full_guide_04.png": "46d3f58d392ae85b94656ddd753b850714561cfed04f3c7ac57cb1b5d758096a",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/08_full_guide_05.png": "599ff5875cc952106a5e3a5e47a286cbbdb8c2ac94e1db18b321712d98c87e3a",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/09_guide_find.png": "738241db8619b47efda30f180aa611113ea0824be193e9a8da3f23461dd8db0f",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-intents/01_reading_refused.png": "24bfa1ac3df1bc3a6bb4810a12518bf32170332d9f176bcbadb1db21bdeffe2b",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-intents/02_source_held.png": "9f91d7233a482d13dbce7e1a2ce493d9c658c6ea2dea9ce69cc3d3dc74d68ba3",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-reading/01_late_reading.png": "6e6e05ce52615a761be37ab168bc16852b341952100ca13e1d0ce6ce785452f7",
+    ".tmp/lrn-full/g94b2/final-captures/light-comparison-reading/02_draining.png": "4a6cde4706e32341dcec96edefe288e3a3ce098bcbedcfc437386cd488ff2b3a"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Comparison ordinary/expert/observation/reading/source/drain states and full exact guide in both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-custody/01_retained_outcome.png": "c7ce368bba3ffc82bc378dce73df93faa93a4d6bed54a34b7ca1148955a43207",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-custody/02_start_held.png": "7e14e3cc0e1f0bc0b4d75c84944b3979245c1540b2fe894fb9f26d43083ee6e5",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/01_template_start.png": "a16c27360d77d271edb6b5fa6fdcd53ab11016e8f7117e1738fe47d20f4a2fde",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/02_adopted_template.png": "38519cede40581396eab25eae6b2b1213dc1b22d4a67399563a62126da3ae261",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/03_saved_comparison.png": "92352741b7c54adf2456349a7b1bf91a6c1ef543aaddf10b30b25ef86fd2daa2",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/04_verified_selection.png": "2aa46b7edb0979a8c22601f1270373e35d9f29604ebb3d551124f8a1cbb24253",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/05_observation_draft.png": "64df0c3e3113ae152810c5814521ba85154b00e8d78c4bcd0f539332f19417ae",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/06_observation_saved.png": "567ee5d050d50591056ff28df5fd13e1c7b9a4f7a2ef2fa22f0089cd6e140907",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/07_expert_tools.png": "79e0413d2c8a02b53ae58c9bae1a6ac00ebe2344c11aa6d8703c518d7d4b938f",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/08_full_guide_00.png": "c1172b7b3701705e24d549e39eb09adf8238c9a6228879dcc419864655e9d903",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/08_full_guide_01.png": "67232318f3c16d364cad1208c0bb96b913e59a2ca5cc795f7dc5ed06bfa74ba4",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/08_full_guide_02.png": "4153619c6e6f5a8fa400f9288f7e9f269db2991e264f99c4597dc944f3292e84",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/08_full_guide_03.png": "e1d3c02d76ff3781a590796e12156318aa361b277b94ac2210a07c784a26f3ce",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/08_full_guide_04.png": "c3e838a8cb1037c3f46c15c60f7868faee2ec14b2483cb6756c9e96e04f4bbe7",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/08_full_guide_05.png": "90e53ebe468b1ead0aa9b349b256bfe25a94ce3a2f1a34e88116faea76092ce9",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-guidance/09_guide_find.png": "4ebe71f068c63837407a9b3bb01f2cb1419020c989935b215b9b47c07ae3adaf",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-intents/01_reading_refused.png": "76a15c5f2d8e2b6573be71bff363119e8a0334c7b97ca61db10cc925843ca5e3",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-intents/02_source_held.png": "50052d459fd1630dc0e1a1ce79e58e5c80389625b7734fe3991d7f87dac10a97",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-reading/01_late_reading.png": "7f8885f2f22042f171563792f85ace3bd5bce67de6fc628d773d1be02b5dd05e",
+        ".tmp/lrn-full/g94b2/final-captures/dark-comparison-reading/02_draining.png": "3286102bea00623b55e7a5fe0eee5b07d5bcd5e4135efa8416950be4a2249374",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-custody/01_retained_outcome.png": "abb51f13ccea3866b7c768ef60a1bf919e4d04c9b18c0bc69b3eedc7071ca475",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-custody/02_start_held.png": "5b8a9294f9cb52bcbb1bca9d23dbb3f2ae7e90796ef5edc224822af50511b7c5",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/01_template_start.png": "c17716693eeda1c4de7512817679de48f3e29d0a22fbe9f2ffd78692f1bd6bf9",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/02_adopted_template.png": "56c957e12c013a3d9bd1504ad25769b07278b245e1fb73c1677f94800f0f4b78",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/03_saved_comparison.png": "db28dd18c1ca4ad1105913e8c513d26199579046de2aa0cf7f8ca9374c0de10f",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/04_verified_selection.png": "57a2e8ce46534233da5030c7133da0a47b63d5d6cbb671bc5e930c85ff99e9d2",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/05_observation_draft.png": "e91f0d6f6973e9de994035207a2333214a9c092812fa282310efd327067055de",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/06_observation_saved.png": "7fd4e3d00430ab4fbaf28cb37ecf423debc618a97adc97cdc7f0e2bb2b5104cf",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/07_expert_tools.png": "789b05b86e9cec1132b4d53421276b1db461bd997ca98890ed64d6cd57adc4f7",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/08_full_guide_00.png": "2b8bf334d8ced83b5a9235fad761acbf260028fa63e9438725cb5ddff0ff7b3b",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/08_full_guide_01.png": "5279a8068cfd8e4115c5fef836f54fe4f06c8d35f4e1a803b4e5a994f2fb94f8",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/08_full_guide_02.png": "a1b1293750eb65ed14fbbd1c840ac3a44476b74cf1cb29351f31c2e1ada08e1a",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/08_full_guide_03.png": "77d8d833f908fe81be973b3fb0898ca1c964557cc5c08d055e4c3285f507a082",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/08_full_guide_04.png": "46d3f58d392ae85b94656ddd753b850714561cfed04f3c7ac57cb1b5d758096a",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/08_full_guide_05.png": "599ff5875cc952106a5e3a5e47a286cbbdb8c2ac94e1db18b321712d98c87e3a",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-guidance/09_guide_find.png": "738241db8619b47efda30f180aa611113ea0824be193e9a8da3f23461dd8db0f",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-intents/01_reading_refused.png": "24bfa1ac3df1bc3a6bb4810a12518bf32170332d9f176bcbadb1db21bdeffe2b",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-intents/02_source_held.png": "9f91d7233a482d13dbce7e1a2ce493d9c658c6ea2dea9ce69cc3d3dc74d68ba3",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-reading/01_late_reading.png": "6e6e05ce52615a761be37ab168bc16852b341952100ca13e1d0ce6ce785452f7",
+        ".tmp/lrn-full/g94b2/final-captures/light-comparison-reading/02_draining.png": "4a6cde4706e32341dcec96edefe288e3a3ce098bcbedcfc437386cd488ff2b3a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1000x820 guidance owner,1180x790 affected guard states and760x720 full-scroll reader;light/dark1080p source components",
+      "answers": {
+        "purpose": "Freeze a reviewed template,save its comparison,queue samples in Generate and inspect verified results;no measured quality claim.",
+        "terms": "Exact guide explains fixed prompts/seeds/strengths,receipts,batches,observation versus Learning Note and retained outcome authority.",
+        "next_action": "Ordinary primary follows setup/adopt/save/queue/preview;dirty observation makes its Save primary. No primary while source/work held.",
+        "consequences": "Comparison producers and consumers are intercepted. Save Note writes only explicit synthetic instructional notes;comparison observation remains separately unsaved until chosen.",
+        "progress": "Controlled active/uncertain/drain states keep ownership and disable actions;real worker phases and elapsed/progress qualification remain C.",
+        "completion": "Original callbacks project synthetic comparison/observation returns. Generate signals collected;actual submission,pixels and storage not qualified.",
+        "recovery": "Existing source/reading holds keep known outcomes;guide explains deliberate retry,safe stop and optional recovery without inferring success.",
+        "primary_action": "One current button among template/adopt/create/queue/preview/observation;selection instruction when rows must be selected;no competing expert primary.",
+        "action_placement": "Header Help,numbered template/fixed-input form,goal step above content,default result actions and separate expert disclosure;status and Close remain reachable.",
+        "action_label_outcome": "Existing guarded button labels retained;preview placeholders now explicitly request Preview rather than asking to select an already-selected row.",
+        "action_reason": "Keep settings fixed and personal observations tied to exact results without granting execution or Image Knowledge authority.",
+        "secondary_distinction": "Recovery/single-sample actions one disclosure away. Open Another is secondary. Save Observation and Save Note have separate scopes and outcomes.",
+        "keyboard_scaling": "Visible controls,F1,Ctrl+F,guide search and note Save exercised in both themes at1000x820/760x720 within1080p;AT/DPI/native remain unqualified.",
+        "visual_clutter": "Natural-size input form,one primary,selection-aware preview cue and passive expert disclosure replace the flat action stack. Full guide scroll inspected;no geometry issues."
+      },
+      "first_run_semantics": "All saved-looking comparison records,verified rows and Generate handoffs are synthetic original-callback projections. Preview request observed,but pixel work explicitly cancelled without execution. Library note Save uses only its isolated synthetic temporary store.",
+      "verdict": "partial",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Original comparison tasks/services and Generate are substituted. Canonical Library loading/notes exercised in a synthetic store;no actual slow comparison phase or measured progress claimed. C retains real worker qualification.",
+  "untested_states": [
+    "C actual source/worker/storage/recovery,verified receipt/output reads,protected pixels,Generate execution/scale",
+    "D normal Training/Root/Dataset entry,native/package/AT/DPI/novice acceptance;C3A blocked and retained fixtures untouched"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g94b2/execution.json": "0252c4fb15a003eff6b56f6241a428524193876038afd2c24ffd38592a2b0895"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "193distinct passing cases/40inspected frames qualify bounded B2 guide/presentation plus affected guards/corpus. Full LRN/comparison journey remains incomplete pending actual C/D.",
+    "report_pins": {
+      "docs/LEARNING_TRAINING_EVALUATION_PLAN.json": "751f2d930f7a8b5a320b1e26f3941bb9c4329999ac33053661108e06fadf99d4"
+    },
+    "reviewed_pins_sha256": "5c03984d6eea49645e9b28ed80ff8d7322944aac9599b5ced0535c1d1ebb2443"
+  },
+  "retained_failures": [
+    "corpus-results.xml:missing Image Knowledge authority sentence;added explicit source boundary",
+    "results.xml:wrong ContextHelpButton keyword and partial-constructor teardown errors;corrected to existing learning_context/focus_scope API"
+  ],
+  "incidental_findings": [
+    {
+      "state": "selected verified row before preview",
+      "finding": "Old title asked to select despite selected row. Replaced with explicit Preview action cue;loaded image titles unchanged.",
+      "disposition": "fixed in scope;both themes inspected"
+    }
+  ],
+  "post_evaluation": {
+    "documentation": "passed;owned roadmap/changelog;new JSON plan,identity and source receipt reconciled",
+    "navigation": "680 inherited errors,no new errors after changing map link from a text constant to canonical section_help function. Failed first map evidence retained.",
+    "journey": "25inherited manifest errors plus3expected partial-review errors;no source/artifact/test pin or provenance errors. Full journey remains incomplete.",
+    "app_tests": "193distinct latest passing cases:5new guidance,181affected guards and7corpus/prior-guide cases. All comparison handlers except constructor/_update AST exact;controller differs only3presentation markers.",
+    "visual": "40current inspected light/dark frames;full six-page guide scroll in each theme. Three initial-state pairs hash exact to earlier reviewed captures. No geometry issues. Preview action cue corrected after source review.",
+    "self_review": "Owned application,guide,topic/cohort,tests,roadmap,changelog,journey and navigation diffs reviewed. Independent comparison versus Learning Note Save preserved;no actual comparison storage,pixels,Generate,worker,Root/Reader/native or retained fixtures.",
+    "release": "Source-only checkpoint;full LRN,C/D actual/native/package/novice acceptance remains open. No version/build/deploy/export/push/CI."
+  }
+}

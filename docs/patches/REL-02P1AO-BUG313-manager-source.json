@@ -1,0 +1,103 @@
+{
+  "owner": "REL-02P1AO",
+  "boundary": "Complete frozen BUG313 Manager source-only candidate;package delivery remains open",
+  "evidence_pins": {
+    ".tmp/bug313-manager-port-20261105/validation.json": "c733c0836575d7665c0533854e1a5e6385a6d4866c7f53f8a5758423e18de3c3",
+    ".tmp/bug313-manager-port-20261105/public-push.json": "122b1b048acef51ab39c4a8568f72b0910ea45936fadbc9053b63a2234e230c1",
+    ".tmp/bug313-manager-port-20261105/ci-readback.json": "08557eb413166c6fec5d00b5f9047eb782af7bffaf4cd8ca2601c3cb89b85c01",
+    ".tmp/bug313-manager-port-20261105/focused.xml": "647b9344b0cc88d93d64ca52babf9c7167c71105cfba8ae44d0ec7d5ed3280ad",
+    ".tmp/bug313-manager-port-20261105/ui-readable.xml": "207b93f488ed7cc29c944b59d91d12efde9944a4d8f02b1fec5088a01f534c10",
+    "docs/patches/REL-02P1AN-BUG313-consumer-plan.json": "141d7abbe8d05a25f587096e0f575bf4a7fbab9ace64db8a785b95cb3c616906"
+  },
+  "source_validation": {
+    "owner": "REL-02P1AO",
+    "baseline": "8fae47cbc41cd01b0ed2ec3128a36db4495952e7",
+    "module_sha256": "6e2f84d65ba247783724b20d529e3b34a013c3d30de6240801a9d2121ec635a5",
+    "owned_paths": [
+      "SOURCE_DELIVERY_SUPPLEMENT.md",
+      "core/component_release_identity.py",
+      "public-source.json",
+      "tests/test_manager_current_release_labels.py"
+    ],
+    "source_checks": "21 pure tests retained;2 corrected generated UI cases passed;two fixture contract failures and failed glyph/palette captures retained",
+    "review": "Six readable generated captures reviewed:current labels and embedded identities readable in light/dark;launch/install remain unqualified. Fixture has separate development and candidate Organizer cards;existing synthetic catalog distinction,not a new label regression;route hierarchy assessment to UI-06/ALPHA-01,not silently fix. No full visible-control journey/native/package acceptance claimed.",
+    "app_update": "This heartbeat dispatched supported check before compaction;result unavailable in retained context. Do not infer current or repeat polling.",
+    "pins": {
+      "SOURCE_DELIVERY_SUPPLEMENT.md": "7cabf4ba056d11ba7f6f7b7b989697621ec61b82cda897c66c881bcdbfdca64e",
+      "core/component_release_identity.py": "6e2f84d65ba247783724b20d529e3b34a013c3d30de6240801a9d2121ec635a5",
+      "public-source.json": "c01ee3810490b3c960c607eb68c1f45aa3602e2ab23a81e0632617df9774f22e",
+      "tests/test_manager_current_release_labels.py": "683fe1ce010744e66312397c7637776d3aff4ada2fad230b953dc9202a4f5320"
+    },
+    "captures": {
+      "card-media-organizer-dark.png": "634e1bbf8a48bb888ba3406d5e94ba39b421476a5cf6229aee37970abfe96bf4",
+      "card-media-organizer-light.png": "c7afbdf1577e5444bcd3a01774c885b406e1662b8ff11c91d4c74062753037b6",
+      "card-tag-encyclopedia-dark.png": "36f623bc679148d206a06808c110450e8272afd12db1a98a741671a732047e2f",
+      "card-tag-encyclopedia-light.png": "b22cf4ffd868a5990775643e72d8b6ce4df003db00a3f4462fd8751e8fdbbe9b",
+      "inventory-dark.png": "1abcdb7094b7715605baf007523ea839f722977b291f8ed59e7ea95e3499cea7",
+      "inventory-light.png": "15ffad29106963e7e0fce1be45c12cdb1b6067557936d09890f4526cf39285ac"
+    },
+    "test_results": {
+      "focused.xml": "647b9344b0cc88d93d64ca52babf9c7167c71105cfba8ae44d0ec7d5ed3280ad",
+      "ui-readable.xml": "207b93f488ed7cc29c944b59d91d12efde9944a4d8f02b1fec5088a01f534c10"
+    },
+    "package_delivery": "OPEN:Manager producer/signed-envelope/actor/recovery gates;no version/build/deployment/signing/self-update/Root/Reader/probe/C3A trial",
+    "product_fit": "Consistent Manager release labels through existing formatter/cards/inventory;preserve embedded trust identity,component distinction and explicit installation/recovery authority."
+  },
+  "public_push": {
+    "commit": "29fb874c4371746faefba8be04fbafe14ef29bb5",
+    "branch": "codex/manager-current-release-labels",
+    "parent": "8fae47cbc41cd01b0ed2ec3128a36db4495952e7",
+    "remote": "https://github.com/DigitalSteel/CollectiGen.git",
+    "clean": true,
+    "private_history_pushed": false,
+    "source_only": true
+  },
+  "github_readback": {
+    "commit": "29fb874c4371746faefba8be04fbafe14ef29bb5",
+    "parent": [
+      "8fae47cbc41cd01b0ed2ec3128a36db4495952e7"
+    ],
+    "files": [
+      {
+        "path": "SOURCE_DELIVERY_SUPPLEMENT.md",
+        "blob": "7750ba412e0bbba348e0fe07267d14026fb54f29"
+      },
+      {
+        "path": "core/component_release_identity.py",
+        "blob": "977aba7c1e13016d83dd25f91c2bd36d4e6f18bc"
+      },
+      {
+        "path": "public-source.json",
+        "blob": "996a6b0d4dcbdad59761eeec8df6c4ac82e9b50d"
+      },
+      {
+        "path": "tests/test_manager_current_release_labels.py",
+        "blob": "936f87fe8a03aa35379276cae7ae16430df41c8f"
+      }
+    ],
+    "actions": {
+      "total_count": 0,
+      "workflow_runs": []
+    },
+    "statuses": [],
+    "interpretation": "No applicable workflow run or status was reported;absence is not a CI pass.",
+    "readback": "GitHub commit API confirms exact parent and four public paths;remote exact branch SHA also verified."
+  },
+  "observations": [
+    "The only runtime AST delta is the frozen two rows for released Reader0.3.1 and Organizer0.4.23 in Manager core/component_release_identity.py;all prior rows,self0.5.1 and wire/trust identities remain unchanged. Exact postimage6e2f84d6 matches REL02P1AN.",
+    "Clean isolated clone from canonical public8fae47cb;four-path source commit29fb874c pushed to codex/manager-current-release-labels,exact remote SHA and GitHub commit parent/four blobs read back. No private root history exported. Public inventory refresh contains exactly changed helper and new synthetic test/source supplement,count975 to977.",
+    "Final validation retains21 pure passes from focused.xml and2 corrected generated UI cases from ui-readable.xml;only failed/fix-invalidated UI cases repeated. First fixture used wrong ApplicationId then omitted developer-candidate kind;failed evidence retained. A shell correction initially failed before writing;unchanged fixture retry also retained. Initial captures failed glyph rendering/palette setup;readable evidence explicitly loads installed Segoe UI font and canonical apply_theme.",
+    "Six readable captures inspected:actual Manager Applications at1920x1080 and standalone existing development-card Details in light/dark. Labels are readable,embedded wire appears in Details and disabled installation remains explicit. Existing mature card/disclosure components unchanged. Direct navigation/injected synthetic catalog is component evidence,not an end-to-end visible-control journey or actual install/saved-state/recovery acceptance.",
+    "Incidental fixture-only duplicate Organizer development/candidate cards are separately labelled states;hierarchy review remains with UI06/ALPHA01,not a new label/runtime fix. No additional confirmed in-scope defect after correcting fixture. Full journey remains partial/unqualified.",
+    "Manager package gate is item-specific:original exact source/producer/signed-envelope/normal actor/recovery contract and self-update/native limits remain open. No build/version/signing/deployment,new updater,Root/Reader/C3A/probe/trial or actual data access. Public branch has no reported statuses or Actions runs;absence is not CI pass."
+  ],
+  "product_fit": "Consistent Manager release labels through existing formatter/cards/inventory;preserve embedded trust identity,component distinction and explicit installation/recovery authority.",
+  "selection": {
+    "active_owner": "Latest other CollectiGen chat idle;isolated public source ownership,no other files/index/processes touched",
+    "priority": "BUG295 contained;BUG298/294 native discriminator,SUITE08C explicit same-owner relay,SUITE10B immutable29diff/actor and FLOW01B1S native recovery holds remain item-specific. C3A untouched.",
+    "selected": "First frozen dependency-safe BUG313 actual Manager source child from REL02P1AN completed;not blocked by unadmitted package actor/signing contract."
+  },
+  "app_update": "This heartbeat dispatched supported check before compaction;result unavailable in retained context. Do not infer current or repeat polling.",
+  "next_action": "Retain exact public29fb874c candidate until original Manager producer/envelope/actor/recovery contract is admitted;do not rebuild/replan unchanged holds. Next review selects an independent started/ready canonical child;BUG311 already has REL02P1N source evidence and must not repeat it.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and retained publication/handoff evidence pins pass. Public Manager source checks separately retained:21 pure and2 corrected generated UI cases;six readable captures reviewed.No package/native acceptance inferred."
+}

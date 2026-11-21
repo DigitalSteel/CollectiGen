@@ -1,0 +1,8 @@
+--- a/qt_app/image_data_editor.py
++++ b/qt_app/image_data_editor.py
+@@ -2595 +2595 @@
+-            QPushButton("Set Context…"),primary=True,
++            QPushButton("Set Context…"),
+@@ -2601 +2601 @@
+-        self.refine_selected_tag_button=compact_button(QPushButton("Review Details."))
++        self.refine_selected_tag_button=compact_button(QPushButton("Review Details…"),primary=True)

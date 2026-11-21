@@ -1,0 +1,102 @@
+{
+  "owner": "REL-02P1R",
+  "boundary": "BUG-224 September15 Ingest count-consolidation shipped-source provenance only;accepted earlier C1 layout remains accepted",
+  "component": "collectigen.media-organizer",
+  "software_version": "0.4.23-alpha.1",
+  "source_commit": "77524c1f187e66b8ec02001592a706cd3955cf27",
+  "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.23-alpha.1",
+  "archive_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+  "application_source_sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2",
+  "source_members_exact_to_downloaded_runtime": true,
+  "source_pins": {
+    "qt_app/ingest_page.py": "9dcbc6155c94db2d882f1b350d4792e30b596dd2c227f466650147de85dce422",
+    "qt_app/preparation_controls.py": "53b2e96dbde1ea9009de16b08e1bc73ff5674671deed00de823126a9cae7b210"
+  },
+  "private_source_pins": {
+    "qt_app/ingest_page.py": "e08991e8fc9a2eff1c7ee10b717b02b9ba1595924ff3b1b98440af6abf35100b",
+    "qt_app/preparation_controls.py": "53b2e96dbde1ea9009de16b08e1bc73ff5674671deed00de823126a9cae7b210"
+  },
+  "whole_private_public_module_byte_equal": {
+    "qt_app/ingest_page.py": false,
+    "qt_app/preparation_controls.py": true
+  },
+  "selected_nodes": [
+    {
+      "path": "qt_app/ingest_page.py",
+      "class_name": "IngestPage",
+      "method": "render_page",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "23a4667c95e7f83a5305db70fc547bf8db3e9b9da3653f56ebd3acc31dcd31de"
+    },
+    {
+      "path": "qt_app/ingest_page.py",
+      "class_name": "IngestPage",
+      "method": "update_selection",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "f6acf1fe4c0e980d3e936cb7fbbe8c142f9996ff15415b5ff89d55d25ae6b76f"
+    },
+    {
+      "path": "qt_app/ingest_page.py",
+      "class_name": "IngestPage",
+      "method": "_update_stage_tab_counts",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "727fd2aa488c337a0136d804b994c0276949e9d3c6aa0f80ab9a3be344a75224"
+    },
+    {
+      "path": "qt_app/preparation_controls.py",
+      "class_name": "PreparationControls",
+      "method": "set_scope",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "66f631c0c511e3d53905ab5c1ecf0371453e3053777665b2c508a9b6226f1b7f"
+    },
+    {
+      "path": "qt_app/preparation_controls.py",
+      "class_name": "PreparationControls",
+      "method": "_update_summary",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "fc433981a84298d314302d8d27282e123610b8315b7bbc9b01757e3589ae56dd"
+    }
+  ],
+  "observations": [
+    "Stage tabs own stage totals from the existing cached ordering projection. Gallery status keeps incoming total and adds matching count when filters narrow the stage.",
+    "Select All retains a plain label and exact across-page scope in its tooltip and accessible description;Select Page retains its distinct visible-page count.",
+    "Preparation actions use goal/stage labels without repeated counts;the shared preparation scope description/summary retains exact selected or stage-wide scope.",
+    "Selected matching methods are source-equal. Full private Ingest/preparation modules differ;no general private/public host,custody,Learning,ready-state or count-correctness qualification is inferred."
+  ],
+  "original_qualification": "BUG-224 stays Fixed-awaiting-verification for the later September15 count-consolidation slice. Accepted earlier C1 layout79962778 remains accepted. Original101focused source results and three synthetic1080pcaptures retain their original provenance and were not rerun;normal-app count-consolidation acceptance remains pending. No fresh actual-data/filter/selection/preparation/native/UI/novice/DPI/AT acceptance.",
+  "reused_public_verification": "REL-02P1M1 unchanged23signature/inventory/download/source/README evidence only;Archive-specific behavior checks do not qualify Ingest counts.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1R-BUG224-existing-delivery.json"
+    ],
+    "scope": "five-path documentation/provenance only;no application/UI modification or launch",
+    "checks": "two exact retained ZIP members/public source;five private/public method AST identities;three Markdown audits;grouped inverses;unchanged pending counts/criteria/bug status;cached diff and postcommit verification",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "Any runtime delta or normal-app UI trial requires its appropriate frozen boundary;none exists here"
+  },
+  "selection": {
+    "active_owner": "Other model-benchmark chat idle;no overlapping active implementation observed",
+    "critical_precedence": "BUG295 production conversion contained/held;BUG298/294 lacks native discriminator. No new trial.",
+    "other_candidates": "SUITE08C same-owner relay,SUITE10B immutable source/actor,FLOW01B1S native shell,FLOW04 read/custody and QP/QPR closure,TRN12C host and TRN13A2 resolver/CUDA/mask/authority gates unchanged. QA03A/B/C complete.",
+    "selected": "Independent completed BUG224 later-count public-host source intake;no global C3A stop inferred."
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Recognize already shipped reduction of repeated Ingest counts through existing gallery projection and shared preparation scope owners;preserve exact selection,readiness,downstream write authority and recovery without duplicate runtime patch.",
+  "not_executed": [
+    "Application changes/tests/launch/screenshots or normal UI inspection",
+    "Actual/private/default/Local Only data or retained fixture access",
+    "New version/build/sign/push/publication",
+    "Root/Reader/C3A/additional native/probe/alias trial",
+    "Model/GPU/server/process access"
+  ],
+  "next_action": "REL-02P1: assess completed BUG-220 policy-editor/preparation-default source against actual shipped host;retain original normal-app acceptance and exact source limits. Do not repeat unchanged C3A/LLM planning or passing campaigns.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and private/public source pins pass. No application checks needed for unchanged-runtime provenance."
+}

@@ -1,0 +1,14 @@
+--- a/core/generation_saved_work.py
++++ b/core/generation_saved_work.py
+@@ -230,7 +230,10 @@
+                     item["size_bytes"] = state.st_size
+                 else:
+                     item["name"] = value["name"]
+-                    item["summary"] = f"{len(value.get('resources', []))} model components" + (
++                    resources = value.get("resources", [])
++                    model_summary = ("Clears model components" if value["schema_version"] == 2 and value.get("resources") == []
++                                     else f"{len(resources)} model components")
++                    item["summary"] = model_summary + (
+                         " · prompt templates included" if "prompts" in value or
+                         value.get("prompt_parts") or "negative_prompt" in value else "")
+                     item["content_digest"] = recipe_storage_digest(value)

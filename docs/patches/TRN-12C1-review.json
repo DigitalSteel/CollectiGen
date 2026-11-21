@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "inspect-training-merge-inputs",
+  "source_pins": {
+    ".tmp/trn12c-stock-assembly/component-tree/tests/test_training_merge_stock_assembly_ui.py": "48388d1b4df8d80b2226e2b7e6bd0aed459e36d9697abf33abc2951c58c17859",
+    ".tmp/trn12c-stock-assembly/component-tree/qt_app/training_workspace.py": "b9442ac7ad78049320bab1ee835319b9b1e74b41c04d3c18e9799df03ce8df5f",
+    ".tmp/trn12c-stock-assembly/component-tree/qt_app/training_page.py": "ce9a8eec94462a2170ebe1805bef00a3365c5187946f67a0549acb94c127be2d",
+    ".tmp/trn12c-stock-assembly/component-tree/qt_app/training_workflow_controller.py": "d9fbfaee89f0f3c84161cce60314a59712ef5b8741c1c4ec01650070e49dea2c",
+    ".tmp/trn12c-stock-assembly/component-tree/qt_app/training_merge_dialog.py": "d678a4a59a3cacaae05c9796dfa02bac326e99fc93b84d7fdc7645148df87318",
+    ".tmp/trn12c-stock-assembly/component-tree/core/training_workspace.py": "a99b21f4335049a06def56eea3826778a86103cb439d148dccbcd3c099c95948",
+    ".tmp/trn12c-stock-assembly/component-tree/core/concept_groups.py": "afe23457352e3f01486fcd092b174f9c80718dfe4c3f231d9d807604766cd991",
+    ".tmp/trn12c-stock-assembly/component-tree/core/training_execution.py": "08cc35ac76d7332bc8103991cabd45002521876dcd6c49120d51c48c6c8dac56",
+    ".tmp/trn12c-stock-assembly/component-tree/core/__init__.py": "226d6f1e4912d9be7456b5412237861532aa76d600cb7e4f4cea446b7f8f1fec",
+    ".tmp/trn12c-stock-assembly/component-tree/core/paths.py": "0ee4f5577199e7e325ed71e06855e466f1a8d2dfdcfc82cac32f78797791f3c6",
+    ".tmp/trn12c-stock-assembly/component-tree/core/training_run_index.py": "eb9c5fd8c1f67c625d09cbc3c90150653f81ee33c312d9ba74bf90fc833a6697",
+    ".tmp/trn12c-stock-assembly/component-tree/core/training_setup_resources.py": "e1afc4a95987e0dcadbb18d06b87cad3084915a885f47db0075c319a6595fa84",
+    ".tmp/trn12c-stock-assembly/component-tree/core/background_jobs.py": "b12b3cf2b1e7d9dfd56dd6d70e19d15ce969fbdf7ee2fad4e42952c8204d2440",
+    ".tmp/trn12c-stock-assembly/component-tree/qt_app/workers.py": "5e21f72fa0e60c482650ceb0ae3c7fc33f3b03255017ce3134ac032a02f95d9e",
+    ".tmp/trn12c-stock-assembly/component-tree/qt_app/components.py": "3e92c0eb2d147b16ebda2306642b419343495eb5d9351dede04dfb3171488351",
+    ".tmp/trn12c-stock-assembly/component-tree/qt_app/theme.py": "2eeb3d7b1c2e35ffaf30f52af09496d37f25123a323a076971bac4cd0833ddd7",
+    ".tmp/trn12c-stock-assembly/component-tree/tests/test_training_merge_inspection_ui.py": "bb3d56526d1c337ceac4523ac88754d7b77358a0afe75fc59d718e8e8b672aad",
+    ".tmp/trn12c-stock-assembly/component-tree/tests/test_training_page.py": "6ca19f227df48ca4d4b1569740a8f3d9ea7cf4dcf1b5761e3739a3781742e410",
+    ".tmp/trn12c-stock-assembly/component-tree/tests/test_training_experiments_merge.py": "92ec210887a16435f38137b0ea7e90ea7146c1f7fc6e0095b1337241d405ceed",
+    ".tmp/trn12c-stock-assembly/component-tree/conftest.py": "cf0ed1325b223c71729d4615d22a29e94022b4f293b1952b8466f2fe3951ba1e",
+    ".tmp/trn12c-stock-assembly/component-tree/tools/qt_test_support.py": "e130a37827c6ddb3bb8431a0b34190954f609946f9c1ae3a20983833689f7998",
+    ".tmp/trn12c-stock-assembly/component-tree/_merge_guard.py": "cdfb1979cc20f7974a325248a80812213af1f23135a772bb0ac6c6d7dffcc18a",
+    "tests/test_training_merge_stock_assembly_ui.py": "48388d1b4df8d80b2226e2b7e6bd0aed459e36d9697abf33abc2951c58c17859",
+    ".tmp/trn12c-stock-assembly/frozen.json": "d1341142c24926f31dae5c594db4c01083999cae8864fa860147c7f3f6710e03"
+  },
+  "artifact_pins": {
+    ".tmp/trn12c-stock-assembly/final-validation-20261103T161217Z/captures/dark/stock-00-saved-collection.png": "e0ac906ffa248e2211d850fd5a1edec079c620b4c2db34fedff9615db2d1f4dc",
+    ".tmp/trn12c-stock-assembly/final-validation-20261103T161217Z/captures/dark/stock-01-real-controller-result.png": "135ecc2280a05403378646d148fcc502ab24f5569c2a5745ee06ed914dfd44ef",
+    ".tmp/trn12c-stock-assembly/final-validation-20261103T161217Z/captures/light/stock-00-saved-collection.png": "efe1c1c3ff6976066ffb952a0876fe37c93e8d32760353018bb71cd4e67a053e",
+    ".tmp/trn12c-stock-assembly/final-validation-20261103T161217Z/captures/light/stock-01-real-controller-result.png": "1267368e37adf3402c6a76f20739917f11f8241da78851ef2629578d95b903b4"
+  },
+  "states": [
+    {
+      "name": "stock-00-saved-collection",
+      "capture_pins": {
+        ".tmp/trn12c-stock-assembly/final-validation-20261103T161217Z/captures/dark/stock-00-saved-collection.png": "e0ac906ffa248e2211d850fd5a1edec079c620b4c2db34fedff9615db2d1f4dc",
+        ".tmp/trn12c-stock-assembly/final-validation-20261103T161217Z/captures/light/stock-00-saved-collection.png": "efe1c1c3ff6976066ffb952a0876fe37c93e8d32760353018bb71cd4e67a053e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark source Training host1500x920 and inspector1000x650;no normal Root",
+      "answers": {
+        "purpose": "Use original Training catalog/controller assembly to inspect generated adapter inputs while preserving saved Collection authority.",
+        "terms": "Saved Collection is empty and generated;Merge inspection is independent of training. Family/base are file declarations,not execution proof.",
+        "next_action": "Choose Inspect Merge Inputs,Add Files and Inspect;read result,then Close without creating output.",
+        "consequences": "Actual stock factories/readers only;no model/merge/training execution or source/profile changes.",
+        "progress": "Existing background catalog and original inspection jobs;no new slow phase or progress policy.",
+        "completion": "Real catalog shows saved generated Collection;inspection completes with persistent production hold and verified unchanged profile/input bytes.",
+        "recovery": "Original idle child,page and shared controller Close drain without callbacks,new tasks or replay.",
+        "primary_action": "Training work stays primary;Merge utility is secondary. Inspect is primary within its own read-only window.",
+        "action_placement": "Existing overview action row and established Merge source/result/footer placement unchanged.",
+        "action_label_outcome": "Inspect Merge Inputs and Inspect name a read-only file check,not a trained/merged model.",
+        "action_reason": "Remove factory assumptions without introducing another catalog/controller or writer.",
+        "secondary_distinction": "Details/Help/Add/Remove remain secondary;all production operation cells held.",
+        "keyboard_scaling": "Two themes within1080p;existing keyboard/chooser/Help source evidence retained. Normal native/AT/DPI unqualified.",
+        "visual_clutter": "No layout change:one file list,one primary action,readable result and persistent execution hold. Generated Collection list has honest0images."
+      },
+      "first_run_semantics": "Original catalog/shared controller without replacement;fresh generated profile,source QDialog host,chooser seam only. Coordinator heuristic,not uncoached user study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "stock-01-real-controller-result",
+      "capture_pins": {
+        ".tmp/trn12c-stock-assembly/final-validation-20261103T161217Z/captures/dark/stock-01-real-controller-result.png": "135ecc2280a05403378646d148fcc502ab24f5569c2a5745ee06ed914dfd44ef",
+        ".tmp/trn12c-stock-assembly/final-validation-20261103T161217Z/captures/light/stock-01-real-controller-result.png": "1267368e37adf3402c6a76f20739917f11f8241da78851ef2629578d95b903b4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark source Training host1500x920 and inspector1000x650;no normal Root",
+      "answers": {
+        "purpose": "Use original Training catalog/controller assembly to inspect generated adapter inputs while preserving saved Collection authority.",
+        "terms": "Saved Collection is empty and generated;Merge inspection is independent of training. Family/base are file declarations,not execution proof.",
+        "next_action": "Choose Inspect Merge Inputs,Add Files and Inspect;read result,then Close without creating output.",
+        "consequences": "Actual stock factories/readers only;no model/merge/training execution or source/profile changes.",
+        "progress": "Existing background catalog and original inspection jobs;no new slow phase or progress policy.",
+        "completion": "Real catalog shows saved generated Collection;inspection completes with persistent production hold and verified unchanged profile/input bytes.",
+        "recovery": "Original idle child,page and shared controller Close drain without callbacks,new tasks or replay.",
+        "primary_action": "Training work stays primary;Merge utility is secondary. Inspect is primary within its own read-only window.",
+        "action_placement": "Existing overview action row and established Merge source/result/footer placement unchanged.",
+        "action_label_outcome": "Inspect Merge Inputs and Inspect name a read-only file check,not a trained/merged model.",
+        "action_reason": "Remove factory assumptions without introducing another catalog/controller or writer.",
+        "secondary_distinction": "Details/Help/Add/Remove remain secondary;all production operation cells held.",
+        "keyboard_scaling": "Two themes within1080p;existing keyboard/chooser/Help source evidence retained. Normal native/AT/DPI unqualified.",
+        "visual_clutter": "No layout change:one file list,one primary action,readable result and persistent execution hold. Generated Collection list has honest0images."
+      },
+      "first_run_semantics": "Original catalog/shared controller without replacement;fresh generated profile,source QDialog host,chooser seam only. Coordinator heuristic,not uncoached user study.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "No new delayed phase or app behavior introduced;unchanged original managed inspection and its delayed read/cancel/drain proof are retained from TRN-12C. This cohort adds only original factory/saved-data assembly.",
+  "untested_states": [
+    "Normal Root/Reader/default-profile composition",
+    "Windows native picker,populated private/model data",
+    "Installed/native/package/global shutdown/AT/DPI/independent novice acceptance"
+  ],
+  "status": "partial",
+  "execution_pins": {
+    "docs/patches/TRN-12C1-ui-execution.json": "41b50cf04c4279fee9a4d09f38c958dd8ca9ea1be744218ef8466e4fe3080f5b"
+  },
+  "acceptance_finding": {
+    "kind": "independent_review",
+    "reviewer": "Coordinator heuristic;not independent novice study",
+    "finding": "Two original-factory source routes preserve saved generated authority and complete read-only inspection/idle Close;whole normal/native/package/novice journey remains partial.",
+    "report_pins": {
+      "docs/TRAINER_MERGE_STOCK_ASSEMBLY.md": "f2bcd0b8f4c4321a491402702a63111e24c8a817e7ea04c0322959045d5d2091"
+    },
+    "reviewed_pins_sha256": "f411a72234dfb0bae61b59393a83ceaa062520ad1b2de7df6a58e09914c75bd5"
+  }
+}

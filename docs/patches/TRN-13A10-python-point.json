@@ -1,0 +1,887 @@
+{
+  "owner": "TRN-13A10",
+  "plan": {
+    "owner": "TRN-13A10",
+    "scope": "Evaluate 86 frozen wheel filename tags and declared Python ranges for CPython 3.11.18 Windows x64. Reuse retained A5/A8 metadata where exact identities join. Fetch only exact-version metadata for other wheels. Record absent ranges separately and retain conflicts.",
+    "selection": "Codex current. Inspected chats show no competing active owner. SUITE-10B needs immutable export and helper actor admission. REL-02P1E1 needs discriminating original clipping evidence. This candidate evidence is independent of them and C3A."
+  },
+  "input_pins": {
+    "docs/patches/TRN-13A7-acquisition-inventory.json": "8b34c4090f75dcd2a7a38284769fc8954b668b4e39fd1f1a1af07a19ee20c633",
+    "docs/patches/TRN-13A9-acquisition-budget.json": "d2bd90b75dfc3ec3247cdb0a9de9f04fd1bf1a3693204b465cb360aae5ec5387",
+    "docs/patches/TRN-13A5-paired-metadata.json": "a7a42c36d98d9d6ba3170e6355ad4ae286cde2ae385a2d713be88cba8096af0f",
+    "docs/patches/TRN-13A8-license-metadata.json": "744c612b066841912a1abd3d33aa2bc014c6c7a2a1862411369ad7de6069d6a8"
+  },
+  "python_asset": {
+    "id": 678573809,
+    "name": "cpython-3.11.18+20261026-x86_64-pc-windows-msvc-install_only.tar.gz",
+    "size": 48749854,
+    "digest": "sha256:75cb501dc11c7b55c6b447c58e4910bce5b1f609f1017328b4f3a858dfaf5428",
+    "browser_download_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.11.18%2B20261026-x86_64-pc-windows-msvc-install_only.tar.gz",
+    "state": "uploaded"
+  },
+  "rows": [
+    {
+      "name": "accelerate",
+      "version": "1.15.0",
+      "filename": "accelerate-1.15.0-py3-none-any.whl",
+      "sha256": "97eacca0b73e45cb867dbf8c5d5d4dc32219544300e0c8992c7334dc2ef33cec",
+      "source": "https://pypi.org/pypi/accelerate/1.15.0/json (file declaration)",
+      "metadata_sha256": "72df5a25c2aaa301042570b013c71113157d476719772fd1d1958e08a506f529",
+      "requires_python": ">=3.10.0",
+      "result": "allowed"
+    },
+    {
+      "name": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "filename": "aiohappyeyeballs-2.7.1-py3-none-any.whl",
+      "sha256": "9243213661e29250eb41368e5daa826fc017156c3b8a11440826b2e3ed376472",
+      "source": "https://pypi.org/pypi/aiohappyeyeballs/2.7.1/json (file declaration)",
+      "metadata_sha256": "90a6fe95d5083b27fa3cb21b46a78cdf84befd72a03001ea3182747e6794b983",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "aiohttp",
+      "version": "3.14.5",
+      "filename": "aiohttp-3.14.5-cp311-cp311-win_amd64.whl",
+      "sha256": "6f275c11d1aa6d4c458e05a68be084efe3c55a113d99e3f46a318098e52948fc",
+      "source": "https://pypi.org/pypi/aiohttp/3.14.5/json (file declaration)",
+      "metadata_sha256": "7deb2f0d6dc95c63a2b576236bbe3051f3c0b1d402bd5f59e7619c05684f499a",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "aiosignal",
+      "version": "1.4.0",
+      "filename": "aiosignal-1.4.0-py3-none-any.whl",
+      "sha256": "053243f8b92b990551949e63930a839ff0cf0b0ebbe0597b0f3fb19e1a0fe82e",
+      "source": "https://pypi.org/pypi/aiosignal/1.4.0/json (file declaration)",
+      "metadata_sha256": "443bdf542505c93e62117e868b9984b0c5784d50ab5b40ad0ae36d600b2d75ae",
+      "requires_python": ">=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.5",
+      "filename": "annotated_doc-0.0.5-py3-none-any.whl",
+      "sha256": "117bac03a25ede5df5440e855b32d556049ca169ead221505badf432fed4b101",
+      "source": "https://pypi.org/pypi/annotated-doc/0.0.5/json (file declaration)",
+      "metadata_sha256": "1aab691a5f37dd292e6d93ab53f7da5d839f56ba605345f017022ec75eb643af",
+      "requires_python": ">=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "filename": "annotated_types-0.8.0-py3-none-any.whl",
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "source": "https://pypi.org/pypi/annotated-types/0.8.0/json (file declaration)",
+      "metadata_sha256": "a6e8e5b10c8fd2f596bba53e015cd37f6279fb5cec26ce0c5e9968625be4fefa",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "filename": "anyio-4.16.0-py3-none-any.whl",
+      "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+      "source": "https://pypi.org/pypi/anyio/4.16.0/json (file declaration)",
+      "metadata_sha256": "0ea1314e4706d64fe828b76006f7c790b193979f9fb18c6ce416939a89fca1ff",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "filename": "attrs-26.1.0-py3-none-any.whl",
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "source": "https://pypi.org/pypi/attrs/26.1.0/json (file declaration)",
+      "metadata_sha256": "a882bf941fb4a0bb748d0194df544121cc130f5fb15a710ab6b804c17d2899b7",
+      "requires_python": ">=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "bitsandbytes",
+      "version": "0.50.2",
+      "filename": "bitsandbytes-0.50.2-py3-none-win_amd64.whl",
+      "sha256": "c697963c8fda3dcd0d7ebd9b5211ae4067feef7cd06e0350d4e816a434fe683d",
+      "source": "https://pypi.org/pypi/bitsandbytes/0.50.2/json (file declaration)",
+      "metadata_sha256": "933cfa46af2dc1f3579aed15e7d15a930939673e2fc5e05662d7f2584b4539fe",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.10.23",
+      "filename": "certifi-2026.10.23-py3-none-any.whl",
+      "sha256": "e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1",
+      "source": "https://pypi.org/pypi/certifi/2026.10.23/json (file declaration)",
+      "metadata_sha256": "546ce90e02c152f5ff565baca6bc2a8f43c355855f637756f49a0143e312bdb2",
+      "requires_python": ">=3.7",
+      "result": "allowed"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.2",
+      "filename": "charset_normalizer-3.5.2-cp311-cp311-win_amd64.whl",
+      "sha256": "87e50a3e7cb90af586b6c5faf23e302a970415ac73bd7bd90a515a04b427ef96",
+      "source": "https://pypi.org/pypi/charset-normalizer/3.5.2/json (file declaration)",
+      "metadata_sha256": "9fda300857ae6a0486b4cd2d2fec7817ed2d45657249a6dfc0c2bbd1a44267b6",
+      "requires_python": ">=3.7",
+      "result": "allowed"
+    },
+    {
+      "name": "click",
+      "version": "8.5.0",
+      "filename": "click-8.5.0-py3-none-any.whl",
+      "sha256": "255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360",
+      "source": "https://pypi.org/pypi/click/8.5.0/json (file declaration)",
+      "metadata_sha256": "4e36adc9b46f837e10ce801b7a478f9146fefdfb287292b7668fc64b1474e41d",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "filename": "colorama-0.4.6-py2.py3-none-any.whl",
+      "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+      "source": "Retained A8 core metadata",
+      "metadata_sha256": "7baed29eb50c3b29bdb33ff84e3177bf1bc05784f7685ecdcaa4471c7dd810cc",
+      "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,!=3.6.*,>=2.7",
+      "result": "allowed"
+    },
+    {
+      "name": "cut-cross-entropy",
+      "version": "25.1.1",
+      "filename": "cut_cross_entropy-25.1.1-py3-none-any.whl",
+      "sha256": "e46f26d348f6a67927d17e65c5a212e795be13dcad5b10a77a200d6b8102d9d1",
+      "source": "Retained A8 core metadata",
+      "metadata_sha256": "97f45845f5ef0085d9f249c11bf04f7bc1cfdf6430befeffaaaafd02bfe4dcc8",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "datasets",
+      "version": "4.8.5",
+      "filename": "datasets-4.8.5-py3-none-any.whl",
+      "sha256": "5079900781719c0e063a8efdd2cd95a31ad0c63209178669cd23cf1b926149ff",
+      "source": "https://pypi.org/pypi/datasets/4.8.5/json (file declaration)",
+      "metadata_sha256": "c2681f663bd25ba579ae70719a9f99ddc1985ad990638c6b6078cc371f781338",
+      "requires_python": ">=3.10.0",
+      "result": "allowed"
+    },
+    {
+      "name": "diffusers",
+      "version": "0.42.1",
+      "filename": "diffusers-0.42.1-py3-none-any.whl",
+      "sha256": "9154faa704ce00e0b77f568e0d64786064368528aab5fc14eeea92f87d788014",
+      "source": "https://pypi.org/pypi/diffusers/0.42.1/json (file declaration)",
+      "metadata_sha256": "03be0f3cf36ee34c825306ff272f1d9cf1e9f2ebaec8ac2c74efce63004a5a57",
+      "requires_python": ">=3.11.0",
+      "result": "allowed"
+    },
+    {
+      "name": "dill",
+      "version": "0.4.1",
+      "filename": "dill-0.4.1-py3-none-any.whl",
+      "sha256": "1e1ce33e978ae97fcfcff5638477032b801c46c7c65cf717f95fbc2248f79a9d",
+      "source": "https://pypi.org/pypi/dill/0.4.1/json (file declaration)",
+      "metadata_sha256": "3f326608b5939dfc66291b30ac368c5667f082dbd307a6434428e02b9639ee02",
+      "requires_python": ">=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "docstring-parser",
+      "version": "0.18.0",
+      "filename": "docstring_parser-0.18.0-py3-none-any.whl",
+      "sha256": "b3fcbed555c47d8479be0796ef7e19c2670d428d72e96da63f3a40122860374b",
+      "source": "https://pypi.org/pypi/docstring-parser/0.18.0/json (file declaration)",
+      "metadata_sha256": "d327fa6f57f9d666866df08051263cf35541797d2b615c489d23d26a937931bb",
+      "requires_python": ">=3.8",
+      "result": "allowed"
+    },
+    {
+      "name": "einops",
+      "version": "0.8.2",
+      "filename": "einops-0.8.2-py3-none-any.whl",
+      "sha256": "54058201ac7087911181bfec4af6091bb59380360f069276601256a76af08193",
+      "source": "https://pypi.org/pypi/einops/0.8.2/json (file declaration)",
+      "metadata_sha256": "3b2b9bc8b566fbba8d96f1a5d75a5abe4aaadf144fe00d472edc83d90c6a5f4e",
+      "requires_python": ">=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "filelock",
+      "version": "4.2.9",
+      "filename": "filelock-4.2.9-py3-none-any.whl",
+      "sha256": "a379c50a729e5b68c8519a4d26489f755d9769960a236ecd838190e2a78db2e9",
+      "source": "https://pypi.org/pypi/filelock/4.2.9/json (file declaration)",
+      "metadata_sha256": "e4d524f8e932af1828d40584af83193392a8df07530650a607586b859bd1931b",
+      "requires_python": ">=3.11",
+      "result": "allowed"
+    },
+    {
+      "name": "frozenlist",
+      "version": "1.8.0",
+      "filename": "frozenlist-1.8.0-cp311-cp311-win_amd64.whl",
+      "sha256": "ac913f8403b36a2c8610bbfd25b8013488533e71e62b4b4adce9c86c8cea905b",
+      "source": "https://pypi.org/pypi/frozenlist/1.8.0/json (file declaration)",
+      "metadata_sha256": "b12a7f8b816bfb2a70f2eb97140890efb08a234ab3b75841b0e89e197effa5ad",
+      "requires_python": ">=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.2.0",
+      "filename": "fsspec-2026.2.0-py3-none-any.whl",
+      "sha256": "98de475b5cb3bd66bedd5c4679e87b4fdfe1a3bf4d707b151b3c07e58c9a2437",
+      "source": "https://pypi.org/pypi/fsspec/2026.2.0/json (file declaration)",
+      "metadata_sha256": "2bf41d54e840ce7dfc55018eaf086daee1feab1d418f6179743ee024472261bb",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "filename": "h11-0.16.0-py3-none-any.whl",
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "source": "https://pypi.org/pypi/h11/0.16.0/json (file declaration)",
+      "metadata_sha256": "97f4efb9cc00826f0408076983adc1a1e48e8f2cabf403aaf250f724e081440d",
+      "requires_python": ">=3.8",
+      "result": "allowed"
+    },
+    {
+      "name": "hf-transfer",
+      "version": "0.1.9",
+      "filename": "hf_transfer-0.1.9-cp38-abi3-win_amd64.whl",
+      "sha256": "16f208fc678911c37e11aa7b586bc66a37d02e636208f18b6bc53d29b5df40ad",
+      "source": "Retained A8 core metadata",
+      "metadata_sha256": "5562d9c4ce3dc688212a6454a97feceee43d3b468cec467c1166e973438f7aaa",
+      "requires_python": ">=3.7",
+      "result": "allowed"
+    },
+    {
+      "name": "hf-xet",
+      "version": "1.8.0",
+      "filename": "hf_xet-1.8.0-cp38-abi3-win_amd64.whl",
+      "sha256": "92188598dedc1e1f5609bd718d4db8687a6c89915553912571e2f587892eecec",
+      "source": "https://pypi.org/pypi/hf-xet/1.8.0/json (file declaration)",
+      "metadata_sha256": "80b2cd269ee7e7907b0565cb2c89733eab049f5263dfaffca608bf6965f0d075",
+      "requires_python": ">=3.8",
+      "result": "allowed"
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "filename": "httpcore-1.0.9-py3-none-any.whl",
+      "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+      "source": "https://pypi.org/pypi/httpcore/1.0.9/json (file declaration)",
+      "metadata_sha256": "e26eca5c3d288fe9e6446af9bcbca1038ba688629d5c8a2886c47d74718d87a2",
+      "requires_python": ">=3.8",
+      "result": "allowed"
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "filename": "httpx-0.28.1-py3-none-any.whl",
+      "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
+      "source": "https://pypi.org/pypi/httpx/0.28.1/json (file declaration)",
+      "metadata_sha256": "293bfab7bf587fcd0825f1bd8eed8e6303285ba14801b15659853827cbe30796",
+      "requires_python": ">=3.8",
+      "result": "allowed"
+    },
+    {
+      "name": "huggingface-hub",
+      "version": "1.33.0",
+      "filename": "huggingface_hub-1.33.0-py3-none-any.whl",
+      "sha256": "04e434b06e100eddbce9a6e817d72693a7884b10a79bd67ab48080d5c07eb899",
+      "source": "https://pypi.org/pypi/huggingface-hub/1.33.0/json (file declaration)",
+      "metadata_sha256": "cbb5c8feeaa6e5bb95c5dd4c95cb8e0277c7279892476bde6c3dad53e1beefca",
+      "requires_python": ">=3.10.0",
+      "result": "allowed"
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "filename": "idna-3.20-py3-none-any.whl",
+      "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "source": "https://pypi.org/pypi/idna/3.20/json (file declaration)",
+      "metadata_sha256": "e7cbd26e23ce60f6cb3a151d2adf3b1b087bb8f10ac2d9d6db70fdccbf3bb041",
+      "requires_python": ">=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "importlib-metadata",
+      "version": "10.1.0",
+      "filename": "importlib_metadata-10.1.0-py3-none-any.whl",
+      "sha256": "cf45ce66a929c64e994185a809c04840d0501db17e663810d993d0f4829265c7",
+      "source": "https://pypi.org/pypi/importlib-metadata/10.1.0/json (file declaration)",
+      "metadata_sha256": "43e4adeee46da810ce26fcde7718ed93d09a87f178c4911cba18ff2898ba5d84",
+      "requires_python": ">=3.11",
+      "result": "allowed"
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "filename": "jinja2-3.1.6-py3-none-any.whl",
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "source": "Retained A8 core metadata",
+      "metadata_sha256": "68c5548fb67c4132a13898d9b31ec50c6bea2abdd915d921f214355c3a6499c8",
+      "requires_python": ">=3.7",
+      "result": "allowed"
+    },
+    {
+      "name": "json5",
+      "version": "0.17.3",
+      "filename": "json5-0.17.3-py3-none-any.whl",
+      "sha256": "2c8b22a893c35cd6a3c5ccbf1dd1c7d02c25dc1b5897fea658f9bf08c2e05f9a",
+      "source": "https://pypi.org/pypi/json5/0.17.3/json (file declaration)",
+      "metadata_sha256": "7619e82130e7f379db73f400deb4f782fb635d23edda897b4a188edb241959f5",
+      "requires_python": ">=3.8.0",
+      "result": "allowed"
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.2.0",
+      "filename": "markdown_it_py-4.2.0-py3-none-any.whl",
+      "sha256": "9f7ebbcd14fe59494226453aed97c1070d83f8d24b6fc3a3bcf9a38092641c4a",
+      "source": "Retained A8 core metadata",
+      "metadata_sha256": "72c36ff516755443b1ecb61e17b2567a990230b49a504b0eb0c42d5f82448a9c",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "filename": "markupsafe-3.0.4-cp311-cp311-win_amd64.whl",
+      "sha256": "fdb4ca07ab75ffadab4a8b135ad59cdbb3156b99310f3d565370da74a15d6bd3",
+      "source": "https://pypi.org/pypi/markupsafe/3.0.4/json (file declaration)",
+      "metadata_sha256": "85cd5bce3f85e67ab0b921be9c9ba144a7cc01a2d02b85ad65b1f8dabeac4c57",
+      "requires_python": ">=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "filename": "mdurl-0.1.2-py3-none-any.whl",
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "source": "Retained A8 core metadata",
+      "metadata_sha256": "b53b29d48f499367053fda3c81e7ce27d2558380ebbf83e66023b02eb7ddd25d",
+      "requires_python": ">=3.7",
+      "result": "allowed"
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0",
+      "filename": "mpmath-1.3.0-py3-none-any.whl",
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "source": "https://pypi.org/pypi/mpmath/1.3.0/json (release fallback)",
+      "metadata_sha256": "cc8d63714e311b9a2f9419d8dcb63d52190b5f69a63bc85e570987a434dc7a57",
+      "requires_python": "",
+      "result": "undeclared"
+    },
+    {
+      "name": "msgspec",
+      "version": "0.22.0",
+      "filename": "msgspec-0.22.0-cp311-cp311-win_amd64.whl",
+      "sha256": "024138c51afd335d0b4dce401be33902caafac2b64f8c9f2509a378986175d98",
+      "source": "https://pypi.org/pypi/msgspec/0.22.0/json (file declaration)",
+      "metadata_sha256": "63441879af41a8baf7ae67e67e7e29b067820ca0f542a480ea9fb0b77f5396da",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "multidict",
+      "version": "7.2.1",
+      "filename": "multidict-7.2.1-cp311-cp311-win_amd64.whl",
+      "sha256": "a789e3d27fc5665cc0477f10a35a89383313e4c9cf8b5e6af7ea71f039cdcc0e",
+      "source": "https://pypi.org/pypi/multidict/7.2.1/json (file declaration)",
+      "metadata_sha256": "49fb04bf7bdb872b9fffc930a3e5e5f1a34c2fc35f7304815fadf3f167467a4d",
+      "requires_python": ">=3.11",
+      "result": "allowed"
+    },
+    {
+      "name": "multiprocess",
+      "version": "0.70.19",
+      "filename": "multiprocess-0.70.19-py311-none-any.whl",
+      "sha256": "928851ae7973aea4ce0eaf330bbdafb2e01398a91518d5c8818802845564f45c",
+      "source": "https://pypi.org/pypi/multiprocess/0.70.19/json (file declaration)",
+      "metadata_sha256": "0543301c4a1c4760dc2d488d6f668e5d7de468545329103df853049a67c25e30",
+      "requires_python": ">=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "nest-asyncio",
+      "version": "1.6.0",
+      "filename": "nest_asyncio-1.6.0-py3-none-any.whl",
+      "sha256": "87af6efd6b5e897c81050477ef65c62e2b2f35d51703cae01aff2905b1852e1c",
+      "source": "https://pypi.org/pypi/nest-asyncio/1.6.0/json (file declaration)",
+      "metadata_sha256": "08cc25fa669f14dd33b3e70f0bcbfad9f7ba0520e8396c1b6c526cd9b9cb0478",
+      "requires_python": ">=3.5",
+      "result": "allowed"
+    },
+    {
+      "name": "networkx",
+      "version": "3.6.1",
+      "filename": "networkx-3.6.1-py3-none-any.whl",
+      "sha256": "d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762",
+      "source": "https://pypi.org/pypi/networkx/3.6.1/json (file declaration)",
+      "metadata_sha256": "086ea20eae0bce8c0100f4ad27141818546f904be441a713ce4c3a7f2d650d19",
+      "requires_python": "!=3.14.1,>=3.11",
+      "result": "allowed"
+    },
+    {
+      "name": "numpy",
+      "version": "2.4.6",
+      "filename": "numpy-2.4.6-cp311-cp311-win_amd64.whl",
+      "sha256": "1e254a00cdf42b1e4d5b3d68d33af63268d41340d8885df2ab6470f2e1500147",
+      "source": "https://pypi.org/pypi/numpy/2.4.6/json (file declaration)",
+      "metadata_sha256": "47121e3c41e7f6575370e2937674546e87caa261e51c5219ae6996619d7ae07f",
+      "requires_python": ">=3.11",
+      "result": "allowed"
+    },
+    {
+      "name": "packaging",
+      "version": "26.3",
+      "filename": "packaging-26.3-py3-none-any.whl",
+      "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+      "source": "https://pypi.org/pypi/packaging/26.3/json (file declaration)",
+      "metadata_sha256": "4f190d2f0b312b3086058cee64ab4333bf3ce67fb78b4c2bdb43899049b29f4d",
+      "requires_python": ">=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "pandas",
+      "version": "3.1.1",
+      "filename": "pandas-3.1.1-cp311-cp311-win_amd64.whl",
+      "sha256": "48066660db2f0d652b0f4df5743ca975e9b568043084c86e575b0eda648f7c64",
+      "source": "https://pypi.org/pypi/pandas/3.1.1/json (file declaration)",
+      "metadata_sha256": "89c7b02c67ebcd7f8afdd667b54b198afd5a6c106b680257de81a4e4a862d581",
+      "requires_python": ">=3.11",
+      "result": "allowed"
+    },
+    {
+      "name": "peft",
+      "version": "0.21.2",
+      "filename": "peft-0.21.2-py3-none-any.whl",
+      "sha256": "106ab6077ff72c54d21577f9af5970e34bac7582cb14209f7b2b511e322a4eae",
+      "source": "https://pypi.org/pypi/peft/0.21.2/json (file declaration)",
+      "metadata_sha256": "26c945a4bafba55a5da17cb499b187f3fe831aa985a945659a6cfc2422c8e1e8",
+      "requires_python": ">=3.10.0",
+      "result": "allowed"
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "filename": "pillow-13.0.0-cp311-cp311-win_amd64.whl",
+      "sha256": "d7710eb676e9bb68965cb045be0d333b4c0d7f9dfbaa7fbf121385b1588683d3",
+      "source": "https://pypi.org/pypi/pillow/13.0.0/json (file declaration)",
+      "metadata_sha256": "183d4151cbc909acf39d4d5d48469d6bc66d5516e7f506854241839d0611b69e",
+      "requires_python": ">=3.11",
+      "result": "allowed"
+    },
+    {
+      "name": "propcache",
+      "version": "0.5.4",
+      "filename": "propcache-0.5.4-cp311-cp311-win_amd64.whl",
+      "sha256": "e904d4d01f36bd6e197590be1533c44e06058771e0746dd073a8ebb3ef880858",
+      "source": "https://pypi.org/pypi/propcache/0.5.4/json (file declaration)",
+      "metadata_sha256": "253a90067f5c44ffec37f3f1081934c91fb60edda0dc1e9bdf805edc8cecf693",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "protobuf",
+      "version": "7.36.2",
+      "filename": "protobuf-7.36.2-cp310-abi3-win_amd64.whl",
+      "sha256": "a300819d441e078a5608c0d3c709796bb548136058fda017ae51d425b44fd353",
+      "source": "https://pypi.org/pypi/protobuf/7.36.2/json (file declaration)",
+      "metadata_sha256": "090d6bb0e21b26299221770a798ec48c5d45dc4d71a374b44b5e0e7c3a7c47f1",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "filename": "psutil-7.2.2-cp37-abi3-win_amd64.whl",
+      "sha256": "eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988",
+      "source": "https://pypi.org/pypi/psutil/7.2.2/json (file declaration)",
+      "metadata_sha256": "84f9d2597c3c15fe19d1ce069bfdbf25951dc423dc51d67c3979468c029b6415",
+      "requires_python": ">=3.6",
+      "result": "allowed"
+    },
+    {
+      "name": "pyarrow",
+      "version": "26.0.1",
+      "filename": "pyarrow-26.0.1-cp311-cp311-win_amd64.whl",
+      "sha256": "5f681458e4fb81aefef50d3a8a432fe92f8480a87693616f9d95e95ceac8844c",
+      "source": "https://pypi.org/pypi/pyarrow/26.0.1/json (file declaration)",
+      "metadata_sha256": "6cefea3e02108e597780dbc43d84b3cb9147476b1394a57f0941fe551d1351c4",
+      "requires_python": ">=3.11",
+      "result": "allowed"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.3",
+      "filename": "pydantic-2.14.3-py3-none-any.whl",
+      "sha256": "3f7b347782ab7e4cf4c798496ae3a82787d9f21ec12676a9c564355eeef8daa8",
+      "source": "https://pypi.org/pypi/pydantic/2.14.3/json (file declaration)",
+      "metadata_sha256": "a3cbc2d0a8c5975247e41f400eee985a9c38851db799f2496f8bb1afae32f9aa",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.4",
+      "filename": "pydantic_core-2.50.4-cp311-cp311-win_amd64.whl",
+      "sha256": "15bece43a02ad543c621c8305e67dedb5f27d378c5ba741e5a2c36523f8ef37f",
+      "source": "https://pypi.org/pypi/pydantic-core/2.50.4/json (file declaration)",
+      "metadata_sha256": "b8520a34093ec06776fe4470c39c2e37913dc6579146ad095882ef2395a648ef",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "pygments",
+      "version": "2.21.0",
+      "filename": "pygments-2.21.0-py3-none-any.whl",
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+      "source": "https://pypi.org/pypi/pygments/2.21.0/json (file declaration)",
+      "metadata_sha256": "330104a10adc8a587e3f98f4e207557125ca0c1d489e129334da5acb2b813a03",
+      "requires_python": ">=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "filename": "python_dateutil-4.0.0-py3-none-any.whl",
+      "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+      "source": "https://pypi.org/pypi/python-dateutil/4.0.0/json (file declaration)",
+      "metadata_sha256": "b13eb57b123adf7f9268e59818dd21bd119d1c55e0f3a2bcceb7057e37c36436",
+      "requires_python": ">=3.11",
+      "result": "allowed"
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.3",
+      "filename": "pyyaml-6.0.3-cp311-cp311-win_amd64.whl",
+      "sha256": "9f3bfb4965eb874431221a3ff3fdcddc7e74e3b07799e0e84ca4a0f867d449bf",
+      "source": "https://pypi.org/pypi/pyyaml/6.0.3/json (file declaration)",
+      "metadata_sha256": "c3f35597bc2f08cc990c2a5fe57bef6687b3a3d7c61d8b0ba4cc067777eb1def",
+      "requires_python": ">=3.8",
+      "result": "allowed"
+    },
+    {
+      "name": "regex",
+      "version": "2026.9.29",
+      "filename": "regex-2026.9.29-cp311-cp311-win_amd64.whl",
+      "sha256": "1043aedf5917caa861bcb25a9c11460049656bdf0017a90a309fa8f255467725",
+      "source": "https://pypi.org/pypi/regex/2026.9.29/json (file declaration)",
+      "metadata_sha256": "08fc1fa7daa8db0404cbbaea4eed71acc7798421386d3de50f92302068fe58c5",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "filename": "requests-2.34.2-py3-none-any.whl",
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "source": "https://pypi.org/pypi/requests/2.34.2/json (file declaration)",
+      "metadata_sha256": "8622e50ffd295ed759ec793f2a009172a4ed0204bbc5e948de23111bc3d2aeae",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "rich",
+      "version": "15.0.0",
+      "filename": "rich-15.0.0-py3-none-any.whl",
+      "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+      "source": "https://pypi.org/pypi/rich/15.0.0/json (file declaration)",
+      "metadata_sha256": "455015cb0b237a24819d91236152ad0e71b2be39a83cbe6afa0e29ea8aafa550",
+      "requires_python": ">=3.9.0",
+      "result": "allowed"
+    },
+    {
+      "name": "safetensors",
+      "version": "0.8.0",
+      "filename": "safetensors-0.8.0-cp310-abi3-win_amd64.whl",
+      "sha256": "096ec1a98435df7beb08853bb5aa9081a84f23d0adc67ed1a0a10550f608373f",
+      "source": "Retained A8 core metadata",
+      "metadata_sha256": "597731d1baf7a94219753fa0a74abd1a8a18562d50d98b2e25d91e11e3224d36",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "sentencepiece",
+      "version": "0.2.3",
+      "filename": "sentencepiece-0.2.3-cp311-cp311-win_amd64.whl",
+      "sha256": "a01e76cf49a0c1abc527c4e5fd6d3a87a3139a1d3ad2d5761567179a70805cce",
+      "source": "https://pypi.org/pypi/sentencepiece/0.2.3/json (file declaration)",
+      "metadata_sha256": "4de0451555c310f94f4a839a7e249731bb1354a5d98353127b9c99060cd00ab1",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "filename": "setuptools-84.2.1-py3-none-any.whl",
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "source": "https://pypi.org/pypi/setuptools/84.2.1/json (file declaration)",
+      "metadata_sha256": "d75de8ba0d3304a3d74484fb9f340edb87ef02712da4fa02a2ed92e71b0572dd",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "shellingham",
+      "version": "1.5.4",
+      "filename": "shellingham-1.5.4-py2.py3-none-any.whl",
+      "sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686",
+      "source": "https://pypi.org/pypi/shellingham/1.5.4/json (file declaration)",
+      "metadata_sha256": "9381443cd6295d50fc7f7bd34a457243b0f3a54732cde45b0fc2d0994b61f3af",
+      "requires_python": ">=3.7",
+      "result": "allowed"
+    },
+    {
+      "name": "structlog",
+      "version": "26.1.0",
+      "filename": "structlog-26.1.0-py3-none-any.whl",
+      "sha256": "e081a26d6c373e6d201eca24eede26d8ffab07f88f477822e679183428d3d91e",
+      "source": "https://pypi.org/pypi/structlog/26.1.0/json (file declaration)",
+      "metadata_sha256": "2b85dd0ff3498da7f9d8ba48e1a8069e822ce1f29dcc54068786d4375da1d3e0",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "sympy",
+      "version": "1.14.0",
+      "filename": "sympy-1.14.0-py3-none-any.whl",
+      "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+      "source": "https://pypi.org/pypi/sympy/1.14.0/json (file declaration)",
+      "metadata_sha256": "7f17c97b2d9ccec17969f30bd7e43c58db3de1145cd1cf00773e48991048d176",
+      "requires_python": ">=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "tokenizers",
+      "version": "0.23.3",
+      "filename": "tokenizers-0.23.3-cp310-abi3-win_amd64.whl",
+      "sha256": "1f0823bb00c5fdc98e487354d54dd55a03848d61a1a0bf29a68c77f24f3b26c3",
+      "source": "Retained A8 core metadata",
+      "metadata_sha256": "8ec3972b037a30f856c596f5b40c5045a03dc064eb6d4716e64fe5504f3f1ab9",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "torch",
+      "version": "2.14.0+cu130",
+      "filename": "torch-2.14.0+cu130-cp311-cp311-win_amd64.whl",
+      "sha256": "00fb5440e7560b3b21e5e24567c6096fec4ef65b50a7ef1a105ebed5755eef7e",
+      "source": "Retained A5 core metadata",
+      "metadata_sha256": "15c0ebb4c9fc0c06bb6bd9e94dfed831dd843206442340525dd0fd70757027a9",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "torchao",
+      "version": "0.18.0",
+      "filename": "torchao-0.18.0-py3-none-any.whl",
+      "sha256": "5c2b4485341bf28b7fed2c4fc95b9f298e209f41685350f067de85527a05585e",
+      "source": "Retained A8 core metadata",
+      "metadata_sha256": "a7a31c75ea1cc641fa160aabf73735fa3450d92d3a65af03e838391944cb1dcf",
+      "requires_python": null,
+      "result": "undeclared"
+    },
+    {
+      "name": "torchvision",
+      "version": "0.29.0+cu130",
+      "filename": "torchvision-0.29.0+cu130-cp311-cp311-win_amd64.whl",
+      "sha256": "a580d805c23960847317f3974f7586dd321af6e177018c459b90e493007aeb08",
+      "source": "Retained A5 core metadata",
+      "metadata_sha256": "8febe0175bebe0b30bec7daa59de3a7587d2d3aabfa7bd4fadaa7de976431535",
+      "requires_python": ">=3.10,!=3.14.1",
+      "result": "allowed"
+    },
+    {
+      "name": "tqdm",
+      "version": "4.70.1",
+      "filename": "tqdm-4.70.1-py3-none-any.whl",
+      "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+      "source": "https://pypi.org/pypi/tqdm/4.70.1/json (file declaration)",
+      "metadata_sha256": "0589819a1bc3437c8f215d95f3f64ff24d602dc6a62598eb8d2e420c8e6a0b25",
+      "requires_python": ">=3.8",
+      "result": "allowed"
+    },
+    {
+      "name": "transformers",
+      "version": "5.17.0",
+      "filename": "transformers-5.17.0-py3-none-any.whl",
+      "sha256": "78ec1ce21579b38dfb83950a0658cd119f87212a2fcfdff478096ce9d6c03801",
+      "source": "https://pypi.org/pypi/transformers/5.17.0/json (file declaration)",
+      "metadata_sha256": "344b56671e164b23933f46500ebdf1a98baf0b53b8806c6523a057d00788f08b",
+      "requires_python": ">=3.10.0",
+      "result": "allowed"
+    },
+    {
+      "name": "triton-windows",
+      "version": "3.9.0.post30",
+      "filename": "triton_windows-3.9.0.post30-cp311-cp311-win_amd64.whl",
+      "sha256": "1306dc6e289388453951311977a81469f24bff3b1c61c439bef5ea13027a3ca9",
+      "source": "https://pypi.org/pypi/triton-windows/3.9.0.post30/json (file declaration)",
+      "metadata_sha256": "63eddea04f026964e30f93e53a1b43776a80e2113542381e30b1d471cafdb50f",
+      "requires_python": "<3.16,>=3.11",
+      "result": "allowed"
+    },
+    {
+      "name": "trl",
+      "version": "1.15.0",
+      "filename": "trl-1.15.0-py3-none-any.whl",
+      "sha256": "9c9a4b68a184a0b6425293e9b152950f817af686f3758f70191fff4ded1391c7",
+      "source": "https://pypi.org/pypi/trl/1.15.0/json (file declaration)",
+      "metadata_sha256": "a6af22889d16abfaaf41bbcefb8a7c2a4c6e242b784de1b1acc19a67591b92f6",
+      "requires_python": ">=3.11",
+      "result": "allowed"
+    },
+    {
+      "name": "typeguard",
+      "version": "4.6.0",
+      "filename": "typeguard-4.6.0-py3-none-any.whl",
+      "sha256": "79878165bb86f2cf5d41d159a0ff1792a796cf496882d2fe1b1c6c7049b9cdd7",
+      "source": "https://pypi.org/pypi/typeguard/4.6.0/json (file declaration)",
+      "metadata_sha256": "978bfbcb2ae304d2cefb6a7defb1e042071bdcfaecbef1e9beb6d51da44940ab",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "typer",
+      "version": "0.27.3",
+      "filename": "typer-0.27.3-py3-none-any.whl",
+      "sha256": "e50022f28b82a86313e54501317a1db64bf8f8d036ff8cfe5ca7e47675454aff",
+      "source": "https://pypi.org/pypi/typer/0.27.3/json (file declaration)",
+      "metadata_sha256": "61552fe268e5dd109efec5a3542ed135afaf4094fae84d648a13c6e18004ad62",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "source": "https://pypi.org/pypi/typing-extensions/4.16.0/json (file declaration)",
+      "metadata_sha256": "2140da00d62dde967f52d0be0ae28444f1d6a3fe603f52c83c23988c32122d5a",
+      "requires_python": ">=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+      "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+      "source": "https://pypi.org/pypi/typing-inspection/0.4.5/json (file declaration)",
+      "metadata_sha256": "5143a2b62f3dcf4202e44c2b48d661a1251059f65fc4a996040278adc4a8c5eb",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "tyro",
+      "version": "1.0.17",
+      "filename": "tyro-1.0.17-py3-none-any.whl",
+      "sha256": "89bbe5b4907965cac4077d2a1c3eaa3648afe177e214c57e490906d0ffef84c1",
+      "source": "https://pypi.org/pypi/tyro/1.0.17/json (file declaration)",
+      "metadata_sha256": "f5f4bd4c0440d54dffa7e327e34863dafc964508e8b2a8fdfa115308fa2d4819",
+      "requires_python": ">=3.8",
+      "result": "allowed"
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "filename": "tzdata-2026.6-py2.py3-none-any.whl",
+      "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+      "source": "https://pypi.org/pypi/tzdata/2026.6/json (file declaration)",
+      "metadata_sha256": "82888ae1ccdc2ed984ce983353520631122c4504e5af2dc40b8eddf8398206a0",
+      "requires_python": ">=2",
+      "result": "allowed"
+    },
+    {
+      "name": "unsloth",
+      "version": "2026.11.1",
+      "filename": "unsloth-2026.11.1-py3-none-any.whl",
+      "sha256": "a6f9eef0010ecc6863a96d920871f47eca0cf5bd81663c764f2b46b9bf039535",
+      "source": "https://pypi.org/pypi/unsloth/2026.11.1/json (file declaration)",
+      "metadata_sha256": "3cafc2a009420043916b6fcbd2ebde8f2f5639e683a88310b64ac3c0302dff3e",
+      "requires_python": "<3.15,>=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "unsloth-zoo",
+      "version": "2026.11.2",
+      "filename": "unsloth_zoo-2026.11.2-py3-none-any.whl",
+      "sha256": "ca2c460d2b98bab5e516a5fd30992f2309650d39fbe126d4150bed84b4dec005",
+      "source": "https://pypi.org/pypi/unsloth-zoo/2026.11.2/json (file declaration)",
+      "metadata_sha256": "441f569f51269b6689ec06a2554d8bc8f05d38d140de749f206e8a29eeadf24d",
+      "requires_python": "<3.15,>=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "filename": "urllib3-2.8.0-py3-none-any.whl",
+      "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+      "source": "https://pypi.org/pypi/urllib3/2.8.0/json (file declaration)",
+      "metadata_sha256": "5315e7401db3cacccd0c2ce5daf81f752a9cc3614b18c37f2b79930b7159ce2f",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "wheel",
+      "version": "0.48.0",
+      "filename": "wheel-0.48.0-py3-none-any.whl",
+      "sha256": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab",
+      "source": "https://pypi.org/pypi/wheel/0.48.0/json (file declaration)",
+      "metadata_sha256": "03f655da3a6dd010d9ac41d4771d5d973109cb662a1e10eb9d967535ffd145f8",
+      "requires_python": ">=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "xformers",
+      "version": "0.0.35",
+      "filename": "xformers-0.0.35-py39-none-win_amd64.whl",
+      "sha256": "517d5a92d0b08393185f02580cf03ad17e9db12d739fc21e790ed1393df85cf4",
+      "source": "Retained A8 core metadata",
+      "metadata_sha256": "d879b4142a36d8f9dfc48b747bd7d194776d7f7c041c196b63326424edbee05a",
+      "requires_python": ">=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "xxhash",
+      "version": "4.0.2",
+      "filename": "xxhash-4.0.2-cp311-cp311-win_amd64.whl",
+      "sha256": "c60fa1038814c3c682a8e3b68aeca598e7b90eb4a65d4a48b7e0e6fbae825507",
+      "source": "https://pypi.org/pypi/xxhash/4.0.2/json (file declaration)",
+      "metadata_sha256": "444449ad30cce1f870a2b9cd992ff657ce18f2e98f4cd8cb6ec41c2d4127762a",
+      "requires_python": ">=3.9",
+      "result": "allowed"
+    },
+    {
+      "name": "yarl",
+      "version": "1.25.1",
+      "filename": "yarl-1.25.1-cp311-cp311-win_amd64.whl",
+      "sha256": "d7306dee25b8a0e737363f347362b875094b4dc4e367311470656ae420fdbf8e",
+      "source": "https://pypi.org/pypi/yarl/1.25.1/json (file declaration)",
+      "metadata_sha256": "a07cf3b564a15e3be66faacf0c81a23497ebfbf1ec849a3a77b494ba4b60cf0f",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    },
+    {
+      "name": "zipp",
+      "version": "4.1.2",
+      "filename": "zipp-4.1.2-py3-none-any.whl",
+      "sha256": "b30cb6cd253122169c47de245ca24a86bac2a5d3802ba15bf7ba6414eb9e144d",
+      "source": "https://pypi.org/pypi/zipp/4.1.2/json (file declaration)",
+      "metadata_sha256": "cde33a7d7caaad103d41e476b7b8e175d77726494f76bae072e70a92f020c3c8",
+      "requires_python": ">=3.10",
+      "result": "allowed"
+    }
+  ],
+  "supported_execution_tuples": [],
+  "next_action": "Review exact license texts for the three remaining A8 gaps. Carry the absent mpmath and torchao Python ranges into native qualification. Separate pilot approval and existing Training host package gates remain open.",
+  "checkpoint_validation": "Four Markdown audits passed. Scoped document and JSON inverses preserve unrelated work. Checked 86 joined wheel identities and tag/range results, with two absent declarations retained."
+}

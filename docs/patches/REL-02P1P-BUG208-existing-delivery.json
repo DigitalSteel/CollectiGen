@@ -1,0 +1,91 @@
+{
+  "owner": "REL-02P1P",
+  "boundary": "BUG-208 recorded Tag-edit recurrence safeguards: existing shipped-source provenance only",
+  "component": "collectigen.media-organizer",
+  "software_version": "0.4.23-alpha.1",
+  "source_commit": "77524c1f187e66b8ec02001592a706cd3955cf27",
+  "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.23-alpha.1",
+  "archive_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+  "application_source_sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2",
+  "source_members_exact_to_downloaded_runtime": true,
+  "source_pins": {
+    "qt_app/knowledge_page.py": "c8dc2eeb161cfbc9ca4594303d12f36c801d25a04cac07f9a4f1732a1a20d6db"
+  },
+  "private_source_pins": {
+    "qt_app/knowledge_page.py": "3070b2ddeb0f0f2e1558725560a73a7fa2d21a4a6a1b8e6aea74d172640f17f5"
+  },
+  "selected_nodes": [
+    {
+      "method": "_queue_tag_save",
+      "comparison": "whole method AST equality",
+      "AST_sha256": "e4d7925090cb40d042055671c93f272cd27180de59b314f27eb2f521f57db764"
+    },
+    {
+      "method": "_queue_tag_name_save",
+      "comparison": "whole method AST equality",
+      "AST_sha256": "afff94aec05f1c88f442000ff9ad01b139c3bf89f060c1b28148f1e25ca28c04"
+    },
+    {
+      "method": "_save_tag_control_change",
+      "comparison": "whole method AST equality",
+      "AST_sha256": "0f7893ae52ff7e94d158c3852607e7bbac782f2f596ff2a5c01b5306ac60dca0"
+    },
+    {
+      "method": "_changed",
+      "comparison": "whole method AST equality",
+      "AST_sha256": "d825a04f76540810f17dd53b22cb1d59cacf57ee9e2da73a9b0c730485358fcc"
+    },
+    {
+      "method": "_save_tag",
+      "comparison": "public body equals private body after one leading Learning settlement guard;whole method differs",
+      "AST_sha256": "22abd50a8ba320bc9a3276cd703bf113b1fc0142398cf28c883652219bcca3d5"
+    },
+    {
+      "method": "_prepare_tag_save",
+      "comparison": "review_additions assignment only;whole private preparation is not qualified",
+      "AST_sha256": "5a5c02009c7974a2fb20c30809fcef55db4b0594ed6ac37ac5d0c953362e3ad4"
+    }
+  ],
+  "observations": [
+    "Public _save_tag refuses reentrant preflight,holds its preparation flag through the original preparation call and clears it in finally.",
+    "Existing temporary Tag-dialog edits remain pending behind Save Tag/Close;ordinary non-dialog control save remains unchanged.",
+    "Alias review filters a retained previous preferred name only when the alias service resolves it to this exact stable Tag. Explicit new Other Names still receive review.",
+    "Complete dependency notifications use scoped_data_changed;incomplete notifications keep the ordinary data_changed recovery path.",
+    "Private Learning settlement/preparation/flush methods differ. This comparison neither exports those guards nor qualifies private/source/package behavior generally."
+  ],
+  "original_qualification": "BUG-208 stays Fixed-awaiting-verification for the 2026-09-12 recorded Tag-edit recurrence. The accepted 2026-09-11 editing gate stays accepted. Retain the separate final synthetic 282.04 ms event gap against unchanged250ms and original native/ordinary-library review;no new latency pass.",
+  "reused_public_verification": "REL-02P1M1 unchanged23signature/inventory/download/source/README evidence only;Archive-specific behavior checks do not qualify Tag editing.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1P-BUG208-existing-delivery.json"
+    ],
+    "scope": "documentation/provenance only;no app code",
+    "checks": "exact downloaded ZIP member/public source equality;explicit AST comparisons;three Markdown audits;grouped inverse/hashes;unchanged pending counts and original criteria;cached diff check;postcommit readback",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "A runtime delta would require a separately frozen implementation/package boundary;none exists here"
+  },
+  "selection": {
+    "active_owner": "Other active chat benchmarks LM Studio models;no overlapping CollectiGen implementation owner observed. Do not touch model/GPU/settings/processes.",
+    "candidates": "Critical BUG295 conversion remains contained/held;BUG298/294 lacks native discriminator. SUITE10B immutable export/actor contract and FLOW01B1S native shell hold unchanged;FLOW04B1S/QP/QPR require original editor/native/public closure;TRN13A2 resolver/CUDA/mask/authority gates unchanged;TRN12C missing host;SUITE08C missing producer relay.",
+    "selected": "Independent BUG208 source delivery intake;not a C3A dependent or real-data acceptance campaign."
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Recognize already shipped Tag-edit guards without another package;reuse original save/review and scoped notification owners while preserving decisions,recovery and unqualified performance evidence.",
+  "not_executed": [
+    "Application changes/tests/launch/captures",
+    "Native or real-library performance trial",
+    "New version/build/sign/push/publication",
+    "Actual/private/default data or Local Only/retained fixture access",
+    "LM Studio/model/GPU process access"
+  ],
+  "next_action": "Continue independent completed-runtime public-host intake;original BUG208 latency/recorded-workflow acceptance stays at its owner. No repeat of unchanged C3A/LLM/planning/campaign evidence.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and private/public source pins pass. No application checks needed for unchanged-runtime provenance."
+}

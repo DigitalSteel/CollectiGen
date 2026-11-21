@@ -1,0 +1,45 @@
+{
+  "parent_stage_sha256": "3377d853aef18d14b967a7bbe429686e898e55a8baf8b621f244e67ff740a9c4",
+  "stage": ".tmp/manager-organizer-guidance-stage-vs38fk7v/output/stage",
+  "stage_sha256": "cd1ba27ece6b9288f2956a3f1a061b21d9d98706df98b73324364dbff596a084",
+  "source_rows": 809,
+  "subset_sha256": "0b7d227f577cd3bc02959c171d37338af1bbf5b984bbf49d4f590229d4c40b37",
+  "inventory_sha256": "41d85335178e53d30557cbb71111a8ff4e7d1b9b53aec75a95ac7b3a04942600",
+  "changes": {
+    "suite_core/manager/encyclopedia_acquisition_ui.py": {
+      "before_sha256": "b679740423772326ffc08cb89f2d32097bac7cb9d4814d74b42e6dc37466c3b6",
+      "after_sha256": "e36980ab4086b0e23603a03c6ffb22c9047561db1af897abcdab91f5a31106d2"
+    },
+    "suite_core/manager/organizer_acquisition_ui.py": {
+      "before_sha256": "4fed470ac476478f3199641968fabc4f03612da7cf0e6f3346ceeb0cf84fa5b6",
+      "after_sha256": "3c218c3d63db0009f7694e2c0118db19b62b89510fa8a32b8f06268b87b40454"
+    }
+  },
+  "owner": "SUITE-10B",
+  "source_patch_commit": "e88fbea8",
+  "source_patch": "docs/patches/SUITE-MANAGER-ORGANIZER-INSTALL-GUIDANCE.patch",
+  "source_patch_sha256": "25e7c6b4c0feef6d242b80cddd711c0ff78e8deec2c58294c919a5805f67c920",
+  "source_manifest": ".tmp/manager-organizer-guidance-stage-vs38fk7v/subset.json",
+  "public_inventory": ".tmp/manager-organizer-guidance-stage-vs38fk7v/public-source.json",
+  "verification": {
+    "stock_validator": "809 rows passed. Only the two acquisition UI files differ from the immediate parent.",
+    "organizer_install": "The previously failing Details regression passed on the composed stage with an inert package and synthetic launch health.",
+    "junit_sha256": "3f0d2a572ac277979608b214826faf5c7d422a7186c04e3b5eae587dfb011338",
+    "harness_note": "Initial run loaded the UI before staged core import precedence was established and stopped before saving the synthetic selection. The corrected run established staged core precedence first. Both results were retained."
+  },
+  "boundary": "Proposed source candidate only. Exact build admission, production signing, authenticated rollback and package qualification remain open.",
+  "build_input_readback": {
+    "pinned_tool_profile_sha256": "15358dc8679e26f539267ca98dab0ab11493c82daa7bbbc6ef4b7146a5d20cce",
+    "public_sources": 808,
+    "generated_unbound_root_wrappers": 1,
+    "static_stock_inputs_checked": {
+      "sdk_files": 9,
+      "notices": 6,
+      "templates": 5
+    },
+    "source_import_delta": [],
+    "verification": "Stock source validator, exact retained SDK and notice hashes, current template hashes, and the canonical AST-pinned default renderer all matched. The generated wrapper remained unbound.",
+    "next": "Request exact child-only freeze and archive measurement under SUITE-10B with the reviewed compiled profile, initial_prior=null, and Training baseline opt-in absent. Keep the previously measured 804-source output separate.",
+    "boundary": "Static readback only. No toolchain process, freeze, Velopack packing, signed feed change or native continuation was run."
+  }
+}

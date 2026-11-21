@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "id": "SUITE-12D14",
+  "source_commit": "044aa345bbea30841e651bd92fcdd0e7755bd95e",
+  "source_pushed": true,
+  "product_fit": "Version-specific startup/limitations/recovery guidance follows the intended Applications route, reusing the stock producer, packager and transactions while preserving shared data and explicit installation/restart authority.",
+  "checks": {
+    "distinct_passed": 180,
+    "initial_report": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-package-guides-20261117\\SOURCE_CHECKS.xml",
+      "sha256": "449f78f8d7d133aeef9c379534365734b6b10d2ae15c91c6470371bcf968bee1"
+    },
+    "fix_invalidated_producer_report": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-package-guides-20261117\\GUIDE_FINAL_PRODUCER_CHECKS.xml",
+      "sha256": "1ae90e71b1ea7169d41efea3ac334e24e14d34af4c06bacde6456261474f96c1"
+    },
+    "selection": "Planner3 modules plus two frozen-subset unknown paths; direct producer/stage/catalog/package modules selected. No full-suite or native result inferred."
+  },
+  "source_bridge": {
+    "source_commit": "044aa345bbea30841e651bd92fcdd0e7755bd95e",
+    "allowlisted": 1254,
+    "inventoried": 1257,
+    "components": {
+      "manager": {
+        "prior_stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-preflight-20261117\\sealed-manager-source-final\\stage",
+        "prior_stage_sha256": "4e2cf6995fb3b7dfb2ad8a4220241ee9101f980a883b168ca4bab2375700bd50",
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "all_python_sources_unchanged": true,
+        "existing_shared_fix": null,
+        "level": "sealed_source_identity_only_not_new_artifact_qualification"
+      },
+      "generate": {
+        "prior_stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-close-delivery-20261117\\sealed-generate-source-final\\stage",
+        "prior_stage_sha256": "5ec696c3c46424a218511aa6689ba21e0a514c921ede6d1023a5293b030b8103",
+        "added": [
+          "suite_core/generate/README.md"
+        ],
+        "removed": [],
+        "changed": [
+          "suite_core/generate/WHATS_NEW.md"
+        ],
+        "all_python_sources_unchanged": true,
+        "existing_shared_fix": null,
+        "level": "sealed_source_identity_only_not_new_artifact_qualification"
+      },
+      "train": {
+        "prior_stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-retained-recovery-20261117\\sealed-train-source-final\\stage",
+        "prior_stage_sha256": "5964220bee2319f8e7775ba1f95f19255ff9bcd6612270afaca5df82fd58d52a",
+        "added": [
+          "suite_core/train/README.md"
+        ],
+        "removed": [],
+        "changed": [
+          "suite_core/train/WHATS_NEW.md",
+          "suite_core/workflow_modules/window.py"
+        ],
+        "all_python_sources_unchanged": false,
+        "existing_shared_fix": "BUG-353/source7db Generate-only draft-save Close callback; guarded by component_id==collectigen.generate. No application code edited by D14; rebuilt Train exact native qualification remains required.",
+        "level": "sealed_source_identity_only_not_new_artifact_qualification"
+      }
+    }
+  },
+  "remote": {
+    "sha": "044aa345bbea30841e651bd92fcdd0e7755bd95e",
+    "parent": "46e7352bcf98aca1d5cacbbaf687f147119e8c40",
+    "files": [
+      {
+        "path": "suite_core/generate/README.md",
+        "git_blob": "d386d610a494d66d8d3fa983b18025d0f0cbba73"
+      },
+      {
+        "path": "suite_core/generate/WHATS_NEW.md",
+        "git_blob": "ec0a227232d3c4eb7a1626c585d9b0709ff004d6"
+      },
+      {
+        "path": "suite_core/train/README.md",
+        "git_blob": "8c8e783d23fb6627fec53cb26996a3aa924267b9"
+      },
+      {
+        "path": "suite_core/train/WHATS_NEW.md",
+        "git_blob": "73b2415f2a04dc766c177c4e46a2010c4a4c2079"
+      },
+      {
+        "path": "tests/test_manager_distribution_builder.py",
+        "git_blob": "d440c048076542af46ce5bbc4b711b8c6abef746"
+      },
+      {
+        "path": "tests/test_workflow_distribution_builder.py",
+        "git_blob": "dd3a3a9212dc797641d29009f47fe558e7d28625"
+      },
+      {
+        "path": "tools/build_manager_distribution.py",
+        "git_blob": "cd15331de04e7097255a0574aaaeab355715b115"
+      },
+      {
+        "path": "tools/component-source-manifest.json",
+        "git_blob": "afc9a7c361e97f717bae2850fd5d96bc6299d33c"
+      },
+      {
+        "path": "tools/workflow_build/generate-source-manifest.json",
+        "git_blob": "eb12a5cc93fc05bb3e3de261d08544f0d92ec693"
+      },
+      {
+        "path": "tools/workflow_build/train-source-manifest.json",
+        "git_blob": "37f2b6c79d8a2e4807edf7b18caff1599a63e31f"
+      }
+    ],
+    "anonymous_git_blob_readback": true,
+    "check_runs": 0,
+    "workflow_runs": 0,
+    "ci_interpretation": "Absence of configured CI is not a passing CI claim."
+  },
+  "packages": {
+    "generate": {
+      "artifact": "D:\\CollectiGen-Dev\\.tmp\\workflow-package-guides-20261117\\release-generate\\CollectiGen-Generate-a.0.1.0-windows-x64.zip",
+      "sha256": "e9b49f70bd810b9b15ed36feeda9d2b6c4adc49e92b450edcb1b9f620d5e08e2",
+      "manifest_sha256": "0d718270f3c0c374fc7187565e498c1537ef3c6c132615e8e83ee8c6a60bc420",
+      "inventory_sha256": "7b91e1ff2c514d283360eee10c7b190e18801a2d31e1126ef847dfd79edd81de",
+      "software_version": "0.1.0-alpha.1",
+      "display_version": "a.0.1.0",
+      "public_names_follow_existing_windows_x64_convention": true
+    },
+    "train": {
+      "artifact": "D:\\CollectiGen-Dev\\.tmp\\workflow-package-guides-20261117\\release-train\\CollectiGen-Train-a.0.1.0-windows-x64.zip",
+      "sha256": "6a3791bb65bf615cbe2ddcd657562d35df431bb68c326375d4b6d093dae66113",
+      "manifest_sha256": "efc3ca8d49f5f0b98ea870316842eb0ed4655e3f821f10411d7d35fa66065086",
+      "inventory_sha256": "9e440184e4caa110aebbc2d53921042c7bd899f60be6129195308ad09f871312",
+      "software_version": "0.1.0-alpha.1",
+      "display_version": "a.0.1.0",
+      "public_names_follow_existing_windows_x64_convention": true
+    }
+  },
+  "signed_metadata": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-package-guides-20261117\\CANDIDATE_SIGNATURE_VERIFICATION.json",
+    "sha256": "1289c75085a9e0b72b97a65285b56aeb35faccffa541a91fa49f2edcf590dc92"
+  },
+  "artifact_deltas": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-package-guides-20261117\\ARTIFACT_DELTAS.json",
+    "sha256": "fc31d2c611f0f64a2c2b8ca48494113074c4518bec675bf48530b2dc99ef5304"
+  },
+  "interpretation": "Both executables and base_library.zip differ; all old evidence remains retained, but fresh exact connected native qualification is required. Train additionally incorporates the existing Generate-only shared Close callback; D14 edited no application code.",
+  "whitespace": "Existing stock producer uses CRLF and existing fixture mixed endings; per-command cr-at-eol preserves their bytes while checking real whitespace defects. No repository-wide normalization.",
+  "review": "Primary full owned source/guide diff; reused existing confirmed Astra/high read-only controller review for a fresh generated native campaign. No apps, private data, signing key or processes accessed by reviewer.",
+  "native_qualified": false,
+  "published": false,
+  "delivered": false,
+  "next": "Fresh workflow-guide-qualification-20261117 stock host and original connected workflows/health/rollback/reactivation/preservation; then final production HTTPS/public assets/download/feed/README gates."
+}

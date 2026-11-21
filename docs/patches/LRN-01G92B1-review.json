@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "journey_id": "model-cache-reading-completion",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/model_cache_dialog.py": "6b643bbac07799498bf9a889d3ef520a5484e6612e671ad0111329634858ba81",
+    "tests/test_learning_model_cache_decisions_ui.py": "b64e2025f03a724079dac5854ab5494ff5f643fe24e71404d77ed6a897906878",
+    "tests/test_learning_model_cache_completion_ui.py": "cafe18224b4c30a6ae7e47a57e614bd4a04ce87982e3adf54b4f1da993b69a9c",
+    "core/model_cache.py": "1c3b1d4f6b1106a94a6f1fdd5900e6235b9b0b60d4d6ad017aaae1bddb5172f1",
+    "core/model_use_leases.py": "206542ca66dbd6a120a92ab86dc5999cbfcd13ba2252e661139e31c3385e1c90",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/learning_help_search.py": "412eb1f1777141c2e079c024cb26429c978ab6e99caa94d01f8aaddce72a41f4"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g92b1/captures/dark-cache-write-holds/cleanup.png": "a5a280fe278e90aa5ef1d6ac5013306f12a0f45d3f3c66ba994ff8f15c7be2b9",
+    ".tmp/lrn-full/g92b1/captures/dark-cache-write-holds/pin.png": "69d8d3a0fbbf4549a956464775069255e650f593ad12656f058e1d0bcbdea6cf",
+    ".tmp/lrn-full/g92b1/captures/dark-cache-write-holds/prepare.png": "bca51bb7a5a3f04a0b139b9502fb5bd1083bf2fdbb6b27ab7ed555d721f67468",
+    ".tmp/lrn-full/g92b1/captures/dark-cache-write-holds/recover.png": "8bd35c278236e1b127ccfe62e279cb6b5e33e8ceacbe057cdad3732916d2c70d",
+    ".tmp/lrn-full/g92b1/captures/light-cache-write-holds/cleanup.png": "a39c7d6f0a20ed594051fcb0319112f7b013db15a50786ad2dc53b821c841b97",
+    ".tmp/lrn-full/g92b1/captures/light-cache-write-holds/pin.png": "99b781f7de463d7975c37a06edc578937bbd68124e0b0b60af4332010386c9e1",
+    ".tmp/lrn-full/g92b1/captures/light-cache-write-holds/prepare.png": "9f302d8360474ed67b74c5501dbb88be809a3b1a1025fd368ed33aafb4911ce4",
+    ".tmp/lrn-full/g92b1/captures/light-cache-write-holds/recover.png": "2267b2380a02d8ca288932d1a2d5f8d493f92f367b743b2c82a6658c3604d5be"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Synthetic prepare/pin/cleanup/recovery readingholds light and dark",
+      "capture_pins": {
+        ".tmp/lrn-full/g92b1/captures/dark-cache-write-holds/cleanup.png": "a5a280fe278e90aa5ef1d6ac5013306f12a0f45d3f3c66ba994ff8f15c7be2b9",
+        ".tmp/lrn-full/g92b1/captures/dark-cache-write-holds/pin.png": "69d8d3a0fbbf4549a956464775069255e650f593ad12656f058e1d0bcbdea6cf",
+        ".tmp/lrn-full/g92b1/captures/dark-cache-write-holds/prepare.png": "bca51bb7a5a3f04a0b139b9502fb5bd1083bf2fdbb6b27ab7ed555d721f67468",
+        ".tmp/lrn-full/g92b1/captures/dark-cache-write-holds/recover.png": "8bd35c278236e1b127ccfe62e279cb6b5e33e8ceacbe057cdad3732916d2c70d",
+        ".tmp/lrn-full/g92b1/captures/light-cache-write-holds/cleanup.png": "a39c7d6f0a20ed594051fcb0319112f7b013db15a50786ad2dc53b821c841b97",
+        ".tmp/lrn-full/g92b1/captures/light-cache-write-holds/pin.png": "99b781f7de463d7975c37a06edc578937bbd68124e0b0b60af4332010386c9e1",
+        ".tmp/lrn-full/g92b1/captures/light-cache-write-holds/prepare.png": "9f302d8360474ed67b74c5501dbb88be809a3b1a1025fd368ed33aafb4911ce4",
+        ".tmp/lrn-full/g92b1/captures/light-cache-write-holds/recover.png": "2267b2380a02d8ca288932d1a2d5f8d493f92f367b743b2c82a6658c3604d5be"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1080x760 source constructor/fabricated proposal within1080p/light and dark",
+      "answers": {
+        "purpose": "Keep independent reading ahead of reviewed prepare/pin-release/cleanup/recovery/setup requests.",
+        "terms": "Captured proposals/consent are explicitly synthetic. Archive/Fast/pin/recovery concepts still need B3 guide.",
+        "next_action": "Finish/save reading then retry intended cache action;reading closure never resumes it.",
+        "consequences": "No policy,factory,proposal invalidation or effect dispatch while reading refuses. Actual mutations not executed.",
+        "progress": "No actual worker starts;existing progress binding and physical drain remain C.",
+        "completion": "One original intercepted dispatch after deliberate retry;no saved copy,pin release,deletion,recovery or configuration claim.",
+        "recovery": "Stale proposal/owner invalidates review. Late folder setup requires deliberate recorded-state reload;setup is not undone.",
+        "primary_action": "Existing labelled reviewed write action on the selected tab;only its refusal gate is qualified.",
+        "action_placement": "Original tab-local action and bottom status retained;no layout changes in B1.",
+        "action_label_outcome": "Prepare Reviewed Copies,Release Reviewed Manual Pin,Delete Reviewed Fast Copies and Resume Reviewed Operation retain original meanings.",
+        "action_reason": "Respect note/search decisions and reject stale proposals before requesting effects.",
+        "secondary_distinction": "Existing preview/review,setup,Cancel Safely and Back to Models remain separate authorities;choice/review guards await B2.",
+        "keyboard_scaling": "Original visible tab/button clicks over injected synthetic proposals;1080x760 light/dark within1080p. Normalentry/AT/DPI/native unqualified.",
+        "visual_clutter": "Sparse synthetic projections intentionally omit actual review rows/details,so these frames establish status/control layout only. B3 retains full content/hierarchy review;no blank-table product defect inferred."
+      },
+      "first_run_semantics": "Fabricated proposals and sparse text are fixture state,not evidence that a real review or external-use verification occurred.",
+      "verdict": "partial",
+      "confusions": [
+        "B2 choice/read guards and B3 exact instructional/full projection review incomplete;C actual effects/task/save/recovery unqualified."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Every cache/lease/registry/setup effect and worker producer intercepted;no actual slow phase ran. C retains real progress/cancellation/drain/save/recovery qualification.",
+  "untested_states": [
+    "B2 choice/reload/preview/navigation gates and B3 exact Help/guide/full projected review",
+    "C sharedworker/source closure and actual core/lease/cache/setup/save/recovery/slow work",
+    "D normal Models/companion entry/native/package/AT/DPI/novice;C3A/Root/Reader/fixtures unchanged"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g92b1/execution.json": "bd1d8face33ec0ab66fb43687145bb83fa4104a3fd28d0a87c01a87d9d015ddc"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic reviewer",
+    "finding": "90distinct passes/8inspectedframes qualify B1 write-intent gate and affected A regression only. Full cache workflow/LRN remains incomplete.",
+    "report_pins": {
+      "docs/LEARNING_MODEL_CACHE_READING_PLAN.json": "fb0715a2e256786fb3889e8d87351532c37be0afb0bdd1a9f5dd1287c4d7bede"
+    },
+    "reviewed_pins_sha256": "73d158d2d22b650cf5d794aa2f0fd52319a98ecd2020fd4ba60f30d48cf16aa8"
+  }
+}

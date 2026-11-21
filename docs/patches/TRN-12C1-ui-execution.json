@@ -1,0 +1,22 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "f411a72234dfb0bae61b59393a83ceaa062520ad1b2de7df6a58e09914c75bd5",
+  "runner": ".tmp/trn12c-stock-assembly/component-tree/tests/test_training_merge_stock_assembly_ui.py",
+  "capture_pins": {
+    ".tmp/trn12c-stock-assembly/final-validation-20261103T161217Z/captures/dark/stock-00-saved-collection.png": "e0ac906ffa248e2211d850fd5a1edec079c620b4c2db34fedff9615db2d1f4dc",
+    ".tmp/trn12c-stock-assembly/final-validation-20261103T161217Z/captures/dark/stock-01-real-controller-result.png": "135ecc2280a05403378646d148fcc502ab24f5569c2a5745ee06ed914dfd44ef",
+    ".tmp/trn12c-stock-assembly/final-validation-20261103T161217Z/captures/light/stock-00-saved-collection.png": "efe1c1c3ff6976066ffb952a0876fe37c93e8d32760353018bb71cd4e67a053e",
+    ".tmp/trn12c-stock-assembly/final-validation-20261103T161217Z/captures/light/stock-01-real-controller-result.png": "1267368e37adf3402c6a76f20739917f11f8241da78851ef2629578d95b903b4"
+  },
+  "result_pins": {
+    ".tmp/trn12c-stock-assembly/final-validation-20261103T161217Z/junit.xml": "fbf75c9e624f89c530a4bf2cc08c07020f3f41ca0c1c25d2a469e7202cb1dc09"
+  },
+  "tests": [
+    "tests/test_training_merge_stock_assembly_ui.py::test_original_factories_preserve_saved_profile_and_close_idle"
+  ],
+  "runs": [
+    ".tmp/trn12c-stock-assembly/final-validation-20261103T161217Z"
+  ],
+  "reuse": "Earlier TRN-12C chooser,delayed-lifetime and Help tests plus70Merge cases reused without rerun;only stock factory/saved-profile assembly is new."
+}

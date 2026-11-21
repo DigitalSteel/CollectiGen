@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "journey_id": "remembered-exceptions-reading",
+  "status": "partial",
+  "level": "source_component",
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    "qt_app/dataset_page.py": "c387683c0ca5106c0e8615d618f66b8d9fbe8f2e87fff40d310b201194f92bbf",
+    "qt_app/help_content.py": "3669128618de75334f6dc14caf8fdde82403588c048acd3ab59414b2686083be",
+    "qt_app/learning_help_search.py": "1e836544ef8778582648e561f27d57d021923961c5a281cbe07fc23d0fe47b49",
+    "resources/learning/bundled_topics.json": "7d786e343672a93bde7277c75a027641aa16e69fbbe6b1248c505517cc11c505",
+    "tests/test_learning_library.py": "911c5e37d190ac400e14e9beceac24cddb042a7f9fd818e2f7e27226d247e4df",
+    "tests/test_learning_feedback_report_ui.py": "559f283ab4e01d9613d8afece3a66e559945de65932227beaf9be86d87376345",
+    "tests/test_learning_feedback_archive_ui.py": "f7b79ffbd2f43664bd75691443a144af98cf825b20a7cf43fabe3ef9c13a1647",
+    "tests/test_learning_component_management_ui.py": "0488bfcc56260ab1aea4de641847cfeb9e17e6ecc03a1d7da4989d97f5b2d276",
+    "tests/test_learning_category_base_discovery_ui.py": "e2a48289533ba4d8aec1c18f5dbf478b0f83ab1a73030d04fcd001775fcfe044",
+    "tests/test_learning_character_tag_links_ui.py": "11cb9437de5ac8d0877765f9f20aceda94e594d95b17b719266b4b0dce91519f",
+    "tests/test_learning_command_search_ui.py": "f1a89f2838470b134b1c1c596dfe1b4158662dd3283f2569e41492e0ddba6c96",
+    "tests/test_learning_collections_ui.py": "77b8499dcdb5104be418718386adabafc00bea4b255f63327a909c5380799e06",
+    "tests/test_learning_conflict_review_ui.py": "4b2e0d89cee22b6acd083225472810ae0e1427b768a6cbcdd2346fe0ce54bf1c",
+    "tests/test_learning_conflict_authoring_ui.py": "bf05c2ce20901894d61267569c82822ec202330e8b3e2c9955fa300bbf20bcf6",
+    "tests/test_learning_remembered_exceptions_ui.py": "ba50d987f5d87496f82861596d552137491d3fa0699260fbb229b2976b6d4a11",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "tests/test_dataset_history.py": "3e32f43b0662bd2dc2086cbbd56197085c308a9a467f674c1ac9696176ef5049",
+    "core/image_record.py": "dd5c7bf9e42e90614faf2e67546ca5af0b9ca8992eb615c933419e9c9ac5754c",
+    "core/missing_tag_exceptions.py": "323b0eaea207615d0c209361b0301df81aeec51ac47874c4498bab5ab7721888",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    ".tmp/lrn-full/g35a/capture_final_3.py": "d3940739f57bd93b32f0a6418822a8f6eba56ca65aa838211e799e791a022551"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G35A-integration.patch": "22acb38ce22a6aa9ebe93a99fbbdfe38531a7ccbf49443ecb811fa3f47653e39"
+  },
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "checked-decisions-reading-and-refusal",
+      "capture_pins": {
+        ".tmp/lrn-full/g35a/visual03/captures/dark-note/01_reading_note.png": "4e9ea902e120101ecafb888010c3b27e81a4ca1dd418218346f257b13bf4f96c",
+        ".tmp/lrn-full/g35a/visual03/captures/dark-note/02_deliberate_retry_choices.png": "ba26b915d5d15bffce4969d2d6a88e1abd9f46c41a0b3a43d0ce8a61be28409b",
+        ".tmp/lrn-full/g35a/visual03/captures/dark-reading/01_unchecked_choices.png": "9e9e03b49b84559b36ce9b4cf52b5e6fa800fc8b2579c595550d0568357ccc72",
+        ".tmp/lrn-full/g35a/visual03/captures/dark-reading/02_exact_exception_guide.png": "e741f536abc200947bd77ad7474d653d802a389be6be72d5ee4bd0164fe561b1",
+        ".tmp/lrn-full/g35a/visual03/captures/dark-reading/03_find_caption_consequence.png": "51bc287a04f24627c2ec1758285daefddf59c3bc7b4def7a3ba4e2bb4ccff6e6",
+        ".tmp/lrn-full/g35a/visual03/captures/dark-reading/04_same_checked_choices.png": "14e4db7933980d6f64031ec3aff31a2ff6d5a2366764af9447bd7672cc1580db",
+        ".tmp/lrn-full/g35a/visual03/captures/dark-search/01_delayed_decision_search.png": "203a0bb3f7790eea5029fc42210ab3e82b849acc81677932a5b0fa36f724e47e",
+        ".tmp/lrn-full/g35a/visual03/captures/dark-search/02_no_choice_replay.png": "9d43da1e07e9a130be8f320bd121f870ecaba07c7da343de19c9d4ca681947b2",
+        ".tmp/lrn-full/g35a/visual03/captures/light-note/01_reading_note.png": "3f247c3d64c92e06d890f71bbbbbf955dab00d57e6a62ceaea4890c1a62680cc",
+        ".tmp/lrn-full/g35a/visual03/captures/light-note/02_deliberate_retry_choices.png": "7c9e72dc8faa012e94bc635719b80479248ac95ca4847aba8ee7057bc3e83022",
+        ".tmp/lrn-full/g35a/visual03/captures/light-reading/01_unchecked_choices.png": "82f54e1e711346f98c5229d6f9d00b01a403b2bd497ee32c8ac5dabf0876cb66",
+        ".tmp/lrn-full/g35a/visual03/captures/light-reading/02_exact_exception_guide.png": "6f343d72d95a6aa2e47a295d1ef676638ffd5358574d8e53ccc5ba6288db294d",
+        ".tmp/lrn-full/g35a/visual03/captures/light-reading/03_find_caption_consequence.png": "63a403096f8e21bb74bb7999cbae0109f1723f3ca8440f4851f92d375777681c",
+        ".tmp/lrn-full/g35a/visual03/captures/light-reading/04_same_checked_choices.png": "da822ef6debed29c5d0b01905819a7befa22f49e2dcf7ad66a8944a607026813",
+        ".tmp/lrn-full/g35a/visual03/captures/light-search/01_delayed_decision_search.png": "e129b034002cb4615af425febba6ed3b3953a84e4870f57abc539f7bf6ccd90d",
+        ".tmp/lrn-full/g35a/visual03/captures/light-search/02_no_choice_replay.png": "f2dd328e048cc655229dcbcadf83a7f6f6628032551ad5cf25f67eff1dcbe353"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Choose exactly which remembered decisions to forget for the original image.",
+        "terms": "Rejected Tag/valid conflict are image-local;hidden search uses separate authority. Unchecked stays in effect;reading note is not forgetting.",
+        "next_action": "Review complete decision label and Kind,check intended rows,then Forget Checked Decisions or Cancel.",
+        "consequences": "Image-local owner may save Image Knowledge and derived TXT;hidden-search persistence/recovery remains separate. No canonical rule/image deletion implied. These real writes are not executed here.",
+        "progress": "Canonical guide search shows scope,Elapsed1s and stock indeterminate activity;no native save latency promise.",
+        "completion": "Modal source result delivers exact generated checked tuples to fake receiver;empty/Cancel requests no forgetting.",
+        "recovery": "Real temporary notes/search refuse accepted/rejected completion before receiver;settle then deliberately retry,no replay. Guide preserves actual partial-save consequences without running them.",
+        "primary_action": "Forget Checked Decisions is now visually primary;all rows start unchecked.",
+        "action_placement": "Existing compact choice tree/footer,one secondary exact Help;no second transaction surface.",
+        "action_label_outcome": "Forget applies checked decisions through the owning caller;Cancel leaves choice unapplied;Save Note affects reading only.",
+        "action_reason": "Labels and Kind identify authority before choosing. Reusable rules and image-local decisions remain distinct.",
+        "secondary_distinction": "Help/Library/Find and note save are reading actions,not data authority.",
+        "keyboard_scaling": "F1/Ctrl+F/Return,visible checkboxes and modal result. Windows1920x1080 logical,DPR2,SegoeUI10,dark/light;other fonts/scales/accessibility open.",
+        "visual_clutter": "16 final captures reviewed. Decision column uses available width/full tooltips. Keep/Forget row words and checked/kept count mitigate shared BUG-325 contrast without changing dirty theme."
+      },
+      "first_run_semantics": "Unchecked decisions retained;accepted checked tuples only. Source dialog/temporary Learning,not actual Dataset native writes.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [
+    {
+      "name": "checked-decisions-reading-and-refusal",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual canonical guide search held through visible Help entry;generated search result only.",
+      "phase_scope_before_wait": "Searching local Help;All local guides",
+      "elapsed_evidence": "Elapsed1s captured and asserted",
+      "activity_evidence": "Stock indeterminate activity",
+      "responsiveness": "tests/test_learning_remembered_exceptions_ui.py::test_visible_help_search_refuses_choice_without_replay",
+      "cancellation": "tests/test_learning_remembered_exceptions_ui.py::test_visible_help_search_refuses_choice_without_replay",
+      "failure_retry": "tests/test_learning_remembered_exceptions_ui.py::test_visible_help_search_refuses_choice_without_replay",
+      "completion": "tests/test_learning_remembered_exceptions_ui.py::test_visible_help_search_refuses_choice_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Actual Dataset constructor/manage_exceptions caller,native history/TXT writes/restoration,separate store persistence/partial failure and recovery",
+    "Global startup/Close,Root/Reader,package/shared Pack/private completeness/export,independent novice and full fonts/scales/accessibility",
+    "Fake receiver and private done variants are component evidence;no real writer/history trial. Shared BUG-325 indicator contrast remains open;local text/count is mitigation only."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic",
+    "finding": "Bounded source guide/choice result:63 focused passes,17 new cases;6 Windows cases/16 inspected captures. Required actual/native/package/human acceptance remains partial;G35A unchecked.",
+    "report_pins": {
+      ".tmp/lrn-full/g35a/source-recovery.json": "51dcebc91d5039a2d17d5376230805948e27fbca127dc289c95f0a09b39084b6"
+    },
+    "reviewed_pins_sha256": "a642a0834fd3371a0e3eed6f9cc870ae1dc2bdd98eeb881a9a7c773dbbe22909"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g35a/execution.json": "8b0829d47b7f9861be052f1a548bbd6e9b36c88fe4a28cd16da1fed322e5bf9e"
+  },
+  "component_results": {
+    "final": {
+      ".tmp/lrn-full/g35a/affected-final-3.xml": "404aaa9756108a6081f4da8f8c7859313e693c07e04fad6c0b02c515de8a5c35"
+    },
+    "windows": {
+      ".tmp/lrn-full/g35a/visual03/RESULT.json": "42180e8e5ee0f3a77ec41b688fb892f2af796d54d9b27466624b16256ceca4be"
+    },
+    "retained_runs": [
+      "reading-1:14 source cases pass before expanded plain-guide/long-label cases.",
+      "visual01:6 cases/16 captures;review found clipped decision labels despite unused space and weak primary hierarchy.",
+      "affected-final:63 passes after stock header/tooltip/primary fixes.",
+      "Dirty host original CRLF restored and outside-class raw prefix/suffix verified;affected-final-3:63 passes on exact final source.",
+      "visual03:6 cases/16 final captures reviewed. No product/test failure hidden.",
+      "visual02 showed BUG-325;local Keep/Forget/count mitigation added. affected-final-3:63 passes;visual03:6 source Windows cases/16 captures. Shared theme remains unqualified."
+    ]
+  },
+  "incidental_findings": [
+    {
+      "state": "visual01 remembered-decision tree",
+      "severity": "S2 scope/comprehension",
+      "finding": "Decision labels clipped in100px column despite unused width;no full-text tooltip.",
+      "disposition": "Fixed only in owned class with stock stretch/resize-to-contents and full label/Kind tooltips. Short synthetic labels fit;long identity retained and checked tuple unchanged."
+    },
+    {
+      "state": "visual01 choice footer",
+      "severity": "S3 action hierarchy",
+      "finding": "Forget Checked Decisions had same visual weight as secondary controls.",
+      "disposition": "Existing primary property now distinguishes it;no selection or write semantics changed."
+    },
+    {
+      "state": "light unchecked indicators,visual02",
+      "severity": "Medium selection/accessibility clarity",
+      "finding": "Matches existing BUG-325 indistinguishable light unchecked outlines.",
+      "disposition": "Deduplicated to existing UI-06/shared-theme owner. Owned Keep/Forget words and checked/kept count mitigate scope ambiguity;shared contrast remains open and dirty theme is reference-only."
+    }
+  ],
+  "self_review": {
+    "existing_class_methods_changed": [
+      "__init__"
+    ],
+    "new_class_methods": [
+      "done",
+      "_update_choice"
+    ],
+    "all_other_module_AST": "identical;selected() and manage_exceptions unchanged",
+    "unrelated_host_bytes": "raw CRLF prefix/suffix exactly retained outside owned class",
+    "cohort": "51 topics/rev30/44 contexts;all50 old topic objects identical.",
+    "authority": "No caller/core/service/native writer changes;actual caption and separate-store consequences statically inspected only."
+  },
+  "limitations": "Source guide/choice evidence only. No actual Dataset/caller/history/TXT/separate store execution,private audit/Local Only,C3A/retained fixtures/probe/Root/Reader/deployment/export/push/CI. Full LRN/G/H remains open.",
+  "validation_results": {
+    "documentation": "passed",
+    "journey_manifest": "passed",
+    "required_review": {
+      "status": "incomplete",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ]
+    },
+    "map": "680 identical pre-existing findings;exact semantic authoring owner/test references valid",
+    "cohort": "51/rev30/44 contexts;50 prior records identical",
+    "source_capture_recovery": "exact current pins;15-file disposable inverse/forward passed",
+    "full_suite": "Stock planner narrowed to owned choice/reading/content consumers;caller/history/TXT writers not executed",
+    "historical_plan": "Original JSON unchanged;original document pin matches pre-outcome preimage",
+    "publication": "No deploy/export/push/CI;existing composition/Pack/private completeness/native gates retained"
+  }
+}

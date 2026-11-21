@@ -1,0 +1,11 @@
+--- a/qt_app/training_adapter_preview_dialog.py
++++ b/qt_app/training_adapter_preview_dialog.py
+@@ -346 +346,2 @@
+-        task.signals.progress.connect(lambda _done, _total, message: self.status.setText(message))
++        task.signals.progress.connect(
++            lambda _done, _total, message: self._show_progress(task, message))
+@@ -351,0 +353,4 @@
++
++    def _show_progress(self, task, message):
++        if self._task is task and not self._closing:
++            self.status.setText(message)

@@ -1,0 +1,34 @@
+--- a/suite_core/manager/tag_database_ui.py
++++ b/suite_core/manager/tag_database_ui.py
+@@ -8 +8 @@
+-from suite_core.manager.database_presentation import project_database_review, project_connection_error
++from suite_core.manager.database_presentation import project_database_review, project_connection_error, project_connected_catalog
+@@ -30 +30 @@
+-        self.connection_box = QGroupBox("Connect a local Tag database")
++        self.connection_box = QGroupBox("Connection draft - review before connecting")
+@@ -77,0 +78,3 @@
++        self.connected_context = self._label("")
++        self.connected_context.setAccessibleName("Connected catalog folders")
++        content.addWidget(self.connected_context)
+@@ -168 +171 @@
+-        if (delivered and self.controller.last_operation in {"connection_confirm", "connection_open"}
++        if (delivered and self.controller.last_operation == "connection_confirm"
+@@ -208,0 +212 @@
++        self.connected_context.setText(project_connected_catalog(c.choice))
+--- a/suite_core/manager/database_presentation.py
++++ b/suite_core/manager/database_presentation.py
+@@ -9,0 +10,14 @@
++
++
++def project_connected_catalog(choice):
++    """Project supplied accepted context only; no filesystem/settings reads."""
++    from pathlib import Path
++    if choice is None:
++        return "No catalog connected. Choose a connection draft or open a saved connection."
++    if choice.native_adapter is None:
++        return "Selected catalog folders are unavailable. Open a saved connection to verify them."
++    root, source = Path(choice.transactions.host.root), Path(choice.pack).parent
++    if not root.is_absolute() or not source.is_absolute() or root != choice.native_adapter.root:
++        return "Selected catalog folders are unavailable. Open a saved connection to verify them."
++    return "Connected catalog: " + str(root) + "\nApproved source: " + str(source)
++

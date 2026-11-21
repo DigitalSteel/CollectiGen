@@ -1,0 +1,11 @@
+--- a/tools/prepare_manager_production_stage.py
++++ b/tools/prepare_manager_production_stage.py
+@@ -109,7 +109,7 @@
+     if any(part.startswith('private_') for part in relative.parts):
+         raise ValueError('private_QA_source_excluded')
+     if not (name.startswith(('core/','suite_core/','qt_app/','licenses/')) or
+-            name in {'LICENSE','LICENSES.md','THIRD_PARTY_NOTICES.md','release_contract.py','runtime_contract.py','version.py'}):
++            name in {'LICENSE','LICENSES.md','THIRD_PARTY_NOTICES.md','release_contract.py','runtime_contract.py','version.py'} or name in ('tools/optional-ai-profiles.json', 'tools/training_dataset_package.json', 'tools/training_dataset_profile_worker.py', 'tools/training_runtime_probe.py', 'tools/training_runtime_sources.json', 'tools/training_verification_worker.py')):
+         raise ValueError('outside_stock_application_source_scope')
+     target=workspace/relative
+     if not target.is_file() or target.resolve()!=target.absolute() or any(p.is_symlink() or p.is_junction() for p in [target,*target.parents]):

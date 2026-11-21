@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "core/learning_help_catalog.py": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "core/learning_topic_search.py": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+    "qt_app/components.py": "4f4dfdf1616b04ef769915341733d7888c6d857b4f6c041beb27ea4535f0ef68",
+    "qt_app/dialog_lifetime.py": "84af350357f209d292e8ebf9438b41f06cc72bd7cacd4c1aa7bef2d9541f225d",
+    "qt_app/generation_regions_dialog.py": "0bea36b8bba13e0f2b9c393284300ef404b5d5f055c807a13d3bc5b85ec64eea",
+    "qt_app/help_content.py": "0ffc42c9f8c8baf351b4464a015decbc4d82e15fba4715634668b1cf7b62638c",
+    "qt_app/image_data_editor.py": "a8c7bd89d633398fb141337fe4ecae3aaea890080cad9a78501df39b0c44173d",
+    "qt_app/learning_help_search.py": "23a48345e38026451f1731527313dc2b211a13f6745ccbd48c1dae7f8c8d3913",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/library_move_dialog.py": "ba14cdfd13e81dd8ce52ee5cd0d7c9d993e82d602d1eb5da6c9d12208164b5f3",
+    "qt_app/media_library_dialog.py": "6b55a85993fb3995b3b82017af4800f72322836d4dc34d599f7386df03728962",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/model_resource_dialog.py": "63d1606fede3cddb75749b1dd686307da21bbf0ae1b59e26e7bde77e8a53e197",
+    "qt_app/model_workspace_dialog.py": "6388a272f8c27339b38b973f4c2befa4c1778dc44058b4e1d2debe48515e40e7",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "qt_app/video_ingest_dialog.py": "571bf443227a0da29baf17eb7b56f0e3c40f91f0fb3d122fca7af92a965939c9",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305",
+    "resources/learning/bundled_topics.json": "34956bff64397bd40a67b3c66290228ab6e4938a99fa2f82bd4fdf674be226c2",
+    "suite_core/knowledge/pack_container.py": "45e58cdaf5bc38e24d78a818f48fc4c9490424934feb7f62202565423c5130a6",
+    "tests/test_bug_reporting.py": "f619349612e8b91d4da9a64fbfa600cdda2b3c7c14563c54ac538a1422299904",
+    "tests/test_context_help_navigation.py": "a9f13f49e0d7ac9a76f038a4ddbf5982adb9061608b069a4fd7dccbcecc35c4e",
+    "tests/test_learning_dialog_owner_ui.py": "67cc6d3d9b89c66b5723f6057d5bc8373be20eea05f0ae02562e62436681c22d",
+    "tests/test_learning_focused_help_ui.py": "357c49e03a71f6e4e5a4f8a0663ba1b4456451dd83b7c951daee4a8ff7573feb",
+    "tests/test_learning_guide_completion_ui.py": "409b413864797664877ee8569bdf2d73e4430388f1ae9a5cfe2b220a2e2995a2",
+    "tests/test_learning_help_progress_ui.py": "c5c629bedfe1094964906bc2082721abadccfec6b446057e9eb85c3c1ec09d78",
+    "tests/test_learning_inline_context_ui.py": "b125957d05f237fe185593c28c186d6f30df4bef37bb63bf854126cef58d3843",
+    "tests/test_learning_page_context_ui.py": "7e9a0a4370bcfd07040ce4fae96cc686ff9fb1639397e9d8ae1a4e29dbbf93bf",
+    "tests/test_learning_plain_owner_ui.py": "40ae02cfa06edaa2c3caa29ccb6c62f3cfc44688b63ee30bef061596ce32f18a"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G6-integration.patch": "0e2cf66f633ee258479fa6146c41b8f68c759c9f54e71d668fe261fbdd9f4674",
+    ".tmp/lrn-full/guide-g6/source-recovery.json": "1bb0162aa64983d7a3f4d6da1b2e1e71f1745a28a296c1fe40fd0776fb2b8888",
+    ".tmp/lrn-full/guide-g6/map-proof.json": "96ee447ad2917f0dfb454d7842251cff76420b1cd824fe8a4fa610b32e7ea323",
+    ".tmp/lrn-full/guide-g6/geometry-summary.json": "9c6fb82726dae7032aa5ad1e3c969c483a46ec43047608b6b0726d31b42c4869",
+    ".tmp/lrn-full/guide-g6/baseline-01.xml": "5a2214b69cca0d653a623e889d1cba04a6c442c337bea9b629312a9c40e8e3bc",
+    ".tmp/lrn-full/guide-g6/test-source-baseline.py": "409b413864797664877ee8569bdf2d73e4430388f1ae9a5cfe2b220a2e2995a2",
+    ".tmp/lrn-full/guide-g6/components.py.before": "ee3d0dca7039b722b9412890a5c004c728b53adf49aeb590a1fa14cc60cd2a15",
+    ".tmp/lrn-full/guide-g6/candidate/qt_app/components.py": "36c52f0db59ab6ce468cbec1addf24c1c4e1a0746a967611cc162ee34a66fb93",
+    ".tmp/lrn-full/guide-g6/captures-02/dark-guide-note/geometry.jsonl": "403469b302cbf96c7eb55504e64ef156ee94f52c73a0769a244bfe4df84ea5b5",
+    ".tmp/lrn-full/guide-g6/captures-02/dark-legacy-done/geometry.jsonl": "ad57ce9e1dd7c203e435bd2279470b540e7c4f17d4bb969e8977f9bdc64ccae8",
+    ".tmp/lrn-full/guide-g6/captures-02/dark-legacy-escape/geometry.jsonl": "1107fe324c4118e3151d97aec271571f13854866f6b85027c87eaf7c3e7f96ff",
+    ".tmp/lrn-full/guide-g6/captures-02/dark-legacy-qt-reject/geometry.jsonl": "4f565050d5ee9e083571c8ba64b4858545c87f29d572dfadc2b968e6c5e26ae7",
+    ".tmp/lrn-full/guide-g6/captures-02/light-guide-note/geometry.jsonl": "2745f290297fc245dfde9388de647a33bc8ac22dceef64b2fb1fbd2f1e746a20",
+    ".tmp/lrn-full/guide-g6/captures-02/light-legacy-done/geometry.jsonl": "0d3046f2db4994d8c43aff4613cb9d58ab557db1477d4c172696ee2f3c8db0b3",
+    ".tmp/lrn-full/guide-g6/captures-02/light-legacy-escape/geometry.jsonl": "dbc338b2ebeb6f74e966c50b7bce16ccc66d003425cabc3937fd2afe02e8de34",
+    ".tmp/lrn-full/guide-g6/captures-02/light-legacy-qt-reject/geometry.jsonl": "9f8708b3254bb7108be26f8c1091d5bb035fe1c4184b0f278cfef0081287cb41"
+  },
+  "states": [
+    {
+      "name": "dark-guide-note",
+      "capture_pins": {
+        ".tmp/lrn-full/guide-g6/captures-02/dark-guide-note/01_guide_note_draft.png": "6af8beb7f9c3d50ec3ad5aa2fe00b5a1fbeb7be1db358d47d52b070c7d28eca2",
+        ".tmp/lrn-full/guide-g6/captures-02/dark-guide-note/02_guide_escape_refused.png": "b21c5bf6cd627b074c43e9ca8202c1c4dbf9a8126218faa76ab3487bef308ff3",
+        ".tmp/lrn-full/guide-g6/captures-02/dark-guide-note/03_guide_note_retained.png": "6af8beb7f9c3d50ec3ad5aa2fe00b5a1fbeb7be1db358d47d52b070c7d28eca2",
+        ".tmp/lrn-full/guide-g6/captures-02/dark-guide-note/04_guide_note_saved_before_retry.png": "65235229519b93001115fb7a39d5b82649fbab0ab86c8845502aa32cc3751382"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; Library960x680, local Help search880x650 and actual warning within1080p; source components only.",
+      "answers": {
+        "purpose": "Keep Learning notes and work accessible until the user resolves them before finishing the owning workflow.",
+        "terms": "My Note is private reading state; saving it changes no image facts or workflow result.",
+        "next_action": "Cancel the unsaved warning to keep editing; Save Note, then deliberately retry the owner action.",
+        "consequences": "Cancel preserves the exact draft. Save persists the note; parent completion is not automatically replayed.",
+        "progress": "Saving/Finding and Finishing before Close identify the active phase; elapsed time and indeterminate activity remain visible.",
+        "completion": "Saved status removes Unsaved; tests read back exact storage before a deliberate parent retry returns its original code.",
+        "recovery": "Failed writes retain the editable draft and enable explicit Save retry; cooperative read cancellation waits for physical return.",
+        "primary_action": "Resolve the unsaved prompt or wait for the active operation, then Save Note if needed.",
+        "action_placement": "Existing inline note controls stay next to the draft; Close remains in the established bottom action row.",
+        "action_label_outcome": "Save Note stores the private note, Cancel preserves editing, and Close requests orderly shutdown.",
+        "action_reason": "The warning explains unsaved content and the pending message explains why completion is waiting.",
+        "secondary_distinction": "Source, bookmarks and topic reading remain secondary; no new competing product action was added.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Reuses the existing Help/Library hierarchy and status area; advanced note/source disclosures remain optional."
+      },
+      "first_run_semantics": "The original guide cannot finish while its actual child refuses Close; retain the note or physical search, then explicitly retry. No native owner or image authority claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-legacy-done",
+      "capture_pins": {
+        ".tmp/lrn-full/guide-g6/captures-02/dark-legacy-done/01_legacy_search_pending.png": "320560c8e7c5321adceda8fa05f8883d4b72ad96bbb31ddd058a0407b5e00288",
+        ".tmp/lrn-full/guide-g6/captures-02/dark-legacy-done/02_guide_waits_for_legacy_return.png": "7d934f3451262906901bdc0b9a1af28b8f0899a97cabb027b34249cc396f689e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; Library960x680, local Help search880x650 and actual warning within1080p; source components only.",
+      "answers": {
+        "purpose": "Search original local Help guides while retaining the owning guide until physical search return.",
+        "terms": "Query and All local guides identify read-only search scope; total work is not yet known.",
+        "next_action": "Cancel Search or Close requests cooperative stop; during Closing wait for physical return, then deliberately retry the original guide action.",
+        "consequences": "Search is read-only. Cancelling does not guarantee immediate physical completion, and the guide result is withheld rather than replayed.",
+        "progress": "The captured phase and All local guides scope, Elapsed beyond0s and stock indeterminate activity remain visible during drain.",
+        "completion": "The child search closes after physical return; the original guide remains open until explicit result retry.",
+        "recovery": "Current legacy search tests cover failure, corrected retry and completion. No native/global owner recovery is inferred.",
+        "primary_action": "Use Search before waiting; while Closing, allow the physical search to finish. Disabled controls prevent duplicate work.",
+        "action_placement": "Query and Cancel Search remain at the top; Close remains in the existing bottom action row.",
+        "action_label_outcome": "Search finds original guides; Cancel Search requests stop; Close drains before returning.",
+        "action_reason": "Closing after the search stops and retained scope explain why the owning guide cannot finish yet.",
+        "secondary_distinction": "Guide Details remains optional; original-guide reading is separate from search and image/data mutation.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Existing status/activity and query/results hierarchy is retained without a new overlay or competing panel."
+      },
+      "first_run_semantics": "The original guide cannot finish while its actual child refuses Close; retain the note or physical search, then explicitly retry. No native owner or image authority claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-legacy-escape",
+      "capture_pins": {
+        ".tmp/lrn-full/guide-g6/captures-02/dark-legacy-escape/01_legacy_search_pending.png": "320560c8e7c5321adceda8fa05f8883d4b72ad96bbb31ddd058a0407b5e00288",
+        ".tmp/lrn-full/guide-g6/captures-02/dark-legacy-escape/02_guide_waits_for_legacy_return.png": "7d934f3451262906901bdc0b9a1af28b8f0899a97cabb027b34249cc396f689e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; Library960x680, local Help search880x650 and actual warning within1080p; source components only.",
+      "answers": {
+        "purpose": "Search original local Help guides while retaining the owning guide until physical search return.",
+        "terms": "Query and All local guides identify read-only search scope; total work is not yet known.",
+        "next_action": "Cancel Search or Close requests cooperative stop; during Closing wait for physical return, then deliberately retry the original guide action.",
+        "consequences": "Search is read-only. Cancelling does not guarantee immediate physical completion, and the guide result is withheld rather than replayed.",
+        "progress": "The captured phase and All local guides scope, Elapsed beyond0s and stock indeterminate activity remain visible during drain.",
+        "completion": "The child search closes after physical return; the original guide remains open until explicit result retry.",
+        "recovery": "Current legacy search tests cover failure, corrected retry and completion. No native/global owner recovery is inferred.",
+        "primary_action": "Use Search before waiting; while Closing, allow the physical search to finish. Disabled controls prevent duplicate work.",
+        "action_placement": "Query and Cancel Search remain at the top; Close remains in the existing bottom action row.",
+        "action_label_outcome": "Search finds original guides; Cancel Search requests stop; Close drains before returning.",
+        "action_reason": "Closing after the search stops and retained scope explain why the owning guide cannot finish yet.",
+        "secondary_distinction": "Guide Details remains optional; original-guide reading is separate from search and image/data mutation.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Existing status/activity and query/results hierarchy is retained without a new overlay or competing panel."
+      },
+      "first_run_semantics": "The original guide cannot finish while its actual child refuses Close; retain the note or physical search, then explicitly retry. No native owner or image authority claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-legacy-qt-reject",
+      "capture_pins": {
+        ".tmp/lrn-full/guide-g6/captures-02/dark-legacy-qt-reject/01_legacy_search_pending.png": "320560c8e7c5321adceda8fa05f8883d4b72ad96bbb31ddd058a0407b5e00288",
+        ".tmp/lrn-full/guide-g6/captures-02/dark-legacy-qt-reject/02_guide_waits_for_legacy_return.png": "7d934f3451262906901bdc0b9a1af28b8f0899a97cabb027b34249cc396f689e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; Library960x680, local Help search880x650 and actual warning within1080p; source components only.",
+      "answers": {
+        "purpose": "Search original local Help guides while retaining the owning guide until physical search return.",
+        "terms": "Query and All local guides identify read-only search scope; total work is not yet known.",
+        "next_action": "Cancel Search or Close requests cooperative stop; during Closing wait for physical return, then deliberately retry the original guide action.",
+        "consequences": "Search is read-only. Cancelling does not guarantee immediate physical completion, and the guide result is withheld rather than replayed.",
+        "progress": "The captured phase and All local guides scope, Elapsed beyond0s and stock indeterminate activity remain visible during drain.",
+        "completion": "The child search closes after physical return; the original guide remains open until explicit result retry.",
+        "recovery": "Current legacy search tests cover failure, corrected retry and completion. No native/global owner recovery is inferred.",
+        "primary_action": "Use Search before waiting; while Closing, allow the physical search to finish. Disabled controls prevent duplicate work.",
+        "action_placement": "Query and Cancel Search remain at the top; Close remains in the existing bottom action row.",
+        "action_label_outcome": "Search finds original guides; Cancel Search requests stop; Close drains before returning.",
+        "action_reason": "Closing after the search stops and retained scope explain why the owning guide cannot finish yet.",
+        "secondary_distinction": "Guide Details remains optional; original-guide reading is separate from search and image/data mutation.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Existing status/activity and query/results hierarchy is retained without a new overlay or competing panel."
+      },
+      "first_run_semantics": "The original guide cannot finish while its actual child refuses Close; retain the note or physical search, then explicitly retry. No native owner or image authority claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-guide-note",
+      "capture_pins": {
+        ".tmp/lrn-full/guide-g6/captures-02/light-guide-note/01_guide_note_draft.png": "b29a9c79e47ed71854d4dee0e2ad61f8c8d9693732c69f51da3f6ad04c8ccb2b",
+        ".tmp/lrn-full/guide-g6/captures-02/light-guide-note/02_guide_escape_refused.png": "2a628a763244415cd1dae11bb6f277c55d37fce40be050d28734c508f6109b64",
+        ".tmp/lrn-full/guide-g6/captures-02/light-guide-note/03_guide_note_retained.png": "b29a9c79e47ed71854d4dee0e2ad61f8c8d9693732c69f51da3f6ad04c8ccb2b",
+        ".tmp/lrn-full/guide-g6/captures-02/light-guide-note/04_guide_note_saved_before_retry.png": "950e89014ab36d0bdac93452a98f02dbe673a6b1c552502b0e713b9c294be77a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; Library960x680, local Help search880x650 and actual warning within1080p; source components only.",
+      "answers": {
+        "purpose": "Keep Learning notes and work accessible until the user resolves them before finishing the owning workflow.",
+        "terms": "My Note is private reading state; saving it changes no image facts or workflow result.",
+        "next_action": "Cancel the unsaved warning to keep editing; Save Note, then deliberately retry the owner action.",
+        "consequences": "Cancel preserves the exact draft. Save persists the note; parent completion is not automatically replayed.",
+        "progress": "Saving/Finding and Finishing before Close identify the active phase; elapsed time and indeterminate activity remain visible.",
+        "completion": "Saved status removes Unsaved; tests read back exact storage before a deliberate parent retry returns its original code.",
+        "recovery": "Failed writes retain the editable draft and enable explicit Save retry; cooperative read cancellation waits for physical return.",
+        "primary_action": "Resolve the unsaved prompt or wait for the active operation, then Save Note if needed.",
+        "action_placement": "Existing inline note controls stay next to the draft; Close remains in the established bottom action row.",
+        "action_label_outcome": "Save Note stores the private note, Cancel preserves editing, and Close requests orderly shutdown.",
+        "action_reason": "The warning explains unsaved content and the pending message explains why completion is waiting.",
+        "secondary_distinction": "Source, bookmarks and topic reading remain secondary; no new competing product action was added.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Reuses the existing Help/Library hierarchy and status area; advanced note/source disclosures remain optional."
+      },
+      "first_run_semantics": "The original guide cannot finish while its actual child refuses Close; retain the note or physical search, then explicitly retry. No native owner or image authority claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-legacy-done",
+      "capture_pins": {
+        ".tmp/lrn-full/guide-g6/captures-02/light-legacy-done/01_legacy_search_pending.png": "6f7a05df6475f52b2bc850c7c571adb65836a06bdcc1ca0c182bedb6c0eebf05",
+        ".tmp/lrn-full/guide-g6/captures-02/light-legacy-done/02_guide_waits_for_legacy_return.png": "71593ec144b43fc84e67bac35d7d345ffaf53eb31d8d5b4b25625f0f19f33e37"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; Library960x680, local Help search880x650 and actual warning within1080p; source components only.",
+      "answers": {
+        "purpose": "Search original local Help guides while retaining the owning guide until physical search return.",
+        "terms": "Query and All local guides identify read-only search scope; total work is not yet known.",
+        "next_action": "Cancel Search or Close requests cooperative stop; during Closing wait for physical return, then deliberately retry the original guide action.",
+        "consequences": "Search is read-only. Cancelling does not guarantee immediate physical completion, and the guide result is withheld rather than replayed.",
+        "progress": "The captured phase and All local guides scope, Elapsed beyond0s and stock indeterminate activity remain visible during drain.",
+        "completion": "The child search closes after physical return; the original guide remains open until explicit result retry.",
+        "recovery": "Current legacy search tests cover failure, corrected retry and completion. No native/global owner recovery is inferred.",
+        "primary_action": "Use Search before waiting; while Closing, allow the physical search to finish. Disabled controls prevent duplicate work.",
+        "action_placement": "Query and Cancel Search remain at the top; Close remains in the existing bottom action row.",
+        "action_label_outcome": "Search finds original guides; Cancel Search requests stop; Close drains before returning.",
+        "action_reason": "Closing after the search stops and retained scope explain why the owning guide cannot finish yet.",
+        "secondary_distinction": "Guide Details remains optional; original-guide reading is separate from search and image/data mutation.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Existing status/activity and query/results hierarchy is retained without a new overlay or competing panel."
+      },
+      "first_run_semantics": "The original guide cannot finish while its actual child refuses Close; retain the note or physical search, then explicitly retry. No native owner or image authority claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-legacy-escape",
+      "capture_pins": {
+        ".tmp/lrn-full/guide-g6/captures-02/light-legacy-escape/01_legacy_search_pending.png": "6f7a05df6475f52b2bc850c7c571adb65836a06bdcc1ca0c182bedb6c0eebf05",
+        ".tmp/lrn-full/guide-g6/captures-02/light-legacy-escape/02_guide_waits_for_legacy_return.png": "71593ec144b43fc84e67bac35d7d345ffaf53eb31d8d5b4b25625f0f19f33e37"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; Library960x680, local Help search880x650 and actual warning within1080p; source components only.",
+      "answers": {
+        "purpose": "Search original local Help guides while retaining the owning guide until physical search return.",
+        "terms": "Query and All local guides identify read-only search scope; total work is not yet known.",
+        "next_action": "Cancel Search or Close requests cooperative stop; during Closing wait for physical return, then deliberately retry the original guide action.",
+        "consequences": "Search is read-only. Cancelling does not guarantee immediate physical completion, and the guide result is withheld rather than replayed.",
+        "progress": "The captured phase and All local guides scope, Elapsed beyond0s and stock indeterminate activity remain visible during drain.",
+        "completion": "The child search closes after physical return; the original guide remains open until explicit result retry.",
+        "recovery": "Current legacy search tests cover failure, corrected retry and completion. No native/global owner recovery is inferred.",
+        "primary_action": "Use Search before waiting; while Closing, allow the physical search to finish. Disabled controls prevent duplicate work.",
+        "action_placement": "Query and Cancel Search remain at the top; Close remains in the existing bottom action row.",
+        "action_label_outcome": "Search finds original guides; Cancel Search requests stop; Close drains before returning.",
+        "action_reason": "Closing after the search stops and retained scope explain why the owning guide cannot finish yet.",
+        "secondary_distinction": "Guide Details remains optional; original-guide reading is separate from search and image/data mutation.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Existing status/activity and query/results hierarchy is retained without a new overlay or competing panel."
+      },
+      "first_run_semantics": "The original guide cannot finish while its actual child refuses Close; retain the note or physical search, then explicitly retry. No native owner or image authority claim.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-legacy-qt-reject",
+      "capture_pins": {
+        ".tmp/lrn-full/guide-g6/captures-02/light-legacy-qt-reject/01_legacy_search_pending.png": "6f7a05df6475f52b2bc850c7c571adb65836a06bdcc1ca0c182bedb6c0eebf05",
+        ".tmp/lrn-full/guide-g6/captures-02/light-legacy-qt-reject/02_guide_waits_for_legacy_return.png": "71593ec144b43fc84e67bac35d7d345ffaf53eb31d8d5b4b25625f0f19f33e37"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; Library960x680, local Help search880x650 and actual warning within1080p; source components only.",
+      "answers": {
+        "purpose": "Search original local Help guides while retaining the owning guide until physical search return.",
+        "terms": "Query and All local guides identify read-only search scope; total work is not yet known.",
+        "next_action": "Cancel Search or Close requests cooperative stop; during Closing wait for physical return, then deliberately retry the original guide action.",
+        "consequences": "Search is read-only. Cancelling does not guarantee immediate physical completion, and the guide result is withheld rather than replayed.",
+        "progress": "The captured phase and All local guides scope, Elapsed beyond0s and stock indeterminate activity remain visible during drain.",
+        "completion": "The child search closes after physical return; the original guide remains open until explicit result retry.",
+        "recovery": "Current legacy search tests cover failure, corrected retry and completion. No native/global owner recovery is inferred.",
+        "primary_action": "Use Search before waiting; while Closing, allow the physical search to finish. Disabled controls prevent duplicate work.",
+        "action_placement": "Query and Cancel Search remain at the top; Close remains in the existing bottom action row.",
+        "action_label_outcome": "Search finds original guides; Cancel Search requests stop; Close drains before returning.",
+        "action_reason": "Closing after the search stops and retained scope explain why the owning guide cannot finish yet.",
+        "secondary_distinction": "Guide Details remains optional; original-guide reading is separate from search and image/data mutation.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Existing status/activity and query/results hierarchy is retained without a new overlay or competing panel."
+      },
+      "first_run_semantics": "The original guide cannot finish while its actual child refuses Close; retain the note or physical search, then explicitly retry. No native owner or image authority claim.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-legacy-done",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured Search local Help and Closing after search stops retain query/scope and physical-task activity.",
+      "phase_scope_before_wait": "The query and All local guides scope are published before the held search.",
+      "elapsed_evidence": "Tests wait for Elapsed beyond0s before capture; the drain state retains the monotonic counter.",
+      "activity_evidence": "Existing stock indeterminate activity remains visible; no invented total or percentage.",
+      "responsiveness": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return",
+      "cancellation": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return",
+      "failure_retry": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "completion": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return"
+    },
+    {
+      "name": "dark-legacy-escape",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured Search local Help and Closing after search stops retain query/scope and physical-task activity.",
+      "phase_scope_before_wait": "The query and All local guides scope are published before the held search.",
+      "elapsed_evidence": "Tests wait for Elapsed beyond0s before capture; the drain state retains the monotonic counter.",
+      "activity_evidence": "Existing stock indeterminate activity remains visible; no invented total or percentage.",
+      "responsiveness": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return",
+      "cancellation": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return",
+      "failure_retry": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "completion": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return"
+    },
+    {
+      "name": "dark-legacy-qt-reject",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured Search local Help and Closing after search stops retain query/scope and physical-task activity.",
+      "phase_scope_before_wait": "The query and All local guides scope are published before the held search.",
+      "elapsed_evidence": "Tests wait for Elapsed beyond0s before capture; the drain state retains the monotonic counter.",
+      "activity_evidence": "Existing stock indeterminate activity remains visible; no invented total or percentage.",
+      "responsiveness": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return",
+      "cancellation": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return",
+      "failure_retry": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "completion": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return"
+    },
+    {
+      "name": "light-legacy-done",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured Search local Help and Closing after search stops retain query/scope and physical-task activity.",
+      "phase_scope_before_wait": "The query and All local guides scope are published before the held search.",
+      "elapsed_evidence": "Tests wait for Elapsed beyond0s before capture; the drain state retains the monotonic counter.",
+      "activity_evidence": "Existing stock indeterminate activity remains visible; no invented total or percentage.",
+      "responsiveness": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return",
+      "cancellation": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return",
+      "failure_retry": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "completion": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return"
+    },
+    {
+      "name": "light-legacy-escape",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured Search local Help and Closing after search stops retain query/scope and physical-task activity.",
+      "phase_scope_before_wait": "The query and All local guides scope are published before the held search.",
+      "elapsed_evidence": "Tests wait for Elapsed beyond0s before capture; the drain state retains the monotonic counter.",
+      "activity_evidence": "Existing stock indeterminate activity remains visible; no invented total or percentage.",
+      "responsiveness": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return",
+      "cancellation": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return",
+      "failure_retry": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "completion": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return"
+    },
+    {
+      "name": "light-legacy-qt-reject",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured Search local Help and Closing after search stops retain query/scope and physical-task activity.",
+      "phase_scope_before_wait": "The query and All local guides scope are published before the held search.",
+      "elapsed_evidence": "Tests wait for Elapsed beyond0s before capture; the drain state retains the monotonic counter.",
+      "activity_evidence": "Existing stock indeterminate activity remains visible; no invented total or percentage.",
+      "responsiveness": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return",
+      "cancellation": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return",
+      "failure_retry": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "completion": "tests/test_learning_guide_completion_ui.py::test_guide_result_waits_for_legacy_search_physical_return"
+    }
+  ],
+  "untested_states": [
+    "Normal native Root/owning workflows, global shared-shell and packaged execution remain held.",
+    "Full warning/status/setting/advanced-term contextual coverage, native DPI/CJK/assistive technology and novice comprehension remain open.",
+    "Forced destruction, direct explicit Qt-base done bypasses and global unmarked-worker shutdown remain unqualified beyond this owned guide path.",
+    "Pack committed source closure/private completeness, clean export/package/native recovery/deployment/push/CI remain open."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Codex coordinator; source self-review and visual heuristic, no independent novice study",
+    "finding": "Accept bounded G6 owned-guide source completion preflight and inspected states. Preserve parent partial status and distinguish exact tested working files from narrower candidates and held native/package gates.",
+    "report_pins": {
+      "docs/patches/LRN-01G6-review.md": "89c04dc55005862a561739d5ca75702ce6c8d29a34631f44e5b731718e5d4a71"
+    },
+    "reviewed_pins_sha256": "7dc16df628b4122baf3bfad7619a7f4ffc7341a10a4a21544f7397f818e2b1d1"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G6-execution.json": "e2cc56d4c8e0151ab493c8d0f4590c36fb67f87f975f0aed75d05dafbd836d29"
+  }
+}

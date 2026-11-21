@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "owner": "LRN-01H",
+  "base": "8c869cf8dee755a5cfb004acf633db01fe907d72",
+  "authorization": "User explicitly authorized source-only ownership reconciliation for named producers and Pack primitive.",
+  "result": "Pack source and canonical allowlist dependency ready for narrow local commit; full producer/source integration remains incomplete.",
+  "final_phase": {
+    "runs": [
+      {
+        "path": ".tmp/lrn-full/source-reconciliation/validation-20261102T020935Z",
+        "junit_sha256": "b21901bd4c202f0639692aa714a079087af335489f01517d59ab06d7dc35db02",
+        "counts": {
+          "passed": 1022,
+          "failed": 7,
+          "errors": 5
+        }
+      },
+      {
+        "path": ".tmp/lrn-full/source-reconciliation/validation-20261102T021720Z",
+        "junit_sha256": "24157735f90e24ef819c1d064f5ffb37315b90adb7da29c8be0c3a9487441ce4",
+        "counts": {
+          "passed": 8,
+          "failed": 1,
+          "errors": 0
+        }
+      },
+      {
+        "path": ".tmp/lrn-full/source-reconciliation/validation-20261102T021808Z",
+        "junit_sha256": "d93217d79eb790ca3a662189b4b9ec0d8605babad888a1b3c6ed6506e0d616d3",
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "latest_passed_cases": 1031,
+    "blocked_cases": [
+      "tests.test_learning_preparation_guidance_ui::test_temporary_reading_hold_does_not_stale_memory_request[recheck]",
+      "tests.test_learning_preparation_guidance_ui::test_temporary_reading_hold_does_not_stale_memory_request[retry]",
+      "tests.test_learning_preparation_guidance_ui::test_temporary_reading_hold_does_not_stale_memory_request[override]"
+    ],
+    "excluded_test": "historical identity test reads retained fixture; boundary preserved",
+    "rerun_reason": "Only invalidated missing named receipt, explicit synthetic category roles and four-step test navigation; initial failures preserved."
+  },
+  "source_composition": {
+    "candidate_paths": 91,
+    "commit_scope": "Pack leaf plus one HEAD files allowlist membership and owned status/evidence documents only",
+    "not_committed": "Four producer candidates and their helper dependencies; original worktree remains intact. Existing unapplied owned patch at 8c869cf8 retains Learning edits.",
+    "runtime_owner": "BUG-309 / AI-01 / PERF-03 / GEN-09; see required cohesive source boundary below"
+  },
+  "runtime_dependency_review": {
+    "reviewer": "reused read-only lrn_source_corrections_review agent; gpt-6.1-sol medium",
+    "review_scope": "exact source dependency of approved AI producers; no tests or application/hardware operations",
+    "finding": "Missing PreparationOptions field is not a compatible closure. Runtime admission, idle eviction, backend propagation and lease cleanup are a cohesive separate behavior owner.",
+    "required_units": {
+      "core/preparation_workflow.py": [
+        "allow_memory_pressure field",
+        "propagate task choice to selected backends in existing HEAD run; no continuation/generator/ETA changes"
+      ],
+      "core/ai_interrogation.py": [
+        "systemic RuntimeMemoryAdmissionError classification",
+        "WD/Joy override setters and every acquire propagation",
+        "preserve admission hold rather than generic CPU fallback"
+      ],
+      "core/ai_runtime_residency.py": [
+        "RuntimeMemoryAdmissionError",
+        "injectable fresh probe",
+        "inference headroom",
+        "cold/cached admission with override and idle-owned-only eviction",
+        "normal lease return on inference admission failure"
+      ]
+    },
+    "owner": "BUG-309 under UX-01/UI-06, AI-01/PERF-03 and GEN-09; source composition prerequisite LRN-01H",
+    "additional_review_requirement": "Stored backend _allow_memory_pressure has no observed clearing. Demonstrate backend-per-task ownership or bound/reset at task boundary before source adoption. This is a source-risk finding, not a reproduced native leak.",
+    "source_sha256": {
+      "core/preparation_workflow.py": "fc46be0cd5b2f01a8cc6f2c5c8d2ada7b52ba21cc28ccb96599a0035ca7b0db5",
+      "core/ai_interrogation.py": "e1743db489f3e5e70eeffa0f26823e88e0c945086b53e52f1572d0312b9968fd",
+      "core/ai_runtime_residency.py": "2876b74300102d69f179f7d4d6acd806ddf31258fd21902f6f47c5b039b2058a"
+    },
+    "explicitly_not_authorized": "Native/GPU probes, private/default reads, Root/Reader, resets, C3A or retained fixtures"
+  },
+  "pack_evidence": {
+    "source_sha256": "08459f49011410570b1e0a400c77f895be5ae508282bae0788cd72ed8c995467",
+    "manifest_sha256": "f45e2645d096d86af9f8e57e4bf043d599218103851193bc31c8dde7876816bb",
+    "direct_consumer": "core/learning_library.py identical to HEAD after LF normalization",
+    "existing_tests": "tests/test_learning_library.py identical to HEAD after LF normalization",
+    "qualified": "two new metadata/depth checks and seven existing service cases passed; imported module origins checked in isolated tree",
+    "limits": "Synthetic in-memory Learning Pack ingress only. No native extraction trial, public export/private audit, deployment, rollback, package or CI qualification."
+  },
+  "next_action": "Resolve cohesive runtime admission source owner, including exact-task override lifetime, before integrating AI producers. Reuse 1031 passing verdicts by matching source/dependency identities; rerun only changed/blocked criteria. No unchanged whole campaign.",
+  "prohibitions": "C3A stays blocked; retained fixtures, Local Only/private/default content, GPU/native/Root/Reader/reset actions untouched.",
+  "final_candidate_sha256": {
+    ".agents/skills/collectigen-navigate/references/knowledge.md": "90ab3d6ea7b8c4a0528b9f31fb2aaf2ea404efccd74f285cfa744cb3ae7baf57",
+    "CHANGELOG.md": "2f258bffd35264dd0bd55a748f8242bceeff95a4c07960d3c830d5e503539994",
+    "core/ai_runtime_residency.py": "e44baee51269474a2cdaec3553d4809d5ca78109ed5837caba0f3ae00c3977dc",
+    "core/confirmed_tag_identity.py": "8b604b27e5792bf929f3b28b3b4a18c428ba4c23b0688da2c929367688d7604e",
+    "core/setup_operation_queue.py": "3fa8b3e966bf7006bdfb383f5801fa3c82b53545bbe6f8a1c2a1b3d7292fa3a0",
+    "docs/BUG_BACKLOG.md": "4181a8925b7b8b406fbf05cb41f9ebbe8be91f4cf898f8767429834b5d8bc8b4",
+    "docs/HELP_MAINTENANCE.md": "42da80d3d6235133a5ca5e238cb676db9c05d228b0e9b1162b30addc0310063e",
+    "docs/LEARNING_LIBRARY_CONTRACT.md": "a7744ca9b56aacdb8f05da065c61f0d3ffae07bd882dd071f403e488345a417d",
+    "docs/LEARNING_MILESTONE_EXECUTION_PLAN.json": "c33ab238e83fe8ccfcc84d30ace69ee308a9598685579fdc3888d593983e0a38",
+    "docs/LEARNING_MILESTONE_FINAL_RECONCILIATION.md": "e4b8db0cc713cf8d29e7b4131b35d7e56092504fc7f913183becf8eb1b7daba6",
+    "docs/LEARNING_PRESENTATION_CORRECTIONS.md": "6f74a2dae727a79af004554e41d485c4cf104d8c163e8cd9b50c2b293530ffd2",
+    "docs/LEARNING_RELATIONSHIP_WORKBENCH_READING_PLAN.json": "710c26424de4ecaa9d526b5fb131903ff427345eb7251b0523561f0acc6477a8",
+    "docs/LEARNING_SWARM_RAW_DETAILS.md": "54640f1a711de13184103bedd5e169ce45a9731386f680b0e8acf8c60eea3012",
+    "docs/patches/LRN-01G102A3-reviewed-identity.json": "b294ee83ce0baeb4183788aeafbf146acd4c61759f51b631f405eb977e8152a6",
+    "docs/patches/LRN-01G103-reviewed-identity.json": "ad3856005e32901ed12b6f8e3d0af54e18b517676683c442fa9208d447db5a3f",
+    "docs/patches/LRN-01G104-G107-independent-source-review.json": "a5d995a8f637507ccfeb2e56e6ae4f699ce3375eb25046b1dbcc8b4bb01dd13d",
+    "docs/ROADMAP.md": "b15a903496349d39725def679566ddfde176d16e02cc0aa89da8fd7cb2c269bb",
+    "docs/UI_JOURNEYS.json": "60843bd9c3f152b7df54f59792f2e8573075ce92a641376b1d834a229ced3317",
+    "qt_app/ai_run_dialog.py": "242a0c128efa318d359d8efa79f8cbc534db9f6c67d07a3668ff01cfe96165b3",
+    "qt_app/ai_runtime_controls.py": "bb787d05cc3dcd691e16d69351748893d57fc8e87d8b22ecaf6394212f2d6f6a",
+    "qt_app/category_workspace.py": "d1b87d6edb6fca3b901feca00351c74fc4558f9d064a7b0551fb9aa8421c8d33",
+    "qt_app/character_record_editor.py": "eb692b3a039312b714ac2fe85637098d4792e3f3620b856fbfd315194bc111d1",
+    "qt_app/components.py": "3e92c0eb2d147b16ebda2306642b419343495eb5d9351dede04dfb3171488351",
+    "qt_app/dialog_lifetime.py": "906a37362fbc59f23385fcc1b81ce9a61fd47d954c634b23085684616ad0572e",
+    "qt_app/gallery.py": "ba25a38718bffcd8083e4f1a0217340b396d542d57bac922756ba148a6ec44bd",
+    "qt_app/help_content.py": "f29bc29ed12d192469dec0d177aa79fa1a8272b5fe2ff3c27936061b5dd1bb6a",
+    "qt_app/ingest_page.py": "a28d54e4ee45e1a40a9403da8bac5721fc84ab722ef64c0eab6439c69a37cafe",
+    "qt_app/knowledge_pack_dialog.py": "6ed9fab7454a2a58eb92d15beef1b2db366dcd6b38b71d888326dc6177e5134d",
+    "qt_app/learning_help_search.py": "f16db82717c655162f78d6b2f4119f3963842b05fb407d138f64447b7c6b1f11",
+    "qt_app/onboarding_dialog.py": "033fdb9c4ec613fcc5405992e66df05025d35ee382114d2ffcb62b686ce76fe7",
+    "qt_app/preparation_result_dialog.py": "20b4a311e17d55cd7eb5fb62bfa40cd16e61053ce986957f80a175a9fc36ecd4",
+    "qt_app/relationship_workbench.py": "e4757887f60b12d08554bc6100da4ae5f5d7d4165b1e3aeee06ea79ae1db8f31",
+    "qt_app/relationship_workspace.py": "7833c981c78ea3226713289c7bd6c1eb4ff8bfb6a5740f7d9d234e61a501c9d6",
+    "qt_app/resolution_dialog.py": "0fa77e8d5624e10a92871b3875c1ce660c4c94d17af427b47abbcdffcf97ee83",
+    "qt_app/resolution_models_dialog.py": "cc51281d1c8727bfca2965b7dc7d4f235e8a06772a8675578f8e66d12871231b",
+    "qt_app/swarm_companion_package_dialog.py": "b653b11f2db728152a57a4f0cf69c1e89904e67a2a53b24b0fa29166fe1db790",
+    "qt_app/swarm_configuration_backup_dialog.py": "3e90511752a2cbd5a2eb89c0846eb161f2fd220998d836b374e70ab96defb5e2",
+    "qt_app/swarm_model_import_dialog.py": "04bcf8c3e675835844de54b337650133ca266fefd3b8c4f390ed2851e692c2c4",
+    "qt_app/swarm_model_paths_dialog.py": "834bd2380829af8841c6fc3295ccf6f8d679c8f6cfd610b92fc02a4317badaf9",
+    "qt_app/swarm_onboarding_dialog.py": "2f1a65251d2730dcb8525d0140d0079a383d9b07a7236cec09a26fc9fbfc889b",
+    "qt_app/swarm_preset_import_dialog.py": "51091dff4360dd9977394a6dff8d34138f2007054be615f05f6f1f341f117290",
+    "qt_app/tag_alias_preflight_dialog.py": "a8198cc524918dae1666954cf60c1fbafd5752de502fc396a1ec55e8903b7ccb",
+    "qt_app/tag_appearance_editor.py": "79475f604d3a027540b1d61f71c10e925f7fb22e97f18e99d2fde4c32d397296",
+    "qt_app/tag_broader_discovery_dialog.py": "95a73790e745ebebe16e85f448c117295ea42d3b45f9ddfaac12ff0fbf16a45b",
+    "qt_app/tag_identity_review.py": "a0cdcfcb16e2a54918e63b10f8e6e43bb9f70c7323a294cdd43c93a72e562f0d",
+    "qt_app/tag_relationship_editor.py": "5e236a4fa77a7260f60b0014c16c54ffadce06441f14d20607a0a055404a6fa6",
+    "qt_app/tag_template_builder_dialog.py": "f210b28db7c57d3c2c99de81c23bc8abf0ca6d98403243732d1ccb4191456057",
+    "qt_app/tag_template_discovery_dialog.py": "4b239d82c7187fc497a4abd07082615189b4fbde2375a26784b8409750d7ec9e",
+    "qt_app/tag_template_expansion_dialog.py": "0eccab1acf9933a0a0a4a1e57543ac0d20dc62d94d59f73529fefcb8cbac2420",
+    "qt_app/tag_template_organization_dialog.py": "d2a820cfb989fda340a721abc5313f931ac4e0dc0c8db9a9d658cd623b973c38",
+    "qt_app/tag_template_policy_dialog.py": "838fe49891753a1d0d40b3fe03724665caa88d6fb294b46af7f2730cd52a110d",
+    "qt_app/training_adapter_preview_dialog.py": "3df0f5fb535fce0d427ba69b70917db271a92bf22be67c53b37de972e59aa7bf",
+    "qt_app/training_candidate_plan_dialog.py": "3c2e14bd1ef8993f7d804de06933ce9fd6eef00332c3daae971df1bcf15c1c26",
+    "qt_app/training_execution_setup_dialog.py": "5e16bbe7f0c48257da632586cda9c45a25e4db669ea29ef5053b4fa2ad4c585b",
+    "qt_app/training_experiments_dialog.py": "07a643154c587d49e253b92f8257b8ee48161507f519f3bc660210b0f6908bb2",
+    "qt_app/training_package_dialog.py": "f9cedb77872762e43567956683a1c6f6e3d3aab135ef17d385ba602bc61a5499",
+    "qt_app/training_page.py": "09727004ab25653138f486732f230fe8b468bd5767585221c5b2ed6c4ed34ddc",
+    "qt_app/training_run_dialog.py": "be69142134b2e9e6ad51c2f0c13e6bb6cd68bd7c0fe081dda9eee78fff23f1d7",
+    "qt_app/training_setup_dialog.py": "186f4ddf2d8457bec877009a12c565088184a28bab368190822489635851cc6e",
+    "qt_app/training_setup_resources_dialog.py": "78b479b0a518347471772cc1155d51eb27676ec6360be28a1d20df2846156cc7",
+    "qt_app/training_txt_export_dialog.py": "3db13dfcde0820db3f0cc97775ec2b6aedee080587a6cfaf793a145496abe340",
+    "qt_app/training_workflow_controller.py": "d9fbfaee89f0f3c84161cce60314a59712ef5b8741c1c4ec01650070e49dea2c",
+    "qt_app/update_dialog.py": "5c05df63b51c14c4ef9ce28bca37f3d9d9ee0ab199b6636f1e59547356e19cc8",
+    "qt_app/video_dependency_pack_dialog.py": "e1ea7efb599307c58fb43d1b61a660d62ee42b6a0ac37decfa2b36fd704d0761",
+    "qt_app/video_finishing_dialog.py": "7f7593a33d9984949abce7c4aa797de6a5a699e1f1117657f50a6cb7ae0db85f",
+    "qt_app/video_generation_dialog.py": "cbdb000ed186d918b377e1344c18113ac8c5e874b9b8bb20a012fb9c36035303",
+    "qt_app/video_ingest_dialog.py": "2dabc7e8b88b5641eba08b2cb362879c0b6c283c8216264d7cc8a941832f7215",
+    "qt_app/video_preview_dialog.py": "5cdad1941dc5a7dcd08ea0668f823dde7d4c3589e2fcbfd897ecb28c61bf9ab0",
+    "qt_app/video_runtime_preparation_dialog.py": "9964442b60b4cc236759da06a6e37db7c9bcfec5a1cf33130dd4226ad35e2bdf",
+    "qt_app/vocabulary_dialog.py": "5888ddb05dfc72e6561807708ed5797773d2714f02e25236295fb0f35c22ad58",
+    "resources/learning/bundled_topics.json": "4b0a1bc36b562f498a95fa2607123db9ee469392cf3cf21e81322a4c42360e0f",
+    "suite_core/knowledge/pack_container.py": "08459f49011410570b1e0a400c77f895be5ae508282bae0788cd72ed8c995467",
+    "tests/test_learning_bundled_topics.py": "eeecfd824fbb0d6b47e8c3a96ca2ce67de960df7798e3527b402f3190ce9f7cf",
+    "tests/test_learning_focused_help_ui.py": "5a4c51a8bc822a5c53d54702eb2a70281d0e1142c71a482f3868820d7587b24c",
+    "tests/test_learning_preparation_guidance_ui.py": "2a75b6b8262f5c7cf896f41d84e5dca24dc3efcc2e345438f03dfe2c400d5d5b",
+    "tests/test_learning_presentation_fixes_ui.py": "d3b29e254179dc8735eb182fcac4a700fb2948428596a8bcfbda623d11f5d55c",
+    "tests/test_learning_recycle_guidance_ui.py": "96ad2fdbb8a7ab90f3d4b2b0b4b623233f9f8a58109bd8b9386ef3fdb753ddcd",
+    "tests/test_learning_relationship_migration_guidance_ui.py": "28d6fa3617cd29c9b83f403a5d44501e27a10abdbfa371a0c4b7fc1cf35b6e0a",
+    "tests/test_learning_relationship_workbench_guidance_ui.py": "abb3ce4545026ab706bf2271c5cb4f392b6b5f89545a1c2d0dc5f8d6a854b537",
+    "tests/test_learning_resolution_guidance_ui.py": "67e1dd3626b1a555a3865ded656635b32e0c5930866c5c86f67103de3cdcb9c0",
+    "tests/test_learning_setup_decision_guidance_ui.py": "2cb0e7868449db6703481cb8bf836010976e5015f7a833975d0d604292985691",
+    "tests/test_learning_swarm_metadata_details_ui.py": "94e2e89fa75a53f6d575d8a11bfde6328c623f5595b5dcb6f334e7597df5dd73",
+    "tests/test_learning_swarm_transfer_guidance_ui.py": "b61ebe94a81b6720199e7317038aed9f91834dabbe7691601fd420457dbfc6e9",
+    "tests/test_learning_training_guidance_ui.py": "ef5416a4bd09d2d270037847c4992abf6bd4e9cc4248d65714bf6f97bfb555ce",
+    "tests/test_learning_video_guidance_ui.py": "77592703e47b84f49c2c458379e92baeaefe87868abd06b6310e9f78e341ea60",
+    "tests/test_learning_vocabulary_guidance_ui.py": "a9230c84149b4a825bb3ea3ccd1182aa18bdbe6daf621cb2a4571febbd227949",
+    "tests/test_tag_template_organization_ui.py": "517f3e9c3922818b6add3bc066c5f5b6b2b74c22a261a1cdcb3d9a50bbe7675e",
+    "tests/test_training_candidate_review_ui.py": "96742a9998d50a87299c0a66c6faea55287018b66c04c473acf9aa9f60988174",
+    "tests/test_training_destination_return_ui.py": "b86da47cfc72641c44575722e9cb877170592ae8701510ac2d820d9023e325d1",
+    "tests/test_training_experiments_ui.py": "bcf06ce255e378bb4760319f020b7f63c5349fbb0b4ca6e6a4c52c11b92e6c04",
+    "tools/public-source-manifest.json": "f45e2645d096d86af9f8e57e4bf043d599218103851193bc31c8dde7876816bb",
+    "tests/test_lrn_source_reconciliation.py": "a5de8334a1590a4e157da7ecef484e13620c3ffa17c20663b726fa17b2391af5"
+  },
+  "validation_input_fixes": [
+    {
+      "path": "docs/patches/LRN-01G101A3-reviewed-identity.json",
+      "sha256": "bfe84bb5ee7de7c5252d12544928dd002d1cf1a4d164785a0d6d79c5ee134072",
+      "origin": "HEAD named historical source receipt, not fixture"
+    },
+    {
+      "path": "tests/test_learning_vocabulary_guidance_ui.py",
+      "fix": "Explicit temporary CategoryRecord roles; removes dependence on absent/default payloads. No application behavior changed."
+    },
+    {
+      "path": "tests/test_model_usage_onboarding_ui.py",
+      "fix": "Retain approved four-step producer test navigation using semantic step IDs. Existing assertions/consent remain unchanged; matches current original producer tests."
+    },
+    {
+      "path": "docs/patches/LRN-01G100A2-reviewed-identity.json",
+      "sha256": "4e5f2a30d62d97778a2a5660f3c51ad8dc07bdee683a49588856b07d65f774ce",
+      "origin": "HEAD; second exact receipt read by the one recycle history test. No fixture or app source change."
+    }
+  ],
+  "static_checks": {
+    "owned_documentation_audit": "passed; four exact Markdown paths, zero broken links",
+    "repository_documentation_audit": "failed: three links outside these four paths; retained global log, not repaired outside scope",
+    "planner": "218 modules and full_at_checkpoint=true from broad release/shared-suite mappings. Not executed: native/release/private gates remain held; bounded Pack source ingress evidence only.",
+    "owned_diff_check": "required immediately after exact blob staging"
+  }
+}

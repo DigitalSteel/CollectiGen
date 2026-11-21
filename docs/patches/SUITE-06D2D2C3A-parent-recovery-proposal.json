@@ -1,0 +1,17 @@
+{
+  "id": "SUITE-06D2D2C3A",
+  "status": "ROOT_CUSTODY_FORCE_STOP_AUTHORITY_PENDING",
+  "reason": "Reader-only authorized termination was verified, but repeated original-owner/creator checks still show no Root exit. Both original Root and custody remain active; Root CPU rose from2448.3125 to3071.015625 seconds across read-only observations. This confirms continuing execution, not a causal diagnosis.",
+  "owner": "c6524779588e480d854e1594146e93df",
+  "expected_path": "D:/CollectiGen-Dev/.tmp/release-work/suite06d2d2c-original-fixture-20261026-1/Root/TagEncyclopedia.exe",
+  "expected_image_sha256": "b513bf91197505545da77b0af1a4a211d2a8f73c7b0c01096e620547a1e4c32f",
+  "targets": [
+    {"role":"original_root","pid":25804,"creation_filetime":134375755390245708},
+    {"role":"original_custody","pid":14956,"creation_filetime":134375755479026683}
+  ],
+  "proposed_action": "Only after explicit human approval, retain and verify handles for these exact two processes (path, creation identity, image and owner), terminate Root first, observe its original supervisor, and terminate custody only if still live and unchanged. Refuse identity/owner mismatch, additional children or reused PID. Do not follow or stop any other process.",
+  "preservation": "Retain supervisor90299 and original creator handle until Root exits. Preserve all owner/transaction/settings, generated subject/control, snapshots, binaries and failure evidence. No data/settings change, owner receipt repair, cleanup, reset, restart, download or new native qualification.",
+  "qualification": "This is failed-attempt recovery, never normal Close, native refusal or safe schema7 acceptance. Any original supervisor EXIT forced_stop=false field merely reflects that the old supervisor itself did not terminate the process; the separate recovery receipt must identify actual external forced termination and remain authoritative for this attempt.",
+  "afterward": "Verify process exit through the retained verified handles, original creator exit, subject/saved-state readback and preserve stale owner records. Keep fixture excluded from further native use until separately reviewed; do not fabricate terminal health.",
+  "authority": "Pending. Prior Reader-only approval explicitly excluded Root/custody. No parent process has been stopped."
+}

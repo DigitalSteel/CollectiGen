@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G58",
+  "phase": "Plan",
+  "status": "complete",
+  "evaluated_ref": "49c3d0fa39f3453c6ef9426c53236182ab48e42d",
+  "level": "static_grouped_source_review_only",
+  "source_pins": {
+    "qt_app/training_candidate_plan_dialog.py": "4aec76314e962022822765d29a3b3f248ce21e15767d049c45216444763445cd",
+    "core/training_candidate_selection.py": "925a706bf798c0118591b00cc8f8914f8709af1c04a600e85be5ee00331fb1bd",
+    "core/training_configuration.py": "4c12f1d2c7deddaea80d853693f3fb9c416c3ef768467bcf0e01404e78defa05",
+    "core/training_presets.py": "13cff5453801fb271fda008a87daab13b6e4275dfa72768db2b79c3128c49d8f",
+    "core/training_plan_drafts.py": "af09287302f4b35f85d8606ca81c901c369a14c935e2bfed3a228eae754fcc84",
+    "tests/test_training_candidate_plan_ui.py": "f9102671d7dae82abe853ded661ea3739299fe374533e55476479cd1f7278ecf",
+    "tests/test_training_presets.py": "f44f393cb51855ac3a7c6f5be9ed21834587445581f71af476b44c804c8ef1e9",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/help_content.py": "dce89fe8357d2b19c5182a353f84082f73e01fe02b91838452ea385efd3a8ba0",
+    "qt_app/learning_help_search.py": "f70edcc8babfbc83ce495115df149b8dbef667a128450394fc0756bc3d4d94ac",
+    "resources/learning/bundled_topics.json": "e07b772eb0415f2912c76dcbc6cf785a6a149bd6cb3e50a4dedb10b5f942352e"
+  },
+  "roles": [
+    "TrainingRecommendationRestoreDialog",
+    "TrainingPresetPreviewDialog",
+    "TrainingCandidateOverrideDialog",
+    "TrainingPermissionDispositionDialog",
+    "TrainingPlanDraftPickerDialog"
+  ],
+  "parent": "LRN-01G",
+  "frozen_child": "LRN-01G58A",
+  "selection": {
+    "batch": "Five related training-plan review dialogs in one clean module,all already FeedbackEnabledDialog/LearningOwnerDialog.done. No transaction or background-work owner changes.",
+    "queue": "One historical unfinished-role grouping pass:35dirty reference-only identities not read,9existing direct Help candidates,90clean candidates,2excluded/untracked identities not read. These are selection categories,not completion counts.",
+    "inventory_pin": {
+      ".tmp/lrn-full/grouped-review/inventory.json": "521037bd3fee95828bcc55fdc005fc3809d56d13d0142fd60c822d3600305199"
+    },
+    "excluded": "C3A/fixtures/G16/G31/Local Only remain held;dirty owners and automatic IO/lifetime dialogs stay separate.",
+    "routing": "Single coordinator;no agents/messages/new chats."
+  },
+  "reuse": {
+    "stock": "Five classes already inherit reading-aware FeedbackEnabledDialog. Add ContextHelpButton/section_help only;no base changes or new completion wrappers.",
+    "guide_gap": "Existing learning:training covers Prepare/Run/Evaluate and briefly draft presets,not the five exact override/disposition/preset/restore/draft-resume decisions. One shared goal-led guide with five named sections;one context/topic.",
+    "runtime": "Existing canonical data/projection/validation and parent methods remain unchanged. No source scan,store,settings read,registry/model or package execution admitted."
+  },
+  "frozen_changes": [
+    "Add required stock Help imports and one secondary intro Help row to each named class. Title matches each current modal;section/context training-plan-review,focus_scope self.",
+    "All other module AST and all parent/core/data methods exact after reversing these five rows/imports. No behavior,geometry,writer,permission,restore,required-reason,acknowledgement,compatibility or lifetime rewrite.",
+    "One training-plan-review article/topic/context;one cohort update for all five. No per-role planning children or repeated full shared test/capture cycles."
+  ],
+  "guide": {
+    "context": "training-plan-review",
+    "topic_id": "learning:training-plan-review",
+    "body": "## Review one training-plan draft decision\n\nThese reviews let you inspect a proposed choice before returning it to the training-plan workflow. Read the current window's title and its primary action: overriding a candidate, recording a source disposition, applying a preset, restoring saved recommended values, and choosing a saved draft are different decisions. None of these review windows prepares a package or starts training. The owning plan or settings window applies the returned choice after its own checks.\n\n## Record a candidate override with a reason\n\nEdit Candidate Override keeps the current recommendation visible while you choose Include or Exclude, a Training, Validation or Holdout role, and a required reason. Record Override returns that draft decision; it does not alter the image, Image Knowledge, captions, Metadata or training files. A reason makes your correction explicit; it does not erase the original recommendation or remove concrete package requirements.\n\n## Keep unknown source evidence unknown\n\nRecord Source & Permission Disposition shows the exact included scope and the remaining unknown evidence. Keep the package on hold when review is incomplete. Proceed for this exact planned use records your decision and required reason for that scope; unknown evidence still requires the displayed acknowledgement. CollectiGen does not determine ownership, consent, privacy rights, license compatibility or legal permission. Acknowledgement is not proof that permission was verified.\n\nUse Edit Override in the owning plan to exclude a particular candidate instead of treating a plan-wide disposition as an image correction. This review changes no source evidence, image facts, rating, captions or files. If the included scope or evidence changes, review the resulting plan again rather than carrying an old decision forward without checking it.\n\n## Apply a preset only to the settings draft\n\nReview Training Preset lists Current, Proposed and Why, followed by workload and limitations. Apply to Settings Draft returns the reviewed configuration; Keep Current Settings means the supported preview contains no changes. A preset marked incompatible with the current local adapter cannot be applied through the primary action. An external plan is not evidence that CollectiGen can execute it locally. Package preparation, exact resources, current readiness, Start and output-quality evaluation remain separate.\n\n## Restore saved values without calling them new advice\n\nRestore Saved Recommendation compares the current settings with recommendation values saved with the plan. Inspect the profile, scope, exact values and reasons. Restore Saved Values returns those proposed settings and clears the displayed override reason as described by the diff. It is not a fresh recommendation for today's machine or model.\n\nThe existing owner keeps model identity, output name, trigger/class terms, seed, image membership and saved evidence, and checks that its settings draft has not changed during review. Use These Settings in that owning window is a separate plan decision. For new advice, return to the training goal's Models & Guidance. This review checks no hardware and starts no training.\n\n## Resume the exact saved draft scope\n\nResume Training Dataset Draft lets you choose one recorded draft and inspect its goal, profile/version and update information. Rebuild Draft from Current Sources returns the chosen draft to the existing owner. That later workflow resolves recorded library identities and re-inspects current source bytes; it does not silently broaden the recorded selection. Changed source or knowledge evidence must remain visible in the rebuilt preview before another save. An empty picker has no draft to open. Closing the picker leaves the plan unchanged.\n\n## Read,save notes,and deliberately continue\n\nHelp or F1 opens this shared decision guide. Use its section chooser,Library,Find and Return to read the part for the current window without losing your choices. Save Note owns independent reading notes. Unsaved or failed notes and active Help work can hold modal completion before any result is returned. Finish reading and deliberately retry the original action; refused actions are not replayed.\n\nOrdinary form edits and existing required-reason,acknowledgement and compatibility rules retain their behavior. Cancel returns without the reviewed result;it does not undo a different already completed operation. This guide describes inspected source dated 2026-10-30. Synthetic draft reviews do not qualify actual library/model/source access,settings adoption,package creation,restoration of user data,native execution or independent novice understanding. Help grants no reset,download,upload,private-data or training authority.\n",
+    "related": [
+      "learning:training",
+      "learning:training-collections",
+      "learning:recovery"
+    ],
+    "intended_corpus": "71topics/rev51/64contexts;prior70objects exact"
+  },
+  "admission": {
+    "first": "Prove all five widget constructors from synthetic in-memory candidate/plan/configuration/preset data and an isolated profile. For the draft picker use an explicit in-memory descriptor matching its public field contract;never construct or invoke the dirty TrainingPlanDraft class/store/properties. No parent/controller or service planning/store execution.",
+    "specific": "No actual restore or reset:restore widget gets two synthetic configurations and only returns a result. No actual permission decision,source lookup,draft rebuild,settings adoption,model/resource/Knowledge access or package execution.",
+    "forbidden": "Actual TrainingCandidateSelectionService.plan,TrainingPlanDraftStore,profile stores,model/registry/source reads,Dataset/Training parents,actual preset/settings application,training/package/native/Root/Reader."
+  },
+  "verification_reuse": {
+    "shared": "Reuse G57A exact pinned stock LearningOwner/modal_feedback/Help search implementation and tests. Do not rerun unchanged Library/search/note/full completion matrices for each role. Source pin mismatch or a new route outside inherited completion triggers targeted reassessment.",
+    "owner_specific": "Each owner:visible primary decision held by reading once;edited controls/proposal and exact input retained through Help/Return;ordinary validation/empty/incompatible branch for the affected role. Explicit retry yields only the expected modal result.",
+    "representative": "One highest-consequence permission-review owner exercises actual failed My Note save/readback and delayed Help scope/elapsed/activity/cancel/drain/no replay. Existing stock marker/result semantics reused for the other four.",
+    "visual": "Review default/edited states for five owners in dark/light plus shared full guide/reader once per theme. Capture unique states only,not duplicate full guides for every modal. Keep original entry/parent/native/package/novice evidence partial.",
+    "corpus": "One exact guide/link/cohort integrity check. Mechanical existing count updates are checked as exact AST/text deltas;do not rerun all old dialogs just because the topic count changed.",
+    "finish": "One source-copy recovery,one owned-scope document/journey/map reconciliation and narrow batch commit. Reuse matching map baseline and shared receipts. No app test/capture rerun after passing unless inputs change,a new failure appears or a concrete risk remains."
+  },
+  "checks": [
+    "Constructor admission before app edits",
+    "Canonical synthetic data immutable;no forbidden calls",
+    "Five owner-specific decision/Return checks plus stated validation branches",
+    "One representative failed-note and delayed-search route",
+    "Whole-module AST and prior70topics exact except frozen additions",
+    "Unique changed visible states and one shared guide review",
+    "Exact source/artifact pins,owned delta isolation,source-copy recovery and required docs/journey/map checks"
+  ],
+  "counts_before": {
+    "topics": 70,
+    "revision": "50",
+    "contexts": 63,
+    "original193_source_joins": 54,
+    "original193_unreviewed": 126
+  },
+  "limits": [
+    "Plan only;no imports/constructors/app tests/UI in G58. No corpus/version changes.",
+    "Full LRN/G/H/original-entry/parent/private/shared Pack/source-composition/native/package/hardware/novice/recovery criteria remain open.",
+    "No reset,probe,actual restore,actual user source/model/library/settings/file writes or Root/Reader;fixtures/holds/unrelated preserved.",
+    "No deploy/export/push/CI while shared release gates open."
+  ],
+  "next": "G58A five synthetic constructor admissions;then batch Help joins and only the frozen owner-specific/representative checks.",
+  "dirty_reference_only": {
+    "core/training_plan_drafts.py": "Existing unrelated dirty store/data-class work;not adopted or executed. Draft picker fixture uses an explicit in-memory descriptor with name,id,count,goal,profile and timestamp fields,not TrainingPlanDraft or its properties/store. Actual draft loading/rebuild qualification remains open."
+  }
+}

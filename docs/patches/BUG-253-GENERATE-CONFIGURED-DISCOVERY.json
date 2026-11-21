@@ -1,0 +1,24 @@
+{
+  "bug": "BUG-253",
+  "level": "connected offscreen component with synthetic model header",
+  "tested_source": "5c7a6ac8cb1f7a9830d5ad4da8cb2895008cdac2",
+  "verified": [
+    "New Image reaches shared model picker",
+    "Choose existing folder starts at configured location",
+    "Preview preserves registry and request until explicit registration",
+    "Return preserves request until Use Model",
+    "Use Model selects one exact scoped registered checkpoint",
+    "Normal synthetic module Close drains"
+  ],
+  "checks": 1,
+  "report_sha256": "a9b7d99efe3f4329bcfb3eec84f09cc387326811d876cd8b63ca9b99f9477b28",
+  "report": ".tmp/generate-known-bugs-20261118/MODEL-DISCOVERY.xml",
+  "remaining": [
+    "Installed or real-folder usability and human comprehension",
+    "Broader MOD-01 saved-import dependent recovery"
+  ],
+  "installed_executable_launched": false,
+  "saved_draft_model_matches_generated_file_and_registry": true,
+  "synthetic_model_sha256": "f29d2251fbce49280019c9ab11782effb60111d98e3760829005f45a6f6b0837",
+  "saved_draft_sha256": "806c08de8c0e50c3434a8366667f25e147d7291c436af126ab4d9be29462858c"
+}

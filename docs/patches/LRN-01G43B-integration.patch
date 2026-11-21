@@ -1,0 +1,415 @@
+--- a/qt_app/duplicate_finder_dialog.py
++++ b/qt_app/duplicate_finder_dialog.py
+@@ -279 +279 @@
+-            self,self.search_status,self.progress,self.cancel,title="Duplicate search",
++            self,self.search_status,self.progress,self.cancel,title="Duplicate review",
+@@ -281,0 +282,5 @@
++        self.help_button=ContextHelpButton(
++            "Duplicate and Similar Image Review",section_help("duplicate-review"),self,
++            learning_context="duplicate-review",focus_scope=self,
++        )
++        buttons.addButton(self.help_button,QDialogButtonBox.HelpRole)
+@@ -523,0 +529,13 @@
++    def _settle_learning_reading(self):
++        from shiboken6 import isValid
++        from .learning_help_search import close_learning_libraries
++        if any(child.property("collectigenLearningLibraryOwner")
++               or child.property("collectigenLearningSearchOwner")
++               for child in self.findChildren(QDialog)):
++            if not close_learning_libraries(self):return False
++        guide=self.help_button._help_dialog
++        return guide is None or not isValid(guide) or guide.close()
++
++    def _run_image_action(self,action):
++        if self._settle_learning_reading():action()
++
+@@ -524,0 +543 @@
++        if not self._settle_learning_reading():return None
+@@ -533 +552 @@
+-            edit.triggered.connect(lambda:self.edit_requested.emit(str(record.path)))
++            edit.triggered.connect(lambda:self._run_image_action(lambda:self.edit_requested.emit(str(record.path))))
+@@ -536 +555 @@
+-            organize.triggered.connect(lambda:self.organize_requested.emit(str(record.path)))
++            organize.triggered.connect(lambda:self._run_image_action(lambda:self.organize_requested.emit(str(record.path))))
+@@ -540 +559 @@
+-            lambda:QDesktopServices.openUrl(QUrl.fromLocalFile(str(record.path)))
++            lambda:self._run_image_action(lambda:QDesktopServices.openUrl(QUrl.fromLocalFile(str(record.path))))
+@@ -544 +563 @@
+-            lambda:QDesktopServices.openUrl(QUrl.fromLocalFile(str(record.path.parent)))
++            lambda:self._run_image_action(lambda:QDesktopServices.openUrl(QUrl.fromLocalFile(str(record.path.parent))))
+@@ -548 +567 @@
+-            lambda:QApplication.clipboard().setText(str(record.path))
++            lambda:self._run_image_action(lambda:QApplication.clipboard().setText(str(record.path)))
+@@ -582,0 +602 @@
++        if not self._settle_learning_reading():return
+@@ -584 +604 @@
+-        if selected:
++        if selected and self._settle_learning_reading():
+@@ -681 +701 @@
+-        if self._task is not None:return
++        if self._task is not None or not self._settle_learning_reading():return
+@@ -693,0 +714 @@
++        if not self._settle_learning_reading():return
+@@ -777 +798 @@
+-        if self._retaining_write_result():return
++        if self._retaining_write_result() or not self._settle_learning_reading():return
+@@ -1113,0 +1135 @@
++        if not self._settle_learning_reading():return
+@@ -1117,0 +1140 @@
++        if not self._settle_learning_reading():return
+@@ -1299 +1322 @@
+-        if self._task is not None:return
++        if self._task is not None or not self._settle_learning_reading():return
+@@ -1308,0 +1332 @@
++        if not self._settle_learning_reading():return
+@@ -1357,0 +1382 @@
++        if not self._settle_learning_reading():return
+@@ -1399,0 +1425,4 @@
++        if not self._settle_learning_reading():
++            self._recycle_context=None
++            self.search_status.setText("Finish reading,then deliberately review the Recycle plan again. Nothing moved.")
++            return
+@@ -1426 +1455 @@
+-        if self._task is not None:return
++        if self._task is not None or not self._settle_learning_reading():return
+@@ -1514 +1543 @@
+-        if self._retaining_write_result():return
++        if self._retaining_write_result() or not self._settle_learning_reading():return
+@@ -1518 +1547 @@
+-        if self._retaining_write_result():return
++        if self._retaining_write_result() or not self._settle_learning_reading():return
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -717,0 +718,38 @@
++DUPLICATE_REVIEW_HELP = """## Compare scoped evidence before choosing an action
++
++Find Duplicate and Similar Images compares the scope you choose: current Dataset results, selected images, a named library, a tag or an explicitly chosen folder. Check that scope and the similarity range before Find. Exact matches are always included. Similarity is candidate evidence, not a confirmed image fact, proof of interchangeability or permission to delete. A lower range can return more candidates and take longer. Cached fingerprints and badges are not durable reviewed decisions.
++
++Choose a set and compare two current images. Use linked zoom, Fit Both and Show Details to inspect available evidence; unavailable or protected previews do not establish equivalence. Keep advanced scope and evidence choices deliberate. Recheck currentness when evidence changes rather than resolving an old result. Open Image, File Location, Copy Path, Edit Image Data and Organize are separate actions with their own authority; none declares two images identical.
++
++## Keep both, or review an exact recycle plan
++
++Keep is the starting choice. With both images kept, Mark Distinct asks you to confirm a durable reviewed decision for this exact identity/content pair. It hides that pair from future duplicate results. It changes no image pixels, Metadata, Image Knowledge, TXT or location. Cancel is the default and Escape choice in the confirmation. Distinct History reviews recorded marks and removes only a selected mark; it is not image history or the Recycle Bin.
++
++Choose Recycle for an image only after reviewing why another image should be kept. At least one image must remain Keep. Review Recycle Plan prepares an exact complete-family preview; it does not move files. Check the files, destination, source identity and any explicit storage-boundary confirmation before Move to Recycle Bin. Cancel before acceptance submits no move. This guide grants no private-data access or storage-boundary crossing.
++
++The canonical Recycle Bin operation owns complete-family movement, verification, journal and recovery. No file is permanently deleted by that move. A visible preview, similarity score or past successful version is not proof that an actual move or a usable rollback artifact exists.
++
++## Ordinary search and frozen review have different authority
++
++Ordinary Find uses the selected scope and current range. Read-only search or preview can stop observing while original cleanup finishes; completed fingerprints may remain cached. That does not cancel an already accepted write or prove a rollback.
++
++Frozen Ingest preflight compares the exact submitted incoming images only with explicitly included Dataset libraries. Refresh Frozen Scope keeps that frozen boundary. If its currentness changes, close and run the owning preflight again before a reviewed decision or recycle move. Frozen Training review compares its submitted training scope using the displayed 88–100% range. Inclusion, roles, reviewed-distinct and recycle decisions remain in their owning workflows; resolution and history are hidden here. Closing this review is not training execution or a change of inclusion.
++
++## Wait for the accepted result and retain partial accounting
++
++After accepting Mark Distinct or a recycle move, Close and Escape wait for the exact result instead of detaching it. Scoped elapsed time and activity explain the wait; a known family total is shown when available. There is no generic Cancel Safely promise for an accepted write, no automatic Close and no automatic retry.
++
++A confirmed saved decision is distinct from an unconfirmed mark outcome. For recycle batches, Confirmed moved counts families whose owning callback returned success; Unconfirmed counts invoked families without a confirmed receipt; Not attempted counts families never invoked. Earlier confirmed results remain valid after a later interruption. Cancellation does not prove that files were unchanged or rolled back. Inspect retained family paths and exact Recycle Bin/recovery records before deliberately trying again.
++
++If result refresh needs attention, known accounting remains retained and resolution stays disabled until a successful fresh search render. A refreshed report is not process-crash recovery. Actual interrupted-family recovery and installed compatibility require their own verified artifacts and evidence; this guide creates no new Undo path.
++
++## Read, save a note and deliberately return
++
++Help or F1 opens this exact guide. Learning Library, Find and Return preserve your review choices. Save Note saves independent Learning notes, not duplicate decisions, image facts or recycle intent.
++
++Unsaved notes, failed note saves or running Help search can refuse a new search, folder chooser, confirmation, history/image handoff or idle Close before its intent or cleanup. Finish or save reading, then deliberately retry. Reading completion does not replay a search, mark or move. If reading opens while a read-only recycle preview completes, a refused confirmation is discarded; deliberately review the plan again.
++
++Reading opened after a write was accepted does not undo it. The known or unconfirmed result still returns; unsettled notes can delay later Close. Save a note independently and inspect the operation result instead of submitting another write to finish reading.
++"""
++
++
+@@ -718,0 +757 @@
++    "duplicate-review": DUPLICATE_REVIEW_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "duplicate-review": "learning:duplicate-review",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "37",
++  "revision": "38",
+@@ -2236,0 +2237,40 @@
++    },
++    {
++      "topic_id": "learning:duplicate-review",
++      "revision": "1",
++      "title": "Review scoped duplicates before marking or recycling",
++      "body": "## Compare scoped evidence before choosing an action\n\nFind Duplicate and Similar Images compares the scope you choose: current Dataset results, selected images, a named library, a tag or an explicitly chosen folder. Check that scope and the similarity range before Find. Exact matches are always included. Similarity is candidate evidence, not a confirmed image fact, proof of interchangeability or permission to delete. A lower range can return more candidates and take longer. Cached fingerprints and badges are not durable reviewed decisions.\n\nChoose a set and compare two current images. Use linked zoom, Fit Both and Show Details to inspect available evidence; unavailable or protected previews do not establish equivalence. Keep advanced scope and evidence choices deliberate. Recheck currentness when evidence changes rather than resolving an old result. Open Image, File Location, Copy Path, Edit Image Data and Organize are separate actions with their own authority; none declares two images identical.\n\n## Keep both, or review an exact recycle plan\n\nKeep is the starting choice. With both images kept, Mark Distinct asks you to confirm a durable reviewed decision for this exact identity/content pair. It hides that pair from future duplicate results. It changes no image pixels, Metadata, Image Knowledge, TXT or location. Cancel is the default and Escape choice in the confirmation. Distinct History reviews recorded marks and removes only a selected mark; it is not image history or the Recycle Bin.\n\nChoose Recycle for an image only after reviewing why another image should be kept. At least one image must remain Keep. Review Recycle Plan prepares an exact complete-family preview; it does not move files. Check the files, destination, source identity and any explicit storage-boundary confirmation before Move to Recycle Bin. Cancel before acceptance submits no move. This guide grants no private-data access or storage-boundary crossing.\n\nThe canonical Recycle Bin operation owns complete-family movement, verification, journal and recovery. No file is permanently deleted by that move. A visible preview, similarity score or past successful version is not proof that an actual move or a usable rollback artifact exists.\n\n## Ordinary search and frozen review have different authority\n\nOrdinary Find uses the selected scope and current range. Read-only search or preview can stop observing while original cleanup finishes; completed fingerprints may remain cached. That does not cancel an already accepted write or prove a rollback.\n\nFrozen Ingest preflight compares the exact submitted incoming images only with explicitly included Dataset libraries. Refresh Frozen Scope keeps that frozen boundary. If its currentness changes, close and run the owning preflight again before a reviewed decision or recycle move. Frozen Training review compares its submitted training scope using the displayed 88–100% range. Inclusion, roles, reviewed-distinct and recycle decisions remain in their owning workflows; resolution and history are hidden here. Closing this review is not training execution or a change of inclusion.\n\n## Wait for the accepted result and retain partial accounting\n\nAfter accepting Mark Distinct or a recycle move, Close and Escape wait for the exact result instead of detaching it. Scoped elapsed time and activity explain the wait; a known family total is shown when available. There is no generic Cancel Safely promise for an accepted write, no automatic Close and no automatic retry.\n\nA confirmed saved decision is distinct from an unconfirmed mark outcome. For recycle batches, Confirmed moved counts families whose owning callback returned success; Unconfirmed counts invoked families without a confirmed receipt; Not attempted counts families never invoked. Earlier confirmed results remain valid after a later interruption. Cancellation does not prove that files were unchanged or rolled back. Inspect retained family paths and exact Recycle Bin/recovery records before deliberately trying again.\n\nIf result refresh needs attention, known accounting remains retained and resolution stays disabled until a successful fresh search render. A refreshed report is not process-crash recovery. Actual interrupted-family recovery and installed compatibility require their own verified artifacts and evidence; this guide creates no new Undo path.\n\n## Read, save a note and deliberately return\n\nHelp or F1 opens this exact guide. Learning Library, Find and Return preserve your review choices. Save Note saves independent Learning notes, not duplicate decisions, image facts or recycle intent.\n\nUnsaved notes, failed note saves or running Help search can refuse a new search, folder chooser, confirmation, history/image handoff or idle Close before its intent or cleanup. Finish or save reading, then deliberately retry. Reading completion does not replay a search, mark or move. If reading opens while a read-only recycle preview completes, a refused confirmation is discarded; deliberately review the plan again.\n\nReading opened after a write was accepted does not undo it. The known or unconfirmed result still returns; unsettled notes can delay later Close. Save a note independently and inspect the operation result instead of submitting another write to finish reading.\n",
++      "kind": "decision-guide",
++      "source": "qt_app/duplicate_finder_dialog.py::DuplicateFinderDialog; core/duplicate_finder.py; core/recycle_bin.py",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
++      "as_of": "2026-10-30",
++      "synonyms": [
++        "Find Duplicate and Similar Images",
++        "Mark Distinct",
++        "Review Recycle Plan",
++        "Refresh Frozen Scope",
++        "Confirmed moved",
++        "Not attempted"
++      ],
++      "tags": [
++        "knowledge",
++        "safety",
++        "recovery"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-30"
++        ]
++      ],
++      "links": [
++        "learning:distinct-history",
++        "learning:image-workflow",
++        "learning:recovery"
++      ],
++      "contexts": [
++        "duplicate-review"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 58
++    assert len(content.articles) == 59
+--- a/tests/test_learning_feedback_report_ui.py
++++ b/tests/test_learning_feedback_report_ui.py
+@@ -53 +53 @@
+-    assert len(d['topics'])==58 and d['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert len(d['topics'])==59 and d['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
+--- a/tests/test_learning_feedback_archive_ui.py
++++ b/tests/test_learning_feedback_archive_ui.py
+@@ -67 +67 @@
+-    assert len(cohort['topics'])==58 and cohort['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert len(cohort['topics'])==59 and cohort['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
+--- a/tests/test_learning_component_management_ui.py
++++ b/tests/test_learning_component_management_ui.py
+@@ -72 +72 @@
+-    assert len(j['topics'])==58 and j['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert len(j['topics'])==59 and j['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
+--- a/tests/test_learning_category_base_discovery_ui.py
++++ b/tests/test_learning_category_base_discovery_ui.py
+@@ -53 +53 @@
+-    assert len(j['topics'])==58 and j['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert len(j['topics'])==59 and j['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
+--- a/tests/test_learning_character_tag_links_ui.py
++++ b/tests/test_learning_character_tag_links_ui.py
+@@ -111 +111 @@
+-    assert len(j['topics'])==58 and j['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert len(j['topics'])==59 and j['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
+--- a/tests/test_learning_command_search_ui.py
++++ b/tests/test_learning_command_search_ui.py
+@@ -39 +39 @@
+-    assert len(d['topics'])==58 and d['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert len(d['topics'])==59 and d['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
+--- a/tests/test_learning_collections_ui.py
++++ b/tests/test_learning_collections_ui.py
+@@ -48 +48 @@
+-    assert len(data['topics'])==58 and data['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert len(data['topics'])==59 and data['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
+--- a/tests/test_learning_conflict_review_ui.py
++++ b/tests/test_learning_conflict_review_ui.py
+@@ -80 +80 @@
+-    assert len(d['topics'])==58 and d['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert len(d['topics'])==59 and d['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
+--- a/tests/test_learning_conflict_authoring_ui.py
++++ b/tests/test_learning_conflict_authoring_ui.py
+@@ -28 +28 @@
+-    assert len(d['topics'])==58 and d['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert len(d['topics'])==59 and d['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
+--- a/tests/test_learning_remembered_exceptions_ui.py
++++ b/tests/test_learning_remembered_exceptions_ui.py
+@@ -41 +41 @@
+-    assert len(d['topics'])==58 and d['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert len(d['topics'])==59 and d['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
+--- a/tests/test_learning_image_tag_maintenance_ui.py
++++ b/tests/test_learning_image_tag_maintenance_ui.py
+@@ -24 +24 @@
+-    assert len(d['topics'])==58 and d['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert len(d['topics'])==59 and d['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
+--- a/tests/test_learning_training_txt_profile_ui.py
++++ b/tests/test_learning_training_txt_profile_ui.py
+@@ -81 +81 @@
+-    assert len(cohort['topics'])==58 and cohort['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert len(cohort['topics'])==59 and cohort['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
+--- a/tests/test_learning_projection_batch_ui.py
++++ b/tests/test_learning_projection_batch_ui.py
+@@ -50 +50 @@
+-    assert len(cohort['topics'])==58 and cohort['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert len(cohort['topics'])==59 and cohort['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
+--- a/tests/test_learning_default_overrides_ui.py
++++ b/tests/test_learning_default_overrides_ui.py
+@@ -69 +69 @@
+-    assert len(cohort['topics'])==58 and cohort['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert len(cohort['topics'])==59 and cohort['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
+--- a/tests/test_learning_wd_setup_choice_ui.py
++++ b/tests/test_learning_wd_setup_choice_ui.py
+@@ -68 +68 @@
+-    assert len(cohort['topics'])==58 and cohort['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert len(cohort['topics'])==59 and cohort['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
+--- a/tests/test_learning_related_updates_ui.py
++++ b/tests/test_learning_related_updates_ui.py
+@@ -65 +65 @@
+-    assert len(c['topics'])==58 and c['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert len(c['topics'])==59 and c['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
+--- a/tests/test_learning_distinct_history_ui.py
++++ b/tests/test_learning_distinct_history_ui.py
+@@ -40 +40 @@
+-    assert len(c['topics'])==58 and c['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert len(c['topics'])==59 and c['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
+--- /dev/null
++++ b/tests/test_learning_duplicate_review_ui.py
+@@ -0,0 +1,149 @@
++"""Generated duplicate-review Help/reading boundaries;no actual scans or image writes."""
++from pathlib import Path
++from threading import Event
++from types import SimpleNamespace as NS
++import json
++import pytest
++from PySide6.QtCore import Qt,QTimer
++from PySide6.QtGui import QShortcut
++from PySide6.QtTest import QTest
++from PySide6.QtWidgets import QApplication,QDialog,QMessageBox,QPushButton
++from shiboken6 import isValid
++import test_duplicate_review_write_custody_ui as custody
++import qt_app.duplicate_finder_dialog as ui
++from test_learning_focused_help_ui import library,wait_for,capture
++from test_learning_rule_intent_ui import reading
++from test_learning_distinct_history_ui import Reading
++
++
++@pytest.fixture
++def owner(qt_test_scope,monkeypatch):
++    o=custody.make(qt_test_scope,monkeypatch)
++    try:yield o
++    finally:
++        o.release.set();assert o.manager.shutdown(wait=True,timeout=2)
++        for c in o.d.findChildren(Reading):c.refuse=False;c.close()
++        if isValid(o.d):o.d._settle_learning_reading()
++        custody.cleanup(o)
++
++
++def state(o):
++    d=o.d
++    return (d.scope.currentData(),d._folder,d.left_choice.currentData(),d.right_choice.currentData(),tuple(d._selected),tuple(o.attempts),tuple(o.changed),tuple(o.finished))
++
++
++def test_exact_duplicate_review_topic_and_context():
++    from qt_app.help_content import SECTION_HELP
++    from qt_app.learning_help_search import LEARNING_CONTEXT_TOPICS
++    c=json.loads(Path('resources/learning/bundled_topics.json').read_bytes());t=next(t for t in c['topics'] if t['topic_id']=='learning:duplicate-review')
++    assert len(c['topics'])==59 and c['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert t['body']==SECTION_HELP['duplicate-review'] and LEARNING_CONTEXT_TOPICS['duplicate-review']==t['topic_id']
++    assert set(t['links'])<={x['topic_id'] for x in c['topics']}
++    for term in ['candidate evidence','Cancel is the default','Frozen Training','Not attempted','does not prove','does not replay','Save Note','complete-family']:
++        assert term in t['body'],term
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_visible_duplicate_f1_library_find_return(owner,library,theme):
++    from qt_app.theme import apply_theme
++    o=owner;d=o.d;apply_theme(o.scope.app,theme,False);before=state(o)
++    assert sum(x.key().toString()=='F1' for x in d.findChildren(QShortcut))==1
++    capture(d,theme+'-duplicate-guide','01_review_entry');d.activateWindow();d.scope.setFocus();wait_for(d.scope.hasFocus);QTest.keyClick(d.scope,Qt.Key_F1);wait_for(lambda:d.help_button._help_dialog is not None);g=d.help_button._help_dialog;capture(g,theme+'-duplicate-guide','02_exact_guide')
++    QTest.mouseClick(next(b for b in g.findChildren(QPushButton) if b.accessibleName()=='Open offline Learning Library'),Qt.LeftButton);wait_for(lambda:library[1] and library[1][-1]._task is None and library[1][-1]._reader is not None);l=library[1][-1];assert l._context=='duplicate-review';r=l._reader
++    QTest.keyClick(r.guide,Qt.Key_F,Qt.ControlModifier);QTest.keyClicks(r.find_text,'Not attempted');QTest.keyClick(r.find_text,Qt.Key_Return);assert 'Match ' in r.find_status.text();capture(r,theme+'-duplicate-guide','03_find_accounting')
++    QTest.mouseClick(next(b for b in r.findChildren(QPushButton) if b.accessibleName()=='Return to Learning Library'),Qt.LeftButton);l.close();g.close();assert state(o)==before;capture(d,theme+'-duplicate-guide','04_same_review')
++
++
++@pytest.mark.parametrize('marker',['collectigenLearningLibraryOwner','collectigenLearningSearchOwner'])
++@pytest.mark.parametrize('route',['search','folder','resolve','mark','preview','apply','history','menu','cancel','reject','done','close','escape'])
++def test_reading_refuses_before_intent_handoff_cleanup(owner,monkeypatch,marker,route):
++    o=owner;d=o.d;before=state(o);c=Reading(d,marker);effects=[]
++    monkeypatch.setattr(ui.QFileDialog,'getExistingDirectory',lambda *a:effects.append('folder') or '')
++    d._restore_task=NS(cancel=lambda:effects.append('restore'));d._details_task=NS(cancel=lambda:effects.append('details'));d._preview_tasks=[NS(cancel=lambda:effects.append('preview'),is_finished=lambda:False)]
++    actions={'search':d.start_search,'folder':d._choose_folder,'resolve':d._resolve_current_choices,'mark':d._mark_distinct,'preview':d._preview_recycle,'apply':lambda:d._apply_recycle(((o.second,NS()),),False),'history':d._open_distinct_history,'menu':lambda:d._image_menu('left'),'cancel':d.cancel_work,'reject':d.reject,'done':lambda:d.done(QDialog.Rejected),'close':d.close,'escape':lambda:QTest.keyClick(d,Qt.Key_Escape)}
++    actions[route]();assert d.isVisible() and c.isVisible() and d._task is None and not effects and not o.warnings and state(o)==before
++    c.refuse=False;c.close();QTest.qWait(25);assert not effects and not o.attempts and not o.finished
++    d._restore_task=None;d._details_task=None;d._preview_tasks=[]
++
++
++@pytest.mark.parametrize('name',['Edit Image Data…','Organize…','Open Image','Open File Location','Copy File Path'])
++def test_menu_activation_rechecks_reading(owner,monkeypatch,name):
++    o=owner;d=o.d;effects=[];menu=d._image_menu('left');assert menu is not None
++    d.edit_requested.connect(lambda p:effects.append(('edit',p)));d.organize_requested.connect(lambda p:effects.append(('organize',p)))
++    monkeypatch.setattr(ui.QDesktopServices,'openUrl',lambda url:effects.append(('open',url.toString())))
++    c=Reading(d,'collectigenLearningLibraryOwner');QApplication.clipboard().setText('Generated unchanged clipboard')
++    action=next(a for a in menu.actions() if a.text()==name);action.trigger();assert not effects and QApplication.clipboard().text()=='Generated unchanged clipboard'
++    c.refuse=False;c.close();QTest.qWait(20);assert not effects
++    action.trigger()
++    if name=='Copy File Path':assert QApplication.clipboard().text()==str(o.first.path)
++    else:assert len(effects)==1
++    menu.close()
++
++
++@pytest.mark.parametrize('mode',['','training','preflight'])
++def test_modes_retain_exact_help_and_resolution_authority(qt_test_scope,monkeypatch,mode):
++    o=custody.make(qt_test_scope,monkeypatch,mode)
++    try:
++        assert o.d.training_mode==(mode=='training')
++        assert o.d.resolve.isHidden()==(mode=='training') and o.d.history.isHidden()==(mode=='training')
++        assert o.d.scope.isEnabled()==(mode=='')
++        QTest.mouseClick(o.d.help_button,Qt.LeftButton);assert o.d.help_button._help_dialog is not None and not o.attempts
++    finally:
++        o.d._settle_learning_reading();custody.cleanup(o)
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_real_note_refusal_then_deliberate_mark(owner,library,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    o=owner;d=o.d;apply_theme(o.scope.app,theme,False);g,l=reading(d,library);l._reader.close();l.note.setPlainText('Generated duplicate-review note');monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel);capture(l,theme+'-duplicate-note','01_unsaved_note')
++    QTest.mouseClick(d.resolve,Qt.LeftButton);assert not o.attempts and d._task is None
++    QTest.mouseClick(l.save_note_button,Qt.LeftButton);wait_for(lambda:l._task is None and not l._note_dirty());l.close();g.close();QTest.qWait(25);assert not o.attempts
++    custody.start(o);custody.finish(o);assert o.attempts==['mark'] and o.saved==[o.report];capture(d,theme+'-duplicate-note','02_deliberate_mark_result')
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_delayed_help_refuses_write_without_replay(owner,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    import qt_app.learning_help_search as helper
++    from core.learning_help_catalog import help_guide_topics
++    o=owner;d=o.d;apply_theme(o.scope.app,theme,False);monkeypatch.setattr(helper,'bundled_help_topics',lambda:help_guide_topics([('generated:duplicates','Generated duplicates','## Compare\n\nReview.','synthetic:G43B')]))
++    entered,release=Event(),Event()
++    def held(*a,**k):entered.set();assert release.wait(10);assert not k['should_continue']();raise InterruptedError('Generated Help cancellation')
++    monkeypatch.setattr(helper,'search_help_guides',held);QTest.mouseClick(d.help_button,Qt.LeftButton);g=d.help_button._help_dialog;QTest.mouseClick(next(b for b in g.findChildren(QPushButton) if b.accessibleName()=='Search all local Help guides'),Qt.LeftButton);search=g._learning_search_dialog
++    try:
++        QTest.keyClicks(search.query,'duplicates');QTest.keyClick(search.query,Qt.Key_Return);wait_for(entered.is_set);QTest.qWait(1100);assert search.activity.active and 'Elapsed 1' in search.activity_scope.text();capture(search,theme+'-duplicate-search','01_delayed_help')
++        QTest.mouseClick(d.resolve,Qt.LeftButton);assert not o.attempts and d._task is None;release.set();wait_for(lambda:not isValid(search) or not search.isVisible());QTest.qWait(25);assert not o.attempts;g.close()
++        custody.start(o);custody.finish(o);assert o.attempts==['mark'];capture(d,theme+'-duplicate-search','02_deliberate_result_only')
++    finally:
++        release.set()
++        if isValid(search):wait_for(lambda:search._task is None)
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_late_reading_retains_known_write_result(owner,library,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    o=owner;d=o.d;apply_theme(o.scope.app,theme,False);custody.start(o);g,l=reading(d,library);l._reader.close();l.note.setPlainText('Generated note after accepted mark');monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel);capture(l,theme+'-duplicate-late','01_late_note')
++    custody.finish(o);assert o.saved==[o.report];d.close();assert d.isVisible() and not o.finished and o.attempts==['mark']
++    QTest.mouseClick(l.save_note_button,Qt.LeftButton);wait_for(lambda:l._task is None and not l._note_dirty());l.close();g.close();QTest.qWait(25);assert o.saved==[o.report] and o.attempts==['mark'];capture(d,theme+'-duplicate-late','02_known_result_retained');QTest.mouseClick(d.close_button,Qt.LeftButton);assert o.finished==[QDialog.Rejected]
++
++
++def test_defensive_reading_during_mark_confirmation_prevents_submission(owner):
++    o=owner;children=[]
++    def confirm():
++        box=QApplication.activeModalWidget();assert isinstance(box,QMessageBox);children.append(Reading(o.d,'collectigenLearningLibraryOwner'));QTest.mouseClick(next(b for b in box.buttons() if b.text()=='Mark Distinct'),Qt.LeftButton)
++    QTimer.singleShot(0,confirm);QTest.mouseClick(o.d.resolve,Qt.LeftButton);assert not o.attempts and o.d._task is None
++    children[0].refuse=False;children[0].close();QTest.qWait(20);assert not o.attempts
++
++
++def test_folder_return_rechecks_reading_before_path_intent(owner,monkeypatch):
++    o=owner;children=[]
++    def choose(*a):children.append(Reading(o.d,'collectigenLearningLibraryOwner'));return 'generated-folder'
++    monkeypatch.setattr(ui.QFileDialog,'getExistingDirectory',choose);o.d._choose_folder();assert o.d._folder is None
++    children[0].refuse=False;children[0].close();QTest.qWait(20);assert o.d._folder is None
++
++
++def test_preview_completion_refuses_new_confirmation_without_replay(owner):
++    o=owner;d=o.d;c=Reading(d,'collectigenLearningSearchOwner');d._recycle_context=(o.second,)
++    d._recycle_preview_ready((o.first,(),()))
++    assert d._task is None and d._recycle_context is None and not o.attempts and not o.warnings
++    c.refuse=False;c.close();QTest.qWait(20);assert not o.attempts and 'deliberately review' in d.search_status.text()

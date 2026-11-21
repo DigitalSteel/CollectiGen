@@ -1,0 +1,8 @@
+--- a/qt_app/generation_dialog.py
++++ b/qt_app/generation_dialog.py
+@@ -3061 +3061,4 @@
+-                self._refresh_from_plan("Setup applied. Review the source controls, bind exact resources and prepare again before running.")
++                message = ("Setup applied. Review the source controls, bind exact resources and prepare again before running."
++                           if self.runtime_allowed else
++                           "Setup applied. Review the request, then save your draft or export a portable copy.")
++                self._refresh_from_plan(message)

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_second_pass_existence_016",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-17T21:52:00-04:00",
+  "research_source": {
+    "name": "Reviewed current bowtie and neckerchief definitions, public example counts, and Pioneer-uniform context",
+    "version": "reviewed 2026-08-17",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/tag_group%3Aneck_and_neckwear",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages and reviewed public contextual sources"
+  },
+  "selection": {
+    "description": "Resolves the complete eight-name Neckwear existence queue, including the newly identified maintained multicolored-bowtie parent required by the rainbow subtype. Six promptable visible identities become canonical Tags. Deprecated beige neckerchief and silver bowtie remain unshipped and route to supported observable colors.",
+    "effective_tag_count": 13813,
+    "effective_family_count": 1,
+    "ranked_tags": [
+      "beige neckerchief", "camouflage bowtie", "huge bowtie", "multicolored bowtie",
+      "pioneer neckerchief", "rainbow bowtie", "silver bowtie", "see-through bowtie"
+    ],
+    "source_family_cohorts": ["km04_semantic_family_neckwear_001"],
+    "modifier_policy_cohorts": ["km04_high_observation_uncategorized_006"],
+    "missing_tag_additions": [
+      "camouflage bowtie", "huge bowtie", "multicolored bowtie",
+      "pioneer neckerchief", "rainbow bowtie", "see-through bowtie"
+    ],
+    "retirement_candidates": [],
+    "deliberately_unshipped": ["beige neckerchief", "silver bowtie"],
+    "existence_dispositions": [
+      {"candidate":"beige neckerchief","action":"do_not_add","alternatives":["yellow neckerchief","grey neckerchief","brown neckerchief"],"reason":"The maintained page is deprecated, has no active examples, and explicitly routes new annotation to the closest supported visible yellow, grey, or brown neckerchief color.","evidence_url":"https://safebooru.donmai.us/wiki_pages/beige_neckerchief"},
+      {"candidate":"camouflage bowtie","action":"add_canonical","target":"camouflage bowtie","reason":"The maintained definition and six active examples support a bowtie with a visibly recognizable camouflage pattern. The exact composition is sparse but promptable and uses an established reusable pattern value.","evidence_url":"https://safebooru.donmai.us/wiki_pages/camouflage_bowtie"},
+      {"candidate":"huge bowtie","action":"add_canonical","target":"huge bowtie","reason":"The maintained definition and 46 active examples support a bowtie that is markedly larger than an ordinary bowtie while remaining identifiable as neckwear.","evidence_url":"https://safebooru.donmai.us/wiki_pages/huge_bowtie"},
+      {"candidate":"multicolored bowtie","action":"add_canonical","target":"multicolored bowtie","reason":"The maintained definition and roughly 1,300 active examples establish the missing two-or-more-color bowtie parent required to represent arbitrary multicolor designs and the narrower rainbow subtype.","evidence_url":"https://safebooru.donmai.us/wiki_pages/multicolored_bowtie"},
+      {"candidate":"pioneer neckerchief","action":"add_canonical","target":"pioneer neckerchief","reason":"The maintained definition, about 450 active examples, and historical uniform references support the recognizable Pioneer-movement neckerchief identity. Annotation requires contextual uniform or organizational evidence rather than red color alone.","evidence_url":"https://safebooru.donmai.us/wiki_pages/pioneer_neckerchief"},
+      {"candidate":"rainbow bowtie","action":"add_canonical","target":"rainbow bowtie","reason":"The maintained definition and two active examples support the narrow chromatic-order subtype of multicolored bowtie. Although sparse, the visible arrangement is distinct, compositional, and directly useful for generation.","evidence_url":"https://safebooru.donmai.us/wiki_pages/rainbow_bowtie"},
+      {"candidate":"silver bowtie","action":"do_not_add","alternatives":["white bowtie","grey bowtie"],"reason":"The maintained page has no active examples and explicitly routes annotation to white or grey bowtie, avoiding an unstable material-like color guess.","evidence_url":"https://safebooru.donmai.us/wiki_pages/silver_bowtie"},
+      {"candidate":"see-through bowtie","action":"add_canonical","target":"see-through bowtie","reason":"The maintained definition and 22 active examples support a bowtie made primarily from transparent or translucent material as a garment-specific form of see-through clothes.","evidence_url":"https://safebooru.donmai.us/wiki_pages/see-through_bowtie"}
+    ]
+  },
+  "decisions": [
+    {"tag":"camouflage bowtie","id":"camouflage_bowtie","add":true,"aliases":[],"category":"clothing_accessories_neckwear","notes":"A full bowtie worn at the neck has a recognizable camouflage pattern. Irregular green or brown coloring without camouflage structure, camouflage elsewhere on the outfit, a bow choker, and a thin neck ribbon are distinct.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Camouflage Bowtie Wiki and public example review","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/camouflage_bowtie","summary":"The maintained exact definition and six active public examples support the scoped camouflage-pattern bowtie composition."}},
+    {"tag":"huge bowtie","id":"huge_bowtie","add":true,"aliases":[],"category":"clothing_accessories_neckwear","notes":"A bowtie worn at the neck is markedly larger than an ordinary bowtie relative to the wearer or garment. Close-up perspective, a merely prominent normal bowtie, a huge decorative bow elsewhere, and a wide neck ribbon are insufficient.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Huge Bowtie Wiki and public example review","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/huge_bowtie","summary":"The maintained size definition and 46 active public examples support an oversized bowtie identity without equating it to every huge decorative bow."}},
+    {"tag":"multicolored bowtie","id":"multicolored_bowtie","add":true,"aliases":[],"category":"clothing_accessories_neckwear","notes":"One bowtie worn at the neck visibly uses at least two prominent colors. Exactly two colors, ordered rainbow colors, a colored-lighting effect, several separate bowties, and a single-color bowtie with minor trim are narrower or distinct.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Multicolored Bowtie Wiki and public example review","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/multicolored_bowtie","summary":"The maintained definition and roughly 1,300 active public examples establish the missing broad multicolor bowtie identity."}},
+    {"tag":"pioneer neckerchief","id":"pioneer_neckerchief","add":true,"aliases":[],"category":"clothing_accessories_neckwear","notes":"A traditional red triangular neckerchief is recognizably part of a historical or fictional Pioneer youth-movement uniform through supporting uniform, badge, or organizational context. A red neckerchief alone does not establish Pioneer identity, age, ideology, nationality, or school role.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_multi_source_evidence","name":"Pioneer Neckerchief Wiki plus museum uniform context","version":"reviewed 2026-08-17","url":"https://worldhistorycommons.org/thalmann-pioneers-shirt","summary":"The maintained community identity has about 450 active examples, while the museum-backed uniform annotation confirms the red neckerchief as a distinctive Pioneer movement garment and shows why contextual evidence is required."}},
+    {"tag":"rainbow bowtie","id":"rainbow_bowtie","add":true,"aliases":[],"category":"clothing_accessories_neckwear","notes":"A multicolored bowtie arranges several colors in recognizable chromatic or rainbow order. Arbitrary multicolor panels, a smooth gradient, ordinary stripes, an actual rainbow, and rainbow lighting elsewhere are distinct.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Rainbow Bowtie Wiki and public example review","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/rainbow_bowtie","summary":"The maintained chromatic-order definition and two active public examples support a sparse but promptable subtype of multicolored bowtie."}},
+    {"tag":"see-through bowtie","id":"see-through_bowtie","add":true,"aliases":[],"category":"clothing_accessories_neckwear","notes":"A bowtie worn at the neck is made primarily from transparent or translucent material through which underlying shapes or colors remain visible. Cutouts, opaque mesh, glossy fabric, an invisible bowtie, body transparency, and x-ray presentation are distinct.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"See-Through Bowtie Wiki and public example review","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/see-through_bowtie","summary":"The maintained material definition and 22 active public examples support a bowtie-specific see-through-clothes identity."}}
+  ],
+  "relationships": [
+    {"kind":"specificity","source":"camouflage bowtie","targets":["bowtie"],"reason":"The visible camouflage pattern specializes bowtie identity without inferring a camouflage outfit or military context."},
+    {"kind":"specificity","source":"huge bowtie","targets":["bowtie"],"reason":"The relative size threshold specializes bowtie identity without projecting an unscoped size value or generic huge bow."},
+    {"kind":"specificity","source":"multicolored bowtie","targets":["bowtie"],"reason":"Multiple visible colors specialize bowtie identity without emitting detached constituent colors or generic bow facts."},
+    {"kind":"specificity","source":"pioneer neckerchief","targets":["red neckerchief"],"reason":"The maintained Pioneer identity is a context-specific form of the characteristic red neckerchief without inferring wearer age, ideology, or a complete uniform."},
+    {"kind":"specificity","source":"rainbow bowtie","targets":["multicolored bowtie"],"reason":"Recognizable chromatic order narrows the broader multicolored-bowtie identity without implying an actual rainbow."},
+    {"kind":"specificity","source":"see-through bowtie","targets":["bowtie"],"reason":"Transparent or translucent material specializes bowtie identity without changing the garment form."},
+    {"kind":"entailment","source":"see-through bowtie","targets":["see-through clothes"],"reason":"The exact identity necessarily uses the broader garment-specific transparent or translucent clothing construction."}
+  ],
+  "constraints": [],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject":"camouflage bowtie","field":"Automation","candidates":["camouflage jacket","camouflage shirt","military uniform","tactical clothes"],"reason":"A camouflage pattern on one bowtie does not establish camouflage on another garment, military service, or tactical clothing."},
+    {"subject":"huge bowtie","field":"Automation","candidates":["huge bow","large"],"reason":"A bowtie larger than normal does not automatically meet the separate extreme generic-bow threshold or create a detached unscoped size fact."},
+    {"subject":"multicolored bowtie","field":"Automation","candidates":["two-tone bowtie","rainbow bowtie","multicolored bow"],"reason":"Two or more colors do not establish exactly two, chromatic order, or a location-neutral decorative bow identity."},
+    {"subject":"pioneer neckerchief","field":"Automation","candidates":["child","school uniform","military uniform"],"reason":"Recognized garment context does not determine the wearer's age, current school role, or military service."},
+    {"subject":"rainbow bowtie","field":"Automation","candidates":["rainbow","striped bowtie","two-tone bowtie"],"reason":"Chromatic order on one bowtie does not establish an actual spectral arc, stripe geometry, or exactly two colors."},
+    {"subject":"see-through bowtie","field":"Automation","candidates":["see-through body","transparent object","x-ray"],"reason":"Transparent neckwear does not establish body material, a non-clothing object category, or audience-facing interior imaging."}
+  ],
+  "identity_reviews": [
+    {"tags":["camouflage bowtie","camouflage jacket"],"decision":"keep_separate","reason":"The same scoped pattern on a bowtie and jacket remains two different garment identities."},
+    {"tags":["huge bowtie","huge bow"],"decision":"keep_separate","reason":"A neck-worn bowtie larger than normal and an extremely large decorative bow at any location retain different scope and thresholds."},
+    {"tags":["multicolored bowtie","two-tone bowtie"],"decision":"keep_separate","reason":"The broad identity allows any two or more prominent colors, while two-tone requires exactly two main colors."},
+    {"tags":["pioneer neckerchief","red neckerchief"],"decision":"keep_separate","reason":"Pioneer context adds a recognizable organizational garment identity that red color alone does not establish."},
+    {"tags":["rainbow bowtie","multicolored bowtie"],"decision":"keep_separate","reason":"Chromatic order adds useful arrangement specificity beyond arbitrary multiple colors."},
+    {"tags":["see-through bowtie","see-through clothes"],"decision":"keep_separate","reason":"The bowtie subtype preserves exact garment form while the broader transparent-clothing identity covers many garments."}
+  ],
+  "merge_candidates": []
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "resources/learning/bundled_topics.json",
+      "section": "Choose a profile before exporting Training TXT"
+    },
+    {
+      "path": "resources/learning/bundled_topics.json",
+      "section": "Review confirmed facts before synchronizing"
+    },
+    {
+      "path": "resources/learning/bundled_topics.json",
+      "section": "Choose the right field"
+    }
+  ],
+  "source_pins": {
+    "qt_app/learning_library_dialog.py": "7dedba4bc805b5bd2d777cdf7396026045ed32803fdd1aefe609c3bcc6fd456c",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/learning_help_search.py": "dbe813c31b45c5bcc448d9b65931f8dad00f7d996ff97e85d77a05fbecff83f1",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "resources/learning/bundled_topics.json": "221427c1fb1def45e56ec04006eab7cfdf2a5c43c8039328b3f2d88549788355",
+    "tests/test_learning_category_base_discovery_ui.py": "66d08abd0e1d9646c563800ec506e9a20ee171959cbd571de8b8ea7aedaf3648",
+    "tests/test_learning_character_tag_links_ui.py": "09636fb21cbe84735ac8f857162b0a247a382a35d8807073b966b40e40d3932f",
+    "tests/test_learning_collections_ui.py": "095003a8da0ca0518db1eaf0717db10970c9a0c08ed73be81eefcdaadcd2f0ab",
+    "tests/test_learning_command_search_ui.py": "935fb732b0ed45c9f525802e5da25ec259fddab49e2972b0036feffd1006222b",
+    "tests/test_learning_component_management_ui.py": "b88610de86e79fa42bf2ddc0bab3fe5b73f2e42be7f6243edabd4f64271e6b66",
+    "tests/test_learning_conflict_authoring_ui.py": "23f1aef8112ebef363b3d5e742706fb9a08affa33dc5eb599bb6f655e227b31d",
+    "tests/test_learning_conflict_review_ui.py": "e7676ef96a580b4bcd9d8f7775ebb366c46081ef98cbb6bc82abd891e6290678",
+    "tests/test_learning_default_overrides_ui.py": "e1f8e860675374f4e22b69d683720558eec444b2337e2d1408fef1be34c07341",
+    "tests/test_learning_distinct_history_ui.py": "d34f90c382d3f86fe7b96306ef8dfb3c73f4620d1a51aa436507f4e42af3b097",
+    "tests/test_learning_duplicate_review_ui.py": "4524de7e55dda32f839a4f0aa0f99c2d5fd0d6a944abfb5380a5cbabb421a240",
+    "tests/test_learning_feedback_archive_ui.py": "098cec5c65c5b15891e2cff02affc600de8a2de858aeffb4b9a144544e13106f",
+    "tests/test_learning_feedback_report_ui.py": "164d5303190aeb5f1ae83e0314b570e3c26b6f68545b6fbc04873ce93334bf17",
+    "tests/test_learning_gallery_options_ui.py": "000ef0de0273654cc1f5591b87e60027965cd6655df4db1e8d149a167c651053",
+    "tests/test_learning_image_tag_maintenance_ui.py": "aa680af5ca1a8a7cfb2a81844d8260e2e0aa9e0d6b0a61a5fb31cf60dd697757",
+    "tests/test_learning_preflight_ui.py": "0bb63ce7695af0e026d727d5ca4b0ebb903234d888404b44299b369af9ccb21a",
+    "tests/test_learning_projection_batch_ui.py": "1ff1f0f029e8b9b65b9c1fb5f4833ba0de237a7c1fc504d0d3b29630675c7ef3",
+    "tests/test_learning_related_updates_ui.py": "ea622dd6f3fb78f70778a87eef793ee165a5bdd5c6d18f7b9c2e2de102739f29",
+    "tests/test_learning_remembered_exceptions_ui.py": "1392bad632deca58fe7574d2a43b55a90ba74c48e052e487cb5d9b922fbd9f9b",
+    "tests/test_learning_training_profile_manager_ui.py": "fafd35bbf9d5d0fc93a523e29fc483143d31f52ec55f1d03fe3a5863189e9f9b",
+    "tests/test_learning_training_txt_profile_ui.py": "2a3195f86f2c064b61f90c18a76f8361486d078a26a90dceec2b47019ba4f719",
+    "tests/test_learning_wd_setup_choice_ui.py": "ddedfe745f4b1bee8388a436d01734cd1d4e0bbcd0e799da1fafa0515e11b0da",
+    "tests/test_learning_related_topic_repair_ui.py": "4c246537185abfecc968f36a222c62322c7cacbfab8a082c2aab127e46c557a8",
+    ".tmp/lrn-full/g47a/capture.py": "48daed7c161250c2676ad528bf3878af31522db822582d049d134f146fab8082"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "dark-training-txt-profile",
+      "capture_pins": {
+        ".tmp/lrn-full/g47a/visual01/captures/dark-training-txt-profile/01_source_related_choice.png": "67b74923b23fdd8b7dd0eeea41a4ffaa6e23f36814ca1494133a9edb2bce7e8d",
+        ".tmp/lrn-full/g47a/visual01/captures/dark-training-txt-profile/02_resolved_fact_review.png": "541504514dbc8426c32f7c5507213ac87d1078342fdac6426d706083b172b280",
+        ".tmp/lrn-full/g47a/visual01/captures/dark-training-txt-profile/03_failed_note_close_refused.png": "d02d6bbc351b3a6cebbd1107886cac8f059424874b68b908a755f1f423abb506",
+        ".tmp/lrn-full/g47a/visual01/captures/dark-training-txt-profile/04_return_to_source.png": "2286dd668a3a29325e8a64894b761034eac480eae268ca156d53b43cfb01e540"
+      },
+      "captures_inspected": true,
+      "answers": {
+        "purpose": "Read the installed fact-review guide from either profile/sync article.",
+        "terms": "TXT projection and image facts retain separate authority.",
+        "next_action": "Choose Review and save image facts,then Read Related Topic;Previous Topic returns.",
+        "consequences": "Reading history and explicit private notes only; no image writes.",
+        "progress": "Stock asynchronous reading history/note operations;no new delayed phase.",
+        "completion": "Destination article and temporary saved history/note verified.",
+        "recovery": "Failed note stays unsaved;Close cancelled/refused;explicit save/retry does not replay Close.",
+        "primary_action": "Read Related Topic follows the selected named destination.",
+        "action_placement": "Existing stock reader controls; no layout or runtime-code change.",
+        "action_label_outcome": "Existing stock reader controls; no layout or runtime-code change.",
+        "action_reason": "Existing stock reader controls; no layout or runtime-code change.",
+        "secondary_distinction": "Existing stock reader controls; no layout or runtime-code change.",
+        "keyboard_scaling": "Existing stock reader controls; no layout or runtime-code change.",
+        "visual_clutter": "Same mature reader as before:related choice immediately above Return/Close;Library note panel is dense and preview short,existing UI-06/full-H limit."
+      },
+      "verdict": "partial",
+      "confusions": [
+        "Full entry/package/novice acceptance unqualified;shared Library density and short preview remain existing UI-06/full-H limits."
+      ],
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "first_run_semantics": "Select the installed fact-review destination,read it,save independent note deliberately and use Previous Topic. Source component only;not independent novice evidence."
+    },
+    {
+      "name": "dark-projection-batch",
+      "capture_pins": {
+        ".tmp/lrn-full/g47a/visual01/captures/dark-projection-batch/01_source_related_choice.png": "7fc3d08495aac6910f84ba3973acca17dea4c23365a9b7fede910ea36eedabf8",
+        ".tmp/lrn-full/g47a/visual01/captures/dark-projection-batch/02_resolved_fact_review.png": "541504514dbc8426c32f7c5507213ac87d1078342fdac6426d706083b172b280",
+        ".tmp/lrn-full/g47a/visual01/captures/dark-projection-batch/03_failed_note_close_refused.png": "d02d6bbc351b3a6cebbd1107886cac8f059424874b68b908a755f1f423abb506",
+        ".tmp/lrn-full/g47a/visual01/captures/dark-projection-batch/04_return_to_source.png": "9324059cd902e825e48988e3e6cf848aa0749434a3e02f5b176ed3038aeed3ab"
+      },
+      "captures_inspected": true,
+      "answers": {
+        "purpose": "Read the installed fact-review guide from either profile/sync article.",
+        "terms": "TXT projection and image facts retain separate authority.",
+        "next_action": "Choose Review and save image facts,then Read Related Topic;Previous Topic returns.",
+        "consequences": "Reading history and explicit private notes only; no image writes.",
+        "progress": "Stock asynchronous reading history/note operations;no new delayed phase.",
+        "completion": "Destination article and temporary saved history/note verified.",
+        "recovery": "Failed note stays unsaved;Close cancelled/refused;explicit save/retry does not replay Close.",
+        "primary_action": "Read Related Topic follows the selected named destination.",
+        "action_placement": "Existing stock reader controls; no layout or runtime-code change.",
+        "action_label_outcome": "Existing stock reader controls; no layout or runtime-code change.",
+        "action_reason": "Existing stock reader controls; no layout or runtime-code change.",
+        "secondary_distinction": "Existing stock reader controls; no layout or runtime-code change.",
+        "keyboard_scaling": "Existing stock reader controls; no layout or runtime-code change.",
+        "visual_clutter": "Same mature reader as before:related choice immediately above Return/Close;Library note panel is dense and preview short,existing UI-06/full-H limit."
+      },
+      "verdict": "partial",
+      "confusions": [
+        "Full entry/package/novice acceptance unqualified;shared Library density and short preview remain existing UI-06/full-H limits."
+      ],
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "first_run_semantics": "Select the installed fact-review destination,read it,save independent note deliberately and use Previous Topic. Source component only;not independent novice evidence."
+    },
+    {
+      "name": "light-training-txt-profile",
+      "capture_pins": {
+        ".tmp/lrn-full/g47a/visual01/captures/light-training-txt-profile/01_source_related_choice.png": "0ae402aec9a7b35dc2b962239518359565344d6b93103c2667c4bf9a585f8fd2",
+        ".tmp/lrn-full/g47a/visual01/captures/light-training-txt-profile/02_resolved_fact_review.png": "4f60c3b0df918f5dbaa1d17b1d7e1a8d758a95cf9515ee5372da68cd30335828",
+        ".tmp/lrn-full/g47a/visual01/captures/light-training-txt-profile/03_failed_note_close_refused.png": "1e36c3c989cf233f293e65e22882ba02220f2be5b00fb3a145a71cf10f9b8ad2",
+        ".tmp/lrn-full/g47a/visual01/captures/light-training-txt-profile/04_return_to_source.png": "3fe48c635a58ce3c45b43fb1eecb7447de19170c4b4369ffe416dc63129e70b9"
+      },
+      "captures_inspected": true,
+      "answers": {
+        "purpose": "Read the installed fact-review guide from either profile/sync article.",
+        "terms": "TXT projection and image facts retain separate authority.",
+        "next_action": "Choose Review and save image facts,then Read Related Topic;Previous Topic returns.",
+        "consequences": "Reading history and explicit private notes only; no image writes.",
+        "progress": "Stock asynchronous reading history/note operations;no new delayed phase.",
+        "completion": "Destination article and temporary saved history/note verified.",
+        "recovery": "Failed note stays unsaved;Close cancelled/refused;explicit save/retry does not replay Close.",
+        "primary_action": "Read Related Topic follows the selected named destination.",
+        "action_placement": "Existing stock reader controls; no layout or runtime-code change.",
+        "action_label_outcome": "Existing stock reader controls; no layout or runtime-code change.",
+        "action_reason": "Existing stock reader controls; no layout or runtime-code change.",
+        "secondary_distinction": "Existing stock reader controls; no layout or runtime-code change.",
+        "keyboard_scaling": "Existing stock reader controls; no layout or runtime-code change.",
+        "visual_clutter": "Same mature reader as before:related choice immediately above Return/Close;Library note panel is dense and preview short,existing UI-06/full-H limit."
+      },
+      "verdict": "partial",
+      "confusions": [
+        "Full entry/package/novice acceptance unqualified;shared Library density and short preview remain existing UI-06/full-H limits."
+      ],
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "first_run_semantics": "Select the installed fact-review destination,read it,save independent note deliberately and use Previous Topic. Source component only;not independent novice evidence."
+    },
+    {
+      "name": "light-projection-batch",
+      "capture_pins": {
+        ".tmp/lrn-full/g47a/visual01/captures/light-projection-batch/01_source_related_choice.png": "4922fbd138d7500dc7e0ca344c0b27cb4e1f98f5f2f541d87d36156c3c50b10f",
+        ".tmp/lrn-full/g47a/visual01/captures/light-projection-batch/02_resolved_fact_review.png": "4f60c3b0df918f5dbaa1d17b1d7e1a8d758a95cf9515ee5372da68cd30335828",
+        ".tmp/lrn-full/g47a/visual01/captures/light-projection-batch/03_failed_note_close_refused.png": "1e36c3c989cf233f293e65e22882ba02220f2be5b00fb3a145a71cf10f9b8ad2",
+        ".tmp/lrn-full/g47a/visual01/captures/light-projection-batch/04_return_to_source.png": "6e76cf7eac034fa9a9c890fb85be2de266d5c62d1de97d6184473182190693e2"
+      },
+      "captures_inspected": true,
+      "answers": {
+        "purpose": "Read the installed fact-review guide from either profile/sync article.",
+        "terms": "TXT projection and image facts retain separate authority.",
+        "next_action": "Choose Review and save image facts,then Read Related Topic;Previous Topic returns.",
+        "consequences": "Reading history and explicit private notes only; no image writes.",
+        "progress": "Stock asynchronous reading history/note operations;no new delayed phase.",
+        "completion": "Destination article and temporary saved history/note verified.",
+        "recovery": "Failed note stays unsaved;Close cancelled/refused;explicit save/retry does not replay Close.",
+        "primary_action": "Read Related Topic follows the selected named destination.",
+        "action_placement": "Existing stock reader controls; no layout or runtime-code change.",
+        "action_label_outcome": "Existing stock reader controls; no layout or runtime-code change.",
+        "action_reason": "Existing stock reader controls; no layout or runtime-code change.",
+        "secondary_distinction": "Existing stock reader controls; no layout or runtime-code change.",
+        "keyboard_scaling": "Existing stock reader controls; no layout or runtime-code change.",
+        "visual_clutter": "Same mature reader as before:related choice immediately above Return/Close;Library note panel is dense and preview short,existing UI-06/full-H limit."
+      },
+      "verdict": "partial",
+      "confusions": [
+        "Full entry/package/novice acceptance unqualified;shared Library density and short preview remain existing UI-06/full-H limits."
+      ],
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "first_run_semantics": "Select the installed fact-review destination,read it,save independent note deliberately and use Previous Topic. Source component only;not independent novice evidence."
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "No new delayed operation;unchanged canonical reading-history and note workers used;full search/cancellation qualification not repeated.",
+  "untested_states": [
+    "Full original application entry",
+    "Native/package/global recovery/accessibility/independent novice"
+  ],
+  "retained_files": {
+    ".tmp/lrn-full/g47a/frozen.json": "62a56192c8ca71e002e665f604fcd1cdc05b4bdd56f29b6c7c7d7bd5db31113c",
+    ".tmp/lrn-full/g47a/focused-02.xml": "df9627a01561b7f2647f599f4288b4292e1221d9ac7f384d877b956df8843f6a",
+    ".tmp/lrn-full/g47a/recovery.json": "b452ffe3e76d7bad0bcb07faa976d2538ae18085af6b29b3c8e779861d36d14b",
+    ".tmp/lrn-full/g47a/visual01/RESULT.json": "0de429b829d8eb941ed39d02adaae2d38e1a68a98902e760676ee9d13579ed11"
+  },
+  "unique_focused_cases": 53,
+  "execution_pins": {
+    ".tmp/lrn-full/g47a/execution.json": "963445a9b96ef4cc565ff41f4c48fe64bb7c242c002accde3cbfa241e185f3b4"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "Two corrected routes qualify at source component level;full journey remains partial. Draft retention and Close refusal preserved; no newly observed in-scope layout defect.",
+    "report_pins": {
+      ".tmp/lrn-full/g47a/visual01/RESULT.json": "0de429b829d8eb941ed39d02adaae2d38e1a68a98902e760676ee9d13579ed11"
+    },
+    "reviewed_pins_sha256": "4c765525dee7852e48dc4e8af868c7535a89cbaf85809b5c63daa641b44a26b2"
+  }
+}

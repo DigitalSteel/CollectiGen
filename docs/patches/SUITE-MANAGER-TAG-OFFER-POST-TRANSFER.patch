@@ -1,0 +1,8 @@
+--- a/core/tag_default_acquisition.py
++++ b/core/tag_default_acquisition.py
+@@ -145,4 +145,5 @@
+         self._check(baseline, should_cancel)
+         if type(acquired) is not AcquiredComponent or acquired.offer is not offer:
+             raise ValueError("Original acquired Tag data artifact required")
++        self.acquisition.revalidate_offer(offer, should_cancel=should_cancel, refresh_listing=True)
+         return AcquiredTagDefault(baseline, acquired)

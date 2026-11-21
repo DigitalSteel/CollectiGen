@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "journey_id": "duplicate-review-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "qt_app/duplicate_finder_dialog.py": "1f06a58e5b177dc9bf7788cfa1e0a969fd74c058690679e6d26ef7b5461f214e",
+    "qt_app/help_content.py": "e0f8ee117f56c271c8e64fe1ebda4e752ecd1129abab63b4750ce9e6571e48d7",
+    "qt_app/learning_help_search.py": "47897642517433bdb7cf347baa5ac95ae8961f2646103887dbf28d2f198b3e8d",
+    "resources/learning/bundled_topics.json": "6060c2b23fb1e01f9876c91efdabd73b15a74b4f76729638adca0fe85f916f20",
+    "tests/test_learning_library.py": "8d110e95100df321387f7be4841e0a20fba40fe147ccdc67f87191a1eba89e37",
+    "tests/test_learning_feedback_report_ui.py": "935024a59003cb62069d51771918732ff4291b78de3d11a55b98c848e7cfe3bb",
+    "tests/test_learning_feedback_archive_ui.py": "4bff1a16458d26d181013cb783a6a4d6b357150645376424ea9e9929ac04a86b",
+    "tests/test_learning_component_management_ui.py": "bed3064fadd75debf99a0898dbcfc0d03e88430535076cdf5190f906139c0fe6",
+    "tests/test_learning_category_base_discovery_ui.py": "2a4b96bc71ae53d08e1a825cfa6845f59ec7056c3543d8ba7fedd77f62fe4ae8",
+    "tests/test_learning_character_tag_links_ui.py": "80300e5b2012f6c2b5191ff1b08063fe9b827a40392b5d817eae8b8f7c238fb0",
+    "tests/test_learning_command_search_ui.py": "61c94529fc83bbcd86a93e8c434c6218179369e12460fd134de3d90350d8807d",
+    "tests/test_learning_collections_ui.py": "edd1fc687b38e483d42c6d71a5448fb21fc8dfaef21a119c07e307f97069c9fa",
+    "tests/test_learning_conflict_review_ui.py": "af2fef70416a83a3817efdd230869975fc7467f4a8a95c47dc546c171421ce2e",
+    "tests/test_learning_conflict_authoring_ui.py": "266652ce531b85ef03bbe040c6b7804c977ee8da91dd259738501e64eb77b192",
+    "tests/test_learning_remembered_exceptions_ui.py": "62a6398fefc77a821aa24f2af42f6e4392585ce6ae511cb7eba4d172bccca6dc",
+    "tests/test_learning_image_tag_maintenance_ui.py": "c4d0fb489120a1db94766f598b748e7d248fe6d9fd43024ccce74423aad34e13",
+    "tests/test_learning_training_txt_profile_ui.py": "afc0da6f2b2e6e54878f1fd240814d2fb4652f5477a88a457597bc5bb2467c31",
+    "tests/test_learning_projection_batch_ui.py": "f1ec121ea17980b2ff473d4aaa906a3ee803c33286b680894a649c2c307977a9",
+    "tests/test_learning_default_overrides_ui.py": "969a369c7c9199755f92c2369c602bbf20f41d4c4e9535698a17cd8cef7bc4ed",
+    "tests/test_learning_wd_setup_choice_ui.py": "52f3d3c53eb8a96b14132cd7f27033ab27057a41309bb1d54252a6eb05126b41",
+    "tests/test_learning_related_updates_ui.py": "3e9cca22e0218e1b62bd3fd7cae42a8bbb0cc6eff21c15a518ba2ee038b8355b",
+    "tests/test_learning_distinct_history_ui.py": "253d23235a2e6931b403377c3478b656acebb81b3890d8400dedbaaf5c42abca",
+    "tests/test_learning_duplicate_review_ui.py": "723cf20f4c270a5a6a66efd7bfe0888101d9c4f3d13f1ea5f491e073829843ef",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "tests/test_duplicate_finder_ui.py": "7ef4081011152d6c45da998c645149485f6d39a90a34e2bf91b2cfb7f1e6cfc3",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/LEARNING_DISTINCT_HISTORY_GUIDANCE.md": "060e347892b1f041f1c71f096c35feff70c22fb1097c972621203d60fb066f2b",
+    "core/recycle_bin.py": "4d188f14d4fdd054f98b9a98923e6e0bded503d5bf17134a63dc6f45f6b8a1a0",
+    "core/verified_transfer.py": "e55284db266b036bc4ef5da1bbdea5cc8260ce15b379011890253c9c540ed08c",
+    "core/review_safe_batch.py": "ae12b4b536441adef17c05602a4fda17f35afdff47bdd86d4b7b6363af4beba2",
+    "qt_app/recycle_bin_dialog.py": "9f16b0af703cad03965ef9b29b298849b2e7df6c6e018a8de07a2b13f3fb5ed7",
+    "docs/LEARNING_DUPLICATE_PARTIAL_RECEIPT_EVALUATION.md": "967365d22ad956b683eed34d33c0e13d02a038063c4a177eda39d2358d5a1847",
+    "core/duplicate_recycle_batch.py": "85edcc1e1dcbeac376f8f42b19590cfcd2ece2e9de820103f486fc306a0128bb",
+    "tests/test_duplicate_review_write_custody_ui.py": "9da6033edb6143b4f3312746103ec4687efb8d7b1f970d2bce3427f4a11fe413",
+    "tests/test_duplicate_recycle_accounting_ui.py": "616947b5d0af07da553c25c6e961d02578f2d974368fe1fcf00e1c8880ee8640",
+    "tests/test_duplicate_recycle_batch.py": "67ab2d5642e6b590d312c35d0a89ecc779b5a2e0c61a0f350f44e410bcc02bc9",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    ".tmp/lrn-full/g43b/capture.py": "3b708e7526d03848434b4e5e6697bd1fe2922e304bcf8470997b94b2a97aad5f"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G43B-integration.patch": "5056b349ca83651e0dfecf7800432213cb0b1bf82d7de2bc604446e813427ad9"
+  },
+  "states": [
+    {
+      "name": "dark-duplicate-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g43b/visual01/captures/dark-duplicate-guide/01_review_entry.png": "2a91fa0bb4a3ca9f7d47d43d9e92d7ecb1986204af8b9e1831feb1e1f2e9c10d",
+        ".tmp/lrn-full/g43b/visual01/captures/dark-duplicate-guide/02_exact_guide.png": "19675bb2a2b490259b8f4842c92f24bd6d8182dd69af64bd73b1d54759fa4622",
+        ".tmp/lrn-full/g43b/visual01/captures/dark-duplicate-guide/03_find_accounting.png": "9f2b7163eb7216c069ce30e822f65fb089852cbf9ebf682b50d2d0e183a33167",
+        ".tmp/lrn-full/g43b/visual01/captures/dark-duplicate-guide/04_same_review.png": "2a91fa0bb4a3ca9f7d47d43d9e92d7ecb1986204af8b9e1831feb1e1f2e9c10d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand scoped duplicate evidence before an explicit mark or complete-family recycle choice.",
+        "terms": "Candidate similarity versus facts;durable marks versus fingerprints;preview versus move;known/unconfirmed/unattempted;ordinary versus frozen modes;independent notes.",
+        "next_action": "Choose scope/pair;Help or F1,Library/Find/Return;save reading then deliberately choose an action.",
+        "consequences": "Reading refusal precedes scope-dependent dispatch,folder intent,confirmation,task,image/history handoff and idle cleanup/result;no replay.",
+        "progress": "Delayed Help shows scope,elapsed1s,unknown total and moving activity;search cancellation physically settles.",
+        "completion": "Return preserves review choices;accepted generated mark result retained even after late note reading.",
+        "recovery": "Save independent note then deliberate retry;refused preview confirmation discarded;no actual user-file or process recovery claim.",
+        "primary_action": "Find/resolve stay in original homes;Help secondary beside Close.",
+        "action_placement": "Existing fixed footer/shared guide/Library controls retained.",
+        "action_label_outcome": "Guide distinguishes Mark Distinct,Review Recycle Plan and Move to Recycle Bin.",
+        "action_reason": "Candidate evidence does not authorize deletion;current scope and exact result authority remain explicit.",
+        "secondary_distinction": "History,image handoffs and notes are separate decisions.",
+        "keyboard_scaling": "F1/CtrlF/Return/Escape plus dark/light Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "One secondary Help;expert scope/evidence controls preserved. Manual empty-group fixtures are not full first-run review."
+      },
+      "first_run_semantics": "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed."
+      ]
+    },
+    {
+      "name": "dark-duplicate-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g43b/visual01/captures/dark-duplicate-note/01_unsaved_note.png": "7fea18b42310f4201b3f0553a8d3b34e7bdc8badd14bae3020f98babc8ef5ae1",
+        ".tmp/lrn-full/g43b/visual01/captures/dark-duplicate-note/02_deliberate_mark_result.png": "5b201dfd7140dfa602b6c7a68390826540ff10b27027145de03d1e42d996a856"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand scoped duplicate evidence before an explicit mark or complete-family recycle choice.",
+        "terms": "Candidate similarity versus facts;durable marks versus fingerprints;preview versus move;known/unconfirmed/unattempted;ordinary versus frozen modes;independent notes.",
+        "next_action": "Choose scope/pair;Help or F1,Library/Find/Return;save reading then deliberately choose an action.",
+        "consequences": "Reading refusal precedes scope-dependent dispatch,folder intent,confirmation,task,image/history handoff and idle cleanup/result;no replay.",
+        "progress": "Delayed Help shows scope,elapsed1s,unknown total and moving activity;search cancellation physically settles.",
+        "completion": "Return preserves review choices;accepted generated mark result retained even after late note reading.",
+        "recovery": "Save independent note then deliberate retry;refused preview confirmation discarded;no actual user-file or process recovery claim.",
+        "primary_action": "Find/resolve stay in original homes;Help secondary beside Close.",
+        "action_placement": "Existing fixed footer/shared guide/Library controls retained.",
+        "action_label_outcome": "Guide distinguishes Mark Distinct,Review Recycle Plan and Move to Recycle Bin.",
+        "action_reason": "Candidate evidence does not authorize deletion;current scope and exact result authority remain explicit.",
+        "secondary_distinction": "History,image handoffs and notes are separate decisions.",
+        "keyboard_scaling": "F1/CtrlF/Return/Escape plus dark/light Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "One secondary Help;expert scope/evidence controls preserved. Manual empty-group fixtures are not full first-run review."
+      },
+      "first_run_semantics": "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed."
+      ]
+    },
+    {
+      "name": "dark-duplicate-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g43b/visual01/captures/dark-duplicate-search/01_delayed_help.png": "0937c5b217df7681bec668da0a59b47f01970650fb87014adf8ba7ab956f904a",
+        ".tmp/lrn-full/g43b/visual01/captures/dark-duplicate-search/02_deliberate_result_only.png": "5b201dfd7140dfa602b6c7a68390826540ff10b27027145de03d1e42d996a856"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand scoped duplicate evidence before an explicit mark or complete-family recycle choice.",
+        "terms": "Candidate similarity versus facts;durable marks versus fingerprints;preview versus move;known/unconfirmed/unattempted;ordinary versus frozen modes;independent notes.",
+        "next_action": "Choose scope/pair;Help or F1,Library/Find/Return;save reading then deliberately choose an action.",
+        "consequences": "Reading refusal precedes scope-dependent dispatch,folder intent,confirmation,task,image/history handoff and idle cleanup/result;no replay.",
+        "progress": "Delayed Help shows scope,elapsed1s,unknown total and moving activity;search cancellation physically settles.",
+        "completion": "Return preserves review choices;accepted generated mark result retained even after late note reading.",
+        "recovery": "Save independent note then deliberate retry;refused preview confirmation discarded;no actual user-file or process recovery claim.",
+        "primary_action": "Find/resolve stay in original homes;Help secondary beside Close.",
+        "action_placement": "Existing fixed footer/shared guide/Library controls retained.",
+        "action_label_outcome": "Guide distinguishes Mark Distinct,Review Recycle Plan and Move to Recycle Bin.",
+        "action_reason": "Candidate evidence does not authorize deletion;current scope and exact result authority remain explicit.",
+        "secondary_distinction": "History,image handoffs and notes are separate decisions.",
+        "keyboard_scaling": "F1/CtrlF/Return/Escape plus dark/light Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "One secondary Help;expert scope/evidence controls preserved. Manual empty-group fixtures are not full first-run review."
+      },
+      "first_run_semantics": "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed."
+      ]
+    },
+    {
+      "name": "dark-duplicate-late",
+      "capture_pins": {
+        ".tmp/lrn-full/g43b/visual01/captures/dark-duplicate-late/01_late_note.png": "7fea18b42310f4201b3f0553a8d3b34e7bdc8badd14bae3020f98babc8ef5ae1",
+        ".tmp/lrn-full/g43b/visual01/captures/dark-duplicate-late/02_known_result_retained.png": "bd7e5efa803e70ae7f056823c61bfa67d40ce72354ff16b6a99b51ef5d361246"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand scoped duplicate evidence before an explicit mark or complete-family recycle choice.",
+        "terms": "Candidate similarity versus facts;durable marks versus fingerprints;preview versus move;known/unconfirmed/unattempted;ordinary versus frozen modes;independent notes.",
+        "next_action": "Choose scope/pair;Help or F1,Library/Find/Return;save reading then deliberately choose an action.",
+        "consequences": "Reading refusal precedes scope-dependent dispatch,folder intent,confirmation,task,image/history handoff and idle cleanup/result;no replay.",
+        "progress": "Delayed Help shows scope,elapsed1s,unknown total and moving activity;search cancellation physically settles.",
+        "completion": "Return preserves review choices;accepted generated mark result retained even after late note reading.",
+        "recovery": "Save independent note then deliberate retry;refused preview confirmation discarded;no actual user-file or process recovery claim.",
+        "primary_action": "Find/resolve stay in original homes;Help secondary beside Close.",
+        "action_placement": "Existing fixed footer/shared guide/Library controls retained.",
+        "action_label_outcome": "Guide distinguishes Mark Distinct,Review Recycle Plan and Move to Recycle Bin.",
+        "action_reason": "Candidate evidence does not authorize deletion;current scope and exact result authority remain explicit.",
+        "secondary_distinction": "History,image handoffs and notes are separate decisions.",
+        "keyboard_scaling": "F1/CtrlF/Return/Escape plus dark/light Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "One secondary Help;expert scope/evidence controls preserved. Manual empty-group fixtures are not full first-run review."
+      },
+      "first_run_semantics": "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed."
+      ]
+    },
+    {
+      "name": "light-duplicate-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g43b/visual01/captures/light-duplicate-guide/01_review_entry.png": "d81f5c7b593ee6032c1100dc3755cc4fd0dacbf2c5d4da250e1dac76ee57e572",
+        ".tmp/lrn-full/g43b/visual01/captures/light-duplicate-guide/02_exact_guide.png": "1d57bd806d5d4b72ab475422ee2d7477f6cf4c66ada84dfb609a322fcdff0fa6",
+        ".tmp/lrn-full/g43b/visual01/captures/light-duplicate-guide/03_find_accounting.png": "477a10848f3f66a21cf004f6302eb5a1d7b8c43c7359b2c4d2630f95e4cc524f",
+        ".tmp/lrn-full/g43b/visual01/captures/light-duplicate-guide/04_same_review.png": "d81f5c7b593ee6032c1100dc3755cc4fd0dacbf2c5d4da250e1dac76ee57e572"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand scoped duplicate evidence before an explicit mark or complete-family recycle choice.",
+        "terms": "Candidate similarity versus facts;durable marks versus fingerprints;preview versus move;known/unconfirmed/unattempted;ordinary versus frozen modes;independent notes.",
+        "next_action": "Choose scope/pair;Help or F1,Library/Find/Return;save reading then deliberately choose an action.",
+        "consequences": "Reading refusal precedes scope-dependent dispatch,folder intent,confirmation,task,image/history handoff and idle cleanup/result;no replay.",
+        "progress": "Delayed Help shows scope,elapsed1s,unknown total and moving activity;search cancellation physically settles.",
+        "completion": "Return preserves review choices;accepted generated mark result retained even after late note reading.",
+        "recovery": "Save independent note then deliberate retry;refused preview confirmation discarded;no actual user-file or process recovery claim.",
+        "primary_action": "Find/resolve stay in original homes;Help secondary beside Close.",
+        "action_placement": "Existing fixed footer/shared guide/Library controls retained.",
+        "action_label_outcome": "Guide distinguishes Mark Distinct,Review Recycle Plan and Move to Recycle Bin.",
+        "action_reason": "Candidate evidence does not authorize deletion;current scope and exact result authority remain explicit.",
+        "secondary_distinction": "History,image handoffs and notes are separate decisions.",
+        "keyboard_scaling": "F1/CtrlF/Return/Escape plus dark/light Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "One secondary Help;expert scope/evidence controls preserved. Manual empty-group fixtures are not full first-run review."
+      },
+      "first_run_semantics": "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed."
+      ]
+    },
+    {
+      "name": "light-duplicate-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g43b/visual01/captures/light-duplicate-note/01_unsaved_note.png": "22c7c5f94a2bbffdea4f966fd18b60d68c22362d52e715f8335d35e440c56ba0",
+        ".tmp/lrn-full/g43b/visual01/captures/light-duplicate-note/02_deliberate_mark_result.png": "a7a2bd7994e215e1d6092b9a86d6f746b5b43abe771b38d9e2d2c1bc0ddd90e4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand scoped duplicate evidence before an explicit mark or complete-family recycle choice.",
+        "terms": "Candidate similarity versus facts;durable marks versus fingerprints;preview versus move;known/unconfirmed/unattempted;ordinary versus frozen modes;independent notes.",
+        "next_action": "Choose scope/pair;Help or F1,Library/Find/Return;save reading then deliberately choose an action.",
+        "consequences": "Reading refusal precedes scope-dependent dispatch,folder intent,confirmation,task,image/history handoff and idle cleanup/result;no replay.",
+        "progress": "Delayed Help shows scope,elapsed1s,unknown total and moving activity;search cancellation physically settles.",
+        "completion": "Return preserves review choices;accepted generated mark result retained even after late note reading.",
+        "recovery": "Save independent note then deliberate retry;refused preview confirmation discarded;no actual user-file or process recovery claim.",
+        "primary_action": "Find/resolve stay in original homes;Help secondary beside Close.",
+        "action_placement": "Existing fixed footer/shared guide/Library controls retained.",
+        "action_label_outcome": "Guide distinguishes Mark Distinct,Review Recycle Plan and Move to Recycle Bin.",
+        "action_reason": "Candidate evidence does not authorize deletion;current scope and exact result authority remain explicit.",
+        "secondary_distinction": "History,image handoffs and notes are separate decisions.",
+        "keyboard_scaling": "F1/CtrlF/Return/Escape plus dark/light Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "One secondary Help;expert scope/evidence controls preserved. Manual empty-group fixtures are not full first-run review."
+      },
+      "first_run_semantics": "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed."
+      ]
+    },
+    {
+      "name": "light-duplicate-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g43b/visual01/captures/light-duplicate-search/01_delayed_help.png": "0d080b0b89fbf8473bded7f482b5ca75c05617d7580be0f7a6efbfb95e36cbc7",
+        ".tmp/lrn-full/g43b/visual01/captures/light-duplicate-search/02_deliberate_result_only.png": "a7a2bd7994e215e1d6092b9a86d6f746b5b43abe771b38d9e2d2c1bc0ddd90e4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand scoped duplicate evidence before an explicit mark or complete-family recycle choice.",
+        "terms": "Candidate similarity versus facts;durable marks versus fingerprints;preview versus move;known/unconfirmed/unattempted;ordinary versus frozen modes;independent notes.",
+        "next_action": "Choose scope/pair;Help or F1,Library/Find/Return;save reading then deliberately choose an action.",
+        "consequences": "Reading refusal precedes scope-dependent dispatch,folder intent,confirmation,task,image/history handoff and idle cleanup/result;no replay.",
+        "progress": "Delayed Help shows scope,elapsed1s,unknown total and moving activity;search cancellation physically settles.",
+        "completion": "Return preserves review choices;accepted generated mark result retained even after late note reading.",
+        "recovery": "Save independent note then deliberate retry;refused preview confirmation discarded;no actual user-file or process recovery claim.",
+        "primary_action": "Find/resolve stay in original homes;Help secondary beside Close.",
+        "action_placement": "Existing fixed footer/shared guide/Library controls retained.",
+        "action_label_outcome": "Guide distinguishes Mark Distinct,Review Recycle Plan and Move to Recycle Bin.",
+        "action_reason": "Candidate evidence does not authorize deletion;current scope and exact result authority remain explicit.",
+        "secondary_distinction": "History,image handoffs and notes are separate decisions.",
+        "keyboard_scaling": "F1/CtrlF/Return/Escape plus dark/light Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "One secondary Help;expert scope/evidence controls preserved. Manual empty-group fixtures are not full first-run review."
+      },
+      "first_run_semantics": "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed."
+      ]
+    },
+    {
+      "name": "light-duplicate-late",
+      "capture_pins": {
+        ".tmp/lrn-full/g43b/visual01/captures/light-duplicate-late/01_late_note.png": "22c7c5f94a2bbffdea4f966fd18b60d68c22362d52e715f8335d35e440c56ba0",
+        ".tmp/lrn-full/g43b/visual01/captures/light-duplicate-late/02_known_result_retained.png": "508c7709118610f5ee7684b7165b5d1b97c8c822125f4bf301114b6f1735ae96"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand scoped duplicate evidence before an explicit mark or complete-family recycle choice.",
+        "terms": "Candidate similarity versus facts;durable marks versus fingerprints;preview versus move;known/unconfirmed/unattempted;ordinary versus frozen modes;independent notes.",
+        "next_action": "Choose scope/pair;Help or F1,Library/Find/Return;save reading then deliberately choose an action.",
+        "consequences": "Reading refusal precedes scope-dependent dispatch,folder intent,confirmation,task,image/history handoff and idle cleanup/result;no replay.",
+        "progress": "Delayed Help shows scope,elapsed1s,unknown total and moving activity;search cancellation physically settles.",
+        "completion": "Return preserves review choices;accepted generated mark result retained even after late note reading.",
+        "recovery": "Save independent note then deliberate retry;refused preview confirmation discarded;no actual user-file or process recovery claim.",
+        "primary_action": "Find/resolve stay in original homes;Help secondary beside Close.",
+        "action_placement": "Existing fixed footer/shared guide/Library controls retained.",
+        "action_label_outcome": "Guide distinguishes Mark Distinct,Review Recycle Plan and Move to Recycle Bin.",
+        "action_reason": "Candidate evidence does not authorize deletion;current scope and exact result authority remain explicit.",
+        "secondary_distinction": "History,image handoffs and notes are separate decisions.",
+        "keyboard_scaling": "F1/CtrlF/Return/Escape plus dark/light Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "One secondary Help;expert scope/evidence controls preserved. Manual empty-group fixtures are not full first-run review."
+      },
+      "first_run_semantics": "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-duplicate-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Scope,elapsed1s,unknown total and moving activity inspected.",
+      "phase_scope_before_wait": "Searching local Help / all local guides",
+      "elapsed_evidence": "Elapsed1s after1100ms hold.",
+      "activity_evidence": "Stock moving activity;no invented total.",
+      "responsiveness": "tests/test_learning_duplicate_review_ui.py::test_delayed_help_refuses_write_without_replay",
+      "cancellation": "tests/test_learning_duplicate_review_ui.py::test_delayed_help_refuses_write_without_replay",
+      "failure_retry": "tests/test_learning_duplicate_review_ui.py::test_delayed_help_refuses_write_without_replay",
+      "completion": "tests/test_learning_duplicate_review_ui.py::test_delayed_help_refuses_write_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic;no novice study",
+    "finding": "G43B source implemented;190 focused passes/20 inspected captures;Evaluate partial;LRN/G/H open.",
+    "report_pins": {
+      ".tmp/lrn-full/g43b/source-recovery.json": "8c296bec3b7a51c08a337a9cfe3da6c0894c71c8d79e27ca65c1c19b55c69ba3"
+    },
+    "reviewed_pins_sha256": "2e49a48902401bcc069b3f0bcfc70d558d0611ed2ff4d38cd0ff8ae030a73ef9"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g43b/execution.json": "31669e21d8f291db73eedef6869de33faf74a019304ebb4ae0a2aea6d04f9916"
+  },
+  "self_review": {
+    "boundary": "13 named parent methods/two reading helpers only;raw history/prefix exact;four nested worker callables AST exact;accepted result handlers/canonical writers/task/manager/accounting unchanged.",
+    "corpus": "59 topics/rev38/52 contexts;all58 prior topic objects exact;18 exact assertion joins.",
+    "authority": "Generated no-IO mark/recycle adapters;temporary canonical Learning notes only. No real image/scan/history/reset/Local Only operation.",
+    "test_boundary": "Initial32 failures all from test importing custody.ui when helper imports UI locally. Fix test import only;190-case combined run passes. Failed evidence retained. Menu/folder/confirmation interleaving and explicit done are defensive component checks;no normal native route claim."
+  },
+  "incidental_findings": [
+    {
+      "state": "Parent empty report/manual pair",
+      "severity": "evidence limitation",
+      "finding": "Manual pair makes Mark Distinct available despite no search/preview;not a representative normal result flow.",
+      "disposition": "Component-only;real search/pair/protection and novice acceptance remain open."
+    },
+    {
+      "state": "Light borders/shared Library reader",
+      "severity": "shared-theme acceptance open",
+      "finding": "Existing weak light borders remain;long topic title wraps and leaves a short readable content viewport.",
+      "disposition": "UI-06/shared Learning layout acceptance;no unrelated layout changes."
+    },
+    {
+      "state": "Parent footer",
+      "severity": "owned consistency",
+      "finding": "Duplicate search label covered non-search accepted work.",
+      "disposition": "Use Duplicate review scope-neutral label;source captures inspected."
+    },
+    {
+      "state": "Guide/Library Find",
+      "severity": "acceptance boundary",
+      "finding": "Initial heading and exact accounting Find readable;full guide scroll untraversed.",
+      "disposition": "Required review remains partial."
+    }
+  ],
+  "limits": "Actual constructor with manually supplied empty report/pair and generated no-IO adapters. Normal Ribbon entry/search/previews/protection,image/decision/recycle/journal persistence,process interruption,recovery,global Close,native/package/startup/scale/accessibility/novice acceptance remain untested. Complete guide scroll not traversed. C3A/fixtures/G16/G31 unchanged;no probes/Root/Reader/deploy/export/push/CI."
+}

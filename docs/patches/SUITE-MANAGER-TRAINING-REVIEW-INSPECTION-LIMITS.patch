@@ -1,0 +1,46 @@
+--- a/core/krea_training_compatibility.py
++++ b/core/krea_training_compatibility.py
+@@ -53,7 +53,7 @@
+ 
+     def report(self, expected_package: TrainingPackageVerification,
+                registry: ModelResourceRegistry, *, progress=None,
+-               should_cancel=None) -> KreaTrainingCompatibilityReport:
++               should_cancel=None, limits=None) -> KreaTrainingCompatibilityReport:
+         _cancel(should_cancel)
+         if (expected_package.valid is not True or not isinstance(expected_package.manifest, dict)
+                 or not isinstance(expected_package.package_fingerprint, str)
+@@ -65,7 +65,7 @@
+         if progress:
+             progress(0, 0, "Verifying the exact package for the Krea compatibility report")
+         _cancel(should_cancel)
+-        current = TrainingPackageService().verify(expected.destination, should_cancel=should_cancel)
++        current = TrainingPackageService().verify(expected.destination, should_cancel=should_cancel, limits=limits)
+         _cancel(should_cancel)
+         if not current.valid or current.package_fingerprint != expected.package_fingerprint:
+             raise ValueError("The training package changed or failed verification. Verify or rebuild it first.")
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -66,9 +66,11 @@
+         from core.krea_training_compatibility import KreaTrainingCompatibilityService
+         from core.model_resource_registry import ModelResourceRegistry
+         from core.training_configuration import TrainingConfiguration
+-        from core.training_package import TrainingPackageService
+-
+-        verification = TrainingPackageService().verify(package_path, should_cancel=self._cancel.is_set)
++        from core.training_package import TrainingPackageService, TrainingPackageVerificationLimits
++
++        limits = TrainingPackageVerificationLimits()
++        verification = TrainingPackageService().verify(
++            package_path, should_cancel=self._cancel.is_set, limits=limits)
+         if not verification.valid:
+             raise ValueError("The selected package could not be verified. Choose a current training package.")
+         configuration = TrainingConfiguration.from_dict(verification.manifest["training_configuration"])
+@@ -85,7 +87,7 @@
+         if registry_path is None:
+             raise ValueError("Krea 2 review needs an admitted model registry. Return to Applications and choose a package supported in this session.")
+         report = KreaTrainingCompatibilityService().report(
+-            verification, ModelResourceRegistry(registry_path), should_cancel=self._cancel.is_set,
++            verification, ModelResourceRegistry(registry_path), should_cancel=self._cancel.is_set, limits=limits,
+         )
+ 
+         return verification, configuration, report

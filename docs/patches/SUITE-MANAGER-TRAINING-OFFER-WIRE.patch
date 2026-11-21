@@ -1,0 +1,42 @@
+--- a/suite_core/manager/bootstrap_entry.py
++++ b/suite_core/manager/bootstrap_entry.py
+@@ -423,7 +423,7 @@
+                     raise
+         require(frame['kind'] == 'offer' and frame['sequence'] == 1 and
+                 {'binding','scope'}.issubset(frame['payload'])
+-                and set(frame['payload']).issubset({'binding','scope','update_profile','reader_selection','organizer_selection'}),
++                and set(frame['payload']).issubset({'binding','scope','update_profile','reader_selection','organizer_selection','training_baseline'}),
+                 'initial_normal_offer_required')
+         document = frame['payload']['binding']
+         binding = _binding_document(document)
+@@ -437,6 +437,9 @@
+         session._peer()
+         session.update_profile=(check_update_profile(frame['payload']['update_profile'],admitted)
+             if 'update_profile' in frame['payload'] else None)
++        session.training_baseline = (check_training_baseline_offer(
++            frame['payload']['training_baseline'], session.update_profile, binding.entry)
++            if 'training_baseline' in frame['payload'] else None)
+         session.reader_selection = None
+         if 'reader_selection' in frame['payload']:
+             from core.encyclopedia_connection import root_reader_selection
+@@ -1424,6 +1427,10 @@
+             self.manager_update_profile_sha256=self.manager_update_profile['profile_sha256']
+             self.manager_update_handler=manager_update_host.handle
+             offer['update_profile']=self.manager_update_profile
++            if manager_update_host.training_baseline is not None:
++                offer['training_baseline'] = check_training_baseline_offer(
++                    manager_update_host.training_baseline, self.manager_update_profile,
++                    _binding_document(document).entry)
+         self.wire.send('offer', offer)
+ 
+     def _live_peer(self):
+--- a/core/manager_update_service.py
++++ b/core/manager_update_service.py
+@@ -63,6 +63,7 @@
+     child_cache_root: Path
+     apply_review: object = None
+     repair_review: object = None
++    training_baseline: dict | None = None
+ 
+     def profile(self, admitted):
+         require(type(self.service) is ManagerUpdateService, 'explicit_manager_update_service_required')

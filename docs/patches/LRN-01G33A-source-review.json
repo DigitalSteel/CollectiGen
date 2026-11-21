@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "journey_id": "conflict-review-reading",
+  "status": "partial",
+  "level": "source_component",
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    "qt_app/conflict_review_dialog.py": "74e3fb20c09a12b7cb7dcc8ff665ec18d09645593c52f544a371096efd73580a",
+    "qt_app/review_page.py": "793c2411889a5c3bf6301790777b54816d5d5497946e5fcf5cc66b56fd88d930",
+    "qt_app/help_content.py": "ffdefb97b76608fcc0d47e8f1009f49da547e307549205f5533d54e9a6b2cfb1",
+    "qt_app/learning_help_search.py": "c234553ae943bebbd7f9f878c723a9ab0230143a09940ffda26c0d15fa23041f",
+    "resources/learning/bundled_topics.json": "f42b08ab52a7d656747cd7c4452336e2035cdbb99edeedd9a681e4793c5d432d",
+    "tests/test_learning_library.py": "ccf7cfb4ddc489042033f282a3feae8ebc996b54ec9a9ccc1e4df5bab25ca186",
+    "tests/test_learning_feedback_report_ui.py": "54ef3b7013fb9b5d90cc9c7bdf409c7543a2a42571d8c829425169ee6abe8cd4",
+    "tests/test_learning_feedback_archive_ui.py": "6b4cf5cef80a529088d4c857606bc7075e8385481d72f32676f1de135697865a",
+    "tests/test_learning_component_management_ui.py": "9e1084ebe593374604983b19c40cd0a71d4e7e26fc0bc380f58114b6f8bc1d05",
+    "tests/test_learning_category_base_discovery_ui.py": "93935aea37739edf77ca76d50f2c05a954655f0318828ae5c92df0ba9d47ea0d",
+    "tests/test_learning_character_tag_links_ui.py": "32106932574fc737dd714a7f65339fa5ae8ad421b09fac86d1c2af129dabe50e",
+    "tests/test_learning_command_search_ui.py": "a455a27b49ede3f1ed7453ea42db0de79046143a8c762bd217c4b9bd86fb4259",
+    "tests/test_learning_collections_ui.py": "2aaaad11a8c6119a2ace08ecec1e185ff20043f995130e182693a8560d13ec50",
+    "tests/test_learning_conflict_review_ui.py": "6a59777c48aeb79ea532366c2d5cdb8c52cafdd7c734eec590a3db0702d617a2",
+    "core/conflict_review.py": "74ff8ed363ab84b666a8463c115e87464c016daebc1f106363b4c90686ae94ed",
+    "core/conflict_rules.py": "a41f470dbe9119d7d535194eab66f485b10411a53a2b726da40e1fe5d3de8893",
+    "tests/test_conflict_review_ui.py": "81d04a1e4ee06dc48e5bc04a29056aabb457f792fcadce2f4031f8d7414c7289",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_rule_intent_ui.py": "3f896a4a680d9e1142adb3f4aef41e1728000c32bc37a2dc2ee3af05a0aa2c6d",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    ".tmp/lrn-full/g33a/capture_final.py": "9bf2880622b9c33bd2f968d08d40069f342300c1608ff349ef763da8cbcb0082"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G33A-integration.patch": "b99a7f12f9754500a6f6e98edfa303990fdf703daf897023dc80d1119375a4d1"
+  },
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "conflict-reading-decisions-and-retained-completion",
+      "capture_pins": {
+        ".tmp/lrn-full/g33a/visual02/captures/dark-blocked/01_read_only_finding.png": "f04388e551d6f0257ccf2b1570aabd42dbcee0f3d4a971ddfe3ae365d898669d",
+        ".tmp/lrn-full/g33a/visual02/captures/dark-blocked/02_unavailable_requested_rule.png": "e41d97912f07796e33e468c77bece4e99d65a5efd059ec5512696b395a7c2773",
+        ".tmp/lrn-full/g33a/visual02/captures/dark-decisions/01_reviewed_finding.png": "ec43469f9dde21cf8bbaff7957a383e86d13810b1c2a1e0acd348af93664970e",
+        ".tmp/lrn-full/g33a/visual02/captures/dark-decisions/02_explicit_reason_prompt.png": "926745679beaf2409c01f786eb2c9c2bb0895a44598361d528008cbb915f2678",
+        ".tmp/lrn-full/g33a/visual02/captures/dark-decisions/03_known_generated_decision.png": "c2badaff6c7e034f6a3d5fd9e6b502deaaf7291c5bb23db13a4872d18d0c1de4",
+        ".tmp/lrn-full/g33a/visual02/captures/dark-decisions/04_visible_private_reading_note.png": "ecdddf2f3f2d317063122e8897bc3197ab7bc22de6101fefe07a3b44897e80ee",
+        ".tmp/lrn-full/g33a/visual02/captures/dark-decisions/05_explicit_defer_result.png": "b3437142fb7dbdb2c73b898ad800bcef6b24a4ba0ec3fcf7c54ea50843d3735a",
+        ".tmp/lrn-full/g33a/visual02/captures/dark-decisions-defer/02_explicit_reason_prompt.png": "0c05d6b570ec0c144c90373f3e7613c1e5394e08c729aeb21380fb9c3352c7eb",
+        ".tmp/lrn-full/g33a/visual02/captures/dark-long-reason/01_literal_saved_reason.png": "b1bdfb1c20f124cef43cc1e4970fbbad0d846285ea5d27eac296ff89a3480a7a",
+        ".tmp/lrn-full/g33a/visual02/captures/dark-long-reason/02_end_of_saved_reason.png": "ce2bec61d22c921fe48a50149f13d527a7af183c6d0478b13c76f5b4d690fcd4",
+        ".tmp/lrn-full/g33a/visual02/captures/dark-reading/01_explicit_unscanned_scope.png": "a15b158c14c00b29f0870d2d010b4afb1700946ffaa698fc21cf9988c27d0c2b",
+        ".tmp/lrn-full/g33a/visual02/captures/dark-reading/02_exact_conflict_guide.png": "c51391c12a27d4ce05e3a6252b5aa9692ff4597252e2b21427eb54cf81c32e3c",
+        ".tmp/lrn-full/g33a/visual02/captures/dark-reading/03_find_authority_boundary.png": "eb6f379003f5a6975e1d78e42f929180fe9f5c7b2bbc88c9e94d99ec5fba4995",
+        ".tmp/lrn-full/g33a/visual02/captures/dark-reading/04_retained_finding.png": "078f46cacc71759363e81ad96740c4d604dfdc2c012ab15f2f09c1ed01af0d15",
+        ".tmp/lrn-full/g33a/visual02/captures/dark-search/01_delayed_help_search.png": "50f57a12ea3a57e919d86f2fb84928affbcaf2b2ec322c345bd44fe4a6a1afbc",
+        ".tmp/lrn-full/g33a/visual02/captures/dark-search/02_no_navigation_replay.png": "17b52383d0863bda90a84a31b9d0cd8b8a1f9a72faf153d092522f6c26f30b19",
+        ".tmp/lrn-full/g33a/visual02/captures/light-blocked/01_read_only_finding.png": "cd8fddce8df5f050e169f3a854b82012a413a510c89c3f4bff25e88005e32023",
+        ".tmp/lrn-full/g33a/visual02/captures/light-blocked/02_unavailable_requested_rule.png": "0021ebf86c36ae16888390b3e8788956a719550e7edfec59ab78c511bb614d95",
+        ".tmp/lrn-full/g33a/visual02/captures/light-decisions/01_reviewed_finding.png": "3134a5ba4df6c4972c8987788787e3832f49a7c810d2ea4d9d84da795aa96ac4",
+        ".tmp/lrn-full/g33a/visual02/captures/light-decisions/02_explicit_reason_prompt.png": "f0435e99438825ae1c697c957f4b16703c8e88191c7c0cdc26a9d1926848044f",
+        ".tmp/lrn-full/g33a/visual02/captures/light-decisions/03_known_generated_decision.png": "7cbabea1580fbbb7383b27655ad6562409c45140d6b2154c278e0a9f9d67bba2",
+        ".tmp/lrn-full/g33a/visual02/captures/light-decisions/04_visible_private_reading_note.png": "5f74a8aa96ff27deb2a99b52b8d0b921cd953585baac26b89eb1650bd6c062fd",
+        ".tmp/lrn-full/g33a/visual02/captures/light-decisions/05_explicit_defer_result.png": "2e4f78c47a00df27be49692e717a3fc0713b34ea3f114975c92c7c7d65698beb",
+        ".tmp/lrn-full/g33a/visual02/captures/light-decisions-defer/02_explicit_reason_prompt.png": "3056299c3dd2a4f4046fc29d5b9e7d8d0c5501e506bc133e54ac3f2a89c98657",
+        ".tmp/lrn-full/g33a/visual02/captures/light-long-reason/01_literal_saved_reason.png": "de49f8c70afb369e39d725c247f5fdaf9b354985e53d97a67ab16898f8396998",
+        ".tmp/lrn-full/g33a/visual02/captures/light-long-reason/02_end_of_saved_reason.png": "882c1fc537208cdab4981a71294ab0adcf95600f6f150c9098ef3b16f9184482",
+        ".tmp/lrn-full/g33a/visual02/captures/light-reading/01_explicit_unscanned_scope.png": "28e4befb04a5cb7bc654edadc893fcdacf71866cf399dd41f4410831f664321a",
+        ".tmp/lrn-full/g33a/visual02/captures/light-reading/02_exact_conflict_guide.png": "ce7d6bbba4f209e5886e99bbbbd0e474c6e213825fe05c0b41a0dc14edc9c81b",
+        ".tmp/lrn-full/g33a/visual02/captures/light-reading/03_find_authority_boundary.png": "4554f2443888493e85974e9b71a3f983ba1df77faedcb899ec452ae91971609d",
+        ".tmp/lrn-full/g33a/visual02/captures/light-reading/04_retained_finding.png": "a40cf3a128ffe4c641604585b4c7636aa561e38de511d9c0ad39ee4235872251",
+        ".tmp/lrn-full/g33a/visual02/captures/light-search/01_delayed_help_search.png": "bcea29ba994ce887e6988e1ab36f31fa8cf9b6f6817e26aa4c8d24ec3f418ce6",
+        ".tmp/lrn-full/g33a/visual02/captures/light-search/02_no_navigation_replay.png": "5e0f2aba5041dbb7abc88879869cdf03fc31c3d067efcf73481eab746da3d4fa"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Review diagnostic findings and choose the intended image decision or exact reusable rule/history route.",
+        "terms": "Guide defines diagnostics versus corrections,per-image exception/defer/reopen,owner ambiguity,compatible selected-image decisions and separate rule/history authority.",
+        "next_action": "Unscanned:Build Queue in explicit rule/scope;finding:read evidence then choose the appropriate reviewed decision;stale request:choose explicitly;read-only:restore writable access.",
+        "consequences": "Reasoned image exception does not weaken a canonical rule. False-fact correction is separate from caption shortening;reading notes approve nothing.",
+        "progress": "Canonical delayed guide search shows scope,Elapsed1s and moving unknown-total activity;actual native IO/global timing unqualified.",
+        "completion": "Fake decision acknowledges known saved result;actual stock reason prompt exercised. One accepted modal source dialog closes before exact fake rule receiver.",
+        "recovery": "Notes/search refuse before prompt/capture/callback/navigation with no replay;explicit retry. Retained worker/result and exact partial history target survive Close;failed fake history opener retains target.",
+        "primary_action": "Build Queue belongs to scan scope;selected-image decision belongs to the evidence section. Valid Together is an explicit reasoned branch,not automatic truth or default correction.",
+        "action_placement": "Existing queue/image left and evidence/decision right;expert rule/history actions separate from per-image decisions. One Help in existing footer.",
+        "action_label_outcome": "Correct Image Facts,Valid Together,Defer,Reopen Exception,Review Canonical Rule and Review Saved Changes retain distinct outcomes.",
+        "action_reason": "Choose from image/owner/rule evidence;preserve every valid fact rather than optimizing a caption. Confirmation/reason gates remain.",
+        "secondary_distinction": "Reading/Find/Library/note save are secondary and separate. Rule/history authority is not duplicated in the dialog.",
+        "keyboard_scaling": "F1/Ctrl+F/Return,modal reason entry/OK,visible table controls and scrollbar End;Windows1920x1080 logical,DPR2,SegoeUI10,dark/light. Other fonts/scales/accessibility unqualified.",
+        "visual_clutter": "32 final captures inspected in eight contact sheets. Existing groups/action footer retained. Bounded stock scrolling reveals read-only warnings and long literal reasons without expanding the whole dialog;false page wording removed. Existing queue rule elision has complete right-hand authority text/tooltips."
+      },
+      "first_run_semantics": "Opening scans nothing. A diagnostic does not choose a false fact;explicit reviewed image decisions and reusable rule edits have different authority. Close must settle work and reading.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [
+    {
+      "name": "conflict-reading-decisions-and-retained-completion",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Canonical guide-search worker held in both themes;actual scope/elapsed/activity/physical return retained. Native scan/save lifecycle uses queued generated tasks,not a native physical-return qualification.",
+      "phase_scope_before_wait": "Searching local Help,All local guides;not image decisions or rule execution.",
+      "elapsed_evidence": "Stock Elapsed1s asserted and captured.",
+      "activity_evidence": "Moving indeterminate stock activity;no invented total.",
+      "responsiveness": "tests/test_learning_conflict_review_ui.py::test_delayed_guide_search_refuses_navigation_without_replay",
+      "cancellation": "tests/test_learning_conflict_review_ui.py::test_delayed_guide_search_refuses_navigation_without_replay",
+      "failure_retry": "tests/test_learning_conflict_review_ui.py::test_delayed_guide_search_refuses_navigation_without_replay",
+      "completion": "tests/test_learning_conflict_review_ui.py::test_delayed_guide_search_refuses_navigation_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Actual Review Center/Root/native entry,image write admission/saved-history recovery and actual editor/Dataset/rule consumers",
+    "Global startup/Close,package/source composition/shared Pack/private-completeness/export",
+    "Independent novice study and complete fonts/scales/accessibility. Generated services/parent stand-in/private completion and queued scan/save tasks are component evidence only."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic",
+    "finding": "Accept bounded source reading/decisions/lifetime behavior:113 final passes including29 new guide cases;10 Windows cases/32 inspected captures. Required reviewed/native/package/human acceptance remains partial;G33A stays unchecked.",
+    "report_pins": {
+      ".tmp/lrn-full/g33a/source-recovery.json": "df643b4ac1c089cb47de4d0b1503e84231365f94f715c304668bf5cade081679"
+    },
+    "reviewed_pins_sha256": "65fa60f1325676cfd33691ea47f001b1178a82055007efdec748840d54198d94"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g33a/execution.json": "ef8d730be3f286714599c8ce77201458908928029e8f74afe9692e4b1d24f16a"
+  },
+  "component_results": {
+    "final": {
+      ".tmp/lrn-full/g33a/affected-final-2.xml": "85b35255cd9e207da67c1113aa2e4548650d9c7618563a4c93bb43e5c1ac5bc4"
+    },
+    "windows": {
+      ".tmp/lrn-full/g33a/visual02/RESULT.json": "73916248974a64b44cb726f001570da0fac6499f2520742b8b472d2a8c22330d"
+    },
+    "retained_runs": [
+      "existing-1:17 passes before new guide tests.",
+      "reading-1:37 passes. reading-2:44 passes after expanded explicit retry/partial-save/title-Close/history failure cases.",
+      "affected-final:111 passes before readability corrections.",
+      "visual01:8 cases/28 captures passed interaction,but reviewer found clipped read-only evidence and misleading page wording;superseded for acceptance.",
+      "readability-1:45 passes after stock scroll/plain-text and honest queue-count copy.",
+      "affected-final-2:113 passes;visual02:10 cases/32 inspected captures,including long literal reason/End scrolling. No product/test failures concealed."
+    ]
+  },
+  "incidental_findings": [
+    {
+      "state": "visual01 read-only finding/Existing Image Decision",
+      "severity": "S2 comprehension/recovery",
+      "finding": "Read-only warning clipped within the existing label group.",
+      "disposition": "Fixed in owned dialog using bounded stock QScrollArea;short warning fits and long reasons remain scrollable. Literal markup retained with Qt.PlainText;final dark/light warning and top/end evidence inspected."
+    },
+    {
+      "state": "Queue image context/page label,static and visual01",
+      "severity": "S3 scope clarity",
+      "finding": "500-position page label implied pagination although the queue tree populates retained entries.",
+      "disposition": "Replaced with actual retained queue count;Previous/Next unchanged. Queue cap5000 remains canonical. No new paging engine or scale qualification."
+    },
+    {
+      "state": "Queue Rule/Owner column,visual02",
+      "severity": "S3 presentation",
+      "finding": "Long rule label elides in narrow queue column.",
+      "disposition": "Reviewed/not planned:complete rule label/stable authority visible in right-hand evidence and tooltip;no value or decision authority lost. No broad layout redesign."
+    }
+  ],
+  "self_review": {
+    "methods": {
+      "qt_app/review_page.py": {
+        "changed": [
+          "has_active_background_work"
+        ],
+        "added": []
+      },
+      "qt_app/conflict_review_dialog.py": {
+        "changed": [
+          "__init__",
+          "_apply",
+          "_build",
+          "_notify_background_work_finished",
+          "_show_current",
+          "accept_exception",
+          "correct_image_facts",
+          "defer_current",
+          "open_dataset",
+          "open_rule",
+          "reopen_exception",
+          "start_scan",
+          "undo_last"
+        ],
+        "added": [
+          "_learning_reading_active",
+          "_reading_action_ready",
+          "_settle_learning_reading",
+          "closeEvent",
+          "done",
+          "has_active_background_work"
+        ]
+      }
+    },
+    "data_authority": "Core conflict service and dirty conflict rules unchanged. Parent changed only conflict busy aggregation;Guided fallback unchanged. Diagnostic ambiguity remains a warning,not an invented manual-decision prohibition.",
+    "cohort": "All48 prior topic objects identical;49 topics/rev28/42 contexts. Exact number replacements preserve40000-topic boundary."
+  },
+  "limitations": "Internal source checkpoint only;no app-version bump/deployment/export/push/CI. No Local Only/live libraries/retained native fixtures/probes/Root/Reader trial;private-completeness not invoked. Full LRN/G/H open.",
+  "selection_record": {
+    "selected": "G33A frozen in9324e80f after G32A source progress",
+    "ownership": "One coordinator;clean dialog and exact parent aggregation hunk;dirty core rules reference-only",
+    "next": "Review ConflictRuleWorkspaceDialog,the next frozen source role",
+    "C3A": "Blocked;retained fixtures unchanged,no probes or Root/Reader trials",
+    "update": "26.1027.30824/build22943 up_to_date checked once this run"
+  },
+  "validation_results": {
+    "documentation": {
+      "status": "passed",
+      "errors": []
+    },
+    "journey": {
+      "status": "passed",
+      "errors": []
+    },
+    "required_review": {
+      "status": "incomplete",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ],
+      "roadmap": "G33A remains unchecked;source implemented only"
+    },
+    "map": {
+      "baseline": 680,
+      "current": 680,
+      "findings_identical": true,
+      "new_test_target": "valid;existing semantic conflict owner reviewed"
+    },
+    "full_suite": "not triggered;coarse296-module mapping narrowed to exact generated/source consumers",
+    "source_capture_artifact_pins": "unchanged",
+    "private_completeness": "not invoked;composition/authority gates retained",
+    "historical_plan": "Original Plan JSON unchanged;its document pin verified against retained pre-outcome document preimage."
+  }
+}

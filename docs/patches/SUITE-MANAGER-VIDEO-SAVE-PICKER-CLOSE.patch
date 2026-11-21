@@ -1,0 +1,27 @@
+--- a/qt_app/video_generation_dialog.py
++++ b/qt_app/video_generation_dialog.py
+@@ -2042,0 +2043,2 @@
++        if self._draft_picker_open:
++            return False
+@@ -2053 +2055 @@
+-        path, _ = QFileDialog.getSaveFileName(self, "Save new video draft",
++        path = self._choose_draft_file(QFileDialog.getSaveFileName, "Save new video draft",
+@@ -2077,0 +2080,2 @@
++        if self._draft_picker_open:
++            return
+@@ -2087 +2091 @@
+-    def _choose_draft_to_load(self):
++    def _choose_draft_file(self, picker, *args):
+@@ -2089 +2093 @@
+-            return
++            return ""
+@@ -2092,2 +2096,2 @@
+-            path, _ = QFileDialog.getOpenFileName(self, "Load video draft",
+-                str(self.storage_root), "Video draft (*.json)")
++            path, _ = picker(self, *args)
++            return path
+@@ -2096,0 +2101,4 @@
++
++    def _choose_draft_to_load(self):
++        path = self._choose_draft_file(QFileDialog.getOpenFileName, "Load video draft",
++            str(self.storage_root), "Video draft (*.json)")

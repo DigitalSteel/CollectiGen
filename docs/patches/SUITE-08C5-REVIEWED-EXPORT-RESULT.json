@@ -1,0 +1,70 @@
+{
+  "id": "SUITE-08C5",
+  "status": "Existing source-component failure/recovery-to-reviewed-export join evaluated",
+  "classification": "New connected synthetic tests and evidence only; no runtime implementation or release",
+  "frozen_plan": "D:\\CollectiGen-Dev\\.tmp\\suite-08c5-20261114\\FROZEN_EXECUTION.json",
+  "source": {
+    "path": "tests/test_diagnostic_worker_export.py",
+    "sha256": "aed1823ba4cfd4ca1e90ee33d9ebe33ebbdaf2bee0e70123f558bad4a41a0ad3",
+    "bytes": 9878
+  },
+  "read_only_source_pins": {
+    "suite_core/manager/async_lifecycle_bridge.py": "42b855962f223272a225cbcaf5355c4f98ce1c74fb8b7b11dc812194e457afae",
+    "suite_core/diagnostic_worker_candidate.py": "0758e5f2329d055d542f646f3a10ea40f653a65b082d7739e5ee264831f761c6",
+    "suite_core/diagnostic_admission_relay.py": "ab73362d48cfac64b73ec02899f25a429ab04ce04c04f141b7cb619ef3aca8d9",
+    "suite_core/diagnostic_lifecycle_binding.py": "b74470fe25a79876c0e07634282c0bbf854b0b6928cd3d90f990e217ad2cc07d",
+    "suite_core/diagnostic_host_candidate.py": "e94da1a9ade76f5b32d9b9f5d45fd69ad90744316b6123149c09ad9bbd832f3b",
+    "suite_core/manager/diagnostic_help_provider.py": "fb02667a13858a7fa844a69a7df8fccc376bb30b62b2a508d9bd9e085f8de774",
+    "suite_core/manager/diagnostic_help_candidate.py": "924a4ac86cc63d8d1b3e8867e74f036a4305ffdd000f4d7aa4e5d290eeeb2fe1",
+    "suite_core/manager/resource_executor.py": "e52c23818df4c392eb1f6635e06930d45ac37fc627be627277ce0a46b8fc2ea1",
+    "suite_core/diagnostic_review_candidate.py": "de24ae28f00224fe7b700827b95773fd867c06c296e365c7eb9ac772563f26d2",
+    "suite_core/diagnostics.py": "e7f2ad92ec0f6b1eef9de6f6143d506212449786ee5228c14dc1ba2f88a2b36e",
+    "tests/test_diagnostic_worker_candidate.py": "af374c25ac0ae72423cd9f85ac5f12ab2b92745dbcea038e5a7139ec5bd69d86"
+  },
+  "runtime_modules": {
+    "suite_core.manager.async_lifecycle_bridge": "D:\\CollectiGen-Dev\\suite_core\\manager\\async_lifecycle_bridge.py",
+    "suite_core.diagnostic_worker_candidate": "D:\\CollectiGen-Dev\\suite_core\\diagnostic_worker_candidate.py",
+    "suite_core.manager.diagnostic_help_candidate": "D:\\CollectiGen-Dev\\suite_core\\manager\\diagnostic_help_candidate.py",
+    "suite_core.manager.diagnostic_help_provider": "D:\\CollectiGen-Dev\\suite_core\\manager\\diagnostic_help_provider.py"
+  },
+  "final_validation": {
+    "distinct_cases": 7,
+    "passed": 7,
+    "failed": 0,
+    "report": "D:\\CollectiGen-Dev\\.tmp\\suite-08c5-20261114\\FINAL.xml",
+    "report_sha256": "bd6922d1b80245efebe945973cb1aa46e01d5886139abe46b1665034bc5ed7e0",
+    "elapsed_seconds": 2.1622740000020713,
+    "prior08C4_or_QA03F_campaigns_repeated": false
+  },
+  "tested_levels": [
+    "Original fixture bridge worker captures authentic RuntimeError and explicit same-owned succeeded recovery; its diagnostic scope retires normally before Help readback.",
+    "Actual ManagerDiagnosticsService, pure DiagnosticsHelpFlow and stock ResourceExecutorOwner run explicit Preview/export off the caller thread. Construction alone creates no reader/recorder, worker or generated root.",
+    "Explicit diagnostics-only and diagnostics+runtime selections export through stock export_preview/write_verified_zip. Exact member bytes, lengths, returned hashes and manifest hashes read back from actual generated ZIPs.",
+    "A later explicit generated record changes a fresh Preview but cannot mutate/export over the issued frozen bytes. New Preview requires renewed selection.",
+    "Destination cancel retains original preview/selection. Existing-file refusal preserves target and captured source bytes.",
+    "Unissued clone and a review from a foreign service scope are refused before any worker/write; the original issued scope remains usable.",
+    "Cancelled running Preview/Close retains Future/thread ownership until the actual stock Help worker exits. No upload or forced termination.",
+    "Raw generated log access is forbidden during actual Preview/export, raw message/path sentinel bytes are absent, and exported failure/recovery content remains structured."
+  ],
+  "self_review": [
+    "No production reader/exporter/logger/executor was added or modified. Existing pure Help flow is component evidence, not visible Qt Help acceptance.",
+    "Changed scope is qualified as foreign/unissued preview identity; arbitrary mutation of a service root is not claimed tested.",
+    "Original fixture worker and explicit Help task are existing separate owners, not a second worker added to keep recording alive.",
+    "Seven connected cases are not added to previous33/40 totals; they cover this separate join."
+  ],
+  "scope_limits": [
+    "No QApplication/application/Root/Reader/C3A/real process/socket/WinDLL/model/trainer or real/private profile activity.",
+    "No physical runtime recovery, packaged acceptance, human novice review or actual sharing/upload claim.",
+    "Fixture-only capture candidate is not ordinary Manager opt-in recording. Normal-host capture/receipt admission and UI composition remain unimplemented in08C."
+  ],
+  "product_fit": "Authentic owned failure/recovery can be deliberately inspected and exported through existing immutable selection and verified writer while preserving source data, explicit sharing and worker retirement.",
+  "delivery_route": "Private component evaluation only; no binary/version/module ID/public export. Released Manager0.7.11/Organizer0.5.8 remain unchanged. Production feature delivery stays08C through existing Suite Manager after normal-host composition and qualification.",
+  "next": "Within08C, inspect/freeze the existing normal-host capture/receipt admission and explicit default-off opt-in seam before implementation. Do not remove fixture-only guards, auto-enable recording, invent a new exporter or launch held app/Reader/C3A trials.",
+  "navigation_validation": {
+    "global_errors": 664,
+    "introduced_errors": [],
+    "removed_errors": [],
+    "whole_shared_map_passed": false,
+    "scope": "New private connected-test path only; no source-service or ownership rewrite"
+  }
+}

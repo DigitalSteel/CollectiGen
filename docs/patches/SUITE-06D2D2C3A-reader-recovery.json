@@ -1,0 +1,53 @@
+{
+  "id": "SUITE-06D2D2C3A",
+  "status": "AUTHORIZED_READER_FORCE_STOP_VERIFIED_ORIGINAL_PARENT_HOLD",
+  "authority": "Direct human answer: Allow Reader-only forced stop.",
+  "action": {
+    "authority": "Human explicitly answered Allow Reader-only forced stop in this chat.",
+    "scope": "Only exact Reader; Root/custody excluded.",
+    "witness": {
+      "pid": 11068,
+      "creation_filetime": 134375755609426905,
+      "executable_sha256": "5510bc0e3c93d56d22e92c60e31bd182ec4e209fbc59d5c91ef9a6a4a17b37a5"
+    },
+    "path": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c-original-fixture-20261026-1\\Root\\Apps\\collectigen.tag-encyclopedia\\0.3.1-alpha.1\\TagEncyclopedia\\TagEncyclopedia.exe",
+    "original_supervisor": 90299,
+    "normal_close_qualification": false,
+    "termination_requested": true,
+    "wait_result": 0,
+    "reader_exit_code": 3758146465,
+    "root_or_custody_termination": false,
+    "data_or_settings_write": false,
+    "limits": "Forced recovery only, not normal Close or native refusal proof."
+  },
+  "evidence": {
+    "reader_only_recovery.py": "eb6a62584a39c99d26a6505919a6a37dd380c550e813644a23625beddf6d2651",
+    "READER_FORCE_STOP_AUTHORITY.json": "7bb717eb315b7253014d19ca881f24a0f4b04effeac04d5b0f024e2e68dbd74b",
+    "READER_FORCE_STOP.json": "c102bd73c5c3e2c8d1970085434e3c5405fbe894fc1885231bf5e60650c7dbca",
+    "owner-after-reader-forced-exit.json": "6401c9a74065a4a6a0453f7f2f6bc833f7d266b523b013168b6c0a09f8b5d8b9"
+  },
+  "postflight": {
+    "subject_files": 23,
+    "subject_unchanged": true,
+    "saved_state_matches": {
+      "active.json": true,
+      "component-origin.json": true,
+      "transaction.json": true,
+      "settings.json": true
+    },
+    "root_exit_receipt_exists": false,
+    "owner": "c6524779588e480d854e1594146e93df",
+    "phase": "standalone_encyclopedia",
+    "children_recorded": {
+      "encyclopedia": {
+        "creation_filetime": 134375755609426905,
+        "pid": 11068
+      }
+    },
+    "limits": "Children entry still naming exited Reader is owner record state, not proof that Reader remains alive. Same verified Reader process handle reported signaled exit."
+  },
+  "remaining_hold": "Original Root/custody have not produced terminal settlement. Supervisor90299 retains original Root creator handle. Do not stop them, take over ownership, reset/clean state or restart without separate authority.",
+  "qualification": "Forced exit is recovery evidence only. Native pending-subject refusal was never exercised, and this attempt does not pass normal Close. Earlier independent normal-Close successes remain separate.",
+  "next": "Observe original Root/custody terminal receipts and creator exit, or obtain separate exact recovery authority if they remain held. No new dependent native work.",
+  "public_push": false
+}

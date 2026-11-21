@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "item": "SUITE-06U2",
+  "phase": "DONE_PLAN_ONLY",
+  "private_head": "385bf607",
+  "public_head": "bbf1d892ae637c5ba31f1959414285446553859a",
+  "source_comparison": {
+    "suite_core/encyclopedia/browser.py": {
+      "private_sha256": "3490928c507fb30a10ebbfb9bfb7a170f30dbdc1cee78dae91343c78a86bc6be",
+      "public_sha256": "5807c43d310575f0a198ba56a7278efe81d63b4fe359d3a0ad9bc1ddb447a07c",
+      "private_only_methods": [],
+      "public_only_methods": [
+        "EncyclopediaWindow._sync_start_choices",
+        "EncyclopediaWindow.create_database"
+      ],
+      "changed_methods": [
+        "EncyclopediaWindow.__init__",
+        "EncyclopediaWindow._set_commands",
+        "EncyclopediaWindow.open_publication"
+      ]
+    },
+    "suite_core/encyclopedia/catalog_ui.py": {
+      "private_sha256": "4ecc4f5cd8ea028fd44dfe163435b15c0ed2768458443566b7ca1c6cc8e6a7f3",
+      "public_sha256": "94a235fb45cf437840487fd4a6be545129f956d1037c233b9e8eb460da680a28",
+      "private_only_methods": [],
+      "public_only_methods": [
+        "EncyclopediaCatalogHost._poll_creation",
+        "EncyclopediaCatalogHost.create_database"
+      ],
+      "changed_methods": [
+        "EncyclopediaCatalogHost.__init__",
+        "EncyclopediaCatalogHost._other_work_busy",
+        "EncyclopediaCatalogHost.cancel",
+        "EncyclopediaCatalogHost.poll"
+      ]
+    },
+    "suite_core/manager/command_bar.py": {
+      "private_sha256": "2581ed20885e0eb1a354ba22026506f7102db530b1def6b356138b9008c1f14a",
+      "public_sha256": "2581ed20885e0eb1a354ba22026506f7102db530b1def6b356138b9008c1f14a",
+      "private_only_methods": [],
+      "public_only_methods": [],
+      "changed_methods": []
+    }
+  },
+  "owner_check": "Read-only latest relevant chat inventory: this roadmap chat active; other returned CollectiGen chats notLoaded. No messages sent or ownership assumed from inactivity.",
+  "reuse": [
+    "Existing public creation/open/saved delivery",
+    "Stock per-group CommandBar.visible_limits and command.invoke overflow",
+    "Existing visualCard and original progress/Close"
+  ],
+  "implementation_scope": "SUITE-06U2A: verified public browser presentation and focused tests only; private divergent source preserved.",
+  "next": "Implement U2A against its frozen source-level criteria; evaluate open/return feedback separately under U2B.",
+  "native_source_changed": false,
+  "application_checks_run": false,
+  "public_push": false,
+  "evidence_sha256": "3557747bd2a12c9a2cdb9d4b039fa83db4318ae6452497e9cb0e95b181d33631"
+}

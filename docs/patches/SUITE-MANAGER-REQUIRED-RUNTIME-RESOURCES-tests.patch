@@ -1,0 +1,51 @@
+--- a/tests/test_manager_distribution_builder.py
++++ b/tests/test_manager_distribution_builder.py
+@@ -16,6 +16,12 @@
+             'suite_core/manager/launcher_main.py']
+ 
+ 
++RUNTIME_RESOURCES = (
++    'suite_core/encyclopedia/RELEASE_HISTORY.json',
++    'suite_core/manager/public_release_trust.json',
++)
++
++
+ def save(path, value):
+     path.parent.mkdir(parents=True, exist_ok=True)
+     path.write_bytes(build.json_bytes(value))
+@@ -29,6 +35,7 @@
+ def inputs(tmp_path, monkeypatch):
+     source = tmp_path / 'export'
+     files = {name: b'# synthetic public entry\n' for name in REQUIRED}
++    files.update({name: b'{}' for name in RUNTIME_RESOURCES})
+     files['suite_core/manager/MODULE_MANIFEST.json'] = build.json_bytes({
+         'software_version': '0.3.1-alpha.1', 'runtime_files': REQUIRED})
+     for name, raw in files.items():
+@@ -235,6 +242,27 @@
+     assert not calls
+     if case != 'fresh_output':
+         assert not args['output'].exists()
++
++
++@pytest.mark.parametrize('missing', RUNTIME_RESOURCES)
++def test_missing_required_runtime_resource_refuses_before_tools(inputs, missing):
++    args, calls = inputs
++    stage = args['source_stage']
++    subset = build.decode(args['source_manifest'].read_bytes())
++    subset['source_rows'] = [row for row in subset['source_rows'] if row['path'] != missing]
++    save(args['source_manifest'], subset)
++    receipt_path = stage / 'STAGE.json'
++    receipt = build.decode(receipt_path.read_bytes())
++    receipt['source_rows'] = [row for row in receipt['source_rows'] if row['path'] != missing]
++    receipt['frozen_sources_sha256'] = build.digest(args['source_manifest'].read_bytes())
++    save(receipt_path, receipt)
++    (stage / 'source' / missing).unlink()
++    args['stage_sha256'] = build.digest(receipt_path.read_bytes())
++
++    with pytest.raises(build.BuildHold, match='required_manager_runtime_resources_missing'):
++        build.build_distribution(**args)
++    assert not calls
++    assert not args['output'].exists()
+ 
+ 
+ @pytest.mark.parametrize('mode', ['child_failure', 'sealed_sdk_drift', 'missing_module'])

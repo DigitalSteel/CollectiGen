@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G52",
+  "phase": "Plan",
+  "status": "complete",
+  "evaluated_ref": "eb1c6a79482655ea1ef8b100410fd663951b0e8a",
+  "evidence_level": "static_source_only",
+  "source_pins": {
+    "qt_app/generation_experiment_dialog.py": "a7b66ad345d40ed7dd84441a6232a9e0599ad478251ba1e57bf22a3eab990eba",
+    "core/generation_experiments.py": "273475091b129964df7e84b1827f3ce32802314952464f46026bac4be7277821",
+    "core/generation_execution.py": "a77dc0dc52465421cfa574436cfdb7ab9931e97372d70e8e85a84b129cfc7b51",
+    "tests/test_generation_experiment_ui.py": "a85e8963a0fb8655cde4be40dd21a1b7895d46a21664babf0ba82057016ca9c3",
+    "tests/test_generation_experiments.py": "fcf0439356745c739b93b92689c5889b3f261cc4cb565dd1e3ee286bfb491f61",
+    "tests/test_generation_alternatives_journey_ui.py": "d140f0946ab50fa36b1d68aa167bcd98aa1940fd4f23615a330a78f652c95b12",
+    "qt_app/generation_dialog.py": "4b4483a919a3c9f104133157b24bf569c1707f7116d0ebf10187f5d5f3f4da2c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "resources/learning/bundled_topics.json": "afba0ace9ae08f570b036c9b9f40b6b42b556a176da0fe8519ad36cab7ff40ea",
+    "docs/LEARNING_CONTEXT_CURRENT_RECONCILIATION.json": "69ac98613ebd4c3f9fac64b4860992a871c07def75007abdf1a289537f15ac64"
+  },
+  "clean_head_inputs": [
+    "qt_app/generation_experiment_dialog.py",
+    "core/generation_experiments.py",
+    "core/generation_execution.py",
+    "tests/test_generation_experiment_ui.py",
+    "tests/test_generation_experiments.py",
+    "tests/test_generation_alternatives_journey_ui.py",
+    "qt_app/generation_dialog.py",
+    "qt_app/dialog_lifetime.py"
+  ],
+  "selection": {
+    "parent": "LRN-01G unfinished contextual coverage",
+    "role": "qt_app.generation_experiment_dialog.GenerationExperimentDialog",
+    "ownership": "Current listed repo chat active;other listed repo chats notLoaded;no messages or duplicated owner. G16/G31 remain held.",
+    "previous_progress": "G51A source checkpoint committed;full native/package/human/coordinator criteria open",
+    "blocked_candidates": {
+      "C3A": "explicit execution hold;fixtures untouched",
+      "G16/G31": "owner/lifetime holds",
+      "prior source children full acceptance": "unavailable original-entry/native/package/real-service/human criteria;not a stop for independent coverage",
+      "RunAI/category": "retained dirty source-admission restrictions"
+    }
+  },
+  "reuse": {
+    "guide_gap": "Generic Generate/image-request guides do not explain candidate groups,32-cell grid,receipt-backed retries/favorites and result handoffs;one exact alternatives guide justified.",
+    "components": "Stock ContextHelpButton/section_help/Library/Find/Return;existing FeedbackEnabledDialog inherits reading-aware done.",
+    "source": "Canonical build/load/save/reconcile/retry,execution receipts/protected view/finishing remain owners.",
+    "favorite_refusal": "Reuse existing busy-path checkbox restoration with signals blocked;reading veto must restore UI as well as retain model/persistence."
+  },
+  "frozen_child": "LRN-01G52A",
+  "named_boundaries": {
+    "create_group": 335,
+    "open_group": 361,
+    "open_exact_group": 384,
+    "favorite_changed": 572,
+    "reorder": 586,
+    "prepare_group": 594,
+    "start_group": 660,
+    "retry_selected": 737,
+    "reconcile": 759,
+    "compare_selected": 783,
+    "use_selected": 807,
+    "finish_selected": 822,
+    "ingest_selected": 856,
+    "reject": 862,
+    "closeEvent": 866
+  },
+  "return_contracts": {
+    "open_exact_group": "False on refusal,True only after existing dispatch",
+    "closeEvent": "event.ignore on refusal;do not hide",
+    "favorite_changed": "restore checkbox from exact current row via existing busy branch;no model/persist effect",
+    "others": "preserve existing void return/hide semantics after reading settles"
+  },
+  "preserve_exact": [
+    "pause_after_current",
+    "cancel_current",
+    "request_shutdown",
+    "_advance",
+    "_terminal",
+    "_persist",
+    "ordinary form/selection/thumbnail logic and every service implementation"
+  ],
+  "new_guide": {
+    "context": "generation-alternatives",
+    "topic_id": "learning:generation-alternatives",
+    "body": "## Create or open one bounded candidate group\n\nGenerate Alternatives and Compare keeps a saved candidate group separate from the current image request. Create New Group uses the current request; Open Saved Group opens retained candidates. Editing the create form does not rewrite an opened group. Creating or opening a group is not generation, and reading this guide does not check or submit any candidate.\n\nChoose Independent alternatives or a comparison setting. Independent alternatives retain their own seeds. A controlled comparison keeps other choices consistent; a seed comparison deliberately changes seeds. A second setting forms rows and columns. Review the grid before Create Candidate Group. The group is bounded to at most 32 candidates, including every cell of a two-setting grid.\n\n## Keep draft output and finishing separate\n\nDraft first defers the final resize and detail pass so you can choose results before finishing them. It is not a claim that the draft is the final requested image. Turning it off changes the planned stages, not evidence that a model/runtime supports them. Exact prompts, seeds, resources and output stages remain in each saved candidate request.\n\n## Review the exact saved candidates before starting\n\nReview Saved Group lists the retained candidates and their current states. Check All Pending Candidates uses the current source, connection and exact model binding; it can inspect the local adapter and resources. It is not a passive text preview or a guarantee that all later work will fit. Read Exact Request Details and the reported costs or honest unavailability.\n\nContent-safety review and authorization of the exact group are separate choices. Check the candidates, inspect the concrete prompts, seeds, resources and stages, then deliberately choose Generate Reviewed Group only when appropriate. Changed source or connection qualification requires a fresh check. The Image Request guide explains connection/model readiness; a successful connection alone is not a checked candidate.\n\n## Pause, cancel and reconcile without guessing an outcome\n\nAn authorized group runs separate local jobs one at a time. Pause After Current lets the current candidate finish and leaves the rest pending. Cancel Current Work requests cancellation; it does not prove that the server stopped or that no output exists. Those controls remain available while reading Help. Closing this retained window hides it and does not cancel or resubmit the group.\n\nUse Reconcile Retained Jobs for uncertain outcomes. Prepare Selected Retries requires exact failed or cancelled receipt authority; an unknown or still-active outcome is not a fresh retry. Retain the reported error and group rather than starting duplicate work. Reading notes do not automatically pause an already authorized sequence or replace its coordinator and recovery rules.\n\n## Use selected results deliberately\n\nFavorites are saved group choices, not objective image-quality scores. Only pending candidates can be reordered where the workflow permits. Selecting a row, favoriting it and generating it are different actions. A retained label or thumbnail is not proof of a current verified output.\n\nCompare Selected Results verifies the selected result sources before showing pixels. Finish Selected opens a separate finishing decision for selected verified results. Send Selected to Ingest hands off verified paths for later review; it does not confirm their Image Knowledge. Create Draft from Candidate opens a separate request without changing the saved comparison or the original request. Reusing, finishing and generating remain distinct acts.\n\n## Finish reading before another group decision\n\nHelp or F1 opens this guide. Library, Find and Return keep the create form, opened group, selection and review state. Save Note stores independent reading notes, not a group or generated result. Unsaved or failed notes and running Help search can hold named create/open/favorite/reorder/check/start/retry/reconcile/result-handoff and Close actions before their intent changes. Finish reading, then deliberately retry; no refused action is replayed.\n\nA refused Favorite change restores the displayed checkbox to the current group choice. Ordinary form edits, row selection, protected thumbnail updates and an already authorized sequence remain separate. Pause, Cancel Current Work and shutdown cancellation keep their existing behavior. This guide is not a blanket freeze of every child workflow or a new authority to inspect private media.\n\n## Source scope and errors\n\nThis describes the CollectiGen source snapshot dated 2026-10-30. A failed save or stale pointer is not a confirmed changed group. Preserve the error, group and earlier saved copy, correct the cause and retry the appropriate action deliberately. Source tests with temporary groups and controlled jobs do not qualify actual generation, model execution, source images, cancellation, retained receipt recovery, native Root/Reader entry, packages or independent novice comprehension. Opening Help grants no download, upload, reset or private-data authority.\n",
+    "intended_child_corpus": "66topics/rev46/59contexts;prior65objects exact"
+  },
+  "counts": {
+    "topics": 65,
+    "revision": "45",
+    "contexts": 58,
+    "original193": {
+      "infrastructure": 9,
+      "source_joins": 48,
+      "legacy": 2,
+      "held": 2,
+      "unreviewed": 132
+    }
+  },
+  "limits": [
+    "No app imports/constructors/tests/UI/service/history/pixel execution in Plan.",
+    "No actual model/media/library/Knowledge/settings,reset,probe,generation or Root/Reader trial.",
+    "No C3A/retained fixtures/G16/G31/Local Only change.",
+    "Shared Pack/private/source-composition/native/package/recovery gates open;no deploy/export/push/CI."
+  ]
+}

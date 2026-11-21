@@ -1,0 +1,25 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -159,0 +160,5 @@
++            captions = QPlainTextEdit()
++            captions.setReadOnly(True)
++            captions.setAccessibleName("Training captions")
++            captions.setPlainText(self._manual_captions(verification.manifest))
++            self.tabs.addTab(captions, "Captions")
+@@ -277,0 +283,16 @@
++    def _manual_captions(manifest):
++        items = manifest["package_plan"]["items"]
++        selected = {item["caption_path"] for item in items[:100]}
++        captions = {row["path"]: row["package_caption"] for row in manifest["artifacts"]
++                    if row["path"] in selected}
++        lines = ["Verified package captions · read-only"]
++        for item in items[:100]:
++            caption = captions[item["caption_path"]]
++            lines.extend(("", f"{item['role'].title()} · {item['image_path']}", caption[:4096]))
++            if len(caption) > 4096:
++                lines.append("Caption preview shortened. See the verified caption file for the full text.")
++        if len(items) > 100:
++            lines.extend(("", f"Showing 100 of {len(items):,} captions. See the verified package for the full set."))
++        return "\n".join(lines)
++
++    @staticmethod

@@ -1,0 +1,66 @@
+{
+  "item": "LRN-01G75C2 and LRN-01G75D hosted-note integration",
+  "status": "Bounded source Implement/Evaluate complete;whole LRN/history acceptance open",
+  "base": "9068e2122ea420ab6f020742bdbe51b314385353",
+  "source_pins": {
+    "qt_app/history_workspace_dialog.py": "c6d13279848645a488a4e6eed0aa575c12b9b723cac7491cfa4cdb5aa434a641",
+    "qt_app/history_versions_dialog.py": "9e8606a58b0e9e4200b7ddd544755dbd2ea9e142a27c9b466a2efce23ea35a55",
+    "qt_app/help_content.py": "22494f4a81389ad49aa4ee8d8489ccee2d90ff91e1861b455350b3ea52c29015",
+    "qt_app/learning_help_search.py": "d64fa6a4a6befc345892d2784db29fe59af96fee43108f4db2abec6af4a10d9a",
+    "resources/learning/bundled_topics.json": "a37f5c739f27acbe2eb4b3cb6e9c56fedf2e0f9c07ecf5d7219fb16671326ffb",
+    "tests/test_learning_bundled_topics.py": "07f21a8abf3331448ab9d6fd8041b998ec5a56443b0be82652199e0a7637cdf8",
+    "tests/test_learning_history_guidance_ui.py": "23099e74f20e7a3b7beb12457e4b70af323286b4c6b121fcec15d439b1899d79",
+    "tests/test_learning_typed_history_guidance_ui.py": "6a34e91240f9d651499fa915ea5099a2a07bd67685be315b762a84f67cb0b913",
+    "docs/patches/LRN-01G75C2-reviewed-identity.json": "8c5e16b3aed6412b969b92d39243189bd9d2e79c81dacda992426438df5904da",
+    "qt_app/history_domain_panel.py": "714472f4186ce26d0eb67fd22aded633cbeef63ae7bd35eb34fe0097e9054137",
+    "qt_app/collection_history_panel.py": "e5e3fcfee9c761ca0e198ed29868298dbcf4256ff6334c5e69cb18b169921140",
+    "qt_app/history_task_lifetime.py": "b81b77917dda0784294b1654682bb6216d1a8081a3dd895d660ccb302823ec74",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/collection_history_browser.py": "121f1c06cf9072ba06d76b63c88bb21bdd939e68bd29d59a3783dd15de1090ac",
+    "core/organization_history_browser.py": "8d3a555fb636fa97177ab847560af61b44dc74742415089fa5722f5bfb5df52f",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "docs/patches/LRN-01G75C1-reviewed-identity.json": "8269df2a93f3db21885763a27d86d7f05dd4528a0b7718c1fa4c5133071beb9a"
+  },
+  "product_fit": "Guide exact saved-history decisions while preserving independent reading,typed providers,original task/transaction/recovery authority and nearest Image Knowledge guidance.",
+  "checks": {
+    "distinct_supported_passes": 398,
+    "results": {
+      ".tmp/lrn-full/g75c2-guide/identity-and-notes.xml": "f703b3bb63d318257cd6110151f58e9061cd8980b6c9037b92ce8fa03b1118ec",
+      ".tmp/lrn-full/g75c2-guide/f1-and-boundary-fixed.xml": "8c42c483680d78cfd6b7aa1c79c5ce71aad29c27bcce7643635fc38ee4db8685",
+      ".tmp/lrn-full/g75c2-guide/guide-and-hosted-notes.xml": "ae74efcd44ef76c34859a4f14b24691b805501d07122ca8684fa0fa92470e333",
+      ".tmp/lrn-full/g75c2-guide/affected-embedded.xml": "a01c84dd72ab4cec9d0d68294a07bf1b43ecfde00562a3bfcd4f09cee7d15042",
+      ".tmp/lrn-full/g75c2-guide/affected-reading-boundary.xml": "8966cc58497b7b4255eea7ba0e6c6c8b4b2f684b6fb8cc4c713fc0a0d8f48a31",
+      ".tmp/lrn-full/g75c2-guide/actual-routing-notes.xml": "7fc3857d6332c7f27ef11e1fed9dca221eea0127e77e0fc8f7afa07c0351d8c6",
+      ".tmp/lrn-full/g75c2-guide/image-domain-selection.xml": "d2930f4e3f30637e41ce947f5639e24369667b19a42e88133e24bcfc0f58f226"
+    },
+    "coverage": "Exact guide/body/binding/editorial/cohort identity;21new typed/hosted guidance cases;original image-intent/completion boundary and affected embedded F1/return cases. Actual isolated note saves and failures;captured restore requests only.",
+    "reuse": "Earlier corpus/global checks reused except the failed authority-boundary case corrected after an additive read-only sentence. Prior91topic objects/84bindings exact. Dtyped guard/task code unchanged.166affected original reading/completion cases refreshed because their shared hosted boundary changed;no unrelated full shell/suite/native cycle.",
+    "retained_failures": "Initial embedded F1 ambiguity fixed by disabling its redundant window shortcut after embedding;single stock workspace F1 dispatcher preserves nearest guide. New guide explicit read-only authority sentence added;boundary retest passes. Initial failures retained.",
+    "verification": {
+      "documentation_audit": "Passed8owned documents;no broken links/duplicates",
+      "map": "No new diagnostics;680inherited errors/616normalized unique unchanged",
+      "journey": "No new errors;whole history journey intentionally incomplete",
+      "self_review": "Reviewed full owned source and identity diffs. Workspace constructor adds Help and disables redundant embedded window shortcut;stock focus dispatcher chooses nearest scope. Image command/result guards settle full workspace reading and recheck original context while routing stays held. Other image task/decision methods unchanged;Dtyped code pinned exact. New snapshot is explicit additive lineage;retained fixtures/C1 artifact immutable.",
+      "evidence": "398distinct supported source passes;52captures/30unique pixels reviewed across complete guide scroll,both themes,Find/return. Final domain test uses an actual second available synthetic factory;its focused case passes. No full-suite/native cycle.",
+      "limits": "Bounded C2/Dsource completion only;full LRN/history/native/package/clean composition/independent novice criteria remain open."
+    }
+  },
+  "review": {
+    "captures": 52,
+    "unique_pixels": 30,
+    "geometry": "No issues",
+    "finding": "All52current captures represented by30unique images inspected across full scroll extent,both themes,typed headers,Help/offline article,Find and return. Mature Image Knowledge Help provides shared typography,topic navigation,Find and footer actions. Separate task headings keep restore/current-state recording/family locations distinct. No extra operation controls or hidden Save authority introduced.",
+    "limits": "Primary source/editorial heuristic review,not independent novice acceptance or real full-entry/saved-state/native/package qualification."
+  },
+  "identity": {
+    "topic_count": 92,
+    "revision": "74",
+    "context_count": 85,
+    "previous_topic_objects": "Exact prior91objects and84bindings",
+    "retained_snapshots": "Both fixtures and C1 reviewed artifact byte exact;new immutable reviewed extension"
+  },
+  "boundaries": "C3A blocked,retained fixtures and Local Only unchanged. No actual history/index/compare/observe/restore/recovery/reset/native operation,Root/Reader trial,deploy/export/push/CI or version claim. Dirty coordinator/worker pins are not clean composition qualification.",
+  "next": "Continue remaining LRN completion families and explicit qualification criteria;do not recensus unchanged blockers or repeat these source checks without changed inputs."
+}

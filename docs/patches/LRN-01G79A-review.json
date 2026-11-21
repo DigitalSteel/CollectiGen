@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "journey_id": "image-record-recovery-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "No child-owned data operation. Delayed memory Help search tested;actual save/discard/recovery forbidden and unqualified.",
+  "untested_states": [
+    "Actual full editor stale-save entry,parent saved/discard/backup/read-back/rollback/preparation continuation,user image state,native/package/clean composition/scale/accessibility and independent novice acceptance;whole LRN incomplete"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Bulk Use My Changes for All confirmation",
+      "severity": "medium",
+      "evidence_before": ".tmp/lrn-full/g79a/captures-1/dark-bulk-cancel/01_confirmation.png",
+      "finding": "Original question explained value choice but omitted that Yes proceeds to save attempt.",
+      "disposition": "Fixed within G79A exact consequential guidance scope;explicit immediate-save sentence added,default Cancel unchanged.11affected confirmation checks passed;four refreshed confirmation frames inspected."
+    }
+  ],
+  "source_pins": {
+    "qt_app/image_data_editor.py": "f669df0342cb504f68bb0fe3d45958e75be7c6a86dbfa418f124e2facd336b14",
+    "qt_app/help_content.py": "b90921fccfd60c6cb79e380181637ac2e29c9026db9c51202bfe507cdea876eb",
+    "qt_app/learning_help_search.py": "467dbac51975a7dbfe2c09a83b7f8e5e5f6949908df7dfc7a9cca83853792d1f",
+    "resources/learning/bundled_topics.json": "6eff6e5cbbd84369723a5d158c8cec60e2e8cb3753b7d00ff9cba9097a83a23f",
+    "tests/test_learning_bundled_topics.py": "8e77c217e636b557409bcc592222bf4376223c385db7d73b1a4f361aa11be80d",
+    "tests/test_learning_image_record_recovery_ui.py": "238eb15028f0343f5806ea64ecd4e7047c5c10b210a2a4ebf6aaad975acc311a",
+    "docs/patches/LRN-01G79A-reviewed-identity.json": "1b9abd5fc3944eb5d04d5b00d1fb8a5a037844d67b5bcd41954a6c39522761e6",
+    "core/image_record_recovery.py": "fa67b6581be791893d272f0942c4663ea5dad0ea554b84e2e4038177bdd1b1d6",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "docs/patches/LRN-01G78A-reviewed-identity.json": "1cf38f0656cd3ef8c41c8471b338e7d3e5bafde45091cec04d89c60e966e8112"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g79a/captures-2/dark-bulk-cancel/01_confirmation.png": "fb2e1fa537ae8d8dbab8ea711d56424eb5f393787c2840eafd0835e37a574acd",
+    ".tmp/lrn-full/g79a/captures-2/dark-bulk-yes/01_confirmation.png": "fb2e1fa537ae8d8dbab8ea711d56424eb5f393787c2840eafd0835e37a574acd",
+    ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/01_choices.png": "0d1934bd1c4d3db87e732ea8f8590422e0fefd2f243d52b15fce8df2a5a187ef",
+    ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/02_guide_00.png": "2d5b2cbc00244374f31be516fdc6fe15b54401c31921d24c088542c536c67bf9",
+    ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/02_guide_01.png": "5a06808c3979a8172ecb1e79860bd3b9f0b6ada4712cc7e3348a29635dcd9e9c",
+    ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/02_guide_02.png": "ff9ed7558f02ba2a954786792a025b666f66ca2f5ebc301b32735f40726007b0",
+    ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/02_guide_03.png": "824c60d1a5bb87b7c54c8d81c92563f54162a23c3232f99a2b0f6bd423208365",
+    ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/02_guide_04.png": "c79324101d146b308e1464fb62e7a57e7d534f0a8a4775e8d6221b998ced22ff",
+    ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/02_guide_05.png": "09e0fe3cdafc082e6b37b1869f129bff802d103f54a7fd2d8239dcab89c58c1e",
+    ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/03_offline_00.png": "78a5c36d2c2193f0491742e02b1f64c8ebbc84a4d20518c72b1ff1f830413cbe",
+    ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/03_offline_01.png": "eff5b48b4d115c7c551c4376e94d16a9895d458cbbf29f8de7e8dc2ba6acee97",
+    ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/03_offline_02.png": "54d7a1e7255011cdeeff63add2efc91d947b50aec7753286dbb1e26781fda7c4",
+    ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/03_offline_03.png": "3f9e51fab889ad7b1ed2aacd0986d9ac178b8f29ff88fab40d6aaaff6dc4e77d",
+    ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/04_find.png": "119d369888eab427ddeb67470fb9cbfa46282ecbdaa6643ffdc9819f67d45eaa",
+    ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/05_return.png": "b27f87c9460bff5f9cbdb8d3f0e009c97193f1d2d00a0d64b72f278c0328167d",
+    ".tmp/lrn-full/g79a/captures-1/dark-recovery-state/caption-changed.png": "881023e4a152aa8d5e6c7fb2925b70dd3d576a05865d3ab4c03821d2303a6020",
+    ".tmp/lrn-full/g79a/captures-1/dark-recovery-state/no-overlap.png": "48e0d7469547812ef38e5378ce1d88c7ce121559b9647b08d53f8c2db8a9ae0d",
+    ".tmp/lrn-full/g79a/captures-1/dark-recovery-state/overlap.png": "673617be099bf536c7ad1567b3580240805c1af524c92e2c3164b47e15ea7bda",
+    ".tmp/lrn-full/g79a/captures-1/dark-recovery-state/refused.png": "746f351c5bfa5e16bbb51b058e80568992e519804e35ba0b31c2bc3fc90e83bb",
+    ".tmp/lrn-full/g79a/captures-2/light-bulk-cancel/01_confirmation.png": "46c7c554564e2ed379923dee74e0ad9cb4af073e3c95769889d0ac270ceea574",
+    ".tmp/lrn-full/g79a/captures-2/light-bulk-yes/01_confirmation.png": "46c7c554564e2ed379923dee74e0ad9cb4af073e3c95769889d0ac270ceea574",
+    ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/01_choices.png": "92a9916f98f60ae5b7bde67391c24561c07cdd940f3e45eff4a5fe34e83cd622",
+    ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/02_guide_00.png": "15cfeba57ff14a0f491a74a88b3555317056dfc1bc659c8cffc852f6a069ce40",
+    ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/02_guide_01.png": "1582743adcf5dcee1f7dbe762e8304d909bc428cbc371f0d531a6bdff204057d",
+    ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/02_guide_02.png": "8702133ea8dee1923b9c6cf436703a67d249366e9341e763d55d6ccfe93691ac",
+    ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/02_guide_03.png": "d85f32e10558df78f6b19b2e977e45db4097bc9d8f84b8751a56017c505eee5b",
+    ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/02_guide_04.png": "d034db55fcba1caf95a74ae4c5ee4fa164bb16096456316c118e0d16b9d192a8",
+    ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/02_guide_05.png": "6803ef0cd5a5d71ebc4e6b69fd2cfcf8f8d28e9ef1dbce40b92bef9c88f54bbf",
+    ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/03_offline_00.png": "96dd3b6301ae9623a4fdb8b6ee67b73e718be18186fff6a591fbab2a84e5434c",
+    ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/03_offline_01.png": "b985f09fe2511ecd31bcf75016700014df649766b81fbadb36f00cf50818b420",
+    ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/03_offline_02.png": "2cd8b98fde795f3458740668bf1c90cdbb485690cdf1f646456caaa40573c115",
+    ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/03_offline_03.png": "0a7aa71150f4bc25dd210e1fb306cf68ae60c80412239fccf6600bd8b5b91f49",
+    ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/04_find.png": "3dc4ab3d98ce7c992696e6951dcc1fdc69b57ae1ca79f072380d86b39c270263",
+    ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/05_return.png": "626cdb41c1f04360d1d3008a6a9f76969a90aad2399b6655763f0a927f032ca7",
+    ".tmp/lrn-full/g79a/captures-1/light-recovery-state/caption-changed.png": "7c21b0de7ea89817311d2a5e9b8c0332337ba964c73007bd1e33590ae1269058",
+    ".tmp/lrn-full/g79a/captures-1/light-recovery-state/no-overlap.png": "8343b6598aed51c786cc1234a7a683835ae0a1d879eb88de766b77c8b0bf686c",
+    ".tmp/lrn-full/g79a/captures-1/light-recovery-state/overlap.png": "12a9320dba507ed6af718f0b85e80169b359399042afca45673a8fdc873122ed",
+    ".tmp/lrn-full/g79a/captures-1/light-recovery-state/refused.png": "3137e62107d3f4df9043c0989fb985bb60946e6eba8c27afa0ada4177e5a3308"
+  },
+  "states": [
+    {
+      "name": "Stale Image Knowledge choices,exact guide and guarded consequential results",
+      "capture_pins": {
+        ".tmp/lrn-full/g79a/captures-2/dark-bulk-cancel/01_confirmation.png": "fb2e1fa537ae8d8dbab8ea711d56424eb5f393787c2840eafd0835e37a574acd",
+        ".tmp/lrn-full/g79a/captures-2/dark-bulk-yes/01_confirmation.png": "fb2e1fa537ae8d8dbab8ea711d56424eb5f393787c2840eafd0835e37a574acd",
+        ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/01_choices.png": "0d1934bd1c4d3db87e732ea8f8590422e0fefd2f243d52b15fce8df2a5a187ef",
+        ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/02_guide_00.png": "2d5b2cbc00244374f31be516fdc6fe15b54401c31921d24c088542c536c67bf9",
+        ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/02_guide_01.png": "5a06808c3979a8172ecb1e79860bd3b9f0b6ada4712cc7e3348a29635dcd9e9c",
+        ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/02_guide_02.png": "ff9ed7558f02ba2a954786792a025b666f66ca2f5ebc301b32735f40726007b0",
+        ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/02_guide_03.png": "824c60d1a5bb87b7c54c8d81c92563f54162a23c3232f99a2b0f6bd423208365",
+        ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/02_guide_04.png": "c79324101d146b308e1464fb62e7a57e7d534f0a8a4775e8d6221b998ced22ff",
+        ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/02_guide_05.png": "09e0fe3cdafc082e6b37b1869f129bff802d103f54a7fd2d8239dcab89c58c1e",
+        ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/03_offline_00.png": "78a5c36d2c2193f0491742e02b1f64c8ebbc84a4d20518c72b1ff1f830413cbe",
+        ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/03_offline_01.png": "eff5b48b4d115c7c551c4376e94d16a9895d458cbbf29f8de7e8dc2ba6acee97",
+        ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/03_offline_02.png": "54d7a1e7255011cdeeff63add2efc91d947b50aec7753286dbb1e26781fda7c4",
+        ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/03_offline_03.png": "3f9e51fab889ad7b1ed2aacd0986d9ac178b8f29ff88fab40d6aaaff6dc4e77d",
+        ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/04_find.png": "119d369888eab427ddeb67470fb9cbfa46282ecbdaa6643ffdc9819f67d45eaa",
+        ".tmp/lrn-full/g79a/captures-1/dark-recovery-guide/05_return.png": "b27f87c9460bff5f9cbdb8d3f0e009c97193f1d2d00a0d64b72f278c0328167d",
+        ".tmp/lrn-full/g79a/captures-1/dark-recovery-state/caption-changed.png": "881023e4a152aa8d5e6c7fb2925b70dd3d576a05865d3ab4c03821d2303a6020",
+        ".tmp/lrn-full/g79a/captures-1/dark-recovery-state/no-overlap.png": "48e0d7469547812ef38e5378ce1d88c7ce121559b9647b08d53f8c2db8a9ae0d",
+        ".tmp/lrn-full/g79a/captures-1/dark-recovery-state/overlap.png": "673617be099bf536c7ad1567b3580240805c1af524c92e2c3164b47e15ea7bda",
+        ".tmp/lrn-full/g79a/captures-1/dark-recovery-state/refused.png": "746f351c5bfa5e16bbb51b058e80568992e519804e35ba0b31c2bc3fc90e83bb",
+        ".tmp/lrn-full/g79a/captures-2/light-bulk-cancel/01_confirmation.png": "46c7c554564e2ed379923dee74e0ad9cb4af073e3c95769889d0ac270ceea574",
+        ".tmp/lrn-full/g79a/captures-2/light-bulk-yes/01_confirmation.png": "46c7c554564e2ed379923dee74e0ad9cb4af073e3c95769889d0ac270ceea574",
+        ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/01_choices.png": "92a9916f98f60ae5b7bde67391c24561c07cdd940f3e45eff4a5fe34e83cd622",
+        ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/02_guide_00.png": "15cfeba57ff14a0f491a74a88b3555317056dfc1bc659c8cffc852f6a069ce40",
+        ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/02_guide_01.png": "1582743adcf5dcee1f7dbe762e8304d909bc428cbc371f0d531a6bdff204057d",
+        ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/02_guide_02.png": "8702133ea8dee1923b9c6cf436703a67d249366e9341e763d55d6ccfe93691ac",
+        ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/02_guide_03.png": "d85f32e10558df78f6b19b2e977e45db4097bc9d8f84b8751a56017c505eee5b",
+        ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/02_guide_04.png": "d034db55fcba1caf95a74ae4c5ee4fa164bb16096456316c118e0d16b9d192a8",
+        ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/02_guide_05.png": "6803ef0cd5a5d71ebc4e6b69fd2cfcf8f8d28e9ef1dbce40b92bef9c88f54bbf",
+        ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/03_offline_00.png": "96dd3b6301ae9623a4fdb8b6ee67b73e718be18186fff6a591fbab2a84e5434c",
+        ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/03_offline_01.png": "b985f09fe2511ecd31bcf75016700014df649766b81fbadb36f00cf50818b420",
+        ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/03_offline_02.png": "2cd8b98fde795f3458740668bf1c90cdbb485690cdf1f646456caaa40573c115",
+        ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/03_offline_03.png": "0a7aa71150f4bc25dd210e1fb306cf68ae60c80412239fccf6600bd8b5b91f49",
+        ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/04_find.png": "3dc4ab3d98ce7c992696e6951dcc1fdc69b57ae1ca79f072380d86b39c270263",
+        ".tmp/lrn-full/g79a/captures-1/light-recovery-guide/05_return.png": "626cdb41c1f04360d1d3008a6a9f76969a90aad2399b6655763f0a927f032ca7",
+        ".tmp/lrn-full/g79a/captures-1/light-recovery-state/caption-changed.png": "7c21b0de7ea89817311d2a5e9b8c0332337ba964c73007bd1e33590ae1269058",
+        ".tmp/lrn-full/g79a/captures-1/light-recovery-state/no-overlap.png": "8343b6598aed51c786cc1234a7a683835ae0a1d879eb88de766b77c8b0bf686c",
+        ".tmp/lrn-full/g79a/captures-1/light-recovery-state/overlap.png": "12a9320dba507ed6af718f0b85e80169b359399042afca45673a8fdc873122ed",
+        ".tmp/lrn-full/g79a/captures-1/light-recovery-state/refused.png": "3137e62107d3f4df9043c0989fb985bb60946e6eba8c27afa0ada4177e5a3308"
+      },
+      "captures_inspected": true,
+      "supported_scale": "38current light/dark frames;980x620 child and shared readers/questions within1080p",
+      "answers": {
+        "purpose": "Review overlapping current/local Image Knowledge before parent save or deliberate draft discard.",
+        "terms": "Current newest saved value versus My Change staged here;Apply/bulk,Reload and Keep Editing distinct.",
+        "next_action": "Choose every overlap;Apply attempts save,or Keep Editing preserves draft.",
+        "consequences": "Bulk Yes immediately attempts save;Reload discards all staged changes;TXT/Metadata/pixels stay separate.",
+        "progress": "Known reading search must settle before intent;actual recovery job not launched or qualified.",
+        "completion": "One result emitted;actual parent saved/discard acknowledgement remains untested.",
+        "recovery": "Reading refusal keeps prior choices;stale review permits safe Keep Editing after reading.",
+        "primary_action": "Original blue Apply Changes with complete-choice gate;Keep Editing and explicit Reload separate.",
+        "action_placement": "Existing fixed action row unchanged;Help beside title,reading status above actions.",
+        "action_label_outcome": "Bulk question now explicitly names immediate save attempt and defaults Cancel.",
+        "action_reason": "Reconcile exact facts without last-writer-wins or implicit whole-record replacement.",
+        "secondary_distinction": "Save Note independent;Keep Current row is not Reload/discard.",
+        "keyboard_scaling": "F1/full guide/Find/Return,Escape confirmation cancellation and both themes reviewed;full accessibility unqualified.",
+        "visual_clutter": "No new operation group;guide carries distinctions and question adds only consequential sentence."
+      },
+      "first_run_semantics": "Original child and real bulk question with detached synthetic plan;no actual editor/record/service execution",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "298source cases and38current reviewed frames qualify only bounded child guidance/guards;whole journey incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G79A-evidence.json": "0655e15e45efb4f4151a5a265871a32a6c2845a8393b2e3999b13fb06990cef6"
+    },
+    "reviewed_pins_sha256": "65b8fd0090f144b3cc4ddd1a28cd484e75386a094e36326c4a2c925f80ec64c0"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g79a/execution.json": "61a60eae214a6f627a81672e5b6214fa3610d1ec21f109241d8ccbc33a66653d"
+  }
+}

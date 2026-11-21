@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "journey_id": "distinct-history-result-custody",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "qt_app/duplicate_finder_dialog.py": "45030b7a48cbb127093ece28eed439c7b30e127817cbb145e3fe7e752b958e2a",
+    "tests/test_distinct_history_custody_ui.py": "4c2cf2c53db8395792872fa654c0182779fa114f28dc8b58fd3aedb5bc4d5d1a",
+    "core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/gallery.py": "8d767e72b2e6a26472a136309c4f079b9c6f5fc2b46026698b2ac23e4682717f",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "tests/test_duplicate_finder_ui.py": "7ef4081011152d6c45da998c645149485f6d39a90a34e2bf91b2cfb7f1e6cfc3",
+    "tests/test_duplicate_finder.py": "3b76d8f5cf3ee770cbaabe53a312446b8773e954facc4448bd57e5c4a2b4e696",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    ".tmp/lrn-full/g42a1/capture.py": "79db5175a3ffc8f9539d41b5646d9e8b186f215dbbc1cdef2101a6412a24067f"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G42A1-integration.patch": "68fd3665fcd9287674664d2f143025ef2049e3d7a25503567edb0ac06d232efd"
+  },
+  "states": [
+    {
+      "name": "dark-distinct-success",
+      "capture_pins": {
+        ".tmp/lrn-full/g42a1/visual02/captures/dark-distinct-success/01_selected_mark.png": "535c98713e51dcb2134d16d5eee530a3165fbefb506550bce440bf2ea9cdcdb5",
+        ".tmp/lrn-full/g42a1/visual02/captures/dark-distinct-success/02_explicit_confirmation.png": "22917c7686e9a1a9ae70f413a6374e66a9cf2e10ce99cad1e39e6ba86eda563d",
+        ".tmp/lrn-full/g42a1/visual02/captures/dark-distinct-success/03_delayed_accepted_operation.png": "cb1f06b32f49f60784d721fefbbc493eb9fbf5dcc39e3d8e6f9281f7b19047ac",
+        ".tmp/lrn-full/g42a1/visual02/captures/dark-distinct-success/04_known_result.png": "c3b3bcde4cbab720a36dbfbb356df7753e22b8630070bff42c9359a1e79bd3af"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review a durable kept-distinct mark and remove exactly that mark without changing an image fact.",
+        "terms": "Existing intro/confirmation separate mark removal from image or Image Knowledge mutation;full exact guide remains G42B.",
+        "next_action": "Select pair,Remove Mark,confirm or default Cancel;after acceptance wait for result,then deliberate Close or another pair.",
+        "consequences": "Accepted work keeps its observer;Close does not detach or undo it. Generated memory or explicit temporary store only.",
+        "progress": "Stock scoped one-mark operation,elapsed1s,empty unknown-total bar and moving activity;no false percentage or Cancel Safely.",
+        "completion": "Known removed/already-absent result distinct from failed/uncertain;success emits exact changed key once. Remaining row reason/button synchronized.",
+        "recovery": "Error retained;deliberate confirmation/retry only. Late cancellation does not prove unchanged mark. Actual user recovery/native/package remains unexecuted.",
+        "primary_action": "Existing primary Remove Mark;default confirmation Cancel;Remove disabled while accepted operation pending. Close refuses until result.",
+        "action_placement": "Existing row review and fixed footer;stock shared progress adopts existing actions. No new global command.",
+        "action_label_outcome": "Remove Mark changes only a durable decision;busy/result text names exact consequence.",
+        "action_reason": "Let the selected pair appear in future duplicate results again after review.",
+        "secondary_distinction": "Close and confirmation Cancel separate from accepted removal;no cancellation promise for in-flight storage transaction.",
+        "keyboard_scaling": "Actual Escape plus Close/reject/done custody checks;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing two previews/table retained;one compact operation outcome and stock footer. Shared light-theme borders retain UI-06/BUG-325 contrast limits."
+      },
+      "first_run_semantics": "Actual history constructor with generated in-memory decisions/pixels;real stock task/coordinator;visible confirmation;failure warning intercepted. Separate real temporary-store check has no image files.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DuplicateFinderDialog entry/regroup/badges,real histories/images/content protection policy,global shutdown/Close,recovery after process interruption,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "dark-distinct-retry",
+      "capture_pins": {
+        ".tmp/lrn-full/g42a1/visual02/captures/dark-distinct-retry/01_failure_retained.png": "2c4e7d12fc8a9e2b458d1a824c3001a9da8b2f006c2bdbb8cf86246aad79cecd",
+        ".tmp/lrn-full/g42a1/visual02/captures/dark-distinct-retry/02_explicit_retry_result.png": "d16bad3a4b72dc92d3a5ec511a99386421782b73c5dfd36b205ed38dd87e3e0b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review a durable kept-distinct mark and remove exactly that mark without changing an image fact.",
+        "terms": "Existing intro/confirmation separate mark removal from image or Image Knowledge mutation;full exact guide remains G42B.",
+        "next_action": "Select pair,Remove Mark,confirm or default Cancel;after acceptance wait for result,then deliberate Close or another pair.",
+        "consequences": "Accepted work keeps its observer;Close does not detach or undo it. Generated memory or explicit temporary store only.",
+        "progress": "Stock scoped one-mark operation,elapsed1s,empty unknown-total bar and moving activity;no false percentage or Cancel Safely.",
+        "completion": "Known removed/already-absent result distinct from failed/uncertain;success emits exact changed key once. Remaining row reason/button synchronized.",
+        "recovery": "Error retained;deliberate confirmation/retry only. Late cancellation does not prove unchanged mark. Actual user recovery/native/package remains unexecuted.",
+        "primary_action": "Existing primary Remove Mark;default confirmation Cancel;Remove disabled while accepted operation pending. Close refuses until result.",
+        "action_placement": "Existing row review and fixed footer;stock shared progress adopts existing actions. No new global command.",
+        "action_label_outcome": "Remove Mark changes only a durable decision;busy/result text names exact consequence.",
+        "action_reason": "Let the selected pair appear in future duplicate results again after review.",
+        "secondary_distinction": "Close and confirmation Cancel separate from accepted removal;no cancellation promise for in-flight storage transaction.",
+        "keyboard_scaling": "Actual Escape plus Close/reject/done custody checks;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing two previews/table retained;one compact operation outcome and stock footer. Shared light-theme borders retain UI-06/BUG-325 contrast limits."
+      },
+      "first_run_semantics": "Actual history constructor with generated in-memory decisions/pixels;real stock task/coordinator;visible confirmation;failure warning intercepted. Separate real temporary-store check has no image files.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DuplicateFinderDialog entry/regroup/badges,real histories/images/content protection policy,global shutdown/Close,recovery after process interruption,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "dark-distinct-cancelled",
+      "capture_pins": {
+        ".tmp/lrn-full/g42a1/visual02/captures/dark-distinct-cancelled/01_uncertain_result_empty_history.png": "40b211ed0d2e6db61fce7718f0c9c6d61e8703d0ca841e6ce646525f740eca39"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review a durable kept-distinct mark and remove exactly that mark without changing an image fact.",
+        "terms": "Existing intro/confirmation separate mark removal from image or Image Knowledge mutation;full exact guide remains G42B.",
+        "next_action": "Select pair,Remove Mark,confirm or default Cancel;after acceptance wait for result,then deliberate Close or another pair.",
+        "consequences": "Accepted work keeps its observer;Close does not detach or undo it. Generated memory or explicit temporary store only.",
+        "progress": "Stock scoped one-mark operation,elapsed1s,empty unknown-total bar and moving activity;no false percentage or Cancel Safely.",
+        "completion": "Known removed/already-absent result distinct from failed/uncertain;success emits exact changed key once. Remaining row reason/button synchronized.",
+        "recovery": "Error retained;deliberate confirmation/retry only. Late cancellation does not prove unchanged mark. Actual user recovery/native/package remains unexecuted.",
+        "primary_action": "Existing primary Remove Mark;default confirmation Cancel;Remove disabled while accepted operation pending. Close refuses until result.",
+        "action_placement": "Existing row review and fixed footer;stock shared progress adopts existing actions. No new global command.",
+        "action_label_outcome": "Remove Mark changes only a durable decision;busy/result text names exact consequence.",
+        "action_reason": "Let the selected pair appear in future duplicate results again after review.",
+        "secondary_distinction": "Close and confirmation Cancel separate from accepted removal;no cancellation promise for in-flight storage transaction.",
+        "keyboard_scaling": "Actual Escape plus Close/reject/done custody checks;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing two previews/table retained;one compact operation outcome and stock footer. Shared light-theme borders retain UI-06/BUG-325 contrast limits."
+      },
+      "first_run_semantics": "Actual history constructor with generated in-memory decisions/pixels;real stock task/coordinator;visible confirmation;failure warning intercepted. Separate real temporary-store check has no image files.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DuplicateFinderDialog entry/regroup/badges,real histories/images/content protection policy,global shutdown/Close,recovery after process interruption,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-distinct-success",
+      "capture_pins": {
+        ".tmp/lrn-full/g42a1/visual02/captures/light-distinct-success/01_selected_mark.png": "ac3ec5dd64a4fe0964a632d2c8753cac8223ef30353babbf0503a69eb727403c",
+        ".tmp/lrn-full/g42a1/visual02/captures/light-distinct-success/02_explicit_confirmation.png": "9c636c755e876ccd36c73093a26413fcefa6fdb8981c7245aa86dd6937f6ea4b",
+        ".tmp/lrn-full/g42a1/visual02/captures/light-distinct-success/03_delayed_accepted_operation.png": "b3c0ce3cfaadc59f13d43a2b09d1e578a1523fbef4a786c783c4306c69f1230c",
+        ".tmp/lrn-full/g42a1/visual02/captures/light-distinct-success/04_known_result.png": "a4d5fdf9d2fa7251fcda96ba4107e62c8fcb54b1aae549cc63bc4e6ef2fd0780"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review a durable kept-distinct mark and remove exactly that mark without changing an image fact.",
+        "terms": "Existing intro/confirmation separate mark removal from image or Image Knowledge mutation;full exact guide remains G42B.",
+        "next_action": "Select pair,Remove Mark,confirm or default Cancel;after acceptance wait for result,then deliberate Close or another pair.",
+        "consequences": "Accepted work keeps its observer;Close does not detach or undo it. Generated memory or explicit temporary store only.",
+        "progress": "Stock scoped one-mark operation,elapsed1s,empty unknown-total bar and moving activity;no false percentage or Cancel Safely.",
+        "completion": "Known removed/already-absent result distinct from failed/uncertain;success emits exact changed key once. Remaining row reason/button synchronized.",
+        "recovery": "Error retained;deliberate confirmation/retry only. Late cancellation does not prove unchanged mark. Actual user recovery/native/package remains unexecuted.",
+        "primary_action": "Existing primary Remove Mark;default confirmation Cancel;Remove disabled while accepted operation pending. Close refuses until result.",
+        "action_placement": "Existing row review and fixed footer;stock shared progress adopts existing actions. No new global command.",
+        "action_label_outcome": "Remove Mark changes only a durable decision;busy/result text names exact consequence.",
+        "action_reason": "Let the selected pair appear in future duplicate results again after review.",
+        "secondary_distinction": "Close and confirmation Cancel separate from accepted removal;no cancellation promise for in-flight storage transaction.",
+        "keyboard_scaling": "Actual Escape plus Close/reject/done custody checks;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing two previews/table retained;one compact operation outcome and stock footer. Shared light-theme borders retain UI-06/BUG-325 contrast limits."
+      },
+      "first_run_semantics": "Actual history constructor with generated in-memory decisions/pixels;real stock task/coordinator;visible confirmation;failure warning intercepted. Separate real temporary-store check has no image files.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DuplicateFinderDialog entry/regroup/badges,real histories/images/content protection policy,global shutdown/Close,recovery after process interruption,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-distinct-retry",
+      "capture_pins": {
+        ".tmp/lrn-full/g42a1/visual02/captures/light-distinct-retry/01_failure_retained.png": "f656e07fb69e306acfbd2c512150d308f200f52f9b6f4cbc48c6fd94cc8c4874",
+        ".tmp/lrn-full/g42a1/visual02/captures/light-distinct-retry/02_explicit_retry_result.png": "f79f89496cb0d8979dc73f0859e3d74d7a171b50d043e44452890c0b2d7a2057"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review a durable kept-distinct mark and remove exactly that mark without changing an image fact.",
+        "terms": "Existing intro/confirmation separate mark removal from image or Image Knowledge mutation;full exact guide remains G42B.",
+        "next_action": "Select pair,Remove Mark,confirm or default Cancel;after acceptance wait for result,then deliberate Close or another pair.",
+        "consequences": "Accepted work keeps its observer;Close does not detach or undo it. Generated memory or explicit temporary store only.",
+        "progress": "Stock scoped one-mark operation,elapsed1s,empty unknown-total bar and moving activity;no false percentage or Cancel Safely.",
+        "completion": "Known removed/already-absent result distinct from failed/uncertain;success emits exact changed key once. Remaining row reason/button synchronized.",
+        "recovery": "Error retained;deliberate confirmation/retry only. Late cancellation does not prove unchanged mark. Actual user recovery/native/package remains unexecuted.",
+        "primary_action": "Existing primary Remove Mark;default confirmation Cancel;Remove disabled while accepted operation pending. Close refuses until result.",
+        "action_placement": "Existing row review and fixed footer;stock shared progress adopts existing actions. No new global command.",
+        "action_label_outcome": "Remove Mark changes only a durable decision;busy/result text names exact consequence.",
+        "action_reason": "Let the selected pair appear in future duplicate results again after review.",
+        "secondary_distinction": "Close and confirmation Cancel separate from accepted removal;no cancellation promise for in-flight storage transaction.",
+        "keyboard_scaling": "Actual Escape plus Close/reject/done custody checks;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing two previews/table retained;one compact operation outcome and stock footer. Shared light-theme borders retain UI-06/BUG-325 contrast limits."
+      },
+      "first_run_semantics": "Actual history constructor with generated in-memory decisions/pixels;real stock task/coordinator;visible confirmation;failure warning intercepted. Separate real temporary-store check has no image files.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DuplicateFinderDialog entry/regroup/badges,real histories/images/content protection policy,global shutdown/Close,recovery after process interruption,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-distinct-cancelled",
+      "capture_pins": {
+        ".tmp/lrn-full/g42a1/visual02/captures/light-distinct-cancelled/01_uncertain_result_empty_history.png": "21dc3b57cc8fb38d542f22e42052fd7d6c4306fd9f0753ae033cac3333ed7c82"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review a durable kept-distinct mark and remove exactly that mark without changing an image fact.",
+        "terms": "Existing intro/confirmation separate mark removal from image or Image Knowledge mutation;full exact guide remains G42B.",
+        "next_action": "Select pair,Remove Mark,confirm or default Cancel;after acceptance wait for result,then deliberate Close or another pair.",
+        "consequences": "Accepted work keeps its observer;Close does not detach or undo it. Generated memory or explicit temporary store only.",
+        "progress": "Stock scoped one-mark operation,elapsed1s,empty unknown-total bar and moving activity;no false percentage or Cancel Safely.",
+        "completion": "Known removed/already-absent result distinct from failed/uncertain;success emits exact changed key once. Remaining row reason/button synchronized.",
+        "recovery": "Error retained;deliberate confirmation/retry only. Late cancellation does not prove unchanged mark. Actual user recovery/native/package remains unexecuted.",
+        "primary_action": "Existing primary Remove Mark;default confirmation Cancel;Remove disabled while accepted operation pending. Close refuses until result.",
+        "action_placement": "Existing row review and fixed footer;stock shared progress adopts existing actions. No new global command.",
+        "action_label_outcome": "Remove Mark changes only a durable decision;busy/result text names exact consequence.",
+        "action_reason": "Let the selected pair appear in future duplicate results again after review.",
+        "secondary_distinction": "Close and confirmation Cancel separate from accepted removal;no cancellation promise for in-flight storage transaction.",
+        "keyboard_scaling": "Actual Escape plus Close/reject/done custody checks;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing two previews/table retained;one compact operation outcome and stock footer. Shared light-theme borders retain UI-06/BUG-325 contrast limits."
+      },
+      "first_run_semantics": "Actual history constructor with generated in-memory decisions/pixels;real stock task/coordinator;visible confirmation;failure warning intercepted. Separate real temporary-store check has no image files.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DuplicateFinderDialog entry/regroup/badges,real histories/images/content protection policy,global shutdown/Close,recovery after process interruption,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-distinct-success",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured scoped one-mark removal,elapsed1s,empty unknown-total bar and moving activity. Pending Close refuses without detaching.",
+      "phase_scope_before_wait": "Removing one reviewed-distinct mark.",
+      "elapsed_evidence": "Stock monotonic elapsed1s after1100ms hold.",
+      "activity_evidence": "Stock moving activity and unknown-total text;no fabricated total.",
+      "responsiveness": "tests/test_distinct_history_custody_ui.py::test_visible_confirmation_delayed_progress_and_known_result",
+      "cancellation": "tests/test_distinct_history_custody_ui.py::test_visible_confirmation_delayed_progress_and_known_result",
+      "failure_retry": "tests/test_distinct_history_custody_ui.py::test_visible_confirmation_delayed_progress_and_known_result",
+      "completion": "tests/test_distinct_history_custody_ui.py::test_visible_confirmation_delayed_progress_and_known_result"
+    }
+  ],
+  "untested_states": [
+    "Actual DuplicateFinderDialog entry/regroup/badges,real histories/images/content protection policy,global shutdown/Close,recovery after process interruption,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested.",
+    "Actual default error popup,full exact Help guide and independent novice study remain unqualified."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic;no novice study",
+    "finding": "BUG-327 source corrected;22 final cases/14 inspected source captures;full LRN/G/H remains active.",
+    "report_pins": {
+      ".tmp/lrn-full/g42a1/source-recovery.json": "57ce7edc4ba2938624293a5056ac0bba4fa456dca2fa786ec4eef421cc8b6fe7"
+    },
+    "reviewed_pins_sha256": "7ed2e089e7e7f6211895ffca891af16db833134eb6cff8605e3d0cc8dfc91d63"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g42a1/execution.json": "aca13405394dba7b4af459d3d2841129660f729302b3640af3f6ca3f4985639d"
+  },
+  "self_review": {
+    "boundary": "Raw bytes outside history class and one progress import exact;core writer/coordinator/preview implementation untouched.",
+    "scope_correction": "Visual result exposed stale prior reason/disabled Remove after refresh. Block table signals during rebuild and synchronize selection once;regression passes and final result captures show next row2/reason2/enabled Remove.",
+    "failures": "Initial17pass/2failed expected unknown text in tooltip;second two-case run wrongly assumed native0..0 busy range. Inspected stock set_progress_bar,asserted actual format/value/activity;two pass. Final source correction justified full22-case rerun;all pass.",
+    "authority": "Only generated no-IO decisions and one canonical temporary-store case. No actual user mark/reset/image/private operation."
+  },
+  "incidental_findings": [
+    {
+      "state": "Successful remaining-row review",
+      "severity": "in-scope exact result correction",
+      "finding": "Initial capture selected remaining pair2 but showed reason1 and disabled Remove.",
+      "disposition": "Fixed owned refresh synchronization;new focused regression and final dark/light captures."
+    },
+    {
+      "state": "Light table/preview borders",
+      "severity": "shared-theme acceptance open",
+      "finding": "Existing light border distinction remains weak.",
+      "disposition": "UI-06/shared theme and adjacent BUG-325;no unrelated theme change."
+    }
+  ],
+  "limits": "Actual DuplicateFinderDialog entry/regroup/badges,real histories/images/content protection policy,global shutdown/Close,recovery after process interruption,clean composition/shared Pack/private completeness,native/package/startup/saved-state,font/accessibility/independent novice acceptance remain untested. No C3A/fixtures/probes/Root/Reader/Local Only/deploy/export/push/CI."
+}

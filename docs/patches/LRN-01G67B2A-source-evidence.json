@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G67B2A",
+  "base": "b0993f71c7762e91c0cb229fceed757bb05c2252",
+  "phase": "Bounded source Implement/Evaluate;whole journey and LRN partial",
+  "source_pins": {
+    "qt_app/model_import_plan_dialog.py": "4727796c692c8d524f2511ea7489b23aa17eae535d247f3a7187138568a9e6eb",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "core/model_folder_discovery.py": "9007b8e699757d5eafe88fba6809112b1a2618a29c4c0e118515e3795ba5a444",
+    "tests/test_learning_known_folders_admission_ui.py": "2e41e5d077e57529b45c31bdbecfc302cba72f4dc24f2baf19ffdd7f69687a67",
+    "tests/test_learning_models_reject_consent_ui.py": "e0617dc6866de16247c507a1f49bb75589e9ba14574a1638b29c62cccf006803",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "qt_app/model_workspace_dialog.py": "dfcb33cbd23f0b9835d95d7e3bfb57dd695b5d56d24f595e7c8404172cda5ad4",
+    "qt_app/help_content.py": "06cd9ab19e860820955aae3d88cd7708bf608931497daf0150e1a44220956e56",
+    "qt_app/learning_help_search.py": "61cc08471a66b24617d5c7c2eb875f72d2a1bef63c9266bbe4ccc85b76880201",
+    "resources/learning/bundled_topics.json": "344acad7403cc0378e40691fa89a4ff556962646e2479a8f227e60a90f8914e6",
+    "tests/test_learning_known_folder_guidance_ui.py": "6dd58e630cdc09a9409fcd3a88924a3100d648d3cfcf70803f255327f8ea105a",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "tools/qt_test_support.py": "fb75f6e78660356dfec06750fb30cbea44020c97b0988b58b850456669ee9b14"
+  },
+  "distinct_cases": 71,
+  "reviewed_captures": 18,
+  "cohort": "82 topics/revision64;all81 previous topic objects and original shipped snapshot unchanged",
+  "reuse_proof": {
+    ".tmp/lrn-full/g67b2a/reuse-proof.json": "faa57e0a500761059603ef14b7821a7b574172321df000d5f04b625cf9758fae"
+  },
+  "review_receipt": "docs/patches/LRN-01G67B2A-source-review.json",
+  "remaining": "B2B normal read/check activity;normal Models entry,actual source/preview/saved effects,physical/native/package/novice acceptance unverified. C3A,G16,G31,S and retained fixtures unchanged. No deploy/export/push/CI/version claim.",
+  "next": "LRN-01G67B2B exact existing activity/footer binding then focused implementation/checks.",
+  "final_verification": {
+    "docs": "passed",
+    "review": {
+      "journey_id": "known-model-folders",
+      "level": "source_component",
+      "status": "incomplete",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ],
+      "limitation": "Evidence validation does not establish usability, genuine independence or a novice study."
+    },
+    "navigation": "680 prior normalized diagnostics unchanged;exact new test/document paths explicitly allowed",
+    "planner": {
+      "modules": 340,
+      "full_at_checkpoint": true,
+      "unknown": [
+        "resources/learning/bundled_topics.json"
+      ],
+      "decision": "Final340-module/full flag is coarse shared-help/additive-resource mapping;initial339-module preview excluded the new test path. No executable schema/storage/worker/shell/release/migration change.71-case scoped ledger and exact preservation proofs used;no claim of full suite."
+    },
+    "isolation": "KnownModelFoldersDialog plus one parent entry method;B1 task/cancel/finish and C1 consent AST exact. One new help/context/topic only;all81 prior topics and shipped identity snapshot exact. Mixed-file candidates contain only owned preimage/worktree deltas.",
+    "recovery": {
+      ".tmp/lrn-full/g67b2a/recovery.json": "cad69c7ed0e85c24ead55adcb3f95c5ac5570d10ceea720bde1741fe6f1ac764"
+    },
+    "goal": "active;full LRN and known-folder journey remain incomplete"
+  }
+}

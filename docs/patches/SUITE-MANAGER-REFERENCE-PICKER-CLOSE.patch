@@ -1,0 +1,16 @@
+--- a/qt_app/generation_dialog.py
++++ b/qt_app/generation_dialog.py
+@@ -614,2 +614,4 @@
+-        if self._pending or self._execution_active() or not self.source_image_bytes: return
+-        paths, _ = QFileDialog.getOpenFileNames(self, "Choose Up to Three Additional Visual References", "", "PNG images (*.png)")
++        if self._planning_file_picker_open or self._pending or self._execution_active() or not self.source_image_bytes:
++            return
++        paths = self._choose_plan_file(QFileDialog.getOpenFileNames,
++                                       "Choose Up to Three Additional Visual References", "", "PNG images (*.png)")
+@@ -638,2 +640,4 @@
+-        if self._pending or self._execution_active(): return
+-        path, _ = QFileDialog.getOpenFileName(self, "Replace This Reference", "", "PNG images (*.png)")
++        if self._planning_file_picker_open or self._pending or self._execution_active():
++            return
++        path = self._choose_plan_file(QFileDialog.getOpenFileName,
++                                      "Replace This Reference", "", "PNG images (*.png)")

@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "id": "GEN-06D1",
+  "as_of": "2026-11-16T16:34:19.965706+00:00",
+  "status": "FINAL_ORGANIZER_FIRST_INSTALL_ORIGINAL_NATIVE_HEALTH_AND_ABSENCE_RECOVERY_PASSED",
+  "organizer_version": "0.7.0-alpha.1",
+  "organizer_source_commit": "90bb847d2ec17193b0eb6f36a67667935ec66656",
+  "organizer_archive_sha256": "8a263e76e0791451b6e6ba0be9d9096ebf9f734a595b5bd04eb1c8efa6d60f23",
+  "manager_source_commit": "c91ae828727bdd29db06b488d1f28abad6632ec6",
+  "host_archive_sha256": "e3f5197186a392c405dcab72209e65c3f3ad7b2573b5bfa8a054eae41947727c",
+  "mapping_sha256": "ebf9581ac314b70b0172b2b65c8634167f9d19fc467e0a404957d0e80464a3a0",
+  "original_entry_campaigns": {
+    "native-install": {
+      "root_pid": 58496,
+      "root_exit_code": 0,
+      "remaining_windows": 0,
+      "active_desktop_unchanged": true,
+      "private_desktop_released": true,
+      "original_marker_preserved": true,
+      "final_sha256": "991055025a6d460b21d8198f8476d8cfb9b784bebe8ff21dca47215de5da3818"
+    },
+    "native-reopen": {
+      "root_pid": 34972,
+      "root_exit_code": 0,
+      "remaining_windows": 0,
+      "active_desktop_unchanged": true,
+      "private_desktop_released": true,
+      "original_marker_preserved": true,
+      "final_sha256": "8ec4b4f817540312bc4b5e74b613a6f61e53b28c4044963790d835e203a45628"
+    }
+  },
+  "tested_route": [
+    "Original Suite launcher \u2192 Manager Applications \u2192 Get or update Media Organizer",
+    "Automatic signed0.7 discovery \u2192 exact package review \u2192 visible single Install confirmation",
+    "Actual original staged file installation and saved Organizer connection",
+    "Normal Manager/root Close0 \u2192 ordinary original launcher restart \u2192 saved installed app admitted",
+    "Visible Open Organizer \u2192 actual separate process9596 \u2192 Guided Setup Skip for Now \u2192 main Setup screen, no library scan",
+    "Normal Organizer Close \u2192 retained original native owner accepts health \u2192 actual transaction healthy and visible setup complete",
+    "Details \u2192 explicit restore confirmation \u2192 stock Recover installation \u2192 previous absent app/connection restored",
+    "Normal Manager/root Close0, all windows gone and private desktop released"
+  ],
+  "observed_install_elapsed_seconds": [
+    8,
+    66,
+    113,
+    164
+  ],
+  "observed_install_phases": [
+    "Installing Organizer files",
+    "Rechecking Organizer files before activation",
+    "Saving the Organizer connection"
+  ],
+  "native_health_evidence": "Original owner/launch/normal Close, transaction phase healthy observed during command17 and visible original status/capture18/20; no injected health receipt or fake stage authority.",
+  "recovery_scope": "First-install recovery to the actual prior absence, not version-to-version rollback.",
+  "recovered_transaction_phase": "rolled_back",
+  "recovery_journal_sha256": "3faf97bb5fb3f0b191aa67e7556307b3b23684642ff30cddfb163e5687c0d563",
+  "generated_profile_files_preserved": 29,
+  "all_generated_profile_bytes_unchanged": true,
+  "host_software_fixture_files_unchanged": 2356,
+  "organizer_retained_software_files_exact": 4527,
+  "profile_state": "Only this newly generated Manager/Organizer profile was accessed. No library was added or scanned; no models/server/private media accessed.",
+  "reused_evidence": "Standalone exact032b application/runtime native saved/reopen/model-list/cancel evidence remains bounded by the final8a presentation-only byte delta; no new full campaign inference.",
+  "UI_journey": {
+    "id": "manager-organizer-acquisition",
+    "status": "partial",
+    "reason": "Visible first install/restart/Open/Close/health/absence recovery now proven; actual version-to-version update/recovery, every declared failure/theme/1080p branch and reviewed comprehensive journey receipt remain incomplete."
+  },
+  "incidental_UI_findings": [
+    {
+      "owner": "UI-06",
+      "severity": "usability",
+      "screen": "Manager Applications initial",
+      "capture": "native-install/uia-002.png",
+      "finding": "Dense mixed catalog/category scroll region plus separate workflow and connection action rows remain difficult for a novice; preserve existing owner rather than silently redesigning during qualification."
+    },
+    {
+      "owner": "UI-06",
+      "severity": "minor",
+      "screen": "Organizer initial Setup",
+      "capture": "native-reopen/uia-013.png",
+      "finding": "Window title repeats Media Organizer. Setup has a clear Guided Setup action; specialist defaults stay accessible. No first-time-user study or standard1080p acceptance is claimed."
+    }
+  ],
+  "retained_harness_findings": [
+    "First Install local message targeted ancestor Manager while confirmation was modal and had no effect; unchanged live modal positively observed before correct target action.",
+    "First restart observation arrived before a Manager HWND existed; no app action occurred. Same live root was observed later; no relaunch.",
+    "Sandbox process list did not expose escalated process IDs; same-context read-only process inspection confirmed responsive original processes. No missing-process restart."
+  ],
+  "retained_evidence": [
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-install/uia-002.json",
+      "sha256": "f3d8dbb992bb8dcdd4e83f1008d7c05a38fb818736833cd06f0597fed772e866",
+      "bytes": 81838
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-install/uia-002.png",
+      "sha256": "aae4e99f5b19ebfec5f03748c791fcfc15beba3b42071c5860f57f3af21aa6ed",
+      "bytes": 68154
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-install/uia-004.json",
+      "sha256": "c883567bc526eda83793566410bff7065ea4d86ee13040d71812c8a46842c56c",
+      "bytes": 10869
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-install/uia-004.png",
+      "sha256": "facd6a4898bb4d2e03ff73f885541b9135383830de79243e3f4ef64654dfa634",
+      "bytes": 22210
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-install/uia-006.json",
+      "sha256": "4f662ac66b9ac3f39f4bdb452d1a8bdbc2e8d7b6377ed1f5fca118c1fdeef415",
+      "bytes": 96579
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-install/uia-006.png",
+      "sha256": "2ca206a0f01f1aed7c22dcab2137b05f8a25e01d190dcad4da2967ec546c9805",
+      "bytes": 69261
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-install/uia-011.json",
+      "sha256": "830cbb1e13d7e166a56d1d17357fc8f6eb1027f75d93683ca3e855f32cb46e64",
+      "bytes": 11674
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-install/uia-011.png",
+      "sha256": "92f1d1bc87f75aa7e79408ec6a27b9026b0c0d3aa1529843679042ab23a2e734",
+      "bytes": 21608
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-install/uia-012.json",
+      "sha256": "0a2f5d7d973cd532de7f4e236d7d70ee2e1161f9879fb1e6bf6a8ebc981cd8bc",
+      "bytes": 11675
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-install/uia-012.png",
+      "sha256": "006cb2c856d74ffc4b9b9d7306f188163d4a982786652bd0aba6ffa3e9c54fb7",
+      "bytes": 21790
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-install/uia-013.json",
+      "sha256": "ebda4a26c8d5fe2eef21526d201d98228db8d00217b7cb1934374a93a919afa0",
+      "bytes": 11694
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-install/uia-013.png",
+      "sha256": "4b641265744fea9125d975f9141ce1e9c0bb72ba93a2a28f600bdc2124d69e29",
+      "bytes": 22238
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-install/uia-014.json",
+      "sha256": "6e1c978fddbd95dabac59ffc58070770e455c92bb6207869479273d41e0a1b9b",
+      "bytes": 11681
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-install/uia-014.png",
+      "sha256": "c8db3ae79d8b980fa6cb1f06b8db298a297a2da5facad89bbc4e0bfd449195ee",
+      "bytes": 22042
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-install/uia-015.json",
+      "sha256": "9cfb6c3688106b6c2f44ea1759fdbb044835e6cac06a01934a18eae24fffecc7",
+      "bytes": 10876
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-install/uia-015.png",
+      "sha256": "a94b40204b2e9da84f69f4f12a7ad560ab30e5efa8e4ba2e4d4306f7125755aa",
+      "bytes": 22183
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-reopen/uia-006.json",
+      "sha256": "a175a6579fcea2d11dfac8047cba072adb0526264c2099d04802dc4e97aff004",
+      "bytes": 10796
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-reopen/uia-006.png",
+      "sha256": "a5f27b0eef6ef7d22c0f56f761f6d4361a3f5af0c114ba960d0e0a27cc621539",
+      "bytes": 21401
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-reopen/uia-011.json",
+      "sha256": "ca879f1928e3007c60b2d3b9d47a6530b4a13f0b07dcd3e6f2ce6935f16ca7fd",
+      "bytes": 34719
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-reopen/uia-011.png",
+      "sha256": "ac1d52780fb77cb6562b87a749b4de1852291b82d16016252347c3830ba76886",
+      "bytes": 49894
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-reopen/uia-013.json",
+      "sha256": "66c3ec9b001ce037e7e8576a567501e2189f3ed61c3c67653d58baa00cf2155f",
+      "bytes": 58489
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-reopen/uia-013.png",
+      "sha256": "4029f1d6e4f760bdca0e85a995da1a10cff84dd8137476f2db87a405d805a9cc",
+      "bytes": 55637
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-reopen/uia-018.json",
+      "sha256": "c56eb6e449d72a0bc4c0aadb573d0b027ac20363036e584d23f78cb8064a3855",
+      "bytes": 10038
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-reopen/uia-018.png",
+      "sha256": "ea4c209fa61ab79d3410d0c234c6dd409164528a2a392f9a40aab25a7bd4f578",
+      "bytes": 21868
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-reopen/uia-020.json",
+      "sha256": "1a4fd489f80e0bef13773602326d8e87084a16e2fafbb6baad5d77d7a73a595f",
+      "bytes": 16720
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-reopen/uia-020.png",
+      "sha256": "35e2e01b09234575433bf4c36ebe89070e2bbc218ee00ba08c13269341705f75",
+      "bytes": 29554
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-reopen/uia-022.json",
+      "sha256": "a3da62c27a8ffb462ca7a8cb0c3603232ac01a6ab2eb5f17a8ba3378e5a39088",
+      "bytes": 10084
+    },
+    {
+      "path": ".tmp/organizer-qualification-source-20261116/final-host/native-reopen/uia-022.png",
+      "sha256": "f3eebfae310b3428a06ecc12b94b00700e20be7040280a1cd7771f68138f35d0",
+      "bytes": 25994
+    }
+  ],
+  "remaining": [
+    "Actual signed0.6 \u2192 final0.7 installed update and known-prior-code rollback through a stock authenticated route; latest-only fixed fixture cannot establish it.",
+    "Qualified public Organizer release/assets, anonymous downloads, existing public feed/admission, applicable CI and default README readback.",
+    "Unfinished Generate/Train qualification/public delivery and complete published generation-to-Organizer workflow."
+  ],
+  "restrictions": "No C3A/Reader/retained-fixture/active-desktop/global-input/real-model or private-data scope expansion.",
+  "published": false,
+  "delivered": false,
+  "full_goal_complete": false
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "roadmap_id": "SUITE-04B2",
+  "status": "Applied in working source; bounded actual extracted CLI acceptance passed",
+  "patch_sha256": "2b9c2460c9439802ffc8a7cab004d33c698a7080b758995e08823f69bfb1f3b9",
+  "files": {
+    "suite_core/media_organizer/runtime_startup.py": {
+      "preimage_sha256": "a9c2c29c7ee276bb85a1b279a719cac4e4f1f4339265a004c8522d9e804a477a",
+      "tested_source_sha256": "1bbba6ba1ea65f8deca12475411101d69cdf5f96e632acb0bd36437cd42e8711"
+    },
+    "suite_core/media_organizer/version.py": {
+      "preimage_sha256": "508bd0d84566a25883972d19e8e79117567db21f3575d79bb1be89f72a7fa498",
+      "tested_source_sha256": "7aab96bac27e239d2bb253c6e899b5a5e579bb64c2559487d070f52aae665000"
+    },
+    "suite_core/media_organizer/MODULE_MANIFEST.json": {
+      "preimage_sha256": "a47d2e8b90a868bea48398c7390313806f6f6fba9e03bcf9e89ed903bd814e76",
+      "tested_source_sha256": "a3e7f84b648a1e5e7fb66b78608b9bc4af4f9b87d315e173f0900232118c791d"
+    },
+    "suite_core/media_organizer/RELEASE_PRESENTATION.json": {
+      "preimage_sha256": "c531faedf2f922dc6eb11f057461c6c6556b206c6e632e98936e4c9d3e59c84b",
+      "tested_source_sha256": "10b7b3a4f7528a540cc30cd032abfc4c445fb419e5c9706286c465b50926ac66"
+    },
+    "suite_core/media_organizer/RELEASE_HISTORY.json": {
+      "preimage_sha256": "be59f7941914dc55434a1d394095cf4d526b7c9a326c9e9fc347fbc0535624b1",
+      "tested_source_sha256": "181ea9b7f25a89ab3ece8363f14df2bfb64f76d5aad531ff4edc74ea3803c362"
+    },
+    "suite_core/media_organizer/WHATS_NEW.md": {
+      "preimage_sha256": "0198f114a064925c6cdb9e1adf4b141e8fef1a8f9d6780237074e4a98e7b95de",
+      "tested_source_sha256": "7a371db9870357c4a2bac8ea17bd953123bfbca237bbeed4c83f26e941fe55ed"
+    },
+    "tests/test_organizer_startup_profile.py": {
+      "preimage_sha256": "ed5606ed56258cde80c7b7e9322a5309825f8ab68dc68dbc662d61d508d1d102",
+      "tested_source_sha256": "66f3ed8d08966dcb69a21151b11a6e4f52cee9f27a492764b828dac02c185b72"
+    }
+  },
+  "why_patch_checkpoint": "Preserve existing mixed/untracked application baselines. Private HEAD alone does not reconstruct the tested source cohort.",
+  "reapply": "Require all preimage hashes before stock git apply --check. Never replay over divergent or already-patched source."
+}

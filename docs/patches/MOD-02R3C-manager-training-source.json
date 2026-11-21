@@ -1,0 +1,52 @@
+{
+  "owner": "MOD-02R3C",
+  "base_commit": "b90595852a99bf0c9367d41763cb875293e7c9fa",
+  "source_pins": {
+    "suite_core/manager/window.py": {
+      "preimage_sha256": "f36dd20643832265e4125a5db310bfc3bf83f26887e22e03fee0efde5c9d84dd",
+      "tested_sha256": "4df78562f34c8b0a925d480acc45ba9aa7ab9111663888d248572eb95cea4418"
+    },
+    "suite_core/manager/__main__.py": {
+      "preimage_sha256": "48e7197df53f3588cb2addf643c9e118dd62a25a14c8f70a1c1eabb669d0b0e8",
+      "tested_sha256": "81676446a23ebb2703f5c174f0e350fe56267eae78824cf816831eeaabb42add"
+    },
+    "suite_core/manager/MODULE_MANIFEST.json": {
+      "preimage_sha256": "cce089a15b64b110d74298c0a9c78ce661d9d8a777b5c932a17f158512f40cf4",
+      "tested_sha256": "23249da2df79067291520e89970242928284f927d404eec230d45184b1bf211c"
+    },
+    "suite_core/manager/krea_training_review.py": {
+      "preimage_sha256": null,
+      "tested_sha256": "9c270033bffc5a760c15d1042e3bbde5ddf7829e65d8e140a7ba96f6ecb485fa"
+    }
+  },
+  "owned_patch_sha256": "830deb009c9d7a8716f6822e3c50ef2c358ee684e9e4e4acce333e701be425b3",
+  "scope": "Manager normal profile entry to Applications read-only Krea 2 report. Existing Training package verification and Krea report service. One Manager-owned worker, cooperative cancellation and physical drain before Close.",
+  "evidence": "Four offscreen Manager source-entry checks with generated package/profile: light, dark, invalid package refusal and Close held until a simulated delayed worker returned. Selected package and model fixture bytes matched. Directory selection was driven by the harness. Retained exact patch and captures under .tmp/manager-krea-entry.",
+  "limits": "Shared Manager baseline files are untracked. Retain the exact owned source hunks locally without staging unrelated baseline files. Native OS chooser, signed host package and authenticated rollback remain unqualified. Organizer source was outside the change.",
+  "next_action": "Admit the owned source hunks into an exact clean Manager source cohort. Hold package creation until signed update route and authenticated prior rollback baseline are verified.",
+  "cancellation_source_followup": {
+    "commit": "c8fda4d1",
+    "scope": "Cancel before package verification if the Manager report progress callback requests cancellation.",
+    "tested": "15 focused Krea report tests passed. The cancellation regression fails if the verifier is called.",
+    "retained_overlay": "docs/patches/SUITE-MANAGER-COMBINED-SOURCE-OVERLAY.zip",
+    "overlay_report_sha256": "580d8e78c7fd011500c7f535fcbd9f7164bcecbe10271d4aff6f9d72feeabc73",
+    "replacement_report_sha256": "a47a98e0b653a6767e4c2954fafabf9b3fd236dc00dc367022ed65dcf3a83e28",
+    "admission_evidence": "The exact retained overlay member matches the commit preimage after normalizing line endings. The commit postimage differs by the one cancellation check. Use this replacement in the next admitted Manager cohort.",
+    "delivery_boundary": "The retained overlay and existing package measurement keep their original identities. This source change requires a fresh admitted cohort, qualified signed delivery and authenticated rollback."
+  },
+  "public_manager_entry": {
+    "branch": "codex/manager-krea-read-only",
+    "commit": "2770179619d782626c305b074c53779cdc292dad",
+    "parent_commit": "38be6b00933ecabeb5466be7b526daf6c079faeb",
+    "verification": "Eighteen Krea report tests and three offscreen Manager source-entry modes passed, covering a valid report, an invalid package and Close while a review drained. Public inventory and privacy checks passed. Anonymous branch readback matched and GitHub reported zero checks or statuses.",
+    "scope": "Manager-only read-only report, bounded inspection, package folder identity checks and chooser Close guard. The public branch does not yet carry Manager dataset execution or inspection dispatch. No Organizer files changed. Signed packaging and authenticated rollback remain open."
+  },
+  "public_sdxl_preview_followup": {
+    "branch": "codex/manager-krea-read-only",
+    "commit": "01a353d95d119da7506008524efc7adae43dc928",
+    "parent_commit": "2770179619d782626c305b074c53779cdc292dad",
+    "verification": "Six offscreen SDXL and Krea tests and two ordinary-entry synthetic Krea checks passed. The entry harness updated its historical exact three-tab assertion to accept the added package-review tab. Public inventory and privacy checks passed. Anonymous readback matched and GitHub returned zero checks or statuses.",
+    "scope": "Manager package review reuses the shared SDXL preview with a review-owned job coordinator and local training unavailable. The Manager entry supplies no dataset verifier. No Organizer source changed. No installed or signed qualification."
+  },
+  "delivery": "Existing collectigen.suite-manager only. No version or package change."
+}

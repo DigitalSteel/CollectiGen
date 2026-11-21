@@ -1,0 +1,37 @@
+{
+  "private_base": "ce4238300dc71daaf38f27735b4ade01c77e85c2",
+  "public_base": "54bab2ae3f483fc44193dde85c08fafdcf43beb4",
+  "source_sha256": {
+    "core/component_acquisition.py": "d076984d5f0d75b692ec17e6d3c48ed210d20241e8982d0863f209d8b1640b72",
+    "core/manager_launch_owner.py": "fe20bc0277a78a7f6ed579781e9ef124e51e1f1eb38074c13bd8313740a2bf61",
+    "core/encyclopedia_update_binding.py": "d47e318e44b4ee17aa6e2d116eaafb02f8ad17438480d5d9d2729f7f7cde8afe",
+    "core/encyclopedia_connection.py": "e6df3dd87973912e8dd278205109d60b99ec056d7cce81e2ccd42d0024b8276b",
+    "suite_core/encyclopedia/bootstrap_entry.py": "9b65d588090ddc9a2ea1327ad405b9913554e7f3ad98c52f47e186dd2d50a951"
+  },
+  "launch_projection_finding": {
+    "symbol": "DeploymentOwner.launch_standalone_encyclopedia",
+    "non_recovery_projection_keys": [
+      "schema_version",
+      "directory",
+      "version",
+      "inventory_sha256"
+    ],
+    "non_recovery_projection_schema": 1,
+    "required_schema2_selection_keys": [
+      "schema_version",
+      "directory",
+      "inventory_sha256",
+      "version",
+      "release_schema",
+      "maturity",
+      "release_sha256"
+    ],
+    "verdict": "Exact mapping comparison must refuse a schema2 target; full selected identity was not propagated here.",
+    "level": "Static AST/key-set counterexample only; no native launch attempted.",
+    "disposition": "SUITE-06D2B3I2B2R1, narrow existing-owner rework; retain original identity/custody guards."
+  },
+  "app_update": "up_to_date 26.1021.31345 build21828",
+  "owner": "this chat; no competing active owner",
+  "phase": "Plan only; no application tests or code changes",
+  "reuse": "Existing _select_metadata, cached offer epoch/trust checks, ConfirmedEncyclopediaUpdate and original owner/custody state."
+}

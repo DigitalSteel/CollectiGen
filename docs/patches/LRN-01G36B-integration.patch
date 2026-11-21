@@ -1,0 +1,305 @@
+--- a/qt_app/image_identity_correction_widget.py
++++ b/qt_app/image_identity_correction_widget.py
+@@ -100 +100,11 @@
+-        layout.addWidget(heading)
++        from .components import ContextHelpButton
++        from .help_content import section_help
++        heading_row=QHBoxLayout()
++        heading_row.addWidget(heading)
++        heading_row.addStretch(1)
++        self.help_button=ContextHelpButton(
++            "Image Tag Maintenance",section_help("image-tag-maintenance"),self,
++            learning_context="image-tag-maintenance",focus_scope=self,
++        )
++        heading_row.addWidget(self.help_button)
++        layout.addLayout(heading_row)
+@@ -126 +136 @@
+-        self.matching_include_button=QPushButton("Check All Exact")
++        self.matching_include_button=QPushButton("Check Exact on This Page")
+@@ -130 +140 @@
+-        self.matching_exclude_button=QPushButton("Uncheck All Shown")
++        self.matching_exclude_button=QPushButton("Uncheck This Page")
+--- a/qt_app/dataset_page.py
++++ b/qt_app/dataset_page.py
+@@ -333,0 +334,11 @@
++        # The shared widget can be constructed in Root before this borrowed host.
++        # Reuse the stock dialog focused-Help binding once after reparenting.
++        if not hasattr(self,"_context_help_shortcut"):
++            from PySide6.QtGui import QKeySequence,QShortcut
++            from PySide6.QtWidgets import QApplication
++            from .components import show_focused_context_help
++            shortcut=QShortcut(QKeySequence("F1"),self)
++            shortcut.activated.connect(
++                lambda:show_focused_context_help(self,QApplication.focusWidget())
++            )
++            self._context_help_shortcut=shortcut
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -473,0 +474,36 @@
++IMAGE_TAG_MAINTENANCE_HELP = """## Update links for already-confirmed image Tags
++
++Use this review after a Tag Encyclopedia rename, alias or reviewed duplicate-Tag redirect. It compares existing confirmed image Tags with current System Knowledge. An exact correction can link a confirmed Tag to its known identity, update its displayed name to the preferred name, follow a reviewed redirect, or collapse repeated occurrences of that same identity. It does not add a new image fact or remove separately meaningful Tags. A retired or ambiguous name is not permission to delete an image fact.
++
++Image Knowledge belongs to each image; System Knowledge supplies shared Tag identities and preferred names. This workflow updates only the reviewed Image Knowledge sidecar. TXT captions, Metadata, source images, file locations, raw observations, provenance, owner/group placement, local order and review decisions stay separate. Caption optimization and generation prompts are different jobs.
++
++## Check the scope before choosing corrections
++
++A Dashboard or Tag Encyclopedia handoff can prefill particular identities. Read Scope and the change label; the current library filter still matters. Opening a review normally does not scan or write. A saved check request may start or wait automatically; that is an existing authorized request, not approval to Apply.
++
++**Check Matching Images** builds a read-only preview. Review What will change and Selected image correction. Exact link available can be checked; Needs review, Unavailable, Read-only and Could not inspect are held, not silently fixed. An exact correction may coexist with an unresolved review note in the same image:read both before choosing it.
++
++**Check Exact on This Page** and **Uncheck This Page** affect only displayed rows. Previous/Next changes the displayed page; checked choices on other pages remain selected. The Apply count includes every checked exact candidate across the result, not just the current page. Inspect each intended page and the final count. This is not Apply All Images or permission to expand the prefilled scope.
++
++## Keep identity review and image edits separate
++
++**Review Removed Tag** opens a separate System Knowledge restoration review for the selected image's removed identity. A completed restoration saves that shared identity independently; it is not an image correction. The existing follow-up rechecks the current image scope. Closing or cancelling the image review does not undo an already-saved System Knowledge restoration.
++
++**Edit Image Data** opens the selected image's existing editor for a separate reviewed decision. Back to Tag Encyclopedia returns the current identity-review context when offered. Neither action means the current checked batch has been applied. Unknown or ambiguous Tags require review; do not turn uncertainty into a new confirmed fact merely to clear a row.
++
++## Apply only the checked exact subset and read the result
++
++**Apply Checked Link Corrections** asks for confirmation for the checked exact images. Existing history capture may occur before that confirmation; capture is not a completed correction. The canonical writer checks that the image and its sidecar still match the reviewed preview, retains recovery evidence, and verifies the saved result. Changed images can be skipped as stale. Missing authority, unavailable storage or pending recovery can refuse work; do not bypass those refusals.
++
++Read changed, stale, failed and not processed separately. A partial result or safe cancellation is not a claim that nothing was saved. Keep the exact saved result and review remaining work before deliberately retrying. A completed Apply queues the existing read-only confirming check; it can wait for other library work and does not automatically apply another batch. Cancel Safely requests a stop; wait for physical completion before Close. Recovery work that cannot stop immediately must finish safely.
++
++**Review Correction Changes** opens the exact recorded correction images/operation when proven history is available. Review before a deliberate restore. An interrupted-history warning may mean an image is already saved:open its recovery before another correction. Older legacy recovery evidence is not automatically a reversible saved-history operation. A confirming check or an empty preview is not proof that every earlier correction is undoable.
++
++## Read, save a note and deliberately return
++
++Help or F1 opens this guide. Learning Library, Find and Return keep the same scope, checked subset and exact history target. Save Note saves independent local reading notes, not image Tags. Unsaved notes, a failed note save or running Help search can refuse a new Check, Apply, editor/history handoff, scope replacement or Close. Finish/save or cancel reading and deliberately retry the intended action. Reading release refreshes controls; it never replays a refused request.
++
++An already-authorized maintenance retry or saved-result follow-up can still finish while later reading is open. Cancel Safely and shutdown cancellation remain available. Reading refusal does not cancel earlier maintenance work or roll back a known save.
++"""
++
++
+@@ -474,0 +511 @@
++    "image-tag-maintenance": IMAGE_TAG_MAINTENANCE_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "image-tag-maintenance": "learning:image-tag-maintenance",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "30",
++  "revision": "31",
+@@ -1964,0 +1965,39 @@
++    },
++    {
++      "topic_id": "learning:image-tag-maintenance",
++      "revision": "1",
++      "title": "Review checked confirmed-image Tag link corrections",
++      "body": "## Update links for already-confirmed image Tags\n\nUse this review after a Tag Encyclopedia rename, alias or reviewed duplicate-Tag redirect. It compares existing confirmed image Tags with current System Knowledge. An exact correction can link a confirmed Tag to its known identity, update its displayed name to the preferred name, follow a reviewed redirect, or collapse repeated occurrences of that same identity. It does not add a new image fact or remove separately meaningful Tags. A retired or ambiguous name is not permission to delete an image fact.\n\nImage Knowledge belongs to each image; System Knowledge supplies shared Tag identities and preferred names. This workflow updates only the reviewed Image Knowledge sidecar. TXT captions, Metadata, source images, file locations, raw observations, provenance, owner/group placement, local order and review decisions stay separate. Caption optimization and generation prompts are different jobs.\n\n## Check the scope before choosing corrections\n\nA Dashboard or Tag Encyclopedia handoff can prefill particular identities. Read Scope and the change label; the current library filter still matters. Opening a review normally does not scan or write. A saved check request may start or wait automatically; that is an existing authorized request, not approval to Apply.\n\n**Check Matching Images** builds a read-only preview. Review What will change and Selected image correction. Exact link available can be checked; Needs review, Unavailable, Read-only and Could not inspect are held, not silently fixed. An exact correction may coexist with an unresolved review note in the same image:read both before choosing it.\n\n**Check Exact on This Page** and **Uncheck This Page** affect only displayed rows. Previous/Next changes the displayed page; checked choices on other pages remain selected. The Apply count includes every checked exact candidate across the result, not just the current page. Inspect each intended page and the final count. This is not Apply All Images or permission to expand the prefilled scope.\n\n## Keep identity review and image edits separate\n\n**Review Removed Tag** opens a separate System Knowledge restoration review for the selected image's removed identity. A completed restoration saves that shared identity independently; it is not an image correction. The existing follow-up rechecks the current image scope. Closing or cancelling the image review does not undo an already-saved System Knowledge restoration.\n\n**Edit Image Data** opens the selected image's existing editor for a separate reviewed decision. Back to Tag Encyclopedia returns the current identity-review context when offered. Neither action means the current checked batch has been applied. Unknown or ambiguous Tags require review; do not turn uncertainty into a new confirmed fact merely to clear a row.\n\n## Apply only the checked exact subset and read the result\n\n**Apply Checked Link Corrections** asks for confirmation for the checked exact images. Existing history capture may occur before that confirmation; capture is not a completed correction. The canonical writer checks that the image and its sidecar still match the reviewed preview, retains recovery evidence, and verifies the saved result. Changed images can be skipped as stale. Missing authority, unavailable storage or pending recovery can refuse work; do not bypass those refusals.\n\nRead changed, stale, failed and not processed separately. A partial result or safe cancellation is not a claim that nothing was saved. Keep the exact saved result and review remaining work before deliberately retrying. A completed Apply queues the existing read-only confirming check; it can wait for other library work and does not automatically apply another batch. Cancel Safely requests a stop; wait for physical completion before Close. Recovery work that cannot stop immediately must finish safely.\n\n**Review Correction Changes** opens the exact recorded correction images/operation when proven history is available. Review before a deliberate restore. An interrupted-history warning may mean an image is already saved:open its recovery before another correction. Older legacy recovery evidence is not automatically a reversible saved-history operation. A confirming check or an empty preview is not proof that every earlier correction is undoable.\n\n## Read, save a note and deliberately return\n\nHelp or F1 opens this guide. Learning Library, Find and Return keep the same scope, checked subset and exact history target. Save Note saves independent local reading notes, not image Tags. Unsaved notes, a failed note save or running Help search can refuse a new Check, Apply, editor/history handoff, scope replacement or Close. Finish/save or cancel reading and deliberately retry the intended action. Reading release refreshes controls; it never replays a refused request.\n\nAn already-authorized maintenance retry or saved-result follow-up can still finish while later reading is open. Cancel Safely and shutdown cancellation remain available. Reading refusal does not cancel earlier maintenance work or roll back a known save.\n",
++      "kind": "decision-guide",
++      "source": "qt_app/image_identity_correction_widget.py::ImageIdentityCorrectionWidget; core/image_identity_correction.py::ImageIdentityCorrectionService",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
++      "as_of": "2026-10-30",
++      "synonyms": [
++        "Check Matching Images",
++        "preferred-name corrections",
++        "Review Correction Changes",
++        "Update image Tags",
++        "Check Exact on This Page"
++      ],
++      "tags": [
++        "knowledge",
++        "safety",
++        "recovery"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-30"
++        ]
++      ],
++      "links": [
++        "learning:sdxl-tags",
++        "learning:image-data-editor",
++        "learning:recovery"
++      ],
++      "contexts": [
++        "image-tag-maintenance"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 51
++    assert len(content.articles) == 52
+--- a/tests/test_learning_feedback_report_ui.py
++++ b/tests/test_learning_feedback_report_ui.py
+@@ -53 +53 @@
+-    assert len(d['topics'])==51 and d['revision']=='30' and len(LEARNING_CONTEXT_TOPICS)==44
++    assert len(d['topics'])==52 and d['revision']=='31' and len(LEARNING_CONTEXT_TOPICS)==45
+--- a/tests/test_learning_feedback_archive_ui.py
++++ b/tests/test_learning_feedback_archive_ui.py
+@@ -67 +67 @@
+-    assert len(cohort['topics'])==51 and cohort['revision']=='30' and len(LEARNING_CONTEXT_TOPICS)==44
++    assert len(cohort['topics'])==52 and cohort['revision']=='31' and len(LEARNING_CONTEXT_TOPICS)==45
+--- a/tests/test_learning_component_management_ui.py
++++ b/tests/test_learning_component_management_ui.py
+@@ -72 +72 @@
+-    assert len(j['topics'])==51 and j['revision']=='30' and len(LEARNING_CONTEXT_TOPICS)==44
++    assert len(j['topics'])==52 and j['revision']=='31' and len(LEARNING_CONTEXT_TOPICS)==45
+--- a/tests/test_learning_category_base_discovery_ui.py
++++ b/tests/test_learning_category_base_discovery_ui.py
+@@ -53 +53 @@
+-    assert len(j['topics'])==51 and j['revision']=='30' and len(LEARNING_CONTEXT_TOPICS)==44
++    assert len(j['topics'])==52 and j['revision']=='31' and len(LEARNING_CONTEXT_TOPICS)==45
+--- a/tests/test_learning_character_tag_links_ui.py
++++ b/tests/test_learning_character_tag_links_ui.py
+@@ -111 +111 @@
+-    assert len(j['topics'])==51 and j['revision']=='30' and len(LEARNING_CONTEXT_TOPICS)==44
++    assert len(j['topics'])==52 and j['revision']=='31' and len(LEARNING_CONTEXT_TOPICS)==45
+--- a/tests/test_learning_command_search_ui.py
++++ b/tests/test_learning_command_search_ui.py
+@@ -39 +39 @@
+-    assert len(d['topics'])==51 and d['revision']=='30' and len(LEARNING_CONTEXT_TOPICS)==44
++    assert len(d['topics'])==52 and d['revision']=='31' and len(LEARNING_CONTEXT_TOPICS)==45
+--- a/tests/test_learning_collections_ui.py
++++ b/tests/test_learning_collections_ui.py
+@@ -48 +48 @@
+-    assert len(data['topics'])==51 and data['revision']=='30' and len(LEARNING_CONTEXT_TOPICS)==44
++    assert len(data['topics'])==52 and data['revision']=='31' and len(LEARNING_CONTEXT_TOPICS)==45
+--- a/tests/test_learning_conflict_review_ui.py
++++ b/tests/test_learning_conflict_review_ui.py
+@@ -80 +80 @@
+-    assert len(d['topics'])==51 and d['revision']=='30' and len(LEARNING_CONTEXT_TOPICS)==44
++    assert len(d['topics'])==52 and d['revision']=='31' and len(LEARNING_CONTEXT_TOPICS)==45
+--- a/tests/test_learning_conflict_authoring_ui.py
++++ b/tests/test_learning_conflict_authoring_ui.py
+@@ -28 +28 @@
+-    assert len(d['topics'])==51 and d['revision']=='30' and len(LEARNING_CONTEXT_TOPICS)==44
++    assert len(d['topics'])==52 and d['revision']=='31' and len(LEARNING_CONTEXT_TOPICS)==45
+--- a/tests/test_learning_remembered_exceptions_ui.py
++++ b/tests/test_learning_remembered_exceptions_ui.py
+@@ -41 +41 @@
+-    assert len(d['topics'])==51 and d['revision']=='30' and len(LEARNING_CONTEXT_TOPICS)==44
++    assert len(d['topics'])==52 and d['revision']=='31' and len(LEARNING_CONTEXT_TOPICS)==45
+--- a/tests/test_image_identity_correction_ui.py
++++ b/tests/test_image_identity_correction_ui.py
+@@ -422,2 +422,2 @@
+-        assert page.matching_include_button.text()=="Check All Exact"
+-        assert page.matching_exclude_button.text()=="Uncheck All Shown"
++        assert page.matching_include_button.text()=="Check Exact on This Page"
++        assert page.matching_exclude_button.text()=="Uncheck This Page"
+--- /dev/null
++++ b/tests/test_learning_image_tag_maintenance_ui.py
+@@ -0,0 +1,115 @@
++"""Exact source guide/F1 with generated maintenance; no actual host or writer."""
++from pathlib import Path
++from threading import Event
++import json
++import pytest
++from PySide6.QtCore import Qt,QPoint
++from PySide6.QtGui import QShortcut
++from PySide6.QtTest import QTest
++from PySide6.QtWidgets import QMainWindow,QPushButton,QDialogButtonBox,QMessageBox
++from shiboken6 import isValid
++from core.image_identity_correction import ImageIdentityCorrectionItem,ImageIdentityCorrectionPreview
++from test_learning_image_tag_maintenance_lifetime import owner,preview
++from test_learning_focused_help_ui import library,wait_for,capture
++from test_learning_rule_intent_ui import reading
++
++
++def button(root,name):return next(b for b in root.findChildren(QPushButton) if b.accessibleName()==name)
++
++
++def test_exact_maintenance_guide_context_and_unchanged_cohort():
++    from qt_app.help_content import SECTION_HELP
++    from qt_app.learning_help_search import LEARNING_CONTEXT_TOPICS
++    d=json.loads(Path('resources/learning/bundled_topics.json').read_bytes());topic=next(t for t in d['topics'] if t['topic_id']=='learning:image-tag-maintenance')
++    assert len(d['topics'])==52 and d['revision']=='31' and len(LEARNING_CONTEXT_TOPICS)==45
++    assert topic['body']==SECTION_HELP['image-tag-maintenance'] and LEARNING_CONTEXT_TOPICS['image-tag-maintenance']==topic['topic_id']
++    for term in ['already-confirmed','separately meaningful','each image','scope','displayed rows','other pages','not processed','stale','Review Removed Tag','independently','Review Correction Changes','Save Note','never replays','already-authorized']:
++        # Case does not change the user's meaning.
++        assert term.lower() in topic['body'].lower(),term
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_borrowed_f1_exact_guide_find_return_and_same_checked_scope(owner,library,theme):
++    from qt_app.dataset_page import _ImageTagMaintenanceDialog
++    from qt_app.theme import apply_theme
++    apply_theme(owner.scope.app,theme,False);w=owner.w;preview(w)
++    frame=QMainWindow();frame.setCentralWidget(w);owner.scope.show(frame,size=(1180,760));owner.d.hide()
++    borrowed=_ImageTagMaintenanceDialog(w);owner.scope.show(borrowed,size=(1180,760))
++    assert len(borrowed.findChildren(QShortcut))==1
++    before=(w._matching_preview,set(w._matching_selected),w._history_correction_target,dict(w._matching_scope))
++    borrowed.activateWindow();w.matching_tree.setFocus();wait_for(w.matching_tree.hasFocus)
++    capture(borrowed,theme+'-maintenance-guide','01_same_correction_scope')
++    QTest.keyClick(w.matching_tree,Qt.Key_F1);wait_for(lambda:w.help_button._help_dialog is not None)
++    g=w.help_button._help_dialog;assert g.windowTitle()=='Image Tag Maintenance Help' and g.parentWidget() is borrowed
++    # Repeated F1 raises the same guide,not a second dispatch or a duplicate Help.
++    borrowed.activateWindow();w.matching_tree.setFocus();QTest.keyClick(w.matching_tree,Qt.Key_F1);assert w.help_button._help_dialog is g
++    capture(g,theme+'-maintenance-guide','02_exact_maintenance_guide')
++    QTest.mouseClick(button(g,'Open offline Learning Library'),Qt.LeftButton)
++    wait_for(lambda:library[1] and library[1][-1]._task is None and library[1][-1]._reader is not None)
++    l=library[1][-1];r=l._reader;assert l._context=='image-tag-maintenance' and l._current.topic.topic_id=='learning:image-tag-maintenance'
++    QTest.keyClick(r.guide,Qt.Key_F,Qt.ControlModifier);QTest.keyClicks(r.find_text,'other pages');QTest.keyClick(r.find_text,Qt.Key_Return)
++    assert 'Match ' in r.find_status.text();capture(r,theme+'-maintenance-guide','03_find_checked_page_scope')
++    QTest.mouseClick(button(r,'Return to Learning Library'),Qt.LeftButton);l.close();g.close()
++    wait_for(lambda:not w.has_active_background_work())
++    assert before==(w._matching_preview,w._matching_selected,w._history_correction_target,w._matching_scope)
++    capture(borrowed,theme+'-maintenance-guide','04_same_result_returned')
++    QTest.mouseClick(borrowed.findChild(QDialogButtonBox).button(QDialogButtonBox.Close),Qt.LeftButton)
++    assert not borrowed.isVisible() and not w._shutdown_requested
++    # Return widget to its fixture owner for ordinary cleanup.
++    owner.d.layout().insertWidget(0,w);borrowed.deleteLater();frame.close()
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_note_refuses_history_then_deliberate_exact_history_retry(owner,library,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(owner.scope.app,theme,False);w=owner.w;preview(w);g,l=reading(w,library);l._reader.close()
++    l.note.setPlainText('Generated maintenance guide note');calls=[]
++    monkeypatch.setattr(owner.ui,'open_history',lambda *a,**k:calls.append((a,k)))
++    monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel)
++    capture(l,theme+'-maintenance-note','01_unsaved_note')
++    QTest.mouseClick(w.matching_undo_button,Qt.LeftButton)
++    assert l.isVisible() and not calls and w._history_correction_target[1]=='generated-operation'
++    QTest.mouseClick(l.save_note_button,Qt.LeftButton);wait_for(lambda:l._task is None and not l._note_dirty())
++    l.close();g.close();wait_for(lambda:not w.has_active_background_work());QTest.qWait(25)
++    assert not calls;capture(owner.d,theme+'-maintenance-note','02_no_automatic_history_replay')
++    QTest.mouseClick(w.matching_undo_button,Qt.LeftButton)
++    assert len(calls)==1 and calls[0][1]['operation_target']=='generated-operation'
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_real_guide_search_refuses_new_check_without_replay(owner,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    import qt_app.learning_help_search as helper
++    from core.learning_help_catalog import help_guide_topics
++    apply_theme(owner.scope.app,theme,False);w=owner.w;preview(w)
++    topics=help_guide_topics([('generated:maintenance','Generated maintenance','## Scope\n\nChecked pages.','synthetic:G36B')]);monkeypatch.setattr(helper,'bundled_help_topics',lambda:topics)
++    entered,release=Event(),Event()
++    def held(*a,**k):entered.set();assert release.wait(10);assert not k['should_continue']();raise InterruptedError('Generated guide search cancellation')
++    monkeypatch.setattr(helper,'search_help_guides',held)
++    QTest.mouseClick(w.help_button,Qt.LeftButton);g=w.help_button._help_dialog
++    QTest.mouseClick(button(g,'Search all local Help guides'),Qt.LeftButton);search=g._learning_search_dialog
++    try:
++        QTest.keyClicks(search.query,'maintenance');QTest.keyClick(search.query,Qt.Key_Return);wait_for(entered.is_set);QTest.qWait(1100)
++        assert search.activity.active and 'Elapsed 1' in search.activity_scope.text()
++        capture(search,theme+'-maintenance-search','01_delayed_scoped_help_search')
++        QTest.mouseClick(w.matching_audit_button,Qt.LeftButton)
++        assert not owner.tasks and not w._matching_audit_pending and search._task is not None
++        release.set();wait_for(lambda:not isValid(search) or not search.isVisible());QTest.qWait(25)
++        assert not owner.tasks and not w._matching_audit_pending
++        g.close();capture(owner.d,theme+'-maintenance-search','02_no_automatic_check_replay')
++        QTest.mouseClick(w.matching_audit_button,Qt.LeftButton);assert len(owner.tasks)==1
++    finally:
++        release.set()
++        if isValid(search):wait_for(lambda:search._task is None)
++
++
++def test_page_choice_labels_match_visible_page_only_and_keep_other_pages(owner):
++    w=owner.w;items=[ImageIdentityCorrectionItem(Path(f'generated-{i:03}.png'),'generated','will_change',message='Exact generated correction') for i in range(101)]
++    w._matching_preview=ImageIdentityCorrectionPreview(101,101,items,checked_count=101);w._matching_by_path={str(i.image):i for i in items};w._matching_selected=set();w._render_matching_preview()
++    assert w.matching_include_button.text()=='Check Exact on This Page' and w.matching_exclude_button.text()=='Uncheck This Page'
++    QTest.mouseClick(w.matching_include_button,Qt.LeftButton);assert len(w._matching_selected)==100
++    QTest.mouseClick(w.matching_next,Qt.LeftButton);assert w.matching_tree.topLevelItemCount()==1
++    QTest.mouseClick(w.matching_include_button,Qt.LeftButton);assert len(w._matching_selected)==101
++    QTest.mouseClick(w.matching_exclude_button,Qt.LeftButton);assert len(w._matching_selected)==100
++    assert '(100)' in w.matching_apply_button.text()
++    QTest.mouseClick(w.matching_previous,Qt.LeftButton);assert len(w._matching_selected)==100 and w.matching_tree.topLevelItem(0).checkState(0)==Qt.Checked

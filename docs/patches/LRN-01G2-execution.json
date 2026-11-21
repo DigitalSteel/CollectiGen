@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "1fa7b69ed5b34569649af4c2615a6fc93bf99c1f7533e8e6d389667ef94bc5ba",
+  "runner": "tests/test_learning_dialog_owner_ui.py",
+  "launched_entry": "pytest synthetic FeedbackEnabledDialog + actual Library components; no native owner",
+  "capture_pins": {
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/dark-note-refusal/01_draft_before_finish.png": "85bb44efb8bfe31f83d0ae3e36c7ff6e00ff7eda6f6659239c484c101b438a75",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/dark-note-refusal/02_owner_finish_refused.png": "b21c5bf6cd627b074c43e9ca8202c1c4dbf9a8126218faa76ab3487bef308ff3",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/dark-note-refusal/03_draft_after_cancel.png": "132eb87f7bd6d40884b15a0b0c402087988ac82d8ce903cbbbba653c9d4ae723",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/dark-note-refusal/04_note_saved_before_retry.png": "367b9ce3225222611c1a27dce589366ee4a0eadcdeef1ea76ae2ba3d9847c913",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/dark-pending-failed/01_write_pending.png": "a14a65cac2aec09100839fce2948524f19971c2603463579e9fefd1f8434cc5d",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/dark-pending-failed/02_finish_waits_for_physical_write.png": "2c5b9b56a269e5010db0a061d82bc04893d458f8ed7e1a310e64ef8187457e32",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/dark-pending-failed/03_failed_save_preserves_draft.png": "083b9acf73edf3786d85ac783f6248d57e6bc298a92a236b4750130a2022fd48",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/dark-pending-failed/04_explicit_save_retry_succeeds.png": "3f55b997664be494796049e37b4993c43b48d1ccc3859ef541b431d19fe04bb3",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/dark-pending-saved/01_write_pending.png": "a0ee9ffa667c1866b5d0054d50845791db4907d0542d96acfe7db7466881654b",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/dark-pending-saved/02_finish_waits_for_physical_write.png": "97b9e3de6844e54c7004d2e51315869153b28dce202e0ccb8405a2b307624e50",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/dark-read-drain/01_read_pending.png": "df1bb493307071f8b65e4345e21acc3978ec1ae03a3b3ea475e245f0119f4535",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/dark-read-drain/02_finish_waits_for_read.png": "3ad11f2ab0d1fef0f7b54dc8e79e1634b76a64aa8d68959ec8b1fbf1f0a9a13c",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/light-note-refusal/01_draft_before_finish.png": "3ddc3ba578787616317e2eddcd4e4678c043a4f4135dd7bd63d8ea4af3885299",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/light-note-refusal/02_owner_finish_refused.png": "2a628a763244415cd1dae11bb6f277c55d37fce40be050d28734c508f6109b64",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/light-note-refusal/03_draft_after_cancel.png": "93ccf5f36ff968263539a9a98cfe5435b02e44a88feaf535f5438df687be556a",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/light-note-refusal/04_note_saved_before_retry.png": "d55c53e7075bed0350723ecb70c0fa237a8f527e5ad48e3de15f34a160390afa",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/light-pending-failed/01_write_pending.png": "105989a0eaf674f545e73b5250187f5965241065ce0cc0247ded3cb4d2f88344",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/light-pending-failed/02_finish_waits_for_physical_write.png": "1cb3705e9fb4af63da29c7ffce5adfa23bd1c6b486f23f80d90eb9eaff5a0770",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/light-pending-failed/03_failed_save_preserves_draft.png": "d4c373d9155f954d736d6ecb43046719130b1db9c67883d2469787b0ca13f995",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/light-pending-failed/04_explicit_save_retry_succeeds.png": "c2fd7a8403c8b31ca7fe288872739493461690dba777d4718cceb0f23440a2d3",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/light-pending-saved/01_write_pending.png": "2441e212ee624f13aa6bc9166023ece76b4b34ba29c08dd09576897653348db6",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/light-pending-saved/02_finish_waits_for_physical_write.png": "125426d03d9765dbdb069bda0573314bf8b765de1897c98c698a19f65110dbc7",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/light-read-drain/01_read_pending.png": "dacdbd7549401769b9201989a55279436ec6cd74e4530748e2af02dc6a03b1c8",
+    ".tmp/lrn-full/owner-g2/captures-frozen-05/light-read-drain/02_finish_waits_for_read.png": "a2894744925c5b8e34eed27a159356ecbde1d55717f696ed1176eba63e305447"
+  },
+  "result_pins": {
+    ".tmp/lrn-full/owner-g2/frozen-05.xml": "d22bf2f3df1128b3cb51fc7d8dcc7ca2149c67bfd2985a99deadcf3a06a26314"
+  },
+  "tests": [
+    "tests/test_bug_reporting.py::test_embedded_setup_component_does_not_duplicate_feedback_action",
+    "tests/test_bug_reporting.py::test_modal_feedback_action_preserves_workflow_state_and_focus",
+    "tests/test_bug_reporting.py::test_quick_closed_feedback_dialog_cancels_deferred_button_install",
+    "tests/test_learning_dialog_owner_ui.py::test_inline_native_owner_sources_inherit_the_shared_done_gate",
+    "tests/test_learning_dialog_owner_ui.py::test_modal_exec_loop_waits_for_refused_note_owner_finish",
+    "tests/test_learning_dialog_owner_ui.py::test_no_learning_owner_retains_result_without_importing_learning",
+    "tests/test_learning_dialog_owner_ui.py::test_owner_completion_waits_for_note_cancel_then_saved_retry",
+    "tests/test_learning_dialog_owner_ui.py::test_parent_finish_waits_for_cancelled_read_physical_return",
+    "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry",
+    "tests/test_learning_dialog_owner_ui.py::test_visible_cancel_keeps_owner_and_draft_then_save_allows_retry"
+  ],
+  "reuse_scope": "Final frozen 38 checks. Baseline failures are retained artifacts, never passing execution. Native owner files are structural source pins only; pack primitive remains an uncommitted shared-owner dependency, not adopted."
+}

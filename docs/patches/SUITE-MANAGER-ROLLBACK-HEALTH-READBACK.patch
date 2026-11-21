@@ -1,0 +1,7 @@
+--- a/core/manager_self_update_recovery.py
++++ b/core/manager_self_update_recovery.py
+@@ -430,2 +430,4 @@
+             evidence = self.gate("prior_reopened_healthy_and_closed", j)
++            self.current_code(j["binding"]["prior"])
++            self.check_data(j, "before")
+             return self.save(j, "recovery_verified", "manual_recovery_verified", evidence=evidence)

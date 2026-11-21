@@ -1,0 +1,432 @@
+{
+  "schema_version": 2,
+  "reason": "Exact C3 source delta over retained private baselines; public source separately integrated and qualified.",
+  "offset_unit": "UTF-8 decoded characters preserving exact newlines",
+  "apply": "Assert source SHA256; apply descending positional edits with exact before slices; assert target SHA256. Reverse similarly. Code recovery only; never roll back a catalog.",
+  "files": {
+    "core/knowledge_pack.py": {
+      "before_sha256": "cf035b2f9b963ab5dd3c8be8d65a490ec248e434f0a0aa57055a72ea88891b62",
+      "after_sha256": "e8e82915ac8374ba2e97e03ea33290ebad863893a74483ac63789dd6eb3db670",
+      "edits": [
+        {
+          "start": 246008,
+          "end": 246008,
+          "before": "",
+          "after": "@dataclass(frozen=True)\r\nclass CompletedPackReceiptRow:\r\n    receipt_relative: str\r\n    areas: tuple\r\n\r\n\r\n@dataclass(frozen=True)\r\nclass CompletedPackComparisonPart:\r\n    relative: str\r\n    before: str\r\n    current: str\r\n    proposed: str\r\n    consequence: str\r\n    summary: str = \"\"\r\n\r\n\r\ndef list_completed_knowledge_pack_imports(app_root, *, catalog_identity_binding):\r\n    \"\"\"Read-only native receipt projection; rows grant no restore authority.\"\"\"\r\n    from .catalog_admission import catalog_admission, _receipts\r\n    root = Path(app_root)\r\n    if not root.is_absolute() or \"..\" in root.parts:\r\n        raise RuntimeError(\"Select an exact absolute enrolled catalog\")\r\n    _check_export_path(root)\r\n    _check_export_path(root / \"data/user\")\r\n    if not (root / \"data/user\").is_dir():\r\n        raise RuntimeError(\"Select an existing enrolled catalog; listing never creates one\")\r\n    with catalog_admission(root, sys.modules[__name__], role=\"completed-import-list\") as state:\r\n        if not state.enrolled or tuple(sorted(state.binding.items())) != catalog_identity_binding:\r\n            raise RuntimeError(\"Select the exact enrolled catalog before listing imports\")\r\n        result = []\r\n        for path, value, _digest in _receipts(root, sys.modules[__name__]):\r\n            if (type(value.get(\"schema_version\")) is int and value[\"schema_version\"] == 5\r\n                    and value.get(\"status\") == \"complete\" and value.get(\"identity_bound_operation\") == \"pack_import\"\r\n                    and \"foundation_transition\" not in value):\r\n                areas = tuple(sorted({Path(row.get(\"target\", \"\")).stem.replace(\"_\", \" \").title()\r\n                    for row in value.get(\"files\", ())}))\r\n                result.append(CompletedPackReceiptRow(path.relative_to(root).as_posix(), areas))\r\n        state.checkpoint(ordinary=True)\r\n        return tuple(result)\r\n\r\n\r\ndef compare_completed_knowledge_pack_import(app_root, review):\r\n    \"\"\"Complete plain-text presentation over the same exact A evidence; no writer.\r\n\r\n    Uses the History comparison text budget (4 MiB). Larger complete comparisons\r\n    hold rather than returning a truncated or hash-only approval surface.\r\n    \"\"\"\r\n    from .catalog_admission import catalog_admission\r\n    root = Path(app_root)\r\n    if type(review) is not CompletedPackImportReview:\r\n        raise TypeError(\"Exact native completed import review required\")\r\n    if not root.is_absolute() or \"..\" in root.parts or str(root) != review.catalog_root:\r\n        raise RuntimeError(\"Comparison belongs to another selected catalog\")\r\n    _check_export_path(root)\r\n    _check_export_path(root / \"data/user\")\r\n    if not (root / \"data/user\").is_dir():\r\n        raise RuntimeError(\"Select an existing enrolled catalog before comparison\")\r\n    with catalog_admission(root, sys.modules[__name__], role=\"completed-import-comparison\"):\r\n        path = root / review.receipt_relative\r\n        if review_completed_knowledge_pack_import(root, path, catalog_identity_binding=review.catalog_identity_binding) != review:\r\n            raise RuntimeError(\"Completed import changed before comparison\")\r\n        manifest, _stamp = _read_pack_receipt(path, root)\r\n        rows = _prepare_pack_restore(path, manifest, root)\r\n        result = []; size = 0\r\n        def text(raw):\r\n            if raw is None:\r\n                return \"(This file did not exist.)\", \"file absent\"\r\n            value = json.loads(raw.decode(\"utf-8-sig\"))\r\n            names = []\r\n            if type(value) is dict:\r\n                for rows in value.values():\r\n                    if type(rows) is list:\r\n                        for record in rows:\r\n                            if type(record) is dict:\r\n                                label = record.get(\"display\") or record.get(\"name\") or record.get(\"id\")\r\n                                if type(label) is str:\r\n                                    names.append(label)\r\n            summary = (str(len(names))+(\" record: \" if len(names)==1 else \" records: \")+\", \".join(name if len(name)<=80 else name[:77]+\"...\" for name in names[:3])\r\n                + (\"; more in exact comparison\" if len(names)>3 else \"\")) if names else \"saved document; see exact comparison\"\r\n            return json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True), summary\r\n        for row in rows:\r\n            current = _recovery_bytes(row[0])[0] if row[4] is not None else None\r\n            # Refuse before materializing a larger pretty-printed document.\r\n            size += len(current or b\"\") + len(row[3] or b\"\")\r\n            if size > 4 * 1024 * 1024:\r\n                raise RuntimeError(\"Complete comparison exceeds the 4 MiB History review bound; restore is held\")\r\n            before, before_summary = text(row[3])\r\n            now, now_summary = text(current)\r\n            if len(before.encode(\"utf-8\")) + len(now.encode(\"utf-8\")) > 4 * 1024 * 1024:\r\n                raise RuntimeError(\"Complete comparison exceeds the History review bound; restore is held\")\r\n            result.append(CompletedPackComparisonPart(row[0].relative_to(root).as_posix(), before, now, before,\r\n                \"Restore previous saved values\" if row[3] is not None else \"Remove the file created by this import\",\r\n                \"Current: \"+now_summary+\". After restore: \"+before_summary+\".\"))\r\n        if sum(len(v.before.encode(\"utf-8\"))+len(v.current.encode(\"utf-8\")) for v in result) > 4 * 1024 * 1024:\r\n            raise RuntimeError(\"Complete comparison exceeds the History review bound; restore is held\")\r\n        if review_completed_knowledge_pack_import(root, path, catalog_identity_binding=review.catalog_identity_binding) != review:\r\n            raise RuntimeError(\"Completed import changed during comparison\")\r\n        return tuple(result)\r\n\r\n\r\n"
+        }
+      ],
+      "reverse_edits": [
+        {
+          "start": 246008,
+          "end": 251781,
+          "before": "@dataclass(frozen=True)\r\nclass CompletedPackReceiptRow:\r\n    receipt_relative: str\r\n    areas: tuple\r\n\r\n\r\n@dataclass(frozen=True)\r\nclass CompletedPackComparisonPart:\r\n    relative: str\r\n    before: str\r\n    current: str\r\n    proposed: str\r\n    consequence: str\r\n    summary: str = \"\"\r\n\r\n\r\ndef list_completed_knowledge_pack_imports(app_root, *, catalog_identity_binding):\r\n    \"\"\"Read-only native receipt projection; rows grant no restore authority.\"\"\"\r\n    from .catalog_admission import catalog_admission, _receipts\r\n    root = Path(app_root)\r\n    if not root.is_absolute() or \"..\" in root.parts:\r\n        raise RuntimeError(\"Select an exact absolute enrolled catalog\")\r\n    _check_export_path(root)\r\n    _check_export_path(root / \"data/user\")\r\n    if not (root / \"data/user\").is_dir():\r\n        raise RuntimeError(\"Select an existing enrolled catalog; listing never creates one\")\r\n    with catalog_admission(root, sys.modules[__name__], role=\"completed-import-list\") as state:\r\n        if not state.enrolled or tuple(sorted(state.binding.items())) != catalog_identity_binding:\r\n            raise RuntimeError(\"Select the exact enrolled catalog before listing imports\")\r\n        result = []\r\n        for path, value, _digest in _receipts(root, sys.modules[__name__]):\r\n            if (type(value.get(\"schema_version\")) is int and value[\"schema_version\"] == 5\r\n                    and value.get(\"status\") == \"complete\" and value.get(\"identity_bound_operation\") == \"pack_import\"\r\n                    and \"foundation_transition\" not in value):\r\n                areas = tuple(sorted({Path(row.get(\"target\", \"\")).stem.replace(\"_\", \" \").title()\r\n                    for row in value.get(\"files\", ())}))\r\n                result.append(CompletedPackReceiptRow(path.relative_to(root).as_posix(), areas))\r\n        state.checkpoint(ordinary=True)\r\n        return tuple(result)\r\n\r\n\r\ndef compare_completed_knowledge_pack_import(app_root, review):\r\n    \"\"\"Complete plain-text presentation over the same exact A evidence; no writer.\r\n\r\n    Uses the History comparison text budget (4 MiB). Larger complete comparisons\r\n    hold rather than returning a truncated or hash-only approval surface.\r\n    \"\"\"\r\n    from .catalog_admission import catalog_admission\r\n    root = Path(app_root)\r\n    if type(review) is not CompletedPackImportReview:\r\n        raise TypeError(\"Exact native completed import review required\")\r\n    if not root.is_absolute() or \"..\" in root.parts or str(root) != review.catalog_root:\r\n        raise RuntimeError(\"Comparison belongs to another selected catalog\")\r\n    _check_export_path(root)\r\n    _check_export_path(root / \"data/user\")\r\n    if not (root / \"data/user\").is_dir():\r\n        raise RuntimeError(\"Select an existing enrolled catalog before comparison\")\r\n    with catalog_admission(root, sys.modules[__name__], role=\"completed-import-comparison\"):\r\n        path = root / review.receipt_relative\r\n        if review_completed_knowledge_pack_import(root, path, catalog_identity_binding=review.catalog_identity_binding) != review:\r\n            raise RuntimeError(\"Completed import changed before comparison\")\r\n        manifest, _stamp = _read_pack_receipt(path, root)\r\n        rows = _prepare_pack_restore(path, manifest, root)\r\n        result = []; size = 0\r\n        def text(raw):\r\n            if raw is None:\r\n                return \"(This file did not exist.)\", \"file absent\"\r\n            value = json.loads(raw.decode(\"utf-8-sig\"))\r\n            names = []\r\n            if type(value) is dict:\r\n                for rows in value.values():\r\n                    if type(rows) is list:\r\n                        for record in rows:\r\n                            if type(record) is dict:\r\n                                label = record.get(\"display\") or record.get(\"name\") or record.get(\"id\")\r\n                                if type(label) is str:\r\n                                    names.append(label)\r\n            summary = (str(len(names))+(\" record: \" if len(names)==1 else \" records: \")+\", \".join(name if len(name)<=80 else name[:77]+\"...\" for name in names[:3])\r\n                + (\"; more in exact comparison\" if len(names)>3 else \"\")) if names else \"saved document; see exact comparison\"\r\n            return json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True), summary\r\n        for row in rows:\r\n            current = _recovery_bytes(row[0])[0] if row[4] is not None else None\r\n            # Refuse before materializing a larger pretty-printed document.\r\n            size += len(current or b\"\") + len(row[3] or b\"\")\r\n            if size > 4 * 1024 * 1024:\r\n                raise RuntimeError(\"Complete comparison exceeds the 4 MiB History review bound; restore is held\")\r\n            before, before_summary = text(row[3])\r\n            now, now_summary = text(current)\r\n            if len(before.encode(\"utf-8\")) + len(now.encode(\"utf-8\")) > 4 * 1024 * 1024:\r\n                raise RuntimeError(\"Complete comparison exceeds the History review bound; restore is held\")\r\n            result.append(CompletedPackComparisonPart(row[0].relative_to(root).as_posix(), before, now, before,\r\n                \"Restore previous saved values\" if row[3] is not None else \"Remove the file created by this import\",\r\n                \"Current: \"+now_summary+\". After restore: \"+before_summary+\".\"))\r\n        if sum(len(v.before.encode(\"utf-8\"))+len(v.current.encode(\"utf-8\")) for v in result) > 4 * 1024 * 1024:\r\n            raise RuntimeError(\"Complete comparison exceeds the History review bound; restore is held\")\r\n        if review_completed_knowledge_pack_import(root, path, catalog_identity_binding=review.catalog_identity_binding) != review:\r\n            raise RuntimeError(\"Completed import changed during comparison\")\r\n        return tuple(result)\r\n\r\n\r\n",
+          "after": ""
+        }
+      ]
+    },
+    "suite_core/manager/tag_database_controller.py": {
+      "before_sha256": "5d8bc1851696a7df57b09de51ef8c0e62e76e00a8b1587f7f8649875329cc080",
+      "after_sha256": "b2f71db97bd4d556226c5a22916d55a8db20f9344d0ff95cd4315abe04496202",
+      "edits": [
+        {
+          "start": 18035,
+          "end": 18035,
+          "before": "",
+          "after": "    comparison: tuple = ()\n\n\n@dataclass(frozen=True)\nclass CompletedPackHostListing:\n    rows: tuple\n    session_binding: object\n"
+        },
+        {
+          "start": 18685,
+          "end": 18854,
+          "before": "            if operation.kind == \"completed_review\":\n                result = CompletedPackHostReview(adapter.review_completed_import(receipt), service.session.binding)\n",
+          "after": "            if operation.kind == \"completed_list\":\n                fresh = _observe(choice, include_capabilities=False)\n                if fresh.completed_inverse_receipts:\n                    return _Completion(fresh, CompletedPackHostListing((), service.session.binding))\n                rows = adapter.native.list_completed_knowledge_pack_imports(adapter.root,\n                    catalog_identity_binding=adapter.identity_binding)\n                return _Completion(fresh, CompletedPackHostListing(rows, service.session.binding))\n            if operation.kind in {\"completed_review\", \"completed_compare\"}:\n                native_review = adapter.review_completed_import(receipt)\n                comparison = (adapter.native.compare_completed_knowledge_pack_import(adapter.root, native_review)\n                    if operation.kind == \"completed_compare\" else ())\n                result = CompletedPackHostReview(native_review, service.session.binding, comparison)\n"
+        },
+        {
+          "start": 21507,
+          "end": 21507,
+          "before": "",
+          "after": "                \"completed_list\": \"Finding user imports in the selected catalog\",\n                \"completed_compare\": \"Comparing original and current saved data\",\n"
+        },
+        {
+          "start": 22888,
+          "end": 22974,
+          "before": "    if operation.kind in {\"completed_review\", \"completed_undo\", \"completed_recover\"}:\n",
+          "after": "    if operation.kind in {\"completed_list\", \"completed_compare\", \"completed_review\", \"completed_undo\", \"completed_recover\"}:\n"
+        },
+        {
+          "start": 27885,
+          "end": 27885,
+          "before": "",
+          "after": "        self.completed_listing = None\n"
+        },
+        {
+          "start": 28508,
+          "end": 28508,
+          "before": "",
+          "after": "        self.completed_listing = None\n"
+        },
+        {
+          "start": 33673,
+          "end": 33727,
+          "before": "        if kind not in {\"review\", \"undo\", \"recover\"}:\n",
+          "after": "        if kind not in {\"list\", \"compare\", \"review\", \"undo\", \"recover\"}:\n"
+        },
+        {
+          "start": 34103,
+          "end": 34162,
+          "before": "        if kind != \"review\" and not self.apply_authorized:\n",
+          "after": "        if kind in {\"undo\", \"recover\"} and not self.apply_authorized:\n"
+        },
+        {
+          "start": 34403,
+          "end": 34445,
+          "before": "        if kind in {\"review\", \"recover\"}:\n",
+          "after": "        if kind in {\"compare\", \"review\", \"recover\"}:\n"
+        },
+        {
+          "start": 39277,
+          "end": 39367,
+          "before": "        if operation.kind in {\"completed_review\", \"completed_undo\", \"completed_recover\"}:\n",
+          "after": "        if operation.kind in {\"completed_list\", \"completed_compare\", \"completed_review\", \"completed_undo\", \"completed_recover\"}:\n"
+        },
+        {
+          "start": 39579,
+          "end": 39886,
+          "before": "            if type(result) is not _Completion or (not result.error and\n                    ((operation.kind == \"completed_review\" and type(result.result) is not CompletedPackHostReview)\n                    or (operation.kind != \"completed_review\" and type(result.result) is not CompletedPackHostResult))):\n",
+          "after": "            expected = (CompletedPackHostListing if operation.kind == \"completed_list\" else\n                CompletedPackHostReview if operation.kind in {\"completed_review\", \"completed_compare\"} else CompletedPackHostResult)\n            if type(result) is not _Completion or (not result.error and type(result.result) is not expected):\n"
+        },
+        {
+          "start": 40205,
+          "end": 40258,
+          "before": "            if operation.kind == \"completed_review\":\n",
+          "after": "            if operation.kind == \"completed_list\":\n                self.completed_listing = (result.result if not result.error and not operation.cancelled.is_set()\n                    and self.choice.transactions.session.binding == self._binding else None)\n                self.reason = (\"Choose a completed user import to review its changes.\" if not result.error\n                    else \"Import list held. Review the reason; nothing was restored.\")\n                return True\n            if operation.kind in {\"completed_review\", \"completed_compare\"}:\n"
+        }
+      ],
+      "reverse_edits": [
+        {
+          "start": 18035,
+          "end": 18164,
+          "before": "    comparison: tuple = ()\n\n\n@dataclass(frozen=True)\nclass CompletedPackHostListing:\n    rows: tuple\n    session_binding: object\n",
+          "after": ""
+        },
+        {
+          "start": 18814,
+          "end": 19782,
+          "before": "            if operation.kind == \"completed_list\":\n                fresh = _observe(choice, include_capabilities=False)\n                if fresh.completed_inverse_receipts:\n                    return _Completion(fresh, CompletedPackHostListing((), service.session.binding))\n                rows = adapter.native.list_completed_knowledge_pack_imports(adapter.root,\n                    catalog_identity_binding=adapter.identity_binding)\n                return _Completion(fresh, CompletedPackHostListing(rows, service.session.binding))\n            if operation.kind in {\"completed_review\", \"completed_compare\"}:\n                native_review = adapter.review_completed_import(receipt)\n                comparison = (adapter.native.compare_completed_knowledge_pack_import(adapter.root, native_review)\n                    if operation.kind == \"completed_compare\" else ())\n                result = CompletedPackHostReview(native_review, service.session.binding, comparison)\n",
+          "after": "            if operation.kind == \"completed_review\":\n                result = CompletedPackHostReview(adapter.review_completed_import(receipt), service.session.binding)\n"
+        },
+        {
+          "start": 22435,
+          "end": 22599,
+          "before": "                \"completed_list\": \"Finding user imports in the selected catalog\",\n                \"completed_compare\": \"Comparing original and current saved data\",\n",
+          "after": ""
+        },
+        {
+          "start": 23980,
+          "end": 24105,
+          "before": "    if operation.kind in {\"completed_list\", \"completed_compare\", \"completed_review\", \"completed_undo\", \"completed_recover\"}:\n",
+          "after": "    if operation.kind in {\"completed_review\", \"completed_undo\", \"completed_recover\"}:\n"
+        },
+        {
+          "start": 29016,
+          "end": 29054,
+          "before": "        self.completed_listing = None\n",
+          "after": ""
+        },
+        {
+          "start": 29677,
+          "end": 29715,
+          "before": "        self.completed_listing = None\n",
+          "after": ""
+        },
+        {
+          "start": 34880,
+          "end": 34953,
+          "before": "        if kind not in {\"list\", \"compare\", \"review\", \"undo\", \"recover\"}:\n",
+          "after": "        if kind not in {\"review\", \"undo\", \"recover\"}:\n"
+        },
+        {
+          "start": 35329,
+          "end": 35399,
+          "before": "        if kind in {\"undo\", \"recover\"} and not self.apply_authorized:\n",
+          "after": "        if kind != \"review\" and not self.apply_authorized:\n"
+        },
+        {
+          "start": 35640,
+          "end": 35693,
+          "before": "        if kind in {\"compare\", \"review\", \"recover\"}:\n",
+          "after": "        if kind in {\"review\", \"recover\"}:\n"
+        },
+        {
+          "start": 40525,
+          "end": 40654,
+          "before": "        if operation.kind in {\"completed_list\", \"completed_compare\", \"completed_review\", \"completed_undo\", \"completed_recover\"}:\n",
+          "after": "        if operation.kind in {\"completed_review\", \"completed_undo\", \"completed_recover\"}:\n"
+        },
+        {
+          "start": 40866,
+          "end": 41201,
+          "before": "            expected = (CompletedPackHostListing if operation.kind == \"completed_list\" else\n                CompletedPackHostReview if operation.kind in {\"completed_review\", \"completed_compare\"} else CompletedPackHostResult)\n            if type(result) is not _Completion or (not result.error and type(result.result) is not expected):\n",
+          "after": "            if type(result) is not _Completion or (not result.error and\n                    ((operation.kind == \"completed_review\" and type(result.result) is not CompletedPackHostReview)\n                    or (operation.kind != \"completed_review\" and type(result.result) is not CompletedPackHostResult))):\n"
+        },
+        {
+          "start": 41520,
+          "end": 42075,
+          "before": "            if operation.kind == \"completed_list\":\n                self.completed_listing = (result.result if not result.error and not operation.cancelled.is_set()\n                    and self.choice.transactions.session.binding == self._binding else None)\n                self.reason = (\"Choose a completed user import to review its changes.\" if not result.error\n                    else \"Import list held. Review the reason; nothing was restored.\")\n                return True\n            if operation.kind in {\"completed_review\", \"completed_compare\"}:\n",
+          "after": "            if operation.kind == \"completed_review\":\n"
+        }
+      ]
+    },
+    "suite_core/encyclopedia/browser.py": {
+      "before_sha256": "58bb502a40635d31a204615c2b4e081c068efb17c5cf2de33e7dc5ccdea84496",
+      "after_sha256": "3490928c507fb30a10ebbfb9bfb7a170f30dbdc1cee78dae91343c78a86bc6be",
+      "edits": [
+        {
+          "start": 9789,
+          "end": 9789,
+          "before": "",
+          "after": "            UiCommand(\"encyclopedia:completed-import\", \"Review completed user import…\", \"Home\",\n                      callback=self.review_completed_import,\n                      enabled=lambda: idle() and self.catalog_host is not None and self.catalog_host._write_actions_allowed()),\n"
+        },
+        {
+          "start": 12857,
+          "end": 12857,
+          "before": "",
+          "after": "        return False\n\n    def review_completed_import(self):\n        if self.catalog_host is not None:\n            return self.catalog_host.show_completed_import()\n"
+        }
+      ],
+      "reverse_edits": [
+        {
+          "start": 9789,
+          "end": 10074,
+          "before": "            UiCommand(\"encyclopedia:completed-import\", \"Review completed user import…\", \"Home\",\n                      callback=self.review_completed_import,\n                      enabled=lambda: idle() and self.catalog_host is not None and self.catalog_host._write_actions_allowed()),\n",
+          "after": ""
+        },
+        {
+          "start": 13142,
+          "end": 13306,
+          "before": "        return False\n\n    def review_completed_import(self):\n        if self.catalog_host is not None:\n            return self.catalog_host.show_completed_import()\n",
+          "after": ""
+        }
+      ]
+    },
+    "suite_core/encyclopedia/catalog_ui.py": {
+      "before_sha256": "8f41a41547b8e330b6c40d713ec2e90492a3fe6387095604671e6e87830e24e2",
+      "after_sha256": "4ecc4f5cd8ea028fd44dfe163435b15c0ed2768458443566b7ca1c6cc8e6a7f3",
+      "edits": [
+        {
+          "start": 5311,
+          "end": 5311,
+          "before": "",
+          "after": "        self.restore_dialog = None\n        self.reader_delivery_result = None\n        self.reader_delivery_ok = False\n        self.reader_delivery_error = \"\"\n        self.reader_delivery_publication = None\n"
+        },
+        {
+          "start": 28178,
+          "end": 28178,
+          "before": "",
+          "after": "        if self.restore_dialog is not None and self.restore_dialog.isVisible():\n            self.window.status.setText('Close the completed-import review before editing Tags or Categories. Its decisions are retained.')\n            return False\n"
+        },
+        {
+          "start": 30298,
+          "end": 30298,
+          "before": "",
+          "after": "        self.controller.completed_review = None\n"
+        },
+        {
+          "start": 35580,
+          "end": 35580,
+          "before": "",
+          "after": "        if self.restore_dialog is not None:\n            self.controller.cancel()\n            self.restore_dialog.invalidate_context()\n            self.restore_dialog.close()\n"
+        },
+        {
+          "start": 43683,
+          "end": 43683,
+          "before": "",
+          "after": "        if self.restore_dialog is not None:\n            self.restore_dialog.close()\n            self.restore_dialog.deleteLater()\n            self.restore_dialog = None\n        self.reader_delivery_result = None\n        self.reader_delivery_ok = False\n"
+        },
+        {
+          "start": 43995,
+          "end": 43995,
+          "before": "",
+          "after": "    def show_completed_import(self):\n        \"\"\"History entry has no optional-content acquisition side effects.\"\"\"\n        if not self._write_actions_allowed() or self._closing or self.busy:\n            return False\n        if self.dialog is not None and self.dialog.isVisible() or self.controller.review is not None:\n            self.window.status.setText('Finish or discard the optional Tag content review, then close it before reviewing a completed import.')\n            return False\n        if self.editing_bridge is not None and not self.editing_bridge.close_ready():\n            self.window.status.setText('Finish Save or Cancel before reviewing a completed import.')\n            return False\n        if not self._retire_editor():\n            return False\n        if self.restore_dialog is None:\n            from qt_app.completed_pack_restore_dialog import CompletedPackRestoreDialog\n            self.restore_dialog = CompletedPackRestoreDialog(self)\n        self.restore_dialog.render()\n        self.restore_dialog.show(); self.restore_dialog.raise_()\n        return True\n\n"
+        },
+        {
+          "start": 44082,
+          "end": 44082,
+          "before": "",
+          "after": "        if self.restore_dialog is not None and self.restore_dialog.isVisible():\n            self.restore_dialog.raise_()\n            self.window.status.setText('Close the completed-import review before reviewing optional default tags. Its decisions are retained.')\n            return False\n"
+        },
+        {
+          "start": 59785,
+          "end": 59785,
+          "before": "",
+          "after": "        if self.restore_dialog is not None and self.restore_dialog.isVisible():\n            self.restore_dialog.render(delivered)\n"
+        },
+        {
+          "start": 67433,
+          "end": 67989,
+          "before": "                delivered = self.window.open_publication(publication, path=self.controller.choice.transactions.destination,\n                                             native_root=root, directory_pin=self.controller.choice.native_adapter.directory_pin,\n                                             native_adapter=self.controller.choice.native_adapter,\n                                             refreshing=self.window.publication is not None and\n                                             self.window.publication.catalog_id == publication.catalog_id)\n",
+          "after": "                self.reader_delivery_error = \"\"\n                try:\n                    delivered = self.window.open_publication(publication, path=self.controller.choice.transactions.destination,\n                                                 native_root=root, directory_pin=self.controller.choice.native_adapter.directory_pin,\n                                                 native_adapter=self.controller.choice.native_adapter,\n                                                 refreshing=self.window.publication is not None and\n                                                 self.window.publication.catalog_id == publication.catalog_id)\n                except Exception as error:\n                    if self.restore_dialog is None or not self.restore_dialog.isVisible():\n                        raise\n                    delivered = False\n                    self.reader_delivery_error = str(error)\n                self.reader_delivery_result = result\n                self.reader_delivery_ok = bool(delivered)\n                self.reader_delivery_publication = publication\n                if not delivered and getattr(result, \"native_saved\", False):\n                    self.window.status.setText(\"Restoration saved; the Reader did not accept its result. Reload saved catalog; do not restore again.\")\n"
+        },
+        {
+          "start": 68645,
+          "end": 68645,
+          "before": "",
+          "after": "        if self.restore_dialog is not None and self.restore_dialog.isVisible():\n            self.restore_dialog.render(delivered)\n"
+        },
+        {
+          "start": 73208,
+          "end": 73208,
+          "before": "",
+          "after": "        if self.restore_dialog is not None:\n            self.restore_dialog.close()\n"
+        }
+      ],
+      "reverse_edits": [
+        {
+          "start": 5311,
+          "end": 5517,
+          "before": "        self.restore_dialog = None\n        self.reader_delivery_result = None\n        self.reader_delivery_ok = False\n        self.reader_delivery_error = \"\"\n        self.reader_delivery_publication = None\n",
+          "after": ""
+        },
+        {
+          "start": 28384,
+          "end": 28628,
+          "before": "        if self.restore_dialog is not None and self.restore_dialog.isVisible():\n            self.window.status.setText('Close the completed-import review before editing Tags or Categories. Its decisions are retained.')\n            return False\n",
+          "after": ""
+        },
+        {
+          "start": 30748,
+          "end": 30796,
+          "before": "        self.controller.completed_review = None\n",
+          "after": ""
+        },
+        {
+          "start": 36078,
+          "end": 36252,
+          "before": "        if self.restore_dialog is not None:\n            self.controller.cancel()\n            self.restore_dialog.invalidate_context()\n            self.restore_dialog.close()\n",
+          "after": ""
+        },
+        {
+          "start": 44355,
+          "end": 44607,
+          "before": "        if self.restore_dialog is not None:\n            self.restore_dialog.close()\n            self.restore_dialog.deleteLater()\n            self.restore_dialog = None\n        self.reader_delivery_result = None\n        self.reader_delivery_ok = False\n",
+          "after": ""
+        },
+        {
+          "start": 44919,
+          "end": 45999,
+          "before": "    def show_completed_import(self):\n        \"\"\"History entry has no optional-content acquisition side effects.\"\"\"\n        if not self._write_actions_allowed() or self._closing or self.busy:\n            return False\n        if self.dialog is not None and self.dialog.isVisible() or self.controller.review is not None:\n            self.window.status.setText('Finish or discard the optional Tag content review, then close it before reviewing a completed import.')\n            return False\n        if self.editing_bridge is not None and not self.editing_bridge.close_ready():\n            self.window.status.setText('Finish Save or Cancel before reviewing a completed import.')\n            return False\n        if not self._retire_editor():\n            return False\n        if self.restore_dialog is None:\n            from qt_app.completed_pack_restore_dialog import CompletedPackRestoreDialog\n            self.restore_dialog = CompletedPackRestoreDialog(self)\n        self.restore_dialog.render()\n        self.restore_dialog.show(); self.restore_dialog.raise_()\n        return True\n\n",
+          "after": ""
+        },
+        {
+          "start": 46086,
+          "end": 46376,
+          "before": "        if self.restore_dialog is not None and self.restore_dialog.isVisible():\n            self.restore_dialog.raise_()\n            self.window.status.setText('Close the completed-import review before reviewing optional default tags. Its decisions are retained.')\n            return False\n",
+          "after": ""
+        },
+        {
+          "start": 62079,
+          "end": 62209,
+          "before": "        if self.restore_dialog is not None and self.restore_dialog.isVisible():\n            self.restore_dialog.render(delivered)\n",
+          "after": ""
+        },
+        {
+          "start": 69857,
+          "end": 71166,
+          "before": "                self.reader_delivery_error = \"\"\n                try:\n                    delivered = self.window.open_publication(publication, path=self.controller.choice.transactions.destination,\n                                                 native_root=root, directory_pin=self.controller.choice.native_adapter.directory_pin,\n                                                 native_adapter=self.controller.choice.native_adapter,\n                                                 refreshing=self.window.publication is not None and\n                                                 self.window.publication.catalog_id == publication.catalog_id)\n                except Exception as error:\n                    if self.restore_dialog is None or not self.restore_dialog.isVisible():\n                        raise\n                    delivered = False\n                    self.reader_delivery_error = str(error)\n                self.reader_delivery_result = result\n                self.reader_delivery_ok = bool(delivered)\n                self.reader_delivery_publication = publication\n                if not delivered and getattr(result, \"native_saved\", False):\n                    self.window.status.setText(\"Restoration saved; the Reader did not accept its result. Reload saved catalog; do not restore again.\")\n",
+          "after": "                delivered = self.window.open_publication(publication, path=self.controller.choice.transactions.destination,\n                                             native_root=root, directory_pin=self.controller.choice.native_adapter.directory_pin,\n                                             native_adapter=self.controller.choice.native_adapter,\n                                             refreshing=self.window.publication is not None and\n                                             self.window.publication.catalog_id == publication.catalog_id)\n"
+        },
+        {
+          "start": 71822,
+          "end": 71952,
+          "before": "        if self.restore_dialog is not None and self.restore_dialog.isVisible():\n            self.restore_dialog.render(delivered)\n",
+          "after": ""
+        },
+        {
+          "start": 76515,
+          "end": 76599,
+          "before": "        if self.restore_dialog is not None:\n            self.restore_dialog.close()\n",
+          "after": ""
+        }
+      ]
+    },
+    "suite_core/manager/tag_database_ui.py": {
+      "before_sha256": "adb296255bc404154db5b4d08590bb4fc6d1da9bf82b3322a6f86cf37fb49a8f",
+      "after_sha256": "79195548072adc45e6fa46d8a34e099dee1ffffe224ac44d7ff0c3ee8115289a",
+      "edits": [
+        {
+          "start": 131,
+          "end": 171,
+          "before": "from datetime import datetime, timezone\n",
+          "after": "from datetime import datetime, timezone\r\n"
+        },
+        {
+          "start": 1223,
+          "end": 1369,
+          "before": "        self._shown_error = \"\"\n        self._feedback_clock = clock\n        self._feedback_operation = None\n        self._feedback_started = None\n",
+          "after": "        self._shown_error = \"\"\r\n        self._feedback_clock = clock\r\n        self._feedback_operation = None\r\n        self._feedback_started = None\r\n"
+        },
+        {
+          "start": 8920,
+          "end": 9071,
+          "before": "        footer.addWidget(self.progress)\n        self.elapsed = self._label(\"\")\n        self.elapsed.setAccessibleName(\"Saved connection elapsed time\")\n",
+          "after": "        footer.addWidget(self.progress)\r\n        self.elapsed = self._label(\"\")\r\n        self.elapsed.setAccessibleName(\"Saved connection elapsed time\")\r\n"
+        },
+        {
+          "start": 13166,
+          "end": 13248,
+          "before": "        if (delivered and self.controller.last_operation == \"connection_confirm\"\r\n",
+          "after": "        if (delivered and self.controller.last_operation in {\"connection_confirm\", \"connection_open\"}\r\n"
+        },
+        {
+          "start": 15419,
+          "end": 15533,
+          "before": "                self._feedback_started = self._feedback_clock()\n                self._feedback_future = c._future\n",
+          "after": "                self._feedback_started = self._feedback_clock()\r\n                self._feedback_future = c._future\r\n"
+        },
+        {
+          "start": 15671,
+          "end": 15759,
+          "before": "            phase = \"Settling saved connection\" if tail else \"Opening saved connection\"\n",
+          "after": "            phase = \"Settling saved connection\" if tail else \"Opening saved connection\"\r\n"
+        }
+      ],
+      "reverse_edits": [
+        {
+          "start": 131,
+          "end": 172,
+          "before": "from datetime import datetime, timezone\r\n",
+          "after": "from datetime import datetime, timezone\n"
+        },
+        {
+          "start": 1224,
+          "end": 1374,
+          "before": "        self._shown_error = \"\"\r\n        self._feedback_clock = clock\r\n        self._feedback_operation = None\r\n        self._feedback_started = None\r\n",
+          "after": "        self._shown_error = \"\"\n        self._feedback_clock = clock\n        self._feedback_operation = None\n        self._feedback_started = None\n"
+        },
+        {
+          "start": 8925,
+          "end": 9079,
+          "before": "        footer.addWidget(self.progress)\r\n        self.elapsed = self._label(\"\")\r\n        self.elapsed.setAccessibleName(\"Saved connection elapsed time\")\r\n",
+          "after": "        footer.addWidget(self.progress)\n        self.elapsed = self._label(\"\")\n        self.elapsed.setAccessibleName(\"Saved connection elapsed time\")\n"
+        },
+        {
+          "start": 13174,
+          "end": 13277,
+          "before": "        if (delivered and self.controller.last_operation in {\"connection_confirm\", \"connection_open\"}\r\n",
+          "after": "        if (delivered and self.controller.last_operation == \"connection_confirm\"\r\n"
+        },
+        {
+          "start": 15448,
+          "end": 15564,
+          "before": "                self._feedback_started = self._feedback_clock()\r\n                self._feedback_future = c._future\r\n",
+          "after": "                self._feedback_started = self._feedback_clock()\n                self._feedback_future = c._future\n"
+        },
+        {
+          "start": 15702,
+          "end": 15791,
+          "before": "            phase = \"Settling saved connection\" if tail else \"Opening saved connection\"\r\n",
+          "after": "            phase = \"Settling saved connection\" if tail else \"Opening saved connection\"\n"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "item": "LRN-01G71B1",
+  "status": "bounded source complete;full editor and LRN incomplete",
+  "source_base_commit": "66cec19ccb6c627b82e53df125dbc7502d090bf3",
+  "product_fit": "Preserve Category corrections through private reading and existing save/recovery decisions,without introducing a writer or save queue.",
+  "source_pins": {
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_help_search.py": "5eed8d093fb1ac5e5062fa2a0df3ea895d5487d894c42dca8d8bee721681861c",
+    "core/category_registry.py": "b91b9ca81a823741c2e83bf56c0fef6128e4154c59681547a5ce7721ff20db86",
+    "resources/learning/bundled_topics.json": "22143f2532496b106a7a0c2556019e0c2a74df7f3d2704c5fc05f805988fb71e",
+    "qt_app/help_content.py": "a80e36aa636e1adf302c7664725d7a7af3124aaabc9558005cfd7bd327db6048",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "befa48aafb350974b03567e9589157fcd9552310c0641bc8bdc55e797b889eac",
+    "tests/test_category_details_journey_ui.py": "2804f2b50bd0ae3bfe5900b4bb7485ef81408c183aea9f0470cd889c44b5d01c",
+    "tests/test_learning_category_details_completion_ui.py": "e28285d4aa05a2bf7bb0d81f11892cfb7c62321bd4de8fbb2fcd9f4133400003",
+    "qt_app/category_workspace.py": "4458699a9d8da360317f38ea4114b060e6ce7421b396a7e2f91b4b04f540dd41",
+    "tests/test_learning_category_details_draft_ui.py": "90ecb3884ef2b5a3872fe30c7f166585680c06ab9a39a8eea592b4b2152b5535"
+  },
+  "checks": {
+    "distinct_passes": 47,
+    "results": {
+      ".tmp/lrn-full/g71b1/functional-1.xml": "fb52965a301f4590c4d015f08971b86e9d2ce5693a66d5ce80d3a924f3bbbc5a",
+      ".tmp/lrn-full/g71b1/functional-2.xml": "416a9afc2ac3126b8922874608fa727c14a0d5bbc75fd58bdaf4abb2151ba03c",
+      ".tmp/lrn-full/g71b1/functional-3.xml": "594d3427d9a8f2f13a2d493631c05f53e53d26711d08b74f160fc399c0383a03",
+      ".tmp/lrn-full/g71b1/functional-4.xml": "2b57abb6c8c170b64354b506d3208a9a86104dc10701b87a52a3eb7d7c739f4c",
+      ".tmp/lrn-full/g71b1/functional-5.xml": "d29374a488a9a90d5bbce428c8eb5cc99632362297982c24452579883fa9284b",
+      ".tmp/lrn-full/g71b1/functional-6.xml": "3df4901d8c7c747f178128777c00a4c59643068fb4f9c9591a72590fe1d3c4a8",
+      ".tmp/lrn-full/g71b1/functional-7.xml": "dc1f58a8e7092ef571bb37738ccd892694745cb24b7da759db7715a488d44857",
+      ".tmp/lrn-full/g71b1/functional-8.xml": "20f626e1499d5e13deb7889174d8b257cbea2e76bca9418b52c88cd611b2c5c3"
+    },
+    "tests": [
+      "tests/test_learning_category_details_draft_ui.py::test_description_timeout_refusal_keeps_draft_until_explicit_close",
+      "tests/test_learning_category_details_draft_ui.py::test_busy_save_keeps_original_task_and_correction",
+      "tests/test_learning_category_details_draft_ui.py::test_reading_preflight_rechecks_original_edit_context",
+      "tests/test_learning_category_details_draft_ui.py::test_rejected_save_request_does_not_become_saved_on_noop_retry",
+      "tests/test_learning_category_details_draft_ui.py::test_real_assembly_teardown_never_flushes_again_or_orphans_editor",
+      "tests/test_learning_category_details_draft_ui.py::test_entry_reading_refusal_precedes_flush_and_assembly",
+      "tests/test_learning_category_details_draft_ui.py::test_cleanup_preserves_surviving_original_owner_after_context_drift",
+      "tests/test_learning_category_details_draft_ui.py::test_entry_keeps_already_running_save_unchanged",
+      "tests/test_learning_category_details_draft_ui.py::test_explicit_close_adopts_canonical_recovery_without_staging_old_draft",
+      "tests/test_learning_category_details_draft_ui.py::test_reading_opened_by_readiness_callback_still_refuses_result",
+      "tests/test_learning_category_details_draft_ui.py::test_assembled_editor_closes_once_after_canonical_context_recovery",
+      "tests/test_learning_category_details_draft_ui.py::test_staging_cannot_follow_fields_into_a_replacement_window",
+      "tests/test_learning_category_details_draft_ui.py::test_cleanup_never_steals_fields_from_a_replacement_owner",
+      "tests/test_learning_category_details_completion_ui.py::test_every_route_waits_for_original_readiness_and_delivers_once",
+      "tests/test_learning_category_details_completion_ui.py::test_reading_refusal_precedes_callback_without_queue",
+      "tests/test_learning_category_details_completion_ui.py::test_completion_rechecks_original_owner_after_both_decisions",
+      "tests/test_learning_category_details_completion_ui.py::test_callback_error_retains_owner_and_explicit_retry"
+    ],
+    "reuse_proof": ".tmp/lrn-full/g71b1/reuse-proof.json",
+    "scope": "Real isolated Qt child and actual parent assembly over explicit synthetic fields;memory session update/save notifications only. No actual CategoryWorkspace/session/store construction or real flush/persistence/discard/reset/native operation."
+  },
+  "review": {
+    "method": "Primary lifecycle/source heuristic plus bounded read-only design consultation;not novice acceptance",
+    "findings": [
+      "Latch draft at edit-queue time;refused timer write retains it without retry.",
+      "All reading decisions bind exact field/session/category/editor context. Already-running save remains untouched.",
+      "Normal completion detaches without a second flush;unapproved/exceptional exec and late reading retain original editor. Explicit cleanup retry emits no second finished result.",
+      "Existing canonical recovery can replace the session:Close acknowledges it without staging old values;pending old correction requires explicit discard and UI refresh.",
+      "Exact writer call AST and unowned failure handler preserved."
+    ],
+    "visual": "Layout unchanged;full editor/guide/new-status/changed-context-discard visual acceptance pending B2,not claimed."
+  },
+  "limits": [
+    "Actual Category transactions and failure/recovery",
+    "Original normal/advanced editor entry,full visible field workflow and new-status/discard comprehension",
+    "Native/package/full accessibility and independent novice acceptance"
+  ],
+  "boundaries": "C3A blocked;retained fixtures,G16/G31/S,Local Only,composition/native/release holds unchanged. No actual Category/image/catalog/private/native operation,Root/Reader trial,deploy/export/push/CI/version claim.",
+  "next": "B2:connect prepared exact Category Details guide and contextual Help with isolated reading/note routes;review full synthetic normal/advanced/status views. Keep B1 evidence unless inputs change.",
+  "final_verification": {
+    "documentation": "Passed;later pin/count updates deterministically JSON/hash checked without changing links",
+    "journey": "Existing partial manifest diagnostics exact;no full editor/novice claim",
+    "source": "Exact scoped AST/call argument proof;dirty failure handler and corpus/identity pins unchanged",
+    "recovery": "Detached source-copy inverse/forward only",
+    "goal": "active;full LRN incomplete",
+    "copy": "Final context-recovery copy describes this Close only;it does not infer whether a prior save applied. No behavior change;full status/prompt visual review remains B2."
+  }
+}

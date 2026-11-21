@@ -1,0 +1,7 @@
+--- a/tests/test_tag_active_refinement.py
++++ b/tests/test_tag_active_refinement.py
+@@ -129 +129,3 @@
+-    for name in ('_active_refinement_snapshot','_review_active_tag_details','_stage_add_related_suggestions',
++    editor._refinement_job_manager=None;editor._refinement_observation=None
++    for name in ('_active_refinement_snapshot','_review_active_tag_details','_finish_active_tag_details',
++                 '_stage_add_related_suggestions','_stage_prepared_related_suggestions',

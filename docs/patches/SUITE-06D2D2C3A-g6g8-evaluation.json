@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "SUITE-06D2D2C3A",
+  "boundary": "Prepared-input G6 write observation and G8 original-enrollment admission evaluation",
+  "status": "EVALUATION_COMPLETE_AWAITING_EXPLICIT_TRIAL_DECISION",
+  "date": "2026-10-27 America/New_York",
+  "base_commit": "23eff94a87a7edb7ac7fddc095da728b9b289313",
+  "evidence_pins": {
+    ".tmp/suite06-g6g8-evaluation-20261027/wpr-fileio-profile.txt": "2ddf9c516e7677196b82660c26f9b88dec684ccb2ef0f7a379791a719a0517c1",
+    ".tmp/suite06-g6g8-evaluation-20261027/kernel-file-provider.txt": "ecdce665ca0eb7115ebf1988369c9b1c45d924016ca4d2efd8f381dfcb688d11",
+    "docs/NATIVE_REFUSAL_TRIAL_SCOPE.md": "de9828f12d79375f3880e70b2bd63531c8821f132c8899509bfa28fc197806eb",
+    "docs/patches/SUITE-06D2D2C3A-execution-scope.json": "2ed0eced279472dad26f4acb57ff6ffcc0edda1acde32575841c38b39aca3a1c",
+    "docs/patches/SUITE-06D2D2C3A1E-static-inputs.json": "89e4fe942a8098404c8de22e1c1cbd57d146c27866f39bf768334ba23c751cf9",
+    "docs/patches/SUITE-06D2D2C3A1D-fixtures.json": "29c429560461a4bc733beb89e35762dacd15b10453be95fe4e03879aca0ae59c"
+  },
+  "verification": {
+    "proposal_pins_match": 35,
+    "prepared_host_files_match": 420,
+    "source_branch_files_match": 80,
+    "root_data_apps_state_absent": true,
+    "creator_ast": "Matches held candidate apart from removed static hold; neither imported nor executed",
+    "documentation_audit": "Passed; zero broken links/duplicate paragraphs",
+    "roadmap": "All existing IDs/checks preserved; no new task or acceptance completion",
+    "planner": "Documentation/evidence only; unknown JSON is non-executable and validated directly, with no broader application gate triggered"
+  },
+  "G6": {
+    "status": "UNQUALIFIED",
+    "stock_tools_found": [
+      "wpr.exe",
+      "logman.exe",
+      "wevtutil.exe"
+    ],
+    "procmon_command_lookup": "Not found by exact command lookup; no global absence claim",
+    "metadata_queries_only": [
+      "wpr -profiles",
+      "wpr -profiledetails FileIO",
+      "logman query providers Microsoft-Windows-Kernel-File"
+    ],
+    "actual_profile": "FileIO.Verbose.Memory, system collector plus multiple providers",
+    "remaining": "Exact original-process/data collection scope, attribution/coverage, synthetic positive/negative cases, event/buffer loss checks; no qualification inferred from availability",
+    "narrower_trial": "Refusal observed/final bytes unchanged; proposed but not selected"
+  },
+  "G8": {
+    "status": "AWAITING_EXPLICIT_DECISION",
+    "current_authority": "Admission evaluation only",
+    "pending": "Exact prepared Root launch, scoped signed metadata/revalidation, pinned45908104-byte Reader transfer, original synthetic enrollment/install/profile/owner writes and one pending-subject refusal/ordinary-Close trial, accepting weaker observation scope",
+    "alternative": "Qualify stock observer first under bounded synthetic collection scope",
+    "authority_rule": "AGENTS.md:46 downloads/external actions require applicable separate authority"
+  },
+  "official_references": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/test/wpt/eventprovider",
+      "use": "Executable-name filter documented; not proof of original-identity/privacy scope"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/etw/about-event-tracing",
+      "use": "Event loss/session statistics must be part of observer evidence"
+    }
+  ],
+  "trace_started": false,
+  "native_host_started": false,
+  "package_downloaded": false,
+  "installed": false,
+  "source_subject_recovered": false,
+  "process_stops": false,
+  "excluded_native_fixture_accessed": false,
+  "fixtures_modified": false,
+  "new_application_tests": 0,
+  "public_push": false,
+  "next": "Ask one exact decision using existing native trial proposal; do not repeat unchanged planning or execute before approval."
+}

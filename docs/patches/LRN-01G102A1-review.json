@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "journey_id": "relationship-batch-preview-reading",
+  "level": "source_component",
+  "status": "partial",
+  "evaluation_method": "reviewer_heuristic",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/relationship_workbench.py": "da965353b2ef399155ec38e0d2d7d2ef7de95ea8dc74e2064b09a788789f27a1",
+    "tests/test_learning_relationship_batch_preview_ui.py": "b38329e668ce8dcd36fb6d78ee6cca5de6462c9682a7279d08aa39bf8977323c",
+    "core/relationship_batch.py": "cfee0d5cec6f56581bc063d5cd805e4d4c267d1f76482c252f37f2590b7da30e",
+    "core/relationship_workspace.py": "d6381b3d81d4046e5547260e5282ae5b05b813f0838d0b7c4264d97de4e2623b",
+    "core/knowledge_relationships.py": "3e5e05b21e6f3d8e72f6cf5a156417481d59ee0af0f85592eef73602d7f81695",
+    "qt_app/knowledge_page.py": "6c2bb264cac544d799de2f74bbdc6bb4353c47a95725422d1faec347946f6c85",
+    "qt_app/relationship_workspace.py": "33d247ca93ad1b9c4cef211a4f9ddcf93bb3d943f84d0ce5ed917b450b58c8e0",
+    "qt_app/learning_help_search.py": "f503063b5494bfed4aa860c35933d77a1514b7b29c81911a3fcf8836df044ede",
+    "qt_app/help_content.py": "ee091f9c550e6076b3e023a489390a65a5e345d3e63db4b8e9329eeef5460440",
+    "resources/learning/bundled_topics.json": "0117a2e82a17aab96dd82ffe2ffc8c7d4d55ab5182e4d42bb8c1ad0e0f1ce7bf",
+    "tests/test_relationship_workbench_ui.py": "89819415befa73bf783a64e90384d6f093cf5127b7356c16037e46766291d97a"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g102a1/captures-final/dark-relationship-preview/01_exact_preview.png": "a69100d10b86fc369ca418e02030627e7484beb7b520a13ec76f5eb0bb3f1938",
+    ".tmp/lrn-full/g102a1/captures-final/dark-relationship-preview/02_reading_hold.png": "e91b3f77ae63fc5ec8768ffa14c00efeaeb7276c065a60add1975d11b9a6cbf9",
+    ".tmp/lrn-full/g102a1/captures-final/dark-relationship-preview/03_more_original_outcomes.png": "e1a591ee21bc96913b6ea96b01680cf5816385489ade350013fbcf3721516000",
+    ".tmp/lrn-full/g102a1/captures-final/light-relationship-preview/01_exact_preview.png": "1a19951c40db1a11444c33f67e432f5f3bb88515756ab42561a027d72f5b6b9b",
+    ".tmp/lrn-full/g102a1/captures-final/light-relationship-preview/02_reading_hold.png": "b5967e96eb21a9c53fa281fde84b0f62c1d04cf2eceaf701766646c7209b329d",
+    ".tmp/lrn-full/g102a1/captures-final/light-relationship-preview/03_more_original_outcomes.png": "dcf75942eab79cfc19d996514230f7837f26ce9489029f7a46973a0749310311",
+    ".tmp/lrn-full/g102a1/preview-initial.xml": "ad41f778735aed2249f954f82834b4006752c1eaea7567dff1f4e83eeb800025",
+    ".tmp/lrn-full/g102a1/default-parent.xml": "a0134f753b7ef9c20e6c3b1c66f004db7ec74116a0ddc47372f644e6e8a5bf59",
+    ".tmp/lrn-full/g102a1/visible-default-final.xml": "8988c389322f72e6f06fa729d0abc3bb735e5b5d66f92f64a1bc2d4504b14c7a",
+    ".tmp/lrn-full/g102a1/retry-final.xml": "0a828cb6c47a58a9cd0365cbab871a963ca2a060e6e1471a242d829591ba615a",
+    ".tmp/lrn-full/g102a1/result-ledger.json": "6fba8df9813c3284e0869b50221907d2cd568cf21d47817c7a2ed4e9a4435699",
+    ".tmp/lrn-full/g102a1/captures-final/dark-relationship-preview/geometry.jsonl": "52967857db99a75c930c38a50828d564bfeb58b00d82af983425365376c7f9c4",
+    ".tmp/lrn-full/g102a1/captures-final/light-relationship-preview/geometry.jsonl": "8553c3530feafef2bb27faa0f3bdde2401d2a9bcf4559ffa50c2c802dfedd255"
+  },
+  "states": [
+    {
+      "name": "Exact supplied plan,reading hold and fresh LoadMore,both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g102a1/captures-final/dark-relationship-preview/01_exact_preview.png": "a69100d10b86fc369ca418e02030627e7484beb7b520a13ec76f5eb0bb3f1938",
+        ".tmp/lrn-full/g102a1/captures-final/dark-relationship-preview/02_reading_hold.png": "e91b3f77ae63fc5ec8768ffa14c00efeaeb7276c065a60add1975d11b9a6cbf9",
+        ".tmp/lrn-full/g102a1/captures-final/dark-relationship-preview/03_more_original_outcomes.png": "e1a591ee21bc96913b6ea96b01680cf5816385489ade350013fbcf3721516000",
+        ".tmp/lrn-full/g102a1/captures-final/light-relationship-preview/01_exact_preview.png": "1a19951c40db1a11444c33f67e432f5f3bb88515756ab42561a027d72f5b6b9b",
+        ".tmp/lrn-full/g102a1/captures-final/light-relationship-preview/02_reading_hold.png": "b5967e96eb21a9c53fa281fde84b0f62c1d04cf2eceaf701766646c7209b329d",
+        ".tmp/lrn-full/g102a1/captures-final/light-relationship-preview/03_more_original_outcomes.png": "dcf75942eab79cfc19d996514230f7837f26ce9489029f7a46973a0749310311"
+      },
+      "captures_inspected": true,
+      "supported_scale": "940x620 within1080p,light/dark",
+      "answers": {
+        "purpose": "Review exact relationship before/after outcomes before returning consent.",
+        "scope": "420synthetic rows,200then400loaded;parent transaction not run.",
+        "terms": "Will change/already matches/held mean different outcomes;Broader Tag exact explanation and full guide remain A3.",
+        "next_action": "Inspect the table then explicitly Apply or Cancel;finish reading and choose again after refusal.",
+        "consequences": "Apply returns consent only. No actual save/apply/Undo executed or native recovery qualified.",
+        "progress": "Synchronous supplied-plan view;bounded200rowmodel,no new task/slow phase. Parent work remains A2/B.",
+        "completion": "One accepted or rejected dialog result;no saved transaction claim.",
+        "recovery": "Changed plan/source holds Apply;Cancel stays available. No rollback or automatic retry.",
+        "primary_action": "Explicit Apply includes exact changed count;Cancel is default Return and separate safe exit.",
+        "action_placement": "Existing table/count/action bar preserved;hold notice beside decision appears only when needed.",
+        "action_label_outcome": "Apply420Changes describes consequence;Load200More advances original view without changing target plan.",
+        "action_reason": "Consent must remain tied to the original supplied plan and owner,not another source.",
+        "secondary_distinction": "Cancel,Feedback and bounded LoadMore do not write System or Image Knowledge.",
+        "keyboard_scaling": "Seven result routes and default Return controlled;940x620 light/dark. Actual AT/DPI/native/package acceptance remains B.",
+        "visual_clutter": "No new panel/button pile;one transient status notice. Stale notice after successful retry fixed. Exact novice terms/guide and parent saved completion remain incomplete."
+      },
+      "first_run_semantics": "No earlier save implied;explicit count and unchanged/held distinctions. User must choose again after refusal.",
+      "verdict": "partial",
+      "confusions": [
+        "Exact contextual guide/terms A3 and parent/app/native saved workflow A2/B remain unqualified."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Pure supplied-plan synchronous view;no worker/service/task introduced or executed.",
+  "untested_states": [
+    "A2 parent apply/Undo,source/saved-return custody and parent/sibling reading;no writer authority inferred from this child consent.",
+    "A3 exact Help/F1/offline guidance,original-return inspection and actual Learning Note Save/return;A1 uses synthetic marked readers only.",
+    "B actual app entry/System Knowledge transaction/recovery/native/package/AT/DPI/novice acceptance held. No original/private catalog access,actual apply/Undo/reset,Root/Reader/C3A/retainedfixture/LocalOnly."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/component heuristic reviewer",
+    "finding": "A1 bounded preview guard source verified;37cases,6frames. No parent writer or actual/native/novice completion.",
+    "report_pins": {
+      "docs/LEARNING_RELATIONSHIP_WORKBENCH_READING_PLAN.json": "90a30efa183e0427f55743786e5f0d7b02dac529ab6b7e630d9cfaad7ffc59d1"
+    },
+    "reviewed_pins_sha256": "d74ec709e792f5d769411db1cd1a9e982d323131d611dc2896162caef9d3de52"
+  },
+  "retained_evidence": {
+    "distinct_cases": 37,
+    "latest_verdicts": {
+      "tests.test_learning_relationship_batch_preview_ui::test_all_result_routes_preserve_refused_reading_and_require_fresh_choice[collectigenLearningLibraryOwner-apply]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_all_result_routes_preserve_refused_reading_and_require_fresh_choice[collectigenLearningLibraryOwner-cancel]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_all_result_routes_preserve_refused_reading_and_require_fresh_choice[collectigenLearningLibraryOwner-escape]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_all_result_routes_preserve_refused_reading_and_require_fresh_choice[collectigenLearningLibraryOwner-close]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_all_result_routes_preserve_refused_reading_and_require_fresh_choice[collectigenLearningLibraryOwner-other]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_all_result_routes_preserve_refused_reading_and_require_fresh_choice[collectigenLearningLibraryOwner-accept]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_all_result_routes_preserve_refused_reading_and_require_fresh_choice[collectigenLearningLibraryOwner-reject]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_all_result_routes_preserve_refused_reading_and_require_fresh_choice[collectigenLearningSearchOwner-apply]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_all_result_routes_preserve_refused_reading_and_require_fresh_choice[collectigenLearningSearchOwner-cancel]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_all_result_routes_preserve_refused_reading_and_require_fresh_choice[collectigenLearningSearchOwner-escape]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_all_result_routes_preserve_refused_reading_and_require_fresh_choice[collectigenLearningSearchOwner-close]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_all_result_routes_preserve_refused_reading_and_require_fresh_choice[collectigenLearningSearchOwner-other]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_all_result_routes_preserve_refused_reading_and_require_fresh_choice[collectigenLearningSearchOwner-accept]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_all_result_routes_preserve_refused_reading_and_require_fresh_choice[collectigenLearningSearchOwner-reject]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_cancel_is_default_and_no_changed_plan_cannot_accept": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/default-parent.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_apply_cannot_accept_changed_original_plan_or_owner[plan]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_apply_cannot_accept_changed_original_plan_or_owner[payload]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_apply_cannot_accept_changed_original_plan_or_owner[knowledge]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_apply_cannot_accept_changed_original_plan_or_owner[categories]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_apply_cannot_accept_changed_original_plan_or_owner[characters]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_apply_cannot_accept_changed_original_plan_or_owner[batch]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_apply_cannot_accept_changed_original_plan_or_owner[apply]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_apply_cannot_accept_changed_original_plan_or_owner[parent]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/default-parent.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_apply_cannot_accept_changed_original_plan_or_owner[model]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_change_during_reading_abandons_apply_without_rolling_back[plan]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_change_during_reading_abandons_apply_without_rolling_back[payload]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_change_during_reading_abandons_apply_without_rolling_back[source]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_change_during_reading_abandons_apply_without_rolling_back[new-reader]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_change_during_reading_abandons_apply_without_rolling_back[hidden-reader]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_change_during_reading_abandons_apply_without_rolling_back[counts]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_load_more_is_guarded_and_never_replays_after_reading": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/retry-final.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_reading_completion_cannot_reenter_result_or_load_more": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_reading_error_keeps_preview_and_retains_diagnostic": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/preview-initial.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_default_return_cancels_only_after_reading_settles": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/visible-default-final.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_original_plan_without_changed_rows_cannot_accept": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/visible-default-final.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_visible_preview_reading_hold_and_deliberate_accept[light]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/retry-final.xml"
+      },
+      "tests.test_learning_relationship_batch_preview_ui::test_visible_preview_reading_hold_and_deliberate_accept[dark]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a1/retry-final.xml"
+      }
+    },
+    "retained_failures": "Initial33selected:31pass,2fail and1parent-fixture teardown error. Cancel default was set before button box attached;set it afterward. Parent replacement fixture now retains its QWidget. Those2cases pass. Later visual review found stale reading hold after successful retry;clear only on fresh valid intent,then LoadMore+2visualcases pass. Failed initial evidence retained.",
+    "reuse": "No full-suite/parent/Core transaction or corpus cycle. Initial31green cases retained;only failed default/parent and changed retry branch revisited. Six current captures:four initial/hold files byte-identical to inspected originals;two updated retry files inspected."
+  },
+  "change_to_check_map": "G102A1 preview leaf only;single primary. Stock QDialog/IncrementalResultModel/close_learning_libraries. Freeze original RelationshipBatchPlan identity+deep snapshot and parent source refs/callback across reading;Apply only exact changed original plan;Cancel explicitly default. Settle reading before Apply/Cancel/Escape/Close/other done and Load200More;refusal/newreader/reentrant/source/plan changes abandon original gesture,no replay. No service/read/write/apply/undo/audit/reset operation executed;synthetic immutable plans/readers only. Existing workbench/service/core/caller/other relationship roles held for A2/B;A3 exact guide separate. Focused leaf tests and two themes;reuse G101 content evidence,unchanged cohort. Source proof all unrelated class ASTs exact;UI journey partial;no native/package/novice/Root/Reader/C3A/fixtures/LocalOnly.",
+  "post_evaluation": {
+    "result": "37distinct controlled cases pass;6current light/dark frames inspected. No relationship service operation executed.",
+    "met": [
+      "Original plan identity/deep value and parent/source/apply callback refs retained for consent. Changed plan/source cannot accept;fresh Cancel remains available. No changed original rows cannot accept.",
+      "Stock reading settlement precedes all seven result routes,default Return and Load200More. Refusal/new hidden or visible reader/reentrancy/plan/source/count change abandons original intent;closing reading never replays it.",
+      "Default Cancel applied after button-box attachment;Return verified. Original model grows200/400/420without changing plan. Stale reading message clears only on fresh valid intent.",
+      "Reading exceptions retained;mutable child changes never rolled back. Core/service/caller/all other class ASTs unchanged;current115topics/108bindings unchanged."
+    ],
+    "remaining": [
+      "A2 parent apply/Undo,source/saved-return custody and parent/sibling reading;no writer authority inferred from this child consent.",
+      "A3 exact Help/F1/offline guidance,original-return inspection and actual Learning Note Save/return;A1 uses synthetic marked readers only.",
+      "B actual app entry/System Knowledge transaction/recovery/native/package/AT/DPI/novice acceptance held. No original/private catalog access,actual apply/Undo/reset,Root/Reader/C3A/retainedfixture/LocalOnly."
+    ],
+    "visual": "940x620 both themes;exact420row summary,200then400loaded counts,readable before/after/outcome table,visible Cancel/Apply and local hold notice. No geometry issues. New-user finding:stale finish-reading message after successful retry corrected and re-inspected. Apply is the explicit consequence;Cancel is keyboard default. Exact terms/guide and parent saved completion remain A3/A2."
+  },
+  "incidental_findings": [
+    {
+      "owner": "LRN-01G102A1",
+      "state": "Fresh LoadMore after reading hold",
+      "severity": "clarity",
+      "disposition": "Fixed stale hold notice;3affected cases andupdatedfinal frames."
+    },
+    {
+      "owner": "LRN-01G101A3",
+      "state": "Retained recycle-reading-custody journey prose",
+      "severity": "documentation",
+      "disposition": "Prior audience/step prose still says A3 guidance pending despite bounded source completion. Separate owned documentation correction after this checkpoint;no source retesting needed."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g102a1/execution.json": "913b1d4e422d04c9fc5fadddedb68a1626321f70fb7b520f03ea7665c91f8a81"
+  },
+  "final_checks": {
+    "result": "G102 Plan andA1 bounded source complete;37distinct controlled cases/6inspected frames. Full LRN open.",
+    "scope": "Only RelationshipBatchPreviewDialog plus deepcopy import changed;all other class ASTs and protected Core/workbenchcaller/other relationshiproles/guide/corpus/A1oldtests bytes exact.",
+    "reuse": "Initial31green cases retained;2faileddefault/fixturecases repaired;4default/visiblecases pass;only3retry/visiblecases repeated after stale-hold notice fix. Not a full-suite/native/Core/transaction check.",
+    "default": "Qt default must be set after box attaches to dialog;explicit Cancel/Return verified. No unqualified shared-style bug inferred.",
+    "docs": "Targeted audit passed;680inherited map diagnostics unchanged. New journey partial/visible_controls_only=false;no source/artifact/execution pin errors;other journey diagnostics unchanged.",
+    "product_fit": "Exact relationship consent and independent notes reuse stock plan/model/reading components;System Knowledge writer and Image Knowledge authority unchanged.",
+    "limits": "Parent apply/Undo/source/sibling reading A2;exact guide/real Note Save A3;actual transaction/native/package/AT/DPI/novice B open. No actual reset/apply/Undo/audit,original/private catalogs,Root/Reader,C3A/fixtures/LocalOnly. No build/deploy/export/push/release/CI.",
+    "app_update": "Supported check up_to_date:installed26.1027.30824/build22943/prod;no installer or restart used.",
+    "next": "G102A2 parent apply/Undo and original-return custody. Separate G101A3 stale journey-prose correction noted;no source retest needed."
+  }
+}

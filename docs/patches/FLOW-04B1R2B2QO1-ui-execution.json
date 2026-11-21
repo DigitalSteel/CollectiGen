@@ -1,0 +1,20 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "0cd4c68bf72e1946363adc9544d623b7c42aa13bd0cc2987426b0c62a77bbda1",
+  "runner": ".tmp/global-close-custody/validate_final.py",
+  "capture_pins": {
+    ".tmp/global-close-custody/final-validation-20261103T031152Z/captures/dark/00_close_drain_refusal.png": "9202158d3aacd70accd0fc0202a3560e4a3fd5f85a5bd5ada91f1905228653b5",
+    ".tmp/global-close-custody/final-validation-20261103T031152Z/captures/light/00_close_drain_refusal.png": "4ebff2070ac1ced9344d57ba2d58d4422843a91b0ebe7ae5c9cdb5388d398c29"
+  },
+  "result_pins": {
+    ".tmp/global-close-custody/final-validation-20261103T031152Z/junit.xml": "58fb34575fdc3c95a863a4be1bc994b3b093293fb090649b32bc36aec90d883f"
+  },
+  "tests": [
+    "tests/test_global_close_drain_custody.py::test_generated_qt_close_warning_and_deliberate_retry"
+  ],
+  "runs": [
+    ".tmp/global-close-custody/final-validation-20261103T031152Z/run.json"
+  ],
+  "reuse": "Earlier unchanged page/scan branches and retained producer/caller evidence; no recampaign."
+}

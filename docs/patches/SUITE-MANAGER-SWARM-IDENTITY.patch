@@ -1,0 +1,89 @@
+diff --git a/core/generation_execution.py b/core/generation_execution.py
+index 24c91b00..210f74a3 100644
+--- a/core/generation_execution.py
++++ b/core/generation_execution.py
+@@ -90,13 +90,25 @@ class GenerationMemoryLimitedError(ValueError):
+     """A fresh, measured resource observation blocked submission before send."""
+ 
+ 
++class SwarmServerIdentityChanged(ValueError):
++    """The loopback address answered with a different server identity."""
++
++
+ class SwarmLocalAdapter:
+     """Bounded image mapping with exact local main and companion bindings.
+ 
+     Raw graphs, prompt directives, external resources and unknown settings remain
+     export-only. Swarm tensor identity is verified separately from full-file hash.
+     """
+-    def __init__(self, endpoint, *, transport=None, memory_evidence_provider=None):
++    def __init__(self, endpoint, *, transport=None, memory_evidence_provider=None,
++                 expected_server_id=None):
++        if expected_server_id is not None and (
++            type(expected_server_id) is not str or not expected_server_id.strip()
++            or len(expected_server_id) > 512
++            or any(ord(char) < 32 or ord(char) == 127 for char in expected_server_id)
++        ):
++            raise ValueError("An exact checked SwarmUI server identity is required.")
++        self._expected_server_id = expected_server_id
+         self.transport = transport or LocalTransport(endpoint)
+         self.endpoint = self.transport.endpoint
+         self.capabilities = None
+@@ -119,6 +131,10 @@ class SwarmLocalAdapter:
+             for key in ("session_id", "version", "server_id")
+         ):
+             raise SwarmCompatibilityError("api_malformed")
++        if self._expected_server_id is not None and session["server_id"] != self._expected_server_id:
++            self.capabilities = None
++            self.resource_observation = None
++            raise SwarmServerIdentityChanged("The SwarmUI server identity changed. Review the saved connection again.")
+         return session
+ 
+     def probe(self):
+diff --git a/core/swarm_runtime.py b/core/swarm_runtime.py
+index 3719b974..0ac9434f 100644
+--- a/core/swarm_runtime.py
++++ b/core/swarm_runtime.py
+@@ -17,7 +17,7 @@ from typing import Any, Callable
+ from urllib.parse import urlsplit
+ 
+ from .external_write_transaction import file_fingerprint, write_verified_json
+-from .generation_execution import SwarmCompatibilityError, SwarmLocalAdapter
++from .generation_execution import SwarmCompatibilityError, SwarmLocalAdapter, SwarmServerIdentityChanged
+ from .generation_transport import LocalTransport, local_endpoint, strict_json
+ from .training_source_io import read_stable_training_source
+ from .swarm_companion_inventory import review_companion_inventory
+@@ -616,8 +616,13 @@ class SwarmRuntimeManager:
+         enrolled_server_id = record.get("server_id")
+         enrolled_version = record.get("runtime_version", "")
+         enrolled_backends = record.get("backend_ids", [])
++        identity_changed = False
+         try:
+-            capabilities = dict(self.adapter_factory(record["endpoint"]).probe())
++            if enrolled_server_id and self.adapter_factory is SwarmLocalAdapter:
++                adapter = SwarmLocalAdapter(record["endpoint"], expected_server_id=enrolled_server_id)
++            else:
++                adapter = self.adapter_factory(record["endpoint"])
++            capabilities = dict(adapter.probe())
+             record.update({
+                 "runtime_version": str(capabilities.get("version") or ""),
+                 "server_id": str(capabilities.get("server_id") or ""),
+@@ -626,6 +631,9 @@ class SwarmRuntimeManager:
+                 "control_plane_online": True, "backend_state": "ready",
+                 "compatibility_state": "supported", "compatibility_issue": "",
+             })
++        except SwarmServerIdentityChanged:
++            identity_changed = True
++            record.update(last_health_check=_now(), control_plane_online=True)
+         except Exception as exc:
+             adapter_issue = _safe_message(exc)
+             try:
+@@ -656,7 +664,7 @@ class SwarmRuntimeManager:
+                     "last_health_check": _now(), "last_health_issue": adapter_issue,
+                     "control_plane_online": False, "backend_state": "offline",
+                 })
+-        identity_changed = bool(enrolled_server_id and record.get("server_id") != enrolled_server_id)
++        identity_changed = identity_changed or bool(enrolled_server_id and record.get("server_id") != enrolled_server_id)
+         if identity_changed:
+             record.update(
+                 server_id=enrolled_server_id, backend_state="needs_attention",

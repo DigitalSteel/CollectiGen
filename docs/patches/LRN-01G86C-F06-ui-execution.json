@@ -1,0 +1,26 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "18c9f4cd2b9e214d21e1f3c76df30f51b0d1eed901e70afa5bc94393609a7861",
+  "runner": ".tmp/lrn-g86c-f06/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-g86c-f06/final-validation-20261102T172250Z/captures/light-modifier-values/00_pending_value.png": "5d75382d9c41be43d9ba4f5865c3d7c342dbbfc47152937e7262c5e7a8cd6752",
+    ".tmp/lrn-g86c-f06/final-validation-20261102T172250Z/captures/dark-modifier-values/00_pending_value.png": "ddddee4535a5f178b07e68ab9e7d99104b7dc2ba2df228d089850ced38e44f11",
+    ".tmp/lrn-g86c-f06/final-validation-20261102T172250Z/captures/light-modifier-values/01_saved_blue.png": "a45cba3b9f7a4f5f6602474266912e2b8e30e3095de5a336eb94b349758c9438",
+    ".tmp/lrn-g86c-f06/final-validation-20261102T172250Z/captures/dark-modifier-values/01_saved_blue.png": "33e8c5bfba51ab3769dce92d94b84a5a4bf790ad9c066ff827ad000ac950b329",
+    ".tmp/lrn-g86c-f06/final-validation-20261102T172250Z/captures/light-modifier-values/02_saved_not_set.png": "35518d748d51542e21a7d1bac070d0491529d5c18239fe551ca4b606f021a3dd",
+    ".tmp/lrn-g86c-f06/final-validation-20261102T172250Z/captures/dark-modifier-values/02_saved_not_set.png": "65dd84fa9249e44585eb779d02ae4086d38b71d562313d299771d73e399fc984"
+  },
+  "result_pins": {
+    ".tmp/lrn-g86c-f06/final-validation-20261102T172024Z/junit.xml": "0fda7bc663e2f575b00694e3d835629ee76fe2c88a0ea65f3ea1c6cd40fff558",
+    ".tmp/lrn-g86c-f06/final-validation-20261102T172250Z/junit.xml": "dcde94bf185bf227bfa35c9bc755083fce99a3c70cf4b4514fb29820ece35e8c"
+  },
+  "tests": [
+    "tests/test_learning_tag_modifier_values_ui.py::test_original_named_slot_set_replace_clear_and_caller"
+  ],
+  "runs": [
+    ".tmp/lrn-g86c-f06/final-validation-20261102T172024Z/run.json",
+    ".tmp/lrn-g86c-f06/final-validation-20261102T172250Z/run.json"
+  ],
+  "reuse": "Eight distinct latest passing cases; first two negative passes retained and only six failed positives rerun after explicit synthetic value-scope correction. Prior F05/F04/root campaigns unchanged."
+}

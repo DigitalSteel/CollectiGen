@@ -1,0 +1,76 @@
+{
+  "owner": "REL-02P1O",
+  "boundary": "BUG-217 existing category/scoped-refresh shipped-source provenance only;no runtime change or original acceptance closure",
+  "component": "collectigen.media-organizer",
+  "software_version": "0.4.23-alpha.1",
+  "source_commit": "77524c1f187e66b8ec02001592a706cd3955cf27",
+  "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.23-alpha.1",
+  "archive_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+  "application_source_sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2",
+  "source_members_exact_to_downloaded_runtime": true,
+  "source_pins": {
+    "qt_app/review_page.py": "1ea6cb3e5933f99952f8a6ae678e2d18c3c6f98166ef3883cdd44aba8f1f01b4",
+    "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2"
+  },
+  "private_source_pins": {
+    "qt_app/review_page.py": "793c2411889a5c3bf6301790777b54816d5d5497946e5fcf5cc66b56fd88d930",
+    "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2"
+  },
+  "selected_nodes": [
+    {
+      "path": "qt_app/review_page.py",
+      "class_name": "ReviewCenterPage",
+      "method": "current_suggestion_for",
+      "private_public_AST_equal": true,
+      "AST_sha256": "4a3a32d0438d73ed6a79b49941752f72e00cbd354c39168ee763e505e8c014bc"
+    },
+    {
+      "path": "qt_app/review_page.py",
+      "class_name": "ReviewCenterPage",
+      "method": "shared_decision_complete",
+      "private_public_AST_equal": true,
+      "AST_sha256": "cb0f8a38bc95c64aaea4667e16abb57d2736353f4c8608e92eb14ee19bdac107"
+    },
+    {
+      "path": "core/app_state.py",
+      "class_name": "AppState",
+      "method": "refresh_persistent_data",
+      "private_public_AST_equal": true,
+      "AST_sha256": "631ff1042c9134c3fcb2bda0ecb3bc5684e26ceebbe33d64de266eb4544a3ad0"
+    },
+    {
+      "path": "core/app_state.py",
+      "function": "_vocabulary_refresh_dependency",
+      "private_public_AST_equal": true,
+      "AST_sha256": "a46851a2de0959f7faa937e15719d59bd828303da657a0aa63be86f6b839fefb"
+    }
+  ],
+  "observations": [
+    "Acknowledged vocabulary suggestions retain saved category,then queued category,then uncategorized while refreshing semantic hints.",
+    "Acknowledged Keep completion publishes explicit vocabulary names through persistent reload instead of generic broad change.",
+    "Indexed helper includes current/old spellings and aliases,stable Tag IDs,valid evidence token and bounded query. Missing/stale/unavailable coverage or unrelated authority changes conservatively fall back to broad recovery;no universal narrow-refresh claim.",
+    "Whole private Review Center,actual category persistence,live index coverage and ordinary refresh performance are not qualified by source parity."
+  ],
+  "reused_public_verification": "docs/patches/REL-02P1M1-archive-write-delivery.json: unchanged23signature/source/runtime/anonymous download identities and README readback;no transfer of unrelated Archive checks",
+  "not_executed": [
+    "Source/application modifications",
+    "Source regression or application tests/launch",
+    "New capture/build/sign/push/version/publication",
+    "Actual/private/default data,Local Only or retained fixture inspection",
+    "Root/Reader/C3A/additional native/alias probe"
+  ],
+  "original_qualification": "BUG-217 stays Fixed-awaiting-verification. Existing59/38/14/75source campaigns retain original provenance and were not rerun. Ordinary remembered-Tag/category/refresh workflow,actual data/index,UI/native/DPI/AT/novice and performance acceptance remain open.",
+  "selection": {
+    "active_owner": "This evidence owner only;other LLM chat idle,no active implementation hold observed",
+    "critical_precedence": "BUG295 cross-authority conversion remains contained/held;BUG298/294 lacks discriminator;no new native trial. C3A/fixtures unchanged.",
+    "other_candidates": "SUITE10B immutable source/actor contract held;FLOW01B1S failed native shell;FLOW04S depends read custody;QP/QPR native/public closure;TRN13A2 full resolver/CUDA/mask/execution gates;SUITE08C relay;E1 unchanged discriminator;TRN12C missing host."
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Preserve durable Tag-category decisions and bounded derived refresh while retaining authoritative recovery;recognize already shipped source without duplicate runtime patch or relaxed acceptance.",
+  "next_action": "REL02P1 next completed-runtime public-consumer intake beyond BUG217;retain ordinary category/refresh acceptance at original owner. Do not repeat unchanged campaigns,LLM candidate metadata or blocked native trials.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and private/public source pins pass. No application checks needed for unchanged-runtime provenance."
+}

@@ -1,0 +1,203 @@
+{
+  "source_pins": {
+    "qt_app/bug_report_dialog.py": "ef3ac04d58e75c2c949ae5a696a0f1d3fd636601ab9b40f69eddda43e1127d80",
+    "qt_app/help_content.py": "e46d4c6d919013c6638d4a0c2273222a8b5698e49c4a1bf9a74b8a4209a430c0",
+    "qt_app/learning_help_search.py": "52b35fa3aa67e42fe96ce3e6bfdef044261c48588bd31459c1e9fd2a2fcce9f0",
+    "resources/learning/bundled_topics.json": "94239d9bd93c3ecc5329a23c6a4a952b2692391479c6ac1e8bdb0a30f353232a",
+    "tests/test_learning_feedback_archive_ui.py": "c516728b18ad4993485e39a484afb5dabe454a1e56d58121f412931f56b6f783",
+    "tests/test_learning_feedback_report_ui.py": "4bbb84daecb79710594e3b11481daa02356c13e5f63509a75e3f9dbf91d8518b",
+    "tests/test_learning_library.py": "dfd261fdf299459e78610c3f7c12ae50d4352a677f4aca640a972cba60a4f76a",
+    "tests/test_bug_reporting.py": "95e6d3ff1230bc6bd35d8d87aded8bdc2c9ef23e4fc6c0f2e98caa671996a6b0",
+    "core/bug_report.py": "7eaef752bea6f34668c916a2fc41d37b1fa9ace3bb9876d157c5763c80963621",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "tools/qt_test_support.py": "fb75f6e78660356dfec06750fb30cbea44020c97b0988b58b850456669ee9b14",
+    ".tmp/lrn-full/g25b1/capture.py": "740553fe6c5a4c17df4ff64e83d83c8f2fe91c6ce025a5ef731a1d60bdb586a6",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G25B1-integration.patch": "80d474068db2038ba6a9984d6f914e3d21ea7f075cc7f2babf558fcea4c6b23e"
+  },
+  "schema_version": 1,
+  "journey_id": "review-feedback-archive",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "archive-selection-reading-work-result-recovery",
+      "capture_pins": {
+        ".tmp/lrn-full/g25b1/visual03/captures/dark/01_archive_selection.png": "98524a180b293e4281ae697e6b7a47f0a5a69fae4336a816506460368fd9319d",
+        ".tmp/lrn-full/g25b1/visual03/captures/dark/02_exact_archive_help.png": "d8f3b2dee33d73a3339878dc6b99dd255c3350f789155ed9e0a00e2433dc7a64",
+        ".tmp/lrn-full/g25b1/visual03/captures/dark/03_find_tracking_authority.png": "a12dce3aee648c81bf54c2ace3bfb24cc00deab1249d5c9f099e2fafd1bee6db",
+        ".tmp/lrn-full/g25b1/visual03/captures/dark/04_advanced_selected_scope.png": "69131bd4218a227244a203a408a110c31c612d34e3266ae0605939be68f61886",
+        ".tmp/lrn-full/g25b1/visual03/captures/dark/05_reopened_export_history.png": "bd9650ea2b7e675a88eb15fb29f3af5425ddea8e11582c2f76b0ef4d80abc86b",
+        ".tmp/lrn-full/g25b1/visual03/captures/dark-destination/01_archive_refusal_retains_review.png": "c1aadf175d10a02e4133ebddba97d6535e62ea0141c51983b90683e99956699b",
+        ".tmp/lrn-full/g25b1/visual03/captures/dark-discovery/01_physical_archive_work.png": "96dcb7422bb626ebb39cb82584c4c55f2fca4b1eebf625bd2cf9c237b6c164d5",
+        ".tmp/lrn-full/g25b1/visual03/captures/dark-export/01_physical_archive_work.png": "1cfdcb881a4e4101d65e0c22deacd40242cd49815548ed29d2257d8ffe720ce2",
+        ".tmp/lrn-full/g25b1/visual03/captures/dark-export/02_known_archive_waiting_for_note.png": "c56941771003dc72e96215f37084b1ac15311ded99d5f32841d2740b24235831",
+        ".tmp/lrn-full/g25b1/visual03/captures/dark-retry/01_metadata_unavailable.png": "f647edae69f911562010c7d13dea9dfae7b411029e92e3c4fff7e83d1a4922b9",
+        ".tmp/lrn-full/g25b1/visual03/captures/dark-retry/02_empty_report_scope.png": "a9d6ef5826e7e187372a6f492f23303f66c7dbb0d44165ffbc20f20bd926f378",
+        ".tmp/lrn-full/g25b1/visual03/captures/dark-RuntimeError/01_known_archive_tracking_warning.png": "e253297e83b43da99f86ce2138c77d12788e5c782b6fa83a749ef26b74ae3870",
+        ".tmp/lrn-full/g25b1/visual03/captures/dark-tampered/01_archive_refusal_retains_review.png": "252875628f813ad2ac29cc3696851fc8ab5c8b71733d6f48dc1ed5756dc77a77",
+        ".tmp/lrn-full/g25b1/visual03/captures/dark-tracking/01_physical_archive_work.png": "efa1e2b6ee72e7d0b44c786759e861d48084fab315c79870198c10bd4262e521",
+        ".tmp/lrn-full/g25b1/visual03/captures/dark-tracking/02_known_archive_waiting_for_note.png": "6ab2bd209a19ebe63661d0d1a395771415802530058473793bca3d5baef1a01e",
+        ".tmp/lrn-full/g25b1/visual03/captures/light/01_archive_selection.png": "3ef5dbcf42a43225c10a0830345a3ff34a48fdbd0f505a4537fc4be0ada65234",
+        ".tmp/lrn-full/g25b1/visual03/captures/light/02_exact_archive_help.png": "d2d5c42d63fd254ed04f3b82a97a5620014858bd696c3ab84e798e152724200b",
+        ".tmp/lrn-full/g25b1/visual03/captures/light/03_find_tracking_authority.png": "07d65f212a2fca202aabda0c56c532ecd25f3e221710e7f53ad66fe9735619a0",
+        ".tmp/lrn-full/g25b1/visual03/captures/light/04_advanced_selected_scope.png": "0fa903e094811decc246df6fb94ab12faac8e21e08531d9e8aedfc9877e368d0",
+        ".tmp/lrn-full/g25b1/visual03/captures/light/05_reopened_export_history.png": "1aea42cf334eac3fb6345491ab84162129fba342e914e142470389d7d582aba6",
+        ".tmp/lrn-full/g25b1/visual03/captures/light-destination/01_archive_refusal_retains_review.png": "53a098f9a9199ad25d8db7ebf1c6aa993fb30797f8c7848fe6444a327cc455fc",
+        ".tmp/lrn-full/g25b1/visual03/captures/light-discovery/01_physical_archive_work.png": "aa5734b071874313b4924ff50df12c074ff0c635afe3683db686c3c323a27409",
+        ".tmp/lrn-full/g25b1/visual03/captures/light-export/01_physical_archive_work.png": "007fbb4ccc311e319f9e56f2fd4fd4e4f375fefdd05d8dd6aa227d7a07fc1751",
+        ".tmp/lrn-full/g25b1/visual03/captures/light-export/02_known_archive_waiting_for_note.png": "ce71ece066494112b0ff57c09973ec6876c543fc0cc386df8bea3f4929b2fb1e",
+        ".tmp/lrn-full/g25b1/visual03/captures/light-retry/01_metadata_unavailable.png": "bba81dd67055c1260a8f5449bd6aa97ebf453b40bca31279250348b5c591ba6f",
+        ".tmp/lrn-full/g25b1/visual03/captures/light-retry/02_empty_report_scope.png": "95c6de4c88afffa6f69fa1d1a41287226d86064e6988e4e21ab42e2acc2a93c9",
+        ".tmp/lrn-full/g25b1/visual03/captures/light-RuntimeError/01_known_archive_tracking_warning.png": "a2c4de19f0af3c104e33c13e16994526232205d5cbe3d24b1c86a1d1d1bd9539",
+        ".tmp/lrn-full/g25b1/visual03/captures/light-tampered/01_archive_refusal_retains_review.png": "37fa986265c4420b672b3ee4aac0ccb028bd8d5f540630515fb143250aa6f117",
+        ".tmp/lrn-full/g25b1/visual03/captures/light-tracking/01_physical_archive_work.png": "73466a92aa71e47feeb4ed5a135f4433df5613927cfeba892735edefbeffae69",
+        ".tmp/lrn-full/g25b1/visual03/captures/light-tracking/02_known_archive_waiting_for_note.png": "bf3403c974547fe9c2a8a15218c2ecdf97dbef85fde39ea5ae5c823992ab2ba3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows Qt1920x1080 logical,DPR2,Segoe UI10,dark/light",
+      "answers": {
+        "purpose": "Package selected reviewed local reports;no upload.",
+        "terms": "Included/Excluded and history versus receipt explained.",
+        "next_action": "Review scope/new destination then Create;known save uses Finish.",
+        "consequences": "Preserve originals;optional history distinct;sharing and Save Note separate.",
+        "progress": "Scoped discovery/export/tracking,elapsed and stock indeterminate activity.",
+        "completion": "Archive saved locally;Finish/Close once;reopen reflects history.",
+        "recovery": "Explicit metadata retry;uncertain export is not no-file proof;known archive survives history failure.",
+        "primary_action": "Create Reviewed Archive,then Finish Saved Archive.",
+        "action_placement": "Existing bottom dialog/footer row;scope and destination directly above.",
+        "action_label_outcome": "Create versus Finish and Retry names different outcomes.",
+        "action_reason": "Review selected reports before deliberate local packaging.",
+        "secondary_distinction": "Help/Feedback/Cancel and notes do not create this archive.",
+        "keyboard_scaling": "F1/Ctrl+F/Find/Return/Escape covered;individual checkbox keyboard,full fonts/accessibility remain unqualified.",
+        "visual_clutter": "Existing list/read-only manifest/destination retained;scope labels/count improve comprehension. No observed clipping/overlap;More Status reveals full warning. BUG-325 shared indicator contrast remains separately owned."
+      },
+      "first_run_semantics": "New reports start included,previous exports excluded;Create is deliberate local write,not upload or receipt.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "archive-selection-reading-work-result-recovery",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Three physical phases delayed and captured in both themes;unknown total",
+      "phase_scope_before_wait": "Local report metadata,selected reviewed reports for ZIP,then optional export history",
+      "elapsed_evidence": "Elapsed1s in all three phases/both themes",
+      "activity_evidence": "Stock activity and usable Help;input/Close wait for physical return",
+      "responsiveness": "tests/test_learning_feedback_archive_ui.py::test_physical_work_keeps_input_guarded_and_known_archive_once",
+      "cancellation": "tests/test_learning_feedback_archive_ui.py::test_physical_work_keeps_input_guarded_and_known_archive_once",
+      "failure_retry": "tests/test_learning_feedback_archive_ui.py::test_export_refusal_preserves_review_and_explicit_retry",
+      "completion": "tests/test_learning_feedback_archive_ui.py::test_physical_work_keeps_input_guarded_and_known_archive_once"
+    }
+  ],
+  "untested_states": [
+    "Real MainWindow Help entry/native Root/Reader and installed/package route",
+    "BUG-325 shared indicator contrast/accessibility;other-owner dirty theme reconciliation",
+    "Independent novice,fonts/scales/accessibility",
+    "Physical storage/crash/concurrency/native aliases/atomic no-clobber",
+    "G16 ownership and full H/source closure/private-completeness/export gates"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic",
+    "finding": "Bounded B1 source criteria pass:153 affected passes/2 host alias skips;16 Windows Qt cases/30 inspected captures. Full journey stays partial;BUG-325 stays open with explicit row-scope mitigation.",
+    "report_pins": {
+      ".tmp/lrn-full/g25b1/source-recovery.json": "9f8a8c85d2fab2ab08a8dd50f5fd1591644f114dea96d3a81702b7d1e6a97cbd"
+    },
+    "reviewed_pins_sha256": "5bfa4ca637596dd5b9af5af32758ac88a1f40da92360d27fc0daa0b363beceb4"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g25b1/execution.json": "1a6bcad9a19e7a38872a96160730fcbe868a55e6a4be02615104de95f7c1ee89"
+  },
+  "component_results": {
+    "final_affected": {
+      ".tmp/lrn-full/g25b1/affected-final-4.xml": "3f4c7b400ddff11af8e891544754b207c4e1f4e5146d79866dcc45ac1af4bb07"
+    },
+    "windows": {
+      ".tmp/lrn-full/g25b1/visual03/RESULT.json": "79f076579f1fcb77c41bdae55fd14da4c340095da13526f4589901b5559be3d5"
+    },
+    "retained_failed_or_superseded": [
+      "affected-1:missing dated source declaration;fixed",
+      "tracking-dispatch-before:known archive lost when optional tracking task start raises;fixed",
+      "affected-final:missing Image Knowledge boundary declaration;fixed",
+      "row-scope-before:missing explicit Included/Excluded assertions;fixed",
+      "visual01/02 and earlier affected runs superseded;visual02 stale review status during work fixed before final identities"
+    ]
+  },
+  "self_review": "Report/privacy classes and publication helper AST-identical;canonical core/B0 reference unchanged.42 prior topics identical. Cooperative MRO preserves Feedback. Known save retained before optional work;dispatch exceptions preserved. Legacy exact hunk only.30 final images inspected;BUG-325 retained open.",
+  "limitations": "Source-only unpublished checkpoint,no deployment/export/push/CI/version bump. Working theme.py is dirty reference-only and not adopted;captures do not certify clean export/native root cause. No actual reports/inbox/clipboard/Local Only/retained fixtures,C3A/G16 probes or Root/Reader trials. Full LRN/H/native/package/human and source-composition gates open.",
+  "validation_results": {
+    "documentation": {
+      "exit": 0,
+      "status": "passed",
+      "errors": []
+    },
+    "journey": {
+      "exit": 0,
+      "status": "passed",
+      "errors": []
+    },
+    "review": {
+      "exit": 1,
+      "status": "failed",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ]
+    },
+    "backlog": {
+      "errors_unchanged": [
+        "BUG-317 has unknown status 'Fixed — verified for Reader 0.3.1 fresh Manager installation'"
+      ],
+      "BUG-325": "valid Open entry,UI-06 ownership hold"
+    },
+    "map": {
+      "current": 680,
+      "baseline": 680,
+      "identical": true,
+      "owned_targets": "valid;semantic owner reviewed"
+    },
+    "harness": {
+      "current": 23,
+      "baseline": 23,
+      "identical": true,
+      "new_test": "existing shell-ui owns Archive;new journey routed to learning"
+    },
+    "tested_source_artifact_capture_pins": "unchanged",
+    "private_completeness": "not invoked;source-composition/authority holds preserved"
+  },
+  "selection_record": {
+    "selected": "LRN-01G25B1 after B0 accepted;first ready child under active fullLRN",
+    "ownership": "Seven clean-at-start source paths plus exact legacy function;single coordinator;no other-owner edits",
+    "next": "Check BUG-325 ownership;otherwise one dependency-safe remaining frozen H role review",
+    "C3A": "Blocked;fixtures untouched,no additional probes/trials/planning",
+    "update": "26.1027.30824 build22943 up_to_date"
+  },
+  "reference_pin_timing": {
+    "qt_app/theme.py": "Reference snapshot recorded after visual03,not a run-start fingerprint. Dirty other-owner source was not edited/adopted;capture provenance qualifies the generated working-source UI only."
+  }
+}

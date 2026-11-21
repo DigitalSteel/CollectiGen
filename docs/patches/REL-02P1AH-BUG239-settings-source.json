@@ -1,0 +1,149 @@
+{
+  "owner": "REL-02P1AH",
+  "boundary": "BUG-239 untouched training-settings precision/seed source only;broader recommendation/plan/actual save/UI/trainer qualification excluded",
+  "evidence_pins": {
+    ".tmp/ship-archive-write-20261104/postpublication-validation.json": "3803f209c1da5287d72ec677c5a3cbf86c129e7a33d01a7939c72c2ad2eb3af1",
+    ".tmp/ship-archive-write-20261104/readme-final-readback.json": "d84ecd2a59c9ce5c8ead1ead23309893d526eaec094d7be1733aa66a134bbe55",
+    "docs/WORKFLOW_CLARITY_VERIFICATION.md": "7a3dfb09d039cf03be90e955129e9c49cb1bf3a7ca0b276edb2298bad925dbf5",
+    "docs/BUG_BACKLOG.md": "08f324337d46ed7a0088c919fa4d03f2c728c98e3cb13e47f633a8a68bd3b16f",
+    "core/training_configuration.py": "4c12f1d2c7deddaea80d853693f3fb9c416c3ef768467bcf0e01404e78defa05",
+    "qt_app/training_candidate_plan_dialog.py": "bce811c25c171fee127f59e7603a4152ffd943b2593781cb2185d81f6c7e1848",
+    ".tmp/ship-archive-write-20261104/anonymous-readback/MediaOrganizer-a.0.4.23-windows-x64.zip": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+    ".tmp/ship-archive-write-20261104/anonymous-readback/MediaOrganizer-a.0.4.23-application-source.zip": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2"
+  },
+  "component": "collectigen.media-organizer",
+  "software_version": "0.4.23-alpha.1",
+  "source_commit": "77524c1f187e66b8ec02001592a706cd3955cf27",
+  "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.23-alpha.1",
+  "archive_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+  "application_source_sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2",
+  "public_runtime_source_members": {
+    "core/training_configuration.py": "4c12f1d2c7deddaea80d853693f3fb9c416c3ef768467bcf0e01404e78defa05",
+    "qt_app/training_candidate_plan_dialog.py": "59c70a8320c33148d0894dbbb45a37baa3a13892a808a5947458a34fa1ad9638"
+  },
+  "whole_private_public_module_byte_equal": {
+    "core/training_configuration.py": true,
+    "qt_app/training_candidate_plan_dialog.py": false
+  },
+  "selected_methods": [
+    {
+      "path": "core/training_configuration.py",
+      "class_name": "TrainingConfiguration",
+      "method": "value_for",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "56738f41368a276b3b3ecb96d52fb1040f407765b74e70565a4e2533135a688d"
+    },
+    {
+      "path": "core/training_configuration.py",
+      "class_name": "TrainingConfiguration",
+      "method": "restore_saved_recommendation",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "b33f8c21e7aab49ec2435af9b65d64d669f341b3b342264c33d682de842f734b"
+    },
+    {
+      "path": "core/training_configuration.py",
+      "class_name": "TrainingConfiguration",
+      "method": "to_dict",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "0114e75bce354e76d570ebbc70220eb18ad28782e3f11054f0bc254de25886cd"
+    },
+    {
+      "path": "core/training_configuration.py",
+      "class_name": "TrainingConfiguration",
+      "method": "from_dict",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "1b9725e48174187be76195d62f0c1dc8294e758ed38a35591a0524359dfa927a"
+    },
+    {
+      "path": "qt_app/training_candidate_plan_dialog.py",
+      "class_name": "TrainingConfigurationDialog",
+      "method": "configuration",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "017bac6ba32e050183fafcfb64f7ca710b8e1c1657207df7d2ce919e50ce1084"
+    },
+    {
+      "path": "qt_app/training_candidate_plan_dialog.py",
+      "class_name": "TrainingConfigurationDialog",
+      "method": "_control_values",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "6eb09c8f5e6893f44422fcc6c3e4f1fcdbcc57dae87300324ce78ac06056b0fd"
+    },
+    {
+      "path": "qt_app/training_candidate_plan_dialog.py",
+      "class_name": "TrainingConfigurationDialog",
+      "method": "_update_state",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "7e6594b8a33006c2c00e980c923c575401cd9752618a4bb261882faa61646314"
+    }
+  ],
+  "constructor_subtrees": [
+    {
+      "statement": "self.seed = QDoubleSpinBox()",
+      "exact_private_public_AST_equal": true,
+      "AST_sha256": "e733e1e8ba0f040405e39cc671a3e2dae9c45216d3dcf143bea9172cb3745631"
+    },
+    {
+      "statement": "self.seed.setDecimals(0)",
+      "exact_private_public_AST_equal": true,
+      "AST_sha256": "a184e8d73f6bd1da5d1c7077d5b35b1b7640ff90481dfe0902451c681c022411"
+    },
+    {
+      "statement": "self.seed.setRange(0, 4294967295)",
+      "exact_private_public_AST_equal": true,
+      "AST_sha256": "f6ee571da3587ce46928eb797d25f62363feaa26bd04e433df778d8260825aa5"
+    },
+    {
+      "statement": "self.seed.setValue(self.original.seed)",
+      "exact_private_public_AST_equal": true,
+      "AST_sha256": "dd48c5786db7b8e369ffd3891489b51318fb1faf992be65fb877d7a2b76bd471"
+    },
+    {
+      "statement": "self._rendered_settings = self._control_values()",
+      "exact_private_public_AST_equal": true,
+      "AST_sha256": "e87169e174ef0c87c46edee6ff8d58923d2b947e8f5ba2eb962d2be9a628edc5"
+    }
+  ],
+  "whole_constructor_parity": false,
+  "observations": [
+    "Exact runtime/source members match for both modules. The entire core module matches current private bytes;the whole Qt module and constructor differ elsewhere and are not adopted or accepted wholesale.",
+    "TrainingConfigurationDialog.configuration computes only controls changed from _rendered_settings and replaces those fields on the original immutable configuration. An unrelated output-name edit therefore does not reconstruct an unchanged low learning rate from a rounded widget. This is source reasoning,not a new executed regression.",
+    "The five exact constructor statements pin QDoubleSpinBox seed,zero decimals,range0..4294967295,original seed and rendered baseline. _control_values converts seed to int. _update_state discloses exact retained values beyond display precision;validation/readiness remains with existing configuration/permission/exact-file owners.",
+    "The four core methods and three UI methods have identical private/public ASTs. Core restore/serialization source is pinned as supporting context only;actual restore preview/cancel/apply,parent activation,draft save/reload,stale review and plan dispatch are not requalified by this comparison.",
+    "Original training/wording checks and12 light/dark captures retain their September16 fixture/source/version identities and failed focus/changelog history. No counts are summed,old failures relabeled,or synthetic evidence transferred to present packaged/user acceptance. No actual UI/screenshots/store/library/trainer operation occurs.",
+    "This is the original High-severity settings-preservation owner BUG239,not a new defect or a generic recommendation-return claim. Existing Organizer release/signature/source/README identities are reused without a duplicate patch/version;Archive-specific behavior does not qualify training settings."
+  ],
+  "original_qualification": "BUG239 canonical Fixed-awaiting-verification remains. Source for untouched-value/seed preservation is already present in Organizer0.4.23;actual restored settings/seed consolidated clarity review,visible/saved/recovery/novice/library/package/trainer gates remain open.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1AH-BUG239-settings-source.json"
+    ],
+    "scope": "five-path docs/index only;BUG239 exact settings/seed source delivery",
+    "checks": "two approved ZIP hashes;two exact runtime/source members;one full private/public core module;seven method/five constructor-statement AST identities;three Markdown audits;grouped inverses;row-only delta/count/status;cached/postcommit readback",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "Any runtime,actual settings/plan/store/library/trainer or Qt operation triggers owning original UI/recovery/qualification gates. No native/Root/Reader/C3A trial or fixture/data read"
+  },
+  "selection": {
+    "active_owner": "Other inspected CollectiGen chat idle;no duplicate active implementation",
+    "priority": "BUG295 contained;BUG298/294,SUITE08C,SUITE10B,FLOW01B1S and BUG315/313 source-delivery gaps retain exact holds. C3A no-probe boundary unchanged.",
+    "selected": "Next independent High-severity BUG239 completed settings-precision source intake after BUG240;broader saved recommendation flow remains outside this frozen boundary"
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Preserve exact user training choices through original configuration/draft owners while disclosing control precision and retaining deliberate plan/save/trainer authority.",
+  "not_executed": [
+    "No source edits,imports,application tests,UI/screenshots/settings/plan/store/library/training operation",
+    "No native/Root/Reader/C3A/probe or retained fixture access",
+    "No actual/private/default/Local Only data access",
+    "No signing,download,push,release,feed or activation",
+    "No repeated settled build/native/publication/README campaigns"
+  ],
+  "next_action": "REL-02P1: inspect next independent BUG238 resolution-scan progress source against actual Organizer component if dependency-safe. Keep BUG239 broader recommendation preview/save/reload and original UI/native/trainer criteria separate;do not repeat this source comparison or historical campaigns/C3A planning.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and retained publication/handoff evidence pins pass. No application checks needed for unchanged-runtime delivery reconciliation."
+}

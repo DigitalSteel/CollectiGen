@@ -1,0 +1,61 @@
+{
+  "id": "SUITE-06D2B2T",
+  "phase": "Plan complete; acquisition and actual runtime/date admission pending",
+  "private_base": "d7317e49432fb0525a5199e0747220bee9cbbed0",
+  "accepted_public": "ae0950ea0393fc71ef4498682f1f9422fa6289b1",
+  "owner_pins": {
+    "tools/build_component_package.py": "0cbb81ec66e28c0860777b60cc301f3ab5c04afd52b6b6857383885a1e577663",
+    "core/component_release_identity.py": "88eb34384b97551a634e07b05f8e255864766fee4884703f88bf24c52c6d03fa",
+    "suite_core/discovery/component_release_signature.py": "aff5bdf0b555c72138784418d96e727c28071c6245fe59251473a9bd14f856eb"
+  },
+  "observation": {
+    "executable": "D:\\CollectiGen-Dev\\.tmp\\release-work\\encyclopedia-toolchain-d2c-20261026-1\\venv\\Scripts\\python.exe",
+    "tzpath": [],
+    "tzdata_version": null,
+    "new_york_available": false,
+    "error": "ZoneInfoNotFoundError: 'No time zone found with key America/New_York'",
+    "known_wheelhouse_matches": []
+  },
+  "prospective_acquisition": {
+    "metadata_url": "https://pypi.org/pypi/tzdata/2026.5/json",
+    "name": "tzdata",
+    "version": "2026.5",
+    "requires_python": ">=2",
+    "requires_dist": null,
+    "license": "Apache-2.0",
+    "wheel": {
+      "filename": "tzdata-2026.5-py2.py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/94/21/1e5995a1c920cce14e4bffae20c665ec10e7ed03ab25e006cd741092b718/tzdata-2026.5-py2.py3-none-any.whl",
+      "size": 347996,
+      "digests": {
+        "blake2b_256": "94211e5995a1c920cce14e4bffae20c665ec10e7ed03ab25e006cd741092b718",
+        "md5": "81bb8d8df7440eab17d70cbd902b8c51",
+        "sha256": "b683bd1b6659ddcd810ff02ad09ba821d4bf1065072805063eb35c49617905ac"
+      },
+      "upload_time_iso_8601": "2026-10-03T09:23:12.535688Z",
+      "yanked": false
+    },
+    "wheel_downloaded": false
+  },
+  "copy_source_interpreter": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\release-work\\encyclopedia-toolchain-d2c-20261026-1\\venv\\Scripts\\python.exe",
+    "sha256": "9b7bffc26240463c965a2a2a5fada1d8e741c21c25cd2e977728c339b82d9977",
+    "bytes": 255200
+  },
+  "producer_target": "D:\\CollectiGen-Dev\\.tmp\\release-work\\encyclopedia-producer-b2t1-20261026-1\\venv",
+  "target_parent_absent": true,
+  "cache_target": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b2t-plan-20261026\\wheel-cache\\tzdata-2026.5-py2.py3-none-any.whl",
+  "evidence_dir": ".tmp/suite06d2b2t-plan-20261026",
+  "evidence_sha256": {
+    "OBSERVED.json": "ffd782b252c3445aca6cd94e1ee6df7d8ef48d3f0b95e85d0a0810ebb14b60c4",
+    "PYPI_INPUT.json": "5690e9ee0c12947131ebe78b6962274eec37cab8e31211cdb3e8a62c8f10e843"
+  },
+  "reuse": "Stock venv/pip isolated target, first-party tzdata, existing ZoneInfo and source-identity validator; no custom adapter",
+  "no_mutations": [
+    "No wheel download/extraction/install",
+    "No environment creation or source edits",
+    "No product tests/build/deployment/push"
+  ],
+  "next": "SUITE-06D2B2T1: separately authorize exact wheel download and fresh producer-only installation, then actual DST/date/refusal/recovery admission",
+  "app_update": "up_to_date 26.1021.31345 build21828"
+}

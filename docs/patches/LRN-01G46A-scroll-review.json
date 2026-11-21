@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-profile-manager-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "qt_app/export_profile_dialog.py": "d74376a216c17f9c5d888acaf71fd26f4834b494ee0fd488ce86e9ad7b8f3af3",
+    "qt_app/help_content.py": "f8d328e4407d2e04359268931dd59e5e74d6cf8c1216480715430001c61a8056",
+    "qt_app/learning_help_search.py": "dbe813c31b45c5bcc448d9b65931f8dad00f7d996ff97e85d77a05fbecff83f1",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/learning_library_dialog.py": "7dedba4bc805b5bd2d777cdf7396026045ed32803fdd1aefe609c3bcc6fd456c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "core/export_profile_store.py": "8659bceadaa38e19d32a3404b2b191a2a6dd57e3c298046d0dbc93598d3e6973",
+    "core/export_profile.py": "cb8edabbcf0d2625831af220fbf99c4794675774438e1d86123a426a88d7c48e",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "resources/learning/bundled_topics.json": "6505738c4dbb74a40d47f0148dc7cb3386b4251c9eafd23b12a9397a19d906b9",
+    "tests/test_learning_training_profile_manager_ui.py": "f352fffdaeb28f614496dfbfc3cc43c527c60eb2a511d29d44a737125dfa4d3b",
+    ".tmp/lrn-full/g46-scroll.py": "a55bcd22e0a917a8dce6f28ed9c0f4b3548c8d24c7c75951872fd6f940b6fe88"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "dark-help",
+      "capture_pins": {
+        ".tmp/lrn-full/g46-scroll/run01/captures/dark-help/01.png": "9e2dddda8a15da4e14ac094c635539ad3ecff9844d831d4423ec9c18e887c1df",
+        ".tmp/lrn-full/g46-scroll/run01/captures/dark-help/02.png": "c0d2d55e6b6a5f639a8840a069d3900d956bf9ee4a48b60570256571b7393456",
+        ".tmp/lrn-full/g46-scroll/run01/captures/dark-help/03.png": "8a6b8abeeedd27e3da8e07c94d1f6b7b0c4a5b031749e32b226a5697d5edeccf"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10",
+      "answers": {
+        "purpose": "Customize a named projection without changing Knowledge or writing TXT.",
+        "terms": "Stable ID,profile revision and projection format remain separate;built-ins require Duplicate.",
+        "next_action": "Use Topic/Find and keyboard paging;Duplicate a built-in or legacy profile deliberately;Save Profile has independent authority.",
+        "consequences": "Only temporary profile store writes;preview is one supplied annotation.",
+        "progress": "Generated delayed Help search shows scope,elapsed1s,unknown total and activity with Cancel Search.",
+        "completion": "Full guide12blocks/four headings across overlapping captured pages;built-in readonly;legacy format5 retained while separate format6 copy reopens canonically.",
+        "recovery": "Failed note retains text and refuses profile action;save/drain then deliberate retry,no replay.",
+        "primary_action": "Save Profile remains primary for personal edits.",
+        "action_placement": "Existing Save row and fixed Close/Help/Feedback footer.",
+        "action_label_outcome": "Save Profile changes profile;Return restores manager draft.",
+        "action_reason": "Keep projection customization separate from actual image/export actions.",
+        "secondary_distinction": "Help/notes and Delete confirmation retain separate authority.",
+        "keyboard_scaling": "Windows1920x1080 logical,DPR2,SegoeUI10;F1,Find,CtrlHome/End,Return tested.",
+        "visual_clutter": "No app changes. Fixed reading controls remain visible;manager still screen-sized/dense and light disabled checkmarks have poor contrast. Existing UI-06/BUG-325/full-H limitations retained."
+      },
+      "first_run_semantics": "Synthetic manager;visible full guide/keyboard selection/actual duplicate-name prompt and canonical store reopen. No full Dataset/Root/package entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full application/package/native/global recovery/accessibility/independent novice remain unqualified;manager density,light disabled contrast and short Library viewport remain UI-06/full-H findings."
+      ]
+    },
+    {
+      "name": "dark-library",
+      "capture_pins": {
+        ".tmp/lrn-full/g46-scroll/run01/captures/dark-library/01.png": "d32a2b8c23e303fcd948fd735456f42c7fb599c1045d301b870728078791fa28",
+        ".tmp/lrn-full/g46-scroll/run01/captures/dark-library/02.png": "0df5e726ab0117d787046dd64fdcf55a215d44a84a496cee793283cb03aee722",
+        ".tmp/lrn-full/g46-scroll/run01/captures/dark-library/03.png": "dc5a7077331d02784b9ecd9a044c6dce97552bd8d155cb03d9e8942e2b17cd20",
+        ".tmp/lrn-full/g46-scroll/run01/captures/dark-library/04.png": "b1cc3e5434cc1c1d403c0b203afc83f6bdb3b6ed5448fe8bf7345e9797635cb6",
+        ".tmp/lrn-full/g46-scroll/run01/captures/dark-library/05.png": "9d9c4d68dbfc9c9ef7e9176a23f753b1176fcb0407c0731b221d34b333c26246",
+        ".tmp/lrn-full/g46-scroll/run01/captures/dark-library/06.png": "9de3e7e2ca405448846fdfd065746eb08f1e119ad56a3af23991a74393544cc6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10",
+      "answers": {
+        "purpose": "Customize a named projection without changing Knowledge or writing TXT.",
+        "terms": "Stable ID,profile revision and projection format remain separate;built-ins require Duplicate.",
+        "next_action": "Use Topic/Find and keyboard paging;Duplicate a built-in or legacy profile deliberately;Save Profile has independent authority.",
+        "consequences": "Only temporary profile store writes;preview is one supplied annotation.",
+        "progress": "Generated delayed Help search shows scope,elapsed1s,unknown total and activity with Cancel Search.",
+        "completion": "Full guide12blocks/four headings across overlapping captured pages;built-in readonly;legacy format5 retained while separate format6 copy reopens canonically.",
+        "recovery": "Failed note retains text and refuses profile action;save/drain then deliberate retry,no replay.",
+        "primary_action": "Save Profile remains primary for personal edits.",
+        "action_placement": "Existing Save row and fixed Close/Help/Feedback footer.",
+        "action_label_outcome": "Save Profile changes profile;Return restores manager draft.",
+        "action_reason": "Keep projection customization separate from actual image/export actions.",
+        "secondary_distinction": "Help/notes and Delete confirmation retain separate authority.",
+        "keyboard_scaling": "Windows1920x1080 logical,DPR2,SegoeUI10;F1,Find,CtrlHome/End,Return tested.",
+        "visual_clutter": "No app changes. Fixed reading controls remain visible;manager still screen-sized/dense and light disabled checkmarks have poor contrast. Existing UI-06/BUG-325/full-H limitations retained."
+      },
+      "first_run_semantics": "Synthetic manager;visible full guide/keyboard selection/actual duplicate-name prompt and canonical store reopen. No full Dataset/Root/package entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full application/package/native/global recovery/accessibility/independent novice remain unqualified;manager density,light disabled contrast and short Library viewport remain UI-06/full-H findings."
+      ]
+    },
+    {
+      "name": "dark-builtin",
+      "capture_pins": {
+        ".tmp/lrn-full/g46-scroll/run01/captures/dark-builtin/01_read_only.png": "ff50baba38c2693b5988b7abe3ea5cb62ec1d5d27684d30b37c37677e66879a0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10",
+      "answers": {
+        "purpose": "Customize a named projection without changing Knowledge or writing TXT.",
+        "terms": "Stable ID,profile revision and projection format remain separate;built-ins require Duplicate.",
+        "next_action": "Use Topic/Find and keyboard paging;Duplicate a built-in or legacy profile deliberately;Save Profile has independent authority.",
+        "consequences": "Only temporary profile store writes;preview is one supplied annotation.",
+        "progress": "Generated delayed Help search shows scope,elapsed1s,unknown total and activity with Cancel Search.",
+        "completion": "Full guide12blocks/four headings across overlapping captured pages;built-in readonly;legacy format5 retained while separate format6 copy reopens canonically.",
+        "recovery": "Failed note retains text and refuses profile action;save/drain then deliberate retry,no replay.",
+        "primary_action": "Save Profile remains primary for personal edits.",
+        "action_placement": "Existing Save row and fixed Close/Help/Feedback footer.",
+        "action_label_outcome": "Save Profile changes profile;Return restores manager draft.",
+        "action_reason": "Keep projection customization separate from actual image/export actions.",
+        "secondary_distinction": "Help/notes and Delete confirmation retain separate authority.",
+        "keyboard_scaling": "Windows1920x1080 logical,DPR2,SegoeUI10;F1,Find,CtrlHome/End,Return tested.",
+        "visual_clutter": "No app changes. Fixed reading controls remain visible;manager still screen-sized/dense and light disabled checkmarks have poor contrast. Existing UI-06/BUG-325/full-H limitations retained."
+      },
+      "first_run_semantics": "Synthetic manager;visible full guide/keyboard selection/actual duplicate-name prompt and canonical store reopen. No full Dataset/Root/package entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full application/package/native/global recovery/accessibility/independent novice remain unqualified;manager density,light disabled contrast and short Library viewport remain UI-06/full-H findings."
+      ]
+    },
+    {
+      "name": "dark-legacy",
+      "capture_pins": {
+        ".tmp/lrn-full/g46-scroll/run01/captures/dark-legacy/01_legacy.png": "3954850a073528126facd4fd5896fa083be09b5d0dca111f940e66dbc5368e13",
+        ".tmp/lrn-full/g46-scroll/run01/captures/dark-legacy/02_duplicate_name.png": "ab3e04959a2689ec33314e42bc53eed2b068af1acf884974fa96491471a54c06",
+        ".tmp/lrn-full/g46-scroll/run01/captures/dark-legacy/03_current_copy.png": "ec7e7c307e24f559e2034b7829895b02b0aa4d5e9d3d5e3b314308c7a70438dd"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10",
+      "answers": {
+        "purpose": "Customize a named projection without changing Knowledge or writing TXT.",
+        "terms": "Stable ID,profile revision and projection format remain separate;built-ins require Duplicate.",
+        "next_action": "Use Topic/Find and keyboard paging;Duplicate a built-in or legacy profile deliberately;Save Profile has independent authority.",
+        "consequences": "Only temporary profile store writes;preview is one supplied annotation.",
+        "progress": "Generated delayed Help search shows scope,elapsed1s,unknown total and activity with Cancel Search.",
+        "completion": "Full guide12blocks/four headings across overlapping captured pages;built-in readonly;legacy format5 retained while separate format6 copy reopens canonically.",
+        "recovery": "Failed note retains text and refuses profile action;save/drain then deliberate retry,no replay.",
+        "primary_action": "Save Profile remains primary for personal edits.",
+        "action_placement": "Existing Save row and fixed Close/Help/Feedback footer.",
+        "action_label_outcome": "Save Profile changes profile;Return restores manager draft.",
+        "action_reason": "Keep projection customization separate from actual image/export actions.",
+        "secondary_distinction": "Help/notes and Delete confirmation retain separate authority.",
+        "keyboard_scaling": "Windows1920x1080 logical,DPR2,SegoeUI10;F1,Find,CtrlHome/End,Return tested.",
+        "visual_clutter": "No app changes. Fixed reading controls remain visible;manager still screen-sized/dense and light disabled checkmarks have poor contrast. Existing UI-06/BUG-325/full-H limitations retained."
+      },
+      "first_run_semantics": "Synthetic manager;visible full guide/keyboard selection/actual duplicate-name prompt and canonical store reopen. No full Dataset/Root/package entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full application/package/native/global recovery/accessibility/independent novice remain unqualified;manager density,light disabled contrast and short Library viewport remain UI-06/full-H findings."
+      ]
+    },
+    {
+      "name": "light-help",
+      "capture_pins": {
+        ".tmp/lrn-full/g46-scroll/run01/captures/light-help/01.png": "6f1f5e8562abf7d589601588a980cd5a848460a6a3cae7fa4cfd44237b30719e",
+        ".tmp/lrn-full/g46-scroll/run01/captures/light-help/02.png": "520bb5a656eb56edaddbd916158b0d71e16ea3be034868ea8f35707393aa7217",
+        ".tmp/lrn-full/g46-scroll/run01/captures/light-help/03.png": "f44f5435ebee061fd4a67575abb9b7876c464166da8102c57f770b3266dc3b39"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10",
+      "answers": {
+        "purpose": "Customize a named projection without changing Knowledge or writing TXT.",
+        "terms": "Stable ID,profile revision and projection format remain separate;built-ins require Duplicate.",
+        "next_action": "Use Topic/Find and keyboard paging;Duplicate a built-in or legacy profile deliberately;Save Profile has independent authority.",
+        "consequences": "Only temporary profile store writes;preview is one supplied annotation.",
+        "progress": "Generated delayed Help search shows scope,elapsed1s,unknown total and activity with Cancel Search.",
+        "completion": "Full guide12blocks/four headings across overlapping captured pages;built-in readonly;legacy format5 retained while separate format6 copy reopens canonically.",
+        "recovery": "Failed note retains text and refuses profile action;save/drain then deliberate retry,no replay.",
+        "primary_action": "Save Profile remains primary for personal edits.",
+        "action_placement": "Existing Save row and fixed Close/Help/Feedback footer.",
+        "action_label_outcome": "Save Profile changes profile;Return restores manager draft.",
+        "action_reason": "Keep projection customization separate from actual image/export actions.",
+        "secondary_distinction": "Help/notes and Delete confirmation retain separate authority.",
+        "keyboard_scaling": "Windows1920x1080 logical,DPR2,SegoeUI10;F1,Find,CtrlHome/End,Return tested.",
+        "visual_clutter": "No app changes. Fixed reading controls remain visible;manager still screen-sized/dense and light disabled checkmarks have poor contrast. Existing UI-06/BUG-325/full-H limitations retained."
+      },
+      "first_run_semantics": "Synthetic manager;visible full guide/keyboard selection/actual duplicate-name prompt and canonical store reopen. No full Dataset/Root/package entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full application/package/native/global recovery/accessibility/independent novice remain unqualified;manager density,light disabled contrast and short Library viewport remain UI-06/full-H findings."
+      ]
+    },
+    {
+      "name": "light-library",
+      "capture_pins": {
+        ".tmp/lrn-full/g46-scroll/run01/captures/light-library/01.png": "bed4a331c0e55841e9902f16a36ccc046ce4785c32bff340950436c747d19b17",
+        ".tmp/lrn-full/g46-scroll/run01/captures/light-library/02.png": "d7e11127bc32bc96a5ab2c7bb69f484efb97fa54b8393e94007cdb266a93b7e7",
+        ".tmp/lrn-full/g46-scroll/run01/captures/light-library/03.png": "16b056b9cc210c1ca7dbe0f2739c67c5f0f60fe600251afc0b9cd0e54bd285bf",
+        ".tmp/lrn-full/g46-scroll/run01/captures/light-library/04.png": "3b78fbb59252bf3b4cb4211e5a978dcdb2dbcaa17d123152a3ae44c203a30fc2",
+        ".tmp/lrn-full/g46-scroll/run01/captures/light-library/05.png": "388e24ee6c5178fc9ac82850de3b7840970e367c8c44d906d8a5da55094a6a2d",
+        ".tmp/lrn-full/g46-scroll/run01/captures/light-library/06.png": "b0eb8bc6a599824af9bc81bd9dd9ea74a75e6369678c9e29aff4b3681e98ae35"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10",
+      "answers": {
+        "purpose": "Customize a named projection without changing Knowledge or writing TXT.",
+        "terms": "Stable ID,profile revision and projection format remain separate;built-ins require Duplicate.",
+        "next_action": "Use Topic/Find and keyboard paging;Duplicate a built-in or legacy profile deliberately;Save Profile has independent authority.",
+        "consequences": "Only temporary profile store writes;preview is one supplied annotation.",
+        "progress": "Generated delayed Help search shows scope,elapsed1s,unknown total and activity with Cancel Search.",
+        "completion": "Full guide12blocks/four headings across overlapping captured pages;built-in readonly;legacy format5 retained while separate format6 copy reopens canonically.",
+        "recovery": "Failed note retains text and refuses profile action;save/drain then deliberate retry,no replay.",
+        "primary_action": "Save Profile remains primary for personal edits.",
+        "action_placement": "Existing Save row and fixed Close/Help/Feedback footer.",
+        "action_label_outcome": "Save Profile changes profile;Return restores manager draft.",
+        "action_reason": "Keep projection customization separate from actual image/export actions.",
+        "secondary_distinction": "Help/notes and Delete confirmation retain separate authority.",
+        "keyboard_scaling": "Windows1920x1080 logical,DPR2,SegoeUI10;F1,Find,CtrlHome/End,Return tested.",
+        "visual_clutter": "No app changes. Fixed reading controls remain visible;manager still screen-sized/dense and light disabled checkmarks have poor contrast. Existing UI-06/BUG-325/full-H limitations retained."
+      },
+      "first_run_semantics": "Synthetic manager;visible full guide/keyboard selection/actual duplicate-name prompt and canonical store reopen. No full Dataset/Root/package entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full application/package/native/global recovery/accessibility/independent novice remain unqualified;manager density,light disabled contrast and short Library viewport remain UI-06/full-H findings."
+      ]
+    },
+    {
+      "name": "light-builtin",
+      "capture_pins": {
+        ".tmp/lrn-full/g46-scroll/run01/captures/light-builtin/01_read_only.png": "49384d8ca3ceb3d480a8a7f1f0f41cd7b9aadbe30ec6ce4a9999017bfdea5992"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10",
+      "answers": {
+        "purpose": "Customize a named projection without changing Knowledge or writing TXT.",
+        "terms": "Stable ID,profile revision and projection format remain separate;built-ins require Duplicate.",
+        "next_action": "Use Topic/Find and keyboard paging;Duplicate a built-in or legacy profile deliberately;Save Profile has independent authority.",
+        "consequences": "Only temporary profile store writes;preview is one supplied annotation.",
+        "progress": "Generated delayed Help search shows scope,elapsed1s,unknown total and activity with Cancel Search.",
+        "completion": "Full guide12blocks/four headings across overlapping captured pages;built-in readonly;legacy format5 retained while separate format6 copy reopens canonically.",
+        "recovery": "Failed note retains text and refuses profile action;save/drain then deliberate retry,no replay.",
+        "primary_action": "Save Profile remains primary for personal edits.",
+        "action_placement": "Existing Save row and fixed Close/Help/Feedback footer.",
+        "action_label_outcome": "Save Profile changes profile;Return restores manager draft.",
+        "action_reason": "Keep projection customization separate from actual image/export actions.",
+        "secondary_distinction": "Help/notes and Delete confirmation retain separate authority.",
+        "keyboard_scaling": "Windows1920x1080 logical,DPR2,SegoeUI10;F1,Find,CtrlHome/End,Return tested.",
+        "visual_clutter": "No app changes. Fixed reading controls remain visible;manager still screen-sized/dense and light disabled checkmarks have poor contrast. Existing UI-06/BUG-325/full-H limitations retained."
+      },
+      "first_run_semantics": "Synthetic manager;visible full guide/keyboard selection/actual duplicate-name prompt and canonical store reopen. No full Dataset/Root/package entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full application/package/native/global recovery/accessibility/independent novice remain unqualified;manager density,light disabled contrast and short Library viewport remain UI-06/full-H findings."
+      ]
+    },
+    {
+      "name": "light-legacy",
+      "capture_pins": {
+        ".tmp/lrn-full/g46-scroll/run01/captures/light-legacy/01_legacy.png": "2545fa67fb27be479b0059bf2df76702a41b4b31251ef6f20a5702da2ca2ee94",
+        ".tmp/lrn-full/g46-scroll/run01/captures/light-legacy/02_duplicate_name.png": "740d852f31d87e9e65609e833f136feac169c6989cd8f42e6596a3fb6a34b8bd",
+        ".tmp/lrn-full/g46-scroll/run01/captures/light-legacy/03_current_copy.png": "9a194c9544075d53bf57f3c5a253c67822fdcc26fc0741d0bf72af14d3a326cd"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10",
+      "answers": {
+        "purpose": "Customize a named projection without changing Knowledge or writing TXT.",
+        "terms": "Stable ID,profile revision and projection format remain separate;built-ins require Duplicate.",
+        "next_action": "Use Topic/Find and keyboard paging;Duplicate a built-in or legacy profile deliberately;Save Profile has independent authority.",
+        "consequences": "Only temporary profile store writes;preview is one supplied annotation.",
+        "progress": "Generated delayed Help search shows scope,elapsed1s,unknown total and activity with Cancel Search.",
+        "completion": "Full guide12blocks/four headings across overlapping captured pages;built-in readonly;legacy format5 retained while separate format6 copy reopens canonically.",
+        "recovery": "Failed note retains text and refuses profile action;save/drain then deliberate retry,no replay.",
+        "primary_action": "Save Profile remains primary for personal edits.",
+        "action_placement": "Existing Save row and fixed Close/Help/Feedback footer.",
+        "action_label_outcome": "Save Profile changes profile;Return restores manager draft.",
+        "action_reason": "Keep projection customization separate from actual image/export actions.",
+        "secondary_distinction": "Help/notes and Delete confirmation retain separate authority.",
+        "keyboard_scaling": "Windows1920x1080 logical,DPR2,SegoeUI10;F1,Find,CtrlHome/End,Return tested.",
+        "visual_clutter": "No app changes. Fixed reading controls remain visible;manager still screen-sized/dense and light disabled checkmarks have poor contrast. Existing UI-06/BUG-325/full-H limitations retained."
+      },
+      "first_run_semantics": "Synthetic manager;visible full guide/keyboard selection/actual duplicate-name prompt and canonical store reopen. No full Dataset/Root/package entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full application/package/native/global recovery/accessibility/independent novice remain unqualified;manager density,light disabled contrast and short Library viewport remain UI-06/full-H findings."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "untested_states": [
+    "Full Dataset/application entry",
+    "Package/global/native/recovery/accessibility/independent novice",
+    "General manager layout and disabled-theme contrast qualification"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "All26current captures individually inspected;source full-guide/built-in/legacy witness complete. Full journey not accepted;UI-06/fullH limits retained.",
+    "report_pins": {
+      ".tmp/lrn-full/g46-scroll/run01/RESULT.json": "d0ac3d6c1aa148d17a1fe78768137dbfda98b49a4dc2026577c55eb631af12a9"
+    },
+    "reviewed_pins_sha256": "73165910775a9d66dae3f29310e520c5cf7bf2b2af041ceee11adb46a3de323e"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g46-scroll/execution.json": "4fd19ca857ae14ba7e21c0c3f623899230722902c02e0b6afd73f6f566ab37a3"
+  },
+  "retained_files": {
+    ".tmp/lrn-full/g46-scroll/run01/frozen.json": "bd539a2f344e600328461f30695832d42f0042ba1a279476852367a7b091cfaa",
+    "docs/patches/LRN-01G46A-source-review.json": "1065b27173ea3b23e90a39394827aa52b032d2e69050a569a91100472ac5b97e"
+  },
+  "unique_focused_cases_reused": 74,
+  "no_delayed_work_reason": "Current traversal/selection/duplicate are local synchronous source operations. Delayed Help search and failed note guards retain previous matching74case evidence;not rerun here.",
+  "source_cases": 8,
+  "scroll_and_profile_results": [
+    {
+      "group": "dark-help",
+      "pages": [
+        {
+          "scroll": 0,
+          "maximum": 548,
+          "viewport_height": 282,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/dark-help/01.png"
+        },
+        {
+          "scroll": 282,
+          "maximum": 548,
+          "viewport_height": 282,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/dark-help/02.png"
+        },
+        {
+          "scroll": 548,
+          "maximum": 548,
+          "viewport_height": 282,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/dark-help/03.png"
+        }
+      ],
+      "blocks": 12,
+      "all_blocks_intersect_captured_viewports": true,
+      "headings": [
+        "Customize a training projection",
+        "Choose what the preview includes",
+        "Keep identity, revision and format separate",
+        "Keep reading, notes and profile actions separate"
+      ]
+    },
+    {
+      "group": "dark-library",
+      "pages": [
+        {
+          "scroll": 0,
+          "maximum": 686,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/dark-library/01.png"
+        },
+        {
+          "scroll": 144,
+          "maximum": 686,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/dark-library/02.png"
+        },
+        {
+          "scroll": 288,
+          "maximum": 686,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/dark-library/03.png"
+        },
+        {
+          "scroll": 432,
+          "maximum": 686,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/dark-library/04.png"
+        },
+        {
+          "scroll": 576,
+          "maximum": 686,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/dark-library/05.png"
+        },
+        {
+          "scroll": 686,
+          "maximum": 686,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/dark-library/06.png"
+        }
+      ],
+      "blocks": 12,
+      "all_blocks_intersect_captured_viewports": true,
+      "headings": [
+        "Customize a training projection",
+        "Choose what the preview includes",
+        "Keep identity, revision and format separate",
+        "Keep reading, notes and profile actions separate"
+      ]
+    },
+    {
+      "group": "dark-builtin",
+      "capture": ".tmp/lrn-full/g46-scroll/run01/captures/dark-builtin/01_read_only.png",
+      "readonly": true,
+      "profile": "collectigen.sdxl.tags-and-descriptions"
+    },
+    {
+      "group": "dark-legacy",
+      "captures": [
+        ".tmp/lrn-full/g46-scroll/run01/captures/dark-legacy/01_legacy.png",
+        ".tmp/lrn-full/g46-scroll/run01/captures/dark-legacy/02_duplicate_name.png",
+        ".tmp/lrn-full/g46-scroll/run01/captures/dark-legacy/03_current_copy.png"
+      ],
+      "legacy_retained": true,
+      "copy_format": 6,
+      "canonical_reopen": true
+    },
+    {
+      "group": "light-help",
+      "pages": [
+        {
+          "scroll": 0,
+          "maximum": 548,
+          "viewport_height": 282,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/light-help/01.png"
+        },
+        {
+          "scroll": 282,
+          "maximum": 548,
+          "viewport_height": 282,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/light-help/02.png"
+        },
+        {
+          "scroll": 548,
+          "maximum": 548,
+          "viewport_height": 282,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/light-help/03.png"
+        }
+      ],
+      "blocks": 12,
+      "all_blocks_intersect_captured_viewports": true,
+      "headings": [
+        "Customize a training projection",
+        "Choose what the preview includes",
+        "Keep identity, revision and format separate",
+        "Keep reading, notes and profile actions separate"
+      ]
+    },
+    {
+      "group": "light-library",
+      "pages": [
+        {
+          "scroll": 0,
+          "maximum": 686,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/light-library/01.png"
+        },
+        {
+          "scroll": 144,
+          "maximum": 686,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/light-library/02.png"
+        },
+        {
+          "scroll": 288,
+          "maximum": 686,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/light-library/03.png"
+        },
+        {
+          "scroll": 432,
+          "maximum": 686,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/light-library/04.png"
+        },
+        {
+          "scroll": 576,
+          "maximum": 686,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/light-library/05.png"
+        },
+        {
+          "scroll": 686,
+          "maximum": 686,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g46-scroll/run01/captures/light-library/06.png"
+        }
+      ],
+      "blocks": 12,
+      "all_blocks_intersect_captured_viewports": true,
+      "headings": [
+        "Customize a training projection",
+        "Choose what the preview includes",
+        "Keep identity, revision and format separate",
+        "Keep reading, notes and profile actions separate"
+      ]
+    },
+    {
+      "group": "light-builtin",
+      "capture": ".tmp/lrn-full/g46-scroll/run01/captures/light-builtin/01_read_only.png",
+      "readonly": true,
+      "profile": "collectigen.sdxl.tags-and-descriptions"
+    },
+    {
+      "group": "light-legacy",
+      "captures": [
+        ".tmp/lrn-full/g46-scroll/run01/captures/light-legacy/01_legacy.png",
+        ".tmp/lrn-full/g46-scroll/run01/captures/light-legacy/02_duplicate_name.png",
+        ".tmp/lrn-full/g46-scroll/run01/captures/light-legacy/03_current_copy.png"
+      ],
+      "legacy_retained": true,
+      "copy_format": 6,
+      "canonical_reopen": true
+    }
+  ]
+}

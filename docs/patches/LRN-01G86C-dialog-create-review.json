@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    ".tmp/lrn-g86c-dialog-create/component-tree/qt_app/knowledge_page.py": "730ae67d88f0926e4637f9a0498f0a1b1b61a742d59507ecb0fb14bd85b694f4",
+    ".tmp/lrn-g86c-dialog-create/component-tree/qt_app/image_data_editor.py": "08de08d2b80bb2fa7e0f0898366d16ee1c14e4e11ea7faf62c85369089bdd993",
+    ".tmp/lrn-g86c-dialog-create/component-tree/qt_app/tag_editor.py": "73a62503f71ca7ecb00319fbe000114d758b03f8cae7d2a390ca3affb39759ec",
+    ".tmp/lrn-g86c-dialog-create/component-tree/core/tag_record_save.py": "ef8b119097d73e5b6946d6e3e63a677af78ea1b6bd91f4413d78841b74a386b2",
+    ".tmp/lrn-g86c-dialog-create/component-tree/core/tag_database.py": "e729ca43dc97b877e756bbc25ad314aa2b76c88e251261689b2572cdbcc0b810",
+    ".tmp/lrn-g86c-dialog-create/component-tree/tests/test_learning_tag_create_dialog_ui.py": "740b3f4953b5c223ca5320081f0b2935fe65a78143d3e068fa5937e99cae92e8",
+    ".tmp/lrn-g86c-dialog-create/component-tree/tests/test_learning_tag_source_return_ui.py": "ddbfef9582f54f785cba858aedde8247b757ae1562575744b9c484c88d82d9ee",
+    ".tmp/lrn-g86c-dialog-create/component-tree/tests/test_learning_tag_created_delivery_ui.py": "f69d072b98a736dc1cf9bd8728ce731797d4eafeda1b3408e11d4c9dd16c9450",
+    ".tmp/lrn-g86c-dialog-create/component-tree/tests/test_tag_created_adoption.py": "6aeb070cc3ce1791c0a489796de347c54d17f72751cdeac74a6fc4b47b13e53b",
+    ".tmp/lrn-g86c-dialog-create/component-tree/tests/test_tag_creation_performance.py": "9052498e50d23fde93d6ad4772c132c62d88e3afbf3137f84b64258483e32535",
+    ".tmp/lrn-g86c-dialog-create/component-tree/tests/test_learning_tag_task_delivery_ui.py": "b76c0076fba1d77c6a87700410a94dd93071b6d406c6d765336bb6da8f8fb085",
+    ".tmp/lrn-g86c-dialog-create/component-tree/tests/test_learning_tag_request_preparation_ui.py": "8a6831618f93a8d3a714ce67f0ff23c04ffe3a9c77a0a7f76b274bcdeea8be79",
+    ".tmp/lrn-g86c-dialog-create/component-tree/tests/test_learning_original_tag_record_ui.py": "038e5b8757890bcdf46b2775abaac5005576e176aa2723991f41ce5e22e14f62",
+    ".tmp/lrn-g86c-dialog-create/component-tree/tests/test_learning_original_tag_panel_ui.py": "507500d163597297bb11590fe50ff2f140ddb407bdcf500c7ff5b50d85f514c6",
+    ".tmp/lrn-g86c-dialog-create/component-tree/tests/test_learning_tag_details_factory_ui.py": "716cd106d58fbdca61784db6f307b5685e44d7b59f5f3c434d5feff45d630128",
+    ".tmp/lrn-g86c-dialog-create/component-tree/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb",
+    "tests/test_learning_tag_create_dialog_ui.py": "740b3f4953b5c223ca5320081f0b2935fe65a78143d3e068fa5937e99cae92e8",
+    ".tmp/lrn-g86c-dialog-create/validate_final.py": "fc16ce149450e9c06db35a589e5257608be56877245174c1386ce3a083b9e730"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "Original create dialog ready",
+      "capture_pins": {
+        ".tmp/lrn-g86c-dialog-create/final-validation-20261102T131658Z/captures/light-tag-create-dialog/00_ready.png": "56c380c659e2358c7c172b9d3ac747b58aa3505aaa6cad670c3976776a9cce24",
+        ".tmp/lrn-g86c-dialog-create/final-validation-20261102T131658Z/captures/dark-tag-create-dialog/00_ready.png": "f30aacb5d7ec2553df0b1f7703775c339d1524270502642f152c231bc503eb90"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark980x650modal and1600x900source component; native DPI/AT unqualified",
+      "answers": {
+        "purpose": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "terms": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "consequences": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "next_action": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "progress": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "completion": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "recovery": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "primary_action": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "action_placement": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "action_label_outcome": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "action_reason": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "secondary_distinction": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "keyboard_scaling": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "visual_clutter": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit."
+      },
+      "first_run_semantics": "Original Create saves reusable Knowledge; accepted return stages pending image Tag while Save Changes remains separate. No actual image Save.",
+      "verdict": "partial",
+      "confusions": [
+        "Ready status truncates separate image-save consequence into More Status; existing UX-01/G86C full novice/status scope."
+      ]
+    },
+    {
+      "name": "Original factory returned pending source editor",
+      "capture_pins": {
+        ".tmp/lrn-g86c-dialog-create/final-validation-20261102T131658Z/captures/light-tag-create-dialog/01_returned_pending_source.png": "e183756752054b60c786f139992840e2f32881cf3fa7b5ba810307c9e72c0fe7",
+        ".tmp/lrn-g86c-dialog-create/final-validation-20261102T131658Z/captures/dark-tag-create-dialog/01_returned_pending_source.png": "eefb9d1964f9c41550e5f48a29a579d6b593edc5bb334f3bc9d513c8419b2779"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark980x650modal and1600x900source component; native DPI/AT unqualified",
+      "answers": {
+        "purpose": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "terms": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "consequences": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "next_action": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "progress": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "completion": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "recovery": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "primary_action": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "action_placement": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "action_label_outcome": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "action_reason": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "secondary_distinction": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "keyboard_scaling": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit.",
+        "visual_clutter": "Original Tag modal has name/Category/Meaning, Help and one primary Create action. Original return closes modal and preserves pending image edits with Unsaved changes and primary Save Changes. CategoryWorkspace/Character adapters and full installed/novice qualification remain explicit."
+      },
+      "first_run_semantics": "Original Create saves reusable Knowledge; accepted return stages pending image Tag while Save Changes remains separate. No actual image Save.",
+      "verdict": "partial",
+      "confusions": [
+        "Ready status truncates separate image-save consequence into More Status; existing UX-01/G86C full novice/status scope."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Controlled task/actual Qt refresh only; real native pool retirement and delayed dialog-entry states unqualified.",
+  "untested_states": [
+    "Original existing-record modal Save/reading/return; installed-shell creation entry",
+    "Actual recovery/Close and physical retirement/native/package/DPI/AT/independent novice"
+  ],
+  "status": "partial",
+  "acceptance_finding": {
+    "kind": "independent_review",
+    "reviewer": "Coordinator heuristic, no independent novice study",
+    "finding": "Original creation modal/source flow is connected; full novice/status and installed/native gates stay incomplete.",
+    "report_pins": {
+      "docs/LEARNING_TAG_CREATE_DIALOG.md": "b39f75e1080d4d0f71e81952c71477a5775f964a29c80eebc64fdd15cb6fd2cd"
+    },
+    "reviewed_pins_sha256": "c693d4d1c601af45c6b61ec5314b4396b7c4d3c83800759bedb81eb52473e1b8"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G86C-dialog-create-ui-execution.json": "ac5359efe647c2b744d484a406dc1038745f63f993aefe41a6b2a2a3fd587df8"
+  }
+}

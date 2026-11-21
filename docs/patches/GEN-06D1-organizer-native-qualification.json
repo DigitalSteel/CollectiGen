@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "roadmap_ids": [
+    "GEN-06D1",
+    "AI-05"
+  ],
+  "as_of": "2026-11-16T14:53:31.785412+00:00",
+  "status": "BOUNDED_NATIVE_QUALIFICATION_PASSED_PRODUCT_DELIVERY_OPEN",
+  "component": "collectigen.media-organizer",
+  "version": "0.7.0-alpha.1",
+  "source_commit": "98e6a68a19e3718d60c3a19e38e3fa2872a941dc",
+  "artifact_sha256": "032b2432fb9d3e90e2e0feb1f170d4734964197ea02ac77c5fd17aea2d9edfe0",
+  "source_extraction_files_verified": 4527,
+  "entry": "Original Start_MediaOrganizer.bat with explicit generated --profile-root; bundled runtime and metadata reader",
+  "authority": "User reaffirmed standing automated-testing authority; no per-candidate approval waits within prepared generated-only scope.",
+  "checks": {
+    "startup_and_normal_close": "two fresh original processes exit0; no windows remain",
+    "visible_ingest": "Guided Setup saved generated locations; Import > Import External Evidence > Build Exact Preview > Import; 3 updated, 0 failed",
+    "exact_seed_save_reopen": [
+      {
+        "image": "generated-1.png",
+        "seed": 9007199254740993,
+        "seed_type": "int",
+        "cfg_scale": 5.5,
+        "sidecar_sha256": "f57d3c58e8ff562eabaae71bbd304b6767a07eaea67c43f1a2e7172096149450",
+        "image_sha256": "bd1204cfabe2efcd9ac14355af3c1ede2c1a8d1e42aa35227b69b0642cfc03f6",
+        "raw_exact": true,
+        "unknown_raw_evidence_preserved": true,
+        "confirmed_facts_empty": true,
+        "bundled_metadata_fingerprint": "verified"
+      },
+      {
+        "image": "generated-2.png",
+        "seed": 6237327949615356897,
+        "seed_type": "int",
+        "cfg_scale": 5.5,
+        "sidecar_sha256": "94d8720a8eb46e7424a9a824fb84d216e8aa1c94624647740ce75a3b136b2b71",
+        "image_sha256": "5583907f4e9c210c0166eb55539e7e12c1da542374dfa70effb22cdc35ff8568",
+        "raw_exact": true,
+        "unknown_raw_evidence_preserved": true,
+        "confirmed_facts_empty": true,
+        "bundled_metadata_fingerprint": "verified"
+      },
+      {
+        "image": "generated-3.png",
+        "seed": 18446744073709551615,
+        "seed_type": "int",
+        "cfg_scale": 5.5,
+        "sidecar_sha256": "7a7b7979e2517136edd0c268940883e4b418df7c625c5a066edeaa9cf828e520",
+        "image_sha256": "cc0dd49f95872d5715a7ad475e2227287e4047395a82b83b77f57d3989ea3a1b",
+        "raw_exact": true,
+        "unknown_raw_evidence_preserved": true,
+        "confirmed_facts_empty": true,
+        "bundled_metadata_fingerprint": "verified"
+      }
+    ],
+    "cfg_scale": 5.5,
+    "raw_and_unknown_fields": "exact",
+    "visible_metadata": "Image Actions > Edit Image Data > Metadata > Generation; exact6237327949615356897 before and after original-process restart",
+    "cancel_and_saved_state": "Image editor Cancel, normal Close and fresh-process reopen retained exact PNG and sidecar hashes",
+    "model_list": "Two generated authenticated loopback GETs only; first displayed Synthetic qualification model — Not loaded; second delayed request cancelled and settled",
+    "token": "Masked; actual UIA empty-field assertions after both submissions; absent from saved settings",
+    "preferences": "Generated folders survive original process restart; endpoint/model survive connection dialog Close/reopen; server readiness not retained",
+    "desktop": "Private HWND captures and window-local input only; active Default unchanged, thread restored, desktop handles released",
+    "final_software_identity": "All extracted archive files remain exact after execution"
+  },
+  "reused_evidence": [
+    "docs/patches/GEN-06D1-dataset-seed-handoff.json",
+    "docs/patches/GEN-06D1-organizer-candidate-signature.json",
+    "docs/patches/GEN-06D1-published-manager-acquisition-preflight.json"
+  ],
+  "ui_review": {
+    "method": "reviewer_heuristic",
+    "journey_contracts": [
+      "first-library-to-image-review",
+      "setup-lmstudio-preferences"
+    ],
+    "journey_status": "partial; these bounded checks do not close all declared routes or constitute a novice user study",
+    "findings": [
+      {
+        "screen": "Metadata > Generation",
+        "severity": "usability",
+        "evidence": "native-01/uia-037.png and native-02/uia-012.png",
+        "observation": "Identical generation reference summary appears twice, increasing density; stored top-level record is singular.",
+        "disposition": "Existing UI-06 density/metadata presentation owner; no metadata loss, no duplicate bug ID"
+      },
+      {
+        "screen": "LM Studio Connection",
+        "severity": "usability",
+        "evidence": "native-02/uia-027.png",
+        "observation": "Functional scope/Not loaded/Save distinction is explicit, but several explanatory paragraphs and a dense action row remain.",
+        "disposition": "Existing UI-06 review; no novice-comprehension or modern-UI completion claim"
+      }
+    ]
+  },
+  "harness_observations": "Post-navigation UIA traversal and capture of an already closed modal sometimes reported stale-element/capture-bound errors. Original action was not replayed; fresh observation of the same live process established completion. Retain failed helper reports, not product crash claims.",
+  "actual_shipped_version": "0.6.0-alpha.1",
+  "delivery_status": "not_delivered",
+  "remaining": [
+    "Final distributed README still describes the assembly-time unsigned/unpublished candidate and earlier96bb evidence; reconcile final presentation through stock producer before release.",
+    "Actual original Manager admitted install/update and scoped recovery remain unqualified; passing acquisition preflight is not install/native proof.",
+    "Publish/read back exact qualified assets, download/checksum/signature/feed admission, applicable CI and default-branch README links.",
+    "Actual corrected-model generation-to-Organizer workflow, real authenticated LM Studio behavior/inference, other themes and broader human/UI acceptance are unqualified."
+  ],
+  "next_action": "Prepare the smallest stock sealed-local Organizer prior0.6 -> candidate0.7 install/recovery qualification route without weakening Root/native admission or rerunning passing source/native campaigns. Retain exact candidate identity until presentation finalization requires a stock repack.",
+  "retained_evidence": [
+    {
+      "path": ".tmp/org070qual-20261116/native-01/PLAN.json",
+      "sha256": "03fadb36c91b88b00882b61dcb3f907f1af917c856969cfadc339916a363a018"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-01/FINAL.json",
+      "sha256": "4abc9e27cf0678a20701419419c83d1797ad0c5e825dfe7a070cfc3eae89f414"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-01/SIDECAR_BASELINE.json",
+      "sha256": "2b2cb84dd548e3bb840465169308edc6ef0a8f5b6592f175b94f4c814256645f"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-01/uia-024.png",
+      "sha256": "855765e6a1bb35cf39d2db6fd5531933d5bdbd1f70bd6e2b15c2a83d87520b62"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-01/uia-028.json",
+      "sha256": "dbc260037304c3cacc425f17f661b4b53ac56d87dcd4c091f98e47c1aafeb28e"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-01/uia-037.png",
+      "sha256": "178f5d3a618d147e8860a0623a451e778e45ec36f023b0f34f321d7c9e167257"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-01/uia-038.png",
+      "sha256": "c66c4e397f34e661b555e15aa45395d33c2b09333cdb3e754020b4bb417aa549"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-02/FINAL.json",
+      "sha256": "9ce4b04a83372ef136e52147fbfc1ce9cc08edff943d10c2bbb089ffa434bc0d"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-02/SIDECAR_REOPEN_VERIFICATION.json",
+      "sha256": "2b2cb84dd548e3bb840465169308edc6ef0a8f5b6592f175b94f4c814256645f"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-02/uia-012.png",
+      "sha256": "178f5d3a618d147e8860a0623a451e778e45ec36f023b0f34f321d7c9e167257"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-02/uia-027.png",
+      "sha256": "9246b434253fd84bddeb57a3d98ac9d5861f26d7fe172681c2a1fa8e5a644d5e"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-02/uia-028.json",
+      "sha256": "29457a00aa19ef8872e3268b7dfd02b15d976fe0903d6b450ec7e80dc7e5d490"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-02/uia-030.json",
+      "sha256": "5bbf1396a3490ddd60e74247bad114d50975b32e7aa00e36a0b770b35d86d466"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-02/uia-031.json",
+      "sha256": "28aba1be7192901b8796516f20788555425c4c58c6e0b503ac59cf2a9a0844bd"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-02/uia-032.json",
+      "sha256": "65aa7d7638802090224536aef549bbbb97d05b364f98b134a50d181aebac307e"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-02/uia-033.json",
+      "sha256": "b1b7d08031209607ccecd7c6eda3a6afb17f04d93bf3f275e91bc75b5d4b28d0"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-02/uia-036.png",
+      "sha256": "dbf934f382fa081ea0f4029cb5c70e835131c168e99c059ba0159a87e31b68a1"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-02/SERVER_EVENTS.json",
+      "sha256": "a58402bff5524a23650d7c98dc7b4568164a4f9fcd7f99ba2a06e55d018f0f61"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-02/SERVER_FINAL.json",
+      "sha256": "a598e266879c4365754ade9c0a3c18ba61d641e74de9df3b7889697084c2e4b4"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/FINAL_SOFTWARE_READBACK.json",
+      "sha256": "6423a0619c85033b027a92d876f8d20c551f32c47959bf0a7bb631f4f2b42bde"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-02/scoped-uia.ps1",
+      "sha256": "8990c473fae8911efaaa67a20a81e0b06e92a51e173378e0cae46daf3fd27919"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-01/isolated-candidate.py",
+      "sha256": "c7689fc2fa6dab05586d85e2bbc8669807fb844e165b3b3b7628d3e2ce878dba"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/native-02/isolated-candidate.py",
+      "sha256": "7fa35a902652c9de067cc0e3c656c660c6aa2905826e53b874d0fea604d92e0f"
+    },
+    {
+      "path": ".tmp/org070qual-20261116/model_list_fixture.py",
+      "sha256": "70c1141ae7cb2bb9134db3efcbbc42fc25d502d6d2095d5e47996e389f3760dd"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "owner": "AI-05E",
+  "boundary": "Completed source ownership/consumer plan;new BUG336 composition evidence;no application changes",
+  "public_source": "75b76baaa9aa9b8a277c892d7a856df82503ed25",
+  "source_pins": {
+    "core\\settings.py": "241306abde2f1e67a96970182d621a01c378759200e836d50a0592ac5f546bf8",
+    "core\\lmstudio_connection_settings.py": "f5418af8fe97e478291a6067c993b5e961b0c6bf2dd6547c667d5f1f9befc4b6",
+    "qt_app\\pages.py": "406b608fba9e69c0edbef1a71c2c25568e61e595694db775f52bca25a4c96a8c",
+    "qt_app\\ai_run_dialog.py": "df81b54e8270037ff244a1e9d52e052de65bf73c59932b950638e70b69896882",
+    "core\\ai_interrogation.py": "e1743db489f3e5e70eeffa0f26823e88e0c945086b53e52f1572d0312b9968fd"
+  },
+  "evaluation": {
+    "source": "75b76baaa9aa9b8a277c892d7a856df82503ed25",
+    "boundary": "Three synthetic actual-source cases; no Qt/native/server/settings-profile access",
+    "control_passed": 1,
+    "reproduced_integrity_failures": 2,
+    "cases": [
+      {
+        "case": "fresh_load_control",
+        "ordinary_save_returned_success": true,
+        "preference_before": true,
+        "preference_after": true,
+        "preference_preserved": true,
+        "expected": "Preserve current extension presence/value from the locked target"
+      },
+      {
+        "case": "stale_save_after_create",
+        "ordinary_save_returned_success": true,
+        "preference_before": true,
+        "preference_after": false,
+        "preference_preserved": false,
+        "expected": "Preserve current extension presence/value from the locked target"
+      },
+      {
+        "case": "stale_save_after_forget",
+        "ordinary_save_returned_success": true,
+        "preference_before": false,
+        "preference_after": true,
+        "preference_preserved": false,
+        "expected": "Preserve current extension presence/value from the locked target"
+      }
+    ],
+    "pins": {
+      "core\\settings.py": "241306abde2f1e67a96970182d621a01c378759200e836d50a0592ac5f546bf8",
+      "core\\lmstudio_connection_settings.py": "f5418af8fe97e478291a6067c993b5e961b0c6bf2dd6547c667d5f1f9befc4b6",
+      "qt_app\\pages.py": "406b608fba9e69c0edbef1a71c2c25568e61e595694db775f52bca25a4c96a8c",
+      "qt_app\\ai_run_dialog.py": "df81b54e8270037ff244a1e9d52e052de65bf73c59932b950638e70b69896882",
+      "core\\ai_interrogation.py": "e1743db489f3e5e70eeffa0f26823e88e0c945086b53e52f1572d0312b9968fd"
+    }
+  },
+  "evidence_pins": {
+    ".tmp\\ai05e-consumer-20261105\\evaluation.json": "7fcff9cf32aaf5812942cab116b36f855ac8fb09bf8535108265029aa7b1ce3e",
+    ".tmp\\ai05e-consumer-20261105\\evaluate.py": "559b99ae97158390709840fa79ac7de8b9513abc4cb97099bf1dff98cb2a4ddf",
+    "docs/LM_STUDIO_CONSUMER_PLAN.md": "a533127ee3dc96757e3373d7ce9bb1f2622a87b8fe31dcb100cf90d41eff2fd9"
+  },
+  "change_to_check_map": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/BUG_BACKLOG.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/LM_STUDIO_CONSUMER_PLAN.md",
+      "docs/patches/AI-05E-consumer-plan.json"
+    ],
+    "direct_consumers": "Original SetupPage save_ai/_save_preferences;AppSettings current-file extension composition;local backend selector remains unchanged",
+    "checks": "Three discriminating synthetic actual-source cases;five document audits;exact owned inverse/index/source pins;no unchanged passing campaigns",
+    "reuse": "Original Setup task/navigation/returns and canonical preference service/writer;no new framework/store",
+    "gate_triggers": "Actual UI child needs reviewed 1080p real-entry/save/reopen/recovery;actual refresh/socket/auth/JIT/inference/package remain separate",
+    "routing": "Single primary planning/evaluation owner;no agent/private ownership takeover"
+  },
+  "selection": "Codex current26.1029.61003/build24614;other inspected relevant chats idle. BUG335 source guard done but actual delivery open;SUITE08C/10B producer/actor,FLOW/C3A/native and private source holds remain item-specific. Broader queue selection resumes AI05 started source work;new BUG336 is the next safety prerequisite before actual consumer.",
+  "product_fit": "Retain explicit local connection preferences across ordinary saves through existing Setup/settings/recovery owners without provider activation or external runtime authority.",
+  "app_update": {
+    "status": "up_to_date",
+    "installedVersion": "26.1029.61003",
+    "installedBuildVersion": "24614"
+  },
+  "next_action": "Implement AI-05E1/BUG-336 narrow current-file preference preservation from public75b76baa before actual Setup consumer;retain actual socket/auth/JIT/inference/private source/native/package gates.",
+  "validation": "Five owned Markdown audits,exact grouped working/HEAD inverses,one routed child/one bug increment,unchanged unrelated JSON/statuses/source pins and original AI05 parent criteria pass. Three synthetic source cases retain one control and two failing product expectations;no runtime/native/UI/package acceptance."
+}

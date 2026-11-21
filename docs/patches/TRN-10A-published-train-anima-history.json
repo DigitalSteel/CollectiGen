@@ -1,0 +1,30 @@
+{
+  "component": "collectigen.train",
+  "version": "0.2.0-alpha.1",
+  "source_commit": "d33a5f9a1e9998ae9a828df0482715958191bb0a",
+  "runtime_sha256": "44b080e6211803a56486451f51f5e55de943968ab0049dd6a2df910b60dcb43b",
+  "release_id": 449326221,
+  "id": "TRN-10A",
+  "package_members": {
+    "core/training_retained_history.py": "75c14e1c0757c71d9dd750daebe52de7eb8b662fd5da83f4024b88e8cb80907c",
+    "core/training_run_index.py": "f27e744f70a5b153917ef8e5e2ef17cd2af109f2257085fe7d136ffd1646f13c",
+    "core/training_anima.py": "1ffa73b70234cc1723ec84ec5c5dabbaf6e0b5e63ddec0ebf050a49460de4024",
+    "core/training_process.py": "520bcda533d8a8b72790848fc2a1692c16a142d07fc17c3253cef913a774c21c",
+    "suite_core/manager/krea_training_review.py": "e889f21d41728216c97cb26b6ab4fb0e42be612dd943262e6ee779406f2d70b0",
+    "suite_core/workflow_modules/controllers.py": "a8cd830e35d3bec9b8c5641e772ec0b2685bacbfd289641f42f443a89ef1a58a"
+  },
+  "component_cases_passed": 4,
+  "scope": "Stock retained-history Anima tests with exact archive imports, isolated generated receipts and no native or trainer execution. Source inspection confirms packaged preparation compares both recaptured fingerprints with the reviewed pair.",
+  "checks": [
+    "Read saved settings without opening linked files, including refusal of incomplete settings",
+    "Recovered an exact unlisted preparation",
+    "Rechecked receipt and journal identity and preserved the newer phase"
+  ],
+  "remaining": "Verify installed Train explicit Anima preparation and exact History reopen, including both software-inventory drift cases, session expiry after preparation, and normal Close. Retain separately scoped native adapter and rollback criteria.",
+  "selection": {
+    "TRN-10": "Native adapter execution remains a separately qualified boundary.",
+    "TRN-10A": "Independent generated history and recovery checks against shipped Train.",
+    "SUITE-09A": "Remaining acceptance requires installed damaged-cache retry.",
+    "SUITE-06D2D2C3A": "Execution hold."
+  }
+}

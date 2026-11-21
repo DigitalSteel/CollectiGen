@@ -1,0 +1,211 @@
+{
+  "source_pins": {
+    "qt_app/capability_manager_dialog.py": "9d0043d5b0f440e11f9de543fe0993e54f21ffc2d151c7b3a501dc710e0b9597",
+    "qt_app/help_content.py": "2f302fff79e2b2e792391f807c08b71e86e7f8d14f5ee85d20619390a7ed7eea",
+    "qt_app/learning_help_search.py": "b6f69176350793b1989561d2d4aef987e511e6e7a37652feead62f0bf91ca46d",
+    "resources/learning/bundled_topics.json": "b0c611c3766a8a1c442903326798de4b07f54b65fc9e59e53f0e5ae9859b8af8",
+    "tests/test_learning_library.py": "b1ae877cd766de7f7757b7a0ac1e63f6b0951f1a66e5765caf4aa0c6134e485a",
+    "tests/test_learning_feedback_report_ui.py": "c2f69a9f792c145f9c41d6aa789f729ba4171fb7bf63eb63218788984fd51a35",
+    "tests/test_learning_feedback_archive_ui.py": "c9693cf4eab7b3cec7f572983e553c2e5516ac1f45bcdf119e15f646a2f2dade",
+    "tests/test_learning_component_management_ui.py": "57dd15aaefbf9b7d008896d17720d28e99b05428c1b63acedcb085116b37a5dc",
+    "qt_app/dependency_dialog.py": "089a8b7be36b281a094ce7f4c8f857b112f861c73e86ee407ffdff0c3ad9931d",
+    "core/dependencies.py": "ebf3fbfdc1c92842225bee4a85f708286162a92e8bbeafd315865e918bdacd6e",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "tests/test_dependency_removal.py": "a7970a185d3ebc6d3e90fb04c2e847fbf499c306f9f04684f163651c03cbe0b2",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_rule_intent_ui.py": "3f896a4a680d9e1142adb3f4aef41e1728000c32bc37a2dc2ee3af05a0aa2c6d",
+    ".tmp/lrn-full/g26a/capture.py": "864c5b8ac3a76eff934663d0128156969cb87acffeec1f64434f3e7993c3f5e3"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G26A-integration.patch": "3995c7fbdd4bcb7fafa525555311398b5bfa2a80c168249ce5a2f8a9bd8c13b2"
+  },
+  "schema_version": 1,
+  "journey_id": "manage-installed-ai-components-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "component-management-reading-check-handoff",
+      "capture_pins": {
+        ".tmp/lrn-full/g26a/visual02/captures/dark-check-False/01_physical_check_wait.png": "4952106826e2e91a2676bb91ac46444a21f45487ea1db8b2652832347c4e6eab",
+        ".tmp/lrn-full/g26a/visual02/captures/dark-check-False/02_returned_observation.png": "2e7eb8e01599927680d040453b714b6b63aa94efb7cacaa3877594270746cd38",
+        ".tmp/lrn-full/g26a/visual02/captures/dark-check-True/01_physical_check_wait.png": "4952106826e2e91a2676bb91ac46444a21f45487ea1db8b2652832347c4e6eab",
+        ".tmp/lrn-full/g26a/visual02/captures/dark-check-True/02_returned_observation.png": "e257147d9f32b429afa7e652db2102a8f7753175c2e48cb3158c1371f31d3d57",
+        ".tmp/lrn-full/g26a/visual02/captures/dark-joy/01_component_scope.png": "8d2a3a01c42af30a2fd8bc34f159f904dcb4b56ae1624a629d73f6cef70cc865",
+        ".tmp/lrn-full/g26a/visual02/captures/dark-joy/02_exact_management_help.png": "25a479a2f0713cf25b79335c4ead09b1eef4571841614afbaa3087c6bf041ce9",
+        ".tmp/lrn-full/g26a/visual02/captures/dark-joy/03_find_runtime_authority.png": "b31db2709d9d57f0fc8f347569c9cd34993489a919b171e89aa38b7693aac7cc",
+        ".tmp/lrn-full/g26a/visual02/captures/dark-joy/04_advanced_technical_scope.png": "2df43b5553294a08a59bcb46167d598499557c5144bd97a31a3af380fc0e992c",
+        ".tmp/lrn-full/g26a/visual02/captures/dark-unavailable/01_retained_runtime_unavailable_models.png": "9856aa11ae8cbb3dcf4b877bc98ab4b7790c663d19ea5898ce8c6c6d8284fa6e",
+        ".tmp/lrn-full/g26a/visual02/captures/dark-wd/01_component_scope.png": "e7e3ced927cd51dd091e9716c2b2adf45fb5beacf72dad8296ebc05f42003069",
+        ".tmp/lrn-full/g26a/visual02/captures/dark-wd/02_exact_management_help.png": "25a479a2f0713cf25b79335c4ead09b1eef4571841614afbaa3087c6bf041ce9",
+        ".tmp/lrn-full/g26a/visual02/captures/dark-wd/03_find_runtime_authority.png": "b31db2709d9d57f0fc8f347569c9cd34993489a919b171e89aa38b7693aac7cc",
+        ".tmp/lrn-full/g26a/visual02/captures/dark-wd/04_advanced_technical_scope.png": "12d882e509ccef7585b730f0d03b4c32f352fd48414554836c0bb361466c5121",
+        ".tmp/lrn-full/g26a/visual02/captures/light-check-False/01_physical_check_wait.png": "b9a4b019aa255f1f4dcd74fb8bffedaef46d2201fdcf7d12588e28893a063007",
+        ".tmp/lrn-full/g26a/visual02/captures/light-check-False/02_returned_observation.png": "63f318c0f5e453b61124b3a025bd225e238c13a11b72332c7cd43e18cd9d56ad",
+        ".tmp/lrn-full/g26a/visual02/captures/light-check-True/01_physical_check_wait.png": "b9a4b019aa255f1f4dcd74fb8bffedaef46d2201fdcf7d12588e28893a063007",
+        ".tmp/lrn-full/g26a/visual02/captures/light-check-True/02_returned_observation.png": "1da3b85cda3b94cd3f21db0bfdea893084577d6792d207223925f49096759898",
+        ".tmp/lrn-full/g26a/visual02/captures/light-joy/01_component_scope.png": "c69a8cde109b5d1249603834a327040b20c32324b643d4ec678d94c63fe47144",
+        ".tmp/lrn-full/g26a/visual02/captures/light-joy/02_exact_management_help.png": "bb7ff000663797fec928c0ae03e821612a3101c3d977dbc0b94d447f6c535eb9",
+        ".tmp/lrn-full/g26a/visual02/captures/light-joy/03_find_runtime_authority.png": "f18c00df9e9a092bd660600fbb24a1b358bf7bb84a34d624fbee4167990b353b",
+        ".tmp/lrn-full/g26a/visual02/captures/light-joy/04_advanced_technical_scope.png": "afff2e69f53354d01796c563deb221b19e8f319d40be10eef99bc43b6c1d4ae1",
+        ".tmp/lrn-full/g26a/visual02/captures/light-unavailable/01_retained_runtime_unavailable_models.png": "4f694295e653f4e02d058c684d49d70ce6c7fa2efb968d5f8d2a5dac71216e40",
+        ".tmp/lrn-full/g26a/visual02/captures/light-wd/01_component_scope.png": "1121c044c8c867efbf6c8fb177c568907ce5380d73afc4e78c411dfe91698657",
+        ".tmp/lrn-full/g26a/visual02/captures/light-wd/02_exact_management_help.png": "bb7ff000663797fec928c0ae03e821612a3101c3d977dbc0b94d447f6c535eb9",
+        ".tmp/lrn-full/g26a/visual02/captures/light-wd/03_find_runtime_authority.png": "f18c00df9e9a092bd660600fbb24a1b358bf7bb84a34d624fbee4167990b353b",
+        ".tmp/lrn-full/g26a/visual02/captures/light-wd/04_advanced_technical_scope.png": "a2c874ff1f9b886453b26b7a886a74fcc5a48a90f183aee974162d79ac317949"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows Qt1920x1080 logical,DPR2,Segoe UI10,dark/light",
+      "answers": {
+        "purpose": "Inspect one component choice and return to existing Setup review.",
+        "terms": "Model files/shared runtime/observed files/native load/inference/confirmed effects distinguished in guide.",
+        "next_action": "Choose the intended component row action or check;Help and Close remain secondary.",
+        "consequences": "Action tuple is not installation;notes and Feedback have separate authority.",
+        "progress": "This environment/AI Tag load,elapsed1s,unknown-total activity;actions/Close wait for physical return.",
+        "completion": "Returned observation/Check Again;one accepted action tuple to fake consumer. Actual parent result remains unqualified.",
+        "recovery": "Exact failure text,explicit retry on non-admission;uncertain dispatch retains custody;no implicit install/remove/check replay.",
+        "primary_action": "Per-component Install/Repair/Uninstall;legitimate parallel choices for distinct rows.",
+        "action_placement": "Existing Action column aligned with target/status;Close/Help/Feedback in shared footer.",
+        "action_label_outcome": "Ellipsis actions lead to existing Setup review;Check Runtime is a separate observation.",
+        "action_reason": "Choose only the model/runtime needing review;installed or loadable does not establish inference readiness.",
+        "secondary_distinction": "One technical disclosure;Help/notes do not alter components;Close without choice does not install/remove.",
+        "keyboard_scaling": "F1/Ctrl+F/Find/Return/Escape and note guards covered;complete focus/accessibility/font/scaling remains open.",
+        "visual_clutter": "Existing table/disclosure hierarchy retained. BUG-326 transient duplicate Repair fixed and26 final captures inspected. Long unavailable-model explanations intentionally use existing elision/tooltips;not a full novice/accessibility pass. Shared theme unchanged/reference-only."
+      },
+      "first_run_semantics": "Opening observes;focused model is not an install choice;runtime check differs from inference and Setup confirmation.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "component-management-reading-check-handoff",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Generated native-load callable deliberately delayed;unknown total,both themes",
+      "phase_scope_before_wait": "This Python environment AI Tag native-load check;no inference",
+      "elapsed_evidence": "Elapsed1s in success/failure waits,both themes",
+      "activity_evidence": "Stock activity;real Help controls usable;actions and Close guarded",
+      "responsiveness": "tests/test_learning_component_management_ui.py::test_delayed_fake_check_waits_for_physical_return_and_retains_reading",
+      "cancellation": "tests/test_learning_component_management_ui.py::test_delayed_fake_check_waits_for_physical_return_and_retains_reading",
+      "failure_retry": "tests/test_learning_component_management_ui.py::test_task_creation_failure_and_pool_refusal_require_explicit_retry",
+      "completion": "tests/test_learning_component_management_ui.py::test_delayed_fake_check_waits_for_physical_return_and_retains_reading"
+    }
+  ],
+  "untested_states": [
+    "Actual Setup entry/confirmation/queue/persistence and original image-task execution",
+    "Real native import check/resource/model/hardware observation and20s timeout",
+    "Root/Reader,installed/package entry,source closure/private-completeness/export admission",
+    "Independent novice,full keyboard/accessibility/fonts/scales",
+    "Other-owner G16 and shared-theme BUG-325;no source adoption"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic",
+    "finding": "Accept bounded G26A source reading/action handoff:179 affected passes/2 inherited host alias skips;10 Windows cases/26 inspected captures;BUG-326 corrected. Full journey remains partial.",
+    "report_pins": {
+      ".tmp/lrn-full/g26a/source-recovery.json": "4625fb9b01f460bc5d710b80042f0b6d45ceee357266019a441a6346e3c7f5f0"
+    },
+    "reviewed_pins_sha256": "f228115c935a5671cec8b683595ca21436c50528f19d5ac8b0888feb4d252ace"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g26a/execution.json": "ddf30880a3089cb2a3b656530941ddecf9faccbf1f2bf4e0aec769cb89495e5b"
+  },
+  "component_results": {
+    "final_affected": {
+      ".tmp/lrn-full/g26a/affected-final-3.xml": "904eb0723f43fccca2af2d9e41a46906e4dd07c2e91a866a2d01323152af06bc"
+    },
+    "windows": {
+      ".tmp/lrn-full/g26a/visual02/RESULT.json": "609c6ebc3d3d1efe8257ff56de33407e8990c619bef9e02570d4ea0871789134"
+    },
+    "retained_failed_or_superseded": [
+      "reading-1:19 pass,7 dispatch-signature failures plus7 custody/teardown errors;corrected stock tryStart argument",
+      "reading-2:26 passed before final authority wording and overlap assertion",
+      "affected-final-1:178 pass/1 exact authority-declaration failure/2 skips;wording corrected",
+      "affected-final-2:179 pass/2 skips before observed duplicate Repair correction",
+      "visual01:26 captures retained;duplicate initial Repair overlap found",
+      "repair-overlap-before:four theme/variant failures before placeholder hide",
+      "retained-visual01:exact superseded owned source/test/runner bytes verified against original hashes"
+    ]
+  },
+  "self_review": "All43 prior topics identical. Original caller/service/worker/theme source unchanged;row/model/status/details AST unchanged except hiding superseded Repair widget. Five legacy manager bodies run only through fake constructor;actual service constructor recovery excluded. No generic management/storage/checker engine added. Known observation and one action retain separate authority.",
+  "limitations": "Unpublished source checkpoint only,no version bump,deployment/export/push/CI. Dirty parent/core/workers/theme are pinned reference-only;no clean-export qualification. No actual checks/resources/profiles/models,Local Only,retained fixtures,C3A/G16 or Root/Reader trials. Full LRN/G/H/native/package/hardware/human/accessibility criteria remain open.",
+  "validation_results": {
+    "documentation": {
+      "exit": 0,
+      "status": "passed",
+      "errors": []
+    },
+    "journey": {
+      "exit": 0,
+      "status": "passed",
+      "errors": []
+    },
+    "review": {
+      "exit": 1,
+      "status": "failed",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ]
+    },
+    "backlog": {
+      "errors_unchanged": [
+        "BUG-317 has unknown status 'Fixed — verified for Reader 0.3.1 fresh Manager installation'"
+      ],
+      "BUG-326": "valid Resolved source entry"
+    },
+    "map": {
+      "current": 680,
+      "baseline": 680,
+      "identical": true,
+      "owned_targets": "valid;semantic owner reviewed"
+    },
+    "harness": {
+      "current": 23,
+      "baseline": 23,
+      "identical": true,
+      "new_test": "existing shell-ui owns component manager;new journey routed to learning"
+    },
+    "tested_source_artifact_capture_pins": "unchanged",
+    "private_completeness": "not invoked;source-composition/authority holds preserved"
+  },
+  "selection_record": {
+    "selected": "G26A from frozen G26 Plan;previous goal turn changed authoritative state",
+    "ownership": "Eight clean-at-start source paths including new test;single coordinator;no other-owner mutations",
+    "next": "Review next clean remaining frozen role under H,using existing guidance before another article",
+    "C3A": "Blocked;fixtures untouched,no additional probes/trials/planning churn",
+    "update": "Supported check at this heartbeat:26.1027.30824 build22943 up_to_date;one check in this run."
+  },
+  "frozen_plan_basis": {
+    "original_plan_pin": {
+      "docs/LEARNING_COMPONENT_MANAGEMENT_PLAN.md": "e24e609a02d13d887284f87ef852b9237434835e536cf19c7d136024e0a02868"
+    },
+    "retained_original": {
+      ".tmp/lrn-full/g26a/preimage/docs/LEARNING_COMPONENT_MANAGEMENT_PLAN.md": "e24e609a02d13d887284f87ef852b9237434835e536cf19c7d136024e0a02868"
+    },
+    "current_document": "Frozen Plan text retained verbatim;source result appended. Historical Plan JSON is not refreshed into current-source acceptance."
+  }
+}

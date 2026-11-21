@@ -1,0 +1,42 @@
+{
+  "items": [
+    "LRN-01G70B",
+    "LRN-01G71B2"
+  ],
+  "status": "confirmed finite authority-marker mismatch repaired;real workflow qualification and LRN incomplete",
+  "source_base_commit": "4792029ac4b493deb1024fe7111121c5d19f3b81",
+  "product_fit": "Keep source guidance aligned with each workflow's actual save authority without forcing unrelated foundation wording into reviewed user instructions.",
+  "source_pins": {
+    "qt_app/help_content.py": "5ebf9fc5a8b333ff9e9a1966da5824a08c8468a9b587bb56e7732fba89f0f6b9",
+    "qt_app/learning_help_search.py": "78b39645b6a60bd42f1fb3d664dc17cf3f4e96bc305d4245ca3ec6c31f402f49",
+    "qt_app/generation_saved_work_dialog.py": "0afc100eb64727e69d8c6ce9d4a01de91649011b687caefbfbe7e9dea4e901a0",
+    "qt_app/learning_library_dialog.py": "214a9291144498416461e4e987db5388b0f144b04a40468839cb1d17aff9f31f",
+    "resources/learning/bundled_topics.json": "f99d60039d44507a1f58d91fa1c7740a01b1ecf71d29667fea2b0769a4c75e75",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "c1bbef2ad8a088579959078ee321f5afcf81d7aa3fecba39989cf16e0f9c8220",
+    "docs/LEARNING_CATEGORY_DETAILS_BOUNDARY_PLAN.json": "bf5032a5aade52479c270f00b570cd966c3c1671d833d00c03d1d979962e4a6a",
+    "tests/test_learning_bundled_topics.py": "8d4dfd8034726d344f0450061be4d1b626518d8f0f88f0576cdfb4ef7f0fe38d"
+  },
+  "reviewed_authority_statements": {
+    "learning:character-source": "Reading does not authorize a Character save.",
+    "learning:category-details": "Reading is neither a second save command nor permission to discard a Category draft."
+  },
+  "checks": {
+    "distinct_passes": 18,
+    "result": {
+      ".tmp/lrn-full/g70b-g71b2-editorial/metadata.xml": "ba5c1c4782f72da961ca50117d977d6bf1fc09cc3bce909fccca19b8b93816c9"
+    },
+    "coverage": "One global authorship/license/source-limit assertion covers all88bundled articles;17finite authority-deletion mutation cases include both repaired rows.",
+    "isolation": "Removing exactly2new dictionary entries gives exact original test module AST. Source-boundary/date/native/package/license validators unchanged. Guide bodies,all88topics/81contexts,cohort revision70,current/historical identity fixtures and application code byte-exact.",
+    "reuse": "G72C87case guide/guard evidence and13case/16capture Library scale evidence retained. No UI,corpus,identity,native or full-suite replay.",
+    "planner": "One direct metadata test module;no visual scope,unknown paths or full checkpoint required."
+  },
+  "retained_failed_evidence": ".tmp/lrn-full/g72c/editorial-baseline.json",
+  "review": "Use existing finite AUTHORITY_BOUNDARIES mechanism. Both actual sentences forbid unintended save/discard authority;deleting either must fail. No bypass or parser relaxation.",
+  "limits": [
+    "Only the named global authority/source-limit check and18selected cases are newly run;not a new full editorial/runtime audit.",
+    "Actual saved-work/full application/native/package/accessibility and independent novice acceptance remain unqualified."
+  ],
+  "boundaries": "C3A blocked;retained fixtures,G16/G31/S,Local Only,composition/native/release holds unchanged. No real source/Category/image/save/reset/private/native operation,Root/Reader trial,deploy/export/push/CI/version claim.",
+  "next": "Continue the next dependency-safe unfinished LRN source context from the retained queue;do not repeat unchanged C3A or completed guide checks."
+}

@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "journey_id": "source-example-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/generation_character_setup_dialog.py": "48b18650c125f91294ba93dabf6ad818c9ecc29df318281fbb7b9aa1c170988f",
+    "core/generation_character_suggestions.py": "3fcadfd806333a98a654da26a67158153a2c95a1e3c4d363762b228acf9b3502",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/gallery.py": "8d767e72b2e6a26472a136309c4f079b9c6f5fc2b46026698b2ac23e4682717f",
+    "tests/test_generation_character_setup_ui.py": "fa9f28860a972d7bad467d418a98fe6b4dcf59afc53b0295956e858363d51cf0",
+    "tests/test_generation_character_suggestions.py": "875d807901f35ea51e0e4f724971e73fd0500a3f9d81c106d490d9fc47c801cf",
+    "tests/test_learning_owner_setup_ui.py": "c834c58d092ea76dcca6c0bfa6464947eb04ba6de330aa0f6dada696674dab06",
+    "qt_app/help_content.py": "a216d730871aaaf461cce62b8985a1811c58a0d45bf1dfcf5b32585824e79ec0",
+    "qt_app/learning_help_search.py": "3902a25aa35710e413cbd6c66791d569633a8240abf192c2a9e8e9dbbd470ae4",
+    "resources/learning/bundled_topics.json": "07765ed997ca8b20eb71c653b345d25230ab37497e743ed29ba97c202d237f85",
+    "docs/LEARNING_OWNER_SETUP_CONTEXT.md": "886641a7dc71d58176db1e4cedb5cc9f77c70e1d40bad84a0a0d48f39e52e504",
+    "docs/LEARNING_CONTEXT_CENSUS.json": "4ee25be53682b21f31c913e429841b07ba7cf38937e54994ef456c4b01c3f40f",
+    "tests/test_learning_source_example_ui.py": "6828a8534debbd8f63b56ca5e6e84233e76da7d0027e7c5f29ded326875e058d",
+    ".tmp/lrn-full/g50a/capture.py": "8889e28dee320c159bbe12a083ca6d3c243ff0f6dfed4f11bf7ded0f0877673d"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "dark-source-example-owner_tag",
+      "capture_pins": {
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/01_protected_example.png": "2e34c6e4c1cf6ae316c70ff3c111246e133c634cc364c0812a3b1044614c67f1",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/02_help_00.png": "70866dd3aefbdcb7ec7334b8f08e931478c1fcf80e2527901e92edd90d501e42",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/02_help_01.png": "8786d66c9806fd5e911648ed56057d454a09fe81fbe98e79ae9a1a8c3fca17e7",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/02_help_02.png": "8514f285663c29f3e6b3d35be37d6b93e8339ac2eb221c2ff9d785ae936f3d64",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/02_help_03.png": "e561bad6dc21c81c2933cb380787d65c781d19f7e9db367c7e71f9540610fe52",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/02_help_04.png": "263283843e6487da03b390984680ca76452c41347d9d29cae9d8f4e58bca4126",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/02_help_05.png": "eeb3aeffc35df97ed21a961f6c138369409bc6203abbe74acb810aef15fd6849",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/02_help_06.png": "9b4e08cbb82f635b1755d66b0f637b319197925348d6b4a07ad9c44fe6a137eb",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/03_reader_00.png": "a358a289548d51a737e3856805f8305857a1e46054ba80d4486fb99cec4f154c",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/03_reader_01.png": "4d3f911cc4cea09929a8bb78eeb673e7dc39dc82eefa8a3e42e0452e1a88a01b",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/03_reader_02.png": "fdef57db8535021eb0b32bfe8c6204ba9c13f43566deccc81fd1e979dfb165f8",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/03_reader_03.png": "c521075ae9224ecd5c5fc84dec3a2250b865f100e1ca65c7fcb4e18cef5bd029",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/03_reader_04.png": "e856e8c4293eb9cd577ff9a69843cb687ebb6e7239d0184becf09738c08ff884",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/03_reader_05.png": "e8d6bc961ec4932724300d534f76bc9ddaf6724d6b4a067b2957321978015340",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/03_reader_06.png": "b91aabdae3683129dc47fad0d6ce33c4ef9095f996eee05ee6dd4ce53105e2d5",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/03_reader_07.png": "f8266c806f8d1414a4132c02d2be7c682af55b577da0caca416c6ef9b495c63c",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/03_reader_08.png": "1b342519a28fe9bba83a319b33be7d8d10a21ecf0955a02b068d9680ebb393a9",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/03_reader_09.png": "f6c5ec47f76c0663294bbf7410ff1358be9e248327ecb9ea1dcfcdf723471e69",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/03_reader_10.png": "f661510b3f5b010003b3fe88728be5b6f934d61da122a0af219720b4b6209b34",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/03_reader_11.png": "a719c8c58b28f2971cf4c904e4f2ba79101a1a430de734ac965bcff2e9fce9f6",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/04_temporarily_revealed.png": "3a6d7785d56177d7f191d66c4d4630961f61b728fc1575b6c4c33bed5de8c954",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-owner_tag/05_privacy_reprotected.png": "6f1fa677d9235d91b13847d1b7bfc675df48e7582f8e0c13399c2cd598d2892d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Review a supporting image without changing source Knowledge or authored setup.",
+        "terms": "Owner-assigned versus image-wide detail remains explicit above pixels;example does not establish universal owner identity.",
+        "next_action": "Inspect protected example,open secondary Help when needed,and deliberately Close Source Image after settling notes/search.",
+        "consequences": "Reading writes independent temporary notes only;preview/reveal does not copy/apply/save setup or confirm image facts.",
+        "progress": "Held Help search shows All local guides,Elapsed1s,total unknown and active indeterminate bar;Close waits for cancellation/drain.",
+        "completion": "Temporary note saved/readback;preview stays open without replay,then deliberate Close emits one Accepted result.",
+        "recovery": "Failed note retained for correction/retry;search safely cancelled and explicit Close required;privacy capture removes temporary reveal.",
+        "primary_action": "Close Source Image is the clear exit;Reveal Temporarily is a separate reversible viewing choice.",
+        "action_placement": "Source relation above protected image,protection status/reveal below image,Close at lower right;Help secondary beside heading.",
+        "action_label_outcome": "Close Source Image names its result;Reveal/Hide Preview are scoped viewing actions,Save Note stays in Library.",
+        "action_reason": "Relation text says what this example supports and what viewing does not change.",
+        "secondary_distinction": "One Help reuses existing owner guide;no new competing save/apply action in preview.",
+        "keyboard_scaling": "Exact modal F1,Find and full reader scroll tested at Windows1920x1080/DPR2/SegoeUI10,dark/light. General font/accessibility not qualified.",
+        "visual_clutter": "Small secondary Help row keeps image dominant and relation visible;existing Library short preview remains full-H/UI-06 limitation."
+      },
+      "first_run_semantics": "Real preview and generated owned pixels with fallback protection;synthetic parent draft and isolated reading store,not native original entry or actual moderation. Existing generated parent source checks tested separately.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original-entry/package/independent novice and actual policy/source admission remain unqualified;existing short Library preview clarity open."
+      ]
+    },
+    {
+      "name": "dark-source-example-image_wide",
+      "capture_pins": {
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-image_wide/01_protected_example.png": "1733715a6609a9641f8da26eebbe09969017741852636b89d4a7408424c8e187",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-image_wide/02_help_00.png": "fc44e2c18c57291ba27209328607f6003e50056bc35a5f2f1601541f62e6a57d",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-image_wide/03_reader_00.png": "9b5918f9227c1ed695ef36d8eb88ef81d7666969285cb80c1f59cbc588a10892",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-image_wide/04_temporarily_revealed.png": "bc6298049340b3ecc41b956147de67c34832c4d91e881155941938ff8fb19b11",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-image_wide/05_privacy_reprotected.png": "dce8ad3340c329e6a8d02e8acdca2e2efe1ae6838cd9d050b2d0f37cdca0bde3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Review a supporting image without changing source Knowledge or authored setup.",
+        "terms": "Owner-assigned versus image-wide detail remains explicit above pixels;example does not establish universal owner identity.",
+        "next_action": "Inspect protected example,open secondary Help when needed,and deliberately Close Source Image after settling notes/search.",
+        "consequences": "Reading writes independent temporary notes only;preview/reveal does not copy/apply/save setup or confirm image facts.",
+        "progress": "Held Help search shows All local guides,Elapsed1s,total unknown and active indeterminate bar;Close waits for cancellation/drain.",
+        "completion": "Temporary note saved/readback;preview stays open without replay,then deliberate Close emits one Accepted result.",
+        "recovery": "Failed note retained for correction/retry;search safely cancelled and explicit Close required;privacy capture removes temporary reveal.",
+        "primary_action": "Close Source Image is the clear exit;Reveal Temporarily is a separate reversible viewing choice.",
+        "action_placement": "Source relation above protected image,protection status/reveal below image,Close at lower right;Help secondary beside heading.",
+        "action_label_outcome": "Close Source Image names its result;Reveal/Hide Preview are scoped viewing actions,Save Note stays in Library.",
+        "action_reason": "Relation text says what this example supports and what viewing does not change.",
+        "secondary_distinction": "One Help reuses existing owner guide;no new competing save/apply action in preview.",
+        "keyboard_scaling": "Exact modal F1,Find and full reader scroll tested at Windows1920x1080/DPR2/SegoeUI10,dark/light. General font/accessibility not qualified.",
+        "visual_clutter": "Small secondary Help row keeps image dominant and relation visible;existing Library short preview remains full-H/UI-06 limitation."
+      },
+      "first_run_semantics": "Real preview and generated owned pixels with fallback protection;synthetic parent draft and isolated reading store,not native original entry or actual moderation. Existing generated parent source checks tested separately.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original-entry/package/independent novice and actual policy/source admission remain unqualified;existing short Library preview clarity open."
+      ]
+    },
+    {
+      "name": "dark-source-example-note-button",
+      "capture_pins": {
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-note-button/01_failed_note_holds_preview.png": "a691ba4d74d5e4871ee0b768dbb1fd66e3bc2b962e50c109f4cbd9e766aba952",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-note-button/02_note_saved_preview_still_open.png": "f42b4f56e5b02675ec0c0ad5053a732a75a2530823457fec59ccddff0eb54a13"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Review a supporting image without changing source Knowledge or authored setup.",
+        "terms": "Owner-assigned versus image-wide detail remains explicit above pixels;example does not establish universal owner identity.",
+        "next_action": "Inspect protected example,open secondary Help when needed,and deliberately Close Source Image after settling notes/search.",
+        "consequences": "Reading writes independent temporary notes only;preview/reveal does not copy/apply/save setup or confirm image facts.",
+        "progress": "Held Help search shows All local guides,Elapsed1s,total unknown and active indeterminate bar;Close waits for cancellation/drain.",
+        "completion": "Temporary note saved/readback;preview stays open without replay,then deliberate Close emits one Accepted result.",
+        "recovery": "Failed note retained for correction/retry;search safely cancelled and explicit Close required;privacy capture removes temporary reveal.",
+        "primary_action": "Close Source Image is the clear exit;Reveal Temporarily is a separate reversible viewing choice.",
+        "action_placement": "Source relation above protected image,protection status/reveal below image,Close at lower right;Help secondary beside heading.",
+        "action_label_outcome": "Close Source Image names its result;Reveal/Hide Preview are scoped viewing actions,Save Note stays in Library.",
+        "action_reason": "Relation text says what this example supports and what viewing does not change.",
+        "secondary_distinction": "One Help reuses existing owner guide;no new competing save/apply action in preview.",
+        "keyboard_scaling": "Exact modal F1,Find and full reader scroll tested at Windows1920x1080/DPR2/SegoeUI10,dark/light. General font/accessibility not qualified.",
+        "visual_clutter": "Small secondary Help row keeps image dominant and relation visible;existing Library short preview remains full-H/UI-06 limitation."
+      },
+      "first_run_semantics": "Real preview and generated owned pixels with fallback protection;synthetic parent draft and isolated reading store,not native original entry or actual moderation. Existing generated parent source checks tested separately.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original-entry/package/independent novice and actual policy/source admission remain unqualified;existing short Library preview clarity open."
+      ]
+    },
+    {
+      "name": "dark-source-example-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-search/01_waiting_search.png": "5d17a67264b0df67a35deeb68d9cbe23f65a25872fe3c1b3e5cf284a45468eb0",
+        ".tmp/lrn-full/g50a/visual01/captures/dark-source-example-search/02_search_settled_no_replay.png": "f42b4f56e5b02675ec0c0ad5053a732a75a2530823457fec59ccddff0eb54a13"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Review a supporting image without changing source Knowledge or authored setup.",
+        "terms": "Owner-assigned versus image-wide detail remains explicit above pixels;example does not establish universal owner identity.",
+        "next_action": "Inspect protected example,open secondary Help when needed,and deliberately Close Source Image after settling notes/search.",
+        "consequences": "Reading writes independent temporary notes only;preview/reveal does not copy/apply/save setup or confirm image facts.",
+        "progress": "Held Help search shows All local guides,Elapsed1s,total unknown and active indeterminate bar;Close waits for cancellation/drain.",
+        "completion": "Temporary note saved/readback;preview stays open without replay,then deliberate Close emits one Accepted result.",
+        "recovery": "Failed note retained for correction/retry;search safely cancelled and explicit Close required;privacy capture removes temporary reveal.",
+        "primary_action": "Close Source Image is the clear exit;Reveal Temporarily is a separate reversible viewing choice.",
+        "action_placement": "Source relation above protected image,protection status/reveal below image,Close at lower right;Help secondary beside heading.",
+        "action_label_outcome": "Close Source Image names its result;Reveal/Hide Preview are scoped viewing actions,Save Note stays in Library.",
+        "action_reason": "Relation text says what this example supports and what viewing does not change.",
+        "secondary_distinction": "One Help reuses existing owner guide;no new competing save/apply action in preview.",
+        "keyboard_scaling": "Exact modal F1,Find and full reader scroll tested at Windows1920x1080/DPR2/SegoeUI10,dark/light. General font/accessibility not qualified.",
+        "visual_clutter": "Small secondary Help row keeps image dominant and relation visible;existing Library short preview remains full-H/UI-06 limitation."
+      },
+      "first_run_semantics": "Real preview and generated owned pixels with fallback protection;synthetic parent draft and isolated reading store,not native original entry or actual moderation. Existing generated parent source checks tested separately.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original-entry/package/independent novice and actual policy/source admission remain unqualified;existing short Library preview clarity open."
+      ]
+    },
+    {
+      "name": "light-source-example-owner_tag",
+      "capture_pins": {
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/01_protected_example.png": "7c544209ca8d43280b29544b68b760c649c7955ea55090c7c5d61883975ecc25",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/02_help_00.png": "5d282c47365a47fc391083ba349271ecc7423d3500aead0332bd1ad3ecbc4f9f",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/02_help_01.png": "d709aeca5929f004dabb6ca233012432650a17f91d39c50277e41e54c4586e9a",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/02_help_02.png": "144b2bbc5187a2566451618415ce7d6b1f6bed9075e6426857dce9efa19c7c2d",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/02_help_03.png": "9c5d7cd2edba019594681fa999ce7d1ee3658f28f1eb118301e8772446a718be",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/02_help_04.png": "625ccf32c0264b9c7f80cfee14a05a72dcb167e85cd3a51e238aa9bcaf314939",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/02_help_05.png": "db2b207fbdb7d2494b702a6229914bd218c453ede692218fa8ea62fe9684599c",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/02_help_06.png": "cf1a6ab6a7cd50c0aa250af505b8bb99cb342093f0fdf35564d2dfad3ddfb53f",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/03_reader_00.png": "6d3e9d98e64ceb14011e7506946c31801e58a518bc9689bbd69402580dbb2d24",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/03_reader_01.png": "c459df4a234a45d4ad0e40ac4d50148039d7a827be16ba3390be6bcd93bffad1",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/03_reader_02.png": "94eceea597a22da22cae1ffe3fa7570281f626b15f287caedf037f676f41ea6a",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/03_reader_03.png": "4591873e7095b0daf8caed8f0815bb72ddae64047e8babd159be4df09cbe9319",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/03_reader_04.png": "c6c38b7292fa2e7f8d68841435d9defdff7420171bfcce7dcd200ac6ae9b8402",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/03_reader_05.png": "f1ee81c80f4f957703648e3f1f9e93d3339c97436af8f361dc08a03f0d372c0b",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/03_reader_06.png": "77e4364ad6862b9f3069e5bcb8736e631683f5b69975983fbe09d917a70a8ad3",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/03_reader_07.png": "fb1de7c58708737eb574f24c7f87572887b91e13faf83e3c708f624e8aafb8dc",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/03_reader_08.png": "a2bffd786e3d72e485c6de199c08271fc2e8a3e400e1af502f51921a076f1608",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/03_reader_09.png": "0f79497c945237109856292e37c5870613791a032ba4f026dd1c5436a3f1e662",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/03_reader_10.png": "13b3813eb2fd99ef313b33e60ee6be391d3e0727001c571f446f66cfa3e622cb",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/03_reader_11.png": "85ba55f6995f3e608e5640878af87b047536aa15f8fbf5c2e3421c7aa384b94c",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/04_temporarily_revealed.png": "3b249b059c49ac430b6fdbc8cfd027859e9e259a4f8508b54593db7f034b9021",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-owner_tag/05_privacy_reprotected.png": "aa0d317a98111ae30fd618d9f8cf892686d769e0e3bd287ac6e9aa6839e78452"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Review a supporting image without changing source Knowledge or authored setup.",
+        "terms": "Owner-assigned versus image-wide detail remains explicit above pixels;example does not establish universal owner identity.",
+        "next_action": "Inspect protected example,open secondary Help when needed,and deliberately Close Source Image after settling notes/search.",
+        "consequences": "Reading writes independent temporary notes only;preview/reveal does not copy/apply/save setup or confirm image facts.",
+        "progress": "Held Help search shows All local guides,Elapsed1s,total unknown and active indeterminate bar;Close waits for cancellation/drain.",
+        "completion": "Temporary note saved/readback;preview stays open without replay,then deliberate Close emits one Accepted result.",
+        "recovery": "Failed note retained for correction/retry;search safely cancelled and explicit Close required;privacy capture removes temporary reveal.",
+        "primary_action": "Close Source Image is the clear exit;Reveal Temporarily is a separate reversible viewing choice.",
+        "action_placement": "Source relation above protected image,protection status/reveal below image,Close at lower right;Help secondary beside heading.",
+        "action_label_outcome": "Close Source Image names its result;Reveal/Hide Preview are scoped viewing actions,Save Note stays in Library.",
+        "action_reason": "Relation text says what this example supports and what viewing does not change.",
+        "secondary_distinction": "One Help reuses existing owner guide;no new competing save/apply action in preview.",
+        "keyboard_scaling": "Exact modal F1,Find and full reader scroll tested at Windows1920x1080/DPR2/SegoeUI10,dark/light. General font/accessibility not qualified.",
+        "visual_clutter": "Small secondary Help row keeps image dominant and relation visible;existing Library short preview remains full-H/UI-06 limitation."
+      },
+      "first_run_semantics": "Real preview and generated owned pixels with fallback protection;synthetic parent draft and isolated reading store,not native original entry or actual moderation. Existing generated parent source checks tested separately.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original-entry/package/independent novice and actual policy/source admission remain unqualified;existing short Library preview clarity open."
+      ]
+    },
+    {
+      "name": "light-source-example-image_wide",
+      "capture_pins": {
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-image_wide/01_protected_example.png": "5e0e8de35d9e93e1e08ac9a747750006ecd6b0c7161a436a35d3cdefa949e16a",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-image_wide/02_help_00.png": "1b055dc0604c4c9e49a3b5707fceb5eaacdff20399e448d8b196a06c1635435b",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-image_wide/03_reader_00.png": "8a69930f3bc8c5b44d20012deffd4c14e5f6d880e3a015f5c5dd58a025328425",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-image_wide/04_temporarily_revealed.png": "14c5489c41aa1acb0abbd9dafd08d071a6fcedf4cb63bc6e5220379139522577",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-image_wide/05_privacy_reprotected.png": "999567160c0d75d2549d39b2a35c8d9a6d0f42c667ba62d72cabd0b2ccf73c83"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Review a supporting image without changing source Knowledge or authored setup.",
+        "terms": "Owner-assigned versus image-wide detail remains explicit above pixels;example does not establish universal owner identity.",
+        "next_action": "Inspect protected example,open secondary Help when needed,and deliberately Close Source Image after settling notes/search.",
+        "consequences": "Reading writes independent temporary notes only;preview/reveal does not copy/apply/save setup or confirm image facts.",
+        "progress": "Held Help search shows All local guides,Elapsed1s,total unknown and active indeterminate bar;Close waits for cancellation/drain.",
+        "completion": "Temporary note saved/readback;preview stays open without replay,then deliberate Close emits one Accepted result.",
+        "recovery": "Failed note retained for correction/retry;search safely cancelled and explicit Close required;privacy capture removes temporary reveal.",
+        "primary_action": "Close Source Image is the clear exit;Reveal Temporarily is a separate reversible viewing choice.",
+        "action_placement": "Source relation above protected image,protection status/reveal below image,Close at lower right;Help secondary beside heading.",
+        "action_label_outcome": "Close Source Image names its result;Reveal/Hide Preview are scoped viewing actions,Save Note stays in Library.",
+        "action_reason": "Relation text says what this example supports and what viewing does not change.",
+        "secondary_distinction": "One Help reuses existing owner guide;no new competing save/apply action in preview.",
+        "keyboard_scaling": "Exact modal F1,Find and full reader scroll tested at Windows1920x1080/DPR2/SegoeUI10,dark/light. General font/accessibility not qualified.",
+        "visual_clutter": "Small secondary Help row keeps image dominant and relation visible;existing Library short preview remains full-H/UI-06 limitation."
+      },
+      "first_run_semantics": "Real preview and generated owned pixels with fallback protection;synthetic parent draft and isolated reading store,not native original entry or actual moderation. Existing generated parent source checks tested separately.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original-entry/package/independent novice and actual policy/source admission remain unqualified;existing short Library preview clarity open."
+      ]
+    },
+    {
+      "name": "light-source-example-note-button",
+      "capture_pins": {
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-note-button/01_failed_note_holds_preview.png": "1ead02b3b0f7426560b1e2ba3cb7621ce97a866d3acd102f6757d60f49428c30",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-note-button/02_note_saved_preview_still_open.png": "6514f4d03d3fdb47c29680615a6dcbed7ad164337721ee1ad809b83fea964fed"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Review a supporting image without changing source Knowledge or authored setup.",
+        "terms": "Owner-assigned versus image-wide detail remains explicit above pixels;example does not establish universal owner identity.",
+        "next_action": "Inspect protected example,open secondary Help when needed,and deliberately Close Source Image after settling notes/search.",
+        "consequences": "Reading writes independent temporary notes only;preview/reveal does not copy/apply/save setup or confirm image facts.",
+        "progress": "Held Help search shows All local guides,Elapsed1s,total unknown and active indeterminate bar;Close waits for cancellation/drain.",
+        "completion": "Temporary note saved/readback;preview stays open without replay,then deliberate Close emits one Accepted result.",
+        "recovery": "Failed note retained for correction/retry;search safely cancelled and explicit Close required;privacy capture removes temporary reveal.",
+        "primary_action": "Close Source Image is the clear exit;Reveal Temporarily is a separate reversible viewing choice.",
+        "action_placement": "Source relation above protected image,protection status/reveal below image,Close at lower right;Help secondary beside heading.",
+        "action_label_outcome": "Close Source Image names its result;Reveal/Hide Preview are scoped viewing actions,Save Note stays in Library.",
+        "action_reason": "Relation text says what this example supports and what viewing does not change.",
+        "secondary_distinction": "One Help reuses existing owner guide;no new competing save/apply action in preview.",
+        "keyboard_scaling": "Exact modal F1,Find and full reader scroll tested at Windows1920x1080/DPR2/SegoeUI10,dark/light. General font/accessibility not qualified.",
+        "visual_clutter": "Small secondary Help row keeps image dominant and relation visible;existing Library short preview remains full-H/UI-06 limitation."
+      },
+      "first_run_semantics": "Real preview and generated owned pixels with fallback protection;synthetic parent draft and isolated reading store,not native original entry or actual moderation. Existing generated parent source checks tested separately.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original-entry/package/independent novice and actual policy/source admission remain unqualified;existing short Library preview clarity open."
+      ]
+    },
+    {
+      "name": "light-source-example-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-search/01_waiting_search.png": "ca9a26e0883404bdaf6763a337de53800d18d9c5bacf362fe6928367a1c855f2",
+        ".tmp/lrn-full/g50a/visual01/captures/light-source-example-search/02_search_settled_no_replay.png": "6514f4d03d3fdb47c29680615a6dcbed7ad164337721ee1ad809b83fea964fed"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Review a supporting image without changing source Knowledge or authored setup.",
+        "terms": "Owner-assigned versus image-wide detail remains explicit above pixels;example does not establish universal owner identity.",
+        "next_action": "Inspect protected example,open secondary Help when needed,and deliberately Close Source Image after settling notes/search.",
+        "consequences": "Reading writes independent temporary notes only;preview/reveal does not copy/apply/save setup or confirm image facts.",
+        "progress": "Held Help search shows All local guides,Elapsed1s,total unknown and active indeterminate bar;Close waits for cancellation/drain.",
+        "completion": "Temporary note saved/readback;preview stays open without replay,then deliberate Close emits one Accepted result.",
+        "recovery": "Failed note retained for correction/retry;search safely cancelled and explicit Close required;privacy capture removes temporary reveal.",
+        "primary_action": "Close Source Image is the clear exit;Reveal Temporarily is a separate reversible viewing choice.",
+        "action_placement": "Source relation above protected image,protection status/reveal below image,Close at lower right;Help secondary beside heading.",
+        "action_label_outcome": "Close Source Image names its result;Reveal/Hide Preview are scoped viewing actions,Save Note stays in Library.",
+        "action_reason": "Relation text says what this example supports and what viewing does not change.",
+        "secondary_distinction": "One Help reuses existing owner guide;no new competing save/apply action in preview.",
+        "keyboard_scaling": "Exact modal F1,Find and full reader scroll tested at Windows1920x1080/DPR2/SegoeUI10,dark/light. General font/accessibility not qualified.",
+        "visual_clutter": "Small secondary Help row keeps image dominant and relation visible;existing Library short preview remains full-H/UI-06 limitation."
+      },
+      "first_run_semantics": "Real preview and generated owned pixels with fallback protection;synthetic parent draft and isolated reading store,not native original entry or actual moderation. Existing generated parent source checks tested separately.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original-entry/package/independent novice and actual policy/source admission remain unqualified;existing short Library preview clarity open."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-source-example-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual Help worker deliberately held;Elapsed1s/unknown total/activity and safe cancellation observed;preview result held.",
+      "phase_scope_before_wait": "Search local Help/All local guides published before hold.",
+      "elapsed_evidence": "1100ms deliberate hold,monotonic Elapsed1s assertion.",
+      "activity_evidence": "Stock active moving unknown-total indicator;no measured total fabricated.",
+      "responsiveness": "tests/test_learning_source_example_ui.py::test_delayed_help_search_holds_preview_result_until_deliberate_retry",
+      "cancellation": "tests/test_learning_source_example_ui.py::test_delayed_help_search_holds_preview_result_until_deliberate_retry",
+      "failure_retry": "tests/test_learning_source_example_ui.py::test_delayed_help_search_holds_preview_result_until_deliberate_retry",
+      "completion": "tests/test_learning_source_example_ui.py::test_delayed_help_search_holds_preview_result_until_deliberate_retry"
+    },
+    {
+      "name": "light-source-example-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual Help worker deliberately held;Elapsed1s/unknown total/activity and safe cancellation observed;preview result held.",
+      "phase_scope_before_wait": "Search local Help/All local guides published before hold.",
+      "elapsed_evidence": "1100ms deliberate hold,monotonic Elapsed1s assertion.",
+      "activity_evidence": "Stock active moving unknown-total indicator;no measured total fabricated.",
+      "responsiveness": "tests/test_learning_source_example_ui.py::test_delayed_help_search_holds_preview_result_until_deliberate_retry",
+      "cancellation": "tests/test_learning_source_example_ui.py::test_delayed_help_search_holds_preview_result_until_deliberate_retry",
+      "failure_retry": "tests/test_learning_source_example_ui.py::test_delayed_help_search_holds_preview_result_until_deliberate_retry",
+      "completion": "tests/test_learning_source_example_ui.py::test_delayed_help_search_holds_preview_result_until_deliberate_retry"
+    }
+  ],
+  "untested_states": [
+    "Native Root/Reader/full original application entry/package/recovery",
+    "Actual content-safety policy/classification and user media/libraries;fallback synthetic preview only",
+    "Independent novice/accessibility/font variants;shared Library clarity remains full-H/UI-06"
+  ],
+  "unique_focused_cases": 21,
+  "retained_files": {
+    ".tmp/lrn-full/g50a/frozen.json": "23b8f413ed6794fb68dd3e87765c986e51d2b06d2816a45a746155a13d059f73",
+    ".tmp/lrn-full/g50a/final-focused.xml": "c7155e6ab804f25a759ef07d641b0080100bbe8b87a6a271a4fd2f6c60e0d210",
+    ".tmp/lrn-full/g50a/source-proof.json": "76a2ad4b3e7a709f5fc4fef876bc4c52d4f4c7be2218f0604396f92c5a55387f",
+    ".tmp/lrn-full/g50a/recovery.json": "2ba30a3aa48e5a1bdd5a3a590d8085743b276dea08776eeaffe6b3a5f6d88276",
+    ".tmp/lrn-full/g50a/visual01/RESULT.json": "1af18b0d2e827343d860339816782a8b26f9ec00143685d886c89e0e3665346f"
+  },
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "existing evidence limitation",
+      "screen": "Library failed-note short preview",
+      "evidence": "01_failed_note_holds_preview dark/light shows short preview;full reader separately reachable and scrolled.",
+      "disposition": "Reuse existing shared Library clarity finding;do not duplicate or expand preview class scope."
+    },
+    {
+      "owner": "LRN-01G50A",
+      "severity": "reviewed/not planned",
+      "screen": "Broader owner Help reached from source example",
+      "evidence": "Same owner guide explains exact supporting examples and broader Use/Save workflow;preview relation and close labels remain local.",
+      "disposition": "Intentional body reuse per frozen Plan;no new article or altered authority. No newly observed source-preview defect."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g50a/execution.json": "5726e764b5f6a2599d56554a7081bd966e0b59db7bac387e0f22d3000da17aba"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "All62captures across8Windows cases inspected;21unique focused passes. Exact owner guide and stock reading-aware completion connect the preview. Source-only functionality verified;full original-entry/native/package/actual safety policy/novice acceptance incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/g50a/visual01/RESULT.json": "1af18b0d2e827343d860339816782a8b26f9ec00143685d886c89e0e3665346f"
+    },
+    "reviewed_pins_sha256": "584144b739ad72c704a93559b649a2ef6fef409cb96af05a7c5c59ad0eb09413"
+  }
+}

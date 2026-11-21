@@ -1,0 +1,24 @@
+--- a/tests/test_diagnostic_bridge_signal.py
++++ b/tests/test_diagnostic_bridge_signal.py
+@@ -25,0 +26,18 @@
++# Separate current-source qualification; historical landing identity is preserved.
++CURRENT_QUALIFICATION_PIN = '1fae0bd8419cf8fa6735b7546dfb361cf3e89b085081e753f009b8be6b5246c4'
++
++
++def assert_canonical_source_pin(digest):
++    assert digest in (LANDED_PIN, CURRENT_QUALIFICATION_PIN), 'unqualified_bridge_source'
++
++
++@pytest.mark.parametrize('digest', [LANDED_PIN, CURRENT_QUALIFICATION_PIN])
++def test_explicit_qualified_source_pins(digest):
++    assert_canonical_source_pin(digest)
++
++
++@pytest.mark.parametrize('digest', ['0' * 64, BRIDGE_PIN, CURRENT_QUALIFICATION_PIN + 'x'])
++def test_unknown_canonical_source_refused(digest):
++    with pytest.raises(AssertionError, match='unqualified_bridge_source'):
++        assert_canonical_source_pin(digest)
++
+@@ -67 +85 @@
+-        assert hashlib.sha256(before).hexdigest() == LANDED_PIN
++        assert_canonical_source_pin(hashlib.sha256(before).hexdigest())

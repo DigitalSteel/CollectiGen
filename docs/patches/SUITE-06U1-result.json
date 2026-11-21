@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "item": "SUITE-06U1",
+  "public_base": "ae0950ea0393fc71ef4498682f1f9422fa6289b1",
+  "public_head": "bbf1d892ae637c5ba31f1959414285446553859a",
+  "pushed": true,
+  "remote_readback": true,
+  "public_tests": 38,
+  "private_tests": 44,
+  "source_review": "accepted source_component",
+  "ci": {
+    "statuses": [],
+    "check_runs": 0,
+    "workflow_runs": 0,
+    "ci_pass_claimed": false
+  },
+  "scope": "Three public tracked source/test files; no private checkout, catalog, binary or release.",
+  "source_pins": {
+    "suite_core/encyclopedia/root_recovery_ui.py": "b6862d9b7dcaba7163b4b4caf858baa4e51f906befb8b7c73dfc07fe681b70af",
+    "suite_core/tests/test_encyclopedia_setup_presentation_ui.py": "68e2034737b1836ff587e6807fe922e2aba5cd721f012c533c29a474a733ebb1",
+    "suite_core/tests/test_encyclopedia_enrollment_ui.py": "15641fd64b6fa00ec496dca51663b9de477485314a2560a2cec78c3385ffd566"
+  },
+  "evidence": {
+    "public-passed.xml": "681cce6fe6616d012c32779d96dca2fef897438cb5acde459f470094dfb50cc3",
+    "private-passed.xml": "51f4ec059de47936a3cdf2691b3f7048d1bcb75bfb48937f8e412b9072b0a7f9",
+    "public-baseline-results.xml": "f113dad944b61d6aabba4415907bfd73a63ce39f72377ea964f991f4ffb863bb",
+    "scoped-ui-validation.json": "5ed429b283edc98d619301ea40727def44984314a9ccc02385c5f9903b0fde7a"
+  },
+  "failures_retained": [
+    "Five clean-public baseline failures; four exact diagnostics and one stale recovery fixture corrected.",
+    "Queued synthetic confirmation leaked into later tests; removed unused callback.",
+    "First wrapped status/action clipping; Qt sizing and checks corrected.",
+    "gh unavailable; GitHub connector supplied CI readback.",
+    "Wrong validation root for whole historical manifest; scoped source review and canonical manifest checked separately."
+  ],
+  "next": "SUITE-06U2 Plan: reconcile browser/catalog owners and freeze focused Reader empty-workspace hierarchy.",
+  "limits": [
+    "No rebuilt UI binary",
+    "No novice study",
+    "No full packaged journey",
+    "No schema7/rollback-pair qualification"
+  ]
+}

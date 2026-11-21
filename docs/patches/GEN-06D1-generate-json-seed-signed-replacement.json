@@ -1,0 +1,43 @@
+{
+  "roadmap_id": "GEN-06D1",
+  "component": "collectigen.generate",
+  "candidate_version": "0.1.1-alpha.1",
+  "source_commit": "bde11960245eb496805e8e90a92a012e52713469",
+  "previous_candidate_superseded_sha256": "3681e002620af0e261677adda51c1acd67d675c96c4c6fb77af2aa0e30fda6fa",
+  "archive_sha256": "358c9baa881e9a6b7c2dd25a021d9a28069a884725ebc36a7690c815a8f8c115",
+  "manifest_sha256": "d63f86035906cd1b4d965dab77460b3c13e4614b97683ff2cc3d1969f22f868d",
+  "signature_sha256": "2c68aa403d411be1b9e22d2a616038504ebb6e97434ee7d691423c0f0df6bb22",
+  "inventory_sha256": "285ad3da726496b8d6811d6113719f75b0dc1b98c2434dea3b8d9b7d7d091dac",
+  "manager_archive_sha256": "a21c16807af3ad384133a47c040e811e7842be8ce2aabe21ca3818107b058ab1",
+  "prior_archive_sha256": "219569299ae68071659282ac7f85d237458c4bdfe520bf7e02f7433ec93624e0",
+  "sealed_stage_sha256": "31291d8dfbde8544b9360593f5bb8617fca93a2fc5bc39e31e49eb9ef874bf66",
+  "source_precision_and_handoff_checks": 39,
+  "archive_source_seed_token_checks_passed": 2,
+  "archive_scope": {
+    "added": 0,
+    "removed": 0,
+    "changed": [
+      "BOOTSTRAP_INVENTORY.json",
+      "Generate.exe",
+      "MODULE_MANIFEST.json",
+      "README.md",
+      "RUNTIME_MANIFEST.json",
+      "WHATS_NEW.md",
+      "_internal/base_library.zip",
+      "_internal/core/generation_metadata.py",
+      "_internal/suite_core/generate/MODULE_MANIFEST.json",
+      "_internal/suite_core/generate/README.md",
+      "_internal/suite_core/generate/WHATS_NEW.md",
+      "_internal/suite_core/generate/version.py",
+      "_internal/suite_core/workflow_modules/compiled_admission.py"
+    ],
+    "unchanged": 1016
+  },
+  "signed_candidate_verified": true,
+  "published_manager_backend_closed_transport_passed": true,
+  "stock_synthetic_update_and_rollback_passed": true,
+  "profile_sentinel_sha256": "9584b3861f78ef2852d5c9b8ecea32d102d2631a8d0916a1884a04bc0fc88694",
+  "native_qualified": false,
+  "published": false,
+  "resume": "Use this replacement package for the installed Manager update, exact seed save/reopen, normal Close and rollback. Keep live backend and public feed checks at their actual scope."
+}

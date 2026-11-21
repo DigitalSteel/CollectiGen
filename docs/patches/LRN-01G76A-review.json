@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "journey_id": "choose-image-change-goal",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "This slice guards routing/closing. Existing memory-scope jobs checked;no actual slow history or full elapsed-work acceptance.",
+  "untested_states": [
+    "Actual Dataset/Ingest original entry/downstream saved drafts,source image/model execution,native/package/clean composition,scale/accessibility and independent novice acceptance;whole LRN incomplete"
+  ],
+  "incidental_findings": [],
+  "source_pins": {
+    "qt_app/image_change_goal_dialog.py": "0589a51b559015f38be7043363119ad68eabc50621cbd50642980da18d50af1e",
+    "qt_app/help_content.py": "03bffa40a78751046b4c0c72a438d780385082401cf9d37e267b4ce5fa8493c5",
+    "qt_app/learning_help_search.py": "bf8905309f87402d3b3d605d4efe8bb3ac55e52ae3d94bc5da0acf28e2deef8d",
+    "resources/learning/bundled_topics.json": "f1c12d45703c114fc77507cd5bc07b7c99d0352d614db404994ad1c8b483cf55",
+    "tests/test_learning_bundled_topics.py": "4fb7ee2f832d730c89b654f4a8cee9812179d6e82c169fa46576d29945874384",
+    "tests/test_learning_image_change_goal_ui.py": "93e4ebf4ffb0f76f3b8a55c13f189a039acd870e2748a25040728d64b9b304cf",
+    "docs/patches/LRN-01G76A-reviewed-identity.json": "8e7eda451929eca04715748b77a0c0f7a82975b01003fb632a40a97802915b4b",
+    "qt_app/resolution_dialog.py": "f9e1334e9a8d7679d8509256b6606d9896c797ccbb28ac361b8cbe26a3f50b7d",
+    "qt_app/generation_workflow.py": "2183fbdbc0d96eb5329b69a7200e43219d05f47f702fe7264bb47f9ed142fe9c",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "docs/patches/LRN-01G75C1-reviewed-identity.json": "8269df2a93f3db21885763a27d86d7f05dd4528a0b7718c1fa4c5133071beb9a",
+    "docs/patches/LRN-01G75C2-reviewed-identity.json": "8c5e16b3aed6412b969b92d39243189bd9d2e79c81dacda992426438df5904da"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/01_goal_and_help.png": "088718beff7e5debb5b52a04af763fcb53c8d3f7019cb8ffb6675c5c2642e658",
+    ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/02_exact_guide_00.png": "cd2f754bd15659164647d98bbc1e968392e8e5f596366b3d9cc2f35ee5c8d838",
+    ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/02_exact_guide_01.png": "71e7bd79e0d730ccb07d3b6c7c2d5225a6529b91bcb8429df0740830e4df0af1",
+    ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/02_exact_guide_02.png": "07260247b2e6dc86496e505c70eea69dbfa2c98c227664c51dfeddde83c847b2",
+    ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/02_exact_guide_03.png": "fd2be8513ea49c405cc6616fd9464824f458c03162b145cd6db0e87cc48ca927",
+    ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/02_exact_guide_04.png": "939e7dc7ece97a058477ea5124eab01751ae393edf9171994a06d62aaf8f6d36",
+    ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/02_exact_guide_05.png": "1bc20aded5ea10847d769988a61b6607a54a5798a0a57dc7bb88d2b849151397",
+    ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/03_offline_article_00.png": "b01a58897a97dee2d3b7a0129cf3eb6246324a7cc1db467fb1ff03b9b57538fc",
+    ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/03_offline_article_01.png": "49399e7b18f90152ee24f0149618385c867846ab06a34dbbcd922c3de1a9537d",
+    ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/03_offline_article_02.png": "33120d498b34a634740e133d12d221e6405ea8c0ec8930eb61eb208d707eb67f",
+    ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/03_offline_article_03.png": "7a58d7eeb38662437313822fcd28f12f84a3a34f6acedde8029089119fb70ab4",
+    ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/04_find_change_boundary.png": "28a2552754ac8b875f6f7d37c27c03571c41e45db7b611e3bfbbeb0572732e06",
+    ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/05_same_goal.png": "088718beff7e5debb5b52a04af763fcb53c8d3f7019cb8ffb6675c5c2642e658",
+    ".tmp/lrn-full/g76a/captures-final/dark-image-goal-refusal/01_default_faithful.png": "e3fcc623a03c97669ae69e7978834f1d9fea9c0bb9c0a22441a862b227e5906d",
+    ".tmp/lrn-full/g76a/captures-final/dark-image-goal-refusal/02_continue_refused.png": "50a5ab70b10f1430c2050b822c607caf7668cb4c92c4572d243bb616aee23e52",
+    ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/01_goal_and_help.png": "a4fa353ae4de9015e9910968843418aad8c7f216182f87d8f7b0b321204c69eb",
+    ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/02_exact_guide_00.png": "1244d364635e8d2f2ff17782cde4b054e0bc691df188991f7e0a9ea5d08e9754",
+    ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/02_exact_guide_01.png": "1cabefec784384cb0139789ca8e6fb033f65847aa71bb5f8b30026fa628abd68",
+    ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/02_exact_guide_02.png": "1ef0c6a84eddbb6542a1714677094f4d73124f2ab60c2666279e7dc0c4075fae",
+    ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/02_exact_guide_03.png": "43d6a5caf1ed18cece44057f75b0e7d1af8bf9a61858153ef056ecb2fc669ec9",
+    ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/02_exact_guide_04.png": "d6afdca749eab1c1e8d804ee4da211d43a83d4e88f3921d7a76d8e3f846ac163",
+    ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/02_exact_guide_05.png": "5be31830262c9edf00632f154ada67e3baffe877aee121471fb46ee20ed7e12a",
+    ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/03_offline_article_00.png": "d134954588d8ceb02a43c41c8f6a3525bc58831881b4e283544f3623477d7d17",
+    ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/03_offline_article_01.png": "fd3e1503b5b52d97acb1dec47eaa4e40487b57ce715bbace9922b45f72b14c38",
+    ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/03_offline_article_02.png": "6f8f3317fc20c8464e9fa6954ed4f63db38a98013d747f1cb6dba1ae67ffb662",
+    ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/03_offline_article_03.png": "c83e924bade2a093ed4b3f5c2c7eea372ba1a84268529a8d472f5f391a8a2e65",
+    ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/04_find_change_boundary.png": "fe32b8e83ad4310e47afb207ee652ea1423496185e39aeafaca090b3ec6acc95",
+    ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/05_same_goal.png": "a4fa353ae4de9015e9910968843418aad8c7f216182f87d8f7b0b321204c69eb",
+    ".tmp/lrn-full/g76a/captures-final/light-image-goal-refusal/01_default_faithful.png": "07cc7ea538b9bd3b59562dd4ad1484593d77c67f4a8a146934c6d75106e5f37f",
+    ".tmp/lrn-full/g76a/captures-final/light-image-goal-refusal/02_continue_refused.png": "fab3117e756cb8081b5580fc00a5583e2caa7c11915ac5dc09c246f7c0b189e1"
+  },
+  "states": [
+    {
+      "name": "Four-goal chooser,exact guide and retained independent reading",
+      "capture_pins": {
+        ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/01_goal_and_help.png": "088718beff7e5debb5b52a04af763fcb53c8d3f7019cb8ffb6675c5c2642e658",
+        ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/02_exact_guide_00.png": "cd2f754bd15659164647d98bbc1e968392e8e5f596366b3d9cc2f35ee5c8d838",
+        ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/02_exact_guide_01.png": "71e7bd79e0d730ccb07d3b6c7c2d5225a6529b91bcb8429df0740830e4df0af1",
+        ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/02_exact_guide_02.png": "07260247b2e6dc86496e505c70eea69dbfa2c98c227664c51dfeddde83c847b2",
+        ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/02_exact_guide_03.png": "fd2be8513ea49c405cc6616fd9464824f458c03162b145cd6db0e87cc48ca927",
+        ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/02_exact_guide_04.png": "939e7dc7ece97a058477ea5124eab01751ae393edf9171994a06d62aaf8f6d36",
+        ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/02_exact_guide_05.png": "1bc20aded5ea10847d769988a61b6607a54a5798a0a57dc7bb88d2b849151397",
+        ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/03_offline_article_00.png": "b01a58897a97dee2d3b7a0129cf3eb6246324a7cc1db467fb1ff03b9b57538fc",
+        ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/03_offline_article_01.png": "49399e7b18f90152ee24f0149618385c867846ab06a34dbbcd922c3de1a9537d",
+        ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/03_offline_article_02.png": "33120d498b34a634740e133d12d221e6405ea8c0ec8930eb61eb208d707eb67f",
+        ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/03_offline_article_03.png": "7a58d7eeb38662437313822fcd28f12f84a3a34f6acedde8029089119fb70ab4",
+        ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/04_find_change_boundary.png": "28a2552754ac8b875f6f7d37c27c03571c41e45db7b611e3bfbbeb0572732e06",
+        ".tmp/lrn-full/g76a/captures-final/dark-image-goal-guide/05_same_goal.png": "088718beff7e5debb5b52a04af763fcb53c8d3f7019cb8ffb6675c5c2642e658",
+        ".tmp/lrn-full/g76a/captures-final/dark-image-goal-refusal/01_default_faithful.png": "e3fcc623a03c97669ae69e7978834f1d9fea9c0bb9c0a22441a862b227e5906d",
+        ".tmp/lrn-full/g76a/captures-final/dark-image-goal-refusal/02_continue_refused.png": "50a5ab70b10f1430c2050b822c607caf7668cb4c92c4572d243bb616aee23e52",
+        ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/01_goal_and_help.png": "a4fa353ae4de9015e9910968843418aad8c7f216182f87d8f7b0b321204c69eb",
+        ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/02_exact_guide_00.png": "1244d364635e8d2f2ff17782cde4b054e0bc691df188991f7e0a9ea5d08e9754",
+        ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/02_exact_guide_01.png": "1cabefec784384cb0139789ca8e6fb033f65847aa71bb5f8b30026fa628abd68",
+        ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/02_exact_guide_02.png": "1ef0c6a84eddbb6542a1714677094f4d73124f2ab60c2666279e7dc0c4075fae",
+        ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/02_exact_guide_03.png": "43d6a5caf1ed18cece44057f75b0e7d1af8bf9a61858153ef056ecb2fc669ec9",
+        ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/02_exact_guide_04.png": "d6afdca749eab1c1e8d804ee4da211d43a83d4e88f3921d7a76d8e3f846ac163",
+        ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/02_exact_guide_05.png": "5be31830262c9edf00632f154ada67e3baffe877aee121471fb46ee20ed7e12a",
+        ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/03_offline_article_00.png": "d134954588d8ceb02a43c41c8f6a3525bc58831881b4e283544f3623477d7d17",
+        ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/03_offline_article_01.png": "fd3e1503b5b52d97acb1dec47eaa4e40487b57ce715bbace9922b45f72b14c38",
+        ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/03_offline_article_02.png": "6f8f3317fc20c8464e9fa6954ed4f63db38a98013d747f1cb6dba1ae67ffb662",
+        ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/03_offline_article_03.png": "c83e924bade2a093ed4b3f5c2c7eea372ba1a84268529a8d472f5f391a8a2e65",
+        ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/04_find_change_boundary.png": "fe32b8e83ad4310e47afb207ee652ea1423496185e39aeafaca090b3ec6acc95",
+        ".tmp/lrn-full/g76a/captures-final/light-image-goal-guide/05_same_goal.png": "a4fa353ae4de9015e9910968843418aad8c7f216182f87d8f7b0b321204c69eb",
+        ".tmp/lrn-full/g76a/captures-final/light-image-goal-refusal/01_default_faithful.png": "07cc7ea538b9bd3b59562dd4ad1484593d77c67f4a8a146934c6d75106e5f37f",
+        ".tmp/lrn-full/g76a/captures-final/light-image-goal-refusal/02_continue_refused.png": "fab3117e756cb8081b5580fc00a5583e2caa7c11915ac5dc09c246f7c0b189e1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "30light/dark captures/28unique pixels;default660x430 and larger guide states",
+      "answers": {
+        "purpose": "Choose the acceptable amount of image change before opening a separate review.",
+        "terms": "Faithful pixel resizing,AI detail synthesis,close variation and substantial change are separate goals.",
+        "next_action": "Choose one goal and Continue to its review;finish/save reading before deliberate retry.",
+        "consequences": "Continue returns intent only;no image/model job starts and original pixels/facts stay unchanged here.",
+        "progress": "No chooser-owned operation;delayed Help search must stop/drain before continuation. No model progress claim.",
+        "completion": "One guarded result returns the original valid intent;notes do not replay a refused action.",
+        "recovery": "Cancel preserves intent/source;unavailable source requires fresh gallery choice in original caller. No data recovery executed.",
+        "primary_action": "Original Continue and Cancel stay at the bottom;four plain-language goals above.",
+        "action_placement": "One compact Help beside heading;reading feedback below preservation statement.",
+        "action_label_outcome": "Existing labels retained;Continue explicitly opens separate review.",
+        "action_reason": "Choose acceptable change before downstream model/output settings.",
+        "secondary_distinction": "Save Note saves reading only;later workspace owns execution and output.",
+        "keyboard_scaling": "F1 and full guide scrolling/Find/Return tested;default660x430 and both themes inspected.",
+        "visual_clutter": "No new action group or expert settings;reuse shared guide navigation."
+      },
+      "first_run_semantics": "Original chooser with synthetic absent Path only;no original parent/native/model execution",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "263passing source cases and30reviewed captures qualify chooser guide/reading only;whole journey remains incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G76A-evidence.json": "88523cc9d7bd738022acea93fd3e9fece7ed9c5be5522bb0d9d3fdef634adc89"
+    },
+    "reviewed_pins_sha256": "ada796b2f019dea6356d5b4d4dd224980c83a78b05d9d775245491a1aae92217"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g76a/execution.json": "c183e4bc30112343b521fd942e397749ceba77916a1083f660e29b1f1da5ca68"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "item": "SUITE-06D2D2C2",
+  "status": "PRELAUNCH_HOLD",
+  "tested_root_head": "f8919023d07f4ad7e55f6f02e31235d3e1431bc8",
+  "public_source": "ae0950ea0393fc71ef4498682f1f9422fa6289b1",
+  "evidence": "D:\\CollectiGen-Dev\\.tmp\\suite06d2d2c2-prelaunch-20261026\\LEAF_REVIEW.json",
+  "evidence_sha256": "5e802abcc91009265d81137931d5b56d580a7b9dadd0fadaaef6b34efe1806a4",
+  "review_script_sha256": "530c068bf2d27cb2ed9f817d65c25cde033b6d2a760f669683d11b2d6d8f5b82",
+  "fixture_readback_files": {
+    "root": 201,
+    "reader": 208
+  },
+  "mutable_roots_absent": true,
+  "initial_failed_attempt": "Static extraction assumed payload-policy existed in both images; Root raised KeyError. Corrected reviewer records absence and import edges, without changing either image.",
+  "findings": [
+    "Backend-contracts and version strictly match trusted code in both images; reviewed import-time operations are regex/dataclass/field definitions and constants.",
+    "Reader payload-policy strictly matches trusted source; Root lacks this module and its staging module does not import it. This is historical graph drift, not evidence of a missing runtime dependency.",
+    "Existing native_qt_runner is allowlisted to instrumented source113/source134 fixtures; cannot be pointed at this pristine historical fixture unchanged.",
+    "Proposed environment retains unspecified inherited PATH; overrides alone are not an admitted native runtime search-root profile. Builder-only build_environment is reuse evidence, not a general native admission capability."
+  ],
+  "next_action": "Review the exact Root archived pre-profile import/helper cut and its loader search-path construction, then bind a retained original creator-handle launch to the 201-file fixture. Exclude loose Reader and arbitrary cache adoption. Do not repeat the matched leaf review.",
+  "not_tested": [
+    "native startup",
+    "actual runtime roots",
+    "original enrollment",
+    "hosted Reader context",
+    "visible UI",
+    "Close",
+    "saved state",
+    "schema7 refusal/recovery",
+    "usable rollback pair"
+  ],
+  "native_launch": false,
+  "downloads": false,
+  "product_source_changed": false,
+  "push": false
+}

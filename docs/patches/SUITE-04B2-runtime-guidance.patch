@@ -1,0 +1,132 @@
+--- a/suite_core/media_organizer/runtime_startup.py
++++ b/suite_core/media_organizer/runtime_startup.py
+@@ -38,8 +38,14 @@
+             raise OrganizerRuntimeError("Start Organizer with the explicitly selected private runtime interpreter.")
+         lock=("requirements-organizer-image-runtime.lock" if self.capability_profile=="organizer-image"
+               else "requirements-runtime.lock")
+-        expected=load_expected_runtime_contract(self.program_root/"tools/runtime-pins.json",
+-            self.program_root/lock,capability_profile=self.capability_profile)
++        try:
++            expected=load_expected_runtime_contract(self.program_root/"tools/runtime-pins.json",
++                self.program_root/lock,capability_profile=self.capability_profile)
++        except (OSError,ValueError,TypeError):
++            raise OrganizerRuntimeError(
++                "The selected Organizer runtime policy files are unavailable or invalid.\n"
++                "Use a profile supported by the complete matching Organizer package.\n"
++                +self.repair_guidance()) from None
+         checked=validate_runtime(self.runtime_root/"python/collectigen-runtime.json",
+             application_version=VERSION,runtime_root=self.runtime_root,verify_hashes=True,
+             expected_contract=expected,capability_profile=self.capability_profile)
+@@ -55,12 +61,17 @@
+             "-Destination",str(self.runtime_root/"python")]
+
+     def repair(self):
++        if not (self.program_root/"tools/Repair-PortableRuntime.ps1").is_file():
++            raise OrganizerRuntimeError(self.repair_guidance())
+         return subprocess.run(self.repair_command(),check=False,
+             creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0)).returncode
+
+     def repair_guidance(self):
+-        return (f"Selected profile: {self.capability_profile}; runtime root: {self.runtime_root}.\n"
+-            "Explicit repair: "+subprocess.list2cmdline(self.repair_command()))
++        selection=f"Selected profile: {self.capability_profile}; runtime root: {self.runtime_root}.\n"
++        if not (self.program_root/"tools/Repair-PortableRuntime.ps1").is_file():
++            return (selection+"Runtime repair tools are unavailable at this program location. "
++                    "Obtain the complete matching Organizer repair tools before requesting repair.")
++        return selection+"Explicit repair: "+subprocess.list2cmdline(self.repair_command())
+
+     def dependency_factory(self):
+         if self.capability_profile=="collectigen-core":return None
+--- a/suite_core/media_organizer/version.py
++++ b/suite_core/media_organizer/version.py
+@@ -1,7 +1,7 @@
+-SOFTWARE_VERSION = "0.4.7-alpha.1"
+-NUMERIC_VERSION = "0.4.7"
++SOFTWARE_VERSION = "0.4.8-alpha.1"
++NUMERIC_VERSION = "0.4.8"
+ MATURITY = "alpha"
+-DISPLAY_VERSION = "a.0.4.7"  # Inert metadata; canonical identity parity is checked separately.
++DISPLAY_VERSION = "a.0.4.8"  # Inert metadata; canonical identity parity is checked separately.
+ INTERFACE_VERSION = 1
+ RELEASE_DATE = "2026-10-25"
+ RELEASE_TIMEZONE = "America/New_York"
+--- a/suite_core/media_organizer/MODULE_MANIFEST.json
++++ b/suite_core/media_organizer/MODULE_MANIFEST.json
+@@ -2,7 +2,7 @@
+   "schema_version": 1,
+   "app_id": "collectigen.media-organizer",
+   "display_name": "Media Organizer",
+-  "software_version": "0.4.7-alpha.1",
++  "software_version": "0.4.8-alpha.1",
+   "interface_version": 1,
+   "status": "unbuilt development source checkpoint after published a.0.4.5; compatible handoff/parity corrections; native and packaged acceptance pending",
+   "entrypoint": "MediaOrganizer.exe [--profile-root PATH]",
+--- a/suite_core/media_organizer/RELEASE_PRESENTATION.json
++++ b/suite_core/media_organizer/RELEASE_PRESENTATION.json
+@@ -2,8 +2,8 @@
+   "schema": 1,
+   "purpose": "presentation only; not signed release/update metadata",
+   "component": "MediaOrganizer",
+-  "numeric_version": "0.4.7",
++  "numeric_version": "0.4.8",
+   "maturity": "alpha",
+-  "display_version": "a.0.4.7",
+-  "legacy_wire_version": "0.4.7-alpha.1"
++  "display_version": "a.0.4.8",
++  "legacy_wire_version": "0.4.8-alpha.1"
+ }
+--- a/suite_core/media_organizer/RELEASE_HISTORY.json
++++ b/suite_core/media_organizer/RELEASE_HISTORY.json
+@@ -1,6 +1,16 @@
+ {
+   "schema_version": 1,
+   "releases": [
++    {
++      "software_version": "0.4.8-alpha.1",
++      "numeric_version": "0.4.8",
++      "maturity": "alpha",
++      "date": "2026-10-25",
++      "timezone": "America/New_York",
++      "interface_version": 1,
++      "status": "unpublished selected-runtime guidance checkpoint; whole-product acceptance pending",
++      "scope": "Explain missing, unreadable or invalid selected runtime policy files without automatic repair or fallback. No new runtime or model support."
++    },
+     {
+       "software_version": "0.4.7-alpha.1",
+       "numeric_version": "0.4.7",
+--- a/suite_core/media_organizer/WHATS_NEW.md
++++ b/suite_core/media_organizer/WHATS_NEW.md
+@@ -1,3 +1,13 @@
++# Media Organizer a.0.4.8 - Unreleased development (compatibility wire 0.4.8-alpha.1)
++
++2026-10-25 (America/New_York)
++
++## Bug fixes
++
++- If selected runtime policy files cannot be read or are invalid, startup explains the selected profile and runtime location. It shows an explicit repair command when the tools are present, or explains that they are unavailable. Missing tools refuse a repair request before launching a process. Choose a profile supported by the complete matching package; no repair runs automatically.
++
++This unpublished checkpoint does not add a runtime profile or qualify all Organizer workflows.
++
+ # Media Organizer a.0.4.7 - Unreleased development (compatibility wire 0.4.7-alpha.1)
+
+ 2026-10-25 (America/New_York)
+--- a/tests/test_organizer_startup_profile.py
++++ b/tests/test_organizer_startup_profile.py
+@@ -34,6 +34,8 @@
+ def test_repair_forwards_explicit_profile_and_destination_without_manifest(tmp_path,monkeypatch):
+     from suite_core.media_organizer import runtime_startup
+     selection=RuntimeSelection('organizer-image',tmp_path/'runtime',tmp_path/'program')
++    (selection.program_root/'tools').mkdir(parents=True)
++    (selection.program_root/'tools/Repair-PortableRuntime.ps1').write_text('# synthetic; execution mocked')
+     calls=[]
+     def run(command,**kwargs):calls.append((command,kwargs));return SimpleNamespace(returncode=7)
+     monkeypatch.setattr(runtime_startup.subprocess,'run',run)
+@@ -49,6 +51,8 @@
+
+ def test_native_failure_guidance_preserves_selection_without_repair(tmp_path,capsys):
+     selection=RuntimeSelection('organizer-image',tmp_path/'runtime',tmp_path/'program')
++    (selection.program_root/'tools').mkdir(parents=True)
++    (selection.program_root/'tools/Repair-PortableRuntime.ps1').write_text('# synthetic; never executed')
+     def unavailable():raise ModuleNotFoundError('Missing fixture native component')
+     assert entry.main(native_loader=unavailable,runtime_selection=selection)==2
+     output=capsys.readouterr().out

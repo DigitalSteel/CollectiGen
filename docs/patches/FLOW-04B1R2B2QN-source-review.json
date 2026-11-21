@@ -1,0 +1,205 @@
+{
+  "id": "FLOW-04B1R2B2QN",
+  "status": "PARTIAL_EVALUATION_ACTIVATION_ASSISTED_KEYBOARD_SCALE_ONLY",
+  "base_commit": "c89dcc6a",
+  "source_pins": {
+    "tests/test_active_detail_keyboard_ui.py": "1353f2473f0b8a9a84e25fd4b77e3047ddfb31e4ba758e1afa5896da0533e9bd",
+    "tests/test_relation_native_editor_ui.py": "5ca2b4ec575ac5ee8e726b30932b4de6a408f96b820b0bef0a31dd1d5716ca78",
+    "tests/test_editor_refinement_observation.py": "8bc6314703625320f93de428be3f59ac4eac27a078efab912c0165c0e055ffaa",
+    "qt_app/tag_identity_review.py": "70ea2e95b57683fc725eb3bc1a47d453a8ad62bb9db2765ad91ff04a83dbcbbf",
+    "qt_app/image_data_editor.py": "9cb3966c078d64534f8db11794dcb3522ad25f475401cfabb12a46efea7cb72c",
+    "qt_app/refinement_observation.py": "dc78c00f01dba377785f976e16a8a5005fd206c6163c0b9b9c67beffa064ea63",
+    "docs/DETAIL_KEYBOARD_SCALE_EVALUATION.md": "47e085498d98981e0a7b0a7dac3ac0ffdfb61b05cde5c01e1d51efa4c990c367"
+  },
+  "artifact_pins": {
+    ".tmp/flow04-keyboard-20261029/dark-1-qualified.log": "be89865ee9aad29788bde16629de87e820084df4ac7cecd32e9ea4bec7035825",
+    ".tmp/flow04-keyboard-20261029/dark-1.5-qualified.log": "3ffcc327e49c4ca55732040d8a2c53f6c6008f74e44f25bfb5e79d638ddf67cc",
+    ".tmp/flow04-keyboard-20261029/docs.log": "5189c0bda747b2fb2af3c5d5300c293c5b9d823a6e6e4fc8df57633d23763a8e",
+    ".tmp/flow04-keyboard-20261029/journey.log": "75a233a7a45552bce31987cf6649a2f16b1329d2350f06635f7c4b77361382d6",
+    ".tmp/flow04-keyboard-20261029/light-1-qualified.log": "2f562b13faac83be1bab7ed753cfe199ce68a354d8061c29a7708619acf9beac",
+    ".tmp/flow04-keyboard-20261029/light-1.5-qualified.log": "e70488d3b394afe5332c35ba4f9045eb378303dc669738f697832b6c1545e7c9",
+    ".tmp/flow04-keyboard-20261029/light-1.log": "44f37de39ad466d51e9752ded4c42fd0212be3ed470335f278ad9944671b41fe",
+    ".tmp/flow04-keyboard-20261029/light-activated.log": "54700cab2ca2a8bc686c980844e15425ebb8d56d65057a355a625bfd5d43f36c",
+    ".tmp/flow04-keyboard-20261029/light-bounded.log": "f67ab10ad4e4c53121b6a5fe4da9c10ddee905b978d3788d2723d7bfacbe28a9",
+    ".tmp/flow04-keyboard-20261029/light-cleanup.log": "cbda492c7f15c20cc4d96ae1d2cccfc94216c684d7f8f0f9d72d2ee529d963a5",
+    ".tmp/flow04-keyboard-20261029/light-diagnostic.log": "18a3f537a9b9762af2f0edc8b9405976ea4803b376d7a6b98d88b6c578b04f39",
+    ".tmp/flow04-keyboard-20261029/map-baseline.log": "5e7822e97816c805ec05d2505d554c99a7fac1b226e316d8b21a5d8b3cd78bd9",
+    ".tmp/flow04-keyboard-20261029/map-final.log": "a77e8e9c8d1c5ef06838384d79d5a0a006b45116998b9195b3719b7ff62aa10c",
+    ".tmp/flow04-keyboard-20261029/dark-1-qualified-status.json": "376d9d1d42a8fcdd374ad875c29a8fe36158880cc897787dc7c23bdf1abbcce2",
+    ".tmp/flow04-keyboard-20261029/dark-1.5-qualified-status.json": "376d9d1d42a8fcdd374ad875c29a8fe36158880cc897787dc7c23bdf1abbcce2",
+    ".tmp/flow04-keyboard-20261029/light-1-qualified-status.json": "376d9d1d42a8fcdd374ad875c29a8fe36158880cc897787dc7c23bdf1abbcce2",
+    ".tmp/flow04-keyboard-20261029/light-1.5-qualified-status.json": "376d9d1d42a8fcdd374ad875c29a8fe36158880cc897787dc7c23bdf1abbcce2",
+    ".tmp/flow04-keyboard-20261029/light-activated-status.json": "376d9d1d42a8fcdd374ad875c29a8fe36158880cc897787dc7c23bdf1abbcce2",
+    ".tmp/flow04-keyboard-20261029/light-bounded-status.json": "8ccbb0618b9a56e518414c20994eea33ad96a5a7df79e2014ac4bdd1bbf95316",
+    ".tmp/flow04-keyboard-20261029/light-cleanup-status.json": "29a738ff4be0337164382c04915eb5b65e327127cc1b6574c7a70168b220c9fa",
+    ".tmp/flow04-keyboard-20261029/light-diagnostic-status.json": "29a738ff4be0337164382c04915eb5b65e327127cc1b6574c7a70168b220c9fa",
+    ".tmp/flow04-keyboard-20261029/scope.json": "57624c079cec7e03be511132ede6b2b11c3805a6d2c1f3d0b2b01e6d822ad193",
+    ".tmp/flow04-keyboard-20261029/plan.json": "6ef88d81f8c6ef261509e45f656b2a50b229f60725609654260db8f0a28b3058",
+    ".tmp/flow04-keyboard-20261029/ROADMAP.index.md": "12e83744d6970f29bf137b7de1d095791bef1ae3f01fbae9b2eed1da0ac56b12",
+    ".tmp/flow04-keyboard-20261029/UI_JOURNEYS.index.json": "474439ff2831a14c1dd251aa9d3ce2d9e8fc1e12becd273ed6b0ccf23285d24a",
+    ".tmp/flow04-keyboard-20261029/knowledge.index.md": "a924eb07047d957566efe2c22046766e3e751a2567ef4d37b570296cf5503966",
+    ".tmp/flow04-keyboard-20261029/map-comparison.json": "5fd8f7a780ed959a04cf718f4d999284c667659bd83f13892f8157def2abbddd",
+    ".tmp/flow04-keyboard-20261029/light-1-qualified/01-keyboard-context-choice.png": "d60182d637087a048108b24a88bf4a63a68ca444b7e2394fa661d677c887ead1",
+    ".tmp/flow04-keyboard-20261029/light-1-qualified/02-keyboard-undone.png": "22dd8b3b5e766699be49770b395d76ba75986944d3774ac55ec3bbd55400b4db",
+    ".tmp/flow04-keyboard-20261029/light-1-qualified/03-keyboard-context-choice.png": "d60182d637087a048108b24a88bf4a63a68ca444b7e2394fa661d677c887ead1",
+    ".tmp/flow04-keyboard-20261029/light-1-qualified/04-keyboard-saved-reopened.png": "32e80e4a9881e455bc4b3127715378dc316cccf9826057de0e3a266410cff60e",
+    ".tmp/flow04-keyboard-20261029/light-1-qualified/keyboard-geometry.json": "938fbeda7bf904af95b6ee202c01cc83716077d8e5347906a1181963e54a4bf8",
+    ".tmp/flow04-keyboard-20261029/dark-1-qualified/01-keyboard-context-choice.png": "1c07df6bea09f3555a13af21e2c18a1a80b15bf14d1ce336c5ff3cbfaea92a4e",
+    ".tmp/flow04-keyboard-20261029/dark-1-qualified/02-keyboard-undone.png": "7d2c2c08bee1f20c355ae2c84a3798722997b64530c92af2e769c245c07f9280",
+    ".tmp/flow04-keyboard-20261029/dark-1-qualified/03-keyboard-context-choice.png": "1c07df6bea09f3555a13af21e2c18a1a80b15bf14d1ce336c5ff3cbfaea92a4e",
+    ".tmp/flow04-keyboard-20261029/dark-1-qualified/04-keyboard-saved-reopened.png": "f421a82017a1153da6fd8d051fdb49a38911db607398fa29adcfcd4c59b4d7c3",
+    ".tmp/flow04-keyboard-20261029/dark-1-qualified/keyboard-geometry.json": "938fbeda7bf904af95b6ee202c01cc83716077d8e5347906a1181963e54a4bf8",
+    ".tmp/flow04-keyboard-20261029/light-1.5-qualified/01-keyboard-context-choice.png": "9e9c5aa368e90acda1a65a958b117aad72240a04886a125becf8346d8aa8b911",
+    ".tmp/flow04-keyboard-20261029/light-1.5-qualified/02-keyboard-undone.png": "79dc878629038b57d3c2c15f2a2ed2835b5946f7f88dc6421cd63447bdc6273c",
+    ".tmp/flow04-keyboard-20261029/light-1.5-qualified/03-keyboard-context-choice.png": "9e9c5aa368e90acda1a65a958b117aad72240a04886a125becf8346d8aa8b911",
+    ".tmp/flow04-keyboard-20261029/light-1.5-qualified/04-keyboard-saved-reopened.png": "44e3441bde9f88abb29adac221bb4b7963f598d77a92ea13e8adf29297ec7bdb",
+    ".tmp/flow04-keyboard-20261029/light-1.5-qualified/keyboard-geometry.json": "d2450873743563f3a1afffce2d7c86933b8bacb3985e2456874db35badcf8ed5",
+    ".tmp/flow04-keyboard-20261029/dark-1.5-qualified/01-keyboard-context-choice.png": "9884ab5fd2397500d5fb155cd624dababae56cc55f7784b86ba559fe4ed5c6e4",
+    ".tmp/flow04-keyboard-20261029/dark-1.5-qualified/02-keyboard-undone.png": "aaeaf75e1abfe64e12b68c2b6673969cf6617ca4b5f2e098f4adaa3e8a4bf6cd",
+    ".tmp/flow04-keyboard-20261029/dark-1.5-qualified/03-keyboard-context-choice.png": "9884ab5fd2397500d5fb155cd624dababae56cc55f7784b86ba559fe4ed5c6e4",
+    ".tmp/flow04-keyboard-20261029/dark-1.5-qualified/04-keyboard-saved-reopened.png": "4708d6a6c92ad761bca13cca234e9a2388003499dc23162898103449d98fd235",
+    ".tmp/flow04-keyboard-20261029/dark-1.5-qualified/keyboard-geometry.json": "d2450873743563f3a1afffce2d7c86933b8bacb3985e2456874db35badcf8ed5",
+    ".tmp/flow04-keyboard-20261029/light-1/01-keyboard-context-choice.png": "d60182d637087a048108b24a88bf4a63a68ca444b7e2394fa661d677c887ead1"
+  },
+  "runtime": {
+    "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+    "interpreter": "D:\\CollectiGen-Dev\\.venv\\Scripts\\python.exe",
+    "pyside": "6.11.2"
+  },
+  "qualified_results": {
+    "light-1-qualified": {
+      "geometry": [
+        {
+          "width": 820,
+          "height": 560,
+          "device_pixel_ratio": 1.0,
+          "scale_requested": "1",
+          "platform": "offscreen"
+        },
+        {
+          "width": 820,
+          "height": 560,
+          "device_pixel_ratio": 1.0,
+          "scale_requested": "1",
+          "platform": "offscreen"
+        }
+      ],
+      "result": "1 passed in 3.23s",
+      "activation_assists": 3
+    },
+    "dark-1-qualified": {
+      "geometry": [
+        {
+          "width": 820,
+          "height": 560,
+          "device_pixel_ratio": 1.0,
+          "scale_requested": "1",
+          "platform": "offscreen"
+        },
+        {
+          "width": 820,
+          "height": 560,
+          "device_pixel_ratio": 1.0,
+          "scale_requested": "1",
+          "platform": "offscreen"
+        }
+      ],
+      "result": "1 passed in 3.09s",
+      "activation_assists": 3
+    },
+    "light-1.5-qualified": {
+      "geometry": [
+        {
+          "width": 820,
+          "height": 560,
+          "device_pixel_ratio": 1.5,
+          "scale_requested": "1.5",
+          "platform": "offscreen"
+        },
+        {
+          "width": 820,
+          "height": 560,
+          "device_pixel_ratio": 1.5,
+          "scale_requested": "1.5",
+          "platform": "offscreen"
+        }
+      ],
+      "result": "1 passed in 3.40s",
+      "activation_assists": 4
+    },
+    "dark-1.5-qualified": {
+      "geometry": [
+        {
+          "width": 820,
+          "height": 560,
+          "device_pixel_ratio": 1.5,
+          "scale_requested": "1.5",
+          "platform": "offscreen"
+        },
+        {
+          "width": 820,
+          "height": 560,
+          "device_pixel_ratio": 1.5,
+          "scale_requested": "1.5",
+          "platform": "offscreen"
+        }
+      ],
+      "result": "1 passed in 3.55s",
+      "activation_assists": 4
+    }
+  },
+  "unqualified_result": {
+    "unassisted": "Modal route reaches choice; post-modal QApplication.focusWidget is None and Tab cannot reach Undo",
+    "discriminator": "Ordinary window activation allows source route without setting target focus",
+    "cause": "No exclusive cause or production regression established from offscreen",
+    "automatic_restoration": "not passed"
+  },
+  "failure_containment": {
+    "initial_owned_process": "PID32280 verified exact interpreter/pytest command before stop; no other process targeted",
+    "bounded_attempts": "stock subprocess timeouts retained; diagnostic wrong cleanup method corrected; test finalizer exposes focus assertion and prevents failed-test discard cleanup stall",
+    "final_cleanup": "discard confirmation overridden for failure containment only; no user discard acceptance inferred; driver timer stopped to prevent reentry"
+  },
+  "checks": {
+    "docs": "passed; zero broken links/duplicate paragraphs",
+    "journey": "candidate manifest passed; full journey partial",
+    "map": {
+      "baseline": 683,
+      "current": 683,
+      "added": []
+    },
+    "application_tests": "one route in four configurations; no full-suite claim"
+  },
+  "review": {
+    "method": "reviewer heuristic",
+    "inspected": [
+      "light-1.5-qualified/01-keyboard-context-choice.png",
+      "dark-1.5-qualified/03-keyboard-context-choice.png",
+      "light-1-qualified/02-keyboard-undone.png",
+      "dark-1.5-qualified/04-keyboard-saved-reopened.png"
+    ],
+    "finding": "Readable scaled modal, disclosure, focused Add and distinct selection/focus; Undo clean and scoped saved facts reopened; no new owned visual defect observed",
+    "limits": [
+      "pointer selects initial Tag; prepared fixture entry, not all-keyboard gallery",
+      "offscreen activation assistance is not automatic/native focus restoration",
+      "global owner shutdown/native first-write/package/novice study remain unqualified"
+    ]
+  },
+  "selection": {
+    "no_competing_collectigen_owner": true,
+    "chosen": "Q keyboard/scaling evaluation after QM1",
+    "other_holds": [
+      "C3A no additional probe/retainedfixture",
+      "SUITE-07B visible no-probe",
+      "SUITE-08C relay absent",
+      "SUITE-10B immutable export/actor hold"
+    ],
+    "next": "Inspect existing global close-owner integration and select admitted synthetic shutdown check; do not repeat identical offscreen focus failure"
+  },
+  "app_update": "up_to_date 26.1023.51421/build22530",
+  "application_source_changed": false,
+  "deployed": false,
+  "public_push": false,
+  "retained_fixture_operations": false,
+  "root_reader_probe_launch": false,
+  "shared_cache_access": false
+}

@@ -1,0 +1,24 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "4a299d6c48960f0dfaa11498b2ed0012765053110751f04eb08ea05def12785a",
+  "runner": ".tmp/lrn-g86c-dialog-edit/validate_fixed.py",
+  "capture_pins": {
+    ".tmp/lrn-g86c-dialog-edit/final-validation-20261102T135033Z/captures/light-tag-edit-dialog/00_reading_retains_draft.png": "b0fbebe78dd6a3b86555d92f646a6aff0b49728fe59e666daf78318eaf1aac1a",
+    ".tmp/lrn-g86c-dialog-edit/final-validation-20261102T135033Z/captures/dark-tag-edit-dialog/00_reading_retains_draft.png": "dce68bd7b745094b438a36feaaf19e37fa21b20d67150abcde3b1a9177dab56e",
+    ".tmp/lrn-g86c-dialog-edit/final-validation-20261102T135033Z/captures/light-tag-edit-dialog/01_saved_notes.png": "1f42dc81dc0e62e1c664f1dd14075df225d1d6f2b90aa604f2d0cc1862efe0c2",
+    ".tmp/lrn-g86c-dialog-edit/final-validation-20261102T135033Z/captures/dark-tag-edit-dialog/01_saved_notes.png": "0ffab38b84e075eebcbf3c10abb0ac57a12bf64bf4a5acd025b55466a2744f48"
+  },
+  "result_pins": {
+    ".tmp/lrn-g86c-dialog-edit/final-validation-20261102T134603Z/junit.xml": "ffd266e49f1cb695f9026eeffb97a901a51b5a09830a2c28acb6a9836ef0d062",
+    ".tmp/lrn-g86c-dialog-edit/final-validation-20261102T135033Z/junit.xml": "eaad64059e600095ec2d12b36497197ea6826b7606496c317bae5b5d2d4ce4b3"
+  },
+  "tests": [
+    "tests/test_learning_tag_edit_dialog_ui.py::test_existing_modal_reading_explicit_save_and_saved_close"
+  ],
+  "runs": [
+    ".tmp/lrn-g86c-dialog-edit/final-validation-20261102T134603Z/run.json",
+    ".tmp/lrn-g86c-dialog-edit/final-validation-20261102T135033Z/run.json"
+  ],
+  "reuse": "Initial functional checks passed but source visual acknowledgement failed. Retain initial unchanged-frame evidence, fix scoped notice, rerun only two invalidated themes; no prior root campaigns repeated."
+}

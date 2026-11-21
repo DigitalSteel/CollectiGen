@@ -1,0 +1,147 @@
+{
+  "id": "SUITE-12D4",
+  "bug": "BUG-347",
+  "phase": "source validated; packaged native and delivery open",
+  "product_fit": "Unblocks synthetic training preparation using the existing admitted worker and contained recovery path; Manager explains installed and starting states without changing launch authority.",
+  "paths": [
+    {
+      "path": "core/training_preflight.py",
+      "sha256": "24ec368a194dd00cd6addeab9ef62ff8a84bd6ae54720aaa3119a503595adb12"
+    },
+    {
+      "path": "core/training_process.py",
+      "sha256": "520bcda533d8a8b72790848fc2a1692c16a142d07fc17c3253cef913a774c21c"
+    },
+    {
+      "path": "core/training_verification.py",
+      "sha256": "993d25183e8e5795a4319ede4d501d4c757b09df2fcd8c7d84153998052366fb"
+    },
+    {
+      "path": "core/workflow_native_owner.py",
+      "sha256": "db6cd1dadee8e47c32d85c99e2af254fe1d6bf9ba98d75a391c88062d8e9a0b8"
+    },
+    {
+      "path": "suite_core/manager/workflow_applications_ui.py",
+      "sha256": "0ee5c2afcd06a6be65a8dbba41c365667e87219960daed7733772cad815b06d7"
+    },
+    {
+      "path": "suite_core/tests/test_manager_workflow_applications.py",
+      "sha256": "0cfc26a4ddb04bb3c43c0ae16add8efe39151f11576ba58986fc48d440cf30cc"
+    },
+    {
+      "path": "tests/test_workflow_worker_runtime.py",
+      "sha256": "0d7a73fa22234ca7e758d05ddf53c23677db5a5c61df019152750214bff03916"
+    },
+    {
+      "path": "tools/manager_build/source-manifest.json",
+      "sha256": "228472093a7d67ab28f73587ab37b505233631e877434aa336264b1685c39092"
+    },
+    {
+      "path": "tools/workflow_build/generate-source-manifest.json",
+      "sha256": "13f6126357133bc189178643d0bb584331d49e7ed5481579e134f552a2c8069e"
+    },
+    {
+      "path": "tools/workflow_build/train-source-manifest.json",
+      "sha256": "e1298a0d14ff8cccf94c98e0a6041c9e2b5b4e91d50d87c80c600a91c1b28ed9"
+    }
+  ],
+  "checks": {
+    "args": [
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--import-mode=importlib",
+      "tests/test_workflow_worker_runtime.py",
+      "tests/test_training_execution_readiness.py",
+      "suite_core/tests/test_manager_workflow_applications.py",
+      "suite_core/tests/test_workflow_component_packages.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 36.021671100053936,
+    "level": "synthetic source/component only; no native worker/trainer/release qualification"
+  },
+  "self_review": "Reviewed complete 10-file owned diff. Explicit runtime comes from original qualification owner, matches immutable plan pins; no target-command inference. Three phases, mapping binding, cancellation, deadlines and shared Job lifetime unchanged. Status preserves pending and recovery messages.",
+  "planner": "Isolated public paths unknown to shared planner; selected direct consumers explicitly, no broad fallback.",
+  "limits": [
+    "No actual updated frozen worker execution yet",
+    "UI source components only; actual rebuilt native states still required",
+    "No release, download, feed, recovery or real training qualification"
+  ],
+  "source_commit": "df9cd86681076a7d2daee4c58526d96f05e021a6",
+  "github_readback": {
+    "sha": "df9cd86681076a7d2daee4c58526d96f05e021a6",
+    "parent": "f5ae3f70795f50142d1cb174e91f3a822c5a71a3",
+    "files": [
+      {
+        "path": "core/training_preflight.py",
+        "git_blob": "435198f697a7f1f4dc24161ea7e0971c276d3e02"
+      },
+      {
+        "path": "core/training_process.py",
+        "git_blob": "fba52d6163eaf96541fb9744fd7f5f93d8491ec0"
+      },
+      {
+        "path": "core/training_verification.py",
+        "git_blob": "9da509b452a3616763af5d3f1752dd9e37b5c683"
+      },
+      {
+        "path": "core/workflow_native_owner.py",
+        "git_blob": "ed1858d16ee357f2832f5271a6e94521c07a79a5"
+      },
+      {
+        "path": "suite_core/manager/workflow_applications_ui.py",
+        "git_blob": "cdc66d14336fb7f6b30b387690c2c93e7b4045b0"
+      },
+      {
+        "path": "suite_core/tests/test_manager_workflow_applications.py",
+        "git_blob": "bd4926d8b24d94260feba75207835057b9753a40"
+      },
+      {
+        "path": "tests/test_workflow_worker_runtime.py",
+        "git_blob": "8382da29e22c5188118041055808e7ec816d3eb1"
+      },
+      {
+        "path": "tools/manager_build/source-manifest.json",
+        "git_blob": "eec5c350a3a165a1bbd18647f115cb1e6519b587"
+      },
+      {
+        "path": "tools/workflow_build/generate-source-manifest.json",
+        "git_blob": "61a12d979bce810898a13ebcc1a1d0e71aa2428d"
+      },
+      {
+        "path": "tools/workflow_build/train-source-manifest.json",
+        "git_blob": "87a51c54b3574ed2741a0cc54e96fb2761b74a0e"
+      }
+    ],
+    "check_runs": 0,
+    "workflow_runs": 0
+  },
+  "sealed_stages": {
+    "manager": {
+      "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-verifier-runtime-20261117\\sealed-manager-source-final\\stage",
+      "stage_sha256": "0d503a9d6c3d504b2012d078c69cad509f4f10b47aa6727fc3516d92dfe524e9",
+      "source_count": 912,
+      "software_version": "0.8.0-alpha.1",
+      "manifest_sha256": "5fbb06627a1d5ecda2fbcef770776aa0d6913296c9f154edd0dc9b6b84153355",
+      "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+    },
+    "generate": {
+      "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-verifier-runtime-20261117\\sealed-generate-source-final\\stage",
+      "stage_sha256": "d45f54e48767a5322312942368ee5f6dd848c86c026be3797dd95667f4e8c92e",
+      "source_count": 849,
+      "software_version": "0.1.0-alpha.1",
+      "manifest_sha256": "ee66911a62ff71f9b836fa50e732dd6d4fac76fdd8b2eacc84b328474672cece",
+      "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+    },
+    "train": {
+      "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-verifier-runtime-20261117\\sealed-train-source-final\\stage",
+      "stage_sha256": "745e3c87361965b83cf929ed987d55e991e5d7fe7a5a4e1beeb23aa97a491402",
+      "source_count": 848,
+      "software_version": "0.1.0-alpha.1",
+      "manifest_sha256": "9d9dd1d734c58d8d0388429cb325488f2af405414d317213c44267b64e818f78",
+      "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+    }
+  },
+  "public_commit_identity": "Codex codex@openai.com, reused per-command prior-commit identity after unset local identity refused first commit. No global settings changed.",
+  "next": "Fresh matching qualification-verifier-20261117 stock serial build; document8d2b7c5d, then original invalidated native worker/preparation/recovery and actual delivery."
+}

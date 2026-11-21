@@ -1,0 +1,24 @@
+{
+  "owner": "QA-03D",
+  "base_commit": "5c006e1b4babf0966d4595c03e64fddb39f54ffd",
+  "tested_checkpoint_sha256": "353a92ff24840cfdc3059b17505075c1b014f843b8679bea84b40ce3e74cfdf7",
+  "selection": "Codex build 25241 current. LRN-01 retains ownership. SUITE-10B awaits immutable source and helper actor/grant admission. REL-02P1E1 awaits clipping evidence. TRN-13A awaits acquisition authority. C3A remains held.",
+  "evidence": {
+    ".tmp/heartbeat-20261106T0629/synthetic-pinned/.tmp/test-checkpoints/8e711db3d557/report.json": "ab5e1f990ce71da8b5a207da1e22e109c433427b991d4c3cdb37c29167af9da1"
+  },
+  "selected": [
+    "tests/test_a_tokenizer.py",
+    "tests/test_b_unrelated.py",
+    "tests/test_c_unrun.py"
+  ],
+  "recorded": [
+    "tests/test_a_tokenizer.py"
+  ],
+  "without_result": [
+    "tests/test_b_unrelated.py",
+    "tests/test_c_unrun.py"
+  ],
+  "result": "The existing report exposes selected and recorded modules without a schema change. The guide records how to recover coverage after a stop and distinguishes reuse and interruption.",
+  "next_action": "Preserve the current report and fail-fast behavior. Production continuation and full-gate cost remain separate.",
+  "delivery": "Private QA-03D evidence and test-maintenance guidance. No runtime package applies."
+}

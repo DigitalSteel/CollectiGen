@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "roadmap_id": "LRN-01C",
+  "scope": "guarded source candidate; no root/Reader/package execution",
+  "target": "qt_app/learning_help_search.py",
+  "preimage_sha256": "4c6f1be18227ef7e08513544e1158ef3bb59b6ec6de6383a06358fd30bf631b1",
+  "candidate_sha256": "cf1fab3df60d1f1e5c90ba200dfdaf0cb7a75d3ba2b8519ab212840c5dc3cac8",
+  "patch_sha256": "be736f452e3b9bda3f14c0aee49d86cb5949c156471854d95337ac5d2c6c0964",
+  "recovery": "Exact scratch forward/inverse apply passed; shared untracked source not adopted.",
+  "source_pins": {
+    "qt_app/learning_help_search.py": "cf1fab3df60d1f1e5c90ba200dfdaf0cb7a75d3ba2b8519ab212840c5dc3cac8",
+    "core/learning_help_catalog.py": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+    "core/learning_topic_search.py": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+    "qt_app/components.py": "e904b9d93b469370974489ccc06205dbceedd53fd0d0ac1609b92a0f028a7f2a",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "tests/test_learning_help_progress_ui.py": "c5c629bedfe1094964906bc2082721abadccfec6b446057e9eb85c3c1ec09d78",
+    "tests/test_learning_help_provenance_ui.py": "b8d85a8be89f4b7ea5e71827ace3117f03587d96f3faad396269ecbf0e8c307b",
+    "tests/test_learning_help_search_ui.py": "5b3748d6cf72bc229797da60628f5e547e547b1e0cd90232867110bfba2249ae",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305"
+  }
+}

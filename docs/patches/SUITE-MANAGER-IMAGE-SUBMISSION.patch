@@ -1,0 +1,207 @@
+--- a/core/generation_execution.py
++++ b/core/generation_execution.py
+@@ -765,7 +765,7 @@
+             raise ValueError("Generation history exceeds its bounded memory view; review a specific saved job.")
+         return [self._read(path.parent.name) for path in paths]
+ 
+-    def submit(self, adapter, prepared, *, confirmed=False, listener=None):
++    def submit(self, adapter, prepared, *, confirmed=False, listener=None, check_authority=None):
+         if not confirmed:
+             raise ValueError("Explicit reviewed generation submission is required.")
+         frozen = deepcopy(prepared)
+@@ -775,6 +775,8 @@
+         frozen["fingerprint"] = fingerprint
+         if len(json.dumps(frozen, ensure_ascii=False).encode()) > 7 * 1024 * 1024:
+             raise ValueError("Prepared generation exceeds receipt limits; use neutral export.")
++        if check_authority is not None:
++            check_authority()
+         with _LOCK:
+             for existing in self.history():
+                 if existing.get("state") in {"submitting", "running", "cancelling", "outcome_unknown"} and not existing.get("server_stopped"):
+@@ -800,6 +802,9 @@
+         try:
+             options = dict(resource="gpu", key="generation:" + fingerprint,
+                            recover_on_shutdown=True, reclaim_ai_runtime=True)
++            def execute(job):
++                return self._execute(adapter, receipt, job, check_authority=check_authority)
++
+             if listener is not None:
+                 def deliver_with_retained_receipt(progress):
+                     notification = progress
+@@ -821,9 +826,9 @@
+                             # when its separate durable receipt needs recovery.
+                             notification = progress
+                     listener(notification)
+-                return self.jobs.submit_observed("Generate reviewed local image", lambda job: self._execute(adapter, receipt, job),
++                return self.jobs.submit_observed("Generate reviewed local image", execute,
+                                                 deliver_with_retained_receipt, **options)[0]
+-            return self.jobs.submit("Generate reviewed local image", lambda job: self._execute(adapter, receipt, job), **options)
++            return self.jobs.submit("Generate reviewed local image", execute, **options)
+         except Exception:
+             # A synchronous worker failure already classified its submission state.
+             current = self._read(job_id)
+@@ -838,7 +843,7 @@
+         if claim.is_file() and claim.read_text(encoding="ascii") == receipt["job_id"]:
+             claim.unlink()
+ 
+-    def _execute(self, adapter, receipt, job):
++    def _execute(self, adapter, receipt, job, *, check_authority=None):
+         submitted = False
+         started = None
+         samples, attempts, peak, last_sample = 0, 0, None, 0.0
+@@ -863,6 +868,8 @@
+             if job.cancel_requested:
+                 receipt.update(state="cancelled", proven_unsubmitted=True)
+                 self._write(receipt); self._release_claim(receipt); return receipt
++            if check_authority is not None:
++                check_authority()
+             session = adapter.revalidate(receipt["prepared"])
+             if isinstance(adapter, SwarmLocalAdapter) and adapter.resource_observation is not None:
+                 receipt["resource_observation"] = deepcopy(adapter.resource_observation)
+@@ -887,6 +894,8 @@
+                 payload["extra_metadata"]["collectigen_conditioning_kind"] = summary["kind"]
+                 payload["extra_metadata"]["collectigen_conditioning_source"] = summary["source_sha256"]
+                 payload["extra_metadata"]["collectigen_conditioning_wire"] = summary["wire_sha256"]
++            if check_authority is not None:
++                check_authority()
+             submitted = True
+             started = time.monotonic()
+             receipt["state"] = "running"; self._write(receipt)
+--- a/qt_app/generation_dialog.py
++++ b/qt_app/generation_dialog.py
+@@ -111,6 +111,7 @@
+         checked_connection=None,
+         checked_connection_provider=None,
+         review_verified_results=False,
++        checked_image_submission=False,
+         parent=None,
+     ) -> None:
+         super().__init__(parent)
+@@ -129,6 +130,8 @@
+         self.prompt_knowledge = prompt_knowledge
+         self.swarm_preset_service = swarm_preset_service
+         self.runtime_allowed = runtime_allowed
++        self._checked_image_submission = bool(checked_image_submission and checked_connection)
++        self._image_submission_allowed = runtime_allowed or self._checked_image_submission
+         self._checked_connection = checked_connection
+         self._checked_connection_provider = checked_connection_provider
+         self._review_verified_results = review_verified_results and not runtime_allowed
+@@ -205,7 +208,7 @@
+         layout = QVBoxLayout(self)
+         heading = QLabel(
+             "Review a complete request before any local generator receives it"
+-            if self.runtime_allowed else "Plan an image to save as a draft or export as a request"
++            if self._image_submission_allowed else "Plan an image to save as a draft or export as a request"
+         )
+         heading.setObjectName("sectionTitle")
+         layout.addWidget(heading)
+@@ -273,7 +276,7 @@
+         self.submit_button = QPushButton("Submit Reviewed Request")
+         self.submit_button.setProperty("primary", True); self.submit_button.clicked.connect(self.submit_reviewed)
+         buttons.addButton(self.submit_button, QDialogButtonBox.AcceptRole)
+-        self.submit_button.setVisible(self.runtime_allowed)
++        self.submit_button.setVisible(self._image_submission_allowed)
+         buttons.addButton(self.next_step_button, QDialogButtonBox.ActionRole)
+         self.more_draft_actions_button = QPushButton("More Draft Actions…")
+         self.more_draft_actions_button.setCheckable(True)
+@@ -2649,7 +2652,7 @@
+         output_blocker = self._output_followup_blocker()
+         memory_blocker = self._memory_submission_blocker()
+         input_issue, _target = self._ordinary_input_issue()
+-        self.submit_button.setEnabled(self.runtime_allowed and prepared_valid and self._seed_input_valid() and not output_blocker and not memory_blocker and not input_issue and self.safety_ack.isChecked() and not self._pending and not active and source_ready)
++        self.submit_button.setEnabled(self._image_submission_allowed and prepared_valid and self._seed_input_valid() and not output_blocker and not memory_blocker and not input_issue and self.safety_ack.isChecked() and not self._pending and not active and source_ready)
+         self.submit_button.setToolTip("Reconnect the exact source image before submitting Remix." if not source_ready else input_issue or memory_blocker)
+         idle = not self._pending and not active
+         if (getattr(self, "_memory_observation_plan_digest", None) != self.plan.digest
+@@ -2774,7 +2777,7 @@
+             "valid", self.prepared.get("request") is not None))
+             or self._next_step_tab == 1 or self.submit_button.isEnabled())
+         self.submit_button.setVisible(
+-            self.runtime_allowed and review_stage and not self._pending and not self._execution_active()
++            self._image_submission_allowed and review_stage and not self._pending and not self._execution_active()
+         )
+         self.next_step_button.setVisible(not self.submit_button.isEnabled())
+         self.more_draft_actions_button.setText(
+@@ -3228,9 +3231,10 @@
+         if not self.runtime_allowed:
+             if self._checked_connection is not None:
+                 self.workflow_context.update_context(using=using, model=self._chosen_model_summary(),
+-                    result="A prepared request for review, or a saved draft.",
+-                    readiness="Preparation only. Manager cannot submit this request.",
+-                    next_step=("Save the draft or export the request." if prepared_valid else
++                    result="A verified image saved in Manager." if self._checked_image_submission else "A prepared request or draft.",
++                    readiness="Checked local generator." if self._checked_image_submission else "Preparation only.",
++                    next_step=(("Review and submit the request." if self._checked_image_submission else
++                                "Save the draft or export the request.") if prepared_valid else
+                                "Open Readiness to check the saved generator, bind an exact model and prepare the request."))
+                 self._next_step_tab = self._readiness_tab_index
+                 return
+@@ -3659,7 +3663,7 @@
+         self.prepared = _mapping(prepared)
+         valid = bool(self.prepared and self.prepared.get("valid", self.prepared.get("request") is not None))
+         self.connection_detail.setPlainText(_plain_json(prepared))
+-        if valid and self._checked_connection is not None:
++        if valid and self._checked_connection is not None and not self._checked_image_submission:
+             self.status.setText("Request prepared for review. Manager cannot submit it.")
+         else:
+             self.status.setText("Prepared request is ready for explicit submission; GPU memory fit remains unproven. Review the memory observation in Readiness." if valid else "Preflight blocked this request. Review the reported blockers before preparing again.")
+@@ -3783,8 +3787,15 @@
+         self._sync_advanced_json_from_plan(force=True)
+         self._refresh_from_plan("Validated neutral JSON edits were applied with a new audit diff. Bind and prepare again before submitting.")
+ 
++    def _check_submission_authority(self):
++        if self._checked_connection_provider() != self._checked_connection:
++            raise ValueError("The saved generator connection changed. Reopen Generate after reviewing it.")
++
+     def submit_reviewed(self) -> None:
+-        if not self._require_generation_runtime():
++        if self._checked_image_submission:
++            if not self._require_generation_runtime(preparation=True):
++                return
++        elif not self._require_generation_runtime():
+             return
+         if self._shutdown_requested:
+             return
+@@ -3830,7 +3841,9 @@
+             if self.receipt is None:
+                 self.status.setText("Request submitted. Progress remains attached to its durable receipt.")
+             self._poll_submission()
+-        self._run("submit", lambda: service.submit(adapter, prepared, confirmed=True, listener=listener), done)
++        options = {"check_authority": self._check_submission_authority} if self._checked_image_submission else {}
++        self._run("submit", lambda: service.submit(adapter, prepared, confirmed=True, listener=listener,
++                                                   **options), done)
+ 
+     def _receive_submission_completion(self, event: object) -> None:
+         if self._closed:
+--- a/qt_app/generation_workflow.py
++++ b/qt_app/generation_workflow.py
+@@ -556,6 +556,7 @@
+             prompt_knowledge=getattr(state, "knowledge", None),
+             characters=characters, outfits=outfits, runtime_allowed=runtime_allowed,
+             checked_connection=checked_connection,
++            checked_image_submission=getattr(state, "checked_image_submission", False),
+             review_verified_results=getattr(state, "review_verified_image_results", False),
+             checked_connection_provider=provider if checked_connection is not None else None,
+             parent=host)
+--- a/suite_core/manager/window.py
++++ b/suite_core/manager/window.py
+@@ -554,9 +554,9 @@
+             self.krea_training_review_button.setVisible(not view.synthetic)
+             self.krea_training_review_button.setToolTip("Verify a selected package for manual handoff and see which checks are available.")
+             self.krea_training_review_button.clicked.connect(self.open_krea_training_review)
+-            self.generate_plan_button = compact_action(QPushButton("Plan an Image…"))
++            self.generate_plan_button = compact_action(QPushButton("Generate an Image…"))
+             self.generate_plan_button.setVisible(not view.synthetic and normal_entry_session is not None)
+-            self.generate_plan_button.setToolTip("Create or reopen an image plan. A checked connection can prepare a request for review.")
++            self.generate_plan_button.setToolTip("Create or reopen an image plan. Review and submit through your checked local generator.")
+             self.generate_plan_button.clicked.connect(self.open_generate_plan)
+             generation_actions = QHBoxLayout()
+             generation_actions.addWidget(self.generate_plan_button)
+@@ -1275,6 +1275,7 @@
+                     generation_runtime_allowed=False, video_decoder_lifetime=VideoDecoderLifetime(),
+                     checked_image_connection=self.checked_image_connection,
+                     review_verified_image_results=True,
++                    checked_image_submission=True,
+                 )
+             return self.state
+ 

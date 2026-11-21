@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-checkpoint-export-reading",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/training_checkpoint_export_dialog.py": "d2f2435b5e18e112aac5b06fc79de00a0fe412796d477d2686db942c25d9413e",
+    "tests/test_learning_checkpoint_export_completion_ui.py": "f3a64cd985559cc08afc2470c0929aec3702b6d46b9064625531bbfaec880489",
+    "core/training_checkpoint_export.py": "5cf9ac90fdfd6083a1d05e167e6fcb01dc8a149715eae4973a9c45b72b51e604",
+    "qt_app/training_workflow_controller.py": "4dd23007eb573cf3aa63833f6feaa27da37ae865945537268fad446d08fcacac",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/learning_help_search.py": "37dab1e652e3f7ec519564b345a7cb82c292235d3bff5453587267738d33f65a",
+    "tests/test_learning_checkpoint_export_outcomes_ui.py": "de0cf004f6feaeba74d57b0cc8a62a221c541b785d11d2eaaa1ec9ca21d76e52",
+    "tests/test_training_checkpoint_export_ui.py": "0be51f2e5baddbfb00963df542e3cac498c5736c43d34e05ca7478cb46dad548"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g93a2/final-captures/dark-checkpoint-reading/01_close_held.png": "4a2a12dcb87c691b5656afb84e717c2672f59a8dd6740793b8d9a3e88e84b085",
+    ".tmp/lrn-full/g93a2/final-captures/dark-checkpoint-reading/02_stop_requested.png": "a019b728e519772ed992454871bde2de556377b85927ec46d886435854b51978",
+    ".tmp/lrn-full/g93a2/final-captures/dark-checkpoint-reading/03_known_return_held.png": "ef347547999b1f461b605dca7ab5080bfcfc554a42272d9f9660d4e3524b0935",
+    ".tmp/lrn-full/g93a2/final-captures/light-checkpoint-reading/01_close_held.png": "4d53b79ea2014417621db24f2e1864b97f307ed4b1e79b6d6bd2c68d12502cc7",
+    ".tmp/lrn-full/g93a2/final-captures/light-checkpoint-reading/02_stop_requested.png": "20c5a5573d7ee7188027325ed4651fd1e609be29356b389d38e925d9cec57dfc",
+    ".tmp/lrn-full/g93a2/final-captures/light-checkpoint-reading/03_known_return_held.png": "1cf1cc736f176953ef72cff89cff27520e3c7bea0eacf925a8b2e4f835f1c268"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Reading-held Close,safe-stop request and late-known-return hold,both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g93a2/final-captures/dark-checkpoint-reading/01_close_held.png": "4a2a12dcb87c691b5656afb84e717c2672f59a8dd6740793b8d9a3e88e84b085",
+        ".tmp/lrn-full/g93a2/final-captures/dark-checkpoint-reading/02_stop_requested.png": "a019b728e519772ed992454871bde2de556377b85927ec46d886435854b51978",
+        ".tmp/lrn-full/g93a2/final-captures/dark-checkpoint-reading/03_known_return_held.png": "ef347547999b1f461b605dca7ab5080bfcfc554a42272d9f9660d4e3524b0935",
+        ".tmp/lrn-full/g93a2/final-captures/light-checkpoint-reading/01_close_held.png": "4d53b79ea2014417621db24f2e1864b97f307ed4b1e79b6d6bd2c68d12502cc7",
+        ".tmp/lrn-full/g93a2/final-captures/light-checkpoint-reading/02_stop_requested.png": "20c5a5573d7ee7188027325ed4651fd1e609be29356b389d38e925d9cec57dfc",
+        ".tmp/lrn-full/g93a2/final-captures/light-checkpoint-reading/03_known_return_held.png": "1cf1cc736f176953ef72cff89cff27520e3c7bea0eacf925a8b2e4f835f1c268"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1000x640 synthetic component within1080p",
+      "answers": {
+        "purpose": "Finish reading before checkpoint dialog Close,cancel/result or late completion.",
+        "terms": "Reading and known completed effects have separate authority;full guide remains B.",
+        "next_action": "Finish/save reading and deliberately retry intended action or Close;no reader-close continuation.",
+        "consequences": "Refusal precedes closing/cancellation/result;known acknowledgement is not discarded or replayed.",
+        "progress": "Safe-stop request retains original controlled task until terminal. Actual worker progress/drain remains C.",
+        "completion": "One dialog result only after reading settles;late refusal abandons the old Close request.",
+        "recovery": "Known export/registration remains retained when late reading blocks Close. Startup uncertainty retains task;actual recovery unqualified.",
+        "primary_action": "Close asks for safe stop while work is active;reading refusal names explicit retry.",
+        "action_placement": "Original controls and footer Close retained;only status/completion behavior changes.",
+        "action_label_outcome": "Status distinguishes reading hold from stop request and explains that closing is not undo.",
+        "action_reason": "Preserve independent note/search decisions and already returned checkpoint lineage.",
+        "secondary_distinction": "Known writer acknowledgement remains independent;no Generate/validation/evaluation is emitted automatically.",
+        "keyboard_scaling": "Reject/accept/custom done/window Close/Escape/footer button tested;source status fits both themes. Native/AT/DPI unqualified.",
+        "visual_clutter": "Original vertical operation stack still belongs to B;A2 does not accept full novice hierarchy. No new controls or decorative panels."
+      },
+      "first_run_semantics": "Step/epoch,export and registration values are synthetic;the fixture does not establish a verified real checkpoint or saved model.",
+      "verdict": "partial",
+      "confusions": [
+        "B exact guide/action hierarchy and D1 controller readiness remain incomplete;C/D actual saved/native/package/novice acceptance unqualified."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Controlled tasks only;safe-stop status/cancellation request is not actual progress or physical drain. No original worker/core producer executes. C retains real slow-work qualification.",
+  "untested_states": [
+    "D1 controller/shell shutdown when idle checkpoint reading refuses Close",
+    "B exact Help/F1/Library,intent/chooser/consumer guards and hierarchy",
+    "C actual source/worker/progress/drain/export/registry/readback/recovery;D normal stopped-run entry/native/package/AT/DPI/novice;C3A/fixtures unchanged"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g93a2/execution.json": "d4be6bed1fbfcb19ec95d4e5ee0ec5a3a8de8a1a929c6b4630cbe4c790d86871"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic reviewer",
+    "finding": "86distinct passing cases/6inspectedframes qualify A2 dialog completion and affected A1 regression only. Full checkpoint/LRN and controller shutdown remain incomplete.",
+    "report_pins": {
+      "docs/LEARNING_TRAINING_CHECKPOINT_EXPORT_PLAN.json": "40bda7975de8c6967f31a44bfb37edaf0c00614ec396cb7a1c60bfe9012dcb09"
+    },
+    "reviewed_pins_sha256": "c2dc2071ac2ea1aa028612aa95a956daed5fd315a03c59bf1345133282691620"
+  }
+}

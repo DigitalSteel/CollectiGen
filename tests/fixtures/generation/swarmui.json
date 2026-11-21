@@ -1,0 +1,56 @@
+{
+  "sui_image_params": {
+    "swarm_version": "0.9.7",
+    "prompt": "a ceramic observatory beneath a stylized night sky",
+    "negativeprompt": "text, signature",
+    "model": "sanitized_cosmos_sdxl.safetensors",
+    "modelhash": "9999aaaabbbbcccc",
+    "modelid": "model-101",
+    "modelversionid": "version-202",
+    "base_model": "SDXL 1.0",
+    "vae": "sanitized_cosmos_vae.safetensors",
+    "vaehash": "aaaabbbbccccdddd",
+    "sampler": "dpmpp_2m_sde",
+    "scheduler": "karras",
+    "seed": 424242,
+    "steps": 26,
+    "cfgscale": 5.25,
+    "width": 1024,
+    "height": 768,
+    "batchindex": 2,
+    "batchsize": 4,
+    "loras": ["ceramic_glaze", "night_shapes"],
+    "loraweights": [0.7, 0.45],
+    "lorahashes": {
+      "ceramic_glaze": "bbbbccccddddeeee",
+      "night_shapes": "ccccddddeeeeffff"
+    },
+    "embeddings": [
+      {
+        "name": "clean_negative",
+        "hash": "ddddeeeeffff0000",
+        "trigger_words": ["clean_negative"]
+      }
+    ],
+    "controlnets": [
+      {
+        "model": "sanitized_control_depth.safetensors",
+        "hash": "eeeeffff00001111",
+        "strength": 0.6,
+        "image": "asset://control/depth-map-001",
+        "preprocessor": "depth"
+      }
+    ],
+    "refinermodel": "sanitized_cosmos_refiner.safetensors",
+    "refinerhash": "ffff000011112222",
+    "refinercontrol": 0.75,
+    "upscaler": "4x-SanitizedSharp",
+    "preset": "sanitized-studio-v1",
+    "backend": "comfyui-backend",
+    "backend_workflow": "workflow-sanitized-01",
+    "extension_example": {
+      "mode": "retain-me",
+      "strength": 0.2
+    }
+  }
+}

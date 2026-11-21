@@ -1,0 +1,215 @@
+{
+  "owner": "Manager source composition under SUITE-10B",
+  "parent_inventory": {
+    "sha256": "184f635cd0406b87d925dd600bb9d66ea901445a2cf1f150b78f5f72506af70c",
+    "size_bytes": 158704
+  },
+  "candidate_inventory": {
+    "sha256": "25c39a10c1943ce7341f293ad72f1742fe1b4737e4509be9a83694137bfdc6e5",
+    "size_bytes": 158704
+  },
+  "overlay": "SUITE-MANAGER-PARITY-SOURCE-FOLLOWUP-OVERLAY.zip",
+  "overlay_pin": {
+    "sha256": "7614a5932484c8ed356d7d129750e10c2a6760a9f188968257874326973118be",
+    "size_bytes": 189429
+  },
+  "paths": {
+    "core/component_acquisition.py": {
+      "before": {
+        "sha256": "04304db96f595b6d7a1a9f62e6645c506a3ea9ae642d73b2c2efec22172b93ce",
+        "size_bytes": 21343
+      },
+      "after": {
+        "sha256": "01372f54dd759be52b27a5bd7ab69161d8a698e450c7c8141a74cab2e75eac1d",
+        "size_bytes": 21633
+      }
+    },
+    "core/generation_saved_work.py": {
+      "before": {
+        "size_bytes": 36387,
+        "sha256": "c719d8b5d6d67d06a794c830198fd8e068dbe13a737ef68e1b7bebc2deac580c"
+      },
+      "after": {
+        "sha256": "95adbfd8f4ae4d1eec00d9c5ba19b5c4185839258cb9c388016a8d699f163b5d",
+        "size_bytes": 36767
+      }
+    },
+    "core/krea_training_compatibility.py": {
+      "before": {
+        "size_bytes": 11047,
+        "sha256": "580d8e78c7fd011500c7f535fcbd9f7164bcecbe10271d4aff6f9d72feeabc73"
+      },
+      "after": {
+        "sha256": "a47a98e0b653a6767e4c2954fafabf9b3fd236dc00dc367022ed65dcf3a83e28",
+        "size_bytes": 11078
+      }
+    },
+    "core/swarm_setup_file_import.py": {
+      "before": {
+        "sha256": "acec2b5de36637cb5cbdeac911cb70e9b929b2e23e5e65b90e091597a4ce02fc",
+        "size_bytes": 36304
+      },
+      "after": {
+        "sha256": "23b2023d2d852abd67525325446c042548fbf46ddaf0bd0da8ae29df6cc92c79",
+        "size_bytes": 36290
+      }
+    },
+    "core/tag_default_package.py": {
+      "before": {
+        "sha256": "8c205b57659271b04d134bed2ac59231db2c891958effc9d4362edfe23b8e888",
+        "size_bytes": 7821
+      },
+      "after": {
+        "sha256": "a89e4decb91089715001df0ed4ec28b90fcd48e00024be57b556bf98b4939d1b",
+        "size_bytes": 7891
+      }
+    },
+    "core/training_adapter_preview.py": {
+      "before": {
+        "sha256": "3c14416e9467ca5c2331ba02cd9151ba167af5d6658d7129700db51ebbf65cd5",
+        "size_bytes": 23060
+      },
+      "after": {
+        "sha256": "00239e7bfc2c452202fd1bfd9f1ffbc6d55f545e77cbd2af0ff7a988783bef37",
+        "size_bytes": 23122
+      }
+    },
+    "core/training_package.py": {
+      "before": {
+        "sha256": "1aeab67bfde6840331e57a54f1daeb392e956546b5965d5efcb32d9bc63e478f",
+        "size_bytes": 117867
+      },
+      "after": {
+        "sha256": "c503fcf1845a1a5f150a435fc4445913b1e38e4e364a94ed067baa2fa53aed9a",
+        "size_bytes": 117847
+      }
+    },
+    "qt_app/generation_saved_work_dialog.py": {
+      "before": {
+        "sha256": "8a7ee58f8fc426ff50bbca222fb04f3303dd8b27f4255805b501ed6e21ccf664",
+        "size_bytes": 34764
+      },
+      "after": {
+        "sha256": "b2de6f836305bd1ca87125e032bf164f060cb22b363de5857e12be83d21edb4e",
+        "size_bytes": 35655
+      }
+    },
+    "qt_app/generation_workflow.py": {
+      "before": {
+        "size_bytes": 42276,
+        "sha256": "5ae02392dd41540f8610f33b1ed86368f16c7de8a2d9d3ab6563dfeecde33826"
+      },
+      "after": {
+        "sha256": "4afaa95e731ffff40a5082040532db231c3df1abbc315549c03ae256b273ae27",
+        "size_bytes": 42350
+      }
+    },
+    "release_contract.py": {
+      "before": {
+        "sha256": "a3b53668035520683e88473383fd2aaa2fa452b1cf2c7bb24083e3eab4a1c647",
+        "size_bytes": 16316
+      },
+      "after": {
+        "sha256": "aa49f93b13f6e6b2f73499805f16a071f09a1bb50b4b88cf38a687b7c7b4c86d",
+        "size_bytes": 16675
+      }
+    },
+    "suite_core/discovery/component_release_signature.py": {
+      "before": {
+        "sha256": "1a9b5d28ac4fd5d11de9637d74a191dbed82a8d63bf4dcb61317642206d532e6",
+        "size_bytes": 9361
+      },
+      "after": {
+        "sha256": "5304f6d09c3c5e37daf6362e600ecc2631d5a113a0e9dccf08d9423c61cf0207",
+        "size_bytes": 9413
+      }
+    },
+    "suite_core/manager/krea_training_review.py": {
+      "before": {
+        "size_bytes": 14199,
+        "sha256": "42df23212ef554a6048fe12fe3de1c23331ae35f694e4b99620f91131a0e2c98"
+      },
+      "after": {
+        "sha256": "485620da2fc2c7d401c2489681008ceb85d827352558efda5ccd6c87b0fb2fad",
+        "size_bytes": 14564
+      }
+    },
+    "suite_core/manager/window.py": {
+      "before": {
+        "size_bytes": 184246,
+        "sha256": "a7ff4da5b4fcc5fe3c242d5a17d171633d19106f5c581b52c71baed50eb84b95"
+      },
+      "after": {
+        "sha256": "ee51e3e6aceb5e05b43d1a6bc59b134b10ba9a5479dd7070d8760b6a7c4c7db0",
+        "size_bytes": 184976
+      }
+    },
+    "tests/test_tag_default_package.py": {
+      "before": {
+        "sha256": "3026bfb7cb28fbca87b7fc1838a48b11edb4f0aae95e60546c685685d14ce4be",
+        "size_bytes": 11265
+      },
+      "after": {
+        "sha256": "bdc7f5b9ecc1625a9de9d91688510771b84b9491807fbf291d315444d62cd096",
+        "size_bytes": 11561
+      }
+    }
+  },
+  "verification": "Replayed thirteen runtime source replacements, one existing regression test replacement and the inventory on the pinned public base. Stock inventory and privacy checks passed. No source paths added or removed.",
+  "delivery": "Local source handoff. Pending SUITE-10B admission, approved signing and authenticated rollback. No new stage, build, install, native trial or release.",
+  "boundary_readback": {
+    "unchanged_files_sha256": {
+      "suite_core/manager/frozen_entry.py": "45378a465e85cc418e4d96bed17439dabd4024cc7553c3256c7718239f945dfd",
+      "suite_core/manager/launcher_main.py": "33adf7ee200a23dd52062074697fc2a5a62c5ef611572c38308dada16d9b13e5",
+      "suite_core/manager/bootstrap_entry.py": "d9e216082c42d490124fa316f2400b6a88694200eacc8911818fd984095fa42b",
+      "suite_core/manager/owned_package_entry.py": "f903ae4b71c6da8aef50ed624b0beb433744412c86d3f046532e9143b488696e",
+      "core/manager_launch_owner.py": "ea68d64cebb4288723d65596bac2fddf50f23078a756f38cb27d0301ee6d7286",
+      "suite_core/manager/compiled_update_config.py": "540dcdcfa934187836903aaf9883d3cffa12bf1ae1c3710edb8348e1597b27da",
+      "suite_core/manager/public_release_trust.json": "ef58994610d2684cbfbb97ddb29b171d27e4d76aa51339a11a0964367a97b826",
+      "suite_core/media_organizer/MODULE_MANIFEST.json": "1a75233052d9ad4b246c6d2e3a19bb5b41642954c7b12b01f4c66942a31120db"
+    },
+    "owned_helper_production_qualified": false,
+    "manager_self_update_profile": null,
+    "organizer_training_unavailable": true,
+    "scope": "Static replayed-source boundary checks. No protected entry execution or trust change."
+  },
+  "generate_prompt_clear_followup": {
+    "public_commit": "60582e5d1b015903cc84709e492ac964f1792c62",
+    "prior_candidate_inventory": {
+      "sha256": "1acdc6cc2b0e145f7d5559b6e8e61d40dd54c8c37c2d338ed129215c7f5a3109",
+      "size_bytes": 158704
+    },
+    "scope": "One replacement updated within the existing nine-path roster. Replayed from the original pinned base; inventory, privacy and unchanged authority checks passed."
+  },
+  "draft_transfer_entry_followup": {
+    "prior_candidate_inventory": {
+      "sha256": "db0feac3011baba177283410b33c96d9d2bf781755bbadceb6e85ddd515254a6",
+      "size_bytes": 158704
+    },
+    "paths": [
+      "qt_app/generation_saved_work_dialog.py",
+      "qt_app/generation_workflow.py",
+      "suite_core/manager/window.py"
+    ],
+    "verification": "Manager Applications offscreen test exported, imported and explicitly reopened the exact draft. Imported row was selected. Original bytes preserved. Synthetic session and intercepted pickers."
+  },
+  "image_chooser_close_followup": {
+    "prior_candidate_inventory": {
+      "sha256": "1f7655fb43069bb61a25bb584fed7c5d2c2283e5280f3161c1c4db589ce79766",
+      "size_bytes": 158704
+    },
+    "verification": "The exact source passed offscreen Close holds during both transfer pickers, explicit reopen and final Close. Replayed bytes and authority pins matched. No native or installed qualification."
+  },
+  "tag_database_cancellation_followup": {
+    "prior_candidate_inventory": {
+      "sha256": "9a114cf2a968b93e5e375438457d72ef35bf2f4f3c9eac92a6bf1a6a0f955b58",
+      "size_bytes": 158704
+    },
+    "public_commit": "c6f81aa9902cbde43f960165192efe2ee17d0b76",
+    "paths": [
+      "core/tag_default_package.py",
+      "tests/test_tag_default_package.py"
+    ],
+    "verification": "Exact runtime and regression test postimages matched public readback. Twenty isolated package tests and both focused public-source cancellation cases passed. Stock inventory and privacy checks passed on replay."
+  }
+}

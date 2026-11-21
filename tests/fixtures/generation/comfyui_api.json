@@ -1,0 +1,144 @@
+{
+  "3": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sanitized_sdxl_base.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "model": ["3", 0],
+      "clip": ["3", 1],
+      "lora_name": "sanitized_architecture_lora.safetensors",
+      "strength_model": 0.7,
+      "strength_clip": 0.65
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["4", 1],
+      "text": "a modular pavilion in a quiet public plaza"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["4", 1],
+      "text": "text, watermark"
+    }
+  },
+  "7": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 2
+    }
+  },
+  "8": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": ["4", 0],
+      "positive": ["5", 0],
+      "negative": ["6", 0],
+      "latent_image": ["7", 0],
+      "seed": 13579,
+      "steps": 24,
+      "cfg": 5.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0
+    }
+  },
+  "9": {
+    "class_type": "LatentUpscale",
+    "inputs": {
+      "samples": ["8", 0],
+      "width": 1536,
+      "height": 1536,
+      "upscale_method": "nearest-exact"
+    }
+  },
+  "10": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sanitized_sdxl_refiner.safetensors"
+    }
+  },
+  "11": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": ["10", 0],
+      "positive": ["5", 0],
+      "negative": ["6", 0],
+      "latent_image": ["9", 0],
+      "seed": 13580,
+      "steps": 12,
+      "cfg": 4.0,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.3
+    }
+  },
+  "12": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "sanitized_control_depth.safetensors"
+    }
+  },
+  "13": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "asset://control/depth-map-002"
+    }
+  },
+  "14": {
+    "class_type": "ApplyControlNet",
+    "inputs": {
+      "control_net": ["12", 0],
+      "image": ["13", 0],
+      "strength": 0.55
+    }
+  },
+  "15": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "sanitized-output"
+    }
+  },
+  "16": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "sanitized_flux_unet.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "17": {
+    "class_type": "DualCLIPLoader",
+    "inputs": {
+      "clip_name1": "sanitized_clip_l.safetensors",
+      "clip_name2": "sanitized_t5xxl.safetensors",
+      "type": "flux"
+    }
+  },
+  "18": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "sanitized_flux_vae.safetensors"
+    }
+  },
+  "19": {
+    "class_type": "UpscaleModelLoader",
+    "inputs": {
+      "model_name": "4x-SanitizedSharp"
+    }
+  },
+  "99": {
+    "class_type": "SanitizedExtensionNode",
+    "inputs": {
+      "custom_mode": "retain-me"
+    }
+  }
+}

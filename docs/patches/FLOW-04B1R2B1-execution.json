@@ -1,0 +1,21 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "0a78049b6fd7e418c428ed054e2060fb15504d362088385269a4617786011c49",
+  "runner": ".tmp/flow04b1r2b1-20261028/runner.py",
+  "capture_pins": {
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed-captures/01-coordinated-wait-cancel.png": "9060b6a9fff89edb11a2a0e024f3f35262255efe8eec42adf84168fa96cd49ca",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/01-coordinated-wait-cancel.png": "1b1913f265340febd33c2146f5e518bfdcc5f2c3922df2560a4f4ce00abcfb54",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed-captures/06-coordinated-reopened.png": "a0da99df370b7df80857d066bcc6861f184c138607dd995f3e7920123619007f"
+  },
+  "result_pins": {
+    ".tmp/flow04b1r2b1-20261028/dark-reviewed.xml": "fd3167f35b833ad6aaacc00323a499618d2684a4145b01b5217687f016443014",
+    ".tmp/flow04b1r2b1-20261028/light-reviewed.xml": "ada255c8827cc3d382ab779c443e2f23053faf35e0e55c4ea9363b814fdfc2ff"
+  },
+  "tests": [
+    "tests/test_editor_refinement_observation.py::test_delayed_initial_read_paints_and_retains_cancel_close",
+    "tests/test_editor_refinement_observation.py::test_initial_read_never_reads_files_on_editor_thread",
+    "tests/test_editor_refinement_observation.py::test_failure_explicit_retry_then_original_scoped_save_reopen",
+    "tests/test_editor_refinement_observation.py::test_changed_live_binding_discards_initial_result"
+  ]
+}

@@ -1,0 +1,98 @@
+--- a/qt_app/generation_saved_work_dialog.py
++++ b/qt_app/generation_saved_work_dialog.py
+@@ -132,7 +132,7 @@
+         self.storage_root = Path(storage_root).absolute()
+         self.kind = kind
+         self.selection_only = bool(selection_only)
+-        self._setup_picker_open = False
++        self._transfer_picker_open = False
+         self._allow_setup_transfer = kind == "recipes" and allow_setup_transfer
+         self._allow_draft_transfer = kind == "drafts" and allow_draft_transfer
+         self.selected_path = None
+@@ -559,13 +559,23 @@
+             child.setWindowModality(Qt.WindowModal); child.show()
+         self._run("Read retained preset recovery", lambda cancelled: collection.pending_operations(item_id), show)
+ 
++    def _choose_transfer_path(self, picker, *args, **kwargs):
++        if self._transfer_picker_open or self._closing:
++            return ""
++        self._transfer_picker_open = True
++        try:
++            path, _ = picker(self, *args, **kwargs)
++        finally:
++            self._transfer_picker_open = False
++            if self._closing:
++                QDialog.reject(self)
++                self.background_work_finished.emit()
++        return "" if self._closing else path
++
+     def import_file(self):
+         if self._task is not None: return
+-        self._setup_picker_open = self._allow_setup_transfer
+-        try:
+-            path, _ = QFileDialog.getOpenFileName(self, "Import One Saved Item", "", "Saved JSON (*.json)")
+-        finally:
+-            self._setup_picker_open = False
++        path = self._choose_transfer_path(QFileDialog.getOpenFileName,
++            "Import One Saved Item", "", "Saved JSON (*.json)")
+         if not path: return
+         self._run("Import selected saved item",
+             lambda cancelled: import_selected_saved_work(self.storage_root, self.kind, path, cancelled=cancelled),
+@@ -624,7 +634,8 @@
+                     self.storage_root, item["path"], selected_digest=item.get("content_digest")),
+                 lambda review: self._review_setup_export(item, review))
+             return
+-        path, _ = QFileDialog.getSaveFileName(self, "Export One Saved Item", Path(item["path"]).name,
++        path = self._choose_transfer_path(QFileDialog.getSaveFileName,
++            "Export One Saved Item", Path(item["path"]).name,
+             "Saved JSON (*.json)", options=QFileDialog.DontConfirmOverwrite)
+         if not path: return
+         self._run("Export selected saved item",
+@@ -642,13 +653,9 @@
+             return
+         format = dialog.format.currentData()
+         include_prompts = dialog.include_prompts.isChecked()
+-        self._setup_picker_open = self._allow_setup_transfer
+-        try:
+-            path, _ = QFileDialog.getSaveFileName(self, "Export Reviewed Setup to a New File",
+-                Path(item["path"]).stem + ("-swarmui.json" if format == "swarmui" else ".json"),
+-                "JSON (*.json)", options=QFileDialog.DontConfirmOverwrite)
+-        finally:
+-            self._setup_picker_open = False
++        path = self._choose_transfer_path(QFileDialog.getSaveFileName, "Export Reviewed Setup to a New File",
++            Path(item["path"]).stem + ("-swarmui.json" if format == "swarmui" else ".json"),
++            "JSON (*.json)", options=QFileDialog.DontConfirmOverwrite)
+         if not path:
+             self.status.setText("Export cancelled. No export file was created.")
+             return
+@@ -668,18 +675,18 @@
+         self.status.setText("Cancellation requested; waiting for the current file read to stop.")
+ 
+     def has_active_background_work(self):
+-        return self._task is not None
++        return self._task is not None or self._transfer_picker_open
+ 
+     def request_background_shutdown(self):
+         self._closing = True
+         if self._task is not None:
+             self.cancel_loading()
+-        else:
++        elif not self._transfer_picker_open:
+             QDialog.reject(self)
+         return self.has_active_background_work()
+ 
+     def reject(self):
+-        if self._setup_picker_open:
++        if self._transfer_picker_open:
+             return
+         if self._recovery_dialog is not None: self._recovery_dialog.reject()
+         if self._task is not None:
+@@ -687,7 +694,7 @@
+         QDialog.reject(self)
+ 
+     def closeEvent(self, event):
+-        if self._setup_picker_open:
++        if self._transfer_picker_open:
+             event.ignore()
+             return
+         if self._task is not None:

@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_family_species_second_pass_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-18T23:30:00+00:00",
+  "research_source": {
+    "name": "Reviewed Species reassessment using maintained creature, species, technology, and attire references",
+    "version": "reviewed 2026-08-18",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/howto%3Atag_checklist",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages and reviewed generation-oriented semantic analysis"
+  },
+  "selection": {
+    "description": "Second-pass reassessment of the complete direct Species neighborhood after note coverage and real-animal expansion. Four organizational children separate humanoid or hybrid peoples, whole fantasy creatures, spirits or undead, and artificial beings without treating category membership as an image fact. Deprecated routers, a body-design archetype, and a mythic role leave Species; nine historical existence candidates receive exact dispositions; and imported alias pollution is corrected where it would collapse anatomy, clothing, meme, or Pokemon subtype evidence into a broader identity.",
+    "effective_tag_count": 14027,
+    "effective_family_count": 152,
+    "category_additions": [
+      "humanoid_species", "fantasy_creature", "spirit_undead", "artificial_being"
+    ],
+    "source_family_cohorts": [
+      "km04_semantic_family_species_001",
+      "km04_semantic_family_animal_001",
+      "km04_high_observation_uncategorized_001",
+      "km04_high_observation_uncategorized_005",
+      "km04_high_observation_uncategorized_007",
+      "km04_high_observation_uncategorized_010",
+      "km04_high_observation_uncategorized_011",
+      "km04_high_observation_uncategorized_012",
+      "km04_high_observation_uncategorized_013",
+      "km04_high_observation_uncategorized_015",
+      "km04_high_observation_uncategorized_022",
+      "km04_high_observation_uncategorized_024",
+      "km04_high_observation_uncategorized_025",
+      "km04_high_observation_uncategorized_027",
+      "km04_high_observation_uncategorized_028",
+      "km04_high_observation_uncategorized_029",
+      "km04_high_observation_uncategorized_031",
+      "km04_high_observation_uncategorized_032",
+      "km04_high_observation_uncategorized_033",
+      "km04_high_observation_uncategorized_034",
+      "km04_high_observation_uncategorized_035",
+      "km04_high_observation_uncategorized_036",
+      "km04_high_observation_uncategorized_037",
+      "km04_semantic_family_remaining_noncharacter_second_pass_001"
+    ],
+    "reorganized_tags": {
+      "artificial_being": [
+        "android", "cyborg", "humanoid robot", "non-humanoid robot", "robot girl"
+      ],
+      "fantasy_creature": [
+        "blob", "creature", "digimon (creature)", "dragon", "eastern dragon",
+        "demon", "eldritch abomination", "elemental (creature)", "fairy", "fenghuang",
+        "fire elemental", "kaiju", "kappa", "karakasa obake", "kitsune",
+        "kyuubi", "mega pokemon", "monster", "nekomata", "pegasus", "phoenix",
+        "pikmin (creature)", "pokemon (creature)", "slime (creature)",
+        "sukusuku hakutaku", "traditional youkai", "unicorn", "water elemental",
+        "western dragon", "winged unicorn", "witch (madoka magica)",
+        "youkai (youkai watch)", "yukkuri shiteitte ne"
+      ],
+      "spirit_undead": [
+        "ghost", "hitodama", "jiangshi", "mummy", "shikigami", "undead",
+        "vampire", "zombie"
+      ],
+      "humanoid_species": [
+        "abyssal ship", "alien", "angel", "arachne", "arthropod boy",
+        "arthropod girl", "au ra", "bat girl", "bear boy", "bear girl",
+        "bee girl", "bird boy", "bird girl", "blue oni", "cat boy", "cat girl",
+        "centaur", "centauroid", "chipmunk girl", "dark elf", "deer girl",
+        "demon boy", "demon girl", "dog boy", "dog girl", "draph",
+        "dragon boy", "dragon girl", "dwarf", "elezen", "elf", "elvaan",
+        "erune", "female goblin", "fish boy", "fish girl", "fox boy", "fox girl",
+        "frog girl", "gerudo", "goat girl", "goblin", "harpy", "harvin",
+        "horse boy", "horse girl", "hume", "hyena girl", "hyur", "inkling",
+        "inkling boy", "inkling girl", "lalafell", "lamia", "leopard girl",
+        "lion boy", "lion girl", "merfolk", "mermaid", "merman", "minotaur",
+        "miqo'te", "mithra (ff11)", "monkey boy", "monster boy", "monster girl",
+        "moth girl", "mouse boy", "mouse girl", "octoling", "octoling boy",
+        "octoling girl", "oni", "orc", "panther boy", "plant girl", "rabbit boy",
+        "rabbit girl", "raccoon girl", "red oni", "reptile girl", "scylla",
+        "shark boy", "shark girl", "sheep girl", "sheikah", "slime boy",
+        "slime girl", "spider girl", "squirrel girl", "taur", "tengu",
+        "tiger boy", "tiger girl", "viera", "weasel girl", "werewolf",
+        "wolf boy", "wolf girl", "yordle", "zora"
+      ]
+    },
+    "root_species_compatibility": ["tanuki"],
+    "moved_out_of_species": {
+      "anthropomorphic": ["chibikemo"],
+      "subject_role": ["valkyrie"],
+      "uncategorized": ["fairy (sao)", "octarian"]
+    },
+    "alias_corrections": [
+      {"alias":"bunnygirl","from":"rabbit girl","reason":"The unspaced generation token is ambiguous between intrinsic rabbit-person anatomy and the bunny-suit archetype; it must return to review rather than normalize automatically."},
+      {"alias":"ライオン耳","from":"lion girl","to":"lion ears","reason":"The exact Japanese anatomy term belongs to the existing lion-ears Tag rather than the complete lion-person identity."},
+      {"alias":"マーこれかわいい","from":"mermaid","reason":"This is a Pixiv reaction or appreciation tag that merely co-occurs with mermaid art."},
+      {"alias":"ロールミー","from":"lamia","reason":"This is a separate lamia-related meme or phrase, not another name for the species."},
+      {"alias":"ウマ娘ゆっくりダービー","from":"yukkuri shiteitte ne","reason":"This is a source-specific parody phrase, not the broad meme-creature identity."},
+      {"alias":"Pokemon subset labels","from":"pokemon (creature)","reason":"Legendary, starter, partner, unevolved, Eeveelution, mythical, and Water-type labels are narrower Pokemon evidence, not alternate names of the broad creature identity."}
+    ],
+    "missing_tag_additions": [],
+    "existence_review_candidates": ["fairy (sao)", "octarian"],
+    "retirement_candidates": [
+      "asian", "human", "kemonomimi", "spirit", "white tiger girl",
+      "fairy (sao)", "octarian"
+    ],
+    "deliberately_unshipped": [
+      "griffin", "hydra", "cerberus", "chimera", "golem", "living armor",
+      "lich", "wraith", "ogre", "troll", "kobold", "dryad", "satyr", "naga"
+    ],
+    "existence_dispositions": [
+      {"candidate":"asian","action":"retire_candidate","reason":"The broad regional label is ambiguous, unsafe to infer from appearance, and superseded by precise reviewed ethnicity, nationality, culture, and setting evidence."},
+      {"candidate":"devil","action":"already_present","target":"devil","reason":"The live compatibility identity remains preserved while its already-recorded recoverable merge candidate with demon is reviewed; no new semantic concept is needed."},
+      {"candidate":"devil girl","action":"already_present","target":"devil girl","reason":"The live source-less compatibility identity remains preserved while its already-recorded recoverable merge candidate with demon girl is reviewed."},
+      {"candidate":"human","action":"retire_candidate","reason":"Ordinary human appearance is an unmarked default and the broad label adds little visual or training information; setting-specific human peoples remain exact identities."},
+      {"candidate":"kemonomimi","action":"retire_candidate","reason":"The imported word ambiguously mixes animal anatomy, animal-person identity, and temporary transformation; exact ears, tails, species, or kemonomimi mode preserve usable evidence."},
+      {"candidate":"spirit","action":"retire_candidate","reason":"The broad word conflates ghosts, souls, familiars, traditional beings, aura, energy, and magic, so it cannot support reliable identification or training output."},
+      {"candidate":"white tiger girl","action":"retire_candidate","reason":"The source-less compound is safely represented by tiger girl plus separately confirmed white fur or exact anatomy and should not manufacture those facts as one opaque identity."},
+      {"candidate":"fairy (sao)","action":"retire_candidate","reason":"The deprecated broad ALfheim router conflates several setting-specific peoples and visible fairy traits; exact race, source, wings, or broader fairy identity should be reviewed separately."},
+      {"candidate":"octarian","action":"retire_candidate","reason":"The deprecated Splatoon biological-order router spans distinct enemies and Octolings, making it too broad for exact image identification or training output."}
+    ]
+  },
+  "decisions": [],
+  "relationships": [
+    {"kind":"specificity","source":"slime boy","targets":["monster boy"],"reason":"A slime boy is the slime-bodied specialization of the broader monster-boy body-plan class."},
+    {"kind":"specificity","source":"slime girl","targets":["monster girl"],"reason":"A slime girl is the slime-bodied specialization of the broader monster-girl body-plan class."},
+    {"kind":"specificity","source":"kyuubi","targets":["kitsune"],"reason":"Kyuubi is the exact nine-tailed specialization of the broader multi-tailed kitsune identity."},
+    {"kind":"entailment","source":"kyuubi","targets":["multiple tails"],"reason":"A reviewed nine-tailed fox identity necessarily has multiple tails."}
+  ],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject":"shikigami","field":"Automation","candidates":["spirit","ghost","doll","onmyouji"],"reason":"A summoned Onmyoudo entity must not revive the ambiguous spirit router, substitute a deceased ghost, guarantee a paper-doll form, or establish its summoner."},
+    {"subject":"chibikemo","field":"Automation","candidates":["chibi","furry","creature","mascot"],"reason":"The Japanese anthropomorphic design archetype does not detach broad proportions, furry identity, creature class, or mascot role as independently confirmed facts."},
+    {"subject":"tanuki","field":"Automation","candidates":["raccoon dog","raccoon girl","kitsune","traditional youkai"],"reason":"The retained cross-boundary Japanese identity cannot choose a real animal, humanoid form, neighboring fox spirit, or generic folklore class without image or source context."},
+    {"subject":"rabbit girl","field":"Automation","candidates":["playboy bunny","rabbit ears","rabbit tail","rabbit"],"reason":"Intrinsic rabbit-person identity must not be confused with the bunny uniform or detach every possible anatomical component and ordinary animal subject."},
+    {"subject":"lion girl","field":"Automation","candidates":["lion ears","lion tail","lion","furry female"],"reason":"Lion-person identity can be established by different traits and does not guarantee one exact anatomy, an ordinary lion, or a fully anthropomorphic body."},
+    {"subject":"fairy (sao)","field":"Automation","candidates":["fairy","fairy wings","elf","sword art online"],"reason":"The deprecated franchise router cannot safely choose visible anatomy, a broader mythical identity, or source from one imported label."},
+    {"subject":"octarian","field":"Automation","candidates":["octoling","octopus","squid"],"reason":"The deprecated biological-order router cannot safely choose one exact Splatoon species or a real animal identity."},
+    {"subject":"demon boy","field":"Broader Tag","candidates":["demon"],"reason":"The reviewed demon identity is reserved for visibly non-human creatures, while demon boy is a human-shaped demonic character; keep the distinct identities separate."},
+    {"subject":"demon girl","field":"Broader Tag","candidates":["demon"],"reason":"The reviewed demon identity is reserved for visibly non-human creatures, while demon girl is a human-shaped demonic character; keep the distinct identities separate."}
+  ],
+  "identity_reviews": [
+    {"tags":["rabbit girl","playboy bunny"],"decision":"keep_separate","reason":"Rabbit girl requires intrinsic rabbit anatomy; Playboy bunny is a removable costume archetype with fake ears and tail."},
+    {"tags":["lion girl","lion ears"],"decision":"keep_separate","reason":"A complete lion-person identity and one visible anatomical feature are independently useful facts, not aliases."},
+    {"tags":["shikigami","spirit"],"decision":"keep_separate","reason":"Shikigami is a specific summoned Onmyoudo entity; spirit is an ambiguous compatibility word scheduled for retirement review."},
+    {"tags":["octarian","octoling"],"decision":"keep_separate","reason":"Deprecated Octarian order-level evidence can include non-Octoling enemies, while Octoling is one exact playable species identity."},
+    {"tags":["slime (creature)","slime girl"],"decision":"keep_separate","reason":"A whole gelatinous creature and a feminine humanoid slime body are distinct silhouettes and generation targets."},
+    {"tags":["slime (creature)","slime boy"],"decision":"keep_separate","reason":"A whole gelatinous creature and a masculine humanoid slime body are distinct silhouettes and generation targets."}
+  ]
+}

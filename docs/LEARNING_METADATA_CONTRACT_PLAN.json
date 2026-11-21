@@ -1,0 +1,53 @@
+{
+  "item": "LRN-01H10",
+  "parent": "LRN-01H",
+  "phase": "Plan frozen before implementation",
+  "date": "2026-10-31",
+  "base": "59d2187a8d5a81e52313b994b5f0a3e997ad6f3e",
+  "child": "LRN-01H10A",
+  "routing": "Single coordinator;no delegation",
+  "baseline": "Reuse G65 metadata.xml and direct pre-G65 counterexamples. Current owners clean,HEAD exact. Do not rerun unchanged baseline.",
+  "reuse": "Existing finite SOURCE_BOUNDARY_VARIANTS and stock ast lexical declarations;codebase_map confirms lexical owner pattern but intentionally supports only class/functions,so do not change global map resolver.",
+  "gap": "Three post-H8 guides place source date in exact heading and qualify native/package and their own authority in paragraph;record those exact forms,do not rewrite valid guide prose. WD_SETUP_PRESETS is an explicit module constant assignment,not a function.",
+  "scope": "Two existing files only:tests/test_learning_bundled_topics.py and docs/LEARNING_BOUNDARY_VARIANTS.json,plus owned docs. Extend finite forms with explicit date_location=heading for3exact guides;keep prior10records and frozen H8 history exact. Extend final lexical symbol lookup only for direct uppercase Name Assign/valued AnnAssign constants at module/class scope,requiring one unambiguous binding. Existing methods/classes remain supported.",
+  "criteria": [
+    "All78authorship/qualification and exactsource refs pass against current unchanged corpus",
+    "Positive/negative date/native/package/qualification/authority/placement/metadata cases for all13finite forms",
+    "Added heading date cannot bypass metadata/date/placement guard;old10records exact",
+    "Constants accept directmodule/class/chained/valuedannotation names;reject imported,comment/string,wrongowner,missing,duplicate,annotationonly,attribute/tuple assignment,functionlocal,intermediateconstant,invaliddottednames",
+    "All application,78topicobjects,71contextbindings,cohortrevision60,snapshot and unrelated sources byteexact",
+    "Full owned diff and documentation audit pass;narrow local source/test commit;actual LRN/native/package/novice acceptance stays open"
+  ],
+  "change_to_check_map": {
+    "owned": [
+      "tests/test_learning_bundled_topics.py",
+      "docs/LEARNING_BOUNDARY_VARIANTS.json"
+    ],
+    "consumers": "Entire bundled-topic contract module;no runtime consumer or UI rendering change",
+    "selected": "One affected module run after implementation,not fullsuite. Existing3guide positive/negative branches and new resolver cases;documentation audit/diff. Reuse G65 UI/recovery unchanged.",
+    "triggers": "No UI/worker/core/package/entrypoint/testlocation change,so no new screenshots,maprewrite,app tests,sourcecopy recovery or deployment"
+  },
+  "source_pins": {
+    "resources/learning/bundled_topics.json": "b421daa25ea1fbf39383c964302621e8272f85923c54daeb97455446403a2b5a",
+    "qt_app/help_content.py": "22756ff6069f04449019ba9433e16acc21ebb80b652ac9ac6710a92b17c9cbc0",
+    "qt_app/learning_help_search.py": "481f185875bb309d1dd59b80e971088279b8e942aaff0e7c73ff4dfcd24e9656",
+    "qt_app/model_usage_dialog.py": "8517e560ede2973dec223cc483e434c07598a0d90e50e347914909d2748ca6cb",
+    "qt_app/model_workflow_guidance_dialog.py": "0e8cdc42c5417cf8608767868e00f143241a8e78bf324529f9789c42f7061e29",
+    "qt_app/model_companion_readiness_dialog.py": "43ed1c7ba6e46035875db4aed4ade6c61030d3b5023df62a49dc8023e013447d",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "841cec504052172e4a743362f35861d83cc1e7c6610992c27a616287cf7d33b4",
+    "core/dependencies.py": "ebf3fbfdc1c92842225bee4a85f708286162a92e8bbeafd315865e918bdacd6e",
+    "tools/codebase_map.py": "cce1dfb843f010114a4f2029f1cdc590b03f71512f2813a0d5a50abdf287ddf8"
+  },
+  "product_fit": "Keep shipped offline guide qualification trustworthy without altering guidance,notes,import decisions or model authority.",
+  "limits": "Source-test reconciliation only;not independent editorial/novice/native/package or actual model execution qualification. C3A/fixtures/G16/G31 and composition/release holds unchanged.",
+  "scope_extension_after_first_run": {
+    "evidence": ".tmp/lrn-full/h10/focused.xml:196pass/1fail;all remaining refs inspected once,only one comma-separated five-class group unresolved",
+    "boundary": "Same H10A exact-source-reference outcome. Preserve strict single-symbol helper;expand comma-delimited group only in source-reference test and require every explicit member. No permissive any-member fallback or corpus changes.",
+    "checks": "Rerun failed reference test and new grouped-reference positive/negative tests only. Retain196passing cases;AST proof other test functions unchanged.",
+    "source_pin": {
+      "qt_app/training_candidate_plan_dialog.py": "2ec6beefb1f15a2b4f46fb71c55459a0fb81b8504bc17ebdc8b91e08b7d0ff35"
+    },
+    "timing": "Recorded after applying the reference-test edit and before its corrected rerun;focused-test.py is postextension,not an initial-run source capture."
+  }
+}

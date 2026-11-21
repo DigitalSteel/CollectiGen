@@ -1,0 +1,687 @@
+{
+  "schema_version": 1,
+  "journey_id": "recycle-reading-custody",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/recycle_bin_dialog.py": "d3c9a7abce9df5350166d9d01331caf0e7e186239ada4d675ef7e337cb41ce3c",
+    "tests/test_learning_recycle_intents_ui.py": "8f42d6017f51bf1947c4058dafa5ddd6293ec715f5a8b99df19ffab71b37c162",
+    "core/recycle_bin.py": "4d188f14d4fdd054f98b9a98923e6e0bded503d5bf17134a63dc6f45f6b8a1a0",
+    "core/history_recycle_support.py": "b3a7d5c3dc67c8360e37c05b25506b90536615caec1bce2c67f7594416641856",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/history_workflow.py": "b64c02dea57ba879f02d04cc6e9622f7b5c38f37482f0cbbbc9247acae24a162",
+    "tests/test_recycle_bin_ui.py": "483b515bec3e0fa754f27145f1914740026e9c4cffa156d82bd7287461eecb2e",
+    "tests/test_recycle_history_ui.py": "1a61b00a684dedb7c9152ee96748289ddc956fa5ce0b0bdea441c3836433e171",
+    "tests/test_learning_recycle_purge_receipt_ui.py": "32a8fa5ba14e7e99acfd753fa53500d8dd40a0759eabb8b709f7d43a51a1153c",
+    "tests/test_learning_recycle_task_custody_ui.py": "6732c1a61a01ce4c41e69c5dd26ef1dbd36270821910370a71441be1a58053d1"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g101a2-intents/captures-final/recycle-intents/dark_01_reading_hold.png": "a1140449f8d2ac7125650b33e70f68784e32157a485eb4bafc52058057e4def2",
+    ".tmp/lrn-full/g101a2-intents/captures-final/recycle-intents/dark_02_explicit_review.png": "a1140449f8d2ac7125650b33e70f68784e32157a485eb4bafc52058057e4def2",
+    ".tmp/lrn-full/g101a2-intents/captures-final/recycle-intents/light_01_reading_hold.png": "7b38ffdde5beeb9b2e7d6822942d83d7fe00cd6034901c81b9d7c4475a725b5c",
+    ".tmp/lrn-full/g101a2-intents/captures-final/recycle-intents/light_02_explicit_review.png": "7b38ffdde5beeb9b2e7d6822942d83d7fe00cd6034901c81b9d7c4475a725b5c",
+    ".tmp/lrn-full/g101a2-intents/connected-final.xml": "d0edf10ccc0f24487bdf2f356a96c0ffbeb27984700ea578eec74dacff7a38ef",
+    ".tmp/lrn-full/g101a2-intents/record-load.xml": "b4eb20c58cf4a6d33a0945e16dab0e547c30c8c757672e6c244f6785a57bff5a",
+    ".tmp/lrn-full/g101a2-intents/history-final.xml": "8931296d9bc97e0ed9f2d4656cdf76df7215d110ae5b9390326d2bf21470a39a",
+    ".tmp/lrn-full/g101a2-intents/history-corrected.xml": "9e2cfa655761dc61683e6b63cf805b3d5b7ebd7c8322dca3a03f45e125018b4e",
+    ".tmp/lrn-full/g101a2-intents/intents.xml": "9333f5ff8c372846e41584eabcae6173117a966aed204d18529fe7923f12b2b4",
+    ".tmp/lrn-full/g101a2-intents/result-ledger.json": "481c7728e3aec69bc8de5e59535b5b988a19814ed4d750fe61526d2354ea0e49",
+    ".tmp/lrn-full/g101a2-intents/captures-final/recycle-intents/geometry.jsonl": "7f5edd4ac7d834f53cf2bad8be07b313ab8a356043b92dd2504d03a182825d1b"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Independent-reading hold and fake deliberate retry,light/dark",
+      "capture_pins": {
+        ".tmp/lrn-full/g101a2-intents/captures-final/recycle-intents/dark_01_reading_hold.png": "a1140449f8d2ac7125650b33e70f68784e32157a485eb4bafc52058057e4def2",
+        ".tmp/lrn-full/g101a2-intents/captures-final/recycle-intents/dark_02_explicit_review.png": "a1140449f8d2ac7125650b33e70f68784e32157a485eb4bafc52058057e4def2",
+        ".tmp/lrn-full/g101a2-intents/captures-final/recycle-intents/light_01_reading_hold.png": "7b38ffdde5beeb9b2e7d6822942d83d7fe00cd6034901c81b9d7c4475a725b5c",
+        ".tmp/lrn-full/g101a2-intents/captures-final/recycle-intents/light_02_explicit_review.png": "7b38ffdde5beeb9b2e7d6822942d83d7fe00cd6034901c81b9d7c4475a725b5c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1180x760 within1080p,light/dark",
+      "answers": {
+        "purpose": "Keep reading and original Recycle request decisions separate.",
+        "scope": "Empty synthetic table;fake selected record and controlled review spy. No real file operation.",
+        "terms": "Reading hold means no deferred action. Finish or save reading,then deliberately choose again.",
+        "next_action": "Finish/save independent reading,then explicit retry;closing reading alone never dispatches.",
+        "consequences": "Changed source,selection,settings or new reading abandon original intent;child-saved settings are preserved.",
+        "progress": "No new slow worker phase introduced. Prior task/partial-return evidence reused;physical drain remains unqualified.",
+        "completion": "138 controlled cases qualify A2 source guards only;fake retry spy is not visible completed operation.",
+        "recovery": "Original History outcomes retained on late/source/reading failure;duplicates do not replay;fresh explicit handoff required.",
+        "primary_action": "Finish reading first;A3 must qualify actual populated selection,review and original evidence routes.",
+        "action_placement": "Existing Recycle tabs,search,table and fixed footer retained;no new button pile.",
+        "action_label_outcome": "Footer states no replay and deliberate retry. Close remains visible;operation result not claimed.",
+        "action_reason": "Protect original consent and notes while the parent request becomes stale.",
+        "secondary_distinction": "Restore/route/purge remain original commands and services;further destructive work stays held when receipt is uncertain.",
+        "keyboard_scaling": "Native Qt line-edit gesture consumption controlled;4 frames at1180x760. AT/DPI/native menu not qualified.",
+        "visual_clutter": "Existing mature recovery table/footer placement reused;no geometry issues. Empty-table fake selection makes Restore enabled in capture;not actual novice hierarchy evidence."
+      },
+      "first_run_semantics": "No earlier action implied;footer explicitly asks for a fresh choice. Retry frames are pixel-identical because review is a spy.",
+      "verdict": "partial",
+      "confusions": [
+        "Exact guidance,original viewer and populated real-entry visible workflow remain A3;actual/native/novice B unqualified."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "No new slow phase;original controlled task lifecycle evidence reused. Actual physical drain and native timings remain held.",
+  "untested_states": [
+    "A3 exact Help/F1/offline article and original-evidence inspection;real-entry visible-control connected source review including independent note Save/return.",
+    "B actual/native/package/physical drain/AT/DPI/novice qualification remains held. No actual reset,purge,restore,route,orphan audit,Root/Reader,C3A,retained fixture or Local Only access."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/component heuristic reviewer",
+    "finding": "A2 bounded source guards verified;journey remains partial until A3/B. Four inspected frames do not establish visible dispatch/completion.",
+    "report_pins": {
+      "docs/LEARNING_RECYCLE_READING_PLAN.json": "9fbd4b907da01e7322bea131537583b2c93c93a4d093e56858ef0493e783a2c0"
+    },
+    "reviewed_pins_sha256": "c253523c165e0969e4f2732be24b2fc2929976bf6569eeb6cd9c276e70acfed1"
+  },
+  "retained_evidence": {
+    "distinct_cases": 138,
+    "intent_cases": 66,
+    "prior_custody_cases": 50,
+    "prior_purge_cases": 22,
+    "latest_verdicts": {
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-refresh_records]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-restore_selected]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-route_selected_ingest]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-route_selected_library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-purge_selected]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-audit_managed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-audit_folder]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-recycle_selected_orphans]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-focus]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-show_all_records]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-record-page]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-audit-page]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-refresh_records]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-restore_selected]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-route_selected_ingest]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-route_selected_library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-purge_selected]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-audit_managed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-audit_folder]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-recycle_selected_orphans]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-focus]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-show_all_records]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-record-page]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-audit-page]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_change_during_reader_close_abandons_before_record_or_picker[source]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_change_during_reader_close_abandons_before_record_or_picker[selection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_change_during_reader_close_abandons_before_record_or_picker[profiles]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_change_during_reader_close_abandons_before_record_or_picker[picker]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_change_during_reader_close_abandons_before_record_or_picker[consent]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_confirmed_purge_never_dispatches_after_modal_context_change[selection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_confirmed_purge_never_dispatches_after_modal_context_change[profiles]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_confirmed_purge_never_dispatches_after_modal_context_change[source]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_confirmed_purge_never_dispatches_after_modal_context_change[new-reader]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_confirmed_purge_never_dispatches_after_modal_context_change[hidden-reader]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[selection-folder]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[selection-library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[profiles-folder]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[profiles-library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[source-folder]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[source-library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[new-reader-folder]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[new-reader-library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[error-folder]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[error-library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_unchanged_library_picker_and_audit_scope_have_explicit_single_dispatch": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reentrant_picker_cannot_close_or_start_another_action": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_record_reader_source_change_stops_before_next_record": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_abandoned_filter_timer_never_replays_after_reading": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_native_filter_gesture_is_consumed_and_fresh_input_works": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_focus_and_paging_preserve_exact_controlled_scope": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_owned_history_return_is_retained_without_foreign_adoption[none]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_owned_history_return_is_retained_without_foreign_adoption[source]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_owned_history_return_is_retained_without_foreign_adoption[profiles]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_owned_history_return_is_retained_without_foreign_adoption[reading]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_owned_history_return_is_retained_without_foreign_adoption[closed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_history_busy_return_can_enable_parent_after_owned_selection_changes": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_history_duplicate_cannot_replay_abandoned_or_completed_adoption": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_history_factory_return_cannot_adopt_changed_parent[source]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_history_factory_return_cannot_adopt_changed_parent[reading]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_history_display_source_change_keeps_original_evidence_and_status": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_existing_confirmation_defaults_stay_cancel[exact]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_existing_confirmation_defaults_stay_cancel[route]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_visible_reading_hold_scope_drift_and_explicit_retry[light]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_visible_reading_hold_scope_drift_and_explicit_retry[dark]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_actual_return_and_duplicate_terminal_custody[complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_actual_return_and_duplicate_terminal_custody[failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_actual_return_and_duplicate_terminal_custody[cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_uncaptured_signal_never_invents_result_or_allows_work_replay": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_source_replacement_cannot_adopt_or_cleanup_foreign_owner[state]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_source_replacement_cannot_adopt_or_cleanup_foreign_owner[settings]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_source_replacement_cannot_adopt_or_cleanup_foreign_owner[service]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_source_replacement_cannot_adopt_or_cleanup_foreign_owner[pool]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_original_progress_and_cancel_callbacks_survive_rebinding": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_unknown_pool_start_remains_owned_until_original_terminal": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningLibraryOwner-reject]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningLibraryOwner-accept]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningLibraryOwner-other]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningLibraryOwner-close]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningLibraryOwner-escape]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningSearchOwner-reject]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningSearchOwner-accept]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningSearchOwner-other]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningSearchOwner-close]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningSearchOwner-escape]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_every_result_waits_original_task_and_delivers_once[reject]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_every_result_waits_original_task_and_delivers_once[accept]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_every_result_waits_original_task_and_delivers_once[other]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_every_result_waits_original_task_and_delivers_once[close]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_every_result_waits_original_task_and_delivers_once[escape]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_new_reader_abandons_pending_return_even_if_already_closed[False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_new_reader_abandons_pending_return_even_if_already_closed[True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_terminal_during_reading_retains_result_without_running_callback": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_bookkeeping_failure_never_retries_or_clears_retained_return": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_write_receipts_precede_next_progress_and_survive_terminal[failed-restore]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_write_receipts_precede_next_progress_and_survive_terminal[failed-ingest]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_write_receipts_precede_next_progress_and_survive_terminal[failed-library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_write_receipts_precede_next_progress_and_survive_terminal[failed-orphan]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_write_receipts_precede_next_progress_and_survive_terminal[cancelled-restore]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_write_receipts_precede_next_progress_and_survive_terminal[cancelled-ingest]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_write_receipts_precede_next_progress_and_survive_terminal[cancelled-library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_write_receipts_precede_next_progress_and_survive_terminal[cancelled-orphan]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_invalid_item_return_stops_remaining_batch_and_retains_raw": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reentrant_reader_close_cannot_start_new_operation_or_return": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_source_change_during_admission_finishes_original_without_dispatch": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_old_terminal_cleanup_does_not_clear_legitimate_followup_task": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_record_snapshot_is_independent_of_original_mutation": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_queued_core_method_cannot_be_rebound[restore]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_queued_core_method_cannot_be_rebound[ingest]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_queued_core_method_cannot_be_rebound[library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_queued_core_method_cannot_be_rebound[orphan]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_terminal_inside_reading_settlement_never_replays_completion": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_owner_cancel_notification_failure_still_stops_original_task_once": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_visible_partial_return_and_uncertain_launch[light]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_visible_partial_return_and_uncertain_launch[dark]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_actual_return_precedes_progress_and_projection_and_survives_mutation": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_post_return_progress_error_retains_receipt_and_holds_further_delete[failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_post_return_progress_error_retains_receipt_and_holds_further_delete[cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_invalid_returns_are_retained_without_false_acknowledgement[wrong-type]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_invalid_returns_are_retained_without_false_acknowledgement[list]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_invalid_returns_are_retained_without_false_acknowledgement[partial]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_invalid_returns_are_retained_without_false_acknowledgement[foreign]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_invalid_returns_are_retained_without_false_acknowledgement[status]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_invalid_returns_are_retained_without_false_acknowledgement[operation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_invalid_returns_are_retained_without_false_acknowledgement[mixed-operation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_captured_original_service_cannot_be_redirected_before_work": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_admission_callback_cannot_replace_the_original_apply_method": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_error_without_return_does_not_infer_any_deleted_item[before-progress]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_error_without_return_does_not_infer_any_deleted_item[service]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_forged_completion_cannot_manufacture_receipt_or_allow_later_replay": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_following_display_failure_keeps_checked_receipt": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_old_completion_cannot_clear_a_different_owned_task": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_old_receipt_does_not_replace_a_later_nonpurge_failure": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_permanent_delete_menu_matches_receipt_hold[False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_permanent_delete_menu_matches_receipt_hold[True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_visible_retained_fake_receipt_after_progress_failure[light]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_visible_retained_fake_receipt_after_progress_failure[dark]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reader_opened_by_record_load_stops_following_read_and_publication[page]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/record-load.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reader_opened_by_record_load_stops_following_read_and_publication[validate_root]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a2-intents/record-load.xml"
+      }
+    },
+    "reuse": "136 connected cases passed before final two record-load reading guards. Two targeted cases cover that exact additive branch;unchanged task/purge/corpus evidence carried forward. No full-suite or native qualification.",
+    "retained_failures": "intents.xml:58 fixture setup errors,fixed missing fixture import. history-final.xml:1 failed expectation that an abandoned origin could revive after closing new reading;corrected to require fresh handoff. history-corrected.xml:12 pass. Retain all evidence;no blind retries."
+  },
+  "change_to_check_map": "Complete existing G101A2,not a new child. Reuse verified stock task/raw/typed receipts,Close and original bookkeeping. Add stock reading + frozen source/selection/config/callback intent before any public read,preview,picker,consent,history handoff or view mutation. Guard modal return/source/new readers and reentrancy;native mutable gesture consumes old gesture,passive scroll/F1 remains available. Timers cannot replay abandoned filters;source/notes never reset. Retain owned History returns before presentation and prevent foreign source/late callback adoption. Existing private Core parameters/confirmation widgets remain canonical. No actual service/purge/restore/route/orphan/audit/native menu/Root/Reader/reset/C3A/fixtures/LocalOnly. Controlled spies and fake dialogs/menu/history only;reuse custody and prior content evidence;current focus light/dark intent states. A3 exactHelp/guide/receiptviewer andB actual/native/package remain open. Single primary.",
+  "post_evaluation": {
+    "evidence": "docs/patches/LRN-01G101A2-intent-review.json",
+    "result": "66 intent +50 custody +22 purge =138 distinct controlled cases;4 inspected light/dark frame files,2 unique visual states by theme.",
+    "met": [
+      "Stock reading settlement precedes public record reads,selection/filter/page changes,previews,pickers,consent and History handoff;abandoned gestures/timers never replay.",
+      "Source,selection,configuration and original callbacks remain frozen across modal return;new reading or reentrancy refuses continuation. Child-saved settings are preserved.",
+      "History actual callback outcomes retained before display;duplicate delivery never revives an abandoned request;source drift and newly opened reading hold presentation. Fresh explicit handoff required.",
+      "Original Cancel defaults,boundary checkbox,Core arguments,service/task/receipt custody retained;no new executor. Reader opened during record load stops next read/publication."
+    ],
+    "remaining": [
+      "A3 exact Help/F1/offline article and original-evidence inspection;real-entry visible-control connected source review including independent note Save/return.",
+      "B actual/native/package/physical drain/AT/DPI/novice qualification remains held. No actual reset,purge,restore,route,orphan audit,Root/Reader,C3A,retained fixture or Local Only access."
+    ],
+    "visual": "1180x760 light/dark empty synthetic table and reading-hold footer fit without geometry issues. After deliberate retry the fake review spy records dispatch but pixels are unchanged;these frames do not prove visible confirmation or completion. Existing empty-table Restore button appears enabled because fixture overrides selection;not a production hierarchy claim. A3 owns populated real-entry source journey and novice hierarchy."
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g101a2-intents/execution.json": "2af210ddd59c4525b92fba3ed8d8843416741899e9e77fe96a2d0d15705fd42a"
+  },
+  "capture_source_pins": {
+    "qt_app/recycle_bin_dialog.py": "433094cbec22c67217ceb8f959a84f633da1123455075343035a5845ef531080",
+    "tests/test_learning_recycle_task_custody_ui.py": "36301ef6848c233becfc68b00da257625376b26c6a910860382c65b2b0029d65"
+  },
+  "capture_reuse": "Final two partial-return frames retained. Only cancellation-notification failure handling changed afterward;frame-producing layout and partial-return paths unchanged. Affected cancellation branches checked separately;no repeat capture/native/menu trial.",
+  "final_checks": {
+    "result": "A2 bounded source complete:138 distinct controlled cases (66 intent,50 custody,22 purge).",
+    "reuse": "Connected136case run carried forward;final two additive record-load reading guards verified by2targeted cases. No full-suite/corpus/native menu repetition.",
+    "visual": "4inspected1180x760 frame files;2unique per-theme images because fake review dispatch does not change pixels. No geometry issues;not visible completion/novice evidence.",
+    "documentation": "Targeted docs passed;680map diagnostics exactly inherited;journey partial for A3/B,source/artifact/execution pins valid.",
+    "product_fit": "Recovery review preserves independent notes,original outcomes and explicit choices by reusing stock services,dialogs,reading settlement and task custody. No new mutation or transaction authority.",
+    "limits": "A3 exact guidance,original viewer,note Save/return and visible-control workflow open. B actual/native/package/drain/AT/DPI/novice held. C3A/retained fixtures untouched;no actual reset,purge,restore,route,orphan/audit,Root/Reader or LocalOnly. No build/deploy/export/push/CI/release claim.",
+    "next": "G101A3 exact Help/F1/offline article and read-only original receipt inspection;reuse A1/A2 evidence."
+  }
+}

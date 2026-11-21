@@ -1,0 +1,33 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -233,19 +233,23 @@
+             self.status.setText("Dataset verification did not match this package. Verify SDXL Dataset again.")
+             self.dataset_button.setEnabled(True)
+             return
+-        self.status.setText("Dataset inspection passed. Trainer readiness is unverified." if status == "admitted"
+-                            else "Dataset inspection is held. Trainer readiness is unverified.")
+         summary = result.get("summary")
+-        if status == "admitted" and isinstance(summary, dict):
++        if status == "admitted":
+             labels = {
+                 "training_images": "Training images inspected",
+                 "evaluation_images": "Evaluation images inspected",
+                 "epoch_exposures": "Planned training exposures per epoch",
+             }
+-            counts = [f"{label}: {summary[field]:,}" for field, label in labels.items()
+-                      if type(summary.get(field)) is int and summary[field] >= 0]
+-            if counts:
+-                self.sections[0].appendPlainText("\n" + "\n".join(counts))
++            if (not isinstance(summary, dict)
++                    or any(type(summary.get(field)) is not int or summary[field] < 0 for field in labels)
++                    or not 0 < summary["training_images"] <= summary["epoch_exposures"]):
++                self.status.setText("Dataset verification returned incomplete inspection counts. Verify SDXL Dataset again.")
++                self.dataset_button.setEnabled(True)
++                return
++            counts = [f"{label}: {summary[field]:,}" for field, label in labels.items()]
++            self.sections[0].appendPlainText("\n" + "\n".join(counts))
++        self.status.setText("Dataset inspection passed. Trainer readiness is unverified." if status == "admitted"
++                            else "Dataset inspection is held. Trainer readiness is unverified.")
+         if status == "held":
+             reason = result.get("reason")
+             holds = summary.get("holds") if isinstance(summary, dict) else None

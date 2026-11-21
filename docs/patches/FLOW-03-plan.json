@@ -1,0 +1,80 @@
+{
+  "id": "FLOW-03",
+  "status": "PLAN_COMPLETE_SELECTED_COMPONENT_ACCEPTANCE_PENDING",
+  "base_commit": "07520e3ba0ff57b78c4aac0499daad0739dd2b14",
+  "source_evidence_pins": {
+    "docs/MERGE_COMPONENT_BOUNDARY_PLAN.md": "a9c92c691264be7a2ad57b86c99507b5ee5235829c1a61e025496875a97b2f54",
+    "docs/TRAINER_MERGE_FOUNDATION.md": "e5b7c9c8627564b83bab3b5f8f81c484557004f291db0491d1f0faf41beeb350",
+    "docs/TRAINER_MERGE_CAPABILITY_CONTRACT.md": "68aa11daad17ece45f93f1cf7e18e0e9dad5e6134723e6368dee4ca818998e90",
+    "core/training_merge.py": "39be9f7dfc18d3fa7eecfbe651ad14ebd542e61dc66b7aec6522f22a12acfef5",
+    "core/training_merge_files.py": "e65b8a564035610cbde1cff6b813ba804f405ccc127434608ce43ae0957890c2",
+    "core/model_resource_registry.py": "c5de7023bb45aa9cee458d4cd914a07446f08415d6f94bdc335d85ff1f38f2a9",
+    "core/training_source_io.py": "84170016c03fc90bce26241865bb35dee8f6ed54661c0f0e53a53690c50a6c66",
+    "core/training_process.py": "de683de03a62b016356277f3e99437cff5acd061c8d11c0c9ab0ad0758de187a",
+    "tests/test_training_experiments_merge.py": "f25064a441ab470e740b362283e07cd89d0bdf63a5800d84b9a4b8a0a44ac290",
+    ".tmp/trainer-merge-20261015/contract-review-pins.json": "6103ca944e2ae5a016d21567c32c0af75d9de7552962670bbe4449c821b6add1",
+    ".tmp/trainer-merge-20261015/file-component-contract-63.xml": "ba6ecdbce6b48c1c42835f4bfc9d53dbe7aeb55a1ab0edb5bbdf80fe1c9317e4"
+  },
+  "historical_pins_match": true,
+  "selected": {
+    "operation": "combine_loras",
+    "family_declaration": "networks.lora_anima",
+    "format": "ordinary linear F32 safetensors",
+    "input_ranks": [
+      1,
+      2
+    ],
+    "strengths": [
+      -0.5,
+      1.5
+    ],
+    "effective_dimensions": [
+      2,
+      2
+    ],
+    "expected_delta": [
+      [
+        11,
+        16
+      ],
+      [
+        11,
+        16
+      ]
+    ],
+    "output_rank_alpha": 3,
+    "qualification": "generated-fixture component only"
+  },
+  "checks": [
+    "exact preflight/source/review identities",
+    "saved numerical readback and originals unchanged",
+    "lineage/unknown metadata retained without source paths",
+    "new output no-clobber and reservation race",
+    "stale/cross-family/base/layout/precision/nonfinite holds",
+    "cancellation/disk-failure retained evidence and read-only recovery"
+  ],
+  "tests_executed": false,
+  "application_launches": 0,
+  "retained_fixture_operations": false,
+  "model_actions": false,
+  "public_push": false,
+  "selection": {
+    "selected": "FLOW-03 independent Plan",
+    "held": [
+      "FLOW-01B1/B1S missing native fault evidence",
+      "FLOW-02 depends on FLOW-01 package slice",
+      "C3A",
+      "08C",
+      "07B application",
+      "10B"
+    ],
+    "next": "FLOW-03A finite component evaluation"
+  },
+  "app_update": "up_to_date 26.1023.50603 build22391",
+  "verification": {
+    "documentation_audit": "two documents passed; zero broken links",
+    "historical_identity": "all five recorded source/test/contract/XML pins match",
+    "tests": "not run: Plan only; current transitive qualification deferred to A",
+    "review": "one existing component operation selected; no new engine or production admission; parent remains open"
+  }
+}

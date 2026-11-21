@@ -1,0 +1,52 @@
+{
+  "id": "SUITE-06U2D1",
+  "phase": "Implement",
+  "status": "done_test_component",
+  "baseline": "533a43bf74a1201b052e93b2fbc09414fb7d97c9",
+  "public_commit": "1e16e2437a908175b5ab2d74b957865105cd85ab",
+  "remote": "https://github.com/DigitalSteel/CollectiGen.git",
+  "branch": "codex/reader-host-identity-20261026",
+  "remote_readback_matches": true,
+  "owned": [
+    "suite_core/tests/test_encyclopedia_media_examples_candidate.py"
+  ],
+  "review": {
+    "id": "SUITE-06U2D1",
+    "selected_passed": 51,
+    "restored_hosted_passed": 24,
+    "existing_test_bodies_unchanged": 13,
+    "unchanged_business_helpers": [
+      "Signal",
+      "Model",
+      "Index",
+      "Provider"
+    ],
+    "production_and_real_ui_pins_match_B2": true,
+    "baseline_fixture_sha256": "2e0703bcb7b2e17b0da086fed2ef03711d9d8c33d7802bc842b54133759d626f",
+    "tested_fixture_sha256": "e1820058b04b67097f0572b64cb204601d578a6d548171e770d5f9bd719e0f51",
+    "results_sha256": "5124e9a91715cd009fd58351e67c509d4da31db6a82aed8718b18eeab1e8cad2",
+    "retained_attempts": "results.xml:48 existing passes and1 new protocol-check assumption failure; final-results.xml:50passes; qualified-results.xml:51passes with cold/preloaded teardown coverage. Counts overlap and are not added.",
+    "limitation": "Pure test doubles, not native Qt/visual or binary acceptance. No existing business assertion changed; hostless render sync is explicitly invoked only by the new fixture-protocol check."
+  },
+  "evidence_root": "D:\\CollectiGen-Dev\\.tmp\\suite06u2d1-20261027",
+  "result_pins": {
+    "results.xml": "de583a90a0e9dcf5c1ed3bf9a96861da52afa6b7d6d4a499075c300d1c10683a",
+    "final-results.xml": "8e00223d0f9067a420bfcf5df8b77541453d604aa38e5982facd0a89a88171c8",
+    "qualified-results.xml": "5124e9a91715cd009fd58351e67c509d4da31db6a82aed8718b18eeab1e8cad2"
+  },
+  "recovery": "Exact pre-edit fixture bytes hash-verified against pre-edit scope; baseline commit retained. No user-data restore needed.",
+  "reused_evidence": "B2 source UI receipt source pins all still match. No production/UI source or existing business test body changed.",
+  "product_fit": "Restored example-regression visibility through existing test doubles; canonical UI, privacy, accepted data and recovery authority unchanged.",
+  "ci": {
+    "statuses": 0,
+    "check_runs": 0,
+    "workflow_runs": 0,
+    "meaning": "No registered CI observed; no CI pass inferred."
+  },
+  "limitations": [
+    "Pure component harness; no new Qt visual or native binary acceptance",
+    "No runtime deployment, version bump, package build or release",
+    "Prior failed evidence retained; overlapping runs not added"
+  ],
+  "next": "SUITE-06U2C Plan"
+}

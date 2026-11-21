@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-run-review-orientation",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/help_content.py": "f12775a12642a54181e770708c5a36b6dac802d1fa7121b2497eddb5aaf1d286",
+    "resources/learning/bundled_topics.json": "96a6d7c271a89486e0436af2e01d854cfd2ecc5658899dd692d79e5e4d9eb81a",
+    "tests/test_learning_bundled_topics.py": "f49074b174049cba935294a15f31abc62240c76eab102097746e07ae7cfb9662",
+    "tests/test_learning_anima_guidance_ui.py": "89f369c8479b98ef72ec84a68f3032520541407a5daa8a513ccb7b7c89ed3038",
+    "tests/test_learning_validation_guidance_ui.py": "eefce65bc9b28a0ecb986cfeaa63367e7d25925024eb32b2ef4dc0794d6bcc79",
+    "tests/test_learning_training_restore_guidance_ui.py": "b11cef01e29a3de4f9a14c4fe2c5e1a689129737989cd172437f8a7655030df2",
+    "tests/test_learning_training_history_guidance_ui.py": "44d9a1ee60d91eea2f0a7807390fd34f711e900acc4ed35a2ee39b7b137ef57b",
+    "tests/test_learning_training_boundary_guides_ui.py": "6e31dc51d900db3303d72f5420f16e467b47eb2471d0efab4730646a1f4ccebc"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/h8c/current-captures/dark-training-anima/source_boundary.png": "0f59427b0c3a134597e000e06a37e55a28a2ec6467ab6f4697f81f59ff5d323d",
+    ".tmp/lrn-full/h8c/current-captures/dark-training-retained-review/source_boundary.png": "0fda2932efe9101d437ae850a7f693c2f6b31dddf7fecc6888c31426b4de0606",
+    ".tmp/lrn-full/h8c/current-captures/dark-training-validation/source_boundary.png": "9ffcf5c5145ed82cb49f5ba7e261c4e520f124f179a1fd5e243a3af822afe082",
+    ".tmp/lrn-full/h8c/current-captures/light-training-anima/source_boundary.png": "27ab4bdd7d539d587b52e0ff1736b531af9620a14c27ea36542c2f06c752be14",
+    ".tmp/lrn-full/h8c/current-captures/light-training-retained-review/source_boundary.png": "ff2ecb86eb66d90d302c32cc242d2b1c709de7f2a5bb7c87b8989420dc103f44",
+    ".tmp/lrn-full/h8c/current-captures/light-training-validation/source_boundary.png": "a8201bbf873e657807d72b876af12b90101ee6766b2899e88c2921d2c81620ed",
+    ".tmp/lrn-full/h8c/content.xml": "f1ff1e7954a36e1f604cbe89ed6254fc098a749363129a87e4cf7283bdd2299e",
+    ".tmp/lrn-full/h8c/visible-final.xml": "d17fbb4289bda97f4abc147a7b264a40b7ad302e02fb5a01bece3628d7687b35",
+    ".tmp/lrn-full/h8c/visible.xml": "8a0d31a907a74ffed70781d4eeb334c6b32539fc95040996e9fa00961f1af395",
+    ".tmp/lrn-full/h8c/content-proof.json": "70aa4a3ef43acbcbfaa6afca9686dd37b02f8f662bf8a3c4d5f546a64801b4e5",
+    ".tmp/lrn-full/h8c/source-proof.json": "7a3ea59b58367a940fc3bd0665540af87e6235863f24d64d86b49e7da9466a0d"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Source scope at end of3Trainingguides,both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/h8c/current-captures/dark-training-anima/source_boundary.png": "0f59427b0c3a134597e000e06a37e55a28a2ec6467ab6f4697f81f59ff5d323d",
+        ".tmp/lrn-full/h8c/current-captures/dark-training-retained-review/source_boundary.png": "0fda2932efe9101d437ae850a7f693c2f6b31dddf7fecc6888c31426b4de0606",
+        ".tmp/lrn-full/h8c/current-captures/dark-training-validation/source_boundary.png": "9ffcf5c5145ed82cb49f5ba7e261c4e520f124f179a1fd5e243a3af822afe082",
+        ".tmp/lrn-full/h8c/current-captures/light-training-anima/source_boundary.png": "27ab4bdd7d539d587b52e0ff1736b531af9620a14c27ea36542c2f06c752be14",
+        ".tmp/lrn-full/h8c/current-captures/light-training-retained-review/source_boundary.png": "ff2ecb86eb66d90d302c32cc242d2b1c709de7f2a5bb7c87b8989420dc103f44",
+        ".tmp/lrn-full/h8c/current-captures/light-training-validation/source_boundary.png": "a8201bbf873e657807d72b876af12b90101ee6766b2899e88c2921d2c81620ed"
+      },
+      "captures_inspected": true,
+      "supported_scale": "760x720within1080p,light/dark",
+      "answers": {
+        "purpose": "Read Training instructions with an explicit source qualification boundary.",
+        "scope": "Three exact bundled Training articles;no Training state or actual operation.",
+        "terms": "Source/component evidence does not qualify native execution or installed packages.",
+        "next_action": "Use the owning workflow current checks before an actual operation;reading grants no execution authority.",
+        "consequences": "Only guide wording/revision changes;all old instructions and run data remain preserved.",
+        "progress": "No Training work launched;isolated article load only.",
+        "completion": "262checks pass;6source article views inspected. Actual/native/package/normal-entry/novice qualification still open.",
+        "recovery": "Existing Return to Library and Close remain available;reading does not recover a run.",
+        "primary_action": "Read the source boundary before relying on the guide for execution;no new execution action.",
+        "action_placement": "Existing stock article browser and related-topic/Return/Close controls;source paragraph at end of existing guidance.",
+        "action_label_outcome": "Return to Library returns to reading;Close closes this article,not a Training process.",
+        "action_reason": "Distinguish source instructions from qualified installed execution.",
+        "secondary_distinction": "Read Related Topic navigates offline guidance;execution stays with its owner.",
+        "keyboard_scaling": "6light/dark760x720source views inspected. Scrollbar positioning is component capture evidence;failed shortcut not keyboard acceptance.",
+        "visual_clutter": "Short dedicated Source scope follows existing note/authority text. Entire changed paragraph visible;shared controls unchanged."
+      },
+      "first_run_semantics": "Synthetic Help owner through stock offline Library/article. Not original Training entry or novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual execution/normal entry/native/package/novice acceptance remains outside source-content correction."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "No actual Training work;only isolated stock article loading.",
+  "untested_states": [
+    "Original Training entry",
+    "Native/index/process/package qualification",
+    "AT/DPI/keyboard/novice acceptance"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/h8c/execution.json": "ed8c465447ada7ab6360b8d5fccb1cdc3d9bfae0b0d347cd6de1beeac7afe047"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "Three missing source boundaries repaired without weakening helper;262checks/6inspected source views pass. FullLRN remains open.",
+    "report_pins": {
+      "docs/LEARNING_BOUNDARY_VARIANTS.md": "fc72cf315e6b40ade0d32b2aa9a6223926e298b611d9744ee50dc5796ed39e15"
+    },
+    "reviewed_pins_sha256": "1c871b057aa6aeb308cd363152022ca67f489b241fa7aec0e6625d94f91c26c8"
+  },
+  "incidental_findings": [
+    {
+      "id": "H8C-missing-boundaries",
+      "severity": "Medium guidance/evidence",
+      "source": "Fullbody inspection disproves heading-only assumption.",
+      "disposition": "Additive explicit source limits;shared helper unchanged."
+    },
+    {
+      "id": "H8C-stale-dialog-prefixes",
+      "severity": "Low maintenance",
+      "source": "3dialogtests duplicated historical whole-cohort hashes.",
+      "disposition": "Central fullobject snapshot strengthened;own guide assertions retained."
+    },
+    {
+      "id": "H8C-capture-shortcut",
+      "severity": "Test fixture",
+      "source": "6initialcases fail scroll-to-end shortcut.",
+      "disposition": "Use established scrollbar component capture;failed evidence retained;keyboard unqualified."
+    }
+  ],
+  "retained_evidence": [
+    "256content/boundary/affectedguide checks and6finalUIchecks pass;no unrelatedruntime matrix.",
+    "Fullscope correction frozen beforecontent;109otherobjects,105bindings,runtimepins exact."
+  ],
+  "change_to_check_map": "H8C scope corrected by exact body inspection:three guides lack explicit dated/native/package boundary,not merely alternateheadings. Do not weaken common helper/finitevariants. Add only standard Source scope paragraph to validation/Anima/retained-review;bodyprefixes and all other fields retained excepttopicrevision1->2. Cohort95->96;112topics/105bindings unchanged. Preserve109otherobjects andruntime. Strengthen centralsnapshot with canonicaltopicobjects hash;remove duplicated historicalprefix assertions from3dialogtests while retaining exactguide/contextclaims. Tests:commonhelper negative date/native/package/authority/placement andmetadata,globalcorpus,4affected guidecontent checks,6both-theme end-of-guide views via stock Help/Library syntheticowner. No originaldialogexecution or actualindex/process/native/package/Root/Reader/probe/reset/C3A/fixtures/LocalOnly. Singleprimary,noagents.",
+  "post_evaluation": {
+    "result": "H8C bounded source/content complete:262passing checks,6inspected frames. FullLRN remains open.",
+    "self_review": "Owned content/test/docs diff reviewed. Common boundaryhelper ASTexact;3additiveSource scope paragraphs plusrevision only;old instructions and109otherobjects exact.105bindings andprotectedruntimepins unchanged. Central body/metadata hash strengthens snapshot;3dialogtests retain own guide claims withoutstaleglobalprefixes.",
+    "verification": "256content/globalcohort/negative/affectedguide checks pass;6finalsource UIcases pass. Initial6shortcutfailures retained,fixture corrected usingexisting scrollbar method. No runtimematrix replay. Targeteddocsaudit pass;same680map and28journeyerrors,no newdiagnostics.",
+    "limits": "No actualTraining/index/process/resource/native/package/Root/Reader/probe/reset/C3A/retainedfixtures/LocalOnly operation. No deploy/export/push/version/CI. Keyboard/native/normalentry/novice acceptance unqualified.",
+    "next_action": "Inspect first dependency-safe unfinished LRN Evaluate entry and its exact ownership/acceptance;do not createanothercomponentchild while available acceptancework exists. KeepG98C/Dandotheractualholds itemscoped."
+  }
+}

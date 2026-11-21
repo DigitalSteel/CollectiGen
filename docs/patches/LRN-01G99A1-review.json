@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "journey_id": "model-relocation-reading-completion",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/model_relocation_dialog.py": "38a460bb9dcf281ba45334340ecbe3aba7e5c8f9105926fd64a05915e0cc0ce2",
+    "tests/test_learning_model_relocation_returns_ui.py": "79d9ff5774d2a9983845f11a0d07140dec80ce1e284845d4b54155c675cac17a"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g99a1/current-captures/dark-relocation-return/01_known_outcome_held.png": "048d0fadd5f9213b409971c74d39cd4872c5f98c98c156ea33aaa9f5b7e3c41a",
+    ".tmp/lrn-full/g99a1/current-captures/light-relocation-return/01_known_outcome_held.png": "471802293dcb14ab2539a32be2a057316df9edb7567b9c7a01d35b30a9f9abb1",
+    ".tmp/lrn-full/g99a1/results.xml": "09a0ca3217b40b2b76b8737cffbc39859a736db35e4d7f39cc66d3296b25e183",
+    ".tmp/lrn-full/g99a1/final-boundaries.xml": "0b4464b49806e867ee07750fd0836368ed6e48e6fb231b15b2a625e35c3729d1",
+    ".tmp/lrn-full/g99a1/empty-outcomes.xml": "f440d39ee2e108f2a656921f4ca55e1e918c0c28b2d475b22d463e89e0d99c24",
+    ".tmp/lrn-full/g99a1/source-proof.json": "6657cbbdf4ed973de043d518cd1e5577e1ae0b378da755e6063a059da1f68ab8"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Known Coreoutcome heldafterregistryreadfailure,both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g99a1/current-captures/dark-relocation-return/01_known_outcome_held.png": "048d0fadd5f9213b409971c74d39cd4872c5f98c98c156ea33aaa9f5b7e3c41a",
+        ".tmp/lrn-full/g99a1/current-captures/light-relocation-return/01_known_outcome_held.png": "471802293dcb14ab2539a32be2a057316df9edb7567b9c7a01d35b30a9f9abb1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1200x800within1080p,light/dark",
+      "answers": {
+        "purpose": "Keep exact original model move/recovery outcomes whenlaterregistryread ordisplay fails.",
+        "scope": "Originalregistry/service/jobs/parent andexactselected source/destination/row/operation.",
+        "terms": "Coreoutcome,registrysnapshot,terminalsignal anddisplay areseparate facts.",
+        "next_action": "Keep originalrecoveryevidence;no newmoves whileheld. A2mustprovidecheckedinspection andreading route.",
+        "consequences": "Knownoutcomes preserved;emptyactualoutcomes inferno changedfile. Noactualmodeloperationperformed.",
+        "progress": "Uncertainstart retainsoriginaltask;physicaldrain remainsB,notqualified.",
+        "completion": "41controlledcases/2framesqualifyA1custodyonly. A2connectedworkflow incomplete.",
+        "recovery": "Rawknownoutcomes precedelaterregistryfailure;nooperationreplay.",
+        "primary_action": "Heldstate hasBacktoModels ratherthanDone;newmove/recoverydisabled. Fullhierarchy/guidependingA2.",
+        "action_placement": "Originaltab-local browser retained;outcomecountanddiagnosticvisiblebelowtable.",
+        "action_label_outcome": "BacktoModels dismisses review;it doesnotundo knownCoreoutcomes.",
+        "action_reason": "Avoid losingorremaking alreadyreturned modelmove/recoverywork.",
+        "secondary_distinction": "Read/review/Move/Recovery remainseparate;no neweffectbutton.",
+        "keyboard_scaling": "Two1200x800light/darksourceframesinspected. A2reading/allresults andBnativeAT/DPI/keyboardacceptance open.",
+        "visual_clutter": "Heldmessage fullyvisible;falseDonefixed. Emptytablewhileknownfactsheld stillneedsA2checkedreview;notfullnoviceacceptance."
+      },
+      "first_run_semantics": "FakeRegistry/service/Task;no actual Modelsentry/modeldata. Componentheuristic only.",
+      "verdict": "partial",
+      "confusions": [
+        "A2mustaddcheckedheld-resultreview,independentreading andexactguide;currentrawoutcomesare retainedinternally."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Controlledtasks only;actualdrain/timing/native operations remainB.",
+  "untested_states": [
+    "A2reading/choices/setup/allresults/parentcontinuation/checkedprojection/guide",
+    "BactualModelsentry/move/recovery/registry/physicaldrain/native/package/AT/DPI/novice"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g99a1/execution.json": "98c01df737312455c4b438d4f99fd4a6168844d9baa361d960062276a996fa1c"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primarysource/editorialheuristicreviewer",
+    "finding": "A1custodyonly:41controlledpasses/2inspectedframes. FullLRNincomplete.",
+    "report_pins": {
+      "docs/LEARNING_MODEL_RELOCATION_PLAN.json": "b0d616de197d2131f217f2a2ff209400744bdcd5d5d6edc9d7fba49e72a1df6f"
+    },
+    "reviewed_pins_sha256": "92a3a2482327b1fc28f588916731bd6e3339506536106e202cbbb0e5c2acfbb9"
+  },
+  "incidental_findings": [
+    {
+      "id": "G99-partial-return",
+      "severity": "High outcome custody",
+      "source": "Coremove/recovery return could be lost if followingregistryread fails.",
+      "disposition": "Capturetyped scopedCoreoutcomes beforeseparateread;rawreturn/error survives allterminaltypes andClose."
+    },
+    {
+      "id": "G99-uncertain-start",
+      "severity": "High ownership",
+      "source": "Startup exception treated as terminal and cancelled/released originaltask.",
+      "disposition": "Retainoriginaltask anddiagnostic untilits ownterminal;canceloriginalmanager once."
+    },
+    {
+      "id": "G99-done-while-held",
+      "severity": "Medium clarity",
+      "source": "InitialA1captures labelledDone basedonly onCorecompleteoutcomes duringregistryreadhold.",
+      "disposition": "Fixed;heldstate saysBacktoModels andretainedoutcomecount."
+    },
+    {
+      "id": "G99-return-review",
+      "severity": "Remaining connected workflow",
+      "source": "Heldresult rawfacts notyet browsable throughcheckedprojection;reading/allresult/parentcontinuation andexactguidance absent.",
+      "disposition": "A2 ownsnext;fullworkflow/native/novice remainsincomplete."
+    }
+  ],
+  "retained_evidence": [
+    "36initialcasespass;fourrender/cancel/synchronous/source-duringcallbackcasesadded;twoaffectedvisualcasesrerunafterheldDonefix;oneemptyoutcomecaseadded. Distinctunion41,not43reruncount.",
+    "Core/presentationASTproof andprotectedpinsunchanged;nooriginalactualmodelmovetestexecuted."
+  ],
+  "change_to_check_map": "G99Plan/A1 only:ModelRelocationDialog trackedclean;onlycurrentchat active,notLoaded doesnotreleaseholds. NoexistingrelocationLRNplanfound;G80Tagbatchholdnotadopted. ReuseoriginalCoordinatedCallTask/DTO/Core methods;no newexecutor/API. Capture actualfunctionreturn/error independentfromterminalsignal;split existing write+registrysnapshot soactualCoreoutcomes retainedbeforelaterreadfailure. Freeze registry/service/jobs/parent receiver refs;retainoriginaltask onuncertainstart,cancel originalmanager once,recordraw/typedscopedoutcomes beforeClose/projection;source mismatch/invaliddelivery/renderfailure holdnewmoves. No reading/guide/fullcompletionclaim untilA2. ControlledfakeRegistry/service/Task;originalCorewritesandregistryreadforbidden;focusedboth-themeheldresultframes. PreserveCore,caller,sharedworker source;actualdrain/normal/native/modelmove/recovery/packageheld. NoRoot/Reader/probe/reset/C3A/fixtures/LocalOnly. Singleprimary,noagents.",
+  "post_evaluation": {
+    "result": "G99Plan/A1 bounded source complete:41distinctcontrolledcases/2currentinspectedframes. A2ready;actualBheld;fullLRNopen.",
+    "verification": "36initialpasses;4newrender/cancel/synchronous/sourcecallbackcasespass;2affectedvisualcasesrerunafterheldDonefix;1emptyoutcomecasepass. No broad/native/modeloperationtests. OriginalCoreargs/presentation/progressASTexact;protectedCore/caller/workerpins exact.",
+    "self_review": "Fullowned runtime/test/docs delta reviewed. Originalactualreturn independentfromsignals;Corewriteoutcomes retainedbeforeseparate registryread. Typedrow/source/destination/operation andduplicate checks;emptyoutcomes infernochangedfile. Originalreceiver/cancelmanager frozen;unknownstart retains task. HeldDonefixed;A2connectedreading/guide/checkedreview explicitlyopen.",
+    "documentation": "Targeteddocsauditpassed;same680mapdiagnostics and28partial/inheritedjourneyerrors. Newpartialgoaljourney registeredwithoutchangingotherobjects;no newprovenanceerrors.",
+    "limits": "NoactualCoremodel/registry/move/recovery/physicaldrain/native/package/Root/Reader/probe/reset/C3A/fixtures/LocalOnlyoperation. No source-owneradoption/deploy/export/push/version/CI.",
+    "next": "G99A2connectedreading/source/choice/setup/pre-effect/allresults/parentcontinuation,checkedprojection andexactHelp/F1/offlineguide. Preserve41sourceidentities;rerunonlyaffectedchangedinputs."
+  }
+}

@@ -1,0 +1,593 @@
+{
+  "schema_version": 1,
+  "id": "BUG-336",
+  "status": "Resolved for shipped Organizer0.6.0-alpha.1",
+  "phase": "Existing delivered fix evaluated and verified",
+  "component": "collectigen.media-organizer",
+  "version": "0.6.0-alpha.1",
+  "source_commit": "43a66a2ced3628226d5ec86c60232349ffb257e0",
+  "source_fix": "a0c2272aecc369d7108ab345778f2cf7371fb85d",
+  "actual_shipped_artifact": {
+    "owner": "BUG-336",
+    "component": "collectigen.media-organizer",
+    "version": "0.6.0-alpha.1",
+    "source_commit": "43a66a2ced3628226d5ec86c60232349ffb257e0",
+    "archive_sha256": "9748283b339c68bc8b27a2f48fa98ae0055b291507bfe873c229afe9a286af0c",
+    "runtime_manifest_sha256": "3599b4c124d1b37153b1fddb4be70562759ceed07e17f208d0e2f2993ba3e82a",
+    "qualified_writer_and_used_dependencies": {
+      "core/settings.py": {
+        "sha256": "6f715861f1828bbc001b9a53d3f32c7d1e28aef7726a2163b2875bf97fb4a371",
+        "size_bytes": 79182,
+        "whole_file_matches_qualified_source": true
+      },
+      "core/lmstudio_connection_settings.py": {
+        "sha256": "f5418af8fe97e478291a6067c993b5e961b0c6bf2dd6547c667d5f1f9befc4b6",
+        "size_bytes": 6763,
+        "whole_file_matches_qualified_source": true
+      },
+      "core/backend_connection_settings.py": {
+        "sha256": "de7b95d35e4f7f79ea073ac0f6c9eeea8db471746a6e2b6b31d44c879b38b31b",
+        "size_bytes": 6379,
+        "whole_file_matches_qualified_source": true
+      },
+      "core/lmstudio_transport.py": {
+        "sha256": "d43bb2195d528c211ea96943b859ca27022f329aabf6c08724c03bbec708dd3e",
+        "size_bytes": 8102,
+        "whole_file_matches_qualified_source": true
+      },
+      "core/lmstudio_discovery.py": {
+        "sha256": "f65940a574daa6d3abad7cd185bd1532700d9a61e269d08db35d7ee5d26c00e0",
+        "size_bytes": 6502,
+        "whole_file_matches_qualified_source": true
+      },
+      "core/training_source_io.py": {
+        "sha256": "61ce3b30374c7b454c7bf7f7f3b4093f2ece708a5e45ff6dc5c6162e18f69bf5",
+        "size_bytes": 3922,
+        "whole_file_matches_qualified_source": false,
+        "used_guard": "_assert_unredirected",
+        "guard_AST_matches": true,
+        "unrelated_delta": "Optional bounded read_stable_training_source enhancement;neither settings writer calls it",
+        "delta_receipt": ".tmp\\bug336-current-delivery-20261115\\training_source_io-source-delta.diff"
+      },
+      "core/history_configuration.py": {
+        "sha256": "39df65d52352aa871a5389220117ef6c066c46bee114d5d124420bbe0b5396b2",
+        "size_bytes": 16346,
+        "whole_file_matches_qualified_source": true
+      }
+    },
+    "reused_regression": {
+      "passed": 13,
+      "receipt": ".tmp\\ai05e1-fix-20261105\\focused.xml",
+      "sha256": "1c0a8ccf6c2e03769f29e5b1c0989d21f9987dd334d1c20ae73db359e9fbcb79"
+    },
+    "normal_close_calls": {
+      "5178": [
+        "super().closeEvent",
+        "self.qt_settings.setValue",
+        "self.qt_settings.setValue",
+        "self.qt_settings.setValue",
+        "training.editorCloseReady.connect"
+      ]
+    },
+    "retained_packaged_records": {
+      "packaged-fresh-r2/RESULT.json": {
+        "path": ".tmp\\ai05i-package-20261115\\packaged-fresh-r2\\RESULT.json",
+        "sha256": "ed61ef90f1118d7f20439d59285a3529753ee2739fec7fc7d4e464e18bfad3ed",
+        "original_delivery_pin_matches": true,
+        "driver_path": ".tmp\\ai05i-package-20261115\\packaged_fresh_r2_driver_source.py",
+        "driver_sha256": "0d98b369b128ba82804a396dd54ecf9cf3fec4bd82f4b5dc0cd3e2e50fe5c672",
+        "qualified_flags": {
+          "passed": true,
+          "exit_code": 0,
+          "settings_saved": true,
+          "ordinary_close": true,
+          "lm_workflow_complete": true,
+          "lm_cancel_settled": true,
+          "pool_drained": true,
+          "jobs_drained": true
+        }
+      },
+      "packaged-reopen-r2/RESULT.json": {
+        "path": ".tmp\\ai05i-package-20261115\\packaged-reopen-r2\\RESULT.json",
+        "sha256": "c62fcbaa756e3d4f623947e57422b9e1ad53c5e2f3d9864ac4a527a61cc4fad1",
+        "original_delivery_pin_matches": true,
+        "driver_path": ".tmp\\ai05i-package-20261115\\organizer_060_probe.py",
+        "driver_sha256": "85b9146adea7669e783bd858102a3f334e8328c7ef0f95e220c696d7a3adc771",
+        "qualified_flags": {
+          "passed": true,
+          "exit_code": 0,
+          "settings_saved": true,
+          "ordinary_close": true,
+          "lm_workflow_complete": true,
+          "lm_reopened": true,
+          "pool_drained": true,
+          "jobs_drained": true
+        }
+      },
+      "PACKAGED_EXECUTION.json": {
+        "path": ".tmp\\ai05i-package-20261115\\PACKAGED_EXECUTION.json",
+        "sha256": "ff3eb27aa484ac4f9b0b7d2d787c554a321cef9393871f674bbc4b85df1a4b07",
+        "original_delivery_pin_matches": true
+      },
+      "SIGNED_ADMISSION_AND_RECOVERY.json": {
+        "path": ".tmp\\ai05i-package-20261115\\SIGNED_ADMISSION_AND_RECOVERY.json",
+        "sha256": "8f8d9435a24e956509d8dc95f1aed5067a34cfe4f0626ec6101b5049875da0da",
+        "original_delivery_pin_matches": true
+      }
+    },
+    "anonymous_release": {
+      "id": 445874448,
+      "tag": "collectigen.media-organizer/v0.6.0-alpha.1",
+      "draft": false,
+      "assets": [
+        {
+          "name": "MediaOrganizer-a.0.6.0-application-source.zip",
+          "size": 5480927,
+          "digest": "sha256:77606e98052211f410a9770f8d6472eabd283a2a5fd8fe25ff77f2e3c4febc4f",
+          "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.6.0-alpha.1/MediaOrganizer-a.0.6.0-application-source.zip"
+        },
+        {
+          "name": "MediaOrganizer-a.0.6.0-application-source.zip.sha256",
+          "size": 113,
+          "digest": "sha256:b6790acdc398ed41df49268e3b074b798b600a590ba953b12f33707bf10f7539",
+          "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.6.0-alpha.1/MediaOrganizer-a.0.6.0-application-source.zip.sha256"
+        },
+        {
+          "name": "MediaOrganizer-a.0.6.0-windows-x64.zip",
+          "size": 117745114,
+          "digest": "sha256:9748283b339c68bc8b27a2f48fa98ae0055b291507bfe873c229afe9a286af0c",
+          "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.6.0-alpha.1/MediaOrganizer-a.0.6.0-windows-x64.zip"
+        },
+        {
+          "name": "MediaOrganizer-a.0.6.0-windows-x64.zip.sha256",
+          "size": 106,
+          "digest": "sha256:c01dfc4bfdd2dc1033611f057ba874b838718f7efb3a87267e36a8cfcb33f509",
+          "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.6.0-alpha.1/MediaOrganizer-a.0.6.0-windows-x64.zip.sha256"
+        },
+        {
+          "name": "package-inventory.json",
+          "size": 813185,
+          "digest": "sha256:b67c7e1475480960527988b2ba5fe7711820494e3fb16f167c659e14a2fad317",
+          "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.6.0-alpha.1/package-inventory.json"
+        },
+        {
+          "name": "release-manifest.json",
+          "size": 1965,
+          "digest": "sha256:7c12e4a423699ae6fe28a362f61c0ac922a703406c5fa1dcdd9bfbd74fa6d780",
+          "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.6.0-alpha.1/release-manifest.json"
+        },
+        {
+          "name": "release-manifest.json.sig",
+          "size": 731,
+          "digest": "sha256:1b5e0d172f7e09e901ff7763be0ea176d3bb6014ac6ac54da166b790ba67a3c6",
+          "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.6.0-alpha.1/release-manifest.json.sig"
+        },
+        {
+          "name": "RELEASE_NOTES.md",
+          "size": 1388,
+          "digest": "sha256:813ebe4de739e503fbca1ff4e76823fa77ffbc51c1678164589013991d4ac99f",
+          "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.6.0-alpha.1/RELEASE_NOTES.md"
+        }
+      ],
+      "zip_digest_matches": true
+    },
+    "new_application_execution": false,
+    "new_version_or_binary": false,
+    "limits": [
+      "Two compound operations now pass headlessly in the shipped runtime;no new full GUI ordinary-save button sequence was run.",
+      "No installed update/rollback trial or private checkout adoption claim",
+      "No actual server/model/credential/Root/Reader/C3A probe"
+    ]
+  },
+  "packaged_component": {
+    "result": {
+      "passed": true,
+      "execution_kind": "packaged_component",
+      "interpreter": "D:\\CollectiGen-Dev\\.tmp\\ai05i-package-20261115\\extracted-package\\Runtime\\python\\python.exe",
+      "python_version": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+      "program_root": "D:\\CollectiGen-Dev\\.tmp\\ai05i-package-20261115\\extracted-package",
+      "generated_profile_only": true,
+      "cases": [
+        {
+          "case": "create_after_load",
+          "passed": true,
+          "extension_present": true,
+          "settings_sha256": "dff2a49b255ca04ca1c35f3a859398e3b4fac20b7aa2ef6b9077d82d5866ca96",
+          "unknown_fields_preserved": true,
+          "ordinary_value_saved_and_reopened": true
+        },
+        {
+          "case": "forget_after_load",
+          "passed": true,
+          "extension_present": false,
+          "settings_sha256": "efac6041c4d9baf003fe8d120b46a892fdd7039570a22b40e52f06847059fcf0",
+          "unknown_fields_preserved": true,
+          "ordinary_value_saved_and_reopened": true
+        }
+      ],
+      "loaded_module_pins": [
+        {
+          "path": "Runtime/python/_bz2.pyd",
+          "sha256": "261545bd24f15a783fc0c82568b766a4ab569dde14507a81701cccf5293e6e54"
+        },
+        {
+          "path": "Runtime/python/_hashlib.pyd",
+          "sha256": "79a26289aef0d92545a082507c7021f10e219621d137cb726c4d0fbbfd4b46ae"
+        },
+        {
+          "path": "Runtime/python/_lzma.pyd",
+          "sha256": "ee224aacf5cf9c9974a1b842aac8d89d5d9b7eeebbf4d76619ae0ce4da8ecd96"
+        },
+        {
+          "path": "Runtime/python/_queue.pyd",
+          "sha256": "4404c2569443ffb54e7cfffdca8ddf58c9a609175305970728ec12bc1c147b43"
+        },
+        {
+          "path": "Runtime/python/_socket.pyd",
+          "sha256": "ccbd0f83df3784da08147b8e8765e28c978de28b5c0eddcfba5567b59d43fef9"
+        },
+        {
+          "path": "Runtime/python/_sqlite3.pyd",
+          "sha256": "4c5fa9341a76ac525fd36e2cb23260934ad9b9f6825725ff139b26c8dc72436d"
+        },
+        {
+          "path": "Runtime/python/_ssl.pyd",
+          "sha256": "8d2f51fa1dc929073a2ad8d1c7c0c911e8f695870dcf4dda2846f4b75a7f77fb"
+        },
+        {
+          "path": "Runtime/python/_uuid.pyd",
+          "sha256": "b93832742a2348d6659fd62e8a8aff061594693fc537da74c7d2d1cdf83a8475"
+        },
+        {
+          "path": "core/__init__.py",
+          "sha256": "aad8b5ff7c74ca3f0e565ccf63fd4fb29b6dce379e2e023ae34573156382c408"
+        },
+        {
+          "path": "core/ai_output.py",
+          "sha256": "af5959980412f63d11123f38ec7e8760586aac1f65383d54adbb211883289061"
+        },
+        {
+          "path": "core/annotation.py",
+          "sha256": "9ea4f2e5255ce58a33a74dd7fd41fb814a31dd111a6de38e4724c0c2d1e1b85e"
+        },
+        {
+          "path": "core/application_profile.py",
+          "sha256": "da742878518a23e36b8316c3edcf4e289d1df7f2db410220f44442c820e34262"
+        },
+        {
+          "path": "core/automation_rule_conversion.py",
+          "sha256": "eed6e78d4f5d4f398cfe61ea920b08278fcdd1501c01f2fc5c919080421a65fd"
+        },
+        {
+          "path": "core/automation_templates.py",
+          "sha256": "80799449b79ebb1ca6aef30b7850d56a9243405736276c2a11fadd9b5ebd6ca4"
+        },
+        {
+          "path": "core/caption_import.py",
+          "sha256": "b5d4f76b18680c217c7fe91abd4b56bc8d73741526d1baaeb094c29e048ec366"
+        },
+        {
+          "path": "core/catalog_admission.py",
+          "sha256": "25fba9c625c6821c0d6a9ebdbc9fb0042e51d682efe598dd21ed783580e994b1"
+        },
+        {
+          "path": "core/category_registry.py",
+          "sha256": "73f1f9d8172217ff1191b39b6ed348c6e38bc1f60854e73241b31071018ea8ae"
+        },
+        {
+          "path": "core/character_database.py",
+          "sha256": "6591adb73d4ab915a59de7e8c4db03aacb46770e370c2a20675836d7a88aa173"
+        },
+        {
+          "path": "core/character_projection_storage.py",
+          "sha256": "1e65a30e6ee2c22aa97387c4fd314ade87f10bdf44c9cec6214c2eb03c19d4fc"
+        },
+        {
+          "path": "core/character_relationships.py",
+          "sha256": "5b48e7f24c1321edc46f6bec17e70032464fda3fc38527cb99268d75e780c096"
+        },
+        {
+          "path": "core/character_storage_transaction.py",
+          "sha256": "a115b5d8836c029dfc7207b2cedc1c94b3d390a48f6c13e06fa41f8856bb0ba8"
+        },
+        {
+          "path": "core/confirmed_tag_identity.py",
+          "sha256": "f087f4443fd94282f417d40adfb23c2cb5331ae1868a6beab56e72fdb40444d9"
+        },
+        {
+          "path": "core/constraint_resolver.py",
+          "sha256": "280da445cc164ee6904bd5a796d319220a3175656d8655487db27a2f0605b38f"
+        },
+        {
+          "path": "core/consumer_policies.py",
+          "sha256": "2d0bb77355d476dc376cfafce0a451a8eee61dbe9708c9fb35d03ff8a4f7b232"
+        },
+        {
+          "path": "core/content_sensitivity.py",
+          "sha256": "08d864bf716160ec9e8ceedbccad14b35af7e08da0922ad49fe964fff7b33093"
+        },
+        {
+          "path": "core/dataset_scope.py",
+          "sha256": "a0ae140d78296596f5dcb58717f86253abd32c31f04bb494d200ec5f047b015a"
+        },
+        {
+          "path": "core/entity_tag_relationships.py",
+          "sha256": "4622b52a8b949aff580521b4b18c755b01dfa8d8a184c019ef9d51fa6425baf0"
+        },
+        {
+          "path": "core/evidence_resolver.py",
+          "sha256": "ecf4aaf0d2eaf028bac82ca09425398d298c87863f3b4f37ff52ab6803883f3e"
+        },
+        {
+          "path": "core/export_profile.py",
+          "sha256": "cb8edabbcf0d2625831af220fbf99c4794675774438e1d86123a426a88d7c48e"
+        },
+        {
+          "path": "core/external_write_policy.py",
+          "sha256": "f856ce23e12462baa09e1fdef35169ccbe21608f7983e01b59577495381e17b3"
+        },
+        {
+          "path": "core/fact_expansion_policy.py",
+          "sha256": "050c945cbfc7aa5eaf0d2e5a1a00e8e1a37d594f640138df8fcc3a7d2a234fc9"
+        },
+        {
+          "path": "core/folder_audit.py",
+          "sha256": "98f7b906c50801a4fcbf01bcc5ca15b15cfcd62462438b3d43c557e02d653a3d"
+        },
+        {
+          "path": "core/generation_metadata.py",
+          "sha256": "bbf25e000c6402f50b40f6b8ccd4e34566dd4e9f7011918bf692b3cda03c52c2"
+        },
+        {
+          "path": "core/generation_transport.py",
+          "sha256": "01476539bcb96bcbe488fbf5c46f42783f3410bcddd7db5bb43c8ee47d17bbd3"
+        },
+        {
+          "path": "core/history_configuration.py",
+          "sha256": "39df65d52352aa871a5389220117ef6c066c46bee114d5d124420bbe0b5396b2"
+        },
+        {
+          "path": "core/history_versions.py",
+          "sha256": "33a73ef9a24dd4601e1a0751d1da72df8f8beafd62b85679ba0630957f4df0de"
+        },
+        {
+          "path": "core/image_contexts.py",
+          "sha256": "4c6b7287d1de1e7fddf2c4445802eb6cedb7a00c1f0f12428776df1582f786c2"
+        },
+        {
+          "path": "core/image_fact_decisions.py",
+          "sha256": "5e2f812f3e4b7535d111b55ce3ad7e389a50ea4a1194697b2742c318c767dc27"
+        },
+        {
+          "path": "core/image_record.py",
+          "sha256": "9cc2183ee4c50081d0e72f3a30c589c38bb06c5ceb85dba824c8b866c63fc75f"
+        },
+        {
+          "path": "core/knowledge_relationships.py",
+          "sha256": "3e5e05b21e6f3d8e72f6cf5a156417481d59ee0af0f85592eef73602d7f81695"
+        },
+        {
+          "path": "core/knowledge_write_admission.py",
+          "sha256": "2ed86b35af3fa85736026d15ed9322c35fd26dd4bc02ae7f15061e0f82b09ac3"
+        },
+        {
+          "path": "core/library_profiles.py",
+          "sha256": "494945434d31c231a05a0cab7a423fa5edbc02edc20f28895440b3b2cd90501b"
+        },
+        {
+          "path": "core/library_storage.py",
+          "sha256": "8bc21ca6c21d23c4a12a06bb9104d381e495ef5d65107407d0c2a8a9eab0290a"
+        },
+        {
+          "path": "core/lmstudio_connection_settings.py",
+          "sha256": "f5418af8fe97e478291a6067c993b5e961b0c6bf2dd6547c667d5f1f9befc4b6"
+        },
+        {
+          "path": "core/lmstudio_discovery.py",
+          "sha256": "f65940a574daa6d3abad7cd185bd1532700d9a61e269d08db35d7ee5d26c00e0"
+        },
+        {
+          "path": "core/lmstudio_transport.py",
+          "sha256": "d43bb2195d528c211ea96943b859ca27022f329aabf6c08724c03bbec708dd3e"
+        },
+        {
+          "path": "core/metadata_sync.py",
+          "sha256": "c6825aec34f560249d87626ee27414b7793ac3c74c7c4e990edf203e23067b55"
+        },
+        {
+          "path": "core/model_resource_registry.py",
+          "sha256": "c5de7023bb45aa9cee458d4cd914a07446f08415d6f94bdc335d85ff1f38f2a9"
+        },
+        {
+          "path": "core/operation_journal.py",
+          "sha256": "03c4869bbd1afb74032bdc9e014a5b2dda9a2f830fa65f425ce6b80d77017088"
+        },
+        {
+          "path": "core/organization.py",
+          "sha256": "7812d8f0efcfa871099e3ecf6c5a8a286ff5c77cb91db846bea756edf2447768"
+        },
+        {
+          "path": "core/paths.py",
+          "sha256": "e0d493177dd82e95fd5b35150b25291f44462eaa39c645fa44e669c233be2727"
+        },
+        {
+          "path": "core/profile_paths.py",
+          "sha256": "6df8ac673a21f09ddbc04b93ed3b0cadcd7839921556e04a596dfdd781b182af"
+        },
+        {
+          "path": "core/record_layout.py",
+          "sha256": "f1825b2ca3cb8c1839161a3a307fbcbf3b2fb24b9b42fd8755a1c81e3b5051ed"
+        },
+        {
+          "path": "core/related_tag_suggestions.py",
+          "sha256": "7dbf1c4b568fa34a7c93ff3862e45242313977ed0406f58fa2e9163c87b9e03f"
+        },
+        {
+          "path": "core/relationship_store.py",
+          "sha256": "a614ba19447fc4bcd455bbf8d5b9c56fa02d58711aece6ddab62d4b989113d1e"
+        },
+        {
+          "path": "core/relationship_workspace.py",
+          "sha256": "d6381b3d81d4046e5547260e5282ae5b05b813f0838d0b7c4264d97de4e2623b"
+        },
+        {
+          "path": "core/scoped_constraint_projection.py",
+          "sha256": "443c2a426c6116e903056c252da17cf222ce0abf9a52a5ecd6456f448cd46249"
+        },
+        {
+          "path": "core/settings.py",
+          "sha256": "6f715861f1828bbc001b9a53d3f32c7d1e28aef7726a2163b2875bf97fb4a371"
+        },
+        {
+          "path": "core/share_safety.py",
+          "sha256": "88c8c66645b8b90af71584fe2433c223b04b287c1315afbf63a9a93bf335b2f1"
+        },
+        {
+          "path": "core/source_inspection.py",
+          "sha256": "eb2bf6c2d1d3dfcb8865dfa47d5b4917cabd0115ba37150b46bce1d59c9d9de9"
+        },
+        {
+          "path": "core/tag_collection.py",
+          "sha256": "e10a4dae847700322de244ef1e3d02a636d342f1c3928d6f1f4132437b1e9c63"
+        },
+        {
+          "path": "core/tag_database.py",
+          "sha256": "7dd588310f0d967808821a3ea645feee0bd0195ee87f664c318d8a430af40e6f"
+        },
+        {
+          "path": "core/tag_ordering.py",
+          "sha256": "fd73c172a3e10e7dec0206a683d3b3a1671b60f502abccd38620e10c309084d3"
+        },
+        {
+          "path": "core/tag_semantic_relationships.py",
+          "sha256": "e8c8d930fd46a03bcbb730cd5ccf4b5d78295240e59507666c4aee10e36a9ffc"
+        },
+        {
+          "path": "core/training_source_io.py",
+          "sha256": "61ce3b30374c7b454c7bf7f7f3b4093f2ece708a5e45ff6dc5c6162e18f69bf5"
+        },
+        {
+          "path": "core/verified_transfer.py",
+          "sha256": "078425568432c30d1cd572b5792f9b4ccf9ec904d5158dc3c636d7e765ee3aea"
+        },
+        {
+          "path": "Runtime/python/select.pyd",
+          "sha256": "024f955349fe46cf1bb2c22c6b57fcf38cf5755d46166fbf63e7e5b92433b111"
+        },
+        {
+          "path": "suite_core/__init__.py",
+          "sha256": "18070bcb2ee15bb4a12c651146b19e0e530b8ff31c4cfd71dbce720fb3252b39"
+        },
+        {
+          "path": "suite_core/catalog_identity_candidate.py",
+          "sha256": "cdbf50092bb07ef77dd7a4a117621210fe2b6edaa8d4d2066638382690211f36"
+        },
+        {
+          "path": "suite_core/encyclopedia/__init__.py",
+          "sha256": "607fb43cb4ec6e99bdf2ba14003355162ac1c4fe37931f538508d97ed212e3a3"
+        },
+        {
+          "path": "suite_core/encyclopedia/publication.py",
+          "sha256": "6b6665f097c42d8d1be747fb8df1ffac3055a9a82c88c304e75cbb57ff238eb8"
+        },
+        {
+          "path": "suite_core/encyclopedia/version.py",
+          "sha256": "035db2d22bbd24c177623d93902ff0946b89b7fdf9dfdc1ac675a4f223f88c65"
+        },
+        {
+          "path": "suite_core/knowledge/__init__.py",
+          "sha256": "d5b71374c8796d571b7d22ea02aa650b114e64647e29f181f02a7eaf02615148"
+        },
+        {
+          "path": "suite_core/knowledge/catalog_migration_preview.py",
+          "sha256": "aaa29a1838a5c7aa1c9f452bbc8714bb7f9e53808021d55ad22cfeeeee6bb560"
+        },
+        {
+          "path": "suite_core/knowledge/tag_lookup.py",
+          "sha256": "2a98f65660b80edda903efc8838dee8d139140b99a5f92383aef1b258fc98e80"
+        },
+        {
+          "path": "suite_core/knowledge/version.py",
+          "sha256": "0a8ffc6d598b94be915a8b5e9d03275530946036a72c0baacd8e6bcce9e60f4e"
+        },
+        {
+          "path": "suite_core/media_examples.py",
+          "sha256": "9846d6219dc6e8e4e050d8359f869047e408c5c1b9a3a1fab635cc8379418bd2"
+        },
+        {
+          "path": "suite_core/selected_catalog.py",
+          "sha256": "bfe067fe5bbb382cbe784c5b5935ac776637b6536e62240cdc43d810ab676b0d"
+        },
+        {
+          "path": "suite_core/version.py",
+          "sha256": "2235cee9c44d591ec185ba44b85acef2c8be3ba0a8305c7b0762bf603db9b847"
+        },
+        {
+          "path": "Runtime/python/unicodedata.pyd",
+          "sha256": "111e0fdfeef9887c04f6ebf1972ce1ccbec55b226012e4a288c2d4a0b17b216b"
+        },
+        {
+          "path": "version.py",
+          "sha256": "f119dad6a3bca2d0c6f2c95665a9c2a5f8642ead6614c13d88fc8afef7000b48"
+        }
+      ],
+      "blocked_operations": [],
+      "application_entry_launched": false,
+      "Qt_window_created": false,
+      "actual_server_model_or_user_profile": false
+    },
+    "result_pin": "c895ec8fdb2c2145cab013740ba2215148851c54f0f663cb3ef56f23329a66d3",
+    "runner": ".tmp\\bug336-current-delivery-20261115\\check_packaged_writer.py",
+    "runner_sha256": "90bda435be056c750d49989c78da9ec03bf38155833f500821650d25c3017033",
+    "precheck": ".tmp\\bug336-current-delivery-20261115\\PACKAGED_COMPONENT_PRECHECK.json",
+    "postcheck": ".tmp\\bug336-current-delivery-20261115\\PACKAGED_COMPONENT_POSTCHECK.json",
+    "loaded_modules_match_archive": 81,
+    "case_count": 2,
+    "execution_kind": "packaged_component",
+    "application_entry_launched": false,
+    "runner_source_utf8": "\"\"\"Two generated canonical-writer regressions; no application entry is launched.\"\"\"\r\nimport sys,os,json,hashlib\r\nfrom pathlib import Path\r\npackage=Path(sys.argv[1]).resolve();case_root=Path(sys.argv[2]).resolve()\r\nprofile=case_root/'generated-profile';profile.mkdir(parents=True)\r\nallowed=(package,case_root)\r\nviolations=[]\r\ndef beneath(path,root):return path==root or root in path.parents\r\ndef audit(event,args):\r\n    if event in {'socket.connect','socket.bind','subprocess.Popen','os.system'}:\r\n        violations.append(event);raise PermissionError('component_operation_refused')\r\n    if event in {'open','os.listdir','os.scandir'} and args and isinstance(args[0],(str,bytes,os.PathLike)):\r\n        path=Path(os.fsdecode(args[0])).absolute()\r\n        if path==Path(os.devnull).absolute():return\r\n        if not any(beneath(path,root) for root in allowed):\r\n            violations.append(event);raise PermissionError('component_path_refused')\r\n        if event=='open':\r\n            mode=args[1] if len(args)>1 else None;flags=args[2] if len(args)>2 else 0\r\n            writes=(isinstance(mode,str) and any(c in mode for c in 'wax+')) or (isinstance(flags,int) and flags&(os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC|os.O_APPEND))\r\n            if writes and not beneath(path,case_root):\r\n                violations.append('foreign_write');raise PermissionError('component_write_refused')\r\nsys.addaudithook(audit)\r\nsys.path.insert(0,str(package))\r\nassert not any('.venv' in Path(p).parts for p in sys.path)\r\nfrom core.application_profile import bind_profile_root\r\nbind_profile_root(profile,program_root=package)\r\nfrom core import paths\r\nassert paths.APP_ROOT==profile\r\nfrom core.settings import AppSettings\r\nfrom core.lmstudio_connection_settings import KEY,LmStudioConnectionSettings\r\nassert Path(sys.executable).resolve()==(package/'Runtime/python/python.exe').resolve()\r\nassert sys.flags.isolated and sys.dont_write_bytecode\r\ncases=[]\r\nfor mode in ['create_after_load','forget_after_load']:\r\n    root=case_root/mode;root.mkdir()\r\n    target=root/'settings.json';target.write_bytes(b'{\"ui_theme\":\"dark\",\"generated_unknown\":{\"retain\":[1,\"exact\"]}}\\n')\r\n    store=LmStudioConnectionSettings(target)\r\n    if mode=='create_after_load':stale=AppSettings.load(target)\r\n    store.save_selection('http://127.0.0.1:1234',preferred_model_key='generated/model',expected=store.observe())\r\n    if mode=='forget_after_load':\r\n        stale=AppSettings.load(target)\r\n        store.forget_selection(expected=store.observe())\r\n    expected=json.loads(target.read_bytes());stale.ui_theme='light';stale.save(target)\r\n    after=json.loads(target.read_bytes())\r\n    assert (KEY in after)==(KEY in expected) and after.get(KEY)==expected.get(KEY)\r\n    assert after['generated_unknown']==expected['generated_unknown']\r\n    assert after['ui_theme']=='light' and AppSettings.load(target).ui_theme=='light'\r\n    observed=store.observe()\r\n    assert (observed.selection is None)==(mode=='forget_after_load')\r\n    if observed.selection is not None:assert observed.selection.preferred_model_key=='generated/model'\r\n    cases.append(dict(case=mode,passed=True,extension_present=KEY in after,settings_sha256=hashlib.sha256(target.read_bytes()).hexdigest(),unknown_fields_preserved=True,ordinary_value_saved_and_reopened=True))\r\nloaded=[]\r\nfor name,module in sorted(sys.modules.items()):\r\n    value=getattr(module,'__file__',None)\r\n    if not value:continue\r\n    path=Path(value).absolute()\r\n    if beneath(path,package) and path.suffix in {'.py','.pyd','.dll','.exe','.zip'} and path.is_file():\r\n        loaded.append(dict(path=path.relative_to(package).as_posix(),sha256=hashlib.sha256(path.read_bytes()).hexdigest()))\r\nassert not violations\r\nresult=dict(passed=True,execution_kind='packaged_component',interpreter=str(Path(sys.executable).resolve()),python_version=sys.version,\r\n    program_root=str(package),generated_profile_only=True,cases=cases,loaded_module_pins=loaded,blocked_operations=violations,\r\n    application_entry_launched=False,Qt_window_created=False,actual_server_model_or_user_profile=False)\r\n(case_root/'RESULT.json').write_text(json.dumps(result,indent=2)+'\\n')\r\nprint(json.dumps(dict(passed=True,cases=len(cases),loaded_modules=len(loaded),execution_kind='packaged_component')))\r\n",
+    "runner_restore": "UTF-8 encode this exact string and write bytes;preserve CRLF."
+  },
+  "source_regression_reused": {
+    "cases": 13,
+    "overlap": "Two principal cases requalified under the exact shipped runtime;counts are not additive",
+    "receipt": {
+      "passed": 13,
+      "receipt": ".tmp\\ai05e1-fix-20261105\\focused.xml",
+      "sha256": "1c0a8ccf6c2e03769f29e5b1c0989d21f9987dd334d1c20ae73db359e9fbcb79"
+    }
+  },
+  "retained_checks": {
+    "package_UI_Save_Close_reopen": "Existing authenticated0.6 actual bundled consumer evidence,driver/record pins revalidated",
+    "signed_delivery": "Existing all8 signed assets/feed/README/qualified prior recovery proof reused;anonymous release ZIP digest freshly matches",
+    "source_dependency_delta": "One whole-module pin differs;only the unused bounded reader changed.The imported _assert_unredirected guard AST is identical;initial pin failure and diff retained",
+    "fixture_drivers": "Fresh and reopen runs have distinct retained driver files;both match their exact result and original review pins"
+  },
+  "criteria": {
+    "creation_preserved": "pass:canonical13 and packaged stale-create case",
+    "forget_absence_preserved": "pass:canonical13 and packaged stale-forget case",
+    "unknown_fields_and_other_settings": "pass:canonical13;generated unknown application fields and ordinary theme Save/reopen under shipped runtime",
+    "stale_history_recovery_guards": "original13 exact settings/history/service/used-guard evidence reused;no change or new passing claim",
+    "actual_consumer_and_delivery": "qualified0.6 source/archive/signed release and existing visible preference Save/Close/reopen"
+  },
+  "limits": [
+    "No new full GUI ordinary-save button sequence or user study;this run is packaged component plus retained earlier packaged-visible evidence",
+    "No actual installed update/rollback or private development-checkout adoption",
+    "No existing user profile,real credentials,model/server/Root/Reader/C3A/application probe",
+    "Parent AI-05 image inference/execution/delivery gates remain open"
+  ],
+  "new_app_code": false,
+  "new_build_or_version": false,
+  "new_publication": false,
+  "product_fit": "Keep separate saved connection preferences intact across ordinary changes without inventing delivery or native acceptance.",
+  "selection_record": ".tmp\\bug336-current-delivery-20261115\\FROZEN_EVALUATION.json",
+  "next_action": "Continue the canonical dependency-safe queue;retain existing Manager/Root/Reader/C3A and AI-05P2 execution holds item-specifically.No rerun or duplicate release is needed for this fixed writer.",
+  "documentation_audit": {
+    "status": "passed",
+    "broken_links": 0,
+    "files": 4,
+    "receipt": ".tmp\\bug336-current-delivery-20261115\\DOCUMENTATION_AUDIT.json"
+  },
+  "canonical_bug_snapshot": "### BUG-336 \u2014 Stale ordinary save erases or resurrects LM Studio preferences\n\n- **Status:** Resolved \u2014 verified in shipped Organizer0.6.0-alpha.1\n- **Severity:** High preference-integrity risk in new source integration;no actual user-data incident.\n- **Owner:** AI-05E evaluation;AI-05E1 narrow canonical writer composition fix.\n- **Evidence:** Exact public75b76baa,three disposable actual-source cases.\n  Fresh AppSettings load preserves selection. A settings object loaded before\n  service Save erases its new extension on unrelated ordinary Save;one loaded\n  before Forget resurrects it. Both saves report success. Retained failing\n  expectations are not product passes. [Receipt](patches/AI-05E-consumer-plan.json).\n- **Cause/boundary:** AppSettings._extra is an older snapshot;_save_locked copies\n  current Ollama/other owned extensions but not lmstudio_analysis_connection.\n  Distinct from BUG-335's after-temp target change;late currentness guard cannot\n  correct an already stale candidate. Actual Setup uses a long-lived settings object.\n- **Historical affected identity (pre-fix):** Public75b76baa source composition only;no connected UI\n  or shipped LM Studio preference consumer. Published0.4.23 lacks this service.\n- **Expected:** Ordinary saves preserve exact current extension value or absence\n  under original lock,including future/unknown fields;no silent erase/resurrection.\n  Retain explicit recovery replacement,history/readback/late guard and separately\n  owned Save/Forget. Freeze exact fix/checks in the consumer contract.\n- **Original containment/delivery:** Hold new actual consumer until E1;no real settings,\n  server,secrets,native/Root/Reader/C3A/probe access. Source fix then actual\n  collectigen.media-organizer adoption and qualified package/recovery remain open.\n\n- **Source fix/evaluation:** Publica0c2272a on75b76baa preserves current value or\n  absence across ordinary saves;13focused synthetic regressions pass. Exact\n  five-line source inverse/six unchanged dependencies/public inventory/remote/\n  GitHub readback verified;no CI runs reported. [Source receipt](patches/AI-05E1-preference-preservation-source.json).\n  At that source checkpoint,actual consumer/package acceptance remained open;\n  no installed code changed during the original source fix.\n\n- **Current verification/delivery \u2014 November 15:** Organizer0.6.0/source43a66a2\n  ships the byte-identical qualified ordinary writer and separate preference\n  service. Existing bundled visible preference Save/normal Close/fresh reopen\n  receipts and both exact driver pins match. Two new headless packaged-component\n  cases exercise stale-object ordinary Save after separate Create and Forget;\n  both pass,retain generated unknown fields and reopen the ordinary saved value.\n  The shipped Python/runtime and all81 loaded file-backed modules match the exact\n  qualified archive. Original13 broader regressions are reused,not added to the\n  two overlapping packaged cases. Signed delivery/recovery/feed/README evidence\n  is retained;the public release still has8assets and its ZIP digest matches.\n  [Exact acceptance and boundaries](patches/BUG-336-060-DELIVERY-VERIFICATION.json).\n- **Limits:** No new full GUI ordinary-save sequence,user study,installed update/\n  rollback,private checkout adoption or live model/server/profile access is claimed.\n  No application entry,Root/Reader/C3A trial,new build/version/publication or manual\n  testing gate was introduced. Parent AI-05 image-execution criteria remain open.\n",
+  "checkpoint_scope": "Owned contract appendix and immutable result/runner snapshot committed;canonical bug/roadmap/delivery rows retain unrelated shared dirty work unstaged."
+}

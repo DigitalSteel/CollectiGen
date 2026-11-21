@@ -1,0 +1,13 @@
+diff --git a/qt_app/generation_workflow.py b/qt_app/generation_workflow.py
+index 758cd7cd..bc20fdf2 100644
+--- a/qt_app/generation_workflow.py
++++ b/qt_app/generation_workflow.py
+@@ -62,6 +62,8 @@ def _saved_runtime_connection(setup_window, data_root=None):
+             return "", ""
+         if snapshot.ownership not in {"adopted", "managed"}:
+             return "", "Saved generator connection needs review in Setup before checking it."
++        if snapshot.lifecycle_pending:
++            return "", "A generator lifecycle action is pending. Check the connection in Setup before continuing."
+         return local_endpoint(snapshot.endpoint), ""
+     except (OSError, ValueError, TypeError, AttributeError, RuntimeError):
+         return "", "Saved generator connection is unavailable. Review it in Setup before checking it."

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "id": "SUITE-12D",
+  "children": [
+    "SUITE-12D2",
+    "SUITE-12D3"
+  ],
+  "as_of": "2026-11-16T22:31:01.903269+00:00",
+  "status": "SOURCE_PUSHED_NATIVE_AND_DELIVERY_PENDING",
+  "source_commit": "d23aae001539dc10c0678101f626183c5fd05b12",
+  "source_pushed": true,
+  "source_identity": {
+    "source_commit": "d23aae001539dc10c0678101f626183c5fd05b12",
+    "branch": "codex/workflow-modules-20261115",
+    "remote": "https://github.com/DigitalSteel/CollectiGen.git",
+    "owned_paths": [
+      "core/manager_launch_owner.py",
+      "suite_core/manager/README.md",
+      "suite_core/manager/bootstrap_entry.py",
+      "suite_core/manager/window.py",
+      "suite_core/workflow_modules/owner_route.py",
+      "tests/test_manager_workflow_navigation.py",
+      "tests/test_workflow_owner_route.py",
+      "tools/manager_build/source-manifest.json",
+      "tools/workflow_build/generate-source-manifest.json",
+      "tools/workflow_build/train-source-manifest.json"
+    ],
+    "reviewed_export_exact": true,
+    "patch_sha256": "2b182b09befea732788e166cb6132a3cf745653cc70ec14b572207995dc01ebc",
+    "blob_ids": {
+      "core/manager_launch_owner.py": "332809ecfebe2cd2c384447f1a54bc2fcbd360b7",
+      "suite_core/manager/README.md": "39334d287587be0dcdf3bb5de8ffb59c0cabe23a",
+      "suite_core/manager/bootstrap_entry.py": "fd245b2d49c0246be4215214c458e3ee99918b7b",
+      "suite_core/manager/window.py": "98b65250d4afb98d0ca10496c3e441eb7f5aa909",
+      "suite_core/workflow_modules/owner_route.py": "663a03e2205906792c98c4b02004252d0dc3d94b",
+      "tests/test_manager_workflow_navigation.py": "db8be3dc80452bece8cb1f3bb9a50f8b122bf6a7",
+      "tests/test_workflow_owner_route.py": "1b1ff515f71af7a1e597383c3df4c75c00435387",
+      "tools/manager_build/source-manifest.json": "b7d465437b771cc5e2c775042cae983da92f0fce",
+      "tools/workflow_build/generate-source-manifest.json": "5babe92762a26bc5420d66c552887880944a8453",
+      "tools/workflow_build/train-source-manifest.json": "6408db68ed00da3925667502e308007bb0d5765e"
+    },
+    "checks": "210 distinct affected cases pass; eight inspected1080p source captures; full UI journey stays incomplete."
+  },
+  "github_readback": {
+    "source_commit": "d23aae001539dc10c0678101f626183c5fd05b12",
+    "remote_blobs": {
+      "core/manager_launch_owner.py": "332809ecfebe2cd2c384447f1a54bc2fcbd360b7",
+      "suite_core/manager/README.md": "39334d287587be0dcdf3bb5de8ffb59c0cabe23a",
+      "suite_core/manager/bootstrap_entry.py": "fd245b2d49c0246be4215214c458e3ee99918b7b",
+      "suite_core/manager/window.py": "98b65250d4afb98d0ca10496c3e441eb7f5aa909",
+      "suite_core/workflow_modules/owner_route.py": "663a03e2205906792c98c4b02004252d0dc3d94b",
+      "tests/test_manager_workflow_navigation.py": "db8be3dc80452bece8cb1f3bb9a50f8b122bf6a7",
+      "tests/test_workflow_owner_route.py": "1b1ff515f71af7a1e597383c3df4c75c00435387",
+      "tools/manager_build/source-manifest.json": "b7d465437b771cc5e2c775042cae983da92f0fce",
+      "tools/workflow_build/generate-source-manifest.json": "5babe92762a26bc5420d66c552887880944a8453",
+      "tools/workflow_build/train-source-manifest.json": "6408db68ed00da3925667502e308007bb0d5765e"
+    },
+    "check_runs": 0,
+    "workflow_runs": 0,
+    "ci_conclusion": "No CI runs/checks attached; no CI pass claimed."
+  },
+  "product_fit": "Keep Manager focused on management and independent workflow launch; reuse existing channel, transaction, catalog and settings authority while protecting native lifetime and saved workflow recovery.",
+  "channel_correction": {
+    "idle_poll_seconds": 0.25,
+    "frame_budget_seconds": 1,
+    "behavior": "Only workflow actor opts into a fixed frame budget beginning with first available bytes; no chunk renewal. Default callers keep their total deadlines.",
+    "preserved": [
+      "Exact authenticated channel/wire/sequence admission",
+      "Permanent partial-frame faults and no replay/ACK after failure",
+      "Original native process/Job/lease ownership and physical drain"
+    ],
+    "native_BUG_342_cause": "Not established. Deterministic complete-frame poll-boundary failure corrected; actual fresh package startup still required."
+  },
+  "ui_correction": {
+    "destinations": [
+      "Generate and Train",
+      "App catalog",
+      "Connections"
+    ],
+    "preserved": "Existing widgets, services, query/status/category state and embedded connection return. Catalog filters do not hide independent workflow cards.",
+    "review": "Eight inspected1920x1080 light/dark captures; actual visible tabs and Back; source heuristic, not novice study or packaged acceptance.",
+    "review_evidence": ".tmp\\workflow-dataset-boundary-20261116\\APPLICATIONS_REVIEW_PARTIAL_FINAL.json",
+    "review_gate": ".tmp\\workflow-dataset-boundary-20261116\\APPLICATIONS_REVIEW_GATE_CURRENT.json",
+    "review_gate_status": "incomplete: untested installed/busy/recovery/keyboard states; explicit partial acceptance. Pre-existing unrelated manifest audit errors retained.",
+    "failed_capture_setup": "First six captures used unregistered font and show square glyphs; rejected, retained. Existing configured_app Segoe UI/Fusion fixture corrects them.",
+    "test_provenance": "Standard pytest JUnit prefix binds actual isolated source paths. Two filtered-catalog captures changed in final provenance run, were re-inspected and re-pinned; no pixel-equivalence claim."
+  },
+  "validation": {
+    "distinct_cases": 210,
+    "ledger": [
+      "58 unchanged passing cases retained from CONNECTED_FINAL.xml; one old hierarchy case superseded by two theme cases",
+      "10 fixture-import setup failures corrected with existing public/tests import path; all10 pass in CONNECTED_IMPORT_CORRECTION.xml",
+      "2 final hierarchy theme/return/provenance cases pass in HIERARCHY_PROVENANCE_FINAL.xml",
+      "140 direct authenticated-wire/deadline consumer cases pass in WIRE_CONSUMERS_FINAL.xml"
+    ],
+    "reused_prior_dataset_evidence": "docs/patches/SUITE-12-dataset-worker-source.json; separate40-case source boundary overlaps package cases and is not added to210",
+    "test_root": ".tmp\\workflow-dataset-boundary-20261116",
+    "planner": "Exact isolated .tmp paths are unknown to main checkout planner; bounded direct-consumer tests plus stock export/stage validation used, no whole-suite fallback.",
+    "diff_check": "Pass with cr-at-eol for tracked Windows CRLF source; manifest newline conventions restored to HEAD.",
+    "export_allowlisted_files": 1252,
+    "inventory_files": 1255,
+    "stages": {
+      "manager": {
+        "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-channel-hierarchy-final-20261116\\sealed-manager-source-final\\stage",
+        "stage_sha256": "6903b0c949a8ba88bbf7bd8d3e3942c231acf8837e3ebb0caf01a1b29edad185",
+        "source_count": 912,
+        "software_version": "0.8.0-alpha.1",
+        "manifest_sha256": "5fbb06627a1d5ecda2fbcef770776aa0d6913296c9f154edd0dc9b6b84153355",
+        "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+      },
+      "generate": {
+        "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-channel-hierarchy-final-20261116\\sealed-generate-source-final\\stage",
+        "stage_sha256": "b69d52c76fc0d1cd416c9a862ae74446b75ce06da79086ef25d88ff434e683d0",
+        "source_count": 844,
+        "software_version": "0.1.0-alpha.1",
+        "manifest_sha256": "d1770edff6f1a9b85266ed989c462a3ffbf491dafb62dd599a42e4d702b55c6c",
+        "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+      },
+      "train": {
+        "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-channel-hierarchy-final-20261116\\sealed-train-source-final\\stage",
+        "stage_sha256": "8ae3b3c6e54c08529a37dbe76cbfb415536e41749be39b2ee9e4d6edfb37a9cf",
+        "source_count": 843,
+        "software_version": "0.1.0-alpha.1",
+        "manifest_sha256": "ff6838da508eb3e0ca4935af7206a72cb846cfe8509681438be442bbd46b7be3",
+        "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+      }
+    },
+    "warnings": "Existing disabled-cache configuration warning and export SyntaxWarnings retained; no CI runs/checks attached."
+  },
+  "not_delivered": true,
+  "native_applications_run_in_this_source_boundary": false,
+  "next_action": "Build fresh Generate/Train and Manager/Root from the final sealed inputs against one shared candidate document and root, then qualify original launch, synthetic Train worker/Cancel/save/reopen/Close and scoped recovery before signed public assets/feed/README delivery. Do not reuse path-bound old module binaries under a relocated host."
+}

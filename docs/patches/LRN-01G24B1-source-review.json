@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "journey_id": "rules-edit-legacy-reusable-values",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/automation_page.py": "42979f4ec176db41ed5d389df0d4c6594f6327a911358e84d10cc7c67c0a7c67",
+    "qt_app/help_content.py": "ebf00ce6362c0f316dfbd7f780ccbff332295d3fd7bff146f378a9c44ce0166c",
+    "qt_app/learning_help_search.py": "b515efef8c940dd650d029d49780966dcba796ac6bd645a092937f9f3b3aed11",
+    "resources/learning/bundled_topics.json": "1852d243d7a5bd4019885171730f9ac36d0fe67a2e130617b52ec153ba9f4ffa",
+    "tests/test_learning_library.py": "3734ac5208bc335c9df284f7041c7a4e1759dcc65f639dae738c1fcc1f684514",
+    "tests/test_learning_legacy_values_ui.py": "c032fe7727ff14d3019b4d512ae945a916c45ecd1eadbe3d4058b703e8faac0d",
+    "core/automation_repository.py": "dd3e0beb0d7c800dd2e36f33696f19f1ab67753a55705a2a4ee736a155ff6a3a",
+    "core/automation_rules.py": "07c1cb9cf1d8f92b75ba158de31cca584b3fad638ac77d8350c15413bfbcc67b",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_automation_ownership.py": "23660526fe48679e268a5fc46d4835c6a04af4f0545a9a2bcaca83bfb6481f47",
+    "tests/test_automation_rule_multi_delete.py": "0a992ffacf5a55c27985f4b3d85e74c83877424d3411cba9ded57520b4bd6d26",
+    "tests/test_learning_bundled_topics.py": "da63333a58a69911af6bd6c4b70f664237b7fe14881a22418bd50afe18245d88",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "tests/test_learning_rule_editor_ui.py": "ebbf3cd8183ee51db7ddd820c2051b9645a0247541429778cc269be96e1a2d73",
+    "conftest.py": "7f50b385297e84f7c75189fa14f9cff87d1a0f7fa17c244e8a7b48c81cfb8b55",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305",
+    "tools/qt_test_support.py": "fb75f6e78660356dfec06750fb30cbea44020c97b0988b58b850456669ee9b14"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G24B1-integration.patch": "c2d41c470a5dfbdcf3d471c2ee8081bb0f55bb54c0c6fd0001d2732324222219",
+    "docs/patches/LRN-01G24B1-progress.json": "5df28674695fe28fa0eba036f0f43e07276b89d7e90daa25fe0642aa3c805b82",
+    ".tmp/lrn-full/legacy-values-g24b1/scope.json": "1857ff303a8560bf3497daf5f402df72a7186f194906ca0b16d1b28c1d97d929",
+    ".tmp/lrn-full/legacy-values-g24b1/frozen-guide.md": "de4a397d5daca2775138df958100ed269f09e57c9a64f8257e34e3d429156c5e",
+    ".tmp/lrn-full/legacy-values-g24b1/editorial-review.json": "b7026307d4e9eac5478cf87c183c5e452c87e70703218bb867b5cf01ee69a648",
+    ".tmp/lrn-full/legacy-values-g24b1/source-proof.json": "ef0bfb5cf22f6f1a437876df2687a3604e112c8cf9c1ce620b5c1d08bda58ed9",
+    ".tmp/lrn-full/legacy-values-g24b1/source-recovery.json": "3c10f23958debb8e53a3349428ecadc68eb9b539fd88008e1e7e9724411abea4",
+    ".tmp/lrn-full/legacy-values-g24b1/final-source-pins.json": "698284de93fbe460bc5f782d3090eb8ffe708cb60690059d5398461c03e25ca9",
+    ".tmp/lrn-full/legacy-values-g24b1/check-plan.json": "cb51eac647abd1ec0d52e1432315614f6e42729a57aaf0ab2b94264744ac001d",
+    ".tmp/lrn-full/legacy-values-g24b1/geometry-summary.json": "f2daddeb3b998ee7e73f403e56f86ab577591cc033f54871d6081685bfacfacd",
+    ".tmp/lrn-full/legacy-values-g24b1/visual-inspection-ledger.json": "cc77409dc2a1d296b2de3c6cb45fe9adcc64562aae9d59670c66e024c92c245a",
+    ".tmp/lrn-full/legacy-values-g24b1/final09/source-pins.json": "b645e1094cab729c1a4fcc9783b2909635ead55988f1cce6949bcc8ca1ec2bc4",
+    ".tmp/lrn-full/legacy-values-g24b1/final09/tested-test-source.py": "033907ffae14abfabb60c1c91a80804180f5714c0e614343ff12cccdee8ee013",
+    ".tmp/lrn-full/legacy-values-g24b1/reading10/tested-test-source.py": "73b363790c056fba477050c6ee27c235c60ba5e41a10dee4e48824aefbd2f0b4",
+    ".tmp/lrn-full/legacy-values-g24b1/final09/results.xml": "1e29013ded6441ac511451af19b85e2e6fc706af6cfcce149c15686558c9ac2f",
+    ".tmp/lrn-full/legacy-values-g24b1/reading10/results.xml": "a6a805ad5d7b4b73eb2f64eb8bb22b2ed1647aae8a484d82c57d10f1c939124b",
+    ".tmp/lrn-full/legacy-values-g24b1/recovery11/results.xml": "ca8c79084f841d15db9d53d73766ee8ace8378b9b9f4849630c7efc449f490f0",
+    ".tmp/lrn-full/legacy-values-g24b1/regression-results.xml": "2ba17a346099b0d7046b26adce74e0a341a466889078dd6f1eae59111edf8884",
+    ".tmp/lrn-full/legacy-values-g24b1/regression-output.txt": "7ea7052b8dbff1e6236e17ef523dad2a2a87b807c94ec7b4a59cb48c6023d836"
+  },
+  "states": [
+    {
+      "name": "dark",
+      "capture_pins": {
+        ".tmp/lrn-full/legacy-values-g24b1/final09/captures/dark/01_list_entry.png": "6e7dd8a98b5b515594009b5694657519fd78133fd32422a5ff1858892fc17699",
+        ".tmp/lrn-full/legacy-values-g24b1/final09/captures/dark/02_scope_and_advanced_values.png": "2d9c8f5d8179fc51f4b2be5330c4f60479990229f3bddd03ec9bc3dc1fb3339e",
+        ".tmp/lrn-full/legacy-values-g24b1/final09/captures/dark/03_exact_guide.png": "ac45afae2eb5efc6eac5f2aa0ec55bd155930ddad1698c6d822b2d211aaa0cbb",
+        ".tmp/lrn-full/legacy-values-g24b1/final09/captures/dark/04_find_list_help.png": "73806fd2f4c2280a38ad055ee9369400b3dcb227cb12b7fe10275ba82fe830da",
+        ".tmp/lrn-full/legacy-values-g24b1/final09/captures/dark/05_known_saved_locked.png": "51d10b740c542ebf6f9af81f27d87dd1a3e75676a36c0eeaea80968bd1cb6827"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal controlled SegoeUI10;editor800x550 or natural form;lightweight page1100x900;shared readers within1080p;dark/light",
+      "answers": {
+        "purpose": "Correct recognized text for a legacy rule wildcard,then deliberately save one list.",
+        "terms": "Legacy strings,Tag identities,consumer snapshots and default/user origins stay distinct.",
+        "next_action": "Correct name/values,optionally read scope/Help,then Save List or Finish an acknowledged save.",
+        "consequences": "List save changes matching,not confirmed facts;rename does not change consumer tokens;Cancel discards an unsaved draft.",
+        "progress": "Local guide search shows scope,elapsed and indeterminate activity;physical return precedes explicit retry;slow synchronous storage remains unqualified.",
+        "completion": "Canonical temporary readback/reopened saved inventory;known saved locks fields and returns Accepted once.",
+        "recovery": "Correct collisions;review errors and current saved state;Cancel/reopen stale lists without automatic rebase or unsafe repeated uncertain writes.",
+        "primary_action": "Save List while editing;Finish Saved List after confirmed publication.",
+        "action_placement": "Existing form,optional consumer disclosure and footer retained;local error/status near the same draft.",
+        "action_label_outcome": "Save invokes writer;Finish/Close acknowledges existing publication once.",
+        "action_reason": "Update one legacy list without replacing another authority or silently renaming rule references.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note do not save a list.",
+        "keyboard_scaling": "Focused F1,Find/Return and normal controlled SegoeUI10 within supported1080p in dark/light;native DPI/accessibility unqualified.",
+        "visual_clutter": "One secondary Help;consumer details disclosed;local status appears only for failure or acknowledged save;no extra workflow panel."
+      },
+      "first_run_semantics": "Actual lightweight page/list editor and generated stores;late reading/lost-ack injections are explicitly component evidence;no Root",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-page",
+      "capture_pins": {
+        ".tmp/lrn-full/legacy-values-g24b1/final09/captures/dark-page/01_collision_correction.png": "a8bad862d4abea3259f10a874cae6682603fac86b02a02d79a2ce1546f46a42e",
+        ".tmp/lrn-full/legacy-values-g24b1/final09/captures/dark-page/02_saved_inventory.png": "3bd6d59d0a5be2e30fb5a3ba9a1401214fc54435129a757a2f4303a0f95b9daa",
+        ".tmp/lrn-full/legacy-values-g24b1/final09/captures/dark-page/03_saved_reopen.png": "9e611f195e81a5e64f9e3ec8f78515d571aeb14c24d1efe0ebdd3bb1f39f0b50"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal controlled SegoeUI10;editor800x550 or natural form;lightweight page1100x900;shared readers within1080p;dark/light",
+      "answers": {
+        "purpose": "Correct recognized text for a legacy rule wildcard,then deliberately save one list.",
+        "terms": "Legacy strings,Tag identities,consumer snapshots and default/user origins stay distinct.",
+        "next_action": "Correct name/values,optionally read scope/Help,then Save List or Finish an acknowledged save.",
+        "consequences": "List save changes matching,not confirmed facts;rename does not change consumer tokens;Cancel discards an unsaved draft.",
+        "progress": "Local guide search shows scope,elapsed and indeterminate activity;physical return precedes explicit retry;slow synchronous storage remains unqualified.",
+        "completion": "Canonical temporary readback/reopened saved inventory;known saved locks fields and returns Accepted once.",
+        "recovery": "Correct collisions;review errors and current saved state;Cancel/reopen stale lists without automatic rebase or unsafe repeated uncertain writes.",
+        "primary_action": "Save List while editing;Finish Saved List after confirmed publication.",
+        "action_placement": "Existing form,optional consumer disclosure and footer retained;local error/status near the same draft.",
+        "action_label_outcome": "Save invokes writer;Finish/Close acknowledges existing publication once.",
+        "action_reason": "Update one legacy list without replacing another authority or silently renaming rule references.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note do not save a list.",
+        "keyboard_scaling": "Focused F1,Find/Return and normal controlled SegoeUI10 within supported1080p in dark/light;native DPI/accessibility unqualified.",
+        "visual_clutter": "One secondary Help;consumer details disclosed;local status appears only for failure or acknowledged save;no extra workflow panel."
+      },
+      "first_run_semantics": "Actual lightweight page/list editor and generated stores;late reading/lost-ack injections are explicitly component evidence;no Root",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light",
+      "capture_pins": {
+        ".tmp/lrn-full/legacy-values-g24b1/final09/captures/light/01_list_entry.png": "c27b070d081818309bf2a34712d3bd06a6ebaeb87b245aa28481d2c961224061",
+        ".tmp/lrn-full/legacy-values-g24b1/final09/captures/light/02_scope_and_advanced_values.png": "c0e8c5b37b91404e45d97ed373e074182444633174506fdc58e0ee638fbc0d48",
+        ".tmp/lrn-full/legacy-values-g24b1/final09/captures/light/03_exact_guide.png": "6bab88dbb576c144354e722fac7b3b9cb99a9464e84eac44a66b55a15222ba24",
+        ".tmp/lrn-full/legacy-values-g24b1/final09/captures/light/04_find_list_help.png": "d80c9f3424204ff9d6b67fc35ba533fecc408dfd93a5847a200779f28188a0c8",
+        ".tmp/lrn-full/legacy-values-g24b1/final09/captures/light/05_known_saved_locked.png": "0ece392ec03415e01121ce1b9325c62e384780f510957bb18a10ef1a790b4e3d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal controlled SegoeUI10;editor800x550 or natural form;lightweight page1100x900;shared readers within1080p;dark/light",
+      "answers": {
+        "purpose": "Correct recognized text for a legacy rule wildcard,then deliberately save one list.",
+        "terms": "Legacy strings,Tag identities,consumer snapshots and default/user origins stay distinct.",
+        "next_action": "Correct name/values,optionally read scope/Help,then Save List or Finish an acknowledged save.",
+        "consequences": "List save changes matching,not confirmed facts;rename does not change consumer tokens;Cancel discards an unsaved draft.",
+        "progress": "Local guide search shows scope,elapsed and indeterminate activity;physical return precedes explicit retry;slow synchronous storage remains unqualified.",
+        "completion": "Canonical temporary readback/reopened saved inventory;known saved locks fields and returns Accepted once.",
+        "recovery": "Correct collisions;review errors and current saved state;Cancel/reopen stale lists without automatic rebase or unsafe repeated uncertain writes.",
+        "primary_action": "Save List while editing;Finish Saved List after confirmed publication.",
+        "action_placement": "Existing form,optional consumer disclosure and footer retained;local error/status near the same draft.",
+        "action_label_outcome": "Save invokes writer;Finish/Close acknowledges existing publication once.",
+        "action_reason": "Update one legacy list without replacing another authority or silently renaming rule references.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note do not save a list.",
+        "keyboard_scaling": "Focused F1,Find/Return and normal controlled SegoeUI10 within supported1080p in dark/light;native DPI/accessibility unqualified.",
+        "visual_clutter": "One secondary Help;consumer details disclosed;local status appears only for failure or acknowledged save;no extra workflow panel."
+      },
+      "first_run_semantics": "Actual lightweight page/list editor and generated stores;late reading/lost-ack injections are explicitly component evidence;no Root",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-page",
+      "capture_pins": {
+        ".tmp/lrn-full/legacy-values-g24b1/final09/captures/light-page/01_collision_correction.png": "8ebe1dbd3f02c5a9bf821b23347d61918e50f9646e674dec62f5f1c33d42a0a9",
+        ".tmp/lrn-full/legacy-values-g24b1/final09/captures/light-page/02_saved_inventory.png": "f4e4d09a30d1de558dda03ecb8780233a5b825583d1455bb6889d8a624931e8b",
+        ".tmp/lrn-full/legacy-values-g24b1/final09/captures/light-page/03_saved_reopen.png": "c3f3bcf9b1802508f85e3ed29b1ef13c10a92cca511d74642003a9717339035a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal controlled SegoeUI10;editor800x550 or natural form;lightweight page1100x900;shared readers within1080p;dark/light",
+      "answers": {
+        "purpose": "Correct recognized text for a legacy rule wildcard,then deliberately save one list.",
+        "terms": "Legacy strings,Tag identities,consumer snapshots and default/user origins stay distinct.",
+        "next_action": "Correct name/values,optionally read scope/Help,then Save List or Finish an acknowledged save.",
+        "consequences": "List save changes matching,not confirmed facts;rename does not change consumer tokens;Cancel discards an unsaved draft.",
+        "progress": "Local guide search shows scope,elapsed and indeterminate activity;physical return precedes explicit retry;slow synchronous storage remains unqualified.",
+        "completion": "Canonical temporary readback/reopened saved inventory;known saved locks fields and returns Accepted once.",
+        "recovery": "Correct collisions;review errors and current saved state;Cancel/reopen stale lists without automatic rebase or unsafe repeated uncertain writes.",
+        "primary_action": "Save List while editing;Finish Saved List after confirmed publication.",
+        "action_placement": "Existing form,optional consumer disclosure and footer retained;local error/status near the same draft.",
+        "action_label_outcome": "Save invokes writer;Finish/Close acknowledges existing publication once.",
+        "action_reason": "Update one legacy list without replacing another authority or silently renaming rule references.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note do not save a list.",
+        "keyboard_scaling": "Focused F1,Find/Return and normal controlled SegoeUI10 within supported1080p in dark/light;native DPI/accessibility unqualified.",
+        "visual_clutter": "One secondary Help;consumer details disclosed;local status appears only for failure or acknowledged save;no extra workflow panel."
+      },
+      "first_run_semantics": "Actual lightweight page/list editor and generated stores;late reading/lost-ack injections are explicitly component evidence;no Root",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-reading",
+      "capture_pins": {
+        ".tmp/lrn-full/legacy-values-g24b1/reading10/captures/dark-reading/01_failed_note_retained.png": "4bea0ed4a9b42d67cc03caad7f2725de8de1120cfe3bc2a3a0d43da845b520f2",
+        ".tmp/lrn-full/legacy-values-g24b1/reading10/captures/dark-reading/02_physical_search_return.png": "7d50334940ab4b1ef1e0a8cba19990c7eaae0b83478500ff95acd3b8abfe68b2"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal controlled SegoeUI10;editor800x550 or natural form;lightweight page1100x900;shared readers within1080p;dark/light",
+      "answers": {
+        "purpose": "Correct recognized text for a legacy rule wildcard,then deliberately save one list.",
+        "terms": "Legacy strings,Tag identities,consumer snapshots and default/user origins stay distinct.",
+        "next_action": "Correct name/values,optionally read scope/Help,then Save List or Finish an acknowledged save.",
+        "consequences": "List save changes matching,not confirmed facts;rename does not change consumer tokens;Cancel discards an unsaved draft.",
+        "progress": "Local guide search shows scope,elapsed and indeterminate activity;physical return precedes explicit retry;slow synchronous storage remains unqualified.",
+        "completion": "Canonical temporary readback/reopened saved inventory;known saved locks fields and returns Accepted once.",
+        "recovery": "Correct collisions;review errors and current saved state;Cancel/reopen stale lists without automatic rebase or unsafe repeated uncertain writes.",
+        "primary_action": "Save List while editing;Finish Saved List after confirmed publication.",
+        "action_placement": "Existing form,optional consumer disclosure and footer retained;local error/status near the same draft.",
+        "action_label_outcome": "Save invokes writer;Finish/Close acknowledges existing publication once.",
+        "action_reason": "Update one legacy list without replacing another authority or silently renaming rule references.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note do not save a list.",
+        "keyboard_scaling": "Focused F1,Find/Return and normal controlled SegoeUI10 within supported1080p in dark/light;native DPI/accessibility unqualified.",
+        "visual_clutter": "One secondary Help;consumer details disclosed;local status appears only for failure or acknowledged save;no extra workflow panel."
+      },
+      "first_run_semantics": "Actual lightweight page/list editor and generated stores;late reading/lost-ack injections are explicitly component evidence;no Root",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-reading",
+      "capture_pins": {
+        ".tmp/lrn-full/legacy-values-g24b1/reading10/captures/light-reading/01_failed_note_retained.png": "038790ac4f2bd7ef3cd1d91dab196dcaf92d0faa1213dec02ef41bd6c15a8282",
+        ".tmp/lrn-full/legacy-values-g24b1/reading10/captures/light-reading/02_physical_search_return.png": "2a79918058c7a9c98eed7fc246da5fed9417a5e6fd962a3eab7799ecd91f03b7"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal controlled SegoeUI10;editor800x550 or natural form;lightweight page1100x900;shared readers within1080p;dark/light",
+      "answers": {
+        "purpose": "Correct recognized text for a legacy rule wildcard,then deliberately save one list.",
+        "terms": "Legacy strings,Tag identities,consumer snapshots and default/user origins stay distinct.",
+        "next_action": "Correct name/values,optionally read scope/Help,then Save List or Finish an acknowledged save.",
+        "consequences": "List save changes matching,not confirmed facts;rename does not change consumer tokens;Cancel discards an unsaved draft.",
+        "progress": "Local guide search shows scope,elapsed and indeterminate activity;physical return precedes explicit retry;slow synchronous storage remains unqualified.",
+        "completion": "Canonical temporary readback/reopened saved inventory;known saved locks fields and returns Accepted once.",
+        "recovery": "Correct collisions;review errors and current saved state;Cancel/reopen stale lists without automatic rebase or unsafe repeated uncertain writes.",
+        "primary_action": "Save List while editing;Finish Saved List after confirmed publication.",
+        "action_placement": "Existing form,optional consumer disclosure and footer retained;local error/status near the same draft.",
+        "action_label_outcome": "Save invokes writer;Finish/Close acknowledges existing publication once.",
+        "action_reason": "Update one legacy list without replacing another authority or silently renaming rule references.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note do not save a list.",
+        "keyboard_scaling": "Focused F1,Find/Return and normal controlled SegoeUI10 within supported1080p in dark/light;native DPI/accessibility unqualified.",
+        "visual_clutter": "One secondary Help;consumer details disclosed;local status appears only for failure or acknowledged save;no extra workflow panel."
+      },
+      "first_run_semantics": "Actual lightweight page/list editor and generated stores;late reading/lost-ack injections are explicitly component evidence;no Root",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-recovery",
+      "capture_pins": {
+        ".tmp/lrn-full/legacy-values-g24b1/recovery11/captures/dark-recovery/01_changed_retained.png": "212459fea9dc4785f5391972cf7c6572c6f066ecd76c6773bd1c9272f27feef2",
+        ".tmp/lrn-full/legacy-values-g24b1/recovery11/captures/dark-recovery/01_lost_ack_retained.png": "58a398653a63b2248783f617ac910e0945ef90f6dd1a78d4ddbe7b716a0e34c3",
+        ".tmp/lrn-full/legacy-values-g24b1/recovery11/captures/dark-recovery/01_missing_retained.png": "212459fea9dc4785f5391972cf7c6572c6f066ecd76c6773bd1c9272f27feef2",
+        ".tmp/lrn-full/legacy-values-g24b1/recovery11/captures/dark-recovery/02_lost_ack_retry_guard.png": "1476ffdcf9734a63de6b23e18b542ebdee38e0eda1ad4d310de681baa54a22a8"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal controlled SegoeUI10;editor800x550 or natural form;lightweight page1100x900;shared readers within1080p;dark/light",
+      "answers": {
+        "purpose": "Correct recognized text for a legacy rule wildcard,then deliberately save one list.",
+        "terms": "Legacy strings,Tag identities,consumer snapshots and default/user origins stay distinct.",
+        "next_action": "Correct name/values,optionally read scope/Help,then Save List or Finish an acknowledged save.",
+        "consequences": "List save changes matching,not confirmed facts;rename does not change consumer tokens;Cancel discards an unsaved draft.",
+        "progress": "Local guide search shows scope,elapsed and indeterminate activity;physical return precedes explicit retry;slow synchronous storage remains unqualified.",
+        "completion": "Canonical temporary readback/reopened saved inventory;known saved locks fields and returns Accepted once.",
+        "recovery": "Correct collisions;review errors and current saved state;Cancel/reopen stale lists without automatic rebase or unsafe repeated uncertain writes.",
+        "primary_action": "Save List while editing;Finish Saved List after confirmed publication.",
+        "action_placement": "Existing form,optional consumer disclosure and footer retained;local error/status near the same draft.",
+        "action_label_outcome": "Save invokes writer;Finish/Close acknowledges existing publication once.",
+        "action_reason": "Update one legacy list without replacing another authority or silently renaming rule references.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note do not save a list.",
+        "keyboard_scaling": "Focused F1,Find/Return and normal controlled SegoeUI10 within supported1080p in dark/light;native DPI/accessibility unqualified.",
+        "visual_clutter": "One secondary Help;consumer details disclosed;local status appears only for failure or acknowledged save;no extra workflow panel."
+      },
+      "first_run_semantics": "Actual lightweight page/list editor and generated stores;late reading/lost-ack injections are explicitly component evidence;no Root",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-recovery",
+      "capture_pins": {
+        ".tmp/lrn-full/legacy-values-g24b1/recovery11/captures/light-recovery/01_changed_retained.png": "8a43ae612ffae006c5e62dd729b9b082442530b2c5a335861edd950d8c3e5148",
+        ".tmp/lrn-full/legacy-values-g24b1/recovery11/captures/light-recovery/01_lost_ack_retained.png": "05a2ee2b6571d0f3e18abda6eeec7a97f899818143cc8f825946d60ec6ccc57a",
+        ".tmp/lrn-full/legacy-values-g24b1/recovery11/captures/light-recovery/01_missing_retained.png": "8a43ae612ffae006c5e62dd729b9b082442530b2c5a335861edd950d8c3e5148",
+        ".tmp/lrn-full/legacy-values-g24b1/recovery11/captures/light-recovery/02_lost_ack_retry_guard.png": "67540d7e2aef4ff7faac872cedfa409838bb94f2c8181b7999af2ac2e3e7b8f3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal controlled SegoeUI10;editor800x550 or natural form;lightweight page1100x900;shared readers within1080p;dark/light",
+      "answers": {
+        "purpose": "Correct recognized text for a legacy rule wildcard,then deliberately save one list.",
+        "terms": "Legacy strings,Tag identities,consumer snapshots and default/user origins stay distinct.",
+        "next_action": "Correct name/values,optionally read scope/Help,then Save List or Finish an acknowledged save.",
+        "consequences": "List save changes matching,not confirmed facts;rename does not change consumer tokens;Cancel discards an unsaved draft.",
+        "progress": "Local guide search shows scope,elapsed and indeterminate activity;physical return precedes explicit retry;slow synchronous storage remains unqualified.",
+        "completion": "Canonical temporary readback/reopened saved inventory;known saved locks fields and returns Accepted once.",
+        "recovery": "Correct collisions;review errors and current saved state;Cancel/reopen stale lists without automatic rebase or unsafe repeated uncertain writes.",
+        "primary_action": "Save List while editing;Finish Saved List after confirmed publication.",
+        "action_placement": "Existing form,optional consumer disclosure and footer retained;local error/status near the same draft.",
+        "action_label_outcome": "Save invokes writer;Finish/Close acknowledges existing publication once.",
+        "action_reason": "Update one legacy list without replacing another authority or silently renaming rule references.",
+        "secondary_distinction": "Help/F1/Library/Find and Save Note do not save a list.",
+        "keyboard_scaling": "Focused F1,Find/Return and normal controlled SegoeUI10 within supported1080p in dark/light;native DPI/accessibility unqualified.",
+        "visual_clutter": "One secondary Help;consumer details disclosed;local status appears only for failure or acknowledged save;no extra workflow panel."
+      },
+      "first_run_semantics": "Actual lightweight page/list editor and generated stores;late reading/lost-ack injections are explicitly component evidence;no Root",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-reading",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured stock search closing-after-return state with unknown total,scope and elapsed",
+      "phase_scope_before_wait": "Search all local Help guides,not list execution",
+      "elapsed_evidence": "Captured source elapsed0s during bounded held worker",
+      "activity_evidence": "Stock moving indeterminate activity while actual worker waits on explicit release",
+      "responsiveness": "tests/test_learning_legacy_values_ui.py::test_failed_note_and_physical_search_drain_require_retry",
+      "cancellation": "tests/test_learning_legacy_values_ui.py::test_failed_note_and_physical_search_drain_require_retry",
+      "failure_retry": "tests/test_learning_legacy_values_ui.py::test_failed_note_and_physical_search_drain_require_retry",
+      "completion": "tests/test_learning_legacy_values_ui.py::test_failed_note_and_physical_search_drain_require_retry"
+    },
+    {
+      "name": "light-reading",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured stock search closing-after-return state with unknown total,scope and elapsed",
+      "phase_scope_before_wait": "Search all local Help guides,not list execution",
+      "elapsed_evidence": "Captured source elapsed0s during bounded held worker",
+      "activity_evidence": "Stock moving indeterminate activity while actual worker waits on explicit release",
+      "responsiveness": "tests/test_learning_legacy_values_ui.py::test_failed_note_and_physical_search_drain_require_retry",
+      "cancellation": "tests/test_learning_legacy_values_ui.py::test_failed_note_and_physical_search_drain_require_retry",
+      "failure_retry": "tests/test_learning_legacy_values_ui.py::test_failed_note_and_physical_search_drain_require_retry",
+      "completion": "tests/test_learning_legacy_values_ui.py::test_failed_note_and_physical_search_drain_require_retry"
+    }
+  ],
+  "untested_states": [
+    "Actual user rules/Knowledge/images,native Root/Reader and paired conversion excluded",
+    "Native DPI/fonts/accessibility,independent novice study,slow synchronous storage and packages unqualified",
+    "FullLRN/G/H/remaining contexts and B2 corpus-check failures open;shared Pack/private completeness/export/deploy/push/CI incomplete;C3A/G16 held"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic;no independent novice study",
+    "finding": "Accept frozen G24B1 lightweight temporary reading/save scope;global journey/native/package/fullLRN/B2 incomplete",
+    "report_pins": {
+      "docs/patches/LRN-01G24B1-review.md": "6f5855ab4da34a8e3fa3011d5a28c14b786032ffbd6deb1d2829a3fea9924f55"
+    },
+    "reviewed_pins_sha256": "864d116c086349b07037237d080728aa9290de3cafc352d00f62adb99e17e02d"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G24B1-execution.json": "5cba96f2a1b0d6ee14b3911cb3e7bb016ec61e28a0f826ff7a9f35e390898bc5"
+  }
+}

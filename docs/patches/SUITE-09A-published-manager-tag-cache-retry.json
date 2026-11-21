@@ -1,0 +1,35 @@
+{
+  "roadmap_id": "SUITE-09A",
+  "component": "collectigen.suite-manager",
+  "version": "0.8.0-alpha.1",
+  "source_commit": "8d305b4085c43306b7325e36fd7c3f76ae70067b",
+  "portable_sha256": "a21c16807af3ad384133a47c040e811e7842be8ce2aabe21ca3818107b058ab1",
+  "updater_sha256": "80624509a66b4fc5ef4af17a61d9ddc426db2881d6232c0e24040ac495b56191",
+  "release_id": 449145668,
+  "tested_members": {
+    "core/tag_default_acquisition.py": "ba45c8e6026e1183fc10cbcdc70a9a64bcaa7778d33e336816e81d2a2e23e184",
+    "core/component_acquisition.py": "8f9622ecafb2f3cf6f950006c4c5666409f81c9114ecf572c5918718d10b9342"
+  },
+  "scope": "Exact published Manager Tag Database acquisition and stock cache services with a signed synthetic offer and inert checked-in feed fixture.",
+  "passed": [
+    "Damaged cached bytes refused and preserved",
+    "Refusal issued no new payload request",
+    "Prior reviewed offer could not be replayed",
+    "Freshly reviewed and confirmed offer created a separate attempt with the exact payload"
+  ],
+  "payload_requests": {
+    "initial": 1,
+    "after_damaged_refusal": 1,
+    "after_spent_offer_refusal": 1,
+    "after_explicit_retry": 2
+  },
+  "test_correction": "The feed records request tuples. Counted URLs from the first field rather than comparing each tuple to a URL.",
+  "native_launch_network_or_catalog_apply": false,
+  "remaining": "Verify installed Organizer and Tag Database damaged-cache recovery in an authorized disposable environment. Preserve rejected bytes, check quota and explicit retry, and reuse applicable authenticated recovery evidence.",
+  "selection": {
+    "TRN-01C1": "Active Organizer owner is integrating its UI patch.",
+    "SUITE-09A": "Current Tag Database caller and stock cache can be exercised together with inert data.",
+    "AI-05P2": "Exact live server policy and model admission remain open.",
+    "SUITE-06D2D2C3A": "Execution hold."
+  }
+}

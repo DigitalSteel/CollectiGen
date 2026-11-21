@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "journey_id": "standalone-encyclopedia-first-database",
+  "status": "accepted",
+  "level": "source_component",
+  "scope": "U2B1 hosted export opening/refresh only; whole journey, native feedback, novice study and rebuilt package remain separate.",
+  "source_pins": {
+    "suite_core/encyclopedia/browser.py": "5a2f1286b05b6b41cb050cf43f0a91dba3a831f611cf5d696e23dc23e179ad57",
+    "suite_core/encyclopedia/catalog_ui.py": "0d6af318e2467ae3e9b719d5cabefda37408741288137b006ee516c896917919",
+    "suite_core/manager/resource_executor.py": "e52c23818df4c392eb1f6635e06930d45ac37fc627be627277ce0a46b8fc2ea1",
+    "tests/test_encyclopedia_catalog_creation_ui.py": "842004aa09536b8d02fee6a9590d7f051a8d0b97535c5d221a7e1751f3361faf",
+    "suite_core/tests/test_encyclopedia_catalog_transitions.py": "996f853820eb11c6994371b76bc8c082b6dc48430298b65920bce2f4ff94dd95"
+  },
+  "artifact_pins": {},
+  "guide_sections": [
+    {
+      "path": ".tmp/suite06u2b1-review/guide.md",
+      "section": "## Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "start",
+      "capture_pins": {
+        ".tmp/suite06u2b1-review/start.png": "a79dc30394bb3568e619f6ceebd4ef339c6ce98b80754cd9fe5727492ff427c7"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% synthetic source, light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Open or refresh the chosen exported Tag catalog without interrupting browsing.",
+        "terms": "Catalog and Tag retain the existing labels; safe-stop text explains that current read must finish.",
+        "next_action": "Choose Open exported tag catalog from original More/Home.",
+        "consequences": "Opening grants read-only browsing. No export data or settings are written.",
+        "progress": "Current phase, monotonic elapsed and moving activity stay visible during delayed read; no total or ETA is invented.",
+        "completion": "Ready browsing is distinct from pending work; activity, elapsed and Cancel retire after settlement.",
+        "recovery": "Cancel/refusal preserve selected view; visible Refresh retries; Close retains original ownership until drain.",
+        "primary_action": "Choose Open exported tag catalog from original More/Home.",
+        "action_placement": "Existing Home/More and Refresh dispatch; Cancel beside original status and activity.",
+        "action_label_outcome": "Choose Open exported tag catalog from original More/Home.",
+        "action_reason": "Retain the accepted view until a validated replacement is delivered.",
+        "secondary_distinction": "Existing advanced commands stay in More/Find, with duplicate open/refresh refused while busy.",
+        "keyboard_scaling": "Original keyboard dispatch remains; visible controls, wrapped status and feedback fit light/dark720p/1080p work areas.",
+        "visual_clutter": "Reuse U2A card and loaded original progress surface; no additional workflow panel. U2C owns broader legacy density."
+      },
+      "first_run_semantics": "Choose Open exported tag catalog from original More/Home.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "waiting-first",
+      "capture_pins": {
+        ".tmp/suite06u2b1-review/waiting-first.png": "248e3234590756e83467c315051d775f5817414e4ef2ce0e65c87387d4fc7a2f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% synthetic source, light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Open or refresh the chosen exported Tag catalog without interrupting browsing.",
+        "terms": "Catalog and Tag retain the existing labels; safe-stop text explains that current read must finish.",
+        "next_action": "Opening exported catalog; Cancel stops delivery after the read finishes.",
+        "consequences": "Opening grants read-only browsing. No export data or settings are written.",
+        "progress": "Current phase, monotonic elapsed and moving activity stay visible during delayed read; no total or ETA is invented.",
+        "completion": "Ready browsing is distinct from pending work; activity, elapsed and Cancel retire after settlement.",
+        "recovery": "Cancel/refusal preserve selected view; visible Refresh retries; Close retains original ownership until drain.",
+        "primary_action": "Opening exported catalog; Cancel stops delivery after the read finishes.",
+        "action_placement": "Existing Home/More and Refresh dispatch; Cancel beside original status and activity.",
+        "action_label_outcome": "Opening exported catalog; Cancel stops delivery after the read finishes.",
+        "action_reason": "Retain the accepted view until a validated replacement is delivered.",
+        "secondary_distinction": "Existing advanced commands stay in More/Find, with duplicate open/refresh refused while busy.",
+        "keyboard_scaling": "Original keyboard dispatch remains; visible controls, wrapped status and feedback fit light/dark720p/1080p work areas.",
+        "visual_clutter": "Reuse U2A card and loaded original progress surface; no additional workflow panel. U2C owns broader legacy density."
+      },
+      "first_run_semantics": "Opening exported catalog; Cancel stops delivery after the read finishes.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "waiting-saved",
+      "capture_pins": {
+        ".tmp/suite06u2b1-review/waiting-saved.png": "f191a8485efa8907704b288088119ed17ddd0192d457175d694f5cdea33fd238"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% synthetic source, light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Open or refresh the chosen exported Tag catalog without interrupting browsing.",
+        "terms": "Catalog and Tag retain the existing labels; safe-stop text explains that current read must finish.",
+        "next_action": "The selected Tag remains visible while the saved export refreshes.",
+        "consequences": "Opening grants read-only browsing. No export data or settings are written.",
+        "progress": "Current phase, monotonic elapsed and moving activity stay visible during delayed read; no total or ETA is invented.",
+        "completion": "Ready browsing is distinct from pending work; activity, elapsed and Cancel retire after settlement.",
+        "recovery": "Cancel/refusal preserve selected view; visible Refresh retries; Close retains original ownership until drain.",
+        "primary_action": "The selected Tag remains visible while the saved export refreshes.",
+        "action_placement": "Existing Home/More and Refresh dispatch; Cancel beside original status and activity.",
+        "action_label_outcome": "The selected Tag remains visible while the saved export refreshes.",
+        "action_reason": "Retain the accepted view until a validated replacement is delivered.",
+        "secondary_distinction": "Existing advanced commands stay in More/Find, with duplicate open/refresh refused while busy.",
+        "keyboard_scaling": "Original keyboard dispatch remains; visible controls, wrapped status and feedback fit light/dark720p/1080p work areas.",
+        "visual_clutter": "Reuse U2A card and loaded original progress surface; no additional workflow panel. U2C owns broader legacy density."
+      },
+      "first_run_semantics": "The selected Tag remains visible while the saved export refreshes.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "stopping",
+      "capture_pins": {
+        ".tmp/suite06u2b1-review/stopping.png": "db245368001533bf317412c1946512fb998725bfe08054f9c5f7858208e59849"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% synthetic source, light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Open or refresh the chosen exported Tag catalog without interrupting browsing.",
+        "terms": "Catalog and Tag retain the existing labels; safe-stop text explains that current read must finish.",
+        "next_action": "Stopping waits for the current read; accepted Tag stays visible.",
+        "consequences": "Opening grants read-only browsing. No export data or settings are written.",
+        "progress": "Current phase, monotonic elapsed and moving activity stay visible during delayed read; no total or ETA is invented.",
+        "completion": "Ready browsing is distinct from pending work; activity, elapsed and Cancel retire after settlement.",
+        "recovery": "Cancel/refusal preserve selected view; visible Refresh retries; Close retains original ownership until drain.",
+        "primary_action": "Stopping waits for the current read; accepted Tag stays visible.",
+        "action_placement": "Existing Home/More and Refresh dispatch; Cancel beside original status and activity.",
+        "action_label_outcome": "Stopping waits for the current read; accepted Tag stays visible.",
+        "action_reason": "Retain the accepted view until a validated replacement is delivered.",
+        "secondary_distinction": "Existing advanced commands stay in More/Find, with duplicate open/refresh refused while busy.",
+        "keyboard_scaling": "Original keyboard dispatch remains; visible controls, wrapped status and feedback fit light/dark720p/1080p work areas.",
+        "visual_clutter": "Reuse U2A card and loaded original progress surface; no additional workflow panel. U2C owns broader legacy density."
+      },
+      "first_run_semantics": "Stopping waits for the current read; accepted Tag stays visible.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "refused",
+      "capture_pins": {
+        ".tmp/suite06u2b1-review/refused.png": "693ff140359eee3fb6eb835facf6df90975fc5020b3fbd1f31ab615ba2433fb3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% synthetic source, light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Open or refresh the chosen exported Tag catalog without interrupting browsing.",
+        "terms": "Catalog and Tag retain the existing labels; safe-stop text explains that current read must finish.",
+        "next_action": "Read refusal retains the previous selected Tag and offers ordinary retry.",
+        "consequences": "Opening grants read-only browsing. No export data or settings are written.",
+        "progress": "Current phase, monotonic elapsed and moving activity stay visible during delayed read; no total or ETA is invented.",
+        "completion": "Ready browsing is distinct from pending work; activity, elapsed and Cancel retire after settlement.",
+        "recovery": "Cancel/refusal preserve selected view; visible Refresh retries; Close retains original ownership until drain.",
+        "primary_action": "Read refusal retains the previous selected Tag and offers ordinary retry.",
+        "action_placement": "Existing Home/More and Refresh dispatch; Cancel beside original status and activity.",
+        "action_label_outcome": "Read refusal retains the previous selected Tag and offers ordinary retry.",
+        "action_reason": "Retain the accepted view until a validated replacement is delivered.",
+        "secondary_distinction": "Existing advanced commands stay in More/Find, with duplicate open/refresh refused while busy.",
+        "keyboard_scaling": "Original keyboard dispatch remains; visible controls, wrapped status and feedback fit light/dark720p/1080p work areas.",
+        "visual_clutter": "Reuse U2A card and loaded original progress surface; no additional workflow panel. U2C owns broader legacy density."
+      },
+      "first_run_semantics": "Read refusal retains the previous selected Tag and offers ordinary retry.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "close-held",
+      "capture_pins": {
+        ".tmp/suite06u2b1-review/close-held.png": "f241d5ed256f7cb727941620036fd2904d201f16799d57d3677fb4db16314a0f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% synthetic source, light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Open or refresh the chosen exported Tag catalog without interrupting browsing.",
+        "terms": "Catalog and Tag retain the existing labels; safe-stop text explains that current read must finish.",
+        "next_action": "Original Close waits for current read; Cancel Close keeps browsing.",
+        "consequences": "Opening grants read-only browsing. No export data or settings are written.",
+        "progress": "Current phase, monotonic elapsed and moving activity stay visible during delayed read; no total or ETA is invented.",
+        "completion": "Ready browsing is distinct from pending work; activity, elapsed and Cancel retire after settlement.",
+        "recovery": "Cancel/refusal preserve selected view; visible Refresh retries; Close retains original ownership until drain.",
+        "primary_action": "Original Close waits for current read; Cancel Close keeps browsing.",
+        "action_placement": "Existing Home/More and Refresh dispatch; Cancel beside original status and activity.",
+        "action_label_outcome": "Original Close waits for current read; Cancel Close keeps browsing.",
+        "action_reason": "Retain the accepted view until a validated replacement is delivered.",
+        "secondary_distinction": "Existing advanced commands stay in More/Find, with duplicate open/refresh refused while busy.",
+        "keyboard_scaling": "Original keyboard dispatch remains; visible controls, wrapped status and feedback fit light/dark720p/1080p work areas.",
+        "visual_clutter": "Reuse U2A card and loaded original progress surface; no additional workflow panel. U2C owns broader legacy density."
+      },
+      "first_run_semantics": "Original Close waits for current read; Cancel Close keeps browsing.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "completion",
+      "capture_pins": {
+        ".tmp/suite06u2b1-review/completion.png": "8627d9d1c88ad65a2f1bf31a0507a8526204de5c6916e21cea0ab8a8452c1f22"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% synthetic source, light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Open or refresh the chosen exported Tag catalog without interrupting browsing.",
+        "terms": "Catalog and Tag retain the existing labels; safe-stop text explains that current read must finish.",
+        "next_action": "Tag catalog opened with browsing controls and no lingering activity.",
+        "consequences": "Opening grants read-only browsing. No export data or settings are written.",
+        "progress": "Current phase, monotonic elapsed and moving activity stay visible during delayed read; no total or ETA is invented.",
+        "completion": "Ready browsing is distinct from pending work; activity, elapsed and Cancel retire after settlement.",
+        "recovery": "Cancel/refusal preserve selected view; visible Refresh retries; Close retains original ownership until drain.",
+        "primary_action": "Tag catalog opened with browsing controls and no lingering activity.",
+        "action_placement": "Existing Home/More and Refresh dispatch; Cancel beside original status and activity.",
+        "action_label_outcome": "Tag catalog opened with browsing controls and no lingering activity.",
+        "action_reason": "Retain the accepted view until a validated replacement is delivered.",
+        "secondary_distinction": "Existing advanced commands stay in More/Find, with duplicate open/refresh refused while busy.",
+        "keyboard_scaling": "Original keyboard dispatch remains; visible controls, wrapped status and feedback fit light/dark720p/1080p work areas.",
+        "visual_clutter": "Reuse U2A card and loaded original progress surface; no additional workflow panel. U2C owns broader legacy density."
+      },
+      "first_run_semantics": "Tag catalog opened with browsing controls and no lingering activity.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "retry-ready",
+      "capture_pins": {
+        ".tmp/suite06u2b1-review/retry-ready.png": "75075d9d385eda90e793248ad5eec788dc8fd962f8107728febc9ca69ae5c311"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% synthetic source, light/dark1280x720 and1920x1080 work areas",
+      "answers": {
+        "purpose": "Open or refresh the chosen exported Tag catalog without interrupting browsing.",
+        "terms": "Catalog and Tag retain the existing labels; safe-stop text explains that current read must finish.",
+        "next_action": "Original Refresh succeeds after refusal and clears stale state.",
+        "consequences": "Opening grants read-only browsing. No export data or settings are written.",
+        "progress": "Current phase, monotonic elapsed and moving activity stay visible during delayed read; no total or ETA is invented.",
+        "completion": "Ready browsing is distinct from pending work; activity, elapsed and Cancel retire after settlement.",
+        "recovery": "Cancel/refusal preserve selected view; visible Refresh retries; Close retains original ownership until drain.",
+        "primary_action": "Original Refresh succeeds after refusal and clears stale state.",
+        "action_placement": "Existing Home/More and Refresh dispatch; Cancel beside original status and activity.",
+        "action_label_outcome": "Original Refresh succeeds after refusal and clears stale state.",
+        "action_reason": "Retain the accepted view until a validated replacement is delivered.",
+        "secondary_distinction": "Existing advanced commands stay in More/Find, with duplicate open/refresh refused while busy.",
+        "keyboard_scaling": "Original keyboard dispatch remains; visible controls, wrapped status and feedback fit light/dark720p/1080p work areas.",
+        "visual_clutter": "Reuse U2A card and loaded original progress surface; no additional workflow panel. U2C owns broader legacy density."
+      },
+      "first_run_semantics": "Original Refresh succeeds after refusal and clears stale state.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "untested_states": [],
+  "delayed_phases": [
+    {
+      "name": "waiting-first",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Original activity with no invented total",
+      "phase_scope_before_wait": "Original command sets exported-open phase and safe-stop boundary before submitting read.",
+      "elapsed_evidence": "After1100ms the same status surface shows1s elapsed.",
+      "activity_evidence": "Original reduced-motion-aware activity widget runs while Qt heartbeat advances.",
+      "responsiveness": "tests/test_encyclopedia_catalog_creation_ui.py::test_export_open_original_worker_feedback_and_recovery",
+      "cancellation": "tests/test_encyclopedia_catalog_creation_ui.py::test_export_open_original_worker_feedback_and_recovery",
+      "failure_retry": "tests/test_encyclopedia_catalog_creation_ui.py::test_export_open_original_worker_feedback_and_recovery",
+      "completion": "tests/test_encyclopedia_catalog_creation_ui.py::test_export_open_original_worker_feedback_and_recovery"
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source-component reviewer",
+    "finding": "Bounded export route accepted from actual captures and original-control synthetic checks; no whole-journey or native-package claim.",
+    "report_pins": {
+      ".tmp/suite06u2b1-review/finding.md": "97a6cffd45beeef714cb18a28a67d06466e374811ef866421bc747b19b7bdd90"
+    },
+    "reviewed_pins_sha256": "e4012772e0f1c8036b766d64112f32dda51e4d3e66662f467b08e7cc14df0e18"
+  },
+  "execution_pins": {
+    ".tmp/suite06u2b1-review/execution.json": "307dd13032b55906867e96ac0dce11374e534a1c9b0ee6754be3d5bf787f554f"
+  }
+}

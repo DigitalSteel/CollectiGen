@@ -1,0 +1,12 @@
+diff --git a/core/generation_saved_work.py b/core/generation_saved_work.py
+--- a/core/generation_saved_work.py
++++ b/core/generation_saved_work.py
+@@ -459,7 +459,7 @@
+     encoded = _preset_text(payload)
+     if callable(cancelled) and cancelled():
+         raise InterruptedError("Setup export cancelled; nothing was saved.")
+-    if review_setup_export(storage_root, item_path) != review:
++    if review_setup_export(storage_root, item_path) != current:
+         raise ValueError("The saved setup changed. Review Export Selected again before exporting.")
+     if callable(cancelled) and cancelled():
+         raise InterruptedError("Setup export cancelled; nothing was saved.")

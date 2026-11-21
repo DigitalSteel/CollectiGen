@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "roadmap_id": "LRN-01G66B2",
+  "base": "d9899b70ee5ddcd707daa39d788b42b0104883fd",
+  "status": "Four operation-specific delayed source states reviewed; whole item remains partial",
+  "source": {
+    "qt_app/model_selector_dialog.py": "ffe1af6a4efefb062b7d55b41d656e1963e2529f916513c89d7c07780dba918c",
+    "tests/test_learning_selector_operation_delays_ui.py": "2d8cdb0df9b0adfe072ef455da0ba062044420d2b8d1dc74b49fe1ce0404fb1a",
+    "tests/test_learning_model_selector_guards_ui.py": "6368e313b2e31721f810e92efc7b3a2307510935d46231eb3669340a9dd592f6",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "core/model_selection.py": "1eb83666567a3814122b724f681889c12bf1ce370a1b5c8424ffc2d753cc8789",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/help_content.py": "81013ea5f4815d8dcbee3b42995f30525063696a0ffaa1740143698e7d285880",
+    "qt_app/learning_help_search.py": "d9708d0e73cc7929787d2200cc395552e90f44e34d3e89bdca87ccaaf2b490dd",
+    "resources/learning/bundled_topics.json": "9f209e925bb6f04c63c990825c79ff41c1519f1a4929c1cdf1069ebd5998683f",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "b00c0c4ea295b888e3f5c6f197af73ec2eb388e6ba1d38806c1ca78099cabfff"
+  },
+  "results": {
+    ".tmp/lrn-full/g66b2d/visual01/results.xml": {
+      "sha256": "17c090dd56d8b3c1d743ac277c9bd676db16982030aa349de972057dd9768dbe",
+      "passed": 33
+    },
+    ".tmp/lrn-full/g66b2d/visual02/results.xml": {
+      "sha256": "85d7b65c0111c79d13134870691db96674c9ed990094c8a63dbc88f3d1377ba5",
+      "passed": 8
+    },
+    ".tmp/lrn-full/g66b2d/regressions.xml": {
+      "sha256": "f08dd198c817b00e6e4a52e498f17dcfb8abe8e46a140b4ab0e0f77e25567e29",
+      "passed": 7
+    }
+  },
+  "passed_distinct": 39,
+  "captures_reviewed": 52,
+  "review_receipt": "docs/patches/LRN-01G66B2-operation-delays-review.json",
+  "reuse": {
+    ".tmp/lrn-full/g66b2d/reuse-proof.json": "d63db52b78cf2e6fe9051897997af5f94a48f47e4d7bcf3b0d121c832fd8c8cf"
+  },
+  "authority": "No actual model/pack inspect/register/preferences/profile/provider/reset, Local Only, retained fixtures, probes, Root/Reader, deployment/export/push/CI. Original app entry, actual writes, native/package/novice/scaling remain unqualified. C3A/G16/G31 and S never-entry hold retained.",
+  "product_fit": "Complete source review of deliberate model preferences, installed-pack catalog actions and import proposals without confusing them with model execution.",
+  "fixes": [
+    {
+      "screen": "Held preview and import returns",
+      "severity": "Resolved in scope",
+      "finding": "Next action names Verify Installed Pack or Use File Choice in Import; no unrelated Use Model instruction."
+    },
+    {
+      "screen": "Reload after stopped/held registration",
+      "severity": "Resolved in scope",
+      "finding": "Catalog revision change clears only stale derived preview; fresh current-revision preview survives Reload by identity. No duplicate registration."
+    },
+    {
+      "screen": "Stopped completed preference save",
+      "severity": "Resolved in scope",
+      "finding": "Retired draft notice clears when reading permits; display-dependent choice/save/register actions stay held until Reload. Reading refusal preserves UI and explicitly warns to Reload before relying on displayed values."
+    }
+  ],
+  "remaining": [
+    "Real application entry and parent-visible import-proposal completion; injected backend/task source components are not an end-to-end route",
+    "Actual preferences/catalog/model writes, real worker cancellation/drain and native/package/private/recovery qualification",
+    "G66B2S permanently unconfirmed original launch remains held; C3A/G16/G31 and retained-fixture boundaries unchanged",
+    "Overall ordinary/recipe action density, independent novice comprehension, full keyboard/accessibility/scaling qualification"
+  ],
+  "next": "Resolve real application-entry composition/ownership eligibility before any actual-operation qualification; continue an independent dependency-safe LRN child where that gate is held. No new C3A work.",
+  "final_verification": {
+    "documentation_audit": "passed,0errors",
+    "navigation": "680unchanged normalized baseline findings; new test allowlisted, no unrelated map repair",
+    "review_integrity": {
+      "journey_id": "model-selector-reading",
+      "level": "source_component",
+      "status": "incomplete",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ],
+      "limitation": "Evidence validation does not establish usability, genuine independence or a novice study."
+    },
+    "geometry": "52selected capture reports, no issues; native frame/DPR unqualified",
+    "planner": "model-workflows/shell-ui maps334modules; no unknown paths; targeted39distinct cases used because change is internal selector presentation and memory fixtures. No broad unchanged suite rerun.",
+    "isolation": "Exact HEAD/preimage logical delta for every mixed file; core/services/workers/guide byte pins unchanged.",
+    "recovery": {
+      ".tmp/lrn-full/g66b2d/recovery.json": "7859af0e9540401096ca6c679c579635b0069c9d529bda651224cbf442106ea9"
+    },
+    "version": "No runnable distribution checkpoint/version change; full LRN incomplete.",
+    "release": "No deploy/export/push/CI, actual store/model/reset, Local Only or native/probe/Root/Reader work."
+  }
+}

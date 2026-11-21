@@ -1,0 +1,23 @@
+{
+  "item": "LRN-01G81A",
+  "kind": "Evidence-based narrow scope correction before application edits",
+  "review": "Bounded read-only gpt-6-astra/high consultation accepted;no agent edits,tests or data operations.",
+  "evidence": {
+    "saved_return": "review_removed_identities restores before returning restored_ids;child stores first ID before done.",
+    "parent": "_add_tags_to_category reloads only for RESTORE_RESULT then moves;Rejected leaves old workspace session.",
+    "guard": "reload_from_live refuses staged/busy state;has_unsaved_changes does not establish live freshness."
+  },
+  "decision": "Explicit owner restoration_reloader(continue_membership) callback before saved-return completion. Guarded refresh required for Close;Continue also validates frozen target metadata. Refusal/error retains chooser+exact receipt,no draft discard or restore replay. Parent avoids duplicate reload only for verified new child flag;legacy fallback preserved.",
+  "owned_parent_delta": "Only _add_tags_to_category:freeze target metadata,provide guarded owner refresh callback,pass it to child and honor restoration_refreshed flag in existing restore branch. Original editor_context rule paths and every unrelated byte preserved.",
+  "checks": [
+    "Close refresh success emits Rejected and zero moves",
+    "Continue validates target,refreshes once and moves once through fake parent",
+    "Busy/error retains draft/modal/receipt and retries refresh only",
+    "Late reading invalidates prior refresh flag",
+    "Multiple restored IDs retained",
+    "Changed/missing target blocks Continue but permits refreshed Close",
+    "Legacy child preserves reload fallback",
+    "No saved receipt never invokes callback"
+  ],
+  "limits": "Source/synthetic adapters only;no actual Category reload/save,identity restoration or private Knowledge access."
+}

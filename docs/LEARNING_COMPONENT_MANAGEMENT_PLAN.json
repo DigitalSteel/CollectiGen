@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "LRN-01G26",
+  "phase": "Plan complete",
+  "base": "dfa14c739fb0956110660c599cd66e5040b34b95",
+  "routing": "single coordinator;no agents/chats/messages",
+  "update": {
+    "status": "up_to_date",
+    "version": "26.1027.30824",
+    "build": "22943"
+  },
+  "role": "qt_app.capability_manager_dialog.CapabilityManagerDialog",
+  "baseline": "193 identities;G25B1 delta preserved",
+  "counts": {
+    "infrastructure": 9,
+    "source_joins": 26,
+    "legacy": 1,
+    "G16_hold": 1,
+    "reviewed_open_management": 1,
+    "initial_review": 155
+  },
+  "evidence_level": "static first-party source/AST only;no app tests or actual component observations",
+  "source_pins": {
+    "qt_app/capability_manager_dialog.py": "6fa18e591a73283dee9748c801f675d379cf588a242c2b28a1698e2eb4c03b91",
+    "qt_app/dependency_dialog.py": "089a8b7be36b281a094ce7f4c8f857b112f861c73e86ee407ffdff0c3ad9931d",
+    "core/dependencies.py": "ebf3fbfdc1c92842225bee4a85f708286162a92e8bbeafd315865e918bdacd6e",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/help_content.py": "e46d4c6d919013c6638d4a0c2273222a8b5698e49c4a1bf9a74b8a4209a430c0",
+    "qt_app/learning_help_search.py": "52b35fa3aa67e42fe96ce3e6bfdef044261c48588bd31459c1e9fd2a2fcce9f0",
+    "resources/learning/bundled_topics.json": "94239d9bd93c3ecc5329a23c6a4a952b2692391479c6ac1e8bdb0a30f353232a",
+    "tests/test_dependency_removal.py": "a7970a185d3ebc6d3e90fb04c2e847fbf499c306f9f04684f163651c03cbe0b2",
+    "docs/LEARNING_CURRENT_ACCEPTANCE_AUDIT.json": "2661e4831ecfdec743dd957fcea767ec0275775501147a38c7c6d4afbabb6609"
+  },
+  "dirty_reference_only": [
+    "qt_app/dependency_dialog.py",
+    "core/dependencies.py",
+    "qt_app/workers.py"
+  ],
+  "facts": {
+    "production_caller": "DependencyDialog.manage_capability",
+    "result": "requested_action before accept;caller owns confirmed effects",
+    "runtime": "separate isolated native-load check;20s timeout;never invoked",
+    "help": "no direct manager Help/context;existing components topic lacks exact management/native-check guidance",
+    "inheritance": "FeedbackEnabledDialog→LearningOwnerDialog;preserve stock Feedback and preflight before publish/dispatch"
+  },
+  "next": {
+    "id": "LRN-01G26A",
+    "phase": "ready component-source implementation after Plan checkpoint",
+    "contract": "docs/LEARNING_COMPONENT_MANAGEMENT_PLAN.md#g26a-frozen-executable-child",
+    "source_scope": [
+      "qt_app/capability_manager_dialog.py",
+      "qt_app/help_content.py",
+      "qt_app/learning_help_search.py",
+      "resources/learning/bundled_topics.json",
+      "tests/test_learning_component_management_ui.py"
+    ],
+    "checks": "fake-service source UI;safe exact legacy cases;corpus/context;both-theme Windows captures;scoped source recovery;no real import/install/remove",
+    "exclusions": "dirty callers/core/workers,actual resources/probes/private state,Local Only,C3A/G16/retained fixtures,Root/Reader,network/package/export/deploy"
+  },
+  "selection_record": {
+    "bugs": "BUG-325 unresolved shared-theme owner;not safe takeover",
+    "earlier_queue": "QAHAR exact runtime admission;05B UI-06 review;08C relay;10B source/actor;FLOW held native/global-close boundaries",
+    "selected": "first clean remaining LRN role after RunAIDialog dirty hold and completed feedback family",
+    "C3A": "blocked;fixtures untouched;no probes/trials/planning churn"
+  },
+  "plan_pin": {
+    "docs/LEARNING_COMPONENT_MANAGEMENT_PLAN.md": "e24e609a02d13d887284f87ef852b9237434835e536cf19c7d136024e0a02868"
+  },
+  "validation": {
+    "documentation": "passed",
+    "errors": [],
+    "source_pins": "unchanged;static source only",
+    "cohort": "unchanged43/revision22/36 contexts",
+    "partition": "193 unique baseline roles retained;one candidate now reviewed-open;no new census",
+    "ownership": "all four mixed-document edits match HEAD candidate deltas;unrelated work preserved",
+    "routing": "single coordinator;no agents/chats/messages",
+    "application_tests": "not run;Plan-only",
+    "native_probes_trials_fixtures": "none;C3A/G16 holds retained",
+    "next": "LRN-01G26A ready component-only implementation with fake services;no implicit native or dirty parent adoption"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "status": "BUILD_ONLY_NOT_EXECUTED",
+  "software_version": "0.7.0-alpha.1",
+  "package_sha256": "2620e1912cc76414679077500995938d1e8f0819a70ef1202a5642ed90051bc8",
+  "package_bytes": 117764500,
+  "package_manifest_rows": 4525,
+  "source_rows_verified": 779,
+  "source_companion_sha256": "b36f5d2c9e7c0a8c84a95856c25d50d2500dac9cfa9dd7a431172a1a7dd052b9",
+  "source_companion_members": 894,
+  "source_inventory_sha256": "958357e6cfb24cb19c71e2e7d1e9981d6951919a030adf908e1caf92c2463778",
+  "stock_builder_sha256": "d15cfc4a19b5da19ccc0f3590d24fdd5a74bfddb4b103b011ec089b78e7a0459",
+  "stock_preparer_sha256": "f7c7a166a15f5f01e6885bcd9bf6e6db635fc6f14402994f8f8d074b9f2969c8",
+  "runner_sha256": "f154f56939b19aac58ea143136967ea24b85217ac7d292eab07c3d021d45fcb3",
+  "source_snapshot": "8c2aebde51dd19f223d7c900acd6c4417327f82e",
+  "signed": false,
+  "Manager_admitted": false,
+  "native_health_verified": false,
+  "application_executed": false,
+  "server_or_model_executed": false,
+  "published": false,
+  "schema_version": 1,
+  "id": "AI-05R5",
+  "parent": "AI-05",
+  "source_commit": "8c2aebde51dd19f223d7c900acd6c4417327f82e",
+  "contract": "docs/LM_STUDIO_METADATA_FINAL_BUILD.md",
+  "actual_shipped_version": "0.6.0-alpha.1",
+  "package_path": ".tmp/ai05r5-final-build-20261115/package/MediaOrganizer-a.0.7.0-windows-x64.zip",
+  "evidence_workspace": ".tmp/ai05r5-final-build-20261115",
+  "delta": {
+    "status": "passed",
+    "source_commit": "8c2aebde51dd19f223d7c900acd6c4417327f82e",
+    "exact_committed_members": 894,
+    "tested_previous_package_sha256": "96bb4b9a9593f101ac3991faf400445379158f4f0831fe0374c2f1a982ab9b3e",
+    "new_package_sha256": "2620e1912cc76414679077500995938d1e8f0819a70ef1202a5642ed90051bc8",
+    "new_package_bytes": 117764500,
+    "unchanged_members": 4519,
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "path": "BOOTSTRAP_INVENTORY.json",
+        "before_sha256": "28ed242a68062d90aac2012aca195be964c995de817991bc4dc6f8a3e00a8315",
+        "after_sha256": "25c76765fdff0ab77f875f1635d25361cbe5c071d01d158674c46b0a7b55b6e5"
+      },
+      {
+        "path": "README.md",
+        "before_sha256": "fffeafdbe7349664ad7deebaea24f7a4f734ce6ad208d00aaf1a9a6c743d3965",
+        "after_sha256": "ef6bdf3aa2de6707d67a35d51adffbcdc0710e051f0f74a6ea16352d2bfb3b31"
+      },
+      {
+        "path": "RELEASE_NOTES.md",
+        "before_sha256": "d0d91d72040d29cacc613e5211470f5553de56f3f85da0be2f57f758da0f9ac3",
+        "after_sha256": "6655f4dc3b22f565dd607a3478d1405be369aac08b7f0fbf687ca09fa2505c82"
+      },
+      {
+        "path": "RUNTIME_MANIFEST.json",
+        "before_sha256": "2d297b8cdf3fc1c7adca068d4fdc01bcad6e5becbe11d10899785605ace74aa9",
+        "after_sha256": "430745a5725ce41010a93b69176eff0655e22bb1cbd63e4982765df061b91e2e"
+      },
+      {
+        "path": "docs/releases/MediaOrganizer-0.7.0.md",
+        "before_sha256": "9ee06a923ed46bcd17f87627f8e8f5759ae43beb4a1af77c4ace6f1670ddc6e7",
+        "after_sha256": "d1a20c466df9d2b4694faa7bd638703be3eebfc9906670f6b790a7f6359db15f"
+      },
+      {
+        "path": "suite_core/media_organizer/MODULE_MANIFEST.json",
+        "before_sha256": "835033ab5c5b6dc45756c2bd8f1689f3605597bd2df5b1b0b78d91214968eebf",
+        "after_sha256": "2eb1d6918e16bf83d36f6c7e16c0faa42c83e4d28cb9a908f065de8ef8077bf5"
+      },
+      {
+        "path": "suite_core/media_organizer/RELEASE_HISTORY.json",
+        "before_sha256": "5048db5558f71f42c82b864a3a566f93f11cae0032795bcf73201ff45c88c8bf",
+        "after_sha256": "13766e701fe662921369cf2f687b38c811434962dab8a53e3c920e640ad974d5"
+      },
+      {
+        "path": "suite_core/media_organizer/WHATS_NEW.md",
+        "before_sha256": "5815cbe04c28dd7a5f83d03732b5641fcec03b899561b2a99b510c17e513a9ca",
+        "after_sha256": "168b6b33a556df823a491a5054563265b8d8634388bd7150e9197627e7473df3"
+      }
+    ],
+    "python_members_unchanged": 1317,
+    "embedded_runtime_members_unchanged": 3688,
+    "notes_readme_whats_new_normalized_parity": true,
+    "startup_and_recovery_guide_tail_exact": true,
+    "application_executed": false,
+    "native_qualification_transfer_claimed": false,
+    "disposition": "Exact Python/Runtime equality supports unchanged behavioral-source evidence reuse only. Prior R2 app evidence remains tied to96bbZIP;new ZIP not executed or admitted. Obtain applicable exact new artifact qualification before signed delivery;all original probe holds remain."
+  },
+  "source_privacy_reuse": "R4 stock894-member inventory/privacy pass and six anonymous public blobs;every current selected member rechecked against immutable8c2aebd. No new public source change or CI polling.",
+  "ci": "Same8c2aebd R4 receipt:0workflows,0checks,0statuses;not a pass.",
+  "deployment": "Isolated stock assembly only;no installed target,profile or application execution",
+  "retained_failure": {
+    "path": "BUILD.log",
+    "reason": "Reused attempt2 runner assumed one extra directory depth;Git lookup refused nonexistent source before assembly",
+    "correction": "Explicit current workspace depth;original driver retained as BUILD_CANDIDATE_INITIAL.py;BUILD_RETRY.log records corrected run"
+  },
+  "selection": "Ready R5 follows R4;no competing chat owner. BUG295 unsafe conversion contained;BUG294/298 retained owner and exact reproduction limits;GEN02/BUG330/LRN/FLOW native holds;C3A blocked,no probes/replanning. Broader new generation goal is recommendation only,not accepted scope change.",
+  "next_action": "Exact final-artifact qualification/admission decision using immutable delta and retained R2 native evidence;no new application execution without applicable exact-artifact authority. Then existing signing custody,authenticated0.6recovery pair,assets/feed/CI/defaultREADME gates. Do not repeat passing source campaigns or rebuild merely for evidence.",
+  "evidence_pins": {
+    "FROZEN_PLAN.json": "cb786a02b855c8ad82f855d24db595bb59be43a7c5a3f4441aee1d60ae89ac0d",
+    "REUSED_RUNNER.json": "aa8be73dbb66b144918cf63438c43115297eb55df92a7b4a822be6b7dc6a8038",
+    "BUILD_CANDIDATE_INITIAL.py": "910e948064bf89cc7611c7d8ce99a37c2ce50acd1384c42161b393b8e0461ca7",
+    "BUILD_CANDIDATE.py": "f154f56939b19aac58ea143136967ea24b85217ac7d292eab07c3d021d45fcb3",
+    "compare.py": "b987a3183176753f427eaf3bcfd769305ad42eb88da98278f560730ca53eaa8b",
+    "SOURCE_IDENTITY_CHECK.json": "bea22d07aa8488814ab0bfd21505d7e49bf690c2a37f504186fd9277b91223c8",
+    "BASELINE_READBACK.json": "eb3a783dc7a156c5d3579f2c9744d80fa8038868147c497aa74d3cd965e04ec4",
+    "ASSEMBLY.json": "2ff757fdb1980c0f86103d46e0aafd2838b11dfa9fbf390729b39efade3a35e2",
+    "PACKAGE_RESULT.json": "7ad6dee00283dad096275dfcca09dc46b2f072a667e23c0abc73ea8e59a2fec6",
+    "BUILD_READBACK.json": "def5024a732f7477a6d263fe3f179056136165bfcd7c14f045cd08652c309b38",
+    "FINAL_DELTA_AND_BINDING.json": "77bc44f87e01a09293fc267355193020d003d38350f5cd14dec32bad7406a0b1",
+    "BUILD.log": "326a55c5d5b54e8e64657bf1fdd2a75eef95010b96dc0ea24e786882f601e10e",
+    "BUILD_RETRY.log": "f9d1f63bd9e975735047f60ee6528058b666ad4d6d973f8b3864bc40676187d7",
+    "DOCUMENTATION_AUDIT.json": "93531ab95f84da43133e766ec8d7a430431f7b8994a3349596aa2d39e3c083e8",
+    "CHECK_PLAN.json": "6d99efbe746c2efd08a25fe26d9b16b6a3cc3a56adf489154549c84c16726094",
+    "CANONICAL_SNAPSHOT.json": "9131165319ecd3e4866a7af81e2cce6df1ec6edac9c66b2de0ccc674372f5bb4"
+  },
+  "final_validation": {
+    "documentation_audit": "passed4affected Markdown files",
+    "owned_diff": "reviewed new contract/receipt and exact eight artifact member deltas",
+    "whitespace": "passed affected canonical paths;new files checked at staging",
+    "planner": "No code tests mapped;receipt unknown triggers broad fallback,not applicable full-suite coverage for unchanged code build/evidence. Exact stock archive/source validation performed instead.",
+    "scope": "No app tests repeated;no new source push because public8c2aebd unchanged",
+    "app_update": "up_to_date26.1111.21308/build27194,checked once"
+  }
+}

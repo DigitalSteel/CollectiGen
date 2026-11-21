@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "journey_id": "learning-source-boundary-repairs",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "docs/LEARNING_BOUNDARY_REPAIRS.json": "c82d324458e2cba512643f47f61c55c7fb03ac1e66820ff72eaae15893e0ca9a",
+    "qt_app/help_content.py": "9ac8c3384b10548ede4ee5f9cbee3baca3707d8ec9ddd957acdab26011cd87f4",
+    "resources/learning/bundled_topics.json": "61ab14101319ba668a96ea886c3f0cca00062a4bc0ba77843ca864754ff48f15",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "8664ae808fc28685b686ef1addd10f06fa8535caf703d4d5186fc9f58b7508c4",
+    "tests/test_learning_boundary_repairs_ui.py": "a259812412d7d94a6445387b936e3b46e739558768185b002e62f37f7364623d",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/learning_library_dialog.py": "7dedba4bc805b5bd2d777cdf7396026045ed32803fdd1aefe609c3bcc6fd456c",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_help_search.py": "f691960032c5d68e6ea77f69f58312703a2e06fc0b8ce08967e711e81a74f81e",
+    "docs/LEARNING_REVIEW_GUIDES_EDITORIAL.json": "b85d8fe21aaede72f47c2bbd941c145856a70798870c4fbc81643281a0ccebf0",
+    "docs/LEARNING_BOUNDARY_VARIANTS.json": "a3100c470f5212bb821cd149126c44e1578f11318c01ee258124574c48f985d6",
+    "tests/test_learning_bundled_topics.py": "eb186555e96343239eb07504dda133e38b6ec8d3dd48dca38d01f725451f1ee3",
+    ".tmp/lrn-full/h8b/capture.py": "7cda6cde2ab77c3d49048c7722edb7b5074495ccaf1be6a6def2e2358ee83cf7"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "help-footers-all12-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/h8b/visual01/captures/dark-conflict-authoring/01_new_source_boundary.png": "4ff531217ce17282cc9711a87ab3e5a8e310e8d7cf90b9ab76a721057d5af22f",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-default-overrides/01_new_source_boundary.png": "9236e8eba366a66585be655360123ff27b5aa0d3e573d2db22b2e71fe6cc0002",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-distinct-history/01_new_source_boundary.png": "7fade735c5f9c52cb2bc826b8f4e111b15c4514ae1f4d47232e7247df3ea5af3",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-duplicate-preflight/01_new_source_boundary.png": "028246a089602bc83a3d0abefa9a710c7ca0d16fc0947b54755bd726e00b0eb1",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-duplicate-review/01_new_source_boundary.png": "175b3193be5ac0e739ab575a308ec614a996fb940e9ca0ad09769ae1fc8366e9",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-image-tag-maintenance/01_new_source_boundary.png": "aa4bdb26dbb08bac5ae754e97b0a29f38732d25ba95bb018fc84689d116ca86e",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-projection-batch/01_new_source_boundary.png": "61e3ec779b079e2788bec812c9f7acab9ce1c35a57c004932a9d7e0979b9cddb",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-related-updates/01_new_source_boundary.png": "445cb335a124f2f634df7aa2db19fab1d753890cb721f4218c54f2b62257c18d",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-remembered-exceptions/01_new_source_boundary.png": "324fb3b67fff7f56a8bb4b149c3d646fef7b4fa3278fda94aaa1e5f37f95d8df",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-training-profile-manager/01_new_source_boundary.png": "58ef2d6d5edd3ec9fd87a3c1d8a59b8691c66c1f82a3632fa198c66ab2ce4dc8",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-training-txt-profile/01_new_source_boundary.png": "ea6865748faaf805d83a9bb13bbc8f5121d03649cc03170570c67ea204c36616",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-wd-setup-choice/01_new_source_boundary.png": "9faada59be48ea2a748e2632e1794c01b792fb63bfc2a21ef81ebcde9a0e3546",
+        ".tmp/lrn-full/h8b/visual01/captures/light-conflict-authoring/01_new_source_boundary.png": "e509e1e910e4c2e711dff3edb980671497397d6d1dbe130afce0b3a5795ea63e",
+        ".tmp/lrn-full/h8b/visual01/captures/light-default-overrides/01_new_source_boundary.png": "b3e9f1db2d11e8f67780b5b60b71e062fd9241b73cf6078f57289f588bd96013",
+        ".tmp/lrn-full/h8b/visual01/captures/light-distinct-history/01_new_source_boundary.png": "602684dafb2f6f2f9f5bbd264b44c45d6b68902539c9940dad59fd29ff1d3d67",
+        ".tmp/lrn-full/h8b/visual01/captures/light-duplicate-preflight/01_new_source_boundary.png": "2fba95ca7758e3771390ba653335bdad1170bff5afce21104a7623b9a0168fca",
+        ".tmp/lrn-full/h8b/visual01/captures/light-duplicate-review/01_new_source_boundary.png": "50bc488a5e28a6d22fe11be6ecf913293409afe6dda6955268ad9d5e04cbf938",
+        ".tmp/lrn-full/h8b/visual01/captures/light-image-tag-maintenance/01_new_source_boundary.png": "dee0fa2ef3d8109351956b9e87e8db162db7824722195664674bf1cd64152bef",
+        ".tmp/lrn-full/h8b/visual01/captures/light-projection-batch/01_new_source_boundary.png": "0f88fe956f6536c9eee8cf81da2516955629fd21f7e0a910b6b8fda8bc84ec8f",
+        ".tmp/lrn-full/h8b/visual01/captures/light-related-updates/01_new_source_boundary.png": "4b1aa30aaa041879711cd2b91977445ed3e863d3fcb6bd59a205be32c7218e19",
+        ".tmp/lrn-full/h8b/visual01/captures/light-remembered-exceptions/01_new_source_boundary.png": "a48ae9b22e1436b1d3e02b7d2dd64ff03d68eb6477f62a3f2623505b7e6744ff",
+        ".tmp/lrn-full/h8b/visual01/captures/light-training-profile-manager/01_new_source_boundary.png": "160e4e3b06e57957ce8fe71246b5fc66c746f4371a46e6d0431dbafe3fb7b573",
+        ".tmp/lrn-full/h8b/visual01/captures/light-training-txt-profile/01_new_source_boundary.png": "78756915cbeae7389e5cc2358dcec435adbe74c3bf8fe8d035d4462cec518a35",
+        ".tmp/lrn-full/h8b/visual01/captures/light-wd-setup-choice/01_new_source_boundary.png": "9b9ca917ae8df887920b3b9e67aa0b4da1f677cf313097b4dbb99d1fb93d27d7"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes",
+      "answers": {
+        "purpose": "Read the guide source limits before deliberately returning to the owning workflow.",
+        "terms": "Dated source guidance is separate from verified native or installed-package behavior;reading notes have independent authority.",
+        "next_action": "Use Source and Review for provenance and the current workflow readiness/recovery messages before acting.",
+        "consequences": "Reading changes no Image Knowledge or named task state;no owning operation was executed.",
+        "progress": "Static added source text;no new delayed phase. Existing unchanged note/search evidence reused.",
+        "completion": "Correct revised topic and footer visible;current revision history saved;return retains the generic synthetic draft.",
+        "recovery": "Synthetic restart retains notes,bookmarks,history and generation with exact old revisions inactive rather than relabeled. Five-file source-copy recovery only.",
+        "primary_action": "Close or Return to Library after reading;owning operation remains a separate decision.",
+        "action_placement": "Existing Help/reader footer rails and Library provenance disclosure;no command placement change.",
+        "action_label_outcome": "Learning Library and Return to Library keep reading separate from the named owner operation.",
+        "action_reason": "Source-only limits and current readiness/recovery determine whether the reader should return and act.",
+        "secondary_distinction": "Independent notes/source metadata never imply a reset,source write,profile save,model run or recycle operation.",
+        "keyboard_scaling": "Ctrl+End and visible Help/Library/Return controls;Windows1920x1080logical,DPR2,SegoeUI10,both themes. Full font/accessibility acceptance open.",
+        "visual_clutter": "New boundary text is readable. Existing short reader and preserved older preflight/profile-manager qualification paragraphs retain density/repeated-date findings under H/UI-06."
+      },
+      "first_run_semantics": "Generic synthetic shared Help host with exact current body/context;real visible controls through Library/reader/return. Not original owner or ordinary application-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Full novice/original-entry/font/layout acceptance and preserved repeated qualification prose remain unresolved."
+      ]
+    },
+    {
+      "name": "reader-footers-all12-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/h8b/visual01/captures/dark-conflict-authoring/02_new_source_boundary.png": "f0e531caff13eea0532c6effb949665bd52123e134fdb21469d54b0fe5cd2a7f",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-default-overrides/02_new_source_boundary.png": "6aaa588fa5e615ba1b021f6e5840260d1b44a5aa48263efdb47f88cfb4e5a67d",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-distinct-history/02_new_source_boundary.png": "a1bf1b3d6c0908c1c12fc28c0308705122b482a41a48079aee09f776634ca970",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-duplicate-preflight/02_new_source_boundary.png": "f0e10b54915da099fbd42d09a10e1b53fac393ca71ed58ff4561d36d48727491",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-duplicate-review/02_new_source_boundary.png": "2e7bd2592523217c55ea3a597377e3384bd60b44c92b655e10de4ba7816e3d56",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-image-tag-maintenance/02_new_source_boundary.png": "22b79d361a3933d22ad582ed3b49e61fe92fbaa1753f8d3a723c85f3ad9c7b6a",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-projection-batch/02_new_source_boundary.png": "1b8aab26a8060736139f70f505fec739d8e4b75fabf9230b7545b9a8aca1ca73",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-related-updates/02_new_source_boundary.png": "0938a78e0c27c121e38e6a3529a8d4f614ecb52fb55926623ad521227ab69f3f",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-remembered-exceptions/02_new_source_boundary.png": "bef397c28aea955a2da80d70f94c0cf565c6a6416e8b9c76207d4b9bba9d4cc1",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-training-profile-manager/02_new_source_boundary.png": "22889981c4aad924e9d3317f7a149f500e1758571b571f64c7f42825c028e0c5",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-training-txt-profile/02_new_source_boundary.png": "5a87353e041433a37788d55be91b5107acfcaa97eb7bf8230f0289ba656a83a3",
+        ".tmp/lrn-full/h8b/visual01/captures/dark-wd-setup-choice/02_new_source_boundary.png": "a7d90f678a745c5753389818265bd4edaf9228f1c028e1ef90f2462817902828",
+        ".tmp/lrn-full/h8b/visual01/captures/light-conflict-authoring/02_new_source_boundary.png": "aece35f6d21b8859f71c4b808d2330e3c3b9c4897eb4935aa53435eec93a8ceb",
+        ".tmp/lrn-full/h8b/visual01/captures/light-default-overrides/02_new_source_boundary.png": "e24c49f376552e8bd0112d87748aafe003e1cd520219d00cb562b786ab795155",
+        ".tmp/lrn-full/h8b/visual01/captures/light-distinct-history/02_new_source_boundary.png": "745f2b8f5a50e23ba80c01cb4fab6744d19d2291d53a820d8ca34318eee8dfe4",
+        ".tmp/lrn-full/h8b/visual01/captures/light-duplicate-preflight/02_new_source_boundary.png": "f8d551dc1cfc4391cc83df663d73e44fdb75f463b82aae02503ed178e919f957",
+        ".tmp/lrn-full/h8b/visual01/captures/light-duplicate-review/02_new_source_boundary.png": "53aae6cab0195051cfeb6acf806130dd12400e4bba0e40b1fe3fad2bcedfff7b",
+        ".tmp/lrn-full/h8b/visual01/captures/light-image-tag-maintenance/02_new_source_boundary.png": "cd6e952adfe6f48022420eeccffd65f5f26aec9283237ab48c3a1a403ee8e8fa",
+        ".tmp/lrn-full/h8b/visual01/captures/light-projection-batch/02_new_source_boundary.png": "a18c4d91a3734ab19bb6e4b857b84147e932599822ad484e60d9d5ec30b43017",
+        ".tmp/lrn-full/h8b/visual01/captures/light-related-updates/02_new_source_boundary.png": "aceab76c7df4fd14240fa74a012dedc00a692b0b4c34f70a2dd03038fc6cac7f",
+        ".tmp/lrn-full/h8b/visual01/captures/light-remembered-exceptions/02_new_source_boundary.png": "2ac0a0dd411cbe3ed050abc46c35e08041a943f7927c6b6ac71f68287c4b3454",
+        ".tmp/lrn-full/h8b/visual01/captures/light-training-profile-manager/02_new_source_boundary.png": "4eec4f0030ca7766e1af4a03bd20a4608105fbc2833164afb3c40385667e8908",
+        ".tmp/lrn-full/h8b/visual01/captures/light-training-txt-profile/02_new_source_boundary.png": "c4ec12301eeb6772cf73e94d23c84a611f32abf3a062cf2938f4bd4746e82b79",
+        ".tmp/lrn-full/h8b/visual01/captures/light-wd-setup-choice/02_new_source_boundary.png": "878d1801462566a28a9f0bbfba64428951f597d4ce767f08821775fd33aceb2c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes",
+      "answers": {
+        "purpose": "Read the guide source limits before deliberately returning to the owning workflow.",
+        "terms": "Dated source guidance is separate from verified native or installed-package behavior;reading notes have independent authority.",
+        "next_action": "Use Source and Review for provenance and the current workflow readiness/recovery messages before acting.",
+        "consequences": "Reading changes no Image Knowledge or named task state;no owning operation was executed.",
+        "progress": "Static added source text;no new delayed phase. Existing unchanged note/search evidence reused.",
+        "completion": "Correct revised topic and footer visible;current revision history saved;return retains the generic synthetic draft.",
+        "recovery": "Synthetic restart retains notes,bookmarks,history and generation with exact old revisions inactive rather than relabeled. Five-file source-copy recovery only.",
+        "primary_action": "Close or Return to Library after reading;owning operation remains a separate decision.",
+        "action_placement": "Existing Help/reader footer rails and Library provenance disclosure;no command placement change.",
+        "action_label_outcome": "Learning Library and Return to Library keep reading separate from the named owner operation.",
+        "action_reason": "Source-only limits and current readiness/recovery determine whether the reader should return and act.",
+        "secondary_distinction": "Independent notes/source metadata never imply a reset,source write,profile save,model run or recycle operation.",
+        "keyboard_scaling": "Ctrl+End and visible Help/Library/Return controls;Windows1920x1080logical,DPR2,SegoeUI10,both themes. Full font/accessibility acceptance open.",
+        "visual_clutter": "New boundary text is readable. Existing short reader and preserved older preflight/profile-manager qualification paragraphs retain density/repeated-date findings under H/UI-06."
+      },
+      "first_run_semantics": "Generic synthetic shared Help host with exact current body/context;real visible controls through Library/reader/return. Not original owner or ordinary application-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Full novice/original-entry/font/layout acceptance and preserved repeated qualification prose remain unresolved."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Content-only additions;no new delayed operation. Shared runtime/lifetime/note/search code unchanged;do not repeat old matrices.",
+  "untested_states": [
+    "Original parent/application entries and actual owning operations",
+    "Shared reader density,repeated legacy qualification text,full font/accessibility and independent novice acceptance",
+    "Private/shared source composition,native/package/hardware and actual data/global recovery"
+  ],
+  "retained_files": {
+    ".tmp/lrn-full/h8b/frozen.json": "c82d324458e2cba512643f47f61c55c7fb03ac1e66820ff72eaae15893e0ca9a",
+    ".tmp/lrn-full/h8b/change-check-map.json": "1897a00ee70fcdbab9bf38e207dd3e306be53e712f443f002ebffaf3d45feb49",
+    ".tmp/lrn-full/h8b/focused-01.xml": "5cf9a33746dc907126d6a47556a83d06b7a3d08a493c2938e55a30e3e5befbbb",
+    ".tmp/lrn-full/h8b/case-ledger.json": "1f6c390630618209c869f76a8f0128017bec48a067834cf4d2965241f92760e6",
+    ".tmp/lrn-full/h8b/source-proof.json": "eebce89c0a4455aba5bffcca80df2ca09f93a1e81cae7f83b90dd761abddfcbe",
+    ".tmp/lrn-full/h8b/recovery.json": "44749270d2b1b4bce67efa6a73561b629975d2437b0cf9ae491db005634722d2",
+    ".tmp/lrn-full/h8b/visual01/RESULT.json": "99d544d1b51c89f48ba1eef90508b3e25f21220c63354107c1cc1cfb350d06d3",
+    ".tmp/lrn-full/h8b/visual-review.json": "1c7a850ce47f4ed9e4108c2ad737dc39a693c3526d6e7e8fed4f1807126de224"
+  },
+  "unique_focused_cases": 123,
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "remaining editorial/layout limitation",
+      "screen": "Shared reader;duplicate-preflight and training-profile-manager footer context",
+      "evidence": "48new footer captures inspected. Short reader and preserved older qualification paragraphs retain density/repeated-date issues.",
+      "disposition": "Keep existing editorial/novice/layout criteria incomplete;original task text preserved under H8B scope. No broad layout or owner takeover."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/h8b/execution.json": "b350963071f76c1259ca27346593be25c5b05b26dbad4f99c5bee0a4c37f0793"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "Twelve missing explicit boundaries repaired as one batch;123focused passes including global boundary check,24Windows generic shared-reading cases/48reviewed footer captures,five-file source-copy recovery. Original bodies byte-exact prefixes;62otherobjects and all metadata unchanged. Full LRN/ordinary entry/novice/layout/native/package/private/data recovery remain open.",
+    "report_pins": {
+      ".tmp/lrn-full/h8b/visual01/RESULT.json": "99d544d1b51c89f48ba1eef90508b3e25f21220c63354107c1cc1cfb350d06d3",
+      ".tmp/lrn-full/h8b/visual-review.json": "1c7a850ce47f4ed9e4108c2ad737dc39a693c3526d6e7e8fed4f1807126de224"
+    },
+    "reviewed_pins_sha256": "33ddec9bcfca9726599a3f060e012ac5ea9323e1764147033c71928dabb3a298"
+  }
+}

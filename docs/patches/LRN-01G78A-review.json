@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "journey_id": "image-context-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "This slice guards routing/closing. Existing memory-scope jobs checked;no actual slow history or full elapsed-work acceptance.",
+  "untested_states": [
+    "Actual full editor entry,placement service/working/save/Undo/recovery,user images,native/package/clean composition/scale/accessibility and independent novice acceptance;G78B picker readability open"
+  ],
+  "incidental_findings": [
+    {
+      "id": "LRN-01G78B",
+      "severity": "low",
+      "screen": "Choose Context Owner Tag default760px",
+      "evidence": [
+        ".tmp/lrn-full/g78a/captures-1/dark-context-picker/01_eligible_owner.png",
+        ".tmp/lrn-full/g78a/captures-1/light-context-picker/01_eligible_owner.png"
+      ],
+      "finding": "Default name column elides Synthetic window despite unused horizontal space. Existing row tooltip/accessibility retains full name and stable ID;not a selection corruption.",
+      "disposition": "Separate shared-picker owner followup;shared implementation excluded from G78A."
+    }
+  ],
+  "source_pins": {
+    "qt_app/image_data_editor.py": "fba1697cf2762c75d6f06787f5232fc2a54c34fb4098c2a39db54ef560caee95",
+    "qt_app/help_content.py": "0d7f5e9771dfc7d03d505560c4e56a1f0afb4567af1f4cf23e8a12f72a7c7991",
+    "qt_app/learning_help_search.py": "efab57e22f23b3c3dc3a21d917e7def93e13d29f0f6fdd0feccc3c6953c8c3b0",
+    "resources/learning/bundled_topics.json": "1abba2b51066691ca9225d2d5b3d2093b2a944a1a6b702e5df169add6a8359e2",
+    "tests/test_learning_bundled_topics.py": "bd2d9042042e1580ad5bee1da0bc44fcd60c45fc84d0b643fa4a19e45670e840",
+    "tests/test_learning_image_context_ui.py": "1e1f7dadc4ae5814b1c5bf9dd0e344804ab42c346261707c887df960b041a24c",
+    "docs/patches/LRN-01G78A-reviewed-identity.json": "1cf38f0656cd3ef8c41c8471b338e7d3e5bafde45091cec04d89c60e966e8112",
+    "core/image_contexts.py": "4c6b7287d1de1e7fddf2c4445802eb6cedb7a00c1f0f12428776df1582f786c2",
+    "qt_app/tag_relationship_editor.py": "f7ac5e1084f147628335320387633787b90bbae75e743fed7f5113b14dcd42c4",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "docs/patches/LRN-01G77A-reviewed-identity.json": "d029a8d66b00d898ee25b970d90282a4a91493f0724b67e722550548b54b666b"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g78a/captures-3/dark-context-guide/01_draft.png": "2edb6a61d7059ffb2f57df926a83c0cf0aa5f2e5a6ed85e48427f679ed05b55a",
+    ".tmp/lrn-full/g78a/captures-3/dark-context-guide/02_guide_00.png": "88678782024e02c5f01b4a006aae78917017f8086932994bb1b6f50096793ec8",
+    ".tmp/lrn-full/g78a/captures-3/dark-context-guide/02_guide_01.png": "196af177c1a4dc6f4fba851699f3f2f6d52dde889681df6138fcc1159391c458",
+    ".tmp/lrn-full/g78a/captures-3/dark-context-guide/02_guide_02.png": "f4676aecffc38fc2175464b15e309cf72e052fb3a713922fcd0e0b8d5afe7b27",
+    ".tmp/lrn-full/g78a/captures-3/dark-context-guide/02_guide_03.png": "9e7c860ca7ba5f1865d5b02b5420c6209d1d6f9a1b35fc04463b47a5282d6600",
+    ".tmp/lrn-full/g78a/captures-3/dark-context-guide/02_guide_04.png": "d331c86341b3ff4fc3d27498b5d4ffc5f207b832bc78a76e15856e75f58a80cd",
+    ".tmp/lrn-full/g78a/captures-3/dark-context-guide/03_offline_00.png": "c79f8ed2c38446edf15cdf253c8e9d34a05012bc535ad509d61d5827aa890897",
+    ".tmp/lrn-full/g78a/captures-3/dark-context-guide/03_offline_01.png": "89d4204f5affa208d34d055fa760394f0a399edb5e70733062102b653c3a34fb",
+    ".tmp/lrn-full/g78a/captures-3/dark-context-guide/03_offline_02.png": "6555a383b0c447146a6b7d1e80675aabe3d92ad5bfc2f7a149f51ca2ac246aed",
+    ".tmp/lrn-full/g78a/captures-3/dark-context-guide/04_find.png": "c8c6670fffe03a3b6487dd051b68266ca66cf0fe041a15c962d7fb1a2cf9ad44",
+    ".tmp/lrn-full/g78a/captures-3/dark-context-guide/05_return.png": "42e64d9d62896bc5577c20eed0049d0c65bcc1a52b899407fc4d6274b23596e9",
+    ".tmp/lrn-full/g78a/captures-1/dark-context-picker/01_eligible_owner.png": "5878b30da8e8459b81397475877b69807ca3b4ed279aed3c6f0d6a2e778c2984",
+    ".tmp/lrn-full/g78a/captures-1/dark-context-picker/02_staged_owner.png": "9b945ba585d853d7288bc4685f2f997cf83a7da98e207cdab2fe40efee9c2eaa",
+    ".tmp/lrn-full/g78a/captures-1/dark-context-state/main.png": "e54b85a5286c04fe97261edcce1cbd0ab707db8196b0d3f0f993b409be62b71f",
+    ".tmp/lrn-full/g78a/captures-1/dark-context-state/new-object.png": "94ab8cc7af822cfaed97de85021cfb995ba41ccabf621cf98607992c2efa662e",
+    ".tmp/lrn-full/g78a/captures-1/dark-context-state/new-tag.png": "ccb8c877af52107f0e6f9c430a32e475a75e0049e5ffa8123bb4b7c06c5c20cd",
+    ".tmp/lrn-full/g78a/captures-1/dark-context-state/refused.png": "db6a306a8a78ee947dab44b869c1262fb15ee5d11ce1c7e5662e6ad7cbd0ab5e",
+    ".tmp/lrn-full/g78a/captures-3/light-context-guide/01_draft.png": "551a38a753da658dff64c24c7ac405ffd89e9942bc0798d3ff575367047e5975",
+    ".tmp/lrn-full/g78a/captures-3/light-context-guide/02_guide_00.png": "8d453afa4ade45ef880a38bbc1cf95a95fcef4e63030d854ffb99a0b3886c45a",
+    ".tmp/lrn-full/g78a/captures-3/light-context-guide/02_guide_01.png": "e06281d6e156d4124a6016e03d7a1c494646e401fb4504ee862cfddc03230298",
+    ".tmp/lrn-full/g78a/captures-3/light-context-guide/02_guide_02.png": "b898468d3de42af3f8254b46bf3bb604fa06e8c595ca07c0ad5fef18e6a0afa5",
+    ".tmp/lrn-full/g78a/captures-3/light-context-guide/02_guide_03.png": "812c66d80e1d836390c571db92a2c54adda59a305a4859c8d6502a73a5ec172e",
+    ".tmp/lrn-full/g78a/captures-3/light-context-guide/02_guide_04.png": "6b2ac9893d3cd2905255fc7899a40e553f7fc35ccc3793202ebd7fc333c2f38a",
+    ".tmp/lrn-full/g78a/captures-3/light-context-guide/03_offline_00.png": "65790f9911afc682f39d2f00774f2b0d231df9704909bc055c93f65de1f5b73f",
+    ".tmp/lrn-full/g78a/captures-3/light-context-guide/03_offline_01.png": "eb126f3cddf874b98dc7ea208be2401ac4d0c4d221d1b8578ca35ac6965ecfa0",
+    ".tmp/lrn-full/g78a/captures-3/light-context-guide/03_offline_02.png": "a1c8764a421bc7adeff0e29c24cf9cf75239ce71e7f5c6a0e76f703fea43a241",
+    ".tmp/lrn-full/g78a/captures-3/light-context-guide/04_find.png": "36e90edf0922a1ae7cc13f841f82eada2bb6539683a185552d3e6226563727f4",
+    ".tmp/lrn-full/g78a/captures-3/light-context-guide/05_return.png": "b00b0114b358ccf4bad36cb0c8c3ca2e821cd03949d0f770491908bbf849b650",
+    ".tmp/lrn-full/g78a/captures-1/light-context-picker/01_eligible_owner.png": "62ae5ab1a3c6ddfc5f51f3e55ba844d984ac1dc6c26b3030437c84efebd08d14",
+    ".tmp/lrn-full/g78a/captures-1/light-context-picker/02_staged_owner.png": "ec98a5a67cac9326e21f207e19581d6b2623648accdce5717bec5751bcfb72bd",
+    ".tmp/lrn-full/g78a/captures-1/light-context-state/main.png": "cda9156e931e4617a226f8569b8828385a0bbaf1a2dac900c8349cbd470d3cbd",
+    ".tmp/lrn-full/g78a/captures-1/light-context-state/new-object.png": "93273977e223316677ca1c12550bbe4bc7a05110e954216aa32831cc77bb9f10",
+    ".tmp/lrn-full/g78a/captures-1/light-context-state/new-tag.png": "616ca5984215ba3484abb85a889b9d62cd0acb39f3370b0fc1a02cb03fd7221f",
+    ".tmp/lrn-full/g78a/captures-1/light-context-state/refused.png": "229230c39469ee06ba39eb1c66550acfd93493f588d130899cb9b1a2df50cac6"
+  },
+  "states": [
+    {
+      "name": "Image context exact guide,draft,owner picker and guarded result",
+      "capture_pins": {
+        ".tmp/lrn-full/g78a/captures-3/dark-context-guide/01_draft.png": "2edb6a61d7059ffb2f57df926a83c0cf0aa5f2e5a6ed85e48427f679ed05b55a",
+        ".tmp/lrn-full/g78a/captures-3/dark-context-guide/02_guide_00.png": "88678782024e02c5f01b4a006aae78917017f8086932994bb1b6f50096793ec8",
+        ".tmp/lrn-full/g78a/captures-3/dark-context-guide/02_guide_01.png": "196af177c1a4dc6f4fba851699f3f2f6d52dde889681df6138fcc1159391c458",
+        ".tmp/lrn-full/g78a/captures-3/dark-context-guide/02_guide_02.png": "f4676aecffc38fc2175464b15e309cf72e052fb3a713922fcd0e0b8d5afe7b27",
+        ".tmp/lrn-full/g78a/captures-3/dark-context-guide/02_guide_03.png": "9e7c860ca7ba5f1865d5b02b5420c6209d1d6f9a1b35fc04463b47a5282d6600",
+        ".tmp/lrn-full/g78a/captures-3/dark-context-guide/02_guide_04.png": "d331c86341b3ff4fc3d27498b5d4ffc5f207b832bc78a76e15856e75f58a80cd",
+        ".tmp/lrn-full/g78a/captures-3/dark-context-guide/03_offline_00.png": "c79f8ed2c38446edf15cdf253c8e9d34a05012bc535ad509d61d5827aa890897",
+        ".tmp/lrn-full/g78a/captures-3/dark-context-guide/03_offline_01.png": "89d4204f5affa208d34d055fa760394f0a399edb5e70733062102b653c3a34fb",
+        ".tmp/lrn-full/g78a/captures-3/dark-context-guide/03_offline_02.png": "6555a383b0c447146a6b7d1e80675aabe3d92ad5bfc2f7a149f51ca2ac246aed",
+        ".tmp/lrn-full/g78a/captures-3/dark-context-guide/04_find.png": "c8c6670fffe03a3b6487dd051b68266ca66cf0fe041a15c962d7fb1a2cf9ad44",
+        ".tmp/lrn-full/g78a/captures-3/dark-context-guide/05_return.png": "42e64d9d62896bc5577c20eed0049d0c65bcc1a52b899407fc4d6274b23596e9",
+        ".tmp/lrn-full/g78a/captures-1/dark-context-picker/01_eligible_owner.png": "5878b30da8e8459b81397475877b69807ca3b4ed279aed3c6f0d6a2e778c2984",
+        ".tmp/lrn-full/g78a/captures-1/dark-context-picker/02_staged_owner.png": "9b945ba585d853d7288bc4685f2f997cf83a7da98e207cdab2fe40efee9c2eaa",
+        ".tmp/lrn-full/g78a/captures-1/dark-context-state/main.png": "e54b85a5286c04fe97261edcce1cbd0ab707db8196b0d3f0f993b409be62b71f",
+        ".tmp/lrn-full/g78a/captures-1/dark-context-state/new-object.png": "94ab8cc7af822cfaed97de85021cfb995ba41ccabf621cf98607992c2efa662e",
+        ".tmp/lrn-full/g78a/captures-1/dark-context-state/new-tag.png": "ccb8c877af52107f0e6f9c430a32e475a75e0049e5ffa8123bb4b7c06c5c20cd",
+        ".tmp/lrn-full/g78a/captures-1/dark-context-state/refused.png": "db6a306a8a78ee947dab44b869c1262fb15ee5d11ce1c7e5662e6ad7cbd0ab5e",
+        ".tmp/lrn-full/g78a/captures-3/light-context-guide/01_draft.png": "551a38a753da658dff64c24c7ac405ffd89e9942bc0798d3ff575367047e5975",
+        ".tmp/lrn-full/g78a/captures-3/light-context-guide/02_guide_00.png": "8d453afa4ade45ef880a38bbc1cf95a95fcef4e63030d854ffb99a0b3886c45a",
+        ".tmp/lrn-full/g78a/captures-3/light-context-guide/02_guide_01.png": "e06281d6e156d4124a6016e03d7a1c494646e401fb4504ee862cfddc03230298",
+        ".tmp/lrn-full/g78a/captures-3/light-context-guide/02_guide_02.png": "b898468d3de42af3f8254b46bf3bb604fa06e8c595ca07c0ad5fef18e6a0afa5",
+        ".tmp/lrn-full/g78a/captures-3/light-context-guide/02_guide_03.png": "812c66d80e1d836390c571db92a2c54adda59a305a4859c8d6502a73a5ec172e",
+        ".tmp/lrn-full/g78a/captures-3/light-context-guide/02_guide_04.png": "6b2ac9893d3cd2905255fc7899a40e553f7fc35ccc3793202ebd7fc333c2f38a",
+        ".tmp/lrn-full/g78a/captures-3/light-context-guide/03_offline_00.png": "65790f9911afc682f39d2f00774f2b0d231df9704909bc055c93f65de1f5b73f",
+        ".tmp/lrn-full/g78a/captures-3/light-context-guide/03_offline_01.png": "eb126f3cddf874b98dc7ea208be2401ac4d0c4d221d1b8578ca35ac6965ecfa0",
+        ".tmp/lrn-full/g78a/captures-3/light-context-guide/03_offline_02.png": "a1c8764a421bc7adeff0e29c24cf9cf75239ce71e7f5c6a0e76f703fea43a241",
+        ".tmp/lrn-full/g78a/captures-3/light-context-guide/04_find.png": "36e90edf0922a1ae7cc13f841f82eada2bb6539683a185552d3e6226563727f4",
+        ".tmp/lrn-full/g78a/captures-3/light-context-guide/05_return.png": "b00b0114b358ccf4bad36cb0c8c3ca2e821cd03949d0f770491908bbf849b650",
+        ".tmp/lrn-full/g78a/captures-1/light-context-picker/01_eligible_owner.png": "62ae5ab1a3c6ddfc5f51f3e55ba844d984ac1dc6c26b3030437c84efebd08d14",
+        ".tmp/lrn-full/g78a/captures-1/light-context-picker/02_staged_owner.png": "ec98a5a67cac9326e21f207e19581d6b2623648accdce5717bec5751bcfb72bd",
+        ".tmp/lrn-full/g78a/captures-1/light-context-state/main.png": "cda9156e931e4617a226f8569b8828385a0bbaf1a2dac900c8349cbd470d3cbd",
+        ".tmp/lrn-full/g78a/captures-1/light-context-state/new-object.png": "93273977e223316677ca1c12550bbe4bc7a05110e954216aa32831cc77bb9f10",
+        ".tmp/lrn-full/g78a/captures-1/light-context-state/new-tag.png": "616ca5984215ba3484abb85a889b9d62cd0acb39f3370b0fc1a02cb03fd7221f",
+        ".tmp/lrn-full/g78a/captures-1/light-context-state/refused.png": "229230c39469ee06ba39eb1c66550acfd93493f588d130899cb9b1a2df50cac6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "34current light/dark frames within1080p;620px child and760px original picker",
+      "answers": {
+        "purpose": "Move exact selected confirmed facts to the supported image view.",
+        "terms": "Main Scene,secondary relationship,Tag/object/no owner and parent Save remain distinct.",
+        "next_action": "Choose destination;for a new context review relationship/owner;Set returns a proposal.",
+        "consequences": "Existing fact placement only;no copy,confirmation,identity creation or child save.",
+        "progress": "Delayed Help search visibly settles before context intent;no data job launched.",
+        "completion": "Current assignment returned once;actual editor saved acknowledgement unqualified.",
+        "recovery": "Reading refusal retains draft;stale review can Cancel and reopen.",
+        "primary_action": "Original blue Set Context and separate Cancel.",
+        "action_placement": "Help beside title;advanced controls under new destination;reading status above fixed actions.",
+        "action_label_outcome": "Set Context stages through parent;guide makes Save boundary explicit.",
+        "action_reason": "Represent secondary-view evidence without misplacing selected confirmed facts.",
+        "secondary_distinction": "Reading Save Note independent;owner picker creates no identity.",
+        "keyboard_scaling": "F1,Find,Return and both themes reviewed;full accessibility unqualified.",
+        "visual_clutter": "No new operation group;exact guide carries explanations. Shared-picker short-name elision routed to G78B."
+      },
+      "first_run_semantics": "Original child and picker with synthetic metadata;no editor construction or writer",
+      "verdict": "pass",
+      "confusions": [
+        "Shared picker short-name elision remains separately tracked as G78B;whole journey incomplete."
+      ]
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "303source cases and34current frames qualify bounded child guidance/guards only;whole journey incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G78A-evidence.json": "e2a7fb236585852e3c61657276b74d946b793bd03d7ebf0efc1f54c0be55b51a"
+    },
+    "reviewed_pins_sha256": "f42624ee4953a80780a6331b33090de9b06d909addf37b0ece9a7313847babee"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g78a/execution.json": "b91f7a0cfaf2f815bfcb28aecfaea7dc760b14f3bd1ae2a574d0e2e76d948bd2"
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G102A2P",
+  "parent": "LRN-01G102A2",
+  "level": "controlled_producer_source",
+  "status": "bounded source complete;parent and actual qualification open",
+  "source_pins": {
+    "core/relationship_batch.py": "8399ac8c5f5a8ce01d1a1e200479e7d668469f43e733bb9aa2185cbd52e2e263",
+    "tests/test_relationship_batch_return_custody.py": "c4bb100ec08da7649e150b804b8eb8d1e6ec0498d72691961336448f0026ed49",
+    "core/relationship_workspace.py": "d6381b3d81d4046e5547260e5282ae5b05b813f0838d0b7c4264d97de4e2623b",
+    "core/knowledge_relationships.py": "3e5e05b21e6f3d8e72f6cf5a156417481d59ee0af0f85592eef73602d7f81695",
+    "qt_app/knowledge_page.py": "6c2bb264cac544d799de2f74bbdc6bb4353c47a95725422d1faec347946f6c85",
+    "qt_app/relationship_workspace.py": "33d247ca93ad1b9c4cef211a4f9ddcf93bb3d943f84d0ce5ed917b450b58c8e0",
+    "qt_app/learning_help_search.py": "f503063b5494bfed4aa860c35933d77a1514b7b29c81911a3fcf8836df044ede",
+    "qt_app/help_content.py": "ee091f9c550e6076b3e023a489390a65a5e345d3e63db4b8e9329eeef5460440",
+    "resources/learning/bundled_topics.json": "0117a2e82a17aab96dd82ffe2ffc8c7d4d55ab5182e4d42bb8c1ad0e0f1ce7bf",
+    "tests/test_relationship_workbench_ui.py": "89819415befa73bf783a64e90384d6f093cf5127b7356c16037e46766291d97a",
+    "qt_app/relationship_workbench.py": "da965353b2ef399155ec38e0d2d7d2ef7de95ea8dc74e2064b09a788789f27a1",
+    "tests/test_learning_relationship_batch_preview_ui.py": "b38329e668ce8dcd36fb6d78ee6cca5de6462c9682a7279d08aa39bf8977323c",
+    "core/knowledge_write_admission.py": "092689d980491449b53d9fc6722abfb51b7a72f85a3511657b20bd81cea6b01c",
+    "core/allowed_dimension_policy.py": "9a51de15a1f5c82741d043e2ca999fd37c0150ea7195fadae69e88f7d4450f5a",
+    "core/tag_semantic_relationships.py": "e8c8d930fd46a03bcbb730cd5ccf4b5d78295240e59507666c4aee10e36a9ffc"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g102a2p/baseline.xml": "06099b27b476de6d7278390ba94ca5bbff62d9c7c44fbe752088f3f90463cbb6",
+    ".tmp/lrn-full/g102a2p/producer.xml": "3bd1118d81a9b42f0af89eed75091864d1e946181c6293f6a9addea0d107c4e6",
+    ".tmp/lrn-full/g102a2p/result-ledger.json": "3e7af090e46052274cab96911640a2ed62b17c24ee5c1ba41212dc57a2fc70b8",
+    ".tmp/lrn-full/g102a2p/source-proof.json": "190a46e3deb126b8ddd82e6244e10cfbd6ab4c77562fcd5491d36b958c948bcb"
+  },
+  "tested_source_base": "cc28042158154bd022d97381eec335308c011e1e",
+  "frozen_plan": {
+    "path": "docs/LEARNING_RELATIONSHIP_WORKBENCH_READING_PLAN.json",
+    "sha256": "003604ec6c3d7d0484c55180ee702bf36a13819472f0cb98b6310beaa1fe610a"
+  },
+  "change_to_check_map": "G102A2P producer dependency discovered before parent coding. Single primary. Preserve existing writer/admission/transaction args and successful RelationshipBatchResult identity. Move only existing service reload to public admitted scope after result assignment;typed RuntimeError subclass carries actual existing result on later reload or admission-exit failure,exception chain retained. Before-receipt failures propagate unchanged. No callback/observer/new storage/alternate writer/retry/rollback. Fault-test public production flow with fake nested writers/context managers only;no actual Core writer/admission/catalog/reset/Undo/native trial. AST proves private writer branches otherwise exact and admission expression unchanged. Qt/A1/caller/corpus untouched;no app/visual/full-suite rerun.",
+  "result": {
+    "distinct_cases": 103,
+    "latest_verdicts": {
+      "tests.test_relationship_batch_return_custody::test_apply_preserves_produced_receipt_before_reload_failure": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_success_preserves_same_result_writer_arguments_and_admission_order[apply-set_broader_tag]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_success_preserves_same_result_writer_arguments_and_admission_order[apply-add_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_success_preserves_same_result_writer_arguments_and_admission_order[apply-remove_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_success_preserves_same_result_writer_arguments_and_admission_order[apply-set_reusable_value_scope]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_success_preserves_same_result_writer_arguments_and_admission_order[apply-remove_reusable_collection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_success_preserves_same_result_writer_arguments_and_admission_order[apply-reset_reusable_policy]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_success_preserves_same_result_writer_arguments_and_admission_order[apply-create_contrary_set]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_success_preserves_same_result_writer_arguments_and_admission_order[undo-set_broader_tag]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_success_preserves_same_result_writer_arguments_and_admission_order[undo-add_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_success_preserves_same_result_writer_arguments_and_admission_order[undo-remove_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_success_preserves_same_result_writer_arguments_and_admission_order[undo-set_reusable_value_scope]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_success_preserves_same_result_writer_arguments_and_admission_order[undo-remove_reusable_collection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_success_preserves_same_result_writer_arguments_and_admission_order[undo-reset_reusable_policy]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_success_preserves_same_result_writer_arguments_and_admission_order[undo-create_contrary_set]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload-apply-set_broader_tag]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload-apply-add_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload-apply-remove_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload-apply-set_reusable_value_scope]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload-apply-remove_reusable_collection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload-apply-reset_reusable_policy]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload-apply-create_contrary_set]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload-undo-set_broader_tag]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload-undo-add_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload-undo-remove_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload-undo-set_reusable_value_scope]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload-undo-remove_reusable_collection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload-undo-reset_reusable_policy]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload-undo-create_contrary_set]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[exit-apply-set_broader_tag]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[exit-apply-add_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[exit-apply-remove_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[exit-apply-set_reusable_value_scope]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[exit-apply-remove_reusable_collection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[exit-apply-reset_reusable_policy]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[exit-apply-create_contrary_set]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[exit-undo-set_broader_tag]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[exit-undo-add_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[exit-undo-remove_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[exit-undo-set_reusable_value_scope]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[exit-undo-remove_reusable_collection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[exit-undo-reset_reusable_policy]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[exit-undo-create_contrary_set]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload+exit-apply-set_broader_tag]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload+exit-apply-add_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload+exit-apply-remove_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload+exit-apply-set_reusable_value_scope]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload+exit-apply-remove_reusable_collection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload+exit-apply-reset_reusable_policy]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload+exit-apply-create_contrary_set]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload+exit-undo-set_broader_tag]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload+exit-undo-add_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload+exit-undo-remove_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload+exit-undo-set_reusable_value_scope]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload+exit-undo-remove_reusable_collection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload+exit-undo-reset_reusable_policy]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_post_return_failure_carries_exact_result_and_cause_without_retry[reload+exit-undo-create_contrary_set]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[enter-apply-set_broader_tag]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[enter-apply-add_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[enter-apply-remove_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[enter-apply-set_reusable_value_scope]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[enter-apply-remove_reusable_collection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[enter-apply-reset_reusable_policy]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[enter-apply-create_contrary_set]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[enter-undo-set_broader_tag]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[enter-undo-add_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[enter-undo-remove_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[enter-undo-set_reusable_value_scope]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[enter-undo-remove_reusable_collection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[enter-undo-reset_reusable_policy]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[enter-undo-create_contrary_set]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer-apply-set_broader_tag]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer-apply-add_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer-apply-remove_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer-apply-set_reusable_value_scope]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer-apply-remove_reusable_collection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer-apply-reset_reusable_policy]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer-apply-create_contrary_set]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer-undo-set_broader_tag]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer-undo-add_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer-undo-remove_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer-undo-set_reusable_value_scope]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer-undo-remove_reusable_collection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer-undo-reset_reusable_policy]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer-undo-create_contrary_set]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer+exit-apply-set_broader_tag]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer+exit-apply-add_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer+exit-apply-remove_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer+exit-apply-set_reusable_value_scope]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer+exit-apply-remove_reusable_collection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer+exit-apply-reset_reusable_policy]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer+exit-apply-create_contrary_set]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer+exit-undo-set_broader_tag]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer+exit-undo-add_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer+exit-undo-remove_also_means]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer+exit-undo-set_reusable_value_scope]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer+exit-undo-remove_reusable_collection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer+exit-undo-reset_reusable_policy]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_failure_before_return_never_fabricates_receipt[writer+exit-undo-create_contrary_set]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_contrary_prior_override_uses_original_save_branch[apply]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_contrary_prior_override_uses_original_save_branch[undo]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_no_writable_plan_keeps_original_value_error_without_receipt[unchanged]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      },
+      "tests.test_relationship_batch_return_custody::test_no_writable_plan_keeps_original_value_error_without_receipt[unsupported]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g102a2p/producer.xml"
+      }
+    },
+    "baseline": "One pre-change public Apply+reload fault failed because no produced receipt reached the caller. Retained baseline.xml/log;103new production-dispatch cases pass after correction.",
+    "tested_level": "Real public/private RelationshipBatchService dispatch over fake nested semantic/policy/workspace writers and fake admission contexts;no service initialization,catalog IO,actual writer,actual Knowledge admission or transaction/reset/Undo trial.",
+    "coverage": "7operation branches;Apply/Undo;success,reload failure,exit failure,both failures;entry/writer/both failure before result;prior contrary override save and unsupported/no-change plans. Exactly1writer,1reload inside original admission;original exception chains and exact result identity."
+  },
+  "self_review": {
+    "protected_pins": {
+      "core/relationship_workspace.py": "d6381b3d81d4046e5547260e5282ae5b05b813f0838d0b7c4264d97de4e2623b",
+      "core/knowledge_relationships.py": "3e5e05b21e6f3d8e72f6cf5a156417481d59ee0af0f85592eef73602d7f81695",
+      "qt_app/knowledge_page.py": "6c2bb264cac544d799de2f74bbdc6bb4353c47a95725422d1faec347946f6c85",
+      "qt_app/relationship_workspace.py": "33d247ca93ad1b9c4cef211a4f9ddcf93bb3d943f84d0ce5ed917b450b58c8e0",
+      "qt_app/learning_help_search.py": "f503063b5494bfed4aa860c35933d77a1514b7b29c81911a3fcf8836df044ede",
+      "qt_app/help_content.py": "ee091f9c550e6076b3e023a489390a65a5e345d3e63db4b8e9329eeef5460440",
+      "resources/learning/bundled_topics.json": "0117a2e82a17aab96dd82ffe2ffc8c7d4d55ab5182e4d42bb8c1ad0e0f1ce7bf",
+      "tests/test_relationship_workbench_ui.py": "89819415befa73bf783a64e90384d6f093cf5127b7356c16037e46766291d97a",
+      "qt_app/relationship_workbench.py": "da965353b2ef399155ec38e0d2d7d2ef7de95ea8dc74e2064b09a788789f27a1",
+      "tests/test_learning_relationship_batch_preview_ui.py": "b38329e668ce8dcd36fb6d78ee6cca5de6462c9682a7279d08aa39bf8977323c",
+      "core/knowledge_write_admission.py": "092689d980491449b53d9fc6722abfb51b7a72f85a3511657b20bd81cea6b01c",
+      "core/allowed_dimension_policy.py": "9a51de15a1f5c82741d043e2ca999fd37c0150ea7195fadae69e88f7d4450f5a",
+      "core/tag_semantic_relationships.py": "e8c8d930fd46a03bcbb730cd5ccf4b5d78295240e59507666c4aee10e36a9ffc"
+    },
+    "all_other_service_methods_AST_exact": true,
+    "private_writer_branch_AST_exact_except_final_reload_relocation": true,
+    "admission_expressions_and_public_signatures_AST_exact": true,
+    "research_reuse": "Existing canonical writer branches,admission and RelationshipBatchResult/Undo retained. No existing receipt-on-error channel found;standard RuntimeError subclass fills only post-return publication gap. No observer/new storage/new serialization/new transaction.",
+    "self_review": "Full owned Core/test delta reviewed. Result bound before reload and admission exit;error carries exact result/cause. Reload remains inside same original admission;before-result errors untouched. One writer/reload attempt,no data recovery or retry. Typed error availability alone does not integrate parent.",
+    "scope": "G102A2P producer dependency discovered before parent coding. Single primary. Preserve existing writer/admission/transaction args and successful RelationshipBatchResult identity. Move only existing service reload to public admitted scope after result assignment;typed RuntimeError subclass carries actual existing result on later reload or admission-exit failure,exception chain retained. Before-receipt failures propagate unchanged. No callback/observer/new storage/alternate writer/retry/rollback. Fault-test public production flow with fake nested writers/context managers only;no actual Core writer/admission/catalog/reset/Undo/native trial. AST proves private writer branches otherwise exact and admission expression unchanged. Qt/A1/caller/corpus untouched;no app/visual/full-suite rerun.",
+    "remaining": [
+      "A2 must consume/capture the exact error result before UI/status/refresh/handoff,and separately retain errors with no returned receipt as unconfirmed. Current parent still reports completion unconfirmed;no UI source completion claimed.",
+      "A3 exact guidance and original evidence inspection pending;B actual transaction/recovery/source/native/package/AT/DPI/novice held.",
+      "Failures inside a nested writer before it returns remain unconfirmed. This producer boundary cannot invent an unreturned native receipt or qualify admission cleanup."
+    ]
+  },
+  "post_evaluation": {
+    "result": "103controlled producer-dispatch cases pass;pre-change fault reproduced without actual writes.",
+    "met": [
+      "Successful calls return the exact generated RelationshipBatchResult after one service reload inside original admission;all writer arguments and operation branches unchanged.",
+      "Following reload or admission-exit errors carry exact actual result plus apply/undo action in RelationshipBatchCompletionError;original __cause__ and nested context retained. No retry or rollback introduced.",
+      "Before-result entry/writer errors propagate unchanged with no fabricated receipt. Private branch ASTs exact except relocated final reload;admission expressions/signatures unchanged.",
+      "Qt/A1/caller and nested writer/admission/corpus source bytes unchanged;no actual System Knowledge/catalog/reset operation."
+    ],
+    "remaining": [
+      "A2 must consume/capture the exact error result before UI/status/refresh/handoff,and separately retain errors with no returned receipt as unconfirmed. Current parent still reports completion unconfirmed;no UI source completion claimed.",
+      "A3 exact guidance and original evidence inspection pending;B actual transaction/recovery/source/native/package/AT/DPI/novice held.",
+      "Failures inside a nested writer before it returns remain unconfirmed. This producer boundary cannot invent an unreturned native receipt or qualify admission cleanup."
+    ],
+    "product_fit": "Keep a known relationship transaction receipt available for recovery review when later publication fails,using the canonical transaction and result type without repeating writes."
+  },
+  "publication_limit": "No UI/native/package/release or actual writer acceptance. Nested pre-return save uncertainty and actual recovery remain explicit;no actual reset/Root/Reader/C3A/fixtures/LocalOnly.",
+  "final_checks": {
+    "result": "A2P bounded producer source complete;103controlled cases pass. Parent A2 integration and full LRN open.",
+    "verification": "Baseline producer return loss reproduced. Real public/private dispatch over fake nested writers/admissions qualifies exact result/cause custody and unchanged writer/backup/recovery arguments. Exactly1writer/reload inside original admission;no before-return receipt fabricated.",
+    "scope": "All other methods/private writer branch ASTs exact except relocating final reload;original admission expressions/signatures exact. Qt/A1/caller/nested writer/admission/corpus bytes unchanged.",
+    "docs": "Contract/roadmap/changelog targeted audit passed;680map diagnostics unchanged and new producer row valid. No UI journey/test/capture rerun warranted:caller/Qt unchanged,producer source only.",
+    "limits": "No actual catalog/writer/admission/reset/Undo,Root/Reader/C3A/fixtures/LocalOnly. No build/deploy/export/push/version/release/CI. Nested writer failure before its return stays unconfirmed;receipt does not prove reload/cleanup completion.",
+    "product_fit": "Retain actual returned relationship facts for recovery review without duplicating transaction logic or retrying writes.",
+    "next": "G102A2 parent captures successful/error-carried actual results before display and separately retains unreturned uncertainty;then reading/source/handoff guards."
+  }
+}

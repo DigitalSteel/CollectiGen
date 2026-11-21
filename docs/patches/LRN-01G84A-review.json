@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "journey_id": "modifier-value-scope-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "No new dispatcher,worker,timer or actual transaction. Local metadata intent is synchronous;20000rule completeness checked. Real isolated reading reuses canonical progress/cancellation. Actual policy-save latency/acknowledgement and native lifecycle remain unqualified.",
+  "untested_states": [
+    "Original source dialog over synthetic policy metadata and real isolated reading only. No actual KnowledgePage,policy service/save/Undo,reset,identity operation,user/private data,probe,Root/Reader,native host/package/recovery/export/deploy/push/CI/release. Tests do use native Qt widgets under isolated profile;this is not Root/native-host qualification. Mixed dirty reference inputs not clean export. C3A/fixtures/G16/G31/S and existing owner holds preserved;full LRN incomplete."
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Original scope editor checkbox rollback",
+      "severity": "high",
+      "evidence": ".tmp/lrn-full/g84a/first.txt",
+      "finding": "Initial synchronous rollback rebuilt its emitting QTreeWidgetItem and produced a synthetic Windows Qt access violation.",
+      "disposition": "Fixed insideG84A:existing rows/checks/counts/status update in place during itemChanged. No deferred callback/new executor. Four value/branch allowed/refused lifetime cases preserve exact row across setter and nested later slots;visible checkbox route passes. Full native host acceptance remains open."
+    },
+    {
+      "screen": "Unavailable source during rollback/local staging",
+      "severity": "medium",
+      "finding": "A missing branch could fail before the action guard;partial local staging must not look saved.",
+      "disposition": "Retain prior semantic choices,current partial local draft and explicit held-state Close/reopen recovery. Source/rollback/failure tests and4error frames pass. No actual save."
+    }
+  ],
+  "source_pins": {
+    "qt_app/knowledge_page.py": "c172b4752e4e575863b3020492772e0ff1fc8cd925d102fc0ce75e6035b750e5",
+    "qt_app/help_content.py": "15d01abfe642b71f33e329e0c0f051fdad5e5c480bdab6f981b2b2395592dbf5",
+    "qt_app/learning_help_search.py": "d274abed9844a04f0510bc6e27f9e686b90c6095dd13c7a791223fb4b73d14cc",
+    "resources/learning/bundled_topics.json": "02de6907c20dbfe775447819abb69e848dc4a02419083650970428df700513e9",
+    "tests/test_learning_modifier_value_scope_ui.py": "d07b9f8be28b269f9b03c22006037b09d44702ab47a27199a3fcf6dfc395d54d",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "core/allowed_dimension_policy.py": "9a51de15a1f5c82741d043e2ca999fd37c0150ea7195fadae69e88f7d4450f5a",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "tests/test_knowledge_workbench.py": "69e2acc19539ee9e7d5d9b45479f7a586602ec8c1d595a7a4d9da9dd6e4a0db3",
+    "tests/test_learning_modifier_compatibility_ui.py": "1ca0b13da55e764ea82e4b7d38941c9e62396372cd60e86cd7ca25e90dcecfa2",
+    "docs/patches/LRN-01G83B2-reviewed-identity.json": "3d024fea48d61fb5e1caf91a1d4226adb9f4be98e7dd5da59af542e3c3e5a7f6"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/01_draft.png": "d187527815ba160c34b981ec6c22b0080c90e8424a983005c7c95a374a94e2e4",
+    ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/02_help_00.png": "2174627c9b2485eeb4dffc459f0ff1d47f35a74e5f4b685da8e4f73d1f26885e",
+    ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/02_help_01.png": "1680d82d7e187c1498e47fb9a898e97f021ecd7c7c417695df9d9bf177b9b39e",
+    ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/02_help_02.png": "ba81459ab2bf72ff9bb62a7698edd967b631fe78025e13f339059d202b29280a",
+    ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/02_help_03.png": "f778ab83b0cd40a981ceeee5b0456f1655f80a3303437dc0f5913c34b123ce71",
+    ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/03_offline_00.png": "169180b21f3f4b161a9e9ce61b16c08839235861230e07d14441dadbada4f29d",
+    ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/03_offline_01.png": "fdc10bab23df20bee0952c0e411f281be8d665633f80de677b59161ed8e74a42",
+    ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/03_offline_02.png": "60cc1c1f4c8a3dfc7f8c07b380ca195e418c68e5f6d042d616ae24d3b28cbce8",
+    ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/04_find.png": "e95f2b486bc76b12a0693a54f0d920595eb07dff470f84ab118b1d20a67d70ca",
+    ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/05_return.png": "a7a573ae42b40817adb23ac889836c187fce5875e6dee6450221b9890af4a568",
+    ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-state/all.png": "96fcff88ed4941a39fcda76d8b62eb6a3fff1d71fcde2035fc9453502ffc37de",
+    ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-state/branches.png": "7a3010c891e8d9147aac36e521912bf219f5d93d3701f4e3b3cc5893733f8034",
+    ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-state/exact.png": "a341dcedf6518639b3364cacf49f98341804d49dcd5768fa813a8018fcdacdd9",
+    ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-state/refused.png": "1956ac62e2ce49887abf8b6be3360d0e4aeb8b03c97cbec70f300636641ade44",
+    ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-state/unreviewed.png": "ccf7448e4200c60a42489952fc1340c8001683d611bfc68bee5c2fc6ffb12a3f",
+    ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/01_draft.png": "0b3520962346bc144cb610f4132edd1ffcb497b25ebfc88a0cbade7e3ca47d52",
+    ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/02_help_00.png": "a3a72af8ccb9ab6387f6f2d45cf787ced87920a1023a139342b00f0162d7266f",
+    ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/02_help_01.png": "49ee616ebe52b4fd4e1123dd92264c7347897c17dc2fe9c1009be110e2cc8a25",
+    ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/02_help_02.png": "3ac58e77f54584ae8ccc222d897356cb49b439f2ec99547f675c7d210ef200f3",
+    ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/02_help_03.png": "b6314b1dc97c146518cae49b574eaba834fc869a28ee9370195762268e710dca",
+    ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/03_offline_00.png": "61e1284f013d613534956e6c934dd68c54f9426ed03a63741714aaf5db872294",
+    ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/03_offline_01.png": "e4e0e7c1b1612bfbf4c22b48d2560f07358bfc04bc3b497bf5166482d4c8b280",
+    ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/03_offline_02.png": "757da7a6c9a3629b5e3e899c1727968b6e8f6eeb248f24d5cffdac06798f598c",
+    ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/04_find.png": "48733e920d8eeaceb16443c523430324271eb8f586bdc4b28a320c0240733fc8",
+    ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/05_return.png": "3683347ca4ad09ca1956f3cd07cddd5b3db4c2da131752ffd0cd6b0f3e33ff4d",
+    ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-state/all.png": "a46121647521ca8af57f07d9e8fac66ff57caec373d242db453a96cf3c5ee1f0",
+    ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-state/branches.png": "b223ca8dc77859a7b1eea0d6595690b6fbba31765d236751290894a3bd43c74d",
+    ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-state/exact.png": "e487d9a26bdbe65833a8e92bd6df93d0f0282093c016658f129439a79b9e17df",
+    ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-state/refused.png": "83afc35d8b754fd0729dbe560940d1ab4c4cf48f4b90abffd1d2416656514e29",
+    ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-state/unreviewed.png": "c18119bd634265f447a8dad980c82fde46e989c54aee80dfe664ebfeef3b784c",
+    ".tmp/lrn-full/g84a/captures-errors/dark-modifier-value-scope-held/missing.png": "2dcb3b3785a22a79680d852dd5a7aa69796ea932f9ee80cc275d606bcc2ff008",
+    ".tmp/lrn-full/g84a/captures-errors/dark-modifier-value-scope-held/stale.png": "f4f79c8fba8456c6174296eabf3c212ea83c88a9fc2276ecd1e4c247641fcc25",
+    ".tmp/lrn-full/g84a/captures-errors/light-modifier-value-scope-held/missing.png": "06e6aa2afbf252d6513b65dd81999483f0389990d24d99c37bec74c0a386eef1",
+    ".tmp/lrn-full/g84a/captures-errors/light-modifier-value-scope-held/stale.png": "1839d20eb471cf56c0b7d2710fb58fab6c138fc9c9f0a81c0c16431686152c9b"
+  },
+  "states": [
+    {
+      "name": "Broad scope,branch/exact rules,independent reading and held recovery",
+      "capture_pins": {
+        ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/01_draft.png": "d187527815ba160c34b981ec6c22b0080c90e8424a983005c7c95a374a94e2e4",
+        ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/02_help_00.png": "2174627c9b2485eeb4dffc459f0ff1d47f35a74e5f4b685da8e4f73d1f26885e",
+        ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/02_help_01.png": "1680d82d7e187c1498e47fb9a898e97f021ecd7c7c417695df9d9bf177b9b39e",
+        ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/02_help_02.png": "ba81459ab2bf72ff9bb62a7698edd967b631fe78025e13f339059d202b29280a",
+        ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/02_help_03.png": "f778ab83b0cd40a981ceeee5b0456f1655f80a3303437dc0f5913c34b123ce71",
+        ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/03_offline_00.png": "169180b21f3f4b161a9e9ce61b16c08839235861230e07d14441dadbada4f29d",
+        ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/03_offline_01.png": "fdc10bab23df20bee0952c0e411f281be8d665633f80de677b59161ed8e74a42",
+        ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/03_offline_02.png": "60cc1c1f4c8a3dfc7f8c07b380ca195e418c68e5f6d042d616ae24d3b28cbce8",
+        ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/04_find.png": "e95f2b486bc76b12a0693a54f0d920595eb07dff470f84ab118b1d20a67d70ca",
+        ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-guide/05_return.png": "a7a573ae42b40817adb23ac889836c187fce5875e6dee6450221b9890af4a568",
+        ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-state/all.png": "96fcff88ed4941a39fcda76d8b62eb6a3fff1d71fcde2035fc9453502ffc37de",
+        ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-state/branches.png": "7a3010c891e8d9147aac36e521912bf219f5d93d3701f4e3b3cc5893733f8034",
+        ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-state/exact.png": "a341dcedf6518639b3364cacf49f98341804d49dcd5768fa813a8018fcdacdd9",
+        ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-state/refused.png": "1956ac62e2ce49887abf8b6be3360d0e4aeb8b03c97cbec70f300636641ade44",
+        ".tmp/lrn-full/g84a/captures/dark-modifier-value-scope-state/unreviewed.png": "ccf7448e4200c60a42489952fc1340c8001683d611bfc68bee5c2fc6ffb12a3f",
+        ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/01_draft.png": "0b3520962346bc144cb610f4132edd1ffcb497b25ebfc88a0cbade7e3ca47d52",
+        ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/02_help_00.png": "a3a72af8ccb9ab6387f6f2d45cf787ced87920a1023a139342b00f0162d7266f",
+        ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/02_help_01.png": "49ee616ebe52b4fd4e1123dd92264c7347897c17dc2fe9c1009be110e2cc8a25",
+        ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/02_help_02.png": "3ac58e77f54584ae8ccc222d897356cb49b439f2ec99547f675c7d210ef200f3",
+        ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/02_help_03.png": "b6314b1dc97c146518cae49b574eaba834fc869a28ee9370195762268e710dca",
+        ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/03_offline_00.png": "61e1284f013d613534956e6c934dd68c54f9426ed03a63741714aaf5db872294",
+        ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/03_offline_01.png": "e4e0e7c1b1612bfbf4c22b48d2560f07358bfc04bc3b497bf5166482d4c8b280",
+        ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/03_offline_02.png": "757da7a6c9a3629b5e3e899c1727968b6e8f6eeb248f24d5cffdac06798f598c",
+        ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/04_find.png": "48733e920d8eeaceb16443c523430324271eb8f586bdc4b28a320c0240733fc8",
+        ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-guide/05_return.png": "3683347ca4ad09ca1956f3cd07cddd5b3db4c2da131752ffd0cd6b0f3e33ff4d",
+        ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-state/all.png": "a46121647521ca8af57f07d9e8fac66ff57caec373d242db453a96cf3c5ee1f0",
+        ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-state/branches.png": "b223ca8dc77859a7b1eea0d6595690b6fbba31765d236751290894a3bd43c74d",
+        ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-state/exact.png": "e487d9a26bdbe65833a8e92bd6df93d0f0282093c016658f129439a79b9e17df",
+        ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-state/refused.png": "83afc35d8b754fd0729dbe560940d1ab4c4cf48f4b90abffd1d2416656514e29",
+        ".tmp/lrn-full/g84a/captures/light-modifier-value-scope-state/unreviewed.png": "c18119bd634265f447a8dad980c82fde46e989c54aee80dfe664ebfeef3b784c",
+        ".tmp/lrn-full/g84a/captures-errors/dark-modifier-value-scope-held/missing.png": "2dcb3b3785a22a79680d852dd5a7aa69796ea932f9ee80cc275d606bcc2ff008",
+        ".tmp/lrn-full/g84a/captures-errors/dark-modifier-value-scope-held/stale.png": "f4f79c8fba8456c6174296eabf3c212ea83c88a9fc2276ecd1e4c247641fcc25",
+        ".tmp/lrn-full/g84a/captures-errors/light-modifier-value-scope-held/missing.png": "06e6aa2afbf252d6513b65dd81999483f0389990d24d99c37bec74c0a386eef1",
+        ".tmp/lrn-full/g84a/captures-errors/light-modifier-value-scope-held/stale.png": "1839d20eb471cf56c0b7d2710fb58fab6c138fc9c9f0a81c0c16431686152c9b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "34light/dark frames;920x720scope editor and shared readers within1080p",
+      "answers": {
+        "purpose": "Choose the values a reusable Base Tag can use.",
+        "terms": "All/Only/All-except explained;dynamic branches and exact overrides separate from image facts.",
+        "next_action": "Choose starting scope,optionally narrow in named tabs,then Save Allowed Values.",
+        "consequences": "Full-query matching affects hidden matches;Save requests parent persistence and Cancel abandons unapplied draft.",
+        "progress": "No new background work or fake saved completion;source metadata only.",
+        "completion": "Draft and returned result are visible;actual Saved status/Undo remain parent authority and untested.",
+        "recovery": "Refusal restores prior draft;stale/missing source holds policy intent and names Close/reopen while Cancel stays available.",
+        "primary_action": "Original blue Save Allowed Values in fixed final row;Cancel secondary.",
+        "action_placement": "Collection/scope first,two rule tabs,counts next to matching controls,status then final action.",
+        "action_label_outcome": "Always allow/exclude,Follow and matching verbs name different effects;guide explains them before use.",
+        "action_reason": "Pick broad scope first;inspect query/count before bulk exceptions.",
+        "secondary_distinction": "Help is standard header entry;advanced exact overrides stay in their own tab and do not crowd broad choice.",
+        "keyboard_scaling": "F1,Ctrl+F,Find/Return and both themes exercised;full accessibility and independent novice study unqualified.",
+        "visual_clutter": "Original two-tab hierarchy and fixed footer retained;one heading/Help and one wrapped recovery status. Full guide content stays outside main editor."
+      },
+      "first_run_semantics": "Original editor and synthetic policies;native Qt source components,not actual Tag Details or policy services",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "88distinct focused passes,83new component cases and34inspected frames qualify bounded source behavior only;actual parent/saved/native-host/package/novice and full LRN remain incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G84A-evidence.json": "912141efcb2d1bbfcdea86d4ef3fdfe98f3090ddbef45776e72a0b63c3028c4e"
+    },
+    "reviewed_pins_sha256": "ee81ce1e95e768f5e730cf4ee8539b3149f4e206e7623a4880a98818d869dcad"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g84a/execution.json": "68f132f28c9d6e2359904be884d0e41204efda67ce89a40ac7b4ce71bd297c61"
+  }
+}

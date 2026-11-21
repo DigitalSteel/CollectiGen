@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G23",
+  "phase": "Plan only",
+  "evaluated_head": "21a45bad75a8d2316fbfbcc31d90beadf0130641",
+  "source_pins": {
+    "core/generation_recipes.py": "493fe03063913913ae3e6876ff5f567d9b4b2a751808194fa9dbed08cd50f818",
+    "core/generation_saved_work.py": "5206cdb7c2e0e0f63ea8422f488c9de5810bae620bdceb4b12db1521b7a30cb5",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/generation_character_setup_dialog.py": "31877c0179f1e6749bc990879980ab0d60abda7a6f34060ac5bd4aafa4077ed0",
+    "qt_app/generation_dialog.py": "ca3ff8a64748f080141b6e842f57a71c8bb2ff57476dfc8465bca454e4d0e501",
+    "qt_app/generation_image_setup_dialog.py": "9d960ffaea0f3ac60dd4c88ea46ebf78fd7f958a942623a05279ac98c855d33b",
+    "qt_app/generation_manual_setup_dialog.py": "6f655d2a1e825d2e1c85fe795dadb91909dcf4e6838a8de1ce6316479f08139a",
+    "qt_app/generation_saved_work_dialog.py": "8a7ee58f8fc426ff50bbca222fb04f3303dd8b27f4255805b501ed6e21ccf664",
+    "qt_app/generation_setup_save.py": "88e4ae0cc0db47eb0bd4cd0f62ba16608b702e46f3dd95b5f3f2324b6dc1b511",
+    "qt_app/help_content.py": "b33ecaf617c8b83ac21c4ae38b9a162838d6959f7d22d163b9779ba5b603f9ad",
+    "qt_app/learning_help_search.py": "90b0ff8d5b7aacfd0fd083115467bad484fa9834ceedaed97cae8edff2473d78",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/swarm_setup_file_dialog.py": "aad994837ce2244ef0e36ca2f0477f9808321af1d846fa27ae0e91f3957e9ba0",
+    "resources/learning/bundled_topics.json": "5e4934db541fc3fa9ccefe243128d6b7912c38f038f3fa9fc2f105d792f598d5",
+    "tests/test_generation_manual_setup_ui.py": "1c90bfc7cb6c4457f663a7c1773a007c40dfa9f25a82c0d3d1b527fb7287add5"
+  },
+  "deliverable_pins": {
+    "docs/LEARNING_GENERATION_SETUP_ROLE_REVIEW.json": "24d420c2832e1338acff9a535b2f3a84def27d78dd1d66c0f94bb9cd519102f5",
+    "docs/LEARNING_GENERATION_SETUP_CONTEXT.md": "f6a4d11c7e9f692967dde3f48842f973a0de1d194ec9662d00fa7821cc58a1a4"
+  },
+  "reference_pins": {
+    "docs/LEARNING_CONTEXT_RECONCILIATION.json": "fbf4e67f2a6a184b39d33ab91c73d733458f6699eb93f65a49e0a2ac98875a24",
+    "docs/LEARNING_CONTEXT_CENSUS.json": "4ee25be53682b21f31c913e429841b07ba7cf38937e54994ef456c4b01c3f40f"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/setup-role-g23/review.py": "8407eb98ef8900a20d71eee39debde6f88e2d667459dd479423dc773d129f819",
+    ".tmp/lrn-full/setup-role-g23/role-summary.json": "02730c86204e98e9cea64495a3337355d4843eb517243693bcd41ea0157994db",
+    ".tmp/lrn-full/setup-role-g23/generation-parents.txt": "8d558edc492577a0710a11c692d23f7482f11b03d440fb9b924e5d2e2c4117e3"
+  },
+  "checks": [
+    "4 current constructor calls found at exact static production callers",
+    "4 classes and shared save base have no direct ContextHelpButton/PageHeader construction",
+    "5 baseline identities reclassified without modifying G22/G15 snapshots;163 initial-review IDs remain",
+    "Canonical save operation ID/idempotent same-operation semantics and distinct image save callback inspected",
+    "Parent Generate/Swarm guidance inspected for reuse;no automatic 4 articles",
+    "No application imports/constructors/tests/model/resource/native/private data execution"
+  ],
+  "next": "G23A connected manual-only source authoring/reading/canonical temporary-store save,under existing authority;specialized B/C/D remain separate plans.",
+  "app_update": "up_to_date26.1023.51421/build22530/prod",
+  "limits": [
+    "No application imports,constructors,source/model/resource inventory reads,knowledge/library access,inference,backend calls,clipboard,Root/Reader or probes.",
+    "Source roles/busy guards are not native/visible/save acceptance. Existing parent GEN-08/GEN-12/GEN-13 stay incomplete.",
+    "Historical G22 reconciliation and G15 census unchanged;new role dispositions do not add Help routes/articles or imply universal context coverage.",
+    "C3A/retained fixtures/G16 untouched;LRN/G/H/font/novice/private completeness/export/package gates remain open."
+  ]
+}

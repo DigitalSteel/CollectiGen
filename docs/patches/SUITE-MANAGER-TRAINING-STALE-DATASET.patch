@@ -1,0 +1,43 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -286,10 +286,9 @@
+ 
+             _assert_unredirected(self._handoff_folder)
+         except (OSError, RuntimeError, ValueError):
+-            self._handoff_folder = None
+-            self._verification = None
+-            self.tabs.setEnabled(False)
+-            self.status.setText("Package changed or could not be rechecked. Return to Applications and review it again.")
++            self._invalidate_package_review(
++                "Package changed or could not be rechecked. Return to Applications and review it again."
++            )
+             return
+         for button in (self.folder_button, self.adapter_button, self.dataset_button):
+             button.setEnabled(True)
+@@ -301,6 +300,14 @@
+             )
+         else:
+             self.status.setText("Package folder could not be opened. Return to Applications and select a current package.")
++
++    def _invalidate_package_review(self, message):
++        self._handoff_folder = None
++        self._verification = None
++        self.tabs.setEnabled(False)
++        for button in (self.folder_button, self.adapter_button, self.dataset_button):
++            button.setEnabled(False)
++        self.status.setText(message)
+ 
+     def _open_adapter_preview(self):
+         if (not self.adapter_button.isEnabled() or not self.adapter_button.isVisible() or self._checking_dataset
+@@ -394,7 +401,10 @@
+             reason = result.get("reason")
+             holds = summary.get("holds") if isinstance(summary, dict) else None
+             if reason == "package_unavailable_or_changed":
+-                detail = "The selected package changed or could not be read. Return to Applications and choose a current package."
++                self._invalidate_package_review(
++                    "The selected package changed or could not be read. Return to Applications and choose a current package."
++                )
++                return
+             elif reason == "policy_held" and isinstance(holds, dict):
+                 labels = {
+                     "dataset_recipe_unmeasured": "The selected recipe is outside the verified SDXL dataset profile.",

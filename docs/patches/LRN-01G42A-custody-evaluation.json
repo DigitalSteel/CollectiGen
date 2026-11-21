@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G42A",
+  "base": "c2bbe8f64dc2e2ee72ef113968e2202dbb05a374",
+  "level": "constructor_bypassed_Qt_lifecycle_with_real_stock_task_and_coordinator",
+  "disposition": "custody loss reproduced;BUG-327/G42A1 precedes guidance",
+  "observation": {
+    "owner_visible_before_return": false,
+    "owner_finished_before_return": [
+      0
+    ],
+    "adapter_cancelled": true,
+    "adapter_observer_detached": true,
+    "callable_returned_at_owner_close": false,
+    "manager_terminal_state": "cancelled",
+    "callable_effects": [
+      "generated accepted operation returned"
+    ],
+    "owner_deliveries": [],
+    "limits": "Constructor-bypassed actual Qt Escape + current stock task/coordinator. No real transaction,history,image,store,profile,Root/native/package or UI acceptance.",
+    "source_pins": {
+      "qt_app/duplicate_finder_dialog.py": "70e026bbb2324a05507390f79bdce4ccb1129334bd811ea348f97af8216151b2",
+      "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+      "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab"
+    },
+    "evaluation_test_pin": {
+      ".tmp/lrn-full/g42a/test_distinct_custody.py": "36148fe8b4b210ba9eeee0e075cc17910430dc69be2a6fc0e15b3aba5e8b95a9"
+    }
+  },
+  "source_pins": {
+    "qt_app/duplicate_finder_dialog.py": "70e026bbb2324a05507390f79bdce4ccb1129334bd811ea348f97af8216151b2",
+    "core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/gallery.py": "8d767e72b2e6a26472a136309c4f079b9c6f5fc2b46026698b2ac23e4682717f",
+    "tests/test_duplicate_finder_ui.py": "7ef4081011152d6c45da998c645149485f6d39a90a34e2bf91b2cfb7f1e6cfc3",
+    "tests/test_duplicate_finder.py": "3b76d8f5cf3ee770cbaabe53a312446b8773e954facc4448bd57e5c4a2b4e696",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda"
+  },
+  "retained_runs": {
+    ".tmp/lrn-full/g42a/evaluation-01.log": "fcba67c903ba046e8b76d01ac92ef636f4614a8b42ca3db9598caeedd198de44",
+    ".tmp/lrn-full/g42a/evaluation-01.xml": "afe4fcadec0f16e0cf7c42fccb27cb8318b462ebe2d7c657d48edaee37ed9d5c",
+    ".tmp/lrn-full/g42a/evaluation-02.log": "3988288238fde5ad07165c58b45b87ca8daecfc17746a2ef267671cb9ad9d505",
+    ".tmp/lrn-full/g42a/evaluation-02.xml": "c41d855275dafadb77d3a21d427ca4f810caea6d30d74044b4e34b2a68516d74",
+    ".tmp/lrn-full/g42a/observed.json": "1cfada836b7e98999ebd52817a681be03eba8265ee829ecc3246fb781a16be10"
+  },
+  "evaluation_source": "\"\"\"One no-IO held callable; constructor-bypassed Qt lifecycle evaluation only.\"\"\"\nfrom threading import Event\nfrom pathlib import Path\nimport json,hashlib,sys\nsys.path.insert(0,str(Path.cwd()/'tests'))\nfrom PySide6.QtCore import Qt\nfrom PySide6.QtTest import QTest\nfrom PySide6.QtWidgets import QDialog\nfrom core.background_jobs import BackgroundJobManager\nfrom qt_app.workers import CoordinatedCallTask\nfrom qt_app.duplicate_finder_dialog import DistinctHistoryDialog\nfrom test_learning_focused_help_ui import wait_for\n\n\ndef test_escape_detaches_held_accepted_result(qt_test_scope):\n    manager=BackgroundJobManager(limits={'io':1});entered,release,returned=Event(),Event(),Event();effects=[];delivered=[];finished=[]\n    def no_io_work(_job):\n        entered.set()\n        assert release.wait(10),'owned held callable was not released'\n        effects.append('generated accepted operation returned')\n        returned.set()\n        return True\n    # No history constructor,store,protected preview,image/settings/profile or scan.\n    d=DistinctHistoryDialog.__new__(DistinctHistoryDialog);QDialog.__init__(d)\n    d.setWindowTitle('Generated source lifecycle shell')\n    task=CoordinatedCallTask(manager,'Generated accepted no-IO operation',no_io_work,resource='io')\n    d._task=task;d._preview_tasks=[]\n    task.signals.complete.connect(lambda value:delivered.append(('complete',value)))\n    task.signals.failed.connect(lambda value:delivered.append(('failed',value)))\n    task.signals.cancelled.connect(lambda:delivered.append(('cancelled',None)))\n    d.finished.connect(finished.append);qt_test_scope.show(d,size=(640,320));task.start()\n    try:\n        wait_for(entered.is_set);assert manager.get(task.job_id).state=='running' and not returned.is_set()\n        QTest.keyClick(d,Qt.Key_Escape)\n        observation={'owner_visible_before_return':d.isVisible(),'owner_finished_before_return':list(finished),'adapter_cancelled':task._cancelled,'adapter_observer_detached':not task._observer,'callable_returned_at_owner_close':returned.is_set()}\n        assert observation=={'owner_visible_before_return':False,'owner_finished_before_return':[QDialog.Rejected],'adapter_cancelled':True,'adapter_observer_detached':True,'callable_returned_at_owner_close':False}\n        release.set();wait_for(returned.is_set);wait_for(lambda:manager.get(task.job_id).state in {'complete','failed','cancelled'});QTest.qWait(25)\n        assert effects==['generated accepted operation returned'] and delivered==[]\n        observation.update(manager_terminal_state=manager.get(task.job_id).state,callable_effects=effects,owner_deliveries=delivered,limits='Constructor-bypassed actual Qt Escape + current stock task/coordinator. No real transaction,history,image,store,profile,Root/native/package or UI acceptance.')\n        paths=['qt_app/duplicate_finder_dialog.py','qt_app/workers.py','core/background_jobs.py']\n        observation['source_pins']={p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths}\n        observation['evaluation_test_pin']={Path(__file__).relative_to(Path.cwd()).as_posix():hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}\n        Path('.tmp/lrn-full/g42a/observed.json').write_text(json.dumps(observation,indent=2)+'\\n')\n    finally:\n        release.set();assert manager.shutdown(wait=True,timeout=2),'owned coordinator did not physically drain'\n        d._task=None;d.close()\n",
+  "cleanup": "finally releases the same callable;owned BackgroundJobManager.shutdown(wait=True,timeout=2) asserted true;terminal run passes",
+  "failure_retention": "Initial collection error:tests helper was outside sys.path. Add only the explicit repository tests path;no source behavior change or duplicate dispatch. Corrected one-case run reproduces the undesired behavior.",
+  "limits": "No normal history constructor,actual history/store/writer,preview/image/profile/library/Root/native/package or visual acceptance. Manager cancelled state is not proof that a real transaction rolled back. No actual image/Knowledge/Metadata/mark changed."
+}

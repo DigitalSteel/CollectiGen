@@ -1,0 +1,58 @@
+--- a/suite_core/tests/test_manager_tag_content_entry.py
++++ b/suite_core/tests/test_manager_tag_content_entry.py
+@@ -13 +13,7 @@
+-from tests.test_model_workspace_ui import wait
++from time import monotonic, sleep
++def wait(app, predicate):
++    deadline = monotonic() + 75
++    while not predicate() and monotonic() < deadline:
++        app.processEvents()
++        sleep(.01)
++    assert predicate()
+@@ -51 +57 @@
+-@pytest.mark.parametrize('cancel',[False,True,'apply'])
++@pytest.mark.parametrize('cancel',[False,True,'apply','recover'])
+@@ -138 +144 @@
+-                if cancel == 'apply':
++                if cancel in {'apply', 'recover'}:
+@@ -149,0 +156,19 @@
++                    if cancel == 'recover':
++                        from unittest.mock import patch
++                        from core import tag_catalog_connection as connection
++                        native = connection.native
++                        atomic = native._atomic_json
++                        transactions = host.controller.choice.transactions
++                        original_apply = transactions.apply
++                        def interrupt(path, value):
++                            if path.name == 'recovery.json' and value.get('status') == 'complete':
++                                raise SystemExit('injected receipt interruption')
++                            return atomic(path, value)
++                        def interrupted_apply(*args, **kwargs):
++                            try:
++                                with patch.object(native, '_atomic_json', interrupt):
++                                    return original_apply(*args, **kwargs)
++                            except SystemExit as error:
++                                assert str(error) == 'injected receipt interruption'
++                                raise RuntimeError(str(error)) from error
++                        monkeypatch.setattr(transactions, 'apply', interrupted_apply)
+@@ -151,0 +177,15 @@
++                    if cancel == 'recover':
++                        monkeypatch.setattr(transactions, 'apply', original_apply)
++                        assert host.controller.choice.observation_status == 'recovery_pending'
++                        assert len(host.controller.choice.recovery_receipts) == 1
++                        assert pane.recover.isEnabled() and not pane.apply.isEnabled()
++                        pane.recover.click()
++                        wait(scope.app, lambda: not host.busy)
++                        assert not host.controller.choice.recovery_receipts
++                        assert (catalog/'data/user/tags.json').read_bytes() == before_tags
++                        pane.preview.click()
++                        wait(scope.app, lambda: host.controller.review is not None and not host.busy)
++                        pane.confirm.setChecked(True)
++                        assert pane.apply.isEnabled()
++                        pane.apply.click()
++                        wait(scope.app, lambda: not host.busy)
+@@ -156 +196 @@
+-            if cancel != 'apply':
++            if cancel not in {'apply', 'recover'}:
+@@ -167,0 +208 @@
++

@@ -1,0 +1,50 @@
+--- a/tests/test_component_acquisition.py
++++ b/tests/test_component_acquisition.py
+@@ -1,6 +1,7 @@
+ """Contained real stock-transport calls over inert fake responses only."""
+ from dataclasses import replace
+ from hashlib import sha256
++from http.client import IncompleteRead
+ from io import BytesIO
+ import json
+ from pathlib import Path
+@@ -327,7 +328,11 @@
+     assert not f.calls
+ 
+ 
+-def test_partial_read_failure_and_previous_cache_preserved(tmp_path):
++@pytest.mark.parametrize("error", [
++    OSError("interrupted after partial block"),
++    IncompleteRead(b"uncommitted tail", 1),
++], ids=["socket-error", "incomplete-response"])
++def test_partial_read_failure_and_previous_cache_preserved(tmp_path, error):
+     f=FakeFeed();base,name=f.add();s=service(tmp_path,f);o,=offers(s)
+     first=s.acquire(o)
+     f.add('collectigen.second-reader',payload=b'A'*(1024*1024+20))
+@@ -337,16 +342,24 @@
+         read_count=0
+         def read(self,size=-1):
+             self.read_count+=1
+-            if self.read_count==2:raise OSError('interrupted after partial block')
++            if self.read_count==2:raise error
+             return super().read(size)
+     def opener(request,timeout):
+         if request.full_url==second.artifact_source.url:
+             return Fault(b'A'*(1024*1024+20))
+         return original(request,timeout)
+     s.transport.opener=opener
+-    with pytest.raises(UpdateServiceError):s.acquire(second)
++    with pytest.raises(UpdateServiceError, match="interrupted and can be resumed") as caught:
++        s.acquire(second)
++    assert caught.value.__cause__ is error
+     assert first.artifact.read_bytes()==PAYLOAD
+     assert len(list(s.root.iterdir()))==2  # marker and prior successful attempt only
++
++    s.transport.opener = original
++    refreshed = next(offer for offer in offers(s) if offer.release.component_id == second.release.component_id)
++    retried = s.acquire(refreshed)
++    assert retried.artifact.read_bytes() == b'A' * (1024 * 1024 + 20)
++    assert first.artifact.read_bytes() == PAYLOAD
+ 
+ 
+ def test_cache_quota_and_exact_reuse(tmp_path):

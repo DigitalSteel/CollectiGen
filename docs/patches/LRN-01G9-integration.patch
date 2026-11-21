@@ -1,0 +1,93 @@
+--- a/qt_app/model_storage_policy_editor.py
++++ b/qt_app/model_storage_policy_editor.py
+@@ -12 +12,2 @@
+-from .components import compact_button, guard_scrollable_value_controls
++from .components import ContextHelpButton, compact_button, guard_scrollable_value_controls
++from .help_content import section_help
+@@ -36,0 +38,6 @@
++        help_row = QHBoxLayout()
++        help_row.addStretch(1)
++        self.help_button = ContextHelpButton("Fast Storage", section_help("fast-storage"),
++            self, learning_context="fast-storage", focus_scope=self)
++        help_row.addWidget(self.help_button)
++        layout.addLayout(help_row)
+--- a/qt_app/folder_locations.py
++++ b/qt_app/folder_locations.py
+@@ -22,0 +23,2 @@
++from .dialog_lifetime import LearningOwnerDialog
++from .learning_help_search import close_learning_libraries
+@@ -541 +543 @@
+-                self.storage_policy = ModelStoragePolicyEditor(role_labels=MODEL_PURPOSE_LABELS)
++                self.storage_policy = ModelStoragePolicyEditor(self, role_labels=MODEL_PURPOSE_LABELS)
+@@ -982 +984 @@
+-class FolderLocationsDialog(QDialog):
++class FolderLocationsDialog(LearningOwnerDialog):
+@@ -983,0 +986,2 @@
++        if not close_learning_libraries(self):
++            return
+@@ -987,0 +992,3 @@
++        if not close_learning_libraries(self):
++            event.ignore()
++            return
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -294,0 +295,3 @@
++FAST_STORAGE_HELP = '## Choose what you want to store\n\nUse **One model storage location** for the ordinary location policy, or **Archive + Fast Storage** to stage a separate Fast folder for prepared copies. Archive is the retained model source; Fast copies support execution through the owning workflow. These are disk-storage preferences, not GPU-memory settings.\n\n## Separate capacity from free-space reserve\n\nChoose a separate **Fast folder**. **Cache capacity** bounds verified Fast copies, not Archive originals. Use a positive capacity for a fixed cap. **Leave disk space free** is a separate minimum reserve for preparing new copies; it is not extra cache capacity or a GPU-memory guarantee.\n\nFor example, a small capacity can block a large complete model set even when the disk has free space. Review both limits and the exact preparation result. Changing a number does not prepare the model.\n\n**Advanced Storage Options** contains **No fixed cache cap**. This removes the fixed capacity ceiling; actual disk free space and the saved reserve still constrain preparation. The last positive limit is kept when switching back to a fixed cap. Reading this guide changes none of these choices.\n\n## Choose the placement scope\n\n- **Load into Fast Storage When Needed** allows the owning preparation path to request copies.\n- **Keep in Fast Storage (Keep Warm)** protects retained Fast copies from cleanup; choosing it does not immediately copy a model.\n- **Keep in Archive Until I Choose to Prepare** leaves preparation as a separate decision.\n\nAdvanced family and model-type policies retain individual model choices. Priority is individual model, then family, then model type, then default. Check the displayed scope before saving an override.\n\n## Keep Save, cleanup and execution separate\n\n**Ask me to review cleanup** is the default cleanup choice. **Make room using least-used models** lets the existing preparation path plan eligible Fast-copy removal using recorded successful use and recency. Keep Warm models, active or manual pins, uncertain files and Archive originals stay protected. Unknown use history needs manual review. Review the exact proposed copies through the owning preparation workflow before execution.\n\nIn Folder Locations, New model folders and Fast storage share **Save Model Settings**; other groups save separately. Saving preferences moves or deletes nothing. SwarmUI folder changes require a separate review. If validation refuses your draft, correct the named field or use **Discard Changes**, then review again. Return to the original workflow for its own readiness, preparation and completion checks.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Installed-package behavior, exact backend/model support and native execution remain unqualified. Reading and private Learning notes do not save storage policy, acquire models, execute cleanup or grant Image Knowledge, System Knowledge or automation authority.\n'
++
++
+@@ -295,0 +299 @@
++    "fast-storage": FAST_STORAGE_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -343,0 +344 @@
++    "fast-storage": "learning:fast-storage",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "4",
++  "revision": "5",
+@@ -934,0 +935,39 @@
++    },
++    {
++      "topic_id": "learning:fast-storage",
++      "revision": "1",
++      "title": "Choose Archive and Fast Storage preferences",
++      "body": "## Choose what you want to store\n\nUse **One model storage location** for the ordinary location policy, or **Archive + Fast Storage** to stage a separate Fast folder for prepared copies. Archive is the retained model source; Fast copies support execution through the owning workflow. These are disk-storage preferences, not GPU-memory settings.\n\n## Separate capacity from free-space reserve\n\nChoose a separate **Fast folder**. **Cache capacity** bounds verified Fast copies, not Archive originals. Use a positive capacity for a fixed cap. **Leave disk space free** is a separate minimum reserve for preparing new copies; it is not extra cache capacity or a GPU-memory guarantee.\n\nFor example, a small capacity can block a large complete model set even when the disk has free space. Review both limits and the exact preparation result. Changing a number does not prepare the model.\n\n**Advanced Storage Options** contains **No fixed cache cap**. This removes the fixed capacity ceiling; actual disk free space and the saved reserve still constrain preparation. The last positive limit is kept when switching back to a fixed cap. Reading this guide changes none of these choices.\n\n## Choose the placement scope\n\n- **Load into Fast Storage When Needed** allows the owning preparation path to request copies.\n- **Keep in Fast Storage (Keep Warm)** protects retained Fast copies from cleanup; choosing it does not immediately copy a model.\n- **Keep in Archive Until I Choose to Prepare** leaves preparation as a separate decision.\n\nAdvanced family and model-type policies retain individual model choices. Priority is individual model, then family, then model type, then default. Check the displayed scope before saving an override.\n\n## Keep Save, cleanup and execution separate\n\n**Ask me to review cleanup** is the default cleanup choice. **Make room using least-used models** lets the existing preparation path plan eligible Fast-copy removal using recorded successful use and recency. Keep Warm models, active or manual pins, uncertain files and Archive originals stay protected. Unknown use history needs manual review. Review the exact proposed copies through the owning preparation workflow before execution.\n\nIn Folder Locations, New model folders and Fast storage share **Save Model Settings**; other groups save separately. Saving preferences moves or deletes nothing. SwarmUI folder changes require a separate review. If validation refuses your draft, correct the named field or use **Discard Changes**, then review again. Return to the original workflow for its own readiness, preparation and completion checks.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Installed-package behavior, exact backend/model support and native execution remain unqualified. Reading and private Learning notes do not save storage policy, acquire models, execute cleanup or grant Image Knowledge, System Knowledge or automation authority.\n",
++      "kind": "decision-guide",
++      "source": "qt_app/model_storage_policy_editor.py::ModelStoragePolicyEditor; qt_app/folder_locations.py::FolderLocationsWidget.save_group; core/model_storage_policy.py",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-29)",
++      "as_of": "2026-10-29",
++      "synonyms": [
++        "Keep Warm",
++        "cache capacity",
++        "disk reserve",
++        "no fixed cache cap"
++      ],
++      "tags": [
++        "model-workflows",
++        "performance",
++        "safety",
++        "storage"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-29"
++        ]
++      ],
++      "links": [
++        "learning:model-workflow",
++        "learning:performance",
++        "learning:recovery"
++      ],
++      "contexts": [
++        "fast-storage"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 25
++    assert len(content.articles) == 26

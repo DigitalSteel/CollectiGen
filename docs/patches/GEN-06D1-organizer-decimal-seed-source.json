@@ -1,0 +1,48 @@
+{
+  "roadmap_id": "GEN-06D1",
+  "bug_id": "BUG-337",
+  "component": "collectigen.media-organizer",
+  "scope": "Port the canonical exact decimal and exponent seed parser to published Organizer 0.7 source. Preserve Organizer-specific metadata behavior and existing import and annotation owners.",
+  "base": "90bb847d2ec17193b0eb6f36a67667935ec66656",
+  "reused_parser": "c2b8a5a411b786da13159f67c622135861d28868",
+  "review_commit": "64122e2160fe1777ea0eb311c95b114c5c88370a",
+  "review_branch": "codex/organizer-seed-precision",
+  "verification": {
+    "pytest_passed": 38,
+    "paths": [
+      "tests/test_generation_integer_precision.py",
+      "tests/test_manager_result_ingest.py"
+    ],
+    "report": ".tmp/organizer-seed-precision-20261118.xml",
+    "report_sha256": "00ff230d2d9cd6133397c33d57df5bc491d2489a5f2f810d2e51fe76d09d98f5",
+    "privacy_findings": 0,
+    "github_readback": "64122e2160fe1777ea0eb311c95b114c5c88370a",
+    "ci": {
+      "check_runs": 0,
+      "statuses": 0,
+      "workflows": 0
+    },
+    "documentation": {
+      "roadmap_slice": "pass",
+      "delivery_json_parse": "pass",
+      "whitespace": "pass",
+      "backlog_status": "Shared validation reports unrelated BUG-357 status wording. BUG-337 status was untouched."
+    }
+  },
+  "selection": {
+    "GEN-06D1": "Selected isolated Organizer source port; Generate 358c9baa publication approval remains separate.",
+    "TRN-01C1": "Existing Organizer review branch awaits integration with the owner.",
+    "LRN-01G103G1": "Exact Train candidate signing approval pending.",
+    "TRN-04D": "Remaining criteria require actual installed worker, revocation and normal Close.",
+    "QAHAR-04": "Exact provider and model admission pending.",
+    "SUITE-06D2D2C3A": "Existing execution hold; retained fixtures untouched."
+  },
+  "next": "Reconcile this public review branch with the existing Organizer owner. Freeze one candidate against the published 0.7.0 rollback artifact, then qualify the signed update, saved handoff and original Close.",
+  "product_delivery": "Source review only. No build, deployment, installed acceptance, signing or release changes.",
+  "rollback_baseline": {
+    "version": "0.7.0-alpha.1",
+    "sha256": "8a263e76e0791451b6e6ba0be9d9096ebf9f734a595b5bd04eb1c8efa6d60f23",
+    "evidence": "docs/patches/GEN-06D1-organizer-070-delivery.json",
+    "remaining": "Verify current rollback artifact availability and restoration during successor qualification."
+  }
+}

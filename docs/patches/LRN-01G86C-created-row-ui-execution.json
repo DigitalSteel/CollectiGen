@@ -1,0 +1,30 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "61c4b9e2e6e2e062effdb08d58e03589573c799b4175ff5ce0b77c04ea3e7d4d",
+  "runner": ".tmp/lrn-g86c-created-row/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-g86c-created-row/final-validation-20261102T121741Z/captures/light-tag-created-row/00_create_ready.png": "f17b7d425c7c2d3ecd06bae43c59ffd083f2146cf35d702ce869c1faf8583d4f",
+    ".tmp/lrn-g86c-created-row/final-validation-20261102T121741Z/captures/dark-tag-created-row/00_create_ready.png": "d080a01d0c774b7044be305f302f194042a5d1f31f7b321793d47130502130a4",
+    ".tmp/lrn-g86c-created-row/final-validation-20261102T121741Z/captures/light-tag-created-row/01_saved_created_row.png": "3dd3d1a68fa5466faff96a88f7f4ce3e9c87142c8d55313217bcc88f854e4171",
+    ".tmp/lrn-g86c-created-row/final-validation-20261102T121741Z/captures/dark-tag-created-row/01_saved_created_row.png": "cced1335213c53805775ed60b4c7e36759524cec0036f2bd4b8ca4a7d1a713b7"
+  },
+  "result_pins": {
+    ".tmp/lrn-g86c-created-row/final-validation-20261102T121439Z/junit.xml": "012d89c348aa62d315566b40fd1973f68daf0550954bfae47fe34fc1a5a5ca01",
+    ".tmp/lrn-g86c-created-row/final-validation-20261102T121514Z/junit.xml": "cf015eff0a403df4229bc900f62e0cbe45e87d1bcd284c1901d68c09d8739b85",
+    ".tmp/lrn-g86c-created-row/final-validation-20261102T121546Z/junit.xml": "d8c11f7d1b0bdbc664c2e00fbd9f8734e6b212517c087fa6a433cac083ed0332",
+    ".tmp/lrn-g86c-created-row/final-validation-20261102T121619Z/junit.xml": "544d585dc51659388d145a724fb1216c80de75b70a11de1c49ee2556cb6690ad",
+    ".tmp/lrn-g86c-created-row/final-validation-20261102T121741Z/junit.xml": "78f83a60e5960539eeb383ae2a06a80001229bb212e7aaf8f2ef951ea7ea979d"
+  },
+  "tests": [
+    "tests/test_learning_tag_created_row_ui.py::test_original_created_row_selection_and_edit_mode"
+  ],
+  "runs": [
+    ".tmp/lrn-g86c-created-row/final-validation-20261102T121439Z/run.json",
+    ".tmp/lrn-g86c-created-row/final-validation-20261102T121514Z/run.json",
+    ".tmp/lrn-g86c-created-row/final-validation-20261102T121546Z/run.json",
+    ".tmp/lrn-g86c-created-row/final-validation-20261102T121619Z/run.json",
+    ".tmp/lrn-g86c-created-row/final-validation-20261102T121741Z/run.json"
+  ],
+  "reuse": "Two distinct final cases only. Retain initial/diagnostic/fixture failures and invalidated callback-injected captures; previous successful campaigns not rerun."
+}

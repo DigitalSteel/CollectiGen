@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "future-defaults-review-reading",
+  "status": "partial",
+  "source_pins": {
+    "qt_app/knowledge_promotion_dialog.py": "b2f190ec62fa1b35219fd7b991e40dfec188fbfda68de9ec9d7e0255872e767b",
+    "tests/test_learning_promotion_guidance_ui.py": "6216a633d119a362d70ba139439d20f2ea2aa38cd75a8a8b1770bf53bbef7233",
+    "qt_app/help_content.py": "33322f4043841038b7e2fee5bce62687840e62ddc28af68a03e82d6314d968ba",
+    "qt_app/learning_help_search.py": "17120bdea7e761c19d8d48acc9d5f459c516a0e69d745019da17ac8f1e612c08",
+    "resources/learning/bundled_topics.json": "9e6df0e07ff5bddfce3fcbe2e1aa83b154442053513bc4b8dd12c722efa24073",
+    "tests/test_learning_bundled_topics.py": "7099772684b849ddf31f80a90ea52b553937db1bb4f85c03e7883c22b869460b",
+    "core/knowledge_promotion.py": "a71212decc8c911f4fff3bf058ea257e79f023f931f149092e368ba5a7396792",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/knowledge_page.py": "6c2bb264cac544d799de2f74bbdc6bb4353c47a95725422d1faec347946f6c85",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "tests/test_learning_promotion_review_ui.py": "7ac4831207ff492f9d4529ff8fefed9af72d1475f3f56a1349b86803031bf842",
+    "docs/patches/LRN-01G88A-evidence.json": "4287c027278873344e848ebfea9da2a375654a0937cdb879cbb5514820c063c4",
+    "docs/patches/LRN-01G87B-reviewed-identity.json": "6571b1e1de3fc08457cc9f59bbe3f865ed5e313282c4f84ea52b368df5620a1f"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/01_subset.png": "f2c3c95e21cb277781785312699d6dfe7aa82d29fb1331d6c62437175308c748",
+    ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/02_help_00.png": "d4053458a47d1e66e4e48afb8edb53b453eb2b828638d3eb617002be8d4e9c1c",
+    ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/02_help_01.png": "2085c117bb7f5938340da645d9818af2fa1d0b036e9d4c5057cf2a84a56d4f3b",
+    ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/02_help_02.png": "11dd63060cde713917ea55ec5a3eb6bea2be46419be5c20a23e93ff3caaeea39",
+    ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/02_help_03.png": "92354df387d87b9ac3a3c1e8bd2b23dc6afcae38f0e343033e0d7d43082237d2",
+    ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/03_offline_00.png": "b853bc9553bd38a076f03a9a6669d353626e669fcda25ed7baa16d38b7523d07",
+    ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/03_offline_01.png": "450e07f933de1ce77a50416a414953240a9b1a85b5bda98098b586887b69a81e",
+    ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/03_offline_02.png": "5b8c1c21e6ace55bb7c0123c438f91a8a640236dd79f3823f22c600b167e3442",
+    ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/04_find.png": "c43e964249d3b77d9f7ff61efeb31a9dcce3ff74cff507efd5e3d417479d7b6f",
+    ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/05_return.png": "27201966512ff8ca250c57eb94029e968a8c8d4f082b07e19e4e3ba0c019c832",
+    ".tmp/lrn-full/g88b/captures/dark-future-defaults-header/01_review.png": "7139d0f7b3def7a580e3eea69c30fcbf2bbe0d6bf4e2b9218fdf8c64ae25ef7a",
+    ".tmp/lrn-full/g88b/captures/dark-future-defaults-header/02_reading_refusal.png": "043e5d7ded9d6873ba15d4c964a2b1f8123da6753346585d0e0d471f69226ee2",
+    ".tmp/lrn-full/g88b/captures/dark-future-defaults-header/03_empty.png": "4e866855e5a3d86bd3426f36e4057afa37e69f804fff0940631efc9e8e10caf4",
+    ".tmp/lrn-full/g88b/captures/dark-future-defaults-header/04_stale.png": "311a247435e1ff51bac9d06e0bdb2f721a94559390905688f75b5eaf34b1f2bd",
+    ".tmp/lrn-full/g88b/captures/dark-future-defaults-header/05_known_receipt.png": "ea62522a2b592f2055df39fa05b5ff762b970d254de7c554fccbf46109db5b00",
+    ".tmp/lrn-full/g88b/captures/dark-selected-defaults-guide/01_selected_scope.png": "df03716321030751283e4d8bb3846a62ee66e2b5dbdc6021e542fa219cecb4ed",
+    ".tmp/lrn-full/g88b/captures/dark-selected-defaults-guide/02_return.png": "6a1cf983eb59d3a3fa45c7578d932d8a1aab85656628d20327690a93afe130ab",
+    ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/01_subset.png": "7dadbee30620e549b61806684347511ff55b9d8d8a9dd4cde63a762a588f25c7",
+    ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/02_help_00.png": "5ac9a297f9fbb725307aeb20e5a01609c25300ba91b7f1edfb52cd6411280a68",
+    ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/02_help_01.png": "ceb2aee8cda066f3be2d68cf02b3c103a6612a0acd9829ac274832e1b61cd053",
+    ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/02_help_02.png": "64c9283388f23c8118a030582c166d7cee1433930ccc7aba5a235b552a787b8b",
+    ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/02_help_03.png": "23a456f216dfef57b1366313597b196f3b8490585ca62ed309f99cca890d1483",
+    ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/03_offline_00.png": "5dc72b03675f8ad0a8c90a6d1dd2953e1cb62582ba84f8936a4bb930f08bf318",
+    ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/03_offline_01.png": "26d05d5fec4f353dbbfe074d66fd99ea2abf23bc8fd28fc8b8a7840a7577c177",
+    ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/03_offline_02.png": "46476800c2bff27031cf8a4e8f94f79446ef249887b728b92b306959fd1f1f5f",
+    ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/04_find.png": "b723308fa8d761b7a52fb9bae671e20ce34100b87471f1ee603378ca7f2a85f9",
+    ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/05_return.png": "453e934e0e398937e6bcb274fb65e4b4f4678103babc4ca9f245b90d7c980980",
+    ".tmp/lrn-full/g88b/captures/light-future-defaults-header/01_review.png": "7667a1438dccb4225cce4120d2ee8760a28b2c71b4a986505b7f83200e88bec5",
+    ".tmp/lrn-full/g88b/captures/light-future-defaults-header/02_reading_refusal.png": "0fcb86b29c0f44af96491aac19581bdfe3603b904aa8b9efef02b0b0d1fdfd55",
+    ".tmp/lrn-full/g88b/captures/light-future-defaults-header/03_empty.png": "d502f306ed56d4a2449bc4a480e143f7a57473d95a3712685220bba2450c42f7",
+    ".tmp/lrn-full/g88b/captures/light-future-defaults-header/04_stale.png": "5596ae791dde1d1948e518084cf3b47a644afb0eae2cbb78e4632462a69d23eb",
+    ".tmp/lrn-full/g88b/captures/light-future-defaults-header/05_known_receipt.png": "970c9f4a1524469db62f756ae609aab082869e31f91d3f090ee16323d6600a65",
+    ".tmp/lrn-full/g88b/captures/light-selected-defaults-guide/01_selected_scope.png": "3e417aade31b9c1abd1d9eb37670ada5b534205dbd11a6b2235a55a5a7a4ecb0",
+    ".tmp/lrn-full/g88b/captures/light-selected-defaults-guide/02_return.png": "5ea3adf467e9b3fcc1b186e579408c657d1198026c079abddad4ff4f76d119d7"
+  },
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Badds no worker/service/elapsed path. Real guide/Library loading and note save are exercised;Asearchdrain evidence reused by unchangedsharedfunctions. Actual promotion/exclusion waits remainC.",
+  "untested_states": [
+    "Original promotion dialog with fabricated candidates/intercepted service only;real exact Help/F1/offline Library/Find/Return and isolated notes. Actual page/candidate discovery,promotion/exclusion writes,popups,privacy export,backup recovery,service wait/scale,AT/novice,native/package/publication remain unqualified underC. No reset,probe,Root/Reader trial,private data,retained fixture access,export/deploy/push/CI. C3A and owner holds preserved;fullLRNactive."
+  ],
+  "incidental_findings": [
+    {
+      "screen": "future-defaults review/source guide",
+      "severity": "reviewed",
+      "finding": "Direct guide now explains portable references,hidden selection and exact-version exclusions,including selected-field mode absence and separate publication authority.",
+      "disposition": "G88B bounded source wording/route resolved;no novice study claim."
+    },
+    {
+      "screen": "actual promotion service/entry",
+      "severity": "unverified",
+      "finding": "Interception does not establish actual candidate discovery,privacy boundary,backup/rollback or delayed service usability.",
+      "disposition": "Retain underG88C;freeze original-service/caller source and synthetic fixture boundaries before execution."
+    }
+  ],
+  "states": [
+    {
+      "name": "Exact Help/F1/fulloffline/Find/Return and ordinary/selected-field headerstates",
+      "capture_pins": {
+        ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/01_subset.png": "f2c3c95e21cb277781785312699d6dfe7aa82d29fb1331d6c62437175308c748",
+        ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/02_help_00.png": "d4053458a47d1e66e4e48afb8edb53b453eb2b828638d3eb617002be8d4e9c1c",
+        ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/02_help_01.png": "2085c117bb7f5938340da645d9818af2fa1d0b036e9d4c5057cf2a84a56d4f3b",
+        ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/02_help_02.png": "11dd63060cde713917ea55ec5a3eb6bea2be46419be5c20a23e93ff3caaeea39",
+        ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/02_help_03.png": "92354df387d87b9ac3a3c1e8bd2b23dc6afcae38f0e343033e0d7d43082237d2",
+        ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/03_offline_00.png": "b853bc9553bd38a076f03a9a6669d353626e669fcda25ed7baa16d38b7523d07",
+        ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/03_offline_01.png": "450e07f933de1ce77a50416a414953240a9b1a85b5bda98098b586887b69a81e",
+        ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/03_offline_02.png": "5b8c1c21e6ace55bb7c0123c438f91a8a640236dd79f3823f22c600b167e3442",
+        ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/04_find.png": "c43e964249d3b77d9f7ff61efeb31a9dcce3ff74cff507efd5e3d417479d7b6f",
+        ".tmp/lrn-full/g88b/captures/dark-future-defaults-guide/05_return.png": "27201966512ff8ca250c57eb94029e968a8c8d4f082b07e19e4e3ba0c019c832",
+        ".tmp/lrn-full/g88b/captures/dark-future-defaults-header/01_review.png": "7139d0f7b3def7a580e3eea69c30fcbf2bbe0d6bf4e2b9218fdf8c64ae25ef7a",
+        ".tmp/lrn-full/g88b/captures/dark-future-defaults-header/02_reading_refusal.png": "043e5d7ded9d6873ba15d4c964a2b1f8123da6753346585d0e0d471f69226ee2",
+        ".tmp/lrn-full/g88b/captures/dark-future-defaults-header/03_empty.png": "4e866855e5a3d86bd3426f36e4057afa37e69f804fff0940631efc9e8e10caf4",
+        ".tmp/lrn-full/g88b/captures/dark-future-defaults-header/04_stale.png": "311a247435e1ff51bac9d06e0bdb2f721a94559390905688f75b5eaf34b1f2bd",
+        ".tmp/lrn-full/g88b/captures/dark-future-defaults-header/05_known_receipt.png": "ea62522a2b592f2055df39fa05b5ff762b970d254de7c554fccbf46109db5b00",
+        ".tmp/lrn-full/g88b/captures/dark-selected-defaults-guide/01_selected_scope.png": "df03716321030751283e4d8bb3846a62ee66e2b5dbdc6021e542fa219cecb4ed",
+        ".tmp/lrn-full/g88b/captures/dark-selected-defaults-guide/02_return.png": "6a1cf983eb59d3a3fa45c7578d932d8a1aab85656628d20327690a93afe130ab",
+        ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/01_subset.png": "7dadbee30620e549b61806684347511ff55b9d8d8a9dd4cde63a762a588f25c7",
+        ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/02_help_00.png": "5ac9a297f9fbb725307aeb20e5a01609c25300ba91b7f1edfb52cd6411280a68",
+        ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/02_help_01.png": "ceb2aee8cda066f3be2d68cf02b3c103a6612a0acd9829ac274832e1b61cd053",
+        ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/02_help_02.png": "64c9283388f23c8118a030582c166d7cee1433930ccc7aba5a235b552a787b8b",
+        ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/02_help_03.png": "23a456f216dfef57b1366313597b196f3b8490585ca62ed309f99cca890d1483",
+        ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/03_offline_00.png": "5dc72b03675f8ad0a8c90a6d1dd2953e1cb62582ba84f8936a4bb930f08bf318",
+        ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/03_offline_01.png": "26d05d5fec4f353dbbfe074d66fd99ea2abf23bc8fd28fc8b8a7840a7577c177",
+        ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/03_offline_02.png": "46476800c2bff27031cf8a4e8f94f79446ef249887b728b92b306959fd1f1f5f",
+        ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/04_find.png": "b723308fa8d761b7a52fb9bae671e20ce34100b87471f1ee603378ca7f2a85f9",
+        ".tmp/lrn-full/g88b/captures/light-future-defaults-guide/05_return.png": "453e934e0e398937e6bcb274fb65e4b4f4678103babc4ca9f245b90d7c980980",
+        ".tmp/lrn-full/g88b/captures/light-future-defaults-header/01_review.png": "7667a1438dccb4225cce4120d2ee8760a28b2c71b4a986505b7f83200e88bec5",
+        ".tmp/lrn-full/g88b/captures/light-future-defaults-header/02_reading_refusal.png": "0fcb86b29c0f44af96491aac19581bdfe3603b904aa8b9efef02b0b0d1fdfd55",
+        ".tmp/lrn-full/g88b/captures/light-future-defaults-header/03_empty.png": "d502f306ed56d4a2449bc4a480e143f7a57473d95a3712685220bba2450c42f7",
+        ".tmp/lrn-full/g88b/captures/light-future-defaults-header/04_stale.png": "5596ae791dde1d1948e518084cf3b47a644afb0eae2cbb78e4632462a69d23eb",
+        ".tmp/lrn-full/g88b/captures/light-future-defaults-header/05_known_receipt.png": "970c9f4a1524469db62f756ae609aab082869e31f91d3f090ee16323d6600a65",
+        ".tmp/lrn-full/g88b/captures/light-selected-defaults-guide/01_selected_scope.png": "3e417aade31b9c1abd1d9eb37670ada5b534205dbd11a6b2235a55a5a7a4ecb0",
+        ".tmp/lrn-full/g88b/captures/light-selected-defaults-guide/02_return.png": "5ea3adf467e9b3fcc1b186e579408c657d1198026c079abddad4ff4f76d119d7"
+      },
+      "captures_inspected": true,
+      "supported_scale": "34light/dark source frames within1080p;original1180x760review and stock Help/reader",
+      "answers": {
+        "purpose": "Review exactly which reusable changes become future defaults or exact-version exclusions.",
+        "terms": "Exact guide explains future defaults versus current working values,selected-field overlay,portable references,hidden checked/unchecked authority,exact-version exclusions and publication.",
+        "next_action": "Use secondaryHelp/F1,read the exact guide/offlineLibrary,Find and Return without losing checks;deliberately confirm originalApply or separateExclusions afterreading.",
+        "consequences": "Only original service has writer/backup authority. Tests intercept it;no actual published or saved defaults acceptance.",
+        "progress": "A adds no worker. Original synchronous real-service wait is untested under C;independent search drain alone has focused evidence.",
+        "completion": "Reading returns to exact prior checks;known originalservice receipt remains visible afterrefusal. Guide never implies that reading or note save applies/publishes.",
+        "recovery": "Stale proposals require fresh review;uncertain service effects disable retry until existing saved authority/backups are reviewed;Close still settles independent reading.",
+        "primary_action": "Original blue Apply to Future Defaults at bottom-right;disabled when empty/stale/uncertain/completed.",
+        "action_placement": "Candidate table above validation/receipt and original apply/exclusion row;fixed Close row retained.",
+        "action_label_outcome": "Apply names future defaults,not publication;Exclude Unchecked separately confirms exact reviewed versions.",
+        "action_reason": "Choose intentional reviewed reusable values;reading cannot replace review or silently run effects.",
+        "secondary_distinction": "Recommendation/Clear are beside selection;exclusion is secondary and hidden in selected-field-only mode;Close/Feedback separate.",
+        "keyboard_scaling": "Actual checkbox,Shift-range,Space,filter typing and Escape tested at1180x760within1080p;AT and full scaling unqualified.",
+        "visual_clutter": "One secondary heading Help button;original candidate table,selection controls,status/receipt and finish-right actions retained. Full article scroll legible in both themes;no extra expert panel."
+      },
+      "first_run_semantics": "Exact goal-led guide explains both original modes;actual selected-page entry/candidate discovery/saving remains untested.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual entry/services/privacy/popups/recovery,accessibility and independent novice comprehension remain unqualified underC."
+      ]
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g88b/execution.json": "a44b52f1497b7c83c3bdb03ecaa206f8b510e9125351c66c0040beddf801e708"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "14passingchecks/34inspectedframes qualify exactsourceguide and reading route. ActualC/novice/native/package remain incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G88B-evidence.json": "ce91294432f09b1425ca4775562d478367ff5ce1aadc05f55a9520908e9185ef"
+    },
+    "reviewed_pins_sha256": "39618fd16224f5fa0aa9dfc83af44ca593e3a285797c567b942a24dee2757232"
+  }
+}

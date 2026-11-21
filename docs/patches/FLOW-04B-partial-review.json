@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "journey_id": "image-review-specific-detail",
+  "status": "partial",
+  "level": "source_component",
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    "docs/IMAGE_REFINEMENT_JOURNEY_PLAN.md": "7590f0ececf0357416dbb9f8367eff216b5f879ff84250dd5f98f85a8c82f5b8",
+    "docs/TAG_REFINEMENT_PLAN.md": "912d1946704a45a510a93b6bd6142264731ec57e39f5048fda0ddeaa29d07f06",
+    "docs/RELATION_RULE_SERVICE.md": "104d59107d6ac30739da6ff86f2e299d1f6e9fd1bd973b3f3136e7094512f2f6",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/UI_JOURNEYS.json": "c2422b8f5efd926dd63129584d52de76a5fd1d0d97588ad2716fd1281040cada",
+    "core/tag_refinement_plan.py": "d3ee1f67d6b19e48b5bf90f26acaf753f39a32ce9274fd06ea13dc28c1c502a2",
+    "core/relation_native_snapshot.py": "ac68240397e4d64138d887a9fe7472a6f159b3dc92cb0f8fa26499c2d79782f6",
+    "core/confirmed_tag_identity.py": "f087f4443fd94282f417d40adfb23c2cb5331ae1868a6beab56e72fdb40444d9",
+    "qt_app/image_data_editor.py": "9dac6d7f02b7ef3de219364567f0dcbd187ca7d6b635b38fac159c14010ef971",
+    "qt_app/tag_identity_review.py": "492e9d3d8a44dcf3e5b2a2ed6e08c73ed76a3bdb3fea62a5d70c40e190a102b2",
+    "tests/test_tag_refinement_plan.py": "8f15d307760fdc5ffa23918ef86f95f4295f713fce7faf4ff2e9beccf204caf7",
+    "tests/test_tag_active_refinement.py": "6d483948ad375b097e6eb2ef18ea798936b45fd71467675de540c43f48e2bdd4",
+    "tests/test_relation_native_snapshot.py": "cb06f08b32fb50b17f013be312dc3723f25e7c83500670bb1aaf304644780e43",
+    "tests/test_relation_native_editor_ui.py": "5ca2b4ec575ac5ee8e726b30932b4de6a408f96b820b0bef0a31dd1d5716ca78",
+    ".tmp/flow04b-visible-20261028/runner.py": "b0bfd0b9582c983bb9712d2cab627283eb86a13585abda91fbeac0232554aead"
+  },
+  "artifact_pins": {
+    ".tmp/flow04b-visible-20261028/dark-captures/01-opened.png": "9a5783b6ce513cc991dc3cdac620b97c99ebb1c25ce8727c1d736ec8490a1af5",
+    ".tmp/flow04b-visible-20261028/dark-captures/02-review-selected.png": "1aa945ca84777a678cefe91c2e94f528e8295d65947b52e43c00118f2e7a1b26",
+    ".tmp/flow04b-visible-20261028/dark-captures/03-pending.png": "4d764ef54486fdd5493c2dbf05305a51a4b1d8b3a24e801ac58b80c725b77ced",
+    ".tmp/flow04b-visible-20261028/dark-captures/04-undo.png": "41f08980881936e8e9f9cf91e319e9ced5a22b5971600f198176bb1f6bbaa402",
+    ".tmp/flow04b-visible-20261028/dark-captures/05-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b-visible-20261028/dark-captures/06-saved-reopened.png": "ed2e5a3724cb0351f5ce0a7251d1cb0608c31cc6d4d4ad3321e12a8c96f2a8d9",
+    ".tmp/flow04b-visible-20261028/dark-captures/07-review-selected.png": "1aa945ca84777a678cefe91c2e94f528e8295d65947b52e43c00118f2e7a1b26",
+    ".tmp/flow04b-visible-20261028/dark-captures/08-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b-visible-20261028/dark-captures/09-review-selected.png": "3c5f4856e7432b97db4aab7e51f376f05b688c87246e2dbc36b9f6ba7493375f",
+    ".tmp/flow04b-visible-20261028/dark-captures/10-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b-visible-20261028/light-captures/01-opened.png": "dc3b5f8178b4f3c18cc9d5872f8dba910f850308a63472a356799fd30fccd763",
+    ".tmp/flow04b-visible-20261028/light-captures/02-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b-visible-20261028/light-captures/03-pending.png": "6edd32054cc35c8df768ec240ee796f0e1f865f2b2f97b2c0b001a52c0f1eaec",
+    ".tmp/flow04b-visible-20261028/light-captures/04-undo.png": "9b34d6fb68e24d04dbc521b9d2f695b813fb96fa06d0431290babd77fc735450",
+    ".tmp/flow04b-visible-20261028/light-captures/05-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b-visible-20261028/light-captures/06-saved-reopened.png": "a0da99df370b7df80857d066bcc6861f184c138607dd995f3e7920123619007f",
+    ".tmp/flow04b-visible-20261028/light-captures/07-review-selected.png": "ca59508fe69c15f9f4e5b865c8afde76b3c7c1ca2fc39f19b52b58d94eef9d7c",
+    ".tmp/flow04b-visible-20261028/light-captures/08-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b-visible-20261028/light-captures/09-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b-visible-20261028/light-captures/10-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b-visible-20261028/dark.xml": "76e332b4d51798b15e5e45b0eae5be347c338a5faefd901acc44f9e9af2a6bc3",
+    ".tmp/flow04b-visible-20261028/light.xml": "fad009f7196bffeb3400d733a5cf4d49b41a48b3de67f6ecb483389ee0ed6875",
+    ".tmp/flow04b-visible-20261028/dark.log": "146595597d7a39caeb983ca53d9cae688af3610eaf00bb9e6640c00fa8b1fa4f",
+    ".tmp/flow04b-visible-20261028/light.log": "92b7f0c6fd7f79d8e25b73317fc3d4a4cf10d50e16863c7d55c1dfdfc597347c",
+    ".tmp/flow04b-visible-20261028/run.py": "f806890c8e8c02db709c8db94bd94a81bd0a301f43e6f1f4b0a55ba05ca873c8",
+    ".tmp/flow04b-visible-20261028/SCOPE.json": "f0c7830bc15bce2080ec9dab3b36ee3268ef93824e0038740ec416bdcfc69364",
+    ".tmp/flow04b-visible-20261028/check-plan.json": "56bbe4112d4d4f98c136176b862960fce87654e5384a5a0e57a6c506a8afd5f4"
+  },
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "## Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "## States, accessibility, and layout"
+    }
+  ],
+  "states": [
+    {
+      "name": "dark-03-pending",
+      "capture_pins": {
+        ".tmp/flow04b-visible-20261028/dark-captures/03-pending.png": "4d764ef54486fdd5493c2dbf05305a51a4b1d8b3a24e801ac58b80c725b77ced"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080",
+      "answers": {
+        "purpose": "Pending state shows Unsaved changes, Undo and Save Changes; Set Context emphasis and occurrence visibility need review.",
+        "next_action": "Pending state shows Unsaved changes, Undo and Save Changes; Set Context emphasis and occurrence visibility need review.",
+        "primary_action": "Pending state shows Unsaved changes, Undo and Save Changes; Set Context emphasis and occurrence visibility need review.",
+        "visual_clutter": "Bounded synthetic content only; full novice/scaling review remains open."
+      },
+      "first_run_semantics": "No automated comprehension claim; scripted generated fixture.",
+      "verdict": "partial",
+      "confusions": [
+        "FLOW-04B-F1/F2 and missing acceptance states remain unqualified"
+      ]
+    },
+    {
+      "name": "dark-02-review-selected",
+      "capture_pins": {
+        ".tmp/flow04b-visible-20261028/dark-captures/02-review-selected.png": "1aa945ca84777a678cefe91c2e94f528e8295d65947b52e43c00118f2e7a1b26"
+      },
+      "captures_inspected": true,
+      "supported_scale": "820x560 dialog within 1080p test",
+      "answers": {
+        "purpose": "Explicit Object 1 and white boots chosen; Add Specific primary, Keep/Skip/Cancel secondary; original preservation explained.",
+        "next_action": "Explicit Object 1 and white boots chosen; Add Specific primary, Keep/Skip/Cancel secondary; original preservation explained.",
+        "primary_action": "Explicit Object 1 and white boots chosen; Add Specific primary, Keep/Skip/Cancel secondary; original preservation explained.",
+        "visual_clutter": "Bounded synthetic content only; full novice/scaling review remains open."
+      },
+      "first_run_semantics": "No automated comprehension claim; scripted generated fixture.",
+      "verdict": "partial",
+      "confusions": [
+        "FLOW-04B-F1/F2 and missing acceptance states remain unqualified"
+      ]
+    },
+    {
+      "name": "light-02-review-selected",
+      "capture_pins": {
+        ".tmp/flow04b-visible-20261028/light-captures/02-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "820x560 dialog within 1080p test",
+      "answers": {
+        "purpose": "Exact choice and pending/Undo instruction legible; Feedback differs from dark capture, cause unqualified.",
+        "next_action": "Exact choice and pending/Undo instruction legible; Feedback differs from dark capture, cause unqualified.",
+        "primary_action": "Exact choice and pending/Undo instruction legible; Feedback differs from dark capture, cause unqualified.",
+        "visual_clutter": "Bounded synthetic content only; full novice/scaling review remains open."
+      },
+      "first_run_semantics": "No automated comprehension claim; scripted generated fixture.",
+      "verdict": "partial",
+      "confusions": [
+        "FLOW-04B-F1/F2 and missing acceptance states remain unqualified"
+      ]
+    },
+    {
+      "name": "light-06-saved-reopened",
+      "capture_pins": {
+        ".tmp/flow04b-visible-20261028/light-captures/06-saved-reopened.png": "a0da99df370b7df80857d066bcc6861f184c138607dd995f3e7920123619007f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080",
+      "answers": {
+        "purpose": "White boots visible after reload; No Changes to Save and disabled Undo; occurrence distinction not clear from image-wide heading alone.",
+        "next_action": "White boots visible after reload; No Changes to Save and disabled Undo; occurrence distinction not clear from image-wide heading alone.",
+        "primary_action": "White boots visible after reload; No Changes to Save and disabled Undo; occurrence distinction not clear from image-wide heading alone.",
+        "visual_clutter": "Bounded synthetic content only; full novice/scaling review remains open."
+      },
+      "first_run_semantics": "No automated comprehension claim; scripted generated fixture.",
+      "verdict": "partial",
+      "confusions": [
+        "FLOW-04B-F1/F2 and missing acceptance states remain unqualified"
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "untested_states": [
+    "complete ordered start/recovery review in both themes",
+    "visible stale refusal",
+    "connected Keep/Skip/Cancel outcomes",
+    "delayed observation/save and failure/retry/Cancel",
+    "keyboard and supported scaling",
+    "normal Close qualification beyond test reject/settle"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary coordinator",
+    "finding": "NOT ACCEPTED: source baseline passes; visible acceptance remains incomplete.",
+    "reviewed_pins_sha256": "dc7dc3b93d040852ecde1385bce220452c025e44f46a5e3b6b9607894e2eb05c",
+    "report_pins": {
+      "docs/IMAGE_REFINEMENT_VISIBLE_EVALUATION.md": "9959be3df394a340f32a0a280e69fea13158fe45824beb98cd8d34bb82edeccf"
+    }
+  },
+  "results": {
+    "dark": "7 passed in 6.25s",
+    "light": "7 passed in 4.67s"
+  },
+  "selection": {
+    "selected": "FLOW-04B independent visible baseline",
+    "next": "FLOW-04B1",
+    "held": [
+      "C3A user execution hold",
+      "FLOW-01B1F missing native evidence",
+      "FLOW-02 package dependency",
+      "07B application qualification",
+      "08C diagnostic relay",
+      "10B distribution"
+    ]
+  },
+  "retained_fixture_operations": false,
+  "public_push": false,
+  "execution_pins": {
+    "docs/patches/FLOW-04B-execution.json": "1a66d7c50f60982e3e995b9cfb09ad691eb55d0ac8c7da36fa05233813cdf96e"
+  }
+}

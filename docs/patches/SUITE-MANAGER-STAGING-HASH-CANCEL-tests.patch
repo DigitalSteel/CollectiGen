@@ -1,0 +1,43 @@
+--- /dev/null
++++ b/tests/test_component_staging_hash_cancel.py
+@@ -0,0 +1,40 @@
++import pytest
++from tests.test_encyclopedia_installation import Fixture, no_external_actions
++from tests.test_organizer_installation import OrganizerFixture
++from suite_core.discovery import component_staging as staging
++
++
++@pytest.mark.parametrize("fixture_type", [Fixture, OrganizerFixture], ids=["reader", "organizer"])
++@pytest.mark.parametrize("cancel_at", [1, 2])
++def test_install_cancels_during_archive_hash(tmp_path, monkeypatch, cancel_at, fixture_type):
++    fixture = fixture_type(tmp_path, monkeypatch)
++    fixture.add()
++    reviewed = fixture.reviewed()
++    verify = staging.verify_artifact
++    hash_calls = 0
++    hashing = False
++
++    def counted_verify(*args, **kwargs):
++        nonlocal hash_calls, hashing
++        hash_calls += 1
++        hashing = True
++        try:
++            return verify(*args, **kwargs)
++        finally:
++            hashing = False
++
++    monkeypatch.setattr(staging, "verify_artifact", counted_verify)
++    before = fixture.settings.read_bytes(), fixture.sentinel.read_bytes()
++    with pytest.raises(InterruptedError):
++        fixture.service.install(reviewed, confirmed=True,
++            should_cancel=lambda: hashing and hash_calls == cancel_at)
++    assert hash_calls == cancel_at
++    observed = fixture.service.observe()
++    assert observed.selected is None
++    assert bool(observed.pending) is (cancel_at == 2)
++    assert (fixture.settings.read_bytes(), fixture.sentinel.read_bytes()) == before
++    if observed.pending:
++        assert fixture.service.recover(confirmed=True).installed.selected is None
++    assert not fixture.service.observe().pending
++    assert fixture.install().connection_saved
++    assert fixture.sentinel.read_bytes() == before[1]

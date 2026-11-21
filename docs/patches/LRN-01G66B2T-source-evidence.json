@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "roadmap_id": "LRN-01G66B2T",
+  "base": "985cf8bbad9b4cb1500c151fc4253f9d1fc82150",
+  "status": "Bounded source/memory callback-safety fix complete",
+  "source": {
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "tests/test_background_notification_failures.py": "8635fa46180296ff1be9aa8dc7d0cd7c340d7b39ab925b1ab0c43bf2073cd4c3"
+  },
+  "head_candidate": {
+    "core/background_jobs.py": "aeb877ec98fd9fd2879a18b58d91ca9cc4ed1f3bcb49844be19deaf9ea15f775",
+    "tests/test_background_notification_failures.py": "8635fa46180296ff1be9aa8dc7d0cd7c340d7b39ab925b1ab0c43bf2073cd4c3"
+  },
+  "untouched_consumers": {
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/model_selector_dialog.py": "89440e1dc5c6da97a9be1ba1f7042c9ba5d60225b3d36bcb91932a3875d5ef23",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "tests/test_background_admission_failures.py": "0239b2d86f0d06f4fc593ade59fab363f07531a04bb3114891251c65fa0ba76b",
+    "tests/test_background_execution_scope.py": "24ea758e744cb12ad440b8861bdc76f4e234b76c0808254502f2aa13f0a13ac4",
+    "tests/test_learning_model_selector_custody_ui.py": "00b155cd4736428a9543dee4ea49fc5048a47fea79d7d579be1769bf4110157f"
+  },
+  "results": {
+    ".tmp/lrn-full/g66b2t/focused01.xml": {
+      "sha256": "d1b94ffe4aef0d3680abd54d3f010f180be48a6bb9c17c27f3d94e111e854537",
+      "passed": 14,
+      "failed": 1
+    },
+    ".tmp/lrn-full/g66b2t/additional01.xml": {
+      "sha256": "c80622657a4d541d93d20f5901e71610b1e8a209e43830bf9638b1e3a8114a53",
+      "passed": 2,
+      "failed": 0
+    },
+    ".tmp/lrn-full/g66b2t/regression.xml": {
+      "sha256": "a6d4ea56fbbd85970f0e0057fa42736c8bbfb355acae67410f51c04b32225481",
+      "passed": 7,
+      "failed": 0
+    },
+    ".tmp/lrn-full/g66b2t/head-final.xml": {
+      "sha256": "76c166e0a914113aa813049ce5e6cf03fde2b52d50eff8e8fdcfffc57ea8d9d7",
+      "passed": 15,
+      "failed": 0
+    }
+  },
+  "passed_distinct_working": 23,
+  "overlapping_head_cases": 15,
+  "reuse": {
+    ".tmp/lrn-full/g66b2t/reuse-proof.json": "3dad2d65950d4a8b129f46cccaa7952b5a789e43308b13e76d52db31d6be97c1"
+  },
+  "head_runner": {
+    ".tmp/lrn-full/g66b2t/head-tests/test_head_notification.py": "02188fec6b4ae64b49b0cb30b7e9409ce8351ec222b4c02aafeaa1fcf02b29b9"
+  },
+  "head_runner_scope": "Imports target only the exact HEAD core candidate; all function/assertion bodies unchanged except that module target. One original-scope case explicitly deselected because that unrelated interface is not in HEAD.",
+  "product_fit": "Keep model selection and other coordinated work usable when status notification fails; preserve operation authority and returned facts.",
+  "implementation": "One canonical _changed guard catches diagnostic Exception failures, including exception-string formatting failure; retains latest diagnostic text and count atomically. Two appended runtime-only, non-comparison/repr fields. No retry, alternate dispatcher, extra worker or new logging/storage.",
+  "authority": "Notification errors never replace job.error/result/state or stop original worker/terminal observer/scheduler cleanup. BaseException process-control semantics remain unchanged. Latest notification diagnostic plus count is rolling diagnostic evidence, not an operation audit log.",
+  "checks": [
+    "Faults before work, during progress and after actual memory result",
+    "Actual worker failure and cancellation preserve their own outcome/error",
+    "Queued cancellation/unobserve/shutdown still deliver and clean up",
+    "External reservation/update/pause/resume/release keep observer ownership",
+    "Raising completion observer and reentrant on_change submit preserve another observer and queued work",
+    "Original terminal callback is not physical-thread drain",
+    "Malformed diagnostic exception formatting cannot escape",
+    "New diagnostic fields preserve original DTO equality and remain out of repr",
+    "Source selector visible Use control with memory services returns its exact accepted verified choice/history once",
+    "Definite nonlaunch still publishes failure when its diagnostic callback also fails"
+  ],
+  "remaining": "Full LRN, G66B2 broader UI/real-entry/novice/native/package/data recovery, permanently unconfirmed G66B2S launch and other existing holds remain open. No new UI layout or whole-journey acceptance claim.",
+  "no_release": "No actual model/preferences/registry/provider/reset, Local Only, fixture/probe/Root/Reader, deploy/export/push/CI or runnable/version claim. C3A/G16/G31 holds unchanged.",
+  "final_verification": {
+    "documentation": "passed",
+    "navigation": "680existing normalized findings exact; new test path explicitly allowlisted",
+    "isolation": "One _changed function and two appended runtime fields; entire remaining module AST exact, including G66B2S guards and unrelated original-owner scope code",
+    "head_test_body": "Function/class/assertions AST exact after import-target normalization",
+    "recovery": {
+      ".tmp/lrn-full/g66b2t/recovery.json": "f91d76ab92c7009993202b69b947a99c3ce4cb6f4088d9d6c5cf5ab8fec20330"
+    },
+    "planner": "4mapped modules/full checkpoint flag includes broad core/generation/image-knowledge fallbacks; exact affected notification/owner/core checks used. No full-suite or release claim.",
+    "version": "Bounded non-runnable source child complete; overall LRN milestone/runnable checkpoint not complete, no application version change."
+  }
+}

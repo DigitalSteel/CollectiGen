@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G93",
+  "parent": "LRN-01G",
+  "phase": "Plan/A1/A2/D1/B bounded source complete;C/D actual acceptance open",
+  "evaluated_head": "5faa2118d42b3e6adf85cd4f804027db8916aa71",
+  "product_fit": "Keep verified training checkpoint exports and their exact registration lineage visible when users finish reading or close;reuse canonical exporter,Models registration and shared Learning controls without claiming training quality or native readiness.",
+  "selection_record": [
+    {
+      "candidate": "LRN-01G92C/D",
+      "disposition": "held",
+      "blocker": "Exact sharedworker producer source closure unresolved;D also depends on actual C evidence and retained native/package gates. B source accepted at5faa2118;do not repeat its tests."
+    },
+    {
+      "candidate": "LRN-01G48A/B,LRN-01G49A,LRN-01H9A",
+      "disposition": "source implemented,Evaluate partial",
+      "blocker": "Actual entry/native/package/novice or broader acceptance remain;source partial is not idle unimplemented work."
+    },
+    {
+      "candidate": "LRN-01G66A2A,LRN-01G43A2A",
+      "disposition": "source implemented,Evaluate partial",
+      "blocker": "Existing safety-source fixes already qualified narrowly;normal/actual/native acceptance remains. Do not duplicate."
+    },
+    {
+      "candidate": "LRN-01G16",
+      "disposition": "held",
+      "blocker": "Unresolved native-feature owner/source hold;notLoaded status is not clearance."
+    },
+    {
+      "candidate": "qt_app.vocabulary_dialog.NewVocabularyDialog",
+      "disposition": "deferred role review",
+      "blocker": "Broad alias/category/ignore intake authority needs its own coherent parent/caller review;no defect inferred and no files adopted."
+    },
+    {
+      "candidate": "LRN-01G93 checkpoint export",
+      "disposition": "selected independent bounded Plan",
+      "blocker": null,
+      "reason": "Unreviewed193-baseline role with clean tracked owner/core/caller/test;concrete terminal acknowledgement loss precedes guidance. No C3A dependency."
+    }
+  ],
+  "ownership": {
+    "primary": "current LRN chat",
+    "routing": "single primary;stock source pattern is available,no delegated review needed",
+    "thread_evidence": "Read-only app inventory:current roadmap chat active;other relevant roadmap chat notLoaded. No other owner messaged;existing unresolved holds retained.",
+    "source_admission": {
+      "qt_app/training_checkpoint_export_dialog.py": {
+        "normalized_HEAD_exact": true,
+        "sha256": "03998e59cb9ee9bad8fb63f672bcc791edda807b1c685c87acc280cde6ff1226"
+      },
+      "qt_app/training_workflow_controller.py": {
+        "normalized_HEAD_exact": true,
+        "sha256": "4dd23007eb573cf3aa63833f6feaa27da37ae865945537268fad446d08fcacac"
+      },
+      "core/training_checkpoint_export.py": {
+        "normalized_HEAD_exact": true,
+        "sha256": "5cf9ac90fdfd6083a1d05e167e6fcb01dc8a149715eae4973a9c45b72b51e604"
+      },
+      "tests/test_training_checkpoint_export_ui.py": {
+        "normalized_HEAD_exact": true,
+        "sha256": "0be51f2e5baddbfb00963df542e3cac498c5736c43d34e05ca7478cb46dad548"
+      },
+      "qt_app/workers.py": {
+        "normalized_HEAD_exact": false,
+        "sha256": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c"
+      }
+    }
+  },
+  "observed_source": {
+    "terminal_gap": "TrainingCheckpointExportDialog._launch.finish clears _task,then if _closing calls base reject and returns before done(value). A returned CheckpointExport or registration ID therefore never reaches original done callback when Close is pending. Source finding only;no actual export performed.",
+    "known_export": "_export.done stores export object and verified path/hash status.",
+    "known_registration": "_register.done stores resource_id,emits resourceRegistered and shows registration acknowledgement. Controller forwards resourceRegistered separately from opt-in generation/evaluation/validation.",
+    "services": "export_checkpoint writes a separate verified FP32 LoRA and receipt;register_checkpoint_export reinspects exact export/lineage and returns canonical registration ID. No service behavior change authorized here.",
+    "existing_test_gap": "test_training_checkpoint_export_ui covers successful normal export/review/registration and opt-in comparison/validation;no Close-pending terminal acknowledgement assertion."
+  },
+  "reuse_checkpoint": {
+    "stock_first": "Reuse existing canonical exporter/registry,FeedbackEnabledDialog,CoordinatedCallTask protocol,Learning close helper and ContextHelpButton/Library. ModelSelector._run/_finish retains known-return memory independently of terminal signal and separates acknowledgement from UI completion.",
+    "smallest_path": "Freeze source custody first and prove it with controlled tasks/callables;never execute unowned sharedworker or real exporter to discover whether a callback is skipped.",
+    "unmet_requirements": [
+      "Known returned export/registration value must survive pending Close and cancellation/failure signal after return.",
+      "Acknowledgement and UI/parent completion must be independently once-only.",
+      "Reading must preflight future choices/handoffs,not gate custody of an already returned effect.",
+      "Exact checkpoint export guide/context is absent;role review must preserve separate original run,export,registration,Generate and held-out validation authorities."
+    ]
+  },
+  "children": {
+    "LRN-01G93A1": {
+      "phase": "bounded source complete;actual saved outcomes unqualified",
+      "goal": "Retain known export and registration acknowledgements across Close and terminal delivery.",
+      "depends_on": [],
+      "owned_paths": [
+        "qt_app/training_checkpoint_export_dialog.py",
+        "tests/test_learning_checkpoint_export_outcomes_ui.py"
+      ],
+      "acceptance": [
+        "Retain exact returned CheckpointExport and canonical resource ID even when Close is pending;resourceRegistered once only.",
+        "Use task-scoped return memory captured only after original callable returns. Complete/cancelled/failed delivery after return retains known acknowledgement;failure without return must not invent success.",
+        "Keep unknown and known outcomes distinct. Preserve errors and pending acknowledgement failure;never automatically retry export or registration.",
+        "Duplicate/stale terminal delivery cannot replace current task/outcome or duplicate signal/completion.",
+        "No Generate/evaluation/validation request emitted by terminal acknowledgement or Close.",
+        "Original core arguments,selection hash,expected registry,callbacks and immutable previous/contract inputs remain preserved.",
+        "Do not execute original workers/core/export/files/registry;controlled callables and forbidden producer sentinels only.",
+        "If stock task start raises after possible admission,retain ownership uncertainty for C;do not infer safe completion or restart."
+      ],
+      "checks": [
+        "Focused before/after witness for closing successful export and registration.",
+        "Two operations × terminal complete/failed/cancelled × normal/closing plus negative no-return,duplicate/stale,acknowledgement failure and opt-in route assertions.",
+        "Retain exact source/artifact pins;original core/caller/test untouched. No fullsuite/corpus/visual cycles for a custody-only source fix unless visible layout/status changes warrant focused evidence."
+      ],
+      "reuse": "ModelSelector known-return memory/projection separation;preserve original canonical callbacks rather than new storage/service framework."
+    },
+    "LRN-01G93A2": {
+      "phase": "bounded dialog-source complete;controller integration not qualified",
+      "goal": "Settle reading before result,Close,stop and late completion without losing known acknowledgement.",
+      "depends_on": [
+        "LRN-01G93A1"
+      ],
+      "boundary": "Once-only parent/dialog completion,cooperative task custody and explicit retry;actual drain/progress remains C."
+    },
+    "LRN-01G93B": {
+      "phase": "bounded source guidance/intents complete;actual C/D open",
+      "goal": "Guide exact checkpoint export,registration and opt-in consumers before intent changes.",
+      "depends_on": [
+        "LRN-01G93A1",
+        "LRN-01G93A2"
+      ],
+      "boundary": "Canonical Help/F1/Library,notes,filename/latechooser/review/registration/generation/evaluation/validation guards and current source revalidation;freeze full acceptance before coding."
+    },
+    "LRN-01G93C": {
+      "phase": "held",
+      "goal": "Qualify actual task/source/export/registration/cancel/recovery boundary.",
+      "blocker": "Unowned sharedworker source differs from HEAD. Exact ownership/checkpoint closure required;no task.start/real exports permitted by this plan.",
+      "depends_on": [
+        "LRN-01G93A1",
+        "LRN-01G93A2",
+        "LRN-01G93B"
+      ]
+    },
+    "LRN-01G93D": {
+      "phase": "pending C and retained gates",
+      "goal": "Qualify normal stopped-run entry and user-visible saved outcomes.",
+      "depends_on": [
+        "LRN-01G93C"
+      ],
+      "boundary": "Original Training controller entry,verified source/artifact/package identity,actual visible/saved/novice/accessibility acceptance;not component relabeling."
+    },
+    "LRN-01G93D1": {
+      "phase": "bounded controller/checkpoint source integration complete;normal Root/native unqualified",
+      "goal": "Retain shell/controller shutdown readiness when owned checkpoint reading refuses Close.",
+      "depends_on": [
+        "LRN-01G93A2"
+      ],
+      "source_finding": "Direct controller shutdown/late readiness lacks owned-reading refusal handling. Root already performs global reading preflight;do not infer initial universal Root bypass. Existing pending listener can outlive a refused controller close.",
+      "boundary": "Controlled source coordinator/owned dialog only;no native Root/Reader or actual training work."
+    }
+  },
+  "invariants": [
+    "C3A blocked;retained fixtures untouched;no Root/Reader trials,probes or actual resets.",
+    "No checkpoint/model/image/user-data reads or writes,export,registration,configuration,downloads,deploy,push,CI or package execution.",
+    "Local Only outside inspection. No real run/package/checkpoint enumeration.",
+    "Preserve unrelated dirty work;clean tracked owner/core/caller/test admission is not approval to adopt unowned worker code.",
+    "Full LRN/G/H remains incomplete;this Plan is neither implementation nor acceptance."
+  ],
+  "next": "G93C remains held on exact unowned worker source closure;D depends on actual C and retained native/package gates. Continue next independent unfinished LRN source role after queue/ownership review;do not repeat settled A/B/D1 tests or reopen C3A.",
+  "source_pins": {
+    "qt_app/training_checkpoint_export_dialog.py": "03998e59cb9ee9bad8fb63f672bcc791edda807b1c685c87acc280cde6ff1226",
+    "qt_app/training_workflow_controller.py": "4dd23007eb573cf3aa63833f6feaa27da37ae865945537268fad446d08fcacac",
+    "core/training_checkpoint_export.py": "5cf9ac90fdfd6083a1d05e167e6fcb01dc8a149715eae4973a9c45b72b51e604",
+    "tests/test_training_checkpoint_export_ui.py": "0be51f2e5baddbfb00963df542e3cac498c5736c43d34e05ca7478cb46dad548",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c"
+  },
+  "A1_evidence": {
+    "base": "f4ce83de7038411e449b470c78f14ddd33e2a9c8",
+    "distinct_passes": 35,
+    "inspected_final_frames": 4,
+    "geometry_issues": 0,
+    "result_pins": {
+      ".tmp/lrn-full/g93a1/results.xml": "c674cc6eded1ac4037e056025711b16e5a5c1828731e503417e72dc0300b1707",
+      ".tmp/lrn-full/g93a1/extra-results.xml": "4963ffe955d9f002a244e008a3dbe590723baffd65b4d93c42bee94f45435c43"
+    },
+    "capture_pins": {
+      ".tmp/lrn-full/g93a1/final-captures/dark-checkpoint-custody/01_known_return.png": "07095ffb7ea172cfe89ff2ceb478eec518808278f708217e5ec9db33125eb600",
+      ".tmp/lrn-full/g93a1/final-captures/dark-checkpoint-custody/02_start_held.png": "320f4ecf7afd775e61fe8ef92b11f25630ef89a35ee575978495b6407c007aaa",
+      ".tmp/lrn-full/g93a1/final-captures/light-checkpoint-custody/01_known_return.png": "19bec58355f5f25a0187fd18f9f6f88a7fc0ed4bd22d257ad70e92695aa95779",
+      ".tmp/lrn-full/g93a1/final-captures/light-checkpoint-custody/02_start_held.png": "f4cd2934753a586794198df5f9fa4b3d03cbb52607d74d9c1d11a8faab274b82"
+    },
+    "baseline": {
+      ".tmp/lrn-full/g93a1/baseline.xml": "3eb6929370234a591da051e792497f7774c3ea1859942e4182d97cba9b856850"
+    },
+    "baseline_finding": "Two actual assertions fail against retained original class:pending Close drops export object and registration ID/signal. Original class AST is compiled with intercepted core/task globals;no original exporter or task executes.",
+    "source_proof": {
+      ".tmp/lrn-full/g93a1/source-proof.json": "122aed6ffa3bd037614628e28fd4ce2441e0fecccca3a1cf27c61dc462dde514"
+    },
+    "tested_scope": "Two writers × complete/failed/cancelled × normal/closing;negative no-return,missing return,duplicate/stale,acknowledgement failure,callback reentrancy,original read-close skip,exact core arguments and opt-in consumers. Start raises before/after returned value with/without job ID;late terminal settles ownership. Confirmed synchronous terminal then late start error does not reopen custody.",
+    "interception": "Original constructor and writer lambdas;CoordinatedCallTask replaced before construction. Export/register functions and native picker intercepted;registry snapshot is synthetic. Controlled task.work calls only mocked producers. No checkpoint/model files read or written,real jobs/workers/registry/Generate/validation/evaluation run.",
+    "reuse": "Selector-style task-scoped return memory and separate acknowledgement;original writer callbacks/core args unchanged. Shared workers/core/controller/test source pins retained. Original actual-worker UI tests intentionally not run because worker source hold remains;new controlled cases cover original argument/consumer contracts.",
+    "review": "Four synthetic status frames inspected in both themes. Retained export versus cancelled terminal is explicit;unconfirmed startup disables action buttons and retains owner. No new layout or Help. Original button-stack hierarchy and missing contextual definitions remain B,not source-accepted novice workflow.",
+    "limitations": "No original controller entry,saved files/registry readback,physical task drain,real startup/cancellation/slow feedback,native/package/novice or recovery qualification. No runnable version/deploy/export/push/CI/package checkpoint.",
+    "rollback": {
+      ".tmp/lrn-full/g93a1/preimages/qt_app/training_checkpoint_export_dialog.py": "03998e59cb9ee9bad8fb63f672bcc791edda807b1c685c87acc280cde6ff1226"
+    }
+  },
+  "review_findings": [
+    {
+      "id": "LRN-01G93B",
+      "state": "Known-return/start-held status frames",
+      "severity": "usability",
+      "finding": "Original vertical action stack exposes export,registration,Generate,comparison and validation without goal grouping or exact Help.",
+      "disposition": "Bounded source B2 resolves action-stack/guide finding with numbered steps,one current primary and optional expert actions;actual entry/novice and C/D remain incomplete."
+    },
+    {
+      "id": "LRN-01G93C",
+      "state": "Controlled startup ambiguity",
+      "severity": "qualification",
+      "finding": "Owned task stays held after ambiguous start until terminal delivery;actual sharedworker admission/drain remains unqualified.",
+      "disposition": "C source hold retained;no automatic task retry or native trial."
+    },
+    {
+      "id": "LRN-01G93D1",
+      "state": "Static Training controller shutdown",
+      "severity": "shutdown/reading custody",
+      "finding": "Direct controller shutdown/late readiness could ignore checkpoint reading refusal;Root already has global reading preflight,so initial universal Root bypass was not established.",
+      "disposition": "Resolved for bounded controlled controller/checkpoint protocol in D1;Root/Dataset/native/actual acceptance remains under D."
+    }
+  ],
+  "A2_frozen": {
+    "phase": "bounded dialog-source complete",
+    "acceptance": [
+      "Refusing marked Library/search blocks Close/Escape/reject/accept/custom done before _closing,cancel or dialog result;reading errors refuse safely.",
+      "Rejected active result requests one cancellation only after reading settles;accepted/custom result cannot abandon active task. Unknown job admission remains held.",
+      "Known write acknowledgements occur once regardless of reading/Close;normal read-only review projection waits for reading and is dropped on refusal rather than replayed.",
+      "Late reading at closing task return abandons previous Close;reader closure alone never completes. Original read projection still skips after pending Close.",
+      "Nested Close during writer acknowledgement settles reading before requesting final Close;late final completion rechecks. Reentrant result/start requests cannot duplicate work or completion.",
+      "Original core arguments,writer callbacks and A1 custody remain exact;no real files/workers/registry/exports.",
+      "Actual controller shutdown readiness is not qualified here;record independent D1 source gap."
+    ],
+    "checks": "Focused original constructor with controlled A1 task fixture;before witness,all result paths,active task,late reading,known ack,normal read callback,unknown startup and synchronous cancel return. Inspect both themes;rerun A1 direct cases once."
+  },
+  "A2_evidence": {
+    "base": "93601f2eea7783f79cbdb07f4434054598c4482c",
+    "new_cases": 51,
+    "affected_A1_cases": 35,
+    "distinct_passes": 86,
+    "inspected_final_frames": 6,
+    "geometry_issues": 0,
+    "result_pins": {
+      ".tmp/lrn-full/g93a2/results.xml": "817b5ec6e0de15c35086e48bbe68a917286ff4f320d54e8cc7ab382c14b072e6",
+      ".tmp/lrn-full/g93a2/unknown-results.xml": "4480873dae2812efeb947c79dce626da83cf884169b4cc637f1c520f5a4ca97e",
+      ".tmp/lrn-full/g93a2/visual-results.xml": "3c9441f4fd5e4cb3c3c3386b81c6a8d7677a1eda99c0eae7c19614fed2f8355b",
+      ".tmp/lrn-full/g93a2/a1-results.xml": "4880ba2b7e03a0606dfa0cb8902614efff0443e595b34ba18d5eb89a3e88f091"
+    },
+    "capture_pins": {
+      ".tmp/lrn-full/g93a2/final-captures/dark-checkpoint-reading/01_close_held.png": "4a2a12dcb87c691b5656afb84e717c2672f59a8dd6740793b8d9a3e88e84b085",
+      ".tmp/lrn-full/g93a2/final-captures/dark-checkpoint-reading/02_stop_requested.png": "a019b728e519772ed992454871bde2de556377b85927ec46d886435854b51978",
+      ".tmp/lrn-full/g93a2/final-captures/dark-checkpoint-reading/03_known_return_held.png": "ef347547999b1f461b605dca7ab5080bfcfc554a42272d9f9660d4e3524b0935",
+      ".tmp/lrn-full/g93a2/final-captures/light-checkpoint-reading/01_close_held.png": "4d53b79ea2014417621db24f2e1864b97f307ed4b1e79b6d6bd2c68d12502cc7",
+      ".tmp/lrn-full/g93a2/final-captures/light-checkpoint-reading/02_stop_requested.png": "20c5a5573d7ee7188027325ed4651fd1e609be29356b389d38e925d9cec57dfc",
+      ".tmp/lrn-full/g93a2/final-captures/light-checkpoint-reading/03_known_return_held.png": "1cf1cc736f176953ef72cff89cff27520e3c7bea0eacf925a8b2e4f835f1c268"
+    },
+    "baseline": {
+      ".tmp/lrn-full/g93a2/baseline.xml": "4ce6fcf1d8e2f8a554e8c1392ebd801f006d6e1e1c75223366cb6428621909ca"
+    },
+    "baseline_finding": "Two original A1 class witnesses close despite refusing marked Library/search;actual assertion failures retained. Class AST compiled with intercepted task/core globals;no workers/files run.",
+    "source_proof": {
+      ".tmp/lrn-full/g93a2/source-proof.json": "bf97640a8560949860e28e4d7a9bc4bd70c7aba7424e2a1dd5cf13b729506ff4"
+    },
+    "tested_scope": "All idle result/Close/Escape/button routes;active task refusal/cancel-once;known export/register × complete/failed/cancelled × both reading markers;normal read-only projection retry;no-return/error/reentrant and callback-triggered reading;unknown admission without job ID;synchronous cancel/return during reading. A1 full35controlled cases rerun once because done/terminal closure changed.",
+    "interception": "Reuse original constructor and A1 controlled tasks/mocked writer lambdas. Marked synthetic Library/search dialogs refuse Close. Native picker intercepted;no actual core files/registry/jobs/worker/Generate/validation/evaluation. Existing real Library note authority is not requalified by these stubs.",
+    "review": "Six final light/dark frames inspected:Close refusal,safe-stop request and late-known-return reading hold. Visible Close button,word-wrapped status and task-held action disabling fit1000x640. Stop requests are component evidence,not actual physical drain/progress. Original action-stack hierarchy remains B.",
+    "limits": "Dialog boundary only. D1 controller shutdown readiness remains a concrete separate gap;B exact guide/intents,actual task/source/export/readback/recovery C,and native/package/novice D incomplete. No runnable version/deployment/export/push/CI/package.",
+    "rollback": {
+      ".tmp/lrn-full/g93a2/preimages/qt_app/training_checkpoint_export_dialog.py": "5e01f1e5ba92d9fec84b90819c0cc3b7eb0972a6fb9e62c8959660278c8c0b98"
+    }
+  },
+  "D1_frozen": {
+    "phase": "bounded controlled-source integration complete",
+    "source_correction": "Root.closeEvent already globally preflights reading. D1 qualifies direct controller admission and late readiness only;initial universal Root bypass is not established. Dirty Root/Dataset sources are reference-only and unchanged.",
+    "acceptance": [
+      "Preflight all owned readers before dirty-editor close effects or controller closing/cancellation flags;reading error refuses.",
+      "Late checkpoint refusal abandons controller intent and stops polling;pure refusal query,timer never closes readers or invokes confirm_shell_close.",
+      "Reader closure or later actor completion alone cannot emit stale readiness after abandonment;only explicit controller request re-arms.",
+      "Require physical work drained and all owned dialogs completed before once-only readiness.",
+      "Suppress ordinary and shutdown readiness during entire preflight/reject loop;preserve editorCloseReady forwarding and normal unrelated completion behavior.",
+      "Entry-active synchronous completion returns pending and defers one readiness notification until after request returns;Root connects afterward and ignores return in that branch.",
+      "Use canonical helper,A2 flags,stock timer;no new orchestration/services or actual worker/native/Root/Reader/export execution."
+    ],
+    "consultation": "Supported gpt-6-astra/high read-only review accepted;source findings only,no worker edits/tests/delegation. Main verified source and owns implementation/integration."
+  },
+  "D1_evidence": {
+    "base": "7a9f23d4685e774d7571ae821e2a72f7109189b7",
+    "distinct_passes": 23,
+    "result_pins": {
+      ".tmp/lrn-full/g93d1/results.xml": "43f25673ae6d49025f42f461bd88605f81fce0954e6f4329a32b4b103a0e908f",
+      ".tmp/lrn-full/g93d1/extra-results.xml": "cda459231c13e7a690f074f571378f6c81147b076bc7b5a8e53641384a785d3d"
+    },
+    "baseline": {
+      ".tmp/lrn-full/g93d1/baseline.xml": "a89a311a8fce03b38ee5da5bfc7ab8d82537a0ed542586377dc1eb012c2871f1"
+    },
+    "baseline_finding": "Two original controller assertions fail:idle refused checkpoint returns False/sets closing,and late refusal emits readiness after physical task return. Controller class AST runs with controlled constructors/tasks;no Root or actual exports.",
+    "source_proof": {
+      ".tmp/lrn-full/g93d1/source-proof.json": "f4640e5a28c0d92707ad44eb9eb24c1f675865ed4a43fca808ca04c4335be98a"
+    },
+    "tested_scope": "Direct/late refusal;reader closure and later owned completion do not revive abandoned readiness;explicit idle/active retry;export/register synchronous cancellation return with readiness listener connected afterward;dirty editor Cancel and editorCloseReady forwarding;two-pass all-owned reading before dirty effects;generic helper fallback;reentrant/error preflight and refusal query;new owned dialog during preflight;owned completion plus separate physical task;normal non-shutdown notification.",
+    "reuse": "Canonical close_learning_libraries,A2 reading guard/refusal flag and existing200ms timer. Two public checkpoint methods only;all original checkpoint methods AST exact. No new service/orchestration/dependency. Reused A1/A2 source tests and visual evidence without rerunning unchanged inputs.",
+    "interception": "Original TrainingWorkflowController constructor,_show/_finished and original checkpoint dialog over mocked task/writer/picker/registry and inert workflow_factory/run_service. Controller workers forbidden. Real Qt dialog ownership/deleteLater/signals/timer exercised;Root/Dataset are static reference-only. No actual checkpoints/models/files/jobs/registry/Generate/native execution.",
+    "readiness_contract": "BackgroundWorkFinished is withheld after an abandoned shutdown until a fresh shutdown request. This prevents existing Root/Dataset readiness listeners from reviving declined close intent. workspaceChanged and editorCloseReady remain intact. Timer ticks only query state;they never close readers or invoke preflight. Initially active synchronous drain defers notification until after request returns.",
+    "scope_correction": "Root already globally preflights reading. Findings prove direct controller and late readiness defects,not a universal initial Root bypass. Dirty Root/Dataset files remain untouched;full shell/native acceptance stays D.",
+    "visual_reuse": {
+      "basis": "No layout/status text changes. All original checkpoint methods AST exact;A2 six-frame partial visual receipt retained as prior evidence,not relabeled as a new controller run.",
+      "prior_receipt": {
+        "docs/patches/LRN-01G93A2-review.json": "ec8bb4a9f9dbadfeab419933c2c6beb69d654ccbbac6d8fd71fa302e8699cae6"
+      },
+      "new_visible_acceptance_claim": false
+    },
+    "consultation": "One bounded gpt-6-astra/high source review accepted with fresh context. It identified synchronous callback-before-Root-connect and preflight-emission races and required pure timer queries. Primary independently exercised these in controlled tests. Reviewer did not edit or execute tests.",
+    "limits": "No original full worker/controller suite,real task admission/drain,actual saved export/registration/readback,recovery,normal Root/Dataset/native/package/novice qualification. Source protocol checkpoint only;no version/deploy/export/push/CI/package.",
+    "rollback": {
+      ".tmp/lrn-full/g93d1/preimages/qt_app/training_workflow_controller.py": "4dd23007eb573cf3aa63833f6feaa27da37ae865945537268fad446d08fcacac",
+      ".tmp/lrn-full/g93d1/preimages/qt_app/training_checkpoint_export_dialog.py": "d2f2435b5e18e112aac5b06fc79de00a0fe412796d477d2686db942c25d9413e"
+    }
+  },
+  "B_children": {
+    "LRN-01G93B1": "Reading-before-intent and late chooser/source guards;known returned facts retained.",
+    "LRN-01G93B2": "Exact Help/F1/Library guide and goal hierarchy after B1;new topic/notes/visual qualification."
+  },
+  "B1_frozen": {
+    "phase": "bounded source complete",
+    "acceptance": [
+      "Refusing Library/search precedes picker,proposal clearing,registry review/registration or Generate/comparison/validation signal.",
+      "Finish reading then deliberately retry;reader closure never replays action. Cancelled picker preserves current facts.",
+      "Changed references or in-place source data during reading/chooser refuse action;hold further actions until fresh exact stopped-run review,without deleting known facts.",
+      "Late reading after picker refuses before any clear/dispatch;choose filename again explicitly rather than reuse old path.",
+      "Nested intent/result/shell close during choice cannot publish new work or delete the owner.",
+      "Original core arguments,selection hash,writer acknowledgements and consumer signal payloads retained.",
+      "No actual exporter,registry,files,workers,Root/Reader,fixtures or corpus modification.",
+      "Preserve original Generate-opened Accepted callback for both synchronous and later confirmation. Synchronous confirmation defers until dispatch ends;late reading or changed source blocks stale completion without replaying the handoff."
+    ],
+    "reuse": "Stock cache decision wrapper/current-source snapshot and canonical A2 close_learning_libraries;no new service/component framework.",
+    "checks": "Controlled original constructor,picker and writers;all6intents with both markers,source changes,late/cancelled/reentrant chooser and consumer payloads. Direct A1/A2/D1 regressions once. B2 owns guide/hierarchy,so no layout/corpus cycles here."
+  },
+  "B1_evidence": {
+    "base": "0e8b9d50b3a69d77f941b67799539d2862b19ee0",
+    "new_cases": 39,
+    "affected_A1_A2_D1_cases": 109,
+    "distinct_passes": 148,
+    "inspected_final_frames": 4,
+    "geometry_issues": 0,
+    "result_pins": {
+      ".tmp/lrn-full/g93b1/final-results.xml": "9bada2521a3c764acb5434c22316bccf86161f33843e4fbe4f1a8dbcb4a237cb",
+      ".tmp/lrn-full/g93b1/final-regression-results.xml": "48450c97c3eb26aa3ff2f9a567eb8232e8bc55d4e345840b1d8fb9255f663171"
+    },
+    "capture_pins": {
+      ".tmp/lrn-full/g93b1/captures/dark-checkpoint-intents/01_reading_held.png": "2a11301cc8431abc90f041ac5ba998ccd8a818b94cc5c521aab89cc49398254e",
+      ".tmp/lrn-full/g93b1/captures/dark-checkpoint-intents/02_source_held.png": "46a157acc82a624719e840f8cf0cbc5d8e6bb876e34340b64d71a18e7a21b9a2",
+      ".tmp/lrn-full/g93b1/captures/light-checkpoint-intents/01_reading_held.png": "755f6ab8e064833b93e51e7bf231d92bc0895985aad027e0d772e5f213e889c1",
+      ".tmp/lrn-full/g93b1/captures/light-checkpoint-intents/02_source_held.png": "d8275217a425fd80f826ba765716f9177fd00b4096b9f8bd580d4cc9df8fd8c8"
+    },
+    "baseline": {
+      ".tmp/lrn-full/g93b1/baseline.xml": "41e94861c6a0106310daa3030f9bc38cce052afffa1b2f5e83b4bd16e66589ae"
+    },
+    "baseline_finding": "Original export opens picker/clears proposal and original Generate emits handoff despite refusing reading;two actual assertion failures retained under original class AST with mocked producers.",
+    "source_proof": {
+      ".tmp/lrn-full/g93b1/source-proof.json": "b2edd005bac043bead96f5cfefc49e702c5d84ae1bea5799039c30f35422d696"
+    },
+    "scope": "Six visible intent routes × Library/search;ten reference/content source changes;late reading/source in picker;picker Cancel/reentrancy;reading error;missing payload;controller shutdown during picker;synchronous/asynchronous Generate completion and late reading/source after confirmed handoff. Known facts retained while source-held actions require reopening exact stopped-run review.",
+    "interception": "Original constructor/buttons/handlers;A1 controlled tasks and mocked exporter/registration/registry/picker. Consumer signals are collected,never launch Generate/evaluation/validation. D1 controlled controller exercises busy chooser preflight. No actual files,workers,registry,model/native/Root/Reader/fixtures.",
+    "reuse": "Stock cache-style intent snapshot and A2 canonical reading helper. Existing core arguments/writer callbacks/known-return branch unchanged. Corpus89/106topics/99contexts and Help source byte-exact. Final109direct regression cases refreshed after Generate synchronous callback handling changed done;no broader suites or guide/corpus cycles.",
+    "review": "Four light/dark1000x640 captures inspected. Reading refusal preserves choices;source hold disables further actions and gives Close/reopen recovery. Synthetic exported/registered fields are injected,not saved-result evidence. Original action-stack hierarchy and exact guide remain B2.",
+    "limits": "B2 Help/F1/Library/notes/goal hierarchy incomplete;C actual workers/exports/registration/readback/physical progress/recovery and D original entry/native/package/novice remain held. No runnable version/deploy/export/push/CI/package.",
+    "rollback": {
+      ".tmp/lrn-full/g93b1/preimages/qt_app/training_checkpoint_export_dialog.py": "a33146a9e925dc2d74bcfd63dd35864e7573457b5cc9a5018244ba81bf6ec12c"
+    }
+  },
+  "B2_frozen": {
+    "phase": "bounded source complete",
+    "acceptance": [
+      "Exact contextual Help and F1 reach the same dated guide/topic through shared offline Library;real synthetic note Save remains separate from export.",
+      "Guide distinguishes retained run/checkpoint,FP32 evaluation LoRA,export receipt/hash,Models registration,Generate/comparison and held-out validation;no quality or compatibility assertion from export.",
+      "Goal-led step groups expose one current primary;Generate ordinary route remains visible,expert comparison/validation one passive disclosure away.",
+      "Visible original buttons/intercepted task producers exercise export->review->register->optional consumer;no actual saved-file qualification.",
+      "Both themes at1080p show initial/exported/reviewed/registered/optional/held states plus guide search. Notes save refusal retains current proposal until explicit retry.",
+      "Append one topic/context preserving all106prior topic objects and99bindings;retain historical identity snapshots.",
+      "No core/worker/guard changes or actual export/registry/consumer execution;C/D remain incomplete."
+    ],
+    "reuse": "Stock ContextHelpButton with focus_scope,shared Learning Library/notes and external-evidence primary-property repolish;existing handler/task protocol untouched."
+  },
+  "B2_evidence": {
+    "base": "f988bb17e138a483707dbef4ab4d18be6325da4e",
+    "new_cases": 5,
+    "affected_guard_cases": 148,
+    "corpus_cases": 6,
+    "distinct_passes": 159,
+    "inspected_final_frames": 16,
+    "geometry_issues": 0,
+    "result_pins": {
+      ".tmp/lrn-full/g93b2/final-results.xml": "d98e13118c5e98aecac1b2d554f91ad4485b545ed12dd4653e9e088213bb6607",
+      ".tmp/lrn-full/g93b2/regression-results.xml": "d05fb7c29823b1ea3ce5fc495a8c0d02eb23579fe5856030d7fff9a8b4ebf6b8",
+      ".tmp/lrn-full/g93b2/corpus-results.xml": "f5549aa820091c827c9895ca630a37f3150d62c761cc605748d9d78782a5abbe"
+    },
+    "capture_pins": {
+      ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/01_export.png": "c22dc15aa2e4ad384e99fb3de6d18c59c6c33b38a52698c8ca95f692845c9424",
+      ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/02_exported.png": "e34aa2b2a1ec0824b07d3bbf6b298ae64e19a5b679ce8ec2daa4b14377fae75f",
+      ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/03_registration_reviewed.png": "d55a949dc64c9d539c13d767fd7873d4e1a18a75d50090b2cf32c781b68f8e6a",
+      ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/04_registered.png": "c684f3f2233cd2aa5c077978e0adcacbfb5fce0df224035631743e6fe05a4d1e",
+      ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/05_optional.png": "6d75cf2c2300cf718c8be8ba429771301c00fa20026da7f7342607b1ab3bc98f",
+      ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/06_source_held.png": "1daa0d44965bf0aa191ae8a60e8292b217626dd485bf85f7aa8104bce18e298e",
+      ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/07_guide.png": "3322d80238479c2c597fdd0994e3f30f0e091be6a53102b3abea12aea97a61c8",
+      ".tmp/lrn-full/g93b2/final-captures/dark-checkpoint-guidance/08_guide_find.png": "da6f0de980b096c7929e7ab9ee7780070398dff98bb920fd0fc6abfb2d059a29",
+      ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/01_export.png": "1e93a13cadede1093f12d0a782bae238fada8f8a41c4229ac38d6de8026a2d7e",
+      ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/02_exported.png": "5b515ac307817641f4004a757f9ebb7aacfe659c64f59e8eb7055f6880794706",
+      ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/03_registration_reviewed.png": "a429c73d2ea1ed38a0f3bb98b5316a35b59e1d93fff26bb8bd32481cf10a223d",
+      ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/04_registered.png": "c2b5f7305fe4e6339e16efe22307e60bf5a636cad2b172ece1c22bd8ea7f71b6",
+      ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/05_optional.png": "9d457a0574cac0741dd352b1bc6932ae721406890d1df2604f32417ff25fb17c",
+      ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/06_source_held.png": "6193c4493ad8214bf97112217c222ccff7cb00a0a94efa64fb6ef219062f7d30",
+      ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/07_guide.png": "9930e7d1995b9733305e660dde1c811058ae98cf5e19a6468e9a579dbb1bf95b",
+      ".tmp/lrn-full/g93b2/final-captures/light-checkpoint-guidance/08_guide_find.png": "449029a28c0aaad75f3ff85ae291dc3eca3d7215d97192ddd056c77411497ec1"
+    },
+    "source_proof": {
+      ".tmp/lrn-full/g93b2/source-proof.json": "afc60f6313816430efd19f4e718a38df840df037bdfb3ff49100e8bd4adeb552"
+    },
+    "cohort": {
+      "revision": "90",
+      "topics": 107,
+      "contexts": 100,
+      "prior106topic_objects_exact": true,
+      "prior99bindings_exact": true,
+      "identity_snapshot": "docs/patches/LRN-01G93B2-reviewed-identity.json"
+    },
+    "tested_scope": "Original visible export->registry review->registration controls and injected mocked-task return projection;exact primary transitions;optional expert disclosure without changing scope;source-held state;Help/F1/offline guide and Ctrl+F;real synthetic note Save refusal/failure/success with deliberate registration-review retry;visible Generate-opened confirmation. Existing148guard cases and6affected corpus checks pass.",
+    "interception": "Original constructor/buttons/handlers and callback projection;mocked exporter/registration/picker/registry and controlled task protocol. Consumer signal collected or synthetic opened acknowledgement only. Shared Library uses explicit synthetic temporary notes. No checkpoint/model files,actual export/registry/consumer/worker/Root/native execution.",
+    "review": "Sixteen final1000x800/light/dark default/exported/reviewed/registered/optional/source-held/guide/search frames inspected. Stock artwork-style header Help and external-evidence-style primary state reused. Generate remains visible;expert comparison/validation one disclosure away. Source-held registration instruction no longer invites disabled Generate;earlier intermediate frames retained. Goal/terms/consequences and recovery reviewed editorially and heuristically,not a novice study.",
+    "reuse": "Only constructor/_update changed in application owner;all original other methods AST exact. A1/B1test route prep now opens optional controls;old cache guide selects its stable topic identity. Earlier intermediate UI frames retained,final UI/source checked once with159cases;no arbitrary fullsuite or native cycle.",
+    "limits": "Synthetic return projection is not verified saved-file/registry evidence. Actual worker startup/drain/progress,export/registration/consumer execution,readback/recovery and original stopped-run/Root/Dataset/native/package/AT/DPI/novice acceptance remain C/D. No runnable version/deploy/export/push/CI/package.",
+    "rollback": {
+      ".tmp/lrn-full/g93b2/preimages/qt_app/training_checkpoint_export_dialog.py": "2efe2c1f4f94fb3fa76c3c3001e33dea70fdc12a89d7a432e62b12146dd45365",
+      ".tmp/lrn-full/g93b2/preimages/resources/learning/bundled_topics.json": "53c14ff6f345e7405f6b2768293791e3cd58a37187c1c5b6cf983859201dccd4"
+    }
+  }
+}

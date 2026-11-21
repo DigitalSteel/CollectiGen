@@ -1,0 +1,26 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "7a01e5f2eb7bb900326bc24b7d6a8788faf4543330b54e043b1f31334ecc3072",
+  "runner": ".tmp/lrn-picker-mode-heading/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-picker-mode-heading/final-validation-20261102T174637Z/captures/light-existing-only/00_mode_heading.png": "3d02720b2806970d3168fa441bb2adb2e0d56e1dab4795088a045e83c6aba67e",
+    ".tmp/lrn-picker-mode-heading/final-validation-20261102T174637Z/captures/dark-existing-only/00_mode_heading.png": "5263d9a0aeb7d006237415d31d91f35c572f9b7e0f6e9bce85b3d7828b3e146f",
+    ".tmp/lrn-picker-mode-heading/final-validation-20261102T174637Z/captures/light-existing-only/01_matching_focused_help.png": "1296fdba658b86062e7361b34def1cdcda1de06bc2dcda21066c52a77fda5ac3",
+    ".tmp/lrn-picker-mode-heading/final-validation-20261102T174637Z/captures/dark-existing-only/01_matching_focused_help.png": "cd61facb575a75a14840a8cf881229ae1ff36da75e85bbf23903916e7005fe12",
+    ".tmp/lrn-picker-mode-heading/final-validation-20261102T174637Z/captures/light-create-enabled/00_mode_heading.png": "f6d0ebcf73975c8a7d846bcaae6a2b8b2c79655f4b8f676736220e3a96f1328e",
+    ".tmp/lrn-picker-mode-heading/final-validation-20261102T174637Z/captures/dark-create-enabled/00_mode_heading.png": "a3c1250ac267da886ceb105ff80572c571317317b58c479bca1a8694141a3f07",
+    ".tmp/lrn-picker-mode-heading/final-validation-20261102T174637Z/captures/light-create-enabled/01_matching_focused_help.png": "8bd601cc28021280ebe6ffbcd96906d8cbabdfdb29faed3af452bc9e8c357e68",
+    ".tmp/lrn-picker-mode-heading/final-validation-20261102T174637Z/captures/dark-create-enabled/01_matching_focused_help.png": "73a03c2aad042b2aa508dd95d529a42ab444bc6dd662c1dec39b9c81c8bfef09"
+  },
+  "result_pins": {
+    ".tmp/lrn-picker-mode-heading/final-validation-20261102T174637Z/junit.xml": "a88ad3bd21bb49e86e552ce72bbb4d4705f97941c39908fddb67078d9f7992c5"
+  },
+  "tests": [
+    "tests/test_learning_tag_picker_mode_heading_ui.py::test_original_picker_heading_help_and_return_follow_existing_mode"
+  ],
+  "runs": [
+    ".tmp/lrn-picker-mode-heading/final-validation-20261102T174637Z/run.json"
+  ],
+  "reuse": "Ten distinct cases pass on first final run. No previous transaction/root campaigns rerun."
+}

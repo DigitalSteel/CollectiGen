@@ -1,0 +1,320 @@
+--- a/qt_app/duplicate_finder_dialog.py
++++ b/qt_app/duplicate_finder_dialog.py
+@@ -27 +27 @@
+-from .components import DisclosureButton,bind_status_footer,compact_button,set_progress_bar
++from .components import ContextHelpButton,DisclosureButton,bind_status_footer,compact_button,set_progress_bar
+@@ -29,0 +30 @@
++from .help_content import section_help
+@@ -77,0 +79,5 @@
++        self.help_button=ContextHelpButton(
++            "Reviewed Distinct History",section_help("distinct-history"),self,
++            learning_context="distinct-history",focus_scope=self,
++        )
++        buttons.addButton(self.help_button,QDialogButtonBox.HelpRole)
+@@ -129,0 +136,11 @@
++    def _settle_learning_reading(self):
++        from shiboken6 import isValid
++        from .learning_help_search import close_learning_libraries
++        if any(child.property("collectigenLearningLibraryOwner")
++               or child.property("collectigenLearningSearchOwner")
++               for child in self.findChildren(QDialog)):
++            if not close_learning_libraries(self):
++                return False
++        guide=self.help_button._help_dialog
++        return guide is None or not isValid(guide) or guide.close()
++
+@@ -130,0 +148 @@
++        if self._task is not None or not self._settle_learning_reading():return
+@@ -132 +150 @@
+-        if decision is None or self._task is not None:return
++        if decision is None:return
+@@ -142,0 +161 @@
++        if not self._settle_learning_reading():return
+@@ -184 +203 @@
+-        if self._task is not None:return
++        if self._task is not None or not self._settle_learning_reading():return
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -683,0 +684,34 @@
++DISTINCT_HISTORY_HELP = """## Review a durable decision, not a duplicate cache
++
++Reviewed Distinct History lists pairs that were deliberately kept as distinct. Select a recorded pair, inspect its reason and protected previews, then choose Remove Mark only if that deliberate exclusion should stop hiding the pair from future duplicate results. This window is not the Recycle Bin or Image Knowledge history.
++
++These marks are durable reviewed decisions, not disposable search fingerprints or badges. They are tied to the recorded image identities and content evidence. Historical paths and a visible preview do not prove that both current files are still available or unchanged. Unknown protection or incomplete evidence is not confirmation of image identity, equivalence or safe deletion.
++
++## Understand exactly what Remove Mark changes
++
++Remove Mark removes only the selected kept-distinct decision. No image file, confirmed Image Knowledge, Metadata or Training TXT is changed by that removal. It does not merge the images, recycle one, declare them duplicates or undo another image operation. A later duplicate review still owns current scope, evidence and any separate safe resolution.
++
++Check the two paths in Remove Reviewed-Distinct Mark before agreeing. Cancel is the default and Escape choice in that confirmation. Cancelling before acceptance submits no removal. A missing or empty history has no mark to remove; it does not prove that every image has been compared.
++
++## Wait for the accepted result
++
++After acceptance, the exact selected decision key stays bound even if you inspect another row. Removing one reviewed-distinct mark shows elapsed time and activity when the total is not known. Remove is disabled while that operation is pending. Close and Escape wait for its result; they do not detach, undo or silently replay accepted work. This bounded transaction has no generic Cancel Safely promise.
++
++Reviewed-distinct mark removed is a confirmed result from the owning operation. Already absent is a separate result; neither changes images. The remaining row, reason and available action refresh together. The surrounding duplicate workflow refreshes its own reports and badges separately; a history result is not proof that a later regroup, scan or packaged workflow has completed.
++
++## Recover from an unconfirmed outcome deliberately
++
++If removal is not confirmed, retain the visible error and review current history before deliberately trying again. A late cancellation request does not prove that a mark was unchanged or that a storage transaction rolled back. Do not infer no change merely because an earlier window closed or a previous application version exists.
++
++Use the owning decision store's recorded protection and verified artifacts for recovery; this guide does not create an Undo or restoration path. Actual user-history recovery, interrupted-process behavior and installed compatibility require their own evidence. An accepted result should stay visible until you deliberately Close or choose another pair.
++
++## Read, save a note and return without replay
++
++Help or F1 opens this exact guide. Learning Library, Find and Return keep the selected pair and reason. Reading does not remove a mark or authorize an image scan. Save Note saves independent Learning notes, not duplicate decisions or image facts.
++
++Unsaved notes, failed note saves or a running Help search can refuse Remove Mark before confirmation or task submission, and can refuse idle Close or Escape before preview cancellation. Finish or save the note, or cancel reading, then deliberately retry. Reading completion does not replay a removal or start a fresh scan.
++
++If you open reading after an operation was already accepted, that operation may still finish. Its known result remains visible; unsettled reading can delay your later Close, but does not undo or repeat the accepted operation. Review the actual result rather than saving another mark change to finish a note.
++"""
++
++
+@@ -684,0 +719 @@
++    "distinct-history": DISTINCT_HISTORY_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "distinct-history": "learning:distinct-history",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "36",
++  "revision": "37",
+@@ -2198,0 +2199,38 @@
++    },
++    {
++      "topic_id": "learning:distinct-history",
++      "revision": "1",
++      "title": "Review kept-distinct decisions before removing a mark",
++      "body": "## Review a durable decision, not a duplicate cache\n\nReviewed Distinct History lists pairs that were deliberately kept as distinct. Select a recorded pair, inspect its reason and protected previews, then choose Remove Mark only if that deliberate exclusion should stop hiding the pair from future duplicate results. This window is not the Recycle Bin or Image Knowledge history.\n\nThese marks are durable reviewed decisions, not disposable search fingerprints or badges. They are tied to the recorded image identities and content evidence. Historical paths and a visible preview do not prove that both current files are still available or unchanged. Unknown protection or incomplete evidence is not confirmation of image identity, equivalence or safe deletion.\n\n## Understand exactly what Remove Mark changes\n\nRemove Mark removes only the selected kept-distinct decision. No image file, confirmed Image Knowledge, Metadata or Training TXT is changed by that removal. It does not merge the images, recycle one, declare them duplicates or undo another image operation. A later duplicate review still owns current scope, evidence and any separate safe resolution.\n\nCheck the two paths in Remove Reviewed-Distinct Mark before agreeing. Cancel is the default and Escape choice in that confirmation. Cancelling before acceptance submits no removal. A missing or empty history has no mark to remove; it does not prove that every image has been compared.\n\n## Wait for the accepted result\n\nAfter acceptance, the exact selected decision key stays bound even if you inspect another row. Removing one reviewed-distinct mark shows elapsed time and activity when the total is not known. Remove is disabled while that operation is pending. Close and Escape wait for its result; they do not detach, undo or silently replay accepted work. This bounded transaction has no generic Cancel Safely promise.\n\nReviewed-distinct mark removed is a confirmed result from the owning operation. Already absent is a separate result; neither changes images. The remaining row, reason and available action refresh together. The surrounding duplicate workflow refreshes its own reports and badges separately; a history result is not proof that a later regroup, scan or packaged workflow has completed.\n\n## Recover from an unconfirmed outcome deliberately\n\nIf removal is not confirmed, retain the visible error and review current history before deliberately trying again. A late cancellation request does not prove that a mark was unchanged or that a storage transaction rolled back. Do not infer no change merely because an earlier window closed or a previous application version exists.\n\nUse the owning decision store's recorded protection and verified artifacts for recovery; this guide does not create an Undo or restoration path. Actual user-history recovery, interrupted-process behavior and installed compatibility require their own evidence. An accepted result should stay visible until you deliberately Close or choose another pair.\n\n## Read, save a note and return without replay\n\nHelp or F1 opens this exact guide. Learning Library, Find and Return keep the selected pair and reason. Reading does not remove a mark or authorize an image scan. Save Note saves independent Learning notes, not duplicate decisions or image facts.\n\nUnsaved notes, failed note saves or a running Help search can refuse Remove Mark before confirmation or task submission, and can refuse idle Close or Escape before preview cancellation. Finish or save the note, or cancel reading, then deliberately retry. Reading completion does not replay a removal or start a fresh scan.\n\nIf you open reading after an operation was already accepted, that operation may still finish. Its known result remains visible; unsettled reading can delay your later Close, but does not undo or repeat the accepted operation. Review the actual result rather than saving another mark change to finish a note.\n",
++      "kind": "decision-guide",
++      "source": "qt_app/duplicate_finder_dialog.py::DistinctHistoryDialog; core/duplicate_finder.py::DuplicateDecisionStore",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
++      "as_of": "2026-10-30",
++      "synonyms": [
++        "Reviewed Distinct History",
++        "Remove Mark",
++        "kept distinct",
++        "Remove Reviewed-Distinct Mark"
++      ],
++      "tags": [
++        "knowledge",
++        "safety",
++        "recovery"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-30"
++        ]
++      ],
++      "links": [
++        "learning:image-workflow",
++        "learning:recovery",
++        "learning:related-updates"
++      ],
++      "contexts": [
++        "distinct-history"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 57
++    assert len(content.articles) == 58
+--- a/tests/test_learning_feedback_report_ui.py
++++ b/tests/test_learning_feedback_report_ui.py
+@@ -53 +53 @@
+-    assert len(d['topics'])==57 and d['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
++    assert len(d['topics'])==58 and d['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
+--- a/tests/test_learning_feedback_archive_ui.py
++++ b/tests/test_learning_feedback_archive_ui.py
+@@ -67 +67 @@
+-    assert len(cohort['topics'])==57 and cohort['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
++    assert len(cohort['topics'])==58 and cohort['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
+--- a/tests/test_learning_component_management_ui.py
++++ b/tests/test_learning_component_management_ui.py
+@@ -72 +72 @@
+-    assert len(j['topics'])==57 and j['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
++    assert len(j['topics'])==58 and j['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
+--- a/tests/test_learning_category_base_discovery_ui.py
++++ b/tests/test_learning_category_base_discovery_ui.py
+@@ -53 +53 @@
+-    assert len(j['topics'])==57 and j['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
++    assert len(j['topics'])==58 and j['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
+--- a/tests/test_learning_character_tag_links_ui.py
++++ b/tests/test_learning_character_tag_links_ui.py
+@@ -111 +111 @@
+-    assert len(j['topics'])==57 and j['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
++    assert len(j['topics'])==58 and j['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
+--- a/tests/test_learning_command_search_ui.py
++++ b/tests/test_learning_command_search_ui.py
+@@ -39 +39 @@
+-    assert len(d['topics'])==57 and d['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
++    assert len(d['topics'])==58 and d['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
+--- a/tests/test_learning_collections_ui.py
++++ b/tests/test_learning_collections_ui.py
+@@ -48 +48 @@
+-    assert len(data['topics'])==57 and data['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
++    assert len(data['topics'])==58 and data['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
+--- a/tests/test_learning_conflict_review_ui.py
++++ b/tests/test_learning_conflict_review_ui.py
+@@ -80 +80 @@
+-    assert len(d['topics'])==57 and d['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
++    assert len(d['topics'])==58 and d['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
+--- a/tests/test_learning_conflict_authoring_ui.py
++++ b/tests/test_learning_conflict_authoring_ui.py
+@@ -28 +28 @@
+-    assert len(d['topics'])==57 and d['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
++    assert len(d['topics'])==58 and d['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
+--- a/tests/test_learning_remembered_exceptions_ui.py
++++ b/tests/test_learning_remembered_exceptions_ui.py
+@@ -41 +41 @@
+-    assert len(d['topics'])==57 and d['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
++    assert len(d['topics'])==58 and d['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
+--- a/tests/test_learning_image_tag_maintenance_ui.py
++++ b/tests/test_learning_image_tag_maintenance_ui.py
+@@ -24 +24 @@
+-    assert len(d['topics'])==57 and d['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
++    assert len(d['topics'])==58 and d['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
+--- a/tests/test_learning_training_txt_profile_ui.py
++++ b/tests/test_learning_training_txt_profile_ui.py
+@@ -81 +81 @@
+-    assert len(cohort['topics'])==57 and cohort['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
++    assert len(cohort['topics'])==58 and cohort['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
+--- a/tests/test_learning_projection_batch_ui.py
++++ b/tests/test_learning_projection_batch_ui.py
+@@ -50 +50 @@
+-    assert len(cohort['topics'])==57 and cohort['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
++    assert len(cohort['topics'])==58 and cohort['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
+--- a/tests/test_learning_default_overrides_ui.py
++++ b/tests/test_learning_default_overrides_ui.py
+@@ -69 +69 @@
+-    assert len(cohort['topics'])==57 and cohort['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
++    assert len(cohort['topics'])==58 and cohort['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
+--- a/tests/test_learning_wd_setup_choice_ui.py
++++ b/tests/test_learning_wd_setup_choice_ui.py
+@@ -68 +68 @@
+-    assert len(cohort['topics'])==57 and cohort['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
++    assert len(cohort['topics'])==58 and cohort['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
+--- a/tests/test_learning_related_updates_ui.py
++++ b/tests/test_learning_related_updates_ui.py
+@@ -65 +65 @@
+-    assert len(c['topics'])==57 and c['revision']=='36' and len(LEARNING_CONTEXT_TOPICS)==50
++    assert len(c['topics'])==58 and c['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
+--- /dev/null
++++ b/tests/test_learning_distinct_history_ui.py
+@@ -0,0 +1,110 @@
++"""Exact history reading before confirmation/task/preview cancellation; synthetic only."""
++from pathlib import Path
++from threading import Event
++import json
++import pytest
++from PySide6.QtCore import Qt,QTimer
++from PySide6.QtGui import QShortcut
++from PySide6.QtTest import QTest
++from PySide6.QtWidgets import QApplication,QDialog,QMessageBox,QPushButton
++from shiboken6 import isValid
++import test_distinct_history_custody_ui as custody
++from test_learning_focused_help_ui import library,wait_for,capture
++from test_learning_rule_intent_ui import reading
++
++
++@pytest.fixture
++def owner(qt_test_scope,monkeypatch,tmp_path):
++    o=custody.make(qt_test_scope,monkeypatch,tmp_path)
++    try:yield o
++    finally:
++        for c in o.d.findChildren(Reading):c.refuse=False;c.close()
++        if isValid(o.d):o.d._settle_learning_reading()
++        custody.cleanup(o)
++
++
++class Reading(QDialog):
++    def __init__(self,parent,marker):super().__init__(parent);self.setProperty(marker,True);self.refuse=True;self.show()
++    def closeEvent(self,e):
++        if self.refuse:e.ignore()
++        else:super().closeEvent(e)
++
++
++def state(o):return (o.d._selected().key if o.d._selected() else None,o.d.reason.text(),o.d.table.rowCount(),o.d.remove.isEnabled(),tuple(o.store.attempts),tuple(o.changed))
++
++
++def test_exact_distinct_history_topic_and_context():
++    from qt_app.help_content import SECTION_HELP
++    from qt_app.learning_help_search import LEARNING_CONTEXT_TOPICS
++    c=json.loads(Path('resources/learning/bundled_topics.json').read_bytes());t=next(t for t in c['topics'] if t['topic_id']=='learning:distinct-history')
++    assert len(c['topics'])==58 and c['revision']=='37' and len(LEARNING_CONTEXT_TOPICS)==51
++    assert t['body']==SECTION_HELP['distinct-history'] and LEARNING_CONTEXT_TOPICS['distinct-history']==t['topic_id']
++    assert set(t['links'])<={x['topic_id'] for x in c['topics']}
++    for term in ['durable reviewed decisions','No image file','Cancel is the default','does not prove','does not replay','may still finish']:assert term in t['body'],term
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_visible_history_f1_library_find_return(owner,library,theme):
++    from qt_app.theme import apply_theme
++    o=owner;d=o.d;apply_theme(o.scope.app,theme,False);before=state(o);assert sum(x.key().toString()=='F1' for x in d.findChildren(QShortcut))==1
++    capture(d,theme+'-distinct-guide','01_selected_history');d.activateWindow();d.table.setFocus();wait_for(d.table.hasFocus);QTest.keyClick(d.table,Qt.Key_F1);wait_for(lambda:d.help_button._help_dialog is not None);g=d.help_button._help_dialog;capture(g,theme+'-distinct-guide','02_exact_history_guide')
++    QTest.mouseClick(next(b for b in g.findChildren(QPushButton) if b.accessibleName()=='Open offline Learning Library'),Qt.LeftButton);wait_for(lambda:library[1] and library[1][-1]._task is None and library[1][-1]._reader is not None);l=library[1][-1];assert l._context=='distinct-history';r=l._reader
++    QTest.keyClick(r.guide,Qt.Key_F,Qt.ControlModifier);QTest.keyClicks(r.find_text,'No image file');QTest.keyClick(r.find_text,Qt.Key_Return);assert 'Match ' in r.find_status.text();capture(r,theme+'-distinct-guide','03_find_exact_authority');QTest.mouseClick(next(b for b in r.findChildren(QPushButton) if b.accessibleName()=='Return to Learning Library'),Qt.LeftButton);l.close();g.close();assert state(o)==before;capture(d,theme+'-distinct-guide','04_same_selected_pair')
++
++
++@pytest.mark.parametrize('marker',['collectigenLearningLibraryOwner','collectigenLearningSearchOwner'])
++@pytest.mark.parametrize('route',['remove','reject','done','close','escape'])
++def test_reading_refuses_before_confirmation_preview_cancel_and_result(owner,marker,route):
++    o=owner;d=o.d;before=state(o);c=Reading(d,marker);cancelled=[];d._preview_tasks=[type('GeneratedPreview',(),{'cancel':lambda self:cancelled.append(True)})()]
++    if route=='remove':QTest.mouseClick(d.remove,Qt.LeftButton)
++    elif route=='done':d.done(QDialog.Rejected)
++    elif route=='escape':QTest.keyClick(d,Qt.Key_Escape)
++    else:getattr(d,route)()
++    assert d.isVisible() and c.isVisible() and not o.finished and not cancelled and d._task is None and state(o)==before
++    c.refuse=False;c.close();QTest.qWait(25);assert not o.store.attempts and not o.finished and not cancelled
++    QTest.mouseClick(d.close_button,Qt.LeftButton);assert o.finished==[QDialog.Rejected] and cancelled==[True]
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_real_note_refusal_then_deliberate_remove(owner,library,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    o=owner;d=o.d;apply_theme(o.scope.app,theme,False);g,l=reading(d,library);l._reader.close();l.note.setPlainText('Generated distinct-history reading note');monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel);capture(l,theme+'-distinct-note','01_unsaved_reading')
++    QTest.mouseClick(d.remove,Qt.LeftButton);assert not o.store.attempts and d._task is None and not o.changed
++    QTest.mouseClick(l.save_note_button,Qt.LeftButton);wait_for(lambda:l._task is None and not l._note_dirty());l.close();g.close();QTest.qWait(25);assert not o.store.attempts
++    custody.remove(o);wait_for(o.store.entered.is_set);o.store.release.set();custody.settle(o);assert o.changed==['generated-1'] and o.store.attempts==['generated-1'];capture(d,theme+'-distinct-note','02_explicit_removal_result')
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_delayed_search_refuses_removal_without_replay(owner,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    import qt_app.learning_help_search as helper
++    from core.learning_help_catalog import help_guide_topics
++    o=owner;d=o.d;apply_theme(o.scope.app,theme,False);monkeypatch.setattr(helper,'bundled_help_topics',lambda:help_guide_topics([('generated:distinct','Generated history','## Marks\n\nReview.','synthetic:G42B')]));entered,release=Event(),Event()
++    def held(*a,**k):entered.set();assert release.wait(10);assert not k['should_continue']();raise InterruptedError('Generated Help cancellation')
++    monkeypatch.setattr(helper,'search_help_guides',held);QTest.mouseClick(d.help_button,Qt.LeftButton);g=d.help_button._help_dialog;QTest.mouseClick(next(b for b in g.findChildren(QPushButton) if b.accessibleName()=='Search all local Help guides'),Qt.LeftButton);search=g._learning_search_dialog
++    try:
++        QTest.keyClicks(search.query,'marks');QTest.keyClick(search.query,Qt.Key_Return);wait_for(entered.is_set);QTest.qWait(1100);assert search.activity.active and 'Elapsed 1' in search.activity_scope.text();capture(search,theme+'-distinct-search','01_delayed_help');QTest.mouseClick(d.remove,Qt.LeftButton);assert not o.store.attempts and d._task is None;release.set();wait_for(lambda:not isValid(search) or not search.isVisible());QTest.qWait(25);assert not o.store.attempts;g.close()
++        custody.remove(o);wait_for(o.store.entered.is_set);o.store.release.set();custody.settle(o);assert o.changed==['generated-1'] and len(o.store.attempts)==1;capture(d,theme+'-distinct-search','02_deliberate_result_only')
++    finally:
++        release.set()
++        if isValid(search):wait_for(lambda:search._task is None)
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_late_reading_retains_known_result_and_does_not_replay(owner,library,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    o=owner;d=o.d;apply_theme(o.scope.app,theme,False);custody.remove(o);wait_for(o.store.entered.is_set);g,l=reading(d,library);l._reader.close();l.note.setPlainText('Generated late note after accepted removal');monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel);capture(l,theme+'-distinct-late','01_late_independent_note')
++    o.store.release.set();custody.settle(o);assert o.changed==['generated-1'] and 'mark removed' in d.outcome.text();d.close();assert d.isVisible() and not o.finished and o.store.attempts==['generated-1']
++    QTest.mouseClick(l.save_note_button,Qt.LeftButton);wait_for(lambda:l._task is None and not l._note_dirty());l.close();g.close();QTest.qWait(25);assert o.changed==['generated-1'] and o.store.attempts==['generated-1'];capture(d,theme+'-distinct-late','02_known_result_retained');QTest.mouseClick(d.close_button,Qt.LeftButton);assert o.finished==[QDialog.Rejected]
++
++
++def test_defensive_reading_opened_during_confirmation_prevents_submission(owner):
++    o=owner;children=[]
++    def accept_with_new_reading():
++        box=QApplication.activeModalWidget();assert isinstance(box,QMessageBox);children.append(Reading(o.d,'collectigenLearningLibraryOwner'));QTest.mouseClick(next(b for b in box.buttons() if b.text()=='Remove Mark'),Qt.LeftButton)
++    QTimer.singleShot(0,accept_with_new_reading);QTest.mouseClick(o.d.remove,Qt.LeftButton);assert not o.store.attempts and o.d._task is None
++    children[0].refuse=False;children[0].close();QTest.qWait(25);assert not o.store.attempts
++
++
++def test_empty_history_still_has_exact_help(owner):
++    o=owner;o.store.rows=();o.d._refresh();assert not o.d.remove.isEnabled();QTest.mouseClick(o.d.help_button,Qt.LeftButton);assert o.d.help_button._help_dialog is not None and not o.store.attempts

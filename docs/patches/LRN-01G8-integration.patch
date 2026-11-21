@@ -1,0 +1,97 @@
+--- a/qt_app/components.py
++++ b/qt_app/components.py
+@@ -726,0 +727 @@
++        self._notice_severity=None; self.notice_help_button=None
+@@ -929,0 +931,23 @@
++    def enable_notice_learning(self):
++        """Opt a guarded main window into general, content-free notice reading."""
++        if not isinstance(self.window(),QMainWindow):
++            raise ValueError("Notice Help requires a main-window owner.")
++        if self.notice_help_button is None:
++            button=compact_button(QPushButton("Notice Help",self))
++            button.setAccessibleName("Read general troubleshooting guidance")
++            button.setToolTip("Read general troubleshooting; this does not diagnose the current notice.")
++            button.clicked.connect(self._show_notice_learning)
++            self.actions.addWidget(button); self.notice_help_button=button
++        self._update_notice_learning()
++        return self.notice_help_button
++
++    def _update_notice_learning(self):
++        if self.notice_help_button is not None:
++            self.notice_help_button.setVisible(bool(self.details.toPlainText())
++                and self._notice_severity in {"warning","error"})
++
++    def _show_notice_learning(self):
++        if self.notice_help_button is not None and self.notice_help_button.isVisible():
++            from .learning_help_search import show_learning_library
++            show_learning_library(self,topic_id="learning:common-errors")
++
+@@ -931,0 +956 @@
++        self._notice_severity=severity
+@@ -946,0 +972 @@
++        self._update_notice_learning()
+--- a/qt_app/main_window.py
++++ b/qt_app/main_window.py
+@@ -865,0 +866 @@
++        status.footer.enable_notice_learning()
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -359 +359 @@
+-def _new_learning_library_dialog(parent, context):
++def _new_learning_library_dialog(parent, context, *, topic_id=None):
+@@ -361 +361,29 @@
+-    return LearningLibraryDialog(parent, context=context, topic_id=LEARNING_CONTEXT_TOPICS.get(context))
++    return LearningLibraryDialog(parent, context=context,
++        topic_id=topic_id if topic_id is not None else LEARNING_CONTEXT_TOPICS.get(context))
++
++
++def show_learning_library(owner, *, context=None, topic_id=None):
++    """Reuse one Library without replacing an active reader, query or draft."""
++    if context is not None and type(context) is not str:
++        raise ValueError("Help context must be an exact string.")
++    if topic_id is not None and (type(topic_id) is not str or not topic_id.strip()):
++        raise ValueError("Help topic must be an exact non-empty string.")
++    if context is not None and topic_id is not None:
++        raise ValueError("Choose a Help context or a topic, not both.")
++    from .learning_library_dialog import LearningLibraryDialog
++    parent = owner.parentWidget()
++    if isinstance(parent, LearningLibraryDialog) and not parent._closing:
++        owner.close()
++        parent.raise_()
++        parent.activateWindow()
++        return parent
++    current = getattr(owner, "_learning_library_dialog", None)
++    if current is not None and isValid(current) and current.isVisible():
++        current.raise_()
++        current.activateWindow()
++        return current
++    current = (_new_learning_library_dialog(owner, context) if topic_id is None
++               else _new_learning_library_dialog(owner, None, topic_id=topic_id))
++    owner._learning_library_dialog = current
++    current.show()
++    return current
+@@ -397,15 +425 @@
+-        from .learning_library_dialog import LearningLibraryDialog
+-        parent = dialog.parentWidget()
+-        if isinstance(parent, LearningLibraryDialog) and not parent._closing:
+-            dialog.close()
+-            parent.raise_()
+-            parent.activateWindow()
+-            return
+-        current = getattr(dialog, "_learning_library_dialog", None)
+-        if current is not None and isValid(current) and current.isVisible():
+-            current.raise_()
+-            current.activateWindow()
+-            return
+-        current = _new_learning_library_dialog(dialog, context)
+-        dialog._learning_library_dialog = current
+-        current.show()
++        show_learning_library(dialog, context=context)
+--- a/tests/test_learning_focused_help_ui.py
++++ b/tests/test_learning_focused_help_ui.py
+@@ -73,2 +73,3 @@
+-    def create(parent,context):
+-        dialog=LearningLibraryDialog(parent,library=library,context=context,topic_id=helper.LEARNING_CONTEXT_TOPICS.get(context))
++    def create(parent,context,*,topic_id=None):
++        dialog=LearningLibraryDialog(parent,library=library,context=context,
++            topic_id=topic_id if topic_id is not None else helper.LEARNING_CONTEXT_TOPICS.get(context))

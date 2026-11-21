@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "journey": "suite-train-workflow",
+  "evaluation_method": "reviewer_heuristic",
+  "actual_native_captures": true,
+  "novice_study": false,
+  "full_journey_gate_passed": false,
+  "unchanged_train_artifact_sha256": "8ef9f432efe83046c8f61b25d433ec6cff58d83cfeb8a505727fcb17f457b466",
+  "states": [
+    {
+      "name": "Saved Preparations empty",
+      "capture": {
+        "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-delivery-20261117\\native-health\\uia-020.png",
+        "sha256": "a1a770f6f979f2a3b972480a0c9b6003aba05f3559ebec142a931cef70941719"
+      },
+      "finding": "Clear zero count and preparation-only purpose; instruction names the route to create a preparation. Refresh is the primary button and creation requires returning to Train.",
+      "severity": "usability",
+      "disposition": "Existing UI-06 owns empty-state action hierarchy; retain D9 direct saved-history entry and honest preparation-only wording."
+    },
+    {
+      "name": "Saved Preparations Help",
+      "capture": {
+        "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-delivery-20261117\\native-health\\uia-022.png",
+        "sha256": "73379dedb6a7eb0fa1809a9134f3abe4946df25e9ee17a818dd743bff6839b58"
+      },
+      "finding": "New preparation instructions precede preserved history guidance. Several paragraphs and general training history remain visible together; this is dense for a new user.",
+      "severity": "usability",
+      "disposition": "Existing UI-06 owns help density/progressive disclosure; preserved headings and original shared guide retained in this bounded extraction."
+    }
+  ],
+  "scope": "Actual retained synthetic native windows; no extra app run, active desktop control or private data. These observations are not a packaged journey acceptance receipt."
+}

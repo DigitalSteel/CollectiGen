@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "journey_id": "history-review-completion",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "This slice guards routing/closing. Existing memory-scope jobs checked;no actual slow history or full elapsed-work acceptance.",
+  "untested_states": [
+    "C2 exact typed workspace guide,Help/F1/offline and connected notes",
+    "D individual typed data-intent reading guards;strict expected failure retained",
+    "Actual parent/full entry,history/saved-state/restore/recovery,native/package/clean composition,scale/accessibility and independent novice acceptance"
+  ],
+  "incidental_findings": [
+    {
+      "id": "LRN-01G75C2-VIS-01",
+      "state": "Deleted-cache visual actor with bare MemoryPanel",
+      "finding": "Retained initial capture reports floating Feedback label80px<81px. Bare mock has no canonical shared status footer.",
+      "disposition": "Corrected visual fixture to original typed panel and shared footer used by all canonical factories;that capture passes. No speculative global Feedback UI edit. Earlier mock failure retained,not accepted as production evidence.",
+      "failed_capture": {
+        ".tmp/lrn-full/g75c2/captures-1/workspace-recovery/deleted-cached-scope.png": "6371e187f3d2b49c129cef937c95585c320127f3c6db19768d7df326c4eb804d"
+      }
+    },
+    {
+      "screen": "Original typed Restore with marked reader",
+      "severity": "Data-intent criterion gap",
+      "owner": "LRN-01G75D",
+      "finding": "Captured request and cleared comparison occur before independent reading settles. Strict expected failure;no actual operation executed."
+    }
+  ],
+  "source_pins": {
+    "qt_app/history_workspace_dialog.py": "0d68a98445d12d1126f564728a7482dd42197f281c3ed700579950bba4fb1aa5",
+    "qt_app/history_workflow.py": "b64c02dea57ba879f02d04cc6e9622f7b5c38f37482f0cbbbc9247acae24a162",
+    "tests/test_learning_history_completion_ui.py": "b56153d2f72c4fcf2566194961b7e601f97439f167b4206083f460250b08934c",
+    "tests/test_learning_history_workspace_ui.py": "4a4eb5350973569001bd524a30ab8e809d65665e932aa1a9eac122f2013a6980",
+    "qt_app/history_domain_panel.py": "fb1338590bd0309cf10f1f3a10176ab9a9c2f60a42a6f60f24d31011af0af37b",
+    "qt_app/collection_history_panel.py": "e5b7613b508eb869f044f7570c5737ceb4fc8545834487f2591a14636f4110cf",
+    "qt_app/history_versions_dialog.py": "45e200924a4986587c7a2db757027e9e17116dc6b5a1c3bc74c0147856bd81eb",
+    "qt_app/history_task_lifetime.py": "b81b77917dda0784294b1654682bb6216d1a8081a3dd895d660ccb302823ec74",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "resources/learning/bundled_topics.json": "381114b957ab5bda38f7b259ad98cd6bef0c9ad5a53731465e8cee12556238dc",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "docs/patches/LRN-01G75C1-reviewed-identity.json": "8269df2a93f3db21885763a27d86d7f05dd4528a0b7718c1fa4c5133071beb9a"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g75c2/captures-final/typed-history-collection/dark-retained-result.png": "e9f14fbb66cfaf876f2154be7379034be2a67cb0884ad179ed17a31c6316a305",
+    ".tmp/lrn-full/g75c2/captures-final/typed-history-collection/light-retained-result.png": "ddb413bae70e370673f4d36af716c3b992859e215433d39ae5810e6b5eba27df",
+    ".tmp/lrn-full/g75c2/captures-final/typed-history-organization/dark-retained-result.png": "f3f6d3136bbad6d4c6e9d0ff66e702d392b7fff5a1298354fe6f8d6167094cef",
+    ".tmp/lrn-full/g75c2/captures-final/typed-history-organization/light-retained-result.png": "21ad0602bc22dcf13e16ec375095ebaa253f8abb356024b716eb5ea3a303e248",
+    ".tmp/lrn-full/g75c2/captures-final/workspace-collection/dark-reading-held-route.png": "ac43e9df83705e3c38e643bd448088df2050cc5ee3125c454921788370951640",
+    ".tmp/lrn-full/g75c2/captures-final/workspace-collection/light-reading-held-route.png": "6c52b86920a8d1e9fc20b2a4cc8fc10b32c5b2afac8ec82cac092d0fec4dcf91",
+    ".tmp/lrn-full/g75c2/captures-final/workspace-image/dark-reading-held-close.png": "100f4c51f6c08bcec015e7f6016b9dbc43a20e85805cbc6c37ad969b17337271",
+    ".tmp/lrn-full/g75c2/captures-final/workspace-image/light-reading-held-close.png": "9ec3cb7852fd2d5e13df4b7760d5180af32758d7ac536d52fad5d1fc8e42c875",
+    ".tmp/lrn-full/g75c2/captures-final/workspace-organization/dark-reading-held-route.png": "82105839bbccd34831ed77bc31ab907f1265fe583d1a2c22cd1ee1cba5c49721",
+    ".tmp/lrn-full/g75c2/captures-final/workspace-organization/light-reading-held-route.png": "55c04f8613953d5050221ee623794680a5b16f7ac34c9e03914128d430241eba",
+    ".tmp/lrn-full/g75c2/captures-final/workspace-recovery-current/deleted-cached-scope.png": "cd99f28c85dbbe9b99425dba62d9a0b0ecd335ca8f465faf8155f2654890f47d"
+  },
+  "states": [
+    {
+      "name": "Original typed/image workspace after refused routing/Close,retained-return attention and missing-cache state",
+      "capture_pins": {
+        ".tmp/lrn-full/g75c2/captures-final/typed-history-collection/dark-retained-result.png": "e9f14fbb66cfaf876f2154be7379034be2a67cb0884ad179ed17a31c6316a305",
+        ".tmp/lrn-full/g75c2/captures-final/typed-history-collection/light-retained-result.png": "ddb413bae70e370673f4d36af716c3b992859e215433d39ae5810e6b5eba27df",
+        ".tmp/lrn-full/g75c2/captures-final/typed-history-organization/dark-retained-result.png": "f3f6d3136bbad6d4c6e9d0ff66e702d392b7fff5a1298354fe6f8d6167094cef",
+        ".tmp/lrn-full/g75c2/captures-final/typed-history-organization/light-retained-result.png": "21ad0602bc22dcf13e16ec375095ebaa253f8abb356024b716eb5ea3a303e248",
+        ".tmp/lrn-full/g75c2/captures-final/workspace-collection/dark-reading-held-route.png": "ac43e9df83705e3c38e643bd448088df2050cc5ee3125c454921788370951640",
+        ".tmp/lrn-full/g75c2/captures-final/workspace-collection/light-reading-held-route.png": "6c52b86920a8d1e9fc20b2a4cc8fc10b32c5b2afac8ec82cac092d0fec4dcf91",
+        ".tmp/lrn-full/g75c2/captures-final/workspace-image/dark-reading-held-close.png": "100f4c51f6c08bcec015e7f6016b9dbc43a20e85805cbc6c37ad969b17337271",
+        ".tmp/lrn-full/g75c2/captures-final/workspace-image/light-reading-held-close.png": "9ec3cb7852fd2d5e13df4b7760d5180af32758d7ac536d52fad5d1fc8e42c875",
+        ".tmp/lrn-full/g75c2/captures-final/workspace-organization/dark-reading-held-route.png": "82105839bbccd34831ed77bc31ab907f1265fe583d1a2c22cd1ee1cba5c49721",
+        ".tmp/lrn-full/g75c2/captures-final/workspace-organization/light-reading-held-route.png": "55c04f8613953d5050221ee623794680a5b16f7ac34c9e03914128d430241eba",
+        ".tmp/lrn-full/g75c2/captures-final/workspace-recovery-current/deleted-cached-scope.png": "cd99f28c85dbbe9b99425dba62d9a0b0ecd335ca8f465faf8155f2654890f47d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "11current source frames,typed/image/light/dark plus real typed recovery fixture. No actual history.",
+      "answers": {
+        "purpose": "Choose the exact saved history section without losing existing reading or scope.",
+        "terms": "History sections retain separate providers and restore authority;switching is not a restore.",
+        "next_action": "Finish/save independent reading,then deliberately choose the section or Close again.",
+        "consequences": "Switching clears previous comparison only after settlement;refusal starts no new section or child shutdown.",
+        "progress": "A requested close is retained by callers even with no active job;it does not infer permission to cancel or abandon reading.",
+        "completion": "Only actual guarded result sets closed;reading closure alone never retries the refused request.",
+        "recovery": "Destroyed cached view is held with explicit Close/reopen instruction;no restoration or data recovery executed.",
+        "primary_action": "Existing domain selector and child Close retain their homes.",
+        "action_placement": "One concise routing caption near selector;child shared status footer unchanged.",
+        "action_label_outcome": "Plain section/current-view wording replaces technical authority/domain jargon.",
+        "action_reason": "Preserve exact cached provider,comparison and task authority through reading settlement.",
+        "secondary_distinction": "Saving a note or closing reading is not a domain switch,shutdown or restoration.",
+        "keyboard_scaling": "Close/Escape/result routes checked;11current light/dark source frames within1540x930. Full native/accessibility/novice remain unqualified.",
+        "visual_clutter": "No new competing action group;canonical child panels and footers reused."
+      },
+      "first_run_semantics": "Empty original panels and memory providers;caption review only. Exact workspace guide and individual typed decision guards pending.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source routing/lifetime heuristic reviewer",
+    "finding": "181supported passes and11reviewed frames support C2routing slice only;one expected Dfailure,C2 guide and whole LRN stay incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G75C2-routing-evidence.json": "0459316b0626b7b96a9c66e15ff5a9a1dde5566f51d76fc1b13a62e67507303d",
+      ".tmp/lrn-full/g75c2/copy-reuse.json": "056f605acfdfff122b76ac5c68293b7d84947f21dc5ce369bd882768694ca6dd"
+    },
+    "reviewed_pins_sha256": "7304d5a0f62c6d62240cb11edcbaae9b3eb3fe68298557d6d480ca5ddba35a2d"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g75c2/execution.json": "fe3e945c4f2e5b3fdca70d5f99d7e65dfe93a05f3af25b3ce892076515019c37"
+  }
+}

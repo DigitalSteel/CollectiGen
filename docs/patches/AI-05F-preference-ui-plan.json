@@ -1,0 +1,53 @@
+{
+  "owner": "AI-05F",
+  "boundary": "Planning complete;no UI/source implementation,test execution,app/native trial or release",
+  "public_source": "a0c2272aecc369d7108ab345778f2cf7371fb85d",
+  "source_pins": {
+    "qt_app/pages.py": "406b608fba9e69c0edbef1a71c2c25568e61e595694db775f52bca25a4c96a8c",
+    "qt_app/main_window.py": "49492c20aa2e682dc96950215d38dc866262cb425ee5ccb088324acfe973f24c",
+    "qt_app/modal_feedback.py": "f3ba20fd3597f199225605c6f477c25ecee4219d182756306c319548677481d5",
+    "qt_app/workers.py": "7b0df8b344fa853876412a6b2ea209af65974945286bc590402942bfd40be991",
+    "core/settings.py": "6f715861f1828bbc001b9a53d3f32c7d1e28aef7726a2163b2875bf97fb4a371",
+    "core/lmstudio_connection_settings.py": "f5418af8fe97e478291a6067c993b5e961b0c6bf2dd6547c667d5f1f9befc4b6",
+    "core/ai_interrogation.py": "e1743db489f3e5e70eeffa0f26823e88e0c945086b53e52f1572d0312b9968fd"
+  },
+  "evidence_pins": {
+    "docs/LM_STUDIO_PREFERENCE_UI_PLAN.md": "59a2752ddd5a0d939e98ae95f05018818289dff70d7d3fe3f6ee08a37b375240",
+    "docs/LM_STUDIO_CONSUMER_PLAN.md": "a533127ee3dc96757e3373d7ce9bb1f2622a87b8fe31dcb100cf90d41eff2fd9",
+    "docs/patches/AI-05E1-preference-preservation-source.json": "4e2a4030dc974707dace64ef3220bcc732ef8e91b79fdb18d05d6d262640abd5",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    "docs/UI_JOURNEYS.json": "cf308800800e3219110ae20d7db79d4894aa9254337950e44f85fe443cc1a702"
+  },
+  "observations": [
+    "Original Setup description task note shares Save AI Configuration;independent preference form belongs to named AI Tools destination and modal editor,not another form below local model controls. Original description combo/backend remain unchanged.",
+    "Canonical core.settings.DEFAULT_SETTINGS_PATH is an alias of core.paths.SETTINGS_PATH. Setup can bind that existing path with keyword-only explicit test injection;construct/read typed service only on Edit Connection. No new locator or MainWindow edit.",
+    "Stock FeedbackEnabledDialog/components/SettingsNavigator/subsection patterns and AsyncCallTask/start_qt_delivery_task suffice. Complete/failed can precede _finished;retain task/outcome and finalize through owned timer only after is_finished. No worker cancellation/drop on Close or UI-thread waiting.",
+    "Frozen empty/saved/dirty/invalid/stale/malformed/error/read/write/Forget/Close states,independent save scope,unrelated save/reopen and original synthetic Setup entry plus delayed settlement/refusal/recovery/1080p novice review. No refresh/token/run controls imply unsupported capabilities.",
+    "Public export lacks tests/test_setup_polish.py named in private map;do not copy dirty/private tests or claim execution. F1 adds focused public tests and checks available exact public Qt support. No current UI screenshot or actual comprehension claim.",
+    "C3A/Root/Reader/probe holds unchanged. Source synthetic Setup/dialog evidence is not native main-window/package acceptance. Existing actual socket/auth/JIT/inference/private adoption/hardware/package/update/recovery gates remain open;no new module/updater/version/binary."
+  ],
+  "change_to_check_map": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/LM_STUDIO_PREFERENCE_UI_PLAN.md",
+      "docs/patches/AI-05F-preference-ui-plan.json"
+    ],
+    "direct_consumers": "Plan only;future exact public Setup subsection/modal connection preferences with original ordinary save consumer",
+    "checks": "Four owned Markdown audits;source/dependency pins,exact append-only working/HEAD inverses and one routed child/pending-count join",
+    "reused_evidence": "E1 source13,D1 source46 and writer15 retained;no passing campaigns repeated",
+    "additional_gates": "F1 original synthetic Setup visible-control/saved/reopen/worker/Close/1080p/journey review;actual main-window/native/package gates independently open",
+    "routing": "Single primary planning owner;no new agents or private source takeover"
+  },
+  "selection": "Codex current26.1029.61003/build24614;other inspected relevant chats idle. BUG335/336 source fixes complete with actual consumer/package gates open;SUITE08C/10B producer/actor,FLOW/native/C3A and private source holds remain item-specific. Continue independent started AI05 source work after integrity prerequisites.",
+  "product_fit": "Expose explicit local connection preferences through existing Setup/settings/recovery while preserving current analysis selections,confirmed facts and external runtime ownership.",
+  "app_update": {
+    "status": "up_to_date",
+    "installedVersion": "26.1029.61003",
+    "installedBuildVersion": "24614"
+  },
+  "next_action": "Implement AI-05F1 inert Setup/modal preference editor from exact publica0c2272a with explicit synthetic paths,stock worker settlement and reviewed source UI;actual main-window/private/native/package/socket/auth/JIT/inference gates remain separate.",
+  "validation": "Four owned Markdown audits,exact append-only working/HEAD inverses,one explicitly routed child/pending-count join and unchanged original parent/bug statuses/source/evidence pins pass. Planning-only;no application checks/UI capture/server/native/package execution or acceptance inferred."
+}

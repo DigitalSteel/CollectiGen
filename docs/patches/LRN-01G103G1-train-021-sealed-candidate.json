@@ -1,0 +1,36 @@
+{
+  "id": "LRN-01G103G1",
+  "component": "collectigen.train",
+  "source_patch": "8e3af7c50b1bf8e5642f9e96b86d75cc5ebd4a5f",
+  "candidate": {
+    "source_commit": "a27a101df2d62722543f4d3baa13a893a86c8925",
+    "stage": "D:\\CollectiGen-Dev\\.tmp\\train-help-candidate-021\\sealed-train-source\\stage",
+    "stage_sha256": "5b61aa772167b5e1a75122b427690b02f2d7b0fdedf4e23b2a1e5619569c3fda",
+    "source_count": 849,
+    "software_version": "0.2.1-alpha.1",
+    "manifest_sha256": "069587a357b3738d3a693979185a51bc1c01c73eefc04cca1ec9136886831077",
+    "inventory_sha256": "b7253f6808c3a15a303864a9030870300ee3ff6219299e9fb4587b79395ea0ce"
+  },
+  "source_export_sha256": "b7253f6808c3a15a303864a9030870300ee3ff6219299e9fb4587b79395ea0ce",
+  "rollback": {
+    "version": "0.2.0-alpha.1",
+    "source_commit": "d33a5f9a1e9998ae9a828df0482715958191bb0a",
+    "release_id": 449326221,
+    "archive_sha256": "44b080e6211803a56486451f51f5e55de943968ab0049dd6a2df910b60dcb43b",
+    "signature_and_archive_verified": true,
+    "rollback_exercised_for_this_candidate": false
+  },
+  "checks": [
+    "Stock allowlisted public exporter read the exact candidate commit",
+    "Stock Train stage validated 849 pinned inputs",
+    "Pinned build interpreter, SDK, notices and retained native entry evidence were available",
+    "Current 0.2.0 rollback artifact authenticated with the stock trust verifier"
+  ],
+  "failed_attempts": [
+    "The first exporter subprocess received Git dubious ownership. Retried with a process-local safe.directory for only the isolated public checkout.",
+    "The first rollback verifier call supplied a string rather than ComponentId. The typed verification passed."
+  ],
+  "gate": "Other owner is actively recovering the Databases Windows build. Build and installed package work are serialized. The sealed Train candidate has no build, signature or new runtime delivery.",
+  "next_action": "Resume the stock compiled Train builder from the exact sealed 0.2.1 stage when the packaging lane is idle. Then run applicable signed update and rollback qualification against the authenticated 0.2.0 archive before publication.",
+  "published": false
+}

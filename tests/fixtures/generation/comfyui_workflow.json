@@ -1,0 +1,70 @@
+{
+  "version": 0.4,
+  "last_node_id": 8,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [20, 20],
+      "size": [300, 98],
+      "widgets_values": ["sanitized_flux_dev.safetensors"]
+    },
+    {
+      "id": 2,
+      "type": "CLIPTextEncode",
+      "pos": [360, 20],
+      "size": [320, 140],
+      "widgets_values": ["a translucent canopy over an empty walkway"]
+    },
+    {
+      "id": 3,
+      "type": "CLIPTextEncode",
+      "pos": [360, 190],
+      "size": [320, 140],
+      "widgets_values": ["letters, signature"]
+    },
+    {
+      "id": 4,
+      "type": "EmptyLatentImage",
+      "pos": [20, 180],
+      "size": [300, 106],
+      "widgets_values": [1216, 832, 1]
+    },
+    {
+      "id": 5,
+      "type": "LoraLoader",
+      "pos": [20, 330],
+      "size": [300, 126],
+      "widgets_values": ["sanitized_canopy_lora.safetensors", 0.6, 0.55]
+    },
+    {
+      "id": 6,
+      "type": "KSampler",
+      "pos": [720, 40],
+      "size": [320, 262],
+      "widgets_values": [97531, "fixed", 20, 3.5, "euler", "simple", 1.0]
+    },
+    {
+      "id": 7,
+      "type": "UpscaleModelLoader",
+      "pos": [720, 340],
+      "size": [300, 80],
+      "widgets_values": ["4x-SanitizedSharp"]
+    },
+    {
+      "id": 8,
+      "type": "SanitizedWorkflowExtension",
+      "pos": [1080, 340],
+      "size": [300, 80],
+      "widgets_values": ["retain-me", 0.25]
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "frontendVersion": "1.30.0",
+    "sanitized": true
+  }
+}

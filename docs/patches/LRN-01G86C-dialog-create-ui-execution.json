@@ -1,0 +1,24 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "c693d4d1c601af45c6b61ec5314b4396b7c4d3c83800759bedb81eb52473e1b8",
+  "runner": ".tmp/lrn-g86c-dialog-create/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-g86c-dialog-create/final-validation-20261102T131658Z/captures/light-tag-create-dialog/00_ready.png": "56c380c659e2358c7c172b9d3ac747b58aa3505aaa6cad670c3976776a9cce24",
+    ".tmp/lrn-g86c-dialog-create/final-validation-20261102T131658Z/captures/dark-tag-create-dialog/00_ready.png": "f30aacb5d7ec2553df0b1f7703775c339d1524270502642f152c231bc503eb90",
+    ".tmp/lrn-g86c-dialog-create/final-validation-20261102T131658Z/captures/light-tag-create-dialog/01_returned_pending_source.png": "e183756752054b60c786f139992840e2f32881cf3fa7b5ba810307c9e72c0fe7",
+    ".tmp/lrn-g86c-dialog-create/final-validation-20261102T131658Z/captures/dark-tag-create-dialog/01_returned_pending_source.png": "eefb9d1964f9c41550e5f48a29a579d6b593edc5bb334f3bc9d513c8419b2779"
+  },
+  "result_pins": {
+    ".tmp/lrn-g86c-dialog-create/final-validation-20261102T131554Z/junit.xml": "4b0a538f36ccd62b94aa9d144d3c66a3b68b134166c5aed32dbabfae83f30ae0",
+    ".tmp/lrn-g86c-dialog-create/final-validation-20261102T131658Z/junit.xml": "d20bf2813a0a9fbc564b05762e6db1b88ea61e606861bae66c8fa3a861e791f7"
+  },
+  "tests": [
+    "tests/test_learning_tag_create_dialog_ui.py::test_original_create_entry_modal_delivery_and_source_draft"
+  ],
+  "runs": [
+    ".tmp/lrn-g86c-dialog-create/final-validation-20261102T131554Z/run.json",
+    ".tmp/lrn-g86c-dialog-create/final-validation-20261102T131658Z/run.json"
+  ],
+  "reuse": "Two distinct final modal/source cases. Initial adapter failure retained; only failed themes rerun. No repeated prior passing campaigns."
+}

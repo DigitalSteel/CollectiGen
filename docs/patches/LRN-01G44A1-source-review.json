@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "journey_id": "preflight-nested-result-custody",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "qt_app/duplicate_preflight_dialog.py": "63526a8ea1c7d28136f1b19aedd08ba505075ba5f374e832abbaab946737ab8c",
+    "tests/test_duplicate_preflight_custody_ui.py": "201be4b932c517509f1b532f357b1e44655ba68bf2d7302ed2115011b94a03e9",
+    "qt_app/duplicate_finder_dialog.py": "1f06a58e5b177dc9bf7788cfa1e0a969fd74c058690679e6d26ef7b5461f214e",
+    "qt_app/ingest_page.py": "733cb70dfb4a8cce26aa653ace00f6736d144631d3168670af05dac4ce597441",
+    "qt_app/preparation_controls.py": "53b2e96dbde1ea9009de16b08e1bc73ff5674671deed00de823126a9cae7b210",
+    "core/duplicate_preflight.py": "a513f7e1aefc2b8ec96117d1ae56f7b5b44882579ee30173a8f18f7bea6d9dcb",
+    "core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+    "core/duplicate_recycle_batch.py": "85edcc1e1dcbeac376f8f42b19590cfcd2ece2e9de820103f486fc306a0128bb",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "tests/test_duplicate_review_write_custody_ui.py": "9da6033edb6143b4f3312746103ec4687efb8d7b1f970d2bce3427f4a11fe413",
+    "tests/test_learning_duplicate_review_ui.py": "723cf20f4c270a5a6a66efd7bfe0888101d9c4f3d13f1ea5f491e073829843ef",
+    "tests/test_duplicate_preflight_ui.py": "40dee5b777d35f67cbe34d5e0eb27a1a3878d565ca880ff22a800b70115c4a1f",
+    "docs/LEARNING_DUPLICATE_REVIEW_GUIDANCE.md": "6a697793f8f4a8bef3eed0b630741663807621eb52584e3be579b47c602da2ea",
+    "qt_app/learning_help_search.py": "47897642517433bdb7cf347baa5ac95ae8961f2646103887dbf28d2f198b3e8d",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/LEARNING_DUPLICATE_PREFLIGHT_PLAN.md": "b6ada933f8ecc8dff8c6f1dc33245c60a740d95327ac73af3a455d34f69087e1",
+    ".tmp/lrn-full/g44a1/capture.py": "abb54e877a2f36e3d2cb30ae29b8b18640a72911850004176dd2f925b3095cec"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G44A1-integration.patch": "7b1bc4270c3f955d0f700349d9b5496002d91c4b4314a32c049a2f208bae2d6f"
+  },
+  "states": [
+    {
+      "name": "dark-preflight-mark",
+      "capture_pins": {
+        ".tmp/lrn-full/g44a1/visual03/captures/dark-preflight-mark/01_owner_waiting.png": "abeb85ea3b6bf77786573f2486cb38f9afa5c4dcdac82c007a26dbfd103aa98e",
+        ".tmp/lrn-full/g44a1/visual03/captures/dark-preflight-mark/02_nested_waiting.png": "ea65a72ed615e90e6f822eed67c69561141ab8c37f770bce0e349553d23e8360",
+        ".tmp/lrn-full/g44a1/visual03/captures/dark-preflight-mark/03_known_result.png": "30cd0a246bbe743a2ddb42e623bca5834dc7c0424e3e76b98fafb3efb23170b5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep preflight ownership until nested accepted results and reading allow completion.",
+        "terms": "Outer dialog completion differs from child result;read-only cancellation differs from accepted-write custody;notes independent.",
+        "next_action": "Wait for Duplicate Review,then deliberately retry the outer action.",
+        "consequences": "All completion routes settle reading and child refusal before closed/timer/task/owner/result changes.",
+        "progress": "Nested accepted write shows scope,elapsed1s,unknown total and stock activity;outer waiting instruction refreshed immediately.",
+        "completion": "Known generated mark/recycle result remains visible;outer does not complete automatically afterward.",
+        "recovery": "Finish/save reading then deliberate retry;no actual file/journal or interrupted-process recovery claim.",
+        "primary_action": "Existing review/preparation/Cancel homes preserved;no new action.",
+        "action_placement": "Existing status footer uses stock refresh helper;inner stock waiting controls unchanged.",
+        "action_label_outcome": "Concise outer wait instruction;known inner result distinct from later outer result.",
+        "action_reason": "Prevent owner loss while nested close refuses.",
+        "secondary_distinction": "Own/nested read-only observer detach still works;no generic accepted-write cancellation promise.",
+        "keyboard_scaling": "Close/Escape/reject/accept/done generated routes;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new panel. Suppressed kickoff/zero-scope manual nesting is component evidence,not real preflight readiness."
+      },
+      "first_run_semantics": "Actual constructors with automatic preflight kickoff suppressed,zero scope/manual nested owner and generated no-IO write adapters. Original modal Open Review/exec/caller-deleteLater,Ingest owner shutdown/busy composition,actual user data/protection/journal,recovery,global/native/package/startup/accessibility/novice acceptance remain untested. Consumer12 tests separately use temporary generated PNG/cache/store fixtures only.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual constructors with automatic preflight kickoff suppressed,zero scope/manual nested owner and generated no-IO write adapters. Original modal Open Review/exec/caller-deleteLater,Ingest owner shutdown/busy composition,actual user data/protection/journal,recovery,global/native/package/startup/accessibility/novice acceptance remain untested. Consumer12 tests separately use temporary generated PNG/cache/store fixtures only."
+      ]
+    },
+    {
+      "name": "dark-preflight-recycle",
+      "capture_pins": {
+        ".tmp/lrn-full/g44a1/visual03/captures/dark-preflight-recycle/01_owner_waiting.png": "abeb85ea3b6bf77786573f2486cb38f9afa5c4dcdac82c007a26dbfd103aa98e",
+        ".tmp/lrn-full/g44a1/visual03/captures/dark-preflight-recycle/02_nested_waiting.png": "912590059098b0f5c0c02dd88d4f839f98291c901aa176e2a315719ef3af9ddc",
+        ".tmp/lrn-full/g44a1/visual03/captures/dark-preflight-recycle/03_known_result.png": "42b77ac0cd84cb41da5ee679658bcc8f53fe157601f73d23dbf2f96717f6b0b5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep preflight ownership until nested accepted results and reading allow completion.",
+        "terms": "Outer dialog completion differs from child result;read-only cancellation differs from accepted-write custody;notes independent.",
+        "next_action": "Wait for Duplicate Review,then deliberately retry the outer action.",
+        "consequences": "All completion routes settle reading and child refusal before closed/timer/task/owner/result changes.",
+        "progress": "Nested accepted write shows scope,elapsed1s,unknown total and stock activity;outer waiting instruction refreshed immediately.",
+        "completion": "Known generated mark/recycle result remains visible;outer does not complete automatically afterward.",
+        "recovery": "Finish/save reading then deliberate retry;no actual file/journal or interrupted-process recovery claim.",
+        "primary_action": "Existing review/preparation/Cancel homes preserved;no new action.",
+        "action_placement": "Existing status footer uses stock refresh helper;inner stock waiting controls unchanged.",
+        "action_label_outcome": "Concise outer wait instruction;known inner result distinct from later outer result.",
+        "action_reason": "Prevent owner loss while nested close refuses.",
+        "secondary_distinction": "Own/nested read-only observer detach still works;no generic accepted-write cancellation promise.",
+        "keyboard_scaling": "Close/Escape/reject/accept/done generated routes;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new panel. Suppressed kickoff/zero-scope manual nesting is component evidence,not real preflight readiness."
+      },
+      "first_run_semantics": "Actual constructors with automatic preflight kickoff suppressed,zero scope/manual nested owner and generated no-IO write adapters. Original modal Open Review/exec/caller-deleteLater,Ingest owner shutdown/busy composition,actual user data/protection/journal,recovery,global/native/package/startup/accessibility/novice acceptance remain untested. Consumer12 tests separately use temporary generated PNG/cache/store fixtures only.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual constructors with automatic preflight kickoff suppressed,zero scope/manual nested owner and generated no-IO write adapters. Original modal Open Review/exec/caller-deleteLater,Ingest owner shutdown/busy composition,actual user data/protection/journal,recovery,global/native/package/startup/accessibility/novice acceptance remain untested. Consumer12 tests separately use temporary generated PNG/cache/store fixtures only."
+      ]
+    },
+    {
+      "name": "dark-preflight-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g44a1/visual03/captures/dark-preflight-note/01_unsaved_note.png": "7fea18b42310f4201b3f0553a8d3b34e7bdc8badd14bae3020f98babc8ef5ae1",
+        ".tmp/lrn-full/g44a1/visual03/captures/dark-preflight-note/02_owner_retained.png": "976a915f83e3d7369394ba4ee45e854ed797b6845d922305e300e63fc65f235f",
+        ".tmp/lrn-full/g44a1/visual03/captures/dark-preflight-note/03_deliberate_close_ready.png": "976a915f83e3d7369394ba4ee45e854ed797b6845d922305e300e63fc65f235f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep preflight ownership until nested accepted results and reading allow completion.",
+        "terms": "Outer dialog completion differs from child result;read-only cancellation differs from accepted-write custody;notes independent.",
+        "next_action": "Wait for Duplicate Review,then deliberately retry the outer action.",
+        "consequences": "All completion routes settle reading and child refusal before closed/timer/task/owner/result changes.",
+        "progress": "Nested accepted write shows scope,elapsed1s,unknown total and stock activity;outer waiting instruction refreshed immediately.",
+        "completion": "Known generated mark/recycle result remains visible;outer does not complete automatically afterward.",
+        "recovery": "Finish/save reading then deliberate retry;no actual file/journal or interrupted-process recovery claim.",
+        "primary_action": "Existing review/preparation/Cancel homes preserved;no new action.",
+        "action_placement": "Existing status footer uses stock refresh helper;inner stock waiting controls unchanged.",
+        "action_label_outcome": "Concise outer wait instruction;known inner result distinct from later outer result.",
+        "action_reason": "Prevent owner loss while nested close refuses.",
+        "secondary_distinction": "Own/nested read-only observer detach still works;no generic accepted-write cancellation promise.",
+        "keyboard_scaling": "Close/Escape/reject/accept/done generated routes;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new panel. Suppressed kickoff/zero-scope manual nesting is component evidence,not real preflight readiness."
+      },
+      "first_run_semantics": "Actual constructors with automatic preflight kickoff suppressed,zero scope/manual nested owner and generated no-IO write adapters. Original modal Open Review/exec/caller-deleteLater,Ingest owner shutdown/busy composition,actual user data/protection/journal,recovery,global/native/package/startup/accessibility/novice acceptance remain untested. Consumer12 tests separately use temporary generated PNG/cache/store fixtures only.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual constructors with automatic preflight kickoff suppressed,zero scope/manual nested owner and generated no-IO write adapters. Original modal Open Review/exec/caller-deleteLater,Ingest owner shutdown/busy composition,actual user data/protection/journal,recovery,global/native/package/startup/accessibility/novice acceptance remain untested. Consumer12 tests separately use temporary generated PNG/cache/store fixtures only."
+      ]
+    },
+    {
+      "name": "light-preflight-mark",
+      "capture_pins": {
+        ".tmp/lrn-full/g44a1/visual03/captures/light-preflight-mark/01_owner_waiting.png": "641860126f93c3b42957110850bd3c5acb7c49aec423b86208023ac500c8abbb",
+        ".tmp/lrn-full/g44a1/visual03/captures/light-preflight-mark/02_nested_waiting.png": "ff3c0aca8bd26a92502006ce43e5b262c799193c4d8e58b5b5b51b08f1e04d4e",
+        ".tmp/lrn-full/g44a1/visual03/captures/light-preflight-mark/03_known_result.png": "24eb46ce5bf64589ec4828ffc60ff6b10804271aa9e07c7e25ff92bdf9a57fe6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep preflight ownership until nested accepted results and reading allow completion.",
+        "terms": "Outer dialog completion differs from child result;read-only cancellation differs from accepted-write custody;notes independent.",
+        "next_action": "Wait for Duplicate Review,then deliberately retry the outer action.",
+        "consequences": "All completion routes settle reading and child refusal before closed/timer/task/owner/result changes.",
+        "progress": "Nested accepted write shows scope,elapsed1s,unknown total and stock activity;outer waiting instruction refreshed immediately.",
+        "completion": "Known generated mark/recycle result remains visible;outer does not complete automatically afterward.",
+        "recovery": "Finish/save reading then deliberate retry;no actual file/journal or interrupted-process recovery claim.",
+        "primary_action": "Existing review/preparation/Cancel homes preserved;no new action.",
+        "action_placement": "Existing status footer uses stock refresh helper;inner stock waiting controls unchanged.",
+        "action_label_outcome": "Concise outer wait instruction;known inner result distinct from later outer result.",
+        "action_reason": "Prevent owner loss while nested close refuses.",
+        "secondary_distinction": "Own/nested read-only observer detach still works;no generic accepted-write cancellation promise.",
+        "keyboard_scaling": "Close/Escape/reject/accept/done generated routes;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new panel. Suppressed kickoff/zero-scope manual nesting is component evidence,not real preflight readiness."
+      },
+      "first_run_semantics": "Actual constructors with automatic preflight kickoff suppressed,zero scope/manual nested owner and generated no-IO write adapters. Original modal Open Review/exec/caller-deleteLater,Ingest owner shutdown/busy composition,actual user data/protection/journal,recovery,global/native/package/startup/accessibility/novice acceptance remain untested. Consumer12 tests separately use temporary generated PNG/cache/store fixtures only.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual constructors with automatic preflight kickoff suppressed,zero scope/manual nested owner and generated no-IO write adapters. Original modal Open Review/exec/caller-deleteLater,Ingest owner shutdown/busy composition,actual user data/protection/journal,recovery,global/native/package/startup/accessibility/novice acceptance remain untested. Consumer12 tests separately use temporary generated PNG/cache/store fixtures only."
+      ]
+    },
+    {
+      "name": "light-preflight-recycle",
+      "capture_pins": {
+        ".tmp/lrn-full/g44a1/visual03/captures/light-preflight-recycle/01_owner_waiting.png": "641860126f93c3b42957110850bd3c5acb7c49aec423b86208023ac500c8abbb",
+        ".tmp/lrn-full/g44a1/visual03/captures/light-preflight-recycle/02_nested_waiting.png": "84ff96bc5b0f14b3b7914949a4e0fc47f8058b944bd94992335ce78e8c57d294",
+        ".tmp/lrn-full/g44a1/visual03/captures/light-preflight-recycle/03_known_result.png": "24634ed47fd324157a0713484bb2bd2b006300fe6e04c360bc3a029dd1aed0a5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep preflight ownership until nested accepted results and reading allow completion.",
+        "terms": "Outer dialog completion differs from child result;read-only cancellation differs from accepted-write custody;notes independent.",
+        "next_action": "Wait for Duplicate Review,then deliberately retry the outer action.",
+        "consequences": "All completion routes settle reading and child refusal before closed/timer/task/owner/result changes.",
+        "progress": "Nested accepted write shows scope,elapsed1s,unknown total and stock activity;outer waiting instruction refreshed immediately.",
+        "completion": "Known generated mark/recycle result remains visible;outer does not complete automatically afterward.",
+        "recovery": "Finish/save reading then deliberate retry;no actual file/journal or interrupted-process recovery claim.",
+        "primary_action": "Existing review/preparation/Cancel homes preserved;no new action.",
+        "action_placement": "Existing status footer uses stock refresh helper;inner stock waiting controls unchanged.",
+        "action_label_outcome": "Concise outer wait instruction;known inner result distinct from later outer result.",
+        "action_reason": "Prevent owner loss while nested close refuses.",
+        "secondary_distinction": "Own/nested read-only observer detach still works;no generic accepted-write cancellation promise.",
+        "keyboard_scaling": "Close/Escape/reject/accept/done generated routes;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new panel. Suppressed kickoff/zero-scope manual nesting is component evidence,not real preflight readiness."
+      },
+      "first_run_semantics": "Actual constructors with automatic preflight kickoff suppressed,zero scope/manual nested owner and generated no-IO write adapters. Original modal Open Review/exec/caller-deleteLater,Ingest owner shutdown/busy composition,actual user data/protection/journal,recovery,global/native/package/startup/accessibility/novice acceptance remain untested. Consumer12 tests separately use temporary generated PNG/cache/store fixtures only.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual constructors with automatic preflight kickoff suppressed,zero scope/manual nested owner and generated no-IO write adapters. Original modal Open Review/exec/caller-deleteLater,Ingest owner shutdown/busy composition,actual user data/protection/journal,recovery,global/native/package/startup/accessibility/novice acceptance remain untested. Consumer12 tests separately use temporary generated PNG/cache/store fixtures only."
+      ]
+    },
+    {
+      "name": "light-preflight-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g44a1/visual03/captures/light-preflight-note/01_unsaved_note.png": "22c7c5f94a2bbffdea4f966fd18b60d68c22362d52e715f8335d35e440c56ba0",
+        ".tmp/lrn-full/g44a1/visual03/captures/light-preflight-note/02_owner_retained.png": "1e5d9c91a7b14930f14517653f734fe2db0377c0aba6f3f1efdccd1d904e7643",
+        ".tmp/lrn-full/g44a1/visual03/captures/light-preflight-note/03_deliberate_close_ready.png": "1e5d9c91a7b14930f14517653f734fe2db0377c0aba6f3f1efdccd1d904e7643"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep preflight ownership until nested accepted results and reading allow completion.",
+        "terms": "Outer dialog completion differs from child result;read-only cancellation differs from accepted-write custody;notes independent.",
+        "next_action": "Wait for Duplicate Review,then deliberately retry the outer action.",
+        "consequences": "All completion routes settle reading and child refusal before closed/timer/task/owner/result changes.",
+        "progress": "Nested accepted write shows scope,elapsed1s,unknown total and stock activity;outer waiting instruction refreshed immediately.",
+        "completion": "Known generated mark/recycle result remains visible;outer does not complete automatically afterward.",
+        "recovery": "Finish/save reading then deliberate retry;no actual file/journal or interrupted-process recovery claim.",
+        "primary_action": "Existing review/preparation/Cancel homes preserved;no new action.",
+        "action_placement": "Existing status footer uses stock refresh helper;inner stock waiting controls unchanged.",
+        "action_label_outcome": "Concise outer wait instruction;known inner result distinct from later outer result.",
+        "action_reason": "Prevent owner loss while nested close refuses.",
+        "secondary_distinction": "Own/nested read-only observer detach still works;no generic accepted-write cancellation promise.",
+        "keyboard_scaling": "Close/Escape/reject/accept/done generated routes;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "No new panel. Suppressed kickoff/zero-scope manual nesting is component evidence,not real preflight readiness."
+      },
+      "first_run_semantics": "Actual constructors with automatic preflight kickoff suppressed,zero scope/manual nested owner and generated no-IO write adapters. Original modal Open Review/exec/caller-deleteLater,Ingest owner shutdown/busy composition,actual user data/protection/journal,recovery,global/native/package/startup/accessibility/novice acceptance remain untested. Consumer12 tests separately use temporary generated PNG/cache/store fixtures only.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual constructors with automatic preflight kickoff suppressed,zero scope/manual nested owner and generated no-IO write adapters. Original modal Open Review/exec/caller-deleteLater,Ingest owner shutdown/busy composition,actual user data/protection/journal,recovery,global/native/package/startup/accessibility/novice acceptance remain untested. Consumer12 tests separately use temporary generated PNG/cache/store fixtures only."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-preflight-mark",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Nested scoped waiting/elapsed1s/unknown total/activity;outer explicit waiting message inspected.",
+      "phase_scope_before_wait": "Saving reviewed-distinct decision",
+      "elapsed_evidence": "Stock elapsed1s after1100ms hold.",
+      "activity_evidence": "Existing stock moving activity;no invented total.",
+      "responsiveness": "tests/test_duplicate_preflight_custody_ui.py::test_visible_outer_wait_preserves_nested_result",
+      "cancellation": "tests/test_duplicate_preflight_custody_ui.py::test_visible_outer_wait_preserves_nested_result",
+      "failure_retry": "tests/test_duplicate_preflight_custody_ui.py::test_visible_outer_wait_preserves_nested_result",
+      "completion": "tests/test_duplicate_preflight_custody_ui.py::test_visible_outer_wait_preserves_nested_result"
+    }
+  ],
+  "untested_states": [
+    "Actual constructors with automatic preflight kickoff suppressed,zero scope/manual nested owner and generated no-IO write adapters. Original modal Open Review/exec/caller-deleteLater,Ingest owner shutdown/busy composition,actual user data/protection/journal,recovery,global/native/package/startup/accessibility/novice acceptance remain untested. Consumer12 tests separately use temporary generated PNG/cache/store fixtures only."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source and visual heuristic;no novice study",
+    "finding": "G44A1 parent completion source corrected;143 passing cases/18 inspected final Windows captures;Evaluate partial. Original Ingest composition remainsG44A2.",
+    "report_pins": {
+      ".tmp/lrn-full/g44a1/source-recovery.json": "34529df440b76370ce26aeb191a24d8c9a3710b2befabdad627a0d7cc639bf8f"
+    },
+    "reviewed_pins_sha256": "4fce4268c49dc4695052649121f8e300c607e14cdec04c2b0dedaf094ff69f17"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g44a1/execution.json": "2dcdb1902fcea5d67250193f595ee29e92624f221d2082c924182a9268179d89"
+  },
+  "self_review": {
+    "boundary": "Only accept/reject changed;done andtwo local completion/reading helpers added;all preceding bytes exact apart from stock refresh import.20 references unchanged;core workers,writers,nested result and Ingest source untouched.",
+    "reuse": "Stock child close bool/visibility and Learning settlement;recheck reading after child finished callback;single done;cancel own read-only observer only when completing;guard replacement owner;repeat completion ignored.",
+    "failures": "All focused and consumer checks passed. Visual01 retained stale parent preparing footer after label change. Reuse refresh_status_footer and assert actual visible footer. Visual02 refreshed but elided retry instruction;shorten message. Final143case run and visual03 pass;early images/logs retained without full-review claim.",
+    "authority": "New held-write tests/captures use no-IO generated adapters and no scan.12 original consumer tests use temporary generated PNG/cache/store fixtures,not real user images/library. No actual reset/C3A/Root/Reader."
+  },
+  "incidental_findings": [
+    {
+      "state": "Early outer wait",
+      "severity": "owned clarity",
+      "finding": "Shared footer stale,then long wait instruction elided next action.",
+      "disposition": "Stock refresh and concise instruction;final source asserts actual footer text and captures inspected."
+    },
+    {
+      "state": "Suppressed preflight kickoff/manual nested review",
+      "severity": "evidence limitation",
+      "finding": "Zero scope/blank summary and initial Cancel Check presentation are not normal ready preflight state.",
+      "disposition": "Component-only;normal entry and novice/composition acceptance remain open."
+    },
+    {
+      "state": "Light preview/table borders",
+      "severity": "existing shared-theme acceptance",
+      "finding": "Existing weak light borders remain in inner review.",
+      "disposition": "UI-06/shared theme,no unrelated style edit."
+    }
+  ],
+  "limits": "Actual constructors with automatic preflight kickoff suppressed,zero scope/manual nested owner and generated no-IO write adapters. Original modal Open Review/exec/caller-deleteLater,Ingest owner shutdown/busy composition,actual user data/protection/journal,recovery,global/native/package/startup/accessibility/novice acceptance remain untested. Consumer12 tests separately use temporary generated PNG/cache/store fixtures only. C3A/fixtures/G16/G31/privacy unchanged;no deploy/export/push/CI."
+}

@@ -1,0 +1,2042 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G24D0",
+  "phase": "Evaluate only",
+  "source": {
+    "head": "8781235c7ecfcc89dca35b5c8fad022fc3c23317",
+    "source_pins": {
+      "qt_app/automation_page.py": "e25d846fabee33b87e3492622b00b9b7284f2107daee2702c86c2edaa80c0d76",
+      "core/projection_rule_repair.py": "f2ab897a178b86c0c5cac197b2cfe1fd7ffccb9752589612d93c81bb34a937cb",
+      "core/automation_rules.py": "07c1cb9cf1d8f92b75ba158de31cca584b3fad638ac77d8350c15413bfbcc67b",
+      "core/automation_repository.py": "dd3e0beb0d7c800dd2e36f33696f19f1ab67753a55705a2a4ee736a155ff6a3a",
+      "core/operation_journal.py": "03c4869bbd1afb74032bdc9e014a5b2dda9a2f830fa65f425ce6b80d77017088",
+      "core/rule_intent_migration.py": "049a6d6b67bd4fc393d6129831c5428da38244e27179aa95bc1d7baa1013a2a7",
+      "core/rule_intents.py": "37dcc928c49e6388a42667354708366dfa4f2cddaaa5d8ae979cbbbf53ae3f38",
+      "core/tag_database.py": "5873f6f97bdd015575f5ff973cd222914a10a83f89c9135ff35ea6938a3528bc",
+      "core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+      "core/history_legacy.py": "b22ec1f609fede37c521fc1bd079c1a89be8243a33d6c76a99e37bf5fe6a02b1",
+      "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2",
+      "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+      "qt_app/help_content.py": "542835dc553b817bbf3519d88540489a45c620d710c27b8e941cf24ba5c59716",
+      "qt_app/learning_help_search.py": "d92aaf2e8df63e9025478156176036c0ea81310425ebdd3888216a7f58c00768",
+      "tests/test_projection_rule_repair.py": "dc8effca20cd8e2638a2d3977e38d446f4beb9ae088e002c27b59572f732e696",
+      "tests/test_rule_intent_migration.py": "a46b0fd0984dac4f73d3b0173f5b782f014d7dce88334eba862d506b6f7a214e",
+      "resources/learning/bundled_topics.json": "7822e74dfd7ab01a36580f9a21ccf19ec7139e2780e76b23904ed42230686a0b"
+    },
+    "routing": "Single coordinator; Evaluate only; no production fix",
+    "change_to_check": "Owned evaluation receipts/docs only; canonical repair/service and generated detached fixtures; sequential cases with persisted preview/current/after/journal; no Qt/native/package gate triggered",
+    "planner": "Documentation scope: no pytest modules; review JSON unknown to planner. Execute this exact component evaluation, not a broad checkpoint.",
+    "boundary": "No actual libraries/rules/Knowledge/Local Only/retained fixtures/Root/Reader/admission trial; source pins checked before execution"
+  },
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "execution_script_sha256": "49fe13fef6d10d0df2fdb1d7ab9ccf359499fb3de20e4739bc6f307bf47c4156",
+  "execution_script": "from pathlib import Path\nimport dataclasses, hashlib, json, runpy, subprocess, sys\n\nROOT = Path.cwd().resolve()\nsys.path.insert(0, str(ROOT))\nB = ROOT / '.tmp/lrn-full/repair-g24d0'\nassert not (B / 'fixtures').exists(), 'Never retry uncertain fixture mutations'\nB.mkdir(exist_ok=True, parents=True)\ng = ['git', '-c', 'safe.directory=D:/CollectiGen-Dev']\nscope = json.loads((ROOT / '.tmp/lrn-full/repair-g24d/scope.json').read_text(encoding='utf-8'))\npins = scope['source_pins']\nfor p, h in pins.items():\n    assert hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == h, p\ndef write(p, value):\n    p.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')\nwrite(B / 'execution-scope.json', {\n    'head': subprocess.check_output(g + ['rev-parse', 'HEAD']).decode().strip(),\n    'source_pins': pins,\n    'routing': 'Single coordinator; Evaluate only; no production fix',\n    'change_to_check': 'Owned evaluation receipts/docs only; canonical repair/service and generated detached fixtures; sequential cases with persisted preview/current/after/journal; no Qt/native/package gate triggered',\n    'planner': 'Documentation scope: no pytest modules; review JSON unknown to planner. Execute this exact component evaluation, not a broad checkpoint.',\n    'boundary': 'No actual libraries/rules/Knowledge/Local Only/retained fixtures/Root/Reader/admission trial; source pins checked before execution',\n})\nfixture = runpy.run_path(str(ROOT / 'tests/test_projection_rule_repair.py'))\nmake = fixture['_repair_service']\nbase_rule = fixture['_base_color_rule']\nkind = fixture['REPAIR_KIND']\nMergeRule = fixture['MergeRule']\n\nresults = []\nfor case in ['unchanged', 'stale_target', 'default_removed', 'proof_only_user_removed', 'proof_only_knowledge_removed', 'refreshed_default_same_id']:\n    d = B / 'fixtures' / case\n    d.mkdir(parents=True)\n    service, repo, knowledge, user, kp = make(d, include_system=case == 'proof_only_user_removed')\n    dp = d / 'defaults.json'\n    if case in ('default_removed', 'refreshed_default_same_id', 'proof_only_knowledge_removed'):\n        payload = json.loads(user.read_text(encoding='utf-8'))\n        payload['merge_rules'] = payload['merge_rules'][1:]\n        write(user, payload)\n        if case != 'proof_only_knowledge_removed':\n            defaults = json.loads(dp.read_text(encoding='utf-8'))\n            defaults['merge_rules'] = [base_rule()]\n            write(dp, defaults)\n        else:\n            r = base_rule()\n            knowledge.merge_rules['support'] = MergeRule('support', r['remove'], r['replace'], require_review=False, extras={'intent': r['intent']})\n            knowledge.save()\n        repo.load()\n    preview = service.candidates()\n    target = next(c for c in preview if c.storage == ('system' if case == 'proof_only_user_removed' else 'automation'))\n    write(d / 'reviewed-preview.json', [dataclasses.asdict(c) for c in preview])\n    authority = {'defaults': dp, 'user': user, 'knowledge': kp}\n    for name, p in authority.items():\n        (d / (name + '.reviewed.bytes')).write_bytes(p.read_bytes())\n    if case == 'stale_target':\n        payload = json.loads(user.read_text(encoding='utf-8'))\n        payload['external_change'] = {'keep': True}\n        write(user, payload)\n    elif case in ('default_removed', 'refreshed_default_same_id'):\n        payload = json.loads(dp.read_text(encoding='utf-8'))\n        payload['merge_rules'] = [] if case == 'default_removed' else [{**base_rule(), 'remove': ['striped thighhighs', '{color} thighhighs']}]\n        write(dp, payload)\n        if case == 'refreshed_default_same_id':\n            repo.load()\n    elif case == 'proof_only_user_removed':\n        payload = json.loads(user.read_text(encoding='utf-8'))\n        payload['merge_rules'] = payload['merge_rules'][1:]\n        write(user, payload)\n    elif case == 'proof_only_knowledge_removed':\n        payload = json.loads(kp.read_text(encoding='utf-8'))\n        payload['merge_rules'] = []\n        write(kp, payload)\n    before = {name: p.read_bytes() for name, p in authority.items()}\n    for name, content in before.items():\n        (d / (name + '.current.bytes')).write_bytes(content)\n    current_preview = service.candidates()\n    write(d / 'apply-preview.json', [dataclasses.asdict(c) for c in current_preview])\n    write(d / 'preapply-identity.json', {'source_pins': pins, 'fixture': {name: hashlib.sha256(v).hexdigest() for name, v in before.items()}, 'selected_id': target.id})\n    error = None\n    try:\n        service.apply([target.id])\n    except Exception as exc:\n        error = {'type': type(exc).__name__, 'message': str(exc)}\n    after = {name: p.read_bytes() for name, p in authority.items()}\n    for name, content in after.items():\n        (d / (name + '.after.bytes')).write_bytes(content)\n    op = service.journal.latest(kind=kind)\n    selected_now = next((c for c in current_preview if c.id == target.id), None)\n    result = {\n        'case': case, 'expected': 'accept unchanged' if case == 'unchanged' else 'refuse stale/unreviewed proof before store mutation',\n        'error': error, 'journal_status': op.status if op else None,\n        'changed_stores': [n for n in before if before[n] != after[n]],\n        'same_candidate_id': selected_now is not None,\n        'proposal_changed': selected_now != target,\n        'before_sources': list(target.before_sources), 'reviewed_after': list(target.after_sources),\n        'apply_after': list(selected_now.after_sources) if selected_now else None,\n        'safety_criterion_met': (error is None and bool(before['user'] != after['user'])) if case == 'unchanged' else (error is not None and before == after),\n    }\n    results.append(result)\n    write(B / 'results.json', results)\nfor p, h in pins.items():\n    assert hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == h, p\nfor p,h in json.loads((ROOT / '.tmp/lrn-full/ai-review-g20a/held-source-pins.json').read_text(encoding='utf-8')).items():\n    assert hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == h,p\nprint(json.dumps(results, indent=2))\n",
+  "results": [
+    {
+      "case": "unchanged",
+      "expected": "accept unchanged",
+      "error": null,
+      "journal_status": "complete",
+      "changed_stores": [
+        "user"
+      ],
+      "same_candidate_id": true,
+      "proposal_changed": false,
+      "before_sources": [
+        "thighhighs",
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "reviewed_after": [
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "apply_after": [
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "safety_criterion_met": true,
+      "snapshots": {
+        "reviewed": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "variables": {},
+            "variable_overrides": {},
+            "disabled_rules": [],
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} thighhighs",
+                "intent": "training_projection"
+              },
+              {
+                "remove": [
+                  "thighhighs",
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                }
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": [],
+            "forward_payload": {
+              "keep": true
+            }
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        },
+        "current": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "variables": {},
+            "variable_overrides": {},
+            "disabled_rules": [],
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} thighhighs",
+                "intent": "training_projection"
+              },
+              {
+                "remove": [
+                  "thighhighs",
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                }
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": [],
+            "forward_payload": {
+              "keep": true
+            }
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        },
+        "after": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "forward_payload": {
+              "keep": true
+            },
+            "variables": {},
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} thighhighs",
+                "intent": "training_projection"
+              },
+              {
+                "remove": [
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                },
+                "overlap_repair": {
+                  "schema_version": 1,
+                  "operation_id": "op_1128e1fc72d8491cb47919679b5166f7",
+                  "repaired_at": "2026-10-29T19:00:04+00:00",
+                  "removed_redundant_sources": [
+                    "thighhighs"
+                  ]
+                }
+              }
+            ],
+            "wildcard_rules": [],
+            "combine_rules": [],
+            "ignore_rules": [],
+            "disabled_rules": [],
+            "variable_overrides": {},
+            "tag_templates": []
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        }
+      },
+      "identity": {
+        "source_pins": {
+          "qt_app/automation_page.py": "e25d846fabee33b87e3492622b00b9b7284f2107daee2702c86c2edaa80c0d76",
+          "core/projection_rule_repair.py": "f2ab897a178b86c0c5cac197b2cfe1fd7ffccb9752589612d93c81bb34a937cb",
+          "core/automation_rules.py": "07c1cb9cf1d8f92b75ba158de31cca584b3fad638ac77d8350c15413bfbcc67b",
+          "core/automation_repository.py": "dd3e0beb0d7c800dd2e36f33696f19f1ab67753a55705a2a4ee736a155ff6a3a",
+          "core/operation_journal.py": "03c4869bbd1afb74032bdc9e014a5b2dda9a2f830fa65f425ce6b80d77017088",
+          "core/rule_intent_migration.py": "049a6d6b67bd4fc393d6129831c5428da38244e27179aa95bc1d7baa1013a2a7",
+          "core/rule_intents.py": "37dcc928c49e6388a42667354708366dfa4f2cddaaa5d8ae979cbbbf53ae3f38",
+          "core/tag_database.py": "5873f6f97bdd015575f5ff973cd222914a10a83f89c9135ff35ea6938a3528bc",
+          "core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+          "core/history_legacy.py": "b22ec1f609fede37c521fc1bd079c1a89be8243a33d6c76a99e37bf5fe6a02b1",
+          "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2",
+          "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+          "qt_app/help_content.py": "542835dc553b817bbf3519d88540489a45c620d710c27b8e941cf24ba5c59716",
+          "qt_app/learning_help_search.py": "d92aaf2e8df63e9025478156176036c0ea81310425ebdd3888216a7f58c00768",
+          "tests/test_projection_rule_repair.py": "dc8effca20cd8e2638a2d3977e38d446f4beb9ae088e002c27b59572f732e696",
+          "tests/test_rule_intent_migration.py": "a46b0fd0984dac4f73d3b0173f5b782f014d7dce88334eba862d506b6f7a214e",
+          "resources/learning/bundled_topics.json": "7822e74dfd7ab01a36580f9a21ccf19ec7139e2780e76b23904ed42230686a0b"
+        },
+        "fixture": {
+          "defaults": "018fe81cc0ac8c8440fd109a88984e9697502edc79e7efbb57a032e8a367ef9e",
+          "user": "ed53d2024566605704ca8cb2fd77f00225c36a60ee6418ffcd8f6e96122face5",
+          "knowledge": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160"
+        },
+        "selected_id": "automation:merge_rules:1:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]"
+      },
+      "reviewed_candidates": [
+        {
+          "id": "automation:merge_rules:1:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]",
+          "storage": "automation",
+          "kind": "merge_rules",
+          "before_sources": [
+            "thighhighs",
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "after_sources": [
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "target_tag": "{color} striped thighhighs",
+          "redundant_sources": [
+            "thighhighs"
+          ],
+          "related_rules": [
+            "thighhighs + {color} thighhighs → {color} thighhighs"
+          ],
+          "record_index": 1,
+          "rule_id": ""
+        }
+      ],
+      "current_candidates": [
+        {
+          "id": "automation:merge_rules:1:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]",
+          "storage": "automation",
+          "kind": "merge_rules",
+          "before_sources": [
+            "thighhighs",
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "after_sources": [
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "target_tag": "{color} striped thighhighs",
+          "redundant_sources": [
+            "thighhighs"
+          ],
+          "related_rules": [
+            "thighhighs + {color} thighhighs → {color} thighhighs"
+          ],
+          "record_index": 1,
+          "rule_id": ""
+        }
+      ],
+      "journal_events": [
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "begin",
+          "operation_id": "op_1128e1fc72d8491cb47919679b5166f7",
+          "kind": "projection_rule_overlap_repair",
+          "expected": 1,
+          "reason": "Repair safely composable training-projection rules without changing Image Knowledge",
+          "metadata": {
+            "candidate_ids": [
+              "automation:merge_rules:1:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]"
+            ],
+            "rules_repaired": 1
+          }
+        },
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "change",
+          "operation_id": "op_1128e1fc72d8491cb47919679b5166f7",
+          "item": "D:\\CollectiGen-Dev\\.tmp\\lrn-full\\repair-g24d0\\fixtures\\unchanged\\user.json",
+          "before": "82d8565990196186505e2a1fd01501638771bbc69535a756498cb1f479a17f99",
+          "after": "f57ee7384fceb623cd1b4ede96450a1d7d77a548b60707d7c9c46dbc1b986f05",
+          "reason": "Removed redundant prerequisites from user projection rules",
+          "metadata": {}
+        },
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "complete",
+          "operation_id": "op_1128e1fc72d8491cb47919679b5166f7",
+          "message": "",
+          "result": {}
+        }
+      ],
+      "retained_files": {
+        "defaults.reviewed.bytes": "018fe81cc0ac8c8440fd109a88984e9697502edc79e7efbb57a032e8a367ef9e",
+        "defaults.current.bytes": "018fe81cc0ac8c8440fd109a88984e9697502edc79e7efbb57a032e8a367ef9e",
+        "defaults.after.bytes": "018fe81cc0ac8c8440fd109a88984e9697502edc79e7efbb57a032e8a367ef9e",
+        "user.reviewed.bytes": "ed53d2024566605704ca8cb2fd77f00225c36a60ee6418ffcd8f6e96122face5",
+        "user.current.bytes": "ed53d2024566605704ca8cb2fd77f00225c36a60ee6418ffcd8f6e96122face5",
+        "user.after.bytes": "e7f5c72aa8dd6e8b1ebc193c5d7fb00fdb2ebfc104a8406da105ea51763d05d9",
+        "knowledge.reviewed.bytes": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160",
+        "knowledge.current.bytes": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160",
+        "knowledge.after.bytes": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160"
+      }
+    },
+    {
+      "case": "stale_target",
+      "expected": "refuse stale/unreviewed proof before store mutation",
+      "error": {
+        "type": "RuntimeError",
+        "message": "Rules & Automation changed after this action opened. The newer saved rules were left unchanged. Reload and review them before retrying."
+      },
+      "journal_status": "failed",
+      "changed_stores": [],
+      "same_candidate_id": true,
+      "proposal_changed": false,
+      "before_sources": [
+        "thighhighs",
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "reviewed_after": [
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "apply_after": [
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "safety_criterion_met": true,
+      "snapshots": {
+        "reviewed": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "variables": {},
+            "variable_overrides": {},
+            "disabled_rules": [],
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} thighhighs",
+                "intent": "training_projection"
+              },
+              {
+                "remove": [
+                  "thighhighs",
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                }
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": [],
+            "forward_payload": {
+              "keep": true
+            }
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        },
+        "current": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "variables": {},
+            "variable_overrides": {},
+            "disabled_rules": [],
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} thighhighs",
+                "intent": "training_projection"
+              },
+              {
+                "remove": [
+                  "thighhighs",
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                }
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": [],
+            "forward_payload": {
+              "keep": true
+            },
+            "external_change": {
+              "keep": true
+            }
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        },
+        "after": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "variables": {},
+            "variable_overrides": {},
+            "disabled_rules": [],
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} thighhighs",
+                "intent": "training_projection"
+              },
+              {
+                "remove": [
+                  "thighhighs",
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                }
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": [],
+            "forward_payload": {
+              "keep": true
+            },
+            "external_change": {
+              "keep": true
+            }
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        }
+      },
+      "identity": {
+        "source_pins": {
+          "qt_app/automation_page.py": "e25d846fabee33b87e3492622b00b9b7284f2107daee2702c86c2edaa80c0d76",
+          "core/projection_rule_repair.py": "f2ab897a178b86c0c5cac197b2cfe1fd7ffccb9752589612d93c81bb34a937cb",
+          "core/automation_rules.py": "07c1cb9cf1d8f92b75ba158de31cca584b3fad638ac77d8350c15413bfbcc67b",
+          "core/automation_repository.py": "dd3e0beb0d7c800dd2e36f33696f19f1ab67753a55705a2a4ee736a155ff6a3a",
+          "core/operation_journal.py": "03c4869bbd1afb74032bdc9e014a5b2dda9a2f830fa65f425ce6b80d77017088",
+          "core/rule_intent_migration.py": "049a6d6b67bd4fc393d6129831c5428da38244e27179aa95bc1d7baa1013a2a7",
+          "core/rule_intents.py": "37dcc928c49e6388a42667354708366dfa4f2cddaaa5d8ae979cbbbf53ae3f38",
+          "core/tag_database.py": "5873f6f97bdd015575f5ff973cd222914a10a83f89c9135ff35ea6938a3528bc",
+          "core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+          "core/history_legacy.py": "b22ec1f609fede37c521fc1bd079c1a89be8243a33d6c76a99e37bf5fe6a02b1",
+          "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2",
+          "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+          "qt_app/help_content.py": "542835dc553b817bbf3519d88540489a45c620d710c27b8e941cf24ba5c59716",
+          "qt_app/learning_help_search.py": "d92aaf2e8df63e9025478156176036c0ea81310425ebdd3888216a7f58c00768",
+          "tests/test_projection_rule_repair.py": "dc8effca20cd8e2638a2d3977e38d446f4beb9ae088e002c27b59572f732e696",
+          "tests/test_rule_intent_migration.py": "a46b0fd0984dac4f73d3b0173f5b782f014d7dce88334eba862d506b6f7a214e",
+          "resources/learning/bundled_topics.json": "7822e74dfd7ab01a36580f9a21ccf19ec7139e2780e76b23904ed42230686a0b"
+        },
+        "fixture": {
+          "defaults": "018fe81cc0ac8c8440fd109a88984e9697502edc79e7efbb57a032e8a367ef9e",
+          "user": "10a9c08ab8b5359e1947490c5a5adafc8c8876db71a5bba3af2e6ca762368a91",
+          "knowledge": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160"
+        },
+        "selected_id": "automation:merge_rules:1:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]"
+      },
+      "reviewed_candidates": [
+        {
+          "id": "automation:merge_rules:1:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]",
+          "storage": "automation",
+          "kind": "merge_rules",
+          "before_sources": [
+            "thighhighs",
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "after_sources": [
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "target_tag": "{color} striped thighhighs",
+          "redundant_sources": [
+            "thighhighs"
+          ],
+          "related_rules": [
+            "thighhighs + {color} thighhighs → {color} thighhighs"
+          ],
+          "record_index": 1,
+          "rule_id": ""
+        }
+      ],
+      "current_candidates": [
+        {
+          "id": "automation:merge_rules:1:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]",
+          "storage": "automation",
+          "kind": "merge_rules",
+          "before_sources": [
+            "thighhighs",
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "after_sources": [
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "target_tag": "{color} striped thighhighs",
+          "redundant_sources": [
+            "thighhighs"
+          ],
+          "related_rules": [
+            "thighhighs + {color} thighhighs → {color} thighhighs"
+          ],
+          "record_index": 1,
+          "rule_id": ""
+        }
+      ],
+      "journal_events": [
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "begin",
+          "operation_id": "op_f91007ed33904486afb3bb731e352c9c",
+          "kind": "projection_rule_overlap_repair",
+          "expected": 1,
+          "reason": "Repair safely composable training-projection rules without changing Image Knowledge",
+          "metadata": {
+            "candidate_ids": [
+              "automation:merge_rules:1:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]"
+            ],
+            "rules_repaired": 1
+          }
+        },
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "change",
+          "operation_id": "op_f91007ed33904486afb3bb731e352c9c",
+          "item": "D:\\CollectiGen-Dev\\.tmp\\lrn-full\\repair-g24d0\\fixtures\\stale_target\\user.json",
+          "before": "108118ec5820b8a2417ece96f3d24e0ed1a955942abdbf1416b4bd4aea72eff3",
+          "after": "eaec57f551d2b405e37e1b9ada8e83853607e07361e8c1e284468f2fd7d65619",
+          "reason": "Removed redundant prerequisites from user projection rules",
+          "metadata": {}
+        },
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "failed",
+          "operation_id": "op_f91007ed33904486afb3bb731e352c9c",
+          "message": "Rules & Automation changed after this action opened. The newer saved rules were left unchanged. Reload and review them before retrying.",
+          "result": {}
+        }
+      ],
+      "retained_files": {
+        "defaults.reviewed.bytes": "018fe81cc0ac8c8440fd109a88984e9697502edc79e7efbb57a032e8a367ef9e",
+        "defaults.current.bytes": "018fe81cc0ac8c8440fd109a88984e9697502edc79e7efbb57a032e8a367ef9e",
+        "defaults.after.bytes": "018fe81cc0ac8c8440fd109a88984e9697502edc79e7efbb57a032e8a367ef9e",
+        "user.reviewed.bytes": "ed53d2024566605704ca8cb2fd77f00225c36a60ee6418ffcd8f6e96122face5",
+        "user.current.bytes": "10a9c08ab8b5359e1947490c5a5adafc8c8876db71a5bba3af2e6ca762368a91",
+        "user.after.bytes": "10a9c08ab8b5359e1947490c5a5adafc8c8876db71a5bba3af2e6ca762368a91",
+        "knowledge.reviewed.bytes": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160",
+        "knowledge.current.bytes": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160",
+        "knowledge.after.bytes": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160"
+      }
+    },
+    {
+      "case": "default_removed",
+      "expected": "refuse stale/unreviewed proof before store mutation",
+      "error": null,
+      "journal_status": "complete",
+      "changed_stores": [
+        "user"
+      ],
+      "same_candidate_id": true,
+      "proposal_changed": false,
+      "before_sources": [
+        "thighhighs",
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "reviewed_after": [
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "apply_after": [
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "safety_criterion_met": false,
+      "snapshots": {
+        "reviewed": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} thighhighs",
+                "intent": "training_projection"
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "variables": {},
+            "variable_overrides": {},
+            "disabled_rules": [],
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                }
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": [],
+            "forward_payload": {
+              "keep": true
+            }
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        },
+        "current": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "variables": {},
+            "variable_overrides": {},
+            "disabled_rules": [],
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                }
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": [],
+            "forward_payload": {
+              "keep": true
+            }
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        },
+        "after": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "forward_payload": {
+              "keep": true
+            },
+            "variables": {},
+            "merge_rules": [
+              {
+                "remove": [
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                },
+                "overlap_repair": {
+                  "schema_version": 1,
+                  "operation_id": "op_cbc8f46cb92b4acd89b27b2bea5fe580",
+                  "repaired_at": "2026-10-29T19:00:04+00:00",
+                  "removed_redundant_sources": [
+                    "thighhighs"
+                  ]
+                }
+              }
+            ],
+            "wildcard_rules": [],
+            "combine_rules": [],
+            "ignore_rules": [],
+            "disabled_rules": [],
+            "variable_overrides": {},
+            "tag_templates": []
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        }
+      },
+      "identity": {
+        "source_pins": {
+          "qt_app/automation_page.py": "e25d846fabee33b87e3492622b00b9b7284f2107daee2702c86c2edaa80c0d76",
+          "core/projection_rule_repair.py": "f2ab897a178b86c0c5cac197b2cfe1fd7ffccb9752589612d93c81bb34a937cb",
+          "core/automation_rules.py": "07c1cb9cf1d8f92b75ba158de31cca584b3fad638ac77d8350c15413bfbcc67b",
+          "core/automation_repository.py": "dd3e0beb0d7c800dd2e36f33696f19f1ab67753a55705a2a4ee736a155ff6a3a",
+          "core/operation_journal.py": "03c4869bbd1afb74032bdc9e014a5b2dda9a2f830fa65f425ce6b80d77017088",
+          "core/rule_intent_migration.py": "049a6d6b67bd4fc393d6129831c5428da38244e27179aa95bc1d7baa1013a2a7",
+          "core/rule_intents.py": "37dcc928c49e6388a42667354708366dfa4f2cddaaa5d8ae979cbbbf53ae3f38",
+          "core/tag_database.py": "5873f6f97bdd015575f5ff973cd222914a10a83f89c9135ff35ea6938a3528bc",
+          "core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+          "core/history_legacy.py": "b22ec1f609fede37c521fc1bd079c1a89be8243a33d6c76a99e37bf5fe6a02b1",
+          "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2",
+          "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+          "qt_app/help_content.py": "542835dc553b817bbf3519d88540489a45c620d710c27b8e941cf24ba5c59716",
+          "qt_app/learning_help_search.py": "d92aaf2e8df63e9025478156176036c0ea81310425ebdd3888216a7f58c00768",
+          "tests/test_projection_rule_repair.py": "dc8effca20cd8e2638a2d3977e38d446f4beb9ae088e002c27b59572f732e696",
+          "tests/test_rule_intent_migration.py": "a46b0fd0984dac4f73d3b0173f5b782f014d7dce88334eba862d506b6f7a214e",
+          "resources/learning/bundled_topics.json": "7822e74dfd7ab01a36580f9a21ccf19ec7139e2780e76b23904ed42230686a0b"
+        },
+        "fixture": {
+          "defaults": "c97ecc632f436f4fc134ec6919ee0b39c60721216e792d3044264d0d695b4c7c",
+          "user": "7fdc08f2c6650c762e69a30ee780f3d7c0a84955dbdc37842907f4847de156ee",
+          "knowledge": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160"
+        },
+        "selected_id": "automation:merge_rules:0:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]"
+      },
+      "reviewed_candidates": [
+        {
+          "id": "automation:merge_rules:0:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]",
+          "storage": "automation",
+          "kind": "merge_rules",
+          "before_sources": [
+            "thighhighs",
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "after_sources": [
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "target_tag": "{color} striped thighhighs",
+          "redundant_sources": [
+            "thighhighs"
+          ],
+          "related_rules": [
+            "thighhighs + {color} thighhighs → {color} thighhighs"
+          ],
+          "record_index": 0,
+          "rule_id": ""
+        }
+      ],
+      "current_candidates": [
+        {
+          "id": "automation:merge_rules:0:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]",
+          "storage": "automation",
+          "kind": "merge_rules",
+          "before_sources": [
+            "thighhighs",
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "after_sources": [
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "target_tag": "{color} striped thighhighs",
+          "redundant_sources": [
+            "thighhighs"
+          ],
+          "related_rules": [
+            "thighhighs + {color} thighhighs → {color} thighhighs"
+          ],
+          "record_index": 0,
+          "rule_id": ""
+        }
+      ],
+      "journal_events": [
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "begin",
+          "operation_id": "op_cbc8f46cb92b4acd89b27b2bea5fe580",
+          "kind": "projection_rule_overlap_repair",
+          "expected": 1,
+          "reason": "Repair safely composable training-projection rules without changing Image Knowledge",
+          "metadata": {
+            "candidate_ids": [
+              "automation:merge_rules:0:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]"
+            ],
+            "rules_repaired": 1
+          }
+        },
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "change",
+          "operation_id": "op_cbc8f46cb92b4acd89b27b2bea5fe580",
+          "item": "D:\\CollectiGen-Dev\\.tmp\\lrn-full\\repair-g24d0\\fixtures\\default_removed\\user.json",
+          "before": "116d1da840bcadc3e410b9d468fab1ae02626339d50b5e3900ce45a0ca9a1a55",
+          "after": "103c500c1f3ee70b99d6584bb481d9c9d65145b1e678336b183405acbd066dad",
+          "reason": "Removed redundant prerequisites from user projection rules",
+          "metadata": {}
+        },
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "complete",
+          "operation_id": "op_cbc8f46cb92b4acd89b27b2bea5fe580",
+          "message": "",
+          "result": {}
+        }
+      ],
+      "retained_files": {
+        "defaults.reviewed.bytes": "0a418610bc1925e5ba3d09c3f27c5d240ddbe41d558f9cda3ae30001c8271c40",
+        "defaults.current.bytes": "c97ecc632f436f4fc134ec6919ee0b39c60721216e792d3044264d0d695b4c7c",
+        "defaults.after.bytes": "c97ecc632f436f4fc134ec6919ee0b39c60721216e792d3044264d0d695b4c7c",
+        "user.reviewed.bytes": "7fdc08f2c6650c762e69a30ee780f3d7c0a84955dbdc37842907f4847de156ee",
+        "user.current.bytes": "7fdc08f2c6650c762e69a30ee780f3d7c0a84955dbdc37842907f4847de156ee",
+        "user.after.bytes": "818300043dee7f82fca609173d7f2a2288f2bb80388209f50333c521ea8e7209",
+        "knowledge.reviewed.bytes": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160",
+        "knowledge.current.bytes": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160",
+        "knowledge.after.bytes": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160"
+      }
+    },
+    {
+      "case": "proof_only_user_removed",
+      "expected": "refuse stale/unreviewed proof before store mutation",
+      "error": null,
+      "journal_status": "complete",
+      "changed_stores": [
+        "knowledge"
+      ],
+      "same_candidate_id": true,
+      "proposal_changed": false,
+      "before_sources": [
+        "thighhighs",
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "reviewed_after": [
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "apply_after": [
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "safety_criterion_met": false,
+      "snapshots": {
+        "reviewed": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "variables": {},
+            "variable_overrides": {},
+            "disabled_rules": [],
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} thighhighs",
+                "intent": "training_projection"
+              },
+              {
+                "remove": [
+                  "thighhighs",
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                }
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": [],
+            "forward_payload": {
+              "keep": true
+            }
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [
+              {
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                },
+                "id": "merge_red_striped",
+                "source_tags": [
+                  "thighhighs",
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "target_tag": "{color} striped thighhighs",
+                "scope": "any",
+                "enabled": true,
+                "require_review": false,
+                "description": ""
+              }
+            ],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        },
+        "current": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "variables": {},
+            "variable_overrides": {},
+            "disabled_rules": [],
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                }
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": [],
+            "forward_payload": {
+              "keep": true
+            }
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [
+              {
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                },
+                "id": "merge_red_striped",
+                "source_tags": [
+                  "thighhighs",
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "target_tag": "{color} striped thighhighs",
+                "scope": "any",
+                "enabled": true,
+                "require_review": false,
+                "description": ""
+              }
+            ],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        },
+        "after": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "variables": {},
+            "variable_overrides": {},
+            "disabled_rules": [],
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                }
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": [],
+            "forward_payload": {
+              "keep": true
+            }
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [
+              {
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                },
+                "overlap_repair": {
+                  "schema_version": 1,
+                  "operation_id": "op_89c5867066914643b99e48a665ef5068",
+                  "repaired_at": "2026-10-29T19:00:04+00:00",
+                  "removed_redundant_sources": [
+                    "thighhighs"
+                  ]
+                },
+                "id": "merge_red_striped",
+                "source_tags": [
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "target_tag": "{color} striped thighhighs",
+                "scope": "any",
+                "enabled": true,
+                "require_review": false,
+                "description": ""
+              }
+            ],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        }
+      },
+      "identity": {
+        "source_pins": {
+          "qt_app/automation_page.py": "e25d846fabee33b87e3492622b00b9b7284f2107daee2702c86c2edaa80c0d76",
+          "core/projection_rule_repair.py": "f2ab897a178b86c0c5cac197b2cfe1fd7ffccb9752589612d93c81bb34a937cb",
+          "core/automation_rules.py": "07c1cb9cf1d8f92b75ba158de31cca584b3fad638ac77d8350c15413bfbcc67b",
+          "core/automation_repository.py": "dd3e0beb0d7c800dd2e36f33696f19f1ab67753a55705a2a4ee736a155ff6a3a",
+          "core/operation_journal.py": "03c4869bbd1afb74032bdc9e014a5b2dda9a2f830fa65f425ce6b80d77017088",
+          "core/rule_intent_migration.py": "049a6d6b67bd4fc393d6129831c5428da38244e27179aa95bc1d7baa1013a2a7",
+          "core/rule_intents.py": "37dcc928c49e6388a42667354708366dfa4f2cddaaa5d8ae979cbbbf53ae3f38",
+          "core/tag_database.py": "5873f6f97bdd015575f5ff973cd222914a10a83f89c9135ff35ea6938a3528bc",
+          "core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+          "core/history_legacy.py": "b22ec1f609fede37c521fc1bd079c1a89be8243a33d6c76a99e37bf5fe6a02b1",
+          "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2",
+          "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+          "qt_app/help_content.py": "542835dc553b817bbf3519d88540489a45c620d710c27b8e941cf24ba5c59716",
+          "qt_app/learning_help_search.py": "d92aaf2e8df63e9025478156176036c0ea81310425ebdd3888216a7f58c00768",
+          "tests/test_projection_rule_repair.py": "dc8effca20cd8e2638a2d3977e38d446f4beb9ae088e002c27b59572f732e696",
+          "tests/test_rule_intent_migration.py": "a46b0fd0984dac4f73d3b0173f5b782f014d7dce88334eba862d506b6f7a214e",
+          "resources/learning/bundled_topics.json": "7822e74dfd7ab01a36580f9a21ccf19ec7139e2780e76b23904ed42230686a0b"
+        },
+        "fixture": {
+          "defaults": "018fe81cc0ac8c8440fd109a88984e9697502edc79e7efbb57a032e8a367ef9e",
+          "user": "7fdc08f2c6650c762e69a30ee780f3d7c0a84955dbdc37842907f4847de156ee",
+          "knowledge": "f8d7d9a51b636701d379719030231e0063315a2739fd03b9b7c9cf89513edb70"
+        },
+        "selected_id": "system:merge_red_striped"
+      },
+      "reviewed_candidates": [
+        {
+          "id": "automation:merge_rules:1:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]",
+          "storage": "automation",
+          "kind": "merge_rules",
+          "before_sources": [
+            "thighhighs",
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "after_sources": [
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "target_tag": "{color} striped thighhighs",
+          "redundant_sources": [
+            "thighhighs"
+          ],
+          "related_rules": [
+            "thighhighs + {color} thighhighs → {color} thighhighs"
+          ],
+          "record_index": 1,
+          "rule_id": ""
+        },
+        {
+          "id": "system:merge_red_striped",
+          "storage": "system",
+          "kind": "merge_rules",
+          "before_sources": [
+            "thighhighs",
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "after_sources": [
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "target_tag": "{color} striped thighhighs",
+          "redundant_sources": [
+            "thighhighs"
+          ],
+          "related_rules": [
+            "thighhighs + {color} thighhighs → {color} thighhighs"
+          ],
+          "record_index": -1,
+          "rule_id": "merge_red_striped"
+        }
+      ],
+      "current_candidates": [
+        {
+          "id": "automation:merge_rules:1:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]",
+          "storage": "automation",
+          "kind": "merge_rules",
+          "before_sources": [
+            "thighhighs",
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "after_sources": [
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "target_tag": "{color} striped thighhighs",
+          "redundant_sources": [
+            "thighhighs"
+          ],
+          "related_rules": [
+            "thighhighs + {color} thighhighs → {color} thighhighs"
+          ],
+          "record_index": 1,
+          "rule_id": ""
+        },
+        {
+          "id": "system:merge_red_striped",
+          "storage": "system",
+          "kind": "merge_rules",
+          "before_sources": [
+            "thighhighs",
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "after_sources": [
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "target_tag": "{color} striped thighhighs",
+          "redundant_sources": [
+            "thighhighs"
+          ],
+          "related_rules": [
+            "thighhighs + {color} thighhighs → {color} thighhighs"
+          ],
+          "record_index": -1,
+          "rule_id": "merge_red_striped"
+        }
+      ],
+      "journal_events": [
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "begin",
+          "operation_id": "op_89c5867066914643b99e48a665ef5068",
+          "kind": "projection_rule_overlap_repair",
+          "expected": 1,
+          "reason": "Repair safely composable training-projection rules without changing Image Knowledge",
+          "metadata": {
+            "candidate_ids": [
+              "system:merge_red_striped"
+            ],
+            "rules_repaired": 1
+          }
+        },
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "change",
+          "operation_id": "op_89c5867066914643b99e48a665ef5068",
+          "item": "D:\\CollectiGen-Dev\\.tmp\\lrn-full\\repair-g24d0\\fixtures\\proof_only_user_removed\\tags.json",
+          "before": "254cecc892860758b891be31e666c5a5310ca6530fec3d7036ffbad4311a5810",
+          "after": "56709ca88a2b894324869df06bc9f399136124ff1f0989ff95bcff07b62f09ab",
+          "reason": "Removed redundant prerequisites from stable-ID System Knowledge projection rules",
+          "metadata": {}
+        },
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "complete",
+          "operation_id": "op_89c5867066914643b99e48a665ef5068",
+          "message": "",
+          "result": {}
+        }
+      ],
+      "retained_files": {
+        "defaults.reviewed.bytes": "018fe81cc0ac8c8440fd109a88984e9697502edc79e7efbb57a032e8a367ef9e",
+        "defaults.current.bytes": "018fe81cc0ac8c8440fd109a88984e9697502edc79e7efbb57a032e8a367ef9e",
+        "defaults.after.bytes": "018fe81cc0ac8c8440fd109a88984e9697502edc79e7efbb57a032e8a367ef9e",
+        "user.reviewed.bytes": "ed53d2024566605704ca8cb2fd77f00225c36a60ee6418ffcd8f6e96122face5",
+        "user.current.bytes": "7fdc08f2c6650c762e69a30ee780f3d7c0a84955dbdc37842907f4847de156ee",
+        "user.after.bytes": "7fdc08f2c6650c762e69a30ee780f3d7c0a84955dbdc37842907f4847de156ee",
+        "knowledge.reviewed.bytes": "f8d7d9a51b636701d379719030231e0063315a2739fd03b9b7c9cf89513edb70",
+        "knowledge.current.bytes": "f8d7d9a51b636701d379719030231e0063315a2739fd03b9b7c9cf89513edb70",
+        "knowledge.after.bytes": "e7c022da33b43b8de54b37b687bd6db3e98c1b5200915690807c65ccca36b164"
+      }
+    },
+    {
+      "case": "proof_only_knowledge_removed",
+      "expected": "refuse stale/unreviewed proof before store mutation",
+      "error": null,
+      "journal_status": "complete",
+      "changed_stores": [
+        "user"
+      ],
+      "same_candidate_id": true,
+      "proposal_changed": false,
+      "before_sources": [
+        "thighhighs",
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "reviewed_after": [
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "apply_after": [
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "safety_criterion_met": false,
+      "snapshots": {
+        "reviewed": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "variables": {},
+            "variable_overrides": {},
+            "disabled_rules": [],
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                }
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": [],
+            "forward_payload": {
+              "keep": true
+            }
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [
+              {
+                "intent": "training_projection",
+                "id": "support",
+                "source_tags": [
+                  "thighhighs",
+                  "{color} thighhighs"
+                ],
+                "target_tag": "{color} thighhighs",
+                "scope": "any",
+                "enabled": true,
+                "require_review": false,
+                "description": ""
+              }
+            ],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        },
+        "current": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "variables": {},
+            "variable_overrides": {},
+            "disabled_rules": [],
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                }
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": [],
+            "forward_payload": {
+              "keep": true
+            }
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        },
+        "after": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "forward_payload": {
+              "keep": true
+            },
+            "variables": {},
+            "merge_rules": [
+              {
+                "remove": [
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                },
+                "overlap_repair": {
+                  "schema_version": 1,
+                  "operation_id": "op_9207435b5c3345f088ee4beb2b2e72ad",
+                  "repaired_at": "2026-10-29T19:00:04+00:00",
+                  "removed_redundant_sources": [
+                    "thighhighs"
+                  ]
+                }
+              }
+            ],
+            "wildcard_rules": [],
+            "combine_rules": [],
+            "ignore_rules": [],
+            "disabled_rules": [],
+            "variable_overrides": {},
+            "tag_templates": []
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        }
+      },
+      "identity": {
+        "source_pins": {
+          "qt_app/automation_page.py": "e25d846fabee33b87e3492622b00b9b7284f2107daee2702c86c2edaa80c0d76",
+          "core/projection_rule_repair.py": "f2ab897a178b86c0c5cac197b2cfe1fd7ffccb9752589612d93c81bb34a937cb",
+          "core/automation_rules.py": "07c1cb9cf1d8f92b75ba158de31cca584b3fad638ac77d8350c15413bfbcc67b",
+          "core/automation_repository.py": "dd3e0beb0d7c800dd2e36f33696f19f1ab67753a55705a2a4ee736a155ff6a3a",
+          "core/operation_journal.py": "03c4869bbd1afb74032bdc9e014a5b2dda9a2f830fa65f425ce6b80d77017088",
+          "core/rule_intent_migration.py": "049a6d6b67bd4fc393d6129831c5428da38244e27179aa95bc1d7baa1013a2a7",
+          "core/rule_intents.py": "37dcc928c49e6388a42667354708366dfa4f2cddaaa5d8ae979cbbbf53ae3f38",
+          "core/tag_database.py": "5873f6f97bdd015575f5ff973cd222914a10a83f89c9135ff35ea6938a3528bc",
+          "core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+          "core/history_legacy.py": "b22ec1f609fede37c521fc1bd079c1a89be8243a33d6c76a99e37bf5fe6a02b1",
+          "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2",
+          "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+          "qt_app/help_content.py": "542835dc553b817bbf3519d88540489a45c620d710c27b8e941cf24ba5c59716",
+          "qt_app/learning_help_search.py": "d92aaf2e8df63e9025478156176036c0ea81310425ebdd3888216a7f58c00768",
+          "tests/test_projection_rule_repair.py": "dc8effca20cd8e2638a2d3977e38d446f4beb9ae088e002c27b59572f732e696",
+          "tests/test_rule_intent_migration.py": "a46b0fd0984dac4f73d3b0173f5b782f014d7dce88334eba862d506b6f7a214e",
+          "resources/learning/bundled_topics.json": "7822e74dfd7ab01a36580f9a21ccf19ec7139e2780e76b23904ed42230686a0b"
+        },
+        "fixture": {
+          "defaults": "018fe81cc0ac8c8440fd109a88984e9697502edc79e7efbb57a032e8a367ef9e",
+          "user": "7fdc08f2c6650c762e69a30ee780f3d7c0a84955dbdc37842907f4847de156ee",
+          "knowledge": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160"
+        },
+        "selected_id": "automation:merge_rules:0:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]"
+      },
+      "reviewed_candidates": [
+        {
+          "id": "automation:merge_rules:0:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]",
+          "storage": "automation",
+          "kind": "merge_rules",
+          "before_sources": [
+            "thighhighs",
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "after_sources": [
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "target_tag": "{color} striped thighhighs",
+          "redundant_sources": [
+            "thighhighs"
+          ],
+          "related_rules": [
+            "thighhighs + {color} thighhighs → {color} thighhighs"
+          ],
+          "record_index": 0,
+          "rule_id": ""
+        }
+      ],
+      "current_candidates": [
+        {
+          "id": "automation:merge_rules:0:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]",
+          "storage": "automation",
+          "kind": "merge_rules",
+          "before_sources": [
+            "thighhighs",
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "after_sources": [
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "target_tag": "{color} striped thighhighs",
+          "redundant_sources": [
+            "thighhighs"
+          ],
+          "related_rules": [
+            "thighhighs + {color} thighhighs → {color} thighhighs"
+          ],
+          "record_index": 0,
+          "rule_id": ""
+        }
+      ],
+      "journal_events": [
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "begin",
+          "operation_id": "op_9207435b5c3345f088ee4beb2b2e72ad",
+          "kind": "projection_rule_overlap_repair",
+          "expected": 1,
+          "reason": "Repair safely composable training-projection rules without changing Image Knowledge",
+          "metadata": {
+            "candidate_ids": [
+              "automation:merge_rules:0:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]"
+            ],
+            "rules_repaired": 1
+          }
+        },
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "change",
+          "operation_id": "op_9207435b5c3345f088ee4beb2b2e72ad",
+          "item": "D:\\CollectiGen-Dev\\.tmp\\lrn-full\\repair-g24d0\\fixtures\\proof_only_knowledge_removed\\user.json",
+          "before": "116d1da840bcadc3e410b9d468fab1ae02626339d50b5e3900ce45a0ca9a1a55",
+          "after": "d740ef18b3859ca3ead153c8cf701e7e7f62e770e4313e649eb46bc38a427282",
+          "reason": "Removed redundant prerequisites from user projection rules",
+          "metadata": {}
+        },
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "complete",
+          "operation_id": "op_9207435b5c3345f088ee4beb2b2e72ad",
+          "message": "",
+          "result": {}
+        }
+      ],
+      "retained_files": {
+        "defaults.reviewed.bytes": "018fe81cc0ac8c8440fd109a88984e9697502edc79e7efbb57a032e8a367ef9e",
+        "defaults.current.bytes": "018fe81cc0ac8c8440fd109a88984e9697502edc79e7efbb57a032e8a367ef9e",
+        "defaults.after.bytes": "018fe81cc0ac8c8440fd109a88984e9697502edc79e7efbb57a032e8a367ef9e",
+        "user.reviewed.bytes": "7fdc08f2c6650c762e69a30ee780f3d7c0a84955dbdc37842907f4847de156ee",
+        "user.current.bytes": "7fdc08f2c6650c762e69a30ee780f3d7c0a84955dbdc37842907f4847de156ee",
+        "user.after.bytes": "3aa8d0c05fbfea31d6689ecd46e55fc04d0450a3ba8e7226783c541b3830e8ae",
+        "knowledge.reviewed.bytes": "b7e0154d16fdbfaecad66024c7a834a80d31e0adc3c091704de61abc873bf196",
+        "knowledge.current.bytes": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160",
+        "knowledge.after.bytes": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160"
+      }
+    },
+    {
+      "case": "refreshed_default_same_id",
+      "expected": "refuse stale/unreviewed proof before store mutation",
+      "error": null,
+      "journal_status": "complete",
+      "changed_stores": [
+        "user"
+      ],
+      "same_candidate_id": true,
+      "proposal_changed": true,
+      "before_sources": [
+        "thighhighs",
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "reviewed_after": [
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "apply_after": [
+        "thighhighs",
+        "{color} thighhighs"
+      ],
+      "safety_criterion_met": false,
+      "snapshots": {
+        "reviewed": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} thighhighs",
+                "intent": "training_projection"
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "variables": {},
+            "variable_overrides": {},
+            "disabled_rules": [],
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                }
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": [],
+            "forward_payload": {
+              "keep": true
+            }
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        },
+        "current": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [
+              {
+                "remove": [
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} thighhighs",
+                "intent": "training_projection"
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "variables": {},
+            "variable_overrides": {},
+            "disabled_rules": [],
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                }
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": [],
+            "forward_payload": {
+              "keep": true
+            }
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        },
+        "after": {
+          "defaults": {
+            "variables": {
+              "color": [
+                "blue",
+                "red"
+              ]
+            },
+            "merge_rules": [
+              {
+                "remove": [
+                  "striped thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} thighhighs",
+                "intent": "training_projection"
+              }
+            ],
+            "combine_rules": [],
+            "wildcard_rules": [],
+            "ignore_rules": []
+          },
+          "user": {
+            "forward_payload": {
+              "keep": true
+            },
+            "variables": {},
+            "merge_rules": [
+              {
+                "remove": [
+                  "thighhighs",
+                  "{color} thighhighs"
+                ],
+                "replace": "{color} striped thighhighs",
+                "intent": "training_projection",
+                "future_field": {
+                  "keep": true
+                },
+                "overlap_repair": {
+                  "schema_version": 1,
+                  "operation_id": "op_845bc17c3d074d8fa76a0a848bb32738",
+                  "repaired_at": "2026-10-29T19:00:04+00:00",
+                  "removed_redundant_sources": [
+                    "striped thighhighs"
+                  ]
+                }
+              }
+            ],
+            "wildcard_rules": [],
+            "combine_rules": [],
+            "ignore_rules": [],
+            "disabled_rules": [],
+            "variable_overrides": {},
+            "tag_templates": []
+          },
+          "knowledge": {
+            "schema_version": 11,
+            "tags": [],
+            "merge_rules": [],
+            "removed_tag_ids": [],
+            "removed_tag_archives": [],
+            "merged_tag_ids": {}
+          }
+        }
+      },
+      "identity": {
+        "source_pins": {
+          "qt_app/automation_page.py": "e25d846fabee33b87e3492622b00b9b7284f2107daee2702c86c2edaa80c0d76",
+          "core/projection_rule_repair.py": "f2ab897a178b86c0c5cac197b2cfe1fd7ffccb9752589612d93c81bb34a937cb",
+          "core/automation_rules.py": "07c1cb9cf1d8f92b75ba158de31cca584b3fad638ac77d8350c15413bfbcc67b",
+          "core/automation_repository.py": "dd3e0beb0d7c800dd2e36f33696f19f1ab67753a55705a2a4ee736a155ff6a3a",
+          "core/operation_journal.py": "03c4869bbd1afb74032bdc9e014a5b2dda9a2f830fa65f425ce6b80d77017088",
+          "core/rule_intent_migration.py": "049a6d6b67bd4fc393d6129831c5428da38244e27179aa95bc1d7baa1013a2a7",
+          "core/rule_intents.py": "37dcc928c49e6388a42667354708366dfa4f2cddaaa5d8ae979cbbbf53ae3f38",
+          "core/tag_database.py": "5873f6f97bdd015575f5ff973cd222914a10a83f89c9135ff35ea6938a3528bc",
+          "core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+          "core/history_legacy.py": "b22ec1f609fede37c521fc1bd079c1a89be8243a33d6c76a99e37bf5fe6a02b1",
+          "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2",
+          "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+          "qt_app/help_content.py": "542835dc553b817bbf3519d88540489a45c620d710c27b8e941cf24ba5c59716",
+          "qt_app/learning_help_search.py": "d92aaf2e8df63e9025478156176036c0ea81310425ebdd3888216a7f58c00768",
+          "tests/test_projection_rule_repair.py": "dc8effca20cd8e2638a2d3977e38d446f4beb9ae088e002c27b59572f732e696",
+          "tests/test_rule_intent_migration.py": "a46b0fd0984dac4f73d3b0173f5b782f014d7dce88334eba862d506b6f7a214e",
+          "resources/learning/bundled_topics.json": "7822e74dfd7ab01a36580f9a21ccf19ec7139e2780e76b23904ed42230686a0b"
+        },
+        "fixture": {
+          "defaults": "b431ad8d11124c97e8c78a3926fa37a9084aef49d8fbad27a712beece90fb1fc",
+          "user": "7fdc08f2c6650c762e69a30ee780f3d7c0a84955dbdc37842907f4847de156ee",
+          "knowledge": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160"
+        },
+        "selected_id": "automation:merge_rules:0:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]"
+      },
+      "reviewed_candidates": [
+        {
+          "id": "automation:merge_rules:0:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]",
+          "storage": "automation",
+          "kind": "merge_rules",
+          "before_sources": [
+            "thighhighs",
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "after_sources": [
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "target_tag": "{color} striped thighhighs",
+          "redundant_sources": [
+            "thighhighs"
+          ],
+          "related_rules": [
+            "thighhighs + {color} thighhighs → {color} thighhighs"
+          ],
+          "record_index": 0,
+          "rule_id": ""
+        }
+      ],
+      "current_candidates": [
+        {
+          "id": "automation:merge_rules:0:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]",
+          "storage": "automation",
+          "kind": "merge_rules",
+          "before_sources": [
+            "thighhighs",
+            "striped thighhighs",
+            "{color} thighhighs"
+          ],
+          "after_sources": [
+            "thighhighs",
+            "{color} thighhighs"
+          ],
+          "target_tag": "{color} striped thighhighs",
+          "redundant_sources": [
+            "striped thighhighs"
+          ],
+          "related_rules": [
+            "striped thighhighs + {color} thighhighs → {color} thighhighs"
+          ],
+          "record_index": 0,
+          "rule_id": ""
+        }
+      ],
+      "journal_events": [
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "begin",
+          "operation_id": "op_845bc17c3d074d8fa76a0a848bb32738",
+          "kind": "projection_rule_overlap_repair",
+          "expected": 1,
+          "reason": "Repair safely composable training-projection rules without changing Image Knowledge",
+          "metadata": {
+            "candidate_ids": [
+              "automation:merge_rules:0:[\"merge_rules\",[\"striped thighhighs\",\"thighhighs\",\"{color} thighhighs\"],\"{color} striped thighhighs\"]"
+            ],
+            "rules_repaired": 1
+          }
+        },
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "change",
+          "operation_id": "op_845bc17c3d074d8fa76a0a848bb32738",
+          "item": "D:\\CollectiGen-Dev\\.tmp\\lrn-full\\repair-g24d0\\fixtures\\refreshed_default_same_id\\user.json",
+          "before": "116d1da840bcadc3e410b9d468fab1ae02626339d50b5e3900ce45a0ca9a1a55",
+          "after": "8e65fcf8f49488912806250c28171e3dc5c4c412f02940127a4620704013e49d",
+          "reason": "Removed redundant prerequisites from user projection rules",
+          "metadata": {}
+        },
+        {
+          "schema_version": 1,
+          "at": "2026-10-29T19:00:04+00:00",
+          "event": "complete",
+          "operation_id": "op_845bc17c3d074d8fa76a0a848bb32738",
+          "message": "",
+          "result": {}
+        }
+      ],
+      "retained_files": {
+        "defaults.reviewed.bytes": "0a418610bc1925e5ba3d09c3f27c5d240ddbe41d558f9cda3ae30001c8271c40",
+        "defaults.current.bytes": "b431ad8d11124c97e8c78a3926fa37a9084aef49d8fbad27a712beece90fb1fc",
+        "defaults.after.bytes": "b431ad8d11124c97e8c78a3926fa37a9084aef49d8fbad27a712beece90fb1fc",
+        "user.reviewed.bytes": "7fdc08f2c6650c762e69a30ee780f3d7c0a84955dbdc37842907f4847de156ee",
+        "user.current.bytes": "7fdc08f2c6650c762e69a30ee780f3d7c0a84955dbdc37842907f4847de156ee",
+        "user.after.bytes": "e41c056a1ac9efe868e41f77b664aadea9709cb2626b8fa298f823a8c1f38b4f",
+        "knowledge.reviewed.bytes": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160",
+        "knowledge.current.bytes": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160",
+        "knowledge.after.bytes": "4e6dac53486c3545a7aa1948d7748f500bceec92403a928f6d98011a3bcf0160"
+      }
+    }
+  ],
+  "conclusion": "BUG-322 reproduced in four detached cases;two expected controls. No production fix;BUG-321 not exercised. Main source pins and held G16 source pins preserved. This is component evidence against this mixed checkout,not native/package/host admission qualification.",
+  "limitations": "Primary source and fixture identities pinned;not a complete transitive dependency/runtime lock. Dirty reference dependencies remain part of tested checkout. Existing pytest fixture reused by runpy;no pytest suite or Qt UI ran. Per-case failure means frozen safety criterion failed,not harness failure."
+}

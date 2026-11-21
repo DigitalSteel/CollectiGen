@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G23C",
+  "phase": "Plan only",
+  "base": "0e4f8d0c035e89ea8482344f317f2ae111fa1f8d",
+  "source_pins": {
+    "qt_app/generation_character_setup_dialog.py": "31877c0179f1e6749bc990879980ab0d60abda7a6f34060ac5bd4aafa4077ed0",
+    "qt_app/generation_manual_setup_dialog.py": "c3ced58aff51e15961dff1455d5ae7dacfbf7220e1a3925f1ac65ff8076eb7e8",
+    "qt_app/generation_setup_save.py": "88e4ae0cc0db47eb0bd4cd0f62ba16608b702e46f3dd95b5f3f2324b6dc1b511",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "core/generation_character_suggestions.py": "3fcadfd806333a98a654da26a67158153a2c95a1e3c4d363762b228acf9b3502",
+    "core/generation_recipes.py": "493fe03063913913ae3e6876ff5f567d9b4b2a751808194fa9dbed08cd50f818",
+    "core/generation_saved_work.py": "5206cdb7c2e0e0f63ea8422f488c9de5810bae620bdceb4b12db1521b7a30cb5",
+    "tests/test_generation_character_setup_ui.py": "fa9f28860a972d7bad467d418a98fe6b4dcf59afc53b0295956e858363d51cf0",
+    "tests/test_generation_character_suggestions.py": "875d807901f35ea51e0e4f724971e73fd0500a3f9d81c106d490d9fc47c801cf",
+    "tests/test_learning_manual_setup_ui.py": "a5ee404cfb8db8f05c499ac5eb56b12b63a683d5752e84bb5cd3e902968942d9",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/LEARNING_GENERATION_SETUP_CONTEXT.md": "5965f8600e93c33788796a6d825340cebfc8b14f75adec2e29b4c2254120a118",
+    "resources/learning/bundled_topics.json": "37c15ad9c4e9f2427ec92c33b20846924089a2437cd2f8d62f8bd1198089f5d3"
+  },
+  "application_imports_or_execution": false,
+  "findings": {
+    "constructor": "Authority paths fingerprinted;_read_saved_owner_details uses CharacterDatabase(...recover_interrupted=False) when four paths supplied. Real user paths excluded;future constructor fixtures must use explicit temporary generated Knowledge or exact no-IO seams.",
+    "reading": "Inherited manual exact-type opt-in leaves Character without Help/activity/acknowledged completion. Explicit role opt-in required;Swarm/unrelated subclasses must remain unchanged.",
+    "task_homes": "Saved Details/Image Suggestions/Edit Setup tabs;name moved outside setup_scroll. Base-only setup_scroll locking would not freeze all authored controls after confirmed save.",
+    "cancel": "reject/closeEvent stop_search and clear _source_session before inherited veto. Preflight must precede those effects.",
+    "copy": "Complete-entry text dedup preserves authored substrings;copies are editable proposals,not source writes. Scope/source changes retain copied text but invalidate source qualification/review.",
+    "save_checks": "Saved-owner readiness;used authored-detail fingerprints;used image capture;owner authority;used image look-rule fingerprints. Optional unused image scan must not bind saved-owner-only save.",
+    "caller": "Static TagManagerWindow.open_character_outfit_setup supplies exact owner,explicit dataset/authority/look paths,registry/settings. Root remains reference-only and unconstructed."
+  },
+  "decisions": {
+    "child": "LRN-01G23C1",
+    "reuse": "Small explicit role opt-in to existing Manual setup Help/save helpers;no automatic inherited manual topic or generic new framework.",
+    "context": "generation-setup-from-owner / learning:generation-setup-from-owner for both owner kinds;actual body frozen by child before code.",
+    "scope": "Help,reading-before-effects and connected fixture-store save;all copied-source/freshness/privacy decisions retained.",
+    "authority": "Generated temporary Character/Outfit Knowledge and annotation/worker fixtures only;no actual user Knowledge/libraries/images/models,Root/Reader or retained fixtures."
+  },
+  "application_tests": "Not run for planning;existing test definitions are candidates,not new evidence."
+}

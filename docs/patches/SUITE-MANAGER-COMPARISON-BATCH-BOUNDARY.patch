@@ -1,0 +1,20 @@
+--- a/qt_app/training_workflow_controller.py
++++ b/qt_app/training_workflow_controller.py
+@@ -471,7 +471,7 @@
+         dialog.templateRequested.connect(open_template)
+         dialog.finished.connect(lambda *_: detach_generation())
+         def open_sample(plan):
+-            if self._comparison_generate_busy():
++            if batch_review_only and self._comparison_generate_busy():
+                 dialog.status.setText(
+                     'Close the open Generate draft after saving any changes, then open this sample again.'
+                 )
+@@ -524,7 +524,7 @@
+                 self._check_shutdown(); return
+             if error:
+                 source.status.setText(str(error)[:2000]); return
+-            if self._comparison_generate_busy():
++            if source.batch_review_only and self._comparison_generate_busy():
+                 source.status.setText(
+                     'Comparison batch saved. Close the open Generate draft after saving any changes, then reopen the saved comparison batch.'
+                 )

@@ -1,0 +1,35 @@
+{
+  "base": "67f6da8665be8d103f2725d79e305111caf18cd6",
+  "source_sha256": "353a92ff24840cfdc3059b17505075c1b014f843b8679bea84b40ce3e74cfdf7",
+  "report_ids": [
+    {
+      "file": "synthetic-pinned/.tmp/test-checkpoints/eb635714e959/report.json",
+      "sha256": "6ce66c1171353eceb3dbb9d4158dbbce3d2cb882b621cc9f091b3ed212f28fa8"
+    },
+    {
+      "file": "synthetic-pinned/.tmp/test-checkpoints/792d1f084ab0/report.json",
+      "sha256": "0b11a71ba90f1e75ea5d0b49f40a066a0c60fc307db1455e6b9742a31d9ceb17"
+    },
+    {
+      "file": "synthetic-pinned/.tmp/test-checkpoints/8e711db3d557/report.json",
+      "sha256": "ab5e1f990ce71da8b5a207da1e22e109c433427b991d4c3cdb37c29167af9da1"
+    }
+  ],
+  "runs": [
+    "Baseline two passes",
+    "Tokenizer reran, unrelated pass reused, previously unrun module passed",
+    "Assertion failure stopped before two later selected modules"
+  ],
+  "owner": "QA-03",
+  "evidence_root": "D:/CollectiGen-Dev/.tmp/heartbeat-20261106T0629",
+  "scope": "Existing stock runner and real synthetic pytest subprocesses. Planner, Git and source snapshot were bounded to the disposable fixture.",
+  "initial_fixture_failure": {
+    "report": "synthetic/.tmp/test-checkpoints/1dbc2ec778fb/report.json",
+    "sha256": "01322b9ea5142b556255177b007567eca61fbfaaa1d819230358eb76e19cc186",
+    "correction": "Explicit pytest root and local import path in a fresh fixture."
+  },
+  "selection": "Codex build 25241 current. TRN-13A acquisition awaits authorization. SUITE-10B awaits immutable source and actor/grant admission. REL-02P1E1 lacks original clipping evidence. LRN-01 remains under its existing owner. C3A remains held.",
+  "delivery": "Private maintainer evaluation through existing suite verification. No runtime package applies.",
+  "remaining": "Safe independent-failure continuation and measured complete-gate cost remain open. The runner stopped on the first assertion failure despite separate module processes. Full release and TRN-04 acceptance remain separate.",
+  "next_action": "Freeze how to distinguish safe assertion failure from unsafe execution or cleanup before changing continuation behavior. Preserve existing failure evidence and scoped reuse."
+}

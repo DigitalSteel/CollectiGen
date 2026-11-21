@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "SUITE-12D",
+  "as_of": "2026-11-16T21:55:09.392058+00:00",
+  "status": "MATCHING_TRAIN_STARTUP_AND_PACKAGE_REVIEW_PASS_DATASET_BOUNDARY_FAILURE_RETAINED",
+  "host_sha256": "4eed4459129521f0637e5683d7b9920fdbf40183a56f4daa9e9e93e06b102bc0",
+  "manager_source": "03d725661c0c043b457cc54d5a3e530d919a0434",
+  "module_source": "9e98b366958381d597080ed9b8c720a05c0cb13a",
+  "compiled_document_sha256": "29a3c4ab4acad0530e3d6df1eb2edf34c7396547601677164a361e8f3b15dcd9",
+  "stock_candidate_marker_matches": true,
+  "train_original_Applications_startup": "passed; actual Train window and original granted session",
+  "reused_generate_lifecycle_evidence": "docs/patches/SUITE-12-standing-test-authority.json; unchanged matching4eed Generate saved/reopen/Close then Train startup; not replayed in this run",
+  "synthetic_package": {
+    "package_directory": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-resume-4eed-20261116\\synthetic-preparation\\packages\\Synthetic Preparation",
+    "manifest": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-resume-4eed-20261116\\synthetic-preparation\\packages\\Synthetic Preparation\\collectigen-training-manifest.json",
+    "manifest_sha256": "dce16008018e2ff25a09dd1cc5ebaa8cce8a9b3b874b0aa81bfd05fe2345bd9c",
+    "producer": "Canonical TrainingPackageService preview/apply",
+    "image_count": 2,
+    "model_reference": "Synthetic unavailable identity only; no real model, inference or training",
+    "private_data_used": false
+  },
+  "visible_package_picker": "Actual Open Training Package, path entry/readback and Select Folder; no private listing or picker screenshots",
+  "native_folder_privacy": "Only fixed standard IDs1152,1,2; prior field value never read; exact generated path confirmed with WM_GETTEXT after successful WM_SETTEXT; normal native button action. Initial incorrect GetWindowText readback retained as harness failure, not product failure.",
+  "stock_api_reference": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindowtextw",
+  "package_review": "Canonical package verified for manual handoff; trainer/model readiness unverified; no training started",
+  "dataset_verify_attempts": 1,
+  "dataset_verify_result": "Dataset verification did not finish; no retry. Only verification-code bundle created; no preparation/worker receipt.",
+  "missing_declared_worker_source": "core/training_restricted_loading_contract.py",
+  "read_only_ProcessInput_capture_reproduction": "FileNotFoundError",
+  "missing_source_declared_by": "core/training_preflight.py ContainedRuntimeQualificationService._run",
+  "prepare_action_hidden": "Exact ReviewedDatasetVerifier type check excludes authenticated ModuleDatasetVerifier delegate",
+  "new_bugs": [
+    "BUG-345",
+    "BUG-346"
+  ],
+  "preparation_attempts": 0,
+  "cancellation_qualified": false,
+  "saved_preparation_reopen_qualified": false,
+  "original_normal_return_and_Close": true,
+  "root_pid": 55648,
+  "root_exit_code": 0,
+  "all_windows_drained": true,
+  "private_desktop_restored_and_released": true,
+  "active_desktop_unchanged": true,
+  "generated_marker_preserved": true,
+  "immutable_host_fixture_members_unchanged": 2357,
+  "all_owned_native_operations_terminal": true,
+  "no_private_data_real_models_training_Reader_C3A_or_live_download": true,
+  "ui_findings": [
+    {
+      "owner": "UI-06",
+      "state": "Train entry",
+      "finding": "Clear single Open Training Package primary action and no-training-started status."
+    },
+    {
+      "owner": "UI-06",
+      "state": "Package review",
+      "finding": "Intro lists multiple model families and inspection details before the main action; focused hierarchy/wording remains incomplete."
+    }
+  ],
+  "delivered": false,
+  "evidence": {
+    "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-resume-4eed-20261116\\PLAN.json": "56b893a51eb08642bceb06ad13eee2361021b82d731613edca69a2aa33ea2f1a",
+    "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-resume-4eed-20261116\\FINAL.json": "9df1020cd855c55c8835be5bdbca1260c79065b6b37fa06120d6fa2fe0845ee3",
+    "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-resume-4eed-20261116\\uia-006.json": "1981095c1c5c350349343bf9b6d57aafce20cc5fba5b0b6eb28c4959a0beef75",
+    "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-resume-4eed-20261116\\uia-006.png": "05035d746a618f388096195278809eba01a8f26313de94ad9b42c6cf994be698",
+    "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-resume-4eed-20261116\\uia-013.json": "3a4017553e38b93204bde1ee1a439dbe1ce73d9b6f25917679dcd81a7b128322",
+    "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-resume-4eed-20261116\\uia-015.json": "62839f4ae57c71d3a70a048af135a76a9667b3c619d1351fbbc29f755e1698b5",
+    "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-resume-4eed-20261116\\uia-016.json": "7836d8e3d5ea31988fb590f841a3e9b5e3aed076e38fc986712ab49053e1d5de",
+    "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-resume-4eed-20261116\\uia-018.json": "794b4f8b16f3769843502e424395b0db2ec36384886040cef167ef5c84036625",
+    "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-resume-4eed-20261116\\STATIC_CODE_INPUTS.json": "9630556b5bd0b06224afa2ed190b35ec1575c5475e19d3406c0159f9778655a7",
+    "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-resume-4eed-20261116\\STATIC_VERIFIER_INPUTS.json": "c0a6fd7e2b40bb2362e8168a964d84eb555179cd9a0f0cd0aa5938b15dcd9348",
+    "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-resume-4eed-20261116\\FOLDER_PRIVACY_SCOPE.json": "29d03083855b7adc7c921994be5081e701a7250ad871f7165d02bdbffb15b848"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "BUG-337",
+  "roadmap_id": "GEN-06D1",
+  "scope": "Unquoted JSON numbers in the generation metadata parser",
+  "superseded_signed_candidate_sha256": "3681e002620af0e261677adda51c1acd67d675c96c4c6fb77af2aa0e30fda6fa",
+  "reproduction": {
+    "raw_numeric_seed_tokens": [
+      "6237327949615356897.0",
+      "62373279496153568970e-1"
+    ],
+    "old_record_seed": 6237327949615356928,
+    "required_seed": 6237327949615356897
+  },
+  "generate_candidate_source": "bde11960245eb496805e8e90a92a012e52713469",
+  "source_checks_passed": 39,
+  "source_report_sha256": "ba62bc01344d0459a0f57856117daa973521488441187a775982bccfcfac2ef0",
+  "source_report": ".tmp/generate-seed-json-20261118/SEED-JSON-PRECISION-FINAL.xml",
+  "verified": [
+    "Exact whole seeds in Swarm, Comfy and generic JSON",
+    "Exact raw JSON and unknown numeric values",
+    "Stage, annotation save/reopen and saved generation handoff"
+  ],
+  "native_qualified": false,
+  "published": false
+}

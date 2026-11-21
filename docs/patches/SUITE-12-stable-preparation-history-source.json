@@ -1,0 +1,103 @@
+{
+  "id": "SUITE-12D7",
+  "bug": "BUG-350",
+  "phase": "source Evaluate complete; actual rebuilt saved-review/reopen/recovery and public delivery remain parent",
+  "product_fit": "Connect completed preparation to the existing stable Training history, preserving exact original worker inventory/work isolation, raw receipts/journals, existing standalone scope and package data.",
+  "owned_paths": [
+    {
+      "path": "core/training_dataset_binding.py",
+      "sha256": "b2c6e104731c0543fc1abeea7a6877283682178eb40a60baf3631eedef40625c"
+    },
+    {
+      "path": "suite_core/discovery/manager_runtime_detached_admission.py",
+      "sha256": "b526d8693cc5a0a819145ce216e84eedde91b7cdb1caed9b812a7c367593daf7"
+    },
+    {
+      "path": "tests/test_workflow_worker_runtime.py",
+      "sha256": "ddff153ef95fcdf8135b497f89d8c42d0b1c5488022acaa65a8a7b93883be813"
+    },
+    {
+      "path": "tools/manager_build/source-manifest.json",
+      "sha256": "a7707b0056f558bb78a5ad38ac53030847defcde7590c28cb36339296c37565d"
+    },
+    {
+      "path": "tools/workflow_build/generate-source-manifest.json",
+      "sha256": "40ead02b9cb8bf787a3f71371d6aa0b170fb66a1de7c0d3be6e0cfd716cf555e"
+    },
+    {
+      "path": "tools/workflow_build/train-source-manifest.json",
+      "sha256": "e3ce3ede587024dbd4de76b8942782cb91bec2cf384f6993dcddbe3358455cce"
+    }
+  ],
+  "checks": {
+    "affected_cases": 35,
+    "exit_code": 0,
+    "selection": "tests/test_workflow_worker_runtime.py and suite_core/tests/test_workflow_component_packages.py; -k preparation or history or test_workflow_component_packages",
+    "log": "D:\\CollectiGen-Dev\\.tmp\\workflow-preparation-history-20261117\\CHECKS.log",
+    "level": "Synthetic stock factory/module preparation/stable metadata reader composition and source-package closure only; fake terminal preflight, no native process/trainer/model execution. Existing cache_dir warning retained."
+  },
+  "self_review": "Admitted owner explicitly supplies existing Data/Manager/TrainingReview as history root while worker-inventory.json and actual work remain in a fresh per-owner worker-pin directory. Constructor bounds explicit history to same work root or immediate owned parent; rejects relative/sibling/ancestor/noncanonical scope. Actual module writer registers original receipt/journal pointer in stable existing index; separately provisioned second owner reads it through original guard. Standalone default retains old root. Normal/cancelled wrapper jobs/drain and source profile protected; changed saved receipt refuses; generated package unchanged. No history reader/store/format, migration, fixture scan/move, native execution or updater changes.",
+  "planner": "Canonical plan maps broad core/ingest/review/backend suites; selected concrete preparation/history/module package consumers, reused unaffected D6 source and exacte401e205 native preparation/lifecycle evidence. Internal binding change, no navigation symbol/path/ownership moved.",
+  "exported_owned_source_matches": true,
+  "sealed_stages": {
+    "manager": {
+      "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-preparation-history-20261117\\sealed-manager-source-final\\stage",
+      "stage_sha256": "4e08b70c575bd44d367bec9bf8d8da6060cafdc496852771e467714cfffdbe09",
+      "source_count": 912,
+      "software_version": "0.8.0-alpha.1",
+      "manifest_sha256": "5fbb06627a1d5ecda2fbcef770776aa0d6913296c9f154edd0dc9b6b84153355",
+      "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+    },
+    "generate": {
+      "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-preparation-history-20261117\\sealed-generate-source-final\\stage",
+      "stage_sha256": "8f9dd392287a7b390dbf4ed1262d4616cf93886ab7e993d9f31be2a9fdf23a7a",
+      "source_count": 849,
+      "software_version": "0.1.0-alpha.1",
+      "manifest_sha256": "ee66911a62ff71f9b836fa50e732dd6d4fac76fdd8b2eacc84b328474672cece",
+      "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+    },
+    "train": {
+      "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-preparation-history-20261117\\sealed-train-source-final\\stage",
+      "stage_sha256": "0f8c28ba4e46ca0259a499114c9ad5b36ecf13793c9e7e19b4f4fff12560a363",
+      "source_count": 848,
+      "software_version": "0.1.0-alpha.1",
+      "manifest_sha256": "9d9dd1d734c58d8d0388429cb325488f2af405414d317213c44267b64e818f78",
+      "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+    }
+  },
+  "retained_native": "docs/patches/SUITE-12-native-preparation-history-evaluation.json; all original processes Root0 and private desktops restored/closed;2357 archive files/111 source files/generated manifest preserved.",
+  "limits": "Source-only correction is not native saved-reopen, recovery or delivered update. Exact candidate local path-bound binaries remain unpublished. Production enrollment/portable qualification remains parent.",
+  "source_commit": "38e13c5ef7bb6df428db6fd644644ce206e6c4cb",
+  "github_readback": {
+    "sha": "38e13c5ef7bb6df428db6fd644644ce206e6c4cb",
+    "parent": "423726a9f1d3578c540450d79b2c77c7dbf5e668",
+    "files": [
+      {
+        "path": "core/training_dataset_binding.py",
+        "git_blob": "b97c267fdd924837ee0381f9a81013e32b54e64f"
+      },
+      {
+        "path": "suite_core/discovery/manager_runtime_detached_admission.py",
+        "git_blob": "737eb5d7c2a9752ff1f1b28b3c2480d30107bd2b"
+      },
+      {
+        "path": "tests/test_workflow_worker_runtime.py",
+        "git_blob": "d7009eea40fdaf214769d1fe7a21b67e0c448584"
+      },
+      {
+        "path": "tools/manager_build/source-manifest.json",
+        "git_blob": "1cd94f0914db05dd1f04c28fe74826042702607a"
+      },
+      {
+        "path": "tools/workflow_build/generate-source-manifest.json",
+        "git_blob": "3dbdbe59ce5624fb0bd0def20c2babeb86a35505"
+      },
+      {
+        "path": "tools/workflow_build/train-source-manifest.json",
+        "git_blob": "04cd5f3ca85c8150839f0ab75363df43bb0e5841"
+      }
+    ],
+    "check_runs": 0,
+    "workflow_runs": 0
+  }
+}

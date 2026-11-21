@@ -1,0 +1,667 @@
+{
+  "schema_version": 1,
+  "journey_id": "external-evidence-import-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "qt_app/help_content.py",
+      "section": "Choose evidence to review, not facts to confirm"
+    },
+    {
+      "path": "qt_app/help_content.py",
+      "section": "Freeze the exact scope and read mode"
+    },
+    {
+      "path": "qt_app/help_content.py",
+      "section": "Build and inspect the exact preview"
+    },
+    {
+      "path": "qt_app/help_content.py",
+      "section": "Import returns the plan to the owning workflow"
+    },
+    {
+      "path": "qt_app/help_content.py",
+      "section": "Read and save independent notes before another intent"
+    }
+  ],
+  "source_pins": {
+    "qt_app/external_evidence_import_dialog.py": "8d9edb4e789987c3c0f1fb5169cb0fef687b87484c68a909b2df146e477a60da",
+    "core/external_evidence_import.py": "5927c94008630d08fbd36cf04ff98e5ed9590eb845d7ae121a2ad73045e5bc56",
+    "qt_app/help_content.py": "4bc251b40adff21e05185e312d0b7842b8570ea7e59c40af5d1b19805bbb7f24",
+    "qt_app/learning_help_search.py": "b4ac72eb3f4655e318ac96c814f88284545eb37257a0bb49961b4a6e076336ff",
+    "qt_app/learning_library_dialog.py": "7dedba4bc805b5bd2d777cdf7396026045ed32803fdd1aefe609c3bcc6fd456c",
+    "resources/learning/bundled_topics.json": "04284d0177ea9c8ba6ad2c3e43f8d85ed8b31d613a7e99d225d6e1cc83eab418",
+    "tests/test_learning_external_evidence_import_ui.py": "3ff331d9fb4e6c398c085dc5d9bdad7e0ece952f2b99469e6b92c50e4025f5b7",
+    ".tmp/lrn-full/g48b/capture.py": "d91fc5b0f82325044e237de720b4568e5ea0feb68d9e58cfb7564f7e408579ce"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "dark-initial",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/dark-evidence-phase/initial.png": "b31504fb89464046b179a831f31277ff6a8af3bf7fb3123eddf20c86ea6fc90c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "dark-ready",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/dark-evidence-phase/ready.png": "ad5156aa79d69b8b69b96e9ea65b85193ed8727205b8add3d2270f1b27dfb07e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "dark-all-current",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/dark-evidence-phase/all-current.png": "4a08621e1cd67c2bfa6a5d08df22b94be6e5aa93ad1adc0ce48585097a390dca"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "dark-held-only",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/dark-evidence-phase/held-only.png": "fd3a643266583c4dcd284a55c9730afda6b251b430ca65ee37677643a51fab61"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "dark-resume",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/dark-evidence-phase/resume.png": "7b0aae1f4d3496bb5f0caf24f5ab23795bef7b9f252455df251f14dcfdca7978"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "dark-resumed-all",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/dark-evidence-phase/resumed-all.png": "9d3cf90775f2d507909aa830cd25c6b4830377126806d5719f9fd10c7080cb7f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "dark-busy",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/dark-evidence-phase/busy.png": "4989082d5b7b8a59962f4e8757134e766bc98493f47add98c3e60092650e9803"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "dark-failed",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/dark-evidence-phase/failed.png": "a83b03e0911b1ca910699ca4375a9da4eb914b3337119de2d6f6d930197585fc"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "dark-cancelled",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/dark-evidence-phase/cancelled.png": "d96d26ffb3c38e9bc1300bbd23d55023fda156f639e5b58c94ec88cca4c3ea4b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "dark-failed-repreview",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/dark-evidence-phase/failed-repreview.png": "36264d701b545c17b6bbe1b8b07bd9bd16c5b65db9c202de0e912108c18be590"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "light-initial",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/light-evidence-phase/initial.png": "ab2c67d57cf138d279af84f899e1a2ecda43cd034b17e1cf58888452d55080a0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "light-ready",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/light-evidence-phase/ready.png": "95c5273cb3245525d70e58d2c44e20b78b4b9aee6240dc8d96d4bc460ad2d9ec"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "light-all-current",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/light-evidence-phase/all-current.png": "e63a70dc86779caa58807bd89a9393718fb8a6993140eb8da1b6d8fa83880bf1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "light-held-only",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/light-evidence-phase/held-only.png": "1a08047bd05006a483d51bf3b967a854f2e502c2e37c055f8ac6081ec03e1435"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "light-resume",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/light-evidence-phase/resume.png": "7dcc3e468ac827c781293ac245c2efc0b651c6ad1d747632db4e2701d4f1529e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "light-resumed-all",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/light-evidence-phase/resumed-all.png": "04357c172a974f63e6f2ddb48e34d4ff4f72333307fa847b4e970f7f5e5bf810"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "light-busy",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/light-evidence-phase/busy.png": "8a300fe88233b3520acc1b7d9ebd2409de8d35f3467ce880be55220754d4e7ca"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "light-failed",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/light-evidence-phase/failed.png": "a1f07c7ff0a5c9adb488c98ae60f9cd347062ad0b5a8cb26fd8f6ae6629f5c82"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "light-cancelled",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/light-evidence-phase/cancelled.png": "6d2dfe1fa8c25ddf49dfb2610829f444d87bb09037a4a9d912fbd2a0a8258c56"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    },
+    {
+      "name": "light-failed-repreview",
+      "capture_pins": {
+        ".tmp/lrn-full/g48b/visual01/captures/light-evidence-phase/failed-repreview.png": "350fc676c7542a5f84a084b64cd1c17154764c9a1ba66bb37f2c0f170f217ee0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Ready evidence and confirmed facts remain distinct;no new labels or authority.",
+        "next_action": "Use scope/source/mode choices before preview;use ready import only deliberately;all-current/held-only does not acquire a new action.",
+        "consequences": "Styling only;no changed callbacks,enabled states,scope or plan semantics.",
+        "progress": "Busy style tested with sentinel;not actual progress/drain qualification.",
+        "completion": "Source primary properties and visible theme styling verified;accepted plan/note/search guards rerun in focused source tests.",
+        "recovery": "Invalidation restores Build emphasis;source error/cancel behavior unchanged;prior-plan handoff remains unqualified.",
+        "primary_action": "Build primary when no preview;Import/Resume primary for importable ready plan;otherwise no competing emphasis.",
+        "action_placement": "Existing lower-right import and top preview controls retained;secondary Help unchanged.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Competing primary emphasis corrected. Existing retained-summary/short-Library-preview clarity remains UI-06/full-H."
+      },
+      "first_run_semantics": "Injected detached phase,source controls only. Ready/source-option invalidation exercised visibly;no actual preview dispatch/intake/original application entry.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original entry/novice unqualified;UI-06 retains old summary text after invalidation;busy sentinel is not a real progress witness."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Styling adds no operation. Busy capture uses a sentinel and does not model progress/physical drain. Actual shared Help delayed-search/failed-note guard cases rerun in the48focused tests.",
+  "untested_states": [
+    "Full Dataset/Ingest entry/intake",
+    "Native/package/global recovery/accessibility/independent novice",
+    "UI-06 retained preview-summary clarity and busy/repreview admission qualification"
+  ],
+  "retained_files": {
+    ".tmp/lrn-full/g48b/frozen.json": "bd8e93e1ce6f1e12cafea9e8d8acc0851c94b5f48e6e5ebf7bd4f9b7428b256d",
+    ".tmp/lrn-full/g48b/focused-01.xml": "c92c01374cc425d55a52e5065521e20e08d952f1ee4626705413a4da7327864e",
+    ".tmp/lrn-full/g48b/source-proof.json": "54488c228fc631f485c481c71e166999675ac1ff5ad0f30efab592cd8b316eba",
+    ".tmp/lrn-full/g48b/recovery.json": "348320db2340140c81902f67f913b40cd31989a48e28f0f0139b22c7debf235d",
+    ".tmp/lrn-full/g48b/visual01/RESULT.json": "7631109aa6343f7bc34359e996ea0b198abddfd1f35f547dda7fafcd72a3245b",
+    ".tmp/lrn-full/g48b/manifest-repair.json": "9a037e44a92094111590b860419613091cd35ded56791eca1232cff2dcacf2fe"
+  },
+  "unique_focused_cases": 48,
+  "incidental_findings": [
+    {
+      "id": "LRN-01G48B-F1",
+      "owner": "UI-06",
+      "severity": "moderate",
+      "screen": "External evidence preview after invalidation/cancellation",
+      "evidence": "initial/cancelled captures show prior ready counts above an empty invalidated table;progress says Preview required/cancelled. Original logic retains summary and import label.",
+      "disposition": "Existing status/summary clarity outside style-only boundary;retain source behavior and route to UI-06,not accepted as current-preview evidence."
+    },
+    {
+      "id": "LRN-01G48B-L1",
+      "severity": "evidence limitation",
+      "screen": "Injected busy phase",
+      "evidence": "Fake task plus disabled controls;progress remains prior ready text because actual worker dispatch was not exercised.",
+      "disposition": "Busy styling only;not proof of actual busy status,drain or safe previous-plan handoff. Existing enabled-state semantics deliberately unchanged."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g48b/execution.json": "f4a0e2386ff62c8e5f9ffad2ccf572bf38172b467a9bb0278f9498ee683beb5f"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "All20phase captures inspected;competing primary style corrected with original logic exact. Bounded source correction qualifies;full journey remains partial for stated UI-06/entry/native/package/novice limitations. G48A nested manifest placement corrected;all unrelated parsed objects exact.",
+    "report_pins": {
+      ".tmp/lrn-full/g48b/visual01/RESULT.json": "7631109aa6343f7bc34359e996ea0b198abddfd1f35f547dda7fafcd72a3245b"
+    },
+    "reviewed_pins_sha256": "cc5b4ae73e0c4c510991535572ec0aad1d8181fc5006ad351a527f528bf1b961"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-run-review-orientation",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/training_history_dialog.py": "09d523493d4106c7075a1e70009762a7f5b1a4c1dac780415dcc0ff6b675cc9a",
+    "tests/test_learning_training_history_completion_ui.py": "a379153413e8a0c3f68c4fc74d61792ce8c43034cab9472d010bd53cc8093d90",
+    "tests/test_learning_training_history_returns_ui.py": "ac86a316b592a56686d399a809115ff9dd32d88248c393fee9a7395f3b238d40"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g98a2/current-captures/dark-history-completion/01_returned_result_held.png": "002b375685f2a1aa08e1d8895249d48189606d08b7c0923ba2047023b8e6cd0c",
+    ".tmp/lrn-full/g98a2/current-captures/dark-history-completion/02_reload_requires_refresh.png": "a82efb1033a4ab5e38c42f7af8b4b50d20c45608dc70a81d770e786fb8282dc6",
+    ".tmp/lrn-full/g98a2/current-captures/dark-history-completion/03_current_list_reloaded.png": "b48e5a4f2aba7663272e7ace47a17d1e4acff0fa8cc3c98782dfd8d1d1917008",
+    ".tmp/lrn-full/g98a2/current-captures/light-history-completion/01_returned_result_held.png": "a400b487e9fef96c1082aa0f09e04d45a5f36131452c33796079f982fff3c71e",
+    ".tmp/lrn-full/g98a2/current-captures/light-history-completion/02_reload_requires_refresh.png": "9bdb30732e95cf9abc4ac567ae1fc27836003cc7ccf9d670dd24ed65df6a2257",
+    ".tmp/lrn-full/g98a2/current-captures/light-history-completion/03_current_list_reloaded.png": "8f8ebc30dd33c8af3ca17fbc95b649281d130c822556f687beadd6d365028bd4",
+    ".tmp/lrn-full/g98a2/affected-a1.xml": "d8f7942f7858147b43d7b9a951d4f0147ebf6692ddd9707bc7f3275db5f5bc70",
+    ".tmp/lrn-full/g98a2/completion.xml": "e9445e693d85e74a250ae3567045907b997edb31f97acdad458b6de2042a88f0",
+    ".tmp/lrn-full/g98a2/visible-final.xml": "7fdd604190e3cbcbe0be92ef20efe3c538e8dc21a0eaf52c33a6632c6367f954",
+    ".tmp/lrn-full/g98a2/new-reader.xml": "8d2e45bdc629edfc7d7ea1b03a93e131a790953989ffa9b9bd6c4142d20cd98b",
+    ".tmp/lrn-full/g98a2/source-proof.json": "ee25d1f5b3e3a357f20f96b7e4478b9ff35253dc309d94793159e2b4a05457e3"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Retained result review, abandoned reload and explicit Refresh completion, both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g98a2/current-captures/dark-history-completion/01_returned_result_held.png": "002b375685f2a1aa08e1d8895249d48189606d08b7c0923ba2047023b8e6cd0c",
+        ".tmp/lrn-full/g98a2/current-captures/dark-history-completion/02_reload_requires_refresh.png": "a82efb1033a4ab5e38c42f7af8b4b50d20c45608dc70a81d770e786fb8282dc6",
+        ".tmp/lrn-full/g98a2/current-captures/dark-history-completion/03_current_list_reloaded.png": "b48e5a4f2aba7663272e7ace47a17d1e4acff0fa8cc3c98782dfd8d1d1917008",
+        ".tmp/lrn-full/g98a2/current-captures/light-history-completion/01_returned_result_held.png": "a400b487e9fef96c1082aa0f09e04d45a5f36131452c33796079f982fff3c71e",
+        ".tmp/lrn-full/g98a2/current-captures/light-history-completion/02_reload_requires_refresh.png": "9bdb30732e95cf9abc4ac567ae1fc27836003cc7ccf9d670dd24ed65df6a2257",
+        ".tmp/lrn-full/g98a2/current-captures/light-history-completion/03_current_list_reloaded.png": "8f8ebc30dd33c8af3ca17fbc95b649281d130c822556f687beadd6d365028bd4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1100x740 within1080p,light/dark",
+      "answers": {
+        "purpose": "Review a retained saved-list result, then explicitly reload when ready.",
+        "scope": "Original submitted list/index/job owner and captured result; independent reading has its own save authority.",
+        "terms": "Review Returned Result retries display only. Refresh reads the current list; neither repeats Forget/recovery.",
+        "next_action": "Finish independent reading, then choose Review Returned Result or Close again. Abandoned reload requires explicit Refresh.",
+        "consequences": "Known pointer changes remain recorded through Close/cancel/display failure. Saved run files and model/process state remain separate.",
+        "progress": "Original task ownership retained. Actual task timing/drain remains C; no actual elapsed-work qualification claimed.",
+        "completion": "116 controlled source cases and six frames qualify A2 only; whole workflow remains partial.",
+        "recovery": "Raw returns and known changes retained. Failed source binding requires close/reopen; no foreign reload or adoption.",
+        "primary_action": "Review Returned Result is sole enabled primary in held projection; disappears after acknowledgement. Existing Open remains primary when applicable.",
+        "action_placement": "New review button uses existing flat action row alongside Close/Open/Forget, preserving stock footer behavior.",
+        "action_label_outcome": "Review Returned Result displays the captured result; it does not resubmit the list operation.",
+        "action_reason": "Allow safe result acknowledgement without repeating a known list change or replaying an abandoned read.",
+        "secondary_distinction": "Close, cancellation, projection review and explicit Refresh have distinct effects. B owns complete guidance/ordinary/expert intents.",
+        "keyboard_scaling": "All six completion routes checked with refusing Library/Search. Six 1100x740 light/dark frames inspected. Native AT/DPI/normal entry remain D.",
+        "visual_clutter": "Review action linger fixed. Existing narrow summary/footer density remains recorded for B; full novice comprehension not claimed."
+      },
+      "first_run_semantics": "Controlled fake task/index and visible review/Refresh controls; no normal Training entry or actual index/native acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Narrow summary/footer density remains B; guide and all ordinary/expert intents still open."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Only controlled task completion and reading refusal; actual elapsed work/drain qualification remains C.",
+  "untested_states": [
+    "B exact guide and all ordinary/expert intents",
+    "C actual worker/controller/index/readback/recovery",
+    "D normal entry/native/package/AT/DPI/novice/saved state"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g98a2/execution.json": "db7748cfc7a84d40179a27c76c3ba98b60c3f20d90529623791a15c051f59729"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "116 distinct passing source identities and six inspected frames qualify bounded A2 only; full LRN remains incomplete.",
+    "report_pins": {
+      "docs/LEARNING_TRAINING_HISTORY_PLAN.json": "8c4039f9cf66152b9b55b0428987eea47c5f940593416d6ca3eacb3513a445a7"
+    },
+    "reviewed_pins_sha256": "000f70bb51c7d8af0490b70871fc1ced9dcef8ae6c4fb69750740f2e759ecd0e"
+  },
+  "incidental_findings": [
+    {
+      "id": "G98-uncertain-admission",
+      "severity": "High ownership",
+      "source": "Start exception previously fabricated _finish and released original task.",
+      "disposition": "A1retains original task/start diagnostic until original terminal;cancel original manager once;postterminal start exception cannot resurrect."
+    },
+    {
+      "id": "G98-close-delivery-loss",
+      "severity": "High recovery/accounting",
+      "source": "_finish dropped actual delivery onClose;complete signal could supply uncaptured payload.",
+      "disposition": "A1retains raw actual _Delivery/outererror and typed scoped known revisions beforeClose/presentation;forged terminalpayload cannot create outcome."
+    },
+    {
+      "id": "G98-mutable-index-receiver",
+      "severity": "High source authority",
+      "source": "Queued lambdas dereferenced mutable self.index when executing;source changes could redirect work.",
+      "disposition": "A1freezes index/jobs/parent beforeUI invalidation;late source change cannot redirect original work or cancellation. Presentation changes cannot submit a foreign reload orOpen."
+    },
+    {
+      "id": "G98-summary-density",
+      "severity": "Medium clarity",
+      "source": "Current1000x700startup/projection captures place full instruction in existing narrow upper-right summary;footer still elides long diagnostics. Text visible but status/layout remains dense.",
+      "disposition": "A2 six 1100x740 frames retain narrow summary/footer density; B owns goal hierarchy and exact guide. Source completion does not qualify novice comprehension."
+    },
+    {
+      "id": "G98-return-action-linger",
+      "severity": "Medium clarity",
+      "source": "Initial A2 captures showed disabled Review Returned Result remaining after acknowledgement inside QDialogButtonBox.",
+      "disposition": "Fixed in A2 using existing flat action row; final visible-control cases assert action hidden and six current frames confirm. Old captures retained."
+    }
+  ],
+  "retained_evidence": [
+    "51 affected A1 cases and 63 initial A2 cases passed. Two affected visible cases rerun only after fixing lingering Review action; two new reader-during-settlement cases added and passed. Union116 identities, not sum of reruns.",
+    "Original Core lambdas/DTO/worker capture/cancel body/validation/context AST unchanged; caller disposal checked read-only."
+  ],
+  "change_to_check_map": "G98A2 only:retainA1actualDelivery/scopedfacts/originalindex/jobs. Allaccept/reject/done/Close/Escape anddirectCancel settle stock independentreading beforecancel/result. Busyfinishing/read/resultdelivered guardsreentrant commands. Explicit ReviewReturnedResult retries checkedpresentation only,neverCoreoperation/factappend;failedsource contextcannotbecome resumecontext. Replace two inlinefollowup pagecalls with onequeuedpostack read,guard before/afterreading;Close/cancel/newreader/sourcechange abandoncontinuation andrequireexplicitRefresh. Source/scopedtypedDTObindings unchanged;Coreindexarguments/frozenreceivers/capture unchanged. Singleprimary,noagents. Focused newcontrolledtyped cases plusaffectedA1returncases,currentboththemehold/review/followup views. No newguide orordinary/expertintent joins(Bnext). No originalworker/indexfile/workspace/package/process/resource/native/Root/Reader/probe/reset/C3A/fixtures/LocalOnly. C/Dactualqualification remainsheld.",
+  "post_evaluation": {
+    "result": "G98A2 bounded source complete:116 distinct passing controlled identities,6 current inspected light/dark frames. Full LRN active; B ready; C/D held.",
+    "test_reuse": "51 affected A1,63 initial A2,2 new reader-during-settlement cases. Two visible cases strengthened/rerun after Review-action visibility fix. Distinct union116; no full/native or unrelated replay.",
+    "self_review": "Full owned runtime/test/docs delta reviewed; AST proof preserves original Delivery, worker capture, Core lambdas, validation/context and cancellation body. Exact original facts precede projection; no operation replay; source/read guards consume pending followup once. Read-only caller lifecycle fits one-result instance guard.",
+    "docs": "Targeted audit passed. Same680 inherited map diagnostics and28 inherited/incomplete journey errors; no new provenance errors. Six final captures inspected; disabled action linger fixed; remaining density routed to B.",
+    "limits": "No actual index/file/workspace/process/native/package/Root/Reader/probe/reset/C3A/retained-fixture/LocalOnly operations. No deploy/export/push/version/CI qualification.",
+    "next_action": "G98B exact offline guide/Help/F1, all ordinary/expert intent guards and goal hierarchy. Preserve settled source evidence; C/D held."
+  }
+}

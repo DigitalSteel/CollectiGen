@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-txt-profile-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/dataset_page.py": "1f2c4dbb75488dc877def660485604b158abba9e38436a3070261fbe163d1b48",
+    "qt_app/help_content.py": "aa789cf24ba50f61d3cc6523ed13270ceaafaf0cde60111cce0f67ad79582884",
+    "qt_app/learning_help_search.py": "56f698494ee9e8b535c6bd5c81216ca43c5fa738386ccc95a212423228d98194",
+    "resources/learning/bundled_topics.json": "173b2f081b78044f3e7a5c31c2293c22772618fed2cb765f8f084863c0f27adc",
+    "tests/test_learning_library.py": "7feb93f5fae8e0ec66db861b133e3bc8073d9e493dc20bd749cb067be7a88482",
+    "tests/test_learning_feedback_report_ui.py": "b0d89d243038bcfb1de1928c112e31d34c0536b2f8b2773b88091b0a32ae6035",
+    "tests/test_learning_feedback_archive_ui.py": "0bdea7eb199adf7a6ea34e1827c9a27667161258ca032bec59cafd211c2cb959",
+    "tests/test_learning_component_management_ui.py": "09bc5b1c3291705807bf8231f8cc7c9816433744d0e4ffbf069ba0e52cb20bbc",
+    "tests/test_learning_category_base_discovery_ui.py": "e6adad803c19a0d7d29df6160c7df45ffc8c1e3ca77d4a1203f2703721c7ae3a",
+    "tests/test_learning_character_tag_links_ui.py": "69c9120abc8527f7768d87788a6e781690d076721378f0389e59d59b8b2b0cef",
+    "tests/test_learning_command_search_ui.py": "3a1b5eb3c41408a688df7c7590f1de1782e3ba2670dfea6b0615cab7f04c294a",
+    "tests/test_learning_collections_ui.py": "35f1c4a363922a4f7d62bce7c8c0f5e546d114530da60a09f2ff96544ae97482",
+    "tests/test_learning_conflict_review_ui.py": "fb36a3d8a42e04520559e99eef4887997daa6815a85340b79ce22837a25bd59a",
+    "tests/test_learning_conflict_authoring_ui.py": "54a127c6dacb59176ea5a3504a3fe3dda1101c52299368295af31d403a321ffe",
+    "tests/test_learning_remembered_exceptions_ui.py": "6b93bfd2d8bc60202acdab3bf4150e54c41cd8af1fb964331b0a89923a9f441a",
+    "tests/test_learning_image_tag_maintenance_ui.py": "68d44cd0ef889b0fca417a6699dc7748385e8b4be0d564427eac3839b8287591",
+    "tests/test_learning_training_txt_profile_ui.py": "cd35915e9d907c8eb4c44a45321ed51986cfd66e14849ecac090d20e8c0da319",
+    "qt_app/export_profile_dialog.py": "ea5c3b794bdd1cce0ce83df00a89c63a1e2900e08e946261c94fc6e392001bae",
+    "qt_app/training_txt_export_dialog.py": "9ce542016074e10dea002d143f5539c70db398d93d98bdfb47195b3f04c0a694",
+    "core/export_profile.py": "cb8edabbcf0d2625831af220fbf99c4794675774438e1d86123a426a88d7c48e",
+    "core/export_profile_store.py": "8659bceadaa38e19d32a3404b2b191a2a6dd57e3c298046d0dbc93598d3e6973",
+    "core/dataset_export.py": "c7b6f4926f3b31ba178453e603f476263e4cd3ef5615d75ebb95db1dcd9fb56e",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    ".tmp/lrn-full/g37a/capture.py": "01bca55d153d17732f33db7b59f0f209bf0b64fa8bae931738e56a72ccb2fb48"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G37A-integration.patch": "1a01228e4c694f21ed84b4b076728970632dde53c0e4b5c6d6e84ff2996875c8"
+  },
+  "states": [
+    {
+      "name": "dark-profile-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g37a/visual01/captures/dark-profile-guide/01_first_image_projection.png": "c404c17218226e84e414dbf59c7d8dcf6456a803f2494271370fa013ac8c8cf9",
+        ".tmp/lrn-full/g37a/visual01/captures/dark-profile-guide/02_exact_profile_choice_guide.png": "1fc27408b3cb40d418fbc40b531a0f8e4352f85eb6438412155b1fe539fd7fd3",
+        ".tmp/lrn-full/g37a/visual01/captures/dark-profile-guide/03_find_first_image_boundary.png": "6facfa45948b7294134ad352e5edc0fb92de3335e75fe3fbb24ed72a3c3a9c05",
+        ".tmp/lrn-full/g37a/visual01/captures/dark-profile-guide/04_same_chosen_profile_returned.png": "e283517d08df49629001f18c62cbdf25bc2dc578504347284969dcea077cc609"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose a named/versioned projection profile and review only the first selected image before the later export plan.",
+        "terms": "Exact guide defines selective Training TXT versus confirmed Image Knowledge;profile revision/target/rating and separate manager authority.",
+        "next_action": "Choose profile,read preview/reasons,Help/F1/Find if needed,Continue to destination and aggregate plan;no export performed here.",
+        "consequences": "Profile omissions preserve confirmed facts. Independent manager save remains saved after chooser Cancel. Reading note is separate.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/moving unknown-total activity;pre-manager request refuses until physical cancellation. No native export latency claim.",
+        "completion": "Continue delivers only selected rating-bounded generated profile;note/search release never replays it or manager construction.",
+        "recovery": "Same chosen profile/version/rating/preview retained through refusal;independent fake v4 manager result preserved after Cancel. Native export/profile recovery unexecuted.",
+        "primary_action": "Continue in fixed dialog footer returns current profile choice;Save Note while reading dirty;Cancel Search during delay.",
+        "action_placement": "Stock QDialogButtonBox and platform role ordering retained;primary property distinguishes Continue from Cancel/Help.",
+        "action_label_outcome": "Continue names a next step;guide and consequence text explicitly deny completed batch export.",
+        "action_reason": "Make an explicit projection choice before the separate destination/backup/whole-plan authority.",
+        "secondary_distinction": "Manage Profiles is independent shared editing;Help/Cancel are separate from Continue.",
+        "keyboard_scaling": "Stock dialog F1 once;keyboard Home/Down chooses generated profiles;Find/Return. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing profile row,preview/reason table and consequence/footer retained;one Help. Guide uses stock headings/Find/scroll;no new control pile."
+      },
+      "first_run_semantics": "Actual source chooser with generated DTOs/fake manager/receiver;real exact guide and temporary Learning. No actual Dataset or export/profile writer entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual multi-image/export/profile persistence/recovery,packaged/global Close,fonts/accessibility and independent novice acceptance remain unverified."
+      ]
+    },
+    {
+      "name": "dark-profile-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g37a/visual01/captures/dark-profile-note/01_unsaved_independent_note.png": "d84716c02fa6ffd998b43f71fdb5c24eb84c407924dd42338ce842a948cba669",
+        ".tmp/lrn-full/g37a/visual01/captures/dark-profile-note/02_deliberate_continue_ready.png": "6cd438aa6c591eae5da372276dda02b4c78f22a4de661d9b16d5ad9d19374bce"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose a named/versioned projection profile and review only the first selected image before the later export plan.",
+        "terms": "Exact guide defines selective Training TXT versus confirmed Image Knowledge;profile revision/target/rating and separate manager authority.",
+        "next_action": "Choose profile,read preview/reasons,Help/F1/Find if needed,Continue to destination and aggregate plan;no export performed here.",
+        "consequences": "Profile omissions preserve confirmed facts. Independent manager save remains saved after chooser Cancel. Reading note is separate.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/moving unknown-total activity;pre-manager request refuses until physical cancellation. No native export latency claim.",
+        "completion": "Continue delivers only selected rating-bounded generated profile;note/search release never replays it or manager construction.",
+        "recovery": "Same chosen profile/version/rating/preview retained through refusal;independent fake v4 manager result preserved after Cancel. Native export/profile recovery unexecuted.",
+        "primary_action": "Continue in fixed dialog footer returns current profile choice;Save Note while reading dirty;Cancel Search during delay.",
+        "action_placement": "Stock QDialogButtonBox and platform role ordering retained;primary property distinguishes Continue from Cancel/Help.",
+        "action_label_outcome": "Continue names a next step;guide and consequence text explicitly deny completed batch export.",
+        "action_reason": "Make an explicit projection choice before the separate destination/backup/whole-plan authority.",
+        "secondary_distinction": "Manage Profiles is independent shared editing;Help/Cancel are separate from Continue.",
+        "keyboard_scaling": "Stock dialog F1 once;keyboard Home/Down chooses generated profiles;Find/Return. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing profile row,preview/reason table and consequence/footer retained;one Help. Guide uses stock headings/Find/scroll;no new control pile."
+      },
+      "first_run_semantics": "Actual source chooser with generated DTOs/fake manager/receiver;real exact guide and temporary Learning. No actual Dataset or export/profile writer entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual multi-image/export/profile persistence/recovery,packaged/global Close,fonts/accessibility and independent novice acceptance remain unverified."
+      ]
+    },
+    {
+      "name": "dark-profile-manager",
+      "capture_pins": {
+        ".tmp/lrn-full/g37a/visual01/captures/dark-profile-manager/01_known_independent_profile_result.png": "32926146593178bd738602a4e3408517f0b32b5b6cf890ccdb8a8946152cbde6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose a named/versioned projection profile and review only the first selected image before the later export plan.",
+        "terms": "Exact guide defines selective Training TXT versus confirmed Image Knowledge;profile revision/target/rating and separate manager authority.",
+        "next_action": "Choose profile,read preview/reasons,Help/F1/Find if needed,Continue to destination and aggregate plan;no export performed here.",
+        "consequences": "Profile omissions preserve confirmed facts. Independent manager save remains saved after chooser Cancel. Reading note is separate.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/moving unknown-total activity;pre-manager request refuses until physical cancellation. No native export latency claim.",
+        "completion": "Continue delivers only selected rating-bounded generated profile;note/search release never replays it or manager construction.",
+        "recovery": "Same chosen profile/version/rating/preview retained through refusal;independent fake v4 manager result preserved after Cancel. Native export/profile recovery unexecuted.",
+        "primary_action": "Continue in fixed dialog footer returns current profile choice;Save Note while reading dirty;Cancel Search during delay.",
+        "action_placement": "Stock QDialogButtonBox and platform role ordering retained;primary property distinguishes Continue from Cancel/Help.",
+        "action_label_outcome": "Continue names a next step;guide and consequence text explicitly deny completed batch export.",
+        "action_reason": "Make an explicit projection choice before the separate destination/backup/whole-plan authority.",
+        "secondary_distinction": "Manage Profiles is independent shared editing;Help/Cancel are separate from Continue.",
+        "keyboard_scaling": "Stock dialog F1 once;keyboard Home/Down chooses generated profiles;Find/Return. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing profile row,preview/reason table and consequence/footer retained;one Help. Guide uses stock headings/Find/scroll;no new control pile."
+      },
+      "first_run_semantics": "Actual source chooser with generated DTOs/fake manager/receiver;real exact guide and temporary Learning. No actual Dataset or export/profile writer entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual multi-image/export/profile persistence/recovery,packaged/global Close,fonts/accessibility and independent novice acceptance remain unverified."
+      ]
+    },
+    {
+      "name": "dark-profile-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g37a/visual01/captures/dark-profile-search/01_delayed_profile_search.png": "18579b0b577b6f127f5c7e456b60d421a2440f866a5286e2439a7ae1098489be",
+        ".tmp/lrn-full/g37a/visual01/captures/dark-profile-search/02_no_manager_replay.png": "b8c055c23f2db050c147f846639b351e717e63f85a827b28a5eaa2ef60daeebb"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose a named/versioned projection profile and review only the first selected image before the later export plan.",
+        "terms": "Exact guide defines selective Training TXT versus confirmed Image Knowledge;profile revision/target/rating and separate manager authority.",
+        "next_action": "Choose profile,read preview/reasons,Help/F1/Find if needed,Continue to destination and aggregate plan;no export performed here.",
+        "consequences": "Profile omissions preserve confirmed facts. Independent manager save remains saved after chooser Cancel. Reading note is separate.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/moving unknown-total activity;pre-manager request refuses until physical cancellation. No native export latency claim.",
+        "completion": "Continue delivers only selected rating-bounded generated profile;note/search release never replays it or manager construction.",
+        "recovery": "Same chosen profile/version/rating/preview retained through refusal;independent fake v4 manager result preserved after Cancel. Native export/profile recovery unexecuted.",
+        "primary_action": "Continue in fixed dialog footer returns current profile choice;Save Note while reading dirty;Cancel Search during delay.",
+        "action_placement": "Stock QDialogButtonBox and platform role ordering retained;primary property distinguishes Continue from Cancel/Help.",
+        "action_label_outcome": "Continue names a next step;guide and consequence text explicitly deny completed batch export.",
+        "action_reason": "Make an explicit projection choice before the separate destination/backup/whole-plan authority.",
+        "secondary_distinction": "Manage Profiles is independent shared editing;Help/Cancel are separate from Continue.",
+        "keyboard_scaling": "Stock dialog F1 once;keyboard Home/Down chooses generated profiles;Find/Return. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing profile row,preview/reason table and consequence/footer retained;one Help. Guide uses stock headings/Find/scroll;no new control pile."
+      },
+      "first_run_semantics": "Actual source chooser with generated DTOs/fake manager/receiver;real exact guide and temporary Learning. No actual Dataset or export/profile writer entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual multi-image/export/profile persistence/recovery,packaged/global Close,fonts/accessibility and independent novice acceptance remain unverified."
+      ]
+    },
+    {
+      "name": "light-profile-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g37a/visual01/captures/light-profile-guide/01_first_image_projection.png": "e9a64b348ae763ba6c1a6b07902a2f3e83308a06d9231d64fb65b2ede88ec083",
+        ".tmp/lrn-full/g37a/visual01/captures/light-profile-guide/02_exact_profile_choice_guide.png": "36dc302bf87d113ec2d9ae4f88e78ebe032b606d75867762665101eafe70d9da",
+        ".tmp/lrn-full/g37a/visual01/captures/light-profile-guide/03_find_first_image_boundary.png": "18ae187759f8a5588d5682ba4d7ab979ae2d2aa9f91c6a5aa681da58b6d65c6f",
+        ".tmp/lrn-full/g37a/visual01/captures/light-profile-guide/04_same_chosen_profile_returned.png": "4d86ed1dc7c890eb42f1d535b6654ffeb52b376783337845cb467a813fea5ea0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose a named/versioned projection profile and review only the first selected image before the later export plan.",
+        "terms": "Exact guide defines selective Training TXT versus confirmed Image Knowledge;profile revision/target/rating and separate manager authority.",
+        "next_action": "Choose profile,read preview/reasons,Help/F1/Find if needed,Continue to destination and aggregate plan;no export performed here.",
+        "consequences": "Profile omissions preserve confirmed facts. Independent manager save remains saved after chooser Cancel. Reading note is separate.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/moving unknown-total activity;pre-manager request refuses until physical cancellation. No native export latency claim.",
+        "completion": "Continue delivers only selected rating-bounded generated profile;note/search release never replays it or manager construction.",
+        "recovery": "Same chosen profile/version/rating/preview retained through refusal;independent fake v4 manager result preserved after Cancel. Native export/profile recovery unexecuted.",
+        "primary_action": "Continue in fixed dialog footer returns current profile choice;Save Note while reading dirty;Cancel Search during delay.",
+        "action_placement": "Stock QDialogButtonBox and platform role ordering retained;primary property distinguishes Continue from Cancel/Help.",
+        "action_label_outcome": "Continue names a next step;guide and consequence text explicitly deny completed batch export.",
+        "action_reason": "Make an explicit projection choice before the separate destination/backup/whole-plan authority.",
+        "secondary_distinction": "Manage Profiles is independent shared editing;Help/Cancel are separate from Continue.",
+        "keyboard_scaling": "Stock dialog F1 once;keyboard Home/Down chooses generated profiles;Find/Return. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing profile row,preview/reason table and consequence/footer retained;one Help. Guide uses stock headings/Find/scroll;no new control pile."
+      },
+      "first_run_semantics": "Actual source chooser with generated DTOs/fake manager/receiver;real exact guide and temporary Learning. No actual Dataset or export/profile writer entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual multi-image/export/profile persistence/recovery,packaged/global Close,fonts/accessibility and independent novice acceptance remain unverified."
+      ]
+    },
+    {
+      "name": "light-profile-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g37a/visual01/captures/light-profile-note/01_unsaved_independent_note.png": "7f3ca6ec112e1fd1e1a6547eda9fb05c2054da1dc01d02bfb1a2edea687b0dce",
+        ".tmp/lrn-full/g37a/visual01/captures/light-profile-note/02_deliberate_continue_ready.png": "0105f7ab7cffcccd1dbff509e2854ae34890ea1ed614b9161ee415dd6c4ea3ec"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose a named/versioned projection profile and review only the first selected image before the later export plan.",
+        "terms": "Exact guide defines selective Training TXT versus confirmed Image Knowledge;profile revision/target/rating and separate manager authority.",
+        "next_action": "Choose profile,read preview/reasons,Help/F1/Find if needed,Continue to destination and aggregate plan;no export performed here.",
+        "consequences": "Profile omissions preserve confirmed facts. Independent manager save remains saved after chooser Cancel. Reading note is separate.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/moving unknown-total activity;pre-manager request refuses until physical cancellation. No native export latency claim.",
+        "completion": "Continue delivers only selected rating-bounded generated profile;note/search release never replays it or manager construction.",
+        "recovery": "Same chosen profile/version/rating/preview retained through refusal;independent fake v4 manager result preserved after Cancel. Native export/profile recovery unexecuted.",
+        "primary_action": "Continue in fixed dialog footer returns current profile choice;Save Note while reading dirty;Cancel Search during delay.",
+        "action_placement": "Stock QDialogButtonBox and platform role ordering retained;primary property distinguishes Continue from Cancel/Help.",
+        "action_label_outcome": "Continue names a next step;guide and consequence text explicitly deny completed batch export.",
+        "action_reason": "Make an explicit projection choice before the separate destination/backup/whole-plan authority.",
+        "secondary_distinction": "Manage Profiles is independent shared editing;Help/Cancel are separate from Continue.",
+        "keyboard_scaling": "Stock dialog F1 once;keyboard Home/Down chooses generated profiles;Find/Return. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing profile row,preview/reason table and consequence/footer retained;one Help. Guide uses stock headings/Find/scroll;no new control pile."
+      },
+      "first_run_semantics": "Actual source chooser with generated DTOs/fake manager/receiver;real exact guide and temporary Learning. No actual Dataset or export/profile writer entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual multi-image/export/profile persistence/recovery,packaged/global Close,fonts/accessibility and independent novice acceptance remain unverified."
+      ]
+    },
+    {
+      "name": "light-profile-manager",
+      "capture_pins": {
+        ".tmp/lrn-full/g37a/visual01/captures/light-profile-manager/01_known_independent_profile_result.png": "0fca0a022ee12758806b76af002f7ffbdb8c19c2c4d37054e5525e89819d9cca"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose a named/versioned projection profile and review only the first selected image before the later export plan.",
+        "terms": "Exact guide defines selective Training TXT versus confirmed Image Knowledge;profile revision/target/rating and separate manager authority.",
+        "next_action": "Choose profile,read preview/reasons,Help/F1/Find if needed,Continue to destination and aggregate plan;no export performed here.",
+        "consequences": "Profile omissions preserve confirmed facts. Independent manager save remains saved after chooser Cancel. Reading note is separate.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/moving unknown-total activity;pre-manager request refuses until physical cancellation. No native export latency claim.",
+        "completion": "Continue delivers only selected rating-bounded generated profile;note/search release never replays it or manager construction.",
+        "recovery": "Same chosen profile/version/rating/preview retained through refusal;independent fake v4 manager result preserved after Cancel. Native export/profile recovery unexecuted.",
+        "primary_action": "Continue in fixed dialog footer returns current profile choice;Save Note while reading dirty;Cancel Search during delay.",
+        "action_placement": "Stock QDialogButtonBox and platform role ordering retained;primary property distinguishes Continue from Cancel/Help.",
+        "action_label_outcome": "Continue names a next step;guide and consequence text explicitly deny completed batch export.",
+        "action_reason": "Make an explicit projection choice before the separate destination/backup/whole-plan authority.",
+        "secondary_distinction": "Manage Profiles is independent shared editing;Help/Cancel are separate from Continue.",
+        "keyboard_scaling": "Stock dialog F1 once;keyboard Home/Down chooses generated profiles;Find/Return. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing profile row,preview/reason table and consequence/footer retained;one Help. Guide uses stock headings/Find/scroll;no new control pile."
+      },
+      "first_run_semantics": "Actual source chooser with generated DTOs/fake manager/receiver;real exact guide and temporary Learning. No actual Dataset or export/profile writer entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual multi-image/export/profile persistence/recovery,packaged/global Close,fonts/accessibility and independent novice acceptance remain unverified."
+      ]
+    },
+    {
+      "name": "light-profile-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g37a/visual01/captures/light-profile-search/01_delayed_profile_search.png": "34fbbcd426f2cce87761667b87093d3506b945149e75b467d61e612f2ef7f354",
+        ".tmp/lrn-full/g37a/visual01/captures/light-profile-search/02_no_manager_replay.png": "4aa1cda82f844068ada75b610c9f6649f1f57555100a4ee6500b6c5baf04bc28"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose a named/versioned projection profile and review only the first selected image before the later export plan.",
+        "terms": "Exact guide defines selective Training TXT versus confirmed Image Knowledge;profile revision/target/rating and separate manager authority.",
+        "next_action": "Choose profile,read preview/reasons,Help/F1/Find if needed,Continue to destination and aggregate plan;no export performed here.",
+        "consequences": "Profile omissions preserve confirmed facts. Independent manager save remains saved after chooser Cancel. Reading note is separate.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/moving unknown-total activity;pre-manager request refuses until physical cancellation. No native export latency claim.",
+        "completion": "Continue delivers only selected rating-bounded generated profile;note/search release never replays it or manager construction.",
+        "recovery": "Same chosen profile/version/rating/preview retained through refusal;independent fake v4 manager result preserved after Cancel. Native export/profile recovery unexecuted.",
+        "primary_action": "Continue in fixed dialog footer returns current profile choice;Save Note while reading dirty;Cancel Search during delay.",
+        "action_placement": "Stock QDialogButtonBox and platform role ordering retained;primary property distinguishes Continue from Cancel/Help.",
+        "action_label_outcome": "Continue names a next step;guide and consequence text explicitly deny completed batch export.",
+        "action_reason": "Make an explicit projection choice before the separate destination/backup/whole-plan authority.",
+        "secondary_distinction": "Manage Profiles is independent shared editing;Help/Cancel are separate from Continue.",
+        "keyboard_scaling": "Stock dialog F1 once;keyboard Home/Down chooses generated profiles;Find/Return. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing profile row,preview/reason table and consequence/footer retained;one Help. Guide uses stock headings/Find/scroll;no new control pile."
+      },
+      "first_run_semantics": "Actual source chooser with generated DTOs/fake manager/receiver;real exact guide and temporary Learning. No actual Dataset or export/profile writer entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual multi-image/export/profile persistence/recovery,packaged/global Close,fonts/accessibility and independent novice acceptance remain unverified."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-profile-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured delayed local Help search scope/Elapsed1s/moving activity and retained chooser after refused manager request.",
+      "phase_scope_before_wait": "Searching local Help / All local guides before deliberate hold.",
+      "elapsed_evidence": "Stock monotonic elapsed timer displays1s after1100ms hold.",
+      "activity_evidence": "Moving stock unknown-total activity;no fabricated total.",
+      "responsiveness": "tests/test_learning_training_txt_profile_ui.py::test_delayed_help_search_refuses_manager_without_replay",
+      "cancellation": "tests/test_learning_training_txt_profile_ui.py::test_delayed_help_search_refuses_manager_without_replay",
+      "failure_retry": "tests/test_learning_training_txt_profile_ui.py::test_delayed_help_search_refuses_manager_without_replay",
+      "completion": "tests/test_learning_training_txt_profile_ui.py::test_delayed_help_search_refuses_manager_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Actual Dataset entry,multi-image/destination/backup/export/native profile saves/reopen/recovery,global Close,package/private completeness/shared Pack,font/accessibility and independent novice acceptance."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator editorial/source and visual heuristic;no novice study",
+    "finding": "36 focused passes:24 new chooser cases and12 exact cohort assertions.8 Windows cases/18 inspected captures. Full workflow remains partial.",
+    "report_pins": {
+      ".tmp/lrn-full/g37a/source-recovery.json": "219d5b2586402863b20660783585f7c03b2b202c9bc236d657bbe87f2592b9f5"
+    },
+    "reviewed_pins_sha256": "aa1a3ee636b2d3de9099131e96d86c043052624c04cbd5e9511a35356de236a5"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g37a/execution.json": "0b0a519547ff0e30d35767fc6a6b73109e9bf43ebb59db8d4ba05c0d0e3cf697"
+  },
+  "cohort": "53 topics/rev32/46 contexts;all52 prior topic records unchanged",
+  "self_review": {
+    "Dataset": "Only chooser __init__/_manage_profiles changed;new done/reading helper. selected_profile/_reload_profiles/_update_preview and all raw outside-class bytes unchanged.",
+    "native": "Caller/manager/profile/projector/store/export/destination/plan/backup/recovery unchanged and unexecuted;reference pins retained.",
+    "tests": "Only exact count/revision assertions changed in12 consumer functions;24 new generated chooser cases. No broad cohort/full-suite rerun.",
+    "visual": "Existing standard platform QDialogButtonBox ordering retained;no geometry/packaged/novice claim."
+  },
+  "incidental_findings": [
+    {
+      "state": "chooser standard action row and profile reasons",
+      "severity": "reviewed/not planned",
+      "finding": "Existing Qt role ordering puts Continue before Cancel/Help;fixed primary style and consequence text remain clear in generated state.",
+      "disposition": "Preserved platform roles and existing source layout;no independent novice acceptance or shared-theme qualification claimed."
+    }
+  ],
+  "limits": "Source only. No actual Dataset constructor,profile/export writer,C3A/retained fixtures/probe/Root/Reader/LocalOnly/private audit/deployment/export/push/CI. Existing clean composition/native/package/recovery gates remain."
+}

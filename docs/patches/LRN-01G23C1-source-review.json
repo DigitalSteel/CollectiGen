@@ -1,0 +1,801 @@
+{
+  "schema_version": 1,
+  "journey_id": "generate-setup-from-character-outfit",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "conftest.py": "7f50b385297e84f7c75189fa14f9cff87d1a0f7fa17c244e8a7b48c81cfb8b55",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "core/character_database.py": "6591adb73d4ab915a59de7e8c4db03aacb46770e370c2a20675836d7a88aa173",
+    "core/generation_character_suggestions.py": "3fcadfd806333a98a654da26a67158153a2c95a1e3c4d363762b228acf9b3502",
+    "core/generation_recipes.py": "493fe03063913913ae3e6876ff5f567d9b4b2a751808194fa9dbed08cd50f818",
+    "core/generation_saved_work.py": "5206cdb7c2e0e0f63ea8422f488c9de5810bae620bdceb4b12db1521b7a30cb5",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/generation_character_setup_dialog.py": "589cd08595d66dd3dfb08a9afe95c4a6c4ab5a456f031d8a19232421ef4a685e",
+    "qt_app/generation_image_setup_dialog.py": "203d3d9dac15db9af43d1a753db581a7892d09001fc24aac6e2d406f74bbef68",
+    "qt_app/generation_manual_setup_dialog.py": "c30874684cc25d91f1096a2dfd81191ec3e1004b1bbbaa4afc530b6ad55f6e53",
+    "qt_app/generation_setup_save.py": "88e4ae0cc0db47eb0bd4cd0f62ba16608b702e46f3dd95b5f3f2324b6dc1b511",
+    "qt_app/help_content.py": "7ad8a8fb97b0d31a84852a32339369193bfe44d4fbffdeee39e2373f438223e7",
+    "qt_app/learning_help_search.py": "432d39f2bcdd38f738a155eaa46fa50790eeaf5a9528a71176c81da0bbbf6344",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/swarm_setup_file_dialog.py": "aad994837ce2244ef0e36ca2f0477f9808321af1d846fa27ae0e91f3957e9ba0",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305",
+    "resources/learning/bundled_topics.json": "f09a6fa9a4d1489409826422edb450624101dbbf07f9cf4656208ff3b02dda4f",
+    "tests/test_generation_character_setup_ui.py": "fa9f28860a972d7bad467d418a98fe6b4dcf59afc53b0295956e858363d51cf0",
+    "tests/test_generation_character_suggestions.py": "875d807901f35ea51e0e4f724971e73fd0500a3f9d81c106d490d9fc47c801cf",
+    "tests/test_generation_manual_setup_ui.py": "1c90bfc7cb6c4457f663a7c1773a007c40dfa9f25a82c0d3d1b527fb7287add5",
+    "tests/test_generation_recipes.py": "a007466512f0ac1a783e223c91f65cd7941e99cbb0491c2bcef035a634edabe8",
+    "tests/test_generation_saved_work.py": "8998e50f07cd2e44162c21ff10c4286683784638cb02d08acc2d3a019ddde8ea",
+    "tests/test_learning_dialog_owner_ui.py": "67cc6d3d9b89c66b5723f6057d5bc8373be20eea05f0ae02562e62436681c22d",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "tests/test_learning_library.py": "ceff0cb63c4acea40f61204cab11b9b36787e9f8cebc3bdcc086aa61b6fa7032",
+    "tests/test_learning_library_entry_ui.py": "999fcc695877b4f4fb53d6d4d072480802b821c7a1adaf1d5cd899f40eeb9af1",
+    "tests/test_learning_manual_setup_ui.py": "a5ee404cfb8db8f05c499ac5eb56b12b63a683d5752e84bb5cd3e902968942d9",
+    "tests/test_learning_owner_setup_ui.py": "c834c58d092ea76dcca6c0bfa6464947eb04ba6de330aa0f6dada696674dab06"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G23C1-integration.patch": "3c7ac164a7d0c5818fe980b1ab039f0bd61a444d6d07b50f2809341a6f426684",
+    ".tmp/lrn-full/owner-setup-g23c1/scope.json": "14d22be113728d83ef92480466a03b309a97f1160b6655fba8c22f2de70267c6",
+    ".tmp/lrn-full/owner-setup-g23c1/article-body.md": "b75b2dbc38d70a856a9afbf55df3213dfc24b4df35c6dfc343f94f6fd373a961",
+    ".tmp/lrn-full/owner-setup-g23c1/article-draft.json": "5746198315d59c43a328d999bd60a53c17ad67010b98ef827f20e169e1c63109",
+    ".tmp/lrn-full/owner-setup-g23c1/editorial-review.json": "42a29a7c3273bb78314949643addfe7c7276f8ecc4b9637ddc3ae0367caf9925",
+    ".tmp/lrn-full/owner-setup-g23c1/retained-pins.json": "157bdbcebcf735fdb72504b35a86cb3a5b9d505aed3e3b93cf3edbd237e39e92",
+    ".tmp/lrn-full/owner-setup-g23c1/verification-plan.json": "4e1aac4a4599b1d08bbc166919e7c42ba208c00c712288d098cbfa15fa224c44",
+    ".tmp/lrn-full/owner-setup-g23c1/check-selection.json": "5414ea3461473dc45d1ea99ae8506a632cd8581476ab4c845dd8f5338bb0a775",
+    ".tmp/lrn-full/owner-setup-g23c1/source-recovery.json": "64678708a4d9fa8d2831efaf89f91a83cc4bcf8f43297179c77f16fa8aa9822c",
+    ".tmp/lrn-full/owner-setup-g23c1/input-proof.json": "d2eb5d6c34c0d48d7ed2b1f02629871bbb9aa20186b1071ab2f149536434dce5",
+    ".tmp/lrn-full/owner-setup-g23c1/source-method-proof.json": "c2c655135d6450efe875e9d71bfa6ad27bd542af03dee546cfcca70329020ae1",
+    ".tmp/lrn-full/owner-setup-g23c1/geometry-summary.json": "f234b21165a51b8a8dbdb56a02d6618dc4e925c3f485bf5d7ea0312d21ce8aa0",
+    ".tmp/lrn-full/owner-setup-g23c1/visual-inspection-ledger.json": "f817261827275b9dd077b3f5140f3209fc076c2672989330a5316957813832a0",
+    ".tmp/lrn-full/owner-setup-g23c1/qualified-01.xml": "d1f70e90dce389e0dcc8184b27686091ee30f1831f3f1a1aa48216c21a8042de",
+    ".tmp/lrn-full/owner-setup-g23c1/qualified-02.xml": "aa881d4ea49e6bd3785afef8ad2560f53c88700c00ce51bb6510da9c42a73bab",
+    ".tmp/lrn-full/owner-setup-g23c1/qualified-04.xml": "537ec14ab97ec9cef46df14d672c3906f7ce3a6c8e00a18e260a5909093a1203",
+    ".tmp/lrn-full/owner-setup-g23c1/qualified-05.xml": "fca2f438d613bcb783b4a17a51008974903d40517d2b89f7d830cb0284f2aa30",
+    ".tmp/lrn-full/owner-setup-g23c1/qualified-06.xml": "3213ccf1229dbb6416443b1fc1563df71d422e9c9b046ebd46f99cf8c5ebb162",
+    ".tmp/lrn-full/owner-setup-g23c1/qualified-07.xml": "29c8511fea2c21bfb8e69b494bef233135aba5b2ee06960279b55a22aafd5a3e",
+    ".tmp/lrn-full/owner-setup-g23c1/affected-before-visible-advanced.xml": "34b9b5a012dca627dd78147a37e2b2610a50659aae21e55e932de9bf3c11381f",
+    ".tmp/lrn-full/owner-setup-g23c1/affected.xml": "af97e56a47cc56ecc5a7135644069a8ebf763410a662184b832cb295547a6295",
+    ".tmp/lrn-full/owner-setup-g23c1/candidate/CHANGELOG.md": "b882491a700d6f41c5c882c343443d8fd01c89180c18135e50f548523bf9e933",
+    ".tmp/lrn-full/owner-setup-g23c1/candidate/docs/LEARNING_CONTEXT_INVENTORY.md": "4dcd26d637abe0a945b6b81a6b4fa27bcdd219175ebc651bc92f0cc3a9a3a516",
+    ".tmp/lrn-full/owner-setup-g23c1/candidate/docs/LEARNING_LIBRARY_COMPLETION_AUDIT.md": "081f727dfd6a77ca7113ba8557968d1d5c54d0ff3b45c126bb68084503954e36",
+    ".tmp/lrn-full/owner-setup-g23c1/candidate/docs/LEARNING_LIBRARY_CONTRACT.md": "24c2b24fd89e67c8cd72e6774c7ca722d7f716e8a3ad115b134749686ddf7c8f",
+    ".tmp/lrn-full/owner-setup-g23c1/candidate/docs/LEARNING_LIBRARY_EVIDENCE.md": "4077293dc7c72d71d4b30422dce79db9b3e3c2ebdfa82b4de0ccee9c517221f9",
+    ".tmp/lrn-full/owner-setup-g23c1/candidate/docs/LEARNING_OWNER_SETUP_CONTEXT.md": "886641a7dc71d58176db1e4cedb5cc9f77c70e1d40bad84a0a0d48f39e52e504",
+    ".tmp/lrn-full/owner-setup-g23c1/candidate/docs/ROADMAP.md": "355838ba317810ca37a17c21b8f965fd94ef5d2f7557612a5cb63ac75244e996",
+    ".tmp/lrn-full/owner-setup-g23c1/candidate/docs/UI_JOURNEYS.json": "c494d90c8d79388828153eb7c8e8b0aa628eba700fe88712a1c319b381e9221f",
+    ".tmp/lrn-full/owner-setup-g23c1/candidate/qt_app/generation_character_setup_dialog.py": "3cf35104a735e310025d636750f69ec51520f3cdd94f4d2b1218e6ec661dc089",
+    ".tmp/lrn-full/owner-setup-g23c1/candidate/qt_app/generation_manual_setup_dialog.py": "5010a1458000b6d270817a1a189aaeab8dd125668d1c95a7ff8eb278b5ca9589",
+    ".tmp/lrn-full/owner-setup-g23c1/candidate/qt_app/help_content.py": "15175d776ac3e6d2d3559e0b76509633ba885af8894950962f8fc3f7169d2c8f",
+    ".tmp/lrn-full/owner-setup-g23c1/candidate/qt_app/learning_help_search.py": "46ad05516ffc799bff8251fc9c6d29de5f1e68915be052b143deb6d8e3c24c7f",
+    ".tmp/lrn-full/owner-setup-g23c1/candidate/tests/test_learning_library.py": "a49a1c9c1182b09a579e9bcc752d703f613d5d23abef048b7eaab7b607dc4486",
+    ".tmp/lrn-full/owner-setup-g23c1/candidate/tools/public-source-manifest.json": "3d50d887cf0426c00c7cb48df86c9d5a69801e1051391b5af64ba9647df6879f",
+    ".tmp/lrn-full/owner-setup-g23c1/candidate/resources/learning/bundled_topics.json": "b9d31faece71babd36103abb832c4ba9d6cf81ba4011f110383201708fd134b4",
+    ".tmp/lrn-full/owner-setup-g23c1/candidate/.agents/skills/collectigen-navigate/references/creation.md": "6d1458dc85fc6ee43a51cccefc430d5881f26da7767c9738b07fedf2cb1e29be"
+  },
+  "states": [
+    {
+      "name": "dark-advanced-character",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-advanced-character/01_manual_and_optional_settings.png": "8413eea70f3b0fd7ea88028da8e420ca01a68c16a103d6d6cf9b5a2d9fb0308d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-advanced-outfit",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-advanced-outfit/01_manual_and_optional_settings.png": "28f993b78d86c31408ad2167bc02a2340db582740622c0dad1572a8dc4a78e21"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-busy-character",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-busy-character/01_pending_owner_save.png": "c37b113f09fac20011ed91641db167ddf62014c7ded33dcb7185849166f08c62"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-busy-outfit",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-busy-outfit/01_pending_owner_save.png": "2c065db34bde077e758afb5dcd17e3165bd8f01e57287d6c7cde47aeb89c016d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-character",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-character/00_saved_owner_choices.png": "d86c032ae6dd7eb984c0487b6bbd1ed7559b0f60a519ab4e494e62743f195bcd",
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-character/01_reviewed_owner_setup.png": "03deef1a7a0564f35ae01d24d412cf4547c155b41126ddbf940c314f2d2dd198",
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-character/02_exact_owner_guide.png": "ee30005fbce9fdaf80b4c95234bf39e59bb8ba8a3fddb4ff85625df6c535687f",
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-character/03_qualified_find_save.png": "5a295e444a66a86440d8abae279ff2c31f5c03b162d4a4aa8603d7ca4b75c282",
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-character/04_review_after_reading.png": "a68580fc1cba0d5a2d67348aeb463dca2d268ec82288b7333862cef05c360bfd"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-note-character",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-note-character/01_failed_note_retains_setup.png": "dedd3498b5d1da63a3bef2c0341a4977d39d6bfa77fccaa56f5d8ad63b397aad"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-outfit",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-outfit/01_reviewed_owner_setup.png": "b93e1a7b8b16a7e38052b054906bd78355641bb11122ed7bfeec41b2d0138d68",
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-outfit/02_exact_owner_guide.png": "ee30005fbce9fdaf80b4c95234bf39e59bb8ba8a3fddb4ff85625df6c535687f",
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-outfit/03_qualified_find_save.png": "5a295e444a66a86440d8abae279ff2c31f5c03b162d4a4aa8603d7ca4b75c282",
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-outfit/04_review_after_reading.png": "4b6679dcc21a685e5adedbe6c6d6ec61a300b4e1b3680479bd3746099c6ad8dd"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-published-character",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-published-character/01_saved_all_authoring_locked.png": "5d3a9bcefb75ade3da6ad887a6288dbbb7db15f2d385d219516b352fa89e0dbd"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-published-outfit",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-published-outfit/01_saved_all_authoring_locked.png": "c095c235e172b7a899ba32f7cafd5d030f68f9a5988977602c679ede455d5135"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-search",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-search/01_search_drain.png": "7a604a495dd1ada4ad5c5972de8c8d8c3a6d2c970cdf9d4867cda66d4dd6a732"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-stale-character",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-stale-character/01_stale_owner_retains_authored_text.png": "b18e586a3d9acb7db3db39b67d05811a955ab5713b66ba76ff37f2c0aef2ece7"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-stale-outfit",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/dark-stale-outfit/01_stale_owner_retains_authored_text.png": "097b70d26699d6edf4e6f4b222b3e99ab1022e7224e6671bab84305dd4637db3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-advanced-character",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/light-advanced-character/01_manual_and_optional_settings.png": "6c104906956f2b74fa804a4634f5a71e24c07867cffced3709c19450b9844688"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-advanced-outfit",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/light-advanced-outfit/01_manual_and_optional_settings.png": "169792f6c9cdffec3162a66165542f27ea6a03dfe9c50d267f02a563ac881fb6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-busy-character",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/light-busy-character/01_pending_owner_save.png": "9617dd0969d800e5014b8597353766c45c526fe93bc21760f158ab9426cf8904"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-busy-outfit",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/light-busy-outfit/01_pending_owner_save.png": "9ba83c8e50ad315cdb7bf065d94fef3b5a8fe574b73779fe6b9caa6e9b995f60"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-character",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/light-character/01_reviewed_owner_setup.png": "6911c9c0ccea116bed58acd7b8b20b7f616797e7f51a18156f97d95312b9d97d",
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/light-character/02_exact_owner_guide.png": "800ae98e7043f290666b9f29d499b066b4d8595233c31b9ed7c7ffef95f14aae",
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/light-character/03_qualified_find_save.png": "3558698fec987682a73935970cb1d0bc811b01b7604cc3a2ed0952c8d68ba00c",
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/light-character/04_review_after_reading.png": "4b16b9bdbbb3794216922de0a114f60053e8ee12be1fe582807edeed5d9bfdc9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-note-outfit",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/light-note-outfit/01_failed_note_retains_setup.png": "c54045921d81eed6206816c06d6b18373d33d32f9b48b020bb1c164e80fe7910"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-outfit",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/light-outfit/00_saved_owner_choices.png": "92d0559b0db8871571b6eefc8c771da15f83ef84910ebdc5397b5fe2aaf78171",
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/light-outfit/01_reviewed_owner_setup.png": "0c7231592d0aad0f5042839247bd18888ee66b24c2fa265193cdd48115d8c060",
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/light-outfit/02_exact_owner_guide.png": "800ae98e7043f290666b9f29d499b066b4d8595233c31b9ed7c7ffef95f14aae",
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/light-outfit/03_qualified_find_save.png": "3558698fec987682a73935970cb1d0bc811b01b7604cc3a2ed0952c8d68ba00c",
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/light-outfit/04_review_after_reading.png": "f8c10f494bae696c16c1b651157f27c3649a867a0633a26c31fa560814d44046"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-published-character",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/light-published-character/01_saved_all_authoring_locked.png": "724720648be1c4191e670dd0c29361aa8df5ffe38dfb00eabf52befd5d8fb25e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-published-outfit",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/light-published-outfit/01_saved_all_authoring_locked.png": "5c49d59b9d8b06a9c0cf2a65a505af7db6706fae2b8f18a658a294c5e84a14fb"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-search",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-setup-g23c1/captures-07/light-search/01_search_drain.png": "b349d51d5494561f117b17106a55cb3d732e0ce1568da28ce3a2f51127fe6e3c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal SegoeUI10,source980x900/shared readers within1080p.",
+      "answers": {
+        "purpose": "Choose reusable owner details,retain authored corrections,and read guidance before publishing a setup.",
+        "terms": "Saved authored record details differ from eligible-image support,uncertain ideas,stale retained copies and future wishes.",
+        "next_action": "Check/use saved details or Edit Setup,Review,read Help if needed,then deliberately Save or Finish an existing saved artifact.",
+        "consequences": "Learning/note authority is separate;no owner/image fact,model or generation changes from reading.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO held;guide search has its own drain state.",
+        "completion": "Canonical JSON/one-file retry;known saved name/all task controls lock until deliberate completion.",
+        "recovery": "Resolve notes/search;restore/refresh changed owner/source and re-review without losing authored corrections;no replayed action.",
+        "primary_action": "Use Selected Saved Details/Edit Setup then Review Setup/Save Reviewed Setup;Finish only after confirmed publication.",
+        "action_placement": "Mature Saved Details/Image Suggestions/Edit Setup tabs and base disclosure/review/footer homes retained.",
+        "action_label_outcome": "Help opens the distinct owner guide;Use copies chosen words;Save publishes;Finish does not republish.",
+        "action_reason": "Keep chosen reusable wishes separate from source facts and currently qualified evidence.",
+        "secondary_distinction": "Help/Find/Return/Save Note cannot request image analysis,confirm Knowledge or choose models.",
+        "keyboard_scaling": "Focused F1,Find/Return and visible advanced spin keyboard input,both owner kinds/themes980x900;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary role Help;existing task separation and optional advanced disclosure remain;no new framework or duplicate editor."
+      },
+      "first_run_semantics": "Actual owner dialog with explicit generated temporary Knowledge/source fixtures;visible Use/edit/review/reading/save. Root caller unexecuted;late reading and search cancellation spy are component preparations.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual scoped stock activity and elapsed before physical return.",
+      "phase_scope_before_wait": "All local guides or one local owner setup,published before waiting.",
+      "elapsed_evidence": "Search0s/save1s visible;monotonic source timer,no model timing claim.",
+      "activity_evidence": "Stock moving/reduced-motion-aware activity.",
+      "responsiveness": "tests/test_learning_owner_setup_ui.py::test_owner_help_search_physical_return_precedes_save",
+      "cancellation": "tests/test_learning_owner_setup_ui.py::test_owner_help_search_physical_return_precedes_save",
+      "failure_retry": "tests/test_learning_owner_setup_ui.py::test_owner_uncertain_save_retry_preserves_operation_and_single_artifact",
+      "completion": "tests/test_learning_owner_setup_ui.py::test_owner_help_search_physical_return_precedes_save"
+    },
+    {
+      "name": "dark-busy-character",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual scoped stock activity and elapsed before physical return.",
+      "phase_scope_before_wait": "All local guides or one local owner setup,published before waiting.",
+      "elapsed_evidence": "Search0s/save1s visible;monotonic source timer,no model timing claim.",
+      "activity_evidence": "Stock moving/reduced-motion-aware activity.",
+      "responsiveness": "tests/test_learning_owner_setup_ui.py::test_owner_real_io_busy_scope_activity_and_physical_return",
+      "cancellation": "tests/test_learning_owner_setup_ui.py::test_owner_real_io_busy_scope_activity_and_physical_return",
+      "failure_retry": "tests/test_learning_owner_setup_ui.py::test_owner_uncertain_save_retry_preserves_operation_and_single_artifact",
+      "completion": "tests/test_learning_owner_setup_ui.py::test_owner_real_io_busy_scope_activity_and_physical_return"
+    },
+    {
+      "name": "dark-busy-outfit",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual scoped stock activity and elapsed before physical return.",
+      "phase_scope_before_wait": "All local guides or one local owner setup,published before waiting.",
+      "elapsed_evidence": "Search0s/save1s visible;monotonic source timer,no model timing claim.",
+      "activity_evidence": "Stock moving/reduced-motion-aware activity.",
+      "responsiveness": "tests/test_learning_owner_setup_ui.py::test_owner_real_io_busy_scope_activity_and_physical_return",
+      "cancellation": "tests/test_learning_owner_setup_ui.py::test_owner_real_io_busy_scope_activity_and_physical_return",
+      "failure_retry": "tests/test_learning_owner_setup_ui.py::test_owner_uncertain_save_retry_preserves_operation_and_single_artifact",
+      "completion": "tests/test_learning_owner_setup_ui.py::test_owner_real_io_busy_scope_activity_and_physical_return"
+    },
+    {
+      "name": "light-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual scoped stock activity and elapsed before physical return.",
+      "phase_scope_before_wait": "All local guides or one local owner setup,published before waiting.",
+      "elapsed_evidence": "Search0s/save1s visible;monotonic source timer,no model timing claim.",
+      "activity_evidence": "Stock moving/reduced-motion-aware activity.",
+      "responsiveness": "tests/test_learning_owner_setup_ui.py::test_owner_help_search_physical_return_precedes_save",
+      "cancellation": "tests/test_learning_owner_setup_ui.py::test_owner_help_search_physical_return_precedes_save",
+      "failure_retry": "tests/test_learning_owner_setup_ui.py::test_owner_uncertain_save_retry_preserves_operation_and_single_artifact",
+      "completion": "tests/test_learning_owner_setup_ui.py::test_owner_help_search_physical_return_precedes_save"
+    },
+    {
+      "name": "light-busy-character",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual scoped stock activity and elapsed before physical return.",
+      "phase_scope_before_wait": "All local guides or one local owner setup,published before waiting.",
+      "elapsed_evidence": "Search0s/save1s visible;monotonic source timer,no model timing claim.",
+      "activity_evidence": "Stock moving/reduced-motion-aware activity.",
+      "responsiveness": "tests/test_learning_owner_setup_ui.py::test_owner_real_io_busy_scope_activity_and_physical_return",
+      "cancellation": "tests/test_learning_owner_setup_ui.py::test_owner_real_io_busy_scope_activity_and_physical_return",
+      "failure_retry": "tests/test_learning_owner_setup_ui.py::test_owner_uncertain_save_retry_preserves_operation_and_single_artifact",
+      "completion": "tests/test_learning_owner_setup_ui.py::test_owner_real_io_busy_scope_activity_and_physical_return"
+    },
+    {
+      "name": "light-busy-outfit",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual scoped stock activity and elapsed before physical return.",
+      "phase_scope_before_wait": "All local guides or one local owner setup,published before waiting.",
+      "elapsed_evidence": "Search0s/save1s visible;monotonic source timer,no model timing claim.",
+      "activity_evidence": "Stock moving/reduced-motion-aware activity.",
+      "responsiveness": "tests/test_learning_owner_setup_ui.py::test_owner_real_io_busy_scope_activity_and_physical_return",
+      "cancellation": "tests/test_learning_owner_setup_ui.py::test_owner_real_io_busy_scope_activity_and_physical_return",
+      "failure_retry": "tests/test_learning_owner_setup_ui.py::test_owner_uncertain_save_retry_preserves_operation_and_single_artifact",
+      "completion": "tests/test_learning_owner_setup_ui.py::test_owner_real_io_busy_scope_activity_and_physical_return"
+    }
+  ],
+  "untested_states": [
+    "Actual user Knowledge/libraries,source image pixels,models/hardware,native Root/Reader and caller unexecuted.",
+    "Native DPI/CJK/accessibility,independent novice and packaged acceptance remain open.",
+    "FullLRN/G/H/context/private completeness/source closure/export/package/deploy/push/CI incomplete;C3A/G16 held."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic;no independent novice study",
+    "finding": "Accept frozen G23C1 generated owner reading/source/temp-save boundary only;native/fullLRN acceptance incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G23C1-review.md": "5c44df30d4ee5b686660e1c62f192084a6603061ff318aaa879a462380e0bb4b"
+    },
+    "reviewed_pins_sha256": "3f96759e0fdb4078d3d5a7ff3b87c3d6781db4a7dc18863e92f3c116ce62c1cd"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G23C1-execution.json": "c34f6fe638a74862dc5f4c1145b1808ae5fd96ef352140f8f3037b1fd4d74e56"
+  }
+}

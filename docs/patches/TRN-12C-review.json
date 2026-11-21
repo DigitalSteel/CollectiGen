@@ -1,0 +1,503 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Ribbon command placement and reuse"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "inspect-training-merge-inputs",
+  "source_pins": {
+    ".tmp/trn12c-inspection/component-tree/core/training_merge_files.py": "e95e4047a59f47237922e40f12ed99fdb02ffbdc395b99436874d6a15556119a",
+    ".tmp/trn12c-inspection/component-tree/qt_app/training_merge_dialog.py": "d678a4a59a3cacaae05c9796dfa02bac326e99fc93b84d7fdc7645148df87318",
+    ".tmp/trn12c-inspection/component-tree/qt_app/training_page.py": "ce9a8eec94462a2170ebe1805bef00a3365c5187946f67a0549acb94c127be2d",
+    ".tmp/trn12c-inspection/component-tree/qt_app/training_workspace.py": "b9442ac7ad78049320bab1ee835319b9b1e74b41c04d3c18e9799df03ce8df5f",
+    ".tmp/trn12c-inspection/component-tree/tests/test_training_merge_inspection.py": "f5f827dc1f4462c67873e4bb8540c619f6e31d58654aeb420af71a877ec794f2",
+    ".tmp/trn12c-inspection/component-tree/tests/test_training_merge_inspection_ui.py": "bb3d56526d1c337ceac4523ac88754d7b77358a0afe75fc59d718e8e8b672aad",
+    ".tmp/trn12c-inspection/component-tree/core/background_jobs.py": "b12b3cf2b1e7d9dfd56dd6d70e19d15ce969fbdf7ee2fad4e42952c8204d2440",
+    ".tmp/trn12c-inspection/component-tree/qt_app/workers.py": "5e21f72fa0e60c482650ceb0ae3c7fc33f3b03255017ce3134ac032a02f95d9e",
+    ".tmp/trn12c-inspection/component-tree/qt_app/job_progress.py": "e30cc068ec11eddd8842ce8eb53e3d0bfc22c3d0304178e932d471d0058c3ea7",
+    ".tmp/trn12c-inspection/component-tree/qt_app/dialog_lifetime.py": "c15bea910226a03fd4229936ec0efd7ca436a0a19f9a25adba1da037633fe40f",
+    ".tmp/trn12c-inspection/component-tree/qt_app/components.py": "3e92c0eb2d147b16ebda2306642b419343495eb5d9351dede04dfb3171488351",
+    ".tmp/trn12c-inspection/component-tree/qt_app/theme.py": "2eeb3d7b1c2e35ffaf30f52af09496d37f25123a323a076971bac4cd0833ddd7",
+    ".tmp/trn12c-inspection/component-tree/tests/test_training_page.py": "6ca19f227df48ca4d4b1569740a8f3d9ea7cf4dcf1b5761e3739a3781742e410",
+    ".tmp/trn12c-inspection/component-tree/tests/test_training_experiments_merge.py": "92ec210887a16435f38137b0ea7e90ea7146c1f7fc6e0095b1337241d405ceed",
+    ".tmp/trn12c-inspection/component-tree/conftest.py": "cf0ed1325b223c71729d4615d22a29e94022b4f293b1952b8466f2fe3951ba1e",
+    ".tmp/trn12c-inspection/component-tree/tools/qt_test_support.py": "e130a37827c6ddb3bb8431a0b34190954f609946f9c1ae3a20983833689f7998",
+    ".tmp/trn12c-inspection/component-tree/_merge_guard.py": "cdfb1979cc20f7974a325248a80812213af1f23135a772bb0ac6c6d7dffcc18a",
+    ".tmp/trn12c-inspection/component-tree/core/__init__.py": "226d6f1e4912d9be7456b5412237861532aa76d600cb7e4f4cea446b7f8f1fec",
+    ".tmp/trn12c-inspection/frozen.json": "029b570e595e37946ca0c9e8e2ec75783afc33829cd02a799722a4023e321a26",
+    "tests/test_training_merge_inspection_ui.py": "bb3d56526d1c337ceac4523ac88754d7b77358a0afe75fc59d718e8e8b672aad"
+  },
+  "artifact_pins": {
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/00-training-entry.png": "7f5ea6b8c449573b32b8495e3cda88dba7c2422f4310cf00ac86aa0e87eaef55",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/01-real-widget-chooser.png": "1150ac1def45c3cdd12805f85b621610806e5eaa4b5b06ddb2e8d0162ba1287d",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/02-selected.png": "86e65ae56e190f94287437d2dd797f866bdfaf4086ed3d6763bfeb35f168c46d",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/03-result.png": "366797d6d544164eb060cafa0175f3f1e6770baad9781c8fe204c6e1f9bbb371",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/04-details.png": "924cc6cddabf1343e17fa66f2754d50b327d23305fdb531920014cdfa80e673f",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/05-help.png": "1360045c6bd8717d55b793aa36985735b63d3f6e52bd84ab8920c4959717f197",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/05b-help-end.png": "1138b0dddba9602bf738c976d764f90b66c7391d63c0498b48bf0b7ddfcf3393",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/06-other-operation-held.png": "0fb8e2d47abbfcd273af062eb0bab53caae7c48186c7f7ddf39e642aa0fb4135",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/error-00-retry.png": "fa63572dbe001c4fc4838a370ea1240af98b5d082b72b12c3bbc9431d9494e68",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/error-01-incompatible.png": "6f9b0a3b63cde751c10b71f187b46dabbcb52ebd19778712250b8b1426c74533",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/slow-00-progress.png": "bd1ac38b0ebb29fbd59f3d474417f5d5d6e3823e66fac731c437eb3b50606594",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/slow-01-stopping.png": "7c324b8b7d9e4545c7cdead063d1fe4da811915fda02008e9296b1042a3bed95",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/slow-02-stopped.png": "35056f6251f1b3f10a11a39f90f3dbdb76310e409c48a480f2ec4ff22f72573d",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/slow-03-deliberate-retry.png": "366797d6d544164eb060cafa0175f3f1e6770baad9781c8fe204c6e1f9bbb371",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/00-training-entry.png": "2eb293fb86c529a6de19b431841baddcc948009f054c395936229d1bd6909844",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/01-real-widget-chooser.png": "d75f24881c6e224829a678ba2c8c312b726a4f8ac7ac43842d1c0c13e0e03bcb",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/02-selected.png": "dafe92455732146bf0b6a130d7bb9d41d94e943fbc376c05ef439ffe933391b4",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/03-result.png": "c59dcba96e56a85fbf992be8a9e52693bc069972896771eef49ff5f6b4b64f08",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/04-details.png": "723caff55965a64250a9c5816d8b2ba7cf3502caeb0d7384739403b10d054d18",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/05-help.png": "aaa0fe3a1ba698e74b6390b5c56cb3a227bbe3147b715f831a67e9e0b49f8cc1",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/05b-help-end.png": "02e66e260d5a5ce55affd94d2293da233ba85e77d3c2b578eb666510a3792819",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/06-other-operation-held.png": "94031c4dd64abb83fbf82a44fc8c454c96a8e5e13049da2aa68d39bf371302d4",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/error-00-retry.png": "9859e6ba063b260448db4953630e9b943244c6f1ebdb9df09b0c343157c87181",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/error-01-incompatible.png": "73554b6153d02b0c534ab4bfeb09db2bae5f42efaf87abc92e4e9ff92a8fce80",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/slow-00-progress.png": "7429482e1907757d4a58ef2cb86fe69c6616f5354c3c85cbc15f31108d954019",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/slow-01-stopping.png": "0e2bad07c7a3eeb7f7f82615631109c493e4e241bfe09d78bce05b7fdc2b21c4",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/slow-02-stopped.png": "2133c753db5539d2e84f4ee2a730904fb62778914af416b5ddaf7a04c4d45b5c",
+    ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/slow-03-deliberate-retry.png": "c59dcba96e56a85fbf992be8a9e52693bc069972896771eef49ff5f6b4b64f08"
+  },
+  "states": [
+    {
+      "name": "00-training-entry",
+      "capture_pins": {
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/00-training-entry.png": "7f5ea6b8c449573b32b8495e3cda88dba7c2422f4310cf00ac86aa0e87eaef55",
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/00-training-entry.png": "2eb293fb86c529a6de19b431841baddcc948009f054c395936229d1bd6909844"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark within1080p;source Training host and widget picker,not normal Root/native package",
+      "answers": {
+        "purpose": "Inspect selected adapter files without creating or changing a model.",
+        "terms": "LoRAs are introduced as small adapters;family/base fields are explicitly declarations.",
+        "next_action": "Choose Inspect Merge Inputs beside Models/Trainer Setup;normal Prepare/Run/Evaluate remain primary Training stages.",
+        "consequences": "Local inspection only;production execution remains unavailable and originals unchanged.",
+        "progress": "Idle original Training overview;no Merge job yet admitted.",
+        "completion": "Input inspection complete is distinct from execution qualification;no output or registration.",
+        "recovery": "Stop/Close retains physical owner;stopped/error state offers deliberate Inspect with no replay.",
+        "primary_action": "The new inspection utility is secondary to normal Training work.",
+        "action_placement": "Selected files and operation above;Inspect beside source controls,result/status below,Close in standard footer.",
+        "action_label_outcome": "Inspect names the read-only outcome;no Merge/Create/Save execution affordance.",
+        "action_reason": "Review structural declarations before considering a future qualified model operation.",
+        "secondary_distinction": "Details is disclosed;Help/F1 and Remove/Close remain secondary.",
+        "keyboard_scaling": "Original source Training page/connector,real widget chooser and activated F1;all final states fit1080p/light/dark;native/DPI/AT unqualified.",
+        "visual_clutter": "One input list,one primary action,one result and persistent hold;no extra registry/writer/settings panels. Optional hashes/targets hidden by default."
+      },
+      "first_run_semantics": "Actual source controls and generated files;coordinator heuristic only,not an independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "01-real-widget-chooser",
+      "capture_pins": {
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/01-real-widget-chooser.png": "1150ac1def45c3cdd12805f85b621610806e5eaa4b5b06ddb2e8d0162ba1287d",
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/01-real-widget-chooser.png": "d75f24881c6e224829a678ba2c8c312b726a4f8ac7ac43842d1c0c13e0e03bcb"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark within1080p;source Training host and widget picker,not normal Root/native package",
+      "answers": {
+        "purpose": "Inspect selected adapter files without creating or changing a model.",
+        "terms": "LoRAs are introduced as small adapters;family/base fields are explicitly declarations.",
+        "next_action": "Select exact generated files and choose Open;then Inspect in the original retained window.",
+        "consequences": "Local inspection only;production execution remains unavailable and originals unchanged.",
+        "progress": "Standard Qt widget file selection;no model or inspector worker starts from picker alone.",
+        "completion": "Input inspection complete is distinct from execution qualification;no output or registration.",
+        "recovery": "Stop/Close retains physical owner;stopped/error state offers deliberate Inspect with no replay.",
+        "primary_action": "Standard chooser Open confirms explicit selected input files.",
+        "action_placement": "Selected files and operation above;Inspect beside source controls,result/status below,Close in standard footer.",
+        "action_label_outcome": "Inspect names the read-only outcome;no Merge/Create/Save execution affordance.",
+        "action_reason": "Review structural declarations before considering a future qualified model operation.",
+        "secondary_distinction": "Details is disclosed;Help/F1 and Remove/Close remain secondary.",
+        "keyboard_scaling": "Original source Training page/connector,real widget chooser and activated F1;all final states fit1080p/light/dark;native/DPI/AT unqualified.",
+        "visual_clutter": "One input list,one primary action,one result and persistent hold;no extra registry/writer/settings panels. Optional hashes/targets hidden by default."
+      },
+      "first_run_semantics": "Actual source controls and generated files;coordinator heuristic only,not an independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "02-selected",
+      "capture_pins": {
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/02-selected.png": "86e65ae56e190f94287437d2dd797f866bdfaf4086ed3d6763bfeb35f168c46d",
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/02-selected.png": "dafe92455732146bf0b6a130d7bb9d41d94e943fbc376c05ef439ffe933391b4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark within1080p;source Training host and widget picker,not normal Root/native package",
+      "answers": {
+        "purpose": "Inspect selected adapter files without creating or changing a model.",
+        "terms": "LoRAs are introduced as small adapters;family/base fields are explicitly declarations.",
+        "next_action": "Add two to four files,Inspect,then read results or correct selection.",
+        "consequences": "Local inspection only;production execution remains unavailable and originals unchanged.",
+        "progress": "Shared original job shows current phase,monotonic elapsed and indeterminate activity while total is unknown.",
+        "completion": "Input inspection complete is distinct from execution qualification;no output or registration.",
+        "recovery": "Stop/Close retains physical owner;stopped/error state offers deliberate Inspect with no replay.",
+        "primary_action": "Inspect is the sole primary action;Stop inspection replaces work control while busy.",
+        "action_placement": "Selected files and operation above;Inspect beside source controls,result/status below,Close in standard footer.",
+        "action_label_outcome": "Inspect names the read-only outcome;no Merge/Create/Save execution affordance.",
+        "action_reason": "Review structural declarations before considering a future qualified model operation.",
+        "secondary_distinction": "Details is disclosed;Help/F1 and Remove/Close remain secondary.",
+        "keyboard_scaling": "Original source Training page/connector,real widget chooser and activated F1;all final states fit1080p/light/dark;native/DPI/AT unqualified.",
+        "visual_clutter": "One input list,one primary action,one result and persistent hold;no extra registry/writer/settings panels. Optional hashes/targets hidden by default."
+      },
+      "first_run_semantics": "Actual source controls and generated files;coordinator heuristic only,not an independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "03-result",
+      "capture_pins": {
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/03-result.png": "366797d6d544164eb060cafa0175f3f1e6770baad9781c8fe204c6e1f9bbb371",
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/03-result.png": "c59dcba96e56a85fbf992be8a9e52693bc069972896771eef49ff5f6b4b64f08"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark within1080p;source Training host and widget picker,not normal Root/native package",
+      "answers": {
+        "purpose": "Inspect selected adapter files without creating or changing a model.",
+        "terms": "LoRAs are introduced as small adapters;family/base fields are explicitly declarations.",
+        "next_action": "Add two to four files,Inspect,then read results or correct selection.",
+        "consequences": "Local inspection only;production execution remains unavailable and originals unchanged.",
+        "progress": "Shared original job shows current phase,monotonic elapsed and indeterminate activity while total is unknown.",
+        "completion": "Input inspection complete is distinct from execution qualification;no output or registration.",
+        "recovery": "Stop/Close retains physical owner;stopped/error state offers deliberate Inspect with no replay.",
+        "primary_action": "Inspect is the sole primary action;Stop inspection replaces work control while busy.",
+        "action_placement": "Selected files and operation above;Inspect beside source controls,result/status below,Close in standard footer.",
+        "action_label_outcome": "Inspect names the read-only outcome;no Merge/Create/Save execution affordance.",
+        "action_reason": "Review structural declarations before considering a future qualified model operation.",
+        "secondary_distinction": "Details is disclosed;Help/F1 and Remove/Close remain secondary.",
+        "keyboard_scaling": "Original source Training page/connector,real widget chooser and activated F1;all final states fit1080p/light/dark;native/DPI/AT unqualified.",
+        "visual_clutter": "One input list,one primary action,one result and persistent hold;no extra registry/writer/settings panels. Optional hashes/targets hidden by default."
+      },
+      "first_run_semantics": "Actual source controls and generated files;coordinator heuristic only,not an independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "04-details",
+      "capture_pins": {
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/04-details.png": "924cc6cddabf1343e17fa66f2754d50b327d23305fdb531920014cdfa80e673f",
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/04-details.png": "723caff55965a64250a9c5816d8b2ba7cf3502caeb0d7384739403b10d054d18"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark within1080p;source Training host and widget picker,not normal Root/native package",
+      "answers": {
+        "purpose": "Inspect selected adapter files without creating or changing a model.",
+        "terms": "LoRAs are introduced as small adapters;family/base fields are explicitly declarations.",
+        "next_action": "Read exact content identity,declared base hash,actual precision and up to12 target rows;Hide Details returns to concise results.",
+        "consequences": "Local inspection only;production execution remains unavailable and originals unchanged.",
+        "progress": "Shared original job shows current phase,monotonic elapsed and indeterminate activity while total is unknown.",
+        "completion": "Input inspection complete is distinct from execution qualification;no output or registration.",
+        "recovery": "Stop/Close retains physical owner;stopped/error state offers deliberate Inspect with no replay.",
+        "primary_action": "Inspect remains available;Details is a secondary disclosure.",
+        "action_placement": "Selected files and operation above;Inspect beside source controls,result/status below,Close in standard footer.",
+        "action_label_outcome": "Inspect names the read-only outcome;no Merge/Create/Save execution affordance.",
+        "action_reason": "Review structural declarations before considering a future qualified model operation.",
+        "secondary_distinction": "Details is disclosed;Help/F1 and Remove/Close remain secondary.",
+        "keyboard_scaling": "Original source Training page/connector,real widget chooser and activated F1;all final states fit1080p/light/dark;native/DPI/AT unqualified.",
+        "visual_clutter": "Long exact identifiers remain in a bounded scrollable details pane;settled Hide Details label is fully visible."
+      },
+      "first_run_semantics": "Actual source controls and generated files;coordinator heuristic only,not an independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "05-help",
+      "capture_pins": {
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/05-help.png": "1360045c6bd8717d55b793aa36985735b63d3f6e52bd84ab8920c4959717f197",
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/05-help.png": "aaa0fe3a1ba698e74b6390b5c56cb3a227bbe3147b715f831a67e9e0b49f8cc1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark within1080p;source Training host and widget picker,not normal Root/native package",
+      "answers": {
+        "purpose": "Inspect selected adapter files without creating or changing a model.",
+        "terms": "LoRAs are introduced as small adapters;family/base fields are explicitly declarations.",
+        "next_action": "Read the three guide sections;full text covered by top/end captures,then Close back to unchanged inspector.",
+        "consequences": "Local inspection only;production execution remains unavailable and originals unchanged.",
+        "progress": "Shared original job shows current phase,monotonic elapsed and indeterminate activity while total is unknown.",
+        "completion": "Input inspection complete is distinct from execution qualification;no output or registration.",
+        "recovery": "Stop/Close retains physical owner;stopped/error state offers deliberate Inspect with no replay.",
+        "primary_action": "Guide Close returns without starting or replaying any operation.",
+        "action_placement": "Selected files and operation above;Inspect beside source controls,result/status below,Close in standard footer.",
+        "action_label_outcome": "Inspect names the read-only outcome;no Merge/Create/Save execution affordance.",
+        "action_reason": "Review structural declarations before considering a future qualified model operation.",
+        "secondary_distinction": "Details is disclosed;Help/F1 and Remove/Close remain secondary.",
+        "keyboard_scaling": "Original source Training page/connector,real widget chooser and activated F1;all final states fit1080p/light/dark;native/DPI/AT unqualified.",
+        "visual_clutter": "Existing guide heading/topic/find/reading layout reused;scroll is legitimate and all text was inspected."
+      },
+      "first_run_semantics": "Actual source controls and generated files;coordinator heuristic only,not an independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "05b-help-end",
+      "capture_pins": {
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/05b-help-end.png": "1138b0dddba9602bf738c976d764f90b66c7391d63c0498b48bf0b7ddfcf3393",
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/05b-help-end.png": "02e66e260d5a5ce55affd94d2293da233ba85e77d3c2b578eb666510a3792819"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark within1080p;source Training host and widget picker,not normal Root/native package",
+      "answers": {
+        "purpose": "Inspect selected adapter files without creating or changing a model.",
+        "terms": "LoRAs are introduced as small adapters;family/base fields are explicitly declarations.",
+        "next_action": "Read the three guide sections;full text covered by top/end captures,then Close back to unchanged inspector.",
+        "consequences": "Local inspection only;production execution remains unavailable and originals unchanged.",
+        "progress": "Shared original job shows current phase,monotonic elapsed and indeterminate activity while total is unknown.",
+        "completion": "Input inspection complete is distinct from execution qualification;no output or registration.",
+        "recovery": "Stop/Close retains physical owner;stopped/error state offers deliberate Inspect with no replay.",
+        "primary_action": "Guide Close returns without starting or replaying any operation.",
+        "action_placement": "Selected files and operation above;Inspect beside source controls,result/status below,Close in standard footer.",
+        "action_label_outcome": "Inspect names the read-only outcome;no Merge/Create/Save execution affordance.",
+        "action_reason": "Review structural declarations before considering a future qualified model operation.",
+        "secondary_distinction": "Details is disclosed;Help/F1 and Remove/Close remain secondary.",
+        "keyboard_scaling": "Original source Training page/connector,real widget chooser and activated F1;all final states fit1080p/light/dark;native/DPI/AT unqualified.",
+        "visual_clutter": "Existing guide heading/topic/find/reading layout reused;scroll is legitimate and all text was inspected."
+      },
+      "first_run_semantics": "Actual source controls and generated files;coordinator heuristic only,not an independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "06-other-operation-held",
+      "capture_pins": {
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/06-other-operation-held.png": "0fb8e2d47abbfcd273af062eb0bab53caae7c48186c7f7ddf39e642aa0fb4135",
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/06-other-operation-held.png": "94031c4dd64abb83fbf82a44fc8c454c96a8e5e13049da2aa68d39bf371302d4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark within1080p;source Training host and widget picker,not normal Root/native package",
+      "answers": {
+        "purpose": "Inspect selected adapter files without creating or changing a model.",
+        "terms": "LoRAs are introduced as small adapters;family/base fields are explicitly declarations.",
+        "next_action": "Review the exact declared incompatibility or unavailable operation mapping;change choices only when idle.",
+        "consequences": "Local inspection only;production execution remains unavailable and originals unchanged.",
+        "progress": "Shared original job shows current phase,monotonic elapsed and indeterminate activity while total is unknown.",
+        "completion": "Structural review completes while all production Merge operations remain explicitly unavailable.",
+        "recovery": "Stop/Close retains physical owner;stopped/error state offers deliberate Inspect with no replay.",
+        "primary_action": "Inspect is the sole primary action;Stop inspection replaces work control while busy.",
+        "action_placement": "Selected files and operation above;Inspect beside source controls,result/status below,Close in standard footer.",
+        "action_label_outcome": "Inspect names the read-only outcome;no Merge/Create/Save execution affordance.",
+        "action_reason": "Review structural declarations before considering a future qualified model operation.",
+        "secondary_distinction": "Details is disclosed;Help/F1 and Remove/Close remain secondary.",
+        "keyboard_scaling": "Original source Training page/connector,real widget chooser and activated F1;all final states fit1080p/light/dark;native/DPI/AT unqualified.",
+        "visual_clutter": "One input list,one primary action,one result and persistent hold;no extra registry/writer/settings panels. Optional hashes/targets hidden by default."
+      },
+      "first_run_semantics": "Actual source controls and generated files;coordinator heuristic only,not an independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "error-00-retry",
+      "capture_pins": {
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/error-00-retry.png": "fa63572dbe001c4fc4838a370ea1240af98b5d082b72b12c3bbc9431d9494e68",
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/error-00-retry.png": "9859e6ba063b260448db4953630e9b943244c6f1ebdb9df09b0c343157c87181"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark within1080p;source Training host and widget picker,not normal Root/native package",
+      "answers": {
+        "purpose": "Inspect selected adapter files without creating or changing a model.",
+        "terms": "LoRAs are introduced as small adapters;family/base fields are explicitly declarations.",
+        "next_action": "Review unreadable/changed/unsupported selection and deliberately Inspect again.",
+        "consequences": "Local inspection only;production execution remains unavailable and originals unchanged.",
+        "progress": "Shared original job shows current phase,monotonic elapsed and indeterminate activity while total is unknown.",
+        "completion": "Generic failure is distinct from complete;no raw metadata/path exception is echoed.",
+        "recovery": "Stop/Close retains physical owner;stopped/error state offers deliberate Inspect with no replay.",
+        "primary_action": "Inspect is the sole primary action;Stop inspection replaces work control while busy.",
+        "action_placement": "Selected files and operation above;Inspect beside source controls,result/status below,Close in standard footer.",
+        "action_label_outcome": "Inspect names the read-only outcome;no Merge/Create/Save execution affordance.",
+        "action_reason": "Review structural declarations before considering a future qualified model operation.",
+        "secondary_distinction": "Details is disclosed;Help/F1 and Remove/Close remain secondary.",
+        "keyboard_scaling": "Original source Training page/connector,real widget chooser and activated F1;all final states fit1080p/light/dark;native/DPI/AT unqualified.",
+        "visual_clutter": "One input list,one primary action,one result and persistent hold;no extra registry/writer/settings panels. Optional hashes/targets hidden by default."
+      },
+      "first_run_semantics": "Actual source controls and generated files;coordinator heuristic only,not an independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "error-01-incompatible",
+      "capture_pins": {
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/error-01-incompatible.png": "6f9b0a3b63cde751c10b71f187b46dabbcb52ebd19778712250b8b1426c74533",
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/error-01-incompatible.png": "73554b6153d02b0c534ab4bfeb09db2bae5f42efaf87abc92e4e9ff92a8fce80"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark within1080p;source Training host and widget picker,not normal Root/native package",
+      "answers": {
+        "purpose": "Inspect selected adapter files without creating or changing a model.",
+        "terms": "LoRAs are introduced as small adapters;family/base fields are explicitly declarations.",
+        "next_action": "Review the exact declared incompatibility or unavailable operation mapping;change choices only when idle.",
+        "consequences": "Local inspection only;production execution remains unavailable and originals unchanged.",
+        "progress": "Shared original job shows current phase,monotonic elapsed and indeterminate activity while total is unknown.",
+        "completion": "Structural review completes while all production Merge operations remain explicitly unavailable.",
+        "recovery": "Stop/Close retains physical owner;stopped/error state offers deliberate Inspect with no replay.",
+        "primary_action": "Inspect is the sole primary action;Stop inspection replaces work control while busy.",
+        "action_placement": "Selected files and operation above;Inspect beside source controls,result/status below,Close in standard footer.",
+        "action_label_outcome": "Inspect names the read-only outcome;no Merge/Create/Save execution affordance.",
+        "action_reason": "Review structural declarations before considering a future qualified model operation.",
+        "secondary_distinction": "Details is disclosed;Help/F1 and Remove/Close remain secondary.",
+        "keyboard_scaling": "Original source Training page/connector,real widget chooser and activated F1;all final states fit1080p/light/dark;native/DPI/AT unqualified.",
+        "visual_clutter": "One input list,one primary action,one result and persistent hold;no extra registry/writer/settings panels. Optional hashes/targets hidden by default."
+      },
+      "first_run_semantics": "Actual source controls and generated files;coordinator heuristic only,not an independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "slow-00-progress",
+      "capture_pins": {
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/slow-00-progress.png": "bd1ac38b0ebb29fbd59f3d474417f5d5d6e3823e66fac731c437eb3b50606594",
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/slow-00-progress.png": "7429482e1907757d4a58ef2cb86fe69c6616f5354c3c85cbc15f31108d954019"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark within1080p;source Training host and widget picker,not normal Root/native package",
+      "answers": {
+        "purpose": "Inspect selected adapter files without creating or changing a model.",
+        "terms": "LoRAs are introduced as small adapters;family/base fields are explicitly declarations.",
+        "next_action": "Wait or Stop inspection;Close safely requests stop while retaining original owner.",
+        "consequences": "Local inspection only;production execution remains unavailable and originals unchanged.",
+        "progress": "Actual original coordinator deliberately delayed;phase and elapsed0s plus moving unknown-total indicator captured before release.",
+        "completion": "Input inspection complete is distinct from execution qualification;no output or registration.",
+        "recovery": "Stop/Close retains physical owner;stopped/error state offers deliberate Inspect with no replay.",
+        "primary_action": "Inspect is the sole primary action;Stop inspection replaces work control while busy.",
+        "action_placement": "Selected files and operation above;Inspect beside source controls,result/status below,Close in standard footer.",
+        "action_label_outcome": "Inspect names the read-only outcome;no Merge/Create/Save execution affordance.",
+        "action_reason": "Review structural declarations before considering a future qualified model operation.",
+        "secondary_distinction": "Details is disclosed;Help/F1 and Remove/Close remain secondary.",
+        "keyboard_scaling": "Original source Training page/connector,real widget chooser and activated F1;all final states fit1080p/light/dark;native/DPI/AT unqualified.",
+        "visual_clutter": "One input list,one primary action,one result and persistent hold;no extra registry/writer/settings panels. Optional hashes/targets hidden by default."
+      },
+      "first_run_semantics": "Actual source controls and generated files;coordinator heuristic only,not an independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "slow-01-stopping",
+      "capture_pins": {
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/slow-01-stopping.png": "7c324b8b7d9e4545c7cdead063d1fe4da811915fda02008e9296b1042a3bed95",
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/slow-01-stopping.png": "0e2bad07c7a3eeb7f7f82615631109c493e4e241bfe09d78bce05b7fdc2b21c4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark within1080p;source Training host and widget picker,not normal Root/native package",
+      "answers": {
+        "purpose": "Inspect selected adapter files without creating or changing a model.",
+        "terms": "LoRAs are introduced as small adapters;family/base fields are explicitly declarations.",
+        "next_action": "Wait for the original worker to drain,then deliberately Inspect or Close.",
+        "consequences": "Local inspection only;production execution remains unavailable and originals unchanged.",
+        "progress": "Safe stopping message and original activity retained;selection/edit controls disabled.",
+        "completion": "Input inspection complete is distinct from execution qualification;no output or registration.",
+        "recovery": "Marked-reader refusal previously blocked cancellation before mutation;resolved notice now cleared and no late action replays.",
+        "primary_action": "Inspect is the sole primary action;Stop inspection replaces work control while busy.",
+        "action_placement": "Selected files and operation above;Inspect beside source controls,result/status below,Close in standard footer.",
+        "action_label_outcome": "Inspect names the read-only outcome;no Merge/Create/Save execution affordance.",
+        "action_reason": "Review structural declarations before considering a future qualified model operation.",
+        "secondary_distinction": "Details is disclosed;Help/F1 and Remove/Close remain secondary.",
+        "keyboard_scaling": "Original source Training page/connector,real widget chooser and activated F1;all final states fit1080p/light/dark;native/DPI/AT unqualified.",
+        "visual_clutter": "One input list,one primary action,one result and persistent hold;no extra registry/writer/settings panels. Optional hashes/targets hidden by default."
+      },
+      "first_run_semantics": "Actual source controls and generated files;coordinator heuristic only,not an independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "slow-02-stopped",
+      "capture_pins": {
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/slow-02-stopped.png": "35056f6251f1b3f10a11a39f90f3dbdb76310e409c48a480f2ec4ff22f72573d",
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/slow-02-stopped.png": "2133c753db5539d2e84f4ee2a730904fb62778914af416b5ddaf7a04c4d45b5c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark within1080p;source Training host and widget picker,not normal Root/native package",
+      "answers": {
+        "purpose": "Inspect selected adapter files without creating or changing a model.",
+        "terms": "LoRAs are introduced as small adapters;family/base fields are explicitly declarations.",
+        "next_action": "Choose Inspect for a deliberate retry or Close;no automatic restart.",
+        "consequences": "Local inspection only;production execution remains unavailable and originals unchanged.",
+        "progress": "Shared original job shows current phase,monotonic elapsed and indeterminate activity while total is unknown.",
+        "completion": "Stopped state follows actual physical drain;no stale reading warning or false successful result.",
+        "recovery": "Stop/Close retains physical owner;stopped/error state offers deliberate Inspect with no replay.",
+        "primary_action": "Inspect is the sole primary action;Stop inspection replaces work control while busy.",
+        "action_placement": "Selected files and operation above;Inspect beside source controls,result/status below,Close in standard footer.",
+        "action_label_outcome": "Inspect names the read-only outcome;no Merge/Create/Save execution affordance.",
+        "action_reason": "Review structural declarations before considering a future qualified model operation.",
+        "secondary_distinction": "Details is disclosed;Help/F1 and Remove/Close remain secondary.",
+        "keyboard_scaling": "Original source Training page/connector,real widget chooser and activated F1;all final states fit1080p/light/dark;native/DPI/AT unqualified.",
+        "visual_clutter": "One input list,one primary action,one result and persistent hold;no extra registry/writer/settings panels. Optional hashes/targets hidden by default."
+      },
+      "first_run_semantics": "Actual source controls and generated files;coordinator heuristic only,not an independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "slow-03-deliberate-retry",
+      "capture_pins": {
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/light/slow-03-deliberate-retry.png": "366797d6d544164eb060cafa0175f3f1e6770baad9781c8fe204c6e1f9bbb371",
+        ".tmp/trn12c-inspection/final-ui-review-20261103T155144Z/captures/dark/slow-03-deliberate-retry.png": "c59dcba96e56a85fbf992be8a9e52693bc069972896771eef49ff5f6b4b64f08"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark within1080p;source Training host and widget picker,not normal Root/native package",
+      "answers": {
+        "purpose": "Inspect selected adapter files without creating or changing a model.",
+        "terms": "LoRAs are introduced as small adapters;family/base fields are explicitly declarations.",
+        "next_action": "Add two to four files,Inspect,then read results or correct selection.",
+        "consequences": "Local inspection only;production execution remains unavailable and originals unchanged.",
+        "progress": "Shared original job shows current phase,monotonic elapsed and indeterminate activity while total is unknown.",
+        "completion": "Input inspection complete is distinct from execution qualification;no output or registration.",
+        "recovery": "Stop/Close retains physical owner;stopped/error state offers deliberate Inspect with no replay.",
+        "primary_action": "Inspect is the sole primary action;Stop inspection replaces work control while busy.",
+        "action_placement": "Selected files and operation above;Inspect beside source controls,result/status below,Close in standard footer.",
+        "action_label_outcome": "Inspect names the read-only outcome;no Merge/Create/Save execution affordance.",
+        "action_reason": "Review structural declarations before considering a future qualified model operation.",
+        "secondary_distinction": "Details is disclosed;Help/F1 and Remove/Close remain secondary.",
+        "keyboard_scaling": "Original source Training page/connector,real widget chooser and activated F1;all final states fit1080p/light/dark;native/DPI/AT unqualified.",
+        "visual_clutter": "One input list,one primary action,one result and persistent hold;no extra registry/writer/settings panels. Optional hashes/targets hidden by default."
+      },
+      "first_run_semantics": "Actual source controls and generated files;coordinator heuristic only,not an independent novice study.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [
+    {
+      "name": "slow-00-progress",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Original managed worker held by generated Event;phase,elapsed and moving activity captured before safe release.",
+      "phase_scope_before_wait": "Selected inputs and read-only consequences visible before thread admission.",
+      "elapsed_evidence": "Shared monotonic timer shows0s during deliberate250ms hold;no speed benchmark claimed.",
+      "activity_evidence": "Shared reduced-motion-aware activity timer;progress/stopping captures show active unknown-total segment.",
+      "responsiveness": "tests/test_training_merge_inspection_ui.py::test_slow_work_reading_refusal_stop_close_and_deliberate_retry",
+      "cancellation": "tests/test_training_merge_inspection_ui.py::test_slow_work_reading_refusal_stop_close_and_deliberate_retry",
+      "failure_retry": "tests/test_training_merge_inspection_ui.py::test_invalid_chooser_errors_incompatibility_and_manual_correction",
+      "completion": "tests/test_training_merge_inspection_ui.py::test_training_entry_real_chooser_inspection_details_and_help"
+    }
+  ],
+  "untested_states": [
+    "Normal Root/Reader/default-profile composition",
+    "Windows native file chooser",
+    "Installed package,AT/DPI and independent novice study",
+    "Learning Library/search routes beyond the local Help/F1 guide"
+  ],
+  "status": "partial",
+  "execution_pins": {
+    "docs/patches/TRN-12C-ui-execution.json": "98adcd23a6308662d11bc01a1bf0b186eda8ab59eee33d15a9ad5beb6fc0a10d"
+  },
+  "acceptance_finding": {
+    "kind": "independent_review",
+    "reviewer": "Coordinator heuristic;not independent novice study",
+    "finding": "Selected source Training entry,real widget chooser,inspection/results/details/full Help and physical read cancellation are coherent;normal/native/package/novice gates remain partial.",
+    "report_pins": {
+      "docs/TRAINER_MERGE_INSPECTION_EVALUATION.md": "3849c4d1304cf1d98179344bae7153d7e4eefb98534d634f569e1045a05524e4"
+    },
+    "reviewed_pins_sha256": "a12ee637453f616b544707321e82037801313ef5053ccea4cd2f4a469da8cadf"
+  }
+}

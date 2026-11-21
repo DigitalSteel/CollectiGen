@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G89C1",
+  "guidance_child": "LRN-01G89C1B",
+  "base_commit": "6261e410b04f7170f7873957990b9449905327e4",
+  "phase": "bounded caller/reading source complete;actualexportC2blocked",
+  "product_fit": "Keep parent/window independentreading ahead of original KnowledgePack inspection,destination and publication intent;retain exactreview and source/destination authority. Refusal ends intent without replay and later retry startsfresh.",
+  "source_proof": {
+    "original_caller_file_exact_HEAD": true,
+    "original_inspect_export_chooser_call_argument_AST_exact": true,
+    "Import_function_suffix_bytes_exact": true,
+    "modal_guard_core_admission_relocation_pins_unchanged": true,
+    "prior103topic_objects_exact": true,
+    "all104topic_and97context_identities_retained": true,
+    "changes": "Only exportcaller reading checks before inspection/aftermodal/beforepublisher,one exactwindow reentrancy marker released byfinally,and exactAccepted check. Canonical readsettlement/Qtwindow identity reused. One guideparagraph clarifies before/open/closed review retry;topicrev2/cohort87. No planner/exporter/chooser implementation changed.",
+    "interception": "Realcaller and realmodal review over fabricatedDTOs,syntheticpagebutton,parentreading and realfooter. All actual corefunctions and nativechooser intercepted;publisher returns Path only and fixture asserts noZIPexists.",
+    "rollback_source": {
+      "path": ".tmp/lrn-full/g89c/preimages/qt_app/knowledge_pack_actions.py",
+      "sha256": "da92f722b413f32628158f20c3985176e9e88223f83eb3105e869b2f938537c7"
+    }
+  },
+  "source_boundaries": [
+    {
+      "file": "core/knowledge_pack.py",
+      "symbol": "plan_knowledge_pack_export",
+      "HEAD_exists": true,
+      "AST_exact_HEAD": false
+    },
+    {
+      "file": "core/knowledge_pack.py",
+      "symbol": "export_knowledge_pack",
+      "HEAD_exists": true,
+      "AST_exact_HEAD": false
+    },
+    {
+      "file": "qt_app/knowledge_pack_actions.py",
+      "symbol": "export_pack",
+      "HEAD_exists": true,
+      "AST_exact_HEAD": true
+    }
+  ],
+  "baseline": {
+    "result": ".tmp/lrn-full/g89c/baseline.xml",
+    "sha256": "ca7b34674f69e0fc99d16e1b30c76d83a35210a9f7b34a0f7f1bf758177c3723",
+    "finding": "Originalcaller dispatched inspect/chooser/interceptedpublisher despite refusingparent-ownedreading. No actualZIP/source operation ran;failed evidence retained."
+  },
+  "checks": {
+    "distinct_passes": 26,
+    "caller_and_guide_cases": 21,
+    "affected_corpus_cases": 5,
+    "result_pins": {
+      ".tmp/lrn-full/g89c/results.xml": "5ee958c33c74fce44aa76c46e37d4435f2d97b599024c043e4e3a097e783fa5a",
+      ".tmp/lrn-full/g89c/guide-results.xml": "0bcdcb1e4efe2a4c7d66bde81845b4482f4f940719d3c964c885973422c89733",
+      ".tmp/lrn-full/g89c/retry-results.xml": "ed852944544aa59c854c68152d9380a7bdf0dee056bca6af9858ae655333560c",
+      ".tmp/lrn-full/g89c/corpus-results.xml": "5f7bd564316f292a6a0466107076642e247f24dce397f1d64d1aed302cf27415"
+    },
+    "cases": [
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_parent_owned_refusing_reading_precedes_inspection",
+        "result": ".tmp/lrn-full/g89c/results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_late_reading_blocks_next_handoff_without_replay[after-review]",
+        "result": ".tmp/lrn-full/g89c/results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_late_reading_blocks_next_handoff_without_replay[after-destination]",
+        "result": ".tmp/lrn-full/g89c/results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_reentrant_same_window_intents_drop_before_new_inspection[reading]",
+        "result": ".tmp/lrn-full/g89c/results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_reentrant_same_window_intents_drop_before_new_inspection[review]",
+        "result": ".tmp/lrn-full/g89c/results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_reentrant_same_window_intents_drop_before_new_inspection[destination]",
+        "result": ".tmp/lrn-full/g89c/results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_original_stop_error_routes_keep_order_and_release_owner[cancel-review]",
+        "result": ".tmp/lrn-full/g89c/results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_original_stop_error_routes_keep_order_and_release_owner[cancel-destination]",
+        "result": ".tmp/lrn-full/g89c/results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_original_stop_error_routes_keep_order_and_release_owner[empty]",
+        "result": ".tmp/lrn-full/g89c/results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_original_stop_error_routes_keep_order_and_release_owner[inspection-error]",
+        "result": ".tmp/lrn-full/g89c/results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_original_stop_error_routes_keep_order_and_release_owner[publication-error]",
+        "result": ".tmp/lrn-full/g89c/results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_window_scope_changed_during_destination_refuses_publication",
+        "result": ".tmp/lrn-full/g89c/results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_reading_error_refuses_and_releases_without_inspection",
+        "result": ".tmp/lrn-full/g89c/results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_visible_original_caller_review_and_intercepted_publication_status[light]",
+        "result": ".tmp/lrn-full/g89c/guide-results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_visible_original_caller_review_and_intercepted_publication_status[dark]",
+        "result": ".tmp/lrn-full/g89c/guide-results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_parent_exact_guide_dirty_note_refuses_before_caller_inspection",
+        "result": ".tmp/lrn-full/g89c/results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_connected_phase_guide_body_context_and_prior_topics",
+        "result": ".tmp/lrn-full/g89c/guide-results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_original_caller_exact_guide_explains_ended_intent_before_retry[light]",
+        "result": ".tmp/lrn-full/g89c/retry-results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_original_caller_exact_guide_explains_ended_intent_before_retry[dark]",
+        "result": ".tmp/lrn-full/g89c/retry-results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_missing_or_deleted_owner_cannot_start_inspection[none]",
+        "result": ".tmp/lrn-full/g89c/retry-results.xml"
+      },
+      {
+        "class": "tests.test_learning_pack_export_caller_ui",
+        "case": "test_missing_or_deleted_owner_cannot_start_inspection[deleted]",
+        "result": ".tmp/lrn-full/g89c/retry-results.xml"
+      },
+      {
+        "class": "tests.test_learning_bundled_topics",
+        "case": "test_shipped_cohort_covers_subjects_kinds_and_observed_help_contexts",
+        "result": ".tmp/lrn-full/g89c/corpus-results.xml"
+      },
+      {
+        "class": "tests.test_learning_bundled_topics",
+        "case": "test_authorship_license_review_and_execution_limits_are_honest",
+        "result": ".tmp/lrn-full/g89c/corpus-results.xml"
+      },
+      {
+        "class": "tests.test_learning_bundled_topics",
+        "case": "test_every_source_reference_resolves_to_an_explicit_repository_section",
+        "result": ".tmp/lrn-full/g89c/corpus-results.xml"
+      },
+      {
+        "class": "tests.test_learning_bundled_topics",
+        "case": "test_shipped_identity_matches_reviewed_snapshot",
+        "result": ".tmp/lrn-full/g89c/corpus-results.xml"
+      },
+      {
+        "class": "tests.test_learning_bundled_topics",
+        "case": "test_current_identity_snapshot_preserves_historical_review",
+        "result": ".tmp/lrn-full/g89c/corpus-results.xml"
+      }
+    ],
+    "coverage": "Parentrefusal-beforeinspection,lateparentreading afterreview/destination,three samewindow reentrant stages,Cancel/no-target/empty/inspecterror/publisherror,changedwindow,readingerror,none/deletedowner,theme review/footer states,realparentdirtynote/save/explicitretry,changedguidebody/Find/tail and5affected editorial/source/identity checks.",
+    "reuse": "A49/B12 guard/paging/wholeguide evidence retained through unchangedQt/core/readhelper pins. Only one guideparagraph changed;newFind/tail captures inspect it. Initial16caller cases,5affectedbody/visual cases,4retry/owner cases and5corpuscases deduplicated to26;no fullA/B/core/Pack/native run. Initial combined-k selection deselected corpus;explicit5case command separately executed and passed."
+  },
+  "guide": {
+    "body_sha256": "5e932cc69412fb610ea44c299e807fb0fc3eb5b0c5c3be226dbc56eb9650a1a8",
+    "topic_revision": 2,
+    "cohort_revision": 87,
+    "topics": 104,
+    "contexts": 97,
+    "identity": "docs/patches/LRN-01G89C1-reviewed-identity.json",
+    "change": "One reading paragraph distinguishes unopened/open/closed review;all identities and other103topics retained."
+  },
+  "capture_pins": {
+    ".tmp/lrn-full/g89c/guide-captures/dark-caller-reading-phases/exact_retry_guidance.png": "d9d07e6bdd17b211202fb847e3b2b6f8921eda75f30f5c97ee19c0403b2f6a70",
+    ".tmp/lrn-full/g89c/guide-captures/dark-pack-caller/01_original_review.png": "d7b00726781483bbc4b5caaceb630783b0ce73c432694ed8c70051104de98b4f",
+    ".tmp/lrn-full/g89c/guide-captures/dark-pack-caller/02_intercepted_acknowledgement.png": "df03cd5b7a98b635e6acdc866ed954d4ed73e85ddc7b87ce6593b11e525cca23",
+    ".tmp/lrn-full/g89c/guide-captures/dark-pack-caller/03_reading_error.png": "ed16748c8a14eda855511b3f5cf875a07bac66602aaa5976726d311a019dcec4",
+    ".tmp/lrn-full/g89c/guide-captures/light-caller-reading-phases/exact_retry_guidance.png": "1e1c2ba095d63f1bf369a0cb55b131fa90efd401d23103a616749faeef954de0",
+    ".tmp/lrn-full/g89c/guide-captures/light-pack-caller/01_original_review.png": "9b729cee18fabd238e2b71a7ea6a610d3cd6625a0121c0e74320c91bbcf2127c",
+    ".tmp/lrn-full/g89c/guide-captures/light-pack-caller/02_intercepted_acknowledgement.png": "24eb9f665a8c1b87addf62570784054c9aa7bfad2201a357dd2d0893c438f9eb",
+    ".tmp/lrn-full/g89c/guide-captures/light-pack-caller/03_reading_error.png": "b2705951c2c50fb78db369845c73352ddec7330d2e5770e5d740a9fcf0f97a4c",
+    ".tmp/lrn-full/g89c/retry-captures/dark-caller-reading-phases/exact_retry_guidance_tail.png": "37416b62619db521afb40037c19b91af45fa02b61b875aeda7aa93b89a1b8d90",
+    ".tmp/lrn-full/g89c/retry-captures/light-caller-reading-phases/exact_retry_guidance_tail.png": "ef967456b554903c983a02c847d3903ddaabe7d474f3f3b0c94928759330bf48"
+  },
+  "reviewed_frames": 10,
+  "review": "Bothcontact sheets and2newfullchangedparagraph-tail frames inspected. Originalreview andexactguide legible. Syntheticcallerproxy uses real passivefooter for interceptedacknowledgement/readingerror;it is not an actualproductpage or proof ofsavedpack. Guide now gives explicitfresh-action instruction afterclosedreview;no newcontrol/clutter.",
+  "findings": [
+    {
+      "id": "LRN-01G89C1",
+      "severity": "medium",
+      "state": "parentreading before/aftermodal",
+      "finding": "Review-local guard did not cover parent-ownedreading or late destination-return reading.",
+      "disposition": "Sourcecaller now settles exactwindow reading at allthree boundaries and drops nested samewindowintent."
+    },
+    {
+      "id": "LRN-01G89C1B",
+      "severity": "wording",
+      "state": "reading afterclosedreview",
+      "finding": "Prior modalguide sentence alwayssaid review staysopen.",
+      "disposition": "Corrected one paragraph/versionedtopic;Find/tail captures and corpuschecks pass."
+    },
+    {
+      "id": "LRN-01G89C2",
+      "severity": "blocking",
+      "state": "actualproducer source",
+      "finding": "Coreplan/export functions differHEAD and enter held untrackedcatalogadmission.",
+      "disposition": "Do notexecute/adopt;exactsourceclosure precedes actualsyntheticZIPqualification."
+    }
+  ],
+  "limits": "Source caller/realreview/guide/Library/notes/footer over synthetic parent-page proxy and fabricated DTOs only. Inspection,destinationchooser and publisher intercepted;acknowledgement is a callbackreceipt,not saved ZIP evidence. Actualcoreplanner/exporter/catalogadmission/sourceprivacy/destination/ZIPreadback/recovery/concurrency/scale/AT/novice/native/package/publication remainC2unqualified. No actualdata/export/reset/probe/Root/Reader trial,LocalOnly/retainedfixtures,deploy/push/CI. Allownerholds/C3A preserved;fullC/LRNactive.",
+  "next": "C2actualexport remainsblocked on producer-owned exactsourceclosure. Continue an independent retainedLRNrole;do not poll unchangedC3A/coreholds or rerun A/B/C1."
+}

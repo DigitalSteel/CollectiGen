@@ -1,0 +1,27 @@
+--- a/tests/test_training_profile_companions.py
++++ b/tests/test_training_profile_companions.py
+@@ -93,0 +94,24 @@
++def test_reopened_preparation_exports_exact_collection_for_manual_handoff(tmp_path):
++    from core.collection_training_version import apply_collection_training_export
++    from core.training_package import TrainingPackageService
++
++    collection, paths, current, preparation, versions, drafts = setup(tmp_path)
++    original_media = [path.read_bytes() for path in paths]
++    saved = drafts.save_preparation(preparation, versions, collection, "Manual handoff")
++    reopened = lineage.ProfileCompanionDraftStore(drafts.path).reload_preparation(
++        saved.draft_id, versions, collection, current)
++    destination = tmp_path / "manual-package"
++    preview = reopened.preparation.package_preview(collection, current, destination)
++    assert preview.preparation.fingerprint == preparation.fingerprint
++    assert not preview.to_dict()["native_trainer_files_emitted"]
++    assert not preview.to_dict()["execution_ready"]
++    assert not destination.exists()
++    result = apply_collection_training_export(
++        preview.canonical, collection, preview.package_plan.decision.execution())
++    verified = TrainingPackageService().verify(destination)
++    assert verified.valid
++    assert verified.package_fingerprint == result.package_result.verification.package_fingerprint
++    assert verified.manifest["collection_version"]["version_id"] == preparation.version.version_id
++    assert [path.read_bytes() for path in paths] == original_media
++
++

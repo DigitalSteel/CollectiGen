@@ -1,0 +1,25 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "1bc3f943a0f017000689e7b0d67bf4071fb18f0201541e6bc57020c98439f180",
+  "runner": ".tmp/lrn-effective-base-read-only/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-effective-base-read-only/final-validation-20261102T182147Z/captures/light-effective-base-explicit/00_read_only_result.png": "101e0b8dd18f147241a8c78bbd86826caa84c126fad6cc3dcf7aa6746d2427a7",
+    ".tmp/lrn-effective-base-read-only/final-validation-20261102T182147Z/captures/dark-effective-base-explicit/00_read_only_result.png": "a0c2dd8d8a6321cf479cee64dda45efb19e6b8e3b224e8e1ea773f94740669b5",
+    ".tmp/lrn-effective-base-read-only/final-validation-20261102T182147Z/captures/light-effective-base-inherited/00_read_only_result.png": "6690ffbc25662075e9718a44cce2c35162cc66711a6fd730ceb4969b05af787c",
+    ".tmp/lrn-effective-base-read-only/final-validation-20261102T182147Z/captures/dark-effective-base-inherited/00_read_only_result.png": "3faff254b0edb41626b4ec134fba9c6efb455cc8bcedba7dcaac964c7e58668e",
+    ".tmp/lrn-effective-base-read-only/final-validation-20261102T182147Z/captures/light-effective-base-empty/00_read_only_result.png": "edc63566fd1ef67916de1427c8697fed3929b615af68fd7ccd23f0c35da91b18",
+    ".tmp/lrn-effective-base-read-only/final-validation-20261102T182147Z/captures/dark-effective-base-empty/00_read_only_result.png": "de9c43a1c45d6b1620be76bdb92aec717fb311e1b5b8686729edec303d826252"
+  },
+  "result_pins": {
+    ".tmp/lrn-effective-base-read-only/final-validation-20261102T182147Z/junit.xml": "8ca22ca130c1e0e9789069db34556d41dc9a491856a17e761a3fce2f3658ea00"
+  },
+  "tests": [
+    "tests/test_learning_effective_base_read_only_ui.py::test_original_effective_base_result_has_no_edit_affordance",
+    "tests/test_learning_effective_base_read_only_ui.py::test_original_persistent_effective_base_stays_read_only_after_refresh"
+  ],
+  "runs": [
+    ".tmp/lrn-effective-base-read-only/final-validation-20261102T182147Z/run.json"
+  ],
+  "reuse": "Seven first-run cases; prior transaction/picker campaigns retained, not repeated."
+}

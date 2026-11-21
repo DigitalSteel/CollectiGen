@@ -1,0 +1,9 @@
+--- a/qt_app/generation_dialog.py
++++ b/qt_app/generation_dialog.py
+@@ -675 +675 @@
+-        if self._pending or self._execution_active(): return
++        if self._planning_file_picker_open or self._pending or self._execution_active(): return
+@@ -680 +680,2 @@
+-        files, _ = QFileDialog.getOpenFileNames(self, "Reconnect Exact Original Images", "", "Images (*.png *.jpg *.jpeg *.webp)")
++        files = self._choose_plan_file(QFileDialog.getOpenFileNames,
++                                      "Reconnect Exact Original Images", "", "Images (*.png *.jpg *.jpeg *.webp)")

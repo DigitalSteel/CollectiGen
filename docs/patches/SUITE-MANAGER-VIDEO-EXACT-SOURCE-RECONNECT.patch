@@ -1,0 +1,23 @@
+--- a/qt_app/video_generation_dialog.py
++++ b/qt_app/video_generation_dialog.py
+@@ -1044,0 +1045,12 @@
++            source_ref = ImageSourceReference(converted.png_sha256,
++                len(converted.png_bytes), digest(identity))
++            if not self.runtime_allowed and self._source_ref is None and self.task_choice.currentData() == "i2v":
++                if self._loaded_authoring is not None:
++                    saved_source = self._loaded_authoring.controls["source_image"]
++                    expected = ImageSourceReference.from_dict(saved_source) if saved_source is not None else None
++                else:
++                    expected = self._loaded_request.source_image if self._loaded_request is not None else None
++                if expected is not None and (source_ref.sha256, source_ref.byte_length, source_ref.source_state_sha256) != (
++                        expected.sha256, expected.byte_length, expected.source_state_sha256):
++                    self._set_status("This image or its source records differ from the saved draft. Choose the exact original image, or start a new video draft.")
++                    return
+@@ -1052,2 +1064 @@
+-            self._source_ref = ImageSourceReference(converted.png_sha256,
+-                len(converted.png_bytes), digest(identity))
++            self._source_ref = source_ref
+@@ -1068 +1079,2 @@
+-                "Source attached. Review its editable prompt and exact source lineage before submission.")
++                "Source attached. Review its editable prompt and exact source lineage before submission."
++                if self.runtime_allowed else "Source attached. Review its editable prompt and source lineage before saving the draft.")

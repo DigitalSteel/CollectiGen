@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    ".tmp/lrn-g86c-f03/component-tree/qt_app/knowledge_page.py": "06ee2daa4a94f9da2cdf287a58b3018f6f777040b611bd6a923a30f325107926",
+    ".tmp/lrn-g86c-f03/component-tree/qt_app/help_content.py": "b6f6107ab3d2476b755526c4963d21ff709b7c5c951de90d095f7a99d05ada76",
+    ".tmp/lrn-g86c-f03/component-tree/qt_app/image_data_editor.py": "08de08d2b80bb2fa7e0f0898366d16ee1c14e4e11ea7faf62c85369089bdd993",
+    ".tmp/lrn-g86c-f03/component-tree/qt_app/tag_editor.py": "73a62503f71ca7ecb00319fbe000114d758b03f8cae7d2a390ca3affb39759ec",
+    ".tmp/lrn-g86c-f03/component-tree/core/tag_record_save.py": "ef8b119097d73e5b6946d6e3e63a677af78ea1b6bd91f4413d78841b74a386b2",
+    ".tmp/lrn-g86c-f03/component-tree/core/tag_database.py": "e729ca43dc97b877e756bbc25ad314aa2b76c88e251261689b2572cdbcc0b810",
+    ".tmp/lrn-g86c-f03/component-tree/tests/test_learning_tag_basic_controls_ui.py": "95528066e9a70c6344487b9ff8e370baeca118d27e84e6250af2c8c9ca9d0681",
+    ".tmp/lrn-g86c-f03/component-tree/tests/test_learning_tag_source_return_ui.py": "ddbfef9582f54f785cba858aedde8247b757ae1562575744b9c484c88d82d9ee",
+    ".tmp/lrn-g86c-f03/component-tree/tests/test_learning_tag_created_delivery_ui.py": "f69d072b98a736dc1cf9bd8728ce731797d4eafeda1b3408e11d4c9dd16c9450",
+    ".tmp/lrn-g86c-f03/component-tree/tests/test_learning_tag_details_factory_ui.py": "716cd106d58fbdca61784db6f307b5685e44d7b59f5f3c434d5feff45d630128",
+    ".tmp/lrn-g86c-f03/component-tree/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb",
+    ".tmp/lrn-g86c-f03/component-tree/tests/test_learning_tag_identity_return_ui.py": "5d57080c110f9bd13f3a72c0ddfde4349e6a00c60e16052c749abcdb90b00edb",
+    ".tmp/lrn-g86c-f03/test-final-validation-20261102T154704Z.py": "5e400692f8621872e5ee06db0e9335056e31204afb546b2202ef16f3f3f518f9",
+    ".tmp/lrn-g86c-f03/test-final-validation-20261102T154804Z.py": "77ced1747b01ac84eddc2fa6f548fb093a9d57e7e1149fe48e5f4cdbfcc4a4d6",
+    ".tmp/lrn-g86c-f03/test-final-validation-20261102T154909Z.py": "5d57080c110f9bd13f3a72c0ddfde4349e6a00c60e16052c749abcdb90b00edb",
+    "tests/test_learning_tag_identity_return_ui.py": "5d57080c110f9bd13f3a72c0ddfde4349e6a00c60e16052c749abcdb90b00edb",
+    ".tmp/lrn-g86c-f03/validate_final.py": "bf5ef8342f1455792a5efbb1de49d4a221025e4fdd2e7dd1abb115d7c5e1e782"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "Preferred-name modal draft",
+      "capture_pins": {
+        ".tmp/lrn-g86c-f03/final-validation-20261102T154909Z/captures/light-tag-identity/00_pending_name.png": "2e2c2be1f508a250316eaf4ea6fc228fe815df5db4d37cde960b325b79b8ca59",
+        ".tmp/lrn-g86c-f03/final-validation-20261102T154909Z/captures/dark-tag-identity/00_pending_name.png": "5664b90aa33841e9718d2a92ecb22a44064ba29d674e4fa642495a13744cd5d8"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark980x650original modal component and stock optional message box; no native DPI/AT claim",
+      "answers": {
+        "purpose": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "terms": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "consequences": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "next_action": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "progress": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "completion": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "recovery": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "primary_action": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "action_placement": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "action_label_outcome": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "action_reason": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "secondary_distinction": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "keyboard_scaling": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "visual_clutter": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope."
+      },
+      "first_run_semantics": "Preferred name remains a stable reusable Tag. Unsaved versus Tag saved is explicit. Not Now keeps images and pending source edits; no automatic scan or update.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "Stable identity saved and caller retained",
+      "capture_pins": {
+        ".tmp/lrn-g86c-f03/final-validation-20261102T154909Z/captures/light-tag-identity/01_saved_identity.png": "03f431acd7c41b45b42c99da19df7da5fc8ca28262ba50eba5a0836aeb871dbf",
+        ".tmp/lrn-g86c-f03/final-validation-20261102T154909Z/captures/dark-tag-identity/01_saved_identity.png": "45ab11c8e21b0d59eabdd9a5cb1c9f5e89d821e6c40464515472ba97a08f806b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark980x650original modal component and stock optional message box; no native DPI/AT claim",
+      "answers": {
+        "purpose": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "terms": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "consequences": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "next_action": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "progress": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "completion": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "recovery": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "primary_action": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "action_placement": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "action_label_outcome": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "action_reason": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "secondary_distinction": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "keyboard_scaling": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "visual_clutter": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope."
+      },
+      "first_run_semantics": "Preferred name remains a stable reusable Tag. Unsaved versus Tag saved is explicit. Not Now keeps images and pending source edits; no automatic scan or update.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "Separate optional image decision",
+      "capture_pins": {
+        ".tmp/lrn-g86c-f03/final-validation-20261102T154909Z/captures/light-tag-identity/02_optional_image_decision.png": "af2b6b25e3d5b72a210897c828dc678d4dc1b9a06fa3b9d37e8d57b0bf3192bc",
+        ".tmp/lrn-g86c-f03/final-validation-20261102T154909Z/captures/dark-tag-identity/02_optional_image_decision.png": "e410e23c81fb8037da40ba09200c97f0e79a05576053a8fc048b3d5d8f28f193"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark980x650original modal component and stock optional message box; no native DPI/AT claim",
+      "answers": {
+        "purpose": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "terms": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "consequences": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "next_action": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "progress": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "completion": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "recovery": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "primary_action": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "action_placement": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "action_label_outcome": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "action_reason": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "secondary_distinction": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "keyboard_scaling": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope.",
+        "visual_clutter": "Same mature F02 modal hierarchy, original Save/Close/Discard and fields. Pending name and durable saved status are distinct. Separate image offer reports unavailable count honestly, defaults to Not Now, and starts no background action. Technical prompt vocabulary/More Status remains existing UX-01/G86C novice-clarity scope."
+      },
+      "first_run_semantics": "Preferred name remains a stable reusable Tag. Unsaved versus Tag saved is explicit. Not Now keeps images and pending source edits; no automatic scan or update.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Controlled source task delivery only; native thread/process retirement and installed delayed behavior are not claimed.",
+  "untested_states": [
+    "Actual Inspect destination, Merge, Other Names and other transaction authorities",
+    "Installed/current user-data/native/recovery/package/DPI/AT and independent novice comprehension"
+  ],
+  "status": "partial",
+  "acceptance_finding": {
+    "kind": "independent_review",
+    "reviewer": "Coordinator heuristic; no independent novice study",
+    "finding": "Bounded preferred-name/collision/source-return cohort passes; whole journey remains partial.",
+    "report_pins": {
+      "docs/LEARNING_TAG_IDENTITY_RETURN.md": "6eac9babf7abf9ac5438697e4ed73301051ef68111b8ae4ab57e41c8fe669c24"
+    },
+    "reviewed_pins_sha256": "1d2f12304d2ff5cf5401673c2794403921d99e8d15f0c9e258329076e2c012c3"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G86C-F03-ui-execution.json": "24786d1c8931deb6f140a731d5f06cb0327271fa2dcdfc17e55032c38aabaa2f"
+  }
+}

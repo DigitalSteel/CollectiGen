@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-run-review-orientation",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/training_history_dialog.py": "6c5a4a35e58ce5c4dc9fb47b0eefe803f9edeb53bd621158ee92fd3c4c2853ce",
+    "qt_app/help_content.py": "0b564978dad5e442ae13ed0ab83bb62dd801eaae76fc703ebd5248bac4bb07ac",
+    "qt_app/learning_help_search.py": "33d7eac3e64f04675b0ce287fdcaef185323ff58f5dbf032b53868ca9ae36dc6",
+    "resources/learning/bundled_topics.json": "2bb254d4a4a3c3c3b6deb542ea8f7d7dba8556efce0d18ca8cdd981b8fb04ca0",
+    "tests/test_learning_training_history_guidance_ui.py": "8b39ca49308e6dbe20890928c0274695cd57ccdf1c89891351b63a93a0b0d91a",
+    "tests/test_learning_training_history_completion_ui.py": "a379153413e8a0c3f68c4fc74d61792ce8c43034cab9472d010bd53cc8093d90",
+    "tests/test_learning_training_history_returns_ui.py": "ac86a316b592a56686d399a809115ff9dd32d88248c393fee9a7395f3b238d40",
+    "tests/test_learning_bundled_topics.py": "af56c828f6978dd56633cbaaef16419cd3371fd27dc741c88dcd04e0a3c7ed67",
+    "tests/test_learning_training_restore_guidance_ui.py": "69b0ea86bcf932304e9590e46be79d1c41b9fb16c228ad035c7e912ec2b7403a"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g98b/reviewed-captures/dark-history-completion/01_returned_result_held.png": "8630ff7928d10d4b6d7fa2b86c1a6e405e1b02abe20b84f0b2d288079ef42d81",
+    ".tmp/lrn-full/g98b/reviewed-captures/dark-history-completion/02_reload_requires_refresh.png": "8ff8d34e7e488d6e20deea197303175addbed2748e3ed13dfc24d5cf55eba5d7",
+    ".tmp/lrn-full/g98b/reviewed-captures/dark-history-completion/03_current_list_reloaded.png": "69c6d96ee5befdfdf99616fc66df36de01094857bf2e825b0bc7d2cfe0c71a2e",
+    ".tmp/lrn-full/g98b/reviewed-captures/dark-saved-history-guidance/01_selected_run.png": "d209853899dfa99d38b31fba81263ebbba416def65ad93052408ff133ec6e044",
+    ".tmp/lrn-full/g98b/reviewed-captures/dark-saved-history-guidance/03_pointer_forgotten.png": "69c6d96ee5befdfdf99616fc66df36de01094857bf2e825b0bc7d2cfe0c71a2e",
+    ".tmp/lrn-full/g98b/reviewed-captures/light-history-completion/01_returned_result_held.png": "56ee039235ea118b472de2dc510f24f4065c094dcfadd9bb1443bf7f7caf9b14",
+    ".tmp/lrn-full/g98b/reviewed-captures/light-history-completion/02_reload_requires_refresh.png": "e9466546ee71df8c173b6c8817ee835c42e45bda0abfb9fdee76be0bf16be608",
+    ".tmp/lrn-full/g98b/reviewed-captures/light-history-completion/03_current_list_reloaded.png": "a8b1a3e47b059101a4e0c6c6769fa2c558c9aaa95fedcf324c6b6ced7d4b035a",
+    ".tmp/lrn-full/g98b/reviewed-captures/light-saved-history-guidance/01_selected_run.png": "c8addbf401e031b4418529193743861b162ef30612e7aa08a8884d4514fc8be6",
+    ".tmp/lrn-full/g98b/reviewed-captures/light-saved-history-guidance/03_pointer_forgotten.png": "a8b1a3e47b059101a4e0c6c6769fa2c558c9aaa95fedcf324c6b6ced7d4b035a",
+    ".tmp/lrn-full/g98b/final-captures/dark-saved-history-guidance/02_full_guide_00.png": "a65ba9926abbfbe6ec9363113c9d551f76656d6b56f42e2ddec9f40860473cf3",
+    ".tmp/lrn-full/g98b/final-captures/dark-saved-history-guidance/02_full_guide_01.png": "57f39fc974a77afc0fa44bd14f87866b8908d4ea860788b4efa63d8dfad2582e",
+    ".tmp/lrn-full/g98b/final-captures/dark-saved-history-guidance/02_full_guide_02.png": "5e5b4c86c422820cb45225f77799af0db259061502380f1b0537f0633adeb93a",
+    ".tmp/lrn-full/g98b/final-captures/light-saved-history-guidance/02_full_guide_00.png": "64a4fddf412faf8c4c9480d38c3465e12707bf2c4417d870809392b5373dd26a",
+    ".tmp/lrn-full/g98b/final-captures/light-saved-history-guidance/02_full_guide_01.png": "ea138261941a89f920a8a946308766ed1808206a7534976d6053587da4bf2409",
+    ".tmp/lrn-full/g98b/final-captures/light-saved-history-guidance/02_full_guide_02.png": "e0498c7a8c5dbac43bbda7c8b507a0e82d9a426fb094c40f18eb35fe76e439c9",
+    ".tmp/lrn-full/g98b/guidance-final.xml": "0d4879619f91bd1175fd29cd839696d4c6dcf7b7f80f072c6353170ce0064062",
+    ".tmp/lrn-full/g98b/visible-final.xml": "e9134f2bc4cad8684516623db031c9d6e315520435202fc9a14d76e4dbbdd3a6",
+    ".tmp/lrn-full/g98b/affected-final.xml": "0f507be1bf8eca584224ddfa41d75c974570b555da6f76e1e758ec23889824f0",
+    ".tmp/lrn-full/g98b/boundary-diagnostic.json": "9bbc042b5a64b1dd03da62039a59f550d1fd18239e32cbf133c3356bae6f2f9e",
+    ".tmp/lrn-full/g98b/source-proof.json": "4e0f348c214b9663b8d288b63366b1041fb688c748828ebcae07fbf31f8588f4"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Selected history,retained projection,explicit Refresh and exact offline guide,both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g98b/reviewed-captures/dark-history-completion/01_returned_result_held.png": "8630ff7928d10d4b6d7fa2b86c1a6e405e1b02abe20b84f0b2d288079ef42d81",
+        ".tmp/lrn-full/g98b/reviewed-captures/dark-history-completion/02_reload_requires_refresh.png": "8ff8d34e7e488d6e20deea197303175addbed2748e3ed13dfc24d5cf55eba5d7",
+        ".tmp/lrn-full/g98b/reviewed-captures/dark-history-completion/03_current_list_reloaded.png": "69c6d96ee5befdfdf99616fc66df36de01094857bf2e825b0bc7d2cfe0c71a2e",
+        ".tmp/lrn-full/g98b/reviewed-captures/dark-saved-history-guidance/01_selected_run.png": "d209853899dfa99d38b31fba81263ebbba416def65ad93052408ff133ec6e044",
+        ".tmp/lrn-full/g98b/reviewed-captures/dark-saved-history-guidance/03_pointer_forgotten.png": "69c6d96ee5befdfdf99616fc66df36de01094857bf2e825b0bc7d2cfe0c71a2e",
+        ".tmp/lrn-full/g98b/reviewed-captures/light-history-completion/01_returned_result_held.png": "56ee039235ea118b472de2dc510f24f4065c094dcfadd9bb1443bf7f7caf9b14",
+        ".tmp/lrn-full/g98b/reviewed-captures/light-history-completion/02_reload_requires_refresh.png": "e9466546ee71df8c173b6c8817ee835c42e45bda0abfb9fdee76be0bf16be608",
+        ".tmp/lrn-full/g98b/reviewed-captures/light-history-completion/03_current_list_reloaded.png": "a8b1a3e47b059101a4e0c6c6769fa2c558c9aaa95fedcf324c6b6ced7d4b035a",
+        ".tmp/lrn-full/g98b/reviewed-captures/light-saved-history-guidance/01_selected_run.png": "c8addbf401e031b4418529193743861b162ef30612e7aa08a8884d4514fc8be6",
+        ".tmp/lrn-full/g98b/reviewed-captures/light-saved-history-guidance/03_pointer_forgotten.png": "a8b1a3e47b059101a4e0c6c6769fa2c558c9aaa95fedcf324c6b6ced7d4b035a",
+        ".tmp/lrn-full/g98b/final-captures/dark-saved-history-guidance/02_full_guide_00.png": "a65ba9926abbfbe6ec9363113c9d551f76656d6b56f42e2ddec9f40860473cf3",
+        ".tmp/lrn-full/g98b/final-captures/dark-saved-history-guidance/02_full_guide_01.png": "57f39fc974a77afc0fa44bd14f87866b8908d4ea860788b4efa63d8dfad2582e",
+        ".tmp/lrn-full/g98b/final-captures/dark-saved-history-guidance/02_full_guide_02.png": "5e5b4c86c422820cb45225f77799af0db259061502380f1b0537f0633adeb93a",
+        ".tmp/lrn-full/g98b/final-captures/light-saved-history-guidance/02_full_guide_00.png": "64a4fddf412faf8c4c9480d38c3465e12707bf2c4417d870809392b5373dd26a",
+        ".tmp/lrn-full/g98b/final-captures/light-saved-history-guidance/02_full_guide_01.png": "ea138261941a89f920a8a946308766ed1808206a7534976d6053587da4bf2409",
+        ".tmp/lrn-full/g98b/final-captures/light-saved-history-guidance/02_full_guide_02.png": "e0498c7a8c5dbac43bbda7c8b507a0e82d9a426fb094c40f18eb35fe76e439c9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1100x740 owner and760x720 article within1080p,light/dark",
+      "answers": {
+        "purpose": "Find a saved review, inspect its scope and open it without executing training.",
+        "scope": "Selected pointer in original list; independent notes retain their own save decision.",
+        "terms": "Forget removes a list pointer; list recovery differs from process recovery. Exact offline guide explains both.",
+        "next_action": "Select a row then Open Selected;Refresh only when a page must be read. Reading refusal requires a deliberate new click.",
+        "consequences": "Known pointer changes remain recorded through Close/cancel/display failure. Saved run files and model/process state remain separate.",
+        "progress": "Busy controls preserve original task ownership;no actual work timing/native drain acceptance.",
+        "completion": "Source-only B completion:36 new cases,325 affected passes and one independently evidenced inherited failure. Full LRN remains open.",
+        "recovery": "Raw returns and known changes retained. Failed source binding requires close/reopen; no foreign reload or adoption.",
+        "primary_action": "Open for selected row;Review for held return;Recover/retained-save retry when applicable. No redundant Refresh highlight after Forget.",
+        "action_placement": "Existing flat browser actions;Help at heading,full-width summary above table. Same stock contextual guide/Library pattern as Training review.",
+        "action_label_outcome": "Review Returned Result displays the captured result; it does not resubmit the list operation.",
+        "action_reason": "Allow safe result acknowledgement without repeating a known list change or replaying an abandoned read.",
+        "secondary_distinction": "Close, cancellation, projection review and explicit Refresh have distinct effects. B owns complete guidance/ordinary/expert intents.",
+        "keyboard_scaling": "Help/F1 and full offline article exercised in both themes;16 inspected frames. Native AT/DPI/normal entry remain D.",
+        "visual_clutter": "Narrow instruction fixed;short selected-row footer. Long held diagnostic remains in More Status and full-width main instruction. Guide full scroll inspected;heuristic review only."
+      },
+      "first_run_semantics": "Visible history/Help/F1/Library controls with fake tasks/index and isolated temporary note storage. Not normal application entry or novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Native/normal/actual index acceptance untested. Global article-boundary regression H8C remains explicit."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Only controlled admission/completion and isolated Learning operations. Actual worker timing/drain and index readback remain C.",
+  "untested_states": [
+    "C actual worker/controller/index/readback/recovery",
+    "D normal Training entry/native/package/AT/DPI/novice/saved state"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g98b/execution.json": "33629e6255cabb54b60c2a440673bd1d0f271b4c459db2e8238b9641e611c93e"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "Bounded B guidance/intent evidence passes; one inherited global corpus failure explicitly retained and routed. Full Training/LRN incomplete.",
+    "report_pins": {
+      "docs/LEARNING_TRAINING_HISTORY_PLAN.json": "df1505889e5b16fe86d0785d866dfe34057a1a917fd7b43645688784afa36bc3"
+    },
+    "reviewed_pins_sha256": "a34d21fcf421625e5823ce10c6ff99f4f936a085c43c8944ce048ca9f9f15200"
+  },
+  "incidental_findings": [
+    {
+      "id": "G98-uncertain-admission",
+      "severity": "High ownership",
+      "source": "Start exception previously fabricated _finish and released original task.",
+      "disposition": "A1retains original task/start diagnostic until original terminal;cancel original manager once;postterminal start exception cannot resurrect."
+    },
+    {
+      "id": "G98-close-delivery-loss",
+      "severity": "High recovery/accounting",
+      "source": "_finish dropped actual delivery onClose;complete signal could supply uncaptured payload.",
+      "disposition": "A1retains raw actual _Delivery/outererror and typed scoped known revisions beforeClose/presentation;forged terminalpayload cannot create outcome."
+    },
+    {
+      "id": "G98-mutable-index-receiver",
+      "severity": "High source authority",
+      "source": "Queued lambdas dereferenced mutable self.index when executing;source changes could redirect work.",
+      "disposition": "A1freezes index/jobs/parent beforeUI invalidation;late source change cannot redirect original work or cancellation. Presentation changes cannot submit a foreign reload orOpen."
+    },
+    {
+      "id": "G98-summary-density",
+      "severity": "Medium clarity",
+      "source": "Current1000x700startup/projection captures place full instruction in existing narrow upper-right summary;footer still elides long diagnostics. Text visible but status/layout remains dense.",
+      "disposition": "B resolves narrow summary using full-width instruction and concise selected-row footer;16 inspected owner/guide frames. More Status retains long diagnostics. Normal/native/novice acceptance stays C/D."
+    },
+    {
+      "id": "G98-return-action-linger",
+      "severity": "Medium clarity",
+      "source": "Initial A2 captures showed disabled Review Returned Result remaining after acknowledgement inside QDialogButtonBox.",
+      "disposition": "Fixed in A2 using existing flat action row; final visible-control cases assert action hidden and six current frames confirm. Old captures retained."
+    },
+    {
+      "id": "G98-primary-after-forget",
+      "severity": "Medium clarity",
+      "source": "Initial B frames highlighted Refresh after Forget despite available remaining row.",
+      "disposition": "Fixed: select-row instruction and no redundant Refresh primary; final both-theme captures inspected."
+    },
+    {
+      "id": "LRN-01H8C",
+      "severity": "Medium evidence regression",
+      "source": "Global source-boundary check fails for validation,Anima,retained-review guides,identically before/after B.",
+      "disposition": "Independent followup;preserve all111prior topic objects. Newhistory article passes the common boundary check."
+    }
+  ],
+  "retained_evidence": [
+    "Initial36new cases pass;guide qualification wording aligned with common boundary test and final36pass.16current inspected frames. Visual repeats only after hierarchy/status edits.",
+    "Affected run325pass/1inheritedfailure;diagnostic matches preimage/current exactly. No broad609module/full/native replay.",
+    "Source/AST proof preserves operation/completion custody;prior111topic objects/104bindings exact."
+  ],
+  "change_to_check_map": "G98B single primary, no agents. Reuse ContextHelpButton/section_help/existing offline Library+Search and shared reader settlement. Wrap page/open/forget/recover/retained-save retry intents with source/read/selection snapshot and reentrancy gate; preserve Core operation bodies and A1/A2 custody. Context includes selected pointer and retained retry status; source mutation through failed reading cannot become retry source. Finish projection remains A2; synchronous followup deferred until intent settles. Full-width summary, exact goal guide and one new bundled topic/context; preserve prior111 objects/104bindings. Controlled tests for affected intents plus affected A1/A2 only, corpus and current both-theme owner/guide states. No actual index/file/workspace/process/resource/native/package/Root/Reader/probe/reset/C3A/retained fixtures/LocalOnly. C/D remain held."
+}

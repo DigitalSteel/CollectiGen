@@ -1,0 +1,47 @@
+--- a/core/application_update.py
++++ b/core/application_update.py
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
++from http.client import IncompleteRead
+ import json
+ import os
+ import shutil
+@@ -281,7 +282,7 @@
+                             progress(copied, artifact.size_bytes, artifact.name)
+             except InterruptedError:
+                 raise
+-            except (OSError, urllib.error.URLError) as exc:
++            except (OSError, urllib.error.URLError, IncompleteRead) as exc:
+                 if should_cancel and should_cancel():
+                     raise InterruptedError("The update download was cancelled safely.") from exc
+                 raise UpdateServiceError(f"The update download was interrupted and can be resumed: {exc}") from exc
+--- a/tests/test_application_update_cancel_classification.py
++++ b/tests/test_application_update_cancel_classification.py
+@@ -1,5 +1,6 @@
+ """Pure transport exception/callback regressions; inert explicit caller cache only."""
+ import hashlib
++from http.client import IncompleteRead
+ import urllib.error
+ 
+ import pytest
+@@ -67,7 +68,8 @@
+ 
+ 
+ @pytest.mark.parametrize('error_factory', [lambda:TimeoutError('idle timeout'),
+-    lambda:OSError('socket failed'), lambda:urllib.error.URLError('transport failed')])
++    lambda:OSError('socket failed'), lambda:urllib.error.URLError('transport failed'),
++    lambda:IncompleteRead(b'uncommitted response tail', 1)])
+ @pytest.mark.parametrize('cancel_value', [True, 1])
+ def test_io_error_after_cancel_is_interrupted_with_original_cause(tmp_path, error_factory, cancel_value):
+     error = error_factory()
+@@ -81,7 +83,8 @@
+ 
+ 
+ @pytest.mark.parametrize('error_factory', [lambda:TimeoutError('idle timeout'),
+-    lambda:OSError('socket failed'), lambda:urllib.error.URLError('transport failed')])
++    lambda:OSError('socket failed'), lambda:urllib.error.URLError('transport failed'),
++    lambda:IncompleteRead(b'uncommitted response tail', 1)])
+ def test_io_error_without_cancel_stays_resumable_failure(tmp_path, error_factory):
+     error = error_factory()
+     invoke, preserved, *_ = transfer(tmp_path, Response(error=error))

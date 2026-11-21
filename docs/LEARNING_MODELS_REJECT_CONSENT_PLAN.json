@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G66A2C",
+  "parent": "LRN-01G66A2",
+  "phase": "Bounded Evaluate/Plan complete;linked C1 implements",
+  "base": "605c2de75d4e8fdee8323501f3af9657da543549",
+  "next_child": "LRN-01G66A2C1",
+  "routing": "Primary integration;one accepted gpt-6-astra/high read-only consultation with one focused clarification. No worker writes/tests/GUI/data/agents;primary validated data shape and representative veto/synchronous callback source.",
+  "findings": [
+    {
+      "fact": "_note_drafts maps model identities to(tags,notes,note-token) tuples;_stash_notes can update/remove current editor draft. Consent comparison must stash first and detach its snapshot.",
+      "source": "qt_app/model_workspace_dialog.py::_stash_notes;_confirm_note_close"
+    },
+    {
+      "fact": "All nine helpers can defer a callback,but False can also be a reading veto before a callback is retained. Retaining ambient _allow_note_close leaks consent;blanket clearing alone needlessly repeats unchanged deferred consent.",
+      "source": "qt_app/model_import_plan_dialog.py::request_parent_close;qt_app/model_usage_dialog.py::request_parent_close;qt_app/model_companion_readiness_dialog.py::request_parent_close"
+    },
+    {
+      "fact": "Companion/onboarding external-child completion can synchronously invoke the continuation before the request helper returns. Outer and nested passes must not both close.",
+      "source": "qt_app/model_companion_readiness_dialog.py::_external_finished;_finish_close;qt_app/swarm_onboarding_dialog.py::request_parent_close"
+    },
+    {
+      "fact": "Owned base work after super.reject is already-committed shutdown:_closing=True,original task cancellation,then direct base done(Rejected) from terminal delivery. Child continuation leases must end before that boundary without altering the base worker protocol.",
+      "source": "qt_app/model_resource_dialog.py::reject;_finish;closeEvent"
+    },
+    {
+      "fact": "Six older UI tests/fixtures set a global permission bit to avoid cleanup prompts. They must explicitly discard their own synthetic drafts at teardown instead of weakening production consent boundaries.",
+      "source": "tests/test_model_workspace_ui.py"
+    }
+  ],
+  "decision": {
+    "reuse": "Existing deepcopy,per-attempt/deferred identity pattern from accept,stock request_parent_close and base shutdown. No child adapter,task/coordinator,store,hash,dispatcher,timer or new dialog.",
+    "consent": "Public reject creates a fresh identity attempt. Detach exact pending note values after stashing. Ambient permission/scope are usable only during a live pass and always cleared in finally;waiting approval belongs only to that attempt snapshot.",
+    "continuation": "Each child request receives its own identity-checked,single-use ticket bound by value in its callback. Consume before recursive resume. Reject stale/deleted/closing/delivered/superseded calls. Detect synchronous callback before any outer fallthrough and do not erase a nested newer ticket.",
+    "notes": "Unchanged same-attempt deferred notes reuse approval;changed notes require confirmation. Snapshot before QMessageBox and re-stash after Yes;prompt-time edits or replaced intent refuse the stale answer. After all child processing re-stash;changed final notes retain window and require explicit review/Close again.",
+    "invalidation": "Fresh public accept and reject invalidate pending Close plus transient scope before early-return checks. New window-close intent invalidates;already committed base shutdown keeps its original worker path. No/known-folder refusal/exception/final handoff ends only the still-current attempt.",
+    "preserve": "All existing actual child adapters,base worker completion,accepted candidate/field guards,core/storage/registry/guide/corpus/snapshot and unrelated dirty module work."
+  },
+  "child": {
+    "id": "LRN-01G66A2C1",
+    "phase": "Ready source Implement/Evaluate",
+    "outcome": "Notes-discard consent cannot outlive its exact reviewed draft and Close intent;legitimate unchanged pending Close resumes once",
+    "owned_source": {
+      "qt_app/model_workspace_dialog.py": "_confirm_note_close,reject,one private continuation method and one invalidation helper,accept entry/final transient cleanup,closeEvent intent/committed-shutdown gate. Constructor,nine child adapters,base completion and accepted publication guards unchanged.",
+      "tests/test_learning_models_reject_consent_ui.py": "New genuine tuple-shaped synthetic notes/callback/Qt completion tests;no actual note/model/registry work",
+      "tests/test_model_workspace_ui.py": "Only six forced-bit synthetic cleanup sites and one explicit test cleanup helper;do not run unrelated registry/file fixtures",
+      "docs": "Exact roadmap/contract/evidence/changelog/journey/map updates with HEAD-based isolation"
+    },
+    "criteria": [
+      "Every nine-gate refusal leaves ambient permission false;do not treat False as proof that a continuation was stored",
+      "Same deferred attempt with unchanged drafts:one approval,one eventual rejection;edited drafts require a new decision,No preserves edits/window",
+      "Fresh Close or Accept/Return,including early holds,invalidates old callback and consent. Window Close and close/reopen also cannot revive old callbacks",
+      "Duplicate callback and earlier-gate callback while a later gate waits cannot prompt,advance or finish again",
+      "Synchronous callback before request returns,with False or True result,cannot cause outer duplicate completion. Detect invalid/deleted/closing/delivered parent",
+      "Re-stash before comparing approval;edits during prompt or synchronous child processing cannot be silently discarded. Preserve note keys,tags,text,tokens and stale/unsaved data",
+      "No/refusal/exception invalidates only that current attempt;older frames cannot clear a replacement attempt",
+      "Known-folder refusal expires attempt while preserving B1 original-task/parent guard. Base own-worker shutdown remains the committed path,not a new note pipeline",
+      "All non-owned AST and core/worker/child/guide/corpus pins exact;source-copy recovery only,no native/data-recovery success claim"
+    ],
+    "checks": [
+      "Focused new metadata/callback matrix over existing memory parent and real _confirm_note_close;actual tuple drafts,dirty-editor stash case,no actual saved notes",
+      "Affected existing57memory close/return cases and necessary known-folder note-scope integration only;reuse unrelated88B1 cases by source boundary,not another sweep",
+      "Source Qt prompt/stale-status captures in dark/light with installed font/supported1080p. Scope explicitly component/synthetic;original Models entry,real notes/registry,native/package/novice unqualified",
+      "Retained original artwork-refusal witness now passes;initial failures kept. Snapshot/new intent/synchronous/ticket cases discriminate original hazard",
+      "Planner,affected map/docs/journey receipt,full owned diff,exact mixed-file isolation,narrow local commit. No deploy/export/push/CI/version checkpoint"
+    ]
+  },
+  "product_fit": "Protect unsaved model notes when Learning or another child refuses Close,without repeated approvals for unchanged legitimate pending work. Model-note discard stays separate from Learning notes and saved registry authority.",
+  "source_pins": {
+    "qt_app/model_workspace_dialog.py": "337c751e0437ef5345281d97b0011c55862396a161e1478f7d9d18de2f4a68a3",
+    "qt_app/model_resource_dialog.py": "fb1b47a20a5e1be60c661503618f63d0bbc82dcf0a2cecdae99f86ba64e71a29",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "qt_app/help_content.py": "cb7eb387b8a70dddef8289c7d5ca5737fecd9eeed6b68727b40c3d97242d33a6",
+    "qt_app/learning_help_search.py": "539fa0d6987f3248d4f4a2da85135fe8e7bddf7b6de92c575cb0236b2635a056",
+    "resources/learning/bundled_topics.json": "7b20a4a1dc0a9ea51ac1ab12fe100f165834007f34dcb996b67ff3db7cee653f",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/test_learning_models_close_ui.py": "a07fa1669c5319696d74d5f685feb39399051459e72ae11f05364b8cc3557611",
+    "tests/test_learning_models_return_ui.py": "56e91b452ae91436877a0786d35a9da1cd926464fdb767b562413b94c76a75eb",
+    "tests/test_learning_known_folders_admission_ui.py": "2e41e5d077e57529b45c31bdbecfc302cba72f4dc24f2baf19ffdd7f69687a67"
+  },
+  "limits": "No actual notes/model/hash/registry/profile/provider/connected source,Local Only,retained native fixture,Root/Reader/probe,deploy/export/push/CI. S permanent uncertainty,C3A/G16/G31/native/private/release holds unchanged;full LRN remains incomplete."
+}

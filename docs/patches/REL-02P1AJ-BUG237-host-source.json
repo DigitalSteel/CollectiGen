@@ -1,0 +1,140 @@
+{
+  "owner": "REL-02P1AJ",
+  "boundary": "BUG-237 guided trainer/license source and actual host-admission intake only;no usable Trainer package claimed",
+  "evidence_pins": {
+    ".tmp/ship-archive-write-20261104/postpublication-validation.json": "3803f209c1da5287d72ec677c5a3cbf86c129e7a33d01a7939c72c2ad2eb3af1",
+    "dist/candidates/v0.5.1-alpha.1/8fae47cb/PUBLICATION-VERIFIED.json": "cbe316e394f0808c9182d80df26bc3efba256565811b803a3906adab83ccefe3",
+    "docs/BUG_BACKLOG.md": "08f324337d46ed7a0088c919fa4d03f2c728c98e3cb13e47f633a8a68bd3b16f",
+    "docs/MERGE_PUBLIC_DELIVERY_INTAKE.json": "b727da0c031fdbd6ac7a81083c1ad37a7369439dae637b986ac6380784945fb2",
+    "qt_app/training_setup_dialog.py": "0d87045815561267dfc15dcc088f795009ba4fe8db1b54b2f5875ec98c733ea2",
+    "qt_app/training_setup_queue_controller.py": "a267fec68ae2680de75343f5d3f8c01078de14113491d3bf44b8b65eefa322c3",
+    ".tmp/ship-archive-write-20261104/anonymous-readback/MediaOrganizer-a.0.4.23-application-source.zip": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2",
+    ".tmp/ship-archive-write-20261104/anonymous-readback/MediaOrganizer-a.0.4.23-windows-x64.zip": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+    "dist/candidates/v0.5.1-alpha.1/8fae47cb/SuiteManager-0.5.1-alpha.1-windows-x64.zip": "93b98759418a0e16d292ee9bd30d08a91b00ef9ace90dd929076267fb2cbd077",
+    "dist/candidates/v0.5.1-alpha.1/8fae47cb/SuiteManager-source-0.5.1-alpha.1.zip": "104ab34a0f3e68f5a5d08866598d3db750aa79003f7dfbc95c919a4fea448cf3"
+  },
+  "archives": [
+    {
+      "name": "MediaOrganizer-a.0.4.23-application-source.zip",
+      "sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2"
+    },
+    {
+      "name": "MediaOrganizer-a.0.4.23-windows-x64.zip",
+      "sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802"
+    },
+    {
+      "name": "SuiteManager-0.5.1-alpha.1-windows-x64.zip",
+      "sha256": "93b98759418a0e16d292ee9bd30d08a91b00ef9ace90dd929076267fb2cbd077"
+    },
+    {
+      "name": "SuiteManager-source-0.5.1-alpha.1.zip",
+      "sha256": "104ab34a0f3e68f5a5d08866598d3db750aa79003f7dfbc95c919a4fea448cf3"
+    }
+  ],
+  "host_evidence": {
+    "organizer": {
+      "source_version": "0.4.23-alpha.1",
+      "source_commit": "77524c1f187e66b8ec02001592a706cd3955cf27",
+      "source_and_runtime_members_present": true,
+      "dialog_declared_runtime": false,
+      "canonical_page_indices": [
+        0,
+        2,
+        1,
+        6
+      ],
+      "unsupported_pages": [
+        7,
+        8
+      ],
+      "entry_sha256": "44e626fa73fb02a359da4ee06cf43aae5243f6454ab2a8cf48ab94717af30c71",
+      "training_route_AST_sha256": "e59f09148c2101cf549cd4be76183e2da6988970d13ffe44e2c0ddc2bd52aeec",
+      "supported_training_entry": false
+    },
+    "manager": {
+      "source_version": "0.5.1-alpha.1",
+      "source_commit": "8fae47cbc41cd01b0ed2ec3128a36db4495952e7",
+      "same_dialog_and_controller_source": true,
+      "dialog_declared_runtime": true,
+      "supported_training_entry": "Not established by source/declaration presence;no connected route qualified"
+    }
+  },
+  "source_member_sha256": {
+    "qt_app/training_setup_dialog.py": "44266673e7efde7672f244628a8a88b9f1004a467928e9697a6095852cbfa6ca",
+    "qt_app/training_setup_queue_controller.py": "a267fec68ae2680de75343f5d3f8c01078de14113491d3bf44b8b65eefa322c3"
+  },
+  "whole_private_public_module_byte_equal": {
+    "qt_app/training_setup_dialog.py": false,
+    "qt_app/training_setup_queue_controller.py": true
+  },
+  "selected_methods": [
+    {
+      "method": "_show_overview",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "74214d9e5929fe6e61b49468c66dfa658082666c98f656f9c42ae7157966e98e"
+    },
+    {
+      "method": "_show_software_details",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "8c6ea08b504cf79e720cfb67121cd5ba5cd97a309cb9b96bdc06ecf92f700770"
+    },
+    {
+      "method": "_page_details",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "380e4b84da6028a2c25832ef5fa64835882d95cd2887a61f1755c9cca1a418ca"
+    },
+    {
+      "method": "_update_actions",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "3fe07f55b8f3bda3118a441eb24b2c8e90baacf03f4566cfd1f3f3d3bf0b5696"
+    },
+    {
+      "method": "_cancel",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "b96353d7bc61450fb8b0cff6448ed02fe06ca8aeece087ded90533ff48841a11"
+    }
+  ],
+  "profile_overview_AST_sha256": "85e017e04cbac1c667725d97bc3aa46cfe5d70e43ab504460b7b8813ae07f7c1",
+  "observations": [
+    "Manager0.5.1 and Organizer0.4.23 source ZIPs contain identical guided trainer dialog/controller bytes;Organizer runtime ZIP also contains these source members. An initial filename-filter assumption of absence was corrected by exact member checks before recording the result. Source presence is not executable host admission.",
+    "Current Organizer manifest excludes Training page8 and omits the dialog from runtime_files;entry.py marks7/8 unsupported and open_training_workspace returns optional-workflow unavailable. Bundled generic training source does not establish an Organizer trainer setup route. Manager declares the dialog,but this inspection does not establish a supported connected Trainer entry in Manager.",
+    "Five dialog methods and profile_overview have identical private/public ASTs;the controller module also matches private bytes. The whole dialog differs elsewhere and its constructor/lifetime/Learning changes are not adopted. Source keeps concise notice-count summary,full notices in _profile_detail_text,and bounded complete-evidence paging.",
+    "The shipped guided primary label is Set Up Trainer,not the historical exact wording Set this up for me. Guided/Advanced paths and source-level cancellation state remain;this is not a new visual comprehension review. Original58 focused checks/20captures retain their source/fixture/version scope and first-time user walkthrough remains unreported.",
+    "Existing trainer harness has no declared component per retained host-intake contract;no standalone Trainer ID or new updater is invented. BUG237 needs an admitted consuming host/exact public composition before any usable package claim. Generic source in current packages is recorded without advertising trainer readiness.",
+    "No downloads,installation,activation,trainer/runtime/model/native execution or actual UI/fixture/data inspection occurs. Existing artifacts,signing/trust,host exclusions and C3A/no-Root/Reader boundaries remain unchanged."
+  ],
+  "original_qualification": "BUG237 canonical Fixed-awaiting-verification remains. Source correction is present,but usable guided Trainer delivery remains host/consumer/public-composition gated. Original first-time clarity/native/package/installation/recovery/training criteria remain unqualified;bundled source or runtime declaration is not acceptance.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1AJ-BUG237-host-source.json"
+    ],
+    "scope": "five-path docs/index only;BUG237 source presence versus actual host-admission gate",
+    "checks": "four approved ZIP hashes;two identical Manager/Organizer source members and Organizer runtime source bytes;five methods/overview AST equality;controller module parity;current Organizer manifest/entry refusal;three Markdown audits;grouped inverses;row-only delta/count/status;cached/postcommit readback",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "Require existing admitted host/producer and exact public consumer composition before build/version/sign/package/native/UI. No host enablement,standalone ID,actual setup/fixture/data or Root/Reader/C3A trial"
+  },
+  "selection": {
+    "active_owner": "Other inspected CollectiGen chat idle;no duplicate active implementation",
+    "priority": "BUG295 contained;BUG298/294,SUITE08C,SUITE10B,FLOW01B1S and BUG315/313 retain exact item-specific holds. C3A no-probe boundary unchanged.",
+    "selected": "Next independent BUG237 source/host delivery classification;not a new planning child for unchanged C3A or generic Trainer architecture"
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Keep beginner trainer setup and complete license evidence connected to an actual supported host through existing guided/advanced/controller owners,without exposing unreachable features or weakening explicit installation/training authority.",
+  "not_executed": [
+    "No source edits,imports,application tests,UI/screenshots/trainer/install/runtime operation",
+    "No native/Root/Reader/C3A/probe or retained fixture access",
+    "No actual/private/default/Local Only data access",
+    "No signing,download,push,release,feed or activation",
+    "No repeated settled build/native/publication/README campaigns"
+  ],
+  "next_action": "REL-02P1/BUG237: retain exact two-member source pins and current Organizer refusal;resume only after original TRN04/full-application or already accepted consuming-host/public-composition boundary is admitted. Do not enable Training or invent a module/version from bundled source. Continue independent pending BUG235 delivery row;do not repeat unchanged host/C3A planning or historical campaigns.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and retained publication/handoff evidence pins pass. No application checks needed for unchanged-runtime delivery reconciliation."
+}

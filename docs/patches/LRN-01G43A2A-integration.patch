@@ -1,0 +1,510 @@
+--- a/qt_app/duplicate_finder_dialog.py
++++ b/qt_app/duplicate_finder_dialog.py
+@@ -3,0 +4,2 @@
++from concurrent.futures import Future
++from threading import Event
+@@ -25,0 +28,3 @@
++from core.duplicate_recycle_batch import (
++    apply_duplicate_recycle_batch,family_identities,missing_duplicate_recycle_outcome,
++)
+@@ -259,0 +265 @@
++        self._recycle_outcome=None; self._recycle_outcome_notes=(); self._recycle_refresh_errors=()
+@@ -800,0 +807,2 @@
++        self._recycle_refresh_errors=()
++        self._update_actions()
+@@ -1280,0 +1289 @@
++        if self._recycle_refresh_errors:self.resolve.setEnabled(False)
+@@ -1417,0 +1427,2 @@
++        plans=tuple(plans);families=family_identities(plans)
++        final_outcome=Future();invoked=Event();acknowledged=[False]
+@@ -1419,23 +1430,30 @@
+-            moved=[]; errors=[]; recovery_required=False
+-            for index,(record,plan) in enumerate(plans,1):
+-                if not job.checkpoint():raise InterruptedError()
+-                if not self._frozen_authority_scope_current():
+-                    raise RuntimeError(
+-                        "The frozen preflight scope changed before a Recycle "
+-                        "Bin write. Nothing further was moved."
+-                    )
+-                try:
+-                    self.state.recycle.apply_recycle(
+-                        plan,reason="move explicitly selected duplicate candidate to Recycle Bin",
+-                        boundary_confirmed=bool(boundary_confirmed),
+-                        should_cancel=lambda:not job.checkpoint(),
+-                    )
+-                    moved.append(record)
+-                except TransferRecoveryRequired as exc:
+-                    errors.append(f"{record.path.name}: {exc}"); recovery_required=True; break
+-                except Exception as exc:errors.append(f"{record.path.name}: {exc}")
+-                job.update(index,len(plans),f"Moving {record.path.name} to Recycle Bin")
+-            return tuple(moved),tuple(errors),recovery_required
+-        task=CoordinatedCallTask(self.state.jobs,"Moving selected duplicate families to Recycle Bin",work,resource="io",key="duplicate-recycle-apply:"+hashlib.sha256("\n".join(record.identity for record,_plan in plans).encode()).hexdigest())
+-        self._task=task; self.search.setEnabled(False); self.cancel.show(); self.progress.show(); set_progress_bar(self.progress,0,len(plans))
+-        task.signals.progress.connect(self._search_progress); task.signals.complete.connect(self._recycle_apply_ready); task.signals.cancelled.connect(self._recycle_write_cancelled); task.signals.failed.connect(self._recycle_write_failed)
++            invoked.set()
++            return apply_duplicate_recycle_batch(
++                plans,
++                apply=lambda plan:self.state.recycle.apply_recycle(
++                    plan,reason="move explicitly selected duplicate candidate to Recycle Bin",
++                    boundary_confirmed=bool(boundary_confirmed),
++                    should_cancel=lambda:not job.checkpoint(),
++                ),
++                checkpoint=job.checkpoint,authority_current=self._frozen_authority_scope_current,
++                progress=job.update,final_outcome=final_outcome,
++            )
++        # Each accepted mutation owns its accounting;unlike searches,it must not
++        # silently inherit another keyed job's callable/result channel.
++        task=CoordinatedCallTask(self.state.jobs,"Moving selected duplicate families to Recycle Bin",work,resource="io")
++        def delivered(terminal,error=""):
++            if acknowledged[0]:return
++            acknowledged[0]=True
++            outcome=(final_outcome.result() if final_outcome.done() else
++                missing_duplicate_recycle_outcome(
++                    families,invoked=invoked.is_set(),
++                    message=("Batch ended before its worker began." if not invoked.is_set()
++                             else "Final family accounting is unavailable;review exact recovery records."),
++                ))
++            self._recycle_apply_ready(task,outcome,terminal,str(error))
++        self._task=task;self._recycle_refresh_errors=()
++        self.search.setEnabled(False);self.progress.show();set_progress_bar(self.progress,0,len(plans))
++        task.signals.progress.connect(self._search_progress)
++        task.signals.complete.connect(lambda _result:delivered("complete"))
++        task.signals.cancelled.connect(lambda:delivered("cancelled"))
++        task.signals.failed.connect(lambda error:delivered("failed",error))
+@@ -1443,24 +1461,51 @@
+-        self._update_actions(); task.start()
+-
+-    def _recycle_apply_ready(self,result):
+-        self._finish_task(); moved,errors,recovery_required=result; self._recycle_context=None
+-        if self.report is not None and moved:
+-            identities={record.identity for record in moved}; remaining={key:value for key,value in self.report.records.items() if key not in identities}
+-            self.report=self.state.duplicates.regroup(replace(self.report,records=remaining))
+-            self.state.duplicates.clear_session_reports()
+-            self.state.duplicates.record_badge_results(self.report)
+-            self._active_group_id=""; self._active_pair_ids=()
+-            self._selected.clear(); self._render_groups(); self.changed.emit([str(record.path) for record in moved])
+-        self.search_status.setText(f"Moved {len(moved):,} selected duplicate family(s) to Recycle Bin • {len(errors):,} need attention")
+-        self._update_actions()
+-        if errors:
+-            QMessageBox.warning(self,"Recycle recovery needs attention" if recovery_required else "Some duplicate families were not moved","\n".join(errors[:12]))
+-
+-    def _recycle_write_cancelled(self):
+-        self._finish_task(); self._update_actions()
+-        self.search_status.setText("Recycle move outcome not confirmed. Some families may have moved. Review Recycle Bin and recovery records before retrying; cancellation does not prove rollback.")
+-
+-    def _recycle_write_failed(self,message):
+-        self._finish_task(); self._update_actions()
+-        self.search_status.setText("Recycle move outcome not confirmed. Some families may have moved; review Recycle Bin and recovery records before retrying.")
+-        QMessageBox.warning(self,"Recycle move outcome needs attention",str(message))
++        self._update_actions();task.start()
++
++    def _recycle_apply_ready(self,task,outcome,terminal,error=""):
++        if self._task is not task:return
++        # Retain evidence before fallible regrouping,badges or presentation.
++        self._recycle_outcome=outcome;self._recycle_context=None
++        refresh_errors=[]
++        text=(f"Confirmed moved: {len(outcome.moved):,} • Unconfirmed: {len(outcome.unconfirmed):,}"
++              f" • Not attempted: {len(outcome.unattempted):,}")
++        details=["Confirmed moved: "+family.path for family in outcome.moved]
++        details.extend("Unconfirmed: "+item.family.path+": "+item.error for item in outcome.unconfirmed)
++        details.extend("Not attempted: "+family.path for family in outcome.unattempted)
++        if outcome.stop_reason:details.append(outcome.stop_reason)
++        if error:details.append(error)
++        if terminal!="complete":details.append("Background status: "+terminal+";known family receipts remain valid.")
++        self._recycle_outcome_notes=tuple(details);self._recycle_refresh_errors=()
++        def failed(stage,refresh_error):
++            refresh_errors.append(stage+": "+(str(refresh_error) or type(refresh_error).__name__))
++            self._recycle_refresh_errors=tuple(refresh_errors)
++            self._recycle_outcome_notes=tuple(details+["Result refresh: "+value for value in refresh_errors])
++        def attempt(stage,action):
++            try:action()
++            except Exception as refresh_error:failed(stage,refresh_error)
++        try:
++            if self.report is not None and outcome.moved:
++                identities={family.identity for family in outcome.moved}
++                remaining={key:value for key,value in self.report.records.items() if key not in identities}
++                self.report=self.state.duplicates.regroup(replace(self.report,records=remaining))
++                self.state.duplicates.clear_session_reports()
++                self.state.duplicates.record_badge_results(self.report)
++                self._active_group_id="";self._active_pair_ids=()
++                self._selected.clear();self._render_groups()
++        except Exception as refresh_error:
++            failed("Report/cache/badge rendering",refresh_error)
++        finally:
++            # Known writes notify their owner once even without a report or if
++            # post-write presentation fails. Never infer rollback from that error.
++            if outcome.moved:attempt("Owner notification",lambda:self.changed.emit([family.path for family in outcome.moved]))
++            # Callable return/accounting,not widget rendering,ends write custody.
++            self._task=None;self._write_operation=""
++            attempt("Progress settlement",self._finish_task)
++        attempt("Action refresh",self._update_actions)
++        if refresh_errors:
++            text+=" • Result refresh needs attention;find duplicates again before resolving more."
++        elif outcome.unconfirmed or outcome.unattempted or outcome.stop_reason:
++            text+=" • Review exact Recycle Bin/recovery records before retrying."
++        attempt("Result text",lambda:self.search_status.setText(text))
++        attempt("Result details",lambda:self.search_status.setToolTip("\n".join(self._recycle_outcome_notes)))
++        if outcome.unconfirmed or outcome.unattempted or outcome.stop_reason or error or terminal!="complete" or refresh_errors:
++            attempt("Outcome warning",lambda:QMessageBox.warning(self,"Recycle recovery needs attention" if outcome.recovery_required else "Review Recycle Bin outcomes","\n".join(self._recycle_outcome_notes[:12])))
++        if refresh_errors:attempt("Resolution hold",lambda:self.resolve.setEnabled(False))
+--- a/tests/test_duplicate_review_write_custody_ui.py
++++ b/tests/test_duplicate_review_write_custody_ui.py
+@@ -94,2 +94,2 @@
+-        if outcome=='success':assert o.changed==[['generated-second.png']] and 'Moved 1' in o.d.search_status.text()
+-        else:assert not o.changed and '0 selected' in o.d.search_status.text() and o.warnings
++        if outcome=='success':assert o.changed==[['generated-second.png']] and 'Confirmed moved: 1' in o.d.search_status.text()
++        else:assert not o.changed and 'Confirmed moved: 0' in o.d.search_status.text() and 'Unconfirmed: 1' in o.d.search_status.text() and o.warnings
+@@ -113 +113,3 @@
+-        finish(o);assert o.effects==[kind] and o.attempts==[kind] and 'not confirmed' in o.d.search_status.text()
++        finish(o);assert o.effects==[kind] and o.attempts==[kind]
++        if kind=='mark':assert 'not confirmed' in o.d.search_status.text()
++        else:assert 'Confirmed moved: 1' in o.d.search_status.text() and 'Unconfirmed: 0' in o.d.search_status.text()
+@@ -132 +134 @@
+-        assert not o.attempts and not o.changed and o.warnings and 'not confirmed' in o.d.search_status.text()
++        assert not o.attempts and not o.changed and o.warnings and 'Not attempted: 1' in o.d.search_status.text()
+@@ -159 +161,3 @@
+-        assert 'not confirmed' in o.d.search_status.text() and o.effects==[kind] and o.attempts==[kind]
++        assert o.effects==[kind] and o.attempts==[kind]
++        if kind=='mark':assert 'not confirmed' in o.d.search_status.text()
++        else:assert 'Confirmed moved: 1' in o.d.search_status.text() and 'Unconfirmed: 0' in o.d.search_status.text()
+--- /dev/null
++++ b/core/duplicate_recycle_batch.py
+@@ -0,0 +1,102 @@
++"""Exact duplicate-recycle accounting; canonical services still own each write."""
++from __future__ import annotations
++
++from concurrent.futures import Future
++from dataclasses import dataclass
++from typing import Callable
++
++from .verified_transfer import TransferRecoveryRequired
++
++
++@dataclass(frozen=True)
++class RecycleFamilyIdentity:
++    identity: str
++    path: str
++
++
++@dataclass(frozen=True)
++class UnconfirmedRecycleFamily:
++    family: RecycleFamilyIdentity
++    error: str
++    recovery_required: bool = False
++
++
++@dataclass(frozen=True)
++class DuplicateRecycleOutcome:
++    moved: tuple[RecycleFamilyIdentity, ...] = ()
++    unconfirmed: tuple[UnconfirmedRecycleFamily, ...] = ()
++    unattempted: tuple[RecycleFamilyIdentity, ...] = ()
++    stop_reason: str = ""
++
++    @property
++    def recovery_required(self) -> bool:
++        return any(item.recovery_required for item in self.unconfirmed)
++
++
++def family_identities(plans) -> tuple[RecycleFamilyIdentity, ...]:
++    return tuple(RecycleFamilyIdentity(str(record.identity),str(record.path))
++                 for record,_plan in plans)
++
++
++def missing_duplicate_recycle_outcome(families, *, invoked: bool, message: str):
++    """Do not manufacture no-change evidence when an invoked receipt is absent."""
++    if not invoked:
++        return DuplicateRecycleOutcome(unattempted=tuple(families),stop_reason=message)
++    return DuplicateRecycleOutcome(
++        unconfirmed=tuple(UnconfirmedRecycleFamily(family,message) for family in families),
++        stop_reason=message,
++    )
++
++
++def apply_duplicate_recycle_batch(
++    plans, *, apply: Callable, checkpoint: Callable[[],bool],
++    authority_current: Callable[[],bool], progress: Callable,
++    final_outcome: Future,
++) -> DuplicateRecycleOutcome:
++    """Publish immutable final accounting even when the stock job loses its result.
++
++    The caller owns a fresh Future and reads it only after terminal delivery.
++    It is not cancelled or populated by the UI. Exceptions from an invoked writer
++    remain unconfirmed;only a returned success becomes known moved. This does not
++    replace per-family verification,journals,recovery or process-crash persistence.
++    """
++    plans=tuple(plans);families=family_identities(plans)
++    moved=[];unconfirmed=[];attempted=set();stop_reason=""
++    try:
++        if len({family.identity for family in families})!=len(families):
++            raise ValueError("The accepted batch contains a repeated family identity.")
++        for index,((record,plan),family) in enumerate(zip(plans,families)):
++            if not checkpoint():
++                stop_reason="Stopped before another family was attempted."
++                break
++            if not authority_current():
++                stop_reason="Frozen scope changed;no further family was attempted."
++                break
++            attempted.add(index)
++            try:
++                apply(plan)
++            except TransferRecoveryRequired as error:
++                unconfirmed.append(UnconfirmedRecycleFamily(family,str(error),True))
++                stop_reason="Recovery requires attention before another family."
++                break
++            except InterruptedError as error:
++                unconfirmed.append(UnconfirmedRecycleFamily(family,str(error) or "Interrupted inside the family operation."))
++                stop_reason="Interrupted family outcome requires review."
++                break
++            except Exception as error:
++                unconfirmed.append(UnconfirmedRecycleFamily(family,str(error)))
++            else:
++                moved.append(family)
++            progress(index+1,len(plans),f"Reviewed Recycle Bin outcome for {record.path.name}")
++    except Exception as error:
++        # Includes admission/currentness/progress failures outside an invocation.
++        # Earlier known successes stay in the final accounting.
++        stop_reason=str(error) or type(error).__name__
++    finally:
++        outcome=DuplicateRecycleOutcome(
++            tuple(moved),tuple(unconfirmed),
++            tuple(family for index,family in enumerate(families) if index not in attempted),
++            stop_reason,
++        )
++        final_outcome.set_result(outcome)
++    return outcome
+--- /dev/null
++++ b/tests/test_duplicate_recycle_batch.py
+@@ -0,0 +1,53 @@
++from concurrent.futures import Future
++from dataclasses import FrozenInstanceError
++from pathlib import Path
++from types import SimpleNamespace as NS
++import pytest
++from core.duplicate_recycle_batch import (
++    apply_duplicate_recycle_batch,family_identities,missing_duplicate_recycle_outcome,
++)
++from core.verified_transfer import TransferRecoveryRequired
++
++
++@pytest.mark.parametrize('case',[
++    'success','before_start','cancel_after_first','authority_after_first',
++    'authority_error','ambiguous_second','interrupted_second','recovery_second',
++    'progress_after_first','progress_after_final','duplicate',
++])
++def test_exact_partition_and_final_future(case):
++    records=[NS(identity='generated-'+str(i),path=Path('generated-'+str(i)+'.png')) for i in [1,2,3]]
++    if case=='duplicate':records[1].identity=records[0].identity
++    plans=tuple((record,record.identity) for record in records);calls=[];progress=[];future=Future()
++    def checkpoint():return case!='before_start' and not(case=='cancel_after_first' and calls)
++    def authority():
++        if calls and case=='authority_error':raise OSError('Generated currentness unavailable')
++        return not(case=='authority_after_first' and calls)
++    def apply(identity):
++        calls.append(identity)
++        if identity=='generated-2':
++            if case=='ambiguous_second':raise OSError('Generated ambiguous acknowledgement')
++            if case=='interrupted_second':raise InterruptedError('Generated interruption inside family')
++            if case=='recovery_second':raise TransferRecoveryRequired('Generated recovery required')
++    def update(current,total,message):
++        progress.append(current)
++        if case=='progress_after_first' and current==1 or case=='progress_after_final' and current==3:raise OSError('Generated progress failure')
++    outcome=apply_duplicate_recycle_batch(plans,apply=apply,checkpoint=checkpoint,authority_current=authority,progress=update,final_outcome=future)
++    assert future.done() and future.result(timeout=0) is outcome
++    known=[x.identity for x in outcome.moved];unknown=[x.family.identity for x in outcome.unconfirmed];pending=[x.identity for x in outcome.unattempted]
++    if case in {'success','progress_after_final'}:assert known==['generated-1','generated-2','generated-3'] and not unknown and not pending
++    elif case in {'before_start','duplicate'}:assert not calls and not known and not unknown and len(pending)==3
++    elif case in {'cancel_after_first','authority_after_first','authority_error','progress_after_first'}:assert known==['generated-1'] and not unknown and pending==['generated-2','generated-3'] and outcome.stop_reason
++    elif case=='ambiguous_second':assert known==['generated-1','generated-3'] and unknown==['generated-2'] and not pending
++    else:assert known==['generated-1'] and unknown==['generated-2'] and pending==['generated-3'] and outcome.stop_reason
++    assert outcome.recovery_required==(case=='recovery_second')
++    assert len(calls)==len(set(calls))
++    records[0].identity='changed-after-return';records[0].path=Path('changed-after-return.png')
++    assert all(x.identity!='changed-after-return' and x.path!='changed-after-return.png' for x in (*outcome.moved,*outcome.unattempted))
++    with pytest.raises(FrozenInstanceError):outcome.stop_reason='changed'
++
++
++@pytest.mark.parametrize('invoked',[False,True])
++def test_missing_receipt_does_not_manufacture_unchanged_evidence(invoked):
++    families=family_identities(((NS(identity='generated',path=Path('generated.png')),None),))
++    result=missing_duplicate_recycle_outcome(families,invoked=invoked,message='Generated missing accounting')
++    assert not result.moved and len(result.unconfirmed)==int(invoked) and len(result.unattempted)==int(not invoked)
+--- /dev/null
++++ b/tests/test_duplicate_recycle_accounting_ui.py
+@@ -0,0 +1,177 @@
++"""Generated multi-family receipt handoff; no actual recycle or image operations."""
++from concurrent.futures import Future
++from threading import Event
++from types import SimpleNamespace as NS
++import pytest
++from PySide6.QtCore import Qt
++from PySide6.QtTest import QTest
++from PySide6.QtWidgets import QApplication,QDialog
++from core.verified_transfer import TransferRecoveryRequired
++from qt_app.workers import CoordinatedCallTask
++import qt_app.duplicate_finder_dialog as ui
++from test_duplicate_review_write_custody_ui import make,cleanup
++from test_learning_focused_help_ui import wait_for,capture
++
++
++def setup(scope,monkeypatch,case):
++    o=make(scope,monkeypatch,'preflight');o.calls=[];o.known=[];o.boundary=Event();o.boundary_release=Event();o.tasks=[];o.case=case
++    def apply(plan,**kwargs):
++        o.calls.append(plan.identity)
++        if case in {'ambiguous','interrupted','recovery'} and plan.identity==o.second.identity:
++            error={'ambiguous':OSError,'interrupted':InterruptedError,'recovery':TransferRecoveryRequired}[case]
++            raise error('Generated uncertain second-family acknowledgement')
++        o.known.append(plan.identity)
++    o.d.state.recycle.apply_recycle=apply
++    original=ui.CoordinatedCallTask
++    def task_factory(manager,name,work,**kwargs):
++        def held(job):
++            update=job.update
++            def report(current,total=0,message=''):
++                update(current,total,message)
++                if current==1 and case in {'cancel','authority','refresh','no_report','cancel_before_second'}:
++                    o.boundary.set();assert o.boundary_release.wait(10)
++            job.update=report
++            try:
++                result=work(job)
++                if case=='cancel_after_final':o.boundary.set();assert o.boundary_release.wait(10)
++                return result
++            finally:job.update=update
++        task=original(manager,name,held,**kwargs);o.tasks.append(task);return task
++    monkeypatch.setattr(ui,'CoordinatedCallTask',task_factory)
++    return o
++
++
++def submit(o):o.d._apply_recycle(((o.first,NS(identity=o.first.identity)),(o.second,NS(identity=o.second.identity))),False)
++def settle(o):o.boundary_release.set();wait_for(lambda:o.d._task is None);QApplication.processEvents()
++def close(o):o.boundary_release.set();cleanup(o)
++
++
++@pytest.mark.parametrize('case',['success','cancel','authority','ambiguous','interrupted','recovery','cancel_after_final','no_report'])
++def test_multi_family_receipt_survives_terminal_state(qt_test_scope,monkeypatch,case):
++    o=setup(qt_test_scope,monkeypatch,case)
++    try:
++        if case=='no_report':o.d.report=None
++        submit(o)
++        if case in {'cancel','authority','cancel_after_final','no_report'}:
++            wait_for(o.boundary.is_set)
++            if case in {'cancel','cancel_after_final'}:o.manager.cancel(o.tasks[0].job_id)
++            if case=='authority':o.d.frozen_authority_currentness=lambda:False
++        settle(o);r=o.d._recycle_outcome
++        known=[x.identity for x in r.moved];unknown=[x.family.identity for x in r.unconfirmed];pending=[x.identity for x in r.unattempted]
++        if case in {'cancel','authority'}:assert known==[o.first.identity] and not unknown and pending==[o.second.identity]
++        elif case in {'ambiguous','interrupted','recovery'}:assert known==[o.first.identity] and unknown==[o.second.identity] and not pending
++        else:assert known==[o.first.identity,o.second.identity] and not unknown and not pending
++        assert o.changed==[[x.path for x in r.moved]] and not o.finished and o.d.isVisible()
++        assert 'Confirmed moved: '+str(len(known)) in o.d.search_status.text()
++        assert 'Unconfirmed: '+str(len(unknown)) in o.d.search_status.text()
++        assert all('not moved' not in title for title,_ in o.warnings)
++        for family in (*r.moved,*r.unattempted):assert family.path in o.d.search_status.toolTip()
++        for item in r.unconfirmed:assert item.family.path in o.d.search_status.toolTip()
++        if case=='success':assert not o.warnings
++        assert r.recovery_required==(case=='recovery')
++    finally:close(o)
++
++
++@pytest.mark.parametrize('route',['close','escape','reject','done','cancel_work'])
++def test_partial_boundary_keeps_custody_until_accounted(qt_test_scope,monkeypatch,route):
++    o=setup(qt_test_scope,monkeypatch,'cancel')
++    try:
++        submit(o);wait_for(o.boundary.is_set);task=o.tasks[0]
++        if route=='escape':QTest.keyClick(o.d,Qt.Key_Escape)
++        elif route=='done':o.d.done(QDialog.Rejected)
++        else:getattr(o.d,route)()
++        assert o.d.isVisible() and not o.finished and task._observer and not task._cancelled
++        o.manager.cancel(task.job_id);settle(o);assert len(o.d._recycle_outcome.moved)==1 and len(o.changed)==1
++    finally:close(o)
++
++
++@pytest.mark.parametrize('stage',['regroup','cache','badges','render','actions','result_text','result_details','settlement','notification'])
++def test_refresh_failure_retains_and_notifies_known_receipts_once(qt_test_scope,monkeypatch,stage):
++    o=setup(qt_test_scope,monkeypatch,'refresh')
++    try:
++        submit(o);wait_for(o.boundary.is_set)
++        def failure(*a,**k):raise OSError('Generated '+stage+' refresh failure')
++        if stage=='regroup':o.d.state.duplicates.regroup=failure
++        elif stage=='cache':o.d.state.duplicates.clear_session_reports=failure
++        elif stage=='badges':o.d.state.duplicates.record_badge_results=failure
++        elif stage=='render':monkeypatch.setattr(o.d,'_render_groups',failure)
++        elif stage=='actions':monkeypatch.setattr(o.d,'_update_actions',failure)
++        elif stage=='result_text':
++            original=o.d.search_status.setText
++            monkeypatch.setattr(o.d.search_status,'setText',lambda text:failure() if text.startswith('Confirmed moved:') else original(text))
++        elif stage=='result_details':monkeypatch.setattr(o.d.search_status,'setToolTip',failure)
++        elif stage=='settlement':monkeypatch.setattr(o.d,'_finish_task',failure)
++        else:monkeypatch.setattr(o.d,'changed',NS(emit=failure))
++        settle(o);assert len(o.d._recycle_outcome.moved)==2
++        assert o.changed==([] if stage=='notification' else [['generated-first.png','generated-second.png']])
++        assert o.d._recycle_refresh_errors and o.d._recycle_outcome_notes and not o.d.resolve.isEnabled()
++        if stage!='result_text':assert 'Confirmed moved: 2' in o.d.search_status.text()
++        # A duplicate terminal signal cannot replay owner notification.
++        o.tasks[0].signals.complete.emit(o.d._recycle_outcome);QApplication.processEvents();assert len(o.changed)==int(stage!='notification')
++    finally:close(o)
++
++
++def test_cancelled_before_worker_invocation_reports_all_unattempted(qt_test_scope,monkeypatch):
++    o=setup(qt_test_scope,monkeypatch,'success');occupied,release=Event(),Event()
++    blocker=CoordinatedCallTask(o.manager,'Generated occupied IO capacity',lambda job:(occupied.set(),release.wait(10)),resource='io');blocker.start()
++    try:
++        wait_for(occupied.is_set);submit(o);task=o.tasks[0];assert o.manager.get(task.job_id).state=='queued'
++        o.manager.cancel(task.job_id);wait_for(lambda:o.d._task is None)
++        assert not o.calls and not o.d._recycle_outcome.moved and not o.d._recycle_outcome.unconfirmed and len(o.d._recycle_outcome.unattempted)==2
++    finally:release.set();close(o)
++
++
++def test_started_missing_receipt_stays_unconfirmed(qt_test_scope,monkeypatch):
++    o=setup(qt_test_scope,monkeypatch,'success')
++    monkeypatch.setattr(ui,'apply_duplicate_recycle_batch',lambda *a,**k:None)
++    try:
++        submit(o);settle(o);assert len(o.d._recycle_outcome.unconfirmed)==2 and not o.d._recycle_outcome.unattempted and not o.changed
++    finally:close(o)
++
++
++def test_refresh_hold_clears_only_after_successful_fresh_render(qt_test_scope,monkeypatch):
++    o=setup(qt_test_scope,monkeypatch,'success');o.d._recycle_refresh_errors=('Generated prior refresh failure',)
++    original=o.d._render_groups
++    try:
++        def failure():raise OSError('Generated fresh rendering failure')
++        monkeypatch.setattr(o.d,'_render_groups',failure)
++        with pytest.raises(OSError):o.d._search_complete(o.report)
++        assert o.d._recycle_refresh_errors
++        monkeypatch.setattr(o.d,'_render_groups',original);o.d._search_complete(o.report)
++        assert not o.d._recycle_refresh_errors
++    finally:close(o)
++
++
++def test_two_accepted_owners_do_not_reuse_another_batch_receipt(qt_test_scope,monkeypatch):
++    first=setup(qt_test_scope,monkeypatch,'cancel_before_second')
++    try:
++        submit(first);wait_for(first.boundary.is_set)
++        # Restore only this test's task factory before constructing the second;
++        # both owners then use one stock IO coordinator with independent receipts.
++        monkeypatch.setattr(ui,'CoordinatedCallTask',CoordinatedCallTask)
++        second=setup(qt_test_scope,monkeypatch,'success');empty=second.manager
++        assert empty.shutdown(wait=True,timeout=2)
++        second.manager=first.manager;second.d.state.jobs=first.manager
++        try:
++            submit(second);assert first.tasks[0].job_id!=second.tasks[0].job_id
++            assert first.manager.get(second.tasks[0].job_id).state=='queued' and not second.calls
++            settle(first);settle(second)
++            assert len(first.d._recycle_outcome.moved)==len(second.d._recycle_outcome.moved)==2
++            assert first.calls==second.calls==['generated-first','generated-second'] and len(first.changed)==len(second.changed)==1
++        finally:close(second)
++    finally:close(first)
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++@pytest.mark.parametrize('case',['cancel','ambiguous','refresh'])
++def test_visible_partial_accounting(qt_test_scope,monkeypatch,theme,case):
++    from qt_app.theme import apply_theme
++    o=setup(qt_test_scope,monkeypatch,case);group=theme+'-partial-'+case;apply_theme(o.scope.app,theme,False)
++    try:
++        submit(o)
++        if case in {'cancel','refresh'}:
++            wait_for(o.boundary.is_set);QTest.qWait(1100);capture(o.d,group,'01_pending_accounting')
++            if case=='cancel':o.manager.cancel(o.tasks[0].job_id)
++            else:o.d.state.duplicates.regroup=lambda *a:(_ for _ in ()).throw(OSError('Generated result refresh failure'))
++        settle(o);assert o.d._recycle_outcome.moved and len(o.changed)==1;capture(o.d,group,'02_exact_outcome')
++    finally:close(o)

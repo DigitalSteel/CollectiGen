@@ -1,0 +1,537 @@
+{
+  "schema_version": 1,
+  "journey_id": "folder-locations-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/folder_locations.py": "981a86f68c3f0cddb066b29bafc2d673092aee37b5ca3b648c5e6bfa85e6d7ca",
+    "qt_app/help_content.py": "a216d730871aaaf461cce62b8985a1811c58a0d45bf1dfcf5b32585824e79ec0",
+    "qt_app/learning_help_search.py": "3902a25aa35710e413cbd6c66791d569633a8240abf192c2a9e8e9dbbd470ae4",
+    "resources/learning/bundled_topics.json": "07765ed997ca8b20eb71c653b345d25230ab37497e743ed29ba97c202d237f85",
+    "tests/test_learning_category_base_discovery_ui.py": "fb08ce4e31a5971a2715b4e0e3e75eb884e9e85d1a15d3a8618f08bf897ef4ed",
+    "tests/test_learning_character_tag_links_ui.py": "b45b66043c34b635f3e209160ce68d6c9fbacbc3dae2e51dd17b48cfbeebc151",
+    "tests/test_learning_collections_ui.py": "2cde095de2c95df9f0bca27bb5112fdf49be99bdd82cbe6f908108cdc085a8e8",
+    "tests/test_learning_command_search_ui.py": "cd482ee0a732c754087c375842bd80e2aeb5dd67158e02d825a0bf73ebf42609",
+    "tests/test_learning_component_management_ui.py": "ce26abbf3ecaabac15fe70bd9800edd9c328edadc93694aa2fccefed6ebb2078",
+    "tests/test_learning_conflict_authoring_ui.py": "fc7539accfa0788e190b07637502645a6bbd99fd391036c3a4d79161d1ca0579",
+    "tests/test_learning_conflict_review_ui.py": "747fec6a0a4165e2877032ac649a21fc02fb3300a30f2dd9dc615a4d5052dc2a",
+    "tests/test_learning_default_overrides_ui.py": "761e1fbf2b38c7cd87806bdf5140060d45006e17813e9564d88e2f88575fab4d",
+    "tests/test_learning_distinct_history_ui.py": "7a6fa7da23b72a27fa4dd14d8d19abd7639d06f272d52712e042459c23e4e278",
+    "tests/test_learning_duplicate_review_ui.py": "ec8d993da0580f9ba3afffe1c26f385eab32ab545b7a6cbd31759846a64bae7c",
+    "tests/test_learning_external_evidence_import_ui.py": "936ced64113466225b5ba1ad603466b8a78245cd32e06ba2ec3e50e6145accb6",
+    "tests/test_learning_feedback_archive_ui.py": "27049483719a9f71f4a25f28f92b9250b08569813e71d4fc8e719add1239778d",
+    "tests/test_learning_feedback_report_ui.py": "03d05c6a88a85a76703852efd9d6fd4e7cd381b2c8e70aa790b2899aa9c9b5f3",
+    "tests/test_learning_gallery_options_ui.py": "dbba4c7566078ea0c7cb69005558af245bc586450fddf147c3bfe35a07bba843",
+    "tests/test_learning_image_tag_maintenance_ui.py": "9baf9db3747e28505433744a20240bf95b6a59d58fcb92e0786568c05846cb71",
+    "tests/test_learning_preflight_ui.py": "6b2ae21d8e6d4a13fa9cf62cfccf69b2b0f5b7a0228d3f4902d282bd81c46b47",
+    "tests/test_learning_projection_batch_ui.py": "39d296f38845a0232e35d126f372aca02aa3223a169ecc888cf441e9b41b93a0",
+    "tests/test_learning_projection_repair_ui.py": "79c75c5a2cd146de311a01b20e729dcdef041412605c9cec27b5cd508912e9ec",
+    "tests/test_learning_related_topic_repair_ui.py": "cd55a906eb5da9efebdacc1ce5223f66bf2c26bfb46bc25647e1f6fc9d0680de",
+    "tests/test_learning_related_updates_ui.py": "63a1a2fdf15db9ba8e859e7365556f23a270c74ecb5527a34c650721976d1283",
+    "tests/test_learning_remembered_exceptions_ui.py": "d4319f895208d93f065ab5b1d37e465c73aba8e002e7f8aee7289717d1e3d31e",
+    "tests/test_learning_training_profile_manager_ui.py": "dac8c4ee678d2c9e80f694d9648a3181f871ca5dd50172a18d9d96b4dbfd65f9",
+    "tests/test_learning_training_txt_profile_ui.py": "18eeee038de74e8f24f54586dc44e152af800adda6ebcac859f47859cc22ff5e",
+    "tests/test_learning_wd_setup_choice_ui.py": "32d5b441699e4d5da56e2c75d75aa854635cd81e81a53a5ad6a67b6f86d88016",
+    "core/folder_locations.py": "b54e1b6ef303ef968f1f68fe35cbed249f07fffea68fbff31955e4291ace8244",
+    "core/settings.py": "87315a990232be829882345e2e287d0cf8c0ce3694917ded24cd021635a54780",
+    "core/history_configuration.py": "39df65d52352aa871a5389220117ef6c066c46bee114d5d124420bbe0b5396b2",
+    "core/structured_history_configuration.py": "4fcc4d5c58ea1f4aa772d3fe725ecb0ba3d77f84e49273489fc99fb7d70d140d",
+    "qt_app/model_storage_policy_editor.py": "c73cb18f1f1f1f4a123a8eb420463011a3692f361ac7c3640f77a4e6a006ea3f",
+    "qt_app/structured_history_locations.py": "bc0589cfb7dc06d83fbdf9205a2e63513888524ccd5f8946c6d866a1573e0491",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/learning_library_dialog.py": "7dedba4bc805b5bd2d777cdf7396026045ed32803fdd1aefe609c3bcc6fd456c",
+    "tests/test_learning_folder_locations_ui.py": "26cb21199d93af4a9966887e312f59c68eec110085aec4eb57b3f318c685ae38",
+    ".tmp/lrn-full/g49a/capture.py": "65aafc8e9966c19ae7d4c891161da38097ee185d39666b4da5b0abdc33323494"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "dark-modal-folders-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-guide/01_ordinary_task_draft.png": "b87c03ee07becb3a6278a0a4e22901968e306145407dfbb57ee6839eb8c310e4",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-guide/02_overview_00.png": "c87c8747e0d7623d8fde435d21bc9c8dc80a039cfe989c98b9e1d78c6f80fafc",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-guide/02_overview_01.png": "36f4304e3b00ae35908e8d22d7544d94670017d5c594107360157e07a5aa08dd",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-guide/02_overview_02.png": "9790988fcd43a2260cce9b1205355420d702c0e3b0e448090c266c28e14220d5",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-guide/02_overview_03.png": "db267a7f03b920362a2b99aeeeaeb0d59f20007d44a97aa0251bd72019aefde3",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-guide/02_overview_04.png": "ea9640ae4e0a658ad26e5c7e66ea3f0b278b3b17b2b4d531b9ff4d1071cb58cf",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-guide/03_library_00.png": "620e3a92c6b1033525fc3389a2646272005f429be0b770d0607aefe4e45e219f",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-guide/03_library_01.png": "7164d08d3d7fc40f8d203fa8fd4c1f8a6a70502fe3d556073a73d7c2b9ab2e4f",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-guide/03_library_02.png": "47e20eff6af838879ef8acb683af16f8356f67551343663727cedce9e91cc94d",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-guide/03_library_03.png": "b90c4256d45db5c1f1a06ce6db03f353433357182196920e418ce8d07df8ddfa",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-guide/03_library_04.png": "097c9b518518f709b13d282b139de1eac23e1f2c5b81b80fb53672366dbc0292",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-guide/03_library_05.png": "c629879f0614aa50558e5cf7150ae9e1e1421410ff0ed1a53b2216510b135e61",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-guide/03_library_06.png": "6af091cdba647d09b6f4feef30fe77fc96bf859603dac0508a028dc1bb3419c6",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-guide/03_library_07.png": "dca480eba2df89b1dd4b4681a7f221dd444e930f255d80e13cf72e21e37bb839",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-guide/03_library_08.png": "d1e569d330104388875eebf97248021a7e382c2b4d95362abd6738896049019f",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-guide/04_advanced_storage_draft.png": "e3b67ac7d68f3b49b3345c57ecf249c35a21a7f0e662bde10d232dcda19e6224",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-guide/05_specific_fast_storage.png": "1e26af034b95334a191c288c36456b167d5ca3acfea7dab4521c217e58f6cd86"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical/DPR2/SegoeUI10,dark/light;public factory bounded below screen size",
+      "answers": {
+        "purpose": "Choose one storage task;read scope before saving its own settings.",
+        "terms": "Draft,Save Note,Save Model Settings,history bindings and file moves have separate meanings.",
+        "next_action": "Read Help or edit the selected task,then deliberately use its Save;resolve reading failures before retry.",
+        "consequences": "Temporary source Save changes only synthetic destination settings;no file move/import/history migration inferred.",
+        "progress": "Help search deliberately held with elapsed1s,unknown-total moving activity and cancellation. Ordinary storage save remains synchronous;advanced history latency untested.",
+        "completion": "Visible local Folders saved plus canonical temporary AppSettings readback;public factory returns and Close works.",
+        "recovery": "Failed note and settings write retain draft;explicit retry required. Group discard leaves other draft and prior saved value intact.",
+        "primary_action": "Selected task Save is adjacent to Discard;Help is secondary and Save Note stays in reading window.",
+        "action_placement": "Task navigation at left,fields in selected group,group actions/status at bottom;incoming-only handoff omits irrelevant navigation.",
+        "action_label_outcome": "Save Storage Folders/Save Model Settings describe group authority;Discard Changes reloads draft,not undo earlier Save.",
+        "action_reason": "Guide and local status explain future destinations and independently saved groups.",
+        "secondary_distinction": "One common Help plus existing specific Fast Storage Help;ordinary tasks stay editable while reading.",
+        "keyboard_scaling": "Visible keyboard task navigation,generic/specific F1,Find,full overview/reader scrolling reviewed at Windows1920x1080/DPR2/SegoeUI10 in dark/light. No broad font/accessibility qualification.",
+        "visual_clutter": "Task navigation keeps unrelated Save groups out of the current page. Shared Library short preview remains a full-H/UI-06 limit;public incoming-only repeats saved status,minor G49A-F1."
+      },
+      "first_run_semantics": "Real shared widget and public factory with explicit synthetic profile/paths;embedded host relays stock focused F1 but is not actual Root. Guided source controls are not an uncoached novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Original Setup/native/package/independent novice and advanced history criteria untested;minor duplicate public-factory saved status remains UI-06."
+      ]
+    },
+    {
+      "name": "dark-modal-folders-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-note/01_failed_note_refuses_intent.png": "a4ffae6b05406c80aa4b1e7987ea5571f6fe10772ec6f61083a5e449630b8d2f",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-note/02_settings_failure_keeps_draft.png": "74a09a19efb738e98d0649815aba78be9c495a9ec943b627dcae0dba279d2a40",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-note/03_canonical_saved_readback.png": "ccfb28c7aec51c2206e132da9908405716da848ff99c312a2afc1bb6ba7d5163",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-modal-folders-note/04_group_discard_preserves_other_draft.png": "71d8d7340cc4d322198a05de3fc0b881bfe9eeb0a98df845bc16007b87962081"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical/DPR2/SegoeUI10,dark/light;public factory bounded below screen size",
+      "answers": {
+        "purpose": "Choose one storage task;read scope before saving its own settings.",
+        "terms": "Draft,Save Note,Save Model Settings,history bindings and file moves have separate meanings.",
+        "next_action": "Read Help or edit the selected task,then deliberately use its Save;resolve reading failures before retry.",
+        "consequences": "Temporary source Save changes only synthetic destination settings;no file move/import/history migration inferred.",
+        "progress": "Help search deliberately held with elapsed1s,unknown-total moving activity and cancellation. Ordinary storage save remains synchronous;advanced history latency untested.",
+        "completion": "Visible local Folders saved plus canonical temporary AppSettings readback;public factory returns and Close works.",
+        "recovery": "Failed note and settings write retain draft;explicit retry required. Group discard leaves other draft and prior saved value intact.",
+        "primary_action": "Selected task Save is adjacent to Discard;Help is secondary and Save Note stays in reading window.",
+        "action_placement": "Task navigation at left,fields in selected group,group actions/status at bottom;incoming-only handoff omits irrelevant navigation.",
+        "action_label_outcome": "Save Storage Folders/Save Model Settings describe group authority;Discard Changes reloads draft,not undo earlier Save.",
+        "action_reason": "Guide and local status explain future destinations and independently saved groups.",
+        "secondary_distinction": "One common Help plus existing specific Fast Storage Help;ordinary tasks stay editable while reading.",
+        "keyboard_scaling": "Visible keyboard task navigation,generic/specific F1,Find,full overview/reader scrolling reviewed at Windows1920x1080/DPR2/SegoeUI10 in dark/light. No broad font/accessibility qualification.",
+        "visual_clutter": "Task navigation keeps unrelated Save groups out of the current page. Shared Library short preview remains a full-H/UI-06 limit;public incoming-only repeats saved status,minor G49A-F1."
+      },
+      "first_run_semantics": "Real shared widget and public factory with explicit synthetic profile/paths;embedded host relays stock focused F1 but is not actual Root. Guided source controls are not an uncoached novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Original Setup/native/package/independent novice and advanced history criteria untested;minor duplicate public-factory saved status remains UI-06."
+      ]
+    },
+    {
+      "name": "dark-embedded-folders-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g49a/visual01/captures/dark-embedded-folders-guide/01_ordinary_task_draft.png": "caffc50201deac22a9ac97eee65266d90b61a4da8ff9cfcacbe86544fa575d71",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-embedded-folders-guide/02_overview_00.png": "a827aec73fe5a04ff7a0be67c833906b17157a55d2b8454542d0f635fdce580b",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-embedded-folders-guide/03_library_00.png": "51ba82b9c17007c790718f218a923532d4c9d00b89b614625b3c2af3949cc729",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-embedded-folders-guide/04_advanced_storage_draft.png": "6b06b79b3c451ccc27b2bbedf81f0fcbc6783468abcf6a83a97354b9db51e6e6",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-embedded-folders-guide/05_specific_fast_storage.png": "1e26af034b95334a191c288c36456b167d5ca3acfea7dab4521c217e58f6cd86"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical/DPR2/SegoeUI10,dark/light;public factory bounded below screen size",
+      "answers": {
+        "purpose": "Choose one storage task;read scope before saving its own settings.",
+        "terms": "Draft,Save Note,Save Model Settings,history bindings and file moves have separate meanings.",
+        "next_action": "Read Help or edit the selected task,then deliberately use its Save;resolve reading failures before retry.",
+        "consequences": "Temporary source Save changes only synthetic destination settings;no file move/import/history migration inferred.",
+        "progress": "Help search deliberately held with elapsed1s,unknown-total moving activity and cancellation. Ordinary storage save remains synchronous;advanced history latency untested.",
+        "completion": "Visible local Folders saved plus canonical temporary AppSettings readback;public factory returns and Close works.",
+        "recovery": "Failed note and settings write retain draft;explicit retry required. Group discard leaves other draft and prior saved value intact.",
+        "primary_action": "Selected task Save is adjacent to Discard;Help is secondary and Save Note stays in reading window.",
+        "action_placement": "Task navigation at left,fields in selected group,group actions/status at bottom;incoming-only handoff omits irrelevant navigation.",
+        "action_label_outcome": "Save Storage Folders/Save Model Settings describe group authority;Discard Changes reloads draft,not undo earlier Save.",
+        "action_reason": "Guide and local status explain future destinations and independently saved groups.",
+        "secondary_distinction": "One common Help plus existing specific Fast Storage Help;ordinary tasks stay editable while reading.",
+        "keyboard_scaling": "Visible keyboard task navigation,generic/specific F1,Find,full overview/reader scrolling reviewed at Windows1920x1080/DPR2/SegoeUI10 in dark/light. No broad font/accessibility qualification.",
+        "visual_clutter": "Task navigation keeps unrelated Save groups out of the current page. Shared Library short preview remains a full-H/UI-06 limit;public incoming-only repeats saved status,minor G49A-F1."
+      },
+      "first_run_semantics": "Real shared widget and public factory with explicit synthetic profile/paths;embedded host relays stock focused F1 but is not actual Root. Guided source controls are not an uncoached novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Original Setup/native/package/independent novice and advanced history criteria untested;minor duplicate public-factory saved status remains UI-06."
+      ]
+    },
+    {
+      "name": "dark-embedded-folders-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g49a/visual01/captures/dark-embedded-folders-note/01_failed_note_refuses_intent.png": "a4ffae6b05406c80aa4b1e7987ea5571f6fe10772ec6f61083a5e449630b8d2f",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-embedded-folders-note/02_settings_failure_keeps_draft.png": "ad898c1b2a317461bb085208a5e621de81dac895081208cd0ffd41c5bb8373e7",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-embedded-folders-note/03_canonical_saved_readback.png": "beda366d48ed465b598fa60927bdc633e82916bb190b5b25caf15c47215d1137",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-embedded-folders-note/04_group_discard_preserves_other_draft.png": "95aba1a91a801f21e07d0282d90096de16acfc3dc33b654936d91884d5ea7793"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical/DPR2/SegoeUI10,dark/light;public factory bounded below screen size",
+      "answers": {
+        "purpose": "Choose one storage task;read scope before saving its own settings.",
+        "terms": "Draft,Save Note,Save Model Settings,history bindings and file moves have separate meanings.",
+        "next_action": "Read Help or edit the selected task,then deliberately use its Save;resolve reading failures before retry.",
+        "consequences": "Temporary source Save changes only synthetic destination settings;no file move/import/history migration inferred.",
+        "progress": "Help search deliberately held with elapsed1s,unknown-total moving activity and cancellation. Ordinary storage save remains synchronous;advanced history latency untested.",
+        "completion": "Visible local Folders saved plus canonical temporary AppSettings readback;public factory returns and Close works.",
+        "recovery": "Failed note and settings write retain draft;explicit retry required. Group discard leaves other draft and prior saved value intact.",
+        "primary_action": "Selected task Save is adjacent to Discard;Help is secondary and Save Note stays in reading window.",
+        "action_placement": "Task navigation at left,fields in selected group,group actions/status at bottom;incoming-only handoff omits irrelevant navigation.",
+        "action_label_outcome": "Save Storage Folders/Save Model Settings describe group authority;Discard Changes reloads draft,not undo earlier Save.",
+        "action_reason": "Guide and local status explain future destinations and independently saved groups.",
+        "secondary_distinction": "One common Help plus existing specific Fast Storage Help;ordinary tasks stay editable while reading.",
+        "keyboard_scaling": "Visible keyboard task navigation,generic/specific F1,Find,full overview/reader scrolling reviewed at Windows1920x1080/DPR2/SegoeUI10 in dark/light. No broad font/accessibility qualification.",
+        "visual_clutter": "Task navigation keeps unrelated Save groups out of the current page. Shared Library short preview remains a full-H/UI-06 limit;public incoming-only repeats saved status,minor G49A-F1."
+      },
+      "first_run_semantics": "Real shared widget and public factory with explicit synthetic profile/paths;embedded host relays stock focused F1 but is not actual Root. Guided source controls are not an uncoached novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Original Setup/native/package/independent novice and advanced history criteria untested;minor duplicate public-factory saved status remains UI-06."
+      ]
+    },
+    {
+      "name": "dark-folders-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g49a/visual01/captures/dark-folders-search/01_waiting_search.png": "163260d00f804031523630030f09721da953c3d0abba4dfcace4a3070c67fb03",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-folders-search/02_deliberate_saved_readback.png": "e6ed318b211ebe10044ffd0ad354ee5cb2a4136debc2d5078abd6b8428e08605"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical/DPR2/SegoeUI10,dark/light;public factory bounded below screen size",
+      "answers": {
+        "purpose": "Choose one storage task;read scope before saving its own settings.",
+        "terms": "Draft,Save Note,Save Model Settings,history bindings and file moves have separate meanings.",
+        "next_action": "Read Help or edit the selected task,then deliberately use its Save;resolve reading failures before retry.",
+        "consequences": "Temporary source Save changes only synthetic destination settings;no file move/import/history migration inferred.",
+        "progress": "Help search deliberately held with elapsed1s,unknown-total moving activity and cancellation. Ordinary storage save remains synchronous;advanced history latency untested.",
+        "completion": "Visible local Folders saved plus canonical temporary AppSettings readback;public factory returns and Close works.",
+        "recovery": "Failed note and settings write retain draft;explicit retry required. Group discard leaves other draft and prior saved value intact.",
+        "primary_action": "Selected task Save is adjacent to Discard;Help is secondary and Save Note stays in reading window.",
+        "action_placement": "Task navigation at left,fields in selected group,group actions/status at bottom;incoming-only handoff omits irrelevant navigation.",
+        "action_label_outcome": "Save Storage Folders/Save Model Settings describe group authority;Discard Changes reloads draft,not undo earlier Save.",
+        "action_reason": "Guide and local status explain future destinations and independently saved groups.",
+        "secondary_distinction": "One common Help plus existing specific Fast Storage Help;ordinary tasks stay editable while reading.",
+        "keyboard_scaling": "Visible keyboard task navigation,generic/specific F1,Find,full overview/reader scrolling reviewed at Windows1920x1080/DPR2/SegoeUI10 in dark/light. No broad font/accessibility qualification.",
+        "visual_clutter": "Task navigation keeps unrelated Save groups out of the current page. Shared Library short preview remains a full-H/UI-06 limit;public incoming-only repeats saved status,minor G49A-F1."
+      },
+      "first_run_semantics": "Real shared widget and public factory with explicit synthetic profile/paths;embedded host relays stock focused F1 but is not actual Root. Guided source controls are not an uncoached novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Original Setup/native/package/independent novice and advanced history criteria untested;minor duplicate public-factory saved status remains UI-06."
+      ]
+    },
+    {
+      "name": "dark-folders-public-factory",
+      "capture_pins": {
+        ".tmp/lrn-full/g49a/visual01/captures/dark-folders-public-factory/01_incoming_only_entry.png": "99b2f559138e9e7b1a37f7881ab13be6caa0699a88362ecf09159b29e275eed6",
+        ".tmp/lrn-full/g49a/visual01/captures/dark-folders-public-factory/02_saved_incoming_only.png": "b2b91a3cf8fdb167edb11d99a3440a58812748a11287b0f0b4b165ce159ff134"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical/DPR2/SegoeUI10,dark/light;public factory bounded below screen size",
+      "answers": {
+        "purpose": "Choose one storage task;read scope before saving its own settings.",
+        "terms": "Draft,Save Note,Save Model Settings,history bindings and file moves have separate meanings.",
+        "next_action": "Read Help or edit the selected task,then deliberately use its Save;resolve reading failures before retry.",
+        "consequences": "Temporary source Save changes only synthetic destination settings;no file move/import/history migration inferred.",
+        "progress": "Help search deliberately held with elapsed1s,unknown-total moving activity and cancellation. Ordinary storage save remains synchronous;advanced history latency untested.",
+        "completion": "Visible local Folders saved plus canonical temporary AppSettings readback;public factory returns and Close works.",
+        "recovery": "Failed note and settings write retain draft;explicit retry required. Group discard leaves other draft and prior saved value intact.",
+        "primary_action": "Selected task Save is adjacent to Discard;Help is secondary and Save Note stays in reading window.",
+        "action_placement": "Task navigation at left,fields in selected group,group actions/status at bottom;incoming-only handoff omits irrelevant navigation.",
+        "action_label_outcome": "Save Storage Folders/Save Model Settings describe group authority;Discard Changes reloads draft,not undo earlier Save.",
+        "action_reason": "Guide and local status explain future destinations and independently saved groups.",
+        "secondary_distinction": "One common Help plus existing specific Fast Storage Help;ordinary tasks stay editable while reading.",
+        "keyboard_scaling": "Visible keyboard task navigation,generic/specific F1,Find,full overview/reader scrolling reviewed at Windows1920x1080/DPR2/SegoeUI10 in dark/light. No broad font/accessibility qualification.",
+        "visual_clutter": "Task navigation keeps unrelated Save groups out of the current page. Shared Library short preview remains a full-H/UI-06 limit;public incoming-only repeats saved status,minor G49A-F1."
+      },
+      "first_run_semantics": "Real shared widget and public factory with explicit synthetic profile/paths;embedded host relays stock focused F1 but is not actual Root. Guided source controls are not an uncoached novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Original Setup/native/package/independent novice and advanced history criteria untested;minor duplicate public-factory saved status remains UI-06."
+      ]
+    },
+    {
+      "name": "light-modal-folders-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-guide/01_ordinary_task_draft.png": "4653f25a95a6c8309e2280b166deb5770f6806ac1b24abeca3507012c24cda8b",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-guide/02_overview_00.png": "db177d6bf2744383f2310af7ca5cc755b392596ca2f8151feed63b60abff44b2",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-guide/02_overview_01.png": "f3d543c86b7234c191dc6bb45d588642bddf90b75fdcc23a4ffa2c097b35c676",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-guide/02_overview_02.png": "fe2544845def0d33b3aea0417451fb024499f4c679a84e0c94a3d8e443a6a44b",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-guide/02_overview_03.png": "3f7b314a6a9bb9a0991b2d3eaa4f40563329e68a1b8cd3b37ca8a42fae2bd04b",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-guide/02_overview_04.png": "1583280f1b8c491ca6cfc7e30cf64b9f5e906dfbba18f7088a1b3beed1bfe1b3",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-guide/03_library_00.png": "63c97c57678668ff1a731a6e69da9422d9763f2b4f174f6373f832c9d6a742c9",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-guide/03_library_01.png": "4d6f26754fe6de8182a671850e8e1b62ac013d5d468d8839c853bcdee945f03c",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-guide/03_library_02.png": "7e701110211e067b9b1bdafe1fed9821d14c9dea1e817b0c74829c761857197c",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-guide/03_library_03.png": "dd138da9f265d6c409dec4b2f9f765cc59c1208e53946eaf244b8086fd616781",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-guide/03_library_04.png": "b22d0d6498bb6c5164f4e54266783e3f38e35b267c59f1d2288859b28192f18e",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-guide/03_library_05.png": "7b4a80535f696aeffdd7353b64f860077858a9009f7d0092095b8f70285a0191",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-guide/03_library_06.png": "22a1edf878de078513349cca210b1b6715fe18573373834ef30066511da306fb",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-guide/03_library_07.png": "1930beceee2dbd0cc5c34c41df6f256562208ec2aa45eab5e78a8e086595ba38",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-guide/03_library_08.png": "7b43828369c3ac9e177a00661163d51fb462d60038d43e67ae69c2cf051a526e",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-guide/04_advanced_storage_draft.png": "540abd198b4ff8d3f4198e5faaaa4cccc1d64b46937010c95cc60d412fd611a8",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-guide/05_specific_fast_storage.png": "6a565525391e94bf41a2f336161bee99caf6be64695a20d9fdd2b8a2eb5a6487"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical/DPR2/SegoeUI10,dark/light;public factory bounded below screen size",
+      "answers": {
+        "purpose": "Choose one storage task;read scope before saving its own settings.",
+        "terms": "Draft,Save Note,Save Model Settings,history bindings and file moves have separate meanings.",
+        "next_action": "Read Help or edit the selected task,then deliberately use its Save;resolve reading failures before retry.",
+        "consequences": "Temporary source Save changes only synthetic destination settings;no file move/import/history migration inferred.",
+        "progress": "Help search deliberately held with elapsed1s,unknown-total moving activity and cancellation. Ordinary storage save remains synchronous;advanced history latency untested.",
+        "completion": "Visible local Folders saved plus canonical temporary AppSettings readback;public factory returns and Close works.",
+        "recovery": "Failed note and settings write retain draft;explicit retry required. Group discard leaves other draft and prior saved value intact.",
+        "primary_action": "Selected task Save is adjacent to Discard;Help is secondary and Save Note stays in reading window.",
+        "action_placement": "Task navigation at left,fields in selected group,group actions/status at bottom;incoming-only handoff omits irrelevant navigation.",
+        "action_label_outcome": "Save Storage Folders/Save Model Settings describe group authority;Discard Changes reloads draft,not undo earlier Save.",
+        "action_reason": "Guide and local status explain future destinations and independently saved groups.",
+        "secondary_distinction": "One common Help plus existing specific Fast Storage Help;ordinary tasks stay editable while reading.",
+        "keyboard_scaling": "Visible keyboard task navigation,generic/specific F1,Find,full overview/reader scrolling reviewed at Windows1920x1080/DPR2/SegoeUI10 in dark/light. No broad font/accessibility qualification.",
+        "visual_clutter": "Task navigation keeps unrelated Save groups out of the current page. Shared Library short preview remains a full-H/UI-06 limit;public incoming-only repeats saved status,minor G49A-F1."
+      },
+      "first_run_semantics": "Real shared widget and public factory with explicit synthetic profile/paths;embedded host relays stock focused F1 but is not actual Root. Guided source controls are not an uncoached novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Original Setup/native/package/independent novice and advanced history criteria untested;minor duplicate public-factory saved status remains UI-06."
+      ]
+    },
+    {
+      "name": "light-modal-folders-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-note/01_failed_note_refuses_intent.png": "772144293c78d2d0863d4ea7fdeb183a50f18ba66569b2c8d39cda4786f13554",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-note/02_settings_failure_keeps_draft.png": "b16f2e651bb52bf020819b1782af23a9398d9e156fa5f5d958e540de0a47bfcf",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-note/03_canonical_saved_readback.png": "4c31602edd269473e9738825c6ebc8e8cfdd2fbab39bf492a22869af07a7fbbf",
+        ".tmp/lrn-full/g49a/visual01/captures/light-modal-folders-note/04_group_discard_preserves_other_draft.png": "f49301bc9656ccd42f0c86407df5c851b2f6521dbd5060894ac4040d345ef71f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical/DPR2/SegoeUI10,dark/light;public factory bounded below screen size",
+      "answers": {
+        "purpose": "Choose one storage task;read scope before saving its own settings.",
+        "terms": "Draft,Save Note,Save Model Settings,history bindings and file moves have separate meanings.",
+        "next_action": "Read Help or edit the selected task,then deliberately use its Save;resolve reading failures before retry.",
+        "consequences": "Temporary source Save changes only synthetic destination settings;no file move/import/history migration inferred.",
+        "progress": "Help search deliberately held with elapsed1s,unknown-total moving activity and cancellation. Ordinary storage save remains synchronous;advanced history latency untested.",
+        "completion": "Visible local Folders saved plus canonical temporary AppSettings readback;public factory returns and Close works.",
+        "recovery": "Failed note and settings write retain draft;explicit retry required. Group discard leaves other draft and prior saved value intact.",
+        "primary_action": "Selected task Save is adjacent to Discard;Help is secondary and Save Note stays in reading window.",
+        "action_placement": "Task navigation at left,fields in selected group,group actions/status at bottom;incoming-only handoff omits irrelevant navigation.",
+        "action_label_outcome": "Save Storage Folders/Save Model Settings describe group authority;Discard Changes reloads draft,not undo earlier Save.",
+        "action_reason": "Guide and local status explain future destinations and independently saved groups.",
+        "secondary_distinction": "One common Help plus existing specific Fast Storage Help;ordinary tasks stay editable while reading.",
+        "keyboard_scaling": "Visible keyboard task navigation,generic/specific F1,Find,full overview/reader scrolling reviewed at Windows1920x1080/DPR2/SegoeUI10 in dark/light. No broad font/accessibility qualification.",
+        "visual_clutter": "Task navigation keeps unrelated Save groups out of the current page. Shared Library short preview remains a full-H/UI-06 limit;public incoming-only repeats saved status,minor G49A-F1."
+      },
+      "first_run_semantics": "Real shared widget and public factory with explicit synthetic profile/paths;embedded host relays stock focused F1 but is not actual Root. Guided source controls are not an uncoached novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Original Setup/native/package/independent novice and advanced history criteria untested;minor duplicate public-factory saved status remains UI-06."
+      ]
+    },
+    {
+      "name": "light-embedded-folders-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g49a/visual01/captures/light-embedded-folders-guide/01_ordinary_task_draft.png": "7104a11596d565d28032155dcc5563adbf56d5acaa51a534c79633b0387b7475",
+        ".tmp/lrn-full/g49a/visual01/captures/light-embedded-folders-guide/02_overview_00.png": "4207f8c239b29e15d607b7ec27fa74d62bd9e0f3663237a91cc80652dcecc5c0",
+        ".tmp/lrn-full/g49a/visual01/captures/light-embedded-folders-guide/03_library_00.png": "8061892a5933f86f122ad477c7bd9f880379759d541dbb24f8d4d422a3f982de",
+        ".tmp/lrn-full/g49a/visual01/captures/light-embedded-folders-guide/04_advanced_storage_draft.png": "4e31368802d4d5a62f45beec8356aabe53182d5a0b904369a664d7e6d1b033bc",
+        ".tmp/lrn-full/g49a/visual01/captures/light-embedded-folders-guide/05_specific_fast_storage.png": "8692b2646c5a5a4bb721bc8c50935bf20414ff465024d4eafc33fe6f182179ea"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical/DPR2/SegoeUI10,dark/light;public factory bounded below screen size",
+      "answers": {
+        "purpose": "Choose one storage task;read scope before saving its own settings.",
+        "terms": "Draft,Save Note,Save Model Settings,history bindings and file moves have separate meanings.",
+        "next_action": "Read Help or edit the selected task,then deliberately use its Save;resolve reading failures before retry.",
+        "consequences": "Temporary source Save changes only synthetic destination settings;no file move/import/history migration inferred.",
+        "progress": "Help search deliberately held with elapsed1s,unknown-total moving activity and cancellation. Ordinary storage save remains synchronous;advanced history latency untested.",
+        "completion": "Visible local Folders saved plus canonical temporary AppSettings readback;public factory returns and Close works.",
+        "recovery": "Failed note and settings write retain draft;explicit retry required. Group discard leaves other draft and prior saved value intact.",
+        "primary_action": "Selected task Save is adjacent to Discard;Help is secondary and Save Note stays in reading window.",
+        "action_placement": "Task navigation at left,fields in selected group,group actions/status at bottom;incoming-only handoff omits irrelevant navigation.",
+        "action_label_outcome": "Save Storage Folders/Save Model Settings describe group authority;Discard Changes reloads draft,not undo earlier Save.",
+        "action_reason": "Guide and local status explain future destinations and independently saved groups.",
+        "secondary_distinction": "One common Help plus existing specific Fast Storage Help;ordinary tasks stay editable while reading.",
+        "keyboard_scaling": "Visible keyboard task navigation,generic/specific F1,Find,full overview/reader scrolling reviewed at Windows1920x1080/DPR2/SegoeUI10 in dark/light. No broad font/accessibility qualification.",
+        "visual_clutter": "Task navigation keeps unrelated Save groups out of the current page. Shared Library short preview remains a full-H/UI-06 limit;public incoming-only repeats saved status,minor G49A-F1."
+      },
+      "first_run_semantics": "Real shared widget and public factory with explicit synthetic profile/paths;embedded host relays stock focused F1 but is not actual Root. Guided source controls are not an uncoached novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Original Setup/native/package/independent novice and advanced history criteria untested;minor duplicate public-factory saved status remains UI-06."
+      ]
+    },
+    {
+      "name": "light-embedded-folders-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g49a/visual01/captures/light-embedded-folders-note/01_failed_note_refuses_intent.png": "772144293c78d2d0863d4ea7fdeb183a50f18ba66569b2c8d39cda4786f13554",
+        ".tmp/lrn-full/g49a/visual01/captures/light-embedded-folders-note/02_settings_failure_keeps_draft.png": "9a72ed9c9624e677874893a8a29b26c3f647d82ffa9aa9343e67b2ec0dd80c37",
+        ".tmp/lrn-full/g49a/visual01/captures/light-embedded-folders-note/03_canonical_saved_readback.png": "23e5994ca7603e1f2526908aafcc390f60cd7d1167d29a858cd8ee9568b8e5b2",
+        ".tmp/lrn-full/g49a/visual01/captures/light-embedded-folders-note/04_group_discard_preserves_other_draft.png": "f8f23a790f0e61af3c62cdab5a4a6c01849067c422b0e51e8d88458f9a674ffe"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical/DPR2/SegoeUI10,dark/light;public factory bounded below screen size",
+      "answers": {
+        "purpose": "Choose one storage task;read scope before saving its own settings.",
+        "terms": "Draft,Save Note,Save Model Settings,history bindings and file moves have separate meanings.",
+        "next_action": "Read Help or edit the selected task,then deliberately use its Save;resolve reading failures before retry.",
+        "consequences": "Temporary source Save changes only synthetic destination settings;no file move/import/history migration inferred.",
+        "progress": "Help search deliberately held with elapsed1s,unknown-total moving activity and cancellation. Ordinary storage save remains synchronous;advanced history latency untested.",
+        "completion": "Visible local Folders saved plus canonical temporary AppSettings readback;public factory returns and Close works.",
+        "recovery": "Failed note and settings write retain draft;explicit retry required. Group discard leaves other draft and prior saved value intact.",
+        "primary_action": "Selected task Save is adjacent to Discard;Help is secondary and Save Note stays in reading window.",
+        "action_placement": "Task navigation at left,fields in selected group,group actions/status at bottom;incoming-only handoff omits irrelevant navigation.",
+        "action_label_outcome": "Save Storage Folders/Save Model Settings describe group authority;Discard Changes reloads draft,not undo earlier Save.",
+        "action_reason": "Guide and local status explain future destinations and independently saved groups.",
+        "secondary_distinction": "One common Help plus existing specific Fast Storage Help;ordinary tasks stay editable while reading.",
+        "keyboard_scaling": "Visible keyboard task navigation,generic/specific F1,Find,full overview/reader scrolling reviewed at Windows1920x1080/DPR2/SegoeUI10 in dark/light. No broad font/accessibility qualification.",
+        "visual_clutter": "Task navigation keeps unrelated Save groups out of the current page. Shared Library short preview remains a full-H/UI-06 limit;public incoming-only repeats saved status,minor G49A-F1."
+      },
+      "first_run_semantics": "Real shared widget and public factory with explicit synthetic profile/paths;embedded host relays stock focused F1 but is not actual Root. Guided source controls are not an uncoached novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Original Setup/native/package/independent novice and advanced history criteria untested;minor duplicate public-factory saved status remains UI-06."
+      ]
+    },
+    {
+      "name": "light-folders-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g49a/visual01/captures/light-folders-search/01_waiting_search.png": "8f25a62ccb11895c173ea8f7886b71e6d18686d3b07166edfc69136534834ad6",
+        ".tmp/lrn-full/g49a/visual01/captures/light-folders-search/02_deliberate_saved_readback.png": "76666e643681415dea4edf3c61ff6727425843567a4bb4195bf0c2d576658b23"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical/DPR2/SegoeUI10,dark/light;public factory bounded below screen size",
+      "answers": {
+        "purpose": "Choose one storage task;read scope before saving its own settings.",
+        "terms": "Draft,Save Note,Save Model Settings,history bindings and file moves have separate meanings.",
+        "next_action": "Read Help or edit the selected task,then deliberately use its Save;resolve reading failures before retry.",
+        "consequences": "Temporary source Save changes only synthetic destination settings;no file move/import/history migration inferred.",
+        "progress": "Help search deliberately held with elapsed1s,unknown-total moving activity and cancellation. Ordinary storage save remains synchronous;advanced history latency untested.",
+        "completion": "Visible local Folders saved plus canonical temporary AppSettings readback;public factory returns and Close works.",
+        "recovery": "Failed note and settings write retain draft;explicit retry required. Group discard leaves other draft and prior saved value intact.",
+        "primary_action": "Selected task Save is adjacent to Discard;Help is secondary and Save Note stays in reading window.",
+        "action_placement": "Task navigation at left,fields in selected group,group actions/status at bottom;incoming-only handoff omits irrelevant navigation.",
+        "action_label_outcome": "Save Storage Folders/Save Model Settings describe group authority;Discard Changes reloads draft,not undo earlier Save.",
+        "action_reason": "Guide and local status explain future destinations and independently saved groups.",
+        "secondary_distinction": "One common Help plus existing specific Fast Storage Help;ordinary tasks stay editable while reading.",
+        "keyboard_scaling": "Visible keyboard task navigation,generic/specific F1,Find,full overview/reader scrolling reviewed at Windows1920x1080/DPR2/SegoeUI10 in dark/light. No broad font/accessibility qualification.",
+        "visual_clutter": "Task navigation keeps unrelated Save groups out of the current page. Shared Library short preview remains a full-H/UI-06 limit;public incoming-only repeats saved status,minor G49A-F1."
+      },
+      "first_run_semantics": "Real shared widget and public factory with explicit synthetic profile/paths;embedded host relays stock focused F1 but is not actual Root. Guided source controls are not an uncoached novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Original Setup/native/package/independent novice and advanced history criteria untested;minor duplicate public-factory saved status remains UI-06."
+      ]
+    },
+    {
+      "name": "light-folders-public-factory",
+      "capture_pins": {
+        ".tmp/lrn-full/g49a/visual01/captures/light-folders-public-factory/01_incoming_only_entry.png": "7df3166f6b757414e9c4ab713853b98e0f157cc23a574a2f61cd8740329427d3",
+        ".tmp/lrn-full/g49a/visual01/captures/light-folders-public-factory/02_saved_incoming_only.png": "069edeb6c1005dbdb87cecdc296c0c792b9a6b57564c91f9f0662b88432dbe86"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical/DPR2/SegoeUI10,dark/light;public factory bounded below screen size",
+      "answers": {
+        "purpose": "Choose one storage task;read scope before saving its own settings.",
+        "terms": "Draft,Save Note,Save Model Settings,history bindings and file moves have separate meanings.",
+        "next_action": "Read Help or edit the selected task,then deliberately use its Save;resolve reading failures before retry.",
+        "consequences": "Temporary source Save changes only synthetic destination settings;no file move/import/history migration inferred.",
+        "progress": "Help search deliberately held with elapsed1s,unknown-total moving activity and cancellation. Ordinary storage save remains synchronous;advanced history latency untested.",
+        "completion": "Visible local Folders saved plus canonical temporary AppSettings readback;public factory returns and Close works.",
+        "recovery": "Failed note and settings write retain draft;explicit retry required. Group discard leaves other draft and prior saved value intact.",
+        "primary_action": "Selected task Save is adjacent to Discard;Help is secondary and Save Note stays in reading window.",
+        "action_placement": "Task navigation at left,fields in selected group,group actions/status at bottom;incoming-only handoff omits irrelevant navigation.",
+        "action_label_outcome": "Save Storage Folders/Save Model Settings describe group authority;Discard Changes reloads draft,not undo earlier Save.",
+        "action_reason": "Guide and local status explain future destinations and independently saved groups.",
+        "secondary_distinction": "One common Help plus existing specific Fast Storage Help;ordinary tasks stay editable while reading.",
+        "keyboard_scaling": "Visible keyboard task navigation,generic/specific F1,Find,full overview/reader scrolling reviewed at Windows1920x1080/DPR2/SegoeUI10 in dark/light. No broad font/accessibility qualification.",
+        "visual_clutter": "Task navigation keeps unrelated Save groups out of the current page. Shared Library short preview remains a full-H/UI-06 limit;public incoming-only repeats saved status,minor G49A-F1."
+      },
+      "first_run_semantics": "Real shared widget and public factory with explicit synthetic profile/paths;embedded host relays stock focused F1 but is not actual Root. Guided source controls are not an uncoached novice study.",
+      "verdict": "partial",
+      "confusions": [
+        "Original Setup/native/package/independent novice and advanced history criteria untested;minor duplicate public-factory saved status remains UI-06."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-folders-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Held actual Help worker,Elapsed1s/total not yet known and activity.active asserted;capture reviewed. Storage Save refuses then explicit retry writes only temp settings.",
+      "phase_scope_before_wait": "Search local Help / All local guides shown before held phase.",
+      "elapsed_evidence": "Monotonic elapsed reaches1s after1100ms test hold.",
+      "activity_evidence": "Existing stock moving indeterminate indicator active;no new animation or measured total fabricated.",
+      "responsiveness": "tests/test_learning_folder_locations_ui.py::test_delayed_search_refuses_storage_save_without_replay",
+      "cancellation": "tests/test_learning_folder_locations_ui.py::test_delayed_search_refuses_storage_save_without_replay",
+      "failure_retry": "tests/test_learning_folder_locations_ui.py::test_delayed_search_refuses_storage_save_without_replay",
+      "completion": "tests/test_learning_folder_locations_ui.py::test_delayed_search_refuses_storage_save_without_replay"
+    },
+    {
+      "name": "light-folders-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Held actual Help worker,Elapsed1s/total not yet known and activity.active asserted;capture reviewed. Storage Save refuses then explicit retry writes only temp settings.",
+      "phase_scope_before_wait": "Search local Help / All local guides shown before held phase.",
+      "elapsed_evidence": "Monotonic elapsed reaches1s after1100ms test hold.",
+      "activity_evidence": "Existing stock moving indeterminate indicator active;no new animation or measured total fabricated.",
+      "responsiveness": "tests/test_learning_folder_locations_ui.py::test_delayed_search_refuses_storage_save_without_replay",
+      "cancellation": "tests/test_learning_folder_locations_ui.py::test_delayed_search_refuses_storage_save_without_replay",
+      "failure_retry": "tests/test_learning_folder_locations_ui.py::test_delayed_search_refuses_storage_save_without_replay",
+      "completion": "tests/test_learning_folder_locations_ui.py::test_delayed_search_refuses_storage_save_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Full Setup/Root original entry and navigation",
+    "Native/package/general recovery,independent novice,accessibility/font variants",
+    "Enabled advanced history stores/enrollment/latency/private-data authority;no real paths"
+  ],
+  "unique_focused_cases": 96,
+  "retained_files": {
+    ".tmp/lrn-full/g49a/frozen.json": "7df0519dbb42610db5dedc163b2a0d120bcb0650b9ba6eccfab1fc59ce18b950",
+    ".tmp/lrn-full/g49a/final-focused.xml": "c33641ab4b95b30242a8fe7c8b7cb5c855cf39e22a3565cdbed8a8f813090cfe",
+    ".tmp/lrn-full/g49a/source-proof.json": "082ab0f50eedf9207d2e86270a6df97f743f7bd4ac92f008e24068bf966e29e6",
+    ".tmp/lrn-full/g49a/recovery.json": "29f488b625687ec7ae72331dff1e10f4be59a50b27c07bc1578c9aa6a025987f",
+    ".tmp/lrn-full/g49a/visual01/RESULT.json": "4f9f56a48e162f5f079234f24c439630065b99860993ab8e3b2a866c266874d6"
+  },
+  "incidental_findings": [
+    {
+      "id": "LRN-01G49A-F1",
+      "owner": "UI-06",
+      "severity": "minor",
+      "screen": "Public incoming-only factory saved completion,dark/light",
+      "evidence": "02_saved_incoming_only captures repeat Folders saved in inner group and outer wrapper status. Both describe same saved state,not separate transactions.",
+      "disposition": "Preserve wrapper/status source outside shared-widget guidance boundary;route duplicate status to UI-06. Does not invalidate canonical synthetic readback."
+    },
+    {
+      "id": "LRN-01G49A-L1",
+      "owner": "LRN-01H/UI-06",
+      "severity": "evidence limitation",
+      "screen": "Learning Library overview/failed note",
+      "evidence": "Short preview is not full reading surface;Read Topic opens separately and full body scroll captured.",
+      "disposition": "Reuse existing full-H shared Library clarity limit;no duplicate framework/redesign."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g49a/execution.json": "2896e913cc6f7e95b33e115e176d58000e1df8759a5056ce5be7c0500619a1f5"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "All68Windows captures inspected across12cases. Shared overview and six scoped reading guards source-verified;96unique final focused passes. Full original-entry/native/package/novice/advanced-history acceptance remains incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/g49a/visual01/RESULT.json": "4f9f56a48e162f5f079234f24c439630065b99860993ab8e3b2a866c266874d6"
+    },
+    "reviewed_pins_sha256": "59ba5832c9a244069019075a6f9b77ea8557ba0e647da037d75d445d63967e78"
+  }
+}

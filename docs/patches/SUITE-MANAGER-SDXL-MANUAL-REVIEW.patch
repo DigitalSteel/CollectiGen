@@ -1,0 +1,34 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -25,11 +25,11 @@
+         heading = QLabel("Review a training package")
+         heading.setObjectName("sectionTitle")
+         layout.addWidget(heading)
+-        guidance = ["Review the verified package for manual handoff."]
++        guidance = ["Review a verified SDXL LoRA or collection-bound package for manual handoff."]
+         if registry_path is not None:
+             guidance.append("Krea 2 LoRA packages also get a registered-base check.")
+         if dataset_verifier is not None:
+-            guidance.append("SDXL LoRA packages can be checked with Verify SDXL Dataset.")
++            guidance.append("When available, Verify SDXL Dataset inspects the package in an isolated worker.")
+         guidance.append("Training cannot start here.")
+         note = QLabel(" ".join(guidance))
+         note.setWordWrap(True)
+@@ -73,15 +73,13 @@
+             raise ValueError("The selected package could not be verified. Choose a current training package.")
+         configuration = TrainingConfiguration.from_dict(verification.manifest["training_configuration"])
+         if configuration.target_model_family.casefold() not in {"krea 2", "krea2"} or configuration.output_kind != "lora":
+-            sdxl_review = (self._dataset_verifier is not None
+-                           and configuration.target_model_family.casefold() == "sdxl"
++            sdxl_review = (configuration.target_model_family.casefold() == "sdxl"
+                            and configuration.output_kind == "lora")
+             if "collection_version" not in verification.manifest and not sdxl_review:
+                 available = ["a collection-bound package"]
+                 if registry_path is not None:
+                     available.append("a Krea 2 LoRA package")
+-                if self._dataset_verifier is not None:
+-                    available.append("an SDXL LoRA package")
++                available.append("an SDXL LoRA package")
+                 raise ValueError("Return to Applications and choose " + " or ".join(available) + ".")
+             return verification, configuration, None
+         if registry_path is None:

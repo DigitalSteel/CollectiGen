@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "journey_id": "image-context-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Header sizing introduces no delayed operation;existing caller reading evidence is retained separately.",
+  "untested_states": [
+    "Actual full editor entry,placement service/working/save/Undo/recovery,user images,native/package/clean composition/scale/accessibility and independent novice acceptance;whole LRN remains incomplete"
+  ],
+  "incidental_findings": [],
+  "source_pins": {
+    "qt_app/tag_relationship_editor.py": "15938250a45f641d14ec3b6f70fa658d2fc23b0f483069ccbf54680c3a05d0b6",
+    "tests/test_tag_reference_picker_layout_ui.py": "e5ddcd69550355654843664935806394096ea7ce9ff68ca0580b5ebba8bca8c4",
+    "tests/test_learning_image_context_ui.py": "1e1f7dadc4ae5814b1c5bf9dd0e344804ab42c346261707c887df960b041a24c",
+    "qt_app/image_data_editor.py": "fba1697cf2762c75d6f06787f5232fc2a54c34fb4098c2a39db54ef560caee95"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g78b/captures-1/dark-context-owner/01_readable_names.png": "93ad417060fd1f760d50ce7c71dfc5f3628beb32e440cddd8489981a8d369d99",
+    ".tmp/lrn-full/g78b/captures-1/dark-context-owner/02_filtered_choice.png": "c83d3369e3eccda2b684892532975c68db1b35932bcc59215e41332993ffab13",
+    ".tmp/lrn-full/g78b/captures-1/dark-context-picker/01_eligible_owner.png": "55bdd1174ee5d3e5c53e6c020b46afabedc4a07dff0426265006ef29c7a3ee9c",
+    ".tmp/lrn-full/g78b/captures-1/dark-context-picker/02_staged_owner.png": "9b945ba585d853d7288bc4685f2f997cf83a7da98e207cdab2fe40efee9c2eaa",
+    ".tmp/lrn-full/g78b/captures-1/dark-generic/01_readable_names.png": "93ad417060fd1f760d50ce7c71dfc5f3628beb32e440cddd8489981a8d369d99",
+    ".tmp/lrn-full/g78b/captures-1/dark-generic/02_filtered_choice.png": "c83d3369e3eccda2b684892532975c68db1b35932bcc59215e41332993ffab13",
+    ".tmp/lrn-full/g78b/captures-1/light-context-owner/01_readable_names.png": "a20ff408bb39323349cdd692d3d4d8187eeb6dbeda4d356ca2d9c76f1cef4d07",
+    ".tmp/lrn-full/g78b/captures-1/light-context-owner/02_filtered_choice.png": "066f6c48d01695cd9d3adfabee9daa877848dc258a28e29b88e160b0bec2045e",
+    ".tmp/lrn-full/g78b/captures-1/light-context-picker/01_eligible_owner.png": "b62a831718e8a906898a32cedb0a7964b5989ed7a0353d6bfb201afe849e7762",
+    ".tmp/lrn-full/g78b/captures-1/light-context-picker/02_staged_owner.png": "ec98a5a67cac9326e21f207e19581d6b2623648accdce5717bec5751bcfb72bd",
+    ".tmp/lrn-full/g78b/captures-1/light-generic/01_readable_names.png": "a20ff408bb39323349cdd692d3d4d8187eeb6dbeda4d356ca2d9c76f1cef4d07",
+    ".tmp/lrn-full/g78b/captures-1/light-generic/02_filtered_choice.png": "066f6c48d01695cd9d3adfabee9daa877848dc258a28e29b88e160b0bec2045e"
+  },
+  "states": [
+    {
+      "name": "Shared picker readable names and exact context-owner return",
+      "capture_pins": {
+        ".tmp/lrn-full/g78b/captures-1/dark-context-owner/01_readable_names.png": "93ad417060fd1f760d50ce7c71dfc5f3628beb32e440cddd8489981a8d369d99",
+        ".tmp/lrn-full/g78b/captures-1/dark-context-owner/02_filtered_choice.png": "c83d3369e3eccda2b684892532975c68db1b35932bcc59215e41332993ffab13",
+        ".tmp/lrn-full/g78b/captures-1/dark-context-picker/01_eligible_owner.png": "55bdd1174ee5d3e5c53e6c020b46afabedc4a07dff0426265006ef29c7a3ee9c",
+        ".tmp/lrn-full/g78b/captures-1/dark-context-picker/02_staged_owner.png": "9b945ba585d853d7288bc4685f2f997cf83a7da98e207cdab2fe40efee9c2eaa",
+        ".tmp/lrn-full/g78b/captures-1/dark-generic/01_readable_names.png": "93ad417060fd1f760d50ce7c71dfc5f3628beb32e440cddd8489981a8d369d99",
+        ".tmp/lrn-full/g78b/captures-1/dark-generic/02_filtered_choice.png": "c83d3369e3eccda2b684892532975c68db1b35932bcc59215e41332993ffab13",
+        ".tmp/lrn-full/g78b/captures-1/light-context-owner/01_readable_names.png": "a20ff408bb39323349cdd692d3d4d8187eeb6dbeda4d356ca2d9c76f1cef4d07",
+        ".tmp/lrn-full/g78b/captures-1/light-context-owner/02_filtered_choice.png": "066f6c48d01695cd9d3adfabee9daa877848dc258a28e29b88e160b0bec2045e",
+        ".tmp/lrn-full/g78b/captures-1/light-context-picker/01_eligible_owner.png": "b62a831718e8a906898a32cedb0a7964b5989ed7a0353d6bfb201afe849e7762",
+        ".tmp/lrn-full/g78b/captures-1/light-context-picker/02_staged_owner.png": "ec98a5a67cac9326e21f207e19581d6b2623648accdce5717bec5751bcfb72bd",
+        ".tmp/lrn-full/g78b/captures-1/light-generic/01_readable_names.png": "a20ff408bb39323349cdd692d3d4d8187eeb6dbeda4d356ca2d9c76f1cef4d07",
+        ".tmp/lrn-full/g78b/captures-1/light-generic/02_filtered_choice.png": "066f6c48d01695cd9d3adfabee9daa877848dc258a28e29b88e160b0bec2045e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "12light/dark captures;default760px picker and620px child,all within1080p",
+      "answers": {
+        "purpose": "Choose the exact visible confirmed Tag without default short-name truncation.",
+        "terms": "Name and Category remain distinct;stable identity unchanged.",
+        "next_action": "Search/select a row,then Choose Tag or Cancel.",
+        "consequences": "Returns one stable Tag identity to caller;this route creates no reusable identity or saved record.",
+        "progress": "Delayed Help search visibly settles before context intent;no data job launched.",
+        "completion": "Correct exact stable ID returned;parent saved completion remains separate.",
+        "recovery": "Reading refusal retains draft;stale review can Cancel and reopen.",
+        "primary_action": "Original blue Choose Tag,with separate Cancel and Feedback.",
+        "action_placement": "Name fills existing row space;Category remains visible and resizable;fixed action row unchanged.",
+        "action_label_outcome": "Set Context stages through parent;guide makes Save boundary explicit.",
+        "action_reason": "Represent secondary-view evidence without misplacing selected confirmed facts.",
+        "secondary_distinction": "Reading Save Note independent;owner picker creates no identity.",
+        "keyboard_scaling": "Visible search/choice and760px both themes reviewed;full accessibility study not claimed.",
+        "visual_clutter": "No added controls or prose;reuse unused table width."
+      },
+      "first_run_semantics": "Original generic/owner picker and original context child with isolated synthetic metadata;no editor/writer",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "G78B default short-name elision resolved by8focused passes and12reviewed captures;full image-context journey remains incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G78B-evidence.json": "bffa67497edbc22f18dd1f7170deb5823f3cc9d6fec7b47583bcc873796cb2a6"
+    },
+    "reviewed_pins_sha256": "ba5b1ac3aa3c755919d651bb00c69316655a0b9f9fe39ff828b0f60318f40423"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g78b/execution.json": "554707eee1c336fcc4697930720783721ba25e6f3eb5d3ca109e224b6f9062df"
+  }
+}

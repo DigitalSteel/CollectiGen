@@ -1,0 +1,27 @@
+{
+  "id": "GEN-02B",
+  "component": "collectigen.generate",
+  "version": "0.1.0-alpha.1",
+  "source_commit": "1d7d9b40e57de6bfe5a219b8fe6ee767a7201d79",
+  "release_id": 449001119,
+  "runtime_sha256": "219569299ae68071659282ac7f85d237458c4bdfe520bf7e02f7433ec93624e0",
+  "runtime_members": {
+    "_internal/suite_core/workflow_modules/controllers.py": "a8cd830e35d3bec9b8c5641e772ec0b2685bacbfd289641f42f443a89ef1a58a",
+    "_internal/qt_app/generation_saved_work_dialog.py": "08fdb8a60e314e99f4389fcab3c763a9412298043c0a27977dc8690a3abb20dd"
+  },
+  "test_level": "Offscreen published Generate controller and its visible Saved Setup import button. Child modal returns and workspace opening were simulated.",
+  "passed": [
+    "Active review passed the exact saved path and digest to the draft opener",
+    "Session revocation after import prevented the review choice",
+    "Session revocation after the review choice prevented draft opening",
+    "Session revocation as the browser returned prevented a previously accepted handoff",
+    "Every scenario cleared the dialog owner and preserved the generated saved file"
+  ],
+  "native_or_swarm_service_started": false,
+  "remaining": "Exercise the installed modal workflow when the session-revocation route can be used within native execution limits.",
+  "selection": {
+    "GEN-02A": "Installed late file chooser still requires permitted revocation while chooser is open.",
+    "GEN-02B": "Published controller and dialog can be exercised together offscreen across all three return boundaries.",
+    "FLOW-01B1S": "Candidate remains recovered and held pending the missing native Refresh Libraries failure evidence."
+  }
+}

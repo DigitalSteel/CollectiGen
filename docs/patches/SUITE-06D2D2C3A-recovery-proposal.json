@@ -1,0 +1,25 @@
+{
+  "id": "SUITE-06D2D2C3A",
+  "status": "RECOVERY_AUTHORITY_PENDING_NO_FORCE_STOP_PERFORMED",
+  "new_evidence": "User reports Cancel/Close buttons do not respond. This is additional evidence beyond the helper activation failure; native cause is unconfirmed.",
+  "read_only_observation": {
+    "reader_pid": 11068,
+    "creation_filetime_utc": 134375755609426905,
+    "executable_sha256": "5510bc0e3c93d56d22e92c60e31bd182ec4e209fbc59d5c91ef9a6a4a17b37a5",
+    "path": "D:/CollectiGen-Dev/.tmp/release-work/suite06d2d2c-original-fixture-20261026-1/Root/Apps/collectigen.tag-encyclopedia/0.3.1-alpha.1/TagEncyclopedia/TagEncyclopedia.exe",
+    "windows_responding": true,
+    "limitation": "Message responsiveness is not evidence of usable modal buttons or a cause diagnosis.",
+    "original_owner": "c6524779588e480d854e1594146e93df",
+    "owner_phase": "standalone_encyclopedia",
+    "reader_attempt_phase": "running",
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "subject_files": 23,
+    "subject_unchanged": true,
+    "original_creator_handle_supervisor": 90299
+  },
+  "proposed_action": "After explicit human authorization, verify exact Reader path, creation filetime and image again, then force-stop only that Reader through the same verified process handle. Refuse any mismatch or reused PID. Observe original Root/custody settlement through retained creator/owner evidence; do not stop them or replay any mutation.",
+  "consequences": "This attempt cannot count as normal Close or native refusal qualification. A terminated Reader may leave original Root/custody held; that would remain a separate blocker, not authority to stop or reset them.",
+  "preserve": ["Original Root and custody processes", "Supervisor90299 and original creator handle", "Generated subject/control and snapshots", "Original owner/transaction receipts", "All failed helper/static evidence"],
+  "exclusions": ["No process stopped yet", "No Root/custody termination", "No settings/data reset or cleanup", "No restart or download", "No native refusal/normal-Close pass", "No cause diagnosis"]
+}

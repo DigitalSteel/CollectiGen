@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "roadmap_id": "LRN-01G66B2S",
+  "base": "cdb918e2a0f5948a3a1750834d5eefe8023dcd51",
+  "status": "Definite construction recovery and uncertain-launch custody implemented; source/memory Evaluate partial",
+  "scope": {
+    "roadmap_id": "LRN-01G66B2S",
+    "phase": "Implement definite constructor recovery and retained uncertain launch identity; Evaluate source/memory only",
+    "owner": "Primary only writes; one completed gpt-6-astra/high read-only uncertainty review. Related roadmap chat completed C3A evaluation; no active coordinator owner found. Dirty edits preserved, not treated as ownership release; explicit G16/G31 holds do not name these scheduler methods.",
+    "boundary": "No adoption of dirty execution-scope/native/training edits. Exact logical transforms applied independently to HEAD and working preimage. No changes to C3A fixtures, probes, Root/Reader or actual model/store/provider operations.",
+    "reuse": "Existing finish/observer/resource queue paths and Thread/Event. Local returned notification batch after each outermost scheduler lock, no persistent outbox/new dispatcher/thread runtime.",
+    "checks": "Constructor/no-start/started-before-throw/delayed-entry/queued progression/reentrant observers/Qt identity, scheduler/worker affected tests only; public HEAD candidate parity. No previous guide/core-selection/workspace matrices.",
+    "exit": "Definite nonlaunch fails once without user callable; uncertain start returns exact owned handle, no false drain, eventual original entry/completion resolves; unresolved never-entry stays explicitly unqualified.",
+    "independent_gap": "Existing unguarded on_change worker callback can strand normal jobs; record separately without silently widening this patch.",
+    "product_fit": "Avoid lost model operation ownership after startup error while retaining completed facts, bounded cancellation and recovery authority."
+  },
+  "working_source": {
+    "core/background_jobs.py": "b6dc0adccad30bf37b94a4e71e8f87678b0afdfdd718babee58c22b638de4a97",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "tests/test_background_admission_failures.py": "0239b2d86f0d06f4fc593ade59fab363f07531a04bb3114891251c65fa0ba76b",
+    "tests/test_learning_model_selector_custody_ui.py": "00b155cd4736428a9543dee4ea49fc5048a47fea79d7d579be1769bf4110157f"
+  },
+  "head_candidates": {
+    "core/background_jobs.py": "044f234f87dd7430ed10e79a0f527085bed9ccf13d6439055f37e0e4f2a1ad94",
+    "qt_app/workers.py": "9930732e407ea549cf1a08ff70b43797d77fcbc44fc498ff322ca9150302b6dd",
+    "tests/test_background_admission_failures.py": "0239b2d86f0d06f4fc593ade59fab363f07531a04bb3114891251c65fa0ba76b"
+  },
+  "untouched_consumers": {
+    "qt_app/model_selector_dialog.py": "89440e1dc5c6da97a9be1ba1f7042c9ba5d60225b3d36bcb91932a3875d5ef23",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "tests/test_background_jobs.py": "bad01ed1365a6efa526abf8c2b3235629182ed64ba72f72d4e6f6e212be645b1",
+    "tests/test_learning_model_selector_guards_ui.py": "6d5443df70b210d1c505683674dec1d4ef3a7751371d7d59298c1b4683fbb5f5"
+  },
+  "results": {
+    ".tmp/lrn-full/g66b2s/final-working.xml": {
+      "sha256": "942b19bd53aa56b85f03357569d26be86a0b8bd5a423fe611222c7b6feb92db1",
+      "passed": 36
+    },
+    ".tmp/lrn-full/g66b2s/head-final.xml": {
+      "sha256": "7bd0249c32469655683a916f4fdc3274a1dc70fbd6f5edb4c5e8097221837ebe",
+      "passed": 22
+    }
+  },
+  "counts": "36 focused working-tree cases;22 clean HEAD-candidate cases overlap, not58distinct cases. Six execution-scope cases require retained uncommitted scope interface and are not claimed for clean HEAD. Other original-owner scope tests remain integration evidence.",
+  "head_runner": {
+    ".tmp/lrn-full/g66b2s/head-tests/test_head_admission_final.py": "c573e79355c9366aaa60db7990b86e60aad07cf411e045a79179aaefdd871c4c"
+  },
+  "head_runner_provenance": "Only module-loading/import targets and tests sys.path differ from canonical test file; test bodies/assertions unchanged. Six tests require unrelated current execution-scope API and are explicitly deselected. No full source checkout/export/deploy created.",
+  "stock_reference": "https://docs.python.org/3/library/threading.html#threading.Thread.start",
+  "reuse": "Existing _finish_locked, _notify_listeners, resource/dedup queues, Thread and Event; a local returned failure batch is delivered outside all six original pump callers. No new scheduler, notification thread or persistent outbox.",
+  "authority": "An Exception from original Event/Thread construction before start proves no callable launch. A start Exception never proves no execution; exact event set inside original _run_admitted entry is positive admission evidence only, not terminal/drain proof.",
+  "recovery": "Definite failure releases key/slot, delivers once, and permits a new explicit intent. Uncertain start retains thread/job/key/observer; release and shutdown cannot falsely discharge it. Original late entry/terminal delivery resolves uncertainty. Never-entry remains held; no automatic retry or fabricated completion.",
+  "ui": "Real source selector Use controls over memory-only metadata: constructor failure unlatches busy and permits explicit retry; uncertain launch retains exact task/observer and refuses Close/retry until original completion. No new UI layout, guide or publication change. No visual/novice/package acceptance claimed.",
+  "reviewer": "One gpt-6-astra/high read-only consultation requested/accepted through supported spawn; no worker edits/tests/native execution or nested delegation. Primary integration/self-review.",
+  "independent_finding": "LRN-01G66B2T: existing on_change callback outside worker try/finally can strand jobs; separate source-safety fix, not included here.",
+  "failed_evidence": {
+    ".tmp/lrn-full/g66b2s/focused01.xml": "0cc265bbe48de6dfe6b187c15c9c5c835493aa53344d7951b1fef596d436fb75",
+    ".tmp/lrn-full/g66b2s/head-candidate.xml": "b1d08b5ea1e9128cced7a923f969e513f016fb5078f5f3705594a8e2da293c21",
+    ".tmp/lrn-full/g66b2s/construction-release-final.xml": "d5116f570286c4f90152bff1f3f76a9633b181593ce48dbd19d4eaa8731265b6"
+  },
+  "failed_disposition": "Retained failures were test wording, candidate helper import path, and global Event injection affecting observer proof threads. Corrected the specific harness cause; final36/22runs match final source. Earlier incremental runs are not added to the final count.",
+  "remaining": [
+    "Never-entered original launch cannot be discharged from is_alive/ident/timeout; requires stronger original-owner retirement evidence.",
+    "Independent existing on_change fault path under G66B2T.",
+    "Actual model/preferences/registry/provider work, native/package/private composition, real-entry visual/novice and data recovery remain unqualified."
+  ],
+  "no_release": "No deploy/export/push/CI or runnable checkpoint/version claim; C3A/G16/G31 and retained fixtures/Local Only boundaries unchanged.",
+  "final_verification": {
+    "documentation": "passed",
+    "navigation": "680existing normalized diagnostics unchanged; exact new test path explicitly allowlisted",
+    "isolation": "Exact HEAD-to-candidate delta equals preimage-to-working delta in every owned path; no dirty scope/native/source adoption",
+    "head_runner": "Function/class/assertion AST exact after import-target normalization only",
+    "recovery": {
+      ".tmp/lrn-full/g66b2s/recovery.json": "c772e4335828e3f3dc90b44c8d9b039a0b5ee07697bd67079fa11590436d3fb4"
+    },
+    "planner": "296mapped modules/full checkpoint flag; executed36focused integration/22overlapping HEAD-candidate cases for this exact source boundary, not a full-suite claim",
+    "ownership": "Other original-owner scope class/methods AST exact; only8coordinator methods,1local notification helper,1observation property,2Qt task methods and1synthetic DTO identity change."
+  }
+}

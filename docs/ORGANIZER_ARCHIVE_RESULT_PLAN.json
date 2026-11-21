@@ -1,0 +1,98 @@
+{
+  "owner": "REL-02P1K",
+  "phase": "Plan/admission complete;no application change",
+  "implementation_child": "REL-02P1K1",
+  "source_owner": "Completed LRN-01G25B1 known archive/optional history boundary",
+  "component": "collectigen.media-organizer",
+  "baseline": {
+    "version": "0.4.20-alpha.1",
+    "source_commit": "06f88c823e889b7415f49c8bb0904aead5f88ecf",
+    "source_file": "qt_app/bug_report_dialog.py",
+    "source_sha256": "3837ffd8fc9aeef2ce3ab666ced88eab2e250d6abb6572b65cfd7f2285a3a43b",
+    "public_release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.20-alpha.1"
+  },
+  "product_fit": "Preserve one verified local archive outcome when optional history recording fails;reuse existing completion/warning UI without recreating the ZIP or changing user sharing authority.",
+  "selection": {
+    "active_owner": "This CollectiGen chat only;index empty;private mixed checkout preserved",
+    "candidates": [
+      {
+        "id": "BUG-325/UI-06",
+        "disposition": "Organizer indicator cohort already delivered0.4.7;global other-consumer/native/DPI/AT/novice status stays open. No theme adoption or passing campaign rerun."
+      },
+      {
+        "id": "LRN-01G25B1",
+        "disposition": "Completed private composite differs from public20. Select only independent known archive/optional-history exception policy;full responsive work and Learning are not delivered by this guard."
+      },
+      {
+        "id": "SUITE-06D2D2C3A",
+        "blocker": "User execution hold;fixtures retained,no additional probe or Root/Reader trial"
+      },
+      {
+        "id": "REL-02P1E1",
+        "blocker": "Unchanged clipping evidence lacks a new discriminator;do not reopen"
+      },
+      {
+        "id": "TRN-12C/BUG-331",
+        "blocker": "No admitted public Training/Merge host or clean public API composition"
+      }
+    ]
+  },
+  "source_findings": [
+    "Public20FeedbackArchiveDialog._export stores result.path before recording per-report history",
+    "Its optional tracking catch handles only BugReportError/OSError;other ordinary Exception can escape before accept and parent completion UI",
+    "Completed private _record_archive_exports catches ordinary Exception per report;outer tracking dispatch also preserves known archive outcome. This is existing B1 policy,not a new generic exception architecture.",
+    "Public TagManagerWindow.export_collected_feedback already presents verified archive path and separate tracking_warning after accepted dialog. No parent/clipboard/folder action change needed.",
+    "Public20Archive constructor discovery and export remain synchronous;private B1 responsiveness/reading requires separate public composition review and is not part of this one-guard candidate.",
+    "BUG-325 global owner remains open;the signed Organizer indicator runtime is already public and is independent of this guard"
+  ],
+  "reuse": {
+    "known_completion": "Existing archive_path,tracking_warning,accept and original Feedback Archive Ready message",
+    "exception_policy": "Completed B1 _record_archive_exports per-report Exception catch;exclude BaseException",
+    "core": "Existing generated save/load/export/verified ZIP and immutable original preservation",
+    "package": "Existing20component exporter/builder/signer/staging/recovery/publisher/readback;no new updater or native probe"
+  },
+  "owned_paths": [
+    "qt_app/bug_report_dialog.py::FeedbackArchiveDialog._export tracking catch only",
+    "tools/test_archive_tracking_completion.py (new public-only module)",
+    "affected Organizer release metadata/notes/source/README"
+  ],
+  "proposed_patch": {
+    "before": "            except (BugReportError, OSError) as exc:\n                tracking_errors.append(f\"{item.report_id}: {exc}\")",
+    "after": "            except Exception as exc:\n                tracking_errors.append(f\"{item.report_id}: {exc}\")",
+    "scope": "Only optional per-report tracking catch. Initial archive export exception handling stays byte-identical;all core,writer,theme,Learning,modal-completion and parent code unchanged."
+  },
+  "criteria": [
+    "Current ordinary tracking exceptions retain the same verified archive path,record report-specific warning,continue remaining selected report history and reach existing accepted completion",
+    "Stable success and currently handled BugReportError/OSError behavior stay unchanged;BaseException is not swallowed",
+    "Verified ZIP and immutable generated report evidence remain byte-exact;existing mutable tracking.json authority is unchanged. No second archive write or automatic retry/clipboard/upload/open-folder action",
+    "Paired published20/candidate discrimination with generated reports and exact old/new method;faults include RuntimeError,ValueError,OSError,BugReportError plus stable success",
+    "Affected original Qt controls and existing accepted-result/warning carrier inspected in light/dark at source-component level;ordinary full parent/native/DPI/AT/novice remains explicitly incomplete",
+    "Qualified independent signed Organizer update with exact source/build,notes,checksums,existing approved signer,original admitted idle saved-state/Close,authenticated20rollback/stale guard,anonymous assets/feed/CI/default README links"
+  ],
+  "validation_phase": "One final phase after narrow implementation/tests/notes:self-review exact one-catch diff,finite paired generated cases and relevant component frames,then stock signed package and delivery gates. Do not rerun prior153B1cases,whole Learning,readiness/archive destination/wording or full-suite campaigns.",
+  "additional_gate_triggers": "Any need to edit worker/reading/async discovery,writer,core exception policy,theme or parent workflow exceeds this child. Record independent gap before expansion. Unknown archive-creation outcome is distinct from a known ZIP with failed optional history.",
+  "limits": "No actual/private reports,inbox,clipboard,settings/logs/providers/uploads/Local Only,retained fixtures,C3A/Root/Reader or additional native/alias trial. Generated new fixtures only;private source remains untouched. No key copy or unattended install/restart.",
+  "routing": "Single owner;no delegation",
+  "versioning": "No version or binary for admission Plan. K1 selects next available compatible Organizer patch when qualified;0.4.20 remains current.",
+  "delivery_route": {
+    "profile": "runtime",
+    "component_id": "collectigen.media-organizer",
+    "module_manifest": "suite_core/media_organizer/MODULE_MANIFEST.json",
+    "package_pending": true,
+    "no_standalone_archive_module": true
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "next_action": "REL-02P1K1: clone exact public0.4.20;change only optional per-report history catch to ordinary Exception as completed B1 policy;write generated baseline/candidate known-result tests and relevant Qt checks;qualify/publish signed package and README links. Preserve full B1/private/native/C3A boundaries.",
+  "implementation_delivery": {
+    "owner": "REL-02P1K1",
+    "version": "0.4.21-alpha.1",
+    "source_commit": "7eeebd77f8882440be65d445d754cccf77e67297",
+    "receipt": "docs/patches/REL-02P1K1-archive-tracking-delivery.json",
+    "full_journey_accepted": false,
+    "next_action": "LRN-01G25B1 public responsiveness intake: inspect existing public task/progress services before adapting discovery/export work from the completed source. Keep21known-result guard fixed;separate worker,reading and theme ownership. Do not repeat14passing guard cases,153private B1campaign,C3A/E1/Merge evidence or native trials."
+  }
+}

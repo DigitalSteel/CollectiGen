@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "journey_id": "duplicate-preflight-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "qt_app/duplicate_preflight_dialog.py": "683c714cb5012273d838a9480f3687229ba8141f2fecf16135c8a4bb3134f938",
+    "qt_app/help_content.py": "a84d5f9866fb2581fe03bd890bb59f69cbabf4528c380a862e16daafc783f927",
+    "qt_app/learning_help_search.py": "58c5d2d74729248dfb1adcf4189916f5efff4832c4b4ab8eb1cd5b16fa69f1c0",
+    "resources/learning/bundled_topics.json": "9f27dd3d52fb193efc00cea374adda233ae94262d94198693a6f097c1b8ba167",
+    "tests/test_learning_library.py": "478649779a4412997466ec18247c51f08488cd43a8626dc5e4ab1931b6065777",
+    "tests/test_learning_feedback_report_ui.py": "8a7a6c2bdcc75db2e2151b5bcb0dced6105ddb11488fcfd0d0948e7649de1602",
+    "tests/test_learning_feedback_archive_ui.py": "259b577f75ea470d3c215112f6965f1fa5ff8d9f071cdefb71fe8d9d56ba847a",
+    "tests/test_learning_component_management_ui.py": "55d9025afff9c04ab31208d94b657c3f4d41723477c3d8a50febcd06c55db374",
+    "tests/test_learning_category_base_discovery_ui.py": "57b6596175d2847c9150da077c7cba6b9d2c0b151142a1f54ae4fd74fa118cbc",
+    "tests/test_learning_character_tag_links_ui.py": "3e468b5520b31bb9d0f5ba3d8a53df64c813b06ce720fb697492d626b97d235e",
+    "tests/test_learning_command_search_ui.py": "c0d4aa18a5638575ea2fb60de10da03c9e6996c86c4aa3b23b172f6e9cea8133",
+    "tests/test_learning_collections_ui.py": "925d1673d6fe8262f6f3032209c862a5fcf427c095b1e14092dfed1e1feec745",
+    "tests/test_learning_conflict_review_ui.py": "ce1ad62e8efa2d9ffbce05ab3aa81e1eb1c38fa2fa47faca1a362bb688245201",
+    "tests/test_learning_conflict_authoring_ui.py": "d8ec849046da572e34c21bf5fc91e5bc419972650e85b0d0258d61ed090f80a2",
+    "tests/test_learning_remembered_exceptions_ui.py": "350208b9ff4583e17224ada9bf2c4fadacef5b71c807e9ef8e537f7dc570d255",
+    "tests/test_learning_image_tag_maintenance_ui.py": "ef559d4512c1fe157aef847815927b8258b99bf39af4cbe27d2f5e7b05e9ebc1",
+    "tests/test_learning_training_txt_profile_ui.py": "e8df458e2369829922271fa2c4701542e88e79dbe7e7ee26332ee1aa763a8b6b",
+    "tests/test_learning_projection_batch_ui.py": "31118b086916e3651cb82dc0a3fb9fbf9436050562186e7df05751ecbf72c4e9",
+    "tests/test_learning_default_overrides_ui.py": "2a9e1cab1be864e3d05efca7c174ec40be5d369aac7826bc2a5705634b0f38e4",
+    "tests/test_learning_wd_setup_choice_ui.py": "53fb57def050c1b640ad430088c72659ec9ec531723f7a02251358e3615ea0dc",
+    "tests/test_learning_related_updates_ui.py": "8973c29f7e9b546637871327542fa0e06a8a92a937589f0ceaca08767ff7205b",
+    "tests/test_learning_distinct_history_ui.py": "50f5ad6d283d592456753b2fe7c6ae3c4c33b36d4a5d1a3143b071adcb6e96e5",
+    "tests/test_learning_duplicate_review_ui.py": "2893f2eed1bd23cb332c458ed1fb6aaeb9b15422e9988e0bed4565d07f7e780f",
+    "tests/test_learning_preflight_ui.py": "19e0b4513358aba97b64a3ec4b1c256be19ea54b1a7aadcc32314e169201181d",
+    "qt_app/ingest_page.py": "499d8a1284cd7e28211b5790d0ba2f38d64dc078263d403f6328f29bbc9ecf75",
+    "qt_app/duplicate_finder_dialog.py": "1f06a58e5b177dc9bf7788cfa1e0a969fd74c058690679e6d26ef7b5461f214e",
+    "core/duplicate_preflight.py": "a513f7e1aefc2b8ec96117d1ae56f7b5b44882579ee30173a8f18f7bea6d9dcb",
+    "core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "tests/test_duplicate_preflight_custody_ui.py": "201be4b932c517509f1b532f357b1e44655ba68bf2d7302ed2115011b94a03e9",
+    "tests/test_ingest_preflight_custody_ui.py": "f7392471b13858e0690e187d7eea06220383064531ea3a469647b2ac1737af5e",
+    "tests/test_duplicate_review_write_custody_ui.py": "9da6033edb6143b4f3312746103ec4687efb8d7b1f970d2bce3427f4a11fe413",
+    "tests/test_duplicate_preflight_ui.py": "40dee5b777d35f67cbe34d5e0eb27a1a3878d565ca880ff22a800b70115c4a1f",
+    "docs/LEARNING_DUPLICATE_PREFLIGHT_PLAN.md": "b6ada933f8ecc8dff8c6f1dc33245c60a740d95327ac73af3a455d34f69087e1",
+    "docs/LEARNING_INGEST_PREFLIGHT_CUSTODY_FIX.md": "8e3b6efc8d3d9791a94542c3f2e512adabfdeab1a9d6954b915271470c1fe65e",
+    ".tmp/lrn-full/g44b-scroll/capture.py": "658c00f2bb9f93b909a6e549c04e5633a0c98a7230dbc2167bd391f53267d10d"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G44B-integration.patch": "3ff7bfed032179c7269504ab6c9a09eb0cc609d42d5435be9e67313eccc55f0d"
+  },
+  "states": [
+    {
+      "name": "dark-help",
+      "capture_pins": {
+        ".tmp/lrn-full/g44b-scroll/run01/captures/dark-help/01.png": "f9eedcc0a6a082931b2ce36d1f7d93d439d45d169d3965c0794376804b332064",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/dark-help/02.png": "763d62a6f45a7758cac78cb2bafb573ec2e1fd9395768a95734338e7c7998c6f",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/dark-help/03.png": "f49226350af2a0f358d7944262222a71c6aa857a30a1b4c8839edba61ec1b8ea",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/dark-help/04.png": "30d57b103e358db4ef7a385d2390ac33bae4a11efc477ab77aee33348ab3d8eb"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand optional incoming-to-Dataset duplicate evidence before continuing or opening separate review.",
+        "terms": "Exact/visual candidate evidence;coverage unavailable differs from no matches;frozen currentness differs from cached badges.",
+        "next_action": "Read all five headings through keyboard paging,then use existing Close/Return controls.",
+        "consequences": "Guide never filters selected images or authorizes decision/recycle;notes and accepted results keep separate authority.",
+        "progress": "Stock scoped check and delayed local Help search activity;elapsed1s/unknown total,not preparation execution.",
+        "completion": "Same preflight state after reading;refused pending currentness action cleared without replay.",
+        "recovery": "Save/finish reading then deliberately retry;source recovery only.",
+        "primary_action": "Existing Start Preparation only for preparation;gallery Close;Help secondary.",
+        "action_placement": "Stock status/footer and HelpRole;exact guide/Library/Find/Return reused.",
+        "action_label_outcome": "Check Incoming Duplicates fits;purpose and coverage explained in guide.",
+        "action_reason": "Understand frozen scope before independent actions.",
+        "secondary_distinction": "Read-only Cancel Check differs from accepted nested write custody.",
+        "keyboard_scaling": "One owner F1 plus hidden nested fixture shortcut;Windows supported1080p,DPR2,SegoeUI10.",
+        "visual_clutter": "Fixed Topic/Find/Close/Return remain reachable. Library title/provenance leaves a short but scrollable viewport;existing shared layout finding retained."
+      },
+      "first_run_semantics": "Default-size source Help and Library reader from actual preflight constructor with automatic kickoff suppressed. Normal Ingest/modal entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Full guide scrolling is now reviewed only at source-component level.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Default-size source Help and Library reader from actual preflight constructor with automatic kickoff suppressed. Normal Ingest/modal entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Full guide scrolling is now reviewed only at source-component level."
+      ]
+    },
+    {
+      "name": "dark-library",
+      "capture_pins": {
+        ".tmp/lrn-full/g44b-scroll/run01/captures/dark-library/01.png": "be9d3397bd08a37acb9adf488b96e14c2b263d0cf14838f911933b04f7dbe8e3",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/dark-library/02.png": "d5b3f15def1fe45ff5f0db3d4b0b318e5ed24423809a22dcdc91f38b1537d1f2",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/dark-library/03.png": "9e8ece87006e53791501faf95fa5f417afcb62551260b7baef65193f5e649ad9",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/dark-library/04.png": "b88ef2283847b2cd294eb9e1ea3b34d2a56f13c15f7ecae79649f2a779f5bbf4",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/dark-library/05.png": "99c5fb6d46e0a6ccccb0ed45e926a636474657953671a3ef0ef19d03acc8c13f",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/dark-library/06.png": "a5bdb5cf4cdda60a4ae0d6f5efcc09c0ee5c6991f407cbb02ce85bf85c7b4172",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/dark-library/07.png": "f612dc9e5229911f550c0ce7ca22b54c487b32e824ee8dbc3e092f414523abd3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand optional incoming-to-Dataset duplicate evidence before continuing or opening separate review.",
+        "terms": "Exact/visual candidate evidence;coverage unavailable differs from no matches;frozen currentness differs from cached badges.",
+        "next_action": "Read all five headings through keyboard paging,then use existing Close/Return controls.",
+        "consequences": "Guide never filters selected images or authorizes decision/recycle;notes and accepted results keep separate authority.",
+        "progress": "Stock scoped check and delayed local Help search activity;elapsed1s/unknown total,not preparation execution.",
+        "completion": "Same preflight state after reading;refused pending currentness action cleared without replay.",
+        "recovery": "Save/finish reading then deliberately retry;source recovery only.",
+        "primary_action": "Existing Start Preparation only for preparation;gallery Close;Help secondary.",
+        "action_placement": "Stock status/footer and HelpRole;exact guide/Library/Find/Return reused.",
+        "action_label_outcome": "Check Incoming Duplicates fits;purpose and coverage explained in guide.",
+        "action_reason": "Understand frozen scope before independent actions.",
+        "secondary_distinction": "Read-only Cancel Check differs from accepted nested write custody.",
+        "keyboard_scaling": "One owner F1 plus hidden nested fixture shortcut;Windows supported1080p,DPR2,SegoeUI10.",
+        "visual_clutter": "Fixed Topic/Find/Close/Return remain reachable. Library title/provenance leaves a short but scrollable viewport;existing shared layout finding retained."
+      },
+      "first_run_semantics": "Default-size source Help and Library reader from actual preflight constructor with automatic kickoff suppressed. Normal Ingest/modal entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Full guide scrolling is now reviewed only at source-component level.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Default-size source Help and Library reader from actual preflight constructor with automatic kickoff suppressed. Normal Ingest/modal entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Full guide scrolling is now reviewed only at source-component level."
+      ]
+    },
+    {
+      "name": "light-help",
+      "capture_pins": {
+        ".tmp/lrn-full/g44b-scroll/run01/captures/light-help/01.png": "685ec30f33ab6d53259bedfdc09ed59de687b36174d583a0a8f52d296abebaec",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/light-help/02.png": "22d4d730ff0095fa77223410d2239f8574b4868ec3f6cf786fd8b3829aaf9c53",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/light-help/03.png": "3afba62b71db71c5438c1d89ed6d0da5593ac1b5a282dcddf68346bbb511296f",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/light-help/04.png": "f21ae27f61b0d2ccbc5d252973d5e487227fa9dd5c1da9c957d6f3b98e776cf7"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand optional incoming-to-Dataset duplicate evidence before continuing or opening separate review.",
+        "terms": "Exact/visual candidate evidence;coverage unavailable differs from no matches;frozen currentness differs from cached badges.",
+        "next_action": "Read all five headings through keyboard paging,then use existing Close/Return controls.",
+        "consequences": "Guide never filters selected images or authorizes decision/recycle;notes and accepted results keep separate authority.",
+        "progress": "Stock scoped check and delayed local Help search activity;elapsed1s/unknown total,not preparation execution.",
+        "completion": "Same preflight state after reading;refused pending currentness action cleared without replay.",
+        "recovery": "Save/finish reading then deliberately retry;source recovery only.",
+        "primary_action": "Existing Start Preparation only for preparation;gallery Close;Help secondary.",
+        "action_placement": "Stock status/footer and HelpRole;exact guide/Library/Find/Return reused.",
+        "action_label_outcome": "Check Incoming Duplicates fits;purpose and coverage explained in guide.",
+        "action_reason": "Understand frozen scope before independent actions.",
+        "secondary_distinction": "Read-only Cancel Check differs from accepted nested write custody.",
+        "keyboard_scaling": "One owner F1 plus hidden nested fixture shortcut;Windows supported1080p,DPR2,SegoeUI10.",
+        "visual_clutter": "Fixed Topic/Find/Close/Return remain reachable. Library title/provenance leaves a short but scrollable viewport;existing shared layout finding retained."
+      },
+      "first_run_semantics": "Default-size source Help and Library reader from actual preflight constructor with automatic kickoff suppressed. Normal Ingest/modal entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Full guide scrolling is now reviewed only at source-component level.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Default-size source Help and Library reader from actual preflight constructor with automatic kickoff suppressed. Normal Ingest/modal entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Full guide scrolling is now reviewed only at source-component level."
+      ]
+    },
+    {
+      "name": "light-library",
+      "capture_pins": {
+        ".tmp/lrn-full/g44b-scroll/run01/captures/light-library/01.png": "a6f026372b70f54e83ebd73b8726332065d69ea84324fa7e86a71caffeb4bb1c",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/light-library/02.png": "8f22bde470e9486ef2ce24359e8e06e4a58d0be54f2269b27f0639c17bbb371c",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/light-library/03.png": "a2771643c092fe18e83dfd7ff908f33dcbdc05df3f3691026e036819505bc5fc",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/light-library/04.png": "f4821ae93d68a1aba4839aacf79fbe81292a1131c71a8c8cf1cf5398e5f4bcdb",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/light-library/05.png": "8fc3322ac2a47cd92b860f4c5aeccfa82b63e0ee155dca44426c905e9bc5293b",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/light-library/06.png": "8cb2234f8b293eb1cee70fb7b712fd01c01d5328744f6c5dde79a781178b58ad",
+        ".tmp/lrn-full/g44b-scroll/run01/captures/light-library/07.png": "8bbaacf691dacb29fd078d54b15f33c89eea1cc56fb2ec7dfed50ee10bff0897"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand optional incoming-to-Dataset duplicate evidence before continuing or opening separate review.",
+        "terms": "Exact/visual candidate evidence;coverage unavailable differs from no matches;frozen currentness differs from cached badges.",
+        "next_action": "Read all five headings through keyboard paging,then use existing Close/Return controls.",
+        "consequences": "Guide never filters selected images or authorizes decision/recycle;notes and accepted results keep separate authority.",
+        "progress": "Stock scoped check and delayed local Help search activity;elapsed1s/unknown total,not preparation execution.",
+        "completion": "Same preflight state after reading;refused pending currentness action cleared without replay.",
+        "recovery": "Save/finish reading then deliberately retry;source recovery only.",
+        "primary_action": "Existing Start Preparation only for preparation;gallery Close;Help secondary.",
+        "action_placement": "Stock status/footer and HelpRole;exact guide/Library/Find/Return reused.",
+        "action_label_outcome": "Check Incoming Duplicates fits;purpose and coverage explained in guide.",
+        "action_reason": "Understand frozen scope before independent actions.",
+        "secondary_distinction": "Read-only Cancel Check differs from accepted nested write custody.",
+        "keyboard_scaling": "One owner F1 plus hidden nested fixture shortcut;Windows supported1080p,DPR2,SegoeUI10.",
+        "visual_clutter": "Fixed Topic/Find/Close/Return remain reachable. Library title/provenance leaves a short but scrollable viewport;existing shared layout finding retained."
+      },
+      "first_run_semantics": "Default-size source Help and Library reader from actual preflight constructor with automatic kickoff suppressed. Normal Ingest/modal entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Full guide scrolling is now reviewed only at source-component level.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Default-size source Help and Library reader from actual preflight constructor with automatic kickoff suppressed. Normal Ingest/modal entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Full guide scrolling is now reviewed only at source-component level."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "untested_states": [
+    "Default-size source Help and Library reader from actual preflight constructor with automatic kickoff suppressed. Normal Ingest/modal entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Full guide scrolling is now reviewed only at source-component level."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and22individual capture review;no novice study",
+    "finding": "All preflight guide content traversed and reviewed in dark/light default-size Help and Library readers. Source scroll criterion satisfied;whole journey remains partial.",
+    "report_pins": {
+      ".tmp/lrn-full/g44b-scroll/run01/RESULT.json": "eb22c1306e63d5dba1e62a6ddc82aa63055611d2e53556413c078a058befede7"
+    },
+    "reviewed_pins_sha256": "ae62b23fa7a280b02462ff3330394d303409243d39d094b99ff73bf3003b294f"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g44b-scroll/execution.json": "e388a895e799feadb9e35d5a3d9bcf6264e9846880cb6a8fc9da49ada5b6eba7"
+  },
+  "self_review": {
+    "boundary": "Evidence/document changes only;all prior application/test/corpus inputs unchanged. No application tests repeated without changed source.",
+    "reuse": "Existing QTextBrowser/Home/PageDown,Help/Library/Return;no custom rendering. Prior181source checks remain unchanged evidence,not new native/entry qualification.",
+    "coverage": "Monotone page steps overlap;union covers full scroll range;all15document blocks/five headings intersect captured viewports. Manual review inspected all22captures individually,not geometry alone.",
+    "continuity": "Return/Close leave preflight snapshot unchanged;all fixture managers drained;no user-data/reset/probe/Root/Reader access."
+  },
+  "incidental_findings": [
+    {
+      "state": "Default Library reader all pages",
+      "severity": "existing shared layout acceptance",
+      "finding": "Two-line topic title/provenance compresses body viewport,requiring seven keyboard pages rather than four in Help. All content remains reachable and readable with fixed Return/Close.",
+      "disposition": "Deduplicated existing shared Learning/UI-06 layout finding;not new role-specific defect or novice acceptance."
+    }
+  ],
+  "limits": "Default-size source Help and Library reader from actual preflight constructor with automatic kickoff suppressed. Normal Ingest/modal entry,actual user data,global/native/package/recovery/accessibility/independent novice acceptance remain unverified. Full guide scrolling is now reviewed only at source-component level. C3A/fixtures/G16/G31/privacy/release holds retained.",
+  "retained_runs": {
+    ".tmp/lrn-full/g44b-scroll/run01/frozen.json": "347f8d6d88734456fe5f167fcdd9b7cee53272f38fe1181bd8841b16e6106301",
+    ".tmp/lrn-full/g44b-scroll/run01/RESULT.json": "eb22c1306e63d5dba1e62a6ddc82aa63055611d2e53556413c078a058befede7"
+  },
+  "scroll_observations": [
+    {
+      "group": "dark-help",
+      "pages": [
+        {
+          "scroll": 0,
+          "maximum": 647,
+          "viewport_height": 282,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/dark-help/01.png"
+        },
+        {
+          "scroll": 282,
+          "maximum": 647,
+          "viewport_height": 282,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/dark-help/02.png"
+        },
+        {
+          "scroll": 564,
+          "maximum": 647,
+          "viewport_height": 282,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/dark-help/03.png"
+        },
+        {
+          "scroll": 647,
+          "maximum": 647,
+          "viewport_height": 282,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/dark-help/04.png"
+        }
+      ],
+      "blocks": 15,
+      "all_blocks_intersect_captured_viewports": true,
+      "headings": [
+        "Decide whether to check before continuing",
+        "Understand matches, coverage and currentness",
+        "Pause, resume or review deliberately",
+        "Keep reading and actions separate",
+        "Source scope"
+      ]
+    },
+    {
+      "group": "dark-library",
+      "pages": [
+        {
+          "scroll": 0,
+          "maximum": 785,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/dark-library/01.png"
+        },
+        {
+          "scroll": 144,
+          "maximum": 785,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/dark-library/02.png"
+        },
+        {
+          "scroll": 288,
+          "maximum": 785,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/dark-library/03.png"
+        },
+        {
+          "scroll": 432,
+          "maximum": 785,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/dark-library/04.png"
+        },
+        {
+          "scroll": 576,
+          "maximum": 785,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/dark-library/05.png"
+        },
+        {
+          "scroll": 720,
+          "maximum": 785,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/dark-library/06.png"
+        },
+        {
+          "scroll": 785,
+          "maximum": 785,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/dark-library/07.png"
+        }
+      ],
+      "blocks": 15,
+      "all_blocks_intersect_captured_viewports": true,
+      "headings": [
+        "Decide whether to check before continuing",
+        "Understand matches, coverage and currentness",
+        "Pause, resume or review deliberately",
+        "Keep reading and actions separate",
+        "Source scope"
+      ]
+    },
+    {
+      "group": "light-help",
+      "pages": [
+        {
+          "scroll": 0,
+          "maximum": 647,
+          "viewport_height": 282,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/light-help/01.png"
+        },
+        {
+          "scroll": 282,
+          "maximum": 647,
+          "viewport_height": 282,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/light-help/02.png"
+        },
+        {
+          "scroll": 564,
+          "maximum": 647,
+          "viewport_height": 282,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/light-help/03.png"
+        },
+        {
+          "scroll": 647,
+          "maximum": 647,
+          "viewport_height": 282,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/light-help/04.png"
+        }
+      ],
+      "blocks": 15,
+      "all_blocks_intersect_captured_viewports": true,
+      "headings": [
+        "Decide whether to check before continuing",
+        "Understand matches, coverage and currentness",
+        "Pause, resume or review deliberately",
+        "Keep reading and actions separate",
+        "Source scope"
+      ]
+    },
+    {
+      "group": "light-library",
+      "pages": [
+        {
+          "scroll": 0,
+          "maximum": 785,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/light-library/01.png"
+        },
+        {
+          "scroll": 144,
+          "maximum": 785,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/light-library/02.png"
+        },
+        {
+          "scroll": 288,
+          "maximum": 785,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/light-library/03.png"
+        },
+        {
+          "scroll": 432,
+          "maximum": 785,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/light-library/04.png"
+        },
+        {
+          "scroll": 576,
+          "maximum": 785,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/light-library/05.png"
+        },
+        {
+          "scroll": 720,
+          "maximum": 785,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/light-library/06.png"
+        },
+        {
+          "scroll": 785,
+          "maximum": 785,
+          "viewport_height": 144,
+          "capture": ".tmp/lrn-full/g44b-scroll/run01/captures/light-library/07.png"
+        }
+      ],
+      "blocks": 15,
+      "all_blocks_intersect_captured_viewports": true,
+      "headings": [
+        "Decide whether to check before continuing",
+        "Understand matches, coverage and currentness",
+        "Pause, resume or review deliberately",
+        "Keep reading and actions separate",
+        "Source scope"
+      ]
+    }
+  ]
+}

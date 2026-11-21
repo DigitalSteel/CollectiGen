@@ -1,0 +1,14 @@
+--- a/qt_app/generation_dialog.py
++++ b/qt_app/generation_dialog.py
+@@ -4397,7 +4397,10 @@
+                 self._apply_loaded_plan(*result)
+                 if import_copy:
+                     self._draft_path = result[1]
+-                    self.status.setText("Imported a local draft. The original request file was preserved.")
++                    message = "Imported a local draft. The original request file was preserved."
++                    if self.plan.source_identity and not self.runtime_allowed:
++                        message += " " + self.status.text()
++                    self.status.setText(message)
+ 
+             self._run("load", load, opened)
+     def _choose_recover_draft(self):

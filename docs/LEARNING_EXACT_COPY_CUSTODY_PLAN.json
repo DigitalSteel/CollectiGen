@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G67C2",
+  "base": "a87034abcd51dda075125a68a46c8bb20c3b8c02",
+  "phase": "Exact payload frozen before implementation",
+  "source_pins": {
+    "qt_app/model_selector_dialog.py": "ffe1af6a4efefb062b7d55b41d656e1963e2529f916513c89d7c07780dba918c",
+    "qt_app/model_resource_dialog.py": "fb1b47a20a5e1be60c661503618f63d0bbc82dcf0a2cecdae99f86ba64e71a29",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "core/model_workspace.py": "6dcfba2217f3730a0f377fb64682dcf1c9f354e38c712d8c231c7f530022b57d",
+    "core/model_resource_registry.py": "c5de7023bb45aa9cee458d4cd914a07446f08415d6f94bdc335d85ff1f38f2a9",
+    "tests/test_model_workspace_ui.py": "c480c6c84890bc73bede311d0e03775ec93ad68bfb736fa1f83a436ca1a1055a",
+    "tests/test_model_selector_ui.py": "9653d1e599dc2d268d08926648eb790e12b299ed442bb7a1583e97aca682e761",
+    "tests/test_learning_known_folders_admission_ui.py": "74f9194e50b9d53534b7947627242d67b64c330f502a45220e042212d9d26212",
+    "qt_app/model_workspace_dialog.py": "c312f390ebdacd781d4f20f82c7f8040445e279ff2412b9e1734bddb6923b1c1",
+    "tests/test_learning_exact_copy_admission_ui.py": "a99878f9d772f2a4a8385ab608a78b1e81c5fa57bdde596006fa57a06e69f68e"
+  },
+  "reuse": "Local retained-return record follows ModelResourceDialog._run/_finish;canonical services and worker remain unchanged.",
+  "payload": {
+    "bound_before_start": "phase,original owner/resource ID/registry token,attachment preview or selected preview path,explicit return flag/raw value,operation error,recovery outcome/token capture,terminal result,ack-attempted/validated/error,presentation error",
+    "preview": "Validate ExactLocationPreview and ResourceInspection identity/token/path against captured intent;never enable Add automatically on cancelled/failed delivery,even if preview returned.",
+    "attach": "Validate returned resource ID against original preview/resource;data-only attached acknowledgement precedes accept/Close. Returned ID may be duplicate no-op,not proof of new publication. Consume preview and hold replay after returned effect.",
+    "recover": "Capture recover() outcome immediately,then snapshot token/error separately. Valid outcomes nothing_pending/committed/unchanged describe reconciliation only. Outcome without usable token is retained uncertainty and cannot be rerun here.",
+    "ownership": "Only original current task retires;attempt acknowledgement once before UI and recheck owner/child/task after it. Invalid/replaced Qt owner gets no presentation or callback;raw original task record remains.",
+    "replay": "Returned/invalid/uncertain attachment or recovery blocks chooser/apply/direct replacement. Known ResourceRecoveryRequired may retain explicit canonical Recover Registry branch;never automatically repeat original operation.",
+    "presentation": "Keep terminal status,effect receipt and navigation separate. Cancel/failed after valid return still acknowledges data but does not autoaccept;Back refreshes via unchanged parent handlers. Callback/veto errors retain evidence and hold. Remove false no-location-added assertion from mutation uncertainty.",
+    "reading": "Actual stock reading integration remains C3;C2 tests presentation veto/exception over memory actors only,not fake reading qualification."
+  },
+  "checks": "New phase-specific memory callable returns,post-return Cancel/failure,invalid payload,partial recovery,error/conflict/reentrant/owner/lifetime/presentation veto and parent-return cases;affected C1 cases. No actual model service callable. Focused returned/held dark-light source captures.",
+  "review": "One supported Astra/high read-only consultation confirmed two capture points for recovery,ack-before-presentation,explicit falsey return detection,stale/invalid-owner guards and unsafe no-write wording. Primary owns implementation and verification.",
+  "product_fit": "Retain completed location/reconciliation facts without replaying writes or losing caller context.",
+  "next": "Implement this local custody boundary,then focused actor checks and source review."
+}

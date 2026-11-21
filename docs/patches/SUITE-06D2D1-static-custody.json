@@ -1,0 +1,214 @@
+{
+  "id": "SUITE-06D2D1",
+  "phase": "Done: actual archive static custody only",
+  "private_base": "cf5e7cd1b8d231ef1dedbe7b2eec40c19a1555d0",
+  "accepted_public": "ae0950ea0393fc71ef4498682f1f9422fa6289b1",
+  "authority": "Human: Allow these downloads and static checks; two exact archives plus root checksum sidecar only",
+  "custody_target": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d1-archive-custody-20261026-1",
+  "acquired": {
+    "reader": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d1-archive-custody-20261026-1\\reader\\TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip",
+      "bytes": 45908104,
+      "sha256": "84293ad7d04c7354dd8e180296db5564815f0e34b32c2c29d9bfb04beee1815b"
+    },
+    "root": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d1-archive-custody-20261026-1\\root\\TagEncyclopedia-a.0.2.2-windows-x64.zip",
+      "bytes": 45775990,
+      "sha256": "d92b98ec283d67e9e0a88a276fbe0979a01689b1839bbadbccab7b62dff2a1e4"
+    }
+  },
+  "root_sidecar_sha256": "e19c1115f138fa6150fe722991dc1e2b829c550c47d27ec55944d8dca792585d",
+  "static": {
+    "reader": {
+      "status": "STATIC_INTEGRITY_VERIFIED",
+      "details": {
+        "version": "0.3.1-alpha.1",
+        "inventory_sha256": "4853c40b805766670acc81a190a9001bc9f7d92d62c3402405821881bb6b6e8a",
+        "inventory_members": 207,
+        "observed_image_relative_path": "TagEncyclopedia/TagEncyclopedia.exe",
+        "native_launch_binding_qualified": false
+      },
+      "image": {
+        "path": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d1-archive-custody-20261026-1\\reader-extracted\\TagEncyclopedia\\TagEncyclopedia.exe",
+        "bytes": 8833751,
+        "sha256": "5510bc0e3c93d56d22e92c60e31bd182ec4e209fbc59d5c91ef9a6a4a17b37a5",
+        "machine": "AMD64",
+        "loaded_or_executed": false
+      },
+      "inventory_name": "BOOTSTRAP_INVENTORY.json",
+      "files": 208,
+      "extraction": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d1-archive-custody-20261026-1\\reader-extracted",
+      "execution_qualified": false,
+      "pair_qualified": false
+    },
+    "root": {
+      "status": "STATIC_INTEGRITY_VERIFIED",
+      "details": {
+        "version": "0.2.2-alpha.1",
+        "channel": "beta",
+        "basename": "TagEncyclopedia-a.0.2.2-windows-x64.zip",
+        "key_id": "tag-manager-release-2026",
+        "manifest_sha256": "9ca52ed2ff2142ea641b8b025432ce681197fa95adb0b1133a7ab44cc75f3f5c",
+        "signature_sha256": "c7507becc48288125f85a5b14b82578ce905445ee3581f7019dae62bdbf89c0a",
+        "trust_sha256": "ef58994610d2684cbfbb97ddb29b171d27e4d76aa51339a11a0964367a97b826",
+        "archive_sha256": "d92b98ec283d67e9e0a88a276fbe0979a01689b1839bbadbccab7b62dff2a1e4",
+        "sidecar_sha256": "e19c1115f138fa6150fe722991dc1e2b829c550c47d27ec55944d8dca792585d",
+        "inventory_sha256": "e237339381a2b74fe3ba6fa3f1d0d2ff15df34a809775467eac0050e57d4a2d3",
+        "extracted_directory": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d1-archive-custody-20261026-1\\root-extracted",
+        "member_count": 201,
+        "execution_qualified": false
+      },
+      "image": {
+        "path": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d1-archive-custody-20261026-1\\root-extracted\\TagEncyclopedia.exe",
+        "bytes": 8733946,
+        "sha256": "b513bf91197505545da77b0af1a4a211d2a8f73c7b0c01096e620547a1e4c32f",
+        "machine": "AMD64",
+        "loaded_or_executed": false
+      },
+      "inventory_name": "BOOTSTRAP_INVENTORY.json",
+      "files": 201,
+      "extraction": "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d1-archive-custody-20261026-1\\root-extracted",
+      "execution_qualified": false,
+      "pair_qualified": false
+    }
+  },
+  "checks": {
+    "root-refusals": {
+      "tests": 44,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "staging-refusals": {
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "scoped_recovery": {
+    "download_refusals": {
+      "cancel_no_cache_admission": {
+        "refused": true,
+        "reason": "cancelled_before_cache_admission"
+      },
+      "hash_no_cache_admission": {
+        "refused": true,
+        "reason": "download_integrity"
+      }
+    },
+    "synthetic_owned_cleanup": true,
+    "sibling_preserved": true,
+    "unowned_and_wrong_target_refused": true,
+    "archives_and_all_extracted_file_pins_unchanged": true,
+    "executed_binaries": false,
+    "activated_or_installed_real_artifacts": false
+  },
+  "evidence_dir": ".tmp/suite06d2d1-static-20261026",
+  "evidence_files": {
+    "CURRENT_METADATA.json": {
+      "sha256": "eb207e4d020a80a2ff436d2087f497bded80607d2bdfe3f68d0950c4b6c5f852",
+      "bytes": 2341
+    },
+    "ACQUISITION.json": {
+      "sha256": "0928a4e21795985e7dc3edb815c9e79ea0dd0a23c2c2bca87e036e00a746d146",
+      "bytes": 545
+    },
+    "AUTHORITY.json": {
+      "sha256": "367b3dab7b99fb7e7ee3ed9e366e4652705674f21afd64c37028758bb79d96b7",
+      "bytes": 232
+    },
+    "STATIC.json": {
+      "sha256": "758aaaf0d0d1c7ac1924d9ab3fb17003034a30aaf97d216586389d53504c5e28",
+      "bytes": 2529
+    },
+    "root-STATIC.json": {
+      "sha256": "f382d5aa769a5e73022a36d5fce72324d6f0ed18181ddc292d40976c9a3c6f8f",
+      "bytes": 1495
+    },
+    "reader-STATIC.json": {
+      "sha256": "83bb064c9df8d4e2ce3054b553255084e50d0fb5c63da658d680c020459b8960",
+      "bytes": 907
+    },
+    "root-FILES.json": {
+      "sha256": "cf69c70e3b0fe8a9d3a00dc2d2767b0fd6fcd49bf848d4c08b2ea8623fef9960",
+      "bytes": 32911
+    },
+    "reader-FILES.json": {
+      "sha256": "610288bc03e993c03fe756a26f453d5d2194d17a63f32ba3d6132f40e2678478",
+      "bytes": 37254
+    },
+    "RECOVERY.json": {
+      "sha256": "da42b8da4644451c46b8731a41fbfa5543a99d7f6df4c70269cdadec3b31d102",
+      "bytes": 494
+    },
+    "root-refusals.xml": {
+      "sha256": "217ff2fc026484964cdf816b31a2eea9044d8d27335b2509df57d7c06210f88a",
+      "bytes": 7584
+    },
+    "staging-refusals.xml": {
+      "sha256": "652b5335b3b6402204369f5374bbaa6584f36013553c0fbb48734dc9d241d20e",
+      "bytes": 3866
+    },
+    "root-refusals.log": {
+      "sha256": "14418b9da0e1d5447b70a9430af1f93f6db3f787103ba15a18aef695d5fea442",
+      "bytes": 196
+    },
+    "staging-refusals.log": {
+      "sha256": "cd9219614402bf66c9837ea1a56a19ad70e15cbff83cfbfe4020360192854752",
+      "bytes": 199
+    },
+    "acquire.py": {
+      "sha256": "3c49f137f4bf084baa0f740b137bebf6c003e477e2947f17bbd1a46be54ef91d",
+      "bytes": 5347
+    },
+    "static.py": {
+      "sha256": "835321f436567735f45d256f8db505e78eb5fdb19041208956c638f7fd9c8699",
+      "bytes": 3985
+    },
+    "recovery.py": {
+      "sha256": "4ccf3a3ebc3cd8edd292a7ba06ba4f169264fa633006c92cf13184c39682bc50",
+      "bytes": 2974
+    },
+    "recover-owned.ps1": {
+      "sha256": "8dbd5a55ffe8d91d1d2422f72b992627cac62980321b1203e45c2078ec8552b0",
+      "bytes": 1292
+    },
+    "static.py.first": {
+      "sha256": "6691c43f12f5d9e023f6dff8567bc7dcfd3b88b27d87d69f0545c84123055358",
+      "bytes": 3557
+    },
+    "static.log.first": {
+      "sha256": "1ccb2b6aad91cf8fb356ce800daa6b25c2975ce662f4968a8dba4146bc17e13c",
+      "bytes": 559
+    },
+    "reader-STATIC.json.first": {
+      "sha256": "23f2294612226df49cb59a71676313a934051d5a7f70390d29dfef0f03951202",
+      "bytes": 188
+    },
+    "static.py.layout-hold": {
+      "sha256": "3cafd443a7ca2985da44c6ff88181a3ef2a18e0567438b012fe7245d801cbc31",
+      "bytes": 3732
+    },
+    "reader-STATIC.json.layout-hold": {
+      "sha256": "684f054f7c865eb66d0ef271ed4edcb1844fb9806165deb5bc3bdf6abfd46431",
+      "bytes": 304
+    },
+    "reader-readback.log": {
+      "sha256": "6417c6aa6f2e35d0fdb86f93b11d110b38b25d58504dc6e449f1fdaac041197f",
+      "bytes": 162
+    }
+  },
+  "retained_failures": [
+    "Initial task wrapper addressed nonexistent VerifiedComponentRelease.artifacts; corrected to stock singular artifact without changing source owner.",
+    "Next task wrapper assumed TagEncyclopediaReader.exe. Signed inventory actually contains TagEncyclopedia/TagEncyclopedia.exe; static readback resumed on retained extraction and measured exact image. No binary renamed or executed."
+  ],
+  "limits": [
+    "Real archives passed static verification and all extracted file pins match; no native process, product startup/Close, install/activation, catalog access, data write, signing or rollback trial occurred.",
+    "44 root and 22 selected staging cases are independent inert synthetic checks, not native qualification or proof that this historical pair supports schema7. Counts are not a combined product gate.",
+    "Reader observed image relative layout differs from guessed filename; native launch/profile binding and synthetic containment remain unqualified.",
+    "Usable rollback pair remains NOT_ADMITTED; old Manager exclusions and twelve-family schema7 coverage gap remain.",
+    "Fourteen final source pins and production profile/native/package gates remain separate. No public source patch or push."
+  ],
+  "next": "SUITE-06D2D2 Evaluate: read-only original-entry/profile containment first; hold before any native launch until exact synthetic-only paths and applicable execution scope are established."
+}

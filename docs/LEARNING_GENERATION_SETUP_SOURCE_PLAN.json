@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G73",
+  "parent": "LRN-01G",
+  "phase": "Bounded Plan complete",
+  "source_base_commit": "dfbf36011794f9f092eb963fe75a15da7902a963",
+  "selection": "Retained queue after Saved Generation Work:GenerationSetupSourceDialog. Class and existing tests clean;main-window caller is reference-only. Earlier RunAI/merge/Character editor dirty ownership and all holds remain. No fresh census or C3A trial.",
+  "facts": [
+    "Original source picker is QDialog without exact Help. A callable identity source is lazy:manual route never reads it. Character/Outfit suggestions are later reviewed in separate setup owners.",
+    "Changing source can synchronously call supplied identity source and rebuild rows. Keep current picker decision if reading refuses;retain returned source fact before late reading or destroyed presentation.",
+    "Main-window caller constructs a fresh picker,checks Accepted,and separately reloads chosen canonical identities before owner suggestions. Preserve that caller and its reload."
+  ],
+  "reuse": "BoundedSearchableComboBox,ContextHelpButton,canonical close_learning_libraries and original caller reload. No custom catalog,chooser,job queue or automatic retry.",
+  "children": {
+    "LRN-01G73A": {
+      "phase": "Bounded source Implement/Evaluate complete;full workflow incomplete",
+      "owned": "One source picker:exact Help,stock reading settlement before optional provider/rebuild and all completion;retain synchronous provider return before late reading/presentation;one final validated choice. No worker/writer/provider implementation changes.",
+      "criteria": [
+        "One exact role Help/F1/context/article;manual/Character/Outfit purpose,missing identity,review/save/generation boundaries and private notes explained.",
+        "Reading refusal precedes lazy provider/rebuild;restore prior source choice without touching its identity rows. Same provider return retained before late refusal or Qt destruction. No automatic replay.",
+        "Continue requires manual or current exact known identity. All accept/reject/done/close routes settle reading and recheck live context/readiness;one accepted tuple freezes outward kind,identity and exact source object.",
+        "Keep manual usable without identity store and original known read-failure behavior;preserve stock bounded alias search. No real source read,identity operation,save or native trial in tests.",
+        "Use current original picker with explicit metadata;record actual focused captures and isolated reading-note behavior. Preserve prior88topics/81contexts and historical fixture."
+      ],
+      "new_guide": {
+        "context": "generation-setup-source",
+        "topic_id": "learning:generation-setup-source",
+        "body": "## Start with your goal\n\nA Generation Setup is a reusable set of choices for a later image draft. This first dialog chooses where to start; it does not save the setup or generate an image.\n\n- **Write a setup manually** starts without an image source or known identity. Add your own prompts, LoRAs, models and settings in the next editor. This route remains available when Character or Outfit choices cannot be read.\n- **Suggest from a Character** starts a separate review for one known Character.\n- **Suggest from an Outfit** starts a separate review for one known Outfit.\n\nHere, source means the starting route for the setup. It is not a Character Source such as a fictional world, an image folder, or permission to read an account or model provider.\n\n## Choose an exact known identity\n\nThe optional Character and Outfit routes read their existing local identity choices only when selected. Type part of a name or supported alternate name to find a choice in the bounded list, then select the exact identity. Unsupported free text does not create an identity. Continue stays unavailable until that route has a current known choice.\n\nFor example, choose a known Character to review suggestions for a portrait setup, or choose Manual to write a landscape setup without adding any Character. If no identity of that type exists, add it separately in Tag Encyclopedia and reopen this choice, or use Manual. If the identity source is unavailable, the manual route still works; this dialog does not repair, restore or reset the store.\n\n## Continue into a separate review\n\nContinue hands the chosen route and identity to the next editor. The caller checks the current identity again before opening an identity-based review. A changed or unavailable identity needs a fresh choice; a remembered row is not proof of freshness.\n\nLater suggestions may use saved tags, descriptions or images associated with that identity. Image-wide details are suggestions, not confirmed Character or Outfit traits. Review their evidence and your authored choices in that separate workflow before saving a reusable setup. Saving the setup, applying choices to an image draft, choosing current resources and starting generation remain separate decisions. Cancel here closes only this first choice; it does not undo previously saved work elsewhere.\n\n## Keep reading separate from your choice\n\nHelp, the offline Learning Library and article Find/Return explain this same starting decision. **Save Note** saves a private reading note, not a Generation Setup or identity. If reading refuses to close, the picker keeps its prior source choice. Settle the note or reading task, then deliberately choose the source or Continue again. No action is queued or retried automatically.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-31. Focused checks use explicit synthetic identities and memory providers; actual catalog reads, image suggestions, setup saves/application, original full entry, native and packaged execution, full accessibility and independent novice acceptance remain unqualified. Reading guidance changes no Image Knowledge, System Knowledge, canonical Character or Outfit identity, saved setup or automation rule.\n"
+      },
+      "evaluation": "48distinct latest passing cases and26current reviewed captures. Manual and optional identity routes,source return/readiness/result guards,exact Help/F1/Library/full article/Find/Return and isolated note-save. Original combined visual actor reached all reading states but failed at a premature popup click;kept those phases and reran focused current selection/fallback paths with settled layout. No green whole combined Root journey is claimed. Original full application/catalog/suggestions/save/application/native/package/novice remain unqualified."
+    }
+  },
+  "product_fit": "Explain the first reusable setup decision without turning optional identity/image suggestions into confirmed traits,save permission or execution authority.",
+  "boundaries": "C3A blocked;retained fixtures,G16/G31/S,Local Only,composition/native/release holds unchanged. No real catalog/provider/image/save/reset/private/native operation,Root/Reader trial,deploy/export/push/CI/version claim;full LRN incomplete."
+}

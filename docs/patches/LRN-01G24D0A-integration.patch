@@ -1,0 +1,349 @@
+--- a/core/projection_rule_repair.py
++++ b/core/projection_rule_repair.py
+@@ -66,0 +67,15 @@
++
++
++@dataclass(frozen=True)
++class _RepairAuthority:
++    path: str
++    source: bytes
++    payload: str
++
++
++@dataclass(frozen=True)
++class ProjectionRuleRepairReview:
++    """Detached reviewed proof; candidate IDs alone are not write authority."""
++
++    candidates: tuple[ProjectionRuleRepairCandidate, ...]
++    authorities: tuple[_RepairAuthority, ...]
+@@ -195 +210,42 @@
+-    def apply(self, selected_ids) -> str:
++    def _review_authorities(self) -> tuple[_RepairAuthority, ...]:
++        # Reuse the repository's default guard and the stores' loaded-byte
++        # contract, including proof-only stores which this repair won't save.
++        self.repository._assert_defaults_current()
++        authorities = []
++        for store in (self.repository.defaults, self.repository.user, self.knowledge):
++            error = getattr(store, "_source_error", "")
++            if error:
++                raise RuntimeError(error)
++            try:
++                source = store.path.read_bytes()
++                decoded = json.loads(source.decode("utf-8"))
++            except (OSError, UnicodeDecodeError, ValueError) as exc:
++                raise RuntimeError(
++                    "Rules or supporting knowledge are unavailable or invalid. "
++                    "Restore access, then reload and review the current rules."
++                ) from exc
++            if not isinstance(decoded, dict):
++                raise RuntimeError(
++                    "Rules or supporting knowledge are invalid. "
++                    "Reload and review the current rules before retrying."
++                )
++            if source != getattr(store, "_loaded_bytes", None):
++                raise RuntimeError(
++                    "Rules or supporting knowledge changed after this action opened. "
++                    "Reload and review the current rules before retrying."
++                )
++            authorities.append(_RepairAuthority(
++                path=str(store.path.resolve()),
++                source=source,
++                payload=json.dumps(store._payload(), sort_keys=True, ensure_ascii=False),
++            ))
++        return tuple(authorities)
++
++    def review(self) -> ProjectionRuleRepairReview:
++        before = self._review_authorities()
++        candidates = self.candidates()
++        if before != self._review_authorities():
++            raise RuntimeError("Rules changed during review. Reopen and review the current rules.")
++        return ProjectionRuleRepairReview(candidates, before)
++
++    def apply(self, selected_ids, *, review: ProjectionRuleRepairReview) -> str:
+@@ -198,0 +255,8 @@
++        if (
++            not isinstance(review, ProjectionRuleRepairReview)
++            or review.authorities != self._review_authorities()
++        ):
++            raise RuntimeError(
++                "Rules or supporting knowledge changed after this review opened. "
++                "Reopen the repair and review the current rules."
++            )
+@@ -200 +264,6 @@
+-        missing = [candidate_id for candidate_id in selected_ids if candidate_id not in current]
++        reviewed = {candidate.id: candidate for candidate in review.candidates}
++        missing = [
++            candidate_id for candidate_id in selected_ids
++            if candidate_id not in current or candidate_id not in reviewed
++            or current[candidate_id] != reviewed[candidate_id]
++        ]
+@@ -427,0 +497 @@
++    "ProjectionRuleRepairReview",
+--- a/qt_app/automation_page.py
++++ b/qt_app/automation_page.py
+@@ -4820 +4820,5 @@
+-        candidates=self.projection_repairs.candidates()
++        try:review=self.projection_repairs.review()
++        except Exception as exc:
++            QMessageBox.critical(self,"Related rules could not be reviewed",str(exc))
++            return
++        candidates=review.candidates
+@@ -4831 +4835 @@
+-        try:self.projection_repairs.apply(selected)
++        try:self.projection_repairs.apply(selected,review=review)
+--- a/tests/test_projection_rule_repair.py
++++ b/tests/test_projection_rule_repair.py
+@@ -263 +263,2 @@
+-    candidates = service.candidates()
++    review = service.review()
++    candidates = review.candidates
+@@ -279 +280 @@
+-    operation_id = service.apply((candidate.id,))
++    operation_id = service.apply((candidate.id,), review=review)
+@@ -307,0 +309 @@
++    review = service.review()
+@@ -309,4 +311,4 @@
+-        item for item in service.candidates() if item.storage == "system"
+-    )
+-
+-    service.apply((candidate.id,))
++        item for item in review.candidates if item.storage == "system"
++    )
++
++    service.apply((candidate.id,), review=review)
+@@ -335 +337,2 @@
+-    candidate = service.candidates()[0]
++    review = service.review()
++    candidate = review.candidates[0]
+@@ -345 +348 @@
+-        service.apply((candidate.id,))
++        service.apply((candidate.id,), review=review)
+@@ -347,0 +351,134 @@
++    assert service.journal.latest(kind=REPAIR_KIND) is None
++
++
++@pytest.mark.parametrize("case", (
++    "default_removed", "proof_only_user_removed", "proof_only_knowledge_removed",
++    "refreshed_default_same_id", "memory_defaults", "memory_user", "memory_knowledge",
++))
++def test_repair_binds_reviewed_supporting_authority(tmp_path, case):
++    service, repository, knowledge, user, kp = _repair_service(
++        tmp_path, include_system=case == "proof_only_user_removed"
++    )
++    defaults = repository.defaults.path
++    if case != "proof_only_user_removed":
++        payload = json.loads(user.read_text(encoding="utf-8"))
++        payload["merge_rules"] = payload["merge_rules"][1:]
++        user.write_text(json.dumps(payload), encoding="utf-8")
++        if case == "proof_only_knowledge_removed":
++            basis = _base_color_rule()
++            knowledge.merge_rules["support"] = MergeRule(
++                "support", basis["remove"], basis["replace"], require_review=False,
++                extras={"intent": TRAINING_PROJECTION},
++            )
++            knowledge.save()
++        else:
++            payload = json.loads(defaults.read_text(encoding="utf-8"))
++            payload["merge_rules"] = [_base_color_rule()]
++            defaults.write_text(json.dumps(payload), encoding="utf-8")
++        repository.load()
++    review = service.review()
++    target = next(c for c in review.candidates if c.storage == (
++        "system" if case == "proof_only_user_removed" else "automation"
++    ))
++    if case == "proof_only_user_removed":
++        payload = json.loads(user.read_text(encoding="utf-8"))
++        payload["merge_rules"] = payload["merge_rules"][1:]
++        user.write_text(json.dumps(payload), encoding="utf-8")
++    elif case == "proof_only_knowledge_removed":
++        payload = json.loads(kp.read_text(encoding="utf-8"))
++        payload["merge_rules"] = []
++        kp.write_text(json.dumps(payload), encoding="utf-8")
++    elif case.startswith("memory_"):
++        if case == "memory_defaults":
++            repository.defaults.data["merge_rules"] = []
++        elif case == "memory_user":
++            repository.user.data["variables"]["color"] = ["green"]
++        else:
++            knowledge._payload_extras["unsaved_change"] = True
++    else:
++        payload = json.loads(defaults.read_text(encoding="utf-8"))
++        payload["merge_rules"] = [] if case == "default_removed" else [{
++            **_base_color_rule(), "remove": ["striped thighhighs", "{color} thighhighs"],
++        }]
++        defaults.write_text(json.dumps(payload), encoding="utf-8")
++        if case == "refreshed_default_same_id":
++            repository.load()
++            new = next(c for c in service.candidates() if c.id == target.id)
++            assert new.after_sources != target.after_sources
++    before = {p: p.read_bytes() for p in (defaults, user, kp)}
++    with pytest.raises(RuntimeError, match="review"):
++        service.apply((target.id,), review=review)
++    assert all(p.read_bytes() == raw for p, raw in before.items())
++    assert service.journal.latest(kind=REPAIR_KIND) is None
++
++
++@pytest.mark.parametrize("authority", ("defaults", "user", "knowledge"))
++@pytest.mark.parametrize("damage", ("missing", "invalid", "unavailable"))
++def test_repair_refuses_missing_invalid_unavailable_authority(tmp_path, monkeypatch, authority, damage):
++    from pathlib import Path
++
++    service, repository, knowledge, user, kp = _repair_service(tmp_path)
++    review = service.review()
++    p = {"defaults": repository.defaults.path, "user": user, "knowledge": kp}[authority]
++    read_bytes = Path.read_bytes
++    if damage == "missing":
++        p.unlink()
++    elif damage == "invalid":
++        p.write_text("[broken", encoding="utf-8")
++    else:
++        def unavailable(path):
++            if path == p:
++                raise PermissionError("Synthetic unavailable authority")
++            return read_bytes(path)
++        monkeypatch.setattr(Path, "read_bytes", unavailable)
++    before = {v: read_bytes(v) if v.exists() else None for v in (repository.defaults.path, user, kp)}
++    with pytest.raises(RuntimeError):
++        service.apply((review.candidates[0].id,), review=review)
++    assert all((read_bytes(v) if v.exists() else None) == raw for v, raw in before.items())
++    assert service.journal.latest(kind=REPAIR_KIND) is None
++
++
++def test_repair_requires_review_and_refuses_foreign_selection(tmp_path):
++    service, _repo, _knowledge, user, kp = _repair_service(tmp_path)
++    review = service.review()
++    before = (user.read_bytes(), kp.read_bytes())
++    with pytest.raises(TypeError):
++        service.apply((review.candidates[0].id,))
++    with pytest.raises(RuntimeError):
++        service.apply((review.candidates[0].id,), review=None)
++    with pytest.raises(RuntimeError):
++        service.apply(("not-reviewed",), review=review)
++    with pytest.raises(ValueError):
++        service.apply((), review=review)
++    assert (user.read_bytes(), kp.read_bytes()) == before
++    assert service.journal.latest(kind=REPAIR_KIND) is None
++
++
++def test_review_rejects_already_stale_authority(tmp_path):
++    service, repo, _knowledge, _user, _kp = _repair_service(tmp_path)
++    repo.defaults.path.write_text("{}", encoding="utf-8")
++    with pytest.raises(RuntimeError, match="review"):
++        service.review()
++
++
++@pytest.mark.parametrize("payload", ("[broken", '{"schema_version":999}'))
++def test_review_refuses_invalid_loaded_user_source(tmp_path, payload):
++    service, repo, _knowledge, user, _kp = _repair_service(tmp_path)
++    user.write_text(payload, encoding="utf-8")
++    repo.load()
++    with pytest.raises(RuntimeError):
++        service.review()
++    assert user.read_text(encoding="utf-8") == payload
++
++
++def test_reviewed_two_store_repair_preserves_undo_and_rollback(tmp_path, monkeypatch):
++    service, _repo, knowledge, user, kp = _repair_service(tmp_path, include_system=True)
++    before = {p: p.read_bytes() for p in (user, kp)}
++    review = service.review()
++    with monkeypatch.context() as m:
++        def fail(**kwargs):
++            raise OSError("Synthetic second-store save failure")
++        m.setattr(knowledge, "save_verified", fail)
++        with pytest.raises(OSError, match="second-store"):
++            service.apply([c.id for c in review.candidates], review=review)
++    assert all(p.read_bytes() == raw for p, raw in before.items())
+@@ -348,0 +486,93 @@
++    review = service.review()
++    service.apply([c.id for c in review.candidates], review=review)
++    assert service.journal.latest(kind=REPAIR_KIND).status == "complete"
++    assert list((user.parent / "backups" / "projection-rule-repair").iterdir())
++    service.undo_last()
++    assert all(json.loads(p.read_bytes()) == json.loads(raw) for p, raw in before.items())
++
++
++@pytest.mark.parametrize("outcome", ("accept", "cancel", "stale", "invalid_review"))
++def test_parent_hands_off_original_review_and_reports_refusal(monkeypatch, tmp_path, outcome):
++    import os
++    from pathlib import Path
++    from types import SimpleNamespace
++    from PySide6.QtCore import QTimer, Qt, Signal
++    from PySide6.QtTest import QTest
++    from PySide6.QtWidgets import QApplication, QPushButton, QWidget
++    import qt_app.automation_page as module
++
++    monkeypatch.setenv("QT_QPA_PLATFORM", "offscreen")
++    app = QApplication.instance() or QApplication([])
++    service, repo, _knowledge, user, kp = _repair_service(tmp_path, include_system=True)
++    before = (user.read_bytes(), kp.read_bytes())
++    if outcome == "invalid_review":
++        user.write_text("[broken", encoding="utf-8")
++        before = (user.read_bytes(), kp.read_bytes())
++    class HarnessPage(QWidget):
++        # Exercise the real parent handler without starting unrelated page jobs.
++        knowledge_changed = Signal()
++        review_projection_rule_repairs = module.AutomationPage.review_projection_rule_repairs
++    page = HarnessPage()
++    page.projection_repairs = service
++    messages, events, statuses = [], [], []
++    page.state = SimpleNamespace(events=SimpleNamespace(publish=events.append))
++    page.header = SimpleNamespace(set_status=statuses.append)
++    page.refresh = lambda: None
++    def capture(widget, state):
++        root = os.environ.get("REPAIR_REVIEW_CAPTURE_DIR")
++        if not root:
++            return
++        path = Path(root) / (outcome + "_" + state + ".png")
++        path.parent.mkdir(parents=True, exist_ok=True)
++        assert not path.exists()
++        app.processEvents()
++        assert widget.grab().save(str(path))
++    def critical(parent, title, text):
++        messages.append((title, text))
++        if os.environ.get("REPAIR_REVIEW_CAPTURE_DIR"):
++            box = module.QMessageBox(module.QMessageBox.Critical, title, text, parent=parent)
++            box.show(); capture(box, "error"); box.close(); box.deleteLater()
++    monkeypatch.setattr(module.QMessageBox, "critical", critical)
++    actual = module.ProjectionRuleRepairDialog
++    reviewed = []
++    class ReviewDialog(actual):
++        def exec(self):
++            reviewed.append(self.candidates)
++            # Keep System Knowledge unchecked; selection is a separate authority.
++            for i in range(self.rules.topLevelItemCount()):
++                row = self.rules.topLevelItem(i)
++                if str(row.data(0, Qt.UserRole)).startswith("system:"):
++                    row.setCheckState(0, Qt.Unchecked)
++            def choose():
++                capture(self, "review")
++                if outcome == "stale":
++                    payload = json.loads(user.read_text(encoding="utf-8"))
++                    payload["external_change"] = True
++                    user.write_text(json.dumps(payload), encoding="utf-8")
++                text = "Cancel" if outcome == "cancel" else "Repair Checked Rules"
++                button = next(b for b in self.findChildren(QPushButton) if b.text() == text)
++                QTest.mouseClick(button, Qt.LeftButton)
++            QTimer.singleShot(0, choose)
++            return super().exec()
++    monkeypatch.setattr(module, "ProjectionRuleRepairDialog", ReviewDialog)
++    button = QPushButton("Review Related Rule Repairs…", page)
++    button.clicked.connect(page.review_projection_rule_repairs)
++    page.show(); app.processEvents()
++    try:
++        QTest.mouseClick(button, Qt.LeftButton)
++        app.processEvents()
++        if outcome == "accept":
++            assert reviewed and not messages
++            assert service.journal.latest(kind=REPAIR_KIND).status == "complete"
++            assert user.read_bytes() != before[0] and kp.read_bytes() == before[1]
++            assert events == ["knowledge_changed"] and statuses
++        else:
++            assert service.journal.latest(kind=REPAIR_KIND) is None
++            assert kp.read_bytes() == before[1] and not events and not statuses
++            if outcome == "stale":
++                assert messages and json.loads(user.read_bytes())["external_change"] is True
++            else:
++                assert user.read_bytes() == before[0]
++                assert bool(messages) == (outcome == "invalid_review")
++    finally:
++        page.close(); page.deleteLater(); app.processEvents()

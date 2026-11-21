@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "id": "AI-05J1",
+  "parent": "AI-05",
+  "phase": "Pure source implementation/evaluation complete",
+  "public_commit": "7643f8efdc57bca12a452cabf51b2f275a27074f",
+  "branch": "codex/lmstudio-description-codec",
+  "base": "816850c",
+  "owned_files": [
+    "core/lmstudio_description.py",
+    "tests/test_lmstudio_description.py",
+    "public-source.json",
+    "SOURCE_DELIVERY_SUPPLEMENT.md"
+  ],
+  "source_checks": {
+    "stock_inventory_findings": [],
+    "stock_privacy_findings": [],
+    "selected_members": 882,
+    "only_new_members": [
+      "core/lmstudio_description.py",
+      "tests/test_lmstudio_description.py"
+    ],
+    "distinct_passed_cases": 57,
+    "passing_initial_cases": 55,
+    "corrected_only_cases": 2,
+    "initial_test_source_sha256": "236e4d2a10165ad0c15d9dda34e29e88f389ee4489668c7f21267b33ff418ad9",
+    "final_test_source_sha256": "fff7cca5845d94cb01c65bc2b549dbf34db3c6a6e01b800357a77353e717ebac",
+    "passing_cases_reused_with_only_parameter_id_changes": true,
+    "retained_failure_case_names": [
+      "test_decoder_refusals_are_bounded_content_free[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "test_decoder_refusals_are_bounded_content_free[{\"model_instance_id\": \"instance-A\", \"output"
+    ],
+    "code_sha256": "9c660232da666146839e386398cd178307a22220e8f9edce42f56bc014f8c101",
+    "planner_scope": "Isolated public clone paths not routed by private app map;focused pure codec suite selected. No unrelated Qt/full suite.",
+    "maps": "No shared private application service/entrypoint adopted;public component checkout has no private navigation map.",
+    "receipt_oracle_correction": "First reconstruction inserted one extra blank line;corrected reconstruction exactly matches original pinned testsource. Public stock checks clean;no application code or passing campaign rerun."
+  },
+  "public_readback": {
+    "commit": "7643f8efdc57bca12a452cabf51b2f275a27074f",
+    "branch": "codex/lmstudio-description-codec",
+    "files": [
+      {
+        "path": "core/lmstudio_description.py",
+        "blob": "356a91d8a605186a32b0602397635b7f907a16db",
+        "sha256": "9c660232da666146839e386398cd178307a22220e8f9edce42f56bc014f8c101",
+        "exact_anonymous_readback": true
+      },
+      {
+        "path": "tests/test_lmstudio_description.py",
+        "blob": "3dad2ab2f28b2186f0f2f1afb3f6844b32d6ffaf",
+        "sha256": "fff7cca5845d94cb01c65bc2b549dbf34db3c6a6e01b800357a77353e717ebac",
+        "exact_anonymous_readback": true
+      },
+      {
+        "path": "public-source.json",
+        "blob": "a46b7414716bb67296849e9b0ee5e2fba1ffff16",
+        "sha256": "9bfe7e78d335688fdf1fff76f13d98e1c6109f4d97a46986b36817591bc47558",
+        "exact_anonymous_readback": true
+      },
+      {
+        "path": "SOURCE_DELIVERY_SUPPLEMENT.md",
+        "blob": "cf17a3c64ed29127376d4c00026f6f5777071536",
+        "sha256": "eaa1f4ea8d412c6dd15464e2b4f7df637f2af64b80f39b7be3ab32b13ac59a42",
+        "exact_anonymous_readback": true
+      }
+    ],
+    "ci": {
+      "check_runs": 0,
+      "workflow_runs": 0,
+      "checks": [],
+      "runs": [],
+      "no_attached_ci_is_not_pass": true
+    }
+  },
+  "scope": "Native-v1 request encoder and strict response decoder on synthetic caller-supplied bytes only;no live request or provider activation.",
+  "implementation": {
+    "request": "One inline PNG/JPEG,explicit model/expectedinstance correlation,temperature/output bound;store=false,stream=false;no tools/integrations/context/load/TTL fields.",
+    "response": "Exact instance match,bounded messages,reasoning discarded,tool/unknown/stateful outputs refused;detached finite statistics with absent load-time unknown.",
+    "failure": "Content-free stable codes;parser exceptions containing input not chained;DTO repr hides payload/text.",
+    "authority": "DTOs/data are not execution capabilities. MIME is caller supplied,not pixel validation. Returned load time cannot prevent JIT mutation."
+  },
+  "evaluation": {
+    "distinct_passed_cases": 57,
+    "initial_passed": 55,
+    "corrected_only_passed": 2,
+    "application_code_unchanged_during_validation": true,
+    "first_collection_failure": "Wrong cwd selected shared privatecore;only runner working directory corrected.",
+    "two_setup_failures": "Large pytest automatic parameterIDs exceeded Windows environment limit;fixed explicit shortIDs,onlytwo affected cases rerun.",
+    "evidence_oracle_fix": "One extra blank line in old testsource reconstruction corrected to original exact pinned hash;stock checks were clean. No runtime or passing campaign repeated."
+  },
+  "delivery": {
+    "route": "collectigen.media-organizer",
+    "new_version_or_binary": false,
+    "current_shipped_version": "0.6.0-alpha.1",
+    "shipped_package_contains_codec": false,
+    "runtime_consumer_integrated": false,
+    "pending": "Bounded POST transport,actual server/JIT/model admission,existing InterrogationResult/review consumer and signed Organizer package delivery. Source-only closure does not satisfy these."
+  },
+  "no_model_server_profile_localonly_or_user_image_access": true,
+  "shared_application_files_changed": false,
+  "held_C3A_Root_Reader_boundaries_changed": false,
+  "ci": "Zero workflow/checkruns attached;not a CI pass.",
+  "next_action": "Freeze the single-route nativePOSTtransport/cancellation contract using generated loopback only and existing C1 transport patterns;keep actualserver/JIT/resource policy as item-specific execution gate.",
+  "product_fit": "Provide bounded attributable image-description data for the existing reviewed AI workflow without activating a provider or acquiring external runtime authority.",
+  "evidence_pins": {
+    "FROZEN_PLAN.json": "11e46ea06bf6583a58220a9b613e353d7cdd4ead88f41e9b4e196f910d5338ed",
+    "CHECK_PLAN.json": "7d181cd3ee7e45105f2950c2b494f345dbf9a02dc4c14a281dc515f56672c22d",
+    "FINAL_INITIAL.xml": "8a0c37e8dc8ae2587f8dc3f07ff590ecf1448f775afecf9fcd83bc88cc0caaf9",
+    "FINAL_ISOLATED.xml": "924484489c2016fc35df8da5ad150e2994022da1c961a1d7163552e1c42b123d",
+    "FINAL_FAILED_ONLY.xml": "333b33592863483409b7c640808d8c220de6071028dea0870a107d0461bd92d1",
+    "INITIAL_TEST_SOURCE.py": "236e4d2a10165ad0c15d9dda34e29e88f389ee4489668c7f21267b33ff418ad9",
+    "INITIAL_FAILURE_DISPOSITION.json": "759f078e0a97224e879b7aa6c8bdc6621ecfdb6274093fbf1d99b8f213c1d961",
+    "INITIAL_PUBLIC_CHECK_FINDINGS.json": "362672b07e46a5b590e87cce0c7657c32d4d687937680bf9f8cf80297cfd5436",
+    "FINAL_SOURCE_CHECKS.json": "53b1c46f67bcb929e3652dc80d4d2da12afc59f539ffc2bbeb1cfe21d37f6e28",
+    "PUBLIC_READBACK_AND_CI.json": "1e8809f7159aa603b6c81391e5f0f56028d5f6b01c38c74a5768a27232e6a307"
+  }
+}

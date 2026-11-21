@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "journey_id": "conflict-authoring-reading",
+  "status": "partial",
+  "level": "source_component",
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    "qt_app/conflict_rule_workspace.py": "a575ed99b8b7e7436e0abf012d1b40cb356f2c26f814336a1324a2f5a8c657ec",
+    "qt_app/help_content.py": "12bda27a1a4f186f3a6e75de58c576548fc83feaaa6ca1b282b4cce592426140",
+    "qt_app/learning_help_search.py": "3edd9c2061334cbebe42c4eab5d0a18f52791c68af32d5c4cc5c259426de257e",
+    "resources/learning/bundled_topics.json": "363a8d4c0c223c69eafd1b011cadfc4c9e71cf277790b5ba5a7c08cc04caaa6a",
+    "tests/test_learning_library.py": "c6f03ac5b7a949a64ee5c04fb11519c1a511eb116e56e84562dd28c5fcb83d28",
+    "tests/test_learning_feedback_report_ui.py": "8894fde5e35aa5250e73574f3fc031a68278d3d60deb6091bddd0518c4bbc428",
+    "tests/test_learning_feedback_archive_ui.py": "8c29a3a586344c2aa0025bae71465c722622580f137e0bb27ee143a273f06890",
+    "tests/test_learning_component_management_ui.py": "3f4ae7c44217a1bb68f6c1c8585f04010510c97965f94df5a5a1ab0e805846fc",
+    "tests/test_learning_category_base_discovery_ui.py": "b126f15941fc036cc41be89bc0eca8874240a21714c2b1e338fc9566d36a5993",
+    "tests/test_learning_character_tag_links_ui.py": "3818ff6ce584f1b03c422ed8130760a6c79124bd92293960636a2ff2740d4abe",
+    "tests/test_learning_command_search_ui.py": "c91e9df133b8c04f081626b1c86c010818482a7a0f3a00f392c07b27a0e337c8",
+    "tests/test_learning_collections_ui.py": "95e54f6ffb8c2348ca8877a271d453694c85d085861785f32d9239a4b02b77b1",
+    "tests/test_learning_conflict_review_ui.py": "2aae0ba5e85f9aab83c40a967bf843d26e1ec5fb83d175a4a9b0815aedc284cf",
+    "tests/test_learning_conflict_authoring_ui.py": "afc9821640b70281a4e2a0f37f79529731c8384d84d26b58981a01556b77634b",
+    "tests/test_learning_conflict_authoring_lifetime.py": "a4cd1630e98fa6f6df6bdf5059774e50d3de0e306e4f876bee8fedc81bffcc29",
+    "tests/test_conflict_rule_workspace_ui.py": "20063b1342ad01609561654e17fea438c76a71de705d3054a7b85e0618c2d4e4",
+    "qt_app/rule_tag_editor.py": "c092774fdf6e1a307fd43fb18365ada70647aeee611b08516ec7f059222ef986",
+    "qt_app/automation_page.py": "74b81b462898a44881cafeca4fe5d52f5e709ff87c07bc96a050b38018633cea",
+    "qt_app/knowledge_page.py": "455794eede444f04b062db6d7a0e15cd6ea5e8c22c20e14842f4d43bbe0c4a31",
+    "core/conflict_rules.py": "a41f470dbe9119d7d535194eab66f485b10411a53a2b726da40e1fe5d3de8893",
+    "core/relationship_workspace.py": "d6381b3d81d4046e5547260e5282ae5b05b813f0838d0b7c4264d97de4e2623b",
+    "core/conflict_policy.py": "554fd1e85925b8f7f21d54ea12bb632c3415a4c70e9f3c21279e919c040640bb",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    ".tmp/lrn-full/g34b/capture_final_3.py": "bf379970f6d978f90b8af795ac10a37e27ab70cdf97f2c7a8ec4eb790ba468cb"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G34B-integration.patch": "decd9137cf8ef647b6a9073f4bbc506213f9b7f5e580fa85a832b9040f4225bf"
+  },
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "authoring-reading-advanced-and-known-result",
+      "capture_pins": {
+        ".tmp/lrn-full/g34b/visual03/captures/dark-advanced/01_reviewed_conditions.png": "012c1ab3ec667b4d635ff6eda97f2cf6914e345b45567bf66ec37def2628521a",
+        ".tmp/lrn-full/g34b/visual03/captures/dark-reading/01_ready_authoring.png": "fa83636bd04d41c806f0a2b1c276c4984d5f3101a167154c5e91f0fbe3b876d2",
+        ".tmp/lrn-full/g34b/visual03/captures/dark-reading/02_exact_authoring_guide.png": "158a44e95a13c223cd8c0b690bc9a1a5c961b2a861906e969c8f930c7ea14153",
+        ".tmp/lrn-full/g34b/visual03/captures/dark-reading/03_find_saved_completion.png": "5555be094853c7602ec8dfbc3811ab66453582eda9ced9f2ff66f71f23c9e8ea",
+        ".tmp/lrn-full/g34b/visual03/captures/dark-reading/04_retained_draft.png": "669d76d9d6a360f8201950900fdde4473bbd09f30204fe72959a9334d11d6cb7",
+        ".tmp/lrn-full/g34b/visual03/captures/dark-reset-finish/01_reading_holds_known_result.png": "8b135b582e3c9c11824943deb67056ab6aa117bc479264eec2eb196923fa21aa",
+        ".tmp/lrn-full/g34b/visual03/captures/dark-reset-finish/02_full_known_result.png": "a3d5e6137f57f5b91dff71f67860baa0a844d58f90ba10637572459da24a34db",
+        ".tmp/lrn-full/g34b/visual03/captures/dark-save-finish/01_reading_holds_known_result.png": "8b135b582e3c9c11824943deb67056ab6aa117bc479264eec2eb196923fa21aa",
+        ".tmp/lrn-full/g34b/visual03/captures/dark-save-finish/02_full_known_result.png": "19abd93064277d5f64cfe5c9a16cbed0b25ee08565500623ec5fa3cd80186163",
+        ".tmp/lrn-full/g34b/visual03/captures/dark-search/01_delayed_authoring_search.png": "38b2351e89f890b197c045486f6afc98825abd023828c217bba1d2066ca081c9",
+        ".tmp/lrn-full/g34b/visual03/captures/dark-search/02_no_save_replay.png": "78a9c19610ae4f43758476f6ce6d284ec824e5aaad7f0831a88c8cb6064f009e",
+        ".tmp/lrn-full/g34b/visual03/captures/light-advanced/01_reviewed_conditions.png": "e90cc3c970abc335e7956ed408b0717806b6351e3c209efeab9f9bd656d9c803",
+        ".tmp/lrn-full/g34b/visual03/captures/light-reading/01_ready_authoring.png": "5dec02a49baa1b372038535607d356625ac5b4164752cdf7fa78113de3945f09",
+        ".tmp/lrn-full/g34b/visual03/captures/light-reading/02_exact_authoring_guide.png": "50c5492d8e2bf7251a64be05b302fc841d0fb41810a2e5e63f74563ec6106b19",
+        ".tmp/lrn-full/g34b/visual03/captures/light-reading/03_find_saved_completion.png": "092577f7b170bc8c40d1cf83d1298218223ad1fe2a20882789cab4940115cafd",
+        ".tmp/lrn-full/g34b/visual03/captures/light-reading/04_retained_draft.png": "b15dfa4847c37f556be21e48d685e3b4296ad1535fa67bf2935623e7a454fa74",
+        ".tmp/lrn-full/g34b/visual03/captures/light-reset-finish/01_reading_holds_known_result.png": "514a35a6ab127fdc69b5aa2a60dd146491cfde08f0c755e80925494fb1a0286c",
+        ".tmp/lrn-full/g34b/visual03/captures/light-reset-finish/02_full_known_result.png": "9791c3c9d2c2928fd096d9bb799c1f7b3177f5f851538ee1f0f8301dad86bbb0",
+        ".tmp/lrn-full/g34b/visual03/captures/light-save-finish/01_reading_holds_known_result.png": "514a35a6ab127fdc69b5aa2a60dd146491cfde08f0c755e80925494fb1a0286c",
+        ".tmp/lrn-full/g34b/visual03/captures/light-save-finish/02_full_known_result.png": "4ce4e0774f654b088756e93d4f4b4d358a30d0ed1827edf4037bf3a443de3d7b",
+        ".tmp/lrn-full/g34b/visual03/captures/light-search/01_delayed_authoring_search.png": "2f2b7258771126a28f4d97418cb75179d382194a536bb4f14c98ffa33d61ac31",
+        ".tmp/lrn-full/g34b/visual03/captures/light-search/02_no_save_replay.png": "bf41dd753207bc0e91e01e3138b79f2c6ddac21c11c0035cf6a97160726f8f6f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Author reusable diagnostic rules while keeping valid image facts and image-specific decisions separate.",
+        "terms": "Any-pair family;stable identity;image/character/object/context scope;confirmed allow-when OR/AND;subject clues;override/default;known Save/Reset Finish.",
+        "next_action": "Read exact guide,review current draft/preview,choose explicit policy and Save. Known result:finish reading then Finish Saved Rule/Finish Reset or Close.",
+        "consequences": "Guide/notes/list staging approve no rule. Confirmed image facts and captions retain separate authority;canonical service owns policy admission and recovery.",
+        "progress": "Canonical delayed guide search shows scope,Elapsed1s and indeterminate activity;no new native save timing claim.",
+        "completion": "Generated canonical Save/Reset and known refresh failure retain exact result;visible Finish never invokes a second write. Actual store/native acceptance remains open.",
+        "recovery": "Actual note/search refuses before Save/Reset/completion;settle and retry without replay. Existing32 lifetime cases retained.",
+        "primary_action": "Existing Save Conflict Rule becomes Finish Saved Rule;terminal reset becomes Finish Reset. One secondary Help in the same footer.",
+        "action_placement": "Standard button-box HelpRole and existing mature RuleEditor/shared footer. Subject clues/exceptions/details stay behind named disclosures.",
+        "action_label_outcome": "Use This List stages rule input;Save persists policy;Finish completes known result;Save Note affects reading only.",
+        "action_reason": "Any pair is diagnostic,not a fact correction or caption simplification. Count and ownership are different evidence.",
+        "secondary_distinction": "Help/Find/Library reading is secondary. Advanced matching and allow-when choices stay accessible without a second toolbar.",
+        "keyboard_scaling": "F1/Ctrl+F/Return,visible checkbox indicator and focused keyboard combo choice. Windows1920x1080 logical,DPR2,SegoeUI10,dark/light;other fonts/scales/accessibility open.",
+        "visual_clutter": "22 final captures reviewed. Same draft survives Help/Library/Find/Return and advanced conditions. Known-result footer/full More Status details retain save versus refresh distinction."
+      },
+      "first_run_semantics": "Exact authoring Help preserves a generated valid draft. Preview and reading save no policy;Save/Reset retain their own authority.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [
+    {
+      "name": "authoring-reading-advanced-and-known-result",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual canonical Help search held through visible guide entry;generated search topic/result only.",
+      "phase_scope_before_wait": "Searching local Help;All local guides",
+      "elapsed_evidence": "Elapsed1s captured and asserted",
+      "activity_evidence": "Stock indeterminate activity",
+      "responsiveness": "tests/test_learning_conflict_authoring_ui.py::test_visible_help_search_refuses_save_without_replay",
+      "cancellation": "tests/test_learning_conflict_authoring_ui.py::test_visible_help_search_refuses_save_without_replay",
+      "failure_retry": "tests/test_learning_conflict_authoring_ui.py::test_visible_help_search_refuses_save_without_replay",
+      "completion": "tests/test_learning_conflict_authoring_ui.py::test_visible_help_search_refuses_save_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Actual AutomationPage/dirty KnowledgePage entry,Tag picker creation,native admission/compatibility save/read-back/recovery and global Close",
+    "Root/Reader,package/shared Pack/private completeness/export,full fonts/scales/accessibility and independent novice acceptance",
+    "Draft seeding/generated canonical effects and reentrant reading injection are component evidence,not native journey qualification."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic",
+    "finding": "Bounded source guide result:106 final focused passes including16 new guide and32 retained lifetime cases;10 Windows cases/22 inspected captures. Actual/native/package/human review remains partial;G34B unchecked.",
+    "report_pins": {
+      ".tmp/lrn-full/g34b/source-recovery.json": "7099803201f2a124e25a5eda214ecfc05a08923e01abb45d30bab48c55da776a"
+    },
+    "reviewed_pins_sha256": "fc568ba0c3a2ff27f0a9d0a240a3c94843729c4599455ed18b76bf5a5ccfc855"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g34b/execution.json": "6be2914f33a1f8b4ccc1a3d477148162160bc187926183d9b1efd5d5858d1854"
+  },
+  "component_results": {
+    "final": {
+      ".tmp/lrn-full/g34b/affected-final-4.xml": "b004f8207194080fbd8b39d05732bc3fcb4839bcd415447b89ad0666577bf594"
+    },
+    "windows": {
+      ".tmp/lrn-full/g34b/visual03/RESULT.json": "c1cf4a0b10c2623a474efa2793001ee4888d1e23e8e3ea66e8cf31d0d7800be9"
+    },
+    "retained_runs": [
+      "reading-1:46 pass,2 advanced input failures;checkbox center did not enable the condition,so logic stayed Any.",
+      "affected-final:96 pass,2 same advanced failures,1 explicit unrelated KnowledgePage deselection;emitted count-field assertion also corrected to canonical minimum/maximum keys.",
+      "advanced-2:popup variant remained live without output and was explicitly interrupted;no product pass claimed. Keyboard-only selection replaced that harness interaction.",
+      "advanced-3:2 focused advanced cases pass.",
+      "affected-final-4:106 pass,1 explicit unrelated KnowledgePage deselection;visual03:10 Windows source cases/22 captures."
+    ]
+  },
+  "incidental_findings": [
+    {
+      "state": "existing KnowledgePage summary consumer",
+      "severity": "independent test integration failure",
+      "finding": "Retained G34A failure:stand-in lacks editor_context required by unrelated dirty KnowledgePage.",
+      "disposition": "Exact deselection retained;no dirty source adoption or test weakening."
+    },
+    {
+      "state": "shared footer summary",
+      "severity": "S3 presentation",
+      "finding": "Long known-result summaries may elide.",
+      "disposition": "Reviewed/not planned:outcome prefix,tooltip and More Status full text retained;G34A pattern unchanged."
+    }
+  ],
+  "self_review": {
+    "existing_methods_changed": [
+      "__init__",
+      "_settle_reading"
+    ],
+    "new_methods": [],
+    "authority": "Only Help constructor and guide closure after canonical reading settlement change. G34A save/reset/done semantics unchanged;32 lifetime cases pass. Core/host/picker sources reference-only.",
+    "cohort": "50 topics/rev29/43 contexts;all49 previous topic objects identical."
+  },
+  "limitations": "Source guidance only;actual/native/global/package/human acceptance remains open. No version bump/deploy/export/push/CI,private audit,Local Only,C3A/fixture/probe/Root/Reader access. Full LRN/G/H open.",
+  "validation_results": {
+    "documentation": "passed",
+    "journey_manifest": "passed",
+    "required_review": {
+      "status": "incomplete",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ]
+    },
+    "map": "680 identical pre-existing findings;exact semantic authoring owner/test references valid",
+    "cohort": "50/rev29/43 contexts;49 prior objects identical",
+    "source_capture_recovery": "exact current pins;14-file disposable inverse/forward passed",
+    "full_suite": "Coarse planner narrowed to exact source consumers;one unrelated dirty KnowledgePage failure retained and deselected",
+    "historical_plan": "Original JSON unchanged;original document pin matches retained original Plan candidate",
+    "publication": "No deploy/export/push/CI;existing composition/Pack/private completeness/native gates retained"
+  }
+}

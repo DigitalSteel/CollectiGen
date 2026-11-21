@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_family_canid_animals_second_pass_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-18T17:45:00+00:00",
+  "research_source": {
+    "name": "Reviewed current community usage plus zoological canid references",
+    "version": "reviewed 2026-08-18",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/howto%3Atag",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages and public educational zoological references"
+  },
+  "selection": {
+    "description": "Second-pass review of the real dog-family neighborhood. A Canid Animals child category organizes exact domestic and wild canids without manufacturing a vague canine image Tag. Eight visually distinguishable and prompt-useful identities fill direct gaps around existing dogs, wolves, foxes, jackals, source-scoped animal characters, and the dual-use tanuki concept. Exact animal identity supports identification and target-specific training; broad taxonomy remains search structure, while humanoid species, anatomy, coat markings, folklore, characters, objects, and settings never follow automatically.",
+    "effective_tag_count": 13886,
+    "effective_family_count": 15,
+    "ranked_tags": [
+      "african wild dog", "arctic fox", "coyote", "dhole", "dingo",
+      "dog", "fennec fox", "fox", "jackal", "puppy", "raccoon dog",
+      "red fox", "shiba inu", "silver fox", "wolf"
+    ],
+    "category_additions": ["canid_animal"],
+    "missing_tag_additions": [
+      "coyote", "dingo", "red fox", "arctic fox", "silver fox",
+      "african wild dog", "dhole", "raccoon dog"
+    ],
+    "previously_reviewed_tags": [
+      "dog", "puppy", "shiba inu", "wolf", "fox", "fennec fox",
+      "jackal"
+    ],
+    "family_companion_tags": [
+      "animal", "tanuki", "raccoon", "african wild dog (kemono friends)",
+      "dhole (kemono friends)", "grey wolf (kemono friends)",
+      "silver fox (kemono friends)"
+    ],
+    "reviewed_graph_anchors": ["animal", "dog", "fox", "red fox"],
+    "deliberately_unshipped": [
+      {
+        "candidate": "canine",
+        "reason": "The adjective can mean a real canid, doglike humanoid identity, isolated anatomy, teeth, or merely a canine style. The organizational category and exact animal identity are more reliable for identification and training."
+      },
+      {
+        "candidate": "wild dog",
+        "reason": "The bare phrase can denote African wild dogs, dholes, dingoes, feral domestic dogs, or an informal behavioral description. Keep the exact species or maintained whole-animal state instead."
+      },
+      {
+        "candidate": "unbounded dog-breed and coat-color expansion",
+        "reason": "The community maintains many breed and color compounds, but this pass does not manufacture dozens of unseen combinations from one Shiba Inu record. Add exact breeds or coat identities only through later evidence-driven cohorts."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "coyote",
+      "id": "coyote",
+      "add": true,
+      "aliases": ["canis latrans"],
+      "category": "canid_animal",
+      "notes": "A living coyote is identifiable as a slender North American wild canid, typically smaller than a grey wolf but larger than a fox, with a narrow muzzle, relatively large upright ears, grey-brown or yellow-grey coat, and bushy dark-tipped tail often carried low. Wolves, jackals, domestic dogs, coyote people, isolated traits, costumes, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Animal Diversity Web coyote account", "version": "reviewed 2026-08-18", "url": "https://animaldiversity.org/accounts/Canis_latrans/", "summary": "The zoological account identifies Canis latrans through its intermediate size, long narrow muzzle, large upright ears, grey-brown coat, black-tipped bottle-shaped tail, and distinctions from wolves, foxes, and domestic dogs."}
+    },
+    {
+      "tag": "dingo",
+      "id": "dingo",
+      "add": true,
+      "aliases": ["canis lupus dingo", "canis familiaris dingo"],
+      "category": "canid_animal",
+      "notes": "A living dingo is depicted as Australia's wild dog lineage, commonly with a lean doglike build, relatively broad head, erect ears, tapered muzzle, bushy tail, and short ginger or golden coat with pale feet. Black, tan, or white forms exist, so use reliable context when an ordinary domestic or mixed dog is visually indistinguishable; wolves, foxes, dingo people, and costumes are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Australian Museum dingo identification", "version": "reviewed 2026-08-18", "url": "https://australian.museum/learn/animals/mammals/dingo/", "summary": "The museum treats the dingo as Australia's ancient wild-living dog lineage and identifies its broad head, erect ears, tapered muzzle, short body coat, bushy tail, and commonly ginger coat with white feet while acknowledging color variation."}
+    },
+    {
+      "tag": "red fox",
+      "id": "red_fox",
+      "add": true,
+      "aliases": ["vulpes vulpes"],
+      "category": "canid_animal",
+      "notes": "A living red fox is identifiable as Vulpes vulpes, commonly with reddish to reddish-brown upper fur, pale underside, dark lower legs, pointed muzzle and ears, and a long bushy tail with a pale or dark tip. Arctic foxes, grey foxes, silver-fox color morphs, fox people, kitsune, prints, costumes, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current fox vocabulary and Animal Diversity Web red-fox account", "version": "reviewed 2026-08-18", "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/", "summary": "Community vocabulary maintains red fox as a fox variety, while the zoological account establishes Vulpes vulpes and its reddish coat, dark lower legs, bushy tipped tail, and distinct silver color morph."}
+    },
+    {
+      "tag": "arctic fox",
+      "id": "arctic_fox",
+      "add": true,
+      "aliases": ["vulpes lagopus"],
+      "category": "canid_animal",
+      "notes": "A living Arctic fox is identifiable as a compact cold-adapted fox with very dense fur, short muzzle and legs, small rounded ears, and a thick bushy tail. Winter coats are usually white or blue-grey, while summer coats may be brown or dark; snow, white fur, fox ears, an Arctic setting, and the Arctic Fox character from Kemono Friends remain separate facts.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current Arctic-fox community definition and Animal Diversity Web account", "version": "reviewed 2026-08-18", "url": "https://animaldiversity.org/accounts/Vulpes_lagopus/", "summary": "Current community usage treats Arctic fox as a distinct fox species and the zoological account supports its cold-adapted compact form and seasonal coat rather than reducing the identity to white fur or a snowy setting."}
+    },
+    {
+      "tag": "silver fox",
+      "id": "silver_fox",
+      "add": true,
+      "aliases": ["silver fox (animal)", "melanistic red fox"],
+      "category": "canid_animal",
+      "notes": "A living silver fox is a melanistic red fox whose coat ranges from silver-grey to nearly black, often with silver-tipped guard hairs while retaining red-fox anatomy. Grey foxes are a separate species; black fur on another canid, grey-haired people described colloquially as silver foxes, fox people, costumes, and the Silver Fox character from Kemono Friends are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current silver-fox usage and Animal Diversity Web red-fox morph account", "version": "reviewed 2026-08-18", "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/", "summary": "The zoological account defines silver foxes as a common silver-to-nearly-black color variant of Vulpes vulpes, supporting a narrow animal identity distinct from grey fox species, people, and the qualified fictional character."}
+    },
+    {
+      "tag": "african wild dog",
+      "id": "african_wild_dog",
+      "add": true,
+      "aliases": ["african hunting dog", "african painted dog", "lycaon pictus"],
+      "category": "canid_animal",
+      "notes": "A living African wild dog is identifiable as Lycaon pictus, a lean long-legged canid with very large rounded ears, short irregularly patched black, brown, yellow, red, and white fur, and commonly a white-tipped bushy tail. Domestic dogs, dholes, hyenas, detached spotted fur or animal print, humanoid species, and the Kemono Friends character are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Animal Diversity Web African wild-dog account", "version": "reviewed 2026-08-18", "url": "https://animaldiversity.org/accounts/Lycaon_pictus/", "summary": "The zoological account establishes Lycaon pictus as a Canidae species with individually unique multicolored patches, large rounded ears, thin long-legged build, and a commonly white-tipped tail."}
+    },
+    {
+      "tag": "dhole",
+      "id": "dhole",
+      "add": true,
+      "aliases": ["asiatic wild dog", "cuon alpinus"],
+      "category": "canid_animal",
+      "notes": "A living dhole is identifiable as Cuon alpinus, a medium-sized Asian wild canid with rounded ears, relatively short jaw, rust-red to sandy or charcoal coat, pale underside, and a long fox-like tail often ending in black. Domestic dogs, dingoes, foxes, jackals, red fur alone, humanoid species, and the Dhole character from Kemono Friends are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "San Diego Zoo dhole species page", "version": "reviewed 2026-08-18", "url": "https://animals.sandiegozoo.org/animals/dhole", "summary": "The zoo identifies Cuon alpinus as a distinct Asian Canidae species with rounded ears, short jaw, variable rust-to-charcoal coat, pale lower body, and a long often black-tipped tail."}
+    },
+    {
+      "tag": "raccoon dog",
+      "id": "raccoon_dog",
+      "add": true,
+      "aliases": ["nyctereutes procyonoides", "tanuki (animal)"],
+      "category": "canid_animal",
+      "notes": "A living raccoon dog is identifiable as Nyctereutes procyonoides, a stocky short-legged East Asian canid with small rounded ears, dense brown-grey fur, a pale muzzle, and a dark raccoon-like mask. True raccoons, foxes, domestic dogs, the dual-use folklore tanuki identity, humanoid species, costumes, prints, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Animal Diversity Web raccoon-dog account", "version": "reviewed 2026-08-18", "url": "https://animaldiversity.org/accounts/Nyctereutes_procyonoides/", "summary": "The zoological account establishes the raccoon dog as a Canidae species and identifies its stocky short-legged build, small rounded ears, dense brown coat, pale muzzle, and dark facial mask while separating it from true raccoons."}
+    }
+  ],
+  "relationships": [
+    {"kind": "specificity", "source": "coyote", "targets": ["animal"], "reason": "A coyote is an exact real Canis species; the broad animal parent supports search without substituting wolf, fox, jackal, or dog."},
+    {"kind": "specificity", "source": "dingo", "targets": ["dog"], "reason": "A dingo is an exact wild-living dog lineage; the domestic-dog umbrella supports search while the exact dingo identity remains preferred for training."},
+    {"kind": "specificity", "source": "red fox", "targets": ["fox"], "reason": "Vulpes vulpes is one exact species within the broader maintained fox identity."},
+    {"kind": "specificity", "source": "arctic fox", "targets": ["fox"], "reason": "Vulpes lagopus is one exact species within the broader maintained fox identity."},
+    {"kind": "specificity", "source": "silver fox", "targets": ["red fox"], "reason": "A silver fox is the melanistic coat morph of the exact red-fox species rather than a separate grey-fox species."},
+    {"kind": "specificity", "source": "african wild dog", "targets": ["animal"], "reason": "Lycaon pictus is an exact real canid species, not a domestic dog, hyena, or detached coat pattern."},
+    {"kind": "specificity", "source": "dhole", "targets": ["animal"], "reason": "Cuon alpinus is an exact real canid species, not a domestic dog, fox, or jackal subtype."},
+    {"kind": "specificity", "source": "raccoon dog", "targets": ["animal"], "reason": "Nyctereutes procyonoides is an exact real canid species, while raccoon and folklore tanuki remain separate identities."}
+  ],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject": "coyote", "field": "Automation", "candidates": ["wolf", "fox", "dog", "wolf tail"], "reason": "The exact coyote identity does not substitute a neighboring canid or detach a humanoid tail fact."},
+    {"subject": "dingo", "field": "Automation", "candidates": ["wolf", "shiba inu", "dog ears", "dog tail"], "reason": "The dingo identity does not guess a wolf or breed subtype and does not detach humanoid anatomy."},
+    {"subject": "red fox", "field": "Automation", "candidates": ["silver fox", "arctic fox", "fox girl", "fox tail"], "reason": "A red fox does not establish a narrower color morph, another fox species, a humanoid identity, or detached anatomy."},
+    {"subject": "arctic fox", "field": "Automation", "candidates": ["red fox", "white fur", "snow", "fox ears"], "reason": "The exact species does not imply another fox species, detached coat color, scene weather, or humanoid anatomy."},
+    {"subject": "silver fox", "field": "Automation", "candidates": ["grey hair", "black fur", "fox tail", "silver fox (kemono friends)"], "reason": "The animal color morph does not establish a grey-haired person, detach fur or tail facts, or identify the qualified fictional character."},
+    {"subject": "african wild dog", "field": "Automation", "candidates": ["african wild dog (kemono friends)", "spotted fur", "dog", "hyena girl"], "reason": "The real species does not identify the source-scoped character, detach its coat, collapse into domestic dog, or manufacture a humanoid hyena identity."},
+    {"subject": "dhole", "field": "Automation", "candidates": ["dhole (kemono friends)", "fox", "dog", "red fur"], "reason": "The real species does not identify the source-scoped character, substitute neighboring canids, or detach coat color."},
+    {"subject": "raccoon dog", "field": "Automation", "candidates": ["tanuki", "raccoon", "dog", "animal print"], "reason": "The real canid does not automatically establish folklore tanuki, a true raccoon, domestic dog identity, or a reusable printed surface."}
+  ],
+  "identity_reviews": [
+    {"tags": ["coyote", "wolf"], "decision": "keep_separate", "reason": "Coyotes are smaller, lighter Canis latrans with proportionally larger ears and a narrower muzzle; wolf remains the larger Canis lupus identity."},
+    {"tags": ["dingo", "dog"], "decision": "keep_separate", "reason": "Dingo is an exact ancient wild-living dog lineage, while dog is the broad domestic identity used when subtype evidence is absent."},
+    {"tags": ["red fox", "fox"], "decision": "keep_separate", "reason": "Red fox is exact Vulpes vulpes; fox remains the broader visual identity when species is unresolved."},
+    {"tags": ["arctic fox", "red fox"], "decision": "keep_separate", "reason": "Arctic fox is compact Vulpes lagopus with seasonal cold-climate fur, while red fox is the distinct Vulpes vulpes species."},
+    {"tags": ["silver fox", "red fox"], "decision": "keep_separate", "reason": "Silver fox is the melanistic Vulpes vulpes morph; retaining both records preserves the exact visible coat identity and its broader species."},
+    {"tags": ["african wild dog", "dog"], "decision": "keep_separate", "reason": "African wild dog is Lycaon pictus with large round ears and irregular multicolored patches, not a domestic dog subtype."},
+    {"tags": ["dhole", "jackal"], "decision": "keep_separate", "reason": "Dhole is Cuon alpinus with rounded ears and a long often dark-tipped tail; jackals are distinct slender canids with more pointed ears and muzzle."},
+    {"tags": ["raccoon dog", "tanuki"], "decision": "keep_separate", "reason": "Raccoon dog is the exact real Nyctereutes procyonoides animal, while maintained tanuki deliberately retains a broader real-or-folkloric Japanese identity."},
+    {"tags": ["raccoon dog", "raccoon"], "decision": "keep_separate", "reason": "The raccoon dog is a short-legged Canidae species; the similarly masked raccoon belongs to Procyonidae and has different anatomy."}
+  ]
+}

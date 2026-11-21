@@ -1,0 +1,55 @@
+{
+  "id": "FLOW-01B1A",
+  "status": "BOUND_COMPONENT_PREREQUISITE_COMPLETE_UI_PENDING",
+  "base_commit": "5e63e533d02d650ddaa6423889d275eab97ca91b",
+  "source_pins": {
+    "core/training_plan_drafts.py": "af09287302f4b35f85d8606ca81c901c369a14c935e2bfed3a228eae754fcc84",
+    "core/training_profile_companions.py": "2e0c4e3a0e4c498b6c7411b1a1c3df98493f64304f6cfc35ce797bf41aba5ed7",
+    "tests/test_bound_profile_companions.py": "bc6bb0e4e4e5db629dcfb1054082cebb191080a4fb59dcca91db614dec749213",
+    "tests/test_training_profile_companions.py": "023e5bd1e078b560a7d25e8a7721b2adfd4287fa9865ff426abc06ecd1121f11",
+    "tests/test_training_plan_drafts.py": "9db13ebb86272e7550d614b4319e94d9b861e0266f6138cc69ee9dbb8ef54fd2",
+    "docs/BOUND_TYPED_PREPARATION_DRAFTS.md": "9181f946b55ca87eaf925c3e691b304f91326a2b3e67766b8bcf70e9d1637dbb",
+    "docs/patches/FLOW-01B1A-bound-companion.patch": "afeee5c331f9b6a60b4d8e32ce28414127fe41270fd5eaf000c66717fee6821e"
+  },
+  "preimage_pins": {
+    "core/training_plan_drafts.py": "4d1dd625aaa0ee94d21fb89222dea0e64fb3715dc926d8e7a11058b6ba9c2515",
+    "core/training_profile_companions.py": "2598be49fa586c20b94c94ae4e0ba21f46d147a65fec81c3591b45c1c6abacf6"
+  },
+  "evidence_pins": {
+    ".tmp/flow01b1a-bound-companion-20261028/SCOPE.json": "038907a8fc291f125fb45ade03bd991e9966735e18fec51b49a4c3993b5a13ee",
+    ".tmp/flow01b1a-bound-companion-20261028/check-plan.json": "44368d3d347135bdfe302234b05ace8b9ec3e5447f216340e60246a88d6c2b64",
+    ".tmp/flow01b1a-bound-companion-20261028/focused.xml": "90f8e92257ae898011bce5a3d0292e5e00f0ba12260f5beec2ce84446e84a694",
+    ".tmp/flow01b1a-bound-companion-20261028/regression.xml": "8c3181e04c9d1b38cdabaa9275f79598b2ce828fb84c23ba656da855fc5d8059",
+    ".tmp/flow01b1a-bound-companion-20261028/focused.log": "8d00b6affacf69e4800d14fff94ee4370313a1e138acd97b98992e6c80e018d0",
+    ".tmp/flow01b1a-bound-companion-20261028/regression.log": "332b0cdc2d9555be353f046c804c32bdac26e6d500e68ec458c60d5dffa7681e",
+    ".tmp/flow01b1a-bound-companion-20261028/runner.py": "ce3039c20326a8511dcd10966a105120306956225958f6107568a658a924c15e",
+    ".tmp/flow01b1a-bound-companion-20261028/before-map.txt": "d04cec226427c42ac509886a853065c51c5459f89036fb71e1028d65579808d9",
+    ".tmp/flow01b1a-bound-companion-20261028/after-map.txt": "5f7bafbd2313794ae3b390e1d12f6d836cf87bd51138b3eb3567f7d2725c9216"
+  },
+  "tests": {
+    "focused.xml": 14,
+    "regression.xml": 32
+  },
+  "total_focused": 46,
+  "navigation": {
+    "baseline_errors": 684,
+    "remaining_errors": 683,
+    "new_errors": 0
+  },
+  "application_instances": 0,
+  "native_root_reader_trials": 0,
+  "retained_fixture_operations": false,
+  "public_push": false,
+  "deployment": "local source/component only; no runnable package",
+  "rollback": "exact source preimages retained; guarded postimage match required",
+  "integration": "finite patch; unrelated dirty and untracked baselines excluded",
+  "next": "FLOW-01B1 explicit typed UI save/reopen",
+  "verification": {
+    "focused": "14 companion/binding and 32 canonical draft cases pass",
+    "navigation": "no new diagnostics; 683 existing errors with exact owned allowances",
+    "documentation_audit": "two documents passed; zero broken links",
+    "patch": "stock reverse zero-context check passes; preimage copies retained",
+    "review": "optional validated canonical transaction input; no second writer; UI/package binding remains incomplete",
+    "publication": "finite shared-source integration artifact only; no wholesale dirty source export"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-checkpoint-export-reading",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/training_checkpoint_export_dialog.py": "2efe2c1f4f94fb3fa76c3c3001e33dea70fdc12a89d7a432e62b12146dd45365",
+    "tests/test_learning_checkpoint_export_intents_ui.py": "0797245d2247e806c29037719a141dfd75c0b7ce83b169ec5152ad91f030eb61",
+    "core/training_checkpoint_export.py": "5cf9ac90fdfd6083a1d05e167e6fcb01dc8a149715eae4973a9c45b72b51e604",
+    "qt_app/training_workflow_controller.py": "fa54dd70c61f6421044449e5925f6a0085032d8027f1db548da17e2e293581b6",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/learning_help_search.py": "37dab1e652e3f7ec519564b345a7cb82c292235d3bff5453587267738d33f65a",
+    "qt_app/help_content.py": "43c302c3dba8c4c541a0db317f2469499a1d7526898f8bcb586e6aee1da40464",
+    "resources/learning/bundled_topics.json": "53c14ff6f345e7405f6b2768293791e3cd58a37187c1c5b6cf983859201dccd4",
+    "tests/test_learning_checkpoint_export_outcomes_ui.py": "de0cf004f6feaeba74d57b0cc8a62a221c541b785d11d2eaaa1ec9ca21d76e52",
+    "tests/test_learning_checkpoint_export_completion_ui.py": "f3a64cd985559cc08afc2470c0929aec3702b6d46b9064625531bbfaec880489",
+    "tests/test_learning_checkpoint_shutdown_ui.py": "14e0310e8b567b0d34bef0edb119e04e93efab6bdd3d8a5d6cbe0b100f03c2e0"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g93b1/captures/dark-checkpoint-intents/01_reading_held.png": "2a11301cc8431abc90f041ac5ba998ccd8a818b94cc5c521aab89cc49398254e",
+    ".tmp/lrn-full/g93b1/captures/dark-checkpoint-intents/02_source_held.png": "46a157acc82a624719e840f8cf0cbc5d8e6bb876e34340b64d71a18e7a21b9a2",
+    ".tmp/lrn-full/g93b1/captures/light-checkpoint-intents/01_reading_held.png": "755f6ab8e064833b93e51e7bf231d92bc0895985aad027e0d772e5f213e889c1",
+    ".tmp/lrn-full/g93b1/captures/light-checkpoint-intents/02_source_held.png": "d8275217a425fd80f826ba765716f9177fd00b4096b9f8bd580d4cc9df8fd8c8"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Checkpoint reading refusal and changed-source hold,both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g93b1/captures/dark-checkpoint-intents/01_reading_held.png": "2a11301cc8431abc90f041ac5ba998ccd8a818b94cc5c521aab89cc49398254e",
+        ".tmp/lrn-full/g93b1/captures/dark-checkpoint-intents/02_source_held.png": "46a157acc82a624719e840f8cf0cbc5d8e6bb876e34340b64d71a18e7a21b9a2",
+        ".tmp/lrn-full/g93b1/captures/light-checkpoint-intents/01_reading_held.png": "755f6ab8e064833b93e51e7bf231d92bc0895985aad027e0d772e5f213e889c1",
+        ".tmp/lrn-full/g93b1/captures/light-checkpoint-intents/02_source_held.png": "d8275217a425fd80f826ba765716f9177fd00b4096b9f8bd580d4cc9df8fd8c8"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1000x640 synthetic component within1080p",
+      "answers": {
+        "purpose": "Finish reading before checkpoint choices or registration/consumer handoffs.",
+        "terms": "Source change holds new actions while known export/registration facts remain;exact guide stays B2.",
+        "next_action": "Finish/save reading then retry;changed source requires Close and reopen the exact stopped-run checkpoint review.",
+        "consequences": "No clear/picker/dispatch/signal on refusal. A completed consumer handoff is never replayed or claimed undone.",
+        "progress": "No actual export worker runs;source holds are immediate control states. Actual progress/drain remains C.",
+        "completion": "One original intent after explicit retry. Generate confirmation preserves original Accepted completion with late recheck.",
+        "recovery": "Retain known facts and raw acknowledgement records;source-held actions cannot silently rearm.",
+        "primary_action": "Existing intended action remains;source hold disables all operation actions and leaves Close.",
+        "action_placement": "Original buttons/footer retained;goal grouping and Help remain B2.",
+        "action_label_outcome": "Status explicitly names reading retry versus exact-source reopening;core control labels unchanged.",
+        "action_reason": "Prevent a filename or consumer request using a changed checkpoint context.",
+        "secondary_distinction": "Comparison and validation remain explicit separate payloads;no automatic consumer launch.",
+        "keyboard_scaling": "Visible button routes and source status at1000x640,both themes. Original full keyboard/AT/native acceptance remains open.",
+        "visual_clutter": "Original vertical action stack remains B2;no full novice hierarchy acceptance claimed."
+      },
+      "first_run_semantics": "Step/epoch,export and registration values are synthetic;the fixture does not establish a verified real checkpoint or saved model.",
+      "verdict": "partial",
+      "confusions": [
+        "B2 exact checkpoint/registration/optional consumer guidance and grouping remain incomplete;C/D actual saved/native/package/novice acceptance unqualified."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "All original producer/consumer execution forbidden;only controlled tasks and immediate reading/source holds exercised. C retains real slow-phase qualification.",
+  "untested_states": [
+    "B2 exact Help/F1/Library,real synthetic notes and goal hierarchy",
+    "C actual source/worker/export/registration/consumer/readback/recovery;D original entry/Root/Dataset/native/package/AT/DPI/novice;C3A/fixtures unchanged"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g93b1/execution.json": "e876c860974bbbd182914e6c9b6f7ecaca88b6f62b073d04bd41298a7d67a6a6"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic reviewer",
+    "finding": "148distinct passing cases/4inspectedframes qualify B1 intent guards and affected A1/A2/D1 regression only. B2 and full checkpoint/LRN remain incomplete.",
+    "report_pins": {
+      "docs/LEARNING_TRAINING_CHECKPOINT_EXPORT_PLAN.json": "dd923eeed0160aa94493fdccfd979b009a245067ee352315a2d4126b5c939f6d"
+    },
+    "reviewed_pins_sha256": "6fda472b9b2b92848bfeef0fc9fe1f7dd7aa80f15d1e2f7fa51daca04124a1fb"
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "journey_id": "review-character-tag-links-reading",
+  "status": "partial",
+  "level": "source_component",
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    "qt_app/character_tag_bridge_dialog.py": "4529f67ea3ed7a40bbe1c1c3d725868c29cb236cafb061eeb377f36199931a35",
+    "qt_app/help_content.py": "3e09f89b47d70df8daebe2eacb2e6cd7fc4ee29ff7441549f3ed988b02b22c56",
+    "qt_app/learning_help_search.py": "78ae727370aa49a2c44856bd0a32af3118dc5495d33a90d519a0a3a23c2c0511",
+    "resources/learning/bundled_topics.json": "dd257f93e9af3c8f28c48e97a5c48f15e2ee6af208d8d3b26065ab2b990e630c",
+    "tests/test_learning_library.py": "461160729a5460125b4c4150f8920729454645e3361828097a69197a9afd54ca",
+    "tests/test_learning_feedback_report_ui.py": "d31cb840dad378bc11b05baf53eabe640ba6563fce74cdad71cf697f8be2f7e3",
+    "tests/test_learning_feedback_archive_ui.py": "fda00bada5964f6f1c9bfd29b58420bbf19789511dc9b6e3ae6bd031908cfba6",
+    "tests/test_learning_component_management_ui.py": "0bf98948d23eba0d7a425c462cd4f0dc3f06a642918df4b1b5368a751c44e3c6",
+    "tests/test_learning_category_base_discovery_ui.py": "8c18fc1a6a01640ef2bf20de68d25ff688289391b3b9440089773b596161c8da",
+    "tests/test_learning_character_tag_links_ui.py": "5c77486077e9ebb08a29c5493adfe0173df35c6986026a24c4c80f6a9889bd42",
+    "core/character_tag_bridge.py": "4cc14e17f25c19b695c1764b3aec94b7ce784c7d4eac73679698f1008692f906",
+    "qt_app/tag_relationship_editor.py": "f7ac5e1084f147628335320387633787b90bbae75e743fed7f5113b14dcd42c4",
+    "qt_app/knowledge_page.py": "455794eede444f04b062db6d7a0e15cd6ea5e8c22c20e14842f4d43bbe0c4a31",
+    "qt_app/character_record_editor.py": "249f48ba1e0c43fc442416f88d2159a5473a34653b0f1cbdf68bbc15b295a22c",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "tests/test_character_tag_bridge.py": "a3c351dd94efe57cfdb4d805bfe7390e7fd2f565835bfe0df286a3ab80c77000",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_rule_intent_ui.py": "3f896a4a680d9e1142adb3f4aef41e1728000c32bc37a2dc2ee3af05a0aa2c6d",
+    ".tmp/lrn-full/g29a/capture.py": "ca04d3b446d6d2103be23d667f36430fe829f88ac936cbe143289dcdfa754dc9",
+    "qt_app/status_notifications.py": "d57a856753b6961a4d5f654df42629e96f4e7aa188c722451e46130050098118"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G29A-integration.patch": "64044df39827e7e79406b32698e69722c31178a81a63abe6e188f4a5db18cadc"
+  },
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "character-tag-links-reading-and-reviewed-effects",
+      "capture_pins": {
+        ".tmp/lrn-full/g29a/visual02/captures/dark-batch/01_filtered_global_ready_count.png": "a5f2af2ad1be7c9abab6cc454cab6137434cb4d9ff514ac73f36ecadb59867f6",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-batch/02_global_ready_saved.png": "023e7ee4be54bdb887ef1d1b25a2ed737cc5db91ea44d4998dbe031426611dbc",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-confirmation/01_real_batch_confirmation.png": "d5fefc2e3a3112be94a94f7114cdc52117a6942f4791a3c6ed717460cd5e2bce",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-created/01_tag_saved_link_held.png": "33eab5239addf5e6c045ebbe21f11e600a0e986e19e7b4a94af6df122c13bff9",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-created/02_link_saved_after_reading.png": "c6cf84acd51437c10ecf5cdec5dcbfe57de4a01211bb991cb1b2f98e24483f55",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-empty/01_empty_links.png": "8fa06465cdd926752fb9a3e7d2ea5c75093171923486f48d407d574a9307a085",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-False/01_link_scope.png": "e58131c03fcf13d96e1335cd5e073eb253bf6711051821c1338a9721da5e4267",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-False/02_selected_link.png": "0aa93cbf5f9ca0c71a4d17bcf17381ba979ef33914a70ad940db254ae2241d33",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-False/03_exact_link_guide.png": "19fd5cfe99fb980d6d298d934cba1efb4754e8f92d8aaf4a63d6c778a595d3ff",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-False/04_find_batch_scope.png": "794da413f4b7613e6d54627d1d9f3ad39be53adbecf42ebb02795d94f047f723",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-False/05_known_link_saved.png": "67b8d9dd29e5e89be6ba4cfd9a5d0db2b32f45ffedf869bb085103030814e3f1",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-no-match/01_empty_display_global_ready.png": "3be8d7f3558cfc93ddae3e5541b8c6955a3e1ca9c3653992e4c8ac4b7ec41f97",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-search/01_delayed_guide_search.png": "ef8f0eeeaa66f680b66e137a179a8ad212d2a63c6101f91bdfabd5521dcd5100",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-search/02_no_replayed_link.png": "d712cec75d035673c0dcacd5420181c5dd932b247ec44f72c5a4db8d8828bbe9",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-states/01_conflicting_record.png": "4b52e158dd9d4d2f4cf5e65ecbc4fd8a3edbc99baed473b87dbc8bca3d7f86ae",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-states/02_unavailable_creation_role.png": "8a57ec45583569fc616792a367eb548838f37fa54f43419be8f19498304f9bc0",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-True/01_link_scope.png": "8cbe13e17c97caaecfc4195099142b57cb389157220899cbfae3ffa205d00774",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-True/02_selected_link.png": "55196411fdd57f1f33415d604dc505f626422deb0e85e23aa8292d0dbd1340f7",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-True/03_exact_link_guide.png": "19fd5cfe99fb980d6d298d934cba1efb4754e8f92d8aaf4a63d6c778a595d3ff",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-True/04_find_batch_scope.png": "794da413f4b7613e6d54627d1d9f3ad39be53adbecf42ebb02795d94f047f723",
+        ".tmp/lrn-full/g29a/visual02/captures/dark-True/05_known_link_saved.png": "26b931ede54dc5cd1c7121c2f32eb0250df8f607a2395c1b36d1b2dbfa2b96c7",
+        ".tmp/lrn-full/g29a/visual02/captures/light-batch/01_filtered_global_ready_count.png": "603dd70757b16926393339546b6db2d18ad691e0b36f341bdc154820c0270e92",
+        ".tmp/lrn-full/g29a/visual02/captures/light-batch/02_global_ready_saved.png": "29d7ea3789c429be4264901d90380c6bd578500fc24c990d0b88714501920e21",
+        ".tmp/lrn-full/g29a/visual02/captures/light-confirmation/01_real_batch_confirmation.png": "231ab8ede23efb1afccdbd077b0084a5e4bbb917e1eab95c2a658ff5c2f18efd",
+        ".tmp/lrn-full/g29a/visual02/captures/light-created/01_tag_saved_link_held.png": "0b6a68949eca2961cd300e3c58974f9e8747b86fef031b7d95f3a156951999a8",
+        ".tmp/lrn-full/g29a/visual02/captures/light-created/02_link_saved_after_reading.png": "abcf046a361d83192e50965f458bf20f8c6a192554bb67cb11eb1819f6ac61eb",
+        ".tmp/lrn-full/g29a/visual02/captures/light-empty/01_empty_links.png": "b1f952e131a1c4ff998f45c898c138e461eb43c620178d67273909a06118d56e",
+        ".tmp/lrn-full/g29a/visual02/captures/light-False/01_link_scope.png": "cc8e1fdc7ce64e2a7b49a489726bded1d6c23c646f2013e29071a0ae292d20b6",
+        ".tmp/lrn-full/g29a/visual02/captures/light-False/02_selected_link.png": "0dc4f9650d46ea01464d22bb1a2e2e5d515998e3c57cc750a53428bd5f9ea800",
+        ".tmp/lrn-full/g29a/visual02/captures/light-False/03_exact_link_guide.png": "366d8a0d341a57a2cae880147d2d03a60c7e073300205f92973ed674f1839f99",
+        ".tmp/lrn-full/g29a/visual02/captures/light-False/04_find_batch_scope.png": "38e42bd82d6db83142a372479ea1cea180042b5feac7fd6cf5ee489e1cac6a66",
+        ".tmp/lrn-full/g29a/visual02/captures/light-False/05_known_link_saved.png": "5d67b7080187c89dd56818a1ce20ebcda0ca693d3fd3f5b09b34cc10b057f047",
+        ".tmp/lrn-full/g29a/visual02/captures/light-no-match/01_empty_display_global_ready.png": "33ce85ec74e6cfa7fdcedef43d6e9e7229d01c5675b18cf4aa2cc67994b5dcf2",
+        ".tmp/lrn-full/g29a/visual02/captures/light-search/01_delayed_guide_search.png": "0cff5e3c24e58001b132fd5eaf9083956d9a8eecec4dcafb81eccd9f4c8b8073",
+        ".tmp/lrn-full/g29a/visual02/captures/light-search/02_no_replayed_link.png": "7c5d5de6f9b7f474545a19836940c21ed9e94120871079a4db618eb896a8778c",
+        ".tmp/lrn-full/g29a/visual02/captures/light-states/01_conflicting_record.png": "93c2c15a78194ce3bd16bb695ea07542086a6bf2739eb2cda1219b0137ab87df",
+        ".tmp/lrn-full/g29a/visual02/captures/light-states/02_unavailable_creation_role.png": "8e6123d1c71be016b1413e9e9f8f267ac889ea6e0d0c0c337cf34d0eba7fc615",
+        ".tmp/lrn-full/g29a/visual02/captures/light-True/01_link_scope.png": "88828fa26a95018564d5e0ab4ad7482c7eb654299e062b89e916d4797d85a93d",
+        ".tmp/lrn-full/g29a/visual02/captures/light-True/02_selected_link.png": "e8cc5ceaa59d15f8eb4f186da77dfc87174185a8e60aa530776bf7f7b5ae0d89",
+        ".tmp/lrn-full/g29a/visual02/captures/light-True/03_exact_link_guide.png": "366d8a0d341a57a2cae880147d2d03a60c7e073300205f92973ed674f1839f99",
+        ".tmp/lrn-full/g29a/visual02/captures/light-True/04_find_batch_scope.png": "38e42bd82d6db83142a372479ea1cea180042b5feac7fd6cf5ee489e1cac6a66",
+        ".tmp/lrn-full/g29a/visual02/captures/light-True/05_known_link_saved.png": "769d774a6dfaaad9b78060e8ef231bf22f24e9f82605d8d56fc80bc85c652e8e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,Segoe UI10,dark/light",
+      "answers": {
+        "purpose": "Review one typed Character Knowledge reusable-Tag link,or every ready link in the whole report.",
+        "terms": "Exact Help defines Character Source as series/world,typed records,Tag roles,statuses and two independent saves.",
+        "next_action": "Select a row,inspect exact details,review its link;empty report says Close,empty filter says broaden.",
+        "consequences": "Global batch ignores filters/Load More;picker Tag save is separate from Character Knowledge link and image facts.",
+        "progress": "Only canonical guide search delayed here:scope/Elapsed1s/moving unknown-total activity. Native synchronous writer latency/thread affinity unqualified.",
+        "completion": "Fake row becomes Linked and current saved footer appears;dialog remains open for further deliberate saves. Applied survives reading delay.",
+        "recovery": "Note/search refusal precedes effect;no queued replay. Independent Tag remains saved;explicit retry updates link and footer without recreating Tag.",
+        "primary_action": "Report-wide Save All Ready Links… is explicit;selected-row review differs. Exact-Tag route hides global batch.",
+        "action_placement": "Stock table/detail/selected-row actions and footer;Help/Feedback/Close remain separate.",
+        "action_label_outcome": "Save/review labels name selected link or every ready link;real confirmation explicitly names whole report and was automatically declined.",
+        "action_reason": "Review exact role/stable identity/collision exclusions before canonical persistence;no image mutation.",
+        "secondary_distinction": "Existing differently named Tag choice remains available when creation role unavailable;expert details do not add a writer.",
+        "keyboard_scaling": "F1/Find/Return/Escape exercised at Windows1920x1080 logical,DPR2,Segoe UI10;complete keyboard/fonts/accessibility unqualified.",
+        "visual_clutter": "42 final dark/light captures directly inspected;no observed overlap or unreachable action. Long footer details use existing More Status;columns resize. No universal no-clipping or independent novice-study claim."
+      },
+      "first_run_semantics": "Opening/reading saves no link. Ready is reviewable,not saved;Linked is separate from image facts. Two saves may legitimately have different outcomes.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [
+    {
+      "name": "character-tag-links-reading-and-reviewed-effects",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Canonical guide-search worker held locally in both themes;scope,elapsed/activity shown.",
+      "phase_scope_before_wait": "Searching local Help,All local guides;not native link save.",
+      "elapsed_evidence": "Stock monotonic Elapsed1s asserted/captured.",
+      "activity_evidence": "Stock moving unknown-total activity and Cancel Search;no fabricated percentage.",
+      "responsiveness": "tests/test_learning_character_tag_links_ui.py::test_delayed_guide_search_returns_without_queued_link",
+      "cancellation": "tests/test_learning_character_tag_links_ui.py::test_delayed_guide_search_returns_without_queued_link",
+      "failure_retry": "tests/test_learning_character_tag_links_ui.py::test_delayed_guide_search_returns_without_queued_link",
+      "completion": "tests/test_learning_character_tag_links_ui.py::test_delayed_guide_search_returns_without_queued_link"
+    }
+  ],
+  "untested_states": [
+    "Actual KnowledgePage/CharacterRecordEditor entry,real Tag picker/database/catalog/admission and canonical persistence/backup/stale recovery",
+    "Native synchronous writer latency/thread affinity,global startup/Close,Root/Reader,installed/package source closure/private-completeness/export",
+    "Independent novice study,full keyboard/font/accessibility/scaling;other-owner G16/shared-theme boundaries"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic",
+    "finding": "Accept bounded G29A generated source reading/guard behavior:earlier200 affected passes and final37 bridge passes overlap.18 Windows cases/42 inspected captures. Full native/package/human journey remains partial.",
+    "report_pins": {
+      ".tmp/lrn-full/g29a/source-recovery.json": "f1498097c440e4ee3c3cdf5903a3cecf940c40934baed2bab230539a029199e7"
+    },
+    "reviewed_pins_sha256": "01670186c42671e147ea0941ed15cd871ba38a7782ddfb6fd5d09c78a01e85e3"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g29a/execution.json": "f0b2873fede528e4d2e00e0ed5f9c71ad2f11c28bc6571b0e2acf20d21844269"
+  },
+  "component_results": {
+    "earlier_affected": {
+      ".tmp/lrn-full/g29a/affected-final-1.xml": "fc7f89722c6116f756b4b11716f42e7f5503204b2680fe5b11b3202223f77c44"
+    },
+    "final_bridge": {
+      ".tmp/lrn-full/g29a/reading-4.xml": "a44bb77e8ba92c11ad5d859850e3aee3c2830fd3f4e0abb37a365f2e4d23b3ee"
+    },
+    "windows": {
+      ".tmp/lrn-full/g29a/visual02/RESULT.json": "f89a2bd850e77b37c595996732a3ddc206c903f16b6b4aaf14fb7d6569e5b886"
+    },
+    "reuse_limits": "200 earlier passes include37 bridge cases. Later change only bridge footer refresh and four waits/assertions;final37 covers changed inputs. Other163 corpus/context/count consumers unchanged;do not sum overlaps.",
+    "retained_incomplete_failed_or_superseded": [
+      "reading-1 owned process stopped only after exact interpreter/PID/command revalidation;source-supported possible unstubbed Qt note warning,not traced proof;no result acceptance",
+      "reading-2:35 passes before empty-display additions",
+      "affected-final-1:200 passes before local footer refresh correction",
+      "visual01:42 retained;first12 directly inspected before stale footer finding;no all42 review claim;source/runner preimages retained",
+      "reading-3:4 failed/33 passed;assertions did not wait for stock queued footer refresh",
+      "reading-4:37 passes wait for actual published footer",
+      "visual02:18cases/42 captures all directly inspected"
+    ]
+  },
+  "self_review": "All45 old article objects identical. Canonical bridge/picker/caller/core tests unchanged and unexecuted;dirty callers/components/theme reference-only. Local stale footer fixed via existing refresh_status_footer without shared edits. No bridge admission/database constructors or live catalogs.",
+  "limitations": "Local source checkpoint;no version bump/deployment/export/push/CI. Shared Pack/private-completeness/clean composition/native acceptance remain blockers. No Local Only/retained fixtures/probes/Root/Reader trial. Full LRN/G/H open.",
+  "selection_record": {
+    "selected": "Resume this chat owned dependency-safe frozen LRN-01G29A;no duplicate owner",
+    "queue": "G29A ready under unfinished LRN;C3A and G16 held only for their items;remaining152 initial reviews follow this active child",
+    "ownership": "Single coordinator;10 clean-at-start source paths plus22 total scoped candidate paths;no delegation",
+    "next": "Review first clean remaining frozen inventory role against existing guidance",
+    "C3A": "Blocked;retained fixtures untouched,no probes/Root/Reader",
+    "update": "Current run26.1027.30824 build22943 up_to_date;single supported check",
+    "chats": "Fresh list shows this CollectiGen chat active;no other chat messaged"
+  },
+  "frozen_plan_basis": {
+    "base": "d0674db3d7aa4ad3cf167da15b6f5920d666ec18",
+    "plan_json_pin": {
+      "docs/LEARNING_CHARACTER_TAG_LINKS_PLAN.json": "e45be08ecae7ab76bfc0886c0a68903f70c13231a738dfe6d62671a046b75900"
+    },
+    "retained_original": {
+      ".tmp/lrn-full/g29a/preimage/docs/LEARNING_CHARACTER_TAG_LINKS_PLAN.md": "96e97e18f4d66080c1b5b5a5623d0bfd894a001596393cb89f2e1c0f8f545631"
+    },
+    "current_document": "Original retained verbatim;source result appended;Plan JSON historical."
+  },
+  "validation_results": {
+    "documentation": {
+      "exit": 0,
+      "status": "passed",
+      "errors": []
+    },
+    "journey": {
+      "exit": 0,
+      "status": "passed",
+      "errors": []
+    },
+    "review": {
+      "exit": 1,
+      "status": "failed",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ]
+    },
+    "map": {
+      "current": 680,
+      "baseline": 680,
+      "identical": true,
+      "owned_targets": "valid;semantic owner reviewed"
+    },
+    "harness": {
+      "current": 23,
+      "baseline": 23,
+      "identical": true,
+      "new_test": "Existing shell-ui owns bridge report;new journey routed to Learning"
+    },
+    "tested_source_artifact_capture_pins": "unchanged",
+    "private_completeness": "not invoked;source-composition/authority holds preserved"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G23D",
+  "phase": "Plan only",
+  "base": "2bddb54dc1f9a92b4db58f6e7413beb3a6c52126",
+  "source_pins": {
+    "qt_app/swarm_setup_file_dialog.py": "aad994837ce2244ef0e36ca2f0477f9808321af1d846fa27ae0e91f3957e9ba0",
+    "qt_app/generation_manual_setup_dialog.py": "c30874684cc25d91f1096a2dfd81191ec3e1004b1bbbaa4afc530b6ad55f6e53",
+    "qt_app/generation_setup_save.py": "88e4ae0cc0db47eb0bd4cd0f62ba16608b702e46f3dd95b5f3f2324b6dc1b511",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/help_content.py": "7ad8a8fb97b0d31a84852a32339369193bfe44d4fbffdeee39e2373f438223e7",
+    "qt_app/learning_help_search.py": "432d39f2bcdd38f738a155eaa46fa50790eeaf5a9528a71176c81da0bbbf6344",
+    "core/swarm_setup_file_import.py": "acec2b5de36637cb5cbdeac911cb70e9b929b2e23e5e65b90e091597a4ce02fc",
+    "core/generation_saved_work.py": "5206cdb7c2e0e0f63ea8422f488c9de5810bae620bdceb4b12db1521b7a30cb5",
+    "tests/test_swarm_setup_file_ui.py": "2ed0d25465fc6ca1f188f94bf146f36494073feb90fa9f9b58e5fc3c15fec424",
+    "tests/test_swarm_setup_file_journey_ui.py": "ae880e63069d659f0f3a0e4e4cfb94c25e1b42c503ee11b6cf28d156f2bfbcb2",
+    "tests/test_swarm_setup_file_import.py": "2b91e824b99affc331c0cf1bb784cf0ec46da593d1f9b65b88822bcab5eba6ef",
+    "tests/test_learning_manual_setup_ui.py": "a5ee404cfb8db8f05c499ac5eb56b12b63a683d5752e84bb5cd3e902968942d9",
+    "tests/test_learning_owner_setup_ui.py": "c834c58d092ea76dcca6c0bfa6464947eb04ba6de330aa0f6dada696674dab06",
+    "resources/learning/bundled_topics.json": "f09a6fa9a4d1489409826422edb450624101dbbf07f9cf4656208ff3b02dda4f",
+    "qt_app/generation_saved_work_dialog.py": "8a7ee58f8fc426ff50bbca222fb04f3303dd8b27f4255805b501ed6e21ccf664",
+    "docs/UI_JOURNEYS.json": "a21aa262af682a7d9425d276df14848f4455fbe63f1b27545c3a2234d37010d1"
+  },
+  "application_imports_or_execution": false,
+  "findings": {
+    "role": "SwarmSetupFileDialog is the selected LOCAL JSON export route;SwarmPresetImportDialog is a distinct combined live-account API and excluded.",
+    "reuse": "SECTION_HELP[generate] already explains exact local entry, ordered blocks, conflict choices, omissions, exact model matches and retained import details;learning:generation already mapped by generate.",
+    "reading": "Explicit base learning_context opt-in available;Swarm remains excluded by default. Reuse generate context;no new article/context/corpus change.",
+    "preflight": "save_reviewed mutates _operation_recipe/_operation_source_marker before base reading veto. reject sets _closing and requests read cancellation before base veto.",
+    "source_lifetime": "Separate _source_task uses IO CoordinatedCallTask;_read_complete/_read_failed return early while _closing. Cancellation request alone does not prove physical return or safe disposal.",
+    "publication": "Canonical pre-save exact-file recheck and save_named_recipe(import_evidence) already exist. Name/source/composition/model tabs need saved locking beyond base setup_scroll. Preserve source marker deliberate retry semantics."
+  },
+  "decisions": {
+    "child": "LRN-01G23D1",
+    "content": "Reuse generate Help and learning:generation. Add only missing local-file freshness/reading/save distinctions to existing guide after freezing text;do not write another article.",
+    "scope": "Explicit role Help/readers/activity,pre-effect veto,source-read physical-return custody,all-tab known-saved completion and canonical synthetic save.",
+    "authority": "Only generated temporary JSON exports,recipe/Learning stores and synthetic exact-resource seams;no user-selected file,live account,actual model or Root/Reader.",
+    "completion": "Plan complete only;D1 implementation and native/package/fullLRN remain open."
+  },
+  "application_tests": "Not run;test definitions identify future checks,not new runtime evidence."
+}

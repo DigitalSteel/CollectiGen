@@ -1,0 +1,20 @@
+--- a/core/component_acquisition.py
++++ b/core/component_acquisition.py
+@@ -175,8 +175,16 @@
+                  trust_bytes=None, trust_sha256=None, os_name="windows",
+                  architecture="x86_64", max_artifact_bytes=512 * 1024 * 1024,
+                  max_cache_bytes=1024 * 1024 * 1024,
+-                 manifest_name=MANIFEST_ASSET, signature_name=SIGNATURE_ASSET, expected_offer=None):
++                 manifest_name=None, signature_name=None, expected_offer=None):
+         require(expected_offer is None or type(expected_offer) is ExactComponentOffer, "typed_exact_offer_required")
++        if expected_offer is not None:
++            pinned_manifest, pinned_signature = expected_offer.manifest.name, expected_offer.signature.name
++            require(manifest_name in (None, pinned_manifest) and signature_name in (None, pinned_signature),
++                    "exact_offer_metadata_names_required")
++            manifest_name, signature_name = pinned_manifest, pinned_signature
++        else:
++            manifest_name = MANIFEST_ASSET if manifest_name is None else manifest_name
++            signature_name = SIGNATURE_ASSET if signature_name is None else signature_name
+         self._expected_offer = expected_offer
+         require(callable(opener), "explicit_transport_required")
+         root = Path(cache_root)

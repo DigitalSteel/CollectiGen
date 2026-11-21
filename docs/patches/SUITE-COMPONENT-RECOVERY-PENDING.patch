@@ -1,0 +1,37 @@
+diff --git a/suite_core/discovery/component_staging.py b/suite_core/discovery/component_staging.py
+index 5a89d3c..4868d77 100644
+--- a/suite_core/discovery/component_staging.py
++++ b/suite_core/discovery/component_staging.py
+@@ -124,2 +124,4 @@ def read_metadata_bytes(path):
+-    require(path.stat().st_size <= MAX_METADATA_BYTES, "metadata_size")
+-    return path.read_bytes()
++    with path.open("rb") as stream:
++        data = stream.read(MAX_METADATA_BYTES + 1)
++    require(len(data) <= MAX_METADATA_BYTES, "metadata_size")
++    return data
+@@ -471,2 +473,5 @@ def _finish_or_recover(root, base, owner, *, component, trust_bytes, health_veri
+-        journal_path = pending_path if pending_path.exists() else current_journal_path
+-        j = read_json(journal_path) if journal_path == pending_path or current_record is None else current_record
++        pending_bytes = read_metadata_bytes(pending_path) if pending_path.exists() else None
++        if pending_bytes is None:
++            j = current_record if current_record is not None else read_json(current_journal_path)
++        else:
++            j = _json(pending_bytes, "component state")
+@@ -474,4 +479,3 @@ def _finish_or_recover(root, base, owner, *, component, trust_bytes, health_veri
+-        pending_only = journal_path == pending_path and current_bytes != pending_path.read_bytes()
+-        completed_handoff = journal_path == pending_path and not pending_only
+-        if journal_path == pending_path and not pending_only:
+-            journal_path = current_journal_path
++        pending_only = pending_bytes is not None and pending_bytes != current_bytes
++        completed_handoff = pending_bytes is not None and not pending_only
++        journal_path = pending_path if pending_only else current_journal_path
+@@ -491,0 +496,3 @@ def _finish_or_recover(root, base, owner, *, component, trust_bytes, health_veri
++        if pending_bytes is not None:
++            require(pending_path.exists() and read_metadata_bytes(pending_path) == pending_bytes,
++                    "pending_journal_changed")
+@@ -527 +534 @@ def _finish_or_recover(root, base, owner, *, component, trust_bytes, health_veri
+-            require((current_journal_path.read_bytes() if current_journal_path.exists() else None) == current_bytes,
++            require((read_metadata_bytes(current_journal_path) if current_journal_path.exists() else None) == current_bytes,
+@@ -534 +541 @@ def _finish_or_recover(root, base, owner, *, component, trust_bytes, health_veri
+-            atomic_bytes(history, current_journal_path.read_bytes())
++            atomic_bytes(history, read_metadata_bytes(current_journal_path))

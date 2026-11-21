@@ -1,0 +1,34 @@
+{
+  "base": "00de57196ecee2544337b6a5aae2c2577e3d6bf8",
+  "phase": "Plan complete;G39A ready",
+  "source_pins": {
+    "qt_app/default_overrides_dialog.py": "8f80066c13a0e723bf3a0d9d2e6ceed703b419c8bb8f13f1a26b29e5a8c3e960",
+    "qt_app/knowledge_page.py": "455794eede444f04b062db6d7a0e15cd6ea5e8c22c20e14842f4d43bbe0c4a31",
+    "core/default_overrides.py": "31b48e379aa89ece4b8b5b5bca868031d4e0c69c0687e08ff45622b9505dd2e5",
+    "core/default_sync.py": "3f05d5499c9bc3a0f8d084fe6e1f29ae3408eb137d8df682f15b59647ea84941",
+    "tests/test_default_overrides.py": "ae19dab0fe87baad7cfcb5f59d279d910a7073ba5a17c45275a06325e7bd98c6",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_help_search.py": "6922401bedbedb396ab42c342d49c214aa5c51348d8e3a6af42a73d2c19ea3f5",
+    "qt_app/help_content.py": "28b97dead6bc1419104e773cbcf3464051cf3ba5d79e7573ae2f4c18e4411a31",
+    "resources/learning/bundled_topics.json": "fc8d3c146dfc24030a89f7c6103a9a2d12b1356863b2b5151161f1019f047787"
+  },
+  "document_pin": {
+    "docs/LEARNING_DEFAULT_OVERRIDES_PLAN.md": "d3fb1aac86cc8d7464ebd3487c3e3e6a0dc6d28ce0066c2c9e071354193f6bc2"
+  },
+  "AST_matches_HEAD": {
+    "DefaultOverridesDialog_module": true,
+    "KnowledgePage.show_default_overrides": false
+  },
+  "counts": {
+    "identities": 193,
+    "infrastructure": 9,
+    "joins": 37,
+    "legacy": 2,
+    "holds": 2,
+    "reviewed_open": 1,
+    "initial_reviews": 142
+  },
+  "owned_boundary": "Dialog imports/exact Help/reading/pre-mode/result only;caller/service/default-sync/writers/recovery and dirty tests reference-only",
+  "authority": "Plan only;no scans/refresh/restore/application/native/private/C3A/fixtures/Root/Reader execution"
+}

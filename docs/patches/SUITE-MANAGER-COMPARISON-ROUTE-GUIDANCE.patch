@@ -1,0 +1,26 @@
+--- a/suite_core/manager/window.py
++++ b/suite_core/manager/window.py
+@@ -596,7 +596,7 @@
+             training_layout.addWidget(QLabel("Training review · Check a package before manual handoff"))
+             training_layout.addWidget(self.krea_training_review_button, 0, Qt.AlignLeft)
+             self.training_comparison_button = compact_action(QPushButton("Compare Training Samples…"))
+-            self.training_comparison_button.setToolTip("Plan comparisons and review saved samples. Generator access is unavailable.")
++            self.training_comparison_button.setToolTip("Plan comparisons and review saved samples. Open individual samples in Generate; batch submission is unavailable in Manager.")
+             self.training_comparison_button.setVisible(not view.synthetic and normal_entry_session is not None)
+             self.training_comparison_button.clicked.connect(self.open_training_comparison)
+             training_layout.addWidget(self.training_comparison_button, 0, Qt.AlignLeft)
+--- a/qt_app/training_workflow_controller.py
++++ b/qt_app/training_workflow_controller.py
+@@ -532,8 +532,10 @@
+             def opened(generation_dialog):
+                 if self._closing or source not in self.dialogs: return
+                 if not generation_dialog.runtime_allowed:
+-                    source.status.setText('Comparison batch saved. Its first sample opened as an offline draft. '
+-                                          'Batch execution requires an available generator.')
++                    source.status.setText(
++                        'Comparison batch saved. Its first sample opened in Generate. '
++                        'This workspace supports individual sample review. Batch submission is unavailable.'
++                    )
+                     return
+                 generation_dialog.open_experiment()
+                 experiment = getattr(generation_dialog, '_experiment_dialog', None)

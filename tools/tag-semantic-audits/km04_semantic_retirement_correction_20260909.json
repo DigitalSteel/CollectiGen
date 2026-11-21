@@ -1,0 +1,1220 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_retirement_correction_20260909",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-09-09T20:00:00-04:00",
+  "research_source": {
+    "name": "Maintainer-requested review of shipped retirement meanings against IMGK-05 and KM-05",
+    "version": "2026-09-09"
+  },
+  "selection": {
+    "description": "Review all 60 retired concepts (63 shipped IDs including three compatibility spellings), preserving 101 merge-donor IDs. Restore 43 useful meanings; retain 17 unresolved or duplicate concepts. Existing local tombstones remain under the explicit Restore/recovery workflow.",
+    "reviewed_retirement_count": 60,
+    "restored_concept_count": 43,
+    "remaining_retirements": [
+      {
+        "tag": "bow skirt",
+        "reason": "Existing skirt-bow synonym decision needs the recoverable identity path, not a second reactivated fact."
+      },
+      {
+        "tag": "breast curtain",
+        "reason": "The singular historical label does not resolve between two separately maintained garment constructions; do not invent an umbrella identity."
+      },
+      {
+        "tag": "calico",
+        "reason": "Pattern, animal, and proper-name meanings are unrelated and require explicit identity separation."
+      },
+      {
+        "tag": "club",
+        "reason": "Weapon, card suit, venue, and social-group meanings require explicit identity separation."
+      },
+      {
+        "tag": "cum on boy",
+        "reason": "Possible synonym of cum on male requires exact identity and age-language review, not a second unverified fact."
+      },
+      {
+        "tag": "dyed bangs",
+        "reason": "Existing colored-bangs synonym decision needs the recoverable identity path, not a second reactivated fact."
+      },
+      {
+        "tag": "gradient streaked purple hair",
+        "reason": "The record does not establish how purple color, streak placement, and gradient composition attach to each other."
+      },
+      {
+        "tag": "hand down panties",
+        "reason": "Unverified waistband-entry wording may overlap hand in panties; preserve exact history pending identity review rather than invent an equivalence."
+      },
+      {
+        "tag": "hand down pants",
+        "reason": "Unverified entry/action boundary and possible overlap with existing hand-in-pants identities require an exact identity review."
+      },
+      {
+        "tag": "imminent stimulation",
+        "reason": "Target and event are unspecified; a future action cannot be established from the fragment alone."
+      },
+      {
+        "tag": "large animal",
+        "reason": "The reference for large is unresolved between natural species size, an enlarged individual, and relative composition scale."
+      },
+      {
+        "tag": "medium bangs",
+        "reason": "No reviewed stable length boundary distinguishes this from existing bangs lengths."
+      },
+      {
+        "tag": "roots",
+        "reason": "Plant anatomy and hair-color roots are unrelated identities, not broader and narrower forms of one fact."
+      },
+      {
+        "tag": "serval print",
+        "reason": "The historical identity collides with a named character instead of establishing one reusable surface-pattern concept."
+      },
+      {
+        "tag": "untied",
+        "reason": "The missing object and distinction between an action and garment state leave unrelated meanings unresolved."
+      },
+      {
+        "tag": "very long sleeves",
+        "reason": "Historical wording conflates sleeve length and width; reactivation would choose a new sense without resolving historical identity."
+      },
+      {
+        "tag": "water droplets cover her glistening skin",
+        "reason": "A sentence fragment combines several independent assertions and has no established reusable Tag identity; raw text and confirmed history remain preserved."
+      }
+    ],
+    "product_fit": "Preserve descriptive Image Knowledge and search through the existing semantic compiler, consumer policies and restoration service, without forcing training captions, personal removals, image writes or raw evidence changes.",
+    "neighbor_guidance_review": {
+      "tag": "hand down pants",
+      "decision": "retain retirement; resolve the existing hand in panties alternative to its restored stable ID",
+      "reason": "The choice label already existed. It now resolves to hand_in_panties without changing the retirement reason, creating an alias, or automatically replacing any image fact."
+    }
+  },
+  "decisions": [],
+  "relationships": [],
+  "holds": [],
+  "identity_reviews": [],
+  "restorations": [
+    {
+      "id": "aqua_footwear",
+      "tag": "aqua footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for aqua footwear of an unspecified type. Use an exact aqua boots, shoes, sandals, or slippers identity for new annotation; do not emit this broad router into training or generation text.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "aqua_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/aqua_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "asian",
+      "tag": "asian",
+      "retirement_cohort": "km04_semantic_family_species_second_pass_001",
+      "previous_reason": "The broad regional label is ambiguous, unsafe to infer from appearance, and superseded by precise reviewed ethnicity, nationality, culture, and setting evidence.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "clear_legacy_concept": true,
+      "previous_notes": "A deprecated ambiguous regional label that does not identify one ethnicity, nationality, culture, or visible fact. Do not infer it from facial appearance; retain only for compatibility while more precise ethnicity vocabulary receives separate review.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_species_001",
+          "research_source": "Danbooru community wiki export and reviewed Species, Monster Girl, Monster Boy, and Legendary Creatures indexes",
+          "research_version": "2026-04-28 export; reviewed 2026-08-14",
+          "research_kind": "pinned_exact_page",
+          "research_title": "asian",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/asian",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-14T06:10:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "bikini_lift",
+      "tag": "bikini lift",
+      "retirement_cohort": "km04_semantic_second_pass_existence_024",
+      "previous_reason": "The maintained source deprecates this zero-use router because it does not identify which bikini component moved. Upper- and lower-garment lifts expose different anatomy and produce materially different training and generation results.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "A zero-observation routing label that does not identify whether a bikini top or bottom is lifted. Retain for compatibility but use bikini top lift or bikini bottom lift for reviewed suggestions and training.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_swimsuit_bikini_001",
+          "research_source": "Danbooru community wiki export and reviewed current Swimsuit, Bikini, One-Piece Swimsuit, School Swimsuit, and Male Swimwear indexes",
+          "research_version": "2026-04-28 export; current family indexes reviewed 2026-08-14",
+          "research_kind": "pinned_exact_page",
+          "research_title": "bikini_lift",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/bikini_lift",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-14T06:15:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "black_footwear",
+      "tag": "black footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for black footwear of an unspecified type. Use black boots, shoes, sandals, or slippers for new annotation rather than emitting this broad label.",
+      "previous_provenance": [
+        {
+          "source": "Danbooru community wiki and WD tag vocabulary",
+          "source_version": "2026-04-28 / WD v3 b25b82a",
+          "community_category": "0",
+          "community_count": 212435,
+          "classification_confidence": 1.0
+        },
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "black_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/black_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "black_leather_jacket",
+      "tag": "black leather jacket",
+      "retirement_cohort": "km04_semantic_second_pass_existence_011",
+      "previous_reason": "The live compatibility compound has no maintained page or active source examples and is exactly represented by the two reviewed color- and material-scoped jacket facts. It remains recoverable until the stable-ID retirement workflow applies the decision.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "A compatibility compound for a leather jacket whose main visible material is black. Preserve exact imported matches, but prefer the reviewed black jacket and leather jacket facts until this zero-use source-less identity receives final existence disposition.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_jacket_001",
+          "research_source": "Current black-leather-jacket status and lexical composition review",
+          "research_version": "reviewed 2026-08-14",
+          "research_kind": "reviewed_external_evidence",
+          "research_title": "black_leather_jacket",
+          "research_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=black_leather_jacket",
+          "research_summary": "The current exact record has zero posts and no maintained wiki page, but its wording is a collision-free composition of two maintained visual garment identities. Preserve it as compatibility vocabulary pending final existence review rather than treating it as a detached color or material.",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-14T17:30:00-04:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "blue_footwear",
+      "tag": "blue footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms. The 2026-09-08 image-editor review adds blue sneakers as a user-chosen precise alternative; it requires explicit creation if unavailable and is not an automatic equivalence.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for blue footwear of an unspecified type. Use an exact blue boots, shoes, sandals, or slippers identity for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "blue_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/blue_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "brown_footwear",
+      "tag": "brown footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for brown footwear of an unspecified type. Use an exact brown boots, shoes, sandals, or slippers identity for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "brown_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/brown_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "cross_laced_footwear",
+      "tag": "cross-laced footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates this construction router in favor of the visible lacing form and footwear type.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "compatibility_ids": [
+        "cross-laced_footwear"
+      ],
+      "previous_notes": "Deprecated compatibility router for footwear with crisscrossing laces. Use ankle lace-up, cross-laced shoes or sandals, lace-up boots, or another exact construction for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "cross-laced_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/cross-laced_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "egyptian",
+      "tag": "egyptian",
+      "retirement_cohort": "km04_semantic_second_pass_existence_026",
+      "previous_reason": "The adjective cannot choose nationality, historical culture, clothing, mythology, architecture, or location and must not infer identity from appearance. Exact visible or trusted-context identities are safer and more reproducible.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "clear_legacy_concept": true,
+      "previous_notes": "A deprecated ambiguous regional label that may refer to nationality, ancient-Egyptian culture, clothing, mythology, or an Egyptian setting. Do not infer it from facial appearance or emit it automatically; use the exact visible or trusted-context identity.",
+      "previous_provenance": [
+        {
+          "source": "Danbooru community wiki and WD tag vocabulary",
+          "source_version": "2026-04-28 / WD v3 b25b82a",
+          "community_category": "0",
+          "community_count": 3774,
+          "classification_confidence": 0.0
+        },
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_high_observation_uncategorized_037",
+          "research_source": "WD source-less record and maintained Egyptian vocabulary comparison",
+          "research_version": "WD v3 b25b82a / 2026-04-28 export / reviewed 2026-08-14",
+          "research_kind": "reviewed_multi_source_evidence",
+          "research_title": "egyptian",
+          "research_url": "",
+          "research_summary": "Current vocabulary separates ancient Egyptian identity, clothes, mythology, and Egypt as a place, while the bare adjective cannot resolve among them.",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-14T17:45:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "fairy_sao",
+      "tag": "fairy (sao)",
+      "retirement_cohort": "km04_semantic_family_species_second_pass_001",
+      "previous_reason": "The deprecated broad ALfheim router conflates several setting-specific peoples and visible fairy traits; exact race, source, wings, or broader fairy identity should be reviewed separately.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated Sword Art Online species label for Alfheim’s mostly elf-like races. Prefer the visible fairy identity or fairy wings rather than this broad franchise router.",
+      "previous_provenance": [
+        {
+          "source": "Danbooru community wiki and WD tag vocabulary",
+          "source_version": "2026-04-28 / WD v3 b25b82a",
+          "community_category": "0",
+          "community_count": 3962,
+          "classification_confidence": 0.0
+        },
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_high_observation_uncategorized_036",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "fairy_(sao)",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/fairy_(sao)",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T07:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "feather_armlet",
+      "tag": "feather armlet",
+      "retirement_cohort": "km04_semantic_second_pass_existence_024",
+      "previous_reason": "No maintained page, current public Tag, or stable example set supports this exact compound. It can describe feathers attached to an armlet, a feather bracelet, feathered sleeves, body plumage, or a costume piece, so the live compatibility record should remain recoverable but non-emitting until retirement is applied.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "A source-less compatibility label that plausibly means an upper-arm ornament decorated with feathers, but no maintained wiki, tag usage, or public examples currently confirm one stable concept. Keep it searchable and non-projecting pending evidence.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_clothing_accessories_001",
+          "research_source": "Maintained exact-page and public-tag absence review",
+          "research_version": "reviewed 2026-08-14",
+          "research_kind": "reviewed_external_evidence",
+          "research_title": "feather_armlet",
+          "research_url": "",
+          "research_summary": "Both maintained exact wiki routes return no page and current public tag and post queries return no records, so the literal compound remains only a provisional searchable interpretation rather than confirmed automation vocabulary.",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-14T23:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "fur_trimmed_footwear",
+      "tag": "fur-trimmed footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates this unspecified router and distinguishes fur trim from footwear made primarily from fur.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "compatibility_ids": [
+        "fur-trimmed_footwear"
+      ],
+      "previous_notes": "Deprecated compatibility router for unspecified footwear with fur edging. Use the exact fur-trimmed boots, shoes, sandals, or slippers identity for new annotation; footwear made largely from fur is distinct.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "fur-trimmed_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/fur-trimmed_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "gold_footwear",
+      "tag": "gold footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for gold-colored footwear of an unspecified type. Use an exact gold boots, shoes, sandals, or slippers identity for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "gold_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/gold_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "gradient_skin",
+      "tag": "gradient skin",
+      "retirement_cohort": "km04_semantic_second_pass_existence_025",
+      "previous_reason": "The maintained source deprecates this high-use umbrella because it has been applied to multiple materially different skin constructions. Exact placement, color-count, or patchwork identities are more reproducible for identification, prompting, and training.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility wording for an imprecise skin-color transition. Preserve it for historical search only; new annotation, suggestions, prompts, and training output should use colored extremities, two-tone skin, patchwork skin, or another exact visible construction.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_skin_001",
+          "research_source": "Danbooru community wiki export plus reviewed current skin-color and skin-detail vocabularies",
+          "research_version": "2026-04-28 export / external review 2026-08-14",
+          "research_kind": "pinned_exact_page",
+          "research_title": "gradient_skin",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/gradient_skin",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-15T07:00:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "greek_clothes",
+      "tag": "greek clothes",
+      "retirement_cohort": "km04_semantic_second_pass_existence_024",
+      "previous_reason": "The maintained source explicitly marks the unqualified label ambiguous between ancient and traditional Greek clothing, while the live record has no current observations. Keep its history recoverable, but require the visually supported cultural or period-specific identity.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Ambiguous source-less compatibility wording that may mean ancient Greek dress, modern Greek regional clothing, or a generic draped fantasy costume. Keep it searchable but do not assign, suggest, or export it until evidence supports a recoverable merge or a distinct modern identity.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_general_apparel_001",
+          "research_source": "Current public Greek-clothing usage comparison",
+          "research_version": "reviewed 2026-08-14",
+          "research_kind": "reviewed_external_evidence",
+          "research_title": "greek_clothes",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/chiton",
+          "research_summary": "Maintained garment pages consistently route ancient constructions to ancient Greek clothes, while broader public wording can also mean modern regional clothing; the source-less bare phrase is not stable enough for automation.",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-15T00:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "green_footwear",
+      "tag": "green footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for green footwear of an unspecified type. Use an exact green boots, shoes, sandals, or slippers identity for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "green_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/green_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "grey_footwear",
+      "tag": "grey footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for grey footwear of an unspecified type. Use an exact grey boots, shoes, sandals, or slippers identity for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "grey_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/grey_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "hand_in_panties",
+      "tag": "hand in panties",
+      "retirement_cohort": "km04_semantic_second_pass_existence_006",
+      "previous_reason": "The maintained page deprecates this ownership-ambiguous umbrella and directs annotation to the exact own-versus-another interaction.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "A deprecated compatibility label for an unspecified hand inside panties. Use hand in own panties or hand in another's panties so subject ownership is preserved for identification and training.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_panties_001",
+          "research_source": "Danbooru community wiki export and reviewed current Panties, Thong Panties, G-String, Backless Panties, and Pantylines indexes",
+          "research_version": "2026-04-28 export; current family indexes reviewed 2026-08-14",
+          "research_kind": "pinned_exact_page",
+          "research_title": "hand_in_panties",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/hand_in_panties",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-14T02:00:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "highleg_swimsuit",
+      "tag": "highleg swimsuit",
+      "retirement_cohort": "km04_semantic_second_pass_existence_024",
+      "previous_reason": "The maintained source deprecates this zero-use router in favor of construction-specific highleg swimwear. A bikini and one-piece have materially different topology, so the unresolved umbrella should not be canonical training output.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "A zero-observation routing label that points to either highleg bikini or highleg one-piece swimsuit. Retain for compatibility but do not suggest or emit it before the garment structure is resolved.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_swimsuit_bikini_001",
+          "research_source": "Danbooru community wiki export and reviewed current Swimsuit, Bikini, One-Piece Swimsuit, School Swimsuit, and Male Swimwear indexes",
+          "research_version": "2026-04-28 export; current family indexes reviewed 2026-08-14",
+          "research_kind": "pinned_exact_page",
+          "research_title": "highleg_swimsuit",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/highleg_swimsuit",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-14T06:15:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "holding_footwear",
+      "tag": "holding footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the type-unspecified holding router in favor of exact visible objects.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for hand-held footwear of an unspecified type. Use holding boots, shoes, sandals, or slippers for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "holding_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/holding_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "human",
+      "tag": "human",
+      "retirement_cohort": "km04_semantic_family_species_second_pass_001",
+      "previous_reason": "Ordinary human appearance is an unmarked default and the broad label adds little visual or training information; setting-specific human peoples remain exact identities.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "A deprecated do-not-use default label for ordinary human characters. Human appearance is normally unmarked; retain this stable identity only for compatibility and use a reviewed setting-specific human race tag when that distinction matters.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_species_001",
+          "research_source": "Danbooru community wiki export and reviewed Species, Monster Girl, Monster Boy, and Legendary Creatures indexes",
+          "research_version": "2026-04-28 export; reviewed 2026-08-14",
+          "research_kind": "pinned_exact_page",
+          "research_title": "human",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/human",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-14T06:10:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "kemonomimi",
+      "tag": "kemonomimi",
+      "retirement_cohort": "km04_semantic_family_species_second_pass_001",
+      "previous_reason": "The imported word ambiguously mixes animal anatomy, animal-person identity, and temporary transformation; exact ears, tails, species, or kemonomimi mode preserve usable evidence.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "A deprecated ambiguous router that may refer to visible animal ears or to a character temporarily given animal traits. Do not use it as a confirmed fact; annotate the exact ears, tail, character type, or kemonomimi mode instead.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_species_001",
+          "research_source": "Danbooru community wiki export and reviewed Species, Monster Girl, Monster Boy, and Legendary Creatures indexes",
+          "research_version": "2026-04-28 export; reviewed 2026-08-14",
+          "research_kind": "pinned_exact_page",
+          "research_title": "kemonomimi",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/kemonomimi",
+          "reviewed_fields": [
+            "notes",
+            "category",
+            "relations"
+          ],
+          "reviewed_at": "2026-08-14T06:10:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "legwear_under_shorts",
+      "tag": "legwear under shorts",
+      "retirement_cohort": "km04_semantic_second_pass_existence_022",
+      "previous_reason": "The maintained source marks this live umbrella ambiguous because it omits the exact inner garment. Its compatibility identity remains recoverable until retirement, but it must not project suggestions or training labels.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "A deprecated ambiguous label for unspecified legwear beneath shorts. Use the exact visible layer—leggings, pants, pantyhose, or another supported garment—and do not emit this label in training data.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_shorts_001",
+          "research_source": "Danbooru community wiki export and reviewed current Shorts, Bike Shorts, Short Shorts, and Gym Shorts indexes",
+          "research_version": "2026-04-28 export; current family indexes reviewed 2026-08-14",
+          "research_kind": "pinned_exact_page",
+          "research_title": "legwear_under_shorts",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/legwear_under_shorts",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-14T10:00:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "multicolored_footwear",
+      "tag": "multicolored footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for multicolored footwear of an unspecified type. Use an exact multicolored boots, shoes, sandals, or slippers identity for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "multicolored_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/multicolored_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "o_ring_swimsuit",
+      "tag": "o-ring swimsuit",
+      "retirement_cohort": "km04_semantic_second_pass_existence_024",
+      "previous_reason": "No maintained page or current observations support this broad compound, while exact bikini and one-piece identities plus the reusable O-ring hardware identity already preserve the visible evidence. Retaining another zero-use router would add redundant training language without a distinct boundary.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "compatibility_ids": [
+        "o-ring_swimsuit"
+      ],
+      "previous_notes": "A source-less broad label for swimwear joined by prominent rings. Retain only as unresolved compatibility vocabulary; use o-ring bikini or o-ring one-piece swimsuit when construction is visible.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_swimsuit_bikini_001",
+          "research_source": "CollectiGen shipped-vocabulary identity review",
+          "research_version": "swimsuit-bikini-family-review-2026-08-14",
+          "research_kind": "reviewed_local_concept",
+          "research_title": "o-ring_swimsuit",
+          "research_url": "",
+          "research_summary": "The pinned vocabulary defines separate o-ring bikini and o-ring one-piece swimsuit concepts but no exact generic o-ring swimsuit page.",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-14T06:15:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "octarian",
+      "tag": "octarian",
+      "retirement_cohort": "km04_semantic_family_species_second_pass_001",
+      "previous_reason": "The deprecated Splatoon biological-order router spans distinct enemies and Octolings, making it too broad for exact image identification or training output.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated Splatoon biological-order label. Prefer Octarian enemy, Takozonesu, or Octoling according to the exact depicted species or character type.",
+      "previous_provenance": [
+        {
+          "source": "Danbooru community wiki and WD tag vocabulary",
+          "source_version": "2026-04-28 / WD v3 b25b82a",
+          "community_category": "0",
+          "community_count": 2305,
+          "classification_confidence": 0.0
+        },
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_high_observation_uncategorized_036",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "octarian",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/octarian",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T07:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "orange_footwear",
+      "tag": "orange footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for orange footwear of an unspecified type. Use an exact orange boots, shoes, sandals, or slippers identity for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "orange_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/orange_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "pink_footwear",
+      "tag": "pink footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms. The 2026-09-08 image-editor review adds pink sneakers as a user-chosen precise alternative; it requires explicit creation if unavailable and is not an automatic equivalence.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for pink footwear of an unspecified type. Use an exact pink boots, shoes, sandals, or slippers identity for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "pink_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/pink_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "platform_footwear",
+      "tag": "platform footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the broad sole-construction router in favor of exact footwear forms.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for unspecified footwear with an extra-thick platform sole. Use platform boots, shoes, sandals, heels, or okobo for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "platform_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/platform_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "pointy_footwear",
+      "tag": "pointy footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the broad toe-shape router in favor of exact footwear forms.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for unspecified footwear with a distinctly pointed toe. Use pointy boots or pointy shoes for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "pointy_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/pointy_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "purple_footwear",
+      "tag": "purple footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for purple footwear of an unspecified type. Use an exact purple boots, shoes, sandals, or slippers identity for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "purple_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/purple_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "red_footwear",
+      "tag": "red footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for red footwear of an unspecified type. Use an exact red boots, shoes, sandals, or slippers identity for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "red_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/red_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "santa_boots",
+      "tag": "santa boots",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page deprecates the holiday-role router and directs annotation to the visible boot color, trim, and construction.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility label for Santa-themed boots, usually red and fur-trimmed. Use the exact visible boot color, trim, and construction for new annotation rather than emitting this holiday router.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "santa_boots",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/santa_boots",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "santa_gloves",
+      "tag": "santa gloves",
+      "retirement_cohort": "km04_semantic_second_pass_existence_024",
+      "previous_reason": "The maintained source deprecates this zero-use router in favor of the visible red and white glove facts. Those colors do not establish Santa identity or a complete Santa costume, so the live compatibility record should not remain canonical.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility label for Santa-like gloves visibly using red and white. Use the exact red gloves and white gloves facts for new annotation rather than emitting this router.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_gloves_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "santa_gloves",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/santa_gloves",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T20:00:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sleeves_past_elbows",
+      "tag": "sleeves past elbows",
+      "retirement_cohort": "km04_semantic_second_pass_existence_024",
+      "previous_reason": "No maintained page or current observations establish a stable boundary for the phrase. It can overlap sleeves ending just below the elbow, three-quarter sleeves ending around mid-forearm, or ordinary long sleeves, so exact sleeve-length identities are more reproducible.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "A source-less compatibility phrase for sleeves extending beyond the elbows. Preserve exact imported matches, but do not suggest it until final existence review distinguishes three-quarter sleeves from ordinary long sleeves.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_sleeves_001",
+          "research_source": "Current sleeves-past-elbows status and maintained sleeve-length comparison",
+          "research_version": "reviewed 2026-08-14",
+          "research_kind": "reviewed_external_evidence",
+          "research_title": "sleeves_past_elbows",
+          "research_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=sleeves_past_elbows",
+          "research_summary": "The exact phrase currently has zero posts and no maintained page, while maintained three-quarter and long-sleeve records use clearer length boundaries; preserve it only as compatibility vocabulary pending final existence review.",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-14T19:30:00-04:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "spirit",
+      "tag": "spirit",
+      "retirement_cohort": "km04_semantic_family_species_second_pass_001",
+      "previous_reason": "The broad word conflates ghosts, souls, familiars, traditional beings, aura, energy, and magic, so it cannot support reliable identification or training output.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "A deprecated ambiguous label that may refer to a ghost, hitodama, aura, energy, magic, or a traditional youkai. Retain only for compatibility and annotate the exact visible entity or effect instead.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_species_001",
+          "research_source": "Danbooru community wiki export and reviewed Species, Monster Girl, Monster Boy, and Legendary Creatures indexes",
+          "research_version": "2026-04-28 export; reviewed 2026-08-14",
+          "research_kind": "pinned_exact_page",
+          "research_title": "spirit",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/spirit",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-14T06:10:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "starry_background",
+      "tag": "starry background",
+      "retirement_cohort": "km04_semantic_second_pass_existence_026",
+      "previous_reason": "The phrase cannot distinguish a graphic field of star symbols from actual celestial stars behind the subject. Those concepts train and generate different visuals and already have exact reviewed identities.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "A legacy ambiguous router may refer either to star symbols used as a design or to actual stars in a sky background. Retain for compatibility, but use the resolved star-symbol or starry-sky background identity for suggestions and training.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_composition_background_001",
+          "research_source": "Danbooru community wiki export and reviewed current Image Composition and Backgrounds indexes",
+          "research_version": "2026-04-28 export; current family indexes reviewed 2026-08-14",
+          "research_kind": "pinned_exact_page",
+          "research_title": "starry_background",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/starry_background",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-14T08:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "toeless_footwear",
+      "tag": "toeless footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the broad open-toe router in favor of the visible footwear construction.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for footwear that exposes the toes. Use open-toe boots, open-toe shoes, or sandals for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "toeless_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/toeless_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "two_tone_footwear",
+      "tag": "two-tone footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for unspecified footwear using exactly two colors. Use the exact two-tone boots, shoes, sandals, or slippers identity for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "two-tone_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/two-tone_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "white_footwear",
+      "tag": "white footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for white footwear of an unspecified type. Use an exact white boots, shoes, sandals, or slippers identity for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "white_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/white_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "white_tiger_girl",
+      "tag": "white tiger girl",
+      "retirement_cohort": "km04_semantic_family_species_second_pass_001",
+      "previous_reason": "The source-less compound is safely represented by tiger girl plus separately confirmed white fur or exact anatomy and should not manufacture those facts as one opaque identity.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "A source-less compound apparently intended for a female white-tiger person. Do not project it automatically; use tiger girl plus separately confirmed visible traits until the identity is supported or recoverably retired.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_species_001",
+          "research_source": "CollectiGen local record, pinned wiki absence, and generation-vocabulary search",
+          "research_version": "reviewed 2026-08-14",
+          "research_kind": "reviewed_multi_source_evidence",
+          "research_title": "white_tiger_girl",
+          "research_url": "",
+          "research_summary": "The live record has no pinned exact page and external generation searches did not establish a stable standalone convention, while tiger girl and independently visible tiger or white-fur traits remain available.",
+          "reviewed_fields": [
+            "notes",
+            "category",
+            "relations"
+          ],
+          "reviewed_at": "2026-08-14T06:10:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "winged_footwear",
+      "tag": "winged footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the type-unspecified decoration router in favor of exact footwear forms.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for unspecified footwear with attached wing decorations. Use winged boots, shoes, sandals, or slippers for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "winged_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/winged_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "yellow_footwear",
+      "tag": "yellow footwear",
+      "retirement_cohort": "km04_semantic_second_pass_existence_004",
+      "previous_reason": "The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.",
+      "reason": "The retained meaning is a separately useful broad, combined, or context-confirmed fact. More specific alternatives and consumer-specific limits do not justify removing its stable Image Knowledge identity.",
+      "previous_notes": "Deprecated compatibility router for yellow footwear of an unspecified type. Use an exact yellow boots, shoes, sandals, or slippers identity for new annotation.",
+      "previous_provenance": [
+        {
+          "source": "CollectiGen reviewed Tag semantic audit",
+          "source_version": "km04_semantic_family_footwear_001",
+          "research_source": "Danbooru community wiki export",
+          "research_version": "2026-04-28",
+          "research_kind": "pinned_exact_page",
+          "research_title": "yellow_footwear",
+          "research_url": "https://safebooru.donmai.us/wiki_pages/yellow_footwear",
+          "reviewed_fields": [
+            "notes",
+            "category"
+          ],
+          "reviewed_at": "2026-08-13T21:30:00+00:00",
+          "classification_confidence": 1.0
+        }
+      ]
+    }
+  ]
+}

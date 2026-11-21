@@ -1,0 +1,60 @@
+{
+  "item": "LRN-01G74B",
+  "status": "bounded task/lease/raw-return source complete;full LRN incomplete",
+  "source_base_commit": "aa948df4fe9f28164ad6347e4449945a06145664",
+  "source_pins": {
+    "qt_app/guided_review_dialog.py": "9e725fd9e417e8e751ad7e8f62661dbf39b8f64fb592b728c38a55813f876c5e",
+    "tests/test_learning_guided_review_completion_ui.py": "d7011adea114ca33de317f9402db4d00dbcdf2ada0735baea75afc17667f011b",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2",
+    "core/guided_review.py": "fc8c60621fcc00ba3f918c0f4fa199a6f8277177a307c0ea97c68d7f021aafad",
+    "qt_app/review_page.py": "793c2411889a5c3bf6301790777b54816d5d5497946e5fcf5cc66b56fd88d930",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "4eb1dd2ab0276b7e9754e8f1aed3999c607d918d439e94309a7392f9bf6de1f7"
+  },
+  "product_fit": "Keep each reviewed image decision,its exact history scope and original work owner intact while background work finishes;reuse existing worker,foreground lease,progress and saved-history recovery authority.",
+  "checks": {
+    "distinct_latest_passes": 70,
+    "result_pins": {
+      ".tmp/lrn-full/g74b/functional.xml": "47092f66bf79ddd3d08a192a251591c0c8d4aec9068e1c0e6245ec72e9a15c27",
+      ".tmp/lrn-full/g74b/additional.xml": "0616802d45abaac8cfda55e91c982169ce12e6292014a57aad3ff447b4bb808b",
+      ".tmp/lrn-full/g74b/final-affected.xml": "b0fb2df11ac5b100f0a3c377c974fdbc25e6aa840ced4f20cd3e00d8b4427ff7",
+      ".tmp/lrn-full/g74b/font-corrected.xml": "65e0bdcbe9a16be7badff7f3fbf0f355dbac2d310b6401100c3011ae338e5662",
+      ".tmp/lrn-full/g74b/final-ui-status.xml": "596c940f212c47bf8607420d607ab517c1e77f84d0fa9757581411b3384591be",
+      ".tmp/lrn-full/g74b/lease-final.xml": "984e27512a614fb9461f7d1f129f65d7e9282d1260d5297ada4b85fe3e4c30db",
+      ".tmp/lrn-full/g74b/qualified.xml": "9a7d697d16d172f5acdec7224682ed542f1e855ace152e6f752a7e73bcba3bbd",
+      ".tmp/lrn-full/g74b/actor-corrected.xml": "973971010d683794f4eb9135c6d18541b04e2a5a0a7818f90fc020587d98bc5a",
+      ".tmp/lrn-full/g74b/last-affected.xml": "f20f728a1d46af37af55da1705809aed93698aef2e6c585302b8c666f2562e3a",
+      ".tmp/lrn-full/g74b/current-visual.xml": "212b05c393d822b94876e096ae662fe6cefb72448e07fc388fd390156f84eb71"
+    },
+    "ledger": {
+      ".tmp\\lrn-full\\g74b\\reuse-proof.json": "d3f7dcfebca483466715ff523d19c00a5d18694719a233cd9e005b0c799c3e07"
+    },
+    "coverage": "Known-task result routes and reading;original empty widget/memory queue;exact AppState begin/finish methods with memory job backing;real memory thread held after terminal signal;cancel-before/after raw return;ambiguous/refused/malformed admission;foreign lease identity;stale/duplicate events;context change;raw partial/success/error;presentation/progress/cleanup faults;visible Build Queue memory service;exact history-operation _apply route.",
+    "limits": "Memory callables only. No actual image/Knowledge/TXT/history/source/reset/native operation. Stock finished marker plus actual memory-thread return is source execution evidence,not native or packaged proof.",
+    "reuse": "Existing31A cases reuse unchanged done/reading guards. Subsequent edits rerun only affected task/status cases;no broad shell/full-suite/census. Planner363 conservative modules;no shared worker/core edit,so focused boundary applies."
+  },
+  "source_review": {
+    "method": "Full owned application diff plus AST preservation",
+    "unchanged": "All original dialog methods outside named task/callback integration are exact;legacy synchronous _apply suffix exact;UI layout/gallery/history writer/worker/AppState source untouched.",
+    "named_methods": [
+      "__init__",
+      "_apply",
+      "_apply_complete",
+      "_apply_failed",
+      "_scan_complete",
+      "_scan_failed",
+      "apply_character_role",
+      "apply_selected",
+      "cancel_scan",
+      "reject_proposed",
+      "start_scan"
+    ],
+    "lease": "Unique per-attempt visible key disambiguates reentrant replacement;current gate ID/key checked under original RLock before updates,cancel or once-only release. No second coordinator job.",
+    "holds": "Admission,submission,context or release ambiguity remains held with exact attempt;no retries. Unknown lease is never inferred released. Forced Qt deletion retains plain task receipt but does not prove safe lease recovery;user close is guarded."
+  },
+  "review_receipt": "docs/patches/LRN-01G74B-source-review.json",
+  "visual_failures": "Initial12screenshots used an unloaded font and are rejected visual evidence. Load existing Segoe UI using established fixture. First corrected busy/hold captures exposed stale idle/Queue Complete copy and decision progress labelled Preparing queue;fix owned phase/status copy. Current12frames reviewed;pixels exact against inspected qualified frames. Component evidence,not independent novice acceptance.",
+  "boundaries": "C3A blocked;retained fixtures,G16/G31/S,Local Only,composition/native/release holds unchanged. No actual scan/image/decision/history/save/reset/native operation,Root/Reader trial,deploy/export/push/CI/version claim;full LRN incomplete.",
+  "next": "G74C:exact Guided Review Help/guide and stock reading preflight before topic/queue/decision/history reservation/confirmation/handoffs;keep all actual operations and native/package acceptance explicit."
+}

@@ -1,0 +1,472 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "core/dependencies.py": "ebf3fbfdc1c92842225bee4a85f708286162a92e8bbeafd315865e918bdacd6e",
+    "core/description_exclusions.py": "f1bc007dc5c4015a0a6863a20399d348ea39161b97a17532a8788de30daa9ae7",
+    "core/generation_prompt_templates.py": "af20bd20725d95fe513a58da8f59144353dd12178e63ac066dbc493e0ad666df",
+    "core/generation_saved_work.py": "5206cdb7c2e0e0f63ea8422f488c9de5810bae620bdceb4b12db1521b7a30cb5",
+    "core/learning_help_catalog.py": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "core/learning_topic_search.py": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+    "core/model_storage_policy.py": "771f27a72414e63be31824240fd54e3d5445acddafdecfa27ba061678077af9e",
+    "core/preferred_caption_preparation.py": "48518ca6cc2c2932cb3d0cd8ede53f23491f830baec2f66f97cb8906662fba3f",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dependency_dialog.py": "089a8b7be36b281a094ce7f4c8f857b112f861c73e86ee407ffdff0c3ad9931d",
+    "qt_app/description_exclusions_dialog.py": "13e2f7cb07496aefa34d8dfba479abbb1a9bae54486a7c528d80b57531888051",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/folder_locations.py": "e34fd6342de61e516e3e00a17b3443dc0d33c466d6f24bc105e0c42a4ded6473",
+    "qt_app/generation_dialog.py": "ca3ff8a64748f080141b6e842f57a71c8bb2ff57476dfc8465bca454e4d0e501",
+    "qt_app/generation_prompt_templates_dialog.py": "6dbdaa1367ba054fb99e4bd2c3e39b30b3e3284d69c63e4f942b6e5eef36546f",
+    "qt_app/generation_regions_dialog.py": "0bea36b8bba13e0f2b9c393284300ef404b5d5f055c807a13d3bc5b85ec64eea",
+    "qt_app/help_content.py": "7c12cba8131d27f6ba96cd2c688e3dd0384870b8708c60e10fc26256b620133c",
+    "qt_app/image_data_editor.py": "a8c7bd89d633398fb141337fe4ecae3aaea890080cad9a78501df39b0c44173d",
+    "qt_app/learning_help_search.py": "159b9cc1df150d072b13c2d90e6da2629af5fb2762662c1734eb8cea04156d69",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/library_move_dialog.py": "ba14cdfd13e81dd8ce52ee5cd0d7c9d993e82d602d1eb5da6c9d12208164b5f3",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "qt_app/media_library_dialog.py": "6b55a85993fb3995b3b82017af4800f72322836d4dc34d599f7386df03728962",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/model_resource_dialog.py": "63d1606fede3cddb75749b1dd686307da21bbf0ae1b59e26e7bde77e8a53e197",
+    "qt_app/model_storage_policy_editor.py": "c73cb18f1f1f1f4a123a8eb420463011a3692f361ac7c3640f77a4e6a006ea3f",
+    "qt_app/model_workspace_dialog.py": "6388a272f8c27339b38b973f4c2befa4c1778dc44058b4e1d2debe48515e40e7",
+    "qt_app/preferred_caption_preparation_dialog.py": "6c3d70bdbddcd69b32edc1c18348b4a89d184774422c35e5f22ecae58d849be6",
+    "qt_app/problems_dialog.py": "3618250cdaed9b02ddc4e05e136600a897975a0398cf01d6302ea0ec264aaa2b",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "qt_app/video_ingest_dialog.py": "571bf443227a0da29baf17eb7b56f0e3c40f91f0fb3d122fca7af92a965939c9",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305",
+    "resources/learning/bundled_topics.json": "ef07b013572630603b9265b572ff36b57c9a54adc059fc7c11f527ecd565e9d2",
+    "suite_core/knowledge/pack_container.py": "45e58cdaf5bc38e24d78a818f48fc4c9490424934feb7f62202565423c5130a6",
+    "tests/test_bug_reporting.py": "f619349612e8b91d4da9a64fbfa600cdda2b3c7c14563c54ac538a1422299904",
+    "tests/test_context_help_navigation.py": "a9f13f49e0d7ac9a76f038a4ddbf5982adb9061608b069a4fd7dccbcecc35c4e",
+    "tests/test_description_exclusions.py": "62b517a7a3e698394476c22cd12a3a674d57e60cc63d4e72c6aef0c0c7e30a7b",
+    "tests/test_description_exclusions_dialog.py": "74dd9d560c79e996534d018fc94c5f0976d99323998ba986dd3e096e36c04c05",
+    "tests/test_generation_prompt_collection_workflow_ui.py": "471c34aba0a4f0c45dcbd1c7abdf14f4146414754d5aa3928a4406190c78d3f1",
+    "tests/test_generation_prompt_templates.py": "cb41353e623235d074a0c48a1d2135e150f9ad7ad2f4bc1502b2a890d050c27a",
+    "tests/test_generation_prompt_templates_ui.py": "7d605b378753864710bab002d58a2e8cd100fd93d9cde3df17c45631ef07e7a4",
+    "tests/test_history_ai_dialogs.py": "e7a0ea371ae0707c7597d7462fa1a44383419c02e3d18b5c99ac39aeefe9d612",
+    "tests/test_learning_bundled_topics.py": "da63333a58a69911af6bd6c4b70f664237b7fe14881a22418bd50afe18245d88",
+    "tests/test_learning_components_context_ui.py": "175d3d118637837beec72f65d934b4b80f40002cd498a437137c10ac8ca29318",
+    "tests/test_learning_description_ignores_ui.py": "807eb39af0ccf54150d5badad6720f2b93fc091e408350da79867031d96aa6e6",
+    "tests/test_learning_dialog_owner_ui.py": "67cc6d3d9b89c66b5723f6057d5bc8373be20eea05f0ae02562e62436681c22d",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_guide_completion_ui.py": "409b413864797664877ee8569bdf2d73e4430388f1ae9a5cfe2b220a2e2995a2",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "tests/test_learning_help_entry_ui.py": "f4f98e5c088d6ca78672941bf47135d5acbc0e4ac9132d387552da957a64dba6",
+    "tests/test_learning_help_progress_ui.py": "c5c629bedfe1094964906bc2082721abadccfec6b446057e9eb85c3c1ec09d78",
+    "tests/test_learning_help_search_ui.py": "5b3748d6cf72bc229797da60628f5e547e547b1e0cd90232867110bfba2249ae",
+    "tests/test_learning_inline_context_ui.py": "b125957d05f237fe185593c28c186d6f30df4bef37bb63bf854126cef58d3843",
+    "tests/test_learning_library.py": "92a1e5f663aa5ed3a5e21b44ae0b908e0c1c38b8de13a394bc8fba6bb71c8bc8",
+    "tests/test_learning_library_dialog_ui.py": "6f537ce87a6fda95d5ba5a8eb2ed4e2155b2888a64e90e5d82114855199ccfef",
+    "tests/test_learning_library_entry_ui.py": "999fcc695877b4f4fb53d6d4d072480802b821c7a1adaf1d5cd899f40eeb9af1",
+    "tests/test_learning_notice_ui.py": "02aabf2d0f3a12c9e919387960bd19f95c6db6768720997d662ee1dce9aac6f8",
+    "tests/test_learning_owner_search_ui.py": "6a8c8f426a6f6859455dd4fee6d8856511d704784050b5a9c662f89a4508b8c4",
+    "tests/test_learning_page_context_ui.py": "7e9a0a4370bcfd07040ce4fae96cc686ff9fb1639397e9d8ae1a4e29dbbf93bf",
+    "tests/test_learning_plain_owner_ui.py": "40ae02cfa06edaa2c3caa29ccb6c62f3cfc44688b63ee30bef061596ce32f18a",
+    "tests/test_learning_preferred_context_ui.py": "a7a7082b266cf5b1c870f2a7181891b0f6c13d458496461167526ddfc880986f",
+    "tests/test_learning_preset_context_ui.py": "886b435be0ebaa8c6cf5acf32a1fa2dc52d0d8029c3bfddba50b3e4a76e362ed",
+    "tests/test_learning_problems_context_ui.py": "5496fd73c692dcb4d7982b2141a0fd4073c57207c9fdf74a06410a05c0e7e0f8",
+    "tests/test_learning_storage_context_ui.py": "98e762a6b031f5f99adc40d4376647ba36332cc03d85a2b2f38177ba7df514ca",
+    "tests/test_learning_topic_search.py": "a55a3b33ecc4a6cff21df2947b9f9e189dc5e200772112be95cfeba7818b3f0d",
+    "tests/test_model_storage_policy_editor.py": "b036713188de968dfa2ef3e071658cbc82f0e77f8341105716799e78bb403965",
+    "tests/test_preferred_caption_preparation.py": "a4b4501100ac12ee5be35f7fc349798367d6b4d579dc1e07df3e499f2e57f51f",
+    "tests/test_preferred_caption_preparation_ui.py": "eb682e4965477e75f849314b457a51b904dfc6a488d71dd86e51c617cc0b1e3f",
+    "tests/test_prompt_preset_browser.py": "bd7ab74c14a3e6dea40d4baa5cf735feae0341ebf5dac55993d59767ef496169",
+    "tests/test_status_footer.py": "588bee22a4c0a280e9a4ae96094b60700dc686bcaf61f7ee21351baa48fa561b",
+    "tests/test_status_notifications.py": "b606f312db9a2bb1d3c6155c0cbb2d0c07ea301a5077bcfefa50773dc4d3ff35"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G17-integration.patch": "3f6c64085e7485ec2fdda41334b1be29b4fe8224a01d40dee87d4b2d38cd8fb8",
+    ".tmp/lrn-full/ignores-g17/source-recovery.json": "e5113a2511134dd7457cbdee4c7a45e646b858625184bf9fec7878a181358627",
+    ".tmp/lrn-full/ignores-g17/input-proof.json": "ee6e948b1bf806ec70cd94d25ca9bc53d1b0ed765d02eb47a918500a564325cb",
+    ".tmp/lrn-full/ignores-g17/reuse-proof.json": "a6f74a68f96f0a4dcc3e137c673d34031fa0861594e045d419729ae42a1bb38f",
+    ".tmp/lrn-full/ignores-g17/map-proof.json": "96ee447ad2917f0dfb454d7842251cff76420b1cd824fe8a4fa610b32e7ea323",
+    ".tmp/lrn-full/ignores-g17/geometry-summary.json": "e4c6007072b1b70209e3b5e87d499dc04861bba7c2791347b40ce2b64ff7832a",
+    ".tmp/lrn-full/ignores-g17/plan.json": "d10a72eeae4bf715548a799a8a104ff31e1edf421f67117e1a56ff44d2c79500",
+    ".tmp/lrn-full/ignores-g17/scope.json": "1a2f83dbd0d261155b92f6c42b55fa191be7c91134c44fb1772c572af49ef55b",
+    ".tmp/lrn-full/ignores-g17/selection.json": "d032f0ca8da2915488f028e83ec88b06a2257423c42420e8f8d3d0e9664afd25",
+    ".tmp/lrn-full/ignores-g17/held-source-pins.json": "cd8be18e1edaefd96fb0a998c6d79f2d7d20536fd58c0f686fe5f12f4a002dc1",
+    ".tmp/lrn-full/ignores-g17/editorial-review.json": "440659dd75cf8eaa012edb38887461ea33da4d2dd5ad7fb43e60b4974b30c35e",
+    ".tmp/lrn-full/ignores-g17/article-draft.json": "73e2ec5dd96441787f2eda3d76136a2370ca74b5d17c60e5a403250132353db9",
+    ".tmp/lrn-full/ignores-g17/article-body.md": "d7b1c15fe889b4b1784b1108e1a65372f9e6de13258471776f86450b1ae5a9e6",
+    ".tmp/lrn-full/ignores-g17/qualified-01.xml": "6193ed664203c795a1c1098001a1129701c4e9a18645d08fcbccbe9f643e3197",
+    ".tmp/lrn-full/ignores-g17/qualified-02.xml": "f13dd59a79031670cdbb6dd54bc9c6a311ff74b0ebf110b4f2a457609bd84c2b",
+    ".tmp/lrn-full/ignores-g17/visual-findings-01.json": "1a7cde74f62a731914be0cef86a6af29e702b5fe48c0f9f0ec1f586af3aec863",
+    ".tmp/lrn-full/ignores-g17/dialog.before-feedback.py": "dbf56e95368135cbd120b655878473009dbed52a3b973e35d2b4e415de6f9e62",
+    ".tmp/lrn-full/ignores-g17/test.before-feedback.py": "009820aaa3f2ae5f5cd50210a2cc3347a7088e97d7fac677d6d2c6abe71c1033",
+    ".tmp/lrn-full/ignores-g17/captures-04/dark-empty/geometry.jsonl": "35facebeb655bb192f4139ca5a880589bb1360ec65c40817936a0566d87327c8",
+    ".tmp/lrn-full/ignores-g17/captures-04/dark-ignore-search/geometry.jsonl": "dffe0cbc7d07be4236b131c70abf7da65d7a6346e397e9e5edb72ad58f4cbf34",
+    ".tmp/lrn-full/ignores-g17/captures-04/dark-ignores/geometry.jsonl": "a4b1d2a4a2c3ff1a6b36182f989bd5028391f7cf169b269e34b055ae15a3b7bf",
+    ".tmp/lrn-full/ignores-g17/captures-04/dark-no-op-retry/geometry.jsonl": "9c393f17ff5918fcc240efe491b5694882d859fc308b0eba4069ae76c34e1f14",
+    ".tmp/lrn-full/ignores-g17/captures-04/dark-restore-failure/geometry.jsonl": "47f0582db0526b464050b1e89f2225e1b7ed47b48899e73c2d9adaf99ae042b1",
+    ".tmp/lrn-full/ignores-g17/captures-04/light-empty/geometry.jsonl": "fa17fce3e43536f74d937e4fe5baa446bd8c0adcfcfed13742e35f390c43f7df",
+    ".tmp/lrn-full/ignores-g17/captures-04/light-ignore-search/geometry.jsonl": "0acba14690992ae398e85e5ee23e1f8153e2ccfc58980d8bfdec2938a25b7ae4",
+    ".tmp/lrn-full/ignores-g17/captures-04/light-ignores/geometry.jsonl": "9b42bdb354cc609aaef1907b637e192ad47b28cd0d9e56018b6b94eb2e98fa4c",
+    ".tmp/lrn-full/ignores-g17/captures-04/light-no-op-retry/geometry.jsonl": "ed8bf86b2071ae609f6bd5002e75cf908853964c38e4fbacf82e68691c028836",
+    ".tmp/lrn-full/ignores-g17/captures-04/light-restore-failure/geometry.jsonl": "c14001e6234ee08edb2c0df77c33df888f305fd5226f1333df741c1591b36609",
+    ".tmp/lrn-full/ignores-g17/candidate/qt_app/description_exclusions_dialog.py": "2cd22ea18714a60b29160f4ad56a83b5e514f52889ad5c5ac9dda8d5a4829429",
+    ".tmp/lrn-full/ignores-g17/candidate/qt_app/help_content.py": "7c12cba8131d27f6ba96cd2c688e3dd0384870b8708c60e10fc26256b620133c",
+    ".tmp/lrn-full/ignores-g17/candidate/qt_app/learning_help_search.py": "159b9cc1df150d072b13c2d90e6da2629af5fb2762662c1734eb8cea04156d69",
+    ".tmp/lrn-full/ignores-g17/candidate/resources/learning/bundled_topics.json": "ef07b013572630603b9265b572ff36b57c9a54adc059fc7c11f527ecd565e9d2",
+    ".tmp/lrn-full/ignores-g17/candidate/tests/test_learning_library.py": "92a1e5f663aa5ed3a5e21b44ae0b908e0c1c38b8de13a394bc8fba6bb71c8bc8",
+    ".tmp/lrn-full/ignores-g17/description_exclusions_dialog.py.before": "f7f55d3a749a972279389d6fd7408ef004e52c9d247b8584bc4a6d4dc5721da4",
+    ".tmp/lrn-full/ignores-g17/help_content.py.before": "ac7348d3ed68d0aaf2378b6f3e23f834c7a6e074099f0c4db59fc082a7ac5644",
+    ".tmp/lrn-full/ignores-g17/learning_help_search.py.before": "c353d4d8cdb70de610f5abbe65cc5c20e4d38626833a11679bccca5a695c32cf",
+    ".tmp/lrn-full/ignores-g17/bundled_topics.json.before": "18775bbc70b1e0a7492ec075c148a6942049a334fc486e017a70b305b6a1514f",
+    ".tmp/lrn-full/ignores-g17/test_learning_library.py.before": "19c8dc681fc4d65e8520cb1cdfab1b3de098c75e3695dac8f1ab71528efe9b76"
+  },
+  "states": [
+    {
+      "name": "dark-empty",
+      "capture_pins": {
+        ".tmp/lrn-full/ignores-g17/captures-04/dark-empty/01_empty_policy.png": "1a569af39b58df43cb5c4976455346821c1d929174d7973f2eff55390b13c5cf"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source dialog960x620 and shared Library/search/readers within1080p; dark/light normal logical font. No native AutomationPage/Root/Reader.",
+      "answers": {
+        "purpose": "Review global incoming-description ignores and deliberately restore checked entries.",
+        "terms": "Global incoming policy differs from per-image ignores, confirmed facts and raw evidence.",
+        "next_action": "Read Help/F1, Find and Return, then explicitly Restore Checked or Close.",
+        "consequences": "Reading never changes settings; restore includes hidden checked entries and preserves unrelated additions.",
+        "progress": "Synchronous restore has no fabricated delay. Shared search shows scope, elapsed and indeterminate activity.",
+        "completion": "Successful retry reports restored policy; concurrent no-op reports current policy retained without another save.",
+        "recovery": "Save failure preserves settings and checks. Explicit retry clears stale warning. Notes and search physically drain before Close.",
+        "primary_action": "Restore Checked retains deliberate mutation authority; Close and secondary Help retain existing footer hierarchy.",
+        "action_placement": "Search, visible-only check controls, checked counts and shared reader controls retain mature homes.",
+        "action_label_outcome": "Restore Checked includes hidden checked entries; Check All and Uncheck All affect visible rows.",
+        "action_reason": "Incoming policy restoration never removes confirmed image facts.",
+        "secondary_distinction": "One secondary Help/F1 action adds no competing restore action.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes at normal logical font; native scaling remains open.",
+        "visual_clutter": "Hidden counts, empty state, passive status details and truthful retry outcomes are clear in all current captures."
+      },
+      "first_run_semantics": "Visible hidden-check scope, exact reading and deliberate restore/retry retain settings authority; synthetic storage adapter only.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-ignore-search",
+      "capture_pins": {
+        ".tmp/lrn-full/ignores-g17/captures-04/dark-ignore-search/01_search_pending.png": "cc4f6ae7c27f17fe424a836a7206016459c6725327fd9b412d81083afc3255d9",
+        ".tmp/lrn-full/ignores-g17/captures-04/dark-ignore-search/02_owner_waits_for_search.png": "8c416d6be7445613ec39811839281c5e83a98966c48bc89a378d382c8b9b2281"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source dialog960x620 and shared Library/search/readers within1080p; dark/light normal logical font. No native AutomationPage/Root/Reader.",
+      "answers": {
+        "purpose": "Review global incoming-description ignores and deliberately restore checked entries.",
+        "terms": "Global incoming policy differs from per-image ignores, confirmed facts and raw evidence.",
+        "next_action": "Read Help/F1, Find and Return, then explicitly Restore Checked or Close.",
+        "consequences": "Reading never changes settings; restore includes hidden checked entries and preserves unrelated additions.",
+        "progress": "Synchronous restore has no fabricated delay. Shared search shows scope, elapsed and indeterminate activity.",
+        "completion": "Successful retry reports restored policy; concurrent no-op reports current policy retained without another save.",
+        "recovery": "Save failure preserves settings and checks. Explicit retry clears stale warning. Notes and search physically drain before Close.",
+        "primary_action": "Restore Checked retains deliberate mutation authority; Close and secondary Help retain existing footer hierarchy.",
+        "action_placement": "Search, visible-only check controls, checked counts and shared reader controls retain mature homes.",
+        "action_label_outcome": "Restore Checked includes hidden checked entries; Check All and Uncheck All affect visible rows.",
+        "action_reason": "Incoming policy restoration never removes confirmed image facts.",
+        "secondary_distinction": "One secondary Help/F1 action adds no competing restore action.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes at normal logical font; native scaling remains open.",
+        "visual_clutter": "Hidden counts, empty state, passive status details and truthful retry outcomes are clear in all current captures."
+      },
+      "first_run_semantics": "Visible hidden-check scope, exact reading and deliberate restore/retry retain settings authority; synthetic storage adapter only.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-ignores",
+      "capture_pins": {
+        ".tmp/lrn-full/ignores-g17/captures-04/dark-ignores/01_hidden_checked_scope.png": "38192dab95e2854384d41f1c5ec1ff8a20aa2b80527c172db41a2bf1667bcec2",
+        ".tmp/lrn-full/ignores-g17/captures-04/dark-ignores/02_exact_guide.png": "1acd704e786f4aab7ebd36dd26a46279b12389accf6f2fcd144faa4bbf1cc211",
+        ".tmp/lrn-full/ignores-g17/captures-04/dark-ignores/03_qualified_restoration_article.png": "6033ae30967f7277b4e1847d1fc5e74a3b2262a1f3eddf4d9ff8f4ab3ae7e351",
+        ".tmp/lrn-full/ignores-g17/captures-04/dark-ignores/04_find_hidden_scope.png": "fc85241b0a22f07759f58c093d177a655fc0b79035d34ca6a927636af4ee2ddb",
+        ".tmp/lrn-full/ignores-g17/captures-04/dark-ignores/05_scope_retained_after_reading.png": "b256d3017dbbe504d405e46d13c180197128d1481bdbaace8d4553d7ef452b78",
+        ".tmp/lrn-full/ignores-g17/captures-04/dark-ignores/06_exact_policy_saved.png": "341c2550f89a7cea0ee9d301290609946932cb4f6cc5401db4ff96e748abd96c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source dialog960x620 and shared Library/search/readers within1080p; dark/light normal logical font. No native AutomationPage/Root/Reader.",
+      "answers": {
+        "purpose": "Review global incoming-description ignores and deliberately restore checked entries.",
+        "terms": "Global incoming policy differs from per-image ignores, confirmed facts and raw evidence.",
+        "next_action": "Read Help/F1, Find and Return, then explicitly Restore Checked or Close.",
+        "consequences": "Reading never changes settings; restore includes hidden checked entries and preserves unrelated additions.",
+        "progress": "Synchronous restore has no fabricated delay. Shared search shows scope, elapsed and indeterminate activity.",
+        "completion": "Successful retry reports restored policy; concurrent no-op reports current policy retained without another save.",
+        "recovery": "Save failure preserves settings and checks. Explicit retry clears stale warning. Notes and search physically drain before Close.",
+        "primary_action": "Restore Checked retains deliberate mutation authority; Close and secondary Help retain existing footer hierarchy.",
+        "action_placement": "Search, visible-only check controls, checked counts and shared reader controls retain mature homes.",
+        "action_label_outcome": "Restore Checked includes hidden checked entries; Check All and Uncheck All affect visible rows.",
+        "action_reason": "Incoming policy restoration never removes confirmed image facts.",
+        "secondary_distinction": "One secondary Help/F1 action adds no competing restore action.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes at normal logical font; native scaling remains open.",
+        "visual_clutter": "Hidden counts, empty state, passive status details and truthful retry outcomes are clear in all current captures."
+      },
+      "first_run_semantics": "Visible hidden-check scope, exact reading and deliberate restore/retry retain settings authority; synthetic storage adapter only.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-no-op-retry",
+      "capture_pins": {
+        ".tmp/lrn-full/ignores-g17/captures-04/dark-no-op-retry/01_current_policy_retained.png": "5e21e8597b2cc2404a499d6e2c479740c9e4a175f62f44f40f25b177094a1836"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source dialog960x620 and shared Library/search/readers within1080p; dark/light normal logical font. No native AutomationPage/Root/Reader.",
+      "answers": {
+        "purpose": "Review global incoming-description ignores and deliberately restore checked entries.",
+        "terms": "Global incoming policy differs from per-image ignores, confirmed facts and raw evidence.",
+        "next_action": "Read Help/F1, Find and Return, then explicitly Restore Checked or Close.",
+        "consequences": "Reading never changes settings; restore includes hidden checked entries and preserves unrelated additions.",
+        "progress": "Synchronous restore has no fabricated delay. Shared search shows scope, elapsed and indeterminate activity.",
+        "completion": "Successful retry reports restored policy; concurrent no-op reports current policy retained without another save.",
+        "recovery": "Save failure preserves settings and checks. Explicit retry clears stale warning. Notes and search physically drain before Close.",
+        "primary_action": "Restore Checked retains deliberate mutation authority; Close and secondary Help retain existing footer hierarchy.",
+        "action_placement": "Search, visible-only check controls, checked counts and shared reader controls retain mature homes.",
+        "action_label_outcome": "Restore Checked includes hidden checked entries; Check All and Uncheck All affect visible rows.",
+        "action_reason": "Incoming policy restoration never removes confirmed image facts.",
+        "secondary_distinction": "One secondary Help/F1 action adds no competing restore action.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes at normal logical font; native scaling remains open.",
+        "visual_clutter": "Hidden counts, empty state, passive status details and truthful retry outcomes are clear in all current captures."
+      },
+      "first_run_semantics": "Visible hidden-check scope, exact reading and deliberate restore/retry retain settings authority; synthetic storage adapter only.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-restore-failure",
+      "capture_pins": {
+        ".tmp/lrn-full/ignores-g17/captures-04/dark-restore-failure/01_settings_warning.png": "9757bafb41e4632dbdc2d2ec456f38dc63b2e0403a3dbc373833d2f8c8b19f89",
+        ".tmp/lrn-full/ignores-g17/captures-04/dark-restore-failure/02_checked_scope_after_failure.png": "9757bafb41e4632dbdc2d2ec456f38dc63b2e0403a3dbc373833d2f8c8b19f89",
+        ".tmp/lrn-full/ignores-g17/captures-04/dark-restore-failure/03_explicit_retry_saved.png": "5efe69ec758b5decfcee4c26533422a48f07b8dfaf2fef4aaa36388f16e81b51"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source dialog960x620 and shared Library/search/readers within1080p; dark/light normal logical font. No native AutomationPage/Root/Reader.",
+      "answers": {
+        "purpose": "Review global incoming-description ignores and deliberately restore checked entries.",
+        "terms": "Global incoming policy differs from per-image ignores, confirmed facts and raw evidence.",
+        "next_action": "Read Help/F1, Find and Return, then explicitly Restore Checked or Close.",
+        "consequences": "Reading never changes settings; restore includes hidden checked entries and preserves unrelated additions.",
+        "progress": "Synchronous restore has no fabricated delay. Shared search shows scope, elapsed and indeterminate activity.",
+        "completion": "Successful retry reports restored policy; concurrent no-op reports current policy retained without another save.",
+        "recovery": "Save failure preserves settings and checks. Explicit retry clears stale warning. Notes and search physically drain before Close.",
+        "primary_action": "Restore Checked retains deliberate mutation authority; Close and secondary Help retain existing footer hierarchy.",
+        "action_placement": "Search, visible-only check controls, checked counts and shared reader controls retain mature homes.",
+        "action_label_outcome": "Restore Checked includes hidden checked entries; Check All and Uncheck All affect visible rows.",
+        "action_reason": "Incoming policy restoration never removes confirmed image facts.",
+        "secondary_distinction": "One secondary Help/F1 action adds no competing restore action.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes at normal logical font; native scaling remains open.",
+        "visual_clutter": "Hidden counts, empty state, passive status details and truthful retry outcomes are clear in all current captures."
+      },
+      "first_run_semantics": "Visible hidden-check scope, exact reading and deliberate restore/retry retain settings authority; synthetic storage adapter only.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-empty",
+      "capture_pins": {
+        ".tmp/lrn-full/ignores-g17/captures-04/light-empty/01_empty_policy.png": "199014b4c401c1bd786d56828c4551d1bd32d4df2a067e98deaaf482603035cf"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source dialog960x620 and shared Library/search/readers within1080p; dark/light normal logical font. No native AutomationPage/Root/Reader.",
+      "answers": {
+        "purpose": "Review global incoming-description ignores and deliberately restore checked entries.",
+        "terms": "Global incoming policy differs from per-image ignores, confirmed facts and raw evidence.",
+        "next_action": "Read Help/F1, Find and Return, then explicitly Restore Checked or Close.",
+        "consequences": "Reading never changes settings; restore includes hidden checked entries and preserves unrelated additions.",
+        "progress": "Synchronous restore has no fabricated delay. Shared search shows scope, elapsed and indeterminate activity.",
+        "completion": "Successful retry reports restored policy; concurrent no-op reports current policy retained without another save.",
+        "recovery": "Save failure preserves settings and checks. Explicit retry clears stale warning. Notes and search physically drain before Close.",
+        "primary_action": "Restore Checked retains deliberate mutation authority; Close and secondary Help retain existing footer hierarchy.",
+        "action_placement": "Search, visible-only check controls, checked counts and shared reader controls retain mature homes.",
+        "action_label_outcome": "Restore Checked includes hidden checked entries; Check All and Uncheck All affect visible rows.",
+        "action_reason": "Incoming policy restoration never removes confirmed image facts.",
+        "secondary_distinction": "One secondary Help/F1 action adds no competing restore action.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes at normal logical font; native scaling remains open.",
+        "visual_clutter": "Hidden counts, empty state, passive status details and truthful retry outcomes are clear in all current captures."
+      },
+      "first_run_semantics": "Visible hidden-check scope, exact reading and deliberate restore/retry retain settings authority; synthetic storage adapter only.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-ignore-search",
+      "capture_pins": {
+        ".tmp/lrn-full/ignores-g17/captures-04/light-ignore-search/01_search_pending.png": "379a0b37af08784de41708a9b65d95b53c1482af4b97a6b95052bc4f78b060df",
+        ".tmp/lrn-full/ignores-g17/captures-04/light-ignore-search/02_owner_waits_for_search.png": "6cfeeeb941d78c301b52cd8551e4a873d46462b1d874f489b595c783c37ae92f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source dialog960x620 and shared Library/search/readers within1080p; dark/light normal logical font. No native AutomationPage/Root/Reader.",
+      "answers": {
+        "purpose": "Review global incoming-description ignores and deliberately restore checked entries.",
+        "terms": "Global incoming policy differs from per-image ignores, confirmed facts and raw evidence.",
+        "next_action": "Read Help/F1, Find and Return, then explicitly Restore Checked or Close.",
+        "consequences": "Reading never changes settings; restore includes hidden checked entries and preserves unrelated additions.",
+        "progress": "Synchronous restore has no fabricated delay. Shared search shows scope, elapsed and indeterminate activity.",
+        "completion": "Successful retry reports restored policy; concurrent no-op reports current policy retained without another save.",
+        "recovery": "Save failure preserves settings and checks. Explicit retry clears stale warning. Notes and search physically drain before Close.",
+        "primary_action": "Restore Checked retains deliberate mutation authority; Close and secondary Help retain existing footer hierarchy.",
+        "action_placement": "Search, visible-only check controls, checked counts and shared reader controls retain mature homes.",
+        "action_label_outcome": "Restore Checked includes hidden checked entries; Check All and Uncheck All affect visible rows.",
+        "action_reason": "Incoming policy restoration never removes confirmed image facts.",
+        "secondary_distinction": "One secondary Help/F1 action adds no competing restore action.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes at normal logical font; native scaling remains open.",
+        "visual_clutter": "Hidden counts, empty state, passive status details and truthful retry outcomes are clear in all current captures."
+      },
+      "first_run_semantics": "Visible hidden-check scope, exact reading and deliberate restore/retry retain settings authority; synthetic storage adapter only.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-ignores",
+      "capture_pins": {
+        ".tmp/lrn-full/ignores-g17/captures-04/light-ignores/01_hidden_checked_scope.png": "7b8e8f4eff594c4e9fad2d826ddc651a4f91bc1e79fc6955a4a661d0cd0f7506",
+        ".tmp/lrn-full/ignores-g17/captures-04/light-ignores/02_exact_guide.png": "61ec87f5242e0ce37744ba7f35d68fb6571d48a53c392f848a5d486137237331",
+        ".tmp/lrn-full/ignores-g17/captures-04/light-ignores/03_qualified_restoration_article.png": "9483e2a24745fbc0a4979acfb6357c06848e81474db33fe77e2a96325ab8f95d",
+        ".tmp/lrn-full/ignores-g17/captures-04/light-ignores/04_find_hidden_scope.png": "3be9331169dd8da607b01132c2c1256e45da290bbf8107036ef47af7353c02af",
+        ".tmp/lrn-full/ignores-g17/captures-04/light-ignores/05_scope_retained_after_reading.png": "bd6fd1a61205a919baf694f8bf701b7791b46fdd190a501f219e219b0f3bd011",
+        ".tmp/lrn-full/ignores-g17/captures-04/light-ignores/06_exact_policy_saved.png": "6fd38bc6c09f6e95a3696b2698eb1343ce8adf8e89ced9d1c738c6fe9735560d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source dialog960x620 and shared Library/search/readers within1080p; dark/light normal logical font. No native AutomationPage/Root/Reader.",
+      "answers": {
+        "purpose": "Review global incoming-description ignores and deliberately restore checked entries.",
+        "terms": "Global incoming policy differs from per-image ignores, confirmed facts and raw evidence.",
+        "next_action": "Read Help/F1, Find and Return, then explicitly Restore Checked or Close.",
+        "consequences": "Reading never changes settings; restore includes hidden checked entries and preserves unrelated additions.",
+        "progress": "Synchronous restore has no fabricated delay. Shared search shows scope, elapsed and indeterminate activity.",
+        "completion": "Successful retry reports restored policy; concurrent no-op reports current policy retained without another save.",
+        "recovery": "Save failure preserves settings and checks. Explicit retry clears stale warning. Notes and search physically drain before Close.",
+        "primary_action": "Restore Checked retains deliberate mutation authority; Close and secondary Help retain existing footer hierarchy.",
+        "action_placement": "Search, visible-only check controls, checked counts and shared reader controls retain mature homes.",
+        "action_label_outcome": "Restore Checked includes hidden checked entries; Check All and Uncheck All affect visible rows.",
+        "action_reason": "Incoming policy restoration never removes confirmed image facts.",
+        "secondary_distinction": "One secondary Help/F1 action adds no competing restore action.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes at normal logical font; native scaling remains open.",
+        "visual_clutter": "Hidden counts, empty state, passive status details and truthful retry outcomes are clear in all current captures."
+      },
+      "first_run_semantics": "Visible hidden-check scope, exact reading and deliberate restore/retry retain settings authority; synthetic storage adapter only.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-no-op-retry",
+      "capture_pins": {
+        ".tmp/lrn-full/ignores-g17/captures-04/light-no-op-retry/01_current_policy_retained.png": "56713ba28a5b4f6dd5eb2a10557c38791c5872d5aff1fbcf01f5f5f956096fce"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source dialog960x620 and shared Library/search/readers within1080p; dark/light normal logical font. No native AutomationPage/Root/Reader.",
+      "answers": {
+        "purpose": "Review global incoming-description ignores and deliberately restore checked entries.",
+        "terms": "Global incoming policy differs from per-image ignores, confirmed facts and raw evidence.",
+        "next_action": "Read Help/F1, Find and Return, then explicitly Restore Checked or Close.",
+        "consequences": "Reading never changes settings; restore includes hidden checked entries and preserves unrelated additions.",
+        "progress": "Synchronous restore has no fabricated delay. Shared search shows scope, elapsed and indeterminate activity.",
+        "completion": "Successful retry reports restored policy; concurrent no-op reports current policy retained without another save.",
+        "recovery": "Save failure preserves settings and checks. Explicit retry clears stale warning. Notes and search physically drain before Close.",
+        "primary_action": "Restore Checked retains deliberate mutation authority; Close and secondary Help retain existing footer hierarchy.",
+        "action_placement": "Search, visible-only check controls, checked counts and shared reader controls retain mature homes.",
+        "action_label_outcome": "Restore Checked includes hidden checked entries; Check All and Uncheck All affect visible rows.",
+        "action_reason": "Incoming policy restoration never removes confirmed image facts.",
+        "secondary_distinction": "One secondary Help/F1 action adds no competing restore action.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes at normal logical font; native scaling remains open.",
+        "visual_clutter": "Hidden counts, empty state, passive status details and truthful retry outcomes are clear in all current captures."
+      },
+      "first_run_semantics": "Visible hidden-check scope, exact reading and deliberate restore/retry retain settings authority; synthetic storage adapter only.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-restore-failure",
+      "capture_pins": {
+        ".tmp/lrn-full/ignores-g17/captures-04/light-restore-failure/01_settings_warning.png": "3467356349fe923027e7ca076659dbbb1850043314946b89610fbeea38ae46d5",
+        ".tmp/lrn-full/ignores-g17/captures-04/light-restore-failure/02_checked_scope_after_failure.png": "3467356349fe923027e7ca076659dbbb1850043314946b89610fbeea38ae46d5",
+        ".tmp/lrn-full/ignores-g17/captures-04/light-restore-failure/03_explicit_retry_saved.png": "5a4a43ddbec05bf96102518340defa153c51ce15c82183a775d24c28583fc907"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Actual source dialog960x620 and shared Library/search/readers within1080p; dark/light normal logical font. No native AutomationPage/Root/Reader.",
+      "answers": {
+        "purpose": "Review global incoming-description ignores and deliberately restore checked entries.",
+        "terms": "Global incoming policy differs from per-image ignores, confirmed facts and raw evidence.",
+        "next_action": "Read Help/F1, Find and Return, then explicitly Restore Checked or Close.",
+        "consequences": "Reading never changes settings; restore includes hidden checked entries and preserves unrelated additions.",
+        "progress": "Synchronous restore has no fabricated delay. Shared search shows scope, elapsed and indeterminate activity.",
+        "completion": "Successful retry reports restored policy; concurrent no-op reports current policy retained without another save.",
+        "recovery": "Save failure preserves settings and checks. Explicit retry clears stale warning. Notes and search physically drain before Close.",
+        "primary_action": "Restore Checked retains deliberate mutation authority; Close and secondary Help retain existing footer hierarchy.",
+        "action_placement": "Search, visible-only check controls, checked counts and shared reader controls retain mature homes.",
+        "action_label_outcome": "Restore Checked includes hidden checked entries; Check All and Uncheck All affect visible rows.",
+        "action_reason": "Incoming policy restoration never removes confirmed image facts.",
+        "secondary_distinction": "One secondary Help/F1 action adds no competing restore action.",
+        "keyboard_scaling": "Focused F1 and Find/Return work in both themes at normal logical font; native scaling remains open.",
+        "visual_clutter": "Hidden counts, empty state, passive status details and truthful retry outcomes are clear in all current captures."
+      },
+      "first_run_semantics": "Visible hidden-check scope, exact reading and deliberate restore/retry retain settings authority; synthetic storage adapter only.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-ignore-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Stock search scope/elapsed/indeterminate activity and Closing visible before physical return.",
+      "phase_scope_before_wait": "All local guides scope set before Event-held synthetic search.",
+      "elapsed_evidence": "Elapsed0s visible; unchanged shared timer regressions reused.",
+      "activity_evidence": "Existing stock indeterminate activity visible in pending/Closing.",
+      "responsiveness": "tests/test_learning_description_ignores_ui.py::test_ignore_owner_waits_for_legacy_search_return",
+      "cancellation": "tests/test_learning_description_ignores_ui.py::test_ignore_owner_waits_for_legacy_search_return",
+      "failure_retry": "tests/test_learning_description_ignores_ui.py::test_ignore_owner_note_refusal_then_saved_retry",
+      "completion": "tests/test_learning_description_ignores_ui.py::test_ignore_owner_waits_for_legacy_search_return"
+    },
+    {
+      "name": "light-ignore-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Stock search scope/elapsed/indeterminate activity and Closing visible before physical return.",
+      "phase_scope_before_wait": "All local guides scope set before Event-held synthetic search.",
+      "elapsed_evidence": "Elapsed0s visible; unchanged shared timer regressions reused.",
+      "activity_evidence": "Existing stock indeterminate activity visible in pending/Closing.",
+      "responsiveness": "tests/test_learning_description_ignores_ui.py::test_ignore_owner_waits_for_legacy_search_return",
+      "cancellation": "tests/test_learning_description_ignores_ui.py::test_ignore_owner_waits_for_legacy_search_return",
+      "failure_retry": "tests/test_learning_description_ignores_ui.py::test_ignore_owner_note_refusal_then_saved_retry",
+      "completion": "tests/test_learning_description_ignores_ui.py::test_ignore_owner_waits_for_legacy_search_return"
+    }
+  ],
+  "untested_states": [
+    "Actual native AutomationPage/Root/Reader and production AppSettings recovery remain unexecuted or held.",
+    "Full LRN/G/H contextual, native DPI/CJK/accessibility and independent novice acceptance remain open.",
+    "G16 untracked feature source ownership remains unresolved; its four inputs are untouched.",
+    "Clean Pack/private completeness/export/package/deploy/push/CI remain open."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Codex coordinator source/editorial self-review and visual heuristic; no independent novice study",
+    "finding": "Accept bounded G17 source Help/F1, hidden-check scope, truthful restore/retry/no-op and shared reading lifetime only. Full LRN/G/H/native/settings/package acceptance remains incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G17-review.md": "a542937c31ffe3e414f1f6d03ae95c34fba8ee83793d2098c4872b3e370e94b7"
+    },
+    "reviewed_pins_sha256": "ee8c3ac82b0d37d53450c5048ebc7af8ad132f01adc3365a1aaf0598f363af6b"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G17-execution.json": "3e54657eb96ee5d5d526c78f6332839ccd18fd1985673fce220b5341204da67e"
+  }
+}

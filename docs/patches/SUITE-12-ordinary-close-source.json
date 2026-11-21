@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "SUITE-12D12",
+  "bug": "BUG-353",
+  "source_commit": "7db6983a7145f6fa041c620fef234a131b631afd",
+  "source_pushed": true,
+  "source_change": "Reuse existing original application successful-draft-save signal to queue ordinary module Close. No new timer polling, authority or failure auto-retry.",
+  "checks": {
+    "passed": 16,
+    "failed": 0,
+    "junit": "D:\\CollectiGen-Dev\\.tmp\\workflow-retained-recovery-20261117\\CLOSE_SOURCE_CHECKS.xml",
+    "junit_sha256": "1fc74d194ec748093d1f21dcaf611a7d735147b067feb02e3f4894e61d5c9caf",
+    "scope": "Three generated real-save/ordinary Close success, failed save and explicit invalid-draft Cancel cases plus existing original owner/drain/return cases."
+  },
+  "stock_export": {
+    "allowlisted": 1252,
+    "inventoried": 1255,
+    "stages": {
+      "manager": 912,
+      "generate": 849,
+      "train": 848
+    }
+  },
+  "remote": {
+    "sha": "7db6983a7145f6fa041c620fef234a131b631afd",
+    "parent": "a7637c1f1a53769c5cf885ed8d4bb95a9558a0d9",
+    "files": [
+      {
+        "path": "suite_core/tests/test_workflow_windows.py",
+        "git_blob": "e0f7d6feb64dd9c8459477cb9b6ab582c406ef67"
+      },
+      {
+        "path": "suite_core/workflow_modules/window.py",
+        "git_blob": "4c302b233c78a43544c2d5afb9c7897b56fe4d68"
+      },
+      {
+        "path": "tools/workflow_build/generate-source-manifest.json",
+        "git_blob": "c96ec2e3c1f7e59901394d93619ea2a197a4dbc6"
+      },
+      {
+        "path": "tools/workflow_build/train-source-manifest.json",
+        "git_blob": "8d35c21646104323ccba141c5c0680528b878a71"
+      }
+    ],
+    "anonymous_git_blob_readback": true,
+    "check_runs": 0,
+    "workflow_runs": 0,
+    "ci_interpretation": "Absence of configured CI is not a passing CI claim."
+  },
+  "private_shared_checkout_pushed": false,
+  "application_execution_of_new_source": false,
+  "product_delivered": false,
+  "remaining": "Exact corrected Generate single dirty Close/saved request/Train entry; persistent original transaction health; final production HTTPS host and signed public assets/download/feed/README/CI.",
+  "reuse": "Retain exact signed/native Train8ef9f432/sourcea7637c1; do not assign it the new Generate source identity or rebuild it for evidence.",
+  "native_prior": "docs/patches/SUITE-12-retained-native-evaluation.json",
+  "product_fit": "Finish one ordinary Close after exact draft save while preserving failure/Cancel and original native recovery boundaries."
+}

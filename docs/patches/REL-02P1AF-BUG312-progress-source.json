@@ -1,0 +1,121 @@
+{
+  "owner": "REL-02P1AF",
+  "boundary": "BUG-312 existing Manager progress and temporary startup-loop source only;no actual lifetime/native/visual execution",
+  "evidence_pins": {
+    "dist/candidates/v0.5.1-alpha.1/8fae47cb/PUBLICATION-VERIFIED.json": "cbe316e394f0808c9182d80df26bc3efba256565811b803a3906adab83ccefe3",
+    ".tmp/release-work/manager-github-readiness-20261017/PUBLIC_READER031_PUBLICATION_VERIFIED.json": "2bc5dadde2921c04fc54cb5766b5e6f6e8e9e15c34eabd57dbb183056f6b971c",
+    ".tmp/release-work/manager-github-readiness-20261017/PUBLIC_STARTUP_LOOP_SETTLEMENT_FIX.json": "e7c567eb948bcb52cc70eecbe3407057be0334b6b865319edd72dd1b10e614e2",
+    ".tmp/release-work/manager-github-readiness-20261017/ROOT_PROGRESS_OWNED_INTEGRATION.json": "f76772b449b07ae91b6428bd621b7a3a611cb51081763fa2f43584a1557bb3cd",
+    "docs/BUG_BACKLOG.md": "08f324337d46ed7a0088c919fa4d03f2c728c98e3cb13e47f633a8a68bd3b16f",
+    "docs/MANAGER_GITHUB_READINESS_2026-10-17.md": "badf3cd4d5fe6a5a40a914f6e447f9428c45291cd6945c32b076185f3542c32f",
+    "docs/CURRENT_RELEASE_HANDOFF.md": "2e3c9397b8bf3066dd95ad1092678b325807c417c91e5839a41cd67c712684d0",
+    "dist/candidates/v0.5.1-alpha.1/8fae47cb/SuiteManager-0.5.1-alpha.1-windows-x64.zip": "93b98759418a0e16d292ee9bd30d08a91b00ef9ace90dd929076267fb2cbd077",
+    "dist/candidates/v0.5.1-alpha.1/8fae47cb/SuiteManager-source-0.5.1-alpha.1.zip": "104ab34a0f3e68f5a5d08866598d3db750aa79003f7dfbc95c919a4fea448cf3",
+    "dist/candidates/reader-manager-entry-fixed-20261017/TagEncyclopediaReader-source-0.3.1-alpha.1.zip": "62b4871994b38f6ff3f2e84c1640ffef0a4ef914075bbfcc9a9805b9ebe029e7"
+  },
+  "retained_assessment_failure": ".tmp/bug312-delivery-20261104/initial-postimage-mismatch.json",
+  "archives": [
+    {
+      "name": "SuiteManager-0.5.1-alpha.1-windows-x64.zip",
+      "sha256": "93b98759418a0e16d292ee9bd30d08a91b00ef9ace90dd929076267fb2cbd077"
+    },
+    {
+      "name": "SuiteManager-source-0.5.1-alpha.1.zip",
+      "sha256": "104ab34a0f3e68f5a5d08866598d3db750aa79003f7dfbc95c919a4fea448cf3"
+    },
+    {
+      "name": "TagEncyclopediaReader-source-0.3.1-alpha.1.zip",
+      "sha256": "62b4871994b38f6ff3f2e84c1640ffef0a4ef914075bbfcc9a9805b9ebe029e7"
+    }
+  ],
+  "component": "collectigen.suite-manager",
+  "software_version": "0.5.1-alpha.1",
+  "source_commit": "8fae47cbc41cd01b0ed2ec3128a36db4495952e7",
+  "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.5.1-alpha.1",
+  "selected_members": [
+    {
+      "path": "suite_core/encyclopedia/__main__.py",
+      "manager_sha256": "bb51f62336fb30ea5e2a54d2ea5eed1629a24ba1b807f2e3030c209d30c9fc72",
+      "original_postimage_sha256": "bb51f62336fb30ea5e2a54d2ea5eed1629a24ba1b807f2e3030c209d30c9fc72",
+      "matches_original_postimage": true,
+      "reader_source_present": true,
+      "reader_sha256": "1ab8c7979dd54e304e93ac6792f29aa1ff9b33307279a1480fbea7c2e28daab4"
+    },
+    {
+      "path": "suite_core/tests/test_encyclopedia_startup_progress_ui.py",
+      "manager_sha256": "68874beae28b1939ab5ee1f64d879e495d389307cfe881cd643a6dd3a2c1dc70",
+      "original_postimage_sha256": "68874beae28b1939ab5ee1f64d879e495d389307cfe881cd643a6dd3a2c1dc70",
+      "matches_original_postimage": true,
+      "reader_source_present": false,
+      "reader_sha256": null
+    },
+    {
+      "path": "suite_core/encyclopedia/pending_task_ui.py",
+      "manager_sha256": "8cbddaddfcd673162c47952575f528ec65373e9492e587444fd859b8d89b171b",
+      "original_postimage_sha256": "8cbddaddfcd673162c47952575f528ec65373e9492e587444fd859b8d89b171b",
+      "matches_original_postimage": true,
+      "reader_source_present": false,
+      "reader_sha256": null
+    },
+    {
+      "path": "suite_core/tests/test_encyclopedia_pending_task_ui.py",
+      "manager_sha256": "0652b0f69c4b269cdbac50954416a0915208bc25ffeed58dcfe15f67c7992e10",
+      "original_postimage_sha256": "960caf92a607047ce32ccf35436e6ea20475c2eb3dc14123546ed01796a94dab",
+      "matches_original_postimage": false,
+      "reader_source_present": false,
+      "reader_sha256": null
+    }
+  ],
+  "startup_wait_AST_sha256": "63feedde7d13b5ff3e2aca6347d5b30df69965261c4602268095915875f348f6",
+  "presenter_method_AST_sha256": {
+    "__init__": "2d775d106dea2141682214b29d4e0fa6d64f324436c4739d8ff688647ada3404",
+    "phase": "c78c8af1837f5e7b5c7b284e7cd355e69fe74d349515ae4af01a5d3f86be5464",
+    "reader_ready": "fd24506e3f7b32e9092b370008e0c883ecc2b5caa11869e62539398c718f8259",
+    "poll": "ad87d2445d3631acbe37e6f2cf1fdc394a0997c8671bc581ce2a55536f1dfacd",
+    "wait": "4b564ddc7c7e8e39f2e7f8f65893fc3a77bf70b84ff793d021c294fc8afa67d9",
+    "finish": "b3853469ab61fe3a3c8a903f11c1d04b7683675cf7c89ba43d29f64548b1685b"
+  },
+  "presenter_declared_in_manager_runtime": true,
+  "observations": [
+    "Published Manager0.5.1 source contains exact startup-loop correction/regression postimages and original pending presenter postimage. The later presenter test differs from its original integration hash and is pinned separately,without borrowing unchanged-test acceptance. Its runtime manifest declares the presenter. Both Manager ZIPs match retained publication hashes;no private source or finite pins were adopted.",
+    "The source GUI timer calls QCoreApplication.exit only for the temporary startup loop after the same Future is done and original executor close_held clears. Nested-loop interruption retains the same work;source presence does not establish actual physical drain or successful error/recovery in this run.",
+    "The presenter keeps existing phase/activity/elapsed feedback and guarded Close while waiting;its source error path does not certify worker retirement or resubmit work. Existing finish/recovery owner retains final retirement and quit-behavior restoration.",
+    "Reader0.3.1 source lacks the presenter and startup regression and has an earlier main without _await_original_startup. This is an earlier source cohort and not automatic proof that Manager-owned pending progress is a missing Reader feature. Do not transplant a different root/helper/custody contract or require a Reader successor from member absence alone.",
+    "Original61 startup,7preowner and38 startup-loop regression checks and earlier packaged synthetic progress receipts retain distinct identities/failed runs. The later published Manager fresh-Reader handoff is valid only for its stated route;it does not establish forced-loop interruption,broad recovery/novice/light/DPI/keyboard/fault acceptance. No campaign rerun or count aggregation occurs.",
+    "Manager signing/self-update,legacy Reader update/rollback and native/Root/Reader/C3A restrictions remain unchanged. This source reconciliation creates no new version,build,README link,process adoption or fixed-native claim."
+  ],
+  "original_qualification": "BUG312 canonical Fixed-awaiting-verification and original broader journey/final compiled-source/package progress criteria remain open where not established by their own retained evidence. Existing actual Manager host/component is explicit;earlier Reader source is not silently upgraded or declared defective.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1AF-BUG312-progress-source.json"
+    ],
+    "scope": "five-path docs/index only;existing BUG312 source delivery and host boundaries",
+    "checks": "two Manager/one Reader-source approved ZIP hashes;three exact Manager postimages plus separately pinned later presenter test;runtime declaration and startup AST identity;three Markdown audits;grouped inverses;row-only semantic delta/count/status;cached/postcommit readback",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "Actual process/worker lifetime,UI/native/Root/Reader/recovery or fixture/data access is excluded and preserves original execution/ownership gates"
+  },
+  "selection": {
+    "active_owner": "Other inspected CollectiGen chat idle;no duplicate active implementation",
+    "priority": "BUG295 contained;BUG298/294,SUITE08C relay,SUITE10B immutable source/actor,FLOW01B1S recovered native candidate retain exact holds. BUG315/313 component delivery gaps remain;C3A no-probe boundary unchanged.",
+    "selected": "Next independent pending BUG312 original progress/startup source intake;no repeated prior component campaign or new Reader planning"
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Make pending setup/open/Close progress traceable to its actual Manager root and existing presenter without adding a scheduler,process owner or weakening physical settlement/recovery boundaries.",
+  "not_executed": [
+    "No source edits,imports,application tests,UI inspection or compilation",
+    "No native/Root/Reader/C3A/probe or retained fixture access",
+    "No actual/private/default/Local Only data access",
+    "No signing,download,push,release,feed or activation",
+    "No repeated settled build/native/publication/README campaigns"
+  ],
+  "next_action": "REL-02P1: select the next independent pending bug delivery row after BUG312/311,starting BUG240 training-collection clarity against its actual shipped host if dependency-safe. Do not repeat BUG312 progress/native campaigns or infer a Reader port from earlier source absence. Preserve component source/admission and all C3A/native holds.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and retained publication/handoff evidence pins pass. No application checks needed for unchanged-runtime delivery reconciliation."
+}

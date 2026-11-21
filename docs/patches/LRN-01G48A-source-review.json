@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "journey_id": "external-evidence-import-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "qt_app/help_content.py",
+      "section": "Choose evidence to review, not facts to confirm"
+    },
+    {
+      "path": "qt_app/help_content.py",
+      "section": "Freeze the exact scope and read mode"
+    },
+    {
+      "path": "qt_app/help_content.py",
+      "section": "Build and inspect the exact preview"
+    },
+    {
+      "path": "qt_app/help_content.py",
+      "section": "Import returns the plan to the owning workflow"
+    },
+    {
+      "path": "qt_app/help_content.py",
+      "section": "Read and save independent notes before another intent"
+    }
+  ],
+  "source_pins": {
+    "qt_app/external_evidence_import_dialog.py": "414df92b23dec8c0bcb36c867c24a30b71ce770a9489ebcbcb3349806b08d229",
+    "qt_app/help_content.py": "4bc251b40adff21e05185e312d0b7842b8570ea7e59c40af5d1b19805bbb7f24",
+    "qt_app/learning_help_search.py": "b4ac72eb3f4655e318ac96c814f88284545eb37257a0bb49961b4a6e076336ff",
+    "resources/learning/bundled_topics.json": "04284d0177ea9c8ba6ad2c3e43f8d85ed8b31d613a7e99d225d6e1cc83eab418",
+    "tests/test_learning_category_base_discovery_ui.py": "c9717f85755aa958d9b95ee1687a5e72837f279cde44eaaa3050aec7fbff01a9",
+    "tests/test_learning_character_tag_links_ui.py": "bb1205cb98bb9db60ad163848d860da73c4f895e71feabaedbb8e60f53ff8f39",
+    "tests/test_learning_collections_ui.py": "7d608b2434c1bed9c2b47dff2c6b4fd593051fa36df40c7bfcb080781e74a138",
+    "tests/test_learning_command_search_ui.py": "44df4b4cefc8aa136bfe47cd800993c52fd68791afd1ef225ccf21b1a50b1e8b",
+    "tests/test_learning_component_management_ui.py": "782541a626c3f33b9edd0fcebaa97adaa8919f7765e77cd87428c45bc93516cb",
+    "tests/test_learning_conflict_authoring_ui.py": "604dae4f62326142c9174072498e4e7cfd296757e184606b55243dedb0d29586",
+    "tests/test_learning_conflict_review_ui.py": "b2816a0a0d95e5d150344777764079f1edf771f8f810f56e0567d0875053fca6",
+    "tests/test_learning_default_overrides_ui.py": "9222b301ec1941847232ab26bdab73cf1f1da8e39e24a246d7358ca49740aa85",
+    "tests/test_learning_distinct_history_ui.py": "4bff92e934fa2f416589bd2f575543a2edac92ab06784e261ff9ee8c844030f1",
+    "tests/test_learning_duplicate_review_ui.py": "e984795b04a2cc036b40349595b2dd86e628826c61db6c7c2e4b9e401506438c",
+    "tests/test_learning_feedback_archive_ui.py": "eea8ab173e1e0cbf008956d49b143813383afd808e3810d0f6b06cfa3d0ca1e3",
+    "tests/test_learning_feedback_report_ui.py": "df30209900a18802f3615385ab4895de96126228a04de34ba73334f34fa4c48e",
+    "tests/test_learning_gallery_options_ui.py": "b7598445bb7d729e1f0087e35123ac9cb261cf4002792e26c47e3594f1cf8001",
+    "tests/test_learning_image_tag_maintenance_ui.py": "e19cf7cb6dc213b8057b899ccc6c1122d61af3c444543d0bb41db32978a9bfab",
+    "tests/test_learning_preflight_ui.py": "7869e55f0b0f573f7905f785b1a8917935d3be88608050413ae2c992c26f7128",
+    "tests/test_learning_projection_batch_ui.py": "61db8f8151d776c14a406fa7f7ad7c40dc7fc1f1761f1c806b6b79799af38cc4",
+    "tests/test_learning_related_topic_repair_ui.py": "8928029c5c70539e11b29ae84d2741cc978a8736ea091ca04c949f271addeb0b",
+    "tests/test_learning_related_updates_ui.py": "424c814bccfc7d875e943585957064da7a0269e5d59464c456705d840ae4c66c",
+    "tests/test_learning_remembered_exceptions_ui.py": "e8402dc16d263c39dcf308d04fa9f9e6fc744ef3413d42a756e7c18b818dde85",
+    "tests/test_learning_training_profile_manager_ui.py": "f8b82711bac1b45fa1da74465b8f82bba5d5a9baccbb50f18c5068800371b980",
+    "tests/test_learning_training_txt_profile_ui.py": "b917b7cb1de48529b0b5c9242e4e1cad553ac9c532de40a947c8f1f409208c0f",
+    "tests/test_learning_wd_setup_choice_ui.py": "891d2962914d4131fd796d3f8fc79c717369065e8a4f727d7c2b321ffd69e964",
+    "tests/test_learning_external_evidence_import_ui.py": "ba12ad3bdb36aeec8c3781d1a3e841417782740e63ac1da4c699e1f8470ae577",
+    "core/external_evidence_import.py": "5927c94008630d08fbd36cf04ff98e5ed9590eb845d7ae121a2ad73045e5bc56",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/learning_library_dialog.py": "7dedba4bc805b5bd2d777cdf7396026045ed32803fdd1aefe609c3bcc6fd456c",
+    ".tmp/lrn-full/g48a/capture.py": "19ab33db4af09376defba1f9b27c9e1bae4c2b8469465d14848d030b208c296c",
+    ".tmp/lrn-full/g48a/capture-notes.py": "5eb9ba596b96963c99e4c73fe5e552732393a97c53d3500964344c4ca3971c34"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "dark-evidence-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g48a/visual01/captures/dark-evidence-guide/01_exact_preview.png": "d97afef06879908308d0883426ab4c9b45151902265df3a768e53cf246c537ec",
+        ".tmp/lrn-full/g48a/visual01/captures/dark-evidence-guide/02_help_00.png": "89984399dc00ea46a7b55bfc2709b4b3f148e4e04b7debe41493969edc0ef142",
+        ".tmp/lrn-full/g48a/visual01/captures/dark-evidence-guide/02_help_01.png": "4cdf778087a7b0a109b79510cae012b4fd74ee9bb944ab465375f5cb9a75a2d1",
+        ".tmp/lrn-full/g48a/visual01/captures/dark-evidence-guide/02_help_02.png": "2fd0026941e6ac19f754b822d088dae8f62fae70bb0be2b78fcc023e834a8ca7",
+        ".tmp/lrn-full/g48a/visual01/captures/dark-evidence-guide/02_help_03.png": "bc650953aa4019d0238d4bfb9f7e4120ca7ae3b91c36568fe7e5ad9978c4f536",
+        ".tmp/lrn-full/g48a/visual01/captures/dark-evidence-guide/03_library_00.png": "587b8c0df385bed10e79c8e083c61eb41376c8e3df9ba4f2a56df5cbf20191be",
+        ".tmp/lrn-full/g48a/visual01/captures/dark-evidence-guide/03_library_01.png": "4f1037d0bedfda915ca93ef21feac2a206e7d07e11403427504d3ec3c3a9225f",
+        ".tmp/lrn-full/g48a/visual01/captures/dark-evidence-guide/03_library_02.png": "43d5c83f208afb258a543264d5fdccd91b8099a14e5555c30d5bdf8be6abdd95",
+        ".tmp/lrn-full/g48a/visual01/captures/dark-evidence-guide/03_library_03.png": "465c791fda30b236c59c356b00b602c1db4e2be0d2f460533b6d3df36bfa1bc0",
+        ".tmp/lrn-full/g48a/visual01/captures/dark-evidence-guide/03_library_04.png": "4aed00afd4d210f353fa3fbcdca11d685a2fc8a064c6ffa1a65d87d26f613735",
+        ".tmp/lrn-full/g48a/visual01/captures/dark-evidence-guide/03_library_05.png": "6e70869400db32327a93084e31e433adb854ef341cb22869c88b77ab8e7c46dd",
+        ".tmp/lrn-full/g48a/visual01/captures/dark-evidence-guide/04_found_checkpoint_scope.png": "a828dd6bda2dcb4ce9720ca3d1947824714183c92a3d92c6b81f080bc9f02938"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Attributed evidence,confirmed facts and preview/import are separate.",
+        "next_action": "Read exact guide;settle notes/search,then deliberately choose intended source action.",
+        "consequences": "Reading saves independent notes/history only;parent owns actual evidence intake.",
+        "progress": "Delayed search scope,elapsed1s,totalunknown,active bar and cancellation observed.",
+        "completion": "Source accepted plan/result observed;temporary note saved and read back;no actual intake completion claimed.",
+        "recovery": "Failed note retained;four intent boundaries refuse;explicit save/retry does not replay.",
+        "primary_action": "New Help is secondary;existing ready preview has two competing primary actions,recorded G48B.",
+        "action_placement": "Help beside heading;scope before preview;separate parent-handoff button below results.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Help/Library match mature shared reading;Library preview is short and ready preview has competing primary emphasis. G48B/UI-06/full-H remain open."
+      },
+      "first_run_semantics": "Source constructor with detached exact plan;visible F1/Help/Library/Find/Return and notes entry/save. Injected preview/failure/picker/scope callbacks are component evidence,not original entry or intake.",
+      "verdict": "partial",
+      "confusions": [
+        "Ready preview exposes both Build and Import as primary,G48B;full original entry/package/novice unqualified."
+      ]
+    },
+    {
+      "name": "dark-evidence-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g48a/visual01/captures/dark-evidence-search/01_pending_search.png": "2ee243080b314a402e8d05d5627ac146a9b037c101bf7ef10e29e04bbd8dc20b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Attributed evidence,confirmed facts and preview/import are separate.",
+        "next_action": "Read exact guide;settle notes/search,then deliberately choose intended source action.",
+        "consequences": "Reading saves independent notes/history only;parent owns actual evidence intake.",
+        "progress": "Delayed search scope,elapsed1s,totalunknown,active bar and cancellation observed.",
+        "completion": "Source accepted plan/result observed;temporary note saved and read back;no actual intake completion claimed.",
+        "recovery": "Failed note retained;four intent boundaries refuse;explicit save/retry does not replay.",
+        "primary_action": "New Help is secondary;existing ready preview has two competing primary actions,recorded G48B.",
+        "action_placement": "Help beside heading;scope before preview;separate parent-handoff button below results.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Help/Library match mature shared reading;Library preview is short and ready preview has competing primary emphasis. G48B/UI-06/full-H remain open."
+      },
+      "first_run_semantics": "Source constructor with detached exact plan;visible F1/Help/Library/Find/Return and notes entry/save. Injected preview/failure/picker/scope callbacks are component evidence,not original entry or intake.",
+      "verdict": "partial",
+      "confusions": [
+        "Ready preview exposes both Build and Import as primary,G48B;full original entry/package/novice unqualified."
+      ]
+    },
+    {
+      "name": "light-evidence-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g48a/visual01/captures/light-evidence-guide/01_exact_preview.png": "e35a0d8f205de59e720cefa5a27380b868287617c12888711d9246dc0fe850af",
+        ".tmp/lrn-full/g48a/visual01/captures/light-evidence-guide/02_help_00.png": "14b133c5932cedf36657183455871359b004e2c0429153cdf758aadc308a4743",
+        ".tmp/lrn-full/g48a/visual01/captures/light-evidence-guide/02_help_01.png": "897584d02af9fd7de5381ce002f684245fbb1675f8975195d71df922ccaa98ed",
+        ".tmp/lrn-full/g48a/visual01/captures/light-evidence-guide/02_help_02.png": "07dfc47669847727514f5450671a8e62958a35af8a46a43f34ee66c4ed21c1d0",
+        ".tmp/lrn-full/g48a/visual01/captures/light-evidence-guide/02_help_03.png": "7832cf2169c471d9ee444c4b635a946b73bce1a4794030a42209b55af2111766",
+        ".tmp/lrn-full/g48a/visual01/captures/light-evidence-guide/03_library_00.png": "f6c0a9c2695d75f4039077c557da02d71a349120a64a75650e0e0dd02394c1d6",
+        ".tmp/lrn-full/g48a/visual01/captures/light-evidence-guide/03_library_01.png": "daffbe96cf5c28fbd7640683f4f5f557e57257fc23e02669a079cdde75362e9b",
+        ".tmp/lrn-full/g48a/visual01/captures/light-evidence-guide/03_library_02.png": "94c787c8203eb050df0820399bba1eb3178afdd642c7d4d817d596561b008da6",
+        ".tmp/lrn-full/g48a/visual01/captures/light-evidence-guide/03_library_03.png": "dd3afadfa498e3df68b7867c46dac7f6be30d62cbb8945290de05974e15fced0",
+        ".tmp/lrn-full/g48a/visual01/captures/light-evidence-guide/03_library_04.png": "96a85259cad001ff6b5774317c6ebf9ad256cf6984dc5aca6bc0803e4bd6818c",
+        ".tmp/lrn-full/g48a/visual01/captures/light-evidence-guide/03_library_05.png": "1a06ba51dcd67ebd2a1dd0973f90197d9600bc99fd4c3ef61e9493918e6f2d89",
+        ".tmp/lrn-full/g48a/visual01/captures/light-evidence-guide/04_found_checkpoint_scope.png": "a7b4193c59cd10731389231ed8d747f68ce027ec72ff5ac0bffd79d203ee25c7"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Attributed evidence,confirmed facts and preview/import are separate.",
+        "next_action": "Read exact guide;settle notes/search,then deliberately choose intended source action.",
+        "consequences": "Reading saves independent notes/history only;parent owns actual evidence intake.",
+        "progress": "Delayed search scope,elapsed1s,totalunknown,active bar and cancellation observed.",
+        "completion": "Source accepted plan/result observed;temporary note saved and read back;no actual intake completion claimed.",
+        "recovery": "Failed note retained;four intent boundaries refuse;explicit save/retry does not replay.",
+        "primary_action": "New Help is secondary;existing ready preview has two competing primary actions,recorded G48B.",
+        "action_placement": "Help beside heading;scope before preview;separate parent-handoff button below results.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Help/Library match mature shared reading;Library preview is short and ready preview has competing primary emphasis. G48B/UI-06/full-H remain open."
+      },
+      "first_run_semantics": "Source constructor with detached exact plan;visible F1/Help/Library/Find/Return and notes entry/save. Injected preview/failure/picker/scope callbacks are component evidence,not original entry or intake.",
+      "verdict": "partial",
+      "confusions": [
+        "Ready preview exposes both Build and Import as primary,G48B;full original entry/package/novice unqualified."
+      ]
+    },
+    {
+      "name": "light-evidence-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g48a/visual01/captures/light-evidence-search/01_pending_search.png": "675f41094c959c75318438746a695329a85642a5cda3a26858bab55186674da9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Attributed evidence,confirmed facts and preview/import are separate.",
+        "next_action": "Read exact guide;settle notes/search,then deliberately choose intended source action.",
+        "consequences": "Reading saves independent notes/history only;parent owns actual evidence intake.",
+        "progress": "Delayed search scope,elapsed1s,totalunknown,active bar and cancellation observed.",
+        "completion": "Source accepted plan/result observed;temporary note saved and read back;no actual intake completion claimed.",
+        "recovery": "Failed note retained;four intent boundaries refuse;explicit save/retry does not replay.",
+        "primary_action": "New Help is secondary;existing ready preview has two competing primary actions,recorded G48B.",
+        "action_placement": "Help beside heading;scope before preview;separate parent-handoff button below results.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Help/Library match mature shared reading;Library preview is short and ready preview has competing primary emphasis. G48B/UI-06/full-H remain open."
+      },
+      "first_run_semantics": "Source constructor with detached exact plan;visible F1/Help/Library/Find/Return and notes entry/save. Injected preview/failure/picker/scope callbacks are component evidence,not original entry or intake.",
+      "verdict": "partial",
+      "confusions": [
+        "Ready preview exposes both Build and Import as primary,G48B;full original entry/package/novice unqualified."
+      ]
+    },
+    {
+      "name": "dark-evidence-note-picker",
+      "capture_pins": {
+        ".tmp/lrn-full/g48a/visual02/captures/dark-evidence-note-picker/01_failed_note_refuses_intent.png": "b58bed31a03537df8253aca875be6d1a1a390d95dd061cb3560b0f03a7581638",
+        ".tmp/lrn-full/g48a/visual02/captures/dark-evidence-note-picker/02_deliberate_action_ready.png": "2b9ea6759a28301779e1b46b0bbb10b7484f50ac7bd4480e1e4827caf94e7e06"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Attributed evidence,confirmed facts and preview/import are separate.",
+        "next_action": "Read exact guide;settle notes/search,then deliberately choose intended source action.",
+        "consequences": "Reading saves independent notes/history only;parent owns actual evidence intake.",
+        "progress": "Delayed search scope,elapsed1s,totalunknown,active bar and cancellation observed.",
+        "completion": "Source accepted plan/result observed;temporary note saved and read back;no actual intake completion claimed.",
+        "recovery": "Failed note retained;four intent boundaries refuse;explicit save/retry does not replay.",
+        "primary_action": "New Help is secondary;existing ready preview has two competing primary actions,recorded G48B.",
+        "action_placement": "Help beside heading;scope before preview;separate parent-handoff button below results.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Help/Library match mature shared reading;Library preview is short and ready preview has competing primary emphasis. G48B/UI-06/full-H remain open."
+      },
+      "first_run_semantics": "Source constructor with detached exact plan;visible F1/Help/Library/Find/Return and notes entry/save. Injected preview/failure/picker/scope callbacks are component evidence,not original entry or intake.",
+      "verdict": "partial",
+      "confusions": [
+        "Ready preview exposes both Build and Import as primary,G48B;full original entry/package/novice unqualified."
+      ]
+    },
+    {
+      "name": "dark-evidence-note-preview",
+      "capture_pins": {
+        ".tmp/lrn-full/g48a/visual02/captures/dark-evidence-note-preview/01_failed_note_refuses_intent.png": "b58bed31a03537df8253aca875be6d1a1a390d95dd061cb3560b0f03a7581638",
+        ".tmp/lrn-full/g48a/visual02/captures/dark-evidence-note-preview/02_deliberate_action_ready.png": "1da363009b947d78f14618abe81d5e06df8919a6095276db26d73c229053c2c3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Attributed evidence,confirmed facts and preview/import are separate.",
+        "next_action": "Read exact guide;settle notes/search,then deliberately choose intended source action.",
+        "consequences": "Reading saves independent notes/history only;parent owns actual evidence intake.",
+        "progress": "Delayed search scope,elapsed1s,totalunknown,active bar and cancellation observed.",
+        "completion": "Source accepted plan/result observed;temporary note saved and read back;no actual intake completion claimed.",
+        "recovery": "Failed note retained;four intent boundaries refuse;explicit save/retry does not replay.",
+        "primary_action": "New Help is secondary;existing ready preview has two competing primary actions,recorded G48B.",
+        "action_placement": "Help beside heading;scope before preview;separate parent-handoff button below results.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Help/Library match mature shared reading;Library preview is short and ready preview has competing primary emphasis. G48B/UI-06/full-H remain open."
+      },
+      "first_run_semantics": "Source constructor with detached exact plan;visible F1/Help/Library/Find/Return and notes entry/save. Injected preview/failure/picker/scope callbacks are component evidence,not original entry or intake.",
+      "verdict": "partial",
+      "confusions": [
+        "Ready preview exposes both Build and Import as primary,G48B;full original entry/package/novice unqualified."
+      ]
+    },
+    {
+      "name": "dark-evidence-note-accept",
+      "capture_pins": {
+        ".tmp/lrn-full/g48a/visual02/captures/dark-evidence-note-accept/01_failed_note_refuses_intent.png": "b58bed31a03537df8253aca875be6d1a1a390d95dd061cb3560b0f03a7581638",
+        ".tmp/lrn-full/g48a/visual02/captures/dark-evidence-note-accept/02_deliberate_action_ready.png": "792b4f3cfa232305ed37d0d5ee951440b6585254edbc1dafa6661a9c2177af63"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Attributed evidence,confirmed facts and preview/import are separate.",
+        "next_action": "Read exact guide;settle notes/search,then deliberately choose intended source action.",
+        "consequences": "Reading saves independent notes/history only;parent owns actual evidence intake.",
+        "progress": "Delayed search scope,elapsed1s,totalunknown,active bar and cancellation observed.",
+        "completion": "Source accepted plan/result observed;temporary note saved and read back;no actual intake completion claimed.",
+        "recovery": "Failed note retained;four intent boundaries refuse;explicit save/retry does not replay.",
+        "primary_action": "New Help is secondary;existing ready preview has two competing primary actions,recorded G48B.",
+        "action_placement": "Help beside heading;scope before preview;separate parent-handoff button below results.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Help/Library match mature shared reading;Library preview is short and ready preview has competing primary emphasis. G48B/UI-06/full-H remain open."
+      },
+      "first_run_semantics": "Source constructor with detached exact plan;visible F1/Help/Library/Find/Return and notes entry/save. Injected preview/failure/picker/scope callbacks are component evidence,not original entry or intake.",
+      "verdict": "partial",
+      "confusions": [
+        "Ready preview exposes both Build and Import as primary,G48B;full original entry/package/novice unqualified."
+      ]
+    },
+    {
+      "name": "dark-evidence-note-reject",
+      "capture_pins": {
+        ".tmp/lrn-full/g48a/visual02/captures/dark-evidence-note-reject/01_failed_note_refuses_intent.png": "b58bed31a03537df8253aca875be6d1a1a390d95dd061cb3560b0f03a7581638",
+        ".tmp/lrn-full/g48a/visual02/captures/dark-evidence-note-reject/02_deliberate_action_ready.png": "2b9ea6759a28301779e1b46b0bbb10b7484f50ac7bd4480e1e4827caf94e7e06"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Attributed evidence,confirmed facts and preview/import are separate.",
+        "next_action": "Read exact guide;settle notes/search,then deliberately choose intended source action.",
+        "consequences": "Reading saves independent notes/history only;parent owns actual evidence intake.",
+        "progress": "Delayed search scope,elapsed1s,totalunknown,active bar and cancellation observed.",
+        "completion": "Source accepted plan/result observed;temporary note saved and read back;no actual intake completion claimed.",
+        "recovery": "Failed note retained;four intent boundaries refuse;explicit save/retry does not replay.",
+        "primary_action": "New Help is secondary;existing ready preview has two competing primary actions,recorded G48B.",
+        "action_placement": "Help beside heading;scope before preview;separate parent-handoff button below results.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Help/Library match mature shared reading;Library preview is short and ready preview has competing primary emphasis. G48B/UI-06/full-H remain open."
+      },
+      "first_run_semantics": "Source constructor with detached exact plan;visible F1/Help/Library/Find/Return and notes entry/save. Injected preview/failure/picker/scope callbacks are component evidence,not original entry or intake.",
+      "verdict": "partial",
+      "confusions": [
+        "Ready preview exposes both Build and Import as primary,G48B;full original entry/package/novice unqualified."
+      ]
+    },
+    {
+      "name": "light-evidence-note-picker",
+      "capture_pins": {
+        ".tmp/lrn-full/g48a/visual02/captures/light-evidence-note-picker/01_failed_note_refuses_intent.png": "640c6d55ae80db3e8efdd5ddd70b260e6f3f83dfabd094de1797e36c4d0178d9",
+        ".tmp/lrn-full/g48a/visual02/captures/light-evidence-note-picker/02_deliberate_action_ready.png": "c453cae06d0378e01e2caefd4a9aa03c9cfe3922672c2ed8701cd3ff98cddb42"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Attributed evidence,confirmed facts and preview/import are separate.",
+        "next_action": "Read exact guide;settle notes/search,then deliberately choose intended source action.",
+        "consequences": "Reading saves independent notes/history only;parent owns actual evidence intake.",
+        "progress": "Delayed search scope,elapsed1s,totalunknown,active bar and cancellation observed.",
+        "completion": "Source accepted plan/result observed;temporary note saved and read back;no actual intake completion claimed.",
+        "recovery": "Failed note retained;four intent boundaries refuse;explicit save/retry does not replay.",
+        "primary_action": "New Help is secondary;existing ready preview has two competing primary actions,recorded G48B.",
+        "action_placement": "Help beside heading;scope before preview;separate parent-handoff button below results.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Help/Library match mature shared reading;Library preview is short and ready preview has competing primary emphasis. G48B/UI-06/full-H remain open."
+      },
+      "first_run_semantics": "Source constructor with detached exact plan;visible F1/Help/Library/Find/Return and notes entry/save. Injected preview/failure/picker/scope callbacks are component evidence,not original entry or intake.",
+      "verdict": "partial",
+      "confusions": [
+        "Ready preview exposes both Build and Import as primary,G48B;full original entry/package/novice unqualified."
+      ]
+    },
+    {
+      "name": "light-evidence-note-preview",
+      "capture_pins": {
+        ".tmp/lrn-full/g48a/visual02/captures/light-evidence-note-preview/01_failed_note_refuses_intent.png": "640c6d55ae80db3e8efdd5ddd70b260e6f3f83dfabd094de1797e36c4d0178d9",
+        ".tmp/lrn-full/g48a/visual02/captures/light-evidence-note-preview/02_deliberate_action_ready.png": "47ebd883ac48261e5c5fa87489fad09c8db2e6b20adc44c11ed59b041695cd90"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Attributed evidence,confirmed facts and preview/import are separate.",
+        "next_action": "Read exact guide;settle notes/search,then deliberately choose intended source action.",
+        "consequences": "Reading saves independent notes/history only;parent owns actual evidence intake.",
+        "progress": "Delayed search scope,elapsed1s,totalunknown,active bar and cancellation observed.",
+        "completion": "Source accepted plan/result observed;temporary note saved and read back;no actual intake completion claimed.",
+        "recovery": "Failed note retained;four intent boundaries refuse;explicit save/retry does not replay.",
+        "primary_action": "New Help is secondary;existing ready preview has two competing primary actions,recorded G48B.",
+        "action_placement": "Help beside heading;scope before preview;separate parent-handoff button below results.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Help/Library match mature shared reading;Library preview is short and ready preview has competing primary emphasis. G48B/UI-06/full-H remain open."
+      },
+      "first_run_semantics": "Source constructor with detached exact plan;visible F1/Help/Library/Find/Return and notes entry/save. Injected preview/failure/picker/scope callbacks are component evidence,not original entry or intake.",
+      "verdict": "partial",
+      "confusions": [
+        "Ready preview exposes both Build and Import as primary,G48B;full original entry/package/novice unqualified."
+      ]
+    },
+    {
+      "name": "light-evidence-note-accept",
+      "capture_pins": {
+        ".tmp/lrn-full/g48a/visual02/captures/light-evidence-note-accept/01_failed_note_refuses_intent.png": "640c6d55ae80db3e8efdd5ddd70b260e6f3f83dfabd094de1797e36c4d0178d9",
+        ".tmp/lrn-full/g48a/visual02/captures/light-evidence-note-accept/02_deliberate_action_ready.png": "42b3e670fa342ca4d267c90dd1d00b4bc17c40a46f7fa95979cc34773238f8a6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Attributed evidence,confirmed facts and preview/import are separate.",
+        "next_action": "Read exact guide;settle notes/search,then deliberately choose intended source action.",
+        "consequences": "Reading saves independent notes/history only;parent owns actual evidence intake.",
+        "progress": "Delayed search scope,elapsed1s,totalunknown,active bar and cancellation observed.",
+        "completion": "Source accepted plan/result observed;temporary note saved and read back;no actual intake completion claimed.",
+        "recovery": "Failed note retained;four intent boundaries refuse;explicit save/retry does not replay.",
+        "primary_action": "New Help is secondary;existing ready preview has two competing primary actions,recorded G48B.",
+        "action_placement": "Help beside heading;scope before preview;separate parent-handoff button below results.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Help/Library match mature shared reading;Library preview is short and ready preview has competing primary emphasis. G48B/UI-06/full-H remain open."
+      },
+      "first_run_semantics": "Source constructor with detached exact plan;visible F1/Help/Library/Find/Return and notes entry/save. Injected preview/failure/picker/scope callbacks are component evidence,not original entry or intake.",
+      "verdict": "partial",
+      "confusions": [
+        "Ready preview exposes both Build and Import as primary,G48B;full original entry/package/novice unqualified."
+      ]
+    },
+    {
+      "name": "light-evidence-note-reject",
+      "capture_pins": {
+        ".tmp/lrn-full/g48a/visual02/captures/light-evidence-note-reject/01_failed_note_refuses_intent.png": "640c6d55ae80db3e8efdd5ddd70b260e6f3f83dfabd094de1797e36c4d0178d9",
+        ".tmp/lrn-full/g48a/visual02/captures/light-evidence-note-reject/02_deliberate_action_ready.png": "c453cae06d0378e01e2caefd4a9aa03c9cfe3922672c2ed8701cd3ff98cddb42"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light",
+      "answers": {
+        "purpose": "Understand frozen source preview before handing an import plan to the parent.",
+        "terms": "Attributed evidence,confirmed facts and preview/import are separate.",
+        "next_action": "Read exact guide;settle notes/search,then deliberately choose intended source action.",
+        "consequences": "Reading saves independent notes/history only;parent owns actual evidence intake.",
+        "progress": "Delayed search scope,elapsed1s,totalunknown,active bar and cancellation observed.",
+        "completion": "Source accepted plan/result observed;temporary note saved and read back;no actual intake completion claimed.",
+        "recovery": "Failed note retained;four intent boundaries refuse;explicit save/retry does not replay.",
+        "primary_action": "New Help is secondary;existing ready preview has two competing primary actions,recorded G48B.",
+        "action_placement": "Help beside heading;scope before preview;separate parent-handoff button below results.",
+        "action_label_outcome": "Import/Resume returns plan;not saved completion.",
+        "action_reason": "Frozen ready/held/source-count summary explains plan authority.",
+        "secondary_distinction": "Reading and private Save Note do not import evidence.",
+        "keyboard_scaling": "Exact F1,Find,Ctrl+Home and full scrollbar traversal;no general accessibility/font qualification.",
+        "visual_clutter": "Help/Library match mature shared reading;Library preview is short and ready preview has competing primary emphasis. G48B/UI-06/full-H remain open."
+      },
+      "first_run_semantics": "Source constructor with detached exact plan;visible F1/Help/Library/Find/Return and notes entry/save. Injected preview/failure/picker/scope callbacks are component evidence,not original entry or intake.",
+      "verdict": "partial",
+      "confusions": [
+        "Ready preview exposes both Build and Import as primary,G48B;full original entry/package/novice unqualified."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-evidence-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured active bar with elapsed1s,totalunknown.",
+      "phase_scope_before_wait": "All local guides before wait.",
+      "elapsed_evidence": "QElapsedTimer status after1100ms.",
+      "activity_evidence": "Stock indeterminate activity bar.",
+      "responsiveness": "tests/test_learning_external_evidence_import_ui.py::test_delayed_search_refuses_accept_without_replay",
+      "cancellation": "tests/test_learning_external_evidence_import_ui.py::test_delayed_search_refuses_accept_without_replay",
+      "failure_retry": "tests/test_learning_external_evidence_import_ui.py::test_delayed_search_refuses_accept_without_replay",
+      "completion": "tests/test_learning_external_evidence_import_ui.py::test_delayed_search_refuses_accept_without_replay"
+    },
+    {
+      "name": "light-evidence-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured active bar with elapsed1s,totalunknown.",
+      "phase_scope_before_wait": "All local guides before wait.",
+      "elapsed_evidence": "QElapsedTimer status after1100ms.",
+      "activity_evidence": "Stock indeterminate activity bar.",
+      "responsiveness": "tests/test_learning_external_evidence_import_ui.py::test_delayed_search_refuses_accept_without_replay",
+      "cancellation": "tests/test_learning_external_evidence_import_ui.py::test_delayed_search_refuses_accept_without_replay",
+      "failure_retry": "tests/test_learning_external_evidence_import_ui.py::test_delayed_search_refuses_accept_without_replay",
+      "completion": "tests/test_learning_external_evidence_import_ui.py::test_delayed_search_refuses_accept_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Full Dataset/Ingest entry and actual intake",
+    "Native/package/global recovery/accessibility/independent novice",
+    "G48B primary-action phase correction"
+  ],
+  "unique_focused_cases": 53,
+  "retained_files": {
+    ".tmp/lrn-full/g48a/frozen.json": "292828c342f02f75d141479ef40bf7e7c18597f29dcb13ebf4aa88811dfa7528",
+    ".tmp/lrn-full/g48a/focused-01.xml": "4a154165968af6f2f50df7e56e84c8b8f83b42858d156bf8cedd4e181470c879",
+    ".tmp/lrn-full/g48a/corpus-preview.xml": "a87a96ec08bcdfe5b9987161fbbd70dd7234bb5b0bc6dfa0ebe9a0d6b7c3f947",
+    ".tmp/lrn-full/g48a/visible-notes.xml": "21093e94c6dfcf59862eed0a2db8360cb8c8cb1fe45b71d6b4d64814310b436d",
+    ".tmp/lrn-full/g48a/source-proof.json": "b4c092682379f51a051165d273a1e40eabc07718bfb6deac6673b369445c7c4c",
+    ".tmp/lrn-full/g48a/recovery.json": "0baa8e5cc16035df65060ade79b1af0b99ff21c00fc818d5bee7d42f40854042",
+    ".tmp/lrn-full/g48a/final-result.json": "d2feb86b1c8147cfb0a6c8aff51c969e77e35f03caac498b947ad33c577d2af5",
+    ".tmp/lrn-full/g48a/test-before-visible-note.py": "7c14db8a1d005bf1950f6a0a895ba79d3c2e99a1feac775fa602877a8353b9e2"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g48a/execution.json": "d5e62db5e9b40b5f7fffdf9adc549c4e3e37d894d19fd3c8ff69cf169d762a7e"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "All42final captures reviewed;fourHelp/sixLibrary pages pertheme reach the full five-heading guide. Visible note retry and search refusal qualify only source component reading. G48B primary-action confusion and full entry/package/novice remain incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/g48a/final-result.json": "d2feb86b1c8147cfb0a6c8aff51c969e77e35f03caac498b947ad33c577d2af5"
+    },
+    "reviewed_pins_sha256": "30b7cd727eb0cd3288c7f6a04d5c703e466a6ec49872672080d174319542b01f"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G74",
+  "parent": "LRN-01G",
+  "phase": "Bounded Plan complete",
+  "source_base_commit": "7482a8930c9243e88c65148dc7741106a62ff130",
+  "facts": [
+    "GuidedTagReviewDialog and direct Review Center/service owners are clean. It reads queues and saves per-image decisions/TXT through existing service/history authority;no exact dialog Help exists.",
+    "FeedbackEnabledDialog already inherits Learning reading guard,but inherited accept/done has no active _scan_task veto. Review Center deletes the dialog after exec returns;known background ownership must prevent early result.",
+    "Queue and history-backed save share CancelableProgressCallTask/_scan_task. Direct pool.start admission and stale callbacks need exact separate evaluation;terminal Qt signal is not physical drain evidence. AppState begin_long_operation owns an exclusive coordinator lease,so another ordinary coordinator submission is not a drop-in replacement.",
+    "GUIDED_TAG_REVIEW.md still presents legacy automatic rollback/journal Undo as universal. Current history-backed _mutate_with_history retains saved fact versions on projection failure and UI opens exact saved-history review;TXT is not history-restored. Preserve legacy branch but correct this distinction under D before new guidance."
+  ],
+  "reuse": "Canonical close_learning_libraries and existing Feedback/Learning parent intent. Stock worker not replaced:begin_long_operation already owns exclusive lease,so a second coordinator submission is not a drop-in.",
+  "children": {
+    "LRN-01G74A": {
+      "phase": "Bounded known-task completion source Implement/Evaluate complete",
+      "owned": "Known active _scan_task veto and one context-checked central done result. __init__ plus new done only. Preserve original reject/cancel/task handlers,service/writer/history factories and UI.",
+      "criteria": [
+        "Known task blocks every accept/done/reject/Close/Escape route from producing a dialog result;original explicit cancellation remains unchanged.",
+        "Idle completion settles original marked reading,then rechecks original state/service/history target and no newly owned task. Refusal/reentrant completion/owner destruction cannot emit stale or duplicate result.",
+        "Use original empty dialog and memory service/journal/task only;no scan/image/decision/TXT/history mutation or native trial."
+      ],
+      "evaluation": "31distinct latest passing cases. Known task blocks8result routes;idle marked Library/search refuses all8routes;late task,state/service/history changes,destruction,reentrance and duplicate results protected. Simulated owner release only;no actual worker admission/termination/drain,decision or history operation. Initial fixture fake callback re-injected fake task during cleanup;restore monkeypatch scope before teardown and rerun only that case."
+    },
+    "LRN-01G74B": {
+      "phase": "Bounded source Implement/Evaluate complete",
+      "outcome": "Original task identity and effect returns survive ambiguous pool start,stale/duplicate delivery,cancel/Close and presentation failures. Prove physical drain using existing canonical capabilities before any replacement;no speculative worker system.",
+      "implementation_contract": {
+        "reuse": "Local cooperative-progress adapter around existing AsyncCallTask;reuse its finally finished marker and canonical start_qt_delivery_task. Keep original AppState foreground lease;no additional coordinated submission.",
+        "custody": "Plain attempt/receipt stores exact state,service,entry,history target,admission and raw result/error before Qt delivery or presentation. Keep active task through physical-finished marker and exact lease settlement.",
+        "admission": "Construct/connect and establish task owner before begin/start. A refused begin does not dispatch or release someone else. Ambiguous begin/start/release keeps exact owner and forbids retry;start throwing after completion may settle only through actual finished marker.",
+        "delivery": "Ignore stale/duplicate terminal signals. Poll stock finished marker;terminal signal alone never clears ownership. Release original acquired lease at most once. Preserve raw facts before rendering;presentation failure never replays decision.",
+        "cancel": "Separate cooperative predicate;never invoke AsyncCallTask discard cancellation for returned image facts. Explicit Close still requests cancel but cannot complete through active task.",
+        "criteria": [
+          "Original empty widget plus memory callables only;no data/history operation.",
+          "Known finished marker must precede lease release,task clear or dialog result.",
+          "Raw successful or partial result survives cancel,duplicate/stale delivery,context swap,submission and presentation exceptions.",
+          "No silent retry;ambiguous holds remain explicit and full LRN incomplete."
+        ],
+        "lease_identity": "Keep the stock external AppState lease. Each attempt has a unique visible-job key;capture exact gate ID only when its job key matches. Under existing RLock,verify that same ID/key before progress,cancel and once-only release. A replacement lease is never adopted or released. No second coordinator job or shared worker edit.",
+        "known_non_dispatch": "If context changes after acquisition but before submission,the known unsubmitted task can release only its verified original lease;this does not assert worker execution. Ambiguous dispatch still requires the stock finished marker."
+      },
+      "evaluation": "70distinct latest passing cases;12reviewed current light/dark empty,busy,complete,partial,display-error and ambiguous-hold frames. Stock AsyncCallTask finished marker,unique attempt key and exact foreground lease ID checked under original AppState lock. Memory worker physically held after terminal emission;no release/result until finished. Raw returns/errors retained;foreign leases never updated,cancelled or released. Ambiguous acquisition/submission/release remains an explicit hold,no retry. Actual queue/image/history/writer/native/package/novice workflow and full LRN unqualified."
+    },
+    "LRN-01G74C": {
+      "phase": "Bounded source Implement/Evaluate complete",
+      "outcome": "Stock reading preflight before topic/queue/decision/history reservation/confirmation/handoffs and exact guide for image-level decisions,absence versus candidate rejection,defer,ownership and recovery. Source fixtures only.",
+      "implementation_contract": {
+        "guide": "One stock header Help/F1 with exact guided-tag-review context and source-qualified decision guide. Distinguish absence,candidate rejection,defer,Character Source/wearer,queue scope,history and TXT recovery;notes never approve a decision.",
+        "preflight": "Canonical close_learning_libraries before changing topic/scope/deferred queue context,starting queue,history reservation,decision/conflict/absence confirmation,handoffs/navigation,or cancellation/close intent. Refusal preserves prior choices and starts nothing;no deferred action retry.",
+        "context": "Guard action reentrance and snapshot original state/service/entry/target/visible choices. Recheck after reading and confirmations/factory return. Selector signals restore previous value before preflight and commit only the exact still-current requested choice.",
+        "reuse": "Keep G74B worker/lease/drain/raw-return logic and G74A completion. Existing Help/Library/Find/note services and source guide schema;no custom reading system.",
+        "limits": "Original empty dialog,memory entries/services/history callbacks and isolated Learning notes only. Actual per-image save/history/editor/full Review Center/native/package/novice remains unqualified. C3A and retained fixtures untouched."
+      },
+      "evaluation": "63new Guided cases,209cohort cases and15affected prior task cases pass (287distinct latest). 36current light/dark captures review exact Help/F1,full article,Library,Find/Return and isolated saved note. Reading refusal protects15intent routes for Library/search;late context/confirmation/factory/handoff returns and reentrance refused without replay. Invalid/no-op actions leave reading alone. Raw legacy return held against duplicate effect. 90topics/revision72/83contexts;prior89objects/82bindings and immutable snapshot exact. Actual image/history/TXT/native/package/novice workflow and full LRN unqualified."
+    },
+    "LRN-01G74D": {
+      "phase": "Bounded documentation Implement/Evaluate complete",
+      "outcome": "Correct existing REV-03 contract to distinguish current history-backed retained facts/unverified TXT/exact saved-history review from legacy synchronous rollback. No writer or fixture changes;source references only.",
+      "evaluation": "Existing recovery contract now distinguishes current exact saved-history review,retained facts and unverified TXT from legacy attempted rollback/journal undo. Source review and structural documentation checks only;no writer,history,fixture or runtime execution."
+    }
+  },
+  "product_fit": "Keep per-image review and independent reading/source facts protected while existing Knowledge/TXT/history authority finishes;do not turn dialog closure into permission to abandon work or promise automatic recovery.",
+  "boundaries": "C3A blocked;retained fixtures,G16/G31/S,Local Only,composition/native/release holds unchanged. No actual scan/image/decision/history/save/reset/native operation,Root/Reader trial,deploy/export/push/CI/version claim;full LRN incomplete."
+}

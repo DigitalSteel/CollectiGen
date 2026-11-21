@@ -1,0 +1,18 @@
+--- a/suite_core/discovery/component_staging.py
++++ b/suite_core/discovery/component_staging.py
+@@ -434,12 +434,15 @@
+             require(not journal_path.exists(), "current_journal_changed")
+         require(len(canonical(journal)) <= MAX_METADATA_BYTES, "journal_size")
+         atomic(pending_path, journal)
++        handoff_bytes = canonical(journal)
+         failpoint("prior_journal_preserved")
++        require(read_metadata_bytes(pending_path) == handoff_bytes, "pending_journal_changed")
+         guard(journal_path)
+         current_bytes = read_metadata_bytes(journal_path) if journal_path.exists() else None
+         require(current_bytes == previous_bytes, "current_journal_changed")
+         atomic(journal_path, journal)  # failure preserves prior current record atomically
+         failpoint("new_journal_established")
++        require(read_metadata_bytes(pending_path) == handoff_bytes, "pending_journal_changed")
+         pending_path.unlink()
+         destination.parent.mkdir(parents=True, exist_ok=True)
+         guard(destination)

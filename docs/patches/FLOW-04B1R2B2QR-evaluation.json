@@ -1,0 +1,188 @@
+{
+  "id": "FLOW-04B1R2B2QR",
+  "status": "EVALUATED_PREFERENCE_IO_WAIT_GATE_FAILED",
+  "source_base": "fc9f7b58",
+  "source_pins": {
+    "qt_app/image_data_editor.py": "1e81a72bf7416a0d532f74598b2c23fed6521570cdaac000103e171d49c7fbfc",
+    "qt_app/refinement_observation.py": "1f7f5961177c6479cec3eef2aad33b188f1a521196bd7d3be663396da750ee0b",
+    "core/settings.py": "87315a990232be829882345e2e287d0cf8c0ce3694917ded24cd021635a54780",
+    "core/managed_settings_protection.py": "3da4c7c60fadc3e04f5616ede6deb24a93c79e50f8b96019897dda8ac51bf032",
+    "core/refinement_observation_request.py": "e5a1d80fe21daf2d5a8041eff35dc32d465301ac5d8fb5d3ae5561cc724cfd17",
+    "core/relation_native_snapshot.py": "c75e6d9a0f4032748510f69dc715fb2ba01507befa0f9825beb9b68ef013826c",
+    "tests/test_refinement_observation_scale.py": "f9f53bddbefc9136d8d14d99bfce7305e7185a4f2eec8c4064b9ff4b75e88a5f",
+    "tests/test_relation_native_editor_ui.py": "5ca2b4ec575ac5ee8e726b30932b4de6a408f96b820b0bef0a31dd1d5716ca78",
+    "tests/test_editor_refinement_observation.py": "fdc701bb96bdd2db9291fd69940c0ac412b5d335cc87d9eeac8a4f817179caca",
+    "docs/REFINEMENT_REFRESH_PREFERENCES_EVALUATION.md": "47bbadcbf33a2428c3c8a2e28a8b6a09934c9fd9f62b4e7d1db9ea142feb8577"
+  },
+  "artifact_pins": {
+    ".tmp/flow04-refresh-20261028/dark.log": "e7316590aba6738c5ad18881f65eb62a163202b89ce4299d0cd63a740d382d31",
+    ".tmp/flow04-refresh-20261028/light.log": "c521dcac6fb0b5875355897cabb6dfda3b4841d15f478cd964d71de777b15c88",
+    ".tmp/flow04-refresh-20261028/result-dark.json": "f176d72a306fdd81c27c37875a0de278e101f24bd24f18167702752a83f21f32",
+    ".tmp/flow04-refresh-20261028/result-light.json": "95960287a7f8ae9ddf09490002536cfb07e563b5243f16d3677e6da2e78f388d",
+    ".tmp/flow04-refresh-20261028/scope.json": "9912b079b2c1d0e556769a9217fbffd8f67077bd62aaed9f5df06896533806da",
+    ".tmp/flow04-refresh-20261028/test_refresh_eval.py": "701d3905ba344224206837d0d70cd93fa7ffb5d13c34ea55822dcb77f70958c8",
+    ".tmp/flow04-refresh-20261028/dark/01-coordinated-choice.png": "1aa945ca84777a678cefe91c2e94f528e8295d65947b52e43c00118f2e7a1b26",
+    ".tmp/flow04-refresh-20261028/dark/02-scale-staged-0.png": "4d764ef54486fdd5493c2dbf05305a51a4b1d8b3a24e801ac58b80c725b77ced",
+    ".tmp/flow04-refresh-20261028/dark/03-coordinated-choice.png": "1aa945ca84777a678cefe91c2e94f528e8295d65947b52e43c00118f2e7a1b26",
+    ".tmp/flow04-refresh-20261028/dark/04-scale-staged-1.png": "4870c5086c91d4a6d8518b27f1604dbcf7a4de541956ca6537eb44f5603a73ec",
+    ".tmp/flow04-refresh-20261028/light/01-coordinated-choice.png": "ca59508fe69c15f9f4e5b865c8afde76b3c7c1ca2fc39f19b52b58d94eef9d7c",
+    ".tmp/flow04-refresh-20261028/light/02-scale-staged-0.png": "6edd32054cc35c8df768ec240ee796f0e1f865f2b2f97b2c0b001a52c0f1eaec",
+    ".tmp/flow04-refresh-20261028/light/03-coordinated-choice.png": "ca59508fe69c15f9f4e5b865c8afde76b3c7c1ca2fc39f19b52b58d94eef9d7c",
+    ".tmp/flow04-refresh-20261028/light/04-scale-staged-1.png": "6edd32054cc35c8df768ec240ee796f0e1f865f2b2f97b2c0b001a52c0f1eaec",
+    ".tmp/flow04-refresh-20261028/__pycache__/test_refresh_eval.cpython-313-pytest-8.4.2.pyc": "7993ba889ace11244a5a86c4a334f07951e93d7db22b2bdc478a5f9f52c136d1",
+    ".tmp/flow04-refresh-20261028/docs.log": "e9e2860e0ee0487e2bf5cbedb3d154f433478f575deeb630dfb5a67518740a58"
+  },
+  "checks": {
+    "dark": "1 passed in 10.07s",
+    "light": "1 passed in 8.67s",
+    "documentation": "passed; zero broken links/duplicate paragraphs"
+  },
+  "results": {
+    "dark": {
+      "total_tags": 20004,
+      "costs": {
+        "_refresh_suggestions": [
+          0.005334199988283217,
+          0.00812789995688945,
+          0.005877400049939752,
+          0.005618799943476915
+        ],
+        "_refresh_related_tags": [
+          0.0037130999844521284,
+          0.0073899999260902405,
+          0.005499999970197678,
+          0.00407129991799593,
+          0.004697799915447831,
+          0.003740199957974255
+        ],
+        "_refresh_tag_lists": [
+          0.018813999951817095,
+          0.0191243999870494,
+          0.02095739997457713,
+          0.016031399951316416
+        ],
+        "_persist_tag_preferences": [
+          0.026859099976718426,
+          0.01819679990876466,
+          0.3607804999919608
+        ]
+      },
+      "native_settings_writes": [
+        {
+          "seconds": 0.026844299980439246,
+          "foreground": true
+        },
+        {
+          "seconds": 0.018186000059358776,
+          "foreground": true
+        },
+        {
+          "seconds": 0.010577699984423816,
+          "foreground": true
+        }
+      ],
+      "preference_readback": true,
+      "unchanged_data": true,
+      "delay_seconds": 0.3607930999714881,
+      "timer_deliveries_during_save": 0,
+      "foreground_budget": 0.25,
+      "local_maxima_pass": true,
+      "foreground_io_wait_qualified": false,
+      "limitations": [
+        "two samples; sparse graph/one Category/two occurrences",
+        "source component fixture, not complete application/package acceptance",
+        "injected delay establishes synchronous behavior, not real disk latency"
+      ]
+    },
+    "light": {
+      "total_tags": 20004,
+      "costs": {
+        "_refresh_suggestions": [
+          0.007086099940352142,
+          0.007709800032898784,
+          0.006284100003540516,
+          0.0068203998962417245
+        ],
+        "_refresh_related_tags": [
+          0.004969200002960861,
+          0.00772360002156347,
+          0.005430000019259751,
+          0.004191399901174009,
+          0.0071838999865576625,
+          0.00476200005505234
+        ],
+        "_refresh_tag_lists": [
+          0.026526000001467764,
+          0.020436899969354272,
+          0.019738500006496906,
+          0.02209650003351271
+        ],
+        "_persist_tag_preferences": [
+          0.007971800048835576,
+          0.009894999908283353,
+          0.3623140000272542
+        ]
+      },
+      "native_settings_writes": [
+        {
+          "seconds": 0.007960199960507452,
+          "foreground": true
+        },
+        {
+          "seconds": 0.009884600061923265,
+          "foreground": true
+        },
+        {
+          "seconds": 0.01179670006968081,
+          "foreground": true
+        }
+      ],
+      "preference_readback": true,
+      "unchanged_data": true,
+      "delay_seconds": 0.3623288000235334,
+      "timer_deliveries_during_save": 0,
+      "foreground_budget": 0.25,
+      "local_maxima_pass": true,
+      "foreground_io_wait_qualified": false,
+      "limitations": [
+        "two samples; sparse graph/one Category/two occurrences",
+        "source component fixture, not complete application/package acceptance",
+        "injected delay establishes synchronous behavior, not real disk latency"
+      ]
+    }
+  },
+  "visual_review": {
+    "inspected": [
+      "dark/02-scale-staged-0.png",
+      "light/02-scale-staged-0.png"
+    ],
+    "existing_owner": "Q/F1; action hierarchy/occurrence guidance and light selected-chip contrast remain open",
+    "journey_acceptance": false
+  },
+  "selection": {
+    "chosen": "FLOW-04B1R2B2Q remaining started Evaluate boundary",
+    "no_competing_owner": true,
+    "other_candidates": {
+      "SUITE-06D2D2C3A": "explicit execution hold",
+      "FLOW-01B1S": "native failure evidence missing; FLOW-01B1F diagnosis complete",
+      "FLOW-02": "exact FLOW-01 dataset/configuration dependency not yet qualified",
+      "SUITE-07B": "component complete; original-entry/visible qualification held by no-probe boundary",
+      "SUITE-08C": "explicit same-owner result relay missing",
+      "SUITE-10B": "immutable export/actor contract and execution hold"
+    },
+    "next": "FLOW-04B1R2B2QPR narrowly owns measured post-stage settings IO gap"
+  },
+  "app_update": "up_to_date 26.1023.50603/build22391",
+  "runtime_changed": false,
+  "deployed": false,
+  "public_push": false,
+  "retained_fixture_operations": false,
+  "shared_cache_access": false,
+  "root_reader_probe_launch": false,
+  "limitations": [
+    "Sparse 20k catalog; two Stage/Undo cycles per theme, uncontrolled host/local disk",
+    "Injected delay calls same production helper directly after cycles, not complete delayed staging journey",
+    "Snapshot is observation, not atomic native staging/first-write proof",
+    "Q/F1/full visible/shutdown and Save remain incomplete"
+  ]
+}

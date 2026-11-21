@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "id": "SUITE-12D13-native-health",
+  "closes_frozen_boundaries": [
+    "SUITE-12D13",
+    "SUITE-12D13B"
+  ],
+  "manager_source": "46e7352bcf98aca1d5cacbbaf687f147119e8c40",
+  "candidate_sha256": "25ba77cf5c549f11317c532292509a94cb811ec7b4443b184b1aeb848609e0a5",
+  "module_sources": {
+    "generate": "7db6983a7145f6fa041c620fef234a131b631afd",
+    "train": "a7637c1f1a53769c5cf885ed8d4bb95a9558a0d9"
+  },
+  "module_archives": {
+    "generate": "0bbdcf338ce630b0be11f2fb5f22f57daa7167a8e801adc6a6cf0ac9f82adbe6",
+    "train": "8ef9f432efe83046c8f61b25d433ec6cff58d83cfeb8a505727fcb17f457b466"
+  },
+  "states": {
+    "Generate": {
+      "phase": "healthy",
+      "qualification_overridden": false,
+      "journal": {
+        "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-preflight-20261117\\qualification-host\\Suite\\State\\collectigen.generate\\transaction.json",
+        "sha256": "0a1bd097d1cb4c4de36d88c5df5f2fd735ac7d7b32cf8b804c0bf00d17295701"
+      },
+      "inspected_capture": {
+        "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-preflight-20261117\\native-health\\uia-023.png",
+        "sha256": "3bcd7e1bbbefbdccbc3e8c0bacfd8553b2fbe09f1c922c1adc4b5744116f7813"
+      }
+    },
+    "Train": {
+      "phase": "healthy",
+      "qualification_overridden": false,
+      "journal": {
+        "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-preflight-20261117\\qualification-host\\Suite\\State\\collectigen.train\\transaction.json",
+        "sha256": "2c9d94562e670c77750024b0fe50bb7062b4d842ada4c8712e15d5f98da448b9"
+      },
+      "inspected_capture": {
+        "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-preflight-20261117\\native-health\\uia-044.png",
+        "sha256": "9f6272eec37c070a3b402bcae017749bd0c08cef180242f75e775a1a3121f166"
+      }
+    }
+  },
+  "actual_junit": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-preflight-20261117\\native-health\\JOURNEY_RESULTS.xml",
+    "sha256": "7113b16a81d92717f4209cbd7a2ab824c3a70eb306bad50dbd685e8fe422aad0"
+  },
+  "actual_runner": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-preflight-20261117\\native-health\\health.py",
+    "sha256": "1b501a9dfe4ea9758a7e4fbd28a67435b42f475ce998f89e4837f3d809c7ebef"
+  },
+  "actual_install_final": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-preflight-20261117\\native-install\\FINAL.json",
+    "sha256": "696bdb18bd3695e5a28fcb2a41cdbfa91390f5144a792c80dee44b055cd0683d"
+  },
+  "actual_health_final": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-preflight-20261117\\native-health\\FINAL.json",
+    "sha256": "03135ebc853c4e94f055c55e210d1b237756ec95e646f02637c74bc092e16931"
+  },
+  "immutable_readback": {
+    "files_verified": 2356,
+    "archive_sha256": "25ba77cf5c549f11317c532292509a94cb811ec7b4443b184b1aeb848609e0a5",
+    "unchanged": true,
+    "root_exit_code": 0,
+    "active_desktop_unchanged": true
+  },
+  "scope": "Original signed local-fixture Applications install, Root restart, each module Open/normal Close/original status confirmation, normal Manager Close. No work replay, native gate override or global input.",
+  "reuse": "Unchanged signed module synthetic preparation, saved draft/history, cancellation and retained rollback/reactivation evidence remains separately pinned in prior receipts.",
+  "ui_review": "Actual healthy Generate/Train status captures inspected; app-specific names, clear completion and Return to Applications primary action. Expanded Details retains long paths; UI-06 owns broader density.",
+  "limitations": [
+    "Local sealed fixture is not public HTTPS/feed qualification",
+    "Actual native captures at current high-DPI scale, not native1080p or clean-machine proof",
+    "No real generation/training, private data, Reader/C3A or active desktop control"
+  ],
+  "published": false,
+  "delivered": false,
+  "next": "D14 in-package version-specific startup guide through stock producer; final production HTTPS build and actual publication/download/feed/README/CI gates remain parent D.",
+  "source_ui_review": {
+    "path": "D:\\CollectiGen-Dev\\docs\\patches\\SUITE-12-health-status-ui-review.json",
+    "sha256": "6219a57ed89a376088e9c358eb895abf54e2bb5dd552406169fe9cfc8f4f2ac5"
+  }
+}

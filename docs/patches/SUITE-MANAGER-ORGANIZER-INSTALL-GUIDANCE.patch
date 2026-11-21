@@ -1,0 +1,15 @@
+--- a/suite_core/manager/encyclopedia_acquisition_ui.py
++++ b/suite_core/manager/encyclopedia_acquisition_ui.py
+@@ -317 +317 @@
+-                self.details.appendPlainText('\nStatus: ' + result.reason)
++                self.details.appendPlainText('\nStatus: ' + self.installation_details_status(result))
+@@ -386,0 +387,3 @@
++    def installation_details_status(self, result):
++        return result.reason
++
+--- a/suite_core/manager/organizer_acquisition_ui.py
++++ b/suite_core/manager/organizer_acquisition_ui.py
+@@ -74,0 +75,3 @@
++
++    def installation_details_status(self, result):
++        return self.installation_status_reason(result)

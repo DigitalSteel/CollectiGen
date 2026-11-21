@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "journey_id": "character-ownership-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "This slice guards routing/closing. Existing memory-scope jobs checked;no actual slow history or full elapsed-work acceptance.",
+  "untested_states": [
+    "Actual original ImageDataEditor entry,parent service/staging/save/Undo/Cancel/recovery,user image state,native/package/clean composition/scale/accessibility and independent novice acceptance;whole LRN incomplete"
+  ],
+  "incidental_findings": [],
+  "source_pins": {
+    "qt_app/image_data_editor.py": "7c0cd8c4d511600378eca57318a219ac24ecf43632c1bfa02186698711d07957",
+    "qt_app/help_content.py": "9502ece7fd173605f154533fd9d1bda5a21c88f915ae28c41256ce1e60232616",
+    "qt_app/learning_help_search.py": "14f51c42a6b2521400bd27c1f79d9406a83abe95f67a269a28c21ee82324b0ba",
+    "resources/learning/bundled_topics.json": "61ed6d84ee9c738d9d26abef778eb2789cbb1c7ee4c17d5c7eabc91d79c54aeb",
+    "tests/test_learning_bundled_topics.py": "506ded8c2686c760e66abbebbbf9bc0fb4b86e541f9faeb8c08e483b0d3e8f76",
+    "tests/test_learning_character_ownership_ui.py": "d12c95b6e3193a886218ce86f03e4b16c98641c34cdd705fbb5b2ebf943d985b",
+    "docs/patches/LRN-01G77A-reviewed-identity.json": "d029a8d66b00d898ee25b970d90282a4a91493f0724b67e722550548b54b666b",
+    "core/character_ownership.py": "0c0d9d7bcb8ec9cb56048952c05357b3b4cac1343e1e920a59d0ca6c5fa5460c",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "docs/patches/LRN-01G75C1-reviewed-identity.json": "8269df2a93f3db21885763a27d86d7f05dd4528a0b7718c1fa4c5133071beb9a",
+    "docs/patches/LRN-01G75C2-reviewed-identity.json": "8c5e16b3aed6412b969b92d39243189bd9d2e79c81dacda992426438df5904da",
+    "docs/patches/LRN-01G76A-reviewed-identity.json": "8e7eda451929eca04715748b77a0c0f7a82975b01003fb632a40a97802915b4b"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/01_proposal_and_help.png": "b3b28ca8abb09c4eb6f7fcaaa47225569afaf7da8b51d6d74f0f615b178d4c04",
+    ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/02_exact_guide_00.png": "00b2f1b77a6a6693325cdb68250bc4f835a0eabd716c28d2f639057a31912068",
+    ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/02_exact_guide_01.png": "49ad87fd33bb59382e361fb62e7a34403fd78a1515afaf40f602eb242c6ffa9e",
+    ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/02_exact_guide_02.png": "dd995e65368eb68bc4e7ded9587e8c9fcfc97bb0db448b9bbd4c9bccd1dadc69",
+    ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/02_exact_guide_03.png": "2410522d60acd058f652ed215c794ce00f3a190d2373cb4141476c3903a0a6b6",
+    ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/02_exact_guide_04.png": "1eec08260dfeea227a61b5e5edaf37b23c37dba981eaa83d33e42cb06710d345",
+    ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/02_exact_guide_05.png": "a68bf4d1dd08ac3daa3b54a52e6b28472e14a56a83e5f9601e2a4b76bc4c6aba",
+    ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/03_offline_article_00.png": "4e561f6402032040730b94421a10be7cfc8ac88f3dc27b7d6db5623b4a7ac97e",
+    ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/03_offline_article_01.png": "634b6a2de9bfdb7747261baa2a32defc00cadca43a0a0bac3ae4551320cc30a5",
+    ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/03_offline_article_02.png": "78079c896d00b8acd6e283f663113ee2e18f78d81ff643dfc03207674de7f185",
+    ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/03_offline_article_03.png": "25fbe4ff3f0d709a0779836cd324f2d9fcd6b07877db601544c3a98e0d7f21d3",
+    ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/04_find_staging_boundary.png": "b37a13e7410fbb3fac63a028b9f6f4300c255cc31ef4a0f94c48b75b5916d291",
+    ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/05_same_proposal.png": "82d90bf540946407ae3251ad3afee7d2cae54079dac204be8c8b53bba1105dc6",
+    ".tmp/lrn-full/g77a/captures-1/dark-ownership-state/ordinary.png": "0a6b3e567517fe6fcc3c74d0e2713d82155f205e8d3e3611aa967e2018361903",
+    ".tmp/lrn-full/g77a/captures-1/dark-ownership-state/outfit.png": "90d3a828c035cceedf27af7b7c770de17087c544267463ae580618f88499211d",
+    ".tmp/lrn-full/g77a/captures-1/dark-ownership-state/refused.png": "5a03cf809364e67e91974809422d221a2370086e5f496691c9247d7c0e9c473b",
+    ".tmp/lrn-full/g77a/captures-1/dark-ownership-state/unowned.png": "de94b8961abcb63fd8a6269abf8618623530684291304943138237058c4ad3ba",
+    ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/01_proposal_and_help.png": "d339312402d7ca3a230df4f36da4d7e96051bd5f9114b279daff0a3bc3aebbbe",
+    ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/02_exact_guide_00.png": "566edb84c362cf5354a9fa7352a6ba7cffc01d70fc7b2bca8f08bc9417c289b4",
+    ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/02_exact_guide_01.png": "84a4ccbb9422a4b892dcab45a0e781633d19f8169fed72969d8a4ed7c05e3107",
+    ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/02_exact_guide_02.png": "1cbb2ea4d31a892ab91844ea132717918e2a3ddb49ec8992594364ce7867d272",
+    ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/02_exact_guide_03.png": "9b01ddd3cfc40bf8ea5b4cc66058fa54ae8c2d85e8973374c4f5fae78aebf387",
+    ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/02_exact_guide_04.png": "b04b07b37a97f9e48a8861f20613848ede9cae935cd6e3ad9004233e9d8f586d",
+    ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/02_exact_guide_05.png": "c8ed4f900002f05231bb4020fe491ce33ec6e0e1ecfb0f4ac71872a0901b1ee0",
+    ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/03_offline_article_00.png": "4c2f25caf3e011adbf562270aaf8f56c6c75a746feebd7dfbe7193d21b5b571f",
+    ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/03_offline_article_01.png": "72122d8c4a1ce6a8992ab2fb66f464efb6ac2bf3dfb724b0be907c1cca5bc7ba",
+    ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/03_offline_article_02.png": "4a4257d9704fb08cae06990f76567a574714267682b043edafb781033fb15e5b",
+    ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/03_offline_article_03.png": "39f4ab0aa762699e1c8ce72680920b7ac339f359ec77ff38a26bc5b228be2802",
+    ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/04_find_staging_boundary.png": "c3d683dc4bb8cf9b36c6aa8ed932fa3137a6d852b56bf6cc154fb30e5946572d",
+    ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/05_same_proposal.png": "3499bd68736beae4d2eda6e245d704d12524a57b530b123a6dcfe152ece94a76",
+    ".tmp/lrn-full/g77a/captures-1/light-ownership-state/ordinary.png": "f681043c762dde9713de4993ac80812c54519468b790757f243a65ca67fa63c5",
+    ".tmp/lrn-full/g77a/captures-1/light-ownership-state/outfit.png": "113059a8b3639a99a029030af349861e1e91c4d21a2ed22bd3166bc559dcc9bc",
+    ".tmp/lrn-full/g77a/captures-1/light-ownership-state/refused.png": "b3d107f43c4313e6e5ed45276ad0e844a83992593fb7c5587c5502986b8d19db",
+    ".tmp/lrn-full/g77a/captures-1/light-ownership-state/unowned.png": "83416ce85299fa7ac2bb15ed68a78ddde8497c9de16801fdc10ca4b5f7621388"
+  },
+  "states": [
+    {
+      "name": "Character Ownership exact guide and retained current proposal",
+      "capture_pins": {
+        ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/01_proposal_and_help.png": "b3b28ca8abb09c4eb6f7fcaaa47225569afaf7da8b51d6d74f0f615b178d4c04",
+        ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/02_exact_guide_00.png": "00b2f1b77a6a6693325cdb68250bc4f835a0eabd716c28d2f639057a31912068",
+        ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/02_exact_guide_01.png": "49ad87fd33bb59382e361fb62e7a34403fd78a1515afaf40f602eb242c6ffa9e",
+        ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/02_exact_guide_02.png": "dd995e65368eb68bc4e7ded9587e8c9fcfc97bb0db448b9bbd4c9bccd1dadc69",
+        ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/02_exact_guide_03.png": "2410522d60acd058f652ed215c794ce00f3a190d2373cb4141476c3903a0a6b6",
+        ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/02_exact_guide_04.png": "1eec08260dfeea227a61b5e5edaf37b23c37dba981eaa83d33e42cb06710d345",
+        ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/02_exact_guide_05.png": "a68bf4d1dd08ac3daa3b54a52e6b28472e14a56a83e5f9601e2a4b76bc4c6aba",
+        ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/03_offline_article_00.png": "4e561f6402032040730b94421a10be7cfc8ac88f3dc27b7d6db5623b4a7ac97e",
+        ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/03_offline_article_01.png": "634b6a2de9bfdb7747261baa2a32defc00cadca43a0a0bac3ae4551320cc30a5",
+        ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/03_offline_article_02.png": "78079c896d00b8acd6e283f663113ee2e18f78d81ff643dfc03207674de7f185",
+        ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/03_offline_article_03.png": "25fbe4ff3f0d709a0779836cd324f2d9fcd6b07877db601544c3a98e0d7f21d3",
+        ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/04_find_staging_boundary.png": "b37a13e7410fbb3fac63a028b9f6f4300c255cc31ef4a0f94c48b75b5916d291",
+        ".tmp/lrn-full/g77a/captures-1/dark-ownership-guide/05_same_proposal.png": "82d90bf540946407ae3251ad3afee7d2cae54079dac204be8c8b53bba1105dc6",
+        ".tmp/lrn-full/g77a/captures-1/dark-ownership-state/ordinary.png": "0a6b3e567517fe6fcc3c74d0e2713d82155f205e8d3e3611aa967e2018361903",
+        ".tmp/lrn-full/g77a/captures-1/dark-ownership-state/outfit.png": "90d3a828c035cceedf27af7b7c770de17087c544267463ae580618f88499211d",
+        ".tmp/lrn-full/g77a/captures-1/dark-ownership-state/refused.png": "5a03cf809364e67e91974809422d221a2370086e5f496691c9247d7c0e9c473b",
+        ".tmp/lrn-full/g77a/captures-1/dark-ownership-state/unowned.png": "de94b8961abcb63fd8a6269abf8618623530684291304943138237058c4ad3ba",
+        ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/01_proposal_and_help.png": "d339312402d7ca3a230df4f36da4d7e96051bd5f9114b279daff0a3bc3aebbbe",
+        ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/02_exact_guide_00.png": "566edb84c362cf5354a9fa7352a6ba7cffc01d70fc7b2bca8f08bc9417c289b4",
+        ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/02_exact_guide_01.png": "84a4ccbb9422a4b892dcab45a0e781633d19f8169fed72969d8a4ed7c05e3107",
+        ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/02_exact_guide_02.png": "1cbb2ea4d31a892ab91844ea132717918e2a3ddb49ec8992594364ce7867d272",
+        ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/02_exact_guide_03.png": "9b01ddd3cfc40bf8ea5b4cc66058fa54ae8c2d85e8973374c4f5fae78aebf387",
+        ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/02_exact_guide_04.png": "b04b07b37a97f9e48a8861f20613848ede9cae935cd6e3ad9004233e9d8f586d",
+        ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/02_exact_guide_05.png": "c8ed4f900002f05231bb4020fe491ce33ec6e0e1ecfb0f4ac71872a0901b1ee0",
+        ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/03_offline_article_00.png": "4c2f25caf3e011adbf562270aaf8f56c6c75a746feebd7dfbe7193d21b5b571f",
+        ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/03_offline_article_01.png": "72122d8c4a1ce6a8992ab2fb66f464efb6ac2bf3dfb724b0be907c1cca5bc7ba",
+        ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/03_offline_article_02.png": "4a4257d9704fb08cae06990f76567a574714267682b043edafb781033fb15e5b",
+        ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/03_offline_article_03.png": "39f4ab0aa762699e1c8ce72680920b7ac339f359ec77ff38a26bc5b228be2802",
+        ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/04_find_staging_boundary.png": "c3d683dc4bb8cf9b36c6aa8ed932fa3137a6d852b56bf6cc154fb30e5946572d",
+        ".tmp/lrn-full/g77a/captures-1/light-ownership-guide/05_same_proposal.png": "3499bd68736beae4d2eda6e245d704d12524a57b530b123a6dcfe152ece94a76",
+        ".tmp/lrn-full/g77a/captures-1/light-ownership-state/ordinary.png": "f681043c762dde9713de4993ac80812c54519468b790757f243a65ca67fa63c5",
+        ".tmp/lrn-full/g77a/captures-1/light-ownership-state/outfit.png": "113059a8b3639a99a029030af349861e1e91c4d21a2ed22bd3166bc559dcc9bc",
+        ".tmp/lrn-full/g77a/captures-1/light-ownership-state/refused.png": "b3d107f43c4313e6e5ed45276ad0e844a83992593fb7c5587c5502986b8d19db",
+        ".tmp/lrn-full/g77a/captures-1/light-ownership-state/unowned.png": "83416ce85299fa7ac2bb15ed68a78ddde8497c9de16801fdc10ca4b5f7621388"
+      },
+      "captures_inspected": true,
+      "supported_scale": "34light/dark source captures,720x520 ordinary states and guide/readers within1080p",
+      "answers": {
+        "purpose": "Assign one confirmed image fact to the intended confirmed Character context.",
+        "terms": "Per-image ownership,ordinary fact group,outfit wearer,System Knowledge and editor Save are distinct.",
+        "next_action": "Choose exact owners/group and Stage into parent review;finish/save reading then retry deliberately.",
+        "consequences": "Stage returns a changed complete proposal;child saves no record and reading does not choose owners.",
+        "progress": "No child-owned data job;delayed Help search must settle before Stage. No native save/drain claim.",
+        "completion": "One current-context accepted selection;parent validation/staging/save need separate acknowledgement.",
+        "recovery": "Cancel leaves parent draft alone;late view/control changes refuse stale handoff.",
+        "primary_action": "Original blue Stage Ownership with changed/complete gate;Cancel stays separate.",
+        "action_placement": "Help beside title;existing fact/group/list/status retained;reading message below semantic status.",
+        "action_label_outcome": "Stage explicitly means working annotation,not saved image record.",
+        "action_reason": "Place exact confirmed fact without changing reusable identity or inferred evidence.",
+        "secondary_distinction": "Save Note saves reading only;ordinary unowned/outfit semantics explained.",
+        "keyboard_scaling": "F1/full article/Find/Return and720x520 states both themes reviewed;full accessibility pending.",
+        "visual_clutter": "No new operation group;shared guide carries advanced explanation."
+      },
+      "first_run_semantics": "Original reviewed child with detached immutable metadata;no parent/editor/store construction",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "281source cases and34reviewed frames qualify only the class guide/proposal/result boundary;whole journey incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G77A-evidence.json": "c0c8a0fc8053df5859b0d4ff7448aa2d7dc844a08648a85fc4edc4922b0b8e19"
+    },
+    "reviewed_pins_sha256": "483e8bc955daaccab60cb5186fb7e70ed0d89707f11dcd3344cef74b2593f913"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g77a/execution.json": "8cdf1903e6adf0ef0a9d918fd122cb8f10adbfee6134f56b09f9d74a4769ff2f"
+  }
+}

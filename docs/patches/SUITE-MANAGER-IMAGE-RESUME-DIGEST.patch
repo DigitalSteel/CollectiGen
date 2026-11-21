@@ -1,0 +1,13 @@
+--- a/qt_app/generation_dialog.py
++++ b/qt_app/generation_dialog.py
+@@ -367 +367,9 @@
+-            self._run("load", lambda: load_plan_with_digest(target),
++            selected_digest = browser.selected_digest
++
++            def read_selected():
++                plan, token = load_plan_with_digest(target)
++                if not selected_digest or token != selected_digest:
++                    raise ValueError("This saved draft changed since the list was shown. Refresh and choose it again.")
++                return plan, token
++
++            self._run("load", read_selected,

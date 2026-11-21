@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "items": [
+    "LRN-01G95A1",
+    "LRN-01G95A2A"
+  ],
+  "review_kind": "controlled_source_component",
+  "status": "bounded source complete;full journey planned/unqualified",
+  "source_pins": {
+    "qt_app/training_validation_dialog.py": "0711a8a1a5755201d3bc05b744aed2826deaac9e94e2ce8b115836766fac2e5c",
+    "tests/test_learning_validation_preparation_ui.py": "b79d6179b1375eaaec047697560ad6b28db03a7e6d62017f6b905072105415aa",
+    "tests/test_learning_validation_process_completion_ui.py": "2f60306c13efe27f71d6a38de8eb459b15dac092e7ae9c7d9c8f13c0847196c6",
+    "core/training_validation.py": "fc95eee6563e625753b39eaa2ad61f98d4122488599d6f2dac75e95bd46f5a5c",
+    "core/training_process.py": "de683de03a62b016356277f3e99437cff5acd061c8d11c0c9ab0ad0758de187a",
+    "qt_app/training_workflow_controller.py": "6ba92c198dc5d2ccdf5211e20f4a5320938955d2b46599b9100ac44966936fd4",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "tests/test_training_validation_ui.py": "831450d49f82ce6532fd4da846ee02a277367572e478b05403d402a4adc3b477",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_guided_review_completion_ui.py": "d7011adea114ca33de317f9402db4d00dbcdf2ada0735baea75afc17667f011b"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g95a1/source-proof.json": "15ce8ff56732f253b50462b7ecb0deeda3cb46e00db48f30a69d51a600b029d3",
+    ".tmp/lrn-full/g95a1/pinned-results.xml": "186eb8f0a437776c041fab198b76fcb0f4cbb61562e42272951262f8ad7255ae",
+    ".tmp/lrn-full/g95a1/pinned-captures/dark-validation-preparation/01_retained_review.png": "b9c1754b7c25cbde0156272f9015f3396808a2186578b4c523710d611df4ac76",
+    ".tmp/lrn-full/g95a1/pinned-captures/dark-validation-preparation/02_start_held.png": "0d7d20ffd278b215909cb6ffd047069b5ece9e9ba1d51596d83cb40f2b2b1f79",
+    ".tmp/lrn-full/g95a1/pinned-captures/dark-validation-process-hold/01_outcome_unknown.png": "589db9d53b3dd360b258aee4567b3c6c122e52eb6ce9c160d5b1070e62dd8621",
+    ".tmp/lrn-full/g95a1/pinned-captures/light-validation-preparation/01_retained_review.png": "dc6d21f4631835b4c9c0f44111cc2da73ebd99cb11c7d692a133c25e7a679e09",
+    ".tmp/lrn-full/g95a1/pinned-captures/light-validation-preparation/02_start_held.png": "b19aa511bbf5d704c0e4c3d610186d61c07d7764f5d562913313459cd2c7e397",
+    ".tmp/lrn-full/g95a1/pinned-captures/light-validation-process-hold/01_outcome_unknown.png": "dfa78b499879ac0027010c882b51f8f53f429f5653f7845d3e4c69cdb24f1727"
+  },
+  "passing_case_identities": [
+    "test_known_prepared_review_is_acknowledged_once_even_after_close_or_error[False-complete]",
+    "test_known_prepared_review_is_acknowledged_once_even_after_close_or_error[False-failed]",
+    "test_known_prepared_review_is_acknowledged_once_even_after_close_or_error[False-cancelled]",
+    "test_known_prepared_review_is_acknowledged_once_even_after_close_or_error[True-complete]",
+    "test_known_prepared_review_is_acknowledged_once_even_after_close_or_error[True-failed]",
+    "test_known_prepared_review_is_acknowledged_once_even_after_close_or_error[True-cancelled]",
+    "test_original_prepare_arguments_and_explicit_start_boundary",
+    "test_invalid_product_return_is_retained_without_start_authority[candidate]",
+    "test_invalid_product_return_is_retained_without_start_authority[qualification]",
+    "test_invalid_product_return_is_retained_without_start_authority[malformed]",
+    "test_no_call_return_cannot_be_promoted_or_automatically_retried[complete]",
+    "test_no_call_return_cannot_be_promoted_or_automatically_retried[failed]",
+    "test_no_call_return_cannot_be_promoted_or_automatically_retried[cancelled]",
+    "test_signal_payload_cannot_replace_actual_return",
+    "test_failed_acknowledgement_keeps_raw_review_without_republication",
+    "test_unconfirmed_start_keeps_observer_until_actual_terminal",
+    "test_synchronous_terminal_then_start_error_does_not_reopen",
+    "test_reentrant_close_from_known_review_notification_settles_after_ack",
+    "test_visible_known_review_and_uncertain_start[light]",
+    "test_visible_known_review_and_uncertain_start[dark]",
+    "test_idle_unresolved_process_cannot_deliver_any_result[reject-no-outcome]",
+    "test_idle_unresolved_process_cannot_deliver_any_result[reject-recovery-required]",
+    "test_idle_unresolved_process_cannot_deliver_any_result[accept-no-outcome]",
+    "test_idle_unresolved_process_cannot_deliver_any_result[accept-recovery-required]",
+    "test_idle_unresolved_process_cannot_deliver_any_result[done-no-outcome]",
+    "test_idle_unresolved_process_cannot_deliver_any_result[done-recovery-required]",
+    "test_idle_unresolved_process_cannot_deliver_any_result[close-no-outcome]",
+    "test_idle_unresolved_process_cannot_deliver_any_result[close-recovery-required]",
+    "test_idle_unresolved_process_cannot_deliver_any_result[escape-no-outcome]",
+    "test_idle_unresolved_process_cannot_deliver_any_result[escape-recovery-required]",
+    "test_idle_unresolved_process_cannot_deliver_any_result[button-no-outcome]",
+    "test_idle_unresolved_process_cannot_deliver_any_result[button-recovery-required]",
+    "test_readiness_phase_cannot_erase_owned_recovery_hold",
+    "test_only_valid_stopped_outcome_clears_recovery_hold",
+    "test_original_readiness_callback_stays_nonexecuting[False]",
+    "test_original_readiness_callback_stays_nonexecuting[True]",
+    "test_original_execute_callback_and_fingerprint_remain_exact",
+    "test_original_explicit_recovery_callback_remains_available",
+    "test_complete_label_is_not_a_stopped_process_proof",
+    "test_uncertain_execute_admission_cannot_become_idle_close_permission",
+    "test_visible_idle_process_hold_keeps_explicit_recovery[light]",
+    "test_visible_idle_process_hold_keeps_explicit_recovery[dark]"
+  ],
+  "reviewed_frames": [
+    ".tmp/lrn-full/g95a1/pinned-captures/dark-validation-preparation/01_retained_review.png",
+    ".tmp/lrn-full/g95a1/pinned-captures/dark-validation-preparation/02_start_held.png",
+    ".tmp/lrn-full/g95a1/pinned-captures/dark-validation-process-hold/01_outcome_unknown.png",
+    ".tmp/lrn-full/g95a1/pinned-captures/light-validation-preparation/01_retained_review.png",
+    ".tmp/lrn-full/g95a1/pinned-captures/light-validation-preparation/02_start_held.png",
+    ".tmp/lrn-full/g95a1/pinned-captures/light-validation-process-hold/01_outcome_unknown.png"
+  ],
+  "review_findings": [
+    {
+      "state": "prepared review after cancelled terminal",
+      "finding": "Exact review/fingerprint retained;Start remains explicit;no measurement shown.",
+      "disposition": "bounded source accepted;real review/persistence remains C"
+    },
+    {
+      "state": "idle unresolved process",
+      "finding": "All results held;Reopen/Check Recovery stays reachable. Readiness phase cannot erase hold.",
+      "disposition": "bounded source safety accepted;no actual process/recovery performed"
+    },
+    {
+      "state": "ordinary validation default",
+      "finding": "Check/Prepare/Start have equal emphasis and exact guide is absent.",
+      "disposition": "G95B;not silently added to this custody/safety patch"
+    }
+  ],
+  "limits": "C3A blocked;no retained fixtures,Root/Reader/probes,resets,Local Only,actual process/session/qualification/model/data reads or operations.",
+  "unverified": "Actual process admission/drain,preparation/recovery/persistence/report,qualification,normal entry,all reading paths,package/native/AT/DPI/novice and full LRN remain incomplete. No deploy/export/push/CI/build/version increment.",
+  "post_evaluation": {
+    "documentation": "passed;owned roadmap/changelog;new frozen plan and planned journey reconciled",
+    "navigation": "680 inherited diagnostics,no new diagnostics;only held-out owner/test row changed",
+    "journey": "same25 inherited manifest errors,no new errors;new normal-entry validation journey planned,not component evidence mislabeled as full route",
+    "app_tests": "42latest controlled source cases pass;all6latest frames hash exact to inspected first captures. No original worker,process,service,recovery,review file or qualification reader executed.",
+    "source_review": "Original prepare work/acknowledgement nested bodies and service arguments exact. Original source request,start/recover work,report/chart/publisher remain. Outcome handler differs only by conservative process-recovery latch;all results now guard unresolved ownership.",
+    "self_review": "Owned source/test/docs diff reviewed;product/candidate guard retained,raw prepare result and fact publication once;unknown admission/acknowledgement not retried. Literal boolean True required for stopped metadata;truthy unknown values cannot release. No source guide/quality/native claim introduced.",
+    "release": "G95A2B and B/C/D remain incomplete;full LRN active. Source-only local checkpoint,no version/build/deploy/export/push/CI."
+  }
+}

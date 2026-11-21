@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "GEN-06D1",
+  "as_of": "2026-11-16T16:19:26.539082+00:00",
+  "status": "FRESH_SIGNED_ORGANIZER_QUALIFICATION_HOST_BUILT_NATIVE_CAMPAIGN_STARTED",
+  "manager_version": "0.8.0-alpha.1",
+  "bootstrap_version": "0.1.1",
+  "manager_source_commit": "c91ae828727bdd29db06b488d1f28abad6632ec6",
+  "organizer_source_commit": "90bb847d2ec17193b0eb6f36a67667935ec66656",
+  "complete_archive_sha256": "e3f5197186a392c405dcab72209e65c3f3ad7b2573b5bfa8a054eae41947727c",
+  "complete_archive_bytes": 494925861,
+  "files_read_back": 2356,
+  "mapping_sha256": "ebf9581ac314b70b0172b2b65c8634167f9d19fc467e0a404957d0e80464a3a0",
+  "manager_archive_sha256": "0bebfdda1a3541a9572fdf3ae5cc952d429fba14e2d0ef36f2c905d41483ebeb",
+  "manager_manifest_sha256": "d40249036d177cdeb0b3db121d1f54f645f98c7d29bbd24303c5414777354801",
+  "manager_signature_sha256": "a386fab32946770a00bf098f6fc3420e8f602170c679bebb5d55d7dce502fbf4",
+  "manager_executable_sha256": "8eedddfeaef44c22bb8b02a51f7e4243a597dff74d9a5a0e4a227e7c5d013854",
+  "manager_detached_inventory_sha256": "7c56f552f3bb32ae6c9ff89a2bf5dcd89cfc987f35d9ab0ddda185c5d8d92711",
+  "stock_checkpoint_and_child_signature_verified": true,
+  "root_child_profile_and_copy_verified": true,
+  "organizer_target_sha256": "8a263e76e0791451b6e6ba0be9d9096ebf9f734a595b5bd04eb1c8efa6d60f23",
+  "baseline_organizer_sha256": "9748283b339c68bc8b27a2f48fa98ae0055b291507bfe873c229afe9a286af0c",
+  "native_evidence": "Generated-only private desktop: original Root58496/Manager17900, Applications visible entry, exact0.7 discovered and confirmed, original installer observed installing files. Campaign still live; no install/health/recovery pass claimed.",
+  "native_driver_session": 14506,
+  "UI_findings": [
+    {
+      "screen": "Applications initial",
+      "evidence": "uia-002.png",
+      "owner": "UI-06",
+      "severity": "usability",
+      "finding": "Crowded mixed app cards, nested category/catalog scroll region and separate workflow connection buttons. At process scale0.5 the captured window is1226x947; no standard1080p acceptance claim."
+    }
+  ],
+  "harness_limit": "An Install local message aimed at the ancestor Manager while the confirmation was modal had no effect. The still-live unchanged confirmation was positively observed on its own HWND before the intended click. Retain both observations; no duplicate product install or product-failure inference.",
+  "pending": [
+    "Finish actual install and saved connection readback",
+    "Manager restart, original Organizer Open/Close/health and scoped recovery",
+    "Establish actual version-to-version baseline/update/recovery through a stock route",
+    "Qualified public assets/downloads/feed/CI/default README"
+  ],
+  "full_zip_signed": false,
+  "portable_public_release": false,
+  "published": false,
+  "delivered": false
+}

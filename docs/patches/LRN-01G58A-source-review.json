@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-plan-review-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/training_candidate_plan_dialog.py": "2ec6beefb1f15a2b4f46fb71c55459a0fb81b8504bc17ebdc8b91e08b7d0ff35",
+    "qt_app/help_content.py": "1eb69e9f0e4b8742b65c0d4f49e03687a7042904a8b08e89a8f3aff10cca00ea",
+    "qt_app/learning_help_search.py": "36b40927b905cd460e164022726e5e604f16424399f119099eb67d19408e24bc",
+    "resources/learning/bundled_topics.json": "9e97ac578137e251befa791aaff939acd5e3f43cf45af01465830e1c06264616",
+    "tests/test_learning_category_base_discovery_ui.py": "b9aba5ad0dfd1684ca1dae4282daa4e8d030f0d5bd3cf718e59fabf5b10e7942",
+    "tests/test_learning_character_tag_links_ui.py": "39e2857dd8c2e820e62c465b607c5b8d7b6758e17a13d8322ac09a000bfcf1f1",
+    "tests/test_learning_collections_ui.py": "a98b383143bba9b6e9b7791784ba2443a65483b73e3af7ea31bcdd1a1af4472e",
+    "tests/test_learning_command_search_ui.py": "41e3dfe892dac86c998da1e4b2b88375060eadf61fde6e61ac7518a2339d89ab",
+    "tests/test_learning_component_management_ui.py": "b5701f234f4f6b4465ba89fc9b20d17aec53bafd6d187f471775924f85eb5c35",
+    "tests/test_learning_conflict_authoring_ui.py": "66d51777336262c444ca9efda3094762d6cdf8f6fce83c2cfe231b656d027f2f",
+    "tests/test_learning_conflict_review_ui.py": "9afff21424496165fe1b3fae1b83e5dfbb74a44418d82a489ec02b01d3a9313a",
+    "tests/test_learning_default_overrides_ui.py": "5a9fac675a44cc6e3b5e416934bd878f18c79c869b3fd7c48644a414940ba32c",
+    "tests/test_learning_distinct_history_ui.py": "a40503da3cd1eb04f73d7ada06b61c4d3add9c0bfc7c6595fdf1384d50a277bc",
+    "tests/test_learning_duplicate_review_ui.py": "de831710627b6b65a10ef3faa7905a1b11769c6855608055d7ca7b695d01437f",
+    "tests/test_learning_external_evidence_import_ui.py": "5deaf763d00797924f28d17bef89a99451780b50ff2ddf0581c1db7d6ca21495",
+    "tests/test_learning_feedback_archive_ui.py": "8630864200f49345560ad947634e88939bd286b39229cf6e0d03d189aae64daa",
+    "tests/test_learning_feedback_report_ui.py": "629d3c66312612c78ca2d129a439286e3a94d7f10a98cf506839c170e4538f19",
+    "tests/test_learning_folder_locations_ui.py": "ccf64ef4c90a54a92413091b6e0794ad96f3fb0f964325f1fee38210c313c3ca",
+    "tests/test_learning_gallery_options_ui.py": "f76e49bfa49d20ddd535bfafcf27571fde8e5cf688b7f73b90c6bbda47074396",
+    "tests/test_learning_generation_alternatives_ui.py": "8eab3fe5b2b844eede8685c8f54c913bed0c5e1fb67f406fd15d906966bf2f32",
+    "tests/test_learning_image_finishing_ui.py": "ec5db4c788882fba081b2ddd0a2b7c084aeff50c67eca28b0d9e2a8eada9e6a3",
+    "tests/test_learning_image_request_ui.py": "0157a3ac29848c8816c60cec30ce4cbda443d47bbd90a024cd63ad23ec2e82da",
+    "tests/test_learning_image_tag_maintenance_ui.py": "c593d885927995475bdd05bd63fc49ded3119124e0ea92383e26731aac85a020",
+    "tests/test_learning_preflight_ui.py": "95020b1169412813c538f3053be78a8913d4e8050921f93d5cd2960f1acb4583",
+    "tests/test_learning_projection_batch_ui.py": "0d343c7cc4de68021a71c5a14db05baa56c5a509e9701ab7096fc9c1f0f82b41",
+    "tests/test_learning_projection_repair_ui.py": "1fd4e28cb18164639ba4b56e7406bb0c24242720c08b637aaa3a426a6ed053b4",
+    "tests/test_learning_related_topic_repair_ui.py": "6a7eb95c0640fd97ecb87033449d15cb84b861e534516b61b3311a56d0903e9f",
+    "tests/test_learning_related_updates_ui.py": "208bf9b27f1508933f3c38584fae17e68941784a43debd18bbcee62ba18204f1",
+    "tests/test_learning_remembered_exceptions_ui.py": "4d40d203fa2eba991e95696e7b980261dbe6e4b01ecb1f0dc70c8b368bc1b06a",
+    "tests/test_learning_remix_mask_ui.py": "e50881d965ec1a8f4ed8be29b94cab7a9a5ec4248564ecc37e6bd41c8d8fe336",
+    "tests/test_learning_saved_text_copy_ui.py": "0501c33d74ead2507cd104ebddfe7ec8e134a40c3e1c11e1860c27f219dc13c4",
+    "tests/test_learning_setup_export_review_ui.py": "e1811edc341ff793374918048c4d959749bc8f71fd75f062540e24051c0db25b",
+    "tests/test_learning_setup_review_ui.py": "120618e203d8ce1d59b4e04c49f0c982b4a438c38709b4a9db1347b2f940b907",
+    "tests/test_learning_source_example_ui.py": "c03874b68f7dc18df6550743c3a62aba5c19f1cc7e5989e7cc15fa7fab255567",
+    "tests/test_learning_training_profile_manager_ui.py": "13b6e417d1a11298dbeb403b05043e58083a63fe698c83cdab7a48b802f80000",
+    "tests/test_learning_training_txt_profile_ui.py": "adbdd4e93073d15fb73c24dc21a8b896289fefb34e1f9a23f1d53f93f1143447",
+    "tests/test_learning_wd_setup_choice_ui.py": "f43f436954d201c2d8cc7e08795bb2d960e149d07c600358cd89364cb0e2bd1e",
+    "tests/test_learning_training_review_batch_ui.py": "78e35d15f90c5a02ba8230bb52624759a050729dffdc46720c55ffd75813cf7c",
+    "core/training_candidate_selection.py": "925a706bf798c0118591b00cc8f8914f8709af1c04a600e85be5ee00331fb1bd",
+    "core/training_configuration.py": "4c12f1d2c7deddaea80d853693f3fb9c416c3ef768467bcf0e01404e78defa05",
+    "core/training_presets.py": "13cff5453801fb271fda008a87daab13b6e4275dfa72768db2b79c3128c49d8f",
+    "core/training_plan_drafts.py": "af09287302f4b35f85d8606ca81c901c369a14c935e2bfed3a228eae754fcc84",
+    "tests/test_training_candidate_plan_ui.py": "f9102671d7dae82abe853ded661ea3739299fe374533e55476479cd1f7278ecf",
+    "tests/test_training_presets.py": "f44f393cb51855ac3a7c6f5be9ed21834587445581f71af476b44c804c8ef1e9",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "core/export_profile.py": "cb8edabbcf0d2625831af220fbf99c4794675774438e1d86123a426a88d7c48e",
+    ".tmp/lrn-full/g58a/capture.py": "8c5691316ce021d02b40bbcc2fc8e65cb069f1bc045c760dd55666230de57ecd"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "training-review-override-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-override/01_default.png": "f637051bc045a2581de2031fd5b936cd9c98165f1506bffe9d5946a93534dba8",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-override/02_edited.png": "f28ac3d4aa7d8e252e941028dc1964f196dcec5d8f0c2a48b2d5b0d3bc21b999",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-override/01_default.png": "890710a1f19a54d89a481189c5261de27aad0e68dc86d671a5f1d0ff56654fd5",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-override/02_edited.png": "d2f8f6cdfdacf7cb1f89fd7cd3336f0ab218e036620f5d4a76f3aaf58c080b36"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light where declared",
+      "answers": {
+        "purpose": "Review one training-plan draft decision before returning it to the existing owner.",
+        "terms": "Include/exclude and Training/Validation/Holdout with a required reason.",
+        "next_action": "Review the current decision,finish reading,then deliberately choose the named primary action or Cancel.",
+        "consequences": "Modal result only;no source,settings,permission adoption,package,restore or training execution. Inputs and independent parent draft remain exact.",
+        "progress": "Owner-specific controls retain state;one permission representative shows real Help scope,Elapsed1s and unknown-total activity with cancellation/drain.",
+        "completion": "Synthetic override returns exclude/holdout/reason;original recommendation/input unchanged.",
+        "recovery": "Reading refusal holds completion with no replay;required reason/acknowledgement,empty draft and incompatible preset gates retain original behavior.",
+        "primary_action": "Record Override",
+        "action_placement": "Help beside existing intro/title;original form/table/details and bottom action rail retained.",
+        "action_label_outcome": "Record Override returns the current review result to its existing owner.",
+        "action_reason": "Reason,acknowledgement,availability and compatibility requirements explain readiness;disabled branches remain disabled.",
+        "secondary_distinction": "Ordinary form edits/selection remain independent;reading-aware completion is inherited,not a new transaction owner.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "Five secondary Help rows fit unchanged owner layouts. Existing shared Library/reader density and cohort editorial review remain full-H/UI-06 limits."
+      },
+      "first_run_semantics": "Real named review widgets with synthetic in-memory data/isolated profile and forbidden planning/store/parent execution. Modal component result only,not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/novice/source qualification incomplete;cohort editorial/shared-layout review remains open."
+      ]
+    },
+    {
+      "name": "training-review-permission-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-permission/01_default.png": "0810a0e52b3f2a4ceaf2f91053dbf7fbae2ab6306cd55f67fddb9198ace20635",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-permission/02_edited.png": "8a12b1d72a489c5ad45779c97932a37d351f9dc58b7febf82626cdfb48521e93",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-permission/01_default.png": "f8378148478925184ce05daaed364686bb81f2b600a52ce41ea8e01a44af6209",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-permission/02_edited.png": "2e1b978d4cd5003ba70ee519728286223711a35d8f5958180ca7190ec3db27e5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light where declared",
+      "answers": {
+        "purpose": "Review one training-plan draft decision before returning it to the existing owner.",
+        "terms": "Exact included scope,unknown evidence,required reason and acknowledgement.",
+        "next_action": "Review the current decision,finish reading,then deliberately choose the named primary action or Cancel.",
+        "consequences": "Modal result only;no source,settings,permission adoption,package,restore or training execution. Inputs and independent parent draft remain exact.",
+        "progress": "Owner-specific controls retain state;one permission representative shows real Help scope,Elapsed1s and unknown-total activity with cancellation/drain.",
+        "completion": "Synthetic proceed/reason/acknowledgement returns a value only;no verified legal clearance or plan adoption.",
+        "recovery": "Reading refusal holds completion with no replay;required reason/acknowledgement,empty draft and incompatible preset gates retain original behavior.",
+        "primary_action": "Record Disposition",
+        "action_placement": "Help beside existing intro/title;original form/table/details and bottom action rail retained.",
+        "action_label_outcome": "Record Disposition returns the current review result to its existing owner.",
+        "action_reason": "Reason,acknowledgement,availability and compatibility requirements explain readiness;disabled branches remain disabled.",
+        "secondary_distinction": "Ordinary form edits/selection remain independent;reading-aware completion is inherited,not a new transaction owner.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "Five secondary Help rows fit unchanged owner layouts. Existing shared Library/reader density and cohort editorial review remain full-H/UI-06 limits."
+      },
+      "first_run_semantics": "Real named review widgets with synthetic in-memory data/isolated profile and forbidden planning/store/parent execution. Modal component result only,not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/novice/source qualification incomplete;cohort editorial/shared-layout review remains open."
+      ]
+    },
+    {
+      "name": "training-review-preset-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-preset/01_default.png": "02d9b4d3d152042e758a515d992c424ccc56fe4176e2f75df567c5c7eef8ba1a",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-preset/02_edited.png": "c7fa2a13ab031b41effe06337656378c3c7a4bb1970ec4bab1c781e1a7a62aad",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-preset/01_default.png": "fd63aba202cebb3e01f4dbe24ba5b043fc476c5a392b87544e9e494315ff2854",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-preset/02_edited.png": "59d28c78a2011ae4fc529802a9237ba991945a83e36f99d1fbc97a42d1e36267"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light where declared",
+      "answers": {
+        "purpose": "Review one training-plan draft decision before returning it to the existing owner.",
+        "terms": "Current/proposed/why,workload and adapter limitations.",
+        "next_action": "Review the current decision,finish reading,then deliberately choose the named primary action or Cancel.",
+        "consequences": "Modal result only;no source,settings,permission adoption,package,restore or training execution. Inputs and independent parent draft remain exact.",
+        "progress": "Owner-specific controls retain state;one permission representative shows real Help scope,Elapsed1s and unknown-total activity with cancellation/drain.",
+        "completion": "Preset proposal retained;accepted result only. Parent settings adoption and native readiness separate.",
+        "recovery": "Reading refusal holds completion with no replay;required reason/acknowledgement,empty draft and incompatible preset gates retain original behavior.",
+        "primary_action": "Apply to Settings Draft",
+        "action_placement": "Help beside existing intro/title;original form/table/details and bottom action rail retained.",
+        "action_label_outcome": "Apply to Settings Draft returns the current review result to its existing owner.",
+        "action_reason": "Reason,acknowledgement,availability and compatibility requirements explain readiness;disabled branches remain disabled.",
+        "secondary_distinction": "Ordinary form edits/selection remain independent;reading-aware completion is inherited,not a new transaction owner.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "Five secondary Help rows fit unchanged owner layouts. Existing shared Library/reader density and cohort editorial review remain full-H/UI-06 limits."
+      },
+      "first_run_semantics": "Real named review widgets with synthetic in-memory data/isolated profile and forbidden planning/store/parent execution. Modal component result only,not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/novice/source qualification incomplete;cohort editorial/shared-layout review remains open."
+      ]
+    },
+    {
+      "name": "training-review-restore-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-restore/01_default.png": "eb255240b708ec7b7aee28769a457da65abc67f047d31617296781519c6489d9",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-restore/02_edited.png": "21a7ba490f2798422b4467cc43b308e4fe33134e468640faf8fd5e3848364ebf",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-restore/01_default.png": "3f7fc89c147baca6275084b6ba1bcfba70a147d92e069c3db486b48a8e92b480",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-restore/02_edited.png": "e5cb8d0fc58ac26e995cc3e714843483318236191a82094e83aae2f7239b238a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light where declared",
+      "answers": {
+        "purpose": "Review one training-plan draft decision before returning it to the existing owner.",
+        "terms": "Saved snapshot/profile/scope/exact diff versus fresh advice.",
+        "next_action": "Review the current decision,finish reading,then deliberately choose the named primary action or Cancel.",
+        "consequences": "Modal result only;no source,settings,permission adoption,package,restore or training execution. Inputs and independent parent draft remain exact.",
+        "progress": "Owner-specific controls retain state;one permission representative shows real Help scope,Elapsed1s and unknown-total activity with cancellation/drain.",
+        "completion": "Two synthetic configurations compared;only Accepted returned. No restore method or actual user settings adoption executed.",
+        "recovery": "Reading refusal holds completion with no replay;required reason/acknowledgement,empty draft and incompatible preset gates retain original behavior.",
+        "primary_action": "Restore Saved Values",
+        "action_placement": "Help beside existing intro/title;original form/table/details and bottom action rail retained.",
+        "action_label_outcome": "Restore Saved Values returns the current review result to its existing owner.",
+        "action_reason": "Reason,acknowledgement,availability and compatibility requirements explain readiness;disabled branches remain disabled.",
+        "secondary_distinction": "Ordinary form edits/selection remain independent;reading-aware completion is inherited,not a new transaction owner.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "Five secondary Help rows fit unchanged owner layouts. Existing shared Library/reader density and cohort editorial review remain full-H/UI-06 limits."
+      },
+      "first_run_semantics": "Real named review widgets with synthetic in-memory data/isolated profile and forbidden planning/store/parent execution. Modal component result only,not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/novice/source qualification incomplete;cohort editorial/shared-layout review remains open."
+      ]
+    },
+    {
+      "name": "training-review-draft-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-draft/01_default.png": "de9cdfe36e7a07835c6c306efca107f9cb426dbb4e3ccd7d3ddfbad8537bb9e3",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-draft/02_edited.png": "ae4aa19f846aeeb4141a39b370504f5754bf11cb823a5b8791e81786c3104a3d",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-draft/01_default.png": "ecb7103f212ad57493ed9080d072e04db6289dbcad909b0473f467aef8121ee8",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-draft/02_edited.png": "78e6392edb66a19fd1161efa8c12d4939a25df3b5525a6f00d361e9ae7d849ff"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light where declared",
+      "answers": {
+        "purpose": "Review one training-plan draft decision before returning it to the existing owner.",
+        "terms": "Exact provided draft,goal/profile/version and later current-source rebuild.",
+        "next_action": "Review the current decision,finish reading,then deliberately choose the named primary action or Cancel.",
+        "consequences": "Modal result only;no source,settings,permission adoption,package,restore or training execution. Inputs and independent parent draft remain exact.",
+        "progress": "Owner-specific controls retain state;one permission representative shows real Help scope,Elapsed1s and unknown-total activity with cancellation/drain.",
+        "completion": "Second synthetic descriptor selected and retained;no store or rebuild called.",
+        "recovery": "Reading refusal holds completion with no replay;required reason/acknowledgement,empty draft and incompatible preset gates retain original behavior.",
+        "primary_action": "Rebuild Draft from Current Sources",
+        "action_placement": "Help beside existing intro/title;original form/table/details and bottom action rail retained.",
+        "action_label_outcome": "Rebuild Draft from Current Sources returns the current review result to its existing owner.",
+        "action_reason": "Reason,acknowledgement,availability and compatibility requirements explain readiness;disabled branches remain disabled.",
+        "secondary_distinction": "Ordinary form edits/selection remain independent;reading-aware completion is inherited,not a new transaction owner.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "Five secondary Help rows fit unchanged owner layouts. Existing shared Library/reader density and cohort editorial review remain full-H/UI-06 limits."
+      },
+      "first_run_semantics": "Real named review widgets with synthetic in-memory data/isolated profile and forbidden planning/store/parent execution. Modal component result only,not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/novice/source qualification incomplete;cohort editorial/shared-layout review remains open."
+      ]
+    },
+    {
+      "name": "shared-guide-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-guide/01_help_00.png": "f14c10d98816c6f430cfae042ccc43d07e3e2b060734102ad18a21a88a6eb330",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-guide/01_help_01.png": "91e03349c5b999701e574f8166683a835099d1378ba149ef5d6a5d25a714beff",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-guide/01_help_02.png": "5c0913eb7dbf943da310df0b97c22d199ad02f5dc5857282d9dbcc5990244310",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-guide/01_help_03.png": "76e7b80686a63a1c509196723db013a581e7f9ffb3e1f2b624206f564d01edf3",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-guide/01_help_04.png": "e3eba731cbcd7aea9c5e283dd58bba60ac39f94a65dc5971b6112e3fe7828235",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-guide/02_reader_00.png": "c8899a07a942e481d16b8ab39c0ad7370eb8de70d5da4ffb6aa57a254ae7d4f4",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-guide/02_reader_01.png": "f9344891c73cb161e72aaf660d7ddee4b9999b87041e1a981fa19b3d84b604d6",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-guide/02_reader_02.png": "4f688c2ee2d81ca14c0efe8f9d194d5bd8f77bb7a86f7adc856ab56ef8131c5d",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-guide/02_reader_03.png": "9119add6136214dd24e69abf09e7019084168fdc030408f434b65a232775710d",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-guide/02_reader_04.png": "cfa2407da48a17d08549b68571e73851dceed84b446df2023769e344691fa92f",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-guide/02_reader_05.png": "7c1385368081aedb9c7501949b237097350390f95d53dac10d1e11de5aaf05d9",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-guide/02_reader_06.png": "b7cd44fa11f2d076181237fde6c6eed6cdc5a9b752c6a7e843e62771af34289c",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-guide/02_reader_07.png": "424dc8fb06ead2c91a3f0ee19658d203be531486c0c27210ff898bb08ed2db64",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-guide/02_reader_08.png": "bba6a768a9680b003b3c367c1505ab6c5f9181a7cfacc590ff5641d7cfd1ebfb",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-guide/02_reader_09.png": "18bff5598cecef4decc24a3c844540bb112b1c4d0b9683939a0ca7f4b629e965",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-guide/01_help_00.png": "116e8ac0111458127f4e32affa9024995942b0f725d41298f0a2cac98c395d68",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-guide/01_help_01.png": "018bcf7f597403b911624a36464a95fc8a89f0c2aaee13f345181391b6859dc7",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-guide/01_help_02.png": "520f319c1a64b86fd0f392f9bea1e3ac1221bc58fa212c4068b9689479d8bc22",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-guide/01_help_03.png": "6d4dfb16ef246bd1d136142cf2b90adc4898df58b17084719caf6c436243d9df",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-guide/01_help_04.png": "847c5f61cea2245656a1b58852c9f9d37e591e694d447736465ad7db9a6fa3ef",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-guide/02_reader_00.png": "4e7fd08cef64a812f764086cf6e0d4f9ec885465912d70af998961fa64b4f96e",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-guide/02_reader_01.png": "58792232a6460fcc90ca81f856111e9b3d1b6d66c7010717bac42a2e6b7c5133",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-guide/02_reader_02.png": "d4a03e388aa2874301003052279ee87d265e4593801eb779c9e6de461d8f29f4",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-guide/02_reader_03.png": "dc07e65669e55ffedad1c837a95e07765c0bd788ce095391227ddca2ea77cb58",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-guide/02_reader_04.png": "ea6339ffd89af42976cbe821132aed6e0841df851f3f47b4b1223985d7b9a253",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-guide/02_reader_05.png": "bc0f36f7d7d58bbc051b6fe1d79a48ead48e01776fe3f38580261b3e5eec11a8",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-guide/02_reader_06.png": "8c61dd484ff2be8508bff6e559a0be390c36a7d787335df1e710081c5d9af538",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-guide/02_reader_07.png": "1ef8e2c942403cc352728b2aeaaba9e60922de4b3c4b58b6a15b2ef59e1ab101",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-guide/02_reader_08.png": "65fe5ba910f33538f004d5d87610c7bb05e9e6423fb6d8c3afcce8582059f5e4",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-guide/02_reader_09.png": "d7c695b9ec4730c46fbf74b6fb5a00e254636eda3bcc984349f0eaeec08dc088"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light where declared",
+      "answers": {
+        "purpose": "Choose the section for the current review title and return without losing draft choices.",
+        "terms": "Draft choice,required reason,unknown evidence,compatibility and saved values versus fresh advice are distinguished.",
+        "next_action": "Review the current decision,finish reading,then deliberately choose the named primary action or Cancel.",
+        "consequences": "Modal result only;no source,settings,permission adoption,package,restore or training execution. Inputs and independent parent draft remain exact.",
+        "progress": "Owner-specific controls retain state;one permission representative shows real Help scope,Elapsed1s and unknown-total activity with cancellation/drain.",
+        "completion": "Full guide/reader/Find/Return preserves owner-specific state in both themes.",
+        "recovery": "Reading refusal holds completion with no replay;required reason/acknowledgement,empty draft and incompatible preset gates retain original behavior.",
+        "primary_action": "Close or Return to Library returns from reading;no plan action is executed.",
+        "action_placement": "Topic chooser/Find above guide;Search/Library/Close footer;reader related-topic/Return footer.",
+        "action_label_outcome": "The named primary action returns a reviewed draft choice;it does not start training or publish settings/files.",
+        "action_reason": "Reason,acknowledgement,availability and compatibility requirements explain readiness;disabled branches remain disabled.",
+        "secondary_distinction": "Ordinary form edits/selection remain independent;reading-aware completion is inherited,not a new transaction owner.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "Five secondary Help rows fit unchanged owner layouts. Existing shared Library/reader density and cohort editorial review remain full-H/UI-06 limits."
+      },
+      "first_run_semantics": "Real named review widgets with synthetic in-memory data/isolated profile and forbidden planning/store/parent execution. Modal component result only,not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/novice/source qualification incomplete;cohort editorial/shared-layout review remains open."
+      ]
+    },
+    {
+      "name": "permission-failed-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-note/01_failed_note_holds_result.png": "aad94a9b9105aee231ff5f3f28ea30b4f05a39c9db1141985522b2c9bc4cd1e0",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-note/02_explicit_retry_ready.png": "b6551998c49a3ca5fe0fc6bb3287658dfb4a1e3d8452983485122fcaa63cb420"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light where declared",
+      "answers": {
+        "purpose": "Review one training-plan draft decision before returning it to the existing owner.",
+        "terms": "Draft choice,required reason,unknown evidence,compatibility and saved values versus fresh advice are distinguished.",
+        "next_action": "Review the current decision,finish reading,then deliberately choose the named primary action or Cancel.",
+        "consequences": "Modal result only;no source,settings,permission adoption,package,restore or training execution. Inputs and independent parent draft remain exact.",
+        "progress": "Owner-specific controls retain state;one permission representative shows real Help scope,Elapsed1s and unknown-total activity with cancellation/drain.",
+        "completion": "Note exact after readback;explicit owner retry emits Accepted without changing the plan.",
+        "recovery": "Real synthetic note-save failure holds result;successful note readback then explicit retry only.",
+        "primary_action": "Save Note stores the independent note;Record Disposition remains a separate held owner action.",
+        "action_placement": "Help beside existing intro/title;original form/table/details and bottom action rail retained.",
+        "action_label_outcome": "The named primary action returns a reviewed draft choice;it does not start training or publish settings/files.",
+        "action_reason": "Reason,acknowledgement,availability and compatibility requirements explain readiness;disabled branches remain disabled.",
+        "secondary_distinction": "Ordinary form edits/selection remain independent;reading-aware completion is inherited,not a new transaction owner.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "Five secondary Help rows fit unchanged owner layouts. Existing shared Library/reader density and cohort editorial review remain full-H/UI-06 limits."
+      },
+      "first_run_semantics": "Real named review widgets with synthetic in-memory data/isolated profile and forbidden planning/store/parent execution. Modal component result only,not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/novice/source qualification incomplete;cohort editorial/shared-layout review remains open."
+      ]
+    },
+    {
+      "name": "permission-delayed-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-search/01_waiting_search.png": "c817e7466120179847c9a5b12d1b99271735895b5409d7c6b744d3fbcd1d21b3",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-search/02_explicit_retry_ready.png": "5574992d9c6975b7a0714d6df280abd2c392011a72d7507567384ac9a2e62961"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light where declared",
+      "answers": {
+        "purpose": "Review one training-plan draft decision before returning it to the existing owner.",
+        "terms": "Draft choice,required reason,unknown evidence,compatibility and saved values versus fresh advice are distinguished.",
+        "next_action": "Review the current decision,finish reading,then deliberately choose the named primary action or Cancel.",
+        "consequences": "Modal result only;no source,settings,permission adoption,package,restore or training execution. Inputs and independent parent draft remain exact.",
+        "progress": "Held worker shows local scope,Elapsed1s and unknown total;cancel/drain,then deliberate owner retry.",
+        "completion": "No replay;Accepted only after explicit retry.",
+        "recovery": "Reading refusal holds completion with no replay;required reason/acknowledgement,empty draft and incompatible preset gates retain original behavior.",
+        "primary_action": "Cancel Search remains responsive;the separate owner result is held.",
+        "action_placement": "Help beside existing intro/title;original form/table/details and bottom action rail retained.",
+        "action_label_outcome": "The named primary action returns a reviewed draft choice;it does not start training or publish settings/files.",
+        "action_reason": "Reason,acknowledgement,availability and compatibility requirements explain readiness;disabled branches remain disabled.",
+        "secondary_distinction": "Ordinary form edits/selection remain independent;reading-aware completion is inherited,not a new transaction owner.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "Five secondary Help rows fit unchanged owner layouts. Existing shared Library/reader density and cohort editorial review remain full-H/UI-06 limits."
+      },
+      "first_run_semantics": "Real named review widgets with synthetic in-memory data/isolated profile and forbidden planning/store/parent execution. Modal component result only,not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/novice/source qualification incomplete;cohort editorial/shared-layout review remains open."
+      ]
+    },
+    {
+      "name": "distinct-empty-and-preset-branches",
+      "capture_pins": {
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-branch/draft_empty.png": "dc1c04854dc0a318f875044b59192ba251ffdaaa97e04bc71705f1426852bed6",
+        ".tmp/lrn-full/g58a/visual01/captures/dark-training-review-branch/preset_incompatible.png": "e14a3ff0cbaa9a7876610f51edde35eebd47bef82a2b519113be95e4b56bcaf1",
+        ".tmp/lrn-full/g58a/visual01/captures/light-training-review-branch/preset_unchanged.png": "54e596a39239684f2f8d37ba261fa89e7c203a44f22503937a6d0c57c7494e53"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light where declared",
+      "answers": {
+        "purpose": "Review one training-plan draft decision before returning it to the existing owner.",
+        "terms": "Draft choice,required reason,unknown evidence,compatibility and saved values versus fresh advice are distinguished.",
+        "next_action": "Review the current decision,finish reading,then deliberately choose the named primary action or Cancel.",
+        "consequences": "Modal result only;no source,settings,permission adoption,package,restore or training execution. Inputs and independent parent draft remain exact.",
+        "progress": "Owner-specific controls retain state;one permission representative shows real Help scope,Elapsed1s and unknown-total activity with cancellation/drain.",
+        "completion": "Canonical proposals/inputs unchanged;disabled clicks emit no result.",
+        "recovery": "Reading refusal holds completion with no replay;required reason/acknowledgement,empty draft and incompatible preset gates retain original behavior.",
+        "primary_action": "Incompatible Apply and empty Rebuild are disabled;unchanged preset offers Keep Current Settings.",
+        "action_placement": "Help beside existing intro/title;original form/table/details and bottom action rail retained.",
+        "action_label_outcome": "The named primary action returns a reviewed draft choice;it does not start training or publish settings/files.",
+        "action_reason": "Exact native-incompatible reason/empty-draft message;no implied opening or execution authority.",
+        "secondary_distinction": "Ordinary form edits/selection remain independent;reading-aware completion is inherited,not a new transaction owner.",
+        "keyboard_scaling": "F1,keyboard choices,Find,scroll and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes;general font/accessibility/novice acceptance open.",
+        "visual_clutter": "Five secondary Help rows fit unchanged owner layouts. Existing shared Library/reader density and cohort editorial review remain full-H/UI-06 limits."
+      },
+      "first_run_semantics": "Real named review widgets with synthetic in-memory data/isolated profile and forbidden planning/store/parent execution. Modal component result only,not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/novice/source qualification incomplete;cohort editorial/shared-layout review remains open."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "permission-delayed-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Scope,Elapsed1s and active unknown-total activity,cancellation/drain,no replay;one representative for unchanged inherited runtime.",
+      "phase_scope_before_wait": "Search local Help/All local guides visible before wait.",
+      "elapsed_evidence": "1100ms held worker with Elapsed1s assertion.",
+      "activity_evidence": "Existing active indeterminate indicator;no invented total.",
+      "responsiveness": "tests/test_learning_training_review_batch_ui.py::test_permission_representative_delayed_search_cancels_without_replay",
+      "cancellation": "tests/test_learning_training_review_batch_ui.py::test_permission_representative_delayed_search_cancels_without_replay",
+      "failure_retry": "tests/test_learning_training_review_batch_ui.py::test_permission_representative_delayed_search_cancels_without_replay",
+      "completion": "tests/test_learning_training_review_batch_ui.py::test_permission_representative_delayed_search_cancels_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Original Training/Dataset entries and parent stale/scope/settings/permission adoption,draft store/rebuild,actual user sources/models and actual restore/package/training",
+    "Dirty core/training_plan_drafts class/properties/store not adopted;synthetic field descriptor only",
+    "Native/package/private/shared source-composition/hardware/global recovery and independent novice/font/accessibility acceptance",
+    "Cohort editorial pass:normalize comma spacing in final shared-guide heading/paragraphs;functional source checkpoint is not final editorial/usability acceptance"
+  ],
+  "unique_focused_cases": 16,
+  "retained_files": {
+    ".tmp/lrn-full/g58a/frozen.json": "2e4661e750e2d619b4527b8e5c8173a60dd051885ece7b642aaee55c5272822d",
+    ".tmp/lrn-full/g58a/constructor-admission.xml": "f8e1f000cddb9315fc378b8ebc5f97a33bd0a946118427c723331308a96b7655",
+    ".tmp/lrn-full/g58a/focused-01.xml": "e8969042fb4231dc5c9d340cd523d007573166c3300fa4bffc140341144fd8d2",
+    ".tmp/lrn-full/g58a/source-proof.json": "53208447c6eb145b36e213b6be805325a666abeb80d84a9bb2b2e49cde29e19e",
+    ".tmp/lrn-full/g58a/recovery.json": "8d757c022e12b6d211992960d92654e9709cb89abcf5cd75a484edf93c4b75dd",
+    ".tmp/lrn-full/g58a/visual01/RESULT.json": "3a369debb1e59a9edbfeb401cc285a9141f825561b9593a607d7fea4d75f70d4"
+  },
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "existing layout/evidence limitation",
+      "screen": "Shared Learning Library/full reader",
+      "evidence": "All57captures reviewed in ten sheets. Owner Help rows fit;shared guide readable through scroll. Existing short Library preview/reader viewport and dense preset limitations remain.",
+      "disposition": "No material new owner-layout defect. Retain full original/novice/packaged acceptance;no unrelated layout rewrite."
+    },
+    {
+      "owner": "LRN-01H",
+      "severity": "low editorial",
+      "screen": "Shared training-plan review guide final section",
+      "evidence": "Guide captures show compressed comma spacing in the final heading/paragraphs.",
+      "disposition": "Retain as an explicit cohort editorial finding;frozen guide kept in this functional join. Final LRN editorial/usability acceptance remains incomplete."
+    },
+    {
+      "owner": "LRN-01G58A",
+      "severity": "synthetic evidence boundary",
+      "screen": "Candidate override and draft picker",
+      "evidence": "Candidate image is only a synthetic Path label with no decoded source;the existing pure projection supplies displayed recommendation prose. Drafts are explicit field descriptors,not the dirty class/store.",
+      "disposition": "Display/proposal tests only;no source decoding,actual draft loading or native readiness claim."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g58a/execution.json": "4ff071bb012ba8cc45e58156316ce27cd370af77e4109b2aaa18c35ee90633ea"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "Five owner joins source-tested in16focused post-change cases;15Windows cases/57captures reviewed. Five pre-edit constructor admissions retained separately. Shared unchanged G56A/G57A evidence reused. Full original/parent/native/package/novice/editorial acceptance incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/g58a/visual01/RESULT.json": "3a369debb1e59a9edbfeb401cc285a9141f825561b9593a607d7fea4d75f70d4"
+    },
+    "reviewed_pins_sha256": "d523b5565c56306bb4eda2eb6072d927fef3cf22dbd7e600782c723602be6776"
+  }
+}

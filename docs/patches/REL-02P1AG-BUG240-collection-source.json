@@ -1,0 +1,107 @@
+{
+  "owner": "REL-02P1AG",
+  "boundary": "BUG-240 training-collection creation/finish/local-cancel source delivery only;no actual UI/store/library/training operation",
+  "evidence_pins": {
+    ".tmp/ship-archive-write-20261104/postpublication-validation.json": "3803f209c1da5287d72ec677c5a3cbf86c129e7a33d01a7939c72c2ad2eb3af1",
+    ".tmp/ship-archive-write-20261104/readme-final-readback.json": "d84ecd2a59c9ce5c8ead1ead23309893d526eaec094d7be1733aa66a134bbe55",
+    "docs/WORKFLOW_CLARITY_VERIFICATION.md": "7a3dfb09d039cf03be90e955129e9c49cb1bf3a7ca0b276edb2298bad925dbf5",
+    "docs/BUG_BACKLOG.md": "08f324337d46ed7a0088c919fa4d03f2c728c98e3cb13e47f633a8a68bd3b16f",
+    "qt_app/concept_group_dialog.py": "45fc1efad189639161a711a9f26bb5dc43ad57fc5f6ba8c85f0ba18dc3caba3c",
+    ".tmp/ship-archive-write-20261104/anonymous-readback/MediaOrganizer-a.0.4.23-windows-x64.zip": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+    ".tmp/ship-archive-write-20261104/anonymous-readback/MediaOrganizer-a.0.4.23-application-source.zip": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2"
+  },
+  "component": "collectigen.media-organizer",
+  "software_version": "0.4.23-alpha.1",
+  "source_commit": "77524c1f187e66b8ec02001592a706cd3955cf27",
+  "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.23-alpha.1",
+  "archive_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+  "application_source_sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2",
+  "source_path": "qt_app/concept_group_dialog.py",
+  "public_runtime_source_member_sha256": "5279d13c774153e52bc71daf50c126f9e1ee48a3f98e52dc768c60f5e6090a27",
+  "runtime_source_member_byte_equal": true,
+  "whole_private_module_byte_equal": false,
+  "selected_matching_methods": [
+    {
+      "method": "_build_browser",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "0bdb2ffe4a8f3e924c5274305651a5287c65ae4e636cffa59bf723f00f4e6f32"
+    },
+    {
+      "method": "_build_editor",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "d69101a7b3f392867147e5010b741d7e8cbe1e34a8a4722b8dc1dd2fdbd80550"
+    },
+    {
+      "method": "begin_create",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "e3e817e02719aa9847770af14bfa034ee228eedd627ff79e2e2409b8bd91cd03"
+    },
+    {
+      "method": "_discard_details",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "e290e51c327fc864d9723ca7e609bdae078a84623db447b3ad1f78b93714a740"
+    }
+  ],
+  "public_only_methods": [
+    {
+      "method": "__init__",
+      "public_AST_sha256": "acf1c295ae5f705f7b15e8963695d06a31af60feb1ff3afb955ee7308349fa1a",
+      "private_AST_equal": false,
+      "qualification": "Public source presence only;no whole-method private parity or execution claim"
+    },
+    {
+      "method": "_build_rules_panel",
+      "public_AST_sha256": "2941ecc1e90b0fca8ef82f63bd29b7dd8d67308ee7434bec5401d4af975508b1",
+      "private_AST_equal": false,
+      "qualification": "Public source presence only;no whole-method private parity or execution claim"
+    },
+    {
+      "method": "_update_actions",
+      "public_AST_sha256": "b204f01e3639bd68f8113ab7674d4d49fc0c1f73ecb51f3dbc3bea624029ceda",
+      "private_AST_equal": true,
+      "qualification": "Public source presence only;no whole-method private parity or execution claim"
+    }
+  ],
+  "observations": [
+    "Exact public runtime/source members match. The source constructor places primary Create Collection before the top-row stretch;the footer places Close,stretch,then primary Build Training Data. Build opens deliberate read-only review/configuration rather than starting training.",
+    "Browser/editor builders,begin_create and local discard have identical private/public ASTs. Cancel Changes returns to saved/prior details through the existing render path;the inspected discard method makes no storage call. This source comparison does not execute or certify actual cancel/save/stale guards.",
+    "Constructor,rules panel and action-state source are pinned separately. The whole private dialog module differs elsewhere and those broader private methods are not accepted wholesale. Private Learning/lifetime/other-owner changes remain untouched.",
+    "Original111 distinct synthetic checks and16 inspected captures retain the September16 fixture/source/version scope and earlier failures. They were not rerun or transferred into present packaged geometry/novice/normal-app acceptance. No screenshot or actual UI was inspected this run.",
+    "Original normal-app collection creation/add/build walkthrough,live-library,package-visible,hardware/trainer and broad UI gates remain. Actual membership,rules,Image Knowledge,selection/stale-write and training-execution authority are unchanged.",
+    "Existing signed Organizer0.4.23 artifact/source/README identities are reused;Archive-specific behavior from its release campaign does not qualify collection interaction. No new version/build/sign/release or current network availability claim."
+  ],
+  "original_qualification": "BUG240 canonical Fixed-awaiting-verification remains. Existing layout source is delivered in Organizer0.4.23;normal-app subjective collection creation/add/build and actual visible/saved/recovery/novice/scale/hardware/trainer criteria remain unqualified.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1AG-BUG240-collection-source.json"
+    ],
+    "scope": "five-path docs/index only;BUG240 actual Organizer source intake",
+    "checks": "two approved ZIP hashes;exact runtime/source member;four private/public method AST identities;three separately pinned public-only methods;layout source ordering;three Markdown audits;grouped inverses;row-only delta/count/status;cached/postcommit readback",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "Any actual Qt/store/library or trainer execution triggers its original owner/UI/recovery gates. No runtime edit,launch,fixture/data read or native/Root/Reader/C3A trial"
+  },
+  "selection": {
+    "active_owner": "Other inspected CollectiGen chat idle;no duplicate active implementation",
+    "priority": "BUG295 contained;BUG298/294,SUITE08C,SUITE10B,FLOW01B1S and BUG315/313 missing component delivery keep exact item-specific gates. C3A no-probe boundary unchanged.",
+    "selected": "First unreconciled independent BUG240 row after prior BUG312/311 source work;no repeated Manager/Reader or whole-suite campaign"
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Recognize existing start-left/finish-right collection workflow through shared buttons/empty states and canonical collection/plan owners,preserving explicit membership/training choices and recovery boundaries.",
+  "not_executed": [
+    "No source edits,imports,application tests,UI/screenshots/store/library/training operation",
+    "No native/Root/Reader/C3A/probe or retained fixture access",
+    "No actual/private/default/Local Only data access",
+    "No signing,download,push,release,feed or activation",
+    "No repeated settled build/native/publication/README campaigns"
+  ],
+  "next_action": "REL-02P1: inspect next independent BUG239 existing result/recommendation return source against actual Organizer package if dependency-safe. Do not rerun BUG240 historical captures or normal-app walkthrough without its admitted boundary;do not infer trainer execution or repeat C3A/Reader campaigns.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and retained publication/handoff evidence pins pass. No application checks needed for unchanged-runtime delivery reconciliation."
+}

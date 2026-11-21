@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "model-note-close-consent",
+  "status": "partial",
+  "source_pins": {
+    "qt_app/model_resource_dialog.py": "fb1b47a20a5e1be60c661503618f63d0bbc82dcf0a2cecdae99f86ba64e71a29",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "qt_app/help_content.py": "cb7eb387b8a70dddef8289c7d5ca5737fecd9eeed6b68727b40c3d97242d33a6",
+    "qt_app/learning_help_search.py": "539fa0d6987f3248d4f4a2da85135fe8e7bddf7b6de92c575cb0236b2635a056",
+    "resources/learning/bundled_topics.json": "7b20a4a1dc0a9ea51ac1ab12fe100f165834007f34dcb996b67ff3db7cee653f",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/test_learning_models_close_ui.py": "a07fa1669c5319696d74d5f685feb39399051459e72ae11f05364b8cc3557611",
+    "tests/test_learning_known_folders_admission_ui.py": "2e41e5d077e57529b45c31bdbecfc302cba72f4dc24f2baf19ffdd7f69687a67",
+    "qt_app/model_workspace_dialog.py": "fcfe46d6ae76ea5fd59a3ab12cd22817b9875809d279dfa4530c946a5ae831c3",
+    "tests/test_model_workspace_ui.py": "c480c6c84890bc73bede311d0e03775ec93ad68bfb736fa1f83a436ca1a1055a",
+    "tests/test_learning_models_return_ui.py": "076d84546329edbc2065a34aa891d5c663bfb11c203c67d19f4ebb0bde8fd489",
+    "tests/test_learning_models_reject_consent_ui.py": "e0617dc6866de16247c507a1f49bb75589e9ba14574a1638b29c62cccf006803",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "tools/qt_test_support.py": "fb75f6e78660356dfec06750fb30cbea44020c97b0988b58b850456669ee9b14"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g66a2c1/visual07/captures/dark-consent/01_discard_decision.png": "1bd24c817ac5e783fe33ff4e754f62482ee8d783d68026f33e8ea9d093a8693f",
+    ".tmp/lrn-full/g66a2c1/visual07/captures/dark-consent/02_stale_answer_held.png": "795c288addcf7a9c64fbb01d2c470f4b8f6fc0b1f22f1ade37efb417ae8e531b",
+    ".tmp/lrn-full/g66a2c1/visual07/captures/dark-consent/03_full_refusal.png": "ddad606790bc7955c8b72746aed61135123ee686c4113cc5eeab9aa2ee15329d",
+    ".tmp/lrn-full/g66a2c1/visual07/captures/light-consent/01_discard_decision.png": "9ede117c87c583516bc7e6b5ad21a60f486decaf8fb562394fb5675894a34de8",
+    ".tmp/lrn-full/g66a2c1/visual07/captures/light-consent/02_stale_answer_held.png": "0ca39d64d236ea2cd03876a7f1b53d6fd8f172dd31542b5d12687dc6082f17d3",
+    ".tmp/lrn-full/g66a2c1/visual07/captures/light-consent/03_full_refusal.png": "f4f8455f2da41337ddef54b2825d86040efc582c861269fcc6b358f885bb48cf",
+    ".tmp/lrn-full/g66a2c1/visual07/captures/dark-consent/geometry.jsonl": "40c510aa0bfaf5e40a54b247ab4bbb978ed1089e605fe8245563809f4028e3b8",
+    ".tmp/lrn-full/g66a2c1/visual07/captures/light-consent/geometry.jsonl": "f263fe9142d67657f527b7ea2500588a57ce3734c61e292bab638fa226e9195e",
+    ".tmp/lrn-full/g66a2c1/reuse-proof.json": "13e10b16b00daa8fd328179bbcc0371f9c593b2de8df6543a985e4155e1abfe8",
+    ".tmp/lrn-full/g66a2c1/visual-review.json": "52bf1b8266e3b9abbf06b7e657ecfb6499b6b1300d2f00142ca817dd3337ab2d"
+  },
+  "states": [
+    {
+      "name": "discard-decision",
+      "capture_pins": {
+        ".tmp/lrn-full/g66a2c1/visual07/captures/dark-consent/01_discard_decision.png": "1bd24c817ac5e783fe33ff4e754f62482ee8d783d68026f33e8ea9d093a8693f",
+        ".tmp/lrn-full/g66a2c1/visual07/captures/light-consent/01_discard_decision.png": "9ede117c87c583516bc7e6b5ad21a60f486decaf8fb562394fb5675894a34de8"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light Windows source widgets,Segoe UI10;500x117 stock prompt and820x610 memory parent client,within1080p. Native frame/DPI and real Models entry unqualified.",
+      "answers": {
+        "purpose": "Decide whether to discard exactly the current unsaved model-note edits and close this window.",
+        "terms": "Pending model notes are separate from saved registry records and Learning notes. A stale answer cannot cover later edits.",
+        "next_action": "No keeps edits. If notes changed while deciding,review pending notes and choose Close again;More Status shows the full refusal.",
+        "consequences": "Yes authorizes only reviewed values in this Close attempt;unchanged legitimate deferred closure may reuse it. It never writes or resets saved records.",
+        "progress": "No healthy running phase claimed. Synthetic callback tests cover held/resumed Close;physical worker drain remains unverified.",
+        "completion": "Rejected completion occurs once only after current notes and child gates permit it. Prompt-time changes keep the window open.",
+        "recovery": "No or changed notes retains drafts. Fresh intent invalidates old callback tickets;known-folder refusal and exceptions expire current permission.",
+        "primary_action": "Answer the existing discard question;default No. On stale answer,review notes before retrying Close.",
+        "action_placement": "Stock modal Yes/No;refusal in canonical bottom status footer with More Status disclosure.",
+        "action_label_outcome": "Existing Yes/No question explicitly describes discarding pending edits;More Status reveals the complete review/Close instruction.",
+        "action_reason": "Prevent approval for earlier notes or another Close from silently discarding later edits.",
+        "secondary_distinction": "No new settings/actions. Shared disclosure reveals full text without crowding default footer.",
+        "keyboard_scaling": "Default No and source mouse controls inspected;full keyboard/accessibility/native/DPI matrix unverified.",
+        "visual_clutter": "Existing stock confirmation and shared footer reused. Summary deliberately elides;full text is readable in one disclosure. Synthetic base selection/empty-state inconsistency is not real-entry evidence."
+      },
+      "first_run_semantics": "Only reviewed pending edits may be discarded;stale answers retain notes and require a fresh decision. Synthetic parent lacks real note editor.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "stale-answer-held",
+      "capture_pins": {
+        ".tmp/lrn-full/g66a2c1/visual07/captures/dark-consent/02_stale_answer_held.png": "795c288addcf7a9c64fbb01d2c470f4b8f6fc0b1f22f1ade37efb417ae8e531b",
+        ".tmp/lrn-full/g66a2c1/visual07/captures/light-consent/02_stale_answer_held.png": "0ca39d64d236ea2cd03876a7f1b53d6fd8f172dd31542b5d12687dc6082f17d3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light Windows source widgets,Segoe UI10;500x117 stock prompt and820x610 memory parent client,within1080p. Native frame/DPI and real Models entry unqualified.",
+      "answers": {
+        "purpose": "Decide whether to discard exactly the current unsaved model-note edits and close this window.",
+        "terms": "Pending model notes are separate from saved registry records and Learning notes. A stale answer cannot cover later edits.",
+        "next_action": "No keeps edits. If notes changed while deciding,review pending notes and choose Close again;More Status shows the full refusal.",
+        "consequences": "Yes authorizes only reviewed values in this Close attempt;unchanged legitimate deferred closure may reuse it. It never writes or resets saved records.",
+        "progress": "No healthy running phase claimed. Synthetic callback tests cover held/resumed Close;physical worker drain remains unverified.",
+        "completion": "Rejected completion occurs once only after current notes and child gates permit it. Prompt-time changes keep the window open.",
+        "recovery": "No or changed notes retains drafts. Fresh intent invalidates old callback tickets;known-folder refusal and exceptions expire current permission.",
+        "primary_action": "Answer the existing discard question;default No. On stale answer,review notes before retrying Close.",
+        "action_placement": "Stock modal Yes/No;refusal in canonical bottom status footer with More Status disclosure.",
+        "action_label_outcome": "Existing Yes/No question explicitly describes discarding pending edits;More Status reveals the complete review/Close instruction.",
+        "action_reason": "Prevent approval for earlier notes or another Close from silently discarding later edits.",
+        "secondary_distinction": "No new settings/actions. Shared disclosure reveals full text without crowding default footer.",
+        "keyboard_scaling": "Default No and source mouse controls inspected;full keyboard/accessibility/native/DPI matrix unverified.",
+        "visual_clutter": "Existing stock confirmation and shared footer reused. Summary deliberately elides;full text is readable in one disclosure. Synthetic base selection/empty-state inconsistency is not real-entry evidence."
+      },
+      "first_run_semantics": "Only reviewed pending edits may be discarded;stale answers retain notes and require a fresh decision. Synthetic parent lacks real note editor.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "full-refusal",
+      "capture_pins": {
+        ".tmp/lrn-full/g66a2c1/visual07/captures/dark-consent/03_full_refusal.png": "ddad606790bc7955c8b72746aed61135123ee686c4113cc5eeab9aa2ee15329d",
+        ".tmp/lrn-full/g66a2c1/visual07/captures/light-consent/03_full_refusal.png": "f4f8455f2da41337ddef54b2825d86040efc582c861269fcc6b358f885bb48cf"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light Windows source widgets,Segoe UI10;500x117 stock prompt and820x610 memory parent client,within1080p. Native frame/DPI and real Models entry unqualified.",
+      "answers": {
+        "purpose": "Decide whether to discard exactly the current unsaved model-note edits and close this window.",
+        "terms": "Pending model notes are separate from saved registry records and Learning notes. A stale answer cannot cover later edits.",
+        "next_action": "No keeps edits. If notes changed while deciding,review pending notes and choose Close again;More Status shows the full refusal.",
+        "consequences": "Yes authorizes only reviewed values in this Close attempt;unchanged legitimate deferred closure may reuse it. It never writes or resets saved records.",
+        "progress": "No healthy running phase claimed. Synthetic callback tests cover held/resumed Close;physical worker drain remains unverified.",
+        "completion": "Rejected completion occurs once only after current notes and child gates permit it. Prompt-time changes keep the window open.",
+        "recovery": "No or changed notes retains drafts. Fresh intent invalidates old callback tickets;known-folder refusal and exceptions expire current permission.",
+        "primary_action": "Answer the existing discard question;default No. On stale answer,review notes before retrying Close.",
+        "action_placement": "Stock modal Yes/No;refusal in canonical bottom status footer with More Status disclosure.",
+        "action_label_outcome": "Existing Yes/No question explicitly describes discarding pending edits;More Status reveals the complete review/Close instruction.",
+        "action_reason": "Prevent approval for earlier notes or another Close from silently discarding later edits.",
+        "secondary_distinction": "No new settings/actions. Shared disclosure reveals full text without crowding default footer.",
+        "keyboard_scaling": "Default No and source mouse controls inspected;full keyboard/accessibility/native/DPI matrix unverified.",
+        "visual_clutter": "Existing stock confirmation and shared footer reused. Summary deliberately elides;full text is readable in one disclosure. Synthetic base selection/empty-state inconsistency is not real-entry evidence."
+      },
+      "first_run_semantics": "Only reviewed pending edits may be discarded;stale answers retain notes and require a fresh decision. Synthetic parent lacks real note editor.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Confirmation and stale-answer holds are synchronous decisions. Deferred child callbacks and committed base worker protocol use memory actors;no new delayed phase or physical drain qualification.",
+  "untested_states": [
+    "Normal Models entry and actual visible note editor/saved notes/child integration",
+    "Physical worker lifecycle,forced destruction,complete keyboard/accessibility/novice/native/package acceptance"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Stale-answer refusal",
+      "severity": "In-scope visible feedback defect fixed",
+      "finding": "visual05 inspection showed status text was not published to the shared footer. Existing refresh helper now publishes the refusal;visual07 shows summary and full text through More Status."
+    },
+    {
+      "screen": "Synthetic base parent",
+      "severity": "Fixture scope limitation",
+      "finding": "Fixture contains a synthetic selected row with empty registry/details text and no note editor. Do not claim normal Models clarity from it;broader real entry stays incomplete under LRN."
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary heuristic source reviewer",
+    "finding": "Bounded consent component and six exact captures reviewed. Whole journey remains partial;source tests are not normal entry,saved-state,novice or native/package acceptance.",
+    "report_pins": {
+      ".tmp/lrn-full/g66a2c1/reuse-proof.json": "13e10b16b00daa8fd328179bbcc0371f9c593b2de8df6543a985e4155e1abfe8",
+      ".tmp/lrn-full/g66a2c1/visual-review.json": "52bf1b8266e3b9abbf06b7e657ecfb6499b6b1300d2f00142ca817dd3337ab2d"
+    },
+    "reviewed_pins_sha256": "c949176878b97cf9a68a17f0c59a94f87ee5cf0315471eeb62a935e0178cd227"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g66a2c1/execution.json": "6797948ab77bc38262cbd4f0a3148effb6b58be63d5937235959419a87c9a6a0"
+  }
+}

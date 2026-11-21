@@ -1,0 +1,36 @@
+{
+  "component": "collectigen.train",
+  "version": "0.2.0-alpha.1",
+  "source_commit": "d33a5f9a1e9998ae9a828df0482715958191bb0a",
+  "runtime_sha256": "44b080e6211803a56486451f51f5e55de943968ab0049dd6a2df910b60dcb43b",
+  "release_id": 449326221,
+  "id": "TRN-01D",
+  "package_members": {
+    "core/training_candidate_selection.py": "9e5571832faa7155f10345a9cbc56ee3d6ee6cdbd929a06ce3981794625db60e",
+    "core/annotation.py": "9ea4f2e5255ce58a33a74dd7fd41fb814a31dd111a6de38e4724c0c2d1e1b85e",
+    "core/export_profile.py": "04cf769165c646c457c4367b168a443593998ebed97cd18f1afb653a32b446ad",
+    "core/default_tag_identity.py": "5663d0829e3dd5a59a7552a79466a9a0dd483c41a9a728dc13290d74094ba749",
+    "core/automation_repository.py": "ee068eab8f45b3b3be487b65faa666c16e9cf2f375869d51d2a8f60300e97a6a"
+  },
+  "scope": "Published Train Dataset admission, authority preparation and canonical profile rendering with generated default and user context. Supplied one synthetic verified annotation to the read callback. No application executable or real library access.",
+  "outcomes": [
+    "Matching caption digest",
+    "Changed caption digest",
+    "Mismatched assessment context",
+    "Missing legacy context unavailable",
+    "Cancellation",
+    "All authority bytes and file entries unchanged"
+  ],
+  "fixture_corrections": [
+    "Used the stock Other Names schema for the empty alias authority",
+    "Supplied an explicit synthetic image path to ImageAnnotation"
+  ],
+  "prior_admission_evidence": "docs/patches/TRN-01D-published-train-caption-admission.json",
+  "remaining": "Verify installed Train Check Captions from an ordinary saved draft using generated Dataset authority, exact source-file and annotation verification, and normal Close.",
+  "selection": {
+    "TRN-01D": "Complete generated context advances the actual comparison beyond empty-root admission.",
+    "TRN-01C1": "Organizer UI ownership coordination remains required.",
+    "SUITE-09A": "Installed damaged-cache and explicit retry remain pending.",
+    "SUITE-06D2D2C3A": "Execution hold."
+  }
+}

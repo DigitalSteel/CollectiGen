@@ -1,0 +1,95 @@
+--- a/qt_app/problems_dialog.py
++++ b/qt_app/problems_dialog.py
+@@ -17 +17,2 @@
+-from .components import bind_status_footer,compact_button,set_progress_bar
++from .components import ContextHelpButton,bind_status_footer,compact_button,set_progress_bar
++from .help_content import section_help
+@@ -85 +86,5 @@
+-        buttons=QDialogButtonBox(QDialogButtonBox.Close); buttons.rejected.connect(self.reject); root.addWidget(buttons)
++        buttons=QDialogButtonBox(QDialogButtonBox.Close); buttons.rejected.connect(self.reject)
++        self.help_button=ContextHelpButton("Problems",section_help("problems"),self,
++                                           learning_context='problems')
++        self.help_button.setShortcut("F1")
++        buttons.addButton(self.help_button,QDialogButtonBox.HelpRole); root.addWidget(buttons)
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -272,0 +273,22 @@
++PROBLEMS_HELP = """## Review the held image first
++
++Open Problems to inspect images set aside by a workflow. Use **Choose Folder…** only when you intend to change the configured Problems folder; **Refresh** checks that folder again. Selecting an image displays its current location, any recorded original location and the recorded move reason. Selection alone does not repair the image or confirm its facts.
++
++## Choose the matching next step
++
++- **Edit Image Data…** opens the image editor. Review proposed changes and use its separate save action; reading this guide does not save image facts.
++- **Repair in Generate…** opens the existing generation handoff with the selected source and recorded repair context. Review the resulting draft and its readiness checks; opening it does not prove that a repair has run or succeeded.
++- **Review Location History…** requires an exact recorded move identity and opens the existing operation-specific history review. Follow its preview, conflict checks and confirmation. Do not guess an original folder when the record is missing.
++- **Organize into Library…** is a separate move decision. Review the proposed destination and remember that confirmation moves an image group; do not treat it as undoing a previous move.
++- **Open Externally** uses the external opener. It is separate from CollectiGen's review and save authority.
++
++## Verify before retrying the original workflow
++
++Keep the exact displayed failure and original scope. After a reviewed correction, return to the owning workflow, refresh its evidence and deliberately retry only when its own readiness checks permit it. Problems is not a universal undo or proof that a backend, model or operating-system fault has been repaired. Protected or unrated previews retain their existing content-safety controls.
++
++## Source scope
++
++This guide describes the CollectiGen source snapshot dated 2026-10-29. Installed-package behavior, exact model/runtime compatibility and native execution are unqualified here. Reading guidance changes no Image Knowledge, System Knowledge or automation rule. Local reading history and notes remain separate from image data and recovery operations.
++"""
++
++
+@@ -273,0 +296 @@
++    "problems": PROBLEMS_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -342,0 +343 @@
++    "problems": "learning:problems-recovery",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "3",
++  "revision": "4",
+@@ -894,0 +895,40 @@
++    },
++    {
++      "topic_id": "learning:problems-recovery",
++      "revision": "1",
++      "title": "Review Problems before choosing recovery",
++      "body": "## Review the held image first\n\nOpen Problems to inspect images set aside by a workflow. Use **Choose Folder…** only when you intend to change the configured Problems folder; **Refresh** checks that folder again. Selecting an image displays its current location, any recorded original location and the recorded move reason. Selection alone does not repair the image or confirm its facts.\n\n## Choose the matching next step\n\n- **Edit Image Data…** opens the image editor. Review proposed changes and use its separate save action; reading this guide does not save image facts.\n- **Repair in Generate…** opens the existing generation handoff with the selected source and recorded repair context. Review the resulting draft and its readiness checks; opening it does not prove that a repair has run or succeeded.\n- **Review Location History…** requires an exact recorded move identity and opens the existing operation-specific history review. Follow its preview, conflict checks and confirmation. Do not guess an original folder when the record is missing.\n- **Organize into Library…** is a separate move decision. Review the proposed destination and remember that confirmation moves an image group; do not treat it as undoing a previous move.\n- **Open Externally** uses the external opener. It is separate from CollectiGen's review and save authority.\n\n## Verify before retrying the original workflow\n\nKeep the exact displayed failure and original scope. After a reviewed correction, return to the owning workflow, refresh its evidence and deliberately retry only when its own readiness checks permit it. Problems is not a universal undo or proof that a backend, model or operating-system fault has been repaired. Protected or unrated previews retain their existing content-safety controls.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Installed-package behavior, exact model/runtime compatibility and native execution are unqualified here. Reading guidance changes no Image Knowledge, System Knowledge or automation rule. Local reading history and notes remain separate from image data and recovery operations.\n",
++      "kind": "troubleshooting",
++      "source": "qt_app/problems_dialog.py::ProblemsDialog; qt_app/help_content.py::SECTION_HELP[problems]",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-29)",
++      "as_of": "2026-10-29",
++      "synonyms": [
++        "Problems folder",
++        "held image",
++        "review location history",
++        "repair in Generate"
++      ],
++      "tags": [
++        "problems",
++        "recovery",
++        "common-errors",
++        "image-workflows"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-29"
++        ]
++      ],
++      "links": [
++        "learning:common-errors",
++        "learning:recovery",
++        "learning:image-data-editor",
++        "learning:library-move"
++      ],
++      "contexts": [
++        "problems"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 24
++    assert len(content.articles) == 25

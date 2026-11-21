@@ -1,0 +1,106 @@
+{
+  "owner": "MOD-02R3A",
+  "public_parent": "15e4e8c512a946861763a956bb0006c2a243fb33",
+  "passed_source_cases": 15,
+  "tests_receipt_sha256": "b378319a8280cef373e42d1a9293d6e3011be41fac233500a6abf69be6caee81",
+  "pins": {
+    "core/krea_training_compatibility.py": "580d8e78c7fd011500c7f535fcbd9f7164bcecbe10271d4aff6f9d72feeabc73",
+    "tests/test_krea_training_compatibility.py": "b03183bd1de1605231688970a662e8c4e9a5480dd2d9723ba29a5744c1793ea8",
+    "docs/KREA2_PACKAGE_REPORT.md": "1878ac08c9f96bc7c353f708671147136b1cda803a574ec46189c67a07a34c4a",
+    "public-source.json": "efc08e1e2b0977aa70f99d5f3900a3abc55b030c42160dccb7552b1271ba21ff"
+  },
+  "unchanged_reused_sources": {
+    "core/training_package.py": "8e937350cb30c79e0a01a2a6b3b997b769f04f13c91adca40335ff4f5f1aec3c",
+    "core/training_configuration.py": "4c12f1d2c7deddaea80d853693f3fb9c416c3ef768467bcf0e01404e78defa05",
+    "core/training_adapter_preview.py": "3c14416e9467ca5c2331ba02cd9151ba167af5d6658d7129700db51ebbf65cd5",
+    "core/training_runtime_contract.py": "cc4e0793028f9fd1cdcdef78ac6ef969a2392fa6e80822c8942da6b9fc804e8b",
+    "core/training_process.py": "de683de03a62b016356277f3e99437cff5acd061c8d11c0c9ab0ad0758de187a",
+    "core/model_resource_registry.py": "c5de7023bb45aa9cee458d4cd914a07446f08415d6f94bdc335d85ff1f38f2a9"
+  },
+  "inventory_and_privacy": {
+    "introduced": 0,
+    "existing_inventory_findings": 79,
+    "existing_privacy_findings": 0,
+    "proof": "Exact read-only parent inventory/tree comparison;three explicit added file rows and source allowlist entries only. Whole export not certified."
+  },
+  "navigation": {
+    "global_existing_errors": 660,
+    "new_errors": 0,
+    "baseline_comparison": "exact pre-append text injected read-only;error lists identical;new service symbol resolved"
+  },
+  "planner": "249-module dataset/core fallback is coarse;no existing consumer changed,so focused 15 synthetic core cases selected;no Qt scope",
+  "retained_failures": [
+    "Initial harness imported core before isolated-profile environment;blocked before tests;fixed harness order with explicit canonical owned profile.",
+    "Initial synthetic fixture omitted Path import and used mismatched default SDXL caption profile;14failed/1passed retained. Fixture corrected to explicit Krea profile;15passed. No product-source retry/fix required.",
+    "Navigation CLI initially lacked safe.directory;configured per-process only;then660existing unresolved map references,zero introduced by owned row."
+  ],
+  "limits": "No real models/remote/server/UI/export/runner/native/Root/Reader/C3A/probes;canonical parser refuses unknown root schemas. Unknown-setting projection is component evidence only. No runtime build/deployment/version or signed update delivered. Actual host adoption remains open.",
+  "recovery": "Public parent retained;source-only four-path revert;no product state mutated.",
+  "self_review": [
+    "Exact raw manifest preservation;all neutral fields accounted;known unverified semantics explicit.",
+    "Immutable ordered report and reused package/resource guards;no SDXL/runtime/launch/output/transfer edits.",
+    "No production consumer;report-only source boundary;actual host/signed delivery open.",
+    "Public inventory JSON preserves parent encoding and newline style;only three file rows/count changed."
+  ],
+  "public_readback": {
+    "commit": "53820205e7d8e0f72471fb57eae7bfbafe02f062",
+    "parent": [
+      "15e4e8c512a946861763a956bb0006c2a243fb33"
+    ],
+    "files": [
+      {
+        "path": "core/krea_training_compatibility.py",
+        "status": "added",
+        "sha": "06d177e1b736896ed9c42ec1736b75f9909c6eed"
+      },
+      {
+        "path": "docs/KREA2_PACKAGE_REPORT.md",
+        "status": "added",
+        "sha": "b19923dff6e61a65de382245664584053a4484c3"
+      },
+      {
+        "path": "public-source.json",
+        "status": "modified",
+        "sha": "cd9b3ac3ce012a48205be48a4cadf4bb5a35065f"
+      },
+      {
+        "path": "tests/test_krea_training_compatibility.py",
+        "status": "added",
+        "sha": "1f8c76d92f5561c62d77645d1dc4fe7abe410e61"
+      }
+    ],
+    "actions": {
+      "total_count": 0,
+      "workflow_runs": []
+    },
+    "statuses": {
+      "statuses": []
+    },
+    "qualification": "No CI runs/statuses present;not a passing CI campaign. Source-only branch;no module version/release."
+  },
+  "plan": {
+    "owner": "MOD-02R3A",
+    "source_base": "15e4e8c512a946861763a956bb0006c2a243fb33",
+    "owned_public_files": [
+      "core/krea_training_compatibility.py",
+      "tests/test_krea_training_compatibility.py",
+      "docs/KREA2_PACKAGE_REPORT.md",
+      "public-source.json"
+    ],
+    "direct_consumers": "No connected consumer; canonical verifier/configuration/registry and immutable SDXL record types/helpers reused unchanged",
+    "checks": "Focused generated-only tests against isolated public source; planner dependency review (coarse unrelated dataset/Qt expansion excluded); exact inventory/privacy/allowlist delta review; owned Markdown audits; navigation; whitespace and unchanged source pins",
+    "additional_gates": "No UI/export/runner/native/model/package campaign; actual host and signed delivery remain open",
+    "routing": "Single primary; no delegation",
+    "recovery": "Inert new source only; public parent retained; scoped revert can remove three added files and inventory rows. No app deployment/data mutation.",
+    "product_fit": "Explain caption/role/setting losses before handoff while preserving exact evidence and resource/recovery authority.",
+    "selection": "Codex current26.1029.61003/build24614;other inspected chats idle. Ready R3A beyond C3A no-probe, BUG294 Qt/private/native/server and signed delivery item holds."
+  },
+  "app_update": {
+    "status": "up_to_date",
+    "version": "26.1029.61003",
+    "build": "24614"
+  },
+  "boundary": "Source-only report complete;no actual consumer or package delivery admitted",
+  "next_action": "Existing TRN01/TRN04 owners must bind an actual consuming host and explicit report entry before user-facing adoption;native/private/Root/Reader/C3A and signed delivery holds remain. Continue independent dependency-safe source work meanwhile.",
+  "checkpoint_validation": "Five owned Markdown audits passed;exact HEAD/working inverses preserve unrelated hunks;only owned allowlist/navigation additions and MOD02 completion/delivery fields/counts/derived joins changed. Public commit and four file blobs read back exactly;CI absent. No application deployment/package or native gates triggered."
+}

@@ -1,0 +1,21 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -77 +77 @@ class KreaTrainingReviewDialog(QDialog):
+-            raise ValueError("The selected package could not be verified. Choose a current training package.")
++            raise ValueError("The selected package could not be verified. Choose a current package or export a fresh package from Training, then return to Applications.")
+@@ -116,0 +117,5 @@ class KreaTrainingReviewDialog(QDialog):
++        binding = verification.manifest.get("collection_version")
++        identity = f"Package fingerprint: {verification.package_fingerprint}"
++        if binding is not None:
++            identity += (f"\nCollection version: {binding['version_id']}"
++                         f"\nCandidate plan: {binding['candidate_plan_fingerprint']}")
+@@ -118 +122,0 @@ class KreaTrainingReviewDialog(QDialog):
+-            binding = verification.manifest.get("collection_version")
+@@ -122,4 +125,0 @@ class KreaTrainingReviewDialog(QDialog):
+-            identity = f"Package fingerprint: {verification.package_fingerprint}"
+-            if binding is not None:
+-                identity += (f"\nCollection version: {binding['version_id']}"
+-                             f"\nCandidate plan: {binding['candidate_plan_fingerprint']}")
+@@ -166 +166 @@ class KreaTrainingReviewDialog(QDialog):
+-            f"Package fingerprint: {report.package_fingerprint}\nRegistered base: {report.base_resource_id}\n\n"
++            f"{identity}\nRegistered base: {report.base_resource_id}\n\n"

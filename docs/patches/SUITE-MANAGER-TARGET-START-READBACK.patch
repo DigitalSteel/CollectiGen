@@ -1,0 +1,10 @@
+--- a/core/manager_self_update_recovery.py
++++ b/core/manager_self_update_recovery.py
+@@ -323,6 +323,7 @@
+             j["startup_owner"] = owner
+             self.current_code(j["binding"]["target"])
+             self.gate("target_starting", j)
++            self.current_code(j["binding"]["target"])
+             self.check_data(j, "expected_b")
+             return self.save(j, "awaiting_health", "target_starting", owner=owner)
+ 

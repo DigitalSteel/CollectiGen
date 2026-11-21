@@ -1,0 +1,29 @@
+{
+  "item": "LRN-01G86A",
+  "base": "205f592c8ca79c8de73df6e12b519f7e78ea0350",
+  "source_level": "internal source checkpoint only",
+  "source_pins": {
+    "tests/test_learning_tag_details_owner_ui.py": "9fdef1ab73df84fb12859f90b67adf7c7210b3344be076f946c90c05c58c2b85",
+    "qt_app/knowledge_page.py": "6c2bb264cac544d799de2f74bbdc6bb4353c47a95725422d1faec347946f6c85",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/category_workspace.py": "878af72b1ca9c5b01f76bb43e02267ff044ee7ac65f1ae3461453fbb22eb75cd",
+    "qt_app/learning_help_search.py": "692190fc73235d6002dd818ebb095b9e103975b99a6125efa44b435350589134",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "docs/LEARNING_CONTEXT_PROGRESS_CURRENT.json": "551cd22b8cf2a6857ae4d807dd53b82ef0d0dde35c918942df6eaccbd97e9043",
+    "docs/patches/LRN-01G85A-reviewed-identity.json": "2dd76349eb1cfca6513d14798f088bf8fc7d69a85f078cafdf5b1858af99b117",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92"
+  },
+  "candidate_pins": {
+    "qt_app/knowledge_page.py": "1353712ba91c031106cb6a0eab512555b167df0ff9e2bcdc18a0f1233c2513d1",
+    "docs/LEARNING_TAG_DETAILS_READING_PLAN.json": "8ca40ad1f697d2a39b9eff3361bc8fa42bd59121f9ab63ae33d00ff197956538",
+    "docs/ROADMAP.md": "e498323abbf4af64e6bbc65cc0803893be34ddb356baf0cd7f90f0f005d34fcc",
+    "tests/test_learning_tag_details_owner_ui.py": "9fdef1ab73df84fb12859f90b67adf7c7210b3344be076f946c90c05c58c2b85",
+    "docs/patches/LRN-01G86A-evidence.json": "b5cb92a286d5e8491591456f536806ab468efd0ea8023c2050df5821ce9addb3",
+    "CHANGELOG.md": "4bc5d8a06103de07bafe9f277a96fa9750acb610c702722fca356e6165d1f753",
+    ".agents/skills/collectigen-navigate/references/knowledge.md": "a730c322943a1bec530ac8da0f0f0b1e055da91f701c9fb78f731852c2f4bbec",
+    "docs/UI_JOURNEYS.json": "f127bbbbfa4d721fce45e48766bd501a44c6b98dda8e6e15eb0242d14cd27bb3",
+    "docs/patches/LRN-01G86A-review.json": "bbd1d04dd46c71bcf47a0a0de016e9ab257d71a90880d5c36bc687c18bb425bc"
+  },
+  "limits": "Original adapter with fake page/task markers/callbacks and real isolated Library notes/search only. Actual KnowledgePage factory,Tag/policy/identity writes,Saved/Undo/cleanup/recovery,physical task drain,native/package/accessibility/novice and full LRN remain incomplete. No reset/probe/Root/Reader/deploy/export/push/CI;C3A/retained fixtures/G16/G31/S and Local Only untouched. Dirty reference dependencies are not clean-export qualified."
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01H10A",
+  "status": "passed",
+  "level": "source_test_contract",
+  "date": "2026-10-31",
+  "base": "59d2187a8d5a81e52313b994b5f0a3e997ad6f3e",
+  "source_pins": {
+    "resources/learning/bundled_topics.json": "b421daa25ea1fbf39383c964302621e8272f85923c54daeb97455446403a2b5a",
+    "qt_app/help_content.py": "22756ff6069f04449019ba9433e16acc21ebb80b652ac9ac6710a92b17c9cbc0",
+    "qt_app/learning_help_search.py": "481f185875bb309d1dd59b80e971088279b8e942aaff0e7c73ff4dfcd24e9656",
+    "qt_app/model_usage_dialog.py": "8517e560ede2973dec223cc483e434c07598a0d90e50e347914909d2748ca6cb",
+    "qt_app/model_workflow_guidance_dialog.py": "0e8cdc42c5417cf8608767868e00f143241a8e78bf324529f9789c42f7061e29",
+    "qt_app/model_companion_readiness_dialog.py": "43ed1c7ba6e46035875db4aed4ade6c61030d3b5023df62a49dc8023e013447d",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "841cec504052172e4a743362f35861d83cc1e7c6610992c27a616287cf7d33b4",
+    "core/dependencies.py": "ebf3fbfdc1c92842225bee4a85f708286162a92e8bbeafd315865e918bdacd6e",
+    "tools/codebase_map.py": "cce1dfb843f010114a4f2029f1cdc590b03f71512f2813a0d5a50abdf287ddf8",
+    "qt_app/training_candidate_plan_dialog.py": "2ec6beefb1f15a2b4f46fb71c55459a0fb81b8504bc17ebdc8b91e08b7d0ff35",
+    "tests/test_learning_bundled_topics.py": "ccc1600afbdcb4ba813c40fd699ea087e7733ad4d3e6946489a1517de0742589",
+    "docs/LEARNING_BOUNDARY_VARIANTS.json": "d534c7e421c1d390a3bfb722bf0c36f73f0f2360324cd51b0c0a25a1a07c30c9"
+  },
+  "result_pins": {
+    ".tmp/lrn-full/h10/focused.xml": "cab7aeefc126a8f398fb417121994247f62f8bdb1fefc40c871e9938a87d8e01",
+    ".tmp/lrn-full/h10/references.xml": "985d81aef3f0c35b68f57f75ab7bdfacbab8caa775c8dea4a462a4e4734af926"
+  },
+  "evidence_pins": {
+    ".tmp/lrn-full/h10/source-proof.json": "8bb2e726ff59f69d342ea0ecd4da15f008c08da0411d691aa759729583b4616b",
+    ".tmp/lrn-full/g65/metadata.xml": "ca3ee8ffca9643f5c6c35fe1a6276f3866ac6060f626bc22b8f87e1b32ed18ad",
+    ".tmp/lrn-full/g65/metadata-baseline.json": "675f1aada08fe44537927117385b58bdee53989cff2906b1d001ea99f2cce42d"
+  },
+  "criteria": [
+    {
+      "requirement": "All78current source references and qualification/authorship checks pass",
+      "result": "passed;whole affected module first run196pass/1groupedref failure;corrected ref test and9new controls pass"
+    },
+    {
+      "requirement": "13finite guide forms with date/qualification/native/package/authority/placement/metadata negatives",
+      "result": "passed;3exact heading-dated forms added,10prior forms/history exact;no body edits"
+    },
+    {
+      "requirement": "Direct module/class constants and exact grouped owners without imported/ambiguous/empty-member fallback",
+      "result": "passed;24constant cases,9groupcases and existing11method/classcases"
+    },
+    {
+      "requirement": "Preserve runtime/corpus/context/snapshot and unrelated tests",
+      "result": "passed;pinnedbytes exact,78topics/rev60/71contexts;ASTexact outside3existing and4new testfunctions"
+    },
+    {
+      "requirement": "No native/package/editorial/recovery promotion",
+      "result": "passed;test/document-only scope;fullLRN remains open"
+    }
+  ],
+  "unique_passed": 206,
+  "reused_passes": 196,
+  "corrected_and_new_passes": 10,
+  "known_failures": "Retain G65original2failures and H10initial1groupedref failure;all resolved for current affected module,not hidden or overwritten.",
+  "self_review": "Primary coordinator;full owned source/form diff and exact preservation reviewed. No independent reviewer or novice/native/package acceptance claimed.",
+  "no_extra_gates": "No runtime,UI,worker,entrypoint,location or recovery change. No screenshots,maprewrite,app/fullsuite or deployment warranted;test planner maps one module. Existing acceptance gates remain open.",
+  "product_fit": "Keep offline instructional qualification/source attribution trustworthy while preserving user draft,note,model and operation authority.",
+  "remaining": "FullLRN/G/H actual entry,novice/editorial,keyboard/fonts/accessibility,native/package/private/source composition and data recovery incomplete.",
+  "next": "G65B main import review scope,subject to current dependency/ownership selection;no new probe/native/reset authority."
+}

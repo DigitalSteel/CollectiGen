@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "journey_id": "model-cache-reading-completion",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/model_cache_dialog.py": "1d9b2b123e0714bb0fa4b297436a39e6fe6dd7fa56bc260c92f99ba1baa6f4b5",
+    "qt_app/help_content.py": "43c302c3dba8c4c541a0db317f2469499a1d7526898f8bcb586e6aee1da40464",
+    "qt_app/learning_help_search.py": "37dab1e652e3f7ec519564b345a7cb82c292235d3bff5453587267738d33f65a",
+    "resources/learning/bundled_topics.json": "53c14ff6f345e7405f6b2768293791e3cd58a37187c1c5b6cf983859201dccd4",
+    "tests/test_learning_model_cache_guidance_ui.py": "364b7a90c443ba15f049f8c72cfb56b3cc472ebae7f3c4ff927875a4c31e08c4",
+    "core/model_cache.py": "1c3b1d4f6b1106a94a6f1fdd5900e6235b9b0b60d4d6ad017aaae1bddb5172f1",
+    "core/model_use_leases.py": "206542ca66dbd6a120a92ab86dc5999cbfcd13ba2252e661139e31c3385e1c90",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "tests/test_learning_model_cache_completion_ui.py": "cafe18224b4c30a6ae7e47a57e614bd4a04ce87982e3adf54b4f1da993b69a9c",
+    "tests/test_learning_model_cache_decisions_ui.py": "b64e2025f03a724079dac5854ab5494ff5f643fe24e71404d77ed6a897906878",
+    "tests/test_learning_model_cache_choices_ui.py": "12da77cc413e41cadc933b425d9c935683dc63ad5fccbd6aabdd1d6b387619d8"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g92b3/final-captures/dark-cache-guidance/01_tab.png": "9dd085b13705c018eb0d9f9cabb7f6afd8d3ab93fca88c2dfbb9154643457dee",
+    ".tmp/lrn-full/g92b3/final-captures/dark-cache-guidance/02_tab.png": "5f2f897e97d663cc14e55ba367b788f1e26f6c27207659611e90dc4dca89d875",
+    ".tmp/lrn-full/g92b3/final-captures/dark-cache-guidance/03_tab.png": "5d615992f730f98865448bce215f1a9937be45b4c8867c06ebbd4a051f6439f3",
+    ".tmp/lrn-full/g92b3/final-captures/dark-cache-guidance/04_tab.png": "09324be8a4b632f22b50507ec5aae1cd084e3843edfd9bb86333bc89f577b697",
+    ".tmp/lrn-full/g92b3/final-captures/dark-cache-guidance/05_tab.png": "07f19c1f22f87d6422f5616fcd680c24a03d1f39c1dd1fbd8a0fda3511b4e2d3",
+    ".tmp/lrn-full/g92b3/final-captures/dark-cache-guidance/06_guide.png": "396ff8e5e98f2cb02cc6f8103f4339aad00c50a7f7fc001126a86879c2dc8388",
+    ".tmp/lrn-full/g92b3/final-captures/dark-cache-guidance/07_find_stop.png": "2069c948f65dce264ae7336ab6e0b5c78fdda4327cb81da4f7404342c602ef9f",
+    ".tmp/lrn-full/g92b3/final-captures/light-cache-guidance/01_tab.png": "d5a1b80ef7247c774475a6710aa475b901df895e543dcfaa7492ee8aa78b2fb6",
+    ".tmp/lrn-full/g92b3/final-captures/light-cache-guidance/02_tab.png": "f6e474d76a7fcfb4f78c3a561ecd3da7f33779de0b53662af61446b09016dc73",
+    ".tmp/lrn-full/g92b3/final-captures/light-cache-guidance/03_tab.png": "cdb27e256a90756881d0740a22ff40b911b1ebcd015d4813db1bf44ba056ca6a",
+    ".tmp/lrn-full/g92b3/final-captures/light-cache-guidance/04_tab.png": "2c44e378d83fa9884aed80eff4527b2c1a299114e98af258f43ed83e1eeeef65",
+    ".tmp/lrn-full/g92b3/final-captures/light-cache-guidance/05_tab.png": "251e26f043370c562bf1c59ed9d833d8b3347506b40867aaadb8d9d86c644a81",
+    ".tmp/lrn-full/g92b3/final-captures/light-cache-guidance/06_guide.png": "ca96cc75ad0ac177a84377d15f8491983ea24c36bfcbef4f8619bda2a7a015bd",
+    ".tmp/lrn-full/g92b3/final-captures/light-cache-guidance/07_find_stop.png": "2a6447d65267a61748e3cb03001607260a2c5c38331ef604e209cb1cecf567b0"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Five cache tabs,cleanup customization and exact guide/search in both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g92b3/final-captures/dark-cache-guidance/01_tab.png": "9dd085b13705c018eb0d9f9cabb7f6afd8d3ab93fca88c2dfbb9154643457dee",
+        ".tmp/lrn-full/g92b3/final-captures/dark-cache-guidance/02_tab.png": "5f2f897e97d663cc14e55ba367b788f1e26f6c27207659611e90dc4dca89d875",
+        ".tmp/lrn-full/g92b3/final-captures/dark-cache-guidance/03_tab.png": "5d615992f730f98865448bce215f1a9937be45b4c8867c06ebbd4a051f6439f3",
+        ".tmp/lrn-full/g92b3/final-captures/dark-cache-guidance/04_tab.png": "09324be8a4b632f22b50507ec5aae1cd084e3843edfd9bb86333bc89f577b697",
+        ".tmp/lrn-full/g92b3/final-captures/dark-cache-guidance/05_tab.png": "07f19c1f22f87d6422f5616fcd680c24a03d1f39c1dd1fbd8a0fda3511b4e2d3",
+        ".tmp/lrn-full/g92b3/final-captures/dark-cache-guidance/06_guide.png": "396ff8e5e98f2cb02cc6f8103f4339aad00c50a7f7fc001126a86879c2dc8388",
+        ".tmp/lrn-full/g92b3/final-captures/dark-cache-guidance/07_find_stop.png": "2069c948f65dce264ae7336ab6e0b5c78fdda4327cb81da4f7404342c602ef9f",
+        ".tmp/lrn-full/g92b3/final-captures/light-cache-guidance/01_tab.png": "d5a1b80ef7247c774475a6710aa475b901df895e543dcfaa7492ee8aa78b2fb6",
+        ".tmp/lrn-full/g92b3/final-captures/light-cache-guidance/02_tab.png": "f6e474d76a7fcfb4f78c3a561ecd3da7f33779de0b53662af61446b09016dc73",
+        ".tmp/lrn-full/g92b3/final-captures/light-cache-guidance/03_tab.png": "cdb27e256a90756881d0740a22ff40b911b1ebcd015d4813db1bf44ba056ca6a",
+        ".tmp/lrn-full/g92b3/final-captures/light-cache-guidance/04_tab.png": "2c44e378d83fa9884aed80eff4527b2c1a299114e98af258f43ed83e1eeeef65",
+        ".tmp/lrn-full/g92b3/final-captures/light-cache-guidance/05_tab.png": "251e26f043370c562bf1c59ed9d833d8b3347506b40867aaadb8d9d86c644a81",
+        ".tmp/lrn-full/g92b3/final-captures/light-cache-guidance/06_guide.png": "ca96cc75ad0ac177a84377d15f8491983ea24c36bfcbef4f8619bda2a7a015bd",
+        ".tmp/lrn-full/g92b3/final-captures/light-cache-guidance/07_find_stop.png": "2a6447d65267a61748e3cb03001607260a2c5c38331ef604e209cb1cecf567b0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1080x800 cache component and760x720 guide;both themes within1080p",
+      "answers": {
+        "purpose": "Choose preparation,pin release,cleanup or recovery with exact reading guidance.",
+        "terms": "Guide defines Archive,Fast,pin versus execution lease,review versus write and separate note Save.",
+        "next_action": "Choose tab-local preview/review or Help;finish notes then deliberately retry held intent.",
+        "consequences": "Guide and notes change no cache files. Actual producers intercepted;no saved outcome claimed.",
+        "progress": "No actual worker starts;existing progress binding and physical drain remain C.",
+        "completion": "Help/F1 reach exact Library topic;successful synthetic note Save permits explicit reload retry.",
+        "recovery": "Exact guide explains original-path recovery,retained receipts and stop-not-undo;actual recovery unexecuted.",
+        "primary_action": "Preview Preparation or selected-tab review;Help supplies context without replacing operation decisions.",
+        "action_placement": "Header Help matches artwork workflow;tab-local actions and bottom navigation retained.",
+        "action_label_outcome": "Exact guide uses visible control names;combined Make Room and Prepare label explains deletion consequences.",
+        "action_reason": "Distinguish working copies,protection and independent Archive originals before review.",
+        "secondary_distinction": "Cleanup customization disclosed;delete/release/resume require independent actual ready review.",
+        "keyboard_scaling": "Visible tab clicks,Help,F1,Library,Ctrl+F and note controls;1080width state/size fit. AT/DPI/native unqualified.",
+        "visual_clutter": "Header adds one contextual affordance;no new footer pile. Cleanup state/size remain visible,paths in tooltips. Sparse review/pin/recovery states are synthetic limitations,not proof of full actual projection."
+      },
+      "first_run_semantics": "Synthetic rows and zero recorded-state counts are controlled component setup;no actual file/lease history or completed review implied.",
+      "verdict": "partial",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Cache/lease/registry/worker producers forbidden. Only stock synthetic Library loading/note Save executes;its mature progress evidence is reused. Actual cache slow phases remain C.",
+  "untested_states": [
+    "C actual reviews,services,workers,cache/lease/configuration,slow work,saved outcomes and recovery;exact sharedworker source hold unresolved",
+    "D normal Models/companion/savedimport entry,native/package/AT/DPI/novice;C3A and retained fixtures unchanged"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g92b3/execution.json": "57e6a707234aa2ed3bb7528cd8ca71e1260bf200452cde106823894c21878177"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic reviewer",
+    "finding": "B3 bounded source guide/layout accepted editorially and heuristically;177distinct passing cases/14inspectedframes. Entire cache/LRN remains incomplete pending C/D.",
+    "report_pins": {
+      "docs/LEARNING_MODEL_CACHE_READING_PLAN.json": "8c29783aefa8bc228857e0ca8cd816715ec55786c459804d25234fd7b16924cf"
+    },
+    "reviewed_pins_sha256": "82d9d4b743a4637d0d0c0b92a43c58aaa927e1b3bbb633a6e16bb3e4a1a7acc2"
+  }
+}

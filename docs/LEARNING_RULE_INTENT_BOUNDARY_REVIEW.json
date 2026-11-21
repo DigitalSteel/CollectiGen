@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G24C",
+  "phase": "Plan only",
+  "evaluated_head": "aea9944fe5d497450e89e486598e62f28d18cb5a",
+  "source_pins": {
+    "qt_app/automation_page.py": "42979f4ec176db41ed5d389df0d4c6594f6327a911358e84d10cc7c67c0a7c67",
+    "core/rule_intent_migration.py": "049a6d6b67bd4fc393d6129831c5428da38244e27179aa95bc1d7baa1013a2a7",
+    "core/rule_intents.py": "37dcc928c49e6388a42667354708366dfa4f2cddaaa5d8ae979cbbbf53ae3f38",
+    "core/automation_repository.py": "dd3e0beb0d7c800dd2e36f33696f19f1ab67753a55705a2a4ee736a155ff6a3a",
+    "core/automation_rules.py": "07c1cb9cf1d8f92b75ba158de31cca584b3fad638ac77d8350c15413bfbcc67b",
+    "core/tag_database.py": "5873f6f97bdd015575f5ff973cd222914a10a83f89c9135ff35ea6938a3528bc",
+    "core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+    "core/operation_journal.py": "03c4869bbd1afb74032bdc9e014a5b2dda9a2f830fa65f425ce6b80d77017088",
+    "qt_app/help_content.py": "ebf00ce6362c0f316dfbd7f780ccbff332295d3fd7bff146f378a9c44ce0166c",
+    "qt_app/learning_help_search.py": "b515efef8c940dd650d029d49780966dcba796ac6bd645a092937f9f3b3aed11",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "tests/test_rule_intent_migration.py": "a46b0fd0984dac4f73d3b0173f5b782f014d7dce88334eba862d506b6f7a214e",
+    "tests/test_learning_rule_editor_ui.py": "ebbf3cd8183ee51db7ddd820c2051b9645a0247541429778cc269be96e1a2d73",
+    "tests/test_learning_legacy_values_ui.py": "c032fe7727ff14d3019b4d512ae945a916c45ecd1eadbe3d4058b703e8faac0d",
+    "resources/learning/bundled_topics.json": "1852d243d7a5bd4019885171730f9ac36d0fe67a2e130617b52ec153ba9f4ffa"
+  },
+  "source_dependencies": {
+    "clean_owner": "RuleIntentMigrationDialog,AutomationPage parent methods,RuleIntentMigrationService,rule_intents and migration tests",
+    "reference_only_dirty": [
+      "core/tag_database.py",
+      "core/automation_rule_conversion.py"
+    ],
+    "hold": "No adoption,mutation,reset,commit or qualification of unrelated dirty admission work"
+  },
+  "reuse": {
+    "dialog": "Existing checked rows,intent combos,storage labels and before/after synthetic example",
+    "service": "candidates/preview,canonical parent-owned apply,journal/backups,stale guards and explicit undo/recovery",
+    "readers": "Existing ContextHelpButton/F1,Help/Library/Find and marked-child owner completion guards",
+    "guidance_gap": "Existing rule-authoring,legacy-list,safety/recovery guidance does not teach migration candidates,three allowed meanings,sample limits,parent apply or restore conditions"
+  },
+  "findings": {
+    "candidates": "Unclassified user Automation records and legacy System Knowledge merge records;not arbitrary built-in rules or image records",
+    "meanings": "Merge/wildcard/combine allow training projection or image-correction review;ignore additionally allows incoming rejection. Suggestions do not apply themselves. Checked rows and the selected preview row are different scopes.",
+    "preview": "Rule Tags and target form a hypothetical example;Image Knowledge before/after stays equal. A preview is not current image evidence or completed migration.",
+    "handoff": "Dialog returns selections only;parent invokes service.apply after Accepted and owns messages/refresh/events. No save_callback,known-saved state or writer belongs in the dialog.",
+    "reading": "Settle marked reading before selection validation/result handoff;do not replay migration when reading resolves. Validate every Accepted route and deliver a completed result once.",
+    "failure": "Parent apply failure reports after the dialog closes. Do not promise open-draft retention or automatic restoration/rebase of those choices. Reopen current candidates deliberately.",
+    "recovery": "Verified per-store apply saves and journal snapshots are canonical. Immediate rollback restores captured bytes for acknowledged earlier stores;undo/interrupted recovery validates and restores semantic JSON records,with normalized serialization. Preserve this distinction and newly-created-file presence behavior.",
+    "native": "Ordinary generated detached-store unit tests are not C3A/native admission probes. No retained fixtures,Root/Reader,host bridge,first-write qualification or admission reconfiguration."
+  },
+  "decisions": {
+    "child": "LRN-01G24C1",
+    "context": "automation-rule-intent",
+    "topic": "learning:automation-rule-intent",
+    "content": "One focused migration-reading guide justified by its specific parent-owned write/restore boundary;related authoring,Tag,safety and recovery topics remain reusable. Projection repair stays separate.",
+    "execution": "Generated temporary rules,Knowledge,journal and Learning stores only. Preserve production parent/core methods. Before each run verify source pins and allowed fixture paths;a real admission refusal is retained,not bypassed.",
+    "journeys": [
+      "review-legacy-rule-intent",
+      "find-local-workspace-help"
+    ],
+    "acceptance": "Exact reading/choice retention,pre-result veto,one checked-selection handoff,canonical temporary parent apply/readback and conditional semantic restore,stale/failure/reopen evidence;both-theme source captures and partial global receipts"
+  },
+  "application_imports_or_execution": false,
+  "application_tests": "None for Plan;existing tests inspected as future candidates only",
+  "corpus": "Unchanged39/revision18/32 contexts",
+  "next": "Implement/evaluate C1 within frozen temporary source boundary;repair remains a separate role",
+  "C3A": "Blocked;fixtures untouched;G16 held"
+}

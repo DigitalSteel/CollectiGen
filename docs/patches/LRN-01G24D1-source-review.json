@@ -1,0 +1,175 @@
+{
+  "source_pins": {
+    "qt_app/automation_page.py": "74b81b462898a44881cafeca4fe5d52f5e709ff87c07bc96a050b38018633cea",
+    "qt_app/help_content.py": "d161bd08c0d322d47a7bfdb62d979487f4f05dff030fc37fa753199af3191cb0",
+    "qt_app/learning_help_search.py": "60ef08a5cc5721edce5400642373b09543179bcae8ed6e4b220dfb89c65a358f",
+    "resources/learning/bundled_topics.json": "80b9cd8c62bd3a48e08399075cd48001395832f3f395ff5c61f0e12dcf0e2ab1",
+    "tests/test_learning_library.py": "39924ed786202407fd674ae330d1571d12f4baa54d55a586b4bb3c031dbc655d",
+    "tests/test_learning_projection_repair_ui.py": "885d5fc17119dc44ff1fdbde4527b7c839213b436520f58d1d165d00c7da999c",
+    "core/projection_rule_repair.py": "74d233b6a94d958641e6d94d2dae0ce04f5e7f658c0d1e7b6c1cf72b53cfc804",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_rule_intent_ui.py": "3f896a4a680d9e1142adb3f4aef41e1728000c32bc37a2dc2ee3af05a0aa2c6d",
+    "tools/qt_test_support.py": "fb75f6e78660356dfec06750fb30cbea44020c97b0988b58b850456669ee9b14",
+    ".tmp\\lrn-full\\repair-g24d1\\capture.py": "fceb185cec3996b057cc7fd7d9872ee96333f69f13cff9f8131eea130b392072"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G24D1-integration.patch": "6dbbfb43e345c4a1abf63c8dcfd728d1141e8cfadd5890a2a6f8adda0e50e1ae"
+  },
+  "schema_version": 1,
+  "journey_id": "review-projection-rule-repair",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "repair-reading-and-handoff",
+      "capture_pins": {
+        ".tmp\\lrn-full\\repair-g24d1\\visual02\\captures\\dark\\01_repair_review.png": "835c2bf458456c2205494091de60261ee3c3616c71625c909d19571244a9bf6c",
+        ".tmp\\lrn-full\\repair-g24d1\\visual02\\captures\\dark\\02_checked_scope_and_selected_proof.png": "6fbba89d4c09cd7eec7586f986d34c358cbc98b1b31f8a0b29a0caf0aef14ab1",
+        ".tmp\\lrn-full\\repair-g24d1\\visual02\\captures\\dark\\03_focused_repair_guide.png": "586883fea3aed921fe9d2c697b3ded7b6b92d2fb2eb27ad1b696f3ff85fbe29b",
+        ".tmp\\lrn-full\\repair-g24d1\\visual02\\captures\\dark\\04_find_interrupted_recovery.png": "ebfff846e8eef16dc8eefeb4a6e4c5ba9dfb1d356899bd22446be8573e1bb655",
+        ".tmp\\lrn-full\\repair-g24d1\\visual02\\captures\\dark-page\\01_review_before_parent_handoff.png": "ee7c3d943197233fac6446b0e0d66e1a99edd62c0f7d1243f59b7ea69355396c",
+        ".tmp\\lrn-full\\repair-g24d1\\visual02\\captures\\dark-page\\02_parent_verified_saved_result.png": "dcdaff7060fb8d19ea890553751a0a0373739d1af60078e1fa5ec70de0bbdc7d",
+        ".tmp\\lrn-full\\repair-g24d1\\visual02\\captures\\dark-reading\\01_failed_note_retained.png": "e9c5aacb90d6feeddc94caacdc3c50210a36341650708b2af2b9d96ca653c38a",
+        ".tmp\\lrn-full\\repair-g24d1\\visual02\\captures\\dark-reading\\02_waiting_for_physical_search_return.png": "1eae877d7592f54baeaf5ecb29a2dddc6baa03b69164883a0c01a5d2d3ad73c3",
+        ".tmp\\lrn-full\\repair-g24d1\\visual02\\captures\\light\\01_repair_review.png": "edaab13e6e4e283afdce7c76a73b25a693faede84e438a195a979743158f4b6f",
+        ".tmp\\lrn-full\\repair-g24d1\\visual02\\captures\\light\\02_checked_scope_and_selected_proof.png": "4fcc093718c78f76293168ee1b62eca252c3b73674a56099c7b6e932c5e0df66",
+        ".tmp\\lrn-full\\repair-g24d1\\visual02\\captures\\light\\03_focused_repair_guide.png": "586a6a0355fe3958859b37db68a4aba9ced36dc9920c752e430e15e817062a06",
+        ".tmp\\lrn-full\\repair-g24d1\\visual02\\captures\\light\\04_find_interrupted_recovery.png": "119a664a7c7e70a2a6739a1d672aa6e5aca373b054a1f943702c46d217f59e55",
+        ".tmp\\lrn-full\\repair-g24d1\\visual02\\captures\\light-page\\01_review_before_parent_handoff.png": "9e99f1b3c327cceabd5555aa1955e135114134ad84c483990979130d879162ec",
+        ".tmp\\lrn-full\\repair-g24d1\\visual02\\captures\\light-page\\02_parent_verified_saved_result.png": "d7d83a62445c9000ab388793e43ae0d391f61b5843db81ebce661bc1b6489739",
+        ".tmp\\lrn-full\\repair-g24d1\\visual02\\captures\\light-reading\\01_failed_note_retained.png": "d610391fb0bfd996a7162c5327cf99a858741614ed987ca90f038ee3da413040",
+        ".tmp\\lrn-full\\repair-g24d1\\visual02\\captures\\light-reading\\02_waiting_for_physical_search_return.png": "66dffed2a2921a7e1bccef3c3664a2e6cc64e7ce79b45f3ff3652a986120e7fc"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows Qt1920x1080 logical screen,DPR2,Segoe UI10,dark/light",
+      "answers": {
+        "purpose": "Understand exact rule proof before proposing checked repairs.",
+        "terms": "Matching condition/prerequisite,training text and selected versus checked scope explained.",
+        "next_action": "Repair Checked Rules primary;Help/F1 for focused explanation;Cancel declines.",
+        "consequences": "Dialog is a proposal;parent verifies original proof and saves;image facts unchanged.",
+        "progress": "Shared reader search phase,elapsed1s and moving unknown-total activity;physical-return guard.",
+        "completion": "Detached IDs once;actual lightweight parent repaired-count status and persisted records.",
+        "recovery": "Failed notes retained;deliberate retry after physical return;semantic/native recovery boundaries stated.",
+        "primary_action": "Filled Repair Checked Rules in bottom action row.",
+        "action_placement": "Existing C1 Help/action pattern,full proof adjacent to rows.",
+        "action_label_outcome": "Checked scope explicit;Save Note separate;Return preserves proposal.",
+        "action_reason": "Before/After and exact explanation give the reason;guide defines proof limits.",
+        "secondary_distinction": "Help,Cancel and feedback secondary;reading actions do not save rules.",
+        "keyboard_scaling": "F1,Ctrl+F,Find Return,Space and arrow row navigation tested;full accessibility/scales remain open.",
+        "visual_clutter": "Focused guide reuses mature migration reader;large table supports candidate scale;no new settings. Shorter editorial title and final captures reviewed;original full-resolution title also fits."
+      },
+      "first_run_semantics": "Opening and reading apply nothing;selected explanation differs from checked scope;parent saved result separately witnessed.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "repair-reading-and-handoff",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Shared closing-after-search phase and Total not yet known",
+      "phase_scope_before_wait": "Closing after local Help search stops;All local guides",
+      "elapsed_evidence": "Elapsed1s in both themes",
+      "activity_evidence": "Stock moving segment visible;Qt event loop continues while worker waits",
+      "responsiveness": "tests/test_learning_projection_repair_ui.py::test_failed_note_and_delayed_search_need_deliberate_retry",
+      "cancellation": "tests/test_learning_projection_repair_ui.py::test_failed_note_and_delayed_search_need_deliberate_retry",
+      "failure_retry": "tests/test_learning_projection_repair_ui.py::test_failed_note_and_delayed_search_need_deliberate_retry",
+      "completion": "tests/test_learning_projection_repair_ui.py::test_failed_note_and_delayed_search_need_deliberate_retry"
+    }
+  ],
+  "untested_states": [
+    "Full native Root/Reader and installed/package entry",
+    "Independent novice study and full keyboard/accessibility/scales",
+    "Slow physical storage/concurrent/crash qualification",
+    "G16 other-owner source and H whole-parent acceptance"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator editorial and source visual heuristic",
+    "finding": "Accept D1 source boundary:150 final affected passes/one hardlink skip;six Windows Qt cases/16 inspected captures. Full journey remains partial;no novice/package inference.",
+    "report_pins": {
+      ".tmp\\lrn-full\\repair-g24d1\\source-recovery.json": "e7af0a0cda7ea80af43f1510fe3b877f42dbb024678aa4acf5999f5ee9d9084e"
+    },
+    "reviewed_pins_sha256": "ab58fd23af7657dca8de362d05333a6b4c33adb1a58a681ffd953b8bad8467a5"
+  },
+  "execution_pins": {
+    ".tmp\\lrn-full\\repair-g24d1\\execution.json": "ed21872d9a3a13255acc8609794d622c4fc38c162bb17f00780925ccff358dc4"
+  },
+  "component_results": {
+    "initial_affected": {
+      ".tmp\\lrn-full\\repair-g24d1\\focused-1.xml": "a31639a236c00a9ffdc28e5991f57c767286d7b4cb467a446c55aa32a40770eb"
+    },
+    "final_affected": {
+      ".tmp\\lrn-full\\repair-g24d1\\final-focused.xml": "65e7c12c83e89f16adf0fba7d863ebd6ebb0fa7e105f2c5eb2eb790a16857261"
+    },
+    "windows": {
+      ".tmp\\lrn-full\\repair-g24d1\\visual02\\RESULT.json": "a022592ebc0335aea186f8fbaf937edf8106de04b3e8fc7d034e4deb71624bc3"
+    },
+    "retained_failed_or_superseded": [
+      "reading-1.xml:14 passes/two missing generated-directory setup failures",
+      "visual01:title concern cleared at original resolution;shorter editorial title retained;parent unconditional restore wording corrected in final source"
+    ],
+    "final_parser": {
+      ".tmp\\lrn-full\\repair-g24d1\\final-parser.xml": "c252cd980cb8fa5ace8ad8bc9eea5bf6d95c2b682b20b1fd8959b3a2252669c3"
+    }
+  },
+  "self_review": "Reuses C1 stock reading/lifetime/proposal contract;all40 prior article objects equal;one new context/article;parent immutable review untouched;qualified Restore copy. No backend or storage behavior change.",
+  "limitations": "Source-only intermediate unpublished checkpoint;no application-version/deploy/export/push/CI. Known source closure/private completeness,other-owner G16 and H/native/package/human gates remain. No retained fixture/probe/Root/Reader/Local Only access.",
+  "validation_results": {
+    "documentation": {
+      "exit": 0,
+      "status": "passed",
+      "errors": []
+    },
+    "journey": {
+      "exit": 0,
+      "status": "passed",
+      "errors": []
+    },
+    "review": {
+      "exit": 1,
+      "status": "failed",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ]
+    },
+    "map": {
+      "global_errors": 680,
+      "baseline_errors": 680,
+      "identical": true,
+      "owned_targets": "valid;semantic owner reviewed",
+      "allowlisted_new_test": "tests/test_learning_projection_repair_ui.py"
+    },
+    "tested_source_pins": "unchanged",
+    "private_completeness": "not invoked;source closure/native/Local Only authority gates retained"
+  },
+  "selection_record": {
+    "selected": "LRN-01G24D1 ready after source D0A/D0C and verified Codex update",
+    "ownership": "Only this roadmap chat active;clean owned source paths;unrelated dirty owners preserved",
+    "next": "H current-source acceptance coverage reconciliation;G16 ownership and original-entry/package/human criteria remain explicit",
+    "C3A": "blocked;no probes,fixture inspection or new planning"
+  }
+}

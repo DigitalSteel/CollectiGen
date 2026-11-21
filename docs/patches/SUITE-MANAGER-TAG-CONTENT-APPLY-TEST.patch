@@ -1,0 +1,35 @@
+--- a/suite_core/tests/test_manager_tag_content_entry.py
++++ b/suite_core/tests/test_manager_tag_content_entry.py
+@@ -51 +51 @@
+-@pytest.mark.parametrize('cancel',[False,True])
++@pytest.mark.parametrize('cancel',[False,True,'apply'])
+@@ -53,0 +54 @@
++    before_tags=(catalog/'data/user/tags.json').read_bytes()
+@@ -115 +116 @@
+-            epoch=host.baseline_generation;blocked[0]=cancel
++            epoch=host.baseline_generation;blocked[0]=cancel is True
+@@ -118 +119 @@
+-            if cancel:
++            if cancel is True:
+@@ -136,0 +138,17 @@
++                if cancel == 'apply':
++                    pane = host.pane
++                    pane.confirm_connection.click()
++                    pane.connect_catalog.click()
++                    wait(scope.app, lambda: not host.busy)
++                    assert host.controller.choice is not None
++                    pane.preview.click()
++                    wait(scope.app, lambda: host.controller.review is not None and not host.busy)
++                    assert host.controller.review.can_apply, host.controller.review.holds
++                    assert (catalog/'data/user/tags.json').read_bytes() == before_tags
++                    pane.confirm.click()
++                    assert pane.apply.isEnabled()
++                    pane.apply.click()
++                    wait(scope.app, lambda: not host.busy)
++                    from core.tag_catalog_connection import open_saved_connection
++                    assert open_saved_connection(settings).choice.installed
++                    assert (catalog/'data/user/tags.json').read_bytes() == before_tags
+@@ -138 +156,2 @@
+-            assert root_bytes(catalog)==before and settings.read_bytes()==saved
++            if cancel != 'apply':
++                assert root_bytes(catalog)==before and settings.read_bytes()==saved

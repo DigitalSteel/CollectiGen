@@ -1,0 +1,61 @@
+{
+  "owner": "AI-05A",
+  "boundary": "Plan complete:existing service reuse and exact pure LM Studio discovery implementation child;no adapter implemented",
+  "evidence_pins": {
+    "core/ai_interrogation.py": "e1743db489f3e5e70eeffa0f26823e88e0c945086b53e52f1572d0312b9968fd",
+    "core/automatic_ai_analysis.py": "282ec46c931c2811f121abba212762264325ed3d9f74050189bea92282c53627",
+    "core/generation_transport.py": "01476539bcb96bcbe488fbf5c46f42783f3410bcddd7db5bb43c8ee47d17bbd3",
+    "core/backend_connection_settings.py": "de7b95d35e4f7f79ea073ac0f6c9eeea8db471746a6e2b6b31d44c879b38b31b",
+    "suite_core/discovery/ollama_readonly.py": "5e958f40d4a72a736df32bc25daf5ac74b91cc4064193bd81108df066f6f2464",
+    "suite_core/manager/model_chat_controller.py": "7f47fde5ad9b9f7a29e9ff7615799d8319083036455779586f026ccd501fb5cf",
+    "suite_core/manager/model_chat_binding.py": "17f7c286e6222b18f036ecb958bfcd0b2ec0ce30ebdc460f1fdbf2f1cf36007f",
+    "docs/LM_STUDIO_ANALYSIS_PLAN.md": "cbcfcd3e98d6e81f407d9eff2c34f86c1928cd79c5a0b789ebe68d97f94a8f29"
+  },
+  "source_status": {
+    "core/ai_interrogation.py": "dirty;inspection only",
+    "core/backend_connection_settings.py": "untracked;pattern only",
+    "suite_core/discovery/ollama_readonly.py": "untracked;pattern only",
+    "suite_core/manager/model_chat_controller.py": "untracked;pattern only",
+    "suite_core/manager/model_chat_binding.py": "untracked;pattern only"
+  },
+  "protocol_sources": [
+    "https://lmstudio.ai/docs/developer/rest/list",
+    "https://lmstudio.ai/docs/developer/core/authentication",
+    "https://lmstudio.ai/docs/developer/openai-compat/chat-completions",
+    "https://lmstudio.ai/docs/developer/rest/chat",
+    "https://lmstudio.ai/docs/developer/core/ttl-and-auto-evict",
+    "https://lmstudio.ai/docs/developer/rest/streaming-events"
+  ],
+  "observations": [
+    "Existing InterrogationBackend/result/evidence and automatic analysis description-backend injection own the workflow. Swarm POST and Ollama GET protocols are not LM Studio adapters;reuse strict JSON/endpoint and bounded stdlib transport patterns without broadening their routes or adopting dirty/untracked modules.",
+    "Official current LM Studio discovery has model keys distinct from loaded-instance IDs and optional capability claims. Vision advertisement does not establish an executable image adapter,projector,hash,memory fit or qualified inference.",
+    "Discriminating authority gap:official JIT/Auto-Evict behavior and native model-load stream events show an inference request can load/evict models without explicit management calls. A loaded-instance precheck cannot prove away the request race. Inference needs exact server/version/policy admission;no settings or process change performed.",
+    "AI05B freezes only a pure bounded immutable descriptor parser with synthetic fixtures and strict failure cases. No HTTP,token,settings,UI,inference,model/path/resource or process access. Subsequent HTTP/auth/save/UI/inference and Organizer package stages have independent gates;no fallback SDK,model registry,updater or component invented.",
+    "AI05A completes a planning deliverable only. Original AI05/AI03 actual connection/image review,exact-model/capability,privacy/cancellation,hardware,visible/native/package/rollback/novice criteria remain open. No application test,build,version,push,publication or native trial."
+  ],
+  "change_to_check_map": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/LM_STUDIO_ANALYSIS_PLAN.md",
+      "docs/patches/AI-05A-adapter-plan.json"
+    ],
+    "direct_consumers": "Planning contract only;future AI05B core parser/new focused tests. Existing application consumers unchanged.",
+    "selected_checks": "Four Markdown audits;exact owned transforms/source pins;one new pending child/route and unchanged original statuses;staged diff check",
+    "reused_evidence": "Fresh canonical AI05 slice/current source signatures and official API documentation;no old hardware or inference qualification transferred",
+    "additional_gates": "HTTP/UI/inference/package gates belong to future children;no live request authorized by this plan",
+    "routing": "Single primary planning owner;no delegation or source takeover"
+  },
+  "product_fit": "Existing local-server choice feeds reviewed AI evidence through canonical jobs/settings/recovery;external runtime and confirmed-fact authority remain distinct.",
+  "selection": "Reviewed queue beyond C3A:BUG295 contained;BUG298/294 original trial holds;BUG309/209/253 retain source corrections and actual-use gates. BUG313 source29fb874c complete;328/329 continuity541a01a0 complete. SUITE08C same-owner relay,SUITE10B29diff/actor,FLOW01 native recovery,FLOW04 custody/scale and LRN existing producer/source/actual holds remain. AI05 has no LM Studio adapter and only high-level Plan;pure protocol planning is independent of SUITE10 scheduling preference,not a Manager runtime dependency.",
+  "app_update": {
+    "status": "up_to_date",
+    "installedVersion": "26.1029.61003",
+    "installedBuildVersion": "24614",
+    "installedReleaseChannel": "prod"
+  },
+  "next_action": "Implement AI05B pure discovery parser from exact clean public77524c1f using existing strict JSON;test/push only its owned source. Do not contact server,store credentials or add UI/inference under B. Preserve JIT/auth/dirty-source/native/package gates.",
+  "validation": "Four owned Markdown audits,exact grouped inverses,exact one-child coverage increment and unchanged original criteria/bug statuses and retained publication/handoff evidence pins pass. Planning-only boundary;no application checks or model requests required."
+}

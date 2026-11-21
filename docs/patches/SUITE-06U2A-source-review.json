@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "journey_id": "standalone-encyclopedia-first-database",
+  "status": "accepted",
+  "level": "source_component",
+  "scope": "U2A first-run presentation and original creation feedback. Whole journey/packaged acceptance and open/return progress evaluation remain separate.",
+  "source_pins": {
+    "suite_core/encyclopedia/browser.py": "802dedee078492264e84f2a27c420c1d195d8069166859aa2ca5cb3711d055a2",
+    "suite_core/encyclopedia/catalog_ui.py": "94a235fb45cf437840487fd4a6be545129f956d1037c233b9e8eb460da680a28",
+    "suite_core/manager/command_bar.py": "2581ed20885e0eb1a354ba22026506f7102db530b1def6b356138b9008c1f14a",
+    "tests/test_encyclopedia_catalog_creation_ui.py": "71e4f0c1ebd5d6b45b6aa9330443b61d5d77ee3b21b94f2af049e925d83759b8",
+    "suite_core/tests/test_encyclopedia_catalog_ui.py": "302883117cc4f830f6a0d10f09b340a9b328d10a3c826da059c7e3f57a56451b",
+    "suite_core/tests/test_encyclopedia_catalog_transitions.py": "e10920b1a4966835b744a20e218063760b42683246838045f50a8ad628bf28c2",
+    "tests/test_encyclopedia_help_commands.py": "d4013888581adaafbcca284728f2515df3bfe190e7f7c4ca54ef8f8da13f2655"
+  },
+  "artifact_pins": {},
+  "guide_sections": [
+    {
+      "path": ".tmp/suite06u2a-review/guide.md",
+      "section": "## Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "start",
+      "capture_pins": {
+        ".tmp/suite06u2a-review/start.png": "a79dc30394bb3568e619f6ceebd4ef339c6ce98b80754cd9fe5727492ff427c7"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source offscreen; inspected 1256x656 image within simulated720p/1080p work area; theme from named capture",
+      "answers": {
+        "purpose": "Choose or create the Reader database while keeping optional content deliberate.",
+        "terms": "The first card explains that a database stores tags, categories and edits; technical IDs stay outside the initial view.",
+        "next_action": "Create a database or Open Tag Database",
+        "consequences": "The app has no selected database. Both entry choices are visible without importing content.",
+        "progress": "The original scoped status is grouped with its activity, monotonic elapsed and Cancel while creation/review waits.",
+        "completion": "Selected and ready empty database is distinct from no database and from importing starter tags.",
+        "recovery": "Cancel/refusal preserve original settings and accepted data; original Close retains the worker until drain.",
+        "primary_action": "Create a database or Open Tag Database",
+        "action_placement": "First-run ordinary choices use Home; busy Cancel is beside progress; loaded actions return to their original location.",
+        "action_label_outcome": "Create a database or Open Tag Database",
+        "action_reason": "The app has no selected database. Both entry choices are visible without importing content.",
+        "secondary_distinction": "More/Find retain advanced commands; optional starter content is not automatically chosen.",
+        "keyboard_scaling": "Space invokes the visible Open control and cancels its synthetic folder choice. Light/dark1280x720/1920x1080 work areas and wrapped status bounds pass at100%.",
+        "visual_clutter": "One first-run card replaces repetitive instruction/status rows and two ordinary Home commands precede overflow. Legacy loaded-empty density is separately routed to U2C."
+      },
+      "first_run_semantics": "The app has no selected database. Both entry choices are visible without importing content.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "folder-review",
+      "capture_pins": {
+        ".tmp/suite06u2a-review/folder-review.png": "f10ecfbc185f71b48d5fcab8a1201222fcbe8f521f7b9fc413e35d0f3e906b6d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source offscreen; inspected 1256x656 image within simulated720p/1080p work area; theme from named capture",
+      "answers": {
+        "purpose": "Choose or create the Reader database while keeping optional content deliberate.",
+        "terms": "The first card explains that a database stores tags, categories and edits; technical IDs stay outside the initial view.",
+        "next_action": "Cancel current work",
+        "consequences": "Checking the selected empty folder; no database has been created yet.",
+        "progress": "The original scoped status is grouped with its activity, monotonic elapsed and Cancel while creation/review waits.",
+        "completion": "Selected and ready empty database is distinct from no database and from importing starter tags.",
+        "recovery": "Cancel/refusal preserve original settings and accepted data; original Close retains the worker until drain.",
+        "primary_action": "Cancel current work",
+        "action_placement": "First-run ordinary choices use Home; busy Cancel is beside progress; loaded actions return to their original location.",
+        "action_label_outcome": "Cancel current work",
+        "action_reason": "Checking the selected empty folder; no database has been created yet.",
+        "secondary_distinction": "More/Find retain advanced commands; optional starter content is not automatically chosen.",
+        "keyboard_scaling": "Space invokes the visible Open control and cancels its synthetic folder choice. Light/dark1280x720/1920x1080 work areas and wrapped status bounds pass at100%.",
+        "visual_clutter": "One first-run card replaces repetitive instruction/status rows and two ordinary Home commands precede overflow. Legacy loaded-empty density is separately routed to U2C."
+      },
+      "first_run_semantics": "Checking the selected empty folder; no database has been created yet.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "decision",
+      "capture_pins": {
+        ".tmp/suite06u2a-review/decision.png": "48948f4e768777d09c0d678c0dd6cf2d665724174ded14c2f9d5e2de012ca9c7"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source offscreen; inspected 329x205 image within simulated720p/1080p work area; theme from named capture",
+      "answers": {
+        "purpose": "Choose or create the Reader database while keeping optional content deliberate.",
+        "terms": "The first card explains that a database stores tags, categories and edits; technical IDs stay outside the initial view.",
+        "next_action": "Create database or Cancel",
+        "consequences": "Original confirmation explains the chosen folder, empty database and no automatic starter/image import.",
+        "progress": "The original scoped status is grouped with its activity, monotonic elapsed and Cancel while creation/review waits.",
+        "completion": "Selected and ready empty database is distinct from no database and from importing starter tags.",
+        "recovery": "Cancel/refusal preserve original settings and accepted data; original Close retains the worker until drain.",
+        "primary_action": "Create database or Cancel",
+        "action_placement": "First-run ordinary choices use Home; busy Cancel is beside progress; loaded actions return to their original location.",
+        "action_label_outcome": "Create database or Cancel",
+        "action_reason": "Original confirmation explains the chosen folder, empty database and no automatic starter/image import.",
+        "secondary_distinction": "More/Find retain advanced commands; optional starter content is not automatically chosen.",
+        "keyboard_scaling": "Space invokes the visible Open control and cancels its synthetic folder choice. Light/dark1280x720/1920x1080 work areas and wrapped status bounds pass at100%.",
+        "visual_clutter": "One first-run card replaces repetitive instruction/status rows and two ordinary Home commands precede overflow. Legacy loaded-empty density is separately routed to U2C."
+      },
+      "first_run_semantics": "Original confirmation explains the chosen folder, empty database and no automatic starter/image import.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "creating",
+      "capture_pins": {
+        ".tmp/suite06u2a-review/creating.png": "299fd1900cfdfb58c47da866fd5248192b604154d8224479436f4642e3bd20d9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source offscreen; inspected 1256x656 image within simulated720p/1080p work area; theme from named capture",
+      "answers": {
+        "purpose": "Choose or create the Reader database while keeping optional content deliberate.",
+        "terms": "The first card explains that a database stores tags, categories and edits; technical IDs stay outside the initial view.",
+        "next_action": "Cancel current work",
+        "consequences": "Confirmed empty database creation is active; indeterminate activity and elapsed time do not claim completion.",
+        "progress": "The original scoped status is grouped with its activity, monotonic elapsed and Cancel while creation/review waits.",
+        "completion": "Selected and ready empty database is distinct from no database and from importing starter tags.",
+        "recovery": "Cancel/refusal preserve original settings and accepted data; original Close retains the worker until drain.",
+        "primary_action": "Cancel current work",
+        "action_placement": "First-run ordinary choices use Home; busy Cancel is beside progress; loaded actions return to their original location.",
+        "action_label_outcome": "Cancel current work",
+        "action_reason": "Confirmed empty database creation is active; indeterminate activity and elapsed time do not claim completion.",
+        "secondary_distinction": "More/Find retain advanced commands; optional starter content is not automatically chosen.",
+        "keyboard_scaling": "Space invokes the visible Open control and cancels its synthetic folder choice. Light/dark1280x720/1920x1080 work areas and wrapped status bounds pass at100%.",
+        "visual_clutter": "One first-run card replaces repetitive instruction/status rows and two ordinary Home commands precede overflow. Legacy loaded-empty density is separately routed to U2C."
+      },
+      "first_run_semantics": "Confirmed empty database creation is active; indeterminate activity and elapsed time do not claim completion.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "created",
+      "capture_pins": {
+        ".tmp/suite06u2a-review/created.png": "0c7c4df2e74c74b1c5865d7bfe67fca649a29a9d6ce2389b93e0a83614d0553d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source offscreen; inspected 1256x656 image within simulated720p/1080p work area; theme from named capture",
+      "answers": {
+        "purpose": "Choose or create the Reader database while keeping optional content deliberate.",
+        "terms": "The first card explains that a database stores tags, categories and edits; technical IDs stay outside the initial view.",
+        "next_action": "Review optional starter tags",
+        "consequences": "The empty database is ready and selected; no starter tags have been imported.",
+        "progress": "The original scoped status is grouped with its activity, monotonic elapsed and Cancel while creation/review waits.",
+        "completion": "Selected and ready empty database is distinct from no database and from importing starter tags.",
+        "recovery": "Cancel/refusal preserve original settings and accepted data; original Close retains the worker until drain.",
+        "primary_action": "Review optional starter tags",
+        "action_placement": "First-run ordinary choices use Home; busy Cancel is beside progress; loaded actions return to their original location.",
+        "action_label_outcome": "Review optional starter tags",
+        "action_reason": "The empty database is ready and selected; no starter tags have been imported.",
+        "secondary_distinction": "More/Find retain advanced commands; optional starter content is not automatically chosen.",
+        "keyboard_scaling": "Space invokes the visible Open control and cancels its synthetic folder choice. Light/dark1280x720/1920x1080 work areas and wrapped status bounds pass at100%.",
+        "visual_clutter": "One first-run card replaces repetitive instruction/status rows and two ordinary Home commands precede overflow. Legacy loaded-empty density is separately routed to U2C."
+      },
+      "first_run_semantics": "The empty database is ready and selected; no starter tags have been imported.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "saved-reopen",
+      "capture_pins": {
+        ".tmp/suite06u2a-review/saved-reopen.png": "9df518e246a10b2a2eaf68f85a99e0564d8d3430db5d8cbbbd61ec27ee992088"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source offscreen; inspected 1256x656 image within simulated720p/1080p work area; theme from named capture",
+      "answers": {
+        "purpose": "Choose or create the Reader database while keeping optional content deliberate.",
+        "terms": "The first card explains that a database stores tags, categories and edits; technical IDs stay outside the initial view.",
+        "next_action": "Review optional starter tags",
+        "consequences": "A fresh source window visibly opens the exact saved native database; original work and Close retire.",
+        "progress": "The original scoped status is grouped with its activity, monotonic elapsed and Cancel while creation/review waits.",
+        "completion": "Selected and ready empty database is distinct from no database and from importing starter tags.",
+        "recovery": "Cancel/refusal preserve original settings and accepted data; original Close retains the worker until drain.",
+        "primary_action": "Review optional starter tags",
+        "action_placement": "First-run ordinary choices use Home; busy Cancel is beside progress; loaded actions return to their original location.",
+        "action_label_outcome": "Review optional starter tags",
+        "action_reason": "A fresh source window visibly opens the exact saved native database; original work and Close retire.",
+        "secondary_distinction": "More/Find retain advanced commands; optional starter content is not automatically chosen.",
+        "keyboard_scaling": "Space invokes the visible Open control and cancels its synthetic folder choice. Light/dark1280x720/1920x1080 work areas and wrapped status bounds pass at100%.",
+        "visual_clutter": "One first-run card replaces repetitive instruction/status rows and two ordinary Home commands precede overflow. Legacy loaded-empty density is separately routed to U2C."
+      },
+      "first_run_semantics": "A fresh source window visibly opens the exact saved native database; original work and Close retire.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "export-open",
+      "capture_pins": {
+        ".tmp/suite06u2a-review/export-open.png": "99cd39adf6e0a21b40da578d00229eeee69709cd0be195f95720b2e3f3f1efd5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source offscreen; inspected 1256x656 image within simulated720p/1080p work area; theme from named capture",
+      "answers": {
+        "purpose": "Choose or create the Reader database while keeping optional content deliberate.",
+        "terms": "The first card explains that a database stores tags, categories and edits; technical IDs stay outside the initial view.",
+        "next_action": "Search or choose a category",
+        "consequences": "More opens the original export route; loaded browsing and the configured Home limit are restored.",
+        "progress": "The original scoped status is grouped with its activity, monotonic elapsed and Cancel while creation/review waits.",
+        "completion": "Selected and ready empty database is distinct from no database and from importing starter tags.",
+        "recovery": "Cancel/refusal preserve original settings and accepted data; original Close retains the worker until drain.",
+        "primary_action": "Search or choose a category",
+        "action_placement": "First-run ordinary choices use Home; busy Cancel is beside progress; loaded actions return to their original location.",
+        "action_label_outcome": "Search or choose a category",
+        "action_reason": "More opens the original export route; loaded browsing and the configured Home limit are restored.",
+        "secondary_distinction": "More/Find retain advanced commands; optional starter content is not automatically chosen.",
+        "keyboard_scaling": "Space invokes the visible Open control and cancels its synthetic folder choice. Light/dark1280x720/1920x1080 work areas and wrapped status bounds pass at100%.",
+        "visual_clutter": "One first-run card replaces repetitive instruction/status rows and two ordinary Home commands precede overflow. Legacy loaded-empty density is separately routed to U2C."
+      },
+      "first_run_semantics": "More opens the original export route; loaded browsing and the configured Home limit are restored.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "refused",
+      "capture_pins": {
+        ".tmp/suite06u2a-review/refused.png": "b4c51d1eb5b5eeb0958cfcde3c04d53d632bb99caf3b41805da4a01bcf25ff06"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source offscreen; inspected 1256x656 image within simulated720p/1080p work area; theme from named capture",
+      "answers": {
+        "purpose": "Choose or create the Reader database while keeping optional content deliberate.",
+        "terms": "The first card explains that a database stores tags, categories and edits; technical IDs stay outside the initial view.",
+        "next_action": "Keep browsing or choose a different catalog",
+        "consequences": "Malformed export is refused with the previous selected Tag and publication retained.",
+        "progress": "The original scoped status is grouped with its activity, monotonic elapsed and Cancel while creation/review waits.",
+        "completion": "Selected and ready empty database is distinct from no database and from importing starter tags.",
+        "recovery": "Cancel/refusal preserve original settings and accepted data; original Close retains the worker until drain.",
+        "primary_action": "Keep browsing or choose a different catalog",
+        "action_placement": "First-run ordinary choices use Home; busy Cancel is beside progress; loaded actions return to their original location.",
+        "action_label_outcome": "Keep browsing or choose a different catalog",
+        "action_reason": "Malformed export is refused with the previous selected Tag and publication retained.",
+        "secondary_distinction": "More/Find retain advanced commands; optional starter content is not automatically chosen.",
+        "keyboard_scaling": "Space invokes the visible Open control and cancels its synthetic folder choice. Light/dark1280x720/1920x1080 work areas and wrapped status bounds pass at100%.",
+        "visual_clutter": "One first-run card replaces repetitive instruction/status rows and two ordinary Home commands precede overflow. Legacy loaded-empty density is separately routed to U2C."
+      },
+      "first_run_semantics": "Malformed export is refused with the previous selected Tag and publication retained.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "cancelled",
+      "capture_pins": {
+        ".tmp/suite06u2a-review/cancelled.png": "0cf8873510a832177b56bdfd7f933b09fbce6a81ac96798dadd5f4d0966337a1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "100% source offscreen; inspected 1896x1016 image within simulated720p/1080p work area; theme from named capture",
+      "answers": {
+        "purpose": "Choose or create the Reader database while keeping optional content deliberate.",
+        "terms": "The first card explains that a database stores tags, categories and edits; technical IDs stay outside the initial view.",
+        "next_action": "Create a database or Open Tag Database",
+        "consequences": "Cancelling the original review leaves no new database or saved selection.",
+        "progress": "The original scoped status is grouped with its activity, monotonic elapsed and Cancel while creation/review waits.",
+        "completion": "Selected and ready empty database is distinct from no database and from importing starter tags.",
+        "recovery": "Cancel/refusal preserve original settings and accepted data; original Close retains the worker until drain.",
+        "primary_action": "Create a database or Open Tag Database",
+        "action_placement": "First-run ordinary choices use Home; busy Cancel is beside progress; loaded actions return to their original location.",
+        "action_label_outcome": "Create a database or Open Tag Database",
+        "action_reason": "Cancelling the original review leaves no new database or saved selection.",
+        "secondary_distinction": "More/Find retain advanced commands; optional starter content is not automatically chosen.",
+        "keyboard_scaling": "Space invokes the visible Open control and cancels its synthetic folder choice. Light/dark1280x720/1920x1080 work areas and wrapped status bounds pass at100%.",
+        "visual_clutter": "One first-run card replaces repetitive instruction/status rows and two ordinary Home commands precede overflow. Legacy loaded-empty density is separately routed to U2C."
+      },
+      "first_run_semantics": "Cancelling the original review leaves no new database or saved selection.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "untested_states": [],
+  "delayed_phases": [
+    {
+      "name": "folder-review",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Original creation worker gates both review and creation; real status/activity/elapsed and Cancel are visible in the same card.",
+      "phase_scope_before_wait": "Original host sets checking/creating status before the retained future settles.",
+      "elapsed_evidence": "QTest waits1100ms during each original worker gate and asserts elapsed feedback.",
+      "activity_evidence": "Existing reduced-motion-aware IndeterminateActivityBar remains active while Qt events are processed; no invented completion percentage.",
+      "responsiveness": "tests/test_encyclopedia_catalog_creation_ui.py::test_visible_create_review_cancel_and_saved_completion",
+      "cancellation": "tests/test_encyclopedia_catalog_creation_ui.py::test_visible_create_review_cancel_and_saved_completion",
+      "failure_retry": "tests/test_encyclopedia_catalog_creation_ui.py::test_first_database_choices_keep_overflow_keyboard_and_loaded_policy",
+      "completion": "tests/test_encyclopedia_catalog_creation_ui.py::test_visible_create_review_cancel_and_saved_completion"
+    },
+    {
+      "name": "creating",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Original creation worker gates both review and creation; real status/activity/elapsed and Cancel are visible in the same card.",
+      "phase_scope_before_wait": "Original host sets checking/creating status before the retained future settles.",
+      "elapsed_evidence": "QTest waits1100ms during each original worker gate and asserts elapsed feedback.",
+      "activity_evidence": "Existing reduced-motion-aware IndeterminateActivityBar remains active while Qt events are processed; no invented completion percentage.",
+      "responsiveness": "tests/test_encyclopedia_catalog_creation_ui.py::test_visible_create_review_cancel_and_saved_completion",
+      "cancellation": "tests/test_encyclopedia_catalog_creation_ui.py::test_visible_create_review_cancel_and_saved_completion",
+      "failure_retry": "tests/test_encyclopedia_catalog_creation_ui.py::test_first_database_choices_keep_overflow_keyboard_and_loaded_policy",
+      "completion": "tests/test_encyclopedia_catalog_creation_ui.py::test_visible_create_review_cancel_and_saved_completion"
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary reviewer; source component only",
+    "finding": "Bounded first-run hierarchy and creation-progress grouping accepted from actual captures and synthetic original flows; no native/package or loaded-redesign claim.",
+    "report_pins": {
+      ".tmp/suite06u2a-review/finding.md": "19c36272e4712643e6b5d8a235a7c51ffcaafc99ac53da78e9dd8eb7158e17f4"
+    },
+    "reviewed_pins_sha256": "13b6e99aba83d6a80c1ab44bfbc3a91e952a2734843904e7721fa485ff18e5e4"
+  },
+  "execution_pins": {
+    ".tmp/suite06u2a-review/execution.json": "46371af120d34a1f10beaa066389f69cdf6c3dc825e48e737ee80754f8b53afd"
+  }
+}

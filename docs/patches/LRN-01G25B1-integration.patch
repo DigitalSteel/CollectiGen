@@ -1,0 +1,689 @@
+--- a/qt_app/bug_report_dialog.py
++++ b/qt_app/bug_report_dialog.py
+@@ -102,3 +102,3 @@
+-    def _add_report_help(self,buttons,title):
+-        self.help_button=ContextHelpButton(title,section_help("feedback-report"),self,
+-            learning_context="feedback-report",focus_scope=self)
++    def _add_report_help(self,buttons,title,context="feedback-report"):
++        self.help_button=ContextHelpButton(title,section_help(context),self,
++            learning_context=context,focus_scope=self)
+@@ -566 +566,11 @@
+-class FeedbackArchiveDialog(FeedbackEnabledDialog):
++def _record_archive_exports(selected,result):
++    errors=[]
++    for item in selected:
++        try:
++            record_report_export(item.directory,package_id=result.archive_id,
++                package_sha256=result.sha256,package_kind="bulk")
++        except Exception as exc:errors.append(f"{item.report_id}: {exc}")
++    return "\n".join(errors)
++
++
++class FeedbackArchiveDialog(_FeedbackReadingDialog,FeedbackEnabledDialog):
+@@ -578,4 +588,3 @@
+-        self._reports, self._invalid = discover_feedback_reports(
+-            self.feedback_directory
+-        )
+-        self._reports_by_id = {item.report_id: item for item in self._reports}
++        self._reports,self._invalid=(),()
++        self._reports_by_id={}
++        self._discovery_started=False;self._discovery_loaded=False
+@@ -594,6 +603,6 @@
+-        select_all = QPushButton("Select All")
+-        clear_all = QPushButton("Clear All")
+-        select_all.clicked.connect(lambda: self._set_all(Qt.Checked))
+-        clear_all.clicked.connect(lambda: self._set_all(Qt.Unchecked))
+-        selection_actions.addWidget(select_all)
+-        selection_actions.addWidget(clear_all)
++        self.select_all_button = QPushButton("Select All")
++        self.clear_all_button = QPushButton("Clear All")
++        self.select_all_button.clicked.connect(lambda: self._set_all(Qt.Checked))
++        self.clear_all_button.clicked.connect(lambda: self._set_all(Qt.Unchecked))
++        selection_actions.addWidget(self.select_all_button)
++        selection_actions.addWidget(self.clear_all_button)
+@@ -603,0 +613,88 @@
++        selection_layout.addWidget(self.report_list,1)
++        self.discovery_note=QLabel("Report metadata loads when this review opens.")
++        self.discovery_note.setWordWrap(True);selection_layout.addWidget(self.discovery_note)
++        self.retry_button=QPushButton("Retry Loading Reports")
++        self.retry_button.clicked.connect(self._load_reports);self.retry_button.hide()
++        selection_actions.addWidget(self.retry_button)
++        layout.addWidget(selection_group, 1)
++
++        self.preview = QPlainTextEdit()
++        self.preview.setReadOnly(True)
++        self.preview.setAccessibleName("Feedback archive selection manifest")
++        self.preview.setMaximumHeight(150)
++        layout.addWidget(self.preview)
++
++        output_group = QGroupBox("Archive Destination")
++        output_layout = QHBoxLayout(output_group)
++        default_name = (
++            "CollectiGen_Feedback_Archive_"
++            f"{datetime.now().strftime('%Y%m%d_%H%M%S')}.zip"
++        )
++        self.destination = QLineEdit(
++            str(self.feedback_directory / default_name)
++        )
++        self.choose_button = QPushButton("Choose File…")
++        self.choose_button.clicked.connect(self._browse)
++        output_layout.addWidget(self.destination, 1)
++        output_layout.addWidget(self.choose_button)
++        layout.addWidget(output_group)
++
++        self.validation_status = QLabel("")
++        self.validation_status.setWordWrap(True)
++        self.validation_status.setObjectName("errorLabel")
++        self.validation_status.setAccessibleName("Feedback archive validation")
++        self.validation_status.hide()
++        layout.addWidget(self.validation_status)
++        self.status = QLabel("", self)
++        self.status.setWordWrap(True)
++        self.status.setObjectName("errorLabel")
++        self.status.setAccessibleName("Feedback archive export status")
++        bind_status_footer(self, self.status, title="Feedback archive")
++
++        buttons = QDialogButtonBox()
++        self.export_button = buttons.addButton(
++            "Create Reviewed Archive", QDialogButtonBox.AcceptRole
++        )
++        self.cancel_button = buttons.addButton(QDialogButtonBox.Cancel)
++        self.export_button.clicked.connect(self._export)
++        self.cancel_button.clicked.connect(self.reject)
++        self._add_report_help(buttons,"Review Feedback Archive","feedback-archive")
++        layout.addWidget(buttons)
++        self.report_list.itemChanged.connect(lambda _item: self._refresh())
++        self._refresh()
++
++    def showEvent(self,event):
++        super().showEvent(event)
++        if not self._discovery_started:
++            self._discovery_started=True
++            QTimer.singleShot(0,self._load_reports)
++
++    def _request_feedback(self):
++        if self._settle_report_reading():super()._request_feedback()
++
++    def _set_report_editable(self,enabled):
++        for widget in (self.report_list,self.select_all_button,self.clear_all_button,
++                       self.destination,self.choose_button,self.retry_button):
++            widget.setEnabled(enabled)
++        self.export_button.setEnabled(not self._report_busy and
++            (self._known_saved or self._discovery_loaded and bool(self._selected())))
++        self.cancel_button.setEnabled(not self._report_busy)
++
++    def _load_reports(self):
++        if self._delivered or self._known_saved or self._report_busy:return
++        if not self._settle_report_reading():
++            self.retry_button.show();return
++        self.retry_button.hide()
++        self.status.hide();refresh_status_footer(self)
++        try:
++            found=self._report_work("Loading local feedback report metadata",
++                lambda:discover_feedback_reports(self.feedback_directory))
++        except BugReportError as exc:
++            self.discovery_note.setText("Report metadata is unavailable. Restore access, then choose Retry Loading Reports.")
++            self._set_operation_status("Report metadata could not be loaded. Restore access, then choose Retry Loading Reports.\n"+str(exc))
++            self.retry_button.show();return
++        self._reports,self._invalid=found
++        self._reports_by_id={item.report_id:item for item in self._reports}
++        self._discovery_loaded=True
++        self.report_list.blockSignals(True)
++        self.report_list.clear()
+@@ -624,0 +722 @@
++            item.setData(Qt.UserRole+1,item.text())
+@@ -626,61 +724,2 @@
+-        selection_layout.addWidget(self.report_list, 1)
+-        if not self._reports:
+-            empty = QLabel(
+-                f"No valid CBR report folders were found in {self.feedback_directory}."
+-            )
+-            empty.setWordWrap(True)
+-            empty.setObjectName("mutedLabel")
+-            selection_layout.addWidget(empty)
+-        if self._invalid:
+-            invalid = QLabel(
+-                f"{counted_noun(len(self._invalid),'report folder')} could not be read and will "
+-                "not be exported. Creating the archive will not change them."
+-            )
+-            invalid.setWordWrap(True)
+-            invalid.setObjectName("errorLabel")
+-            invalid.setToolTip("\n".join(self._invalid))
+-            selection_layout.addWidget(invalid)
+-        layout.addWidget(selection_group, 1)
+-
+-        self.preview = QPlainTextEdit()
+-        self.preview.setReadOnly(True)
+-        self.preview.setAccessibleName("Feedback archive selection manifest")
+-        self.preview.setMaximumHeight(150)
+-        layout.addWidget(self.preview)
+-
+-        output_group = QGroupBox("Archive Destination")
+-        output_layout = QHBoxLayout(output_group)
+-        default_name = (
+-            "CollectiGen_Feedback_Archive_"
+-            f"{datetime.now().strftime('%Y%m%d_%H%M%S')}.zip"
+-        )
+-        self.destination = QLineEdit(
+-            str(self.feedback_directory / default_name)
+-        )
+-        choose = QPushButton("Choose File…")
+-        choose.clicked.connect(self._browse)
+-        output_layout.addWidget(self.destination, 1)
+-        output_layout.addWidget(choose)
+-        layout.addWidget(output_group)
+-
+-        self.validation_status = QLabel("")
+-        self.validation_status.setWordWrap(True)
+-        self.validation_status.setObjectName("errorLabel")
+-        self.validation_status.setAccessibleName("Feedback archive validation")
+-        self.validation_status.hide()
+-        layout.addWidget(self.validation_status)
+-        self.status = QLabel("", self)
+-        self.status.setWordWrap(True)
+-        self.status.setObjectName("errorLabel")
+-        self.status.setAccessibleName("Feedback archive export status")
+-        bind_status_footer(self, self.status, title="Feedback archive")
+-
+-        buttons = QDialogButtonBox()
+-        self.export_button = buttons.addButton(
+-            "Create Reviewed Archive", QDialogButtonBox.AcceptRole
+-        )
+-        cancel = buttons.addButton(QDialogButtonBox.Cancel)
+-        self.export_button.clicked.connect(self._export)
+-        cancel.clicked.connect(self.reject)
+-        layout.addWidget(buttons)
+-        self.report_list.itemChanged.connect(lambda _item: self._refresh())
++        self.report_list.blockSignals(False)
++        self.discovery_note.setToolTip("\n".join(self._invalid))
+@@ -687,0 +727,3 @@
++        self._set_operation_status(
++            "Review the selected reports and choose a new ZIP destination. Nothing is uploaded."
++            if self._reports else "Choose Feedback to prepare a report, then close and reopen this review. No archive has been created.")
+@@ -697,0 +740 @@
++        if self._report_busy or self._known_saved or not self._discovery_loaded:return
+@@ -703,0 +747,12 @@
++        blocked=self.report_list.blockSignals(True)
++        try:
++            for index in range(self.report_list.count()):
++                item=self.report_list.item(index)
++                scope="Included" if item.checkState()==Qt.Checked else "Excluded"
++                item.setText(f"{scope} · {item.data(Qt.UserRole+1)}")
++        finally:self.report_list.blockSignals(blocked)
++        if self._discovery_loaded:
++            message=f"{len(selected)} of {len(self._reports)} valid reports selected. Previously exported reports start unchecked."
++            if not self._reports:message="No valid reports are available. Restore unreadable reports or choose Feedback to prepare one, then reopen this review."
++            if self._invalid:message+=f" {counted_noun(len(self._invalid),'unreadable folder')} excluded."
++            self.discovery_note.setText(message)
+@@ -724 +779,2 @@
+-        self.export_button.setEnabled(bool(selected))
++        self.export_button.setEnabled(not self._report_busy and
++            (self._known_saved or self._discovery_loaded and bool(selected)))
+@@ -726,0 +783 @@
++        if self._known_saved or not self._settle_report_reading():return
+@@ -740,2 +797,5 @@
+-        selected = self._selected()
+-        destination = self.destination.text().strip()
++        if self._known_saved:self.accept();return
++        if self._delivered or not self._settle_report_reading():return
++        selected=self._selected();destination=self.destination.text().strip()
++        if not self._discovery_loaded or not selected:
++            self._set_validation_status("Select at least one currently loaded report.");return
+@@ -743 +803,7 @@
+-            self._set_validation_status("Choose a ZIP destination.")
++            self._set_validation_status("Choose a new ZIP destination.");return
++        self.status.hide();refresh_status_footer(self)
++        try:
++            result=self._report_work(f"Creating local archive from {counted_noun(len(selected),'reviewed report')}",
++                lambda:export_feedback_archive([item.directory for item in selected],destination))
++        except BugReportError as exc:
++            self._set_operation_status("Archive creation could not be confirmed. This does not prove that no file exists; review the destination before deliberately retrying.\n"+str(exc))
+@@ -745,26 +811,14 @@
+-        try:
+-            result = export_feedback_archive(
+-                [item.directory for item in selected],
+-                destination,
+-            )
+-        except (BugReportError, OSError) as exc:
+-            self.archive_path = None
+-            self._set_operation_status(
+-                "The feedback archive was not created. No original report was "
+-                f"changed.\n{exc}",
+-            )
+-            return
+-        self.archive_path = result.path
+-        tracking_errors: list[str] = []
+-        for item in selected:
+-            try:
+-                record_report_export(
+-                    item.directory,
+-                    package_id=result.archive_id,
+-                    package_sha256=result.sha256,
+-                    package_kind="bulk",
+-                )
+-            except (BugReportError, OSError) as exc:
+-                tracking_errors.append(f"{item.report_id}: {exc}")
+-        if tracking_errors:
+-            self.tracking_warning = "\n".join(tracking_errors)
++        self.archive_path=result.path;self._known_saved=True;self._set_report_editable(False)
++        self.export_button.setText("Finish Saved Archive");self.cancel_button.setText("Close")
++        self._set_operation_status("Archive saved locally. Recording export history;the archive will not be created again.")
++        try:
++            self.tracking_warning=self._report_work(f"Recording export history for {counted_noun(len(selected),'report')}",
++                lambda:_record_archive_exports(selected,result))
++        except Exception as exc:self.tracking_warning=str(exc)
++        summary="Archive saved locally."
++        message="Archive saved locally. Finish reading, then choose Finish Saved Archive or Close. Nothing is uploaded."
++        if self.tracking_warning:
++            summary+=" Export history failed; open More Status for details."
++            message+=" Some reports could not record export history: "+self.tracking_warning
++        self.status.setProperty("footerSummary",summary)
++        self._set_operation_status(message)
+@@ -782,0 +837 @@
++        refresh_status_footer(self)
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -336,0 +337 @@
++    "feedback-archive": '## Create a reviewed local feedback archive\n\nUse **Export Collected Feedback** to package selected existing reports into one local ZIP. Opening this review, reading Help and saving a Learning note do not create or send an archive. **Create Reviewed Archive** is the deliberate local write; later sharing is a separate decision.\n\n## Review which reports are selected\n\nNewly discovered reports start checked. Reports with recorded export history start unchecked; use **Select All**, **Clear All** or each checkbox to choose the exact scope. Previously exported means local packaging was recorded, not that anyone received or read a report. Each row says Included or Excluded; check that text and the scope count before Create. Read the selection manifest before creating the archive.\n\nMetadata discovery is not full attachment verification. Unreadable folders are excluded and originals are preserved. The canonical export checks the selected report evidence again. If a report was changed or cannot be read, keep the error, restore access or reopen a fresh review; do not assume retained labels prove the current files are unchanged.\n\n## Choose a new destination\n\nChoose an unused ZIP file outside every selected report folder. An existing output is refused rather than silently replaced. Correct the destination and deliberately retry. The archive contains selected report evidence and its recorded optional attachments; maintainer tracking.json, old ZIP exports, unselected and unreadable reports are excluded. A prior privacy review does not grant new sharing or Local Only authority: inspect what you intend to share.\n\n## Read and return without losing the review\n\nHelp or F1 opens this exact guide. Learning Library, Find and Return preserve selected reports and destination. **Save Note** saves a reading note, not an archive. Unsaved notes, failed note saves and a running guide search can refuse Create, Feedback or Close before side effects. Finish the reading or wait for its physical search to return, then deliberately retry. A refused action is never replayed automatically.\n\n## Understand progress and retry\n\nLoading local report metadata, creating the selected archive and recording export history are separate phases. Elapsed time and moving activity do not promise a total or completion time. Help stays usable; authored inputs and Close wait for the current worker to physically return. Choose again after it finishes. If metadata cannot load, restore access and choose **Retry Loading Reports**. No export starts automatically after a retry.\n\nIf archive creation cannot be confirmed, this does not prove that no file exists. Keep the exact error and review the destination before deliberately retrying with a new name. No automatic mutation retry or recovery is promised. Preflight path checks do not establish atomic protection against concurrent or native path changes.\n\n## Keep a known archive even when tracking fails\n\n**Archive saved locally** records acknowledged canonical export before export-history work. A later tracking failure cannot undo that ZIP. The status names partial success; **More Status** exposes the exact warning. Original report evidence and separate tracking have different authority. A tracking failure can leave a report unchecked or checked differently on the next review; it is not proof of upload or failed archive publication.\n\nAfter a known save, selection and destination stay locked. If reading delays completion, choose **Finish Saved Archive** or **Close** after settling it. Both return the same path once without creating another ZIP or replaying tracking writes. Closing does not delete a saved archive. Cancel before Create saves no archive.\n\n## Decide separately whether to share\n\nThe existing completion can offer **Copy Archive Path** and **Open Containing Folder** as separate deliberate choices. Copying a path is not uploading a file. Nothing is uploaded automatically. The existing Feedback button opens a separate report route; reading guards apply before that handoff, and it does not export the selected reports.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Generated report and reading fixtures qualify only their named source routes. Actual reports, private inbox, clipboard, native MainWindow/Root/Reader, installed packages, slow physical storage, concurrent path safety, fonts/accessibility and independent novice acceptance remain unqualified. Reading guidance changes no Image Knowledge, report evidence or export history. No native trial or retained-fixture permission follows from this guide.\n',
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "feedback-archive": "learning:feedback-archive",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "21",
++  "revision": "22",
+@@ -1616,0 +1617,39 @@
++    },
++    {
++      "topic_id": "learning:feedback-archive",
++      "revision": "1",
++      "title": "Review a feedback archive",
++      "body": "## Create a reviewed local feedback archive\n\nUse **Export Collected Feedback** to package selected existing reports into one local ZIP. Opening this review, reading Help and saving a Learning note do not create or send an archive. **Create Reviewed Archive** is the deliberate local write; later sharing is a separate decision.\n\n## Review which reports are selected\n\nNewly discovered reports start checked. Reports with recorded export history start unchecked; use **Select All**, **Clear All** or each checkbox to choose the exact scope. Previously exported means local packaging was recorded, not that anyone received or read a report. Each row says Included or Excluded; check that text and the scope count before Create. Read the selection manifest before creating the archive.\n\nMetadata discovery is not full attachment verification. Unreadable folders are excluded and originals are preserved. The canonical export checks the selected report evidence again. If a report was changed or cannot be read, keep the error, restore access or reopen a fresh review; do not assume retained labels prove the current files are unchanged.\n\n## Choose a new destination\n\nChoose an unused ZIP file outside every selected report folder. An existing output is refused rather than silently replaced. Correct the destination and deliberately retry. The archive contains selected report evidence and its recorded optional attachments; maintainer tracking.json, old ZIP exports, unselected and unreadable reports are excluded. A prior privacy review does not grant new sharing or Local Only authority: inspect what you intend to share.\n\n## Read and return without losing the review\n\nHelp or F1 opens this exact guide. Learning Library, Find and Return preserve selected reports and destination. **Save Note** saves a reading note, not an archive. Unsaved notes, failed note saves and a running guide search can refuse Create, Feedback or Close before side effects. Finish the reading or wait for its physical search to return, then deliberately retry. A refused action is never replayed automatically.\n\n## Understand progress and retry\n\nLoading local report metadata, creating the selected archive and recording export history are separate phases. Elapsed time and moving activity do not promise a total or completion time. Help stays usable; authored inputs and Close wait for the current worker to physically return. Choose again after it finishes. If metadata cannot load, restore access and choose **Retry Loading Reports**. No export starts automatically after a retry.\n\nIf archive creation cannot be confirmed, this does not prove that no file exists. Keep the exact error and review the destination before deliberately retrying with a new name. No automatic mutation retry or recovery is promised. Preflight path checks do not establish atomic protection against concurrent or native path changes.\n\n## Keep a known archive even when tracking fails\n\n**Archive saved locally** records acknowledged canonical export before export-history work. A later tracking failure cannot undo that ZIP. The status names partial success; **More Status** exposes the exact warning. Original report evidence and separate tracking have different authority. A tracking failure can leave a report unchecked or checked differently on the next review; it is not proof of upload or failed archive publication.\n\nAfter a known save, selection and destination stay locked. If reading delays completion, choose **Finish Saved Archive** or **Close** after settling it. Both return the same path once without creating another ZIP or replaying tracking writes. Closing does not delete a saved archive. Cancel before Create saves no archive.\n\n## Decide separately whether to share\n\nThe existing completion can offer **Copy Archive Path** and **Open Containing Folder** as separate deliberate choices. Copying a path is not uploading a file. Nothing is uploaded automatically. The existing Feedback button opens a separate report route; reading guards apply before that handoff, and it does not export the selected reports.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Generated report and reading fixtures qualify only their named source routes. Actual reports, private inbox, clipboard, native MainWindow/Root/Reader, installed packages, slow physical storage, concurrent path safety, fonts/accessibility and independent novice acceptance remain unqualified. Reading guidance changes no Image Knowledge, report evidence or export history. No native trial or retained-fixture permission follows from this guide.\n",
++      "kind": "walkthrough",
++      "source": "qt_app/bug_report_dialog.py::FeedbackArchiveDialog; core/bug_report.py::export_feedback_archive",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
++      "as_of": "2026-10-30",
++      "synonyms": [
++        "Export Collected Feedback",
++        "Create Reviewed Archive",
++        "Finish Saved Archive",
++        "previously exported",
++        "export history failure"
++      ],
++      "tags": [
++        "safety",
++        "recovery",
++        "feedback"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-30"
++        ]
++      ],
++      "links": [
++        "learning:safety",
++        "learning:common-errors",
++        "learning:recovery"
++      ],
++      "contexts": [
++        "feedback-archive"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 42
++    assert len(content.articles) == 43
+--- a/tests/test_learning_feedback_report_ui.py
++++ b/tests/test_learning_feedback_report_ui.py
+@@ -53 +53 @@
+-    assert len(d['topics'])==42 and d['revision']=='21' and len(LEARNING_CONTEXT_TOPICS)==35
++    assert len(d['topics'])==43 and d['revision']=='22' and len(LEARNING_CONTEXT_TOPICS)==36
+--- /dev/null
++++ b/tests/test_learning_feedback_archive_ui.py
+@@ -0,0 +1,278 @@
++"""Generated Archive reading/export workflow; no actual reports or external host."""
++import hashlib
++import json
++from pathlib import Path
++from threading import Event
++from types import SimpleNamespace
++import zipfile
++
++import pytest
++from PySide6.QtCore import Qt,QTimer
++from PySide6.QtTest import QTest
++from PySide6.QtWidgets import QApplication,QDialog,QMessageBox,QPushButton
++from shiboken6 import isValid
++from core.bug_report import BugReportDraft,prepare_bug_report,save_bug_report,record_report_export
++from qt_app import bug_report_dialog as ui,modal_feedback
++from qt_app.components import window_status_footer
++from test_learning_focused_help_ui import library,wait_for,capture
++from test_learning_rule_intent_ui import reading
++
++
++@pytest.fixture
++def safe(monkeypatch):
++    copied=[];hosts=[];sent=[]
++    monkeypatch.setattr(QApplication,'clipboard',lambda:SimpleNamespace(setText=copied.append))
++    monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel)
++    def host(_):hosts.append(True);return lambda **kw:sent.append(kw)
++    monkeypatch.setattr(modal_feedback,'_feedback_host',host)
++    return copied,hosts,sent
++
++
++def generated(tmp_path,previous=False,invalid=False):
++    root=tmp_path/'feedback'
++    def create(summary):
++        return save_bug_report(prepare_bug_report(BugReportDraft(summary,
++            'Generated observation','Generated expected behavior','Generated example'),{}),root).directory
++    new=create('Generated new feedback');old=None
++    if previous:
++        old=create('Generated previously exported feedback')
++        record_report_export(old,package_id='CFA-GENERATED',package_sha256='0'*64,package_kind='bulk')
++    if invalid:
++        bad=root/'CBR-FFFFFFFFFFFFFFFF_Generated-invalid';bad.mkdir();(bad/'report.json').write_bytes(b'{invalid')
++    return root,new,old
++
++
++def show(scope,tmp_path,previous=False,invalid=False):
++    root,new,old=generated(tmp_path,previous,invalid)
++    d=scope.show(ui.FeedbackArchiveDialog(root),size=(1000,760))
++    wait_for(lambda:d._discovery_loaded and not d._report_busy)
++    return d,root,new,old
++
++
++def original_bytes(*directories):
++    return {str(p):p.read_bytes() for directory in directories if directory is not None
++        for p in directory.rglob('*') if p.is_file() and p.name!='tracking.json'}
++
++
++def finish_note(lib):
++    QTest.mouseClick(lib.save_note_button,Qt.LeftButton);wait_for(lambda:lib._task is None)
++    assert not lib._note_dirty()
++
++
++def test_archive_topic_and_cooperative_feedback_owner():
++    from qt_app.help_content import SECTION_HELP
++    from qt_app.learning_help_search import LEARNING_CONTEXT_TOPICS
++    cohort=json.loads(Path('resources/learning/bundled_topics.json').read_bytes())
++    t=next(x for x in cohort['topics'] if x['topic_id']=='learning:feedback-archive')
++    assert len(cohort['topics'])==43 and cohort['revision']=='22' and len(LEARNING_CONTEXT_TOPICS)==36
++    assert t['body']==SECTION_HELP['feedback-archive']
++    assert LEARNING_CONTEXT_TOPICS['feedback-archive']==t['topic_id']
++    assert ui.FeedbackArchiveDialog.__mro__.index(ui._FeedbackReadingDialog)<ui.FeedbackArchiveDialog.__mro__.index(modal_feedback.FeedbackEnabledDialog)
++    for word in ['Save Note','Retry Loading Reports','Finish Saved Archive','More Status','Previously exported','existing output']:
++        assert word.casefold() in t['body'].casefold()
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_visible_archive_reading_selection_export_and_reopen(qt_test_scope,library,tmp_path,safe,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);d,root,new,old=show(qt_test_scope,tmp_path,True,True)
++    assert d.report_list.count()==2 and len(d._selected())==1 and d._feedback_button is not None
++    assert any(d.report_list.item(i).text().startswith('Included · ') for i in range(2))
++    assert any(d.report_list.item(i).text().startswith('Excluded · ') for i in range(2))
++    assert d._invalid and 'excluded' in d.discovery_note.text();before=original_bytes(new,old)
++    destination=tmp_path/'reviewed.zip';d.destination.setText(str(destination));capture(d,theme,'01_archive_selection')
++    d.activateWindow();d.report_list.setFocus();QTest.keyClick(d,Qt.Key_F1)
++    guide,lib=reading(d,library);reader=lib._reader
++    assert lib._context=='feedback-archive';capture(guide,theme,'02_exact_archive_help')
++    QTest.keyClick(reader.guide,Qt.Key_F,Qt.ControlModifier);QTest.keyClicks(reader.find_text,'tracking');QTest.keyClick(reader.find_text,Qt.Key_Return)
++    assert 'Match ' in reader.find_status.text();capture(reader,theme,'03_find_tracking_authority')
++    QTest.mouseClick(next(b for b in reader.findChildren(QPushButton) if b.accessibleName()=='Return to Learning Library'),Qt.LeftButton)
++    wait_for(lambda:not isValid(reader) or not reader.isVisible());lib.close();guide.close()
++    assert d.destination.text()==str(destination) and len(d._selected())==1
++    QTest.mouseClick(d.clear_all_button,Qt.LeftButton);assert not d.export_button.isEnabled()
++    QTest.mouseClick(d.select_all_button,Qt.LeftButton);assert len(d._selected())==2
++    assert all(d.report_list.item(i).text().startswith('Included · ') for i in range(2))
++    capture(d,theme,'04_advanced_selected_scope');finished=[];d.finished.connect(finished.append)
++    QTest.mouseClick(d.export_button,Qt.LeftButton)
++    assert d.archive_path==destination and finished==[QDialog.Accepted] and not d.tracking_warning
++    with zipfile.ZipFile(destination) as z:
++        manifest=json.loads(z.read('feedback-archive-manifest.json'));assert manifest['report_count']==2
++        assert not any(n.endswith('tracking.json') for n in z.namelist())
++        for report in manifest['reports']:
++            for entry in report['files']:assert hashlib.sha256(z.read(entry['name'])).hexdigest()==entry['sha256']
++    assert original_bytes(new,old)==before
++    d.accept();d.reject();assert finished==[QDialog.Accepted]
++    reopened=qt_test_scope.show(ui.FeedbackArchiveDialog(root),size=(1000,760));wait_for(lambda:reopened._discovery_loaded)
++    assert not reopened._selected() and not reopened.export_button.isEnabled();capture(reopened,theme,'05_reopened_export_history')
++    QTest.mouseClick(reopened.cancel_button,Qt.LeftButton);assert not any(safe)
++
++
++@pytest.mark.parametrize('route',['export','feedback','reject','close','escape','done-accept','done-reject'])
++def test_archive_note_veto_precedes_validation_export_feedback_and_completion(qt_test_scope,library,tmp_path,safe,route):
++    d,root,new,_=show(qt_test_scope,tmp_path);d.destination.clear();finished=[];d.finished.connect(finished.append)
++    guide,lib=reading(d,library);lib._reader.close();lib.note.setPlainText('Generated unfinished archive note')
++    if route=='export':QTest.mouseClick(d.export_button,Qt.LeftButton)
++    elif route=='feedback':QTest.mouseClick(d._feedback_button,Qt.LeftButton)
++    elif route.startswith('done'):d.done(QDialog.Accepted if route=='done-accept' else QDialog.Rejected)
++    elif route=='escape':d.activateWindow();QTest.keyClick(d,Qt.Key_Escape)
++    else:getattr(d,route)()
++    assert lib._note_dirty() and d.isVisible() and not finished and not any(safe)
++    assert not d.validation_status.text() and d.archive_path is None
++    finish_note(lib);assert not any(safe) and not finished and d.archive_path is None
++    QTest.mouseClick(d.cancel_button,Qt.LeftButton);assert finished==[QDialog.Rejected]
++
++
++def test_feedback_dispatch_still_uses_stock_host_after_reading(qt_test_scope,tmp_path,safe):
++    d,*_=show(qt_test_scope,tmp_path);QTest.mouseClick(d._feedback_button,Qt.LeftButton)
++    assert len(safe[1])==len(safe[2])==1 and safe[2][0]['origin'] is d
++    assert safe[2][0]['modal_workflow']=='Collected feedback archive' and not safe[0]
++    assert d.isVisible() and d.archive_path is None
++
++
++def test_tracking_task_start_failure_keeps_acknowledged_archive(qt_test_scope,tmp_path,monkeypatch,safe):
++    d,*_=show(qt_test_scope,tmp_path);work=d._report_work
++    def fail_tracking(label,call):
++        if label.startswith('Recording export history'):raise RuntimeError('Generated tracking task start refusal')
++        return work(label,call)
++    monkeypatch.setattr(d,'_report_work',fail_tracking)
++    d._export()
++    assert d._known_saved and zipfile.is_zipfile(d.archive_path) and d.result()==QDialog.Accepted
++    assert 'task start refusal' in d.tracking_warning and not any(safe)
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++@pytest.mark.parametrize('phase',['discovery','export','tracking'])
++def test_physical_work_keeps_input_guarded_and_known_archive_once(qt_test_scope,library,tmp_path,monkeypatch,safe,theme,phase):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);root,new,_=generated(tmp_path);before=original_bytes(new)
++    entered,release=Event(),Event();calls=[];opened=[];errors=[]
++    name={'discovery':'discover_feedback_reports','export':'export_feedback_archive','tracking':'_record_archive_exports'}[phase]
++    original=getattr(ui,name)
++    def held(*args):
++        calls.append(args);entered.set()
++        if not release.wait(10):raise RuntimeError('Generated physical wait was not released')
++        return original(*args)
++    monkeypatch.setattr(ui,name,held)
++    d=ui.FeedbackArchiveDialog(root);d.destination.setText(str(tmp_path/'delayed.zip'))
++    timer=QTimer(d);timer.setInterval(10)
++    def during():
++        if not entered.is_set():return
++        timer.stop()
++        try:
++            QTest.qWait(1100);assert d._report_busy and d._work_activity.active and 'Elapsed' in d._work_phase.text()
++            assert not d.close() and not d.destination.isEnabled();d._export();d._request_feedback()
++            assert len(calls)==1 and not any(safe)
++            assert d._known_saved==(phase=='tracking')
++            if phase!='tracking':assert not d.status.isVisible()
++            if phase=='tracking':assert zipfile.is_zipfile(d.archive_path)
++            capture(d,theme+'-'+phase,'01_physical_archive_work')
++            guide,lib=reading(d,library);lib._reader.close()
++            if phase!='discovery':lib.note.setPlainText('Generated note while accepted archive work completes');opened.append((guide,lib))
++            else:lib.close();guide.close()
++        except BaseException as exc:errors.append(exc)
++        finally:release.set()
++    timer.timeout.connect(during);timer.start()
++    try:
++        qt_test_scope.show(d,size=(1000,760))
++        wait_for(lambda:d._discovery_loaded and not d._report_busy)
++        if phase!='discovery':QTest.mouseClick(d.export_button,Qt.LeftButton)
++    finally:release.set();timer.stop()
++    assert not errors,errors
++    if phase=='discovery':
++        assert len(calls)==1 and not d._known_saved;QTest.mouseClick(d.cancel_button,Qt.LeftButton)
++    else:
++        assert d._known_saved and d.isVisible() and d.export_button.text()=='Finish Saved Archive'
++        footer=window_status_footer(d);wait_for(lambda:'Archive saved locally' in footer.context_summary.completeText())
++        capture(d,theme+'-'+phase,'02_known_archive_waiting_for_note')
++        finished=[];d.finished.connect(finished.append);guide,lib=opened[0];finish_note(lib);lib.close();guide.close()
++        QTest.mouseClick(d.export_button,Qt.LeftButton);assert finished==[QDialog.Accepted]
++        d._export();d.reject();assert len(calls)==1 and finished==[QDialog.Accepted]
++    assert original_bytes(new)==before and not any(safe)
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++@pytest.mark.parametrize('fault',[OSError,RuntimeError])
++def test_tracking_failure_keeps_known_archive_and_warning(qt_test_scope,library,tmp_path,monkeypatch,safe,theme,fault):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);d,root,new,_=show(qt_test_scope,tmp_path);before=original_bytes(new)
++    calls=[];write=ui.export_feedback_archive
++    def exported(*a):
++        calls.append(a);result=write(*a)
++        # Open real reading controls during accepted work;its note guards Finish.
++        return result
++    monkeypatch.setattr(ui,'export_feedback_archive',exported)
++    monkeypatch.setattr(ui,'record_report_export',lambda *a,**k:(_ for _ in ()).throw(fault('Generated export history refusal')))
++    original=ui._record_archive_exports;opened=[]
++    def note_when_known():
++        if not d._known_saved or not d._report_busy:return
++        timer.stop();guide,lib=reading(d,library);lib._reader.close();lib.note.setPlainText('Generated archive tracking note');opened.append((guide,lib))
++    # Hold tracking long enough for visible reading,without replaying any write.
++    entered,release=Event(),Event()
++    def held(*a):entered.set();assert release.wait(10);return original(*a)
++    monkeypatch.setattr(ui,'_record_archive_exports',held)
++    timer=QTimer(d);timer.setInterval(10)
++    def drive():
++        if entered.is_set():
++            try:note_when_known()
++            finally:release.set()
++    timer.timeout.connect(drive);timer.start()
++    try:QTest.mouseClick(d.export_button,Qt.LeftButton)
++    finally:release.set();timer.stop()
++    assert opened and d._known_saved and zipfile.is_zipfile(d.archive_path) and d.tracking_warning
++    footer=window_status_footer(d);wait_for(lambda:'Export history failed' in footer.context_summary.completeText())
++    QTest.mouseClick(footer.details_button,Qt.LeftButton)
++    wait_for(lambda:d.status.isVisible());assert 'Generated export history refusal' in d.status.text()
++    capture(d,theme+'-'+fault.__name__,'01_known_archive_tracking_warning')
++    guide,lib=opened[0];finish_note(lib);lib.close();guide.close();QTest.mouseClick(d.cancel_button,Qt.LeftButton)
++    assert d.result()==QDialog.Accepted and len(calls)==1 and original_bytes(new)==before and not any(safe)
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_unavailable_metadata_requires_deliberate_retry_and_empty_state(qt_test_scope,tmp_path,monkeypatch,safe,theme):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);root=tmp_path/'empty-feedback';original=ui.discover_feedback_reports;calls=[]
++    def fail(*a):calls.append(a);raise OSError('Generated report metadata unavailable')
++    monkeypatch.setattr(ui,'discover_feedback_reports',fail);d=qt_test_scope.show(ui.FeedbackArchiveDialog(root),size=(1000,760))
++    wait_for(lambda:d.retry_button.isVisible() and not d._report_busy)
++    assert not d._discovery_loaded and not d.export_button.isEnabled();capture(d,theme+'-retry','01_metadata_unavailable')
++    monkeypatch.setattr(ui,'discover_feedback_reports',original);assert len(calls)==1 and not d._discovery_loaded
++    QTest.mouseClick(d.retry_button,Qt.LeftButton);assert d._discovery_loaded and not d._selected() and not d.export_button.isEnabled()
++    capture(d,theme+'-retry','02_empty_report_scope');QTest.mouseClick(d.cancel_button,Qt.LeftButton);assert not any(safe)
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++@pytest.mark.parametrize('reason',['tampered','destination'])
++def test_export_refusal_preserves_review_and_explicit_retry(qt_test_scope,tmp_path,safe,theme,reason):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);d,root,new,_=show(qt_test_scope,tmp_path);before=(new/'report.md').read_bytes()
++    if reason=='tampered':(new/'report.md').write_bytes(b'Generated changed review')
++    else:d.destination.setText(str(new/'report.md'))
++    QTest.mouseClick(d.export_button,Qt.LeftButton)
++    assert not d._known_saved and d.archive_path is None and d.destination.isEnabled() and d._selected()
++    assert 'could not be confirmed' in d.status.text();capture(d,theme+'-'+reason,'01_archive_refusal_retains_review')
++    if reason=='tampered':(new/'report.md').write_bytes(before)
++    else:assert (new/'report.md').read_bytes()==before
++    d.destination.setText(str(tmp_path/'corrected.zip'));QTest.mouseClick(d.export_button,Qt.LeftButton)
++    assert d._known_saved and zipfile.is_zipfile(d.archive_path) and (new/'report.md').read_bytes()==before and not any(safe)
++
++
++def test_failed_note_and_physical_search_return_require_retry(qt_test_scope,library,tmp_path,monkeypatch,safe):
++    import qt_app.learning_help_search as helper
++    from core.learning_help_catalog import help_guide_topics
++    d,*_=show(qt_test_scope,tmp_path);guide,lib=reading(d,library);lib._reader.close();lib.note.setPlainText('Generated archive note')
++    original=library[0].save_note;monkeypatch.setattr(library[0],'save_note',lambda *a,**k:(_ for _ in ()).throw(ValueError('Generated note save refusal')))
++    QTest.mouseClick(lib.save_note_button,Qt.LeftButton);wait_for(lambda:lib._task is None);QTest.mouseClick(d.export_button,Qt.LeftButton)
++    assert lib._note_dirty() and d.archive_path is None
++    monkeypatch.setattr(library[0],'save_note',original);finish_note(lib);lib.close()
++    entered,release=Event(),Event();topics=help_guide_topics([('synthetic:archive','Generated archive','## Archive\n\nReview.','synthetic:B1')])
++    def held(*a,**k):entered.set();assert release.wait(10);assert not k['should_continue']();raise InterruptedError('Generated physical search return')
++    monkeypatch.setattr(helper,'bundled_help_topics',lambda:topics);monkeypatch.setattr(helper,'search_help_guides',held)
++    QTest.mouseClick(next(b for b in guide.findChildren(QPushButton) if b.accessibleName()=='Search all local Help guides'),Qt.LeftButton);search=guide._learning_search_dialog
++    try:
++        QTest.keyClicks(search.query,'Archive');QTest.keyClick(search.query,Qt.Key_Return);wait_for(entered.is_set)
++        QTest.mouseClick(d.export_button,Qt.LeftButton);assert d.archive_path is None
++        release.set();wait_for(lambda:not isValid(search) or not search.isVisible());assert d.archive_path is None
++        QTest.mouseClick(d.export_button,Qt.LeftButton);assert d._known_saved and not any(safe)
++    finally:
++        release.set()
++        if isValid(search):wait_for(lambda:search._task is None)
+--- a/tests/test_bug_reporting.py
++++ b/tests/test_bug_reporting.py
+@@ -964 +964 @@
+-def test_feedback_archive_dialog_defaults_to_all_valid_reports(tmp_path):
++def test_feedback_archive_dialog_defaults_to_all_valid_reports(tmp_path, qt_test_scope):
+@@ -966 +966 @@
+-    from PySide6.QtWidgets import QApplication
++    from PySide6.QtTest import QTest
+@@ -968,2 +968,2 @@
+-
+-    app = QApplication.instance() or QApplication([])
++    from test_learning_focused_help_ui import wait_for
++
+@@ -973,27 +973,21 @@
+-    dialog = FeedbackArchiveDialog(tmp_path / "feedback")
+-    try:
+-        assert dialog.report_list.count() == 1
+-        assert dialog.report_list.item(0).data(Qt.UserRole) == str(
+-            load_bug_report(saved.directory)["report_id"]
+-        )
+-        assert dialog.report_list.item(0).checkState() == Qt.Checked
+-        assert "CollectiGen_Feedback_Archive_" in dialog.destination.text()
+-        assert '"selected_report_count": 1' in dialog.preview.toPlainText()
+-        dialog.destination.setText(str(tmp_path / "archive.zip"))
+-        dialog._export()
+-        assert dialog.archive_path == tmp_path / "archive.zip"
+-        reports, invalid = discover_feedback_reports(tmp_path / "feedback")
+-        assert not invalid
+-        assert reports[0].export_count == 1
+-    finally:
+-        dialog.close()
+-        app.processEvents()
+-
+-    reopened = FeedbackArchiveDialog(tmp_path / "feedback")
+-    try:
+-        assert reopened.report_list.item(0).checkState() == Qt.Unchecked
+-        assert "Previously exported 1 time(s)" in reopened.report_list.item(0).text()
+-        assert not reopened.export_button.isEnabled()
+-    finally:
+-        reopened.close()
+-        app.processEvents()
++    dialog = qt_test_scope.show(FeedbackArchiveDialog(tmp_path / "feedback"))
++    wait_for(lambda: dialog._discovery_loaded and not dialog._report_busy)
++    assert dialog.report_list.count() == 1
++    assert dialog.report_list.item(0).data(Qt.UserRole) == str(
++        load_bug_report(saved.directory)["report_id"]
++    )
++    assert dialog.report_list.item(0).checkState() == Qt.Checked
++    assert "CollectiGen_Feedback_Archive_" in dialog.destination.text()
++    assert '\"selected_report_count\": 1' in dialog.preview.toPlainText()
++    dialog.destination.setText(str(tmp_path / "archive.zip"))
++    QTest.mouseClick(dialog.export_button, Qt.LeftButton)
++    assert dialog.archive_path == tmp_path / "archive.zip"
++    reports, invalid = discover_feedback_reports(tmp_path / "feedback")
++    assert not invalid and reports[0].export_count == 1
++
++    reopened = qt_test_scope.show(FeedbackArchiveDialog(tmp_path / "feedback"))
++    wait_for(lambda: reopened._discovery_loaded and not reopened._report_busy)
++    assert reopened.report_list.item(0).checkState() == Qt.Unchecked
++    assert "Previously exported 1 time(s)" in reopened.report_list.item(0).text()
++    assert not reopened.export_button.isEnabled()
++    QTest.mouseClick(reopened.cancel_button, Qt.LeftButton)

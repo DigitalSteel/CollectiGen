@@ -1,0 +1,1841 @@
+{
+  "schema_version": 1,
+  "journey_id": "recycle-reading-custody",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/recycle_bin_dialog.py": "1865cbd290f80ea133816476eeb2ad776847353d293feee8e7a08f91b276daba",
+    "qt_app/help_content.py": "ee091f9c550e6076b3e023a489390a65a5e345d3e63db4b8e9329eeef5460440",
+    "qt_app/learning_help_search.py": "f503063b5494bfed4aa860c35933d77a1514b7b29c81911a3fcf8836df044ede",
+    "resources/learning/bundled_topics.json": "0117a2e82a17aab96dd82ffe2ffc8c7d4d55ab5182e4d42bb8c1ad0e0f1ce7bf",
+    "tests/test_learning_recycle_guidance_ui.py": "f8c45882042ad1523b784101e9c6b99f0cdc46699acc88e38aa32d37a03ed541",
+    "tests/test_learning_bundled_topics.py": "dc437096cd9f7612b8b69e705c347acd47ed9a59b916913c0f5bbdad711277dc",
+    "tests/test_learning_preparation_impact_guidance_ui.py": "d4bd519ea870104e25bd65671bb9ba75945ba1c3b3c03c327e39cfd0f648ecba",
+    "docs/patches/LRN-01G101A3-reviewed-identity.json": "480b743969a73ea248b1216b195d76af95f6a0657360108fa8d68d7023f1d0da",
+    "core/recycle_bin.py": "4d188f14d4fdd054f98b9a98923e6e0bded503d5bf17134a63dc6f45f6b8a1a0",
+    "core/history_recycle_support.py": "b3a7d5c3dc67c8360e37c05b25506b90536615caec1bce2c67f7594416641856",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/history_workflow.py": "b64c02dea57ba879f02d04cc6e9622f7b5c38f37482f0cbbbc9247acae24a162",
+    "tests/test_recycle_bin_ui.py": "483b515bec3e0fa754f27145f1914740026e9c4cffa156d82bd7287461eecb2e",
+    "tests/test_recycle_history_ui.py": "1a61b00a684dedb7c9152ee96748289ddc956fa5ce0b0bdea441c3836433e171",
+    "tests/test_learning_recycle_purge_receipt_ui.py": "32a8fa5ba14e7e99acfd753fa53500d8dd40a0759eabb8b709f7d43a51a1153c",
+    "tests/test_learning_recycle_task_custody_ui.py": "6732c1a61a01ce4c41e69c5dd26ef1dbd36270821910370a71441be1a58053d1",
+    "tests/test_learning_recycle_intents_ui.py": "8f42d6017f51bf1947c4058dafa5ddd6293ec715f5a8b99df19ffab71b37c162"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/01_empty_entry.png": "699df46e86e71bd5e31be8f1cb7dc560949213bb6570dea6c95c8950e5b0f5ef",
+    ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/02_empty_original.png": "1b057455055ea7a0c65feb0ab7bdcdb95b6ec90249bf483a00d073938d4893af",
+    ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/03_full_guide_00.png": "60b2c8492438b1a0efddd685a73e187f42b887ebed927ed79c085be82173c2b2",
+    ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/03_full_guide_01.png": "97adbca3cd9812ea3c156174e9264a056f9901c2ff561343e7ad59245bb4b0d5",
+    ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/03_full_guide_02.png": "88e983bb69ced38105ebbe89e9979315f6b2072adcef201e722bb1a8713ea790",
+    ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/04_populated_original.png": "a6f7d131d53a190fb4aa9e71ae9bf059420f8454912b90056931604a1676cc9d",
+    ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/05_original_error.png": "4324e2256cbc0426f05fa0f8522aed23036eb6ba95814c563c7aa9c8c84062b7",
+    ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/06_full_original_00.png": "4324e2256cbc0426f05fa0f8522aed23036eb6ba95814c563c7aa9c8c84062b7",
+    ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/06_full_original_01.png": "3ab4031897cfc7ec2784c9a60cc6bf98e99bd5cf634a462e00266d209c7a8c36",
+    ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/01_empty_entry.png": "076fcd607d4815282e209621a9a3d2b5ae26a17e41f1e0f43e9dca7f209d6088",
+    ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/02_empty_original.png": "12e4b9e7b931ad5c010dcb7dff4f26bbdd246fc440b3fefe8c6184b485afc145",
+    ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/03_full_guide_00.png": "bf6e5d82a3e6407a61fbea33397f278726a751a2da55264b719c0ce9712b6055",
+    ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/03_full_guide_01.png": "99490a2f472ed47aefb38a6002d2903426cf5fe54dea3f16f02d228b92a552d5",
+    ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/03_full_guide_02.png": "ea1352e2bc3b0cb035e64a14bf3a66c6a4db038c35cf63497b71fd735a75a598",
+    ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/04_populated_original.png": "5b15ccb1123adf5b2a7b46145c558c20bd54c328c7ea779ca6e5e74916a08387",
+    ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/05_original_error.png": "510d10bcb922c357d2265fa0129600ae593972a2f828fd2af08273d6d13d4d00",
+    ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/06_full_original_00.png": "510d10bcb922c357d2265fa0129600ae593972a2f828fd2af08273d6d13d4d00",
+    ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/06_full_original_01.png": "f9461216315f18e371c555fb15ccceb3f453619e29e7662b28c3eec6597d7865",
+    ".tmp/lrn-full/g101a3/connected-final.xml": "5a85a4f8e7932eb29a2b3466c273c97dbc2e5deef2eb74fd9564a3941c6d0e5f",
+    ".tmp/lrn-full/g101a3/prior-guide.xml": "f0f01e19b543ff8a56d7d92840016b7e70d29d3b91d08e4e9c0be61e6b97d259",
+    ".tmp/lrn-full/g101a3/visible-corrected.xml": "f3a63c51dd01598b697e9ea84e4d0e1d9a833492a949080f8fb671b37e9ba5cb",
+    ".tmp/lrn-full/g101a3/note-readback.xml": "e507e1f3bbdd01277d00d2ac440dff7d5c883cf030e52cb84c0a77eef65785f6",
+    ".tmp/lrn-full/g101a3/empty-actions.xml": "d08b4984123f4c991fa08a230065dcd818c01b1ae1d73e4053a4c89c728a30a2",
+    ".tmp/lrn-full/g101a3/guidance-initial.xml": "a7e7451fcbfe92c4af028a5ae4763c8453856cd8ecd823e531935659a7e491f7",
+    ".tmp/lrn-full/g101a3/result-ledger.json": "245a943405cafe2025d8c909c918fc6f470093c857475b9a5a18cd97533dd478",
+    ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/geometry.jsonl": "8e0b21155df193cccc90e522dc7535f1d3ecf02d4c8e32901b0a6e54886da03c",
+    ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/geometry.jsonl": "92a5722bb717b0906c9fccc0b2fa3066757ba3b85c95e2c40dc92df67349daa8"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Empty/populated source,full exact guide,original diagnostic and Close in light/dark",
+      "capture_pins": {
+        ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/01_empty_entry.png": "699df46e86e71bd5e31be8f1cb7dc560949213bb6570dea6c95c8950e5b0f5ef",
+        ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/02_empty_original.png": "1b057455055ea7a0c65feb0ab7bdcdb95b6ec90249bf483a00d073938d4893af",
+        ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/03_full_guide_00.png": "60b2c8492438b1a0efddd685a73e187f42b887ebed927ed79c085be82173c2b2",
+        ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/03_full_guide_01.png": "97adbca3cd9812ea3c156174e9264a056f9901c2ff561343e7ad59245bb4b0d5",
+        ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/03_full_guide_02.png": "88e983bb69ced38105ebbe89e9979315f6b2072adcef201e722bb1a8713ea790",
+        ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/04_populated_original.png": "a6f7d131d53a190fb4aa9e71ae9bf059420f8454912b90056931604a1676cc9d",
+        ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/05_original_error.png": "4324e2256cbc0426f05fa0f8522aed23036eb6ba95814c563c7aa9c8c84062b7",
+        ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/06_full_original_00.png": "4324e2256cbc0426f05fa0f8522aed23036eb6ba95814c563c7aa9c8c84062b7",
+        ".tmp/lrn-full/g101a3/captures-connected/dark-recycle-guidance/06_full_original_01.png": "3ab4031897cfc7ec2784c9a60cc6bf98e99bd5cf634a462e00266d209c7a8c36",
+        ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/01_empty_entry.png": "076fcd607d4815282e209621a9a3d2b5ae26a17e41f1e0f43e9dca7f209d6088",
+        ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/02_empty_original.png": "12e4b9e7b931ad5c010dcb7dff4f26bbdd246fc440b3fefe8c6184b485afc145",
+        ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/03_full_guide_00.png": "bf6e5d82a3e6407a61fbea33397f278726a751a2da55264b719c0ce9712b6055",
+        ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/03_full_guide_01.png": "99490a2f472ed47aefb38a6002d2903426cf5fe54dea3f16f02d228b92a552d5",
+        ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/03_full_guide_02.png": "ea1352e2bc3b0cb035e64a14bf3a66c6a4db038c35cf63497b71fd735a75a598",
+        ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/04_populated_original.png": "5b15ccb1123adf5b2a7b46145c558c20bd54c328c7ea779ca6e5e74916a08387",
+        ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/05_original_error.png": "510d10bcb922c357d2265fa0129600ae593972a2f828fd2af08273d6d13d4d00",
+        ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/06_full_original_00.png": "510d10bcb922c357d2265fa0129600ae593972a2f828fd2af08273d6d13d4d00",
+        ".tmp/lrn-full/g101a3/captures-connected/light-recycle-guidance/06_full_original_01.png": "f9461216315f18e371c555fb15ccceb3f453619e29e7662b28c3eec6597d7865"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1180x760 dialog/720x720 guide within1080p,light/dark",
+      "answers": {
+        "purpose": "Read recovery guidance and inspect original facts without starting recovery.",
+        "scope": "Isolated synthetic Recycle dialog,empty/populated table and original fake task failure;no actual file operation.",
+        "terms": "Captured task returns,checked item receipts and reported History status explicitly differ;original is not current safety proof.",
+        "next_action": "Choose Help/F1 or Review Original Outcomes;finish/save reading before deliberately choosing again.",
+        "consequences": "Inspection changes only the view;no refresh,preview,operation,callback or signal replay. Notes save only to temporary Learning database.",
+        "progress": "No new worker phase. Inspection disabled during original active task with tooltip. Native drain and real operation timings unqualified.",
+        "completion": "Original return/diagnostic visible;successful synthetic Note read-back exact. Isolated source controls are not actual app-entry or completed recovery evidence.",
+        "recovery": "Read-only original evidence remains accessible on stale source/cleanup hold;unconfirmed tasks remain held. Failed save/display retains evidence/draft.",
+        "primary_action": "Ordinary recovery action stays adjacent to selected items;optional Review Original Outcomes opens expert original details. No live recovery action exercised.",
+        "action_placement": "Existing Recycle table/footer retained;Help in heading. Original evidence uses mature Preparation Impact disclosure pattern beneath current table.",
+        "action_label_outcome": "Review Original Outcomes and read-only heading state original scope;no completed operation inferred from a diagnostic.",
+        "action_reason": "Inspect partial facts and diagnostics without repeating irreversible work or borrowing changed source authority.",
+        "secondary_distinction": "Help and original inspection separate from Restore/route/purge. Empty file actions actually disabled despite prominent Restore text;test verifies enabled state.",
+        "keyboard_scaling": "Focused F1 and visible controls tested;dialog1180x760,guide720x720,light/dark. Native menu/AT/DPI remain B.",
+        "visual_clutter": "One optional inspection control;bounded text panel/page controls appear after request. Full guide and original panel extent inspected;no geometry issues. Actual novice comprehension unqualified."
+      },
+      "first_run_semantics": "No earlier work assumed;empty inspection says no outcomes. A failed original fake task is diagnostic,not recovered/deleted file proof.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual app-entry/native/data/package/drain/AT/DPI/novice behavior remains B;isolated source route is not complete journey acceptance."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "No new worker/executor. Existing task/receipt guards reused and exercised;native timing and drain remain B.",
+  "untested_states": [
+    "B actual app entry/native/package/data/recovery/physical drain/AT/DPI/novice acceptance remains held on source/producer/caller closure and exact separate authority.",
+    "No actual reset,purge,restore,route,orphan audit,Root/Reader,C3A,retainedfixture or Local Only access;no native menu retry.",
+    "Full LRN remains open across other incomplete/held requirements;this source result is not milestone completion."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/component heuristic reviewer",
+    "finding": "A3 bounded source guidance and inspection verified;actual B and full LRN open. Eighteen captures inspected,416distinct cases with honest latest-verdict ledger.",
+    "report_pins": {
+      "docs/LEARNING_RECYCLE_READING_PLAN.json": "58f6c36f7caa8d5e1b3d8573915edc4f4831b540097a355cf3cf5cb074517be5"
+    },
+    "reviewed_pins_sha256": "5d94e3306f6008483d4ca4260aa35371933e1ae7f7b75dd1343121e9cc128b48"
+  },
+  "retained_evidence": {
+    "distinct_cases": 416,
+    "guidance_cases": 25,
+    "affected_A1_A2_cases": 138,
+    "cohort_cases": 252,
+    "prior_guide_transition_cases": 1,
+    "latest_verdicts": {
+      "tests.test_learning_recycle_guidance_ui::test_exact_recycle_article_preserves_prior_objects_and_bindings": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_original_task_inspection_never_repeats_source_work[False-complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_original_task_inspection_never_repeats_source_work[False-failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_original_task_inspection_never_repeats_source_work[False-cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_original_task_inspection_never_repeats_source_work[False-uncaptured]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_original_task_inspection_never_repeats_source_work[True-complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_original_task_inspection_never_repeats_source_work[True-failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_original_task_inspection_never_repeats_source_work[True-cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_original_task_inspection_never_repeats_source_work[True-uncaptured]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_original_purge_receipt_distinguishes_checked_return_from_diagnostic[False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_original_purge_receipt_distinguishes_checked_return_from_diagnostic[True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_partial_checked_records_and_reported_history_stay_separate": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_inspection_abandons_if_reading_changes_context[source]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_inspection_abandons_if_reading_changes_context[evidence]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_inspection_abandons_if_reading_changes_context[new-reading]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_inspection_and_paging_are_bounded_and_do_not_read_files": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_inspection_cannot_reenter_close_or_operation": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_failed_inspection_preserves_evidence_and_close": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_inspection_disabled_until_original_task_settles": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_inspection_display_change_abandons_view_without_losing_return[source]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_inspection_display_change_abandons_view_without_losing_return[reading]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_failed_learning_note_save_requires_fresh_inspection_click": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/note-readback.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_visible_exact_guide_original_evidence_and_return[light]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/visible-corrected.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_visible_exact_guide_original_evidence_and_return[dark]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/visible-corrected.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-refresh_records]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-restore_selected]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-route_selected_ingest]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-route_selected_library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-purge_selected]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-audit_managed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-audit_folder]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-recycle_selected_orphans]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-focus]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-show_all_records]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-record-page]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningLibraryOwner-audit-page]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-refresh_records]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-restore_selected]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-route_selected_ingest]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-route_selected_library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-purge_selected]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-audit_managed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-audit_folder]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-recycle_selected_orphans]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-focus]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-show_all_records]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-record-page]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reading_refusal_precedes_all_entry_effects[collectigenLearningSearchOwner-audit-page]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_change_during_reader_close_abandons_before_record_or_picker[source]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_change_during_reader_close_abandons_before_record_or_picker[selection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_change_during_reader_close_abandons_before_record_or_picker[profiles]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_change_during_reader_close_abandons_before_record_or_picker[picker]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_change_during_reader_close_abandons_before_record_or_picker[consent]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_confirmed_purge_never_dispatches_after_modal_context_change[selection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_confirmed_purge_never_dispatches_after_modal_context_change[profiles]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_confirmed_purge_never_dispatches_after_modal_context_change[source]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_confirmed_purge_never_dispatches_after_modal_context_change[new-reader]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_confirmed_purge_never_dispatches_after_modal_context_change[hidden-reader]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[selection-folder]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[selection-library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[profiles-folder]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[profiles-library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[source-folder]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[source-library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[new-reader-folder]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[new-reader-library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[error-folder]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_picker_return_rechecks_scope_and_preserves_changed_settings[error-library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_unchanged_library_picker_and_audit_scope_have_explicit_single_dispatch": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reentrant_picker_cannot_close_or_start_another_action": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_record_reader_source_change_stops_before_next_record": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_abandoned_filter_timer_never_replays_after_reading": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_native_filter_gesture_is_consumed_and_fresh_input_works": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_focus_and_paging_preserve_exact_controlled_scope": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reader_opened_by_record_load_stops_following_read_and_publication[page]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_reader_opened_by_record_load_stops_following_read_and_publication[validate_root]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_owned_history_return_is_retained_without_foreign_adoption[none]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_owned_history_return_is_retained_without_foreign_adoption[source]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_owned_history_return_is_retained_without_foreign_adoption[profiles]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_owned_history_return_is_retained_without_foreign_adoption[reading]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_owned_history_return_is_retained_without_foreign_adoption[closed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_history_busy_return_can_enable_parent_after_owned_selection_changes": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_history_duplicate_cannot_replay_abandoned_or_completed_adoption": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_history_factory_return_cannot_adopt_changed_parent[source]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_history_factory_return_cannot_adopt_changed_parent[reading]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_history_display_source_change_keeps_original_evidence_and_status": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_existing_confirmation_defaults_stay_cancel[exact]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_existing_confirmation_defaults_stay_cancel[route]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_visible_reading_hold_scope_drift_and_explicit_retry[light]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_intents_ui::test_visible_reading_hold_scope_drift_and_explicit_retry[dark]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_actual_return_and_duplicate_terminal_custody[complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_actual_return_and_duplicate_terminal_custody[failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_actual_return_and_duplicate_terminal_custody[cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_uncaptured_signal_never_invents_result_or_allows_work_replay": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_source_replacement_cannot_adopt_or_cleanup_foreign_owner[state]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_source_replacement_cannot_adopt_or_cleanup_foreign_owner[settings]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_source_replacement_cannot_adopt_or_cleanup_foreign_owner[service]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_source_replacement_cannot_adopt_or_cleanup_foreign_owner[pool]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_original_progress_and_cancel_callbacks_survive_rebinding": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_unknown_pool_start_remains_owned_until_original_terminal": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningLibraryOwner-reject]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningLibraryOwner-accept]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningLibraryOwner-other]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningLibraryOwner-close]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningLibraryOwner-escape]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningSearchOwner-reject]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningSearchOwner-accept]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningSearchOwner-other]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningSearchOwner-close]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reading_refusal_precedes_cancel_and_every_result[collectigenLearningSearchOwner-escape]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_every_result_waits_original_task_and_delivers_once[reject]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_every_result_waits_original_task_and_delivers_once[accept]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_every_result_waits_original_task_and_delivers_once[other]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_every_result_waits_original_task_and_delivers_once[close]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_every_result_waits_original_task_and_delivers_once[escape]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_new_reader_abandons_pending_return_even_if_already_closed[False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_new_reader_abandons_pending_return_even_if_already_closed[True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_terminal_during_reading_retains_result_without_running_callback": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_bookkeeping_failure_never_retries_or_clears_retained_return": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_write_receipts_precede_next_progress_and_survive_terminal[failed-restore]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_write_receipts_precede_next_progress_and_survive_terminal[failed-ingest]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_write_receipts_precede_next_progress_and_survive_terminal[failed-library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_write_receipts_precede_next_progress_and_survive_terminal[failed-orphan]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_write_receipts_precede_next_progress_and_survive_terminal[cancelled-restore]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_write_receipts_precede_next_progress_and_survive_terminal[cancelled-ingest]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_write_receipts_precede_next_progress_and_survive_terminal[cancelled-library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_write_receipts_precede_next_progress_and_survive_terminal[cancelled-orphan]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_invalid_item_return_stops_remaining_batch_and_retains_raw": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_reentrant_reader_close_cannot_start_new_operation_or_return": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_source_change_during_admission_finishes_original_without_dispatch": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_old_terminal_cleanup_does_not_clear_legitimate_followup_task": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_partial_record_snapshot_is_independent_of_original_mutation": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_queued_core_method_cannot_be_rebound[restore]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_queued_core_method_cannot_be_rebound[ingest]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_queued_core_method_cannot_be_rebound[library]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_queued_core_method_cannot_be_rebound[orphan]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_terminal_inside_reading_settlement_never_replays_completion": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_owner_cancel_notification_failure_still_stops_original_task_once": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_visible_partial_return_and_uncertain_launch[light]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_task_custody_ui::test_visible_partial_return_and_uncertain_launch[dark]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_actual_return_precedes_progress_and_projection_and_survives_mutation": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_post_return_progress_error_retains_receipt_and_holds_further_delete[failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_post_return_progress_error_retains_receipt_and_holds_further_delete[cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_invalid_returns_are_retained_without_false_acknowledgement[wrong-type]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_invalid_returns_are_retained_without_false_acknowledgement[list]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_invalid_returns_are_retained_without_false_acknowledgement[partial]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_invalid_returns_are_retained_without_false_acknowledgement[foreign]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_invalid_returns_are_retained_without_false_acknowledgement[status]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_invalid_returns_are_retained_without_false_acknowledgement[operation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_invalid_returns_are_retained_without_false_acknowledgement[mixed-operation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_captured_original_service_cannot_be_redirected_before_work": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_admission_callback_cannot_replace_the_original_apply_method": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_error_without_return_does_not_infer_any_deleted_item[before-progress]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_error_without_return_does_not_infer_any_deleted_item[service]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_forged_completion_cannot_manufacture_receipt_or_allow_later_replay": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_following_display_failure_keeps_checked_receipt": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_old_completion_cannot_clear_a_different_owned_task": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_old_receipt_does_not_replace_a_later_nonpurge_failure": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_permanent_delete_menu_matches_receipt_hold[False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_permanent_delete_menu_matches_receipt_hold[True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_visible_retained_fake_receipt_after_progress_failure[light]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_recycle_purge_receipt_ui::test_visible_retained_fake_receipt_after_progress_failure[dark]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_cohort_covers_subjects_kinds_and_observed_help_contexts": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_authorship_license_review_and_execution_limits_are_honest": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_library_help_and_public_guide_are_one_versioned_body": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_every_source_reference_resolves_to_an_explicit_repository_section": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>0]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>1]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>2]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>3]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>4]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>5]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>6]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:ai-baseline-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:automation-legacy-values]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:automation-rule-authoring]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:caption-quality-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:category-details]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:character-source]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:components]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:description-ignores]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:fast-storage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:generation-setup-authoring]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:generation-setup-from-image]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:generation-setup-from-owner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:library-profile]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:library-scope]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:preferred-descriptions]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:prompt-presets]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:training-collections]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.save-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.load-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.Inner.save-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Other.save-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.missing-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Missing.save-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[save-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Imported-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Pretend-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.save()-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[PRESETS-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[ANNOTATED-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[CHAIN_A-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[CHAIN_B-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[Owner.PRESETS-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[Owner.Inner.PRESETS-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[Other.PRESETS-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[Owner.MISSING-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[MISSING-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[DECLARED_ONLY-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[IMPORTED-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[ALIAS-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[COMMENT_ONLY-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[STRING_ONLY-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[DUPLICATE-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[REBOUND-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[TUPLE_A-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[Owner.ATTRIBUTE-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[Owner.method.LOCAL-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[Owner.PRESETS.value-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[lowercase-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[PRESETS()-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[Owner..PRESETS-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_source_constants_require_unambiguous_lexical_declaration[PRESETS.missing-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[relocate-date-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[relocate-date-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[relocate-date-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[paragraph-location-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[paragraph-location-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[paragraph-location-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[unknown-location-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[unknown-location-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_cannot_relocate_or_waive_date[unknown-location-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[source-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[source-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[source-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[as_of-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[as_of-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[as_of-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[applicability-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[applicability-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[applicability-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[author-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[author-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[author-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[reviewer-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[reviewer-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[reviewer-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[review_state-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[review_state-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[review_state-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[license-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[license-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_heading_dated_forms_reject_metadata_drift[license-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[First,Second-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[First, Second.save-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[First,PRESETS-True]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[First,Missing-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[First,First.save-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[First,Imported-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[First,-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[,Second-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_grouped_source_reference_requires_every_exact_owner[-False]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[EXIF-learning:metadata]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[data leakage-learning:datasets]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[caption example-learning:plain-language-descriptions]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[prompt versus caption-learning:prompts-vs-captions]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[VRAM-learning:performance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[deprecated-learning:support-levels]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[original-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[original-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[original-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[date-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[date-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[date-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[native-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[native-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[native-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[package-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[package-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[package-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[qualification-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[qualification-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[qualification-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[authority-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[authority-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[authority-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[placement-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[placement-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundaries_reject_missing_or_relocated_limits[placement-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[source-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[source-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[source-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[as_of-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[as_of-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[as_of-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[applicability-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[applicability-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[applicability-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[author-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[author-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[author-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[reviewer-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[reviewer-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[reviewer-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[review_state-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[review_state-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[review_state-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[license-learning:training-validation]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[license-learning:training-anima]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_boundary_metadata_drift_requires_review[license-learning:training-retained-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_training_source_sections_preserve_all_prior_instructions_and_other_articles": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_identity_matches_reviewed_snapshot": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_current_identity_snapshot_preserves_historical_review": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_snapshot_detects_synthetic_drift[revision]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_snapshot_detects_synthetic_drift[dropped-topic]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_snapshot_detects_synthetic_drift[added-topic]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_snapshot_detects_synthetic_drift[duplicate-topic]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_snapshot_detects_synthetic_drift[renamed-topic]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_snapshot_detects_synthetic_drift[missing-context]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_snapshot_detects_synthetic_drift[added-context]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_shipped_snapshot_detects_synthetic_drift[retargeted-context]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:conflict-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:external-evidence-import]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:folder-locations]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:gallery-duplicate-options]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:generation-alternatives]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:generation-mask]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:generation-request]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:generation-setup-export]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:generation-setup-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:image-finishing]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[date-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:conflict-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:external-evidence-import]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:folder-locations]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:gallery-duplicate-options]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:generation-alternatives]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:generation-mask]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:generation-request]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:generation-setup-export]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:generation-setup-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:image-finishing]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[qualification-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:conflict-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:external-evidence-import]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:folder-locations]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:gallery-duplicate-options]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:generation-alternatives]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:generation-mask]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:generation-request]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:generation-setup-export]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:generation-setup-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:image-finishing]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[native-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:conflict-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:external-evidence-import]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:folder-locations]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:gallery-duplicate-options]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:generation-alternatives]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:generation-mask]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:generation-request]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:generation-setup-export]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:generation-setup-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:image-finishing]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[package-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:conflict-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:external-evidence-import]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:folder-locations]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:gallery-duplicate-options]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:generation-alternatives]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:generation-mask]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:generation-request]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:generation-setup-export]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:generation-setup-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:image-finishing]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[authority-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:conflict-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:external-evidence-import]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:folder-locations]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:gallery-duplicate-options]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:generation-alternatives]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:generation-mask]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:generation-request]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:generation-setup-export]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:generation-setup-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:image-finishing]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[placement-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:conflict-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:external-evidence-import]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:folder-locations]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:gallery-duplicate-options]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:generation-alternatives]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:generation-mask]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:generation-request]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:generation-setup-export]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:generation-setup-review]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:image-finishing]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:model-companion-resources]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:model-usage]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_bundled_topics::test_reviewed_source_boundary_forms_reject_lost_limits[metadata-learning:model-workflow-guidance]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/connected-final.xml"
+      },
+      "tests.test_learning_preparation_impact_guidance_ui::test_exact_impact_guide_preserves_all_prior_topics_and_bindings": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/prior-guide.xml"
+      },
+      "tests.test_learning_recycle_guidance_ui::test_empty_recycle_source_disables_file_actions": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g101a3/empty-actions.xml"
+      }
+    },
+    "reuse": "Combined414cases:412pass,2visual sequencing failures. Only those2rerun after moving selection before deliberate failure;source did not change. Note-readback assertion and empty-action enabled-state check run individually. No full-suite/native/menu retry.",
+    "failures": "guidance-initial.xml:2literal wording mismatches corrected in test expectations. connected-final.xml:2tests attempted a new selection after deliberate failed task;runtime correctly kept tabs held. Corrected fixture sequence retains and asserts hold;no production unblocking. All failed logs/XML retained."
+  },
+  "change_to_check_map": "G101A3 exact Help/F1/offline article;read-only original retained task/purge/History evidence projection and visible-control source workflow including independent synthetic note Save/refusal/return. Single primary. Reuse ContextHelpButton,SECTION_HELP,LEARNING_CONTEXT_TOPICS,stock Learning Library and PreparationImpactDialog original-evidence presentation pattern. No new executor,storage or mutation authority. Preserve A1/A2 task/receipt/intent behavior and all prior114 topic objects/107bindings. Additive article requires central corpus identity and direct prior-guide historical check only;new UI+affected A1/A2 checks,focused light/dark states;no broad suite,actual reset,purge/restore/route/orphan/audit/native menu/Root/Reader/C3A/retainedfixtures/LocalOnly. B actual/native/package/drain/AT/DPI/novice stays held.",
+  "post_evaluation": {
+    "result": "25new guidance cases+138A1/A2+252cohort+1prior-guide=416distinct passing cases;18inspected connected light/dark frame files.",
+    "met": [
+      "Exact Help/F1 and offline article learning:recycle-recovery share one guide;all114prior topic objects/107bindings exact. Cohort99 has115topics/108bindings.",
+      "Read-only original task diagnostics,checked per-item records,purge receipts and reported History snapshots;captured/checked/malformed/uncaptured distinguished. Fifty evidence entries per page,plain text,no links/no operation replay.",
+      "Refused/failed note save and new/stale reading abandon original view intent. Successful synthetic Learning Note read-back is exact;closing reading never replays old inspection. Original stale-source inspection remains available without refreshing it.",
+      "Original task active disables inspection with an explanatory tooltip. Unknown cleanup remains held. New source/reader during display hides abandoned inspection and retains original outcomes. Reentrant Close and operation requests cannot dispatch.",
+      "Visible controls cover Help/F1,Library,empty/populated table selection,inspection,paging and Close in isolated synthetic dialog. Deliberate fake task completion remains component evidence;actual app entry and operation not claimed."
+    ],
+    "visual": "18frames inspected,1180x760 dialog/720x720 full guide,both themes. Full original text and full guide scroll extent inspected. Reuses mature Preparation Impact original-evidence disclosure and existing Recycle table/footer;one optional inspection control,no new transaction home. No geometry issues. Disabled Restore appeared visually prominent in empty frame;enabled-state test confirms all file actions disabled,reviewed/no production defect.",
+    "remaining": [
+      "B actual app entry/native/package/data/recovery/physical drain/AT/DPI/novice acceptance remains held on source/producer/caller closure and exact separate authority.",
+      "No actual reset,purge,restore,route,orphan audit,Root/Reader,C3A,retainedfixture or Local Only access;no native menu retry.",
+      "Full LRN remains open across other incomplete/held requirements;this source result is not milestone completion."
+    ],
+    "product_fit": "Recovery users can read exact offline guidance and inspect original facts without repeating risky work;stock Help,Learning Notes,services and task custody preserve consent and recovery authority."
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g101a3/execution.json": "4dc6f926323ea6d2c78be0d3aef578e083c093c1149762099add3ac983c67fb1"
+  },
+  "capture_source_pins": {
+    "qt_app/recycle_bin_dialog.py": "433094cbec22c67217ceb8f959a84f633da1123455075343035a5845ef531080",
+    "tests/test_learning_recycle_task_custody_ui.py": "36301ef6848c233becfc68b00da257625376b26c6a910860382c65b2b0029d65"
+  },
+  "capture_reuse": "Final two partial-return frames retained. Only cancellation-notification failure handling changed afterward;frame-producing layout and partial-return paths unchanged. Affected cancellation branches checked separately;no repeat capture/native/menu trial.",
+  "final_checks": {
+    "result": "A3 bounded source complete;416distinct cases,18inspectedframes. Full LRN open.",
+    "runtime_proof": "All previous Recycle methods AST exact except three additive evidence-control synchronization calls;constructor adds stock contextual Help and read-only evidence UI. Core/workers/History/A1/A2 tests byte-identical.",
+    "content_proof": "115topics/108bindings,cohort99;all114prior topic objects/107bindings exact. One prior guide historical test now owns its own article;central snapshot owns current cohort.",
+    "verification": "25guidance+138A1/A2+252cohort+1priorguide latest cases pass. Mixed initial XML retained;only two failed visual sequence cases rerun after harness correction. Note read-back and empty-action branch checked individually. No arbitrary full-suite cycle.",
+    "docs": "Targeted audit passed;680map diagnostics inherited unchanged. Other journey diagnostics unchanged. Owned journey has intentional visible_controls_only=false and partial review:prepared tasks are component evidence;no claimed app-entry/native completion.",
+    "product_fit": "Exact offline recovery guidance and retained original evidence inspection reuse stock Help,Learning Notes and existing operation authority;no new executor or mutation path.",
+    "limits": "G101B actual app-entry/native/package/data/recovery/physical drain/AT/DPI/novice held. C3A/fixtures untouched;no actual reset,purge/restore/route/orphan/audit/Root/Reader/LocalOnly/native menu retry. No build/deploy/export/push/version/release/CI.",
+    "next": "Inspect canonical unfinished LRN source queue beyond held G101B;reuse valid evidence,do not reopen blocked C3A."
+  }
+}

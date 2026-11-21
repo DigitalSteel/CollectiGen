@@ -1,0 +1,60 @@
+{
+  "source": {
+    "parent": "e26b099695c5bd24ecdd1bafd8db3b2255df2238",
+    "source_count": 1023,
+    "inventory_sha256": "e333718c3666cc6d76b3b7bd9a798fabf299082f2ba19ba85b34fc2c9857eb31",
+    "changed_export_paths": [
+      "core/encyclopedia_connection.py",
+      "docs/COMPONENT_INSTALLED_REFERENCES.md",
+      "docs/COMPONENT_STAGE_IDENTITY_RECOVERY.md",
+      "docs/READER_SELECTION_IDENTITY.md",
+      "tests/test_encyclopedia_connection.py",
+      "tools/component-source-manifest.json"
+    ],
+    "full_inventory_verified": true,
+    "recovery": "scoped source revert and exact parent/preimages; no user Data restore",
+    "no_profile_installer_native_actual_network_or_key_activation": true,
+    "schema2_artifact_acquire": "unconditionally held before metadata refresh/cache/artifact activity"
+  },
+  "focused_exported_cases": 280,
+  "new_selection_cases": 36,
+  "executing_origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b3i2b1-20261026-1847\\public-export\\core\\encyclopedia_connection.py",
+  "executing_sha256": "c81814063acd602b82f32e43f6c5016d4c3b038412444fcc72214b7c7cb62a39",
+  "frozen_subset_stale_pins": [
+    "core/component_acquisition.py",
+    "core/component_release_identity.py",
+    "core/component_release_transport.py",
+    "core/encyclopedia_connection.py",
+    "release_contract.py",
+    "suite_core/discovery/component_release_signature.py",
+    "suite_core/discovery/component_staging.py",
+    "suite_core/discovery/github_component_releases.py"
+  ],
+  "self_review": "Selection2 has exact schema/types/numeric/maturity/digests and bounded local paths; inventory preserves explicit expected identity but cannot authenticate stage. Existing canonical settings writer/stale guard reused. Unknown legacy selection corrections refuse promotion; known new identity fields retire only on explicit schema1 selection save. Original legacy unknown fields/top-level settings preserved. New helper context held to avoid silent identity loss; host/acquisition/staging untouched.",
+  "overlap": "103-case source run overlaps final exported cases; not added.",
+  "scope": "B1 persistence complete only; parent B and dependent B2 original host/snapshot/notification/publication/Manager context integration remain incomplete. Manager bootstrap strict five-field context is the concrete B2 conditional consumer mismatch.",
+  "no_native_or_visual_claim": true,
+  "commit": "449bb10611bdc1633dc5dc1733f1d7c4fd4b91e4",
+  "branch": "codex/reader-selection-identity-20261026",
+  "pushed_sha_verified": true,
+  "reverse_source_patch_check": true,
+  "public_diff_sha256": "12f54516b4d64e03a2c642f5730bc6a5771d6298c80dc4cf8fa71623b3d5d95b",
+  "ci": {
+    "commit": "449bb10611bdc1633dc5dc1733f1d7c4fd4b91e4",
+    "status": {
+      "state": "pending",
+      "total_count": 0,
+      "statuses": []
+    },
+    "checks": {
+      "total_count": 0,
+      "runs": []
+    },
+    "actions": {
+      "total_count": 0,
+      "runs": []
+    },
+    "interpretation": "No configured check/status/action entries is no CI execution, not a CI pass."
+  },
+  "private_sources": "unchanged; implementation isolated in qualified public source"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "TRN-01C1",
+  "component": "collectigen.media-organizer",
+  "base_commit": "90bb847d2ec17193b0eb6f36a67667935ec66656",
+  "source_commit": "bbfa1c91f7d793356b5bc062e0d00dfa8a5724b9",
+  "source_branch": "codex/organizer-train-draft-guidance",
+  "export_privacy_findings": 0,
+  "source_checks_passed": 5,
+  "capture_sha256": "536ccc4ccea72c1df8126d260fe388ecbd2f0d07a7bca65138a620b416daa0da",
+  "checks": [
+    "Picker exposes Train wording and requires a selected draft",
+    "Export dialog uses the real Manager to Train route",
+    "Cancel and destination collision preserved originals",
+    "Exact transfer reopened against Train 0.2 archive imports and matched the saved fingerprint",
+    "Offscreen completion capture readable",
+    "GitHub branch readback matched"
+  ],
+  "transfer_sha256": "db01b2a785f864e05c4fe6152b2ff5a6995310b4854fada3878bdae8f72c0a04",
+  "draft_fingerprint": "d3b5854a54f6f93d5302e3060485fd95ca473dc1186f579cde3a47114f2646de",
+  "train_archive_sha256": "44b080e6211803a56486451f51f5e55de943968ab0049dd6a2df910b60dcb43b",
+  "ci": {
+    "check_runs": 0,
+    "statuses": 0,
+    "workflow_runs": 0
+  },
+  "first_attempt": "Pytest discovered the parent checkout. Restricting discovery to the isolated public checkout corrected the imports.",
+  "product_delivery": "Source review branch. No installed or signed delivery.",
+  "remaining": "Integrate this wording-only commit with the existing Organizer release owner, qualify a signed Organizer update and rollback, and verify the visible export and exact Train review on installed Windows.",
+  "selection": {
+    "LRN-01G103G1": "Train awaits approval for the exact candidate signature.",
+    "TRN-01C1": "Public-source patch can be verified in isolation while preserving the shared Organizer UI owner.",
+    "QAHAR-04": "Exact provider and model admission remains pending."
+  }
+}

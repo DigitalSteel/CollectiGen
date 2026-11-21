@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "SUITE-12D13",
+  "bug": "BUG-354",
+  "source": "570ed7e62c867c27a9dcc24a18062a45766d3fcc",
+  "source_pushed": true,
+  "source_checks": {
+    "passed": 82,
+    "failed": 0,
+    "junit": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-reason-20261117\\TERMINAL_IMAGE_RACE_CHECKS.xml",
+      "sha256": "4025ac93e1950882e9bdda0848bb01f0c8dc50f99401ad166c7bd39ac710d88f"
+    }
+  },
+  "discriminator": {
+    "candidate_sha256": "4fc1494a8b03868f60bfdc95968323e0d39d056cfc7e9047e026b4dcec18e7d3",
+    "actual_capture": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-reason-20261117\\native-health\\uia-016.png",
+      "sha256": "91297f5aa044c9b08ddcc04c02c776485d2f9f035366ea1609f5329f2a465ebe"
+    },
+    "diagnostics": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-reason-20261117\\qualification-host\\Suite\\Data\\Manager\\logs\\diagnostics-manager.jsonl",
+      "sha256": "3ed0a59efe6780250aa08f9a34f2c7d6ef7a3e50e642ac3753a88b07fbbcdfcd"
+    },
+    "error": "native_image_query_failed",
+    "phase": "peer",
+    "local_drain": true,
+    "exit_code": 0,
+    "controller_failure": "UIA omitted Details text; actual capture inspected without repeating app actions",
+    "settlement": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-health-reason-20261117\\HEALTH_FAILED_CAMPAIGN_SETTLEMENT.json",
+      "sha256": "f7570482e2b9e3c7180576a62f3f5289f2bfaee0ea852430a54079345ee927ee"
+    }
+  },
+  "reuse": "Existing awaiting-native-drain; confirmed original exited child after ACK, intact I/O and fresh Root/registration check. No lease release, health override or Reader change.",
+  "remote": {
+    "sha": "570ed7e62c867c27a9dcc24a18062a45766d3fcc",
+    "parent": "44b77d6943195d0bedbe4a0f6385dd30e6c5a416",
+    "files": [
+      {
+        "path": "suite_core/workflow_modules/owner_route.py",
+        "git_blob": "3a57b459ccd32623db816e4d02c45c8770014779"
+      },
+      {
+        "path": "tests/test_workflow_owner_route.py",
+        "git_blob": "b8a1f220bb867d2cdded03e6d2de1a7b4aeec216"
+      },
+      {
+        "path": "tools/manager_build/source-manifest.json",
+        "git_blob": "a4fa596fc2e17337ee4320ca8480349e6ea2c044"
+      }
+    ],
+    "anonymous_git_blob_readback": true,
+    "check_runs": 0,
+    "workflow_runs": 0,
+    "ci_interpretation": "Absence of configured CI is not a passing CI claim."
+  },
+  "export": {
+    "allowlisted": 1252,
+    "inventoried": 1255,
+    "manager_sources": 912
+  },
+  "modules_rebuilt": false,
+  "new_native_health_accepted": false,
+  "published": false,
+  "delivered": false,
+  "next": "Build exact new Manager host; serial original install/Open/Close/native-health check. Preserve unchanged module preparation/recovery evidence, then qualified public HTTPS delivery."
+}

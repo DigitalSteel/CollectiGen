@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "journey_id": "projection-batch-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "qt_app/dataset_page.py": "2b9b1a35f1e20feda4b1865275fe5b8e75d3690d5f179408147279eb839bc927",
+    "qt_app/help_content.py": "28b97dead6bc1419104e773cbcf3464051cf3ba5d79e7573ae2f4c18e4411a31",
+    "qt_app/learning_help_search.py": "6922401bedbedb396ab42c342d49c214aa5c51348d8e3a6af42a73d2c19ea3f5",
+    "resources/learning/bundled_topics.json": "fc8d3c146dfc24030a89f7c6103a9a2d12b1356863b2b5151161f1019f047787",
+    "tests/test_learning_library.py": "1839da1ff901d31f95be6f8b330b0f052479c55c6e0d024e777d012fcf5b37c9",
+    "tests/test_learning_feedback_report_ui.py": "6793e3886413052afedd8579f9c46af3d47c704cf506e8126f96dd227a87b631",
+    "tests/test_learning_feedback_archive_ui.py": "e2413d77a0b7b3b18dfd8321df36e56511c53a026cbe6560e6f9d6d1e73bcf68",
+    "tests/test_learning_component_management_ui.py": "63666298df3fac7e98f7934ef2a4b8c4fa882d85f4408a9c1a9d1676ad2be0f7",
+    "tests/test_learning_category_base_discovery_ui.py": "413443d3013ec6f84c755eeabf8283fd87bd3386c4b688848a6a352a79cf1b69",
+    "tests/test_learning_character_tag_links_ui.py": "da7164c156b98ecd26d1d2dde833696cdac9e3cc7e87b9c3b5316fade362454f",
+    "tests/test_learning_command_search_ui.py": "bdb0fbd44b3edd7ea055cb2efefc27bdf00343905a0cac61d37dd84acb7843b0",
+    "tests/test_learning_collections_ui.py": "61f318f3eb6f3b0e866fab80a61f0861313e4a0abd77de2ce06a59cbd8e6e7b7",
+    "tests/test_learning_conflict_review_ui.py": "1d4ebc1b1d00f16b0827351376767c5c75716c4cc460e13c375efb6ef32e664a",
+    "tests/test_learning_conflict_authoring_ui.py": "e1791f991786abe28cae3c71fc460df845a719c2c8255d00b067b6fa96d101ea",
+    "tests/test_learning_remembered_exceptions_ui.py": "c87cac4bab1c61c330fd3bfe473b18720d76e2cc948ac03da6828209d9aa73fe",
+    "tests/test_learning_image_tag_maintenance_ui.py": "d12c0fa90bc4d86f614fa2ed857e3661d3c447d6fb1218ba2f55c565e9b4120a",
+    "tests/test_learning_training_txt_profile_ui.py": "8d0ec7b9cb5028ad9424d642f89a673808948abfe2523b9f20a7f1bb14d2f595",
+    "tests/test_learning_projection_batch_ui.py": "16da84a0cb3154bbd2acd27599909878e3465631f928b8e25fcabc6951286b11",
+    "core/image_knowledge_reconciliation.py": "f89b5546b4df2dc5cb75d8ffee4df2df35b249b0edf4483c9ea89a6cb18b75e8",
+    "core/metadata_sync.py": "c6825aec34f560249d87626ee27414b7793ac3c74c7c4e990edf203e23067b55",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "tests/test_tag_order_workspace.py": "98a7c9a60552f545c8d3b32cfddd67fa7821058f0ca3d8c07107ab958dbfad78",
+    "tests/test_automation_ownership.py": "23660526fe48679e268a5fc46d4835c6a04af4f0545a9a2bcaca83bfb6481f47",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    ".tmp/lrn-full/g38a/capture.py": "b21ca5b416970a8845ffc67aee6b9e8500ae3c8d7d66927f8e3dcfc7938efa16"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G38A-integration.patch": "3f222a97c0421f72d81c4b3957357082bcf3eb591aa9fd168a35dcdb57feb50d"
+  },
+  "states": [
+    {
+      "name": "dark-projection-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g38a/visual03/captures/dark-projection-guide/01_target_review.png": "d520cbe7e55962e59249a32490e392e88419fa802ca764b2fa41e692a6296a7b",
+        ".tmp/lrn-full/g38a/visual03/captures/dark-projection-guide/02_exact_sync_guide.png": "6532abcc43db3d9c3abf9d1eb7963482c5738df12e2e9636a1d2d68acec385a2",
+        ".tmp/lrn-full/g38a/visual03/captures/dark-projection-guide/03_find_result_boundary.png": "d7030175923e2e4ca56d8a589e3f17517a0797b558c6f8b34ee6c9f10a417016",
+        ".tmp/lrn-full/g38a/visual03/captures/dark-projection-guide/04_same_targets_returned.png": "d520cbe7e55962e59249a32490e392e88419fa802ca764b2fa41e692a6296a7b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review outward confirmed-data projections and choose TXT/embedded Metadata targets before synchronization.",
+        "terms": "Guide defines confirmed Image Knowledge,derived TXT,Metadata,Current,Not inspected,Unavailable and recovery boundaries.",
+        "next_action": "Review image differences and available targets;Sync returns explicit target choices;actual saved work belongs to the next workflow.",
+        "consequences": "No import/confirmation/model run;note saves separate;no whole-batch rollback guarantee.",
+        "progress": "Delayed Help search shows scope,elapsed1s and moving unknown-total activity;result waits for physical cancellation.",
+        "completion": "Only explicit Sync returns checked targets;reading completion never replays a result. No writer/save completion claimed.",
+        "recovery": "Finish/save or cancel reading then retry deliberately. Qualified inline recovery wording;actual backups/history recovery unexecuted.",
+        "primary_action": "Sync Selected Targets has canonical primary property;Save Note when reading dirty;Cancel Search during delay.",
+        "action_placement": "Existing fixed QDialogButtonBox footer and platform roles retained.",
+        "action_label_outcome": "Sync Selected Targets matches explicit target choice;guide distinguishes result from saved synchronization.",
+        "action_reason": "Check scope and per-image differences before later caller/history/write authority.",
+        "secondary_distinction": "Help,Feedback and Cancel stay secondary. Existing target controls remain editable while reading refuses result.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,Escape and deliberate visible checkbox indicator clicks. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview tree/counts/target controls retained with one Help;no new option pile. Light indicator contrast remains shared-theme limitation."
+      },
+      "first_run_semantics": "Actual detached source dialog with generated DTOs/fake receiver;real exact guide and temporary Learning. No actual Dataset/writer entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual Dataset entry,writes/history/native admission,saved reopen/interrupted recovery,global Close,package/private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain unverified."
+      ]
+    },
+    {
+      "name": "dark-projection-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g38a/visual03/captures/dark-projection-note/01_unsaved_reading_note.png": "fdc5b0f133960d0f237c7f79ef85fbcedc371af2cfd588e66831c4d0e94d7e10",
+        ".tmp/lrn-full/g38a/visual03/captures/dark-projection-note/02_deliberate_sync_choice_ready.png": "e5bad63ccff1201d905862ff68f8dc27591bd015f11dcf538ae58ee44f6e3229"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review outward confirmed-data projections and choose TXT/embedded Metadata targets before synchronization.",
+        "terms": "Guide defines confirmed Image Knowledge,derived TXT,Metadata,Current,Not inspected,Unavailable and recovery boundaries.",
+        "next_action": "Review image differences and available targets;Sync returns explicit target choices;actual saved work belongs to the next workflow.",
+        "consequences": "No import/confirmation/model run;note saves separate;no whole-batch rollback guarantee.",
+        "progress": "Delayed Help search shows scope,elapsed1s and moving unknown-total activity;result waits for physical cancellation.",
+        "completion": "Only explicit Sync returns checked targets;reading completion never replays a result. No writer/save completion claimed.",
+        "recovery": "Finish/save or cancel reading then retry deliberately. Qualified inline recovery wording;actual backups/history recovery unexecuted.",
+        "primary_action": "Sync Selected Targets has canonical primary property;Save Note when reading dirty;Cancel Search during delay.",
+        "action_placement": "Existing fixed QDialogButtonBox footer and platform roles retained.",
+        "action_label_outcome": "Sync Selected Targets matches explicit target choice;guide distinguishes result from saved synchronization.",
+        "action_reason": "Check scope and per-image differences before later caller/history/write authority.",
+        "secondary_distinction": "Help,Feedback and Cancel stay secondary. Existing target controls remain editable while reading refuses result.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,Escape and deliberate visible checkbox indicator clicks. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview tree/counts/target controls retained with one Help;no new option pile. Light indicator contrast remains shared-theme limitation."
+      },
+      "first_run_semantics": "Actual detached source dialog with generated DTOs/fake receiver;real exact guide and temporary Learning. No actual Dataset/writer entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual Dataset entry,writes/history/native admission,saved reopen/interrupted recovery,global Close,package/private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain unverified."
+      ]
+    },
+    {
+      "name": "dark-projection-states",
+      "capture_pins": {
+        ".tmp/lrn-full/g38a/visual03/captures/dark-projection-states/01_unavailable_and_not_inspected.png": "9166c471b66a132a0b092e5256fcf70051439af950d141c1cc9eb1d4c6d61dfe"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review outward confirmed-data projections and choose TXT/embedded Metadata targets before synchronization.",
+        "terms": "Guide defines confirmed Image Knowledge,derived TXT,Metadata,Current,Not inspected,Unavailable and recovery boundaries.",
+        "next_action": "Review image differences and available targets;Sync returns explicit target choices;actual saved work belongs to the next workflow.",
+        "consequences": "No import/confirmation/model run;note saves separate;no whole-batch rollback guarantee.",
+        "progress": "Delayed Help search shows scope,elapsed1s and moving unknown-total activity;result waits for physical cancellation.",
+        "completion": "Only explicit Sync returns checked targets;reading completion never replays a result. No writer/save completion claimed.",
+        "recovery": "Finish/save or cancel reading then retry deliberately. Qualified inline recovery wording;actual backups/history recovery unexecuted.",
+        "primary_action": "Sync Selected Targets has canonical primary property;Save Note when reading dirty;Cancel Search during delay.",
+        "action_placement": "Existing fixed QDialogButtonBox footer and platform roles retained.",
+        "action_label_outcome": "Sync Selected Targets matches explicit target choice;guide distinguishes result from saved synchronization.",
+        "action_reason": "Check scope and per-image differences before later caller/history/write authority.",
+        "secondary_distinction": "Help,Feedback and Cancel stay secondary. Existing target controls remain editable while reading refuses result.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,Escape and deliberate visible checkbox indicator clicks. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview tree/counts/target controls retained with one Help;no new option pile. Light indicator contrast remains shared-theme limitation."
+      },
+      "first_run_semantics": "Actual detached source dialog with generated DTOs/fake receiver;real exact guide and temporary Learning. No actual Dataset/writer entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual Dataset entry,writes/history/native admission,saved reopen/interrupted recovery,global Close,package/private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain unverified."
+      ]
+    },
+    {
+      "name": "dark-projection-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g38a/visual03/captures/dark-projection-search/01_delayed_search.png": "e31926c3287f1d1b96e4839831f179976d02822eb0386825f742a5ee1fda35d3",
+        ".tmp/lrn-full/g38a/visual03/captures/dark-projection-search/02_no_sync_replay.png": "75896cc0426d64f05d8b90b85e609d6db5a23bf8c5e331b6d231ef467537d074"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review outward confirmed-data projections and choose TXT/embedded Metadata targets before synchronization.",
+        "terms": "Guide defines confirmed Image Knowledge,derived TXT,Metadata,Current,Not inspected,Unavailable and recovery boundaries.",
+        "next_action": "Review image differences and available targets;Sync returns explicit target choices;actual saved work belongs to the next workflow.",
+        "consequences": "No import/confirmation/model run;note saves separate;no whole-batch rollback guarantee.",
+        "progress": "Delayed Help search shows scope,elapsed1s and moving unknown-total activity;result waits for physical cancellation.",
+        "completion": "Only explicit Sync returns checked targets;reading completion never replays a result. No writer/save completion claimed.",
+        "recovery": "Finish/save or cancel reading then retry deliberately. Qualified inline recovery wording;actual backups/history recovery unexecuted.",
+        "primary_action": "Sync Selected Targets has canonical primary property;Save Note when reading dirty;Cancel Search during delay.",
+        "action_placement": "Existing fixed QDialogButtonBox footer and platform roles retained.",
+        "action_label_outcome": "Sync Selected Targets matches explicit target choice;guide distinguishes result from saved synchronization.",
+        "action_reason": "Check scope and per-image differences before later caller/history/write authority.",
+        "secondary_distinction": "Help,Feedback and Cancel stay secondary. Existing target controls remain editable while reading refuses result.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,Escape and deliberate visible checkbox indicator clicks. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview tree/counts/target controls retained with one Help;no new option pile. Light indicator contrast remains shared-theme limitation."
+      },
+      "first_run_semantics": "Actual detached source dialog with generated DTOs/fake receiver;real exact guide and temporary Learning. No actual Dataset/writer entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual Dataset entry,writes/history/native admission,saved reopen/interrupted recovery,global Close,package/private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain unverified."
+      ]
+    },
+    {
+      "name": "light-projection-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g38a/visual03/captures/light-projection-guide/01_target_review.png": "975a1a3845cb6ae153c2b5f10c1fbdd75b263275f8b3c66c786088a093fdd63b",
+        ".tmp/lrn-full/g38a/visual03/captures/light-projection-guide/02_exact_sync_guide.png": "c6cb382cc34a8f8c68f7a43b3adb5ec6d0367d86c41238ec63aa81182da58795",
+        ".tmp/lrn-full/g38a/visual03/captures/light-projection-guide/03_find_result_boundary.png": "b3b4aa6f008cd8069ab3dd0924d39051128f4ef95dcf37076624a505977255d7",
+        ".tmp/lrn-full/g38a/visual03/captures/light-projection-guide/04_same_targets_returned.png": "975a1a3845cb6ae153c2b5f10c1fbdd75b263275f8b3c66c786088a093fdd63b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review outward confirmed-data projections and choose TXT/embedded Metadata targets before synchronization.",
+        "terms": "Guide defines confirmed Image Knowledge,derived TXT,Metadata,Current,Not inspected,Unavailable and recovery boundaries.",
+        "next_action": "Review image differences and available targets;Sync returns explicit target choices;actual saved work belongs to the next workflow.",
+        "consequences": "No import/confirmation/model run;note saves separate;no whole-batch rollback guarantee.",
+        "progress": "Delayed Help search shows scope,elapsed1s and moving unknown-total activity;result waits for physical cancellation.",
+        "completion": "Only explicit Sync returns checked targets;reading completion never replays a result. No writer/save completion claimed.",
+        "recovery": "Finish/save or cancel reading then retry deliberately. Qualified inline recovery wording;actual backups/history recovery unexecuted.",
+        "primary_action": "Sync Selected Targets has canonical primary property;Save Note when reading dirty;Cancel Search during delay.",
+        "action_placement": "Existing fixed QDialogButtonBox footer and platform roles retained.",
+        "action_label_outcome": "Sync Selected Targets matches explicit target choice;guide distinguishes result from saved synchronization.",
+        "action_reason": "Check scope and per-image differences before later caller/history/write authority.",
+        "secondary_distinction": "Help,Feedback and Cancel stay secondary. Existing target controls remain editable while reading refuses result.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,Escape and deliberate visible checkbox indicator clicks. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview tree/counts/target controls retained with one Help;no new option pile. Light indicator contrast remains shared-theme limitation."
+      },
+      "first_run_semantics": "Actual detached source dialog with generated DTOs/fake receiver;real exact guide and temporary Learning. No actual Dataset/writer entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual Dataset entry,writes/history/native admission,saved reopen/interrupted recovery,global Close,package/private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain unverified."
+      ]
+    },
+    {
+      "name": "light-projection-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g38a/visual03/captures/light-projection-note/01_unsaved_reading_note.png": "acd7324813ebfe50dc4d6a96dce9d8e10bd3c7281e57ed3cacaae4ca0fc5de97",
+        ".tmp/lrn-full/g38a/visual03/captures/light-projection-note/02_deliberate_sync_choice_ready.png": "5aaf733cac6890beefcf48fd284c8e37835708f3b9adbc586de4c3399a2e6528"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review outward confirmed-data projections and choose TXT/embedded Metadata targets before synchronization.",
+        "terms": "Guide defines confirmed Image Knowledge,derived TXT,Metadata,Current,Not inspected,Unavailable and recovery boundaries.",
+        "next_action": "Review image differences and available targets;Sync returns explicit target choices;actual saved work belongs to the next workflow.",
+        "consequences": "No import/confirmation/model run;note saves separate;no whole-batch rollback guarantee.",
+        "progress": "Delayed Help search shows scope,elapsed1s and moving unknown-total activity;result waits for physical cancellation.",
+        "completion": "Only explicit Sync returns checked targets;reading completion never replays a result. No writer/save completion claimed.",
+        "recovery": "Finish/save or cancel reading then retry deliberately. Qualified inline recovery wording;actual backups/history recovery unexecuted.",
+        "primary_action": "Sync Selected Targets has canonical primary property;Save Note when reading dirty;Cancel Search during delay.",
+        "action_placement": "Existing fixed QDialogButtonBox footer and platform roles retained.",
+        "action_label_outcome": "Sync Selected Targets matches explicit target choice;guide distinguishes result from saved synchronization.",
+        "action_reason": "Check scope and per-image differences before later caller/history/write authority.",
+        "secondary_distinction": "Help,Feedback and Cancel stay secondary. Existing target controls remain editable while reading refuses result.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,Escape and deliberate visible checkbox indicator clicks. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview tree/counts/target controls retained with one Help;no new option pile. Light indicator contrast remains shared-theme limitation."
+      },
+      "first_run_semantics": "Actual detached source dialog with generated DTOs/fake receiver;real exact guide and temporary Learning. No actual Dataset/writer entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual Dataset entry,writes/history/native admission,saved reopen/interrupted recovery,global Close,package/private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain unverified."
+      ]
+    },
+    {
+      "name": "light-projection-states",
+      "capture_pins": {
+        ".tmp/lrn-full/g38a/visual03/captures/light-projection-states/01_unavailable_and_not_inspected.png": "aad1f3d3f0f1d6710231767e51fa56ecb17b4076c84de18367c8f1e5304fee49"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review outward confirmed-data projections and choose TXT/embedded Metadata targets before synchronization.",
+        "terms": "Guide defines confirmed Image Knowledge,derived TXT,Metadata,Current,Not inspected,Unavailable and recovery boundaries.",
+        "next_action": "Review image differences and available targets;Sync returns explicit target choices;actual saved work belongs to the next workflow.",
+        "consequences": "No import/confirmation/model run;note saves separate;no whole-batch rollback guarantee.",
+        "progress": "Delayed Help search shows scope,elapsed1s and moving unknown-total activity;result waits for physical cancellation.",
+        "completion": "Only explicit Sync returns checked targets;reading completion never replays a result. No writer/save completion claimed.",
+        "recovery": "Finish/save or cancel reading then retry deliberately. Qualified inline recovery wording;actual backups/history recovery unexecuted.",
+        "primary_action": "Sync Selected Targets has canonical primary property;Save Note when reading dirty;Cancel Search during delay.",
+        "action_placement": "Existing fixed QDialogButtonBox footer and platform roles retained.",
+        "action_label_outcome": "Sync Selected Targets matches explicit target choice;guide distinguishes result from saved synchronization.",
+        "action_reason": "Check scope and per-image differences before later caller/history/write authority.",
+        "secondary_distinction": "Help,Feedback and Cancel stay secondary. Existing target controls remain editable while reading refuses result.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,Escape and deliberate visible checkbox indicator clicks. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview tree/counts/target controls retained with one Help;no new option pile. Light indicator contrast remains shared-theme limitation."
+      },
+      "first_run_semantics": "Actual detached source dialog with generated DTOs/fake receiver;real exact guide and temporary Learning. No actual Dataset/writer entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual Dataset entry,writes/history/native admission,saved reopen/interrupted recovery,global Close,package/private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain unverified."
+      ]
+    },
+    {
+      "name": "light-projection-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g38a/visual03/captures/light-projection-search/01_delayed_search.png": "74560572a814c5267dcea562f82ae3d026225554b2e61fc527d0bc476857daf5",
+        ".tmp/lrn-full/g38a/visual03/captures/light-projection-search/02_no_sync_replay.png": "5622fec66b407789808ea66e349c1ea30ed0608d5dd0b42def04237b972b9cca"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review outward confirmed-data projections and choose TXT/embedded Metadata targets before synchronization.",
+        "terms": "Guide defines confirmed Image Knowledge,derived TXT,Metadata,Current,Not inspected,Unavailable and recovery boundaries.",
+        "next_action": "Review image differences and available targets;Sync returns explicit target choices;actual saved work belongs to the next workflow.",
+        "consequences": "No import/confirmation/model run;note saves separate;no whole-batch rollback guarantee.",
+        "progress": "Delayed Help search shows scope,elapsed1s and moving unknown-total activity;result waits for physical cancellation.",
+        "completion": "Only explicit Sync returns checked targets;reading completion never replays a result. No writer/save completion claimed.",
+        "recovery": "Finish/save or cancel reading then retry deliberately. Qualified inline recovery wording;actual backups/history recovery unexecuted.",
+        "primary_action": "Sync Selected Targets has canonical primary property;Save Note when reading dirty;Cancel Search during delay.",
+        "action_placement": "Existing fixed QDialogButtonBox footer and platform roles retained.",
+        "action_label_outcome": "Sync Selected Targets matches explicit target choice;guide distinguishes result from saved synchronization.",
+        "action_reason": "Check scope and per-image differences before later caller/history/write authority.",
+        "secondary_distinction": "Help,Feedback and Cancel stay secondary. Existing target controls remain editable while reading refuses result.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,Escape and deliberate visible checkbox indicator clicks. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview tree/counts/target controls retained with one Help;no new option pile. Light indicator contrast remains shared-theme limitation."
+      },
+      "first_run_semantics": "Actual detached source dialog with generated DTOs/fake receiver;real exact guide and temporary Learning. No actual Dataset/writer entry.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual Dataset entry,writes/history/native admission,saved reopen/interrupted recovery,global Close,package/private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain unverified."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-projection-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured scoped local Help search,elapsed1s and moving activity;result refusal and physical cancellation.",
+      "phase_scope_before_wait": "Searching local Help / All local guides before deliberate hold.",
+      "elapsed_evidence": "Stock monotonic elapsed1s after1100ms hold.",
+      "activity_evidence": "Moving stock unknown-total activity;no fabricated total.",
+      "responsiveness": "tests/test_learning_projection_batch_ui.py::test_delayed_search_refuses_result_without_replay",
+      "cancellation": "tests/test_learning_projection_batch_ui.py::test_delayed_search_refuses_result_without_replay",
+      "failure_retry": "tests/test_learning_projection_batch_ui.py::test_delayed_search_refuses_result_without_replay",
+      "completion": "tests/test_learning_projection_batch_ui.py::test_delayed_search_refuses_result_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Actual Dataset entry,writes/history/native admission,saved reopen/interrupted recovery,global Close,package/private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain unverified.",
+    "Guide full-scroll visual traversal and independent comprehension study not qualified."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic;no novice study",
+    "finding": "38 focused passes plus2 existing target checks;25 new cases;8 Windows cases/18 inspected final captures. Full workflow partial.",
+    "report_pins": {
+      ".tmp/lrn-full/g38a/source-recovery.json": "2e231522aa76fec671b753072b86f4104b2c6d6c90ca459a6680a05aad088709"
+    },
+    "reviewed_pins_sha256": "39ceab6c02b207dea9fbfdd554f7ae871dfc6e4fe05316d8bcdf12c30b14b36c"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g38a/execution.json": "c75e046936adeb89e901eada22b7ba101a0b6e93e3b7eb9c804919b74d5d093c"
+  },
+  "cohort": "54 topics/rev33/47 contexts;all53 prior objects unchanged",
+  "self_review": {
+    "Dataset": "Only class __init__ changed;new done/settlement;targets and outside-class raw bytes identical. Qualified restoration text and primary Sync are in-scope visual corrections.",
+    "writers": "Caller/history/admission/reconciliation/Metadata/backup/recovery reference-only,unchanged,unexecuted.",
+    "tests": "13 exact cohort assertion functions;25 new detached cases;2 existing target-scope/current-target checks. No full-suite rerun.",
+    "failed_evidence": "focused-01 retains16 harness failures from wide checkbox center clicks;fixed indicator clicks. Earlier visuals retained.",
+    "normalization": "Original Dataset outside-class CRLF bytes restored exactly;full AST unchanged from38 passing tests;final Windows captures bind exact raw source."
+  },
+  "incidental_findings": [
+    {
+      "state": "preview consequence and fixed action row",
+      "severity": "in-scope recovery/clarity correction",
+      "finding": "Original prose guaranteed automatic restoration despite possible recovery failure;Sync lacked primary styling.",
+      "disposition": "Qualified exact recovery wording and reused primary property;no backend behavior change."
+    },
+    {
+      "state": "light unchecked versus unavailable Metadata indicator",
+      "severity": "shared-theme acceptance open",
+      "finding": "Low-distinction checkbox indicator contrast remains;enabled labels retain text and unavailable targets remain disabled in tests.",
+      "disposition": "UI-06/shared theme owner;BUG-325 adjacent contrast work retained;no unrelated theme edits or accessibility pass claimed."
+    }
+  ],
+  "limits": "Actual Dataset entry,writes/history/native admission,saved reopen/interrupted recovery,global Close,package/private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain unverified. No C3A/fixtures/probes/Root/Reader/LocalOnly/private audit/deployment/export/push/CI."
+}

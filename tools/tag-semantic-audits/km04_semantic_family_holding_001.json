@@ -1,0 +1,4871 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_family_holding_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-13T18:50:00+00:00",
+  "research_source": {
+    "name": "Danbooru community wiki export",
+    "version": "2026-04-28",
+    "dataset_url": "https://huggingface.co/datasets/kierarkia/danbooru-wiki-2026",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "sha256": "a68a0da07dd233dafd3fe449af40a8687b1b8eb9cecfa912d10da78d31b3fb10",
+    "license": "WTFPL-2.0"
+  },
+  "selection": {
+    "description": "The sixteenth already-categorized semantic-family pass reviews all 165 exact-source unresolved Holding records, including five zero-observation legacy routers, and adds 20 highest-observation exact missing garment, hair, instrument, food, weapon-position, body and severed-head holding identities; the three source-less shipped labels remain explicit existence decisions.",
+    "effective_tag_count": 12421,
+    "effective_family_count": 168,
+    "exact_wiki_match_count": 185,
+    "ranked_tags": [
+      "holding weapon",
+      "holding sword",
+      "holding food",
+      "holding hands",
+      "holding cup",
+      "holding phone",
+      "holding book",
+      "holding umbrella",
+      "holding staff",
+      "holding flower",
+      "holding bag",
+      "holding polearm",
+      "holding bottle",
+      "holding microphone",
+      "holding fan",
+      "holding tray",
+      "holding instrument",
+      "holding bouquet",
+      "holding animal",
+      "holding poke ball",
+      "holding stuffed toy",
+      "holding plate",
+      "holding fruit",
+      "holding another's wrist",
+      "holding gift",
+      "holding fork",
+      "holding chopsticks",
+      "holding cigarette",
+      "holding spoon",
+      "holding candy",
+      "holding can",
+      "holding bow (weapon)",
+      "holding another's hair",
+      "holding wand",
+      "holding paper",
+      "holding card",
+      "holding camera",
+      "holding pen",
+      "holding lollipop",
+      "holding ball",
+      "holding shield",
+      "holding bowl",
+      "holding broom",
+      "holding removed eyewear",
+      "holding box",
+      "holding axe",
+      "holding controller",
+      "holding scythe",
+      "holding pom poms",
+      "holding mask",
+      "holding towel",
+      "holding drink",
+      "holding strap",
+      "holding leash",
+      "holding dagger",
+      "holding popsicle",
+      "holding doll",
+      "holding paintbrush",
+      "holding basket",
+      "holding flag",
+      "holding hammer",
+      "holding pokemon",
+      "holding behind back",
+      "holding cat",
+      "holding baseball bat",
+      "holding game controller",
+      "holding smoking pipe",
+      "holding clipboard",
+      "holding lantern",
+      "holding arrow",
+      "holding handheld game console",
+      "holding underwear",
+      "holding plectrum",
+      "holding sack",
+      "holding gohei",
+      "holding sheath",
+      "holding sign",
+      "holding condom",
+      "holding swim ring",
+      "holding pencil",
+      "holding ice cream",
+      "holding cane",
+      "holding stick",
+      "holding scissors",
+      "holding panties",
+      "holding whip",
+      "holding sex toy",
+      "holding pillow",
+      "holding balloon",
+      "holding brush",
+      "holding water gun",
+      "holding leaf",
+      "holding ladle",
+      "holding fireworks",
+      "holding tablet pc",
+      "holding fishing rod",
+      "holding chocolate",
+      "holding megaphone",
+      "holding vegetable",
+      "holding violin",
+      "holding stylus",
+      "holding notebook",
+      "viewer holding leash",
+      "holding saucer",
+      "holding envelope",
+      "holding jacket",
+      "holding hose",
+      "holding beachball",
+      "holding another's leg",
+      "holding drumsticks",
+      "holding ribbon",
+      "holding bucket",
+      "holding jewelry",
+      "holding creature",
+      "holding letter",
+      "holding pizza",
+      "holding needle",
+      "holding riding crop",
+      "holding suitcase",
+      "holding teapot",
+      "holding branch",
+      "holding cake",
+      "holding wrench",
+      "holding remote control",
+      "holding microphone stand",
+      "holding test tube",
+      "holding scroll",
+      "holding frying pan",
+      "holding lipstick tube",
+      "holding coin",
+      "holding money",
+      "holding skull",
+      "holding mop",
+      "holding heart",
+      "holding mirror",
+      "holding toy",
+      "holding photo",
+      "holding briefcase",
+      "holding magnifying glass",
+      "holding chain",
+      "holding legs",
+      "holding shovel",
+      "holding fish",
+      "holding newspaper",
+      "holding toothbrush",
+      "holding cross",
+      "holding key",
+      "holding map",
+      "holding pole",
+      "holding swimsuit",
+      "holding shirt",
+      "holding bra",
+      "holding bell",
+      "holding torch",
+      "holding breath",
+      "holding another's foot",
+      "holding surfboard",
+      "holding feather",
+      "holding own foot",
+      "holding shower head"
+    ],
+    "family_companion_tags": [
+      "animal",
+      "axe",
+      "bag",
+      "ball",
+      "balloon",
+      "baseball bat",
+      "basket",
+      "beachball",
+      "bell",
+      "book",
+      "bottle",
+      "bouquet",
+      "bow (music)",
+      "bow (weapon)",
+      "bowl",
+      "box",
+      "bra",
+      "branch",
+      "briefcase",
+      "broom",
+      "bucket",
+      "burger",
+      "cake",
+      "camera",
+      "can",
+      "candy",
+      "candy apple",
+      "cane",
+      "card",
+      "cat",
+      "chain",
+      "chocolate",
+      "chopsticks",
+      "cigarette",
+      "clipboard",
+      "coin",
+      "condom",
+      "controller",
+      "cotton candy",
+      "creature",
+      "crepe",
+      "cross",
+      "cup",
+      "dagger",
+      "doll",
+      "drink",
+      "drumsticks",
+      "envelope",
+      "feather",
+      "fireworks",
+      "fish",
+      "fishing rod",
+      "flag",
+      "flower",
+      "flute",
+      "food",
+      "fork",
+      "fruit",
+      "frying pan",
+      "game controller",
+      "gift",
+      "gohei",
+      "guitar",
+      "hammer",
+      "handheld game console",
+      "hat",
+      "heart",
+      "holding",
+      "holding animal",
+      "holding another's foot",
+      "holding another's hair",
+      "holding another's leg",
+      "holding another's wrist",
+      "holding arrow",
+      "holding axe",
+      "holding bag",
+      "holding ball",
+      "holding balloon",
+      "holding baseball bat",
+      "holding basket",
+      "holding beachball",
+      "holding behind back",
+      "holding bell",
+      "holding book",
+      "holding bottle",
+      "holding bouquet",
+      "holding bow (music)",
+      "holding bow (weapon)",
+      "holding bowl",
+      "holding box",
+      "holding bra",
+      "holding branch",
+      "holding breath",
+      "holding briefcase",
+      "holding broom",
+      "holding brush",
+      "holding bucket",
+      "holding burger",
+      "holding cake",
+      "holding camera",
+      "holding can",
+      "holding candy",
+      "holding candy apple",
+      "holding cane",
+      "holding card",
+      "holding cat",
+      "holding chain",
+      "holding chocolate",
+      "holding chopsticks",
+      "holding cigarette",
+      "holding clipboard",
+      "holding clothes",
+      "holding coin",
+      "holding condom",
+      "holding controller",
+      "holding cotton candy",
+      "holding creature",
+      "holding crepe",
+      "holding cross",
+      "holding cup",
+      "holding dagger",
+      "holding detached head",
+      "holding doll",
+      "holding drink",
+      "holding drink carton",
+      "holding drumsticks",
+      "holding envelope",
+      "holding eyewear",
+      "holding fan",
+      "holding feather",
+      "holding fireworks",
+      "holding fish",
+      "holding fishing rod",
+      "holding flag",
+      "holding flower",
+      "holding flute",
+      "holding food",
+      "holding fork",
+      "holding fruit",
+      "holding frying pan",
+      "holding game controller",
+      "holding gift",
+      "holding gohei",
+      "holding guitar",
+      "holding hair",
+      "holding hammer",
+      "holding handheld game console",
+      "holding hands",
+      "holding hat",
+      "holding head",
+      "holding heart",
+      "holding helmet",
+      "holding hose",
+      "holding ice cream",
+      "holding ice cream cone",
+      "holding instrument",
+      "holding jacket",
+      "holding jewelry",
+      "holding key",
+      "holding ladle",
+      "holding lantern",
+      "holding leaf",
+      "holding leash",
+      "holding leg",
+      "holding legs",
+      "holding letter",
+      "holding lipstick tube",
+      "holding lollipop",
+      "holding magnifying glass",
+      "holding map",
+      "holding mask",
+      "holding megaphone",
+      "holding microphone",
+      "holding microphone stand",
+      "holding mirror",
+      "holding money",
+      "holding mop",
+      "holding needle",
+      "holding newspaper",
+      "holding notebook",
+      "holding ofuda",
+      "holding own dress",
+      "holding own foot",
+      "holding own hair",
+      "holding own leg",
+      "holding own skirt",
+      "holding paintbrush",
+      "holding panties",
+      "holding paper",
+      "holding pen",
+      "holding pencil",
+      "holding phone",
+      "holding photo",
+      "holding pillow",
+      "holding pizza",
+      "holding plate",
+      "holding plectrum",
+      "holding poke ball",
+      "holding pokemon",
+      "holding pole",
+      "holding polearm",
+      "holding pom poms",
+      "holding popsicle",
+      "holding quill",
+      "holding remote control",
+      "holding removed eyewear",
+      "holding ribbon",
+      "holding riding crop",
+      "holding sack",
+      "holding saucer",
+      "holding scissors",
+      "holding scroll",
+      "holding scythe",
+      "holding sex toy",
+      "holding sheath",
+      "holding shield",
+      "holding shirt",
+      "holding shovel",
+      "holding shower head",
+      "holding sign",
+      "holding skewer",
+      "holding skull",
+      "holding smoking pipe",
+      "holding spoon",
+      "holding staff",
+      "holding stick",
+      "holding strap",
+      "holding stuffed toy",
+      "holding stylus",
+      "holding suitcase",
+      "holding surfboard",
+      "holding swim ring",
+      "holding swimsuit",
+      "holding sword",
+      "holding tablet pc",
+      "holding teapot",
+      "holding test tube",
+      "holding toothbrush",
+      "holding torch",
+      "holding towel",
+      "holding toy",
+      "holding tray",
+      "holding umbrella",
+      "holding underwear",
+      "holding unworn clothes",
+      "holding unworn helmet",
+      "holding vegetable",
+      "holding violin",
+      "holding wand",
+      "holding water gun",
+      "holding weapon",
+      "holding weapon behind back",
+      "holding whip",
+      "holding wrench",
+      "hose",
+      "ice cream",
+      "ice cream cone",
+      "instrument",
+      "jacket",
+      "jewelry",
+      "key",
+      "ladle",
+      "lantern",
+      "leaf",
+      "leash",
+      "letter",
+      "lipstick tube",
+      "lollipop",
+      "magnifying glass",
+      "map",
+      "mask",
+      "megaphone",
+      "microphone",
+      "microphone stand",
+      "mirror",
+      "money",
+      "mop",
+      "needle",
+      "newspaper",
+      "notebook",
+      "ofuda",
+      "paintbrush",
+      "panties",
+      "paper",
+      "pen",
+      "pencil",
+      "phone",
+      "pillow",
+      "pizza",
+      "plate",
+      "plectrum",
+      "poke ball",
+      "pole",
+      "polearm",
+      "popsicle",
+      "quill",
+      "remote control",
+      "ribbon",
+      "riding crop",
+      "sack",
+      "saucer",
+      "scissors",
+      "scroll",
+      "scythe",
+      "sex toy",
+      "sheath",
+      "shield",
+      "shirt",
+      "shovel",
+      "shower head",
+      "sign",
+      "skewer",
+      "skull",
+      "smoking pipe",
+      "spoon",
+      "staff",
+      "stick",
+      "strap",
+      "stuffed toy",
+      "stylus",
+      "suitcase",
+      "surfboard",
+      "swim ring",
+      "swimsuit",
+      "sword",
+      "tablet pc",
+      "teapot",
+      "test tube",
+      "toothbrush",
+      "torch",
+      "towel",
+      "toy",
+      "tray",
+      "umbrella",
+      "underwear",
+      "unworn clothes",
+      "unworn eyewear",
+      "unworn helmet",
+      "vegetable",
+      "viewer holding leash",
+      "violin",
+      "wand",
+      "water gun",
+      "weapon",
+      "whip",
+      "wrench"
+    ],
+    "reviewed_graph_anchors": [
+      "animal",
+      "axe",
+      "bag",
+      "ball",
+      "balloon",
+      "baseball bat",
+      "basket",
+      "beachball",
+      "bell",
+      "book",
+      "bottle",
+      "bouquet",
+      "bow (music)",
+      "bow (weapon)",
+      "bowl",
+      "box",
+      "bra",
+      "branch",
+      "briefcase",
+      "broom",
+      "bucket",
+      "burger",
+      "cake",
+      "camera",
+      "can",
+      "candy",
+      "candy apple",
+      "cane",
+      "card",
+      "cat",
+      "chain",
+      "chocolate",
+      "chopsticks",
+      "cigarette",
+      "clipboard",
+      "coin",
+      "condom",
+      "controller",
+      "cotton candy",
+      "creature",
+      "crepe",
+      "cross",
+      "cup",
+      "dagger",
+      "doll",
+      "drink",
+      "drumsticks",
+      "envelope",
+      "feather",
+      "fireworks",
+      "fish",
+      "fishing rod",
+      "flag",
+      "flower",
+      "flute",
+      "food",
+      "fork",
+      "fruit",
+      "frying pan",
+      "game controller",
+      "gift",
+      "gohei",
+      "guitar",
+      "hammer",
+      "handheld game console",
+      "hat",
+      "heart",
+      "holding",
+      "holding eyewear",
+      "holding helmet",
+      "hose",
+      "ice cream",
+      "ice cream cone",
+      "instrument",
+      "jacket",
+      "jewelry",
+      "key",
+      "ladle",
+      "lantern",
+      "leaf",
+      "leash",
+      "letter",
+      "lipstick tube",
+      "lollipop",
+      "magnifying glass",
+      "map",
+      "mask",
+      "megaphone",
+      "microphone",
+      "microphone stand",
+      "mirror",
+      "money",
+      "mop",
+      "needle",
+      "newspaper",
+      "notebook",
+      "ofuda",
+      "paintbrush",
+      "panties",
+      "paper",
+      "pen",
+      "pencil",
+      "phone",
+      "pillow",
+      "pizza",
+      "plate",
+      "plectrum",
+      "poke ball",
+      "pole",
+      "polearm",
+      "popsicle",
+      "quill",
+      "remote control",
+      "ribbon",
+      "riding crop",
+      "sack",
+      "saucer",
+      "scissors",
+      "scroll",
+      "scythe",
+      "sex toy",
+      "sheath",
+      "shield",
+      "shirt",
+      "shovel",
+      "shower head",
+      "sign",
+      "skewer",
+      "skull",
+      "smoking pipe",
+      "spoon",
+      "staff",
+      "stick",
+      "strap",
+      "stuffed toy",
+      "stylus",
+      "suitcase",
+      "surfboard",
+      "swim ring",
+      "swimsuit",
+      "sword",
+      "tablet pc",
+      "teapot",
+      "test tube",
+      "toothbrush",
+      "torch",
+      "towel",
+      "toy",
+      "tray",
+      "umbrella",
+      "underwear",
+      "unworn clothes",
+      "unworn eyewear",
+      "unworn helmet",
+      "vegetable",
+      "violin",
+      "wand",
+      "water gun",
+      "weapon",
+      "whip",
+      "wrench"
+    ],
+    "previously_reviewed_tags": [
+      "animal",
+      "axe",
+      "bag",
+      "ball",
+      "balloon",
+      "baseball bat",
+      "basket",
+      "beachball",
+      "bell",
+      "book",
+      "bottle",
+      "bouquet",
+      "bow (music)",
+      "bow (weapon)",
+      "bowl",
+      "box",
+      "bra",
+      "branch",
+      "briefcase",
+      "broom",
+      "bucket",
+      "burger",
+      "cake",
+      "camera",
+      "can",
+      "candy",
+      "candy apple",
+      "cane",
+      "card",
+      "cat",
+      "chain",
+      "chocolate",
+      "chopsticks",
+      "cigarette",
+      "clipboard",
+      "coin",
+      "condom",
+      "controller",
+      "cotton candy",
+      "creature",
+      "crepe",
+      "cross",
+      "cup",
+      "dagger",
+      "doll",
+      "drink",
+      "drumsticks",
+      "envelope",
+      "feather",
+      "fireworks",
+      "fish",
+      "fishing rod",
+      "flag",
+      "flower",
+      "flute",
+      "food",
+      "fork",
+      "fruit",
+      "frying pan",
+      "game controller",
+      "gift",
+      "gohei",
+      "guitar",
+      "hammer",
+      "handheld game console",
+      "hat",
+      "heart",
+      "holding",
+      "holding eyewear",
+      "holding helmet",
+      "hose",
+      "ice cream",
+      "ice cream cone",
+      "instrument",
+      "jacket",
+      "jewelry",
+      "key",
+      "ladle",
+      "lantern",
+      "leaf",
+      "leash",
+      "letter",
+      "lipstick tube",
+      "lollipop",
+      "magnifying glass",
+      "map",
+      "mask",
+      "megaphone",
+      "microphone",
+      "microphone stand",
+      "mirror",
+      "money",
+      "mop",
+      "needle",
+      "newspaper",
+      "notebook",
+      "ofuda",
+      "paintbrush",
+      "panties",
+      "paper",
+      "pen",
+      "pencil",
+      "phone",
+      "pillow",
+      "pizza",
+      "plate",
+      "plectrum",
+      "poke ball",
+      "pole",
+      "polearm",
+      "popsicle",
+      "quill",
+      "remote control",
+      "ribbon",
+      "riding crop",
+      "sack",
+      "saucer",
+      "scissors",
+      "scroll",
+      "scythe",
+      "sex toy",
+      "sheath",
+      "shield",
+      "shirt",
+      "shovel",
+      "shower head",
+      "sign",
+      "skewer",
+      "skull",
+      "smoking pipe",
+      "spoon",
+      "staff",
+      "stick",
+      "strap",
+      "stuffed toy",
+      "stylus",
+      "suitcase",
+      "surfboard",
+      "swim ring",
+      "swimsuit",
+      "sword",
+      "tablet pc",
+      "teapot",
+      "test tube",
+      "toothbrush",
+      "torch",
+      "towel",
+      "toy",
+      "tray",
+      "umbrella",
+      "underwear",
+      "unworn clothes",
+      "unworn eyewear",
+      "unworn helmet",
+      "vegetable",
+      "violin",
+      "wand",
+      "water gun",
+      "weapon",
+      "whip",
+      "wrench"
+    ],
+    "missing_tag_additions": [
+      "holding unworn clothes",
+      "holding own dress",
+      "holding own hair",
+      "holding own skirt",
+      "holding guitar",
+      "holding weapon behind back",
+      "holding unworn helmet",
+      "holding drink carton",
+      "holding burger",
+      "holding ice cream cone",
+      "holding own leg",
+      "holding cotton candy",
+      "holding bow (music)",
+      "holding flute",
+      "holding ofuda",
+      "holding detached head",
+      "holding quill",
+      "holding candy apple",
+      "holding crepe",
+      "holding skewer"
+    ],
+    "existence_review_candidates": [
+      "holding eyewear",
+      "holding fireball",
+      "holding helmet"
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "holding weapon",
+      "category": "holding",
+      "notes": "A character visibly supports or grips weapon in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding sword",
+      "category": "holding",
+      "notes": "A character visibly supports or grips sword in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding food",
+      "category": "holding",
+      "notes": "A character visibly supports or grips food in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding hands",
+      "category": "pose",
+      "notes": "Two or more characters visibly clasp or hold each other's hands. Touching hands, hand on another's hand, wrist holding, interlocked arms, romance, consent, and exact participant relationship are separate facts."
+    },
+    {
+      "tag": "holding cup",
+      "category": "holding",
+      "notes": "A character visibly supports or grips cup in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding phone",
+      "category": "holding",
+      "notes": "A character visibly supports or grips phone in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding book",
+      "category": "holding",
+      "notes": "A character visibly supports or grips book in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding umbrella",
+      "category": "holding",
+      "notes": "A character visibly supports or grips umbrella in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding staff",
+      "category": "holding",
+      "notes": "A character visibly supports or grips staff in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding flower",
+      "category": "holding",
+      "notes": "A character visibly supports or grips flower in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding bag",
+      "category": "holding",
+      "notes": "A character visibly supports or grips bag in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding polearm",
+      "category": "holding",
+      "notes": "A character visibly supports or grips polearm in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding bottle",
+      "category": "holding",
+      "notes": "A character visibly supports or grips bottle in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding microphone",
+      "category": "holding",
+      "notes": "A character visibly supports or grips microphone in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding fan",
+      "category": "holding",
+      "notes": "A character visibly supports or grips fan in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding tray",
+      "category": "holding",
+      "notes": "A character visibly supports or grips tray in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding instrument",
+      "category": "holding",
+      "notes": "A character visibly supports or grips instrument in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding bouquet",
+      "category": "holding",
+      "notes": "A character visibly supports or grips bouquet in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding animal",
+      "category": "holding",
+      "notes": "A character visibly supports or grips animal in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding poke ball",
+      "category": "holding",
+      "notes": "A character visibly supports or grips poke ball in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding stuffed toy",
+      "category": "holding",
+      "notes": "A character visibly supports or grips stuffed toy in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding plate",
+      "category": "holding",
+      "notes": "A character visibly supports or grips plate in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding fruit",
+      "category": "holding",
+      "notes": "A character visibly supports or grips fruit in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding another's wrist",
+      "category": "grabbing",
+      "notes": "One character visibly holds another character's lower arm or wrist. Holding a hand, grabbing a different arm region, restraint, force, guidance, consent, and injury are separate facts."
+    },
+    {
+      "tag": "holding gift",
+      "category": "holding",
+      "notes": "A character visibly supports or grips gift in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding fork",
+      "category": "holding",
+      "notes": "A character visibly supports or grips fork in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding chopsticks",
+      "category": "holding",
+      "notes": "A character visibly supports or grips chopsticks in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding cigarette",
+      "category": "holding",
+      "notes": "A character visibly supports or grips cigarette in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding spoon",
+      "category": "holding",
+      "notes": "A character visibly supports or grips spoon in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding candy",
+      "category": "holding",
+      "notes": "A character visibly supports or grips candy in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding can",
+      "category": "holding",
+      "notes": "A character visibly supports or grips can in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding bow (weapon)",
+      "category": "holding",
+      "notes": "A character visibly supports or grips bow (weapon) in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding another's hair",
+      "category": "holding",
+      "notes": "A character gently holds another person's hair without visibly pulling or yanking it. Grabbing or pulling hair, grooming, affection, force, and exact hair style are separate facts."
+    },
+    {
+      "tag": "holding wand",
+      "category": "holding",
+      "notes": "A character visibly supports or grips wand in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding paper",
+      "category": "holding",
+      "notes": "A character visibly supports or grips paper in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding card",
+      "category": "holding",
+      "notes": "A character visibly supports or grips card in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding camera",
+      "category": "holding",
+      "notes": "A character visibly supports or grips camera in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding pen",
+      "category": "holding",
+      "notes": "A character visibly supports or grips pen in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding lollipop",
+      "category": "holding",
+      "notes": "A character visibly supports or grips lollipop in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding ball",
+      "category": "holding",
+      "notes": "A character visibly supports or grips ball in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding shield",
+      "category": "holding",
+      "notes": "A character visibly supports or grips shield in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding bowl",
+      "category": "holding",
+      "notes": "A character visibly supports or grips bowl in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding broom",
+      "category": "holding",
+      "notes": "A character visibly supports or grips broom in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding removed eyewear",
+      "category": "holding",
+      "notes": "A character carries eyewear in the hands after it has been removed from its usual worn position. Adjusting or wearing eyewear, eyewear type, reason for removal, and ownership are separate facts."
+    },
+    {
+      "tag": "holding box",
+      "category": "holding",
+      "notes": "A character visibly supports or grips box in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding axe",
+      "category": "holding",
+      "notes": "A character visibly supports or grips axe in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding controller",
+      "category": "holding",
+      "notes": "A character visibly supports or grips controller in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding scythe",
+      "category": "holding",
+      "notes": "A character visibly supports or grips scythe in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding pom poms",
+      "category": "holding",
+      "notes": "A character visibly supports or grips pom poms in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding mask",
+      "category": "holding",
+      "notes": "A character visibly supports or grips mask in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding towel",
+      "category": "holding",
+      "notes": "A character visibly supports or grips towel in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding drink",
+      "category": "holding",
+      "notes": "A character visibly supports or grips drink in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding strap",
+      "category": "holding",
+      "notes": "A character visibly supports or grips strap in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding leash",
+      "category": "holding",
+      "notes": "A character visibly supports or grips leash in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding dagger",
+      "category": "holding",
+      "notes": "A character visibly supports or grips dagger in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding popsicle",
+      "category": "holding",
+      "notes": "A character visibly supports or grips popsicle in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding doll",
+      "category": "holding",
+      "notes": "A character visibly supports or grips doll in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding paintbrush",
+      "category": "holding",
+      "notes": "A character visibly supports or grips paintbrush in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding basket",
+      "category": "holding",
+      "notes": "A character visibly supports or grips basket in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding flag",
+      "category": "holding",
+      "notes": "A character visibly supports or grips flag in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding hammer",
+      "category": "holding",
+      "notes": "A character visibly supports or grips hammer in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding pokemon",
+      "category": "holding",
+      "notes": "A character visibly supports or grips pokemon in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding behind back",
+      "category": "pose",
+      "notes": "A character holds an object behind their own back. The object identity, concealment intent, surprise, hand count, weapon use, and merely wearing an item on the back are separate facts."
+    },
+    {
+      "tag": "holding cat",
+      "category": "holding",
+      "notes": "A character visibly supports or grips cat in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding baseball bat",
+      "category": "holding",
+      "notes": "A character visibly supports or grips baseball bat in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding game controller",
+      "category": "holding",
+      "notes": "A character visibly supports or grips game controller in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding smoking pipe",
+      "category": "holding",
+      "notes": "A character visibly supports or grips smoking pipe in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding clipboard",
+      "category": "holding",
+      "notes": "A character visibly supports or grips clipboard in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding lantern",
+      "category": "holding",
+      "notes": "A character visibly supports or grips lantern in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding arrow",
+      "category": "holding",
+      "notes": "A character visibly supports or grips arrow in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding handheld game console",
+      "category": "holding",
+      "notes": "A character visibly supports or grips handheld game console in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding underwear",
+      "category": "holding",
+      "notes": "A character visibly supports or grips underwear in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding plectrum",
+      "category": "holding",
+      "notes": "A character visibly supports or grips plectrum in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding sack",
+      "category": "holding",
+      "notes": "A character visibly supports or grips sack in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding gohei",
+      "category": "holding",
+      "notes": "A character visibly supports or grips gohei in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding sheath",
+      "category": "holding",
+      "notes": "A character visibly supports or grips sheath in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding sign",
+      "category": "holding",
+      "notes": "A character visibly supports or grips sign in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding condom",
+      "category": "holding",
+      "notes": "A character visibly supports or grips condom in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding swim ring",
+      "category": "holding",
+      "notes": "A character visibly supports or grips swim ring in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding pencil",
+      "category": "holding",
+      "notes": "A character visibly supports or grips pencil in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding ice cream",
+      "category": "holding",
+      "notes": "A character visibly supports or grips ice cream in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding cane",
+      "category": "holding",
+      "notes": "A character visibly supports or grips cane in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding stick",
+      "category": "holding",
+      "notes": "A character visibly supports or grips stick in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding scissors",
+      "category": "holding",
+      "notes": "A character visibly supports or grips scissors in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding panties",
+      "category": "holding",
+      "notes": "A character visibly supports or grips panties in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding whip",
+      "category": "holding",
+      "notes": "A character visibly supports or grips whip in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding sex toy",
+      "category": "holding",
+      "notes": "A character visibly supports or grips sex toy in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding pillow",
+      "category": "holding",
+      "notes": "A character visibly supports or grips pillow in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding balloon",
+      "category": "holding",
+      "notes": "A character visibly supports or grips balloon in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding brush",
+      "category": "holding",
+      "notes": "A character visibly supports or grips brush in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding water gun",
+      "category": "holding",
+      "notes": "A character visibly supports or grips water gun in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding leaf",
+      "category": "holding",
+      "notes": "A character visibly supports or grips leaf in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding ladle",
+      "category": "holding",
+      "notes": "A character visibly supports or grips ladle in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding fireworks",
+      "category": "holding",
+      "notes": "A character visibly supports or grips fireworks in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding tablet pc",
+      "category": "holding",
+      "notes": "A character visibly supports or grips tablet pc in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding fishing rod",
+      "category": "holding",
+      "notes": "A character visibly supports or grips fishing rod in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding chocolate",
+      "category": "holding",
+      "notes": "A character visibly supports or grips chocolate in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding megaphone",
+      "category": "holding",
+      "notes": "A character visibly supports or grips megaphone in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding vegetable",
+      "category": "holding",
+      "notes": "A character visibly supports or grips vegetable in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding violin",
+      "category": "holding",
+      "notes": "A character visibly supports or grips violin in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding stylus",
+      "category": "holding",
+      "notes": "A character visibly supports or grips stylus in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding notebook",
+      "category": "holding",
+      "notes": "A character visibly supports or grips notebook in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "viewer holding leash",
+      "category": "composition",
+      "notes": "A point-of-view composition establishes that the viewer holds the end of a leash attached to a pictured character. Visible POV hands, BDSM, control, consent, relationship, and viewer identity are separate facts."
+    },
+    {
+      "tag": "holding saucer",
+      "category": "holding",
+      "notes": "A character visibly supports or grips saucer in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding envelope",
+      "category": "holding",
+      "notes": "A character visibly supports or grips envelope in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding jacket",
+      "category": "holding",
+      "notes": "A compatibility router whose maintained community meaning points to holding an unworn jacket. Preserve imported matches pending recoverable merge review; do not assign or export this less precise wording automatically."
+    },
+    {
+      "tag": "holding hose",
+      "category": "holding",
+      "notes": "A character visibly supports or grips hose in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding beachball",
+      "category": "holding",
+      "notes": "A character visibly supports or grips beachball in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding another's leg",
+      "category": "pose",
+      "notes": "A character visibly supports or holds one of another person's legs. Holding both legs, grabbing, carrying, restraint, sex, exact leg region, and consent are separate facts."
+    },
+    {
+      "tag": "holding drumsticks",
+      "category": "holding",
+      "notes": "A character visibly supports or grips drumsticks in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding ribbon",
+      "category": "holding",
+      "notes": "A character visibly supports or grips ribbon in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding bucket",
+      "category": "holding",
+      "notes": "A character visibly supports or grips bucket in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding jewelry",
+      "category": "holding",
+      "notes": "A character visibly supports or grips jewelry in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding creature",
+      "category": "holding",
+      "notes": "A character visibly supports or grips creature in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding letter",
+      "category": "holding",
+      "notes": "A character visibly supports or grips letter in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding pizza",
+      "category": "holding",
+      "notes": "A character visibly supports or grips pizza in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding needle",
+      "category": "holding",
+      "notes": "A character visibly supports or grips needle in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding riding crop",
+      "category": "holding",
+      "notes": "A character visibly supports or grips riding crop in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding suitcase",
+      "category": "holding",
+      "notes": "A character visibly supports or grips suitcase in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding teapot",
+      "category": "holding",
+      "notes": "A character visibly supports or grips teapot in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding branch",
+      "category": "holding",
+      "notes": "A character visibly supports or grips branch in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding cake",
+      "category": "holding",
+      "notes": "A character visibly supports or grips cake in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding wrench",
+      "category": "holding",
+      "notes": "A character visibly supports or grips wrench in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding remote control",
+      "category": "holding",
+      "notes": "A character visibly supports or grips remote control in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding microphone stand",
+      "category": "holding",
+      "notes": "A character visibly supports or grips microphone stand in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding test tube",
+      "category": "holding",
+      "notes": "A character visibly supports or grips test tube in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding scroll",
+      "category": "holding",
+      "notes": "A character visibly supports or grips scroll in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding frying pan",
+      "category": "holding",
+      "notes": "A character visibly supports or grips frying pan in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding lipstick tube",
+      "category": "holding",
+      "notes": "A character visibly supports or grips lipstick tube in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding coin",
+      "category": "holding",
+      "notes": "A character visibly supports or grips coin in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding money",
+      "category": "holding",
+      "notes": "A character visibly supports or grips money in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding skull",
+      "category": "holding",
+      "notes": "A character visibly supports or grips skull in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding mop",
+      "category": "holding",
+      "notes": "A character visibly supports or grips mop in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding heart",
+      "category": "holding",
+      "notes": "A character visibly supports or grips heart in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding mirror",
+      "category": "holding",
+      "notes": "A character visibly supports or grips mirror in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding toy",
+      "category": "holding",
+      "notes": "A character visibly supports or grips toy in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding photo",
+      "category": "holding",
+      "notes": "A character visibly supports or grips photo in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding briefcase",
+      "category": "holding",
+      "notes": "A character visibly supports or grips briefcase in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding magnifying glass",
+      "category": "holding",
+      "notes": "A character visibly supports or grips magnifying glass in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding chain",
+      "category": "holding",
+      "notes": "A character visibly supports or grips chain in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding legs",
+      "category": "pose",
+      "notes": "A character visibly holds both of their own legs. Holding one leg, hugging the legs, grabbing a thigh, exact hand placement, flexibility, emotion, and restraint are separate facts."
+    },
+    {
+      "tag": "holding shovel",
+      "category": "holding",
+      "notes": "A character visibly supports or grips shovel in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding fish",
+      "category": "holding",
+      "notes": "A character visibly supports or grips fish in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding newspaper",
+      "category": "holding",
+      "notes": "A character visibly supports or grips newspaper in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding toothbrush",
+      "category": "holding",
+      "notes": "A character visibly supports or grips toothbrush in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding cross",
+      "category": "holding",
+      "notes": "A character visibly supports or grips cross in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding key",
+      "category": "holding",
+      "notes": "A character visibly supports or grips key in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding map",
+      "category": "holding",
+      "notes": "A character visibly supports or grips map in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding pole",
+      "category": "holding",
+      "notes": "A character visibly supports or grips pole in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding swimsuit",
+      "category": "holding",
+      "notes": "A character visibly supports or grips swimsuit in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding shirt",
+      "category": "holding",
+      "notes": "A character visibly supports or grips shirt in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding bra",
+      "category": "holding",
+      "notes": "A character visibly supports or grips bra in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding bell",
+      "category": "holding",
+      "notes": "A character visibly supports or grips bell in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding torch",
+      "category": "holding",
+      "notes": "A character visibly supports or grips torch in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding breath",
+      "category": "action",
+      "notes": "An underwater human visibly holds their breath, typically with a closed mouth and puffed cheeks. Merely being underwater, breathlessness, drowning, torture, species, and available oxygen are separate facts."
+    },
+    {
+      "tag": "holding another's foot",
+      "category": "pose",
+      "notes": "A character visibly holds or touches another person's foot or ankle. Holding one's own foot, foot worship, massage, restraint, affection, and exact contact region are separate facts."
+    },
+    {
+      "tag": "holding surfboard",
+      "category": "holding",
+      "notes": "A character visibly supports or grips surfboard in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding feather",
+      "category": "holding",
+      "notes": "A character visibly supports or grips feather in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding own foot",
+      "category": "pose",
+      "notes": "A character visibly holds or touches their own foot or ankle. Holding another person's foot, stretching, pain, flexibility, massage, and exact hand count are separate facts."
+    },
+    {
+      "tag": "holding shower head",
+      "category": "holding",
+      "notes": "A character visibly supports or grips shower head in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding clothes",
+      "category": "holding",
+      "notes": "Ambiguous legacy router for removed clothing or moving clothing that is still worn. Prefer holding unworn clothes, clothes lift, or clothes pull as applicable; exclude this router from automatic suggestions and output."
+    },
+    {
+      "tag": "holding hair",
+      "category": "holding",
+      "notes": "Ambiguous legacy router that does not identify whose hair is held. Prefer holding own hair or holding another's hair, and use grabbing or pulling identities for forceful contact; exclude this router from automatic output."
+    },
+    {
+      "tag": "holding hat",
+      "category": "holding",
+      "notes": "A character visibly supports or grips hat in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding head",
+      "category": "holding",
+      "notes": "Ambiguous legacy router for detached-head holding or grabbing a person's attached head. Prefer the exact body-state and action identity; exclude this router from automatic suggestions, training output, and generation prompts."
+    },
+    {
+      "tag": "holding leg",
+      "category": "holding",
+      "notes": "Ambiguous legacy router for several self- and other-person leg-holding meanings. Prefer the exact ownership, count, and body-region identity; exclude this router from automatic suggestions, training output, and generation prompts."
+    },
+    {
+      "tag": "holding unworn clothes",
+      "id": "holding_unworn_clothes",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character directly holds clothing that is not being worn. Clothes still worn, clothing on a hanger, clothes lift or pull, laundry, ownership, garment type, and removal cause are separate facts."
+    },
+    {
+      "tag": "holding own dress",
+      "id": "holding_own_dress",
+      "add": true,
+      "aliases": [],
+      "category": "lifting",
+      "notes": "A character non-revealingly lifts or supports their worn dress, commonly to keep it off the floor. Revealing dress lift, holding an unworn dress, curtsey, exposure, and exact reason are separate facts."
+    },
+    {
+      "tag": "holding own hair",
+      "id": "holding_own_hair",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character gently holds their own hair in one or both hands. Grabbing or pulling hair, holding another person's hair, styling, distress, and exact hair arrangement are separate facts."
+    },
+    {
+      "tag": "holding own skirt",
+      "id": "holding_own_skirt",
+      "add": true,
+      "aliases": [],
+      "category": "lifting",
+      "notes": "A character non-revealingly lifts or supports their worn skirt, commonly to keep it off the floor. Revealing skirt lift, skirt tug, holding an unworn skirt, curtsey, and exposure are separate facts."
+    },
+    {
+      "tag": "holding guitar",
+      "id": "holding_guitar",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character visibly supports or grips guitar in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding weapon behind back",
+      "id": "holding_weapon_behind_back",
+      "add": true,
+      "aliases": [],
+      "category": "pose",
+      "notes": "A character holds a weapon behind their own back with the hands. A weapon worn on the back, weapon over shoulder, concealment intent, attack, exact weapon type, and hand count are separate facts."
+    },
+    {
+      "tag": "holding unworn helmet",
+      "id": "holding_unworn_helmet",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character visibly supports or grips unworn helmet in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding drink carton",
+      "id": "holding_drink_carton",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character visibly supports or grips drink carton in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding burger",
+      "id": "holding_burger",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character visibly supports or grips burger in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding ice cream cone",
+      "id": "holding_ice_cream_cone",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character visibly supports or grips ice cream cone in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding own leg",
+      "id": "holding_own_leg",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character visibly supports or grips own leg in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding cotton candy",
+      "id": "holding_cotton_candy",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character visibly supports or grips cotton candy in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding bow (music)",
+      "id": "holding_bow_music",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character visibly supports or grips bow (music) in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding flute",
+      "id": "holding_flute",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character visibly supports or grips flute in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding ofuda",
+      "id": "holding_ofuda",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character visibly supports or grips ofuda in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding detached head",
+      "id": "holding_detached_head",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character visibly holds a detached, severed, or disembodied head. Grabbing an attached head, death cause, gore, identity, ownership, and emotional response are separate facts."
+    },
+    {
+      "tag": "holding quill",
+      "id": "holding_quill",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character visibly supports or grips quill in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding candy apple",
+      "id": "holding_candy_apple",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character visibly supports or grips candy apple in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding crepe",
+      "id": "holding_crepe",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character visibly supports or grips crepe in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    },
+    {
+      "tag": "holding skewer",
+      "id": "holding_skewer",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character visibly supports or grips skewer in one or both hands. Using, carrying, wearing, ownership, hand count, exact orientation, intent, and any associated activity are separate facts unless visibly required."
+    }
+  ],
+  "relationships": [
+    {
+      "kind": "entailment",
+      "source": "holding weapon",
+      "targets": [
+        "weapon"
+      ],
+      "reason": "The exact holding construction visibly includes weapon."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding sword",
+      "targets": [
+        "sword"
+      ],
+      "reason": "The exact holding construction visibly includes sword."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding food",
+      "targets": [
+        "food"
+      ],
+      "reason": "The exact holding construction visibly includes food."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding cup",
+      "targets": [
+        "cup"
+      ],
+      "reason": "The exact holding construction visibly includes cup."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding phone",
+      "targets": [
+        "phone"
+      ],
+      "reason": "The exact holding construction visibly includes phone."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding book",
+      "targets": [
+        "book"
+      ],
+      "reason": "The exact holding construction visibly includes book."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding umbrella",
+      "targets": [
+        "umbrella"
+      ],
+      "reason": "The exact holding construction visibly includes umbrella."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding staff",
+      "targets": [
+        "staff"
+      ],
+      "reason": "The exact holding construction visibly includes staff."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding flower",
+      "targets": [
+        "flower"
+      ],
+      "reason": "The exact holding construction visibly includes flower."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding bag",
+      "targets": [
+        "bag"
+      ],
+      "reason": "The exact holding construction visibly includes bag."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding polearm",
+      "targets": [
+        "polearm"
+      ],
+      "reason": "The exact holding construction visibly includes polearm."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding bottle",
+      "targets": [
+        "bottle"
+      ],
+      "reason": "The exact holding construction visibly includes bottle."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding microphone",
+      "targets": [
+        "microphone"
+      ],
+      "reason": "The exact holding construction visibly includes microphone."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding tray",
+      "targets": [
+        "tray"
+      ],
+      "reason": "The exact holding construction visibly includes tray."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding instrument",
+      "targets": [
+        "instrument"
+      ],
+      "reason": "The exact holding construction visibly includes instrument."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding bouquet",
+      "targets": [
+        "bouquet"
+      ],
+      "reason": "The exact holding construction visibly includes bouquet."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding animal",
+      "targets": [
+        "animal"
+      ],
+      "reason": "The exact holding construction visibly includes animal."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding poke ball",
+      "targets": [
+        "poke ball"
+      ],
+      "reason": "The exact holding construction visibly includes poke ball."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding stuffed toy",
+      "targets": [
+        "stuffed toy"
+      ],
+      "reason": "The exact holding construction visibly includes stuffed toy."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding plate",
+      "targets": [
+        "plate"
+      ],
+      "reason": "The exact holding construction visibly includes plate."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding fruit",
+      "targets": [
+        "fruit"
+      ],
+      "reason": "The exact holding construction visibly includes fruit."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding gift",
+      "targets": [
+        "gift"
+      ],
+      "reason": "The exact holding construction visibly includes gift."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding fork",
+      "targets": [
+        "fork"
+      ],
+      "reason": "The exact holding construction visibly includes fork."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding chopsticks",
+      "targets": [
+        "chopsticks"
+      ],
+      "reason": "The exact holding construction visibly includes chopsticks."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding cigarette",
+      "targets": [
+        "cigarette"
+      ],
+      "reason": "The exact holding construction visibly includes cigarette."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding spoon",
+      "targets": [
+        "spoon"
+      ],
+      "reason": "The exact holding construction visibly includes spoon."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding candy",
+      "targets": [
+        "candy"
+      ],
+      "reason": "The exact holding construction visibly includes candy."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding can",
+      "targets": [
+        "can"
+      ],
+      "reason": "The exact holding construction visibly includes can."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding bow (weapon)",
+      "targets": [
+        "bow (weapon)"
+      ],
+      "reason": "The exact holding construction visibly includes bow (weapon)."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding wand",
+      "targets": [
+        "wand"
+      ],
+      "reason": "The exact holding construction visibly includes wand."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding paper",
+      "targets": [
+        "paper"
+      ],
+      "reason": "The exact holding construction visibly includes paper."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding card",
+      "targets": [
+        "card"
+      ],
+      "reason": "The exact holding construction visibly includes card."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding camera",
+      "targets": [
+        "camera"
+      ],
+      "reason": "The exact holding construction visibly includes camera."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding pen",
+      "targets": [
+        "pen"
+      ],
+      "reason": "The exact holding construction visibly includes pen."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding lollipop",
+      "targets": [
+        "lollipop"
+      ],
+      "reason": "The exact holding construction visibly includes lollipop."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding ball",
+      "targets": [
+        "ball"
+      ],
+      "reason": "The exact holding construction visibly includes ball."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding shield",
+      "targets": [
+        "shield"
+      ],
+      "reason": "The exact holding construction visibly includes shield."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding bowl",
+      "targets": [
+        "bowl"
+      ],
+      "reason": "The exact holding construction visibly includes bowl."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding broom",
+      "targets": [
+        "broom"
+      ],
+      "reason": "The exact holding construction visibly includes broom."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding removed eyewear",
+      "targets": [
+        "unworn eyewear"
+      ],
+      "reason": "The exact holding construction visibly includes unworn eyewear."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding box",
+      "targets": [
+        "box"
+      ],
+      "reason": "The exact holding construction visibly includes box."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding axe",
+      "targets": [
+        "axe"
+      ],
+      "reason": "The exact holding construction visibly includes axe."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding controller",
+      "targets": [
+        "controller"
+      ],
+      "reason": "The exact holding construction visibly includes controller."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding scythe",
+      "targets": [
+        "scythe"
+      ],
+      "reason": "The exact holding construction visibly includes scythe."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding mask",
+      "targets": [
+        "mask"
+      ],
+      "reason": "The exact holding construction visibly includes mask."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding towel",
+      "targets": [
+        "towel"
+      ],
+      "reason": "The exact holding construction visibly includes towel."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding drink",
+      "targets": [
+        "drink"
+      ],
+      "reason": "The exact holding construction visibly includes drink."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding strap",
+      "targets": [
+        "strap"
+      ],
+      "reason": "The exact holding construction visibly includes strap."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding leash",
+      "targets": [
+        "leash"
+      ],
+      "reason": "The exact holding construction visibly includes leash."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding dagger",
+      "targets": [
+        "dagger"
+      ],
+      "reason": "The exact holding construction visibly includes dagger."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding popsicle",
+      "targets": [
+        "popsicle"
+      ],
+      "reason": "The exact holding construction visibly includes popsicle."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding doll",
+      "targets": [
+        "doll"
+      ],
+      "reason": "The exact holding construction visibly includes doll."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding paintbrush",
+      "targets": [
+        "paintbrush"
+      ],
+      "reason": "The exact holding construction visibly includes paintbrush."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding basket",
+      "targets": [
+        "basket"
+      ],
+      "reason": "The exact holding construction visibly includes basket."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding flag",
+      "targets": [
+        "flag"
+      ],
+      "reason": "The exact holding construction visibly includes flag."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding hammer",
+      "targets": [
+        "hammer"
+      ],
+      "reason": "The exact holding construction visibly includes hammer."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding cat",
+      "targets": [
+        "cat"
+      ],
+      "reason": "The exact holding construction visibly includes cat."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding baseball bat",
+      "targets": [
+        "baseball bat"
+      ],
+      "reason": "The exact holding construction visibly includes baseball bat."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding game controller",
+      "targets": [
+        "game controller"
+      ],
+      "reason": "The exact holding construction visibly includes game controller."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding smoking pipe",
+      "targets": [
+        "smoking pipe"
+      ],
+      "reason": "The exact holding construction visibly includes smoking pipe."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding clipboard",
+      "targets": [
+        "clipboard"
+      ],
+      "reason": "The exact holding construction visibly includes clipboard."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding lantern",
+      "targets": [
+        "lantern"
+      ],
+      "reason": "The exact holding construction visibly includes lantern."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding handheld game console",
+      "targets": [
+        "handheld game console"
+      ],
+      "reason": "The exact holding construction visibly includes handheld game console."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding underwear",
+      "targets": [
+        "underwear"
+      ],
+      "reason": "The exact holding construction visibly includes underwear."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding plectrum",
+      "targets": [
+        "plectrum"
+      ],
+      "reason": "The exact holding construction visibly includes plectrum."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding sack",
+      "targets": [
+        "sack"
+      ],
+      "reason": "The exact holding construction visibly includes sack."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding gohei",
+      "targets": [
+        "gohei"
+      ],
+      "reason": "The exact holding construction visibly includes gohei."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding sheath",
+      "targets": [
+        "sheath"
+      ],
+      "reason": "The exact holding construction visibly includes sheath."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding sign",
+      "targets": [
+        "sign"
+      ],
+      "reason": "The exact holding construction visibly includes sign."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding condom",
+      "targets": [
+        "condom"
+      ],
+      "reason": "The exact holding construction visibly includes condom."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding swim ring",
+      "targets": [
+        "swim ring"
+      ],
+      "reason": "The exact holding construction visibly includes swim ring."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding pencil",
+      "targets": [
+        "pencil"
+      ],
+      "reason": "The exact holding construction visibly includes pencil."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding ice cream",
+      "targets": [
+        "ice cream"
+      ],
+      "reason": "The exact holding construction visibly includes ice cream."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding cane",
+      "targets": [
+        "cane"
+      ],
+      "reason": "The exact holding construction visibly includes cane."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding stick",
+      "targets": [
+        "stick"
+      ],
+      "reason": "The exact holding construction visibly includes stick."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding scissors",
+      "targets": [
+        "scissors"
+      ],
+      "reason": "The exact holding construction visibly includes scissors."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding panties",
+      "targets": [
+        "panties"
+      ],
+      "reason": "The exact holding construction visibly includes panties."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding whip",
+      "targets": [
+        "whip"
+      ],
+      "reason": "The exact holding construction visibly includes whip."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding sex toy",
+      "targets": [
+        "sex toy"
+      ],
+      "reason": "The exact holding construction visibly includes sex toy."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding pillow",
+      "targets": [
+        "pillow"
+      ],
+      "reason": "The exact holding construction visibly includes pillow."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding balloon",
+      "targets": [
+        "balloon"
+      ],
+      "reason": "The exact holding construction visibly includes balloon."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding water gun",
+      "targets": [
+        "water gun"
+      ],
+      "reason": "The exact holding construction visibly includes water gun."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding leaf",
+      "targets": [
+        "leaf"
+      ],
+      "reason": "The exact holding construction visibly includes leaf."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding ladle",
+      "targets": [
+        "ladle"
+      ],
+      "reason": "The exact holding construction visibly includes ladle."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding fireworks",
+      "targets": [
+        "fireworks"
+      ],
+      "reason": "The exact holding construction visibly includes fireworks."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding tablet pc",
+      "targets": [
+        "tablet pc"
+      ],
+      "reason": "The exact holding construction visibly includes tablet pc."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding fishing rod",
+      "targets": [
+        "fishing rod"
+      ],
+      "reason": "The exact holding construction visibly includes fishing rod."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding chocolate",
+      "targets": [
+        "chocolate"
+      ],
+      "reason": "The exact holding construction visibly includes chocolate."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding megaphone",
+      "targets": [
+        "megaphone"
+      ],
+      "reason": "The exact holding construction visibly includes megaphone."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding vegetable",
+      "targets": [
+        "vegetable"
+      ],
+      "reason": "The exact holding construction visibly includes vegetable."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding violin",
+      "targets": [
+        "violin"
+      ],
+      "reason": "The exact holding construction visibly includes violin."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding stylus",
+      "targets": [
+        "stylus"
+      ],
+      "reason": "The exact holding construction visibly includes stylus."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding notebook",
+      "targets": [
+        "notebook"
+      ],
+      "reason": "The exact holding construction visibly includes notebook."
+    },
+    {
+      "kind": "entailment",
+      "source": "viewer holding leash",
+      "targets": [
+        "leash"
+      ],
+      "reason": "The exact holding construction visibly includes leash."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding saucer",
+      "targets": [
+        "saucer"
+      ],
+      "reason": "The exact holding construction visibly includes saucer."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding envelope",
+      "targets": [
+        "envelope"
+      ],
+      "reason": "The exact holding construction visibly includes envelope."
+    },
+    {
+      "kind": "specificity",
+      "source": "holding jacket",
+      "targets": [
+        "holding unworn jacket"
+      ],
+      "reason": "The maintained compatibility page redirects the broad wording to the exact holding-unworn-jacket identity pending merge review."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding hose",
+      "targets": [
+        "hose"
+      ],
+      "reason": "The exact holding construction visibly includes hose."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding beachball",
+      "targets": [
+        "beachball",
+        "ball"
+      ],
+      "reason": "The exact holding construction visibly includes a beachball and therefore also the broader ball object required by the preserved legacy edge."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding drumsticks",
+      "targets": [
+        "drumsticks"
+      ],
+      "reason": "The exact holding construction visibly includes drumsticks."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding ribbon",
+      "targets": [
+        "ribbon"
+      ],
+      "reason": "The exact holding construction visibly includes ribbon."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding bucket",
+      "targets": [
+        "bucket"
+      ],
+      "reason": "The exact holding construction visibly includes bucket."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding jewelry",
+      "targets": [
+        "jewelry"
+      ],
+      "reason": "The exact holding construction visibly includes jewelry."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding creature",
+      "targets": [
+        "creature"
+      ],
+      "reason": "The exact holding construction visibly includes creature."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding letter",
+      "targets": [
+        "letter"
+      ],
+      "reason": "The exact holding construction visibly includes letter."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding pizza",
+      "targets": [
+        "pizza"
+      ],
+      "reason": "The exact holding construction visibly includes pizza."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding needle",
+      "targets": [
+        "needle"
+      ],
+      "reason": "The exact holding construction visibly includes needle."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding riding crop",
+      "targets": [
+        "riding crop"
+      ],
+      "reason": "The exact holding construction visibly includes riding crop."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding suitcase",
+      "targets": [
+        "suitcase"
+      ],
+      "reason": "The exact holding construction visibly includes suitcase."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding teapot",
+      "targets": [
+        "teapot"
+      ],
+      "reason": "The exact holding construction visibly includes teapot."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding branch",
+      "targets": [
+        "branch"
+      ],
+      "reason": "The exact holding construction visibly includes branch."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding cake",
+      "targets": [
+        "cake"
+      ],
+      "reason": "The exact holding construction visibly includes cake."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding wrench",
+      "targets": [
+        "wrench"
+      ],
+      "reason": "The exact holding construction visibly includes wrench."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding remote control",
+      "targets": [
+        "remote control"
+      ],
+      "reason": "The exact holding construction visibly includes remote control."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding microphone stand",
+      "targets": [
+        "microphone stand"
+      ],
+      "reason": "The exact holding construction visibly includes microphone stand."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding test tube",
+      "targets": [
+        "test tube"
+      ],
+      "reason": "The exact holding construction visibly includes test tube."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding scroll",
+      "targets": [
+        "scroll"
+      ],
+      "reason": "The exact holding construction visibly includes scroll."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding frying pan",
+      "targets": [
+        "frying pan"
+      ],
+      "reason": "The exact holding construction visibly includes frying pan."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding lipstick tube",
+      "targets": [
+        "lipstick tube"
+      ],
+      "reason": "The exact holding construction visibly includes lipstick tube."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding coin",
+      "targets": [
+        "coin"
+      ],
+      "reason": "The exact holding construction visibly includes coin."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding money",
+      "targets": [
+        "money"
+      ],
+      "reason": "The exact holding construction visibly includes money."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding skull",
+      "targets": [
+        "skull"
+      ],
+      "reason": "The exact holding construction visibly includes skull."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding mop",
+      "targets": [
+        "mop"
+      ],
+      "reason": "The exact holding construction visibly includes mop."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding heart",
+      "targets": [
+        "heart"
+      ],
+      "reason": "The exact holding construction visibly includes heart."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding mirror",
+      "targets": [
+        "mirror"
+      ],
+      "reason": "The exact holding construction visibly includes mirror."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding toy",
+      "targets": [
+        "toy"
+      ],
+      "reason": "The exact holding construction visibly includes toy."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding briefcase",
+      "targets": [
+        "briefcase"
+      ],
+      "reason": "The exact holding construction visibly includes briefcase."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding magnifying glass",
+      "targets": [
+        "magnifying glass"
+      ],
+      "reason": "The exact holding construction visibly includes magnifying glass."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding chain",
+      "targets": [
+        "chain"
+      ],
+      "reason": "The exact holding construction visibly includes chain."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding shovel",
+      "targets": [
+        "shovel"
+      ],
+      "reason": "The exact holding construction visibly includes shovel."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding fish",
+      "targets": [
+        "fish"
+      ],
+      "reason": "The exact holding construction visibly includes fish."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding newspaper",
+      "targets": [
+        "newspaper"
+      ],
+      "reason": "The exact holding construction visibly includes newspaper."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding toothbrush",
+      "targets": [
+        "toothbrush"
+      ],
+      "reason": "The exact holding construction visibly includes toothbrush."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding cross",
+      "targets": [
+        "cross"
+      ],
+      "reason": "The exact holding construction visibly includes cross."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding key",
+      "targets": [
+        "key"
+      ],
+      "reason": "The exact holding construction visibly includes key."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding map",
+      "targets": [
+        "map"
+      ],
+      "reason": "The exact holding construction visibly includes map."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding pole",
+      "targets": [
+        "pole"
+      ],
+      "reason": "The exact holding construction visibly includes pole."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding swimsuit",
+      "targets": [
+        "swimsuit"
+      ],
+      "reason": "The exact holding construction visibly includes swimsuit."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding shirt",
+      "targets": [
+        "shirt"
+      ],
+      "reason": "The exact holding construction visibly includes shirt."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding bra",
+      "targets": [
+        "bra"
+      ],
+      "reason": "The exact holding construction visibly includes bra."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding bell",
+      "targets": [
+        "bell"
+      ],
+      "reason": "The exact holding construction visibly includes bell."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding torch",
+      "targets": [
+        "torch"
+      ],
+      "reason": "The exact holding construction visibly includes torch."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding surfboard",
+      "targets": [
+        "surfboard"
+      ],
+      "reason": "The exact holding construction visibly includes surfboard."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding feather",
+      "targets": [
+        "feather"
+      ],
+      "reason": "The exact holding construction visibly includes feather."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding shower head",
+      "targets": [
+        "shower head"
+      ],
+      "reason": "The exact holding construction visibly includes shower head."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding hat",
+      "targets": [
+        "hat"
+      ],
+      "reason": "The exact holding construction visibly includes hat."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding unworn clothes",
+      "targets": [
+        "unworn clothes"
+      ],
+      "reason": "The exact holding construction visibly includes unworn clothes."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding guitar",
+      "targets": [
+        "guitar"
+      ],
+      "reason": "The exact holding construction visibly includes guitar."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding unworn helmet",
+      "targets": [
+        "unworn helmet"
+      ],
+      "reason": "The exact holding construction visibly includes unworn helmet."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding burger",
+      "targets": [
+        "burger"
+      ],
+      "reason": "The exact holding construction visibly includes burger."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding ice cream cone",
+      "targets": [
+        "ice cream cone"
+      ],
+      "reason": "The exact holding construction visibly includes ice cream cone."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding cotton candy",
+      "targets": [
+        "cotton candy"
+      ],
+      "reason": "The exact holding construction visibly includes cotton candy."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding bow (music)",
+      "targets": [
+        "bow (music)"
+      ],
+      "reason": "The exact holding construction visibly includes bow (music)."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding flute",
+      "targets": [
+        "flute"
+      ],
+      "reason": "The exact holding construction visibly includes flute."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding ofuda",
+      "targets": [
+        "ofuda"
+      ],
+      "reason": "The exact holding construction visibly includes ofuda."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding quill",
+      "targets": [
+        "quill"
+      ],
+      "reason": "The exact holding construction visibly includes quill."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding candy apple",
+      "targets": [
+        "candy apple"
+      ],
+      "reason": "The exact holding construction visibly includes candy apple."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding crepe",
+      "targets": [
+        "crepe"
+      ],
+      "reason": "The exact holding construction visibly includes crepe."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding skewer",
+      "targets": [
+        "skewer"
+      ],
+      "reason": "The exact holding construction visibly includes skewer."
+    }
+  ],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {
+      "subject": "holding weapon",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding sword",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding food",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding hands",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding cup",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding phone",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding book",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding umbrella",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding staff",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding flower",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding bag",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding polearm",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding bottle",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding microphone",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding fan",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding tray",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding instrument",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding bouquet",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding animal",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding poke ball",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding stuffed toy",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding plate",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding fruit",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding another's wrist",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding gift",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding fork",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding chopsticks",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding cigarette",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding spoon",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding candy",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding can",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding bow (weapon)",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding another's hair",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding wand",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding paper",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding card",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding camera",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding pen",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding lollipop",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding ball",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding shield",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding bowl",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding broom",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding removed eyewear",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding box",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding axe",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding controller",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding scythe",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding pom poms",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding mask",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding towel",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding drink",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding strap",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding leash",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding dagger",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding popsicle",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding doll",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding paintbrush",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding basket",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding flag",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding hammer",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding pokemon",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding behind back",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding cat",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding baseball bat",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding game controller",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding smoking pipe",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding clipboard",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding lantern",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding arrow",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding handheld game console",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding underwear",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding plectrum",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding sack",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding gohei",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding sheath",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding sign",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding condom",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding swim ring",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding pencil",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding ice cream",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding cane",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding stick",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding scissors",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding panties",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding whip",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding sex toy",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding pillow",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding balloon",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding brush",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding water gun",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding leaf",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding ladle",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding fireworks",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding tablet pc",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding fishing rod",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding chocolate",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding megaphone",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding vegetable",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding violin",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding stylus",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding notebook",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "viewer holding leash",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding saucer",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding envelope",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding jacket",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding hose",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding beachball",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding another's leg",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding drumsticks",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding ribbon",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding bucket",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding jewelry",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding creature",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding letter",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding pizza",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding needle",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding riding crop",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding suitcase",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding teapot",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding branch",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding cake",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding wrench",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding remote control",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding microphone stand",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding test tube",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding scroll",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding frying pan",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding lipstick tube",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding coin",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding money",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding skull",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding mop",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding heart",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding mirror",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding toy",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding photo",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding briefcase",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding magnifying glass",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding chain",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding legs",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding shovel",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding fish",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding newspaper",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding toothbrush",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding cross",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding key",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding map",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding pole",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding swimsuit",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding shirt",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding bra",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding bell",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding torch",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding breath",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding another's foot",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding surfboard",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding feather",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding own foot",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding shower head",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding clothes",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The ownership-free legacy router is too ambiguous for automatic image identification, related suggestions, training output, or generation prompts."
+    },
+    {
+      "subject": "holding hair",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The ownership-free legacy router is too ambiguous for automatic image identification, related suggestions, training output, or generation prompts."
+    },
+    {
+      "subject": "holding hat",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding head",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The ownership-free legacy router is too ambiguous for automatic image identification, related suggestions, training output, or generation prompts."
+    },
+    {
+      "subject": "holding leg",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The ownership-free legacy router is too ambiguous for automatic image identification, related suggestions, training output, or generation prompts."
+    },
+    {
+      "subject": "holding unworn clothes",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding own dress",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding own hair",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding own skirt",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding guitar",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding weapon behind back",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding unworn helmet",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding drink carton",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding burger",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding ice cream cone",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding own leg",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding cotton candy",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding bow (music)",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding flute",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding ofuda",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding detached head",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding quill",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding candy apple",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding crepe",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    },
+    {
+      "subject": "holding skewer",
+      "field": "relationships",
+      "candidates": [
+        "holding"
+      ],
+      "reason": "The generic holding umbrella is useful for organization and broad search, but automatic expansion would add redundant training or prompt text until search indexing and training projection have distinct specificity policies."
+    }
+  ],
+  "identity_reviews": [
+    {
+      "tags": [
+        "holding food",
+        "holding fruit"
+      ],
+      "decision": "keep_separate",
+      "reason": "Broad food holding and the fruit subtype retain different object precision."
+    },
+    {
+      "tags": [
+        "holding cup",
+        "holding drink"
+      ],
+      "decision": "keep_separate",
+      "reason": "A cup object does not establish beverage contents, while holding a drink need not use a cup."
+    },
+    {
+      "tags": [
+        "holding phone",
+        "holding camera"
+      ],
+      "decision": "keep_separate",
+      "reason": "Phones and dedicated cameras are distinct visible devices despite overlapping use."
+    },
+    {
+      "tags": [
+        "holding book",
+        "holding notebook"
+      ],
+      "decision": "keep_separate",
+      "reason": "Bound reading material and a notebook retain distinct object identities."
+    },
+    {
+      "tags": [
+        "holding flower",
+        "holding bouquet"
+      ],
+      "decision": "keep_separate",
+      "reason": "One flower or an unspecified flower hold differs from a grouped bouquet."
+    },
+    {
+      "tags": [
+        "holding bottle",
+        "holding can"
+      ],
+      "decision": "keep_separate",
+      "reason": "Bottle and can containers have visibly distinct forms."
+    },
+    {
+      "tags": [
+        "holding instrument",
+        "holding guitar"
+      ],
+      "decision": "keep_separate",
+      "reason": "The exact guitar subtype preserves useful instrument identity."
+    },
+    {
+      "tags": [
+        "holding instrument",
+        "holding flute"
+      ],
+      "decision": "keep_separate",
+      "reason": "The exact flute subtype preserves useful instrument identity."
+    },
+    {
+      "tags": [
+        "holding bow (weapon)",
+        "holding bow (music)"
+      ],
+      "decision": "keep_separate",
+      "reason": "Archery and musical bows are different objects with different uses."
+    },
+    {
+      "tags": [
+        "holding fork",
+        "holding spoon"
+      ],
+      "decision": "keep_separate",
+      "reason": "Fork and spoon utensil identities remain visually distinct."
+    },
+    {
+      "tags": [
+        "holding pen",
+        "holding pencil"
+      ],
+      "decision": "keep_separate",
+      "reason": "Ink pens and graphite or colored pencils remain distinct tools."
+    },
+    {
+      "tags": [
+        "holding controller",
+        "holding game controller"
+      ],
+      "decision": "keep_separate",
+      "reason": "Generic controls and controllers specifically for games preserve different scope."
+    },
+    {
+      "tags": [
+        "holding controller",
+        "holding remote control"
+      ],
+      "decision": "keep_separate",
+      "reason": "A device controller and a remote control are not interchangeable identities."
+    },
+    {
+      "tags": [
+        "holding doll",
+        "holding stuffed toy"
+      ],
+      "decision": "keep_separate",
+      "reason": "A doll and a soft stuffed toy are distinct toy forms."
+    },
+    {
+      "tags": [
+        "holding toy",
+        "holding stuffed toy"
+      ],
+      "decision": "keep_separate",
+      "reason": "The stuffed-toy subtype preserves visible material and form beyond generic toy."
+    },
+    {
+      "tags": [
+        "holding cat",
+        "holding animal"
+      ],
+      "decision": "keep_separate",
+      "reason": "Cat identity is a useful exact subtype of animal holding."
+    },
+    {
+      "tags": [
+        "holding pokemon",
+        "holding animal"
+      ],
+      "decision": "keep_separate",
+      "reason": "A Pokémon character is not automatically an ordinary animal identity."
+    },
+    {
+      "tags": [
+        "holding another's wrist",
+        "holding hands"
+      ],
+      "decision": "keep_separate",
+      "reason": "Wrist restraint or guidance differs from reciprocal hand clasping."
+    },
+    {
+      "tags": [
+        "holding another's hair",
+        "holding own hair"
+      ],
+      "decision": "keep_separate",
+      "reason": "Hair ownership is necessary for subject attribution and generation."
+    },
+    {
+      "tags": [
+        "holding another's foot",
+        "holding own foot"
+      ],
+      "decision": "keep_separate",
+      "reason": "Foot ownership is necessary for subject attribution and generation."
+    },
+    {
+      "tags": [
+        "holding another's leg",
+        "holding own leg"
+      ],
+      "decision": "keep_separate",
+      "reason": "Leg ownership is necessary for subject attribution and generation."
+    },
+    {
+      "tags": [
+        "holding legs",
+        "holding own leg"
+      ],
+      "decision": "keep_separate",
+      "reason": "Two self-held legs and one self-held leg preserve visible count."
+    },
+    {
+      "tags": [
+        "holding behind back",
+        "holding weapon behind back"
+      ],
+      "decision": "keep_separate",
+      "reason": "The weapon-specific form preserves exact object identity."
+    },
+    {
+      "tags": [
+        "holding eyewear",
+        "holding removed eyewear"
+      ],
+      "decision": "merge_candidate",
+      "reason": "The maintained exact identity already covers eyewear visibly carried in a hand while not worn; the broad scraped wording adds no stable visual distinction and should remain compatibility-only until a reviewed merge is applied."
+    },
+    {
+      "tags": [
+        "holding helmet",
+        "holding unworn helmet"
+      ],
+      "decision": "merge_candidate",
+      "reason": "The maintained exact identity already covers a helmet visibly carried in a hand while not worn; the broad scraped wording adds no stable visual distinction and should remain compatibility-only until a reviewed merge is applied."
+    },
+    {
+      "tags": [
+        "holding clothes",
+        "holding unworn clothes"
+      ],
+      "decision": "keep_separate",
+      "reason": "The ambiguous router also covers worn-clothing motion and cannot be merged into removed clothes."
+    },
+    {
+      "tags": [
+        "holding hair",
+        "holding own hair"
+      ],
+      "decision": "keep_separate",
+      "reason": "The ownership-free router cannot be merged into self-contact without historical evidence."
+    },
+    {
+      "tags": [
+        "holding leg",
+        "holding own leg"
+      ],
+      "decision": "keep_separate",
+      "reason": "The ownership-free router cannot be merged into self-contact without historical evidence."
+    },
+    {
+      "tags": [
+        "holding head",
+        "holding detached head"
+      ],
+      "decision": "keep_separate",
+      "reason": "The router can also mean grabbing an attached head and cannot merge into detached-head holding."
+    },
+    {
+      "tags": [
+        "holding own dress",
+        "holding own skirt"
+      ],
+      "decision": "keep_separate",
+      "reason": "Dress and skirt garment identities remain separately useful."
+    }
+  ]
+}

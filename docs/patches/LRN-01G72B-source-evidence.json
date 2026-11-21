@@ -1,0 +1,66 @@
+{
+  "item": "LRN-01G72B",
+  "status": "bounded raw-return custody source complete;actual saved-work workflow and LRN incomplete",
+  "source_base_commit": "1ddf2df76f4b50e26fc4175f72b608b32e3b3061",
+  "product_fit": "Preserve independently returned saved-work evidence through Stop/Close and presentation failures while keeping navigation and save authority separate.",
+  "source_pins": {
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "core/generation_saved_work.py": "5206cdb7c2e0e0f63ea8422f488c9de5810bae620bdceb4b12db1521b7a30cb5",
+    "resources/learning/bundled_topics.json": "4863963836cc58304cece065618c07d812a2d8759439215ca089d2acc5a859e3",
+    "qt_app/help_content.py": "43634a90140e67318d44b66567accc1d7d7a743f8108908f28ff8d25184cb74b",
+    "qt_app/learning_help_search.py": "855b21624e10cd574a2b157cc8ee253cdb33cbe100cccb14586de7294431f4a1",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "0c045b0288cd54164afffa6d0ae89c0c2d2bc83667454fdbfcd791bc5cf3ff0c",
+    "tests/test_learning_saved_work_admission_ui.py": "48278bf9c6d47e5fb71c20594a7fd04efdddef4615461218ac58a0d192ebd91b",
+    "qt_app/generation_saved_work_dialog.py": "17398c4e3828208a0f39837037e17a966868d3e29cf9ae7e1d187d44f7d05fc2",
+    "tests/test_learning_saved_work_returns_ui.py": "4f842cceca220493a7343974b30fd9739e2a435c36a36b1b8e66bd33154ced8b",
+    "docs/LEARNING_SAVED_GENERATION_WORK_PLAN.json": "7430a8f977ad2c3c0ef5016ab4d4b728552c954e87ef5ff219529b170d83b6e5"
+  },
+  "checks": {
+    "distinct_passes": 41,
+    "new_return_cases": 32,
+    "affected_admission_cases": 9,
+    "results": {
+      ".tmp/lrn-full/g72b/functional.xml": "f921d775f1f286f21143851893bf37b5c36afedaa9acee9eb40d39fa6a14b0cd",
+      ".tmp/lrn-full/g72b/terminal-kinds.xml": "03ddeb355f6555dfdd87323043849f4dc15838f1eb359d36049bf55128854a3b",
+      ".tmp/lrn-full/g72b/admission-affected.xml": "c1715b23eef74b93135b7e0f264bd22a3bd6fa246a111532198f16686619ea20"
+    },
+    "tests": [
+      "tests/test_learning_saved_work_returns_ui.py::test_return_is_retained_before_terminal_presentation",
+      "tests/test_learning_saved_work_returns_ui.py::test_return_survives_closing_or_destroyed_presentation",
+      "tests/test_learning_saved_work_returns_ui.py::test_callback_error_retains_return_without_replay",
+      "tests/test_learning_saved_work_returns_ui.py::test_latest_read_does_not_accumulate_page_history_or_erase_effects",
+      "tests/test_learning_saved_work_returns_ui.py::test_reentrant_presentation_cannot_erase_prior_effect_or_replacement",
+      "tests/test_learning_saved_work_returns_ui.py::test_falsy_return_is_still_a_return",
+      "tests/test_learning_saved_work_returns_ui.py::test_failure_without_return_does_not_invent_a_no_effect_receipt",
+      "tests/test_learning_saved_work_returns_ui.py::test_only_actual_effect_routes_are_explicitly_tagged"
+    ],
+    "planner": {
+      "modules": 381,
+      "unknown_paths": [],
+      "full_at_checkpoint": false,
+      "selection": "Coarse generation/shell mapping. Focused41cases only;no shared interface,core writer or layout change."
+    },
+    "reuse": "G72A 10unaffected admission cases carried forward;9changed terminal/cancellation cases rerun. No census,full suite,native or update polling.",
+    "isolation": "Only six existing SavedGenerationWorkDialog methods change. Four action methods differ only by explicit UI-only effect keyword;all core callable arguments,other module AST,workers/coordinator/core storage/guides/corpus/identity fixtures exact.",
+    "scope": "Original callable captures exact return reference;terminal delivery records raw result,task,original job ID,label,explicit effect and exact terminal kind before cancellation,closing,Qt-validity and projection. Latest read slot plus retained effect sequence in dialog memory.",
+    "visual": "No controls,layout or user copy changed. Lifecycle component evidence only;full visible entry/saved completion/recovery/native/package/novice remains unqualified."
+  },
+  "review": {
+    "method": "Primary source/lifecycle review;not novice acceptance",
+    "findings": [
+      "No copying/serialization of returned objects and no inferred effect from missing return.",
+      "Complete,failed and cancelled terminal kinds remain distinct from original returned facts.",
+      "Effect receipts do not select/open/reapply or retry anything. Read history is bounded to latest terminal read;write-effect sequence lives with dialog.",
+      "Duplicate/stale delivery cannot duplicate effects or erase newer read/task."
+    ],
+    "limits": [
+      "Raw objects are exact returned references,not immutable snapshots or durable audit records.",
+      "A failure before callable return may still follow partial effects;no no-effect claim.",
+      "Raw custody is not automatic application,source freshness,real saved-state/recovery or native acceptance."
+    ]
+  },
+  "boundaries": "C3A blocked;retained fixtures,G16/G31/S,Local Only,composition/native/release holds unchanged. No actual saved-work/provider/model/image/reset/private/native operation,Root/Reader trial,deploy/export/push/CI/version claim. Whole LRN remains incomplete.",
+  "next": "G72C exact Help/guide and reading-sensitive action/handoff guards using existing browser and nested export guide."
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-anima-model-preparation-recovery",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "core/training_anima.py": "4368627fccab95e9d5d3bc38ad1fea4ddbbdc5d82483bf7e70f7c19c3040894d",
+    "core/training_process.py": "de683de03a62b016356277f3e99437cff5acd061c8d11c0c9ab0ad0758de187a",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/training_workflow_controller.py": "6ba92c198dc5d2ccdf5211e20f4a5320938955d2b46599b9100ac44966936fd4",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "tests/test_training_anima_ui.py": "1d84c06a23edec934cbd70cfc313fddf8449ef810897afb2116d635b0bf9de01",
+    "tests/test_learning_validation_reading_ui.py": "a2cd7b00a96a5fd46145f8be511b93c765251cf00a9f12a33828258e26728f48",
+    "tests/test_learning_validation_preparation_ui.py": "b79d6179b1375eaaec047697560ad6b28db03a7e6d62017f6b905072105415aa",
+    "tests/test_learning_evaluation_completion_ui.py": "21e6dff761949178a1817b42cc4602858153e79e5fe467b02c5c8296b2b58ace",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_guided_review_completion_ui.py": "d7011adea114ca33de317f9402db4d00dbcdf2ada0735baea75afc17667f011b",
+    "qt_app/training_anima_dialog.py": "96a33ca2b23c014edad5945bce97866885378ff3795f3ec146e7d87290b78369",
+    "tests/test_learning_anima_completion_ui.py": "5d5a6c2ee1fffc71f6dcdecafcf7dc9c10e8dcae9feef2832c8823c6316779e5"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g96a1/source-proof.json": "519854ca048a41c72cefb2f6f2f1660a16cd4af0771808bcd4fb763d3905e0e2",
+    ".tmp/lrn-full/g96a1/final-results.xml": "d6506357cbecf6002ce130f75ce99e8a244dc6c0a4dd86051a568db54d849e33",
+    ".tmp/lrn-full/g96a1/final-captures/dark-anima-completion/01_start_unconfirmed.png": "f0effc7ecc08b625949505419b2487a5d7506db85fb962ebb4ffdbd6295e29a2",
+    ".tmp/lrn-full/g96a1/final-captures/dark-anima-completion/02_process_outcome_unknown.png": "f45ad215b43a4f674a0625c45249cd04827a1c0181dad7f842788cccdd823c79",
+    ".tmp/lrn-full/g96a1/final-captures/light-anima-completion/01_start_unconfirmed.png": "010cc08e282e3e9eaf4c76398ce28681f3feae549ebeec1d2ccb6b89e75a9328",
+    ".tmp/lrn-full/g96a1/final-captures/light-anima-completion/02_process_outcome_unknown.png": "6ee35820ddcc6090d3e9401945a27fc6e6208159c58f34ce595e941dd92a4b3f"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Anima unconfirmed startup and idle process outcome held in both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g96a1/final-captures/dark-anima-completion/01_start_unconfirmed.png": "f0effc7ecc08b625949505419b2487a5d7506db85fb962ebb4ffdbd6295e29a2",
+        ".tmp/lrn-full/g96a1/final-captures/dark-anima-completion/02_process_outcome_unknown.png": "f45ad215b43a4f674a0625c45249cd04827a1c0181dad7f842788cccdd823c79",
+        ".tmp/lrn-full/g96a1/final-captures/light-anima-completion/01_start_unconfirmed.png": "010cc08e282e3e9eaf4c76398ce28681f3feae549ebeec1d2ccb6b89e75a9328",
+        ".tmp/lrn-full/g96a1/final-captures/light-anima-completion/02_process_outcome_unknown.png": "6ee35820ddcc6090d3e9401945a27fc6e6208159c58f34ce595e941dd92a4b3f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1100x850 within1080p,light/dark",
+      "answers": {
+        "purpose": "Preserve exact Anima training ownership while startup/result/stop metadata is uncertain.",
+        "terms": "A terminal label or tree_stopped truthy value is not typed matching stopped-process metadata. Exact guide remains B.",
+        "next_action": "Hold stays visible in the main review:keep window open/no retry,or Check Recovery for the exact run.",
+        "consequences": "All task/service operations controlled;close request only cancels one original observer,never detaches or retries it.",
+        "progress": "Original progress binding substituted;unknown startup preserves its binding and observer. Actual phases/drain remain C.",
+        "completion": "Six result routes refuse incomplete/foreign/untyped stop metadata;one explicit completion after matching typed synthetic stop only.",
+        "recovery": "Recovery stays available for a prepared missing-outcome run;no actual recovery run. Projection errors retain diagnostics and stay held pending A2 explicit recovery.",
+        "primary_action": "No implicit Start or success;Close held while ownership unresolved. Broader goal hierarchy remains B.",
+        "action_placement": "Existing main review above fixed actions carries full blocker;footer short. Existing named Setup/settings/storage tasks preserved.",
+        "action_label_outcome": "Keep original guarded actions;Check Recovery names next action for missing native outcome.",
+        "action_reason": "Avoid losing an unresolved process or known retained review when a dialog result is delivered.",
+        "secondary_distinction": "No new actions or competing workflow;exact guide and ordinary/expert intent review remain B.",
+        "keyboard_scaling": "Close button,Escape,accept/reject/done/close checked with both reading markers;1100x850 both themes;native/AT/DPI unqualified.",
+        "visual_clutter": "Four final frames inspected;main hold instruction is readable instead of elided;no geometry issues. Full workflow guide not yet present."
+      },
+      "first_run_semantics": "No original worker or progress binding/service/process/model/resource/qualification operation executed;all tasks and native services substituted. No actual recovery or GPU work.",
+      "verdict": "partial",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Original Anima tasks/progress/services substituted;no actual startup timing,resource copy or GPU progress qualified.",
+  "untested_states": [
+    "A2 actual-return binding,projection/notification custody,legacy typed-stop fixtures and explicit acknowledgement recovery",
+    "B exact all-intent/source/late callbacks/guide and C/D actual source/worker/resource/native/normal/package/AT/DPI/novice gates"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g96a1/execution.json": "3b5a91219b158f1fa3eb01111e7cbf341f1842102fa9fea4df0f680f299d1376"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "61cases/4inspected frames qualify bounded A1 completion/admission safety only;full Anima/LRN remains incomplete.",
+    "report_pins": {
+      "docs/LEARNING_ANIMA_PLAN.json": "90389edfbced6e5e6a85538e51ef96a410e1aa983594387b585c12f74554b320"
+    },
+    "reviewed_pins_sha256": "eb95af8553c531563975f9f2606c3910127c2a8a9ee305c2d59e7ccf526f24f7"
+  },
+  "incidental_findings": [
+    {
+      "id": "G96-footer-hold-guidance",
+      "severity": "Medium clarity",
+      "source": "First held-state captures elided next-action instruction in shared footer while main review still asked for setup.",
+      "disposition": "A1 moved full hold/recovery instruction into existing review;footer short;four final frames inspected."
+    },
+    {
+      "id": "G96-legacy-synthetic-stop",
+      "source": "Original tests/test_training_anima_ui.py Service emits SimpleNamespace outcomes without destination/tree_stopped;cannot demonstrate the stricter stop protocol.",
+      "disposition": "A2 adapt fixture metadata before executing those original asynchronous tests. They were not run here;do not report them as passed."
+    }
+  ],
+  "retained_evidence": [
+    "Initial61case run passed;its frames exposed elided blocker text. Final61case run and4frames qualify the visible instruction fix."
+  ],
+  "change_to_check_map": "G96 Plan plus A1 safety:Anima admission exception retains original task/observer/progress,never fabricated terminal. Every dialog result/cancel-close honors independent reading,active task/acknowledgement and typed matching stopped-process metadata. Keep terminal projection errors/raw delivered values for diagnosis,hold new intents,do not retry. Original service work/callbacks and preparation/run/recovery/registration arguments unchanged. Shared worker/progress binding substituted in tests;unowned files preserved. Reuse G95 completion/reading pattern and exact Core TrainingProcessResult;single primary. Fresh focused six-route,reading/start-error/reentrant/typed-stop cases and both-theme held states. A2 actual-return/projection custody;B exact intents/source/guide;C actual worker/service/native;D normal/package/novice all separate. No original worker/service/process/resource/qualification/model/file access,Root/Reader/probes/resets/C3A/retained fixtures/LocalOnly.",
+  "post_evaluation": {
+    "tests": "61fresh controlled admission/completion cases pass. No G95 or broad Training matrices replayed. Original asynchronous Anima tests not run because shared worker/progress are excluded;their untyped fake outcomes need A2 fixture adaptation.",
+    "visual": "Four final1100x850 light/dark frames inspected;geometry clear. Full start/hold/recovery instruction visible in main review,short fixed footer. First passing-run captures retained as evidence for wording fix.",
+    "source": "Every original service/work/callback method AST exact;actions differs only by busy expression. Shared worker/progress/component/core/caller sources pinned and unchanged. No actual return-custody claim;A2ready.",
+    "docs": "Targeted docs audit passed;no new navigation diagnostics versus680inherited. Formal source_component partial receipt has no new errors versus prior28:25inherited manifest errors plus3required incomplete-acceptance errors;no pin/provenance errors.",
+    "self_review": "Full owned diff reviewed. Unknown admission retains observer;all results wait for reading/task/acknowledgement and typed matching stop metadata. Actual native safety not qualified;projection errors retain delivered diagnostics and hold until A2 exact recovery.",
+    "release": "Local source checkpoint only;full LRN active,A2/B/C/D incomplete. No deployment/export/push/build/version/CI,actual model/resource/process/service/recovery/Root/Reader/probe/reset or retained-fixture changes."
+  }
+}

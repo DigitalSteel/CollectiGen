@@ -1,0 +1,12 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -305,6 +305,9 @@
+     def _invalidate_package_review(self, message):
+         self._handoff_folder = None
+         self._verification = None
++        if self._dataset_overview is not None:
++            self.sections[0].setPlainText(self._dataset_overview)
++            self._dataset_overview = None
+         self.tabs.setEnabled(False)
+         for button in (self.folder_button, self.adapter_button, self.dataset_button):
+             button.setEnabled(False)

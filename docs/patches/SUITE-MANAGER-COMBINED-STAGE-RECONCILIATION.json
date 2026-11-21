@@ -1,0 +1,287 @@
+{
+  "candidate_manifest_sha256": "a75f1370048507f2520ee9c35fa9c198f60162e37269eccf317e1b19b788abdb",
+  "previous_stage_manifest_sha256": "391106b2ee963ba341ab379b87c82a474394d5c8d5a9bcccdb8d10064fc33fea",
+  "candidate_rows": 808,
+  "previous_stage_rows": 805,
+  "changed": {
+    "core/application_update.py": {
+      "candidate": "fe0f8afa1867b2eb6ebd994501acc34145a684aee2207785121856ab960ad3f5",
+      "previous_stage": "bf0031185fdb381761522cc413b4744ce19568962c2711235e6f7e717dfab7f4"
+    },
+    "core/component_acquisition.py": {
+      "candidate": "3d336f414b9b8d4095cdb8428c53bb3ed7f89d4320152b8275f6a8569f560d48",
+      "previous_stage": "cc493c7b48c8dcf658dd68c711b984cbecd5e75215c79128d4578181a4fb532a"
+    },
+    "core/dependencies.py": {
+      "candidate": "c92a047a1026de990b167718d81c70ca0865ab34fdf0f5bd1ff4aed19c9734e6",
+      "previous_stage": "c89575bef905f6c7e219629038f0efcb2475489fc9ed4e31eff28b96d8b585f4"
+    },
+    "core/encyclopedia_installation.py": {
+      "candidate": "491fc3c7ead36a2c4f1203013b1d0058f059c513fa18b37288120bb84d69d985",
+      "previous_stage": "770ed26a7a86165219d47259060fec48993eb03b0bdf822dae44829521f9afcf"
+    },
+    "core/generation_execution.py": {
+      "candidate": "9a80f390b827cd1ffaefea92669a1ee3f027e7cc117eb9265b213cd9d86348b7",
+      "previous_stage": "a77dc0dc52465421cfa574436cfdb7ab9931e97372d70e8e85a84b129cfc7b51"
+    },
+    "core/generation_experiments.py": {
+      "candidate": "267e17e70d53a495e94a0e6e9d03e29a48154d3035f65438853d889ee50ad086",
+      "previous_stage": "273475091b129964df7e84b1827f3ce32802314952464f46026bac4be7277821"
+    },
+    "core/generation_metadata.py": {
+      "candidate": "d9a6103bcca513c9af3581c1e67ea11a5e592fbe31c39bf2c8586b771505980d",
+      "previous_stage": "bbf25e000c6402f50b40f6b8ccd4e34566dd4e9f7011918bf692b3cda03c52c2"
+    },
+    "core/generation_planning.py": {
+      "candidate": "c36160ddd1f3b6bc540e2031f158eac3aaea6f0829d4f8f0436850f3239ea425",
+      "previous_stage": "eaa591c8ca4e62639a13d637a82faf86be1f2c704d163b6f04e04fb9b5c15f61"
+    },
+    "core/generation_recipes.py": {
+      "candidate": "f1b1cf7095e3f185b8594ec47d6374f05344cce0c316074c41849e81fe189847",
+      "previous_stage": "493fe03063913913ae3e6876ff5f567d9b4b2a751808194fa9dbed08cd50f818"
+    },
+    "core/generation_saved_work.py": {
+      "candidate": "c5b76cae934a0c5ccefa41be31ec3e07c16be7f7f76dafdb2bee7606a5895d02",
+      "previous_stage": "30556dd11ba178aab0f1f55561146a51601a9105a2ffb52deea563a0b1971be6"
+    },
+    "core/krea_training_compatibility.py": {
+      "candidate": "afd9b9e8b5cc202fc67a8d9a7b7f18f6c9f97fe53780cc216937ad385a9ad309",
+      "previous_stage": "1c75b9041610f278474f77de3537bdf15145d0711da318abf7b8a018eb1db920"
+    },
+    "core/manager_self_update_recovery.py": {
+      "candidate": "40188225c6961b6469f7cee7770f8de819bf564ca13a94a9b8bf7c039ab3ae2c",
+      "previous_stage": "6a7156987e6eb2f70471f3df9dfd3824ccc258a64e41f29d5ef8581c005ecd40"
+    },
+    "core/manager_stock_apply.py": {
+      "candidate": "8fb7249b16e448d9ba0b19cb011f38d60d76042a6cde934775e98e0045d885ea",
+      "previous_stage": "888d0b64e7ca4be0129177b94806287b22ba3b202e505138d90fd24bee96befe"
+    },
+    "core/manager_stock_hook_provider.py": {
+      "candidate": "f7275b571d0335b3e8b55f74f7176662ed9a4e1442eca71e8c80bf8bb4d52846",
+      "previous_stage": "7cb761a8cd34ca9a5b74615db8acd86ca93b6ab774f5b8e17c83e0c96edb92f5"
+    },
+    "core/manager_successor_admission.py": {
+      "candidate": "17ddb86f741e0e4ab23d485e247d73c5387ef5f267ea157d5ec13f32517e84d8",
+      "previous_stage": "084f7f3d0df2d32bffa29031777c19a686e3c3fa4513a6d77b18fe05c9e3f45e"
+    },
+    "core/manager_update_host.py": {
+      "candidate": "e69077a3bb63ad42a11435c8226970d36258e1102c86d9e63074e02df12b4355",
+      "previous_stage": "14b1fe674c833180472fae63587ac08efe1e80e39e1da030070ae411179804bd"
+    },
+    "core/manager_update_service.py": {
+      "candidate": "e6a3e8839f0737ca703c4b1c4810e2c3347abe2c145a1ccecdda79e9a4b2c3e6",
+      "previous_stage": "20d5ab3f73c89096b0671543f7006dbe5c82c3f7163678bbae784bfb85486c17"
+    },
+    "core/swarm_runtime.py": {
+      "candidate": "0e163d5c54a4da391101e9589333f944655427c02bf7d956115cdb14a01c3ff0",
+      "previous_stage": "63a1f4618733f7f8dff5c533fbcc265d59a0c92209279484ae73ea1122c25941"
+    },
+    "core/swarm_setup_file_import.py": {
+      "candidate": "f459ffd7eaf9bd576e8bf7a94aad5f66cca7e684d83233247f50e70476284874",
+      "previous_stage": "23b2023d2d852abd67525325446c042548fbf46ddaf0bd0da8ae29df6cc92c79"
+    },
+    "core/tag_default_acquisition.py": {
+      "candidate": "ba45c8e6026e1183fc10cbcdc70a9a64bcaa7778d33e336816e81d2a2e23e184",
+      "previous_stage": "291b60a41cb4570e872f37447a2c382b602545128a62ceb6bafe780daaf00131"
+    },
+    "core/tag_default_package.py": {
+      "candidate": "8663238742675f30c4856e8dc93c9684b78e7d671b20ff5fb9c8be1e9f2e88eb",
+      "previous_stage": "a89e4decb91089715001df0ed4ec28b90fcd48e00024be57b556bf98b4939d1b"
+    },
+    "core/training_adapter_preview.py": {
+      "candidate": "09d44416bc85f048b427447452654c249d8a25a64cf3e48d71c1d8613bf6f3c2",
+      "previous_stage": "00239e7bfc2c452202fd1bfd9f1ffbc6d55f545e77cbd2af0ff7a988783bef37"
+    },
+    "core/training_dataset_binding.py": {
+      "candidate": "9d30043374b54c26b2cef17f35bd1ac8738d2bede0d867f0673bd96e22dd0e0b",
+      "previous_stage": "f7f434f7d525f69bf35a489365f04f6af8031eafd18c2f9f9ac585c0bb60244f"
+    },
+    "core/training_dataset_preparation.py": {
+      "candidate": "6008fbdabe3210b4a1ec1d2cb6cf981b17035050f14d7538b7c1176275c7c818",
+      "previous_stage": "75181cc40a5effc6b180573ad02fad696ec4f51dcb1667b37dbe8e55f1110601"
+    },
+    "core/training_evaluation.py": {
+      "candidate": "fb22700e133fd8376a8e72cc38d2c160b6c983ed93f25eddacd15f111494dc48",
+      "previous_stage": "c2efe9647919d10f7806410cf98e8a139f2885261ccca08db7d8d324300784ed"
+    },
+    "core/training_package.py": {
+      "candidate": "0e79b2324f9dba016188fca0db81318633328f054e72be013311090d4c2c2bb6",
+      "previous_stage": "c503fcf1845a1a5f150a435fc4445913b1e38e4e364a94ed067baa2fa53aed9a"
+    },
+    "core/training_process.py": {
+      "candidate": "8e915481150f8a74ede53f21588936fd419dee4937b7e73cd43f3d98daf5e627",
+      "previous_stage": "de683de03a62b016356277f3e99437cff5acd061c8d11c0c9ab0ad0758de187a"
+    },
+    "core/training_source_io.py": {
+      "candidate": "61ce3b30374c7b454c7bf7f7f3b4093f2ece708a5e45ff6dc5c6162e18f69bf5",
+      "previous_stage": "84170016c03fc90bce26241865bb35dee8f6ed54661c0f0e53a53690c50a6c66"
+    },
+    "core/video_decoder.py": {
+      "candidate": "7242a9195863efa9d194b19519a3228f28abccd4633bdffcf1ff279cb173086b",
+      "previous_stage": "8b403c668ab26154535d3a31954f2e4fe8b6c2d4f736c338b76fb55859a7f0e5"
+    },
+    "core/video_decoder_worker.py": {
+      "candidate": "a0cc23b29ba40648d3d000a0795de0da0ed32ebfe336707e86908dc965e955f4",
+      "previous_stage": "b57bcf687f1520502c76b75a6ca5cb97e3b36c37b31350c67c6c5a9cfaef1538"
+    },
+    "core/video_generation_draft.py": {
+      "candidate": "54eb2be08feced8c94e4eda0fc1a447be96c010020a9cb014541604464f578b6",
+      "previous_stage": "8a23e6d47e6949e11063c7a2e132943b8a083f0763899ac451fd845fea0ac788"
+    },
+    "core/video_generation_execution.py": {
+      "candidate": "06fe6910f38490b9d866661a16edb4fa876dfe8cc6459378e3762beaf725528e",
+      "previous_stage": "9f5ceacbdc3dbae469b2d25ab176aad83309268fde16363bf85cd4ce2f430b99"
+    },
+    "core/video_output_processing.py": {
+      "candidate": "1d5127ca568b5bcf60499a88996b9f019b4c9086f25560dd347ac8a6553b8c0a",
+      "previous_stage": "21767ea8f4f56a7ad347a9e6896a0fd39ad8b1fabe030eec4b92bbe6a89fbd92"
+    },
+    "core/video_output_processing_worker.py": {
+      "candidate": "da2e7c671f6506dbfa0ae0ea451f05e0c75f87523236b63b72a875aca5855e1e",
+      "previous_stage": "58197e0039b4e9ae52d89edc990f1af7b934e5af8bd818b94281974532904947"
+    },
+    "qt_app/generation_dialog.py": {
+      "candidate": "68e6228463dc62ad197466658717f5f5fcd44d3e2609b64c3fb7d53de4aac849",
+      "previous_stage": "2d0d029f2c5a2f1ec0c7190bef736d3b60e53b6304df184b8147d53187861d7d"
+    },
+    "qt_app/generation_experiment_dialog.py": {
+      "candidate": "434ab3c881e24a2cc738b813aa51a97aa5ecb09b2d10322615de027ffa2e19d1",
+      "previous_stage": "a7b66ad345d40ed7dd84441a6232a9e0599ad478251ba1e57bf22a3eab990eba"
+    },
+    "qt_app/generation_image_setup_dialog.py": {
+      "candidate": "7a6c91b39aeba796ef6958b26b1f7b7b8918698ea71f6cca8a02fa6ba6d48af9",
+      "previous_stage": "9d960ffaea0f3ac60dd4c88ea46ebf78fd7f958a942623a05279ac98c855d33b"
+    },
+    "qt_app/generation_manual_setup_dialog.py": {
+      "candidate": "85399eb8f6f1f540dcfbb6f6fa5d74dbe454346f5a291b7ec8b6888df2b32c21",
+      "previous_stage": "6f655d2a1e825d2e1c85fe795dadb91909dcf4e6838a8de1ce6316479f08139a"
+    },
+    "qt_app/generation_saved_work_dialog.py": {
+      "candidate": "6ee664898a7b496d6e2e93491872432af053ea43a0b3a148ea03203be8784442",
+      "previous_stage": "c3879cea7111de806fcf7b50dd522b079937aff8a80cabf29b4b3e31b7fd78e2"
+    },
+    "qt_app/generation_workflow.py": {
+      "candidate": "4559e2344036a68084c8301a82d501858f73fbf123e3f5ff02023e69e5c0a5e1",
+      "previous_stage": "4afaa95e731ffff40a5082040532db231c3df1abbc315549c03ae256b273ae27"
+    },
+    "qt_app/model_selector_dialog.py": {
+      "candidate": "e6fed056e10c566809afd70f3b4c6865389ed2ffa6686a80df3c07097cbfef94",
+      "previous_stage": "b51b28aa6010bcfc247e51390a6dddf4e3f988472ea29f0ef204222b7a8c6002"
+    },
+    "qt_app/swarm_runtime_widget.py": {
+      "candidate": "00508177439bd7a2e33c62fadd08eee3417d319a6bf894cb06fcf80dd20414a4",
+      "previous_stage": "b4a709b98eea787aff85b45ee42f831f8d37474eb1b3b7576f948cc9b5dcb284"
+    },
+    "qt_app/swarm_setup_file_dialog.py": {
+      "candidate": "c7d26645136f6e6f3cb2f7cd224b8a0766376ec17d536fd97ac0b28049331eb8",
+      "previous_stage": "aad994837ce2244ef0e36ca2f0477f9808321af1d846fa27ae0e91f3957e9ba0"
+    },
+    "qt_app/training_adapter_preview_dialog.py": {
+      "candidate": "ac55c9347e1c77ab1713fac6eb24de7de9471e7bcc127ab1185b3ccff8869416",
+      "previous_stage": "459c1ee9a982eb3e25b3dd41a4ac3979d13ba12afb36620318e3ac76e4cecc36"
+    },
+    "qt_app/training_evaluation_dialog.py": {
+      "candidate": "fd1595598fa55176be868538a20de02eff408e5d94f38648e72adcc73b51ae93",
+      "previous_stage": "d4cb44276d561569fb4961d034d96c9306b3b6457e1497e23fb13311024e9a66"
+    },
+    "qt_app/training_workflow_controller.py": {
+      "candidate": "1bb4bc2a47cb4f5e99de2d60d19294528bc33ce51f20d760f42dccb2c889613d",
+      "previous_stage": "4dd23007eb573cf3aa63833f6feaa27da37ae865945537268fad446d08fcacac"
+    },
+    "qt_app/video_generation_dialog.py": {
+      "candidate": "87ef0862e67fb1f4fd2e1dda99016f0ae7c4e94592d47f5c6548b83ae6154459",
+      "previous_stage": "24f91997dcab8e523026405cfaa32ce6ae128208d020034384e47a967d0b0283"
+    },
+    "qt_app/video_generation_workflow.py": {
+      "candidate": "e0986583fac9a0029607f632e5588e72ba6c2738e4cd2c69ca4c4b4cd4e3d241",
+      "previous_stage": "15358a4665e4958eb396bd913da8d493dd10cdbe905f3ac6f3eae33b28c73d42"
+    },
+    "release_contract.py": {
+      "candidate": "f321c9939a963bf330f177b0b27827a23d6106c3d20a90150e23b336ed0fc6f3",
+      "previous_stage": "aa49f93b13f6e6b2f73499805f16a071f09a1bb50b4b88cf38a687b7c7b4c86d"
+    },
+    "suite_core/discovery/component_staging.py": {
+      "candidate": "ce0c520c7eba32a17e02bf89f6c4d73d693c9205837b61d4e18b95f49110179c",
+      "previous_stage": "e1162128d4537d9be435c6d7cc5534f45a25f61763991550f56824919bd669d2"
+    },
+    "suite_core/discovery/github_component_releases.py": {
+      "candidate": "2605b16d30fc07db8306312133a4f4b1ac0ac99a3cf4524d23328ed7934d4ce4",
+      "previous_stage": "b18b23ba7b4b96df22e1659801694c28742f32ac79651c72416fe354f0263c08"
+    },
+    "suite_core/discovery/manager_runtime_detached_admission.py": {
+      "candidate": "1349ef628a7eda68e242c455bee4dc273e3c13ba33efe037294cdeeae482526d",
+      "previous_stage": "a895e1271d0784c42a7833885a5c6732d2a8c9a1a5c29240d65f5ac16bad1fff"
+    },
+    "suite_core/encyclopedia/tag_data_feed_entry.py": {
+      "candidate": "6059a6c09a7bacdf2335bb5d6c8b1ba862e3c9c02f969b51ea7f4dfa15a06e10",
+      "previous_stage": "941c7f6a23cc6a74a1333ba5bc4a2b6ffc9592a33abeb9ab2b455808f33a9635"
+    },
+    "suite_core/manager/MODULE_MANIFEST.json": {
+      "candidate": "c9ca6ac575e678576b0810cb2ff1cf550e2b6c451f78c09ccb882404fb117b58",
+      "previous_stage": "eb402be02d52648822a919329e895650c66381fe8bf588824ad9ca3f18664acc"
+    },
+    "suite_core/manager/bootstrap_entry.py": {
+      "candidate": "2356912d476d420df584224bdb75128c99bef70622553c1bccd5ac8534614af0",
+      "previous_stage": "d9e216082c42d490124fa316f2400b6a88694200eacc8911818fd984095fa42b"
+    },
+    "suite_core/manager/encyclopedia_acquisition_ui.py": {
+      "candidate": "8076ab2bfce5078e60a83c4d8ac96c2e7b88f3915c3837fbd08fd074fdca0579",
+      "previous_stage": "b679740423772326ffc08cb89f2d32097bac7cb9d4814d74b42e6dc37466c3b6"
+    },
+    "suite_core/manager/entry_binding.py": {
+      "candidate": "8ca9370d2e857f04d75d06e1d728530819ab51bb44759c49cef6de4a50fc5b4a",
+      "previous_stage": "650830b6b5a9be183f0e5439bdcce40e05282c3f6f20b183433cf0131bb81c65"
+    },
+    "suite_core/manager/frozen_entry.py": {
+      "candidate": "c447401010acdb969d8e188ecf71c29cf4d451db8b4605fee43192ad5541e3d4",
+      "previous_stage": "45378a465e85cc418e4d96bed17439dabd4024cc7553c3256c7718239f945dfd"
+    },
+    "suite_core/manager/krea_training_review.py": {
+      "candidate": "0797c08bfe428800bae586543730b650a39c78cc34fd1fcf34e094ffa591f5a8",
+      "previous_stage": "36090cf186d6e74f8cdbd14a4af37cbf24ef719d38a8523b894d4443942d6468"
+    },
+    "suite_core/manager/organizer_acquisition_ui.py": {
+      "candidate": "0fad45988f3997fae5180e40adadf44c589abd17fb2f564c8623b5bbfbfd5b46",
+      "previous_stage": "4fed470ac476478f3199641968fabc4f03612da7cf0e6f3346ceeb0cf84fa5b6"
+    },
+    "suite_core/manager/tag_database_controller.py": {
+      "candidate": "1dd8f533b6df573cb4240be254f395e7fafcdb14b91a181f7bbf6115b8d99087",
+      "previous_stage": "b48f22136629495d44289408fd8b3758d90992024a79a3eaec9c03892ea1185e"
+    },
+    "suite_core/manager/tag_database_ui.py": {
+      "candidate": "60711f2c59084c664a91053cf9225bb7f3524d298fe561d401110634fb0bfcf8",
+      "previous_stage": "53a748ae5e87c162ef380a68f9e9ff6ecacaa1a43427c54292eb57f92ce877f4"
+    },
+    "suite_core/manager/update_review_ui.py": {
+      "candidate": "23e9a3c2b1424548e9cb87869ea9d4c918efa0d3c5b4e033561d8d0b9ddb49e8",
+      "previous_stage": "00299f05fc50685dce8722822605c6ebe46feba39869bc019bf40eaecad6d800"
+    },
+    "suite_core/manager/window.py": {
+      "candidate": "2d94f8dc9ecdababf0fff574a985b8048dc26869fff4aa426dadf9f8a4836f20",
+      "previous_stage": "be1616b67bd2014ead174a06bb0fda901ee23337f0d398aac0ed8087220483e0"
+    }
+  },
+  "candidate_only": {
+    "suite_core/encyclopedia/RELEASE_HISTORY.json": "2f874b86bf558c4548df6f804ce514f4e533d58d0fb1cf4320d3eec8bceb6d98",
+    "suite_core/encyclopedia/WHATS_NEW.md": "8b808f8f52a38facb2bceb1559624d2e892a55b07e9eae0988a4e73bb8e977ec",
+    "suite_core/manager/public_release_trust.json": "ef58994610d2684cbfbb97ddb29b171d27e4d76aa51339a11a0964367a97b826",
+    "tools/optional-ai-profiles.json": "2233d6d0a956af3fba49aa8cb22a9477cfd9baa576df8a4a441908475a267c2f"
+  },
+  "previous_stage_only": {
+    "public_root_entry.py": "a45d42beb0170854be6fa6ea07f0a8ac090497180383f0a76098731ed9a78be7"
+  },
+  "training_changed_paths": [
+    "core/krea_training_compatibility.py",
+    "core/training_adapter_preview.py",
+    "core/training_dataset_binding.py",
+    "core/training_dataset_preparation.py",
+    "core/training_evaluation.py",
+    "core/training_package.py",
+    "core/training_process.py",
+    "core/training_source_io.py",
+    "qt_app/training_adapter_preview_dialog.py",
+    "qt_app/training_evaluation_dialog.py",
+    "qt_app/training_workflow_controller.py",
+    "suite_core/manager/krea_training_review.py"
+  ]
+}

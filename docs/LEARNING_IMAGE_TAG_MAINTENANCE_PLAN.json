@@ -1,0 +1,43 @@
+{
+  "base": "b8fd30efabaa40deb5f16f36e82c89bf103c5bb1",
+  "phase": "Plan complete;G36A ready;G36B dependent",
+  "source_pins": {
+    "qt_app/dataset_page.py": "c387683c0ca5106c0e8615d618f66b8d9fbe8f2e87fff40d310b201194f92bbf",
+    "qt_app/image_identity_correction_widget.py": "59ff78533c19d2a46c960b7381abae5dafc4379fe88b720a70e0499cd2a5a287",
+    "tests/test_image_identity_correction_ui.py": "990eeccdc4f532becce834ea85e4ff2e116decc27f3bbb0592ab724c2b7c6940",
+    "tests/test_image_identity_correction.py": "fd639fc1ff2ffe9bd5f381adf7d87a9c28fdf0b2596de3f4da66cf7d2fa83c5f",
+    "tests/test_history_identity_correction.py": "69dd0837f40ee0d0fd52aa80a955f5dfc635ffa456f3f9874f54689ee5466bf2",
+    "core/image_identity_correction.py": "d7a523fa2b2c51abffcc2b2377c491558bd1ed61de88ba49927d2195ff5e6681",
+    "qt_app/history_workflow.py": "7ac8e03412c59ea2b1249e8f69c13b9d5190f2cd3d9df65c62e7aabd0a4be8ed",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_help_search.py": "1e836544ef8778582648e561f27d57d021923961c5a281cbe07fc23d0fe47b49",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "resources/learning/bundled_topics.json": "7d786e343672a93bde7277c75a027641aa16e69fbbe6b1248c505517cc11c505",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda"
+  },
+  "document_pin": {
+    "docs/LEARNING_IMAGE_TAG_MAINTENANCE_PLAN.md": "46f4b1689d049fdf576512c975d524e3b1f5aef455695bac9ff56e1847801cf4"
+  },
+  "Dataset_AST_matches_HEAD": {
+    "_ImageTagMaintenanceDialog": true,
+    "_DeferredImageIdentityCorrectionWidget": true,
+    "has_active_background_work": true,
+    "request_background_shutdown": false,
+    "_open_image_tag_maintenance": true
+  },
+  "owned_boundaries": "Widget reading/user request/drain;wrapper class;one deferred reading forwarder. Dirty Dataset shutdown reference-only.",
+  "counts": {
+    "identities": 193,
+    "infrastructure": 9,
+    "joins": 34,
+    "legacy": 2,
+    "holds": 2,
+    "reviewed_open": 1,
+    "initial_reviews": 145
+  },
+  "settled_queue": "Unchanged audit_matching_images/internal500ms retry/native completion;new visible request wrapper distinguishes refused new action from authorized pending work.",
+  "authority": "Plan only;no app/native/C3A/fixture/Root/Reader/private data execution.",
+  "stock_reading_parentage": "Widget plus own window-parented guide roots only;canonical Library/search descendants. Unrelated window readers excluded.",
+  "borrowed_F1": "Reuse stock focused-help QShortcut once in borrowed QDialog;constructor-time widget hookup alone is insufficient after reparenting."
+}

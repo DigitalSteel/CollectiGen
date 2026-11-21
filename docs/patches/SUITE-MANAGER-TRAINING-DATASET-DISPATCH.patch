@@ -1,0 +1,14 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -330,7 +330,10 @@
+                 self.reject()
+ 
+     def _verify_dataset(self):
+-        if self._checking_dataset or self._checking_handoff or self._verification is None:
++        if (not self.dataset_button.isVisible() or not self.dataset_button.isEnabled()
++                or self._checking_dataset or self._checking_handoff
++                or self._adapter_preview is not None or self._cancel.is_set()
++                or self._verification is None):
+             return
+         try:
+             self._future = self._executor.submit(

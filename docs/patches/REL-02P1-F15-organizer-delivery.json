@@ -1,0 +1,341 @@
+{
+  "owner": "REL-02P1 / completed F15 runtime delivery and GitHub README follow-through",
+  "status": "Completed fixes shipped; whole LRN page/store/transaction/native/novice acceptance remains open",
+  "public_release": {
+    "passed": true,
+    "release_url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.9-alpha.1",
+    "source_commit": "a53b1d422cefc26f7137e109e1aa16dc755f279c",
+    "source_branch": "codex/organizer-0.4.9-tag-evidence",
+    "tag_ref_verified": true,
+    "assets_anonymously_verified": {
+      "MediaOrganizer-a.0.4.9-application-source.zip": "b5f2e25b159391cad09e071f4d7e3b70e645126915801f574b13123c3afc95a3",
+      "MediaOrganizer-a.0.4.9-application-source.zip.sha256": "28ba9167e3bda545ecc5fa6a446097db019cd16aa8fd324df57f46dbdd23c43a",
+      "MediaOrganizer-a.0.4.9-windows-x64.zip": "f14a11fb991c2ec4423199cbf22adfd073710d4e5a69f0564312b0d81f4d1cff",
+      "MediaOrganizer-a.0.4.9-windows-x64.zip.sha256": "c220b7984a9b00927a18060dbf0caa4cd26cf1e83d44edbd295ea80245665af7",
+      "release-manifest.json": "0e41d2f0c6461b4af98536df72b9aef19bc90f369826f3fc53d04eb5ca89d945",
+      "release-manifest.json.sig": "47668d674ba65b932ae6e682bbbf737c10dbf3a8631a49664c2287a36dd0e794",
+      "RELEASE_NOTES.md": "86bf09299511112d1534af5d6c17524de4fa8fb95f4e781be4a73fe6a9c8cbe8",
+      "SOURCE_DELIVERY.json": "8750b919d789242d7821a9347c93ba4404fd06ada85b4af4bc00747ccf00431e",
+      "VALIDATION.json": "5030c9808a650d9f9e3bcd9839928bda47c0e4eebec553be6e7f61039662d07e"
+    },
+    "signature_and_artifact_readback_verified": true,
+    "notes_match_signed_manifest_and_release": true,
+    "discovery": {
+      "state": "verification_required",
+      "version": "0.4.9-alpha.1",
+      "current_version": "0.4.8-alpha.1"
+    },
+    "public_source_exact_owned_diff": true,
+    "ci": {
+      "registered_workflows": 0,
+      "runs": 0,
+      "check_runs": 0,
+      "combined_status": "pending",
+      "disposition": "No workflow registered or executed for this source branch; not a CI pass"
+    },
+    "private_data_uploaded": false
+  },
+  "qualified_validation": {
+    "schema_version": 1,
+    "component": "collectigen.media-organizer",
+    "software_version": "0.4.9-alpha.1",
+    "baseline_version": "0.4.8-alpha.1",
+    "fix": "Completed Tag evidence fixes: bind both error callbacks to generation, selected Tag and existence; show provenance source strings literally",
+    "public_source_parent": "f9e832457aa4dd62690f533c0e84f2850fe95bdd",
+    "artifact": {
+      "passed": true,
+      "component": "collectigen.media-organizer",
+      "version": "0.4.9-alpha.1",
+      "signature_verified": true,
+      "artifact_hash_verified": true,
+      "inventory_verified": true,
+      "tampered_signature_rejected": true,
+      "exact_application_source_correspondence": true,
+      "native_runtime_unchanged": true,
+      "readme_version_source_links_checked": true,
+      "archive_sha256": "f14a11fb991c2ec4423199cbf22adfd073710d4e5a69f0564312b0d81f4d1cff",
+      "manifest_sha256": "0e41d2f0c6461b4af98536df72b9aef19bc90f369826f3fc53d04eb5ca89d945",
+      "signature_sha256": "47668d674ba65b932ae6e682bbbf737c10dbf3a8631a49664c2287a36dd0e794",
+      "inventory_sha256": "9dd2a932032149d20b69f37cf6e4774610cae24dbafb297ad3b542612597cd50"
+    },
+    "tag_evidence_checks": {
+      "passed": true,
+      "cases": [
+        "pool-current",
+        "pool-generation",
+        "pool-changed-tag",
+        "pool-removed-tag",
+        "coordinated-current",
+        "coordinated-generation",
+        "coordinated-changed-tag",
+        "coordinated-removed-tag",
+        "literal-light-empty",
+        "literal-light-markup",
+        "literal-dark-empty",
+        "literal-dark-markup"
+      ],
+      "both_existing_callback_transports": true,
+      "real_queued_Qt_signal_delivery": true,
+      "current_error_released": true,
+      "stale_generation_changed_or_removed_tag_preserves_current_task": true,
+      "original_label_explicit_plaintext": true,
+      "literal_markup_and_empty_source_preserved": true,
+      "query_producers": "inert fixtures; canonical query not executed",
+      "actual_page_store_transaction_or_Root_execution": false,
+      "native_resource_access_instrumented": false,
+      "private_data_access": false
+    },
+    "other_methods_close_app_state_and_theme_unchanged": true,
+    "startup": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "pool_drained": true,
+      "pool_active": 0,
+      "jobs_drained": true,
+      "jobs_active": 0,
+      "onboarding_repeated": false,
+      "read_only_exiftool_queries": 3
+    },
+    "reopen": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "settings_reopened": true,
+      "saved_fields_preserved": true,
+      "pool_drained": true,
+      "pool_active": 0,
+      "jobs_drained": true,
+      "jobs_active": 0,
+      "onboarding_repeated": false,
+      "read_only_exiftool_queries": 1
+    },
+    "recovery": {
+      "passed": true,
+      "scope": "Generated disposable stock component transaction, no Manager/Root/Reader process",
+      "old_version": "0.4.8-alpha.1",
+      "new_version": "0.4.9-alpha.1",
+      "authenticated_retained_prior": true,
+      "old_journal_healthy": true,
+      "stale_update_rejected": true,
+      "new_signature_inventory_activated": true,
+      "prior_journal_retained": true,
+      "rollback_reference_and_payload_verified": true,
+      "installed_user_profile_access": false
+    },
+    "visual_review": {
+      "method": "Coordinator heuristic; no independent novice study",
+      "scope": "Exact packaged callback methods over inert producers and real queued Qt signals; original provenance QLabel in light/dark; original Organizer idle startup/reopen",
+      "finding": "Generated markup remains readable literal source text in light/dark; empty provenance is explicit. No clipping observed. Original read-only summary and action layout retained; no new commands. Actual parent page and novice workflow remain unqualified.",
+      "whole_active_job_or_editor_journey_claimed": false,
+      "captures": [
+        {
+          "state": "tag-evidence-validation/dark-empty.png",
+          "sha256": "d551ade07d3393ff801d4753d9ba86f9bc19f9b9d68ecfdc918a0f7a7ba5299e"
+        },
+        {
+          "state": "tag-evidence-validation/dark-markup.png",
+          "sha256": "b585d9d7632fdea4069e4483f4723fb06a4f2376fc66925a4ee2349003ca4388"
+        },
+        {
+          "state": "tag-evidence-validation/light-empty.png",
+          "sha256": "f21b10d498eaafb393cbb37932a448b47d620fb0cb09e83f66997cab59aed534"
+        },
+        {
+          "state": "tag-evidence-validation/light-markup.png",
+          "sha256": "30afc573eef1a8c0c8f5fd71fcbe9653df98f8abed78f6241b6b6d3afb07fa0f"
+        },
+        {
+          "state": "host-startup-validation/onboarding.png",
+          "sha256": "0147f0756dcabfe2577db2363a562acb7ea63cc78b646ec9323c9d01b362743e"
+        },
+        {
+          "state": "host-startup-validation/ready.png",
+          "sha256": "7a20e5dfaacde8f285df38d853912f95b5f5bc9aa0d934dd3560fda1ffefbc17"
+        },
+        {
+          "state": "host-reopen-validation/ready.png",
+          "sha256": "48a02127d16e26b62ac2b00b6fbce621996d76e19f405831e255403753c7625f"
+        }
+      ]
+    },
+    "reuse": "Unchanged 0.4.7 indicator/theme and 0.4.8 Close evidence retained without rerun; earlier F15 query/proposal evidence retains original limits",
+    "limitations": [
+      "Callback/label checks use inert query producers and extracted original methods: actual page/store/transaction/parent journey, native resource access and novice acceptance remain unqualified",
+      "Original Organizer idle startup/save/reopen/Close runs offscreen in elevated host context with process-local bundled ExifTool PATH; non-elevated/clean-machine/DPI/AT/independent novice acceptance not claimed",
+      "Stock disposable old/new/stale/rollback transactions are separate from live Manager/Root/Reader installation; no installed profile or update policy changed",
+      "Native/runtime libraries remain byte-exact; their corresponding-source companion remains the immutable 0.4.6 native cohort referenced by SOURCE_DELIVERY.json",
+      "No C3A/retained fixtures/private-default checkout data/model execution, key copy or trust change"
+    ],
+    "signing": {
+      "key_id": "tag-manager-release-2026",
+      "existing_active_public_key_verified": true,
+      "no_new_key_or_trust_change": true,
+      "no_private_key_copy": true
+    },
+    "source_delivery": {
+      "application_source_sha256": "b5f2e25b159391cad09e071f4d7e3b70e645126915801f574b13123c3afc95a3",
+      "native_runtime_unchanged": true,
+      "prior_runtime_sha256": "65a16eb65bc4126f41e02a2b514176e94cc90abbbb72660f191901a860974822",
+      "unchanged_native_source_companion": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.6-alpha.1/MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_published_checksum": "b9e8b4b820ab6ef962f362a0e15923eb7a947d97e5a0ab34e24bbd5f37705b91  MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_companion_downloaded_or_reverified": false,
+      "exact_application_source_members": 827
+    },
+    "assets": {
+      "MediaOrganizer-a.0.4.9-application-source.zip": {
+        "size_bytes": 9556326,
+        "sha256": "b5f2e25b159391cad09e071f4d7e3b70e645126915801f574b13123c3afc95a3"
+      },
+      "MediaOrganizer-a.0.4.9-application-source.zip.sha256": {
+        "size_bytes": 112,
+        "sha256": "28ba9167e3bda545ecc5fa6a446097db019cd16aa8fd324df57f46dbdd23c43a"
+      },
+      "MediaOrganizer-a.0.4.9-windows-x64.zip": {
+        "size_bytes": 117706177,
+        "sha256": "f14a11fb991c2ec4423199cbf22adfd073710d4e5a69f0564312b0d81f4d1cff"
+      },
+      "MediaOrganizer-a.0.4.9-windows-x64.zip.sha256": {
+        "size_bytes": 105,
+        "sha256": "c220b7984a9b00927a18060dbf0caa4cd26cf1e83d44edbd295ea80245665af7"
+      },
+      "release-manifest.json": {
+        "size_bytes": 1482,
+        "sha256": "0e41d2f0c6461b4af98536df72b9aef19bc90f369826f3fc53d04eb5ca89d945"
+      },
+      "release-manifest.json.sig": {
+        "size_bytes": 731,
+        "sha256": "47668d674ba65b932ae6e682bbbf737c10dbf3a8631a49664c2287a36dd0e794"
+      },
+      "RELEASE_NOTES.md": {
+        "size_bytes": 908,
+        "sha256": "86bf09299511112d1534af5d6c17524de4fa8fb95f4e781be4a73fe6a9c8cbe8"
+      },
+      "SOURCE_DELIVERY.json": {
+        "size_bytes": 674,
+        "sha256": "8750b919d789242d7821a9347c93ba4404fd06ada85b4af4bc00747ccf00431e"
+      }
+    },
+    "process_query_count_meaning": "Permitted read-only attempts, not independent component readiness proof",
+    "public_source_commit": "a53b1d422cefc26f7137e109e1aa16dc755f279c",
+    "public_source_branch": "codex/organizer-0.4.9-tag-evidence",
+    "release_receipt_harness_correction": "Final aggregator replaced a stale README wording assertion with exact current qualification/schema text; package and passing campaigns unchanged."
+  },
+  "readme_catchup": {
+    "passed": true,
+    "blob": "b16adafa1628294505424ddb7b890ebd7a95908e",
+    "sha256": "059a1ad666744b03084e3ce95ec8b82740dff75ddc2a3a6b774231db9ced6d0c",
+    "links_checked": 15
+  },
+  "readme_after_release": {
+    "passed": true,
+    "default_branch": "manager-a032-source-candidate-20261011",
+    "commit": "b37343503f20c9976f2fff3d86469cb8baa4eae4",
+    "blob": "a69deed1c3b5ad0cde1d826e446d034f10449b3e",
+    "readme_sha256": "34e9a24a894de9e7d9c3ecff5f7bac6000e128242dd9715a09cdc810a6b133e5",
+    "public_links_checked": 15,
+    "organizer_version": "0.4.9-alpha.1",
+    "main_and_module_source_readmes_match": true,
+    "anonymous_readback": true
+  },
+  "public_links": [
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/issues",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.9-alpha.1/MediaOrganizer-a.0.4.9-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.9-alpha.1/MediaOrganizer-a.0.4.9-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/TagDatabase/v0.2.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.9-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.5.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.2.2-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.3.1-alpha.1",
+      "status": 200
+    }
+  ],
+  "automation": {
+    "id": "advance-collectigen-roadmap-hourly",
+    "readme_rule_persisted": true,
+    "schedule_target_and_notification_intent_preserved": true
+  },
+  "selection": {
+    "app_update": "up_to_date;26.1027.30824/build22943",
+    "active_ownership": "This chat owns isolated public patch; completed source commits adopted without dirty shared source",
+    "selected": "F15: two completed runtime fixes fit existing released APIs",
+    "other_candidates": {
+      "C3A": "Explicit blocked/no-probe/retained-fixture hold",
+      "G102B": "Released caller lacks required reading settlement APIs; unrelated source remains excluded",
+      "SUITE-08C": "Same-owner producer result relay missing",
+      "SUITE-05B": "Whole-journey review remains open"
+    }
+  },
+  "shared_checkout_application_source_changed": false,
+  "unrelated_dirty_work_preserved": true,
+  "c3a_blocked": true,
+  "retained_fixtures_untouched": true,
+  "root_reader_launched": false,
+  "private_default_application_data_access": false,
+  "local_document_validation": "passed scoped documentation audit, exact182pending-ID/criterion joins and inverse mixed-file preservation",
+  "validation_corrections": [
+    {
+      "failed_check": "Final receipt aggregator required historical README phrase pending work",
+      "evidence": "Current distributed README explicitly states Training and Generation are not qualified and no settings/data schema change",
+      "resolution": "Assert exact current qualification/schema statements; only failed aggregator rerun; runtime and passing checks unchanged"
+    },
+    {
+      "failed_check": "Immediate anonymous default branch ref read-back returned prior commit after successful fast-forward push",
+      "evidence": "Uncached anonymous ref/content/commit read-back matches b37343503f20c9976f2fff3d86469cb8baa4eae4 and exact intended README bytes",
+      "resolution": "No repush or source change; corrected cache-sensitive observation and passed failed read-back; local reconciliation resumed after required receipt existed"
+    }
+  ],
+  "document_check_scope": "Owned three Markdown documents audited; planner JSON paths verified by explicit JSON/reference/182-ID criterion joins, without expanding into unrelated dirty application tests"
+}

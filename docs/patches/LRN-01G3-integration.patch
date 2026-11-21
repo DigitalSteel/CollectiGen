@@ -1,0 +1,66 @@
+--- a/qt_app/components.py
++++ b/qt_app/components.py
+@@ -10 +10 @@
+-    QAbstractItemView,QAbstractScrollArea,QBoxLayout,QCheckBox,QComboBox,QCompleter,QDialog,QDialogButtonBox,QDoubleSpinBox,QHBoxLayout,QLabel,QListWidget,
++    QApplication,QAbstractItemView,QAbstractScrollArea,QBoxLayout,QCheckBox,QComboBox,QCompleter,QDialog,QDialogButtonBox,QDoubleSpinBox,QHBoxLayout,QLabel,QListWidget,
+@@ -1314,0 +1315,19 @@
++def show_focused_context_help(root: QWidget,focus: QWidget | None) -> bool:
++    """Open the nearest explicit Help scope in this active page/window only."""
++    if focus is None:
++        focus=root
++    if (focus.window() is not root.window()
++            or (focus is not root and not root.isAncestorOf(focus))):
++        return False
++    while focus is not None:
++        button=getattr(focus,"_context_help_button",None)
++        if (button is not None and isValid(button) and button.isVisible()
++                and button.isEnabled() and button.help_text.strip()):
++            button.show_help()
++            return True
++        if focus is root:
++            break
++        focus=focus.parentWidget()
++    return False
++
++
+@@ -1318 +1337,2 @@
+-    def __init__(self,title: str,help_text: str,parent=None,*,learning_context: str | None=None):
++    def __init__(self,title: str,help_text: str,parent=None,*,learning_context: str | None=None,
++                 focus_scope: QWidget | None=None):
+@@ -1327,0 +1348,10 @@
++        if focus_scope is not None:
++            focus_scope._context_help_button=self
++            window=focus_scope.window()
++            if isinstance(window,QDialog) and not hasattr(window,"_context_help_shortcut"):
++                # Root already has one Help action; dialogs need their own window key.
++                shortcut=QShortcut(QKeySequence("F1"),window)
++                shortcut.activated.connect(
++                    lambda:show_focused_context_help(window,QApplication.focusWidget())
++                )
++                window._context_help_shortcut=shortcut
+--- a/qt_app/main_window.py
++++ b/qt_app/main_window.py
+@@ -57 +57 @@
+-from .components import GlobalStatusStrip,PageHeader,WindowStatusBar,bind_status_footer,set_progress_bar,show_operation_in_progress
++from .components import GlobalStatusStrip,PageHeader,WindowStatusBar,bind_status_footer,set_progress_bar,show_operation_in_progress,show_focused_context_help
+@@ -2307,0 +2308,2 @@
++        if page and show_focused_context_help(page,QApplication.focusWidget()):
++            return
+--- a/qt_app/automation_page.py
++++ b/qt_app/automation_page.py
+@@ -1113,0 +1114 @@
++            focus_scope=layout.parentWidget(),
+--- a/qt_app/pages.py
++++ b/qt_app/pages.py
+@@ -1020,0 +1021 @@
++            focus_scope=description_defaults,
+@@ -1122,0 +1124 @@
++            focus_scope=tagger_panel,
+--- a/qt_app/image_data_editor.py
++++ b/qt_app/image_data_editor.py
+@@ -818,0 +819 @@
++            focus_scope=self,
+--- a/qt_app/library_move_dialog.py
++++ b/qt_app/library_move_dialog.py
+@@ -501,0 +502 @@
++            focus_scope=self,

@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "id": "AI-05O",
+  "parent": "AI-05",
+  "phase": "Source implementation qualified; runtime delivery open",
+  "public_commit": "500f946bce9f97b93e963f37a325f70b24c6389d",
+  "branch": "codex/lmstudio-preparation-disposition",
+  "base": "2c02668df4538e7188426b227ba320b109b08d0f",
+  "owned_files": [
+    "core/preparation_workflow.py",
+    "tests/test_lmstudio_service_review_join.py",
+    "public-source.json",
+    "SOURCE_DELIVERY_SUPPLEMENT.md"
+  ],
+  "product_fit": "Honest preparation outcomes preserve user review and external runtime ownership.",
+  "selection": {
+    "app": "up_to_date26.1111.21308/build27194",
+    "other_active_owner": false,
+    "GEN02": "Shipped source;installed modal qualification pending",
+    "TRN": "Existing shipped/whole-journey or explicit dataset admission gates;no new reproducible source defect established",
+    "QAHAR": "Exact runtime/resource admission absent",
+    "C3A": "Explicit no-probe hold",
+    "SUITE08C": "Producer admission absent",
+    "AI05N": "Complete source2c02668d",
+    "chosen": "AI05O direct consumer drops safe result fields at preparation_workflow description projection; independent source-only continuation"
+  },
+  "source_finding": "Original description-result projection copied counts/errors but omitted AIExternalRequestOutcome; now retains it on PreparationImageOutcome and optional page-result serialization with safe detail.",
+  "verification": {
+    "passed": 7,
+    "initial_failures": 0,
+    "junit": ".tmp\\ai05o-preparation-20261115\\FINAL_INITIAL.xml",
+    "component_receipts": [
+      {
+        "receipt": ".tmp/ai05o-preparation-20261115/generated-case-data/test_unified_preparation_exter0/RESULT.json",
+        "sha256": "cabb77d8bc8577c467bcc00ca11be189a2d3fdf6db48757918e65ba77d9cfe84",
+        "result": {
+          "external_request_outcome": {
+            "submission_state": "outcome_unknown",
+            "cleanup_failed": false
+          },
+          "unified_result_roundtrip": true,
+          "case": "cancel_partial",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "665da54c24fbec76f8698cce69a6d48d9eadd7325e57d41ab224d3f23ba86435",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 0,
+          "generic_loading_phase_observed": false,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05o-preparation-20261115/generated-case-data/test_unified_preparation_exter1/RESULT.json",
+        "sha256": "380e6b0d2151e8fe1628588c19c89222399454ed3b38e21b5ee8442efbaf680d",
+        "result": {
+          "external_request_outcome": {
+            "submission_state": "not_sent",
+            "cleanup_failed": false
+          },
+          "unified_result_roundtrip": true,
+          "case": "external_not_sent_cancel",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "665da54c24fbec76f8698cce69a6d48d9eadd7325e57d41ab224d3f23ba86435",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 0,
+          "generic_loading_phase_observed": false,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05o-preparation-20261115/generated-case-data/test_unified_preparation_exter2/RESULT.json",
+        "sha256": "2d9fde1c74e5b60bd67eb241951bce44cdae3d607a6a54055d64d714e5ab6a42",
+        "result": {
+          "external_request_outcome": {
+            "submission_state": "outcome_unknown",
+            "cleanup_failed": true
+          },
+          "unified_result_roundtrip": true,
+          "case": "external_cleanup_cancel",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "665da54c24fbec76f8698cce69a6d48d9eadd7325e57d41ab224d3f23ba86435",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 0,
+          "generic_loading_phase_observed": false,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05o-preparation-20261115/generated-case-data/test_unified_preparation_exter3/RESULT.json",
+        "sha256": "bbbbf15d931852ca4e85b2ae85ac0c6b92731babbd05f1b8fcd7902d182cde56",
+        "result": {
+          "external_request_outcome": {
+            "submission_state": "outcome_unknown",
+            "cleanup_failed": false
+          },
+          "explicit_retry_without_duplicate_evidence": true,
+          "unified_result_roundtrip": true,
+          "case": "unknown_failure",
+          "passed": true,
+          "dispatch_count": 2,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "4c2ee9b204e0d0e55823b3abefb579d92669591dbc0086f17d4f0d28c0585371",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 1,
+          "generic_loading_phase_observed": false,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05o-preparation-20261115/generated-case-data/test_unified_preparation_exter4/RESULT.json",
+        "sha256": "84d220ea2de9f1824895fada6cc102e7df459e896d535468e7d56a079ab98642",
+        "result": {
+          "unified_result_roundtrip": true,
+          "case": "local_cancel",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "665da54c24fbec76f8698cce69a6d48d9eadd7325e57d41ab224d3f23ba86435",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 0,
+          "generic_loading_phase_observed": false,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05o-preparation-20261115/generated-case-data/test_unified_preparation_exter5/RESULT.json",
+        "sha256": "494a47339689e62af9bd498873612b715afb5ddeb608e207e9b88891e96e7a42",
+        "result": {
+          "unified_result_roundtrip": true,
+          "case": "local_progress",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "d63416ab69d1714ee787fb35076c26f38cd14cb8494cdc27ff9cc54bf4e662a4",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 1,
+          "generic_loading_phase_observed": false,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05o-preparation-20261115/generated-case-data/test_unified_preparation_exter6/RESULT.json",
+        "sha256": "8cc6eb5356ed5fea45b3df33d28857f5a3467ce1f0548fc6644bce530c038381",
+        "result": {
+          "unified_result_roundtrip": true,
+          "case": "persist_accept",
+          "passed": true,
+          "dispatch_count": 1,
+          "profile_paths_bound": true,
+          "component_only": true,
+          "source_sha256": "742d4910466ede7423db7a1d81477d59b0e7c040d1306a20892408bf01012d2d",
+          "sidecar_sha256": "bd92573293846a32aafe593bcbce83c6c9a6d16cf1711bef8e6c81687bea3a25",
+          "caption_sha256": "81f53d76c277202ced48cbb9cd46b47801c3de4ecbc9721641127eb657934ff7",
+          "evidence_count": 1,
+          "generic_loading_phase_observed": false,
+          "actual_provider_or_server": false,
+          "blocked_operations": []
+        }
+      }
+    ],
+    "public_export": {
+      "members": 890,
+      "inventory": [],
+      "privacy": [],
+      "unchanged_dependency_pins": {
+        "core/ai_interrogation.py": "ba6f06b122cc4f3e1d5c7c4126a3c357d0e11530d7cd8461d9a666687c7826b7",
+        "core/lmstudio_backend.py": "3c5bed007fab678ccf48462b010840dfad59fd119fc74dbc21fff0183af118c5",
+        "core/image_record.py": "9cc2183ee4c50081d0e72f3a30c589c38bb06c5ceb85dba824c8b866c63fc75f",
+        "core/lmstudio_description.py": "9c660232da666146839e386398cd178307a22220e8f9edce42f56bc014f8c101",
+        "core/lmstudio_description_transport.py": "d6ab33ebe44f117d5472c36b0a9ca40775476ea976cd3368350a5809aec0c6fd",
+        "core/lmstudio_image_preparation.py": "bf9a8305e0ae5a08a74cbb870a3a6da76fe480c20be60ed73e3febe8f93f17fe"
+      }
+    },
+    "anonymous_readback": {
+      "commit": "500f946bce9f97b93e963f37a325f70b24c6389d",
+      "branch": "codex/lmstudio-preparation-disposition",
+      "files": [
+        {
+          "path": "core/preparation_workflow.py",
+          "blob": "dc2fb21b1b35ccb1cb4dc475c31e024142bf85a1",
+          "sha256": "1eb330f4825af9ce6ef73e49984958698ab73a784751875f5b454fb2048db8e5",
+          "exact_anonymous_readback": true
+        },
+        {
+          "path": "tests/test_lmstudio_service_review_join.py",
+          "blob": "05ab72966394728e93224bcc4592e042ac95019b",
+          "sha256": "1d85d958b2ee486ad889e8735f03582c92a3e1960c8614d663ee2f911353b5c9",
+          "exact_anonymous_readback": true
+        },
+        {
+          "path": "public-source.json",
+          "blob": "a2d2e732c873dcb99edffdecda14dd8ebeb2cdbe",
+          "sha256": "02ab51d1faee9b43e6046d3f2f72308e1dcb34218b430c99e62edd57b1a51f42",
+          "exact_anonymous_readback": true
+        },
+        {
+          "path": "SOURCE_DELIVERY_SUPPLEMENT.md",
+          "blob": "2408d5fe260db37a7006e5f44a05dd304652e798",
+          "sha256": "123a35a6e229f2070396c33dbea9d242b3872a3d8c91bed2599ceb613dacd2c1",
+          "exact_anonymous_readback": true
+        }
+      ],
+      "ci": {
+        "check_runs": 0,
+        "workflow_runs": 0,
+        "checks": [],
+        "runs": [],
+        "no_attached_ci_is_not_pass": true
+      }
+    },
+    "planner": "Public isolated paths are unknown to private map; selected seven original unified-service cases. Prior N36 and unchanged codec/transport/preparation/package campaigns reused without rerun.",
+    "documentation_audit": {
+      "status": "passed",
+      "broken_links": 0,
+      "files": 3,
+      "receipt": ".tmp\\ai05o-preparation-20261115\\DOCUMENTATION_AUDIT.json"
+    }
+  },
+  "criteria": {
+    "Exact immutable per-image outcome forwarded for descriptions": "met at generated source-component level",
+    "not_sent and outcome_unknown distinguished; unknown never claims server stop": "met at generated source-component level",
+    "cleanup failure retained; no token/body/raw response": "met at generated source-component level",
+    "Local result shape unchanged when no external metadata": "met at generated source-component level",
+    "Original success/persistence and explicit retry remain intact": "met at generated source-component level"
+  },
+  "delivery": {
+    "component": "collectigen.media-organizer",
+    "current": "0.6.0-alpha.1",
+    "new_binary_or_version": false,
+    "runtime_delivery_open": true
+  },
+  "limitations": [
+    "No provider activation, actual Qt screen or saved-visible qualification",
+    "No actual LM Studio/JIT/model/GPU/training or user-library access",
+    "No server-stop claim or raw credentials/response",
+    "C3A/Root/Reader/retained-fixture holds unchanged"
+  ],
+  "next_action": "Freeze the manual opt-in provider consumer on the existing Run AI/Setup/review owners; retain separate exact-server JIT/resource qualification before live transport binding. No automatic provider or live run."
+}

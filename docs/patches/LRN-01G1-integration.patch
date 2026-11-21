@@ -1,0 +1,40 @@
+--- a/qt_app/components.py
++++ b/qt_app/components.py
+@@ -1199 +1199 @@
+-    def __init__(self,title: str,help_text: str,parent=None):
++    def __init__(self,title: str,help_text: str,parent=None,*,learning_context: str | None=None):
+@@ -1247 +1247 @@
+-        add_help_search_button(self,buttons,help_text=help_text)
++        add_help_search_button(self,buttons,help_text=help_text,learning_context=learning_context)
+@@ -1298 +1298 @@
+-def _show_context_help(owner,title: str,help_text: str):
++def _show_context_help(owner,title: str,help_text: str,*,learning_context: str | None=None):
+@@ -1303 +1303 @@
+-    dialog=ContextHelpDialog(title,help_text,owner.window())
++    dialog=ContextHelpDialog(title,help_text,owner.window(),learning_context=learning_context)
+@@ -1318 +1318 @@
+-    def __init__(self,title: str,help_text: str,parent=None):
++    def __init__(self,title: str,help_text: str,parent=None,*,learning_context: str | None=None):
+@@ -1320,0 +1321 @@
++        self.learning_context=learning_context
+@@ -1329 +1330 @@
+-        return _show_context_help(self,self.help_title,self.help_text)
++        return _show_context_help(self,self.help_title,self.help_text,learning_context=self.learning_context)
+--- a/qt_app/automation_page.py
++++ b/qt_app/automation_page.py
+@@ -1112,0 +1113 @@
++            learning_context='related-tags',
+--- a/qt_app/image_data_editor.py
++++ b/qt_app/image_data_editor.py
+@@ -817,0 +818 @@
++            learning_context='image-data',
+--- a/qt_app/library_move_dialog.py
++++ b/qt_app/library_move_dialog.py
+@@ -500,0 +501 @@
++            learning_context='library-move',
+--- a/qt_app/pages.py
++++ b/qt_app/pages.py
+@@ -1019,0 +1020 @@
++            learning_context='ai-descriptions',
+@@ -1120,0 +1122 @@
++            learning_context='ai-tag-models',

@@ -1,0 +1,143 @@
+{
+  "owner": "REL-02P1AP",
+  "boundary": "BUG328/329 qualified existing delivery and current exact source continuity only;no application or physical recovery execution",
+  "evidence_pins": {
+    ".tmp/bug329-delivery-continuity-20261105/assessment.json": "061c6fb8f656ee7060eeca10a7ba33b89207340a12c2ac2073823d3663573d8c",
+    "docs/patches/REL-02P1-BUG328-329-organizer-delivery.json": "dc3cf34640856d29b1c3e37da09c47e02486f83455ddec270cfdd48efa979604",
+    "docs/patches/REL-02P1-UX01-refresh-organizer-delivery.json": "08a0d0469638b0b7bf400406ac491358df9402eef15fccb557a89f470221c72d",
+    ".tmp/ship-duplicate-20261103/ui-accounting-review.json": "e62f37514499e59ff96eec607a52697fe9c28b902d446e2e31a33c8d203b3b84",
+    ".tmp/ship-archive-write-20261104/postpublication-validation.json": "3803f209c1da5287d72ec677c5a3cbf86c129e7a33d01a7939c72c2ad2eb3af1"
+  },
+  "continuity": {
+    "owner": "REL-02P1AP",
+    "boundary": "BUG328/329 qualified existing delivery and current exact source continuity only;no application or physical recovery execution",
+    "prior_qualified_release": "0.4.11-alpha.1",
+    "prior_public_source": "9315ecf39e64165d279ada15dc524b69cfc3b2ab",
+    "current_version": "0.4.23-alpha.1",
+    "current_source": "77524c1f187e66b8ec02001592a706cd3955cf27",
+    "archives": {
+      "source": {
+        "path": ".tmp/ship-archive-write-20261104/anonymous-readback/MediaOrganizer-a.0.4.23-application-source.zip",
+        "sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2"
+      },
+      "runtime": {
+        "path": ".tmp/ship-archive-write-20261104/anonymous-readback/MediaOrganizer-a.0.4.23-windows-x64.zip",
+        "sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802"
+      }
+    },
+    "members": [
+      {
+        "path": "qt_app/duplicate_finder_dialog.py",
+        "qualified_0411_sha256": "d43e60975ec8c3a5f312df50825957e249dca561d1e7473e80e211da8c1a3b92",
+        "current_source_sha256": "e37407cba6a2a4e512963f6fcf8ac44020023aa84d205121015c6431046c5cd1",
+        "current_runtime_sha256": "e37407cba6a2a4e512963f6fcf8ac44020023aa84d205121015c6431046c5cd1",
+        "source_runtime_exact": true,
+        "entire_module_unchanged": false,
+        "ast_unchanged": false,
+        "source_member": "qt_app/duplicate_finder_dialog.py",
+        "runtime_member": "qt_app/duplicate_finder_dialog.py"
+      },
+      {
+        "path": "core/duplicate_recycle_batch.py",
+        "qualified_0411_sha256": "85edcc1e1dcbeac376f8f42b19590cfcd2ece2e9de820103f486fc306a0128bb",
+        "current_source_sha256": "85edcc1e1dcbeac376f8f42b19590cfcd2ece2e9de820103f486fc306a0128bb",
+        "current_runtime_sha256": "85edcc1e1dcbeac376f8f42b19590cfcd2ece2e9de820103f486fc306a0128bb",
+        "source_runtime_exact": true,
+        "entire_module_unchanged": true,
+        "ast_unchanged": true,
+        "source_member": "core/duplicate_recycle_batch.py",
+        "runtime_member": "core/duplicate_recycle_batch.py"
+      },
+      {
+        "path": "qt_app/job_progress.py",
+        "qualified_0411_sha256": "ee5906bf39798af8e8fc1894c6a23d3e5e00c96a40970e6900f5287699b834df",
+        "current_source_sha256": "ee5906bf39798af8e8fc1894c6a23d3e5e00c96a40970e6900f5287699b834df",
+        "current_runtime_sha256": "ee5906bf39798af8e8fc1894c6a23d3e5e00c96a40970e6900f5287699b834df",
+        "source_runtime_exact": true,
+        "entire_module_unchanged": true,
+        "ast_unchanged": true,
+        "source_member": "qt_app/job_progress.py",
+        "runtime_member": "qt_app/job_progress.py"
+      },
+      {
+        "path": "core/duplicate_finder.py",
+        "qualified_0411_sha256": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+        "current_source_sha256": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+        "current_runtime_sha256": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+        "source_runtime_exact": true,
+        "entire_module_unchanged": true,
+        "ast_unchanged": true,
+        "source_member": "core/duplicate_finder.py",
+        "runtime_member": "core/duplicate_finder.py"
+      },
+      {
+        "path": "core/recycle_bin.py",
+        "qualified_0411_sha256": "4d188f14d4fdd054f98b9a98923e6e0bded503d5bf17134a63dc6f45f6b8a1a0",
+        "current_source_sha256": "4d188f14d4fdd054f98b9a98923e6e0bded503d5bf17134a63dc6f45f6b8a1a0",
+        "current_runtime_sha256": "4d188f14d4fdd054f98b9a98923e6e0bded503d5bf17134a63dc6f45f6b8a1a0",
+        "source_runtime_exact": true,
+        "entire_module_unchanged": true,
+        "ast_unchanged": true,
+        "source_member": "core/recycle_bin.py",
+        "runtime_member": "core/recycle_bin.py"
+      },
+      {
+        "path": "core/background_jobs.py",
+        "qualified_0411_sha256": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+        "current_source_sha256": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+        "current_runtime_sha256": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+        "source_runtime_exact": true,
+        "entire_module_unchanged": true,
+        "ast_unchanged": true,
+        "source_member": "core/background_jobs.py",
+        "runtime_member": "core/background_jobs.py"
+      },
+      {
+        "path": "qt_app/workers.py",
+        "qualified_0411_sha256": "7b0df8b344fa853876412a6b2ea209af65974945286bc590402942bfd40be991",
+        "current_source_sha256": "7b0df8b344fa853876412a6b2ea209af65974945286bc590402942bfd40be991",
+        "current_runtime_sha256": "7b0df8b344fa853876412a6b2ea209af65974945286bc590402942bfd40be991",
+        "source_runtime_exact": true,
+        "entire_module_unchanged": true,
+        "ast_unchanged": true,
+        "source_member": "qt_app/workers.py",
+        "runtime_member": "qt_app/workers.py"
+      }
+    ],
+    "dialog_delta": {
+      "unchanged_methods": 74,
+      "changed_method": "_recycle_apply_ready",
+      "old_expression": "text+=\" \u2022 Result refresh needs attention;find duplicates again before resolving more.\"",
+      "new_expression": "text+=f\" \u2022 Result refresh needs attention;choose {self.search.text()} before resolving more.\"",
+      "entire_module_exact_after_reversing_one_wording_change": true,
+      "owner": "UX-01/duplicate-refresh-action-label",
+      "delivery_receipt": "docs/patches/REL-02P1-UX01-refresh-organizer-delivery.json"
+    },
+    "prior_validation_reused": "REL02P1:84 bundled generated custody/accounting/refresh cases,28 reviewed captures,signed publication/feed/readback and isolated idle saved-state lifecycle/transaction rollback. Not rerun or transferred as fresh native/image qualification.",
+    "open_criteria": "Actual image/history/recycle/journal,normal parent entry/protection/confirmation,native interrupted recovery,full visible journey and novice acceptance remain open. Original bug statuses unchanged. Source hashes do not prove physical writer recovery.",
+    "app_update": {
+      "status": "up_to_date",
+      "installedVersion": "26.1029.61003",
+      "installedBuildVersion": "24614",
+      "installedReleaseChannel": "prod"
+    },
+    "selection": "Critical BUG295 contained;BUG298/294 and C3A no-trial holds preserved. SUITE08C producer relay/SUITE10B29diff actor holds;FLOW01 native recovery/FLOW04 custody and other runtime/resource admissions remain scoped. BUG313 source29fb874c complete at its frozen boundary;not rebuilt. Higher-severity328/329 share one existing qualified delivery receipt already linked under actual_shipped_component;current0.4.23 selected-source continuity and precise remaining action were absent. Refresh only those two affected rows.",
+    "next_action": "Retain original actual-image/journal/recovery acceptance with G43A2;do not rerun unchanged generated campaigns or publish a new version for this reconciliation. Select next independent admitted child after current source continuity is recorded."
+  },
+  "observations": [
+    "BUG328/329 already link the qualified Organizer0.4.11 delivery receipt under actual_shipped_component. This child adds current0.4.23 exact selected-source continuity and corrects the generic next action in exactly those two rows;it does not rediscover missing historical delivery. Original fixed-awaiting-verification statuses and all actual-image/journal/parent/recovery criteria remain open.",
+    "Current retained anonymous Organizer0.4.23 source/runtime archives match their existing publication hashes. Seven exact selected code members match source-to-runtime; six are byte-identical to the pinned0.4.11 qualified package. Duplicate dialog has74 unchanged methods and only _recycle_apply_ready wording differs. Reversing the single UX01 expression makes the entire old/current module byte-identical;the wording already shipped separately in0.4.12.",
+    "Existing0.4.11 bundled84cases/28captures,signature/feed/publication and isolated idle startup/saved-reopen/transaction rollback are retained prior evidence,not rerun or advertised as fresh current actual-image/native recovery proof. Source continuity does not prove a physical writer or process interruption boundary.",
+    "No application source,version/build,signing,new publication,README link,custody,actual data or native/probe/Root/Reader/C3A fixture change. No new CI run or unchanged whole-suite asset/feed census. Current delivery source is77524c1f;historic9315ecf3 and refresh80e8c656 remain immutable."
+  ],
+  "product_fit": "Preserve understandable known,uncertain and unattempted duplicate-family outcomes through existing custody/accounting/recycle owners;retain exact user decisions,physical recovery limits and explicit action authority.",
+  "selection": "Critical BUG295 contained;BUG298/294 and C3A no-trial holds preserved. SUITE08C producer relay/SUITE10B29diff actor holds;FLOW01 native recovery/FLOW04 custody and other runtime/resource admissions remain scoped. BUG313 source29fb874c complete at its frozen boundary;not rebuilt. Higher-severity328/329 share one existing qualified delivery receipt already linked under actual_shipped_component;current0.4.23 selected-source continuity and precise remaining action were absent. Refresh only those two affected rows.",
+  "app_update": {
+    "status": "up_to_date",
+    "installedVersion": "26.1029.61003",
+    "installedBuildVersion": "24614",
+    "installedReleaseChannel": "prod"
+  },
+  "next_action": "Retain original actual-image/journal/recovery acceptance with G43A2;do not rerun unchanged generated campaigns or publish a new version for this reconciliation. Select next independent admitted child after current source continuity is recorded.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and retained publication/handoff evidence pins pass. No application checks needed for unchanged-runtime delivery reconciliation. Final row self-review corrected wording:historical actual_shipped_component was already present;only current continuity/next action is new."
+}

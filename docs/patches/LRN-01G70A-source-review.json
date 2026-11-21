@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "journey_id": "character-source-return",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/tag_relationship_editor.py": "f7ac5e1084f147628335320387633787b90bbae75e743fed7f5113b14dcd42c4",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "core/character_record_edit.py": "2499f92e72c0c23a0b16116be08333fddccdcea44c9fd4ff49b129537fda2338",
+    "qt_app/tag_identity_review.py": "70ea2e95b57683fc725eb3bc1a47d453a8ad62bb9db2765ad91ff04a83dbcbbf",
+    "resources/learning/bundled_topics.json": "da639ceb81b8ef765ab22a4890b53a44ad2f74c61df9a27ae59fff8f376e3850",
+    "qt_app/help_content.py": "60dfd83be1fbb1e9cf426ac0017231edc541a7382b54f3437863664727c340c8",
+    "qt_app/learning_help_search.py": "6e698d159de28a5c0e288ac8215bbbfc44b8482cfd188decf7caf3b3e2f39717",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "ccb4538e5aee3c13291cf7b26541c15523534d4d90568f8c36824ea6ece0aecf",
+    "tests/test_character_source_creation.py": "392d33e9a8e836b5949ce4cc81ea529570cde42b12a41a5793fb14e2c074875f",
+    "qt_app/character_record_editor.py": "3a120aecc00e9d6be630443c88350246ad358f3e095489d93dce6df36086f45f",
+    "tests/test_learning_character_source_custody_ui.py": "0327ccbc3b53a71eb35a97404cde5a568fcca32399747b442444e3053cfc7a10",
+    "tests/test_learning_category_creation_ui.py": "c342f0376ef97ac9f08eb1cd2b217013b389c3f5db0d022f6abd8c344211a6fc",
+    "tests/test_learning_model_selector_guards_ui.py": "6368e313b2e31721f810e92efc7b3a2307510935d46231eb3669340a9dd592f6",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g70a/visual-2/captures/dark-source/01_return_held.png": "2e6ecd97e9131ffe2426fd3d1d647eea9cd30e62a0fda9a02178832d6b165a8c",
+    ".tmp/lrn-full/g70a/visual-2/captures/dark-source/02_invalid_return.png": "e92f05b58adcfe6dee4a53eb1f1182c6f3a35158d5b85113378f5c15087c4d16",
+    ".tmp/lrn-full/g70a/visual-2/captures/dark-source/03_restored_followup_error.png": "303b033d5bb88d27706c84c94db0e26392f1986e261733b84b2b9e9e67af83cd",
+    ".tmp/lrn-full/g70a/visual-2/captures/light-source/01_return_held.png": "3342da6e1fc12ba8f0f428e2949ddca4dddad2c13196f5a95578387f0dc3e1a6",
+    ".tmp/lrn-full/g70a/visual-2/captures/light-source/02_invalid_return.png": "037899a927dc35e1b2c46af445901b6713b17927da4ec27a72916bc8508bd2e0",
+    ".tmp/lrn-full/g70a/visual-2/captures/light-source/03_restored_followup_error.png": "f178de3720b802b0b0155bd9e2e7ea85594f9e8e687e337a86bd41f2bdb2d5c1"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Held Source,invalid return and restored followup failure in both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g70a/visual-2/captures/dark-source/01_return_held.png": "2e6ecd97e9131ffe2426fd3d1d647eea9cd30e62a0fda9a02178832d6b165a8c",
+        ".tmp/lrn-full/g70a/visual-2/captures/dark-source/02_invalid_return.png": "e92f05b58adcfe6dee4a53eb1f1182c6f3a35158d5b85113378f5c15087c4d16",
+        ".tmp/lrn-full/g70a/visual-2/captures/dark-source/03_restored_followup_error.png": "303b033d5bb88d27706c84c94db0e26392f1986e261733b84b2b9e9e67af83cd",
+        ".tmp/lrn-full/g70a/visual-2/captures/light-source/01_return_held.png": "3342da6e1fc12ba8f0f428e2949ddca4dddad2c13196f5a95578387f0dc3e1a6",
+        ".tmp/lrn-full/g70a/visual-2/captures/light-source/02_invalid_return.png": "037899a927dc35e1b2c46af445901b6713b17927da4ec27a72916bc8508bd2e0",
+        ".tmp/lrn-full/g70a/visual-2/captures/light-source/03_restored_followup_error.png": "f178de3720b802b0b0155bd9e2e7ea85594f9e8e687e337a86bd41f2bdb2d5c1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "900x500logical,DPR2,1800x1000pixels;fits1080p image bounds,not native frame or full accessibility qualification.",
+      "answers": {
+        "purpose": "Use one reusable Character Source after its operation returns.",
+        "terms": "Source means a series,world or origin;reusable knowledge saves separately from the character/image.",
+        "next_action": "Use Source after reading settles,or Cancel.",
+        "consequences": "Finishing reuses the exact saved return without creating it again;Cancel is not rollback.",
+        "progress": "Synthetic synchronous calls only;actual writer latency unqualified.",
+        "completion": "One Accepted delivery after stock reading settlement and original context validation.",
+        "recovery": "Invalid return or restoration followup failure requires Close/reopen and review,without automatic replay.",
+        "primary_action": "Use Source is enabled only for the valid compatible return.",
+        "action_placement": "Original result list and footer retained;attention immediately above footer.",
+        "action_label_outcome": "Use Source returns the selected Source;Cancel returns no accepted navigation.",
+        "action_reason": "Complete saved work after refusing a close without repeating creation.",
+        "secondary_distinction": "Disabled search/create/review cannot switch pending results;Cancel remains available.",
+        "keyboard_scaling": "Direct Enter/double-activation and completion routes exercised;full keyboard/accessibility unqualified.",
+        "visual_clutter": "One attention paragraph and original footer;no new competing buttons. Existing disabled creation controls preserve context."
+      },
+      "first_run_semantics": "Use an existing or newly saved Source;return does not prove new publication.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Existing synchronous operation over memory callbacks only;actual write/restoration latency remains unqualified.",
+  "untested_states": [
+    "Real Character editor entry,actual reusable identity/Source transaction and saved-state/recovery",
+    "G70B guide/pre-intent/parent timer/handoff",
+    "Native/package/full accessibility and independent novice acceptance"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Source result attention",
+      "severity": "Reviewed/retained design",
+      "finding": "Compared canonical Tag picker and Category creation:original list/footer preserved,one explicit finish,Cancel distinct. Initial capture exceeded physical1080height;current actor resized without application change."
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary heuristic source reviewer",
+    "finding": "37passing cases and6inspected captures establish bounded source custody/completion,not full journey or native qualification.",
+    "report_pins": {
+      ".tmp/lrn-full/g70a/execution.json": "6fc9eb541a563837d871026e5b73d5e11a3017add4533ffaabc08598053a1112"
+    },
+    "reviewed_pins_sha256": "bb97381ccf54c0d82559a87427cfb37b97edb6f35e9a9e90abe394f95982aa00"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g70a/execution.json": "6fc9eb541a563837d871026e5b73d5e11a3017add4533ffaabc08598053a1112"
+  }
+}

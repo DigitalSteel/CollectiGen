@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "journey_id": "read-release-history",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "tests/test_learning_release_notes_ui.py": "18fb7adb5f444861819d4d74a42d8a242816fae9f42c0ba0acce483e176c3920",
+    "core/release_notes.py": "f2e15a6349c7aa97b553ec07fc4fb49723b9114377865ef892a873bc1fbbe0e5"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g90/paging-captures/dark-release-notes/01_current.png": "18431dcb983494c07a92af3bbd97a7cb593bdc50c9117b0babfd81141eed21cd",
+    ".tmp/lrn-full/g90/paging-captures/dark-release-notes/02_earlier_tail.png": "4fc59ca25063f6ea0e57dc9617d2b373526c93db4d7f650ed12cd5b5a534ee5c",
+    ".tmp/lrn-full/g90/paging-captures/light-release-notes/01_current.png": "0e44cdc4ac3671ed58741076a1a67aec53036c282ace847348ae0dda767332aa",
+    ".tmp/lrn-full/g90/paging-captures/light-release-notes/02_earlier_tail.png": "adc29e51bfdeab37133ea5cdc9eef9d1963d3ebd3fbc84fea70f1ad724ef569c"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Current release and earlier-release tail in both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g90/paging-captures/dark-release-notes/01_current.png": "18431dcb983494c07a92af3bbd97a7cb593bdc50c9117b0babfd81141eed21cd",
+        ".tmp/lrn-full/g90/paging-captures/dark-release-notes/02_earlier_tail.png": "4fc59ca25063f6ea0e57dc9617d2b373526c93db4d7f650ed12cd5b5a534ee5c",
+        ".tmp/lrn-full/g90/paging-captures/light-release-notes/01_current.png": "0e44cdc4ac3671ed58741076a1a67aec53036c282ace847348ae0dda767332aa",
+        ".tmp/lrn-full/g90/paging-captures/light-release-notes/02_earlier_tail.png": "adc29e51bfdeab37133ea5cdc9eef9d1963d3ebd3fbc84fea70f1ad724ef569c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "760x620 source component within1080p;light/dark",
+      "answers": {
+        "purpose": "Read changes for the selected release.",
+        "terms": "Release is named by version/date;synthetic headings explicitly avoid installed-version claims.",
+        "next_action": "Read,choose another release,or Close.",
+        "consequences": "Only selected displayed notes change;no save,update or download authority.",
+        "progress": "Immediate small supplied document;no worker in this class.",
+        "completion": "Exact selected text appears;Close/Escape dismisses.",
+        "recovery": "Select another release or Close;empty input refuses before display.",
+        "primary_action": "Close after reading;release selector is the optional alternate reading route.",
+        "action_placement": "Release at top,notes center,Close fixed bottom-right.",
+        "action_label_outcome": "Close dismisses only this reader.",
+        "action_reason": "Return to the prior workflow after reading.",
+        "secondary_distinction": "No competing Save,download or destructive action.",
+        "keyboard_scaling": "Down/Up select releases,Page Down reaches long-document tail,Escape closes;760x620 light/dark within1080p. Ctrl+End limitation recorded.",
+        "visual_clutter": "Clear single document;no duplicate guidance or crowded controls. The partially scrolled top heading is normal browser clipping,not hidden action content."
+      },
+      "first_run_semantics": "Supplied synthetic current/earlier labels only;no inferred installed-history or update status.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Original class renders supplied short text synchronously;no worker or installed-history loader executed.",
+  "untested_states": [
+    "Normal Root Help/What's New entry and installed release-history selection",
+    "Native DPI/AT and packaged visible execution",
+    "Actual independent novice study"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g90/execution.json": "bcfc63881467fe7e36ec74da53ad95481fb5da4ad2b5eaa0795fea0c2b291543"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary heuristic reviewer",
+    "finding": "Isolated role is clear with stock controls;no new contextual topic justified. Full normal-entry/package/novice acceptance remains open.",
+    "report_pins": {
+      "docs/LEARNING_RELEASE_NOTES_REVIEW.json": "4fe8b2e098a1ee5cb6802da192342d3fa6fedf9f74c6e28759f3841345f87ff3"
+    },
+    "reviewed_pins_sha256": "a565787f3107f0f36d70015ca25e6ed8bab9f03768fe744e0b6eb163d444103d"
+  }
+}

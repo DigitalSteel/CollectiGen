@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G43A2",
+  "base": "90d80f745efb336bdda65a24fc09fb6d66731a20",
+  "level": "actual_constructor_generated_no_IO_worker_boundary_evaluation",
+  "frozen_before_execution": {
+    "base": "90d80f745efb336bdda65a24fc09fb6d66731a20",
+    "item": "LRN-01G43A2",
+    "phase": "Evaluate;no application-code changes",
+    "source_pins": {
+      "qt_app/duplicate_finder_dialog.py": "7ddd1b291254b67bc5a54acaf01d1ca9a1b3abfd34e28c225d0b7e2daaffa591",
+      "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+      "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+      "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+      "tests/test_duplicate_review_write_custody_ui.py": "eedf36219934cbb89bb7a8cceb8e2a00e769a449daf9ae675340acf99708dfb2",
+      "core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+      "core/recycle_bin.py": "4d188f14d4fdd054f98b9a98923e6e0bded503d5bf17134a63dc6f45f6b8a1a0",
+      "core/verified_transfer.py": "e55284db266b036bc4ef5da1bbdea5cc8260ce15b379011890253c9c540ed08c",
+      "docs/LEARNING_DUPLICATE_REVIEW_CUSTODY_FIX.md": "cae2a3cc9ac83a45ed67dcfc7877a117f3416d56b87e427cc64546478b7f7bbe"
+    },
+    "stock_reuse": "Actual parent constructor and _apply_recycle callable,stock coordinator/Qt task and canonical generated DTOs;existing test fixture with no-IO adapters",
+    "routing": "single coordinator;no delegation",
+    "cases": [
+      "manager cancellation after first known completion",
+      "frozen authority refusal at second boundary",
+      "second-family ambiguous acknowledgement error with first known completion"
+    ],
+    "boundary": "Hold one instance-specific job.update after first returned generated adapter and moved append;no task restart;release exactly once per case. Compare generated effects,worker return,terminal manager result,Qt signals,owner changed/status/warnings. No actual file/service/journal/image/profile/scan/recycle/reset/C3A/Root/native execution.",
+    "criteria": "Known first-family identity/count must remain available to owner;uncertainty must not imply zero,unchanged or rollback. Compare cases rather than assuming every error loses receipts. Always release and physically drain every owned coordinator.",
+    "next_if_reproduced": "Freeze separate G43A2A correction after evidence;reuse stock services first;no silent expansion to manager/writer/recovery redesign."
+  },
+  "source_pins": {
+    "qt_app/duplicate_finder_dialog.py": "7ddd1b291254b67bc5a54acaf01d1ca9a1b3abfd34e28c225d0b7e2daaffa591",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "tests/test_duplicate_review_write_custody_ui.py": "eedf36219934cbb89bb7a8cceb8e2a00e769a449daf9ae675340acf99708dfb2",
+    "core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+    "core/recycle_bin.py": "4d188f14d4fdd054f98b9a98923e6e0bded503d5bf17134a63dc6f45f6b8a1a0",
+    "core/verified_transfer.py": "e55284db266b036bc4ef5da1bbdea5cc8260ce15b379011890253c9c540ed08c",
+    "docs/LEARNING_DUPLICATE_REVIEW_CUSTODY_FIX.md": "cae2a3cc9ac83a45ed67dcfc7877a117f3416d56b87e427cc64546478b7f7bbe"
+  },
+  "reuse_review_pins": {
+    "qt_app/recycle_bin_dialog.py": "9f16b0af703cad03965ef9b29b298849b2e7df6c6e018a8de07a2b13f3fb5ed7"
+  },
+  "observations": {
+    "cancel": {
+      "case": "cancel",
+      "adapter_calls": [
+        "generated-first"
+      ],
+      "generated_known_ids": [
+        "generated-first"
+      ],
+      "generated_uncertain_ids": [],
+      "worker_returns": [],
+      "terminal_observers": [
+        {
+          "state": "cancelled",
+          "result": null,
+          "error": ""
+        }
+      ],
+      "Qt_deliveries": [
+        [
+          "cancelled",
+          null
+        ]
+      ],
+      "owner_changed": [],
+      "owner_status": "Recycle move outcome not confirmed. Some families may have moved. Review Recycle Bin and recovery records before retrying; cancellation does not prove rollback.",
+      "owner_warnings": [],
+      "manager_history_result_after_delivery": null,
+      "owner_stayed_visible": true,
+      "owned_manager_drained": true
+    },
+    "authority": {
+      "case": "authority",
+      "adapter_calls": [
+        "generated-first"
+      ],
+      "generated_known_ids": [
+        "generated-first"
+      ],
+      "generated_uncertain_ids": [],
+      "worker_returns": [],
+      "terminal_observers": [
+        {
+          "state": "failed",
+          "result": null,
+          "error": "The frozen preflight scope changed before a Recycle Bin write. Nothing further was moved."
+        }
+      ],
+      "Qt_deliveries": [
+        [
+          "failed",
+          "The frozen preflight scope changed before a Recycle Bin write. Nothing further was moved."
+        ]
+      ],
+      "owner_changed": [],
+      "owner_status": "Recycle move outcome not confirmed. Some families may have moved; review Recycle Bin and recovery records before retrying.",
+      "owner_warnings": [
+        [
+          "Recycle move outcome needs attention",
+          "The frozen preflight scope changed before a Recycle Bin write. Nothing further was moved."
+        ]
+      ],
+      "manager_history_result_after_delivery": null,
+      "owner_stayed_visible": true,
+      "owned_manager_drained": true
+    },
+    "family_error": {
+      "case": "family_error",
+      "adapter_calls": [
+        "generated-first",
+        "generated-second"
+      ],
+      "generated_known_ids": [
+        "generated-first"
+      ],
+      "generated_uncertain_ids": [
+        "generated-second"
+      ],
+      "worker_returns": [
+        {
+          "known_ids": [
+            "generated-first"
+          ],
+          "errors": [
+            "generated-second.png: Generated ambiguous acknowledgement;physical family outcome unqualified"
+          ],
+          "recovery_required": false
+        }
+      ],
+      "terminal_observers": [
+        {
+          "state": "complete",
+          "result": {
+            "known_ids": [
+              "generated-first"
+            ],
+            "errors": [
+              "generated-second.png: Generated ambiguous acknowledgement;physical family outcome unqualified"
+            ],
+            "recovery_required": false
+          },
+          "error": ""
+        }
+      ],
+      "Qt_deliveries": [
+        [
+          "complete",
+          {
+            "known_ids": [
+              "generated-first"
+            ],
+            "errors": [
+              "generated-second.png: Generated ambiguous acknowledgement;physical family outcome unqualified"
+            ],
+            "recovery_required": false
+          }
+        ]
+      ],
+      "owner_changed": [
+        [
+          "generated-first.png"
+        ]
+      ],
+      "owner_status": "Moved 1 selected duplicate family(s) to Recycle Bin \u2022 1 need attention",
+      "owner_warnings": [
+        [
+          "Some duplicate families were not moved",
+          "generated-second.png: Generated ambiguous acknowledgement;physical family outcome unqualified"
+        ]
+      ],
+      "manager_history_result_after_delivery": null,
+      "owner_stayed_visible": true,
+      "owned_manager_drained": true
+    }
+  },
+  "evaluation_source": "\"\"\"Frozen source evaluation of two generated family receipts; no actual recycle.\"\"\"\nfrom pathlib import Path\nfrom threading import Event\nfrom types import SimpleNamespace as NS\nimport sys,json,hashlib\nsys.path.insert(0,str(Path.cwd()/'tests'))\nimport pytest\nfrom PySide6.QtWidgets import QApplication\nimport qt_app.duplicate_finder_dialog as ui\nfrom qt_app.workers import CoordinatedCallTask\nfrom test_duplicate_review_write_custody_ui import make,cleanup\nfrom test_learning_focused_help_ui import wait_for\n\ndef summary(result):\n    if result is None:return None\n    moved,errors,recovery=result\n    return {'known_ids':[r.identity for r in moved],'errors':list(errors),'recovery_required':recovery}\n\n@pytest.mark.parametrize('case',['cancel','authority','family_error'])\ndef test_two_generated_family_outcomes(qt_test_scope,monkeypatch,case):\n    B=Path('.tmp/lrn-full/g43a2');frozen=json.loads((B/'frozen.json').read_bytes())\n    for p,h in frozen['source_pins'].items():assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==h,p\n    o=make(qt_test_scope,monkeypatch,'preflight');boundary,release=Event(),Event();calls=[];known=[];uncertain=[];worker=[];terminal=[];signals=[];tasks=[]\n    def generated_apply(plan,**kwargs):\n        calls.append(plan.identity)\n        if case=='family_error' and len(calls)==2:\n            uncertain.append(plan.identity)\n            raise OSError('Generated ambiguous acknowledgement;physical family outcome unqualified')\n        known.append(plan.identity)\n    o.d.state.recycle.apply_recycle=generated_apply\n    def task_factory(manager,name,work,**kwargs):\n        def held(job):\n            original=job.update\n            def update(current,total=0,message=''):\n                original(current,total,message)\n                if current==1:\n                    boundary.set();assert release.wait(10),'owned boundary hold not released'\n            job.update=update\n            try:\n                result=work(job);worker.append(summary(result));return result\n            finally:job.update=original\n        task=CoordinatedCallTask(manager,name,held,**kwargs);tasks.append(task)\n        task.signals.complete.connect(lambda result:signals.append(['complete',summary(result)]))\n        task.signals.cancelled.connect(lambda:signals.append(['cancelled',None]))\n        task.signals.failed.connect(lambda message:signals.append(['failed',message]))\n        return task\n    monkeypatch.setattr(ui,'CoordinatedCallTask',task_factory)\n    try:\n        o.d._apply_recycle(((o.first,NS(identity=o.first.identity)),(o.second,NS(identity=o.second.identity))),False)\n        wait_for(boundary.is_set);task=tasks[0];assert known==[o.first.identity] and o.d._retaining_write_result() and task._observer\n        o.manager.observe(task.job_id,lambda job:terminal.append({'state':job.state,'result':summary(job.result),'error':job.error}))\n        if case=='cancel':o.manager.cancel(task.job_id)\n        elif case=='authority':o.d.frozen_authority_currentness=lambda:False\n        release.set();wait_for(lambda:o.d._task is None);QApplication.processEvents();assert o.manager.shutdown(wait=True,timeout=2)\n        assert known==[o.first.identity] and len(terminal)==1 and len(signals)==1 and not o.finished\n        if case in {'cancel','authority'}:\n            assert calls==[o.first.identity] and worker==[] and terminal[0]['result'] is None and not o.changed\n            assert 'not confirmed' in o.d.search_status.text()\n            assert terminal[0]['state']==('cancelled' if case=='cancel' else 'failed')\n        else:\n            assert calls==[o.first.identity,o.second.identity] and uncertain==[o.second.identity]\n            assert terminal[0]['state']=='complete' and terminal[0]['result']['known_ids']==[o.first.identity]\n            assert o.changed==[[str(o.first.path)]] and 'Moved 1' in o.d.search_status.text() and '1 need attention' in o.d.search_status.text()\n        observation={'case':case,'adapter_calls':calls,'generated_known_ids':known,'generated_uncertain_ids':uncertain,'worker_returns':worker,'terminal_observers':terminal,'Qt_deliveries':signals,'owner_changed':o.changed,'owner_status':o.d.search_status.text(),'owner_warnings':o.warnings,'manager_history_result_after_delivery':summary(o.manager.get(task.job_id).result),'owner_stayed_visible':o.d.isVisible(),'owned_manager_drained':True}\n        p=B/'observed.json';d=json.loads(p.read_bytes()) if p.exists() else {};assert case not in d;d[case]=observation;p.write_text(json.dumps(d,indent=2)+'\\n')\n    finally:release.set();cleanup(o)\n",
+  "evaluation_test_pin": {
+    ".tmp/lrn-full/g43a2/test_partial_receipts.py": "769993470a35340df53178aeb81bc83e4190973a74d0a8609ea71076b6151253"
+  },
+  "retained_runs": {
+    ".tmp/lrn-full/g43a2/frozen.json": "465a6a4139b6a045463cc691aa8629b90752755ed3c0afd4925782cfcafeae75",
+    ".tmp/lrn-full/g43a2/observed.json": "7dbb72882dea04199c55c9c8ae37ee6ebe28e6d6fc4a1729a4eae9c454793a23",
+    ".tmp/lrn-full/g43a2/evaluation-01.log": "ee5ecb44eff5fb13172b5322ccfd2c4138829fc69ef5fadcac6a3a0196f2b42a",
+    ".tmp/lrn-full/g43a2/evaluation-01.xml": "8408770a9dde64b68cbaa93ac6b8891123affd891d4ce0a2e216610f25ffd9a2"
+  },
+  "disposition": "Cancellation/currentness lose known first-family owner receipt;per-family ambiguous error preserves known first receipt but labels uncertain second as not moved. BUG-329/G43A2A correction before guidance.",
+  "stock_result_retention": "Manager sets job.result only for complete state,then clears it after one-shot observers. Qt adapter cancelled signal carries no payload. Source-only canonical service returns saved RecycleRecord after success;its writer/recovery not executed.",
+  "cleanup": "Every case releases same job.update hold,asserts manager shutdown/drain and closes generated owner;no live task/process remains.",
+  "failures": "3 cases passed on first run;assertions intentionally prove deficient accounting/wording,not acceptance.",
+  "limits": "Actual parent constructor and unmodified recycle worker,with generated canonical DTOs,empty group report and private apply submission. Instance job.update wrapped only to hold after first completion;no normal preview/group/entry,actual image/decision/recycle/profile/journal/recovery/Root/native/package/visual/novice acceptance."
+}

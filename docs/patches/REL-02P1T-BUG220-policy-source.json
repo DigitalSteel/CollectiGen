@@ -1,0 +1,141 @@
+{
+  "owner": "REL-02P1T",
+  "boundary": "BUG-220 policy-section/save-row construction and corrected Setup Automation-key compatibility source only;complements REL-02P1S without replacing it",
+  "component": "collectigen.media-organizer",
+  "software_version": "0.4.23-alpha.1",
+  "source_commit": "77524c1f187e66b8ec02001592a706cd3955cf27",
+  "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.23-alpha.1",
+  "archive_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+  "application_source_sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2",
+  "source_members_exact_to_downloaded_runtime": true,
+  "source_pins": {
+    "qt_app/pages.py": "406b608fba9e69c0edbef1a71c2c25568e61e595694db775f52bca25a4c96a8c",
+    "qt_app/automation_page.py": "c9898ddc32df41c42fe258b0a478fdfeca89c7234dd1f3fc5e01801b169ef641",
+    "core/automation_behavior.py": "ec31a17605252a5ec913593da445ae4ec5056e16fde4204891d0a99fb9cc21f3"
+  },
+  "private_source_pins": {
+    "qt_app/pages.py": "8299f62f02a55ce4938f7bbdab0d566edd655c9ba5852dafff729af9ff42e977",
+    "qt_app/automation_page.py": "74b81b462898a44881cafeca4fe5d52f5e709ff87c07bc96a050b38018633cea",
+    "core/automation_behavior.py": "ec31a17605252a5ec913593da445ae4ec5056e16fde4204891d0a99fb9cc21f3"
+  },
+  "whole_private_public_module_byte_equal": {
+    "qt_app/pages.py": false,
+    "qt_app/automation_page.py": false,
+    "core/automation_behavior.py": true
+  },
+  "selected_nodes": [
+    {
+      "path": "qt_app/pages.py",
+      "class_name": "SetupPage",
+      "method": "sync_automation_behavior",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "9a4922bb0c844572db7d33f77a1a9ee0a617b781be6b2aaf643108c54ad31448"
+    },
+    {
+      "path": "qt_app/pages.py",
+      "class_name": "SetupPage",
+      "method": "_ai_control_values",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "ce1274100d7bbced54fdfccf302c57c6f6e2f30d574b90c11f8fd9cbed12609e"
+    },
+    {
+      "path": "qt_app/pages.py",
+      "class_name": "SetupPage",
+      "method": "save_ai",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "dfe72d03b175e8ef6bcbceacbcba72c02689b5669dae214e42fe6b32e430be20"
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "AutomationPage",
+      "method": "_build_settings_navigation",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "a3a1e56b5653d6dce543a3e97c6aca4bd36858579ebd46008e7c475c7337d79a"
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "AutomationPage",
+      "method": "_build_fact_expansion_tab",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "d979818a70b5abc572f82b5a0a571f09dcef5effcbe071c20a63d7761efa9578"
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "AutomationPage",
+      "method": "_add_policy_detail",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "1e00527211cbbd497d7902f0d5217d5cdecf1f26e6a0b37fe6ab3f667784b112"
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "AutomationPage",
+      "method": "_build_behavior_settings",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "83fba3f2547dfcb6a02867943ea57f42c46372b38949d3c51634fb4516ccf2ac"
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "AutomationPage",
+      "method": "_build_organization_settings",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "f507fd7c73f8eb3b628b7f2203a56ad536cfdf2c354d67412c697bc1d0c05e61"
+    },
+    {
+      "path": "core/automation_behavior.py",
+      "assignment": "AUTOMATION_BEHAVIOR_SETTING_KEYS",
+      "selected_assignment_AST_equal": true,
+      "AST_sha256": "60194a4ca4ce42d2c79ab963d8b2ecce0bba0d2550312fbd2f3610fbca154427"
+    },
+    {
+      "path": "qt_app/pages.py",
+      "assignment": "_automation_behavior_values",
+      "selected_assignment_AST_equal": true,
+      "AST_sha256": "0a5e2034a8cd9817da97aa6f2a44e25e01a5c8c8e0bbc2e2ef140b8d8499fa7e"
+    }
+  ],
+  "observations": [
+    "Behavior sections separate AI defaults,after-check,Prepare,thresholds and organization routes/containers;Related Tags remains separate. Existing detail helpers put only policy editors inside scroll areas,with AI/organization status and save rows outside. This is source construction,not fresh visible/layout/novice acceptance.",
+    "Setup initial compatibility snapshot captures every Automation-owned key,including fingerprint,reuse-age and external-evidence choices.",
+    "sync_automation_behavior copies the full policy key set but updates committed compatibility controls only when represented;it no longer indexes missing controls for all policy keys.",
+    "Setup save_ai excludes Automation-owned keys from pending model/runtime edits and retains existing save/refusal and subsequent synchronization. This comparison is not proof of current settings disk atomicity,model configuration or actual runtime reload.",
+    "Eight methods,two assignments and three shipped modules are pinned. Whole private modules differ;no whole-host/private/Learning qualification follows."
+  ],
+  "original_qualification": "BUG-220 remains Fixed-awaiting-verification. Original172focused/nine-module and19capture evidence plus later9Setup/10affected/2responsiveness checks and26-view/seven-page/three-detail/20-view scopes retain their original provenance and were not rerun. The original broad same-file Qt teardown access violation remains retained,not a passing full run. Consolidated normal-app settings/preparation review,Dataset/editor execution,native/UI/novice/DPI/AT and actual save/recovery remain open.",
+  "reused_public_verification": "REL-02P1M1 unchanged23signature/inventory/download/source/README evidence only;Archive-specific behavior checks do not qualify policy/Setup completion.",
+  "prior_scope_preserved": "docs/patches/REL-02P1S-BUG220-existing-delivery.json: shared Prepare-default/fingerprint-choice/reuse-age source record remains byte-for-byte unchanged in delivery row;this adds a separate policy_setup_source_provenance field.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1T-BUG220-policy-source.json"
+    ],
+    "scope": "five-path documentation/provenance only;no Qt/core/settings change or launch",
+    "checks": "three exact retained ZIP members/public source;eight method/two assignment AST comparisons;three Markdown audits;grouped inverses;unchanged pending counts/criteria/bug status/prior S provenance;cached diff and postcommit verification",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "Actual settings/disk/model/UI/native trials and any runtime delta require their appropriate frozen boundaries;none is performed here"
+  },
+  "selection": {
+    "active_owner": "Other model-benchmark chat idle after read-only explanatory follow-up;no overlapping implementation owner observed",
+    "critical_precedence": "BUG295 production conversion contained/held;BUG298/294 lacks native discriminator. No new trial.",
+    "other_candidates": "SUITE08C same-owner relay,SUITE10B immutable source/actor,FLOW01B1S native shell,FLOW04 read/custody and QP/QPR closure,TRN12C host and TRN13A2 resolver/CUDA/mask/authority gates unchanged. QA03A/B/C complete.",
+    "selected": "Independent remaining BUG220 policy/Setup source intake;prior shared-default scope preserved and C3A not a global stop."
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Recognize existing goal-scoped policy editors and preserved cross-page settings authority through canonical Automation keys and original Setup save/sync;retain recovery and native acceptance without duplicate runtime patch.",
+  "not_executed": [
+    "Application/core/settings changes/tests/launch/screenshots or normal UI inspection",
+    "Actual settings/disk save/recovery,model configuration/reload or provider execution",
+    "Actual/private/default/Local Only data or retained fixture access",
+    "New version/build/sign/push/publication",
+    "Root/Reader/C3A/additional native/probe/alias trial",
+    "Model/GPU/server/process access"
+  ],
+  "next_action": "REL-02P1: assess completed BUG-219 conflict-authoring source against its actual shipped host and preserve original real-workflow acceptance. Do not repeat BUG220 shared/policy evidence,C3A/LLM planning or passing campaigns.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and private/public source pins pass. No application checks needed for unchanged-runtime provenance."
+}

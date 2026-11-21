@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G48",
+  "phase": "Plan",
+  "evaluated_head": "dae27d4695e65e3fb9e2a7abed0929287aa3eb83",
+  "source_pins": {
+    "qt_app/external_evidence_import_dialog.py": "37cf6c3a32f3490a542baec778b69086e06a87c2e269e26cbdc71bc6e6b1c12d",
+    "core/external_evidence_import.py": "5927c94008630d08fbd36cf04ff98e5ed9590eb845d7ae121a2ad73045e5bc56",
+    "tests/test_external_evidence_import.py": "3f0c11cce4643848412f788a5ed1d62156512e8f6a457553d8099bfe63f9f441",
+    "qt_app/ai_run_dialog.py": "df81b54e8270037ff244a1e9d52e052de65bf73c59932b950638e70b69896882",
+    "qt_app/ingest_page.py": "499d8a1284cd7e28211b5790d0ba2f38d64dc078263d403f6328f29bbc9ecf75",
+    "qt_app/dataset_page.py": "2b9b1a35f1e20feda4b1865275fe5b8e75d3690d5f179408147279eb839bc927",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/learning_help_search.py": "dbe813c31b45c5bcc448d9b65931f8dad00f7d996ff97e85d77a05fbecff83f1",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "resources/learning/bundled_topics.json": "221427c1fb1def45e56ec04006eab7cfdf2a5c43c8039328b3f2d88549788355"
+  },
+  "clean_owned_candidates": {
+    "qt_app/external_evidence_import_dialog.py": true,
+    "core/external_evidence_import.py": true,
+    "tests/test_external_evidence_import.py": true
+  },
+  "gap": "No exact dialog Help/F1;page-level Metadata/evidence prose does not teach frozen preview modes,held/checkpoint state and parent-owned import handoff.",
+  "existing_reuse": [
+    "ContextHelpButton/section_help",
+    "shared Learning readers and close_learning_libraries",
+    "FeedbackEnabledDialog inherited LearningOwnerDialog.done",
+    "ExternalEvidenceImportPlanningService/checkpoint decoration",
+    "existing Dataset/Ingest parent intake engines"
+  ],
+  "authority": {
+    "preview": "Reads source state and Image Knowledge sidecars;may inspect signatures/availability and checkpoint data. Not a write/import completion.",
+    "accepted": "Returns supplied exact plan;Dataset/Ingest parent starts actual intake independently.",
+    "results": "Shared result helper reports updated Image Knowledge and confirmed facts unchanged;not evidence of qualification in this Plan."
+  },
+  "method_boundaries": {
+    "_choose_folder": 213,
+    "_build_preview": 276,
+    "reject": 406,
+    "accept": 412
+  },
+  "run_ai_admission": {
+    "basis": [
+      "docs/LEARNING_AUTOMATION_CONTEXT.md",
+      "docs/LEARNING_COMMAND_SEARCH_PLAN.md"
+    ],
+    "status": "Retained unrelated dirty/reference-only boundary,not a new item/hold or idle-owner inference",
+    "current_AST_delta": {
+      "added": [
+        "_retry_memory_request",
+        "_show_memory_hold"
+      ],
+      "changed": [
+        "__init__",
+        "_failed",
+        "_show_result",
+        "_start"
+      ]
+    },
+    "reason": "Current memory retry callback mutates pending options before _start;adding only a guard to the committed launch route would miss this current intent change. Do not adopt or edit unpublished memory owner work."
+  },
+  "category_admission": "CategoryDetailsDialog wrapper class matches HEAD,but caller composes autosaving editor in dirty module;unchanged class alone does not admit its full owner. No takeover.",
+  "next_child": {
+    "id": "LRN-01G48A",
+    "phase": "Implement ready",
+    "depends_on": [
+      "LRN-01G48"
+    ],
+    "scope": "Exact source guide/context/topic;stock pre-effect reading guards before folder picker,preview construction,reject flags/cancellation and accepted plan result;focused synthetic component evidence only",
+    "exclusions": "No actual evidence intake/image inputs,AI/reset/probe/native Root/Reader/fixtures/Local Only;no rewrite of source scanning or parent import engines"
+  },
+  "baseline_delta": {
+    "basis": "H3 original193 identities,unchanged census",
+    "infrastructure": 9,
+    "known_source_join": 44,
+    "retained_legacy": 2,
+    "explicit_hold": 2,
+    "reviewed_open": [
+      "qt_app.external_evidence_import_dialog.ExternalEvidenceImportDialog"
+    ],
+    "unreviewed": 135
+  },
+  "limits": [
+    "No app imports/tests or UI execution for Plan",
+    "Dirty caller/runtime files reference-only;source-composition/private/native/package gates still open",
+    "No global census,full Help coverage or full LRN acceptance",
+    "No deployment/export/push/CI"
+  ],
+  "product_fit": "Explain evidence-intake choices before source inspection or parent job authority;reuse canonical preview/import and reading services while preserving facts,raw evidence and recovery boundaries."
+}

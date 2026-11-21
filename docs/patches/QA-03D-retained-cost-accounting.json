@@ -1,0 +1,40 @@
+{
+  "owner": "QA-03D",
+  "base_commit": "4de043ad84a8616c6b03bbcac24b3f0ca8daaf9f",
+  "evidence": {
+    "docs/patches/QA-03-checkpoint-isolation-evaluation.json": "44fde823106077f97dac2027f9e25820fe8bf7c337d16a0e4bb841ea709b0d0d"
+  },
+  "records": [
+    {
+      "report": {
+        "file": "synthetic-pinned/.tmp/test-checkpoints/eb635714e959/report.json",
+        "sha256": "6ce66c1171353eceb3dbb9d4158dbbce3d2cb882b621cc9f091b3ed212f28fa8"
+      },
+      "status": "affected_checks_passed",
+      "fresh_check_seconds": "0.751",
+      "historical_reused_seconds": "0"
+    },
+    {
+      "report": {
+        "file": "synthetic-pinned/.tmp/test-checkpoints/792d1f084ab0/report.json",
+        "sha256": "0b11a71ba90f1e75ea5d0b49f40a066a0c60fc307db1455e6b9742a31d9ceb17"
+      },
+      "status": "affected_checks_passed",
+      "fresh_check_seconds": "0.784",
+      "historical_reused_seconds": "0.377"
+    },
+    {
+      "report": {
+        "file": "synthetic-pinned/.tmp/test-checkpoints/8e711db3d557/report.json",
+        "sha256": "ab5e1f990ce71da8b5a207da1e22e109c433427b991d4c3cdb37c29167af9da1"
+      },
+      "status": "failed",
+      "fresh_check_seconds": "0.471",
+      "historical_reused_seconds": "0"
+    }
+  ],
+  "selection": "Build 25241 current. LRN-01 retains its owner. FLOW-04B1S requires verified editor task/custody integration. QA-03E requires admitted maintainer export. SUITE-08C lacks diagnostic owner relay. SUITE-10B lacks exact source and actor/grant. C3A stays held.",
+  "result": "The changed synthetic run spent 0.784 seconds in fresh pytest subprocesses. The report also carries 0.377 seconds from the reused result, which does not belong in the fresh total. Different module sets and no independent wall timer prevent a speedup or whole-gate estimate.",
+  "next_action": "Retain complete-gate cost as open until there is a warranted identical-scope wall-clock comparison. No test campaign was rerun.",
+  "delivery": "Private maintainer timing evidence. No runtime or package change."
+}

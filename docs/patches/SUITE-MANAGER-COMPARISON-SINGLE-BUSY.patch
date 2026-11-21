@@ -1,0 +1,53 @@
+--- a/qt_app/training_workflow_controller.py
++++ b/qt_app/training_workflow_controller.py
+@@ -470,10 +470,26 @@
+ 
+         dialog.templateRequested.connect(open_template)
+         dialog.finished.connect(lambda *_: detach_generation())
+-        dialog.generationRequested.connect(lambda plan: open_generation_workspace(
+-            self.parent(), force_new=True, initial_plan=plan))
++        def open_sample(plan):
++            if self._comparison_generate_busy():
++                dialog.status.setText(
++                    'Close the open Generate draft after saving any changes, then open this sample again.'
++                )
++                return
++            open_generation_workspace(self.parent(), force_new=True, initial_plan=plan)
++
++        dialog.generationRequested.connect(open_sample)
+         dialog.batchRequested.connect(lambda selection: self._open_evaluation_batch(dialog, selection))
+         return self._show(dialog)
++
++    def _comparison_generate_busy(self):
++        from .generation_workflow import _host, _setup_window
++
++        host = _host(self.parent())
++        current = getattr(host, '_generation_dialog', None)
++        setup_window = _setup_window(host)
++        return (current is not None and not current._closed
++                and (setup_window is None or not hasattr(setup_window, 'generation_page')))
+ 
+     def _open_evaluation_batch(self, source, selection):
+         """Reopen one exact saved comparison group in a fresh Generate plan."""
+@@ -482,7 +498,7 @@
+         from pathlib import Path
+         from core.generation_experiments import load_experiment
+         from core.generation_planning import GenerationPlan
+-        from .generation_workflow import _generation_data_root, _host, _setup_window, open_generation_workspace
++        from .generation_workflow import _generation_data_root, _host, open_generation_workspace
+         try:
+             group, path, digest = selection
+             group_id = group['id']
+@@ -508,11 +524,7 @@
+                 self._check_shutdown(); return
+             if error:
+                 source.status.setText(str(error)[:2000]); return
+-            host = _host(self.parent())
+-            current = getattr(host, '_generation_dialog', None)
+-            setup_window = _setup_window(host)
+-            if (current is not None and not current._closed
+-                    and (setup_window is None or not hasattr(setup_window, 'generation_page'))):
++            if self._comparison_generate_busy():
+                 source.status.setText(
+                     'Comparison batch saved. Close the open Generate draft after saving any changes, then choose Queue Missing Samples again.'
+                 )

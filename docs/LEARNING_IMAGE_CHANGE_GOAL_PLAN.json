@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G76",
+  "phase": "Plan complete;G76A ready for authorized source implementation",
+  "parent": "LRN-01G",
+  "source_base_commit": "75225d278d6f690c6a8d272efc2dc9b3ba541717",
+  "selection": {
+    "prior_turn": "Progress:G48B-F1 source correction committed75225d27;do not rerun settled phase/summary checks.",
+    "queue": "G16/G31/S/C3A and source-composition/release holds remain. Early unchecked rows largely retain implemented-source/full-entry/native/package/novice gaps. H13 retained unreviewed roles are candidates,not missing-guide proof. Recent G69-G75 roles excluded as already source-reviewed. ImageChangeGoalDialog is the next inspected clean source role.",
+    "ownership": "Single primary;prior review agents completed. No active owner found for this clean module;dirty Dataset/Ingest callers are reference-only. No cross-chat messages,delegation,new app tasks or automation."
+  },
+  "source_facts": {
+    "owner": "qt_app/image_change_goal_dialog.py::ImageChangeGoalDialog",
+    "source_sha256": "9db3e30c2e268730cd30f6139bab9c8044084db6af2ecb1f66f6222818383ae1",
+    "choices": [
+      {
+        "intent": "faithful",
+        "label": "Make it larger without redrawing it",
+        "route": "open_resolution_workspace(initial_method=lanczos)",
+        "boundary": "Resize pixels;cannot recover missing detail."
+      },
+      {
+        "intent": "detail",
+        "label": "Enlarge with an AI detail model",
+        "route": "open_resolution_workspace(initial_method=esrgan)",
+        "boundary": "May invent detail;compatible local model required;not general blur/noise/damage repair."
+      },
+      {
+        "intent": "close",
+        "label": "Make a close variation",
+        "route": "open_generation_workspace(remix=True,initial_image_intent=close)",
+        "boundary": "Lower-change starting strength;details may still change."
+      },
+      {
+        "intent": "transform",
+        "label": "Change the image substantially",
+        "route": "open_generation_workspace(remix=True,initial_image_intent=transform)",
+        "boundary": "Higher-change starting strength;identity/text/pose/style may change."
+      }
+    ],
+    "default": "faithful",
+    "completion": "QDialog.Accepted followed by selected_intent();Continue opens separate review,not a job or image mutation.",
+    "source_checks": "open_image_change_goal checks inspected source availability before chooser and again before routing. Preserve those exact helpers.",
+    "reading_gap": "No ContextHelpButton,exact context/topic or note settlement in current chooser. Completion/choice guards become required when independent guide reading is added."
+  },
+  "caller_ast_pins": {
+    "qt_app/dataset_page.py::DatasetPage._gallery_file_action": "278fa6f000f35c26b12edd186baec28694989c1e4cb4af07eee8e130d674c9ff",
+    "qt_app/ingest_page.py::IngestPage._gallery_file_action": "85f637781881e578e74d75a63c4cb1b8e30b97d64edbd4500ff7b442bb2e7c07"
+  },
+  "reuse": {
+    "stock": "ContextHelpButton,focused F1 dispatcher,shared offline Library/Find/Return/notes and close_learning_libraries;original QDialog and QButtonGroup. No new worker,service,queue,controller,model loader or source inspector.",
+    "existing_topics": [
+      "learning:generation",
+      "learning:generation-setup-source",
+      "learning:generation-request",
+      "learning:generation-mask"
+    ],
+    "unmet": "Existing guides describe downstream drafts/setup/mask or local submission;none describes this exact4way resize/detail/variation/transformation chooser or its intent-only Continue boundary. Existing inline explanations remain unchanged;new article adds decision walkthrough and links without changing route authority.",
+    "navigation": ".agents/skills/collectigen-navigate/references/creation.md:Guided inspected-image change goal"
+  },
+  "child": {
+    "id": "LRN-01G76A",
+    "phase": "Bounded source Implement/Evaluate complete;full original entry/model/native/package/novice acceptance separate",
+    "scope": "One exact image-change-goal guide/context/topic,visible Help/F1/offline route,and canonical reading before radio proposal/result changes. Preserve all4choice constants,default,intent enums and exact downstream routing. No worker lifetime invention;this chooser owns no model/source job.",
+    "owned": [
+      "qt_app/image_change_goal_dialog.py",
+      "qt_app/help_content.py",
+      "qt_app/learning_help_search.py",
+      "resources/learning/bundled_topics.json",
+      "tests/test_learning_bundled_topics.py",
+      "tests/test_learning_image_change_goal_ui.py",
+      "docs/patches/LRN-01G76A-reviewed-identity.json",
+      "docs/LEARNING_COHORT_TEST_OWNERSHIP.md",
+      "docs/UI_JOURNEYS.json",
+      ".agents/skills/collectigen-navigate/references/creation.md",
+      "docs/ROADMAP.md",
+      "CHANGELOG.md"
+    ],
+    "exclusions": [
+      "Dataset/Ingest source edits or original native page construction",
+      "resolution/generation services/model acquisition or execution",
+      "image/Metadata/TXT/Knowledge/reset writes",
+      "actual source inspection,source picker,private profiles or Local Only",
+      "C3A fixtures/probes/Root/Reader trials",
+      "deploy/export/push/CI/release/version qualification"
+    ]
+  },
+  "acceptance": [
+    "Exact guide covers all4visible goals and consequences,source scope,Continue versus execution,Cancel,missing/moved source handling,separate review and honest model/detail limits.",
+    "Help and selector F1 use exact context;offline topic/body/link targets agree;Find/Return preserve choice. New article retains predecessor92objects/85bindings and immutable fixture/C1/C2snapshot lineage;one explicit reviewed identity extension only.",
+    "A proposed radio change rolls back before canonical reading settlement;refusal preserves original choice. No result or selected-intent handoff before notes/search settle;accept/reject/Cancel/Escape/X/direct done and reentry/destruction are guarded once.",
+    "After settlement,recheck original source identity,button/group mapping,selection and result/lifetime context. Saving/closing notes never replays the old choice or Continue. Later explicit retry returns only the original valid intent.",
+    "Use original constructor with synthetic Path metadata and forbidden routing sentinels;never call open_image_change_goal on actual files. Actual isolated note saves,failed saves and delayed reading search exercise stock lifetime.",
+    "Keep _CHOICES and choose_image_change_goal/open_image_change_goal AST exact;other owners untouched. Test caller scope statically instead of launching dirty parent pages. Run affected corpus/identity and new chooser tests only;reuse unrelated guide evidence.",
+    "Review focused light/dark supported1080p frames,full guide scroll,radio default/alternate,Find/Return and note refusal. Apply source-component journey review while keeping original entry/model execution/native/package/accessibility/independent novice incomplete."
+  ],
+  "checks": {
+    "planning": "Source/AST and installed topic metadata only;no app tests,screen captures or native execution for this Plan.",
+    "implementation": "Preview exact owned scope with stock test planner;focused synthetic chooser/corpus/identity cases,original helpers/callers AST proof,source visual frames,owned documentation audit and affected map validation. No global class recensus/full-suite cycle.",
+    "recovery": "Narrow local source commit candidates with task preimages and exact HEAD-based docs;preserve unrelated dirty work. No user-data rollback claim."
+  },
+  "product_fit": "Help users choose faithful resizing,detail synthesis or image variation/transformation without confusing navigation with execution;reuse existing workspaces and reading authority while preserving source pixels,reviewed Image Knowledge and recovery/privacy boundaries.",
+  "next": "Continue next dependency-safe unreviewed LRN role or explicit qualification criterion;do not repeat the completed chooser checks without changed inputs.",
+  "evaluation": {
+    "distinct_passes": 263,
+    "new_cases": 54,
+    "corpus_cases": 209,
+    "reviewed_captures": 30,
+    "unique_pixels": 28,
+    "cohort_revision": "75",
+    "topic_count": 93,
+    "context_count": 86,
+    "evidence": "docs/patches/LRN-01G76A-evidence.json",
+    "limits": "Synthetic Path metadata and isolated notes only;original helpers and caller methods exact. No image/model/source/native execution or full LRN acceptance."
+  }
+}

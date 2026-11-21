@@ -1,0 +1,74 @@
+{
+  "roadmap_ids": [
+    "SUITE-12D",
+    "GEN-06D1"
+  ],
+  "recorded_date": "2026-11-16",
+  "authority_correction": "The user reaffirmed longstanding authorization for automated testing and directed the agent not to wait for approval again. Per-candidate approval holds were an agent error. This supersedes pending exact4eed and exact032b testing requests within the already prepared generated-only scope.",
+  "preserved_limits": [
+    "No active-desktop control",
+    "No C3A or Reader trial",
+    "No retained prior fixtures or private/Local Only data",
+    "No real model or hardware scope expansion",
+    "No unqualified public delivery"
+  ],
+  "manager_archive_sha256": "4eed4459129521f0637e5683d7b9920fdbf40183a56f4daa9e9e93e06b102bc0",
+  "manager_source_commit": "03d725661c0c043b457cc54d5a3e530d919a0434",
+  "module_source_commit": "9e98b366958381d597080ed9b8c720a05c0cb13a",
+  "native_results": {
+    "generate_and_train_visible_signed_local_install": "passed",
+    "manager_root_normal_close_after_install": "passed; Root exit0, windows empty, marker preserved, original desktop restored and handle released",
+    "saved_profile_module_admission": "passed; both Open controls enabled after restart",
+    "generate_separate_process_launch": "passed",
+    "generate_synthetic_prompt_saved_and_visible_reopen": "passed; exact synthetic paper-boat prompt visible after Resume Selected Draft",
+    "train_launch_after_generate_close": "passed once; earlier BUG-342 did not reproduce and remains open",
+    "normal_close_after_both_workflows": "passed; original Root exit0, no windows, Manager child exit0 and maintenance-drained report present, marker preserved, active desktop unchanged, original desktop restored and handle released",
+    "synthetic_train_worker_cancel": "not_tested",
+    "executed_recovery": "not_tested",
+    "production_download_feed_and_delivery": "not_qualified"
+  },
+  "evidence_roots": [
+    ".tmp/workflow-modules-20261115/qualification-admission/offscreen-campaign-r3",
+    ".tmp/workflow-modules-20261115/qualification-admission/offscreen-campaign-r3-reopen",
+    ".tmp/workflow-modules-20261115/qualification-admission/offscreen-campaign-r3-attach"
+  ],
+  "harness_failure": "The saved-profile observation harness read an incomplete newly created command file and exited. Its evidence is retained. Observation was reattached to the exact original desktop and Root PID without relaunching apps; subsequent command publication uses atomic rename. This is not a product failure or passing campaign.",
+  "ui_review": [
+    {
+      "state": "Generate install progress",
+      "evidence": "offscreen-campaign-r3/uia-012.json",
+      "finding": "Saving the reader connection is still shown for Generate",
+      "disposition": "existing extraction-copy owner; correction remains incomplete"
+    },
+    {
+      "state": "Generate New Image and resumed draft",
+      "evidence": "offscreen-campaign-r3-attach/uia-002.png and uia-009.png",
+      "finding": "Five-row summary, repeated status text and action groups crowd the first screen; saved draft selector exposes an opaque identifier",
+      "disposition": "retain existing UI-06 clarity review; no new duplicate ID or novice acceptance claim"
+    }
+  ],
+  "delivery_status": "not_delivered",
+  "next_action": "Continue the remaining prepared synthetic Train preparation-worker/Cancel and scoped recovery criteria under standing testing authority. Retain BUG-342 as intermittent after one passing sequence, and retain the confirmed extraction-copy/UI-06 findings. Qualify prepared Organizer032b serially; no new per-candidate approval request. Keep actual workflow and public-delivery gates explicit.",
+  "retained_evidence": [
+    {
+      "path": ".tmp\\workflow-modules-20261115\\qualification-admission\\offscreen-campaign-r3\\FINAL.json",
+      "sha256": "d23c57377e7573d701529082987c131874c1e266b4790bbffbe9a72fa886a77d"
+    },
+    {
+      "path": ".tmp\\workflow-modules-20261115\\qualification-admission\\offscreen-campaign-r3-reopen\\FINAL.json",
+      "sha256": "67a0c43b6808ef39827db6e276ca0b6c6e3bac84b721c20da52adeffe35ad51a"
+    },
+    {
+      "path": ".tmp\\workflow-modules-20261115\\qualification-admission\\offscreen-campaign-r3-attach\\FINAL.json",
+      "sha256": "9ce9bcf39789695fee3fee2f50d3d681311fb6e63339b5db103d9be227ff6599"
+    },
+    {
+      "path": ".tmp\\workflow-modules-20261115\\qualification-admission\\offscreen-campaign-r3-attach\\uia-009.png",
+      "sha256": "b9112a1a98a0c9c57d3d9160e8920810e9914cd3562589c7b07562de0f6be21b"
+    },
+    {
+      "path": ".tmp\\workflow-modules-20261115\\qualification-admission\\offscreen-campaign-r3-attach\\uia-013.json",
+      "sha256": "c87af1649eef70cc4f84d44d2ea8fb7d178478becef4b6e27fc90b4d24c7c912"
+    }
+  ]
+}

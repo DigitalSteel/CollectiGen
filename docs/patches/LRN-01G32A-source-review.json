@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-collections-reading",
+  "status": "partial",
+  "level": "source_component",
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    "qt_app/concept_group_dialog.py": "45fc1efad189639161a711a9f26bb5dc43ad57fc5f6ba8c85f0ba18dc3caba3c",
+    "qt_app/help_content.py": "b2ee692f75f25c7591d5673014017e9179fad131d42cb270cee53306ad63ca8a",
+    "qt_app/learning_help_search.py": "43e6524115f6f935c554fbe51abae6039f60d742fa56d234c48afb03169a5eb6",
+    "resources/learning/bundled_topics.json": "f78bac461e0cc4feb2e8e82f947f7ac62635d99fb1ba1ba32e5196b8fc21ddd9",
+    "tests/test_learning_library.py": "b419eabdb50a2a0ff91db1e7481dab27933fb700f0d9696edd64dbcb9d568c3e",
+    "tests/test_learning_feedback_report_ui.py": "781e31cb5668273ebbd5a8a1c8740d432c3330d8353c02f3669c914666185462",
+    "tests/test_learning_feedback_archive_ui.py": "fb324bade379874f606f14b2a55f07d995d5912cac22788693207da2034af88e",
+    "tests/test_learning_component_management_ui.py": "30d89f1b2e98cda582de30d7a9c1c6a7f6bfd17c0089e82c8f2987b6a9e35551",
+    "tests/test_learning_category_base_discovery_ui.py": "98de109776ea9d4e63eb84ef47c89499fb7ca198634c7fdbfeb61a53eb990a5d",
+    "tests/test_learning_character_tag_links_ui.py": "97e230e6694cccfaf0edbc7f5517c5416c2a59460aa45f0bfc380790060fd7ff",
+    "tests/test_learning_command_search_ui.py": "52fb024e704bd635ad0f413bc396d16a44d3a5b8ccab46972a694e7b2b3ebb11",
+    "tests/test_learning_collections_ui.py": "eef6eecf57a782264917a2a2dea428bfd9f79d23394e5fecb07e4d3ba2827173",
+    "qt_app/dataset_page.py": "8d8315bb512c22fed7a13c485126b3e5332c9bed3286b4bb60b6950df2bc471f",
+    "core/concept_groups.py": "01096664ffcf4ab812e019b80723d5cdada7018c70e2b655150737461786d48e",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "tests/test_concept_group_dialog.py": "a8aa0ed10c01814071634ff2ced900eef695bfe5c18f7c2b5cb443b56172575a",
+    "tests/test_learning_collections_lifetime.py": "55cd3056eaa858b45ad6cbbe3151ce562f354330dc00b45d2f4acf216f7d5e38",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_rule_intent_ui.py": "3f896a4a680d9e1142adb3f4aef41e1728000c32bc37a2dc2ee3af05a0aa2c6d",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    ".tmp/lrn-full/g32a/capture_accepted.py": "0c1e61f9627dec9f421b8737b0340005278cb98974d4b522f4a10b9eee751448"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G32A-integration.patch": "62872ba2107c95faa3f1d62be38a671b9621e059b6ec96ab439c5c244607d03e"
+  },
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "collections-context-reading-and-explicit-handoff",
+      "capture_pins": {
+        ".tmp/lrn-full/g32a/visual05/captures/dark-advanced/01_ignored_membership.png": "2c9edac1e18759225d34fcaf76638eaa5e638cd10f53818319640d6fa088eb2b",
+        ".tmp/lrn-full/g32a/visual05/captures/dark-advanced/02_explicit_rule_preview.png": "4bc6e78d39618698c00e9fb82c56ea7987debed1136d908fc3b334e4525858a6",
+        ".tmp/lrn-full/g32a/visual05/captures/dark-advanced/03_members_retained_after_rules_disabled.png": "acc91784f20cd6c7eaea8194521699a660f3fbd277e1b44148bde2bb58a7d095",
+        ".tmp/lrn-full/g32a/visual05/captures/dark-create/01_empty_collection.png": "c2df537d91f878528cc43147aefca49981905571098ba2f39ec07cfc9200caee",
+        ".tmp/lrn-full/g32a/visual05/captures/dark-create/02_exact_collection_help.png": "97b5722abb8cea81014a26fc5c94a5e6aa558ba83d4cfffb687f0173a9cbaa19",
+        ".tmp/lrn-full/g32a/visual05/captures/dark-create/03_find_membership_consequence.png": "ad33f04595155ec5bc9102beef90988510a4429908235ce7fd3e3b0116c546c0",
+        ".tmp/lrn-full/g32a/visual05/captures/dark-create/04_saved_details_only.png": "3d99213541cdf6b5397cc68a7bc202cfa17fc071d3dfbecb893f445dc2b4caff",
+        ".tmp/lrn-full/g32a/visual05/captures/dark-create/05_cancelled_goal_return.png": "2ba50bd947e73f1dfc083173a4443b05b96ff82e530b3f0672a42ebb7dad5520",
+        ".tmp/lrn-full/g32a/visual05/captures/dark-notes/01_unsaved_reading_note.png": "a2e96c40cfbf1659b2d9b586a5e4cb671ff5facb9de31781c814f415662d7994",
+        ".tmp/lrn-full/g32a/visual05/captures/dark-notes/02_explicit_retry_return.png": "437735dfb942dd12a61c9d3220932c33d34c650ebbc3bb222321d8da38381a01",
+        ".tmp/lrn-full/g32a/visual05/captures/dark-reload/01_saved_load_unavailable.png": "6ff43b3d15b7b8796fdfe5c9d26fa7f3dd59afa7df3970b797d2cc677db05157",
+        ".tmp/lrn-full/g32a/visual05/captures/dark-reload/02_saved_reload_complete.png": "09af47c0fe109157056b53dad11b834aa712d6496dbcf6a877a474a7c64a8327",
+        ".tmp/lrn-full/g32a/visual05/captures/dark-search/01_delayed_reading_activity.png": "230601bb8c42dd0d0f202e403f29424fa50257b2bf0a6548011e9e8116d8df31",
+        ".tmp/lrn-full/g32a/visual05/captures/dark-search/02_no_queued_training_request.png": "b282a056eff0349788ed4a2f221f830bfefe307b2ee5fc3b21bb1f6865af9e68",
+        ".tmp/lrn-full/g32a/visual05/captures/light-advanced/01_ignored_membership.png": "382289c0a9aa937e6364ca358e5301b3f9104531cb84a6fd3ebf6fe89b486c10",
+        ".tmp/lrn-full/g32a/visual05/captures/light-advanced/02_explicit_rule_preview.png": "05d5efd4322dc65a55d17b7f4243ce89622a69d48db5c4b8da8af32f1d2619c5",
+        ".tmp/lrn-full/g32a/visual05/captures/light-advanced/03_members_retained_after_rules_disabled.png": "198697a3d16b034d74a87d9c7846f02852200165015ac43bcd6fea53d2ab4271",
+        ".tmp/lrn-full/g32a/visual05/captures/light-create/01_empty_collection.png": "b17cde2fd175348a047716a854bed2a970031b0af9fd77f0b511aa15b2259392",
+        ".tmp/lrn-full/g32a/visual05/captures/light-create/02_exact_collection_help.png": "71f0308895f8649f97d41e33f00ba21ca270999f8edf91d2504235cd2993a068",
+        ".tmp/lrn-full/g32a/visual05/captures/light-create/03_find_membership_consequence.png": "e66e7d196a350bf58957e79a7595c1a3b1d978a6ca447622dfb513424d6f4420",
+        ".tmp/lrn-full/g32a/visual05/captures/light-create/04_saved_details_only.png": "6e1ae1ec5ff94d0ed14fc153d2a7097a3d7db1df665884f8183d71f55ebf7497",
+        ".tmp/lrn-full/g32a/visual05/captures/light-create/05_cancelled_goal_return.png": "9dd0457e38e0f22ca9b8cfe2b8314d28f7efa511469d03c1df9af2725e480f9c",
+        ".tmp/lrn-full/g32a/visual05/captures/light-notes/01_unsaved_reading_note.png": "fc401be254d50451e831ae746cc03349dda468e3e861ad4a7d1418bfdde3a9a9",
+        ".tmp/lrn-full/g32a/visual05/captures/light-notes/02_explicit_retry_return.png": "a622b015fe55e7b504bb60108352337579ef21a74c2f70eb967e601df4da517b",
+        ".tmp/lrn-full/g32a/visual05/captures/light-reload/01_saved_load_unavailable.png": "3a7fb82a1a701c7e0d48ebee66db6a8bba39b5cbad176611cd17e72ad5396cc4",
+        ".tmp/lrn-full/g32a/visual05/captures/light-reload/02_saved_reload_complete.png": "bc7a97ae40d008cdc253f64619c953b492e80fe7825e9904b694e3f397b1e022",
+        ".tmp/lrn-full/g32a/visual05/captures/light-search/01_delayed_reading_activity.png": "3d3e98fd3832509d654597304a13d0972b4ab290992a203e3c0f2e79555894c8",
+        ".tmp/lrn-full/g32a/visual05/captures/light-search/02_no_queued_training_request.png": "690a86f79aba62b26991bf3c70fd4d650d90bc4c36cb495045935ed964c81f39"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Choose explicit collection membership and understand a saved training handoff while reading.",
+        "terms": "Guide distinguishes create versus add,Included/Ignored/Automatic Membership,rule preview/save,History observation and frozen saved snapshot.",
+        "next_action": "Empty:Create Collection;draft:save or discard;populated:review members then Build Training Data;unavailable:Reload.",
+        "consequences": "Membership leaves image facts/files unchanged. Build opens goal review,not package writing or trainer launch;reading notes have a separate save.",
+        "progress": "Canonical delayed Help search shows scope,Elapsed1s and moving indeterminate activity;actual collection IO/native trainer duration unqualified.",
+        "completion": "Generated saved details remain empty until explicit Add;fake cancelled goal returns same collection and accepted receiver gets frozen saved snapshot.",
+        "recovery": "Notes/search refuse completion/handoff before result and no request replays;save/read return then deliberate retry. Failed saved load explains Reload instead of false empty state.",
+        "primary_action": "Create at empty start;Build at populated finish;Save Rules after explicit advanced preview. Separate explained branches retained.",
+        "action_placement": "Existing collection top-left creation and right-hand membership/rule decision footer remain;one secondary Help in existing footer.",
+        "action_label_outcome": "Create versus Create and Add/Add Selected Images,Restore Selected Images,Preview Matching Images/Save Rules and Build Training Data name distinct decisions.",
+        "action_reason": "Review exact saved membership/rules and scope before a frozen training review;reading is not consent.",
+        "secondary_distinction": "Help/F1/Library/Find/Return and note save separate from collection stores. History and rules are advanced tabs/actions,not another ordinary start.",
+        "keyboard_scaling": "F1/Ctrl+F/Return/Escape and visible tab/table/scrollbar keys exercised;Windows1920x1080 logical,DPR2,SegoeUI10,dark/light. Other fonts/scales/accessibility remain unqualified.",
+        "visual_clutter": "28 final captures inspected through six contact sheets. Standard footer Help adds no new action row. Rule Result elision fixed with stock content sizing/tooltip;existing library IDs remain available by tooltip while narrow names can elide."
+      },
+      "first_run_semantics": "Creating details does not add images. Reading returns to the same draft;accepted training review is a separate explicit decision. No package/trainer execution is inferred.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [
+    {
+      "name": "collections-context-reading-and-explicit-handoff",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Canonical guide-search worker held with generated topics in both themes;phase/elapsed/activity and physical return retained.",
+      "phase_scope_before_wait": "Searching local Help,All local guides;not collection publication or training.",
+      "elapsed_evidence": "Elapsed1s asserted and captured.",
+      "activity_evidence": "Moving stock unknown-total activity;no invented total.",
+      "responsiveness": "tests/test_learning_collections_ui.py::test_delayed_reading_search_refuses_handoff_and_returns_without_replay",
+      "cancellation": "tests/test_learning_collections_ui.py::test_delayed_reading_search_refuses_handoff_and_returns_without_replay",
+      "failure_retry": "tests/test_learning_collections_ui.py::test_delayed_reading_search_refuses_handoff_and_returns_without_replay",
+      "completion": "tests/test_learning_collections_ui.py::test_delayed_reading_search_refuses_handoff_and_returns_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Actual Dataset/native entry,store recovery/history restoration and actual training goal/package/trainer consumers",
+    "Global startup/Close,Root/Reader,installed/package composition/shared Pack/private-completeness/export",
+    "Independent novice study and complete fonts/accessibility/scaling;generated store/scope DTOs and private done variants are component evidence"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic",
+    "finding": "Accept bounded G32A generated source reading and explicit collection handoff:107 final passes including19 new guide cases;10 Windows cases/28 inspected final captures. Actual caller/native/package/human acceptance stays partial.",
+    "report_pins": {
+      ".tmp/lrn-full/g32a/source-recovery.json": "05ebb35eefb7d7248af72f824460d8a6f5a64b6b066973d628aca03bc430227b"
+    },
+    "reviewed_pins_sha256": "e7eec1e3b17732d9665927dff3c7f2e8379f5d342d8d64e25a7eefb3ef2b3c1b"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g32a/execution.json": "fd494101daade5dd84eb556a3094e1f2c36d52d0cf03f67ff97e9f78abb16ad8"
+  },
+  "component_results": {
+    "final": {
+      ".tmp/lrn-full/g32a/affected-final-2.xml": "3455e38e970c604ea183ec41ab9fa88dc838a9bfe77d01d5325259c47cb32bb3"
+    },
+    "windows": {
+      ".tmp/lrn-full/g32a/visual05/RESULT.json": "372bc16d867b157145458ad5a06943811ee591a12779d77327bf07b49de6b730"
+    },
+    "failed_or_superseded": [
+      "reading-1:2 collection errors;new guide incorrectly assigned into immutable mapping. Moved constant before MappingProxy construction.",
+      "reading-2:38pass/2fail;test checkbox hit target/scroll visibility corrected. advanced-1:2pass.",
+      "affected-1:76pass/1fail;overbroad count replacement changed40000 test assertion to41000;restored unchanged40000 boundary.",
+      "affected-2:85pass before final visible note/table steps.",
+      "affected-final:105pass/2fail;test arbitrary8px padding exceeded actual7px Qt margin. Replaced with text-width fit and retained actual captures/tooltip proof.",
+      "visual01:10pass/28captures;notes were injected into hidden editor and Result classification elided. visual-notes02:2pass/4captures strengthens actual disclosure/typing. visual03:10pass/28captures after source Result sizing;final visual05 uses visible row clicks and final assertion.",
+      "affected-final-2:107pass/7 intentionally deselected actual Dataset/store/normal UI cases;visual05:10pass/28captures.",
+      "Cached diff --check rejected prefix spaces in ordinary patch context;retained original artifact,regenerated zero-context patch and verified inverse/forward with --unidiff-zero. No product edit or application rerun."
+    ]
+  },
+  "incidental_findings": [
+    {
+      "state": "Automatic Membership preview,visual01 dark/light",
+      "severity": "S3 usability",
+      "finding": "Result classification elided as Already...;no result tooltip.",
+      "disposition": "Fixed in owned dialog with stock ResizeToContents and full-result tooltip;final visual05 displays Already included by you. Test verifies text width and tooltip."
+    },
+    {
+      "state": "Ignored/automatic tables,visual05 dark/light",
+      "severity": "S3 presentation",
+      "finding": "Existing narrow library-name column can elide names.",
+      "disposition": "Reviewed/not planned in this Help slice:existing tooltip retains exact Library ID and interactive column remains resizable;no ambiguous membership authority or lost value. No new store/UI redesign."
+    }
+  ],
+  "self_review": "All47 previous topic objects identical. Only ConceptGroupDialog constructor/rule-panel/result presentation AST changed from G32A1;its completion/cancellation/handoff APIs and dirty Dataset/core references unchanged. Prior native and clean-composition decisions retained.",
+  "limitations": "Source checkpoint only;no version bump/deployment/export/push/CI. No Local Only/real libraries/native actors/retained fixtures/probes/Root/Reader trial. Full LRN/G/H incomplete.",
+  "selection_record": {
+    "selected": "Continue frozen G32A after committed G32A1 prerequisite;one clean independent role",
+    "ownership": "Single coordinator;source/tests clean at start;dirty Dataset/core reference-only",
+    "next": "Inspect first remaining clean frozen role ConflictReviewDialog",
+    "C3A": "Blocked;fixtures untouched,no probes or Root/Reader",
+    "update": "Previously verified26.1027.30824/build22943 up_to_date;not repolled in goal continuation"
+  },
+  "validation_results": {
+    "documentation": {
+      "status": "passed",
+      "errors": []
+    },
+    "journey": {
+      "status": "passed",
+      "errors": []
+    },
+    "required_review": {
+      "status": "incomplete",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ],
+      "roadmap": "G32A remains unchecked;implemented source result only"
+    },
+    "map": {
+      "baseline": 680,
+      "current": 680,
+      "findings_identical": true,
+      "new_test_target": "valid;semantic owner reviewed"
+    },
+    "full_suite": "not triggered;coarse248-module mapping narrowed to exact generated/source consumers",
+    "source_capture_artifact_pins": "unchanged",
+    "private_completeness": "not invoked;composition/authority gates retained"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "journey_id": "recycle-reading-custody",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/recycle_bin_dialog.py": "f568ef120f4a0c3d66a9f0fdcbded4e0348dba83784fac70c146240b4fe917e5",
+    "tests/test_learning_recycle_purge_receipt_ui.py": "32a8fa5ba14e7e99acfd753fa53500d8dd40a0759eabb8b709f7d43a51a1153c",
+    "core/recycle_bin.py": "4d188f14d4fdd054f98b9a98923e6e0bded503d5bf17134a63dc6f45f6b8a1a0",
+    "core/history_recycle_support.py": "b3a7d5c3dc67c8360e37c05b25506b90536615caec1bce2c67f7594416641856",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/history_workflow.py": "b64c02dea57ba879f02d04cc6e9622f7b5c38f37482f0cbbbc9247acae24a162",
+    "tests/test_recycle_bin_ui.py": "483b515bec3e0fa754f27145f1914740026e9c4cffa156d82bd7287461eecb2e",
+    "tests/test_recycle_history_ui.py": "1a61b00a684dedb7c9152ee96748289ddc956fa5ce0b0bdea441c3836433e171"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g101a1/captures/recycle-purge-receipt/dark_retained_fake_receipt.png": "4ac451eb101633df3fb17779e09eb3fe17b2cd4d605e0aa0fd8cf088730ce874",
+    ".tmp/lrn-full/g101a1/captures/recycle-purge-receipt/light_retained_fake_receipt.png": "8dbbfa7ab2b3fbd9d67af476d62b2caa25c239f2af4fc8e1a6d4ef5ec390c8cb",
+    ".tmp/lrn-full/g101a1/receipt.xml": "b1d43706a4e12c44c9e50ba40146bd5be87558d574f4b805c18a8b97d899cbd0",
+    ".tmp/lrn-full/g101a1/menu-controlled.xml": "a3d691e16f41a8a495ce0dfffb5f63bcba02d63a07d51c27580d40ecede206ff",
+    ".tmp/lrn-full/g101a1/menu.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Retained fake receipt after progress failure,both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g101a1/captures/recycle-purge-receipt/dark_retained_fake_receipt.png": "4ac451eb101633df3fb17779e09eb3fe17b2cd4d605e0aa0fd8cf088730ce874",
+        ".tmp/lrn-full/g101a1/captures/recycle-purge-receipt/light_retained_fake_receipt.png": "8dbbfa7ab2b3fbd9d67af476d62b2caa25c239f2af4fc8e1a6d4ef5ec390c8cb"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1180x760 within1080p,light/dark",
+      "answers": {
+        "purpose": "Keep the exact original permanent-delete receipt through later task/display failures.",
+        "scope": "Two synthetic exact record IDs and one operation;fake service only.",
+        "terms": "Typed returned receipt differs from terminal signal;cancel does not undo acknowledged deletion.",
+        "next_action": "Further deletion held;original receipt/guide/source recovery review requires A2/A3. Close available.",
+        "consequences": "No actual files touched;no fake cancellation-based Undo promise.",
+        "progress": "Post-return progress intentionally fails in controlled worker;raw return already retained. Original task/drain/source bookkeeping acceptance remains A2/B.",
+        "completion": "20 source cases and2frames establish receipt retention only.",
+        "recovery": "Raw return,checked snapshot and error preserved;unknown/invalid return infers no deleted item.",
+        "primary_action": "Close returns from partial source review;connected action hierarchy A3 incomplete.",
+        "action_placement": "Original Recycle tab/table/fixed footer retained.",
+        "action_label_outcome": "Permanently Delete remains disabled after uncertain receipt.",
+        "action_reason": "Avoid repeating irreversible operations when later reporting fails.",
+        "secondary_distinction": "Restore/route/audit retain original separate authority;no new operation button.",
+        "keyboard_scaling": "1180x760 light/dark frames;native keyboard/AT/DPI acceptance open.",
+        "visual_clutter": "Original footer message fits with no clipping;exact original receipt viewer and guide still pending A3,not full novice acceptance."
+      },
+      "first_run_semantics": "Fake operation evidence only;no actual delete or native outcome inferred.",
+      "verdict": "partial",
+      "confusions": [
+        "A2/A3 original evidence review/reading/guide and actual B unqualified."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "A1 deliberately fails progress after fake Core return;normal delayed work and safe cancellation/drain remain A2/B rather than new acceptance here.",
+  "untested_states": [
+    "Connected source/task/state/bookkeeping/reading and partial restore/route/orphan returns",
+    "Exact Help/offline guide and original receipt view",
+    "Actual confirmation-to-delete/history/native data workflow",
+    "Physical drain/package/AT/DPI/novice",
+    "Native context-menu popup:owned test stalled and stopped;fake-menu branch evidence only"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/component heuristic reviewer",
+    "finding": "A1 receipt retention only:22 controlled cases,2 inspected frames;A2/A3/B and full LRN incomplete.",
+    "report_pins": {
+      "docs/LEARNING_RECYCLE_READING_PLAN.json": "cc2f8ceecf467c58295083d2da043611a595099302ca931ca972405382295d3b"
+    },
+    "reviewed_pins_sha256": "fda4b8cd78d142de6381c2cee5d9f29710f76f66d7624184939601ae9d1e445e"
+  },
+  "post_evaluation": {
+    "met": [
+      "Capture raw actual apply_purge return before final progress;freeze original service method and plan;deep copied typed purged records cover exact reviewed IDs.",
+      "Core error,invalid return and post-return error retain raw evidence;no fabricated complete receipt from payload or duplicate completion.",
+      "Block further permanent deletion after uncertain or failed receipt;qualify task cancellation/failure when original checked receipt exists.",
+      "Keep Core/confirmation/other operations unchanged;controlled fake service/task only;no actual deletion/native qualification."
+    ],
+    "source_proof": "Original Core.apply_purge arguments and should_cancel preserved;original method bound before admission/work. Raw return retained before typed isolated-copy projection and later progress. Actual typed snapshots require exact ordered IDs,purged status and one original operation ID. Other operation/confirmation/history/task bodies AST unchanged.",
+    "remaining": "Generic task startup/state/bookkeeping/source handling and other operation returns intentionally unchanged;A2 must qualify them before A3 guide/connected source completion. Physical drain/normal/native/package/AT/DPI/novice B held.",
+    "finding": "G101-purge-return-loss: high irreversible-outcome custody gap;fixed raw/typed receipt retention before later progress and display. No native safety claim. Uncertain receipt holds further deletion.",
+    "visual": "Two1180x760 light/dark source frames inspected:original receipt count retained,not an Undo claim;further permanent deletion disabled. Exact original evidence inspection and novice hierarchy remain A3.",
+    "next": "G101A2: freeze generic task/state/bookkeeping and partial restore/route/orphan returns, then connect reading/consent/allresult/source guards before effects. Preserve A1 receipt evidence;no original operations or new executor.",
+    "menu_consistency": "Held permanent-delete action disabled in both button and context-menu homes. Two fake-menu source branches pass. Initial native QMenu test stalled;owned session50931 stopped with exit1. No native popup acceptance inferred;A2/B retain that gate."
+  },
+  "change_to_check_map": "Single primary. G101A1 only: retain actual permanent-delete Core return before following progress or presentation failure;freeze original apply_purge receiver/plan;capture raw return/error then typed exact purged-record snapshots independent from signals. Duplicate/forged completion cannot fabricate or repeat acknowledgement. Unknown/invalid/failed purge receipt holds further deletion;qualify cancellation/error message when checked original receipt exists. Preserve Core operation/identity/confirmation/restore/routing/orphan/audit and sharedworker bodies. Controlled Task/pool/fakeRecycle only;originalCoreapply forbidden. Focused fakepurge counts/failure/signals/snapshot/receiver tests and2light/dark heldreceiptframes. No actual deletion/move/audit/reset/Root/Reader/C3A/fixtures/LocalOnly. Remaining generic task/state/bookkeeping/source/reader/otherwrite receipt issues explicitly A2;exactguide A3;actual/native B held.",
+  "execution_pins": {
+    ".tmp/lrn-full/g101a1/execution.json": "eb120663d55e4745a5475b869940b1e27e7a4ebac934ebafc790a048f27d8a6c"
+  },
+  "final_checks": {
+    "result": "G101A1 bounded source complete:22 fake-service/task cases pass;2inspected light/dark held-receipt frames.",
+    "review": "Actual raw purge return captured before typed isolated snapshot,following progress and projection;original service method bound before admission. Exact IDs/purged state/one operation validated;raw/unknown fields retained. Signal payload/duplicates cannot manufacture or repeat receipt;failed/uncertain receipt holds further deletion in this dialog. Cancellation/failure message qualifies checked original receipt only for current purge,not later audit.",
+    "scope": "Core/confirmation/restore/route/orphan/audit/history/generic task bodies preserved. Generic task/state/source/bookkeeping,other partial return and reading/consent/evidence view remain A2/A3;actual/native/package/AT/DPI/novice B held.",
+    "checks": "22 controlled cases;no actual Core/file operation. Targeted docs passed;680 inherited map errors unchanged;journey partial only for declared unfinished boundaries,not pin/execution integrity.",
+    "limits": "No actual purge,restore,route,orphan move/audit,reset,Root/Reader,C3A,retainedfixture orLocalOnly. Source-only local commit;no build/deploy/export/push/release/CI.",
+    "next": "G101A2: freeze generic task/state/bookkeeping and partial restore/route/orphan returns, then connect reading/consent/allresult/source guards before effects. Preserve A1 receipt evidence;no original operations or new executor."
+  },
+  "capture_source_pins": {
+    "qt_app/recycle_bin_dialog.py": "7ecdd3a1c8f32a04ae113b80da0c08281261fbfefa3e2488b5c9946b914fbf31",
+    "tests/test_learning_recycle_purge_receipt_ui.py": "c46abaaa1a31f0914c2d1353705b0bf1d30d5300752b3d4d6704d4dce39b41ff"
+  },
+  "capture_reuse": "Only context-menu enabled-state branch changed after2captures;all other source method ASTs exact against staged captured source. Existing2 inspected frames retained;two fake-menu branches tested separately. Native menu interaction not qualified."
+}

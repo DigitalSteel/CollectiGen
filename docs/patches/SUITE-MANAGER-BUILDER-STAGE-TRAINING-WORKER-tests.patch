@@ -1,0 +1,36 @@
+--- a/docs/patches/SUITE-MANAGER-SIGNED-ROOT-CONTINUATION-test.py
++++ b/docs/patches/SUITE-MANAGER-SIGNED-ROOT-CONTINUATION-test.py
+@@ -42,17 +42,22 @@
+                 compiled_profile_sha256=build.digest(profile_path.read_bytes()),
+                 profile_renderer_sha256=build.digest(args["root_renderer"].read_bytes()))
+     fake_freeze(monkeypatch, calls)
+-    simulate_freeze = build.freeze
+-
+-    def with_worker(output, interpreter, environment, name):
+-        simulate_freeze(output, interpreter, environment, name)
+-        if name == "CollectiGenManager" and fault != "missing_worker":
+-            worker = output / "dist" / name / "training-worker/python/python.exe"
+-            worker.parent.mkdir(parents=True)
+-            worker.write_bytes(b"INERT TEST WORKER")
+-
+-    monkeypatch.setattr(build, "freeze", with_worker)
+-    child = build.build_distribution(**args, prepare_compiled_child_only=True)
++    worker_options = {}
++    if fault != "missing_worker":
++        worker = baseline / "reviewed-worker"
++        worker.mkdir()
++        (worker / "python.exe").write_bytes(b"INERT TEST WORKER")
++        worker_pin = build.digest(build.json_bytes(build.tree_inventory(worker)))
++        worker_options = dict(training_worker_root=worker, training_worker_inventory_sha256=worker_pin)
++        with pytest.raises(build.BuildHold, match="training_worker_input_changed"):
++            build.build_distribution(**args, prepare_compiled_child_only=True,
++                training_worker_root=worker, training_worker_inventory_sha256="0" * 64)
++        assert not calls and not args["output"].exists()
++    child = build.build_distribution(**args, prepare_compiled_child_only=True, **worker_options)
++    if worker_options:
++        assert (child / "training-worker/python/python.exe").read_bytes() == b"INERT TEST WORKER"
++        sealed = build.decode((args["output"] / "SEALED_INPUTS.json").read_bytes())
++        assert sealed["training_worker_inventory_sha256"] == worker_pin
+     checkpoint = args["output"] / "COMPILED_CHILD_CHECKPOINT.json"
+     checkpoint_pin = build.digest(checkpoint.read_bytes())
+     child_tree = build.tree_inventory(child)

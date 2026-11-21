@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">CollectiGen mark for dark backgrounds</title>
+  <desc id="desc">Four flowing light-blue ribbons wrap around a portrait-shaped opening, separated by crisp dark joins, with one released diamond pixel.</desc>
+  <defs>
+    <linearGradient id="upper-left" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F8FF"/><stop offset="1" stop-color="#CFE9FF"/></linearGradient>
+    <linearGradient id="upper-right" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#77C9FF"/><stop offset="1" stop-color="#A9DFFF"/></linearGradient>
+    <linearGradient id="lower-left" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9DFFF"/><stop offset="1" stop-color="#70C7FF"/></linearGradient>
+    <linearGradient id="lower-right" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3F2FF"/><stop offset="1" stop-color="#F4F8FF"/></linearGradient>
+    <linearGradient id="released-pixel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9DFFF"/><stop offset="1" stop-color="#70C7FF"/></linearGradient>
+    <path id="upper-left-ribbon" d="M 181 281 C 181 230 200 190 231 164 C 260 140 292 142 333 142 H 475 C 500 143 521 153 537 173 L 396 316 L 376 321 C 358 327 346 345 346 366 V 651 C 346 675 362 695 385 695 L 363 694 C 351 694 343 690 338 684 L 202 548 C 188 534 181 519 181 508 Z"/>
+    <path id="upper-right-ribbon" d="M 410 315 L 555 169 C 574 151 598 142 625 142 H 701 C 779 142 843 205 843 283 V 419 L 682 418 L 680 372 C 678 346 660 326 630 316 Z"/>
+    <path id="lower-left-ribbon" d="M 181 539 L 190 551 L 331 691 C 340 699 352 697 363 694 H 620 L 488 831 C 466 851 441 861 410 861 H 332 C 248 861 181 793 181 717 Z"/>
+    <path id="lower-right-ribbon" d="M 504 829 L 640 690 C 661 681 676 664 679 644 L 681 597 L 843 598 V 712 C 843 789 781 851 706 860 H 562 C 540 858 520 848 504 829 Z"/>
+    <path id="diamond" d="M 740 508 L 811 439 L 881 511 L 809 581 Z"/>
+  </defs>
+  <g fill="none" stroke="#082B73" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"><use href="#upper-left-ribbon"/><use href="#upper-right-ribbon"/><use href="#lower-left-ribbon"/><use href="#lower-right-ribbon"/><use href="#diamond"/></g>
+  <use href="#upper-left-ribbon" fill="url(#upper-left)"/><use href="#upper-right-ribbon" fill="url(#upper-right)"/><use href="#lower-left-ribbon" fill="url(#lower-left)"/><use href="#lower-right-ribbon" fill="url(#lower-right)"/><use href="#diamond" fill="url(#released-pixel)"/>
+</svg>

@@ -1,0 +1,462 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "core/learning_help_catalog.py": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "core/learning_topic_search.py": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+    "qt_app/components.py": "ee3d0dca7039b722b9412890a5c004c728b53adf49aeb590a1fa14cc60cd2a15",
+    "qt_app/dialog_lifetime.py": "84af350357f209d292e8ebf9438b41f06cc72bd7cacd4c1aa7bef2d9541f225d",
+    "qt_app/generation_regions_dialog.py": "0bea36b8bba13e0f2b9c393284300ef404b5d5f055c807a13d3bc5b85ec64eea",
+    "qt_app/image_data_editor.py": "a8c7bd89d633398fb141337fe4ecae3aaea890080cad9a78501df39b0c44173d",
+    "qt_app/learning_help_search.py": "23a48345e38026451f1731527313dc2b211a13f6745ccbd48c1dae7f8c8d3913",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/library_move_dialog.py": "ba14cdfd13e81dd8ce52ee5cd0d7c9d993e82d602d1eb5da6c9d12208164b5f3",
+    "qt_app/media_library_dialog.py": "6b55a85993fb3995b3b82017af4800f72322836d4dc34d599f7386df03728962",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/model_resource_dialog.py": "63d1606fede3cddb75749b1dd686307da21bbf0ae1b59e26e7bde77e8a53e197",
+    "qt_app/model_workspace_dialog.py": "6388a272f8c27339b38b973f4c2befa4c1778dc44058b4e1d2debe48515e40e7",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "qt_app/video_ingest_dialog.py": "571bf443227a0da29baf17eb7b56f0e3c40f91f0fb3d122fca7af92a965939c9",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305",
+    "resources/learning/bundled_topics.json": "34956bff64397bd40a67b3c66290228ab6e4938a99fa2f82bd4fdf674be226c2",
+    "suite_core/knowledge/pack_container.py": "45e58cdaf5bc38e24d78a818f48fc4c9490424934feb7f62202565423c5130a6",
+    "tests/test_bug_reporting.py": "f619349612e8b91d4da9a64fbfa600cdda2b3c7c14563c54ac538a1422299904",
+    "tests/test_learning_dialog_owner_ui.py": "67cc6d3d9b89c66b5723f6057d5bc8373be20eea05f0ae02562e62436681c22d",
+    "tests/test_learning_focused_help_ui.py": "357c49e03a71f6e4e5a4f8a0663ba1b4456451dd83b7c951daee4a8ff7573feb",
+    "tests/test_learning_plain_owner_ui.py": "40ae02cfa06edaa2c3caa29ccb6c62f3cfc44688b63ee30bef061596ce32f18a"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G5-integration.patch": "d328c53e130af06d59363d886808ca8bd1b52ac1178b6815287545bfccacf5d5",
+    ".tmp/lrn-full/plain-g5/source-recovery.json": "da692c694d6273fe1aec468fce27e95cf48550df9da9361c33e35a8b2d8f0ead",
+    ".tmp/lrn-full/plain-g5/gate-reuse.json": "e7393a9869faf9fc729e234e8b66e01e5243a247d22bcc608671d91217fa246a",
+    ".tmp/lrn-full/plain-g5/inventory-correction.json": "2be4d005b67ab69ffd5e3dc7ffd3709a2911af0eed5384a6d1eb39e6f5ce80ed",
+    ".tmp/lrn-full/plain-g5/map-proof.json": "7db10c5fd69d16a622e65e7cbedd855f407f321dea64d83d6985d0fcafa8ad39",
+    ".tmp/lrn-full/plain-g5/capture-comparison.json": "c550f789acb854d1cedd7e8f372ffa7751cd43eba0e4caff670320c2b687b8d0",
+    ".tmp/lrn-full/plain-g5/baseline-01.xml": "1515c7d5c1f43b167c556169867d3de41abc2abc8bed6eb3ad7e0c6f0239c1cb",
+    ".tmp/lrn-full/plain-g5/test-source-baseline.py": "a54978adbacf33e5daab595c2c757ab47837155628c32a4138b56a7fdd57a883",
+    ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-note-refusal/geometry.jsonl": "e4adda8233a5c89ac1a8f0fe8f68f356006892f8a348bec3bb602c8810998469",
+    ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-pending-failed/geometry.jsonl": "e1fecbcbbe1a076dfda8182cd26d042afc6dd37d4f6f5b0a61378ad1e9026ab7",
+    ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-pending-saved/geometry.jsonl": "152e2cd92a8afb17d234e23f670b38b12c76857a8e514b06b2779569204530e2",
+    ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-plain-note/geometry.jsonl": "f1b878f2721db46ab0033872dc3d3cb31508613425e0a7443a4e71dde1509fd7",
+    ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-read-drain/geometry.jsonl": "0cdeed6d58244868be5015782b9b4caf0c14416209fc303ef65c056fc496b01a",
+    ".tmp/lrn-full/plain-g5/captures-frozen-03/light-note-refusal/geometry.jsonl": "acb123338cd5fb5498ad79712fc42c6915f7e79807dbe6f1c6ea8eff7a92fc9f",
+    ".tmp/lrn-full/plain-g5/captures-frozen-03/light-pending-failed/geometry.jsonl": "365389157009220da055f7671d1691867413f59f16203c09fa8235f25902c6a2",
+    ".tmp/lrn-full/plain-g5/captures-frozen-03/light-pending-saved/geometry.jsonl": "23dc7d59c5e77f1d299a7076d91519b9aa8074d598110806a55fa2d05c9aeb6f",
+    ".tmp/lrn-full/plain-g5/captures-frozen-03/light-plain-note/geometry.jsonl": "e62dd3109c5b1e3316e43d58add2d085b82031bff27c19007cdd531fab9636d8",
+    ".tmp/lrn-full/plain-g5/captures-frozen-03/light-read-drain/geometry.jsonl": "91812f8d534da78f27f9c4a740590eb06a290a387e74c8c07d73022600fbb4ec",
+    ".tmp/lrn-full/plain-g5/candidate/qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    ".tmp/lrn-full/plain-g5/candidate/qt_app/generation_regions_dialog.py": "0bea36b8bba13e0f2b9c393284300ef404b5d5f055c807a13d3bc5b85ec64eea",
+    ".tmp/lrn-full/plain-g5/candidate/qt_app/video_ingest_dialog.py": "76ed3feca2af87c033c6ed100df91e175b40993509efd4e2135f14488949b891",
+    ".tmp/lrn-full/plain-g5/candidate/tests/test_learning_dialog_owner_ui.py": "67cc6d3d9b89c66b5723f6057d5bc8373be20eea05f0ae02562e62436681c22d",
+    ".tmp/lrn-full/plain-g5/candidate/qt_app/dialog_lifetime.py": "84af350357f209d292e8ebf9438b41f06cc72bd7cacd4c1aa7bef2d9541f225d"
+  },
+  "states": [
+    {
+      "name": "dark-note-refusal",
+      "capture_pins": {
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-note-refusal/01_draft_before_finish.png": "85bb44efb8bfe31f83d0ae3e36c7ff6e00ff7eda6f6659239c484c101b438a75",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-note-refusal/02_owner_finish_refused.png": "b21c5bf6cd627b074c43e9ca8202c1c4dbf9a8126218faa76ab3487bef308ff3",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-note-refusal/03_draft_after_cancel.png": "132eb87f7bd6d40884b15a0b0c402087988ac82d8ce903cbbbba653c9d4ae723",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-note-refusal/04_note_saved_before_retry.png": "367b9ce3225222611c1a27dce589366ee4a0eadcdeef1ea76ae2ba3d9847c913"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light source Library960x680 and actual warning within1080p; normal logical font; no native owning screen.",
+      "answers": {
+        "purpose": "Keep Learning notes and work accessible until the user resolves them before finishing the owning workflow.",
+        "terms": "My Note is private reading state; saving it changes no image facts or workflow result.",
+        "next_action": "Cancel the unsaved warning to keep editing; Save Note, then deliberately retry the owner action.",
+        "consequences": "Cancel preserves the exact draft. Save persists the note; parent completion is not automatically replayed.",
+        "progress": "Saving/Finding and Finishing before Close identify the active phase; elapsed time and indeterminate activity remain visible.",
+        "completion": "Saved status removes Unsaved; tests read back exact storage before a deliberate parent retry returns its original code.",
+        "recovery": "Failed writes retain the editable draft and enable explicit Save retry; cooperative read cancellation waits for physical return.",
+        "primary_action": "Resolve the unsaved prompt or wait for the active operation, then Save Note if needed.",
+        "action_placement": "Existing inline note controls stay next to the draft; Close remains in the established bottom action row.",
+        "action_label_outcome": "Save Note stores the private note, Cancel preserves editing, and Close requests orderly shutdown.",
+        "action_reason": "The warning explains unsaved content and the pending message explains why completion is waiting.",
+        "secondary_distinction": "Source, bookmarks and topic reading remain secondary; no new competing product action was added.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Reuses the existing Help/Library hierarchy and status area; advanced note/source disclosures remain optional."
+      },
+      "first_run_semantics": "Cancel retains the exact private draft and owner; Save verifies storage before deliberate original result retry. Shared Library drain/failure states retain physical work and recovery. Plain owners add no Feedback controls.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-pending-failed",
+      "capture_pins": {
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-pending-failed/01_write_pending.png": "9ca0484a32fc7acb8a4f94abbe714a3b9c56dbd07767de4a2dabd76f4f908f43",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-pending-failed/02_finish_waits_for_physical_write.png": "407377d96a65da8d7200baa9546a217d3ab6979ce047c235a7eb9fd5eb8bf8ef",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-pending-failed/03_failed_save_preserves_draft.png": "083b9acf73edf3786d85ac783f6248d57e6bc298a92a236b4750130a2022fd48",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-pending-failed/04_explicit_save_retry_succeeds.png": "3f55b997664be494796049e37b4993c43b48d1ccc3859ef541b431d19fe04bb3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light source Library960x680 and actual warning within1080p; normal logical font; no native owning screen.",
+      "answers": {
+        "purpose": "Keep Learning notes and work accessible until the user resolves them before finishing the owning workflow.",
+        "terms": "My Note is private reading state; saving it changes no image facts or workflow result.",
+        "next_action": "Cancel the unsaved warning to keep editing; Save Note, then deliberately retry the owner action.",
+        "consequences": "Cancel preserves the exact draft. Save persists the note; parent completion is not automatically replayed.",
+        "progress": "Saving/Finding and Finishing before Close identify the active phase; elapsed time and indeterminate activity remain visible.",
+        "completion": "Saved status removes Unsaved; tests read back exact storage before a deliberate parent retry returns its original code.",
+        "recovery": "Failed writes retain the editable draft and enable explicit Save retry; cooperative read cancellation waits for physical return.",
+        "primary_action": "Resolve the unsaved prompt or wait for the active operation, then Save Note if needed.",
+        "action_placement": "Existing inline note controls stay next to the draft; Close remains in the established bottom action row.",
+        "action_label_outcome": "Save Note stores the private note, Cancel preserves editing, and Close requests orderly shutdown.",
+        "action_reason": "The warning explains unsaved content and the pending message explains why completion is waiting.",
+        "secondary_distinction": "Source, bookmarks and topic reading remain secondary; no new competing product action was added.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Reuses the existing Help/Library hierarchy and status area; advanced note/source disclosures remain optional."
+      },
+      "first_run_semantics": "Cancel retains the exact private draft and owner; Save verifies storage before deliberate original result retry. Shared Library drain/failure states retain physical work and recovery. Plain owners add no Feedback controls.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-pending-saved",
+      "capture_pins": {
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-pending-saved/01_write_pending.png": "a0ee9ffa667c1866b5d0054d50845791db4907d0542d96acfe7db7466881654b",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-pending-saved/02_finish_waits_for_physical_write.png": "97b9e3de6844e54c7004d2e51315869153b28dce202e0ccb8405a2b307624e50"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light source Library960x680 and actual warning within1080p; normal logical font; no native owning screen.",
+      "answers": {
+        "purpose": "Keep Learning notes and work accessible until the user resolves them before finishing the owning workflow.",
+        "terms": "My Note is private reading state; saving it changes no image facts or workflow result.",
+        "next_action": "Cancel the unsaved warning to keep editing; Save Note, then deliberately retry the owner action.",
+        "consequences": "Cancel preserves the exact draft. Save persists the note; parent completion is not automatically replayed.",
+        "progress": "Saving/Finding and Finishing before Close identify the active phase; elapsed time and indeterminate activity remain visible.",
+        "completion": "Saved status removes Unsaved; tests read back exact storage before a deliberate parent retry returns its original code.",
+        "recovery": "Failed writes retain the editable draft and enable explicit Save retry; cooperative read cancellation waits for physical return.",
+        "primary_action": "Resolve the unsaved prompt or wait for the active operation, then Save Note if needed.",
+        "action_placement": "Existing inline note controls stay next to the draft; Close remains in the established bottom action row.",
+        "action_label_outcome": "Save Note stores the private note, Cancel preserves editing, and Close requests orderly shutdown.",
+        "action_reason": "The warning explains unsaved content and the pending message explains why completion is waiting.",
+        "secondary_distinction": "Source, bookmarks and topic reading remain secondary; no new competing product action was added.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Reuses the existing Help/Library hierarchy and status area; advanced note/source disclosures remain optional."
+      },
+      "first_run_semantics": "Cancel retains the exact private draft and owner; Save verifies storage before deliberate original result retry. Shared Library drain/failure states retain physical work and recovery. Plain owners add no Feedback controls.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-plain-note",
+      "capture_pins": {
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-plain-note/01_unsaved_plain_note.png": "62a2ca8a19cfaf92b48b76f97c22080027bd7f9aac13dcd4bbfc7ef2f9c23242",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-plain-note/02_refused_plain_owner_result.png": "b21c5bf6cd627b074c43e9ca8202c1c4dbf9a8126218faa76ab3487bef308ff3",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-plain-note/03_plain_draft_retained.png": "e3aadfe558f6fdbdce9db2a393294e073e20489e6f91360f1b7d58872080d427",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-plain-note/04_plain_note_saved_before_retry.png": "55b7b3b611978438c55b63f8e4e18d98ddedf7eb3476eaac3781f32988c19a5e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light source Library960x680 and actual warning within1080p; normal logical font; no native owning screen.",
+      "answers": {
+        "purpose": "Keep Learning notes and work accessible until the user resolves them before finishing the owning workflow.",
+        "terms": "My Note is private reading state; saving it changes no image facts or workflow result.",
+        "next_action": "Cancel the unsaved warning to keep editing; Save Note, then deliberately retry the owner action.",
+        "consequences": "Cancel preserves the exact draft. Save persists the note; parent completion is not automatically replayed.",
+        "progress": "Saving/Finding and Finishing before Close identify the active phase; elapsed time and indeterminate activity remain visible.",
+        "completion": "Saved status removes Unsaved; tests read back exact storage before a deliberate parent retry returns its original code.",
+        "recovery": "Failed writes retain the editable draft and enable explicit Save retry; cooperative read cancellation waits for physical return.",
+        "primary_action": "Resolve the unsaved prompt or wait for the active operation, then Save Note if needed.",
+        "action_placement": "Existing inline note controls stay next to the draft; Close remains in the established bottom action row.",
+        "action_label_outcome": "Save Note stores the private note, Cancel preserves editing, and Close requests orderly shutdown.",
+        "action_reason": "The warning explains unsaved content and the pending message explains why completion is waiting.",
+        "secondary_distinction": "Source, bookmarks and topic reading remain secondary; no new competing product action was added.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Reuses the existing Help/Library hierarchy and status area; advanced note/source disclosures remain optional."
+      },
+      "first_run_semantics": "Cancel retains the exact private draft and owner; Save verifies storage before deliberate original result retry. Shared Library drain/failure states retain physical work and recovery. Plain owners add no Feedback controls.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-read-drain",
+      "capture_pins": {
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-read-drain/01_read_pending.png": "095eefe829c5200adad4cca13ff02be829ae5ff6262bd27e3f938a48b0dfd1b8",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/dark-read-drain/02_finish_waits_for_read.png": "9b41334985c86da3c6e272dd7b823c2c995a4f7b07b1f1affba182cf661eda22"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light source Library960x680 and actual warning within1080p; normal logical font; no native owning screen.",
+      "answers": {
+        "purpose": "Keep Learning notes and work accessible until the user resolves them before finishing the owning workflow.",
+        "terms": "My Note is private reading state; saving it changes no image facts or workflow result.",
+        "next_action": "Cancel the unsaved warning to keep editing; Save Note, then deliberately retry the owner action.",
+        "consequences": "Cancel preserves the exact draft. Save persists the note; parent completion is not automatically replayed.",
+        "progress": "Saving/Finding and Finishing before Close identify the active phase; elapsed time and indeterminate activity remain visible.",
+        "completion": "Saved status removes Unsaved; tests read back exact storage before a deliberate parent retry returns its original code.",
+        "recovery": "Failed writes retain the editable draft and enable explicit Save retry; cooperative read cancellation waits for physical return.",
+        "primary_action": "Resolve the unsaved prompt or wait for the active operation, then Save Note if needed.",
+        "action_placement": "Existing inline note controls stay next to the draft; Close remains in the established bottom action row.",
+        "action_label_outcome": "Save Note stores the private note, Cancel preserves editing, and Close requests orderly shutdown.",
+        "action_reason": "The warning explains unsaved content and the pending message explains why completion is waiting.",
+        "secondary_distinction": "Source, bookmarks and topic reading remain secondary; no new competing product action was added.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Reuses the existing Help/Library hierarchy and status area; advanced note/source disclosures remain optional."
+      },
+      "first_run_semantics": "Cancel retains the exact private draft and owner; Save verifies storage before deliberate original result retry. Shared Library drain/failure states retain physical work and recovery. Plain owners add no Feedback controls.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-note-refusal",
+      "capture_pins": {
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/light-note-refusal/01_draft_before_finish.png": "3ddc3ba578787616317e2eddcd4e4678c043a4f4135dd7bd63d8ea4af3885299",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/light-note-refusal/02_owner_finish_refused.png": "2a628a763244415cd1dae11bb6f277c55d37fce40be050d28734c508f6109b64",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/light-note-refusal/03_draft_after_cancel.png": "93ccf5f36ff968263539a9a98cfe5435b02e44a88feaf535f5438df687be556a",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/light-note-refusal/04_note_saved_before_retry.png": "d55c53e7075bed0350723ecb70c0fa237a8f527e5ad48e3de15f34a160390afa"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light source Library960x680 and actual warning within1080p; normal logical font; no native owning screen.",
+      "answers": {
+        "purpose": "Keep Learning notes and work accessible until the user resolves them before finishing the owning workflow.",
+        "terms": "My Note is private reading state; saving it changes no image facts or workflow result.",
+        "next_action": "Cancel the unsaved warning to keep editing; Save Note, then deliberately retry the owner action.",
+        "consequences": "Cancel preserves the exact draft. Save persists the note; parent completion is not automatically replayed.",
+        "progress": "Saving/Finding and Finishing before Close identify the active phase; elapsed time and indeterminate activity remain visible.",
+        "completion": "Saved status removes Unsaved; tests read back exact storage before a deliberate parent retry returns its original code.",
+        "recovery": "Failed writes retain the editable draft and enable explicit Save retry; cooperative read cancellation waits for physical return.",
+        "primary_action": "Resolve the unsaved prompt or wait for the active operation, then Save Note if needed.",
+        "action_placement": "Existing inline note controls stay next to the draft; Close remains in the established bottom action row.",
+        "action_label_outcome": "Save Note stores the private note, Cancel preserves editing, and Close requests orderly shutdown.",
+        "action_reason": "The warning explains unsaved content and the pending message explains why completion is waiting.",
+        "secondary_distinction": "Source, bookmarks and topic reading remain secondary; no new competing product action was added.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Reuses the existing Help/Library hierarchy and status area; advanced note/source disclosures remain optional."
+      },
+      "first_run_semantics": "Cancel retains the exact private draft and owner; Save verifies storage before deliberate original result retry. Shared Library drain/failure states retain physical work and recovery. Plain owners add no Feedback controls.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-pending-failed",
+      "capture_pins": {
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/light-pending-failed/01_write_pending.png": "2d3d2e254e0e38542e464cf73480e5b7fd8c99e2f56ea9a155e7b96ab0a49c04",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/light-pending-failed/02_finish_waits_for_physical_write.png": "09b993eeb93e89c0c2d95fe4c713d213eeb652f0c49ad2e44d7168c9b8cf7413",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/light-pending-failed/03_failed_save_preserves_draft.png": "d4c373d9155f954d736d6ecb43046719130b1db9c67883d2469787b0ca13f995",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/light-pending-failed/04_explicit_save_retry_succeeds.png": "c2fd7a8403c8b31ca7fe288872739493461690dba777d4718cceb0f23440a2d3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light source Library960x680 and actual warning within1080p; normal logical font; no native owning screen.",
+      "answers": {
+        "purpose": "Keep Learning notes and work accessible until the user resolves them before finishing the owning workflow.",
+        "terms": "My Note is private reading state; saving it changes no image facts or workflow result.",
+        "next_action": "Cancel the unsaved warning to keep editing; Save Note, then deliberately retry the owner action.",
+        "consequences": "Cancel preserves the exact draft. Save persists the note; parent completion is not automatically replayed.",
+        "progress": "Saving/Finding and Finishing before Close identify the active phase; elapsed time and indeterminate activity remain visible.",
+        "completion": "Saved status removes Unsaved; tests read back exact storage before a deliberate parent retry returns its original code.",
+        "recovery": "Failed writes retain the editable draft and enable explicit Save retry; cooperative read cancellation waits for physical return.",
+        "primary_action": "Resolve the unsaved prompt or wait for the active operation, then Save Note if needed.",
+        "action_placement": "Existing inline note controls stay next to the draft; Close remains in the established bottom action row.",
+        "action_label_outcome": "Save Note stores the private note, Cancel preserves editing, and Close requests orderly shutdown.",
+        "action_reason": "The warning explains unsaved content and the pending message explains why completion is waiting.",
+        "secondary_distinction": "Source, bookmarks and topic reading remain secondary; no new competing product action was added.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Reuses the existing Help/Library hierarchy and status area; advanced note/source disclosures remain optional."
+      },
+      "first_run_semantics": "Cancel retains the exact private draft and owner; Save verifies storage before deliberate original result retry. Shared Library drain/failure states retain physical work and recovery. Plain owners add no Feedback controls.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-pending-saved",
+      "capture_pins": {
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/light-pending-saved/01_write_pending.png": "0a2bd29b94223174c06f5c6239365580f044e0f8852cc6f156ba60d7df427c55",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/light-pending-saved/02_finish_waits_for_physical_write.png": "9174f5b93e9aed98503d0406a53ee3f587d1ba33a0b17385d9e832c855bf97f5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light source Library960x680 and actual warning within1080p; normal logical font; no native owning screen.",
+      "answers": {
+        "purpose": "Keep Learning notes and work accessible until the user resolves them before finishing the owning workflow.",
+        "terms": "My Note is private reading state; saving it changes no image facts or workflow result.",
+        "next_action": "Cancel the unsaved warning to keep editing; Save Note, then deliberately retry the owner action.",
+        "consequences": "Cancel preserves the exact draft. Save persists the note; parent completion is not automatically replayed.",
+        "progress": "Saving/Finding and Finishing before Close identify the active phase; elapsed time and indeterminate activity remain visible.",
+        "completion": "Saved status removes Unsaved; tests read back exact storage before a deliberate parent retry returns its original code.",
+        "recovery": "Failed writes retain the editable draft and enable explicit Save retry; cooperative read cancellation waits for physical return.",
+        "primary_action": "Resolve the unsaved prompt or wait for the active operation, then Save Note if needed.",
+        "action_placement": "Existing inline note controls stay next to the draft; Close remains in the established bottom action row.",
+        "action_label_outcome": "Save Note stores the private note, Cancel preserves editing, and Close requests orderly shutdown.",
+        "action_reason": "The warning explains unsaved content and the pending message explains why completion is waiting.",
+        "secondary_distinction": "Source, bookmarks and topic reading remain secondary; no new competing product action was added.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Reuses the existing Help/Library hierarchy and status area; advanced note/source disclosures remain optional."
+      },
+      "first_run_semantics": "Cancel retains the exact private draft and owner; Save verifies storage before deliberate original result retry. Shared Library drain/failure states retain physical work and recovery. Plain owners add no Feedback controls.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-plain-note",
+      "capture_pins": {
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/light-plain-note/01_unsaved_plain_note.png": "6aa103d7d13ac2d19031caaea26d1b8961fe80d7e1d70e0868cce7c74177ea18",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/light-plain-note/02_refused_plain_owner_result.png": "2a628a763244415cd1dae11bb6f277c55d37fce40be050d28734c508f6109b64",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/light-plain-note/03_plain_draft_retained.png": "5809bbf3b2d28ceb451e40fd92258439df11c9fdc70092399e48e6122641f68d",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/light-plain-note/04_plain_note_saved_before_retry.png": "66e0683b66254abd85688644e2ba994ea9c5e756de983ab4e502d74fd44ff0aa"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light source Library960x680 and actual warning within1080p; normal logical font; no native owning screen.",
+      "answers": {
+        "purpose": "Keep Learning notes and work accessible until the user resolves them before finishing the owning workflow.",
+        "terms": "My Note is private reading state; saving it changes no image facts or workflow result.",
+        "next_action": "Cancel the unsaved warning to keep editing; Save Note, then deliberately retry the owner action.",
+        "consequences": "Cancel preserves the exact draft. Save persists the note; parent completion is not automatically replayed.",
+        "progress": "Saving/Finding and Finishing before Close identify the active phase; elapsed time and indeterminate activity remain visible.",
+        "completion": "Saved status removes Unsaved; tests read back exact storage before a deliberate parent retry returns its original code.",
+        "recovery": "Failed writes retain the editable draft and enable explicit Save retry; cooperative read cancellation waits for physical return.",
+        "primary_action": "Resolve the unsaved prompt or wait for the active operation, then Save Note if needed.",
+        "action_placement": "Existing inline note controls stay next to the draft; Close remains in the established bottom action row.",
+        "action_label_outcome": "Save Note stores the private note, Cancel preserves editing, and Close requests orderly shutdown.",
+        "action_reason": "The warning explains unsaved content and the pending message explains why completion is waiting.",
+        "secondary_distinction": "Source, bookmarks and topic reading remain secondary; no new competing product action was added.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Reuses the existing Help/Library hierarchy and status area; advanced note/source disclosures remain optional."
+      },
+      "first_run_semantics": "Cancel retains the exact private draft and owner; Save verifies storage before deliberate original result retry. Shared Library drain/failure states retain physical work and recovery. Plain owners add no Feedback controls.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-read-drain",
+      "capture_pins": {
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/light-read-drain/01_read_pending.png": "d64bb230fbcb569786cf659240ddbc825cfb79de4b1aeeeabdcab01b27d8d15f",
+        ".tmp/lrn-full/plain-g5/captures-frozen-03/light-read-drain/02_finish_waits_for_read.png": "ffc6830333419e338dd3f62dcf13c010ea5b976e0dbb08e70f82bb2926e5c572"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light source Library960x680 and actual warning within1080p; normal logical font; no native owning screen.",
+      "answers": {
+        "purpose": "Keep Learning notes and work accessible until the user resolves them before finishing the owning workflow.",
+        "terms": "My Note is private reading state; saving it changes no image facts or workflow result.",
+        "next_action": "Cancel the unsaved warning to keep editing; Save Note, then deliberately retry the owner action.",
+        "consequences": "Cancel preserves the exact draft. Save persists the note; parent completion is not automatically replayed.",
+        "progress": "Saving/Finding and Finishing before Close identify the active phase; elapsed time and indeterminate activity remain visible.",
+        "completion": "Saved status removes Unsaved; tests read back exact storage before a deliberate parent retry returns its original code.",
+        "recovery": "Failed writes retain the editable draft and enable explicit Save retry; cooperative read cancellation waits for physical return.",
+        "primary_action": "Resolve the unsaved prompt or wait for the active operation, then Save Note if needed.",
+        "action_placement": "Existing inline note controls stay next to the draft; Close remains in the established bottom action row.",
+        "action_label_outcome": "Save Note stores the private note, Cancel preserves editing, and Close requests orderly shutdown.",
+        "action_reason": "The warning explains unsaved content and the pending message explains why completion is waiting.",
+        "secondary_distinction": "Source, bookmarks and topic reading remain secondary; no new competing product action was added.",
+        "keyboard_scaling": "Enter/Escape ending routes and direct/nested owners are tested; actual native DPI, CJK and assistive technology remain untested.",
+        "visual_clutter": "Reuses the existing Help/Library hierarchy and status area; advanced note/source disclosures remain optional."
+      },
+      "first_run_semantics": "Cancel retains the exact private draft and owner; Save verifies storage before deliberate original result retry. Shared Library drain/failure states retain physical work and recovery. Plain owners add no Feedback controls.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-pending-failed",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured Saving/Finding and Finishing before Close phases remain visible during Event-held physical work.",
+      "phase_scope_before_wait": "Activity identifies private-note save or local-topic search before the wait.",
+      "elapsed_evidence": "Frozen tests wait for Elapsed beyond 0s before the first capture; subsequent owner-finish capture retains the advancing scope.",
+      "activity_evidence": "Existing indeterminate activity is visible; no invented completion percentage or total. Shared activity implementation retains prior reduced-motion scope.",
+      "responsiveness": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry",
+      "cancellation": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry",
+      "failure_retry": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry",
+      "completion": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry"
+    },
+    {
+      "name": "dark-pending-saved",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured Saving/Finding and Finishing before Close phases remain visible during Event-held physical work.",
+      "phase_scope_before_wait": "Activity identifies private-note save or local-topic search before the wait.",
+      "elapsed_evidence": "Frozen tests wait for Elapsed beyond 0s before the first capture; subsequent owner-finish capture retains the advancing scope.",
+      "activity_evidence": "Existing indeterminate activity is visible; no invented completion percentage or total. Shared activity implementation retains prior reduced-motion scope.",
+      "responsiveness": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry",
+      "cancellation": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry",
+      "failure_retry": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry",
+      "completion": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry"
+    },
+    {
+      "name": "dark-read-drain",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured Saving/Finding and Finishing before Close phases remain visible during Event-held physical work.",
+      "phase_scope_before_wait": "Activity identifies private-note save or local-topic search before the wait.",
+      "elapsed_evidence": "Frozen tests wait for Elapsed beyond 0s before the first capture; subsequent owner-finish capture retains the advancing scope.",
+      "activity_evidence": "Existing indeterminate activity is visible; no invented completion percentage or total. Shared activity implementation retains prior reduced-motion scope.",
+      "responsiveness": "tests/test_learning_dialog_owner_ui.py::test_parent_finish_waits_for_cancelled_read_physical_return",
+      "cancellation": "tests/test_learning_dialog_owner_ui.py::test_parent_finish_waits_for_cancelled_read_physical_return",
+      "failure_retry": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry",
+      "completion": "tests/test_learning_dialog_owner_ui.py::test_parent_finish_waits_for_cancelled_read_physical_return"
+    },
+    {
+      "name": "light-pending-failed",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured Saving/Finding and Finishing before Close phases remain visible during Event-held physical work.",
+      "phase_scope_before_wait": "Activity identifies private-note save or local-topic search before the wait.",
+      "elapsed_evidence": "Frozen tests wait for Elapsed beyond 0s before the first capture; subsequent owner-finish capture retains the advancing scope.",
+      "activity_evidence": "Existing indeterminate activity is visible; no invented completion percentage or total. Shared activity implementation retains prior reduced-motion scope.",
+      "responsiveness": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry",
+      "cancellation": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry",
+      "failure_retry": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry",
+      "completion": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry"
+    },
+    {
+      "name": "light-pending-saved",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured Saving/Finding and Finishing before Close phases remain visible during Event-held physical work.",
+      "phase_scope_before_wait": "Activity identifies private-note save or local-topic search before the wait.",
+      "elapsed_evidence": "Frozen tests wait for Elapsed beyond 0s before the first capture; subsequent owner-finish capture retains the advancing scope.",
+      "activity_evidence": "Existing indeterminate activity is visible; no invented completion percentage or total. Shared activity implementation retains prior reduced-motion scope.",
+      "responsiveness": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry",
+      "cancellation": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry",
+      "failure_retry": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry",
+      "completion": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry"
+    },
+    {
+      "name": "light-read-drain",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured Saving/Finding and Finishing before Close phases remain visible during Event-held physical work.",
+      "phase_scope_before_wait": "Activity identifies private-note save or local-topic search before the wait.",
+      "elapsed_evidence": "Frozen tests wait for Elapsed beyond 0s before the first capture; subsequent owner-finish capture retains the advancing scope.",
+      "activity_evidence": "Existing indeterminate activity is visible; no invented completion percentage or total. Shared activity implementation retains prior reduced-motion scope.",
+      "responsiveness": "tests/test_learning_dialog_owner_ui.py::test_parent_finish_waits_for_cancelled_read_physical_return",
+      "cancellation": "tests/test_learning_dialog_owner_ui.py::test_parent_finish_waits_for_cancelled_read_physical_return",
+      "failure_retry": "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry",
+      "completion": "tests/test_learning_dialog_owner_ui.py::test_parent_finish_waits_for_cancelled_read_physical_return"
+    }
+  ],
+  "untested_states": [
+    "Actual native Regional Prompts/Video/Media/Models and editor/move/Root workflows remain held or unexecuted. Source ancestry/shortcuts are not native acceptance.",
+    "Broad status/warning/setting/advanced-term coverage, native DPI/CJK/assistive technology and full novice comprehension remain incomplete.",
+    "Forced QObject destruction, direct explicit Qt-base done bypasses and unmarked legacy Help-worker endings remain unqualified.",
+    "Committed shared Pack source closure/private completeness, clean export/package/native recovery/deployment/push/CI remain open."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Codex coordinator; source self-review and visual heuristic, no independent novice study",
+    "finding": "Accept bounded G5 shared source completion gate and corrected shortcut inventory. Keep the parent partial; distinguish tested working sources from isolated commit candidates and all held native/package criteria.",
+    "report_pins": {
+      "docs/patches/LRN-01G5-review.md": "c5e8a1d8117d948edf53fd2206713d03634e79f66a5ed14bb303c2905147c2ef"
+    },
+    "reviewed_pins_sha256": "3b75817d4d4e69f7601d960bb5d863dbf7b2383277fca34a6d45a29663fadd47"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G5-execution.json": "53edf1a73e0dd499191747bd717901741ec25dd944283397e394d6975c14d780"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "FLOW-04B1D",
+  "status": "PLAN_COMPLETE_IMPLEMENTATION_NOT_STARTED",
+  "base_commit": "571ef1bd",
+  "source_pins": {
+    "docs/REFINEMENT_RESPONSIVENESS_CONTRACT.md": "cb3a0158fcd5df28eec4c88f923f85e50ec7f879608acfebf328d32a2df3cd2c",
+    "docs/IMAGE_REFINEMENT_OUTCOME_EVALUATION.md": "e8a95d81d19f604cf671a390196baa678767efa35bda900e3d2d7ab17ee3cc1a",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    "core/relation_native_snapshot.py": "ac68240397e4d64138d887a9fe7472a6f159b3dc92cb0f8fa26499c2d79782f6",
+    "core/relation_rule_service.py": "79c5835f2e3a787ce4700cbfa6a01900fbaaba325ff67238986e09c2692d9b39",
+    "core/tag_semantic_relationships.py": "e8c8d930fd46a03bcbb730cd5ccf4b5d78295240e59507666c4aee10e36a9ffc",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "core/image_record.py": "dd5c7bf9e42e90614faf2e67546ca5af0b9ca8992eb615c933419e9c9ac5754c",
+    "core/image_record_recovery.py": "fa67b6581be791893d272f0942c4663ea5dad0ea554b84e2e4038177bdd1b1d6",
+    "qt_app/image_data_editor.py": "9dac6d7f02b7ef3de219364567f0dcbd187ca7d6b635b38fac159c14010ef971",
+    "qt_app/dataset_page.py": "8a799f71ba827ca5a4fe108c83c0047b3c4cd0e8010bd08c5f816078282de59d",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/job_progress.py": "9edd307676f8650c496fe562e5a5e6d45d22df806b99249be53c99618855a56b",
+    "qt_app/components.py": "e904b9d93b469370974489ccc06205dbceedd53fd0d0ac1609b92a0f028a7f2a",
+    "qt_app/status_notifications.py": "d57a856753b6961a4d5f654df42629e96f4e7aa188c722451e46130050098118",
+    "qt_app/modal_feedback.py": "f3ba20fd3597f199225605c6f477c25ecee4219d182756306c319548677481d5",
+    "tests/test_relation_native_editor_ui.py": "5ca2b4ec575ac5ee8e726b30932b4de6a408f96b820b0bef0a31dd1d5716ca78",
+    "tests/test_relation_native_snapshot.py": "cb06f08b32fb50b17f013be312dc3723f25e7c83500670bb1aaf304644780e43",
+    "tests/test_image_record_recovery.py": "231028808e2f9a431742d80a179339a449f6f3af7f844136c69b7887f462504b",
+    "tests/test_job_progress_ui.py": "e162ea44652513ee64bab44f8346c660ccd5f056e28d9d252d9e8e81aaf35596"
+  },
+  "reused_evidence": {
+    "docs/patches/FLOW-04B1-partial-review.json": "de1916ad95b2f757ce75ad9d8741affa7b665817feb5f758302011a6530e6e01"
+  },
+  "decisions": {
+    "reuse": "CoordinatedCallTask, manager execution scope and WindowJobProgress; canonical native snapshot and guarded sidecar/history writer",
+    "gaps": "detached read/save request boundaries, late-result generation guard and editor commit custody",
+    "read": "two asynchronous observations; exact selection then fresh pre-stage revalidation; cancellation drains and stages nothing",
+    "save": "normalized immutable command, worker-owned canonical record, precommit cancellation and noninterruptible verified commit custody",
+    "excluded": "No event pumping, live Qt objects on worker, force saves, second writer, automatic uncertain retry or general editor rewrite"
+  },
+  "children": {
+    "FLOW-04B1R": "Ready implementation: detached native read and stock visible progress/custody; F1 visible clarity disposition",
+    "FLOW-04B1S": "After R: declared image_knowledge_only guarded save and recovery custody"
+  },
+  "selection": {
+    "selected": "FLOW-04B1D one-time correction contract",
+    "next": "FLOW-04B1R",
+    "held": [
+      "C3A user trial hold",
+      "FLOW-01B1F missing native diagnostic evidence",
+      "FLOW-02 package dependency",
+      "07B application qualification",
+      "08C relay hold",
+      "10B distribution hold"
+    ]
+  },
+  "app_update": "up_to_date 26.1023.50603 build22391",
+  "ownership": "Single coordinator; no competing active owner; 201 unrelated tracked dirty paths preserved; empty index at start",
+  "tests_run": false,
+  "ui_launched": false,
+  "runtime_changed": false,
+  "retained_fixture_operations": false,
+  "public_push": false,
+  "completion": "Plan-only deliverable complete; delayed and complete visible acceptance stay open under implementation children"
+}

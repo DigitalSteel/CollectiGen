@@ -1,0 +1,139 @@
+{
+  "source": {
+    "base": "787c4cb799756fd86ceedb11efb7e5f29ece3a83",
+    "changed": [
+      "core/component_acquisition.py",
+      "core/encyclopedia_installation.py",
+      "core/manager_launch_owner.py",
+      "docs/READER_HOST_IDENTITY.md",
+      "suite_core/encyclopedia/bootstrap_entry.py",
+      "tests/test_component_acquisition.py",
+      "tests/test_encyclopedia_installation.py",
+      "tests/test_standalone_encyclopedia_update.py"
+    ],
+    "source_count": 1025,
+    "inventory_sha256": "36e745f6aab67e9f9cf273286882f9aad7c119dfa710392381b56bdcf715ec94",
+    "all_members_verified": true,
+    "reverse_patch_checked": true,
+    "level": "Source/component only; fixture HTTP/crypto/processes as declared; no production network artifact, deployed profile/native/UI/package acceptance.",
+    "commit": "4470cd19f8417214a68b382034ac091a47e03a25",
+    "pushed_sha_verified": true,
+    "focused_exported_cases": 500,
+    "source_only": true
+  },
+  "scope": {
+    "base": "787c4cb799756fd86ceedb11efb7e5f29ece3a83",
+    "owned": [
+      "core/component_acquisition.py",
+      "core/manager_launch_owner.py",
+      "core/encyclopedia_installation.py",
+      "suite_core/encyclopedia/bootstrap_entry.py",
+      "tests/test_component_acquisition.py",
+      "tests/test_standalone_encyclopedia_update.py",
+      "tests/test_encyclopedia_installation.py",
+      "docs/READER_HOST_IDENTITY.md"
+    ],
+    "preimages": {
+      "core/component_acquisition.py": "8d934b0e233257d31f1b0ef0f6d613f6a44386236b28f49ef7e2a628eb3823ec",
+      "core/manager_launch_owner.py": "5001b6a5ee02b70a198d2ceeee74e21479e3f0102ef4680c8257d05e4159ae21",
+      "core/encyclopedia_installation.py": "a4e59158da8bfc767dde70d43888826a03b976ff735f3d42d38278f7a6f8b07a",
+      "suite_core/encyclopedia/bootstrap_entry.py": "0b7fdde54d4e036668b1bfc2e80e29f72376eb6740bf3b8e143beadd0ce21b75",
+      "tests/test_component_acquisition.py": "ffabf23e1cfeca80ffe7af2e5d0c5e4fcd8ea20d93b31f60ba641d6061b76f74",
+      "tests/test_standalone_encyclopedia_update.py": "2b1ea2bf84eb392adf3b21f78b5e18abe99431c062c5f56ba0ea566d031a5a97",
+      "tests/test_encyclopedia_installation.py": "7cbd1bd127d58d9033550bb11d73e68b5152e30d42fb4d46b74c7d462aaee10b",
+      "docs/READER_HOST_IDENTITY.md": "fa4aac996db680f79e8fe4cca6bb320dbd3f9a588eb2f4be654c13e659d936b4"
+    },
+    "final_source_sha256": {
+      "core/component_acquisition.py": "c8209626a63e22f4bda77cb5a3f338fd00b0b3a67e06b4f5a1d57361dce20a6f",
+      "core/manager_launch_owner.py": "9bc98b5145f834d207c6992155d5da261bac201d18f8d2e13cff55553d8bc0dd",
+      "core/encyclopedia_installation.py": "8cc55bb3c8d30c733635e9a4d62454b9b6fd50d33b3c6770f44819be575549d9",
+      "suite_core/encyclopedia/bootstrap_entry.py": "4b76d0736574427c464b567905b14c40c11f94f3c08c72b94c1351cc392c46ae",
+      "tests/test_component_acquisition.py": "7948f2c0f49ce87a1c29691452d8700fd5f218fb4b0fc9288576c2a00b528264",
+      "tests/test_standalone_encyclopedia_update.py": "5868aae1d2942c44a09a2e7613f149715f8028f4db74cc708cded65d7f19e5ca",
+      "tests/test_encyclopedia_installation.py": "b6e615520afd26626dc7957179dbc208a24ed591b2e169ab4a7f3aaef935bb1a",
+      "docs/READER_HOST_IDENTITY.md": "d4a59e4645fddbc1ae0182122dca7e5bb61b1fc413928ef2ed7ba63eb49b49b9"
+    },
+    "reconciled_wip_base": "39cfa4f3f9ce50f0d05ba107045bbe51d94425ec",
+    "reconciled_wip_patch_sha256": "7a3182cb0f6ea7217fa8e5c19f8e230ad2c032af46967833bf48431f007360de",
+    "original_wip_unchanged": true,
+    "routing": "Single implementation owner; existing Astra/high bounded source review found exact-result substitution gap; fixed with host-bound candidate identity and negative tests.",
+    "planner_resolution": "Coarse shared-core/full-checkpoint mapping narrowed to eight exact acquisition/installer/host/selection/notification/Manager/Organizer/Data modules. No Qt/profile/native/root-envelope/schema migration or runnable version changes.",
+    "product_fit": "One original request, one fresh acquisition or verified cache result and one existing installer preserve signed lineage, original decisions, cache authority and recovery.",
+    "findings": {
+      "fixed": "Private acquired argument reconstruction could preserve offer/path while differing from original result. Host handoff callback now receives and binds the exact argument.",
+      "routed_F": "Existing _require_stage_upgrade compares legacy0.1.0-alpha.8 to stable0.1.0 floor and holds, unlike canonical schema2 numeric floor. Refusal retained and sentinel-checked; no staging edit in this scope."
+    }
+  },
+  "authority_review": {
+    "agent": "acquisition_boundary",
+    "model": "gpt-6-astra",
+    "effort": "high",
+    "context": "reused bounded read-only review against the four-source retained REVIEW.diff",
+    "finding": "Reconstructed AcquiredComponent with original offer/path could replace installer argument without original bootstrap object identity.",
+    "resolution": "Installer passes actual acquired argument to original-host callback before/after file readback; callback requires candidate is exact retained result. Source negative tests cover reconstructed acquired/review/path and one-shot replay.",
+    "limits": "Reviewer ran no tests and did not assess staging-floor finding. Primary covered final cache-root binding/legacy actor guard, all tests and final diff."
+  },
+  "frozen_runtime_stale_pins": [
+    "core/component_acquisition.py",
+    "core/component_release_identity.py",
+    "core/component_release_transport.py",
+    "core/encyclopedia_connection.py",
+    "core/encyclopedia_installation.py",
+    "core/encyclopedia_update_binding.py",
+    "core/encyclopedia_update_check.py",
+    "core/manager_launch_owner.py",
+    "release_contract.py",
+    "suite_core/discovery/component_release_signature.py",
+    "suite_core/discovery/component_staging.py",
+    "suite_core/discovery/github_component_releases.py",
+    "suite_core/encyclopedia/bootstrap_entry.py",
+    "suite_core/manager/bootstrap_entry.py"
+  ],
+  "evidence": {
+    "handoff_first": "Legacy2 pass; schema2 reaches unchanged stager supported_component_floor hold. Retained failure.",
+    "handoff_r2": "4 preliminary source handoffs pass with engine-admitted signed broader floor; not final bytes.",
+    "handoff_matrix": "28 new targeted cases pass; overlaps final matrix.",
+    "source_focused": "497 pass; superseded for exact final identity by cache-root binding guard and3 new substitution cases.",
+    "final_export": "500 pass, zero failed/errors/skips, exact1025-member inventory verified. Counts overlap prior diagnostics and are not added."
+  },
+  "finding_F": {
+    "id": "SUITE-06D2B3I2C1B1F",
+    "phase": "Implement, next independent staging owner",
+    "evidence": "core.component_release_identity.require_component_maturity_upgrade and COMPONENT_MATURITY_ADMISSION define numeric floor inclusive of maturities; suite_core.discovery.component_staging._require_stage_upgrade uses SemVer before >= stable floor for schema2, refusing legacy0.1.0-alpha.8 at floor0.1.0. New host test retains exact refusal and unchanged sentinels.",
+    "scope": [
+      "suite_core/discovery/component_staging.py",
+      "suite_core/tests/test_component_staging.py",
+      "tests/test_standalone_encyclopedia_update.py"
+    ],
+    "acceptance": "Reuse canonical numeric/stage upgrade helper for schema2, preserve schema1 semantics; cover legacy prerelease at numeric floor and below floor, legacy same-base transition refusal, schema2 same-number stage ordering, staging/recovery/host regressions. Update retained hold test only with accepted fix. No runtime/profile widening.",
+    "current_disposition": "Safe workflow hold unchanged in C1B1; positive handoffs use signed floor0.0.0 that existing engine admits. No claim every metadata offer installs."
+  },
+  "limits": [
+    "Host process/crypto/HTTP delivery are injected; real fixture metadata signatures separately exercised. No actual native/UI/package acceptance.",
+    "Ordinary acquire(schema2), normal profiles, actual signed production root/archive/CDN/rollback/toolchain and final build-pin gates remain open.",
+    "Source revert/preimages are not a qualified binary rollback pair."
+  ],
+  "self_review": "One begin/continuation, source-scoped stock downloader and fresh cache hit, exact original result/review, single existing installer body, original stage-local custody and pre-mutation baseline checks; no root lock over HTTP. Cancel/stale guards retain unchanged-baseline abandonment or explicit activated publication/recovery. Cache ownership loss preserves foreign contents. No unrelated or Local Only material.",
+  "ci": {
+    "commit": "4470cd19f8417214a68b382034ac091a47e03a25",
+    "status": {
+      "state": "pending",
+      "total_count": 0,
+      "statuses": []
+    },
+    "checks": {
+      "total_count": 0,
+      "runs": []
+    },
+    "actions": {
+      "total_count": 0,
+      "runs": []
+    },
+    "interpretation": "No configured check/status/action entries is no CI execution, not a CI pass."
+  },
+  "navigation": {
+    "existing_errors": 684,
+    "new_errors": 0,
+    "semantic_review": "Existing public-only original host/acquisition/installer ownership; explicit new source route, no normal-profile activation."
+  }
+}

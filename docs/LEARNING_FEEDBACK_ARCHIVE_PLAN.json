@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "roadmap_id": "LRN-01G25B",
+  "phase": "Plan complete",
+  "source_base": "655889b9166400864abeb83c3c2b8928d22b8102",
+  "source_pins": {
+    "qt_app/bug_report_dialog.py": "01eb36cbc90df44b761adefa4bf4db7afe97bc2bb72d44aa55b604d90c593205",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "core/bug_report.py": "84deeaecae5236c1d53492881ebe3441eebe18485dd61fa3645a9264e874389d",
+    "core/support_bundle.py": "c570c70f35e69a562fa282ac7070f3ffd61bb23726efd48b06304fa6aa9031dc",
+    "suite_core/diagnostic_io.py": "8432dac2833df64f576efb3f6008b33d8f42d540ac834b52ec9fd57cc63bc685",
+    "tests/test_bug_reporting.py": "f619349612e8b91d4da9a64fbfa600cdda2b3c7c14563c54ac538a1422299904",
+    "tests/test_learning_feedback_report_ui.py": "895628544ac9704ecbab9976f023a10e2b486408110b1db49608aacda2552f75",
+    "qt_app/help_content.py": "e72d531a04a5abd610788e163a927789dd825672e705917b253dcd610122b961",
+    "qt_app/learning_help_search.py": "d6a10493b08607b9bf5541ac1eb680e8022a6a50469d757ec1af7d7dd7a040c2",
+    "resources/learning/bundled_topics.json": "54c7f36a7e6d48bc552d6a120991350c39e52ac628ac528d2169384f2963d328"
+  },
+  "committed_check": {
+    "base": "655889b9166400864abeb83c3c2b8928d22b8102",
+    "committed_source_pins": {
+      "core/support_bundle.py": "24de5335266d104cc6a5938dafd22e8ef1f241907116d8e7d8b2e732214afdfa",
+      "core/bug_report.py": "84deeaecae5236c1d53492881ebe3441eebe18485dd61fa3645a9264e874389d"
+    },
+    "result": "destination replacement reproduced",
+    "source_functions": [
+      "core.bug_report.export_feedback_archive",
+      "core.support_bundle.write_verified_zip"
+    ],
+    "seams": "Accepted-report loader and result constructor fabricated;two committed function bodies execute unchanged. No application import or native admission.",
+    "observations": {
+      "destination_is_selected_report_file": true,
+      "original_overwritten_with_zip": true,
+      "zip_contains_before_image": true,
+      "generated_original_restored_exactly": true
+    },
+    "before_sha256": "122c960ab20cf5ee5e5f725beeacad08fff722103d6aadf6d5b89cb7e6c6ea17",
+    "after_sha256": "6263da9c31135afff7d0231b0b585e187e55d5d56e94a15508c3272dc279cbf0",
+    "retained_artifact": {
+      ".tmp\\lrn-full\\g25b\\destination-01\\retained-collision.zip": "6263da9c31135afff7d0231b0b585e187e55d5d56e94a15508c3272dc279cbf0"
+    },
+    "limits": "Isolated destination-write boundary only;not full loader/UI/native/package execution. Generated files only;no actual feedback/private inbox/clipboard/Root/Reader/retained fixtures."
+  },
+  "check_pins": {
+    ".tmp\\lrn-full\\g25b\\destination_check.py": "d8ddc8377fa842d9dcceedee6c5fa4b8d06784c86303b2567f2f698f274d1c89",
+    ".tmp\\lrn-full\\g25b\\destination-01\\RESULT.json": "69f98be5b392ae45f4e7d3074b2ce3d31fec151420f9aa81c3f544e4cd205f12"
+  },
+  "selection": {
+    "active_owner": "Only this CollectiGen chat active;no messages/agents",
+    "update": "26.1027.30824 build22943 up_to_date",
+    "alternatives": "Runtime recipes require exact admission;Manager recovery requires native/UI gates;G16 other-owner hold;H source/private-completeness/real-entry/package/human incomplete. FullLRN remains active;BUG-324 now precedes Archive instruction.",
+    "C3A": "Blocked;retained fixtures untouched;no probes/Root/Reader/native trial"
+  },
+  "reuse": "Canonical archive/discovery/tracking,stock pathlib guard,G25A reading/work/result primitives and existing Feedback host. No new writer/runtime.",
+  "children": {
+    "LRN-01G25B0": {
+      "phase": "Implement/Evaluate ready",
+      "bug": "BUG-324",
+      "scope": "core/bug_report.py bulk destination guard,new tests/test_feedback_archive_destination.py,affected docs",
+      "depends_on": "Existing canonical report/ZIP functions;no C3A/G16 technical dependency",
+      "acceptance": "Refuse contained/existing destination before writer effects;generated original preservation and normal verified archive;race/native limits explicit"
+    },
+    "LRN-01G25B1": {
+      "phase": "Frozen Implement/Evaluate pending B0 acceptance",
+      "scope": "Archive role,minimal existing reading-base compatibility,exact article/context,new tests/test_learning_feedback_archive_ui.py,affected docs/journey/maps",
+      "acceptance": "Visible generated selection→Help/Library/Find/Return→archive/readback/reopen→one known finish;physical waits/notes/failure/tracking;both themes;G25A preserved"
+    }
+  },
+  "frozen_contract": "docs/LEARNING_FEEDBACK_CONTEXT.md#g25b-archive-plan-result--2026-10-30",
+  "evaluation": "Concrete Plan deliverable complete;no application implementation or full-suite/UI qualification. Source-write collision reproduced in isolated generated seam only.",
+  "next": "Implement G25B0 safety guard before B1",
+  "validation": {
+    "documentation": "passed",
+    "backlog_baseline_errors": [
+      "BUG-317 has unknown status 'Fixed — verified for Reader 0.3.1 fresh Manager installation'"
+    ],
+    "backlog_errors_unchanged": true,
+    "BUG-324": "valid open entry",
+    "source_pins": "unchanged",
+    "application_tests": "not run;Plan only",
+    "detached_destination_check": "reproduced;generated original restored exactly"
+  },
+  "limits": "MainWindow/legacy tests/support_bundle dirty reference-only;untracked shared diagnostic_io not adopted. No actual feedback/private inbox/clipboard/Local Only/retained fixtures/C3A/Root/Reader. Source export/deploy/push gates retained."
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01H4",
+  "phase": "Evaluate",
+  "evaluated_head": "394a873352ef21655dca5a0c1bbcc5c44a1e0581",
+  "status": "bounded test-maintenance criteria complete;full LRN incomplete",
+  "owned_test": "tests/test_learning_projection_repair_ui.py::test_exact_repair_context_preserves_previous_cohort",
+  "before": "1focused failure:63actual topics versus41expected;preceding body/context checks passed",
+  "after": "1focused pass after changing only41/20/34 to63/43/56",
+  "proof": "Owning module AST exact except three literals in one existing assertion. No production,corpus,guide,context or fixture change.",
+  "inventory": {
+    "tracked_modules": 64,
+    "scope": "Tracked test_learning*.py only;direct live corpus path or bundled_cohort calls. Historical/fixture-only tests unchanged. Not a full test execution or universal source inventory.",
+    "equivalent_exact_live_assertions": 24,
+    "result": "All current63/rev43;23also retain exact56context expectation. Other live length/revision assertions and historical/fixture-only tests recorded unchanged.",
+    "method": "Stock AST/Git;no application imports during inventory;static inspection is not24executed passes."
+  },
+  "source_pins": {
+    "qt_app/automation_page.py": "74b81b462898a44881cafeca4fe5d52f5e709ff87c07bc96a050b38018633cea",
+    "qt_app/help_content.py": "4bc251b40adff21e05185e312d0b7842b8570ea7e59c40af5d1b19805bbb7f24",
+    "qt_app/learning_help_search.py": "b4ac72eb3f4655e318ac96c814f88284545eb37257a0bb49961b4a6e076336ff",
+    "resources/learning/bundled_topics.json": "04284d0177ea9c8ba6ad2c3e43f8d85ed8b31d613a7e99d225d6e1cc83eab418"
+  },
+  "retained_files": {
+    ".tmp/lrn-full/h4/frozen.json": "8b0c7b7f818454a10518cdf66cb7b68031dc459392c14ad961463d76edd70283",
+    ".tmp/lrn-full/h4/before.xml": "debe0249ecbbd2e2f7fe9f8f042545f4cd40dce6c4dfe6c5afeac039b86151d0",
+    ".tmp/lrn-full/h4/after.xml": "3a906620d59e053e368ca9e2827d1e90587ee207e5085588a5358f519f5689f6",
+    ".tmp/lrn-full/h4/inventory.json": "504b6d8e4183dfc8ba7d592b612d4d4617220e8c33a01bae53142129b93a948d"
+  },
+  "test_source_sha256": "ea77f755758b1307c670e8cf358d8db759beded6d943c927f727e56a1d99d473",
+  "reuse": "Unchanged G48A/G48B corpus/source reference evidence,not replayed native or full-suite qualification",
+  "limits": [
+    "Only one metadata-only test executed;no test window or actual image operation constructed by its body",
+    "No production change;no new visual/deploy/full-suite gate triggered;existing package/native/source-composition/private/recovery gates remain open",
+    "C3A,G16,G31,retained fixtures,Local Only,actual reset/probe/Root/Reader trials untouched",
+    "No deployment/export/push/CI;unrelated dirty work not adopted"
+  ],
+  "next": "LRN-01G49 Plan:review clean FolderLocationsDialog existing shared Help/composition before deciding any new guide;no settings/path changes."
+}

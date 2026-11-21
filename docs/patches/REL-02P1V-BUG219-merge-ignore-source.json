@@ -1,0 +1,162 @@
+{
+  "owner": "REL-02P1V",
+  "boundary": "BUG-219 merge/ignore RuleEditor brace-pattern/shared-Tag-view source only;versioned Tag Template subsystem is a distinct owner and unqualified here",
+  "component": "collectigen.media-organizer",
+  "software_version": "0.4.23-alpha.1",
+  "source_commit": "77524c1f187e66b8ec02001592a706cd3955cf27",
+  "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.23-alpha.1",
+  "archive_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+  "application_source_sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2",
+  "source_members_exact_to_downloaded_runtime": true,
+  "source_pins": {
+    "qt_app/automation_page.py": "c9898ddc32df41c42fe258b0a478fdfeca89c7234dd1f3fc5e01801b169ef641",
+    "qt_app/rule_tag_editor.py": "c092774fdf6e1a307fd43fb18365ada70647aeee611b08516ec7f059222ef986"
+  },
+  "private_source_pins": {
+    "qt_app/automation_page.py": "74b81b462898a44881cafeca4fe5d52f5e709ff87c07bc96a050b38018633cea",
+    "qt_app/rule_tag_editor.py": "c092774fdf6e1a307fd43fb18365ada70647aeee611b08516ec7f059222ef986"
+  },
+  "whole_private_public_module_byte_equal": {
+    "qt_app/automation_page.py": false,
+    "qt_app/rule_tag_editor.py": true
+  },
+  "selected_nodes": [
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "RuleEditorDialog",
+      "method": "_set_rule_source_tags",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "9e5d2984d0142793813f252ef1c1c189e0dad25ac6b56b72c8dff3e1e8be7d07"
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "RuleEditorDialog",
+      "method": "_sync_rule_source_tags",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "40bfe4b4c9b53b95597bf8a295b664519f0ef53c6df4a065be3d4f731f818d12"
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "RuleEditorDialog",
+      "method": "_choice",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "6c59a17226e96cc8e782b88d8bf9e516e79db33c5fc30f0e154b7007b2e7adaf"
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "RuleEditorDialog",
+      "method": "_valid_choice",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "2d953a2e3c9f7ab862691d76c1dde516b678721c37bbe890ca8c2b4f31991bc6"
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "RuleEditorDialog",
+      "method": "_add_source",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "fe43f037c4aa7427192d6254a0c835b7ab4004fedba613fce5577f442c8179bd"
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "RuleEditorDialog",
+      "method": "_remove_sources",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "7fd05b4a4f0260ae99311572008c524dd25207dc0098381300cb83f61df8a9df"
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "RuleEditorDialog",
+      "method": "_generalize",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "0f21896f8a9f5da130bb5d4fce0e42c021fc2805ce1493f717fc5d3e5d952f5d"
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "RuleEditorDialog",
+      "method": "_type_changed",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "004b89700533841830ab8f02cc5f215e2288cb897a30f8dc6c46e7b166a7d079"
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "RuleEditorDialog",
+      "method": "values",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "aea08e6d5734e48985b59d70f00ba4460976e1a866285b222b5be3ba67ccd223"
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "AutomationPage",
+      "method": "edit_rule",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "40bd0bd5ae74fa46bd7fc23ff9c3a05f857fb8736846bcc22315ec5af30d8b56"
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "RuleEditorDialog",
+      "assignment": "_placeholder",
+      "AST_sha256": "951c37f706863c1aca879908f63aa9bd906fa48811d59b0931dec564f758412f",
+      "selected_assignment_AST_equal": true
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "RuleEditorDialog",
+      "constructor_portion": "toggle_templates",
+      "AST_sha256": "715dcb0483068025e2772ed0a02955600a56bf5eb9af1a14f1f46e5c9d43677b",
+      "selected_subtree_AST_equal": true
+    },
+    {
+      "path": "qt_app/automation_page.py",
+      "class_name": "RuleEditorDialog",
+      "constructor_portion": "source_tags_editor",
+      "AST_sha256": "f30624f858ec55fcd0917938328fff1433d1250f118345f2f141fcc59ba08e20",
+      "selected_subtree_AST_equal": true
+    }
+  ],
+  "observations": [
+    "Published RuleEditor source uses shared staged Tag chips/palette for ordinary source choices and a labelled Edit Templates toggle for brace-based source patterns. These patterns are not the separate versioned structured Tag Template format.",
+    "Known choices are preserved through case-insensitive matching. New brace patterns require balanced braces and variables declared in this rule editor;this is not a universal validator for every legacy/future stored format.",
+    "Merge and incoming-ignore choices share source controls;ignore mode hides the target/wildcard target and returns no replacement. Source guidance distinguishes training projection from incoming-evidence screening and preserves complete Image Knowledge.",
+    "Ten methods,placeholder assignment and two constructor subtrees match their private counterparts. The private full constructor and accept/completion path differ through later guidance and are excluded.",
+    "Parent edit_rule matches the shipped source and keeps the original cross-store conversion refusal. No writer,conversion,evaluator,Tag-creation or actual store behavior is executed or newly qualified."
+  ],
+  "original_qualification": "BUG-219 remains Fixed-awaiting-verification. Original116seven-module,53selector/palette/template checks and prior conflict-review/capture scopes retain provenance and were not rerun or counted as new unique cases. Consolidated user review remains open;actual editor/picker/store/evaluator/template/native/UI/novice/DPI/AT and saved/recovery acceptance remain incomplete.",
+  "reused_public_verification": "REL-02P1M1 unchanged23signature/inventory/download/source/README identities only;Archive-specific behavior does not qualify automatic-rule authoring. REL-02P1U shared RuleTagEditor selected evidence is reused only under exact unchanged private/public file pins.",
+  "prior_scope_preserved": "REL-02P1U diagnostic conflict-form record remains unchanged;merge_ignore_source_provenance is a separate additional field. Structured Tag Template format/version support is not inferred from brace-pattern source.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1V-BUG219-merge-ignore-source.json"
+    ],
+    "scope": "five-path documentation/provenance only;no application/rule/source/runtime modification or launch",
+    "checks": "two exact retained ZIP members/public source;ten method,one assignment,two constructor subtree AST identities;prior U module identity reuse;three Markdown audits;grouped inverses;unchanged pending counts/criteria/bug status/U provenance;cached diff and postcommit verification",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "Actual rule/template/store/conversion/native/UI trials or a runtime delta require appropriate original owner and frozen boundary;none occurs here"
+  },
+  "selection": {
+    "active_owner": "Other model chat idle;no overlapping active implementation observed",
+    "critical_precedence": "BUG295 production conversion remains contained/held;BUG298/294 lacks native discriminator. No new trial.",
+    "other_candidates": "SUITE08C same-owner relay,SUITE10B immutable source/actor,FLOW01B1S native shell,FLOW04 read/custody and QP/QPR closure,TRN12C host and TRN13A2 resolver/CUDA/mask/authority gates unchanged. QA03A/B/C complete.",
+    "selected": "Independent remaining BUG219 brace-pattern editor source intake. Scope corrected away from unrelated structured-template format support;C3A not a global stop."
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Recognize shared staged merge/ignore source authoring and explicit pattern disclosure while preserving user intent,complete image facts,separate stores,conversion refusal and recovery without a duplicate binary.",
+  "not_executed": [
+    "Application/rule/Tag/template/store changes/tests/launch/screenshots or normal UI inspection",
+    "Actual rule/template save,conversion,evaluation,picker/Tag creation or disk recovery",
+    "Structured Tag Template format/version qualification",
+    "Actual/private/default/Local Only data or retained fixture access",
+    "New version/build/sign/push/publication",
+    "Root/Reader/C3A/additional native/probe/alias trial",
+    "Model/GPU/server/process access"
+  ],
+  "next_action": "REL-02P1: assess completed BUG-068 shared Tag/character-creation editor source against actual shipped host;preserve original real-workflow/native acceptance. Do not repeat BUG219 diagnostic/editor evidence,C3A/LLM planning or passing campaigns.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and private/public source pins pass. No application checks needed for unchanged-runtime provenance."
+}

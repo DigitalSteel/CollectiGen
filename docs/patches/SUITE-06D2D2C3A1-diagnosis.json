@@ -1,0 +1,297 @@
+{
+  "id": "SUITE-06D2D2C3A1",
+  "phase": "Evaluate",
+  "status": "done_bounded_read_only_diagnosis",
+  "archived_code_executed": false,
+  "native_started": false,
+  "application_tests": 0,
+  "app_update": {
+    "status": "up_to_date",
+    "version": "26.1021.31345",
+    "build": "21828"
+  },
+  "evidence_pins": {
+    "docs/patches/SUITE-06D2D2C3A-evaluation.json": "d90bc5567965eb495b530b04beca767704b192005c721c23407d812f92b1d7d6",
+    "docs/patches/SUITE-06D2D2C3A-reader-recovery.json": "de907acca7903c037fa05f16d742448a75a77d24618276bd392981906f239520",
+    "docs/patches/SUITE-06D2D2C3A-parent-recovery.json": "f833d3b31b4687329757b413f7d2d73a3d58d9e791e228b3b5f9b426495c8ce5",
+    "docs/NATIVE_PICKER_RETIREMENT_DIAGNOSIS.md": "8420f9b2bd97b45d8ab69183be6fecad573c176b1bdf44b9688947b41c00e486",
+    ".tmp/suite06d2d2c2-native-20261026/ORIGINAL_SERVICE_LOOP.dis.txt": "6b9903e01872715e8792080f45f0804b7e4f35cd216c4986124c9b6a5b1e9eec",
+    ".tmp/suite06d2d2c3a1-20261027/ARCHIVED_DIAGNOSIS.json": "f019db1ec6e9fbdfa15ee0d74eae39c97132ebc52321c967eafe886a90ca2016",
+    ".tmp/suite06d2d2c3a1-20261027/ORIGINAL_PICKER_ROUTE.dis.txt": "bd75c8a49e2aa69684d78c4e9be69da0dda47cdf933ab068cffdbf330a31e4a8",
+    ".tmp/suite06d2d2c3a1-20261027/archive_diagnosis.py": "cf1cb868ed5a6bf16c44c8caef5892ff8cfc01e453d687fe111e5c3a81dfa7c7",
+    ".tmp/suite06d2d2c3a1-20261027/inspect.failed.txt": "cf1cb868ed5a6bf16c44c8caef5892ff8cfc01e453d687fe111e5c3a81dfa7c7"
+  },
+  "archived_modules": {
+    "root_image": "b513bf91197505545da77b0af1a4a211d2a8f73c7b0c01096e620547a1e4c32f",
+    "modules": {
+      "suite_core.encyclopedia.control_entry": {
+        "sha256": "c6e85fb748cac2670ef8c9cbde32829b4ac048d24fd1214659ae44b390fca699",
+        "functions": {
+          "EncyclopediaRootControl.handle_next": {
+            "present": true,
+            "names": [
+              "_live",
+              "require",
+              "ready",
+              "wire",
+              "receive",
+              "type",
+              "dict",
+              "get",
+              "str",
+              "len",
+              "all",
+              "check_request",
+              "ValueError",
+              "send",
+              "seen",
+              "add",
+              "_dispatch",
+              "LaunchHold",
+              "OSError",
+              "InterruptedError"
+            ],
+            "literal_strings": [
+              "Run on the existing retained executor; network work never belongs to Qt.",
+              "original_control_ready_required",
+              "encyclopedia-request",
+              "payload",
+              "id",
+              "correlatable_control_request_required",
+              "status",
+              "held",
+              "reason",
+              "unsupported_operation_or_body",
+              "encyclopedia-reply",
+              "result",
+              "replayed_or_exhausted_control_request",
+              "operation_held",
+              "operation"
+            ]
+          },
+          "EncyclopediaRootControl.after_reader_close": {
+            "present": true,
+            "names": [
+              "require",
+              "close_intent",
+              "actor",
+              "channel",
+              "read_fault",
+              "backend",
+              "owner",
+              "record",
+              "attempt_generation",
+              "admitted",
+              "selected",
+              "mapping",
+              "poll_reader",
+              "get",
+              "request",
+              "after_close_operation",
+              "recover_update",
+              "apply_confirmed",
+              "finish_target_health",
+              "finish_recovery_health",
+              "ValueError"
+            ],
+            "literal_strings": [
+              "authenticated_normal_control_close_required",
+              "standalone_encyclopedia",
+              "attempt",
+              "generation",
+              "selected",
+              "exact_original_control_reader_attempt_required",
+              "original_reader_physical_drain_required",
+              "outcome",
+              "normal_close",
+              "normal_control_reader_exit_required",
+              "standalone_update",
+              "phase",
+              "recover",
+              "applying",
+              "original_target_recovery_operation_required",
+              "waiting_for_close",
+              "recovering",
+              "unknown_original_control_operation_phase"
+            ]
+          },
+          "StandaloneControlActor.active": {
+            "present": true,
+            "names": [
+              "transport",
+              "job_active_count"
+            ],
+            "literal_strings": []
+          },
+          "StandaloneControlActor.close": {
+            "present": true,
+            "names": [
+              "require",
+              "child",
+              "owner",
+              "retire_standalone_control_peer",
+              "subject",
+              "process"
+            ],
+            "literal_strings": [
+              "original_control_child_cleanup_required"
+            ]
+          }
+        }
+      },
+      "core.encyclopedia_connection": {
+        "sha256": "45fe5cfe12c9d0f66ca2ca9811e521c9d84b0165d62655b647ff63052cb58c7b",
+        "functions": {
+          "OwnedEncyclopedia.poll": {
+            "present": true,
+            "names": [
+              "native",
+              "child",
+              "job",
+              "process",
+              "poll",
+              "active",
+              "reason",
+              "drain",
+              "is_alive",
+              "stdout",
+              "close",
+              "identity",
+              "check_identity",
+              "selected",
+              "program",
+              "_visible_seen",
+              "_visible_reader_window",
+              "pid",
+              "drained",
+              "is_set",
+              "last_exit",
+              "_stopped",
+              "_health"
+            ],
+            "literal_strings": [
+              "Partial reader startup needs explicit cleanup.",
+              "Reader closed (exit ",
+              "); its process and output worker are drained."
+            ]
+          }
+        }
+      },
+      "core.manager_launch_owner": {
+        "sha256": "8a8c91be0db19cc973b28969bdfcf29a69d9728eac7bbe8cfa19330e6ea5c528",
+        "functions": {
+          "DeploymentOwner.poll_standalone_encyclopedia": {
+            "present": true,
+            "names": [
+              "_standalone_encyclopedia_owned",
+              "_standalone_encyclopedia_attempt",
+              "reader",
+              "native",
+              "LaunchHold",
+              "_standalone_encyclopedia_native",
+              "child",
+              "record",
+              "poll",
+              "deepcopy",
+              "last_exit",
+              "_stopped",
+              "_persist"
+            ],
+            "literal_strings": [
+              "unregistered_standalone_reader_actor",
+              "original_standalone_native_actor_required",
+              "standalone_encyclopedia",
+              "attempt",
+              "phase",
+              "running",
+              "standalone_reader_drain_unconfirmed",
+              "drained",
+              "normal_close",
+              "abnormal_exit",
+              "outcome"
+            ]
+          },
+          "DeploymentOwner.retire_standalone_control_peer": {
+            "present": true,
+            "names": [
+              "_standalone_encyclopedia_owned",
+              "native_transport",
+              "_standalone_control_actor",
+              "transport",
+              "children",
+              "get",
+              "LaunchHold",
+              "_standalone_control_terminal",
+              "_bound_native_exit",
+              "job_active_count",
+              "_StandaloneControlTerminal",
+              "api",
+              "job",
+              "_handle",
+              "thread",
+              "actor",
+              "subject",
+              "settle_standalone_resources",
+              "deepcopy",
+              "record",
+              "pop",
+              "_persist",
+              "_native_witness_bindings"
+            ],
+            "literal_strings": [
+              "encyclopedia",
+              "original_standalone_retirement_actor_required",
+              "standalone_original_job_not_empty",
+              "transport",
+              "api",
+              "job",
+              "children",
+              "handles",
+              "resources",
+              "exit_code",
+              "proof",
+              "same_standalone_terminal_required"
+            ]
+          },
+          "WindowsNormalTransport.job_active_count": {
+            "present": true,
+            "names": [
+              "core.training_process_windows",
+              "WindowsTrainingJob",
+              "_active",
+              "api",
+              "job"
+            ],
+            "literal_strings": []
+          }
+        }
+      },
+      "suite_core.encyclopedia.bootstrap_entry": {
+        "sha256": "493e543341723ef5018293d134cb12ee1df63f7474acf3a812efdea82082c79d",
+        "functions": {
+          "StandaloneEncyclopediaBootstrap.poll_reader": {
+            "present": true,
+            "names": [
+              "owner",
+              "poll_standalone_encyclopedia",
+              "subject"
+            ],
+            "literal_strings": []
+          }
+        }
+      }
+    },
+    "archived_code_executed": false
+  },
+  "finding": "Stock native picker is before catalog-worker entry; generic pending safety guard was not exercised. Original normal-Close/physical-drain guards distinguish forced child exit from owner retirement.",
+  "hypothesis": "Absent authenticated normal-Close and/or unconfirmed job drain can retain original Root control wait after abnormal Reader exit; actual live state was not sampled.",
+  "unresolved": [
+    "Native picker/helper/input cause",
+    "Historical close_intent and channel wait state",
+    "Historical job-active count and live stack",
+    "Native pending-subject refusal/schema7 compatibility"
+  ],
+  "tool_failure": "Owned inspect.py shadowed stdlib inspect; original script/AttributeError retained. Renamed archive_diagnosis.py static run clean. No managed dependency or archived code changed.",
+  "next": "SUITE-06D2D2C3A1A isolated source-only stock Qt native-versus-nonnative picker comparison with fresh synthetic empty folder and retained ownership; no failed-fixture reuse or production patch.",
+  "product_fit": "Narrow ordinary-path failure while preserving ownership, data and recovery guards."
+}

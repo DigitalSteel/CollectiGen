@@ -1,0 +1,26 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "baf7e1fd9a54efa24f2c01a5c760abc79d4959f40ab13cd832a3e74e506c88da",
+  "runner": ".tmp/lrn-g89c-caller/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/dark/00_source_entry.png": "895cd860e550f6d6bcacd6cf63b14cee1b5b27e6a2dc590688079f5b3f0b45d9",
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/dark/01_actual_review.png": "e0c6562159e7eb25f2826baca63c882718dcb80e35825dfd113833adbb9b7834",
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/dark/02_widget_destination.png": "d9983026e98d7d8d7ffe8974d71a58e0897f5ceeea6666be3c4c5bbaea0eabb8",
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/dark/04_parent_saved_completion.png": "6aa15085d91b97ce9eb23b0610dd9d2f9e5a7469b01d628fc7e0a2d7d9e92be9",
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/light/00_source_entry.png": "303f88b1c87ad0c2450773a56f88d4404da6cb1b8fa59660c58a03f04ceee3a8",
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/light/01_actual_review.png": "01089f9a44c64abff471a19eb0441daf32c8d53433a714371c9f5cb56136ed7a",
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/light/02_widget_destination.png": "08574b51cf0597c2d72efc6fd8c887034db513cf7afe07aefb1cca1d6efc2998",
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/captures/light/04_parent_saved_completion.png": "35395536550b7b22a59a1a48c201e9aacbf8d6492d4b48cdd3ad45d9d56b33a3"
+  },
+  "result_pins": {
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z/junit.xml": "8ef5f2623dbe3742dc0e165182fc56f69697d1f6b15e7c92770c853ef0b251f9"
+  },
+  "tests": [
+    "tests/test_learning_pack_export_saved_caller_ui.py::test_original_caller_reaches_visible_chooser_saved_zip_and_completion"
+  ],
+  "runs": [
+    ".tmp/lrn-g89c-caller/final-validation-20261103T090533Z"
+  ],
+  "reuse": "Six core legacy cases at39dff7bb unchanged/not rerun; prior reading/failure caller campaigns retained. Dedicated-runner skip guard has exact admitted fixture AST/source proof; original executed input retained."
+}

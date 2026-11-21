@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-profile-manager-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "qt_app/export_profile_dialog.py": "d74376a216c17f9c5d888acaf71fd26f4834b494ee0fd488ce86e9ad7b8f3af3",
+    "qt_app/help_content.py": "f8d328e4407d2e04359268931dd59e5e74d6cf8c1216480715430001c61a8056",
+    "qt_app/learning_help_search.py": "dbe813c31b45c5bcc448d9b65931f8dad00f7d996ff97e85d77a05fbecff83f1",
+    "resources/learning/bundled_topics.json": "6505738c4dbb74a40d47f0148dc7cb3386b4251c9eafd23b12a9397a19d906b9",
+    "tests/test_learning_library.py": "f335e98edba92d1d3082885b2ae7e8ceff8f8aabc7ac37b4852c3d5fefe4b0e4",
+    "tests/test_learning_feedback_report_ui.py": "cf233568e9ddc713ca3f0cec61285e04fb920a94d66be41b418a104abbf554aa",
+    "tests/test_learning_feedback_archive_ui.py": "30e0521e3dd18858eccb3418b962c82519de6c8c4ba647a602063162869e3d7a",
+    "tests/test_learning_component_management_ui.py": "8dc284fa9b8e43870337eb303a8369f83f5e32e02756cceb27e58efbddd1f81e",
+    "tests/test_learning_category_base_discovery_ui.py": "671923e2c2ee7b4ddf0a2b9e0ba65c514cd9fd7a4bd040732e91847bff61d0c0",
+    "tests/test_learning_character_tag_links_ui.py": "4942a12836a4b1685d67997301481847657402e98bf7d832bc5565141c4612ea",
+    "tests/test_learning_command_search_ui.py": "9ebb692ce60469133fb53bd845f15128554eb36de12665a875614a22bf66b40f",
+    "tests/test_learning_collections_ui.py": "f3266b2d0278b7cc59b513b135cf957f0249d3648a6179869872150318d02ba3",
+    "tests/test_learning_conflict_review_ui.py": "ca5214200f19dd55cc053edc72a3be0dd87210b7d57898938128f78080286fbe",
+    "tests/test_learning_conflict_authoring_ui.py": "a5851c8b2c0bd303e3aad4bec01f001e97d36e28d897ab2bd744de4d401413a4",
+    "tests/test_learning_remembered_exceptions_ui.py": "fb557df1a64a8aacf001f45a71660d6f633a357bda89dd30bece6515f51c12f1",
+    "tests/test_learning_image_tag_maintenance_ui.py": "92c570e033f86a7bb034f64fbe45d93ab1d59c7b83690b01959adb265f564226",
+    "tests/test_learning_training_txt_profile_ui.py": "4f18c2297730555b6e32bb794fc745d75fbadf366d5d5c54039dff76812d8294",
+    "tests/test_learning_projection_batch_ui.py": "d0e453a915acc878706e2b2d1236ac490ba4e39b4d9af688fc06e4575f169fd9",
+    "tests/test_learning_default_overrides_ui.py": "1f58796960e1954f444121d8fddd05aadee33703ab602c6fd1c563be1fbbc3b7",
+    "tests/test_learning_wd_setup_choice_ui.py": "a254400d6a27f205be97c2a3cc2874c41633ec8606ed414393e7da202ae209ba",
+    "tests/test_learning_related_updates_ui.py": "701a8175b7904af6d22f5bb96d419e347d003f0e24a623d8bcd7e40a7cc077cf",
+    "tests/test_learning_distinct_history_ui.py": "5b7fe55106022f58eb271c2822fafe1654318326165f89842cd589ca702f702a",
+    "tests/test_learning_duplicate_review_ui.py": "08eac5b6ce339744fcfdd5a748c93dc7da199e0000ac7f51cc89229c112a42d4",
+    "tests/test_learning_preflight_ui.py": "80a96a55e9837e68787939a8a7a4590116389702aa3b983b751fedde24f319b4",
+    "tests/test_learning_training_profile_manager_ui.py": "f352fffdaeb28f614496dfbfc3cc43c527c60eb2a511d29d44a737125dfa4d3b",
+    "core/export_profile_store.py": "8659bceadaa38e19d32a3404b2b191a2a6dd57e3c298046d0dbc93598d3e6973",
+    "core/export_profile.py": "cb8edabbcf0d2625831af220fbf99c4794675774438e1d86123a426a88d7c48e",
+    "qt_app/dataset_page.py": "2b9b1a35f1e20feda4b1865275fe5b8e75d3690d5f179408147279eb839bc927",
+    "qt_app/capability_manager_dialog.py": "9d0043d5b0f440e11f9de543fe0993e54f21ffc2d151c7b3a501dc710e0b9597",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "tests/test_export_profiles.py": "978855fd6e5f06b8c51f74ed66c028973a9536c0103dc2d1e0820510240dcd6d",
+    "docs/LEARNING_TRAINING_TXT_PROFILE_PLAN.md": "40638c47b9eccfca027062248da09d9fa7040f1cf662654aa0448986c68287ad",
+    "docs/LEARNING_CONTEXT_CENSUS.json": "4ee25be53682b21f31c913e429841b07ba7cf38937e54994ef456c4b01c3f40f",
+    ".tmp/lrn-full/g46a/capture03.py": "3035d211fa96d7dd3864e5f77310a8ea5807c08932d32eef416f694708a90d0c",
+    "tests/test_learning_gallery_options_ui.py": "844ece326f78c8fa153b999c7ed66fcb110cdddd2b38fdd22d806cf5b41851b3"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G46A-integration.patch": "cfff14958e3baf7c237a45d8c77a8bceaffdc477cb18857995d680d124af6c45"
+  },
+  "states": [
+    {
+      "name": "dark-profile-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g46a/visual03/captures/dark-profile-guide/01_personal.png": "18fbc8998f55ae281319e39bddcf1f0abd4313d5625f19c06687594a251df92e",
+        ".tmp/lrn-full/g46a/visual03/captures/dark-profile-guide/02_help.png": "1b527902805563ef3316f002a76bb66451bbb779cf1996112b07844510745dab",
+        ".tmp/lrn-full/g46a/visual03/captures/dark-profile-guide/03_find.png": "97c8b6a9dbbf8b6482300441583379d8e9b0bf41b9396aafa7024ec1b4372392",
+        ".tmp/lrn-full/g46a/visual03/captures/dark-profile-guide/04_start.png": "007ec02391a49765a871c31b4a617f61f63ae9b73929d81e0250fc74ca738974",
+        ".tmp/lrn-full/g46a/visual03/captures/dark-profile-guide/05_end.png": "2da30917ebe4ed7824739e407a5946acc279111211217c9b108683f85ca80a1c",
+        ".tmp/lrn-full/g46a/visual03/captures/dark-profile-guide/06_same_draft.png": "18fbc8998f55ae281319e39bddcf1f0abd4313d5625f19c06687594a251df92e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark",
+      "answers": {
+        "purpose": "Customize a named projection without changing Knowledge or writing TXT.",
+        "terms": "Stable ID,profile revision and projection format remain separate;built-ins require Duplicate.",
+        "next_action": "Read exact Help then Save Profile deliberately for personal changes.",
+        "consequences": "Only temporary profile store writes;preview is one supplied annotation.",
+        "progress": "Generated delayed Help search shows scope,elapsed1s,unknown total and activity with Cancel Search.",
+        "completion": "Saved personal name/revision visible after canonical temporary-store read-back.",
+        "recovery": "Failed note retains text and refuses profile action;save/drain then deliberate retry,no replay.",
+        "primary_action": "Save Profile remains primary for personal edits.",
+        "action_placement": "Existing Save row and fixed Close/Help/Feedback footer.",
+        "action_label_outcome": "Save Profile changes profile;Return restores manager draft.",
+        "action_reason": "Keep projection customization separate from actual image/export actions.",
+        "secondary_distinction": "Help/notes and Delete confirmation retain separate authority.",
+        "keyboard_scaling": "Windows1920x1080 logical,DPR2,SegoeUI10;F1,Find,CtrlHome/End,Return tested.",
+        "visual_clutter": "No new expert controls;manager still dense and expands to screen-sized footprint. Library header leaves short viewport;shared full-H/UI-06 finding retained."
+      },
+      "first_run_semantics": "Synthetic manager constructor,not full Dataset/Root entry;built-in/legacy Windows branches and full guide scroll not captured.",
+      "verdict": "partial",
+      "confusions": [
+        "Full entry/package/novice/global recovery incomplete;manager density/Library short viewport;full guide scroll remains to review."
+      ]
+    },
+    {
+      "name": "dark-profile-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g46a/visual03/captures/dark-profile-note/01_failed_note.png": "717c113a026e91736272859f80b73df547b9f12091ac6847c27a10f65737777e",
+        ".tmp/lrn-full/g46a/visual03/captures/dark-profile-note/02_retry.png": "d49d3f1c78992623a65d190977b0c761ab818c763644cc95641cd8e39a2a08b8",
+        ".tmp/lrn-full/g46a/visual03/captures/dark-profile-note/03_saved.png": "cb2f153ef6d63fdc5f32517fd5fc8de6d3db6a477a6565d9a11993fd8ccd9ad1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark",
+      "answers": {
+        "purpose": "Customize a named projection without changing Knowledge or writing TXT.",
+        "terms": "Stable ID,profile revision and projection format remain separate;built-ins require Duplicate.",
+        "next_action": "Read exact Help then Save Profile deliberately for personal changes.",
+        "consequences": "Only temporary profile store writes;preview is one supplied annotation.",
+        "progress": "Generated delayed Help search shows scope,elapsed1s,unknown total and activity with Cancel Search.",
+        "completion": "Saved personal name/revision visible after canonical temporary-store read-back.",
+        "recovery": "Failed note retains text and refuses profile action;save/drain then deliberate retry,no replay.",
+        "primary_action": "Save Profile remains primary for personal edits.",
+        "action_placement": "Existing Save row and fixed Close/Help/Feedback footer.",
+        "action_label_outcome": "Save Profile changes profile;Return restores manager draft.",
+        "action_reason": "Keep projection customization separate from actual image/export actions.",
+        "secondary_distinction": "Help/notes and Delete confirmation retain separate authority.",
+        "keyboard_scaling": "Windows1920x1080 logical,DPR2,SegoeUI10;F1,Find,CtrlHome/End,Return tested.",
+        "visual_clutter": "No new expert controls;manager still dense and expands to screen-sized footprint. Library header leaves short viewport;shared full-H/UI-06 finding retained."
+      },
+      "first_run_semantics": "Synthetic manager constructor,not full Dataset/Root entry;built-in/legacy Windows branches and full guide scroll not captured.",
+      "verdict": "partial",
+      "confusions": [
+        "Full entry/package/novice/global recovery incomplete;manager density/Library short viewport;full guide scroll remains to review."
+      ]
+    },
+    {
+      "name": "dark-profile-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g46a/visual03/captures/dark-profile-search/01_pending.png": "18579b0b577b6f127f5c7e456b60d421a2440f866a5286e2439a7ae1098489be",
+        ".tmp/lrn-full/g46a/visual03/captures/dark-profile-search/02_saved.png": "74147ed6d14595e390499825c16e7df3b22eb166a0e64e2541cf6031186c75a3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark",
+      "answers": {
+        "purpose": "Customize a named projection without changing Knowledge or writing TXT.",
+        "terms": "Stable ID,profile revision and projection format remain separate;built-ins require Duplicate.",
+        "next_action": "Read exact Help then Save Profile deliberately for personal changes.",
+        "consequences": "Only temporary profile store writes;preview is one supplied annotation.",
+        "progress": "Generated delayed Help search shows scope,elapsed1s,unknown total and activity with Cancel Search.",
+        "completion": "Saved personal name/revision visible after canonical temporary-store read-back.",
+        "recovery": "Failed note retains text and refuses profile action;save/drain then deliberate retry,no replay.",
+        "primary_action": "Save Profile remains primary for personal edits.",
+        "action_placement": "Existing Save row and fixed Close/Help/Feedback footer.",
+        "action_label_outcome": "Save Profile changes profile;Return restores manager draft.",
+        "action_reason": "Keep projection customization separate from actual image/export actions.",
+        "secondary_distinction": "Help/notes and Delete confirmation retain separate authority.",
+        "keyboard_scaling": "Windows1920x1080 logical,DPR2,SegoeUI10;F1,Find,CtrlHome/End,Return tested.",
+        "visual_clutter": "No new expert controls;manager still dense and expands to screen-sized footprint. Library header leaves short viewport;shared full-H/UI-06 finding retained."
+      },
+      "first_run_semantics": "Synthetic manager constructor,not full Dataset/Root entry;built-in/legacy Windows branches and full guide scroll not captured.",
+      "verdict": "partial",
+      "confusions": [
+        "Full entry/package/novice/global recovery incomplete;manager density/Library short viewport;full guide scroll remains to review."
+      ]
+    },
+    {
+      "name": "light-profile-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g46a/visual03/captures/light-profile-guide/01_personal.png": "fca580d6cdc4f1ae12398d2eca146b4c0b67dd5dc0c3650fda7134723e74b3a8",
+        ".tmp/lrn-full/g46a/visual03/captures/light-profile-guide/02_help.png": "153134eeb4369c9ab1f594391f46417d06febba87041e2734e26a685fb8bf7cf",
+        ".tmp/lrn-full/g46a/visual03/captures/light-profile-guide/03_find.png": "fe256f88dad1bda67453018414d6c1ff141f4f186c48cc0464edf961cf24c611",
+        ".tmp/lrn-full/g46a/visual03/captures/light-profile-guide/04_start.png": "236c1d556c7afd2a6cf4455e81dbea739f2ebe58ddfc3be96f71cf39f0ed0444",
+        ".tmp/lrn-full/g46a/visual03/captures/light-profile-guide/05_end.png": "8d35d73927ee463617f7c39066523163057ce5894e0063f4a70f77856412266a",
+        ".tmp/lrn-full/g46a/visual03/captures/light-profile-guide/06_same_draft.png": "fca580d6cdc4f1ae12398d2eca146b4c0b67dd5dc0c3650fda7134723e74b3a8"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;light",
+      "answers": {
+        "purpose": "Customize a named projection without changing Knowledge or writing TXT.",
+        "terms": "Stable ID,profile revision and projection format remain separate;built-ins require Duplicate.",
+        "next_action": "Read exact Help then Save Profile deliberately for personal changes.",
+        "consequences": "Only temporary profile store writes;preview is one supplied annotation.",
+        "progress": "Generated delayed Help search shows scope,elapsed1s,unknown total and activity with Cancel Search.",
+        "completion": "Saved personal name/revision visible after canonical temporary-store read-back.",
+        "recovery": "Failed note retains text and refuses profile action;save/drain then deliberate retry,no replay.",
+        "primary_action": "Save Profile remains primary for personal edits.",
+        "action_placement": "Existing Save row and fixed Close/Help/Feedback footer.",
+        "action_label_outcome": "Save Profile changes profile;Return restores manager draft.",
+        "action_reason": "Keep projection customization separate from actual image/export actions.",
+        "secondary_distinction": "Help/notes and Delete confirmation retain separate authority.",
+        "keyboard_scaling": "Windows1920x1080 logical,DPR2,SegoeUI10;F1,Find,CtrlHome/End,Return tested.",
+        "visual_clutter": "No new expert controls;manager still dense and expands to screen-sized footprint. Library header leaves short viewport;shared full-H/UI-06 finding retained."
+      },
+      "first_run_semantics": "Synthetic manager constructor,not full Dataset/Root entry;built-in/legacy Windows branches and full guide scroll not captured.",
+      "verdict": "partial",
+      "confusions": [
+        "Full entry/package/novice/global recovery incomplete;manager density/Library short viewport;full guide scroll remains to review."
+      ]
+    },
+    {
+      "name": "light-profile-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g46a/visual03/captures/light-profile-note/01_failed_note.png": "4a3c16ffa2e8243e1b090491760ecf3be8362c55a7190cb2839620d6fe421405",
+        ".tmp/lrn-full/g46a/visual03/captures/light-profile-note/02_retry.png": "1ec5a24501a2315703602adfb6989c2d392409a6a8127d0ab345ce8e32d2b4c9",
+        ".tmp/lrn-full/g46a/visual03/captures/light-profile-note/03_saved.png": "9a9ba6a4987b951fef13496161e529eac36192b8454bcfd7a478e0d69abf2dcb"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;light",
+      "answers": {
+        "purpose": "Customize a named projection without changing Knowledge or writing TXT.",
+        "terms": "Stable ID,profile revision and projection format remain separate;built-ins require Duplicate.",
+        "next_action": "Read exact Help then Save Profile deliberately for personal changes.",
+        "consequences": "Only temporary profile store writes;preview is one supplied annotation.",
+        "progress": "Generated delayed Help search shows scope,elapsed1s,unknown total and activity with Cancel Search.",
+        "completion": "Saved personal name/revision visible after canonical temporary-store read-back.",
+        "recovery": "Failed note retains text and refuses profile action;save/drain then deliberate retry,no replay.",
+        "primary_action": "Save Profile remains primary for personal edits.",
+        "action_placement": "Existing Save row and fixed Close/Help/Feedback footer.",
+        "action_label_outcome": "Save Profile changes profile;Return restores manager draft.",
+        "action_reason": "Keep projection customization separate from actual image/export actions.",
+        "secondary_distinction": "Help/notes and Delete confirmation retain separate authority.",
+        "keyboard_scaling": "Windows1920x1080 logical,DPR2,SegoeUI10;F1,Find,CtrlHome/End,Return tested.",
+        "visual_clutter": "No new expert controls;manager still dense and expands to screen-sized footprint. Library header leaves short viewport;shared full-H/UI-06 finding retained."
+      },
+      "first_run_semantics": "Synthetic manager constructor,not full Dataset/Root entry;built-in/legacy Windows branches and full guide scroll not captured.",
+      "verdict": "partial",
+      "confusions": [
+        "Full entry/package/novice/global recovery incomplete;manager density/Library short viewport;full guide scroll remains to review."
+      ]
+    },
+    {
+      "name": "light-profile-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g46a/visual03/captures/light-profile-search/01_pending.png": "34fbbcd426f2cce87761667b87093d3506b945149e75b467d61e612f2ef7f354",
+        ".tmp/lrn-full/g46a/visual03/captures/light-profile-search/02_saved.png": "7f252ddde1e5367f497a8337fef337ba1099c75a31795733ffda62bb8a885978"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;light",
+      "answers": {
+        "purpose": "Customize a named projection without changing Knowledge or writing TXT.",
+        "terms": "Stable ID,profile revision and projection format remain separate;built-ins require Duplicate.",
+        "next_action": "Read exact Help then Save Profile deliberately for personal changes.",
+        "consequences": "Only temporary profile store writes;preview is one supplied annotation.",
+        "progress": "Generated delayed Help search shows scope,elapsed1s,unknown total and activity with Cancel Search.",
+        "completion": "Saved personal name/revision visible after canonical temporary-store read-back.",
+        "recovery": "Failed note retains text and refuses profile action;save/drain then deliberate retry,no replay.",
+        "primary_action": "Save Profile remains primary for personal edits.",
+        "action_placement": "Existing Save row and fixed Close/Help/Feedback footer.",
+        "action_label_outcome": "Save Profile changes profile;Return restores manager draft.",
+        "action_reason": "Keep projection customization separate from actual image/export actions.",
+        "secondary_distinction": "Help/notes and Delete confirmation retain separate authority.",
+        "keyboard_scaling": "Windows1920x1080 logical,DPR2,SegoeUI10;F1,Find,CtrlHome/End,Return tested.",
+        "visual_clutter": "No new expert controls;manager still dense and expands to screen-sized footprint. Library header leaves short viewport;shared full-H/UI-06 finding retained."
+      },
+      "first_run_semantics": "Synthetic manager constructor,not full Dataset/Root entry;built-in/legacy Windows branches and full guide scroll not captured.",
+      "verdict": "partial",
+      "confusions": [
+        "Full entry/package/novice/global recovery incomplete;manager density/Library short viewport;full guide scroll remains to review."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-profile-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured scoped search with elapsed1s,totalunknown and active bar.",
+      "phase_scope_before_wait": "All local guides scope shown before wait.",
+      "elapsed_evidence": "QElapsedTimer status after bounded1100ms wait.",
+      "activity_evidence": "Stock reduced-motion-aware indeterminate bar.",
+      "responsiveness": "tests/test_learning_training_profile_manager_ui.py::test_delayed_search_refuses_profile_save_without_replay",
+      "cancellation": "tests/test_learning_training_profile_manager_ui.py::test_delayed_search_refuses_profile_save_without_replay",
+      "failure_retry": "tests/test_learning_training_profile_manager_ui.py::test_delayed_search_refuses_profile_save_without_replay",
+      "completion": "tests/test_learning_training_profile_manager_ui.py::test_delayed_search_refuses_profile_save_without_replay"
+    },
+    {
+      "name": "light-profile-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured scoped search with elapsed1s,totalunknown and active bar.",
+      "phase_scope_before_wait": "All local guides scope shown before wait.",
+      "elapsed_evidence": "QElapsedTimer status after bounded1100ms wait.",
+      "activity_evidence": "Stock reduced-motion-aware indeterminate bar.",
+      "responsiveness": "tests/test_learning_training_profile_manager_ui.py::test_delayed_search_refuses_profile_save_without_replay",
+      "cancellation": "tests/test_learning_training_profile_manager_ui.py::test_delayed_search_refuses_profile_save_without_replay",
+      "failure_retry": "tests/test_learning_training_profile_manager_ui.py::test_delayed_search_refuses_profile_save_without_replay",
+      "completion": "tests/test_learning_training_profile_manager_ui.py::test_delayed_search_refuses_profile_save_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Full Dataset/application entry",
+    "Full guide scroll and built-in/legacy Windows states",
+    "Package/global/native/recovery/accessibility/independent novice"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "Source guidance and reading custody implemented;full visual/entry/package acceptance incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/g46a/visual03/RESULT.json": "0a0c11d8b20d5d412128349f680117d682b09c3d4ab8477114f9daafd910da5e"
+    },
+    "reviewed_pins_sha256": "58e6b9f16cfec42192fdbb1eaac88e326a3a4b8d13341058056f1048fff453d5"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g46a/execution.json": "29c631e437a1ad7ef816b0816a8608c4fb60da0a323ce0db87f45e96abe864f2"
+  },
+  "retained_files": {
+    ".tmp/lrn-full/g46a/frozen.json": "190317ac023138bdf624ce64984c0dd94bf2dfcaa57b7e0dbb36536c2a369851",
+    ".tmp/lrn-full/g46a/recovery.json": "6beb64a5f51e0279df77f6563ca300b78a2e5b42fa6b87defdbdf21bb76b11b8",
+    ".tmp/lrn-full/g46a/map-delta.json": "fa63842f2229dbfdc77fd8f3107ea2c761ee7ede8f095ead250709a47a8532d0",
+    ".tmp/lrn-full/g46a/recovery02.json": "4a9691c118c054238516d6e074956ddb9aa6a4c6f69ed82bca6eac7d74c4b5f0"
+  },
+  "unique_focused_cases": 74
+}

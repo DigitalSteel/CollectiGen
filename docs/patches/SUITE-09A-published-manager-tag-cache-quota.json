@@ -1,0 +1,30 @@
+{
+  "roadmap_id": "SUITE-09A",
+  "component": "collectigen.suite-manager",
+  "version": "0.8.0-alpha.1",
+  "source_commit": "8d305b4085c43306b7325e36fd7c3f76ae70067b",
+  "release_id": 449145668,
+  "portable_sha256": "a21c16807af3ad384133a47c040e811e7842be8ce2aabe21ca3818107b058ab1",
+  "updater_sha256": "80624509a66b4fc5ef4af17a61d9ddc426db2881d6232c0e24040ac495b56191",
+  "tested_members": {
+    "core/tag_default_acquisition.py": "ba45c8e6026e1183fc10cbcdc70a9a64bcaa7778d33e336816e81d2a2e23e184",
+    "core/component_acquisition.py": "8f9622ecafb2f3cf6f950006c4c5666409f81c9114ecf572c5918718d10b9342"
+  },
+  "scope": "Published Manager archive imports and stock inert signed Tag Database feed. Quota was exactly one synthetic payload.",
+  "results": [
+    "Original payload fetched once",
+    "Same-size damaged entry refused and retained",
+    "Fresh confirmation reached cache_bound before creating an attempt or fetching a second payload",
+    "Damaged bytes and cache directory entries stayed unchanged"
+  ],
+  "prior_retry_evidence": "docs/patches/SUITE-09A-published-manager-tag-cache-retry.json",
+  "working_copy_note": "An untracked checkout copy of the acquisition service differs from the signed owner. Test imports were pinned to the published package. Do not substitute or stage that copy.",
+  "native_launch_or_live_transfer": false,
+  "remaining": "Verify the installed Organizer and Tag Database damaged-cache refusal, explicit retry, quota and recovery on the current signed Manager in an authorized disposable environment.",
+  "selection": {
+    "TRN-01C1": "Active Organizer owner is running final gallery and archive checks.",
+    "SUITE-08C": "Normal-host producer composition has no admission.",
+    "SUITE-09A": "Retained damaged-byte quota was a separate untested branch on the current Tag Database path.",
+    "SUITE-06D2D2C3A": "Execution hold."
+  }
+}

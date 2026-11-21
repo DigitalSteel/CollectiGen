@@ -1,0 +1,29 @@
+--- a/qt_app/generation_dialog.py
++++ b/qt_app/generation_dialog.py
+@@ -3459,6 +3459,8 @@
+         self._run("probe", adapter.probe, done)
+ 
+     def bind_local_model(self) -> None:
++        if not self._require_generation_runtime():
++            return
+         if self._pending or self._execution_active() or self.adapter is None: return
+         name, path = self.local_model_name.text().strip(), Path(self.local_model_path.text().strip())
+         if not name or path.suffix.casefold() != ".safetensors":
+@@ -3469,6 +3471,8 @@
+         self._run("binding", lambda: adapter.bind_model(name, path, self.registry), self._bound)
+ 
+     def find_selected_model(self):
++        if not self._require_generation_runtime():
++            return
+         if self._pending or self._execution_active() or self.adapter is None:
+             self.status.setText("Check the local connection first, then find the selected main model.")
+             return
+@@ -3530,6 +3534,8 @@
+         self.prepared = None; self.connection_detail.setPlainText(_plain_json(binding)); self._refresh_from_plan("Exact local model is bound. Review its visible name and hash, then prepare.")
+ 
+     def prepare_request(self) -> None:
++        if not self._require_generation_runtime():
++            return
+         if self._pending or self._execution_active(): return
+         input_issue, _target = self._ordinary_input_issue()
+         if input_issue:

@@ -1,0 +1,46 @@
+{
+  "id": "SUITE-06D2D2C3A1F",
+  "status": "DONE_BOUNDED_READ_ONLY_DIAGNOSIS",
+  "base_commit": "fdd2354a",
+  "app_update": {
+    "installed_version": "26.1023.50603",
+    "installed_build": "22391",
+    "status": "up_to_date"
+  },
+  "evidence_pins": {
+    ".tmp/suite06-c3a1f-20261027/diagnose.py": "5fd09500c40ccaf59bf61a5e50954c3e7a64f8af70c1b2f2c5191f02a04d5365",
+    ".tmp/suite06-c3a1f-20261027/RESULT.json": "156b6c77c365f0c98255903d720d5bf0884ae2334626c6298ea75e76a5a02e7f",
+    ".tmp/suite06-c3a1f-20261027/path_api_probe.py": "a36b3ee769daf1dc3ac6f6ec98618a42addbee81e1b2da519c4f572f703e2d17",
+    ".tmp/suite06-c3a1f-20261027/isolated_cases.py": "06e887367f241814ec82352d34a0727a91c3cf8970e55f08b404beb2fd880e85",
+    ".tmp/suite06-c3a1f-20261027/ISOLATED_RESULT.json": "566ae285e5a2a49c604953f9b17080b50ccf016b2f62526bd6845adc0ddc3411",
+    "docs/NATIVE_PROFILE_PATH_DIAGNOSIS.md": "a336165e048a9e721566fa6b6002de6e296e31afc30808e0d71fcd9e25b1d717",
+    "docs/patches/SUITE-06D2D2C3A-native-trial.json": "040c9083d283d764384e5f4507e5380a037a40ec2cdac1a27e9cc1f2a564dfcb",
+    ".tmp/suite06-c3a-execution-admission-20261027/PREFLIGHT.json": "68fe24f7af033670b5b53a770a5ecc7d533be84bfd395c452686cc0c5e81c5a6",
+    ".tmp/suite06-c3a-execution-admission-20261027/owned_root_ready.py": "eff26312520f1e2d2ed7811293ac00d3489151c34916df5b5409635ad798d7ff",
+    ".tmp/suite06-c3a-execution-admission-20261027/TRIAL_READBACK.json": "6bcff620cba8fb5b6a0a255ee3e4f45f84c0549269f87ff9cfa18521e29b573f"
+  },
+  "confirmed_gap": "Bounded environment omits SystemDrive required by machine ProgramData REG_EXPAND_SZ. Fresh known-folder query reproduces relative literal result.",
+  "programdata_only_redirects_knownfolder": false,
+  "systemdrive_resolves_to": "C:/ProgramData",
+  "historical_writer_attributed": false,
+  "initial_sequential_case_limit": "One-process known-folder results persisted; retained, superseded for cross-case discrimination by four fresh processes",
+  "read_only_api_helpers": 4,
+  "host_files_unchanged": 655,
+  "branch_files_unchanged": 80,
+  "native_trial_launched": false,
+  "qt_imported": false,
+  "registry_changed": false,
+  "shared_cache_read": false,
+  "native_fixtures_changed": false,
+  "failed_fixture_accessed": false,
+  "product_source_changed": false,
+  "next": "SUITE-06D2D2C3A1G: Plan explicit SystemDrive/absolute-known-folder preflight and common-cache scope admission; no implementation or native retry in planning",
+  "verification": {
+    "probe_cases": "Four fresh project-Python Win32 API query helpers passed; no archived or Qt app execution",
+    "retained_inputs": "26 original trial pins matched;655 settled host and80 branch files matched before/after checks",
+    "diagnosis_pins": 10,
+    "roadmap": "F Done/G Plan ready, exactly one G coverage row; parent qualification remains open",
+    "documentation_audit": "Two documents passed; zero broken links/duplicate paragraphs",
+    "planner": "No application modules/visual scopes; JSON receipt unknown evidence. Exact API, pin/readback and documentation checks used; no full-suite or product UI claim."
+  }
+}

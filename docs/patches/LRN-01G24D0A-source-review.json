@@ -1,0 +1,186 @@
+{
+  "source_pins": {
+    "core/projection_rule_repair.py": "5af6d7d1a4c891c8414ebeffd5c00b5cdf5cc4e6107cc647f0d028251b368c0d",
+    "qt_app/automation_page.py": "2253a3b630f46c0323a44a2000fd790f46d845c70754b3d28e02fc3402a5dfbc",
+    "tests/test_projection_rule_repair.py": "9be0d4931c2fb5fc355114c0ed273d543f8fc3792bb99a82ba24ec277665c854",
+    "core/automation_repository.py": "dd3e0beb0d7c800dd2e36f33696f19f1ab67753a55705a2a4ee736a155ff6a3a",
+    "core/automation_rules.py": "07c1cb9cf1d8f92b75ba158de31cca584b3fad638ac77d8350c15413bfbcc67b",
+    "core/tag_database.py": "5873f6f97bdd015575f5ff973cd222914a10a83f89c9135ff35ea6938a3528bc",
+    "core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+    "core/operation_journal.py": "03c4869bbd1afb74032bdc9e014a5b2dda9a2f830fa65f425ce6b80d77017088",
+    "conftest.py": "7f50b385297e84f7c75189fa14f9cff87d1a0f7fa17c244e8a7b48c81cfb8b55",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "tools/qt_test_support.py": "fb75f6e78660356dfec06750fb30cbea44020c97b0988b58b850456669ee9b14",
+    ".tmp/lrn-full/repair-g24d0a/capture.py": "5828438931bca95c1bce2995637fee0dc829b7360a5b07d99fb61c333c820047"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G24D0A-integration.patch": "d76ae8cd40eddf9d9968553fc4848bb64602dfa03bf2ba3b07581b04264ec727"
+  },
+  "schema_version": 1,
+  "journey_id": "review-projection-rule-repair",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "review",
+      "capture_pins": {
+        ".tmp\\lrn-full\\repair-g24d0a\\visual01\\dark\\accept_review.png": "1e6d482658cf68fc0b0afd73e5b7e26f41fd2a5dbdde9351cd259367ff989ec1",
+        ".tmp\\lrn-full\\repair-g24d0a\\visual01\\light\\accept_review.png": "31d18b4c235204d20f5640a5cd639665cf88b2cb948b20e4c6338332f82fea60"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows Qt;1920x1080 logical screen,DPR2;dark/light;980x650 logical dialog",
+      "answers": {
+        "purpose": "Review which prerequisites would be removed from stored training rules.",
+        "terms": "Existing projection/template terminology lacks beginner explanation;D1 remains open.",
+        "next_action": "Repair Checked Rules is primary;Cancel exits without saving.",
+        "consequences": "Only checked rule definitions are changed;image facts remain outside scope.",
+        "progress": "Short generated operations only;slow storage remains untested.",
+        "completion": "Component assertions verify saved records and parent status;full visible saved-completion route is untested.",
+        "recovery": "Changed/unavailable authority says reload and review;completed Restore wording needs BUG-321 qualification.",
+        "primary_action": "Repair Checked Rules has a filled primary style.",
+        "action_placement": "Bottom action row remains reachable in980x650 logical dialog on1920x1080 screen.",
+        "action_label_outcome": "Verb and checked scope are explicit;error OK acknowledges refusal.",
+        "action_reason": "Before/after and supporting rule appear in selected detail.",
+        "secondary_distinction": "Cancel and Feedback are secondary.",
+        "keyboard_scaling": "Mouse controls exercised;full keyboard/accessibility/scaling remains untested.",
+        "visual_clutter": "Large empty table area and dense proof wording retain D1 disposition;error surfaces are concise/readable."
+      },
+      "first_run_semantics": "No earlier repair is implied;proof is advisory until explicit parent save.",
+      "verdict": "partial",
+      "confusions": [
+        "D1 beginner terminology/blank table and BUG-321 restore wording remain open"
+      ]
+    },
+    {
+      "name": "stale_error",
+      "capture_pins": {
+        ".tmp\\lrn-full\\repair-g24d0a\\visual01\\dark\\stale_error.png": "cb4eae8b54841ab0ce6c879d6a54bdbae55ecbe4ea9966b8c0847ed4c09cd1f7",
+        ".tmp\\lrn-full\\repair-g24d0a\\visual01\\light\\stale_error.png": "b4b7243e568d317b1ca5a7084b93646beaa2a36fc29c41a667e1fd7258f3ce31"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows Qt;1920x1080 logical screen,DPR2;dark/light;980x650 logical dialog",
+      "answers": {
+        "purpose": "Review which prerequisites would be removed from stored training rules.",
+        "terms": "Existing projection/template terminology lacks beginner explanation;D1 remains open.",
+        "next_action": "Repair Checked Rules is primary;Cancel exits without saving.",
+        "consequences": "Only checked rule definitions are changed;image facts remain outside scope.",
+        "progress": "Short generated operations only;slow storage remains untested.",
+        "completion": "Component assertions verify saved records and parent status;full visible saved-completion route is untested.",
+        "recovery": "Changed/unavailable authority says reload and review;completed Restore wording needs BUG-321 qualification.",
+        "primary_action": "Repair Checked Rules has a filled primary style.",
+        "action_placement": "Bottom action row remains reachable in980x650 logical dialog on1920x1080 screen.",
+        "action_label_outcome": "Verb and checked scope are explicit;error OK acknowledges refusal.",
+        "action_reason": "Before/after and supporting rule appear in selected detail.",
+        "secondary_distinction": "Cancel and Feedback are secondary.",
+        "keyboard_scaling": "Mouse controls exercised;full keyboard/accessibility/scaling remains untested.",
+        "visual_clutter": "Large empty table area and dense proof wording retain D1 disposition;error surfaces are concise/readable."
+      },
+      "first_run_semantics": "No earlier repair is implied;proof is advisory until explicit parent save.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "invalid_error",
+      "capture_pins": {
+        ".tmp\\lrn-full\\repair-g24d0a\\visual01\\dark\\invalid_review_error.png": "e5bf0336584b630918448c828af5387b69292d89c80d5cfd7df55109413d31f1",
+        ".tmp\\lrn-full\\repair-g24d0a\\visual01\\light\\invalid_review_error.png": "4b4610b14d5f992197a03fcf56cef3ce2068a1b3372c29a20d24feda78ecc411"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows Qt;1920x1080 logical screen,DPR2;dark/light;980x650 logical dialog",
+      "answers": {
+        "purpose": "Review which prerequisites would be removed from stored training rules.",
+        "terms": "Existing projection/template terminology lacks beginner explanation;D1 remains open.",
+        "next_action": "Repair Checked Rules is primary;Cancel exits without saving.",
+        "consequences": "Only checked rule definitions are changed;image facts remain outside scope.",
+        "progress": "Short generated operations only;slow storage remains untested.",
+        "completion": "Component assertions verify saved records and parent status;full visible saved-completion route is untested.",
+        "recovery": "Changed/unavailable authority says reload and review;completed Restore wording needs BUG-321 qualification.",
+        "primary_action": "Repair Checked Rules has a filled primary style.",
+        "action_placement": "Bottom action row remains reachable in980x650 logical dialog on1920x1080 screen.",
+        "action_label_outcome": "Verb and checked scope are explicit;error OK acknowledges refusal.",
+        "action_reason": "Before/after and supporting rule appear in selected detail.",
+        "secondary_distinction": "Cancel and Feedback are secondary.",
+        "keyboard_scaling": "Mouse controls exercised;full keyboard/accessibility/scaling remains untested.",
+        "visual_clutter": "Large empty table area and dense proof wording retain D1 disposition;error surfaces are concise/readable."
+      },
+      "first_run_semantics": "No earlier repair is implied;proof is advisory until explicit parent save.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Short generated source component only;potentially slow synchronous reads/saves remain unqualified rather than called responsive.",
+  "untested_states": [
+    "Full real-entry/saved-completion journey",
+    "Slow storage responsiveness/cancellation",
+    "Full keyboard/scaling/independent novice",
+    "Native/package/host admission",
+    "Interrupted repair/undo recovery BUG-321"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source review",
+    "finding": "Accept BUG-322 source correction only:69 focused cases,8 parent component scenarios and10 inspected captures. Full UI journey remains incomplete;do not relabel component execution as native or novice acceptance.",
+    "report_pins": {
+      ".tmp\\lrn-full\\repair-g24d0a\\source-recovery.json": "5e1c4904b94ccf5c702e888c5aafad54d6c5577e57cb56fefdc9ccb65bdbd9de"
+    },
+    "reviewed_pins_sha256": "e2fe1a1ae9f45099f43d3e4d0c2c270e6c139ec166c7a866e88729eb934bf565"
+  },
+  "execution_pins": {
+    ".tmp\\lrn-full\\repair-g24d0a\\execution.json": "cdf6723ba417e516efbd06bf98a41fce1e259cb6d9365e72eb7acbb100aeebbc"
+  },
+  "component_results": {
+    "focused": {
+      ".tmp\\lrn-full\\repair-g24d0a\\focused.xml": "ee9967c1cbc7bece0cf6d61b12f7127612621983f8c9ef06e5259bc48b5b85b4"
+    },
+    "visual": {
+      ".tmp\\lrn-full\\repair-g24d0a\\visual01\\RESULT.json": "7e123061eebcaef9f2bb60b2bf16a75d2984cf73fea6c22dc5a4ca8ff8abbffa"
+    },
+    "retained_failed_runs": [
+      ".tmp/lrn-full/repair-g24d0a-pytest-2.txt",
+      ".tmp\\lrn-full\\repair-g24d0a\\affected.txt",
+      ".tmp\\lrn-full\\repair-g24d0a\\ownership-diagnostic.xml"
+    ]
+  },
+  "self_review": "All direct writable apply callers now require original review;no new storage/schema/framework;proof-only disk and loaded-memory drift fail before mutation;per-store guard remains at save. No atomic concurrent/native claim.",
+  "limitations": "Primary sources pinned,not complete transitive runtime closure. Dirty reference dependencies remain. Shared export/deploy/push/CI gates remain;no app-version checkpoint.",
+  "validation_results": {
+    "documentation_audit": "passed",
+    "journey_manifest": "passed;new journey partial",
+    "required_review": "incomplete as declared:existing guidance confusion and untested states remain",
+    "navigation": {
+      "global_errors": 680,
+      "baseline_errors": 680,
+      "identical_errors": true,
+      "owned_targets": [
+        "core/projection_rule_repair.py::ProjectionRuleRepairReview",
+        "core/projection_rule_repair.py::ProjectionRuleRepairService.review",
+        "core/projection_rule_repair.py::ProjectionRuleRepairService.apply",
+        "qt_app/automation_page.py::AutomationPage.review_projection_rule_repairs"
+      ],
+      "status": "owned addition valid;global dirty/untracked map remains unqualified"
+    },
+    "backlog_status": "pre-existing BUG-317 unknown status reproduced against untouched HEAD backlog;no new status error",
+    "source_and_G16_pins": "unchanged after tests/review",
+    "scope": "Do not claim global map/backlog gate or full UI acceptance passed"
+  }
+}

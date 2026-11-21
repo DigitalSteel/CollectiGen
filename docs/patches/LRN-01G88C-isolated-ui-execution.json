@@ -1,0 +1,32 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "35d6854264a1e7c3043a0cceff9d01515dc747ea560396dbc26e6168fc1808c1",
+  "runner": ".tmp/lrn-g88c-isolated/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/dark/00_discovered.png": "3c12a2ece2875972b4d5b8d3af0d6bea9bcd40ffd642acdb375e61fba786ef2b",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/dark/01_reviewed_subset.png": "4160fc61fc082539b955fdef5976d48b44d636f672042db429cce5a381bead3c",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/dark/02_confirmation.png": "ca18b732a36f62ab93e5383c5d002ee6e3cf569f84b7954cda552b0aceb3109b",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/dark/04_saved_reopen.png": "c488825f2303dc142979a32cbbbc3518bf7ec414b31be47a846785222d3f2ea9",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/light/00_discovered.png": "ead991de1a9a56b1ae98d941f18d944453e0ad234368795b67231b6e60f75aee",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/light/01_reviewed_subset.png": "0d70ce92438f04bcfc522a879df736bc5275aa42f60c600d0d0c86e027b9c49d",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/light/02_confirmation.png": "6f2468d687d31da9617235fbcba82e086b281ca2f1045c31a34ed49e49c69562",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/light/04_saved_reopen.png": "8d619738ee6d4ff4e7cd632e637e56f776744825eb7a6715a5ce7393c9724acd"
+  },
+  "result_pins": {
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051658Z/junit.xml": "c0c3ef8f3d0205e786d22ec78d59383a84f584948c700d45dc5ea8d8d51c0c5e",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051722Z/junit.xml": "71e1aeea8dbdbb280e6603d9bf8ab2954c76bb06779b6483feeb76154e302ffc",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051803Z/junit.xml": "c8259b8c20e59a5316e371a818aeddfc30e6265831781bfa6c88e80634b45129",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/junit.xml": "556a93f5e11cb35aa101239c417308bc1bcb59a31c655fb6e7bb2580984a98e4"
+  },
+  "tests": [
+    "tests/test_learning_promotion_isolated_workflow.py::test_visible_real_promotion_backup_and_saved_reopen"
+  ],
+  "runs": [
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051658Z",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051722Z",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051803Z",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z"
+  ],
+  "reuse": "Prior A/B/C1/C2 unchanged; latest seven distinct verdicts retained; passing refusal/core cases not rerun after localized fixes."
+}

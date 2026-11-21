@@ -1,0 +1,107 @@
+--- a/suite_core/discovery/manager_runtime_detached_admission.py
++++ b/suite_core/discovery/manager_runtime_detached_admission.py
+@@ -24,6 +24,20 @@
+ MANAGER_MAX_ARCHIVE = 96 * 1024 * 1024
+ MANAGER_MAX_PAYLOAD_MEMBERS = 1280
+ MANAGER_MAX_PROOF_BYTES = 256 * 1024
++
++
++def read_manager_inventory_proof(spec):
++    """Read only the pinned proof bytes, including after retained-file readback."""
++    size = spec["size"]
++    require(type(size) is int and 0 < size <= MANAGER_MAX_PROOF_BYTES, "manager_inventory_size")
++    path = Path(spec["path"])
++    guard(path)
++    require(path.is_file() and path.stat().st_size == size, "changed_manager_inventory_size")
++    with path.open("rb") as stream:
++        raw = stream.read(size + 1)
++    require(len(raw) == size and sha256(raw).hexdigest() == spec["sha256"],
++            "changed_manager_inventory_pin")
++    return raw
+ 
+ 
+ def manager_inventory_json(raw):
+--- a/core/manager_update_host.py
++++ b/core/manager_update_host.py
+@@ -18,7 +18,7 @@
+ from core.manager_stock_hook_provider import WindowsStockHookProvider
+ from core.manager_stock_apply import readback
+ from suite_core.discovery.component_staging import guard, require, MAX_METADATA_BYTES
+-from suite_core.discovery.manager_runtime_detached_admission import MANAGER_MAX_PROOF_BYTES, manager_inventory_json, MANAGER_MAX_ARCHIVE
++from suite_core.discovery.manager_runtime_detached_admission import manager_inventory_json, read_manager_inventory_proof, MANAGER_MAX_ARCHIVE
+ from suite_core.discovery.component_release_signature import verify_component_release, verify_component_artifact, _json
+ from suite_core.discovery.manager_runtime_detached_admission import MANAGER, PROFILE, produce_detached_inventory
+ 
+@@ -227,7 +227,9 @@
+     def _verify_release(self, release):
+         files=release['files']
+         def raw(name):
+-            require(files[name]['size']<=(MANAGER_MAX_PROOF_BYTES if name=='proof' else MAX_METADATA_BYTES),'compiled_release_metadata_bounds')
++            if name == 'proof':
++                return read_manager_inventory_proof(files[name])
++            require(files[name]['size']<=MAX_METADATA_BYTES,'compiled_release_metadata_bounds')
+             readback(files[name]['path'],files[name]['size'],files[name]['sha256'])
+             return Path(files[name]['path']).read_bytes()
+         manifest,signature,trust,proof=(raw(name) for name in ('manifest','signature','trust','proof'))
+@@ -282,7 +284,7 @@
+         self._verify_release(prior_release)
+         require(prior_release['version']==host.service.current_version,'compiled_current_prior_version_changed')
+         current=owner.root/'Apps/Manager/current';updater=owner.root/'Apps/Manager/Update.exe'
+-        prior_proof=Path(prior_release['files']['proof']['path']).read_bytes()
++        prior_proof=read_manager_inventory_proof(prior_release['files']['proof'])
+         for row in manager_inventory_json(prior_proof)['files']:
+             path=current/row['path'];guard(path)
+             require(observe(path)==dict(exists=True,size=row['size_bytes'],sha256=row['sha256']),
+--- a/core/manager_stock_hook_provider.py
++++ b/core/manager_stock_hook_provider.py
+@@ -281,12 +281,14 @@
+         from pathlib import Path
+         from suite_core.discovery.component_release_signature import verify_component_release, verify_component_artifact, _json
+         from suite_core.discovery.component_staging import MAX_METADATA_BYTES
+-        from suite_core.discovery.manager_runtime_detached_admission import MANAGER_MAX_PROOF_BYTES, manager_inventory_json
++        from suite_core.discovery.manager_runtime_detached_admission import manager_inventory_json, read_manager_inventory_proof
+         from suite_core.discovery.manager_runtime_detached_admission import MANAGER, PROFILE, produce_detached_inventory
+         self.recovery.retained_context(journal)
+         prior = journal['binding']['prior'];files = prior['files']
+         def read(name):
+-            if files[name]['size'] > (MANAGER_MAX_PROOF_BYTES if name=='proof' else MAX_METADATA_BYTES):raise LaunchHold('prior_metadata_bounds')
++            if name == 'proof':
++                return read_manager_inventory_proof(files[name])
++            if files[name]['size'] > MAX_METADATA_BYTES:raise LaunchHold('prior_metadata_bounds')
+             return Path(files[name]['path']).read_bytes()
+         manifest,signature,trust,proof = (read(name) for name in ('manifest','signature','trust','proof'))
+         if (sha256(trust).hexdigest() != self.request.trust_sha256
+--- a/core/manager_successor_admission.py
++++ b/core/manager_successor_admission.py
+@@ -10,7 +10,7 @@
+ from core.manager_launch_owner import DeploymentOwner, LaunchHold
+ from core.manager_self_update_recovery import ManagerRecovery, digest, observe
+ from suite_core.discovery.component_staging import guard, require, MAX_METADATA_BYTES
+-from suite_core.discovery.manager_runtime_detached_admission import MANAGER_MAX_PROOF_BYTES, manager_inventory_json
++from suite_core.discovery.manager_runtime_detached_admission import manager_inventory_json, read_manager_inventory_proof
+ from suite_core.discovery.component_release_signature import (
+     verify_component_release, verify_component_artifact, _json,
+ )
+@@ -86,8 +86,10 @@
+     release = journal['binding'][release_side]
+     files = release['files']
+     def read(name):
++        if name == 'proof':
++            return read_manager_inventory_proof(files[name])
+         spec = files[name]
+-        require(spec['size'] <= (MANAGER_MAX_PROOF_BYTES if name=='proof' else MAX_METADATA_BYTES), 'successor_metadata_bounds')
++        require(spec['size'] <= MAX_METADATA_BYTES, 'successor_metadata_bounds')
+         return Path(spec['path']).read_bytes()
+     manifest, signature, trust, proof = (read(name) for name in ('manifest', 'signature', 'trust', 'proof'))
+     if release_side == 'target':
+@@ -220,7 +222,9 @@
+         and digest(checked['binding'])==value['binding_sha256'],'ordinary_successor_terminal_required')
+     files=release['files']
+     def read(name):
+-        require(files[name]['size']<=(MANAGER_MAX_PROOF_BYTES if name=='proof' else MAX_METADATA_BYTES),'ordinary_successor_metadata_bounds')
++        if name == 'proof':
++            return read_manager_inventory_proof(files[name])
++        require(files[name]['size']<=MAX_METADATA_BYTES,'ordinary_successor_metadata_bounds')
+         return Path(files[name]['path']).read_bytes()
+     manifest,signature,trust,proof = (read(name) for name in ('manifest','signature','trust','proof'))
+     require(sha256(trust).hexdigest()==expected_trust_sha256,'ordinary_successor_release_trust_changed')

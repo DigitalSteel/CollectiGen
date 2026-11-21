@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G44A",
+  "base": "64e147fd919cafc40cf5ac99343de5322eb956c7",
+  "level": "actual_constructor_generated_no_IO_owner_boundary_evaluation",
+  "frozen_before_execution": {
+    "base": "64e147fd919cafc40cf5ac99343de5322eb956c7",
+    "source_pins": {
+      "qt_app/duplicate_preflight_dialog.py": "258dc4589a1f29a0c4c145e2a7a08ce76a8a80912d5fcd3d6ec151b1316c7e18",
+      "qt_app/duplicate_finder_dialog.py": "1f06a58e5b177dc9bf7788cfa1e0a969fd74c058690679e6d26ef7b5461f214e",
+      "qt_app/ingest_page.py": "733cb70dfb4a8cce26aa653ace00f6736d144631d3168670af05dac4ce597441",
+      "qt_app/preparation_controls.py": "53b2e96dbde1ea9009de16b08e1bc73ff5674671deed00de823126a9cae7b210",
+      "core/duplicate_preflight.py": "a513f7e1aefc2b8ec96117d1ae56f7b5b44882579ee30173a8f18f7bea6d9dcb",
+      "core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+      "core/duplicate_recycle_batch.py": "85edcc1e1dcbeac376f8f42b19590cfcd2ece2e9de820103f486fc306a0128bb",
+      "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+      "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+      "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+      "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+      "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+      "tests/test_duplicate_review_write_custody_ui.py": "9da6033edb6143b4f3312746103ec4687efb8d7b1f970d2bce3427f4a11fe413",
+      "tests/test_learning_duplicate_review_ui.py": "723cf20f4c270a5a6a66efd7bfe0888101d9c4f3d13f1ea5f491e073829843ef",
+      "tests/test_duplicate_preflight_ui.py": "40dee5b777d35f67cbe34d5e0eb27a1a3878d565ca880ff22a800b70115c4a1f",
+      "docs/LEARNING_DUPLICATE_REVIEW_GUIDANCE.md": "6a697793f8f4a8bef3eed0b630741663807621eb52584e3be579b47c602da2ea"
+    },
+    "phase": "G44 Plan plusG44A bounded Evaluate;no application-code change",
+    "scope": "One actual preflight constructor with generated context;only its scheduled automatic start callback suppressed. Actual current nested review constructor/stock jobs use no-IO generated held adapters. Programmatic outer reject is the inspected Ingest shutdown path,not ordinary modal keyboard route.",
+    "criteria": "Compare outer finished/closed/owner reference and nested visibility/task observer/known receipt before and after held callback return. Mark and recycle accepted writes plus read-only cancellation and refused reading controls. Always release once and physically drain original manager.",
+    "reuse": "Stock dialogs/QTimer/coordinator/task/current custody fixtures;no custom worker/writer,profile/gallery scan or canonical data mutation.",
+    "correction_if_reproduced": "G44A1 freezes parent honoring child refusal before any owner/timer/result cleanup;preserve read-only detach and eventual result/retry. G44A2 inspects original Ingest busy/shutdown visibility,dirty ownership/exact connected evidence separately;no global/native/Root trial. G44B guidance follows source correction disposition.",
+    "exclusions": "C3A/retained fixtures/Local Only/actual reset/image/history/recycle/scan,Root/Reader/native/global shutdown/package/export/push;dirty Ingest source reference-only.",
+    "routing": "single primary;bounded stock-path diagnostic,no delegation"
+  },
+  "source_pins": {
+    "qt_app/duplicate_preflight_dialog.py": "258dc4589a1f29a0c4c145e2a7a08ce76a8a80912d5fcd3d6ec151b1316c7e18",
+    "qt_app/duplicate_finder_dialog.py": "1f06a58e5b177dc9bf7788cfa1e0a969fd74c058690679e6d26ef7b5461f214e",
+    "qt_app/ingest_page.py": "733cb70dfb4a8cce26aa653ace00f6736d144631d3168670af05dac4ce597441",
+    "qt_app/preparation_controls.py": "53b2e96dbde1ea9009de16b08e1bc73ff5674671deed00de823126a9cae7b210",
+    "core/duplicate_preflight.py": "a513f7e1aefc2b8ec96117d1ae56f7b5b44882579ee30173a8f18f7bea6d9dcb",
+    "core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+    "core/duplicate_recycle_batch.py": "85edcc1e1dcbeac376f8f42b19590cfcd2ece2e9de820103f486fc306a0128bb",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "tests/test_duplicate_review_write_custody_ui.py": "9da6033edb6143b4f3312746103ec4687efb8d7b1f970d2bce3427f4a11fe413",
+    "tests/test_learning_duplicate_review_ui.py": "723cf20f4c270a5a6a66efd7bfe0888101d9c4f3d13f1ea5f491e073829843ef",
+    "tests/test_duplicate_preflight_ui.py": "40dee5b777d35f67cbe34d5e0eb27a1a3878d565ca880ff22a800b70115c4a1f",
+    "docs/LEARNING_DUPLICATE_REVIEW_GUIDANCE.md": "6a697793f8f4a8bef3eed0b630741663807621eb52584e3be579b47c602da2ea"
+  },
+  "evaluation_test_pin": {
+    ".tmp/lrn-full/g44a/test_outer_boundary.py": "944ceea72c276a13ca9a05e5205f14399782526c6702f4754528d308d9fbfb6e"
+  },
+  "retained_runs": {
+    ".tmp/lrn-full/g44a/evaluation-01.log": "27f47101b1d13789d4cca787468f4d23ad3a9f147216b508d9d0c5d5cfe329f2",
+    ".tmp/lrn-full/g44a/evaluation-01.xml": "037977e34d0992b26724ab0c0efe04545993cd706ecc43bf99d20a4e9f69e29c",
+    ".tmp/lrn-full/g44a/evaluation-02.log": "96293146aea07b88f846138cbaeb18a7178741f677a563e97993018aaa871917",
+    ".tmp/lrn-full/g44a/evaluation-02.xml": "173b7a94948737041d8d42845754a7698136faaed76db0053ba8ef30cbe81039",
+    ".tmp/lrn-full/g44a/evaluation-03.log": "37199dcde082212e26e83e6c77d181062b1d58a66ed0c648661f5dc87162f389",
+    ".tmp/lrn-full/g44a/evaluation-03.xml": "7cbd680f9cf4a0b1e56d302875c712c875ac38aa5806f78d833784354ca34390",
+    ".tmp/lrn-full/g44a/frozen.json": "8b7b947c350f71dc4e98d795cb8f9f4dd560d97622fafab25241309c289fa33b"
+  },
+  "observations": {
+    "mark": {
+      "case": "mark",
+      "before": {
+        "outer_visible": true,
+        "outer_closed": false,
+        "freshness_active": true,
+        "owner_retained": true,
+        "child_visible": true,
+        "write_retained": true,
+        "callable_returned": false
+      },
+      "after_reject_before_release": {
+        "outer_finished": [
+          0
+        ],
+        "outer_closed": true,
+        "freshness_active": false,
+        "owner_retained": false,
+        "outer_visible": false,
+        "child_visible": true,
+        "child_finished": [],
+        "observer": "8b475338ad234f2b9badc0dbee8e1095",
+        "task_cancelled": false,
+        "callable_returned": false
+      },
+      "after_release": {
+        "effects": [
+          "mark"
+        ],
+        "saved_count": 1,
+        "changed": [],
+        "child_visible": true,
+        "known_status": "Reviewed distinct decision saved; no file or Image Knowledge changed.",
+        "manager_drained": true,
+        "outer_finished_count": 1
+      },
+      "result": "undesirable outer completion reproduced",
+      "limits": "One actual preflight constructor with generated context;only its scheduled automatic start callback suppressed. Actual current nested review constructor/stock jobs use no-IO generated held adapters. Programmatic outer reject is the inspected Ingest shutdown path,not ordinary modal keyboard route."
+    },
+    "recycle": {
+      "case": "recycle",
+      "before": {
+        "outer_visible": true,
+        "outer_closed": false,
+        "freshness_active": true,
+        "owner_retained": true,
+        "child_visible": true,
+        "write_retained": true,
+        "callable_returned": false
+      },
+      "after_reject_before_release": {
+        "outer_finished": [
+          0
+        ],
+        "outer_closed": true,
+        "freshness_active": false,
+        "owner_retained": false,
+        "outer_visible": false,
+        "child_visible": true,
+        "child_finished": [],
+        "observer": "0e0ccc1c6bc14b45ad3d04892538d56f",
+        "task_cancelled": false,
+        "callable_returned": false
+      },
+      "after_release": {
+        "effects": [
+          "recycle"
+        ],
+        "saved_count": 0,
+        "changed": [
+          [
+            "generated-second.png"
+          ]
+        ],
+        "child_visible": true,
+        "known_status": "Confirmed moved: 1 • Unconfirmed: 0 • Not attempted: 0",
+        "manager_drained": true,
+        "outer_finished_count": 1
+      },
+      "result": "undesirable outer completion reproduced",
+      "limits": "One actual preflight constructor with generated context;only its scheduled automatic start callback suppressed. Actual current nested review constructor/stock jobs use no-IO generated held adapters. Programmatic outer reject is the inspected Ingest shutdown path,not ordinary modal keyboard route."
+    },
+    "readonly": {
+      "case": "readonly",
+      "before": {
+        "outer_visible": true,
+        "outer_closed": false,
+        "freshness_active": true,
+        "owner_retained": true,
+        "child_visible": true,
+        "write_retained": false,
+        "callable_returned": false
+      },
+      "after_reject_before_release": {
+        "outer_finished": [
+          0
+        ],
+        "outer_closed": true,
+        "freshness_active": false,
+        "owner_retained": false,
+        "outer_visible": false,
+        "child_visible": false,
+        "child_finished": [
+          0
+        ],
+        "observer": "",
+        "task_cancelled": true,
+        "callable_returned": false
+      },
+      "after_release": {
+        "effects": [
+          "readonly"
+        ],
+        "saved_count": 0,
+        "changed": [],
+        "child_visible": false,
+        "known_status": "Stopped observing this read-only duplicate search or preview. Completed fingerprints remain available; background cleanup may still be finishing.",
+        "manager_drained": true,
+        "outer_finished_count": 1
+      },
+      "result": "read-only detach control reproduced",
+      "limits": "One actual preflight constructor with generated context;only its scheduled automatic start callback suppressed. Actual current nested review constructor/stock jobs use no-IO generated held adapters. Programmatic outer reject is the inspected Ingest shutdown path,not ordinary modal keyboard route."
+    },
+    "reading": {
+      "case": "reading",
+      "before": {
+        "outer_visible": true,
+        "outer_closed": false,
+        "freshness_active": true,
+        "owner_retained": true,
+        "child_visible": true,
+        "write_retained": false,
+        "callable_returned": false
+      },
+      "after_reject_before_release": {
+        "outer_finished": [],
+        "outer_closed": true,
+        "freshness_active": false,
+        "owner_retained": false,
+        "outer_visible": true,
+        "child_visible": true,
+        "child_finished": [],
+        "observer": null,
+        "task_cancelled": null,
+        "callable_returned": false
+      },
+      "after_release": {
+        "effects": [],
+        "saved_count": 0,
+        "changed": [],
+        "child_visible": true,
+        "known_status": "Ready to search.",
+        "manager_drained": true,
+        "outer_finished_count": 0
+      },
+      "result": "premature lifecycle mutation before base reading refusal",
+      "limits": "One actual preflight constructor with generated context;only its scheduled automatic start callback suppressed. Actual current nested review constructor/stock jobs use no-IO generated held adapters. Programmatic outer reject is the inspected Ingest shutdown path,not ordinary modal keyboard route."
+    }
+  },
+  "disposition": "BUG-330:outer preflight result/owner lifecycle proceeds before nested accepted write returns;reading base refusal occurs after outer lifecycle mutation. Inner write observer/result survives this bounded test;no receipt-loss/data-loss claim. G44A1 parent correction before G44B guidance;original Ingest busy/shutdown composition is separate G44A2 admission/evidence.",
+  "cleanup": "All same held jobs released once and physically drained;all generated dialogs closed. Automatic scan kickoff suppressed only;no actual images/services/profile/native/root or global shutdown executed.",
+  "failures": "Initial3 diagnostic cases passed;reading assertion expected outer finished but base done correctly refused it after premature lifecycle mutation. Inspect base and refine exact expected observation;one reading case passes;final4case run passes. All run logs/XML retained;these tests intentionally assert defects,not product acceptance.",
+  "limits": "One actual preflight constructor with generated context;only its scheduled automatic start callback suppressed. Actual current nested review constructor/stock jobs use no-IO generated held adapters. Programmatic outer reject is the inspected Ingest shutdown path,not ordinary modal keyboard route. No actual Ingest constructor/request_background_shutdown or modal review.exec/caller deleteLater execution. Qt child remains visible and known inner receipts return;caller destruction after premature outer completion is source risk,not a reproduced crash."
+}

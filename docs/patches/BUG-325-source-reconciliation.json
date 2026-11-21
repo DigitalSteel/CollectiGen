@@ -1,0 +1,75 @@
+{
+  "owner": "BUG-325 / UI-06",
+  "base": "0d87976a8bb27c70a444b8130dfb21970f01c5e6",
+  "status": "Read-only source reconciliation complete; indicator implementation blocked on exact source-only ownership handoff",
+  "clean_theme_sha256": "2e9a30649dddf6d7ad9b04215bfc51b16413144869da88ae8e1854967404499f",
+  "working_theme_sha256": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+  "working_delta": {
+    "added_lines": 1,
+    "removed_lines": 0,
+    "rule": "QPushButton[activeFilter=\"true\"] {{ border-color:palette(highlight); font-weight:650; }}",
+    "scope": "Unrelated activeFilter button rule; reference-only, not adopted",
+    "line_endings": {
+      "head": "LF",
+      "working": "CRLF",
+      "normalized_content_delta": "one added activeFilter rule",
+      "bytes_normalized": false
+    }
+  },
+  "retained_review": "docs/patches/LRN-01G25B1-source-review.json",
+  "retained_review_sha256": "58472fee8c8c27f87316b3f6e570ee46c880c513855a0d9b2165cbf40f70998c",
+  "authority_origin": [
+    "docs/BUG_BACKLOG.md:BUG-325 owner requires other-owner reconciliation",
+    "docs/LEARNING_COMPONENT_MANAGEMENT_PLAN.json: BUG-325 unresolved shared-theme owner;not safe takeover",
+    "User heartbeat: unresolved owner hold is not released by idle status"
+  ],
+  "selection_record": [
+    {
+      "candidate": "BUG-325 / UI-06",
+      "state": "Selected read-only source/ownership reconciliation completed",
+      "blocker": "Backlog explicitly retains other-owner shared-theme hold; previous source-only handoffs covered six producer groups, not shared theme. Idle/notLoaded chat is not source release."
+    },
+    {
+      "candidate": "BUG-295 / UI-06 / DATA-01",
+      "state": "Critical cross-store Save is contained; remaining conversion held",
+      "blocker": "Exact production pair/native admission and durable recovery proof; source-only synthetic passing checks cannot enable conversion."
+    },
+    {
+      "candidate": "BUG-298 / UX-01 / QA-02",
+      "state": "Retained native ordered-process issue",
+      "blocker": "Cause not proved and ordinary navigation not reproduced; no unchanged native trial/retest authority inferred."
+    },
+    {
+      "candidate": "LRN-01G86C1 / F01-F16",
+      "state": "Current bounded source work qualified",
+      "blocker": "Remaining whole-shell/native/DPI/AT/independent novice acceptance is not another source-test gap."
+    },
+    {
+      "candidate": "FLOW-01B1S",
+      "state": "Source candidate recovered and held",
+      "blocker": "Recorded Refresh Libraries native fault before typed action lacks discriminating native evidence; do not reapply/retry unchanged candidate."
+    },
+    {
+      "candidate": "LRN-01G31 / G66B2S / G83C / G88C / G89C",
+      "state": "Source children reconciled; actual gates remain",
+      "blocker": "Original host/physical-retirement/native-lock/admission/artifact/privacy/export/recovery evidence is still item-specific; no clean runtime/deployment target inferred."
+    },
+    {
+      "candidate": "SUITE-06D2D2C3A",
+      "state": "Explicitly blocked",
+      "blocker": "User prohibits more probes/Root/Reader trials or retained fixture activity. No new planning child."
+    }
+  ],
+  "requested_handoff": "docs/SHARED_INDICATOR_OWNERSHIP.md",
+  "app_update": {
+    "status": "up_to_date",
+    "version": "26.1027.30824",
+    "build": "22943"
+  },
+  "new_app_tests": 0,
+  "new_captures": 0,
+  "theme_edited": false,
+  "publication": "No deployment/export/push/CI",
+  "C3A": "Blocked; fixtures untouched",
+  "working_matches_retained_archive_reference": true
+}

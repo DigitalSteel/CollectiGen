@@ -1,0 +1,109 @@
+{
+  "owner": "QA-03C",
+  "bug": "BUG-334",
+  "status": "Evaluate complete",
+  "plan": {
+    "owner": "QA-03C",
+    "bug": "BUG-334",
+    "start_head": "5a7d73460e469a86762f473c263f24e988d7485b",
+    "owned_paths": [
+      "tools/roadmap_slice.py",
+      "tools/documentation_archival.py",
+      "tests/test_roadmap_slice.py",
+      "tests/test_documentation_archival.py",
+      "docs/DOCUMENTATION_ARCHIVAL.md",
+      "docs/ROADMAP.md",
+      "docs/BUG_BACKLOG.md",
+      "CHANGELOG.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/QA-03C-hierarchical-roadmap-ids.json"
+    ],
+    "boundary": "Canonical nonempty uppercase/alphanumeric hyphen segments for roadmap lookup and existing archive ID validation/reference custody;no new ID or history rewriting",
+    "baseline": {
+      "existing_id": "LRN-01G48B-F1",
+      "source_line": 19566,
+      "block_sha256": "9fac6ae423b3ddec3f74365df5521a78c1230c296b7271911bc20a3b809edba9",
+      "manifest_sha256": "56c9bf947359eff626cd2ae8ea2df27f43a6da2d9855b3bee318d999cbee8796"
+    },
+    "frozen_checks": [
+      "Synthetic exact parent/child retrieval;missing child does not fall back;duplicate child rejected",
+      "Hierarchical archive plan/apply/readback/rollback and malformed segment rejection on synthetic documents only",
+      "Original all-markers check and affected archive regression module",
+      "Real existing child CLI exact text identity and no neighboring child;actual archive manifest unchanged",
+      "Owned document/backlog/inverse/delivery-join/diff checks and postcommit readback"
+    ],
+    "routing": "single coordinator;no agent",
+    "reuse": "Existing archive grammar constants,roadmap parser,archive transaction/hash validation;no new archive or updater mechanism",
+    "selection": "Critical BUG295 contained/held;BUG298/294 lacks native discriminator;SUITE08C explicit relay and SUITE10B immutable source/actor holds unchanged. QA03C is first ready independent reproduced maintainer bug. Other benchmark chat completed;no model/GPU/process work.",
+    "delivery": "Private maintainer source;tools absent from public source allowlist;no product/component/binary/version/export/release",
+    "app_update": "26.1029.61003 build24614 up_to_date",
+    "recovery": "Exact owned source/test/docs preimages retained;actual history index pinned and untouched",
+    "product_fit": "Make existing canonical outcomes addressable without losing IDs,criteria,evidence or exact archive recovery."
+  },
+  "source_pins": {
+    "tools/roadmap_slice.py": "8c7c59caef04f7e3db6322ac2c591b527cdae13e3328496143c43285b9dc52f9",
+    "tools/documentation_archival.py": "da0a9934d480421eb21a8b3ef58ebbe9d03bbb67295f9c8c29358322bb0b751f",
+    "tests/test_roadmap_slice.py": "3e7cbfb44fe2f64f9da022d2d4c442f7246248704268e2cb5d304c467250fda5",
+    "tests/test_documentation_archival.py": "3e191a24065872146fee394fda7eda90f5d48e9478cef35002e9662e18040769",
+    "docs/DOCUMENTATION_ARCHIVAL.md": "8cdb15472fc8e609e7e5da3772e8fe0f02df86f9e2b196efa0e4818f45d678ac"
+  },
+  "retired_pending_rows": {
+    "roadmap": {
+      "id": "QA-03C",
+      "title": "Resolve hierarchical roadmap-ID parser coverage.",
+      "canonical_state": "unchecked;original criteria unchanged",
+      "roadmap_line": 6896,
+      "canonical_contract_sha256": "c26efee28fb647070774e986690f19fb50579c7a94213d250b5adbf29bbfd9c8",
+      "harness_areas": [
+        "tooling"
+      ],
+      "delivery_profile": "maintainer",
+      "declared_component_manifests": [],
+      "areas_without_standalone_manifest": [
+        "tooling"
+      ],
+      "actual_host_binding_needed_before_runtime_release": false,
+      "binding_interpretation": "Harness declaration,not release qualification. Areas without manifests must bind their actual consuming host,not invent standalone apps. Research/qualifier/private-only items have delivery impact rather than an obligatory binary.",
+      "declared_phase_excerpt": "Ready independent private maintainer follow-up",
+      "execution_hold": "Preserve exact original item/owner/runtime/privacy constraints;no inherited global C3A blocker inferred",
+      "next_delivery_action": "Private maintainer source and focused checks only;no public tool export,module,binary or version."
+    },
+    "bug": {
+      "id": "BUG-334",
+      "title": "Canonical hierarchical roadmap marker is skipped by the parser",
+      "status": "Open",
+      "line": 24310,
+      "owner": "QA-03C",
+      "contract_sha256": "d22c0b73ea6a85ef12e8c2ed3a6f10a420b99f60f31172c262d774dd8d11cc34",
+      "harness_areas": [
+        "tooling"
+      ],
+      "delivery_profile": "maintainer",
+      "declared_component_manifests": [],
+      "state_interpretation": "Independent pre-existing maintainer failure;not a product runtime delivery gap",
+      "next_delivery_action": "Complete original private maintainer outcome and focused checks;no public module/version/binary."
+    }
+  },
+  "review": "Single grammar shared by live markers,archive ID validation and stable references. Nonempty uppercase/alphanumeric segments extend existing IDs without prefix fallback. Archive transaction/hash/stale/refusal owners unchanged.",
+  "not_executed": [
+    "Actual archive apply/rollback or historical payload/index writes",
+    "Application/runtime/UI/native/Root/Reader/C3A/probe/fixture operations",
+    "Private/default/Local Only data access",
+    "Public export/build/sign/push/component/version/release",
+    "Model/GPU/server/process operations"
+  ],
+  "next_action": "REL-02P1: assess BUG-221 completed caption-order drag source against the retained shipped Organizer baseline and preserve original real-workflow criteria. This is next intake,not new implementation/native/package authority. Do not repeat unchanged C3A/LLM planning or passing campaigns.",
+  "public_manifest_sha256": "d9ce67ccb5fe15800cd3cf9f50f4e3fdf964cc83ee5b38b6e9584d31b2821843",
+  "initial_fixture_failure": "Archive guard correctly rejected parent BB-02 live stub for requested child BB-02-F1. Corrected only synthetic test stub;initial53passes/1fixturefailure retained;rerun only affected full-history parameterized test.",
+  "validation": {
+    "focused_tests": "54 unique cases pass;2 affected full-history cases pass after fixture correction. Initial report retained.",
+    "report_sha256": "d1bd2a9cbc16dcaaa343cbd3db0799d46fe1a1ebb8799d9b3d4334161e4877b0",
+    "actual_child": "Exact original text and full CLI retrieval;one child marker,no adjacent parent/sibling",
+    "actual_history_manifest": "Byte-exact pinned original;no actual archive transaction",
+    "documents": "Six owned Markdown audits and three resolved backlog statuses/placement pass",
+    "preservation": "Grouped inverses,unchanged original pending contracts/rows;only QA03C/BUG334 retired",
+    "rollback": "Source/test/contract preimages retained"
+  }
+}

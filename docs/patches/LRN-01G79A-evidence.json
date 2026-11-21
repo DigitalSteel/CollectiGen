@@ -1,0 +1,72 @@
+{
+  "item": "LRN-01G79A",
+  "status": "Bounded source complete;full journey acceptance incomplete",
+  "base": "cbb6d05c864fca75c515884f692c4406faaad7d2",
+  "source_pins": {
+    "qt_app/image_data_editor.py": "f669df0342cb504f68bb0fe3d45958e75be7c6a86dbfa418f124e2facd336b14",
+    "qt_app/help_content.py": "b90921fccfd60c6cb79e380181637ac2e29c9026db9c51202bfe507cdea876eb",
+    "qt_app/learning_help_search.py": "467dbac51975a7dbfe2c09a83b7f8e5e5f6949908df7dfc7a9cca83853792d1f",
+    "resources/learning/bundled_topics.json": "6eff6e5cbbd84369723a5d158c8cec60e2e8cb3753b7d00ff9cba9097a83a23f",
+    "tests/test_learning_bundled_topics.py": "8e77c217e636b557409bcc592222bf4376223c385db7d73b1a4f361aa11be80d",
+    "tests/test_learning_image_record_recovery_ui.py": "238eb15028f0343f5806ea64ecd4e7047c5c10b210a2a4ebf6aaad975acc311a",
+    "docs/patches/LRN-01G79A-reviewed-identity.json": "1b9abd5fc3944eb5d04d5b00d1fb8a5a037844d67b5bcd41954a6c39522761e6",
+    "core/image_record_recovery.py": "fa67b6581be791893d272f0942c4663ea5dad0ea554b84e2e4038177bdd1b1d6",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "docs/patches/LRN-01G78A-reviewed-identity.json": "1cf38f0656cd3ef8c41c8471b338e7d3e5bafde45091cec04d89c60e966e8112"
+  },
+  "class_boundary": {
+    "prefix": "8a6d1ea581db371d74f6f7d1fe15c5960002b41a63a3b6efc3df012c418a3cdd",
+    "suffix": "6da792a7e26b7e10a480eb5834070559b5b2a70d64f47000cad405dea8d5a899",
+    "original_class": "fa71a66018c60dfc10b56ca7debb6cb1ea6fdf0747a8a7ae1ec68a7127869009"
+  },
+  "parent_ast_pin": "4b7f0882009df16b8f1d32ddf7fc7d646247a8341b1d65b978dea190cd16a78b",
+  "product_fit": "Make the stale-save decision understandable before combining or discarding image facts;reuse existing recovery/backup authorities and preserve staged edits,raw evidence,privacy and deliberate user choice.",
+  "checks": {
+    "distinct_passes": 298,
+    "new_child_cases": 89,
+    "corpus_cases": 209,
+    "results": {
+      ".tmp/lrn-full/g79a/guards.xml": "fe1d52dc9f084d5ce0d28868a91da2094dcaf00666aa8b89d1a263a33170a2ce",
+      ".tmp/lrn-full/g79a/visible.xml": "01ca6c0c04825243db225a6cfeef1f96a55c938ad23fd5a2f513af4879c8fa78",
+      ".tmp/lrn-full/g79a/corpus.xml": "c9561a749dc811258b78a21715d13d886f401c76572552c4d1cc8866bd81a6b2",
+      ".tmp/lrn-full/g79a/confirmation-clarity.xml": "d1333aa9636607addd49d7de18105db84ad3114ad40d644a48487e3860d2f7f4"
+    },
+    "proof": "Every byte outside class exact;original choices/_update_apply_state and parent caller AST unchanged. Parent/service/record constructors forbidden during isolated tests.",
+    "reuse": "75guard/note and14visible cases plus209corpus;after one confirmation-copy clarification only11affected cases rerun and deduplicated. Prior unrelated dialog/guard/native evidence not rerun."
+  },
+  "identity": {
+    "topics": 96,
+    "revision": "78",
+    "contexts": 89,
+    "prior": "95topic objects/88bindings retained with immutable predecessor and fixture pins"
+  },
+  "review": {
+    "current_captures": 38,
+    "geometry": "No issues",
+    "finding": "All38current light/dark frames inspected:full Help/offline scroll,Find/Return,overlap/no-overlap/TXT/refusal and actual bulk question. Existing fixed action hierarchy and row controls retained;one Help header and fixed reading status added. Mature shared Help/Library patterns reused.",
+    "incidental_findings": [
+      {
+        "screen": "Bulk Use My Changes for All confirmation",
+        "severity": "medium",
+        "evidence_before": ".tmp/lrn-full/g79a/captures-1/dark-bulk-cancel/01_confirmation.png",
+        "finding": "Original question explained value choice but omitted that Yes proceeds to save attempt.",
+        "disposition": "Fixed within G79A exact consequential guidance scope;explicit immediate-save sentence added,default Cancel unchanged.11affected confirmation checks passed;four refreshed confirmation frames inspected."
+      }
+    ],
+    "capture_reuse": "34unaffected original frames retained;4old bulk questions preserved as failed clarity evidence and replaced by4current refreshed frames."
+  },
+  "limits": "Synthetic plan/child/notes only;dirty surrounding editor/dependencies not clean-composition qualification. No actual ImageRecord/editor construction,service plan/apply,user image/Knowledge/Metadata/TXT access,save/discard/reset/recovery/native/probe/Root/Reader/deploy/export/push/CI/release operation. C3A and retained fixtures/holds unchanged. Whole LRN remains open.",
+  "next": "Next dependency-safe LRN role/criterion;no repeat of unchanged G79A inputs.",
+  "verification": {
+    "documentation": "8owned documents pass;0broken links/duplicates",
+    "navigation": "No added or removed normalized diagnostics versus G78B",
+    "journey": "New recovery-reading journey registered once;all prior objects exact. Review intentionally incomplete for original parent entry,saved/discard/backup/recovery/native/package/novice criteria. No new validator diagnostics.",
+    "self_review": "Full owned class diff reviewed against original caller,core service and Knowledge Architecture stale-session contract. Original choices and eligibility AST exact;parent method and all outside-class bytes preserved. Only current guarded result may proceed;safe Keep Editing retained. Missing conflict values are represented as None plus existence flags by the existing service,so deep plan comparison does not duplicate opaque missing sentinels.",
+    "planner": "Coarse learning-library/shell-ui/smoke mapping reviewed;exact new original-child/reading and209affected corpus checks selected. No whole dirty editor/shell/native/package cycle. Actual parent recovery tests intentionally not run.",
+    "evidence": "298distinct supported cases(89new+209corpus),38current inspected frames. Confirmation-copy finding fixed in scope;11affected cases refreshed and deduplicated,4updated captures replace4retained old questions. No other unchanged suites rerun.",
+    "limits": "Dirty module/dependencies are synthetic test inputs,not clean-export qualification. No actual editor,record read/write,service plan/apply,save/discard/reset/recovery/Root/Reader/native operation. Whole LRN and parent saved/native/package/novice acceptance open."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "SUITE-12D",
+  "as_of": "2026-11-16T23:29:42.292843+00:00",
+  "status": "MATCHED_SIGNED_MANAGER_MODULES_ROOT_ASSEMBLY_AND_ARCHIVE_READBACK_COMPLETE_NATIVE_PENDING",
+  "source_commit": "f5ae3f70795f50142d1cb174e91f3a822c5a71a3",
+  "product_fit": "Existing Manager manages independent workflow applications, shared software and connections. Existing package/signature/transaction/native ownership and recovery producers retained; no alternate updater or install authority.",
+  "candidate_document_sha256": "33cb5f3533e462623002ba485d3d13f3f764012789cfe559c718fbe5f50efe61",
+  "candidate_root_binding": {
+    "compatible": true,
+    "manager_document_sha256": "33cb5f3533e462623002ba485d3d13f3f764012789cfe559c718fbe5f50efe61",
+    "module_documents": {
+      "generate": "33cb5f3533e462623002ba485d3d13f3f764012789cfe559c718fbe5f50efe61",
+      "train": "33cb5f3533e462623002ba485d3d13f3f764012789cfe559c718fbe5f50efe61"
+    },
+    "document_bytes_match": true,
+    "suite_root": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-d23-20261116\\build\\Suite",
+    "no_guard_bypassed": true,
+    "actual_manager_and_both_module_producer_seals_match": true,
+    "actual_checked_roots": [
+      "build",
+      "frozen-generate-corrected",
+      "frozen-train-corrected"
+    ]
+  },
+  "archive": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-d23-20261116\\complete\\CollectiGen-Suite-0.8.0-alpha.1-local-evaluation-windows-x86_64.zip",
+  "archive_sha256": "dd15e9fd42933fa60fd02e53804dcbdeb8dea864017507c4b196f1c410c41c0f",
+  "archive_bytes": 394483917,
+  "immutable_files_verified": 2357,
+  "archive_readback": "Stock sealer testzip, exact member count and every member size/hash match; actual Root marker document/root matches all3 producer seals before sealing.",
+  "manager": {
+    "child_checkpoint_sha256": "8cba8257c23b51bc1990e7288db25003138a03c54f1b48a91f30136714f0be28",
+    "archive_sha256": "f2077a475f0096853e87cfb07d36e9f0a3c8985a476662f0e39ec072bc055672",
+    "manifest_sha256": "2a0e2f360aa95e83d1c1b7cb784a7c5508bab2e00bbcb5ba9064792e9a829035",
+    "signature_sha256": "70eaf77e85839920deee99e5625f9c695cc0d1f2625804b06ec485a665838c84",
+    "detached_inventory_sha256": "133bcc916cac60fb912794f1ad99f28a50a9186570667555f72b827a65cc2e66",
+    "executable_sha256": "6655b68b82f9e97ac8a69df2e097dad4655f30b7ef4587c952b8e2612493916a",
+    "exact_signed_recovery_baseline_verified": true,
+    "retained_roles": [
+      "archive",
+      "executable",
+      "inventory",
+      "manifest",
+      "proof",
+      "signature",
+      "trust"
+    ],
+    "runtime_rollback_exercised": false
+  },
+  "modules": {
+    "utc": "2026-11-16T23:02:45.403813+00:00",
+    "publisher_key_id": "tag-manager-release-2026",
+    "source_commit": "f5ae3f70795f50142d1cb174e91f3a822c5a71a3",
+    "components": {
+      "generate": {
+        "manifest": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-d23-20261116\\signing-handoff\\generate\\collectigen-release.json",
+        "signature": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-d23-20261116\\signing-handoff\\generate\\collectigen-release.json.sig",
+        "manifest_sha256": "05b1a8e9dfcaad0fb4f838732846fc279ad168155a8737c05bbd27412f8fc895",
+        "signature_sha256": "15c5e524bf633cd09fd299c3d434709e65b5885a18bc3d274d371dc3cb8d8e22",
+        "artifact_sha256": "c2cdcecf6ae3c4aae7f52167085b4b716ddc75cd3f0b81b60f8249a28c677776",
+        "artifact_size_bytes": 66309426,
+        "inventory_sha256": "25d47fc63a405473f350b0ad7718376e2aa1512e48345aa2bce4f93a289301d6",
+        "publisher_signature_verified": true
+      },
+      "train": {
+        "manifest": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-d23-20261116\\signing-handoff\\train\\collectigen-release.json",
+        "signature": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-d23-20261116\\signing-handoff\\train\\collectigen-release.json.sig",
+        "manifest_sha256": "8979fc10f50966564eb33cd96b2d9e346c6d134bbd5537ed5778defe5b6681d0",
+        "signature_sha256": "3c7e3d336674f73505d50635c76af7745a69225264375608d844dd7f7aa8e06a",
+        "artifact_sha256": "6cf349d36abe7710b6fb55c24560c678487f0d9d70cb52a96068060a7a439aaf",
+        "artifact_size_bytes": 66298914,
+        "inventory_sha256": "19bc8615a697a1030ba3b1c0b1594c2b0f5fdc64fa10d64c040089736b7c1219",
+        "publisher_signature_verified": true
+      }
+    },
+    "signing_authority": "User: use R:\\",
+    "stock_signer_used": true,
+    "private_key_contents_logged_or_copied": false,
+    "native_qualified": false,
+    "published": false
+  },
+  "fixture": {
+    "mapping_sha256": "540e52a1f653bae15364120b7ad331d825c5d14424e08cb0d69ae84f0aa36bf0",
+    "release_and_asset_ids": "Synthetic sealed local qualification only; not live GitHub releases.",
+    "http_or_native_download_execution": false
+  },
+  "authority": "Standing builds/tests/releases authorization; existing stock R: signing custody used without key inspection/hash/copy/enumeration/output. No active desktop, private/Local Only data, C3A/Reader trial or retained fixture Data used.",
+  "checks_reused": "210 current distinct source cases:208 unchanged +2 revised closure cases; no full-suite rerun. Existing source UI gate remains explicitly incomplete for packaged installed/busy/recovery/keyboard states.",
+  "ci": "No new source push in assembly. f5ae3f7 readback has0 attached checks/workflow runs; no CI pass claim.",
+  "full_zip_signed": false,
+  "signed_manager_and_modules": true,
+  "apps_launched": false,
+  "native_qualified": false,
+  "public_feed_qualified": false,
+  "published": false,
+  "portable_release": false,
+  "public_delivery_status": "not_delivered",
+  "prior_failure_preserved": "Original d23 Generate freeze and all old incompatible/matching candidate evidence untouched. Corrected f5 artifacts use unchanged33cb document and original future Suite path.",
+  "next_action": "Run the standing-authorized generated-only original launcher/Manager Applications workflow on exact dd15e9fd evaluation ZIP: install both modules, Generate request save/reopen/Close then Train startup and canonical synthetic package verification/preparation/save/reopen/Cancel/normal Close; inspect affected UI/keyboard/progress/error/recovery and scoped rollback. Use fresh isolated profile/private desktop, never active desktop/Reader/C3A/private data/real models or training/live native downloads. Retain exact first failure; do not replay passing campaigns without invalidation. Then ordinary production package/public delivery qualification remains."
+}

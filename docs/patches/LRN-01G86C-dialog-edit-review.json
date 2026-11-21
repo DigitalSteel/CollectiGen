@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    ".tmp/lrn-g86c-dialog-edit/fixed-tree/qt_app/knowledge_page.py": "06ee2daa4a94f9da2cdf287a58b3018f6f777040b611bd6a923a30f325107926",
+    ".tmp/lrn-g86c-dialog-edit/fixed-tree/qt_app/image_data_editor.py": "08de08d2b80bb2fa7e0f0898366d16ee1c14e4e11ea7faf62c85369089bdd993",
+    ".tmp/lrn-g86c-dialog-edit/fixed-tree/qt_app/tag_editor.py": "73a62503f71ca7ecb00319fbe000114d758b03f8cae7d2a390ca3affb39759ec",
+    ".tmp/lrn-g86c-dialog-edit/fixed-tree/core/tag_record_save.py": "ef8b119097d73e5b6946d6e3e63a677af78ea1b6bd91f4413d78841b74a386b2",
+    ".tmp/lrn-g86c-dialog-edit/fixed-tree/core/tag_database.py": "e729ca43dc97b877e756bbc25ad314aa2b76c88e251261689b2572cdbcc0b810",
+    ".tmp/lrn-g86c-dialog-edit/fixed-tree/tests/test_learning_tag_edit_dialog_ui.py": "a0aef3248a7c2215476283757376ea94eeb949a84af875b9908fa5bf465b83cf",
+    ".tmp/lrn-g86c-dialog-edit/fixed-tree/tests/test_learning_tag_source_return_ui.py": "ddbfef9582f54f785cba858aedde8247b757ae1562575744b9c484c88d82d9ee",
+    ".tmp/lrn-g86c-dialog-edit/fixed-tree/tests/test_learning_tag_created_delivery_ui.py": "f69d072b98a736dc1cf9bd8728ce731797d4eafeda1b3408e11d4c9dd16c9450",
+    ".tmp/lrn-g86c-dialog-edit/fixed-tree/tests/test_tag_created_adoption.py": "6aeb070cc3ce1791c0a489796de347c54d17f72751cdeac74a6fc4b47b13e53b",
+    ".tmp/lrn-g86c-dialog-edit/fixed-tree/tests/test_tag_creation_performance.py": "9052498e50d23fde93d6ad4772c132c62d88e3afbf3137f84b64258483e32535",
+    ".tmp/lrn-g86c-dialog-edit/fixed-tree/tests/test_learning_tag_task_delivery_ui.py": "b76c0076fba1d77c6a87700410a94dd93071b6d406c6d765336bb6da8f8fb085",
+    ".tmp/lrn-g86c-dialog-edit/fixed-tree/tests/test_learning_tag_request_preparation_ui.py": "8a6831618f93a8d3a714ce67f0ff23c04ffe3a9c77a0a7f76b274bcdeea8be79",
+    ".tmp/lrn-g86c-dialog-edit/fixed-tree/tests/test_learning_original_tag_record_ui.py": "038e5b8757890bcdf46b2775abaac5005576e176aa2723991f41ce5e22e14f62",
+    ".tmp/lrn-g86c-dialog-edit/fixed-tree/tests/test_learning_original_tag_panel_ui.py": "507500d163597297bb11590fe50ff2f140ddb407bdcf500c7ff5b50d85f514c6",
+    ".tmp/lrn-g86c-dialog-edit/fixed-tree/tests/test_learning_tag_details_factory_ui.py": "716cd106d58fbdca61784db6f307b5685e44d7b59f5f3c434d5feff45d630128",
+    ".tmp/lrn-g86c-dialog-edit/fixed-tree/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb",
+    ".tmp/lrn-g86c-dialog-edit/fixed-tree/qt_app/dialog_lifetime.py": "c15bea910226a03fd4229936ec0efd7ca436a0a19f9a25adba1da037633fe40f",
+    "tests/test_learning_tag_edit_dialog_ui.py": "a0aef3248a7c2215476283757376ea94eeb949a84af875b9908fa5bf465b83cf",
+    ".tmp/lrn-g86c-dialog-edit/validate_fixed.py": "2fe555007ac172b54295ae4c1ebad19f6255da67b75ac794a325ad59cbfcdd89",
+    ".tmp/lrn-g86c-dialog-edit/validate_final.py": "042e9ca42913ea8f8aa874ad9d870e86cf1af8784cd95aca2a7ed3dfe3ba6693",
+    ".tmp/lrn-g86c-dialog-edit/initial-test.py": "17bdd88fb5709e682b64dea6354cb15eedf1de12ce62d750e7f90fa37c9833d2"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "Refused reading retains original modal draft",
+      "capture_pins": {
+        ".tmp/lrn-g86c-dialog-edit/final-validation-20261102T135033Z/captures/light-tag-edit-dialog/00_reading_retains_draft.png": "b0fbebe78dd6a3b86555d92f646a6aff0b49728fe59e666daf78318eaf1aac1a",
+        ".tmp/lrn-g86c-dialog-edit/final-validation-20261102T135033Z/captures/dark-tag-edit-dialog/00_reading_retains_draft.png": "dce68bd7b745094b438a36feaaf19e37fa21b20d67150abcde3b1a9177dab56e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark980x650source modal, no native DPI/AT claim",
+      "answers": {
+        "purpose": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "terms": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "consequences": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "next_action": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "progress": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "completion": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "recovery": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "primary_action": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "action_placement": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "action_label_outcome": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "action_reason": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "secondary_distinction": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "keyboard_scaling": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "visual_clutter": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested."
+      },
+      "first_run_semantics": "Original Save Tag refuses while reading holds, retains notes and requires deliberate retry; after known verified save the original footer acknowledges Tag saved. Close then accepts without a second write.",
+      "verdict": "partial",
+      "confusions": [
+        "Technical consequence details still use More Status; whole-editor/independent novice scope remains UX-01/G86C."
+      ]
+    },
+    {
+      "name": "Verified notes save clears resolved reading notice",
+      "capture_pins": {
+        ".tmp/lrn-g86c-dialog-edit/final-validation-20261102T135033Z/captures/light-tag-edit-dialog/01_saved_notes.png": "1f42dc81dc0e62e1c664f1dd14075df225d1d6f2b90aa604f2d0cc1862efe0c2",
+        ".tmp/lrn-g86c-dialog-edit/final-validation-20261102T135033Z/captures/dark-tag-edit-dialog/01_saved_notes.png": "0ffab38b84e075eebcbf3c10abb0ac57a12bf64bf4a5acd025b55466a2744f48"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark980x650source modal, no native DPI/AT claim",
+      "answers": {
+        "purpose": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "terms": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "consequences": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "next_action": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "progress": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "completion": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "recovery": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "primary_action": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "action_placement": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "action_label_outcome": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "action_reason": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "secondary_distinction": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "keyboard_scaling": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested.",
+        "visual_clutter": "Same original Tag Details tabs and Save/Close controls; refused reading clearly states no work queued, saved state now acknowledges Tag saved. Actual source refresh preserves pending image edits; image Save is not executed. Full intent/native/novice states remain untested."
+      },
+      "first_run_semantics": "Original Save Tag refuses while reading holds, retains notes and requires deliberate retry; after known verified save the original footer acknowledges Tag saved. Close then accepts without a second write.",
+      "verdict": "partial",
+      "confusions": [
+        "Technical consequence details still use More Status; whole-editor/independent novice scope remains UX-01/G86C."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Controlled task plus actual Qt modal loop only; native pool/installed delayed states not qualified.",
+  "untested_states": [
+    "Remaining frozen whole-editor intent/field acceptance matrix",
+    "Actual-data recovery/Close, physical retirement and installed/native/package/DPI/AT/independent novice"
+  ],
+  "status": "partial",
+  "acceptance_finding": {
+    "kind": "independent_review",
+    "reviewer": "Coordinator heuristic, no novice study",
+    "finding": "Known saved acknowledgement corrected and source criteria pass; full intent/installed/native/novice criteria remain incomplete.",
+    "report_pins": {
+      "docs/LEARNING_TAG_EDIT_DIALOG.md": "4db0f1687288572caf09e9ff9d979b2c89a9c5470c1f94a7781df0e61ebc5fe8"
+    },
+    "reviewed_pins_sha256": "4a299d6c48960f0dfaa11498b2ed0012765053110751f04eb08ea05def12785a"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G86C-dialog-edit-ui-execution.json": "4fb341d10847678da37511fa7e545fea64e1c88bc75408ac1864e8eca87a109a"
+  }
+}

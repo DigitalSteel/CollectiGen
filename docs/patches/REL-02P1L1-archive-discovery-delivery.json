@@ -1,0 +1,650 @@
+{
+  "owner": "REL-02P1L1",
+  "frozen_plan": {
+    "owner": "REL-02P1L",
+    "phase": "Stock-service admission Plan complete;no implementation",
+    "implementation_child": "REL-02P1L1",
+    "source_owner": "Remaining LRN-01G25B1 public metadata discovery responsiveness",
+    "component": "collectigen.media-organizer",
+    "baseline": {
+      "version": "0.4.21-alpha.1",
+      "source_commit": "7eeebd77f8882440be65d445d754cccf77e67297",
+      "source_file": "qt_app/bug_report_dialog.py",
+      "source_sha256": "095c18c45a9032bb3bc27a052d9766ecdfa5563112f80f0bdaf03ac4ccb6c0db",
+      "public_release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.21-alpha.1"
+    },
+    "product_fit": "Show Archive review and honest read-only loading feedback without blocking input;preserve selected-report/destination authority and existing ZIP/history/recovery semantics.",
+    "selection": {
+      "active_owner": "This CollectiGen chat only;private index empty;195unrelated tracked dirty paths retained",
+      "candidates": [
+        {
+          "id": "LRN-01G25B1",
+          "disposition": "Completed private composite remains partly unshipped. K1known-result guard now21;select independent read-only metadata loading with existing stock services."
+        },
+        {
+          "id": "BUG-325/UI-06",
+          "disposition": "Organizer indicators delivered0.4.7;global other-consumer/native/DPI/AT/novice ownership remains open;no theme adoption or campaign rerun."
+        },
+        {
+          "id": "SUITE-06D2D2C3A",
+          "blocker": "User hold;no additional probe,Root/Reader or retained fixture change"
+        },
+        {
+          "id": "REL-02P1E1",
+          "blocker": "No new clipping discriminator;settled evidence unchanged"
+        },
+        {
+          "id": "TRN-12C/BUG-331",
+          "blocker": "Missing admitted public Training/Merge host and clean public API composition"
+        }
+      ]
+    },
+    "source_findings": [
+      "Public21Archive constructor calls discover_feedback_reports synchronously before creating its widgets;UI cannot paint or respond during that read",
+      "Public21qt_app.workers exports AsyncCallTask/start_qt_delivery_task;their ASTs match private source exactly. Public CharacterRecordEditor already uses QObject-bound task completion/failure slots. No worker port is needed.",
+      "Public components already ship IndeterminateActivityBar with style-controlled motion and bind_status_footer/refresh_status_footer;reuse them,do not add a spinner/progress framework",
+      "Private _FeedbackReadingDialog._report_work is coupled to LearningOwnerDialog,reading settlement and known-write state. Public FeedbackEnabledDialog is a plain feedback-capable QDialog without those owner guards;full helper adoption is not admitted.",
+      "Core discover_feedback_reports reads report.json,privacy metadata and tracking metadata into summaries;attachment payload reads are excluded by the source.is_dir distinction. Keep the service byte-identical.",
+      "Moving ZIP/history writes into an event-pumping worker would require distinct non-detaching write/Close and admission/result policy. L1 does not do that."
+    ],
+    "reuse": {
+      "workers": "qt_app/workers.py::AsyncCallTask,start_qt_delivery_task;AST-identical to private source",
+      "stock_worker_ast_equal": {
+        "start_qt_delivery_task": true,
+        "AsyncCallTask": true
+      },
+      "progress": "qt_app/components.py::IndeterminateActivityBar,bind_status_footer,refresh_status_footer",
+      "consumer": "qt_app/character_record_editor.py::_autosave uses stock task and bound QObject completion/failure slots;reference only,no editor adoption",
+      "discovery": "core/bug_report.py::discover_feedback_reports;read-only tuple of summaries and invalid metadata notices",
+      "owner": "Existing public FeedbackArchiveDialog;owner-local discovery lifecycle only,not a new global coordinator"
+    },
+    "source_reference_pins": {
+      "qt_app/workers.py": "7b0df8b344fa853876412a6b2ea209af65974945286bc590402942bfd40be991",
+      "qt_app/components.py": "0ee14fa1572bf3d2922256c7f85cc6c71a1e52f6a33b14625392496515beb94d",
+      "qt_app/character_record_editor.py": "249f48ba1e0c43fc442416f88d2159a5473a34653b0f1cbdf68bbc15b295a22c",
+      "core/bug_report.py": "24b6e14d2bfb4c6388dd28506b249e297816700a6ee3ae8ee705ba9be162862a",
+      "qt_app/modal_feedback.py": "f3ba20fd3597f199225605c6f477c25ecee4219d182756306c319548677481d5"
+    },
+    "owned_paths": [
+      "qt_app/bug_report_dialog.py::FeedbackArchiveDialog initial metadata-load lifecycle only",
+      "tools/test_archive_discovery_responsiveness.py (new public-only focused checks)",
+      "affected Organizer release metadata/notes/source/README"
+    ],
+    "frozen_scope": "Move only initial report metadata discovery and explicit failed-load retry off the UI thread through existing AsyncCallTask. Build review UI first,show truthful loading/error/empty/result state,gate Export until a current successful result. Preserve destination edits and existing row selection/export-count defaults. No core/worker/theme/parent/base-dialog/Learning or ZIP/history-write changes.",
+    "lifecycle_contract": [
+      "Worker receives an immutable directory snapshot and calls only the canonical read-only discovery service;no Qt/widget access or writes in worker",
+      "Use existing QObject-bound/queued GUI delivery;identify current request/signal source and ignore stale,closed or replaced results/errors. Preserve task/signal lifetime until safe settlement;do not infer finished from signal receipt alone.",
+      "Close/Cancel invalidates and cancels/discards only this read result;it does not interrupt filesystem IO,wait on/shutdown a global pool,detach a write or alter another task. A remaining read may finish silently with no late UI effect.",
+      "Dispatch failures before/after possible admission must not invent no-start proof or permit stale UI delivery. Resolve through existing read-task lifetime/cancellation;no worker-engine changes under this child.",
+      "Retry is explicit after a failed load. No automatic retry,polling reload,export,tracking write,clipboard,folder or network action. Already loaded review is not silently replaced."
+    ],
+    "criteria": [
+      "Archive widgets paint and Qt timer/input continues while generated discovery is held;baseline21synchronous constructor discriminates the gap",
+      "Loading never claims empty or ready;truthful unknown-total activity/elapsed feedback is visible and style motion policy is respected. Export is disabled until a current valid result.",
+      "Generated valid/empty/invalid/unavailable results keep original summary/privacy/selection/export-count semantics;failed-load Retry preserves directory/destination choice and deliberate user recovery",
+      "Close/cancel/queued/running/late complete/late failure/replaced request and before/after dispatch fault checks prevent stale UI delivery and implicit duplicate load/export. Explicit Retry is a new authorized read;an older cancelled read may finish silently. Own task lifetime settles without interfering with other tasks.",
+      "Generated immutable report/tracking/attachment bytes stay exact throughout discovery/cancel/retry;no real reports,provider or write transaction is used for qualification",
+      "Existing21known archive/history guard and synchronous export/tracking functions remain byte-identical. No full B1 responsiveness/reading or asynchronous-write qualification is claimed.",
+      "Focused light/dark loading/loaded/empty/failure/retry states and stock reduced-motion behavior reviewed from existing Archive controls;full ordinary parent/native/DPI/AT/novice stays explicit",
+      "Qualified independent Organizer update with exact source/build,notes,checksums,approved signer,original admitted idle saved-state/Close,authenticated21rollback/stale guard,anonymous assets/feed/CI/defaultREADME links"
+    ],
+    "validation_phase": "Single final phase after bounded UI owner adaptation/tests/notes:stock real read-task proof with generated inputs,finite deterministic ownership/fault cases and affected component frames,then existing package/signature/idle lifecycle/recovery/publication gates. Do not rerun153private B1cases,prior14guard or earlier passing campaigns/full suite.",
+    "additional_gate_triggers": "Any need to edit core/workers/task engine,Learning/base owner/theme or move export/tracking writes is outside L1;retain exact blocker/resume point and continue independent work. Unresolved read-task admission/lifetime or stale-result failures block this candidate;do not lower criteria or claim native safety.",
+    "limits": "Generated new metadata fixtures only;no actual/private reports/inbox/settings/logs/provider/clipboard/Local Only,retained fixtures,C3A,Root/Reader or additional native/alias trial. No global-pool shutdown,unattended install/restart or key copy.",
+    "routing": "Single owner;no delegation;routine adaptation of shipped stock services",
+    "versioning": "No version/binary for Plan. L1 selects the next available compatible identity under VERSIONING only after the actual delivered behavior is qualified;21remains current.",
+    "delivery_route": {
+      "profile": "runtime",
+      "component_id": "collectigen.media-organizer",
+      "module_manifest": "suite_core/media_organizer/MODULE_MANIFEST.json",
+      "package_pending": true,
+      "no_standalone_archive_module": true
+    },
+    "remaining_parent_boundaries": {
+      "async_writes": "Separate admission required for ZIP/history worker,non-detaching Close and known-result completion;not a dependency of read-only discovery",
+      "reading": "Private Learning/reading integration not present/adopted",
+      "indicators": "Organizer source already delivered;global BUG-325 remains open"
+    },
+    "app_update": {
+      "version": "26.1029.61003",
+      "build": 24614,
+      "status": "up_to_date"
+    },
+    "next_action": "REL-02P1L1: clone exact public0.4.21;reuse shipped AsyncCallTask and activity/footer primitives for owner-local initial read-only discovery plus explicit failed-load retry. Freeze/export/history21code unchanged;write finite generated GUI delivery/cancel/late/admission/metadata tests,then final component/package/recovery/GitHub/README qualification. Do not port private Learning or async writes."
+  },
+  "public_release": {
+    "passed": true,
+    "release_url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.22-alpha.1",
+    "source_commit": "1c0b214106caa1950e33b137f79a6dbdebb9b598",
+    "source_branch": "codex/organizer-archive-discovery",
+    "tag_ref_verified": true,
+    "assets_anonymously_verified": {
+      "MediaOrganizer-a.0.4.22-application-source.zip": "8582eb99d86dfdc6e9862c6ca273b72f75fd976c8f824ca500f846cb99017846",
+      "MediaOrganizer-a.0.4.22-application-source.zip.sha256": "3a9b430a5a02d9b9e707dfea5286b5584123d62a2923edea116e7a96fe18bbd6",
+      "MediaOrganizer-a.0.4.22-windows-x64.zip": "bb65692d08dc895ca390c7bcf5f54c17a23009faf860fbac001ccaf2dd8cc25d",
+      "MediaOrganizer-a.0.4.22-windows-x64.zip.sha256": "dd9cf56740afdb8084e69e1be37fe5f279397992369174eb5a075e806ca5bf34",
+      "release-manifest.json": "bcde47e53368884a4f673d0be3d7ba20cf1d063b7251456fae26aa0d8033e795",
+      "release-manifest.json.sig": "6b609af8a9be3a918afec4bad0807fbdb0d9c8194713f7f6f47607fd42a5441f",
+      "RELEASE_NOTES.md": "1d7a8fb0856c98123de9e4517c90ea15034edc84060f120d40ca025deea74aeb",
+      "SOURCE_DELIVERY.json": "58737357f5b8311949026f096608388702d56e3a14f41d8ed15d835fb9dc181f",
+      "VALIDATION.json": "18a71dfabb6284d85d1af145b13f55ea41bab3594739a44d1ecf6c01ea8554e2"
+    },
+    "signature_and_artifact_readback_verified": true,
+    "notes_match_signed_manifest_and_release": true,
+    "discovery": {
+      "state": "verification_required",
+      "version": "0.4.22-alpha.1",
+      "current_version": "0.4.21-alpha.1"
+    },
+    "public_source_exact_owned_diff": true,
+    "ci": {
+      "registered_workflows": 0,
+      "runs": 0,
+      "check_runs": 0,
+      "combined_status": "pending",
+      "disposition": "No workflow registered or executed for this source branch; not a CI pass"
+    },
+    "private_data_uploaded": false
+  },
+  "qualified_validation": {
+    "schema_version": 1,
+    "component": "collectigen.media-organizer",
+    "software_version": "0.4.22-alpha.1",
+    "baseline_version": "0.4.21-alpha.1",
+    "fix": "Responsive read-only initial Archive metadata loading and explicit failed-load retry",
+    "public_source_parent": "7eeebd77f8882440be65d445d754cccf77e67297",
+    "artifact": {
+      "passed": true,
+      "component": "collectigen.media-organizer",
+      "version": "0.4.22-alpha.1",
+      "signature_verified": true,
+      "artifact_hash_verified": true,
+      "inventory_verified": true,
+      "tampered_signature_rejected": true,
+      "exact_application_source_correspondence": true,
+      "native_runtime_unchanged": true,
+      "readme_version_source_links_checked": true,
+      "archive_sha256": "bb65692d08dc895ca390c7bcf5f54c17a23009faf860fbac001ccaf2dd8cc25d",
+      "manifest_sha256": "bcde47e53368884a4f673d0be3d7ba20cf1d063b7251456fae26aa0d8033e795",
+      "signature_sha256": "6b609af8a9be3a918afec4bad0807fbdb0d9c8194713f7f6f47607fd42a5441f",
+      "inventory_sha256": "04b727255f07fb53e45f2d83cdacb1f3af5b6380b2a670d99394be99a230b89f"
+    },
+    "focused_checks": {
+      "passed": true,
+      "return_code": 0,
+      "tests": 17,
+      "failed": [],
+      "skipped": [],
+      "bundled_qt_and_python": true,
+      "stock_pytest_junit": true,
+      "original_test_revision": "REL-02P1L1 generated read-only metadata task/lifetime/retry and Qt controls; no actual/private data/native aliases",
+      "captures": 12,
+      "actual_user_data_or_Root_execution": false,
+      "generated_fixture_preparation_only": true,
+      "private_default_application_data_access": false,
+      "junit_sha256": "5cc540cc792307d4418cb300ba4fee13e49759d9a0367aa7849c02055b18db3b",
+      "qualification": "17unique cases:10retained nonvisual passes including2targeted deferred-delete fixes,plus7UI-clarity rechecks. Only widget positioning/progress strings changed;stateful task logic untouched.",
+      "initial_attempt": {
+        "result": {
+          "passed": false,
+          "return_code": 1,
+          "tests": 17,
+          "failed": [
+            {
+              "classname": ".tmp.ship-archive-discovery-20261104.public-repo.tools.test_archive_discovery_responsiveness",
+              "name": "test_running_close_ignores_late_result_and_failure[True-False]",
+              "time": "0.045"
+            },
+            {
+              "classname": ".tmp.ship-archive-discovery-20261104.public-repo.tools.test_archive_discovery_responsiveness",
+              "name": "test_running_close_ignores_late_result_and_failure[True-True]",
+              "time": "0.037"
+            }
+          ],
+          "skipped": [],
+          "bundled_qt_and_python": true,
+          "stock_pytest_junit": true,
+          "original_test_revision": "REL-02P1L1 generated read-only metadata task/lifetime/retry and Qt controls; no actual/private data/native aliases",
+          "captures": 12,
+          "actual_user_data_or_Root_execution": false,
+          "generated_fixture_preparation_only": true,
+          "private_default_application_data_access": false,
+          "junit_sha256": "5cc540cc792307d4418cb300ba4fee13e49759d9a0367aa7849c02055b18db3b"
+        },
+        "junit_sha256": "5cc540cc792307d4418cb300ba4fee13e49759d9a0367aa7849c02055b18db3b"
+      },
+      "targeted_recheck": {
+        "result": {
+          "passed": true,
+          "return_code": 0,
+          "tests": 2,
+          "failed": [],
+          "skipped": [],
+          "bundled_qt_and_python": true,
+          "stock_pytest_junit": true,
+          "original_test_revision": "REL-02P1L1 generated read-only metadata task/lifetime/retry and Qt controls; no actual/private data/native aliases",
+          "captures": 0,
+          "actual_user_data_or_Root_execution": false,
+          "generated_fixture_preparation_only": true,
+          "private_default_application_data_access": false,
+          "junit_sha256": "45369f8bff1a8c70da83e6d4a461a8a10f9f340a5ae872f5061f75ed0ab5fc11"
+        },
+        "junit_sha256": "45369f8bff1a8c70da83e6d4a461a8a10f9f340a5ae872f5061f75ed0ab5fc11"
+      },
+      "harness_correction": {
+        "reason": "Harness processEvents does not deliver DeferredDelete;reuse canonical tools/qt_test_support.py sendPostedEvents(widget,QEvent.DeferredDelete)",
+        "before_test_sha256": "e23ff80ab85a425aeecbac6bee88bd816d9db12695bb12656f49cb2e12543599",
+        "after_test_sha256": "2d6d75639ea23fafcefc95557aa9021d7185789bae5d3714a28b14c84154a5d5",
+        "changed_function_only": "test_running_close_ignores_late_result_and_failure",
+        "product_source_unchanged": true,
+        "initial_failed_evidence_retained": true,
+        "recheck_cases": [
+          "True-False",
+          "True-True"
+        ],
+        "passing_cases_and_captures_not_rerun": true
+      },
+      "ui_clarity_recheck": {
+        "passed": true,
+        "return_code": 0,
+        "tests": 7,
+        "failed": [],
+        "skipped": [],
+        "bundled_qt_and_python": true,
+        "stock_pytest_junit": true,
+        "original_test_revision": "REL-02P1L1 generated read-only metadata task/lifetime/retry and Qt controls; no actual/private data/native aliases",
+        "captures": 12,
+        "actual_user_data_or_Root_execution": false,
+        "generated_fixture_preparation_only": true,
+        "private_default_application_data_access": false,
+        "junit_sha256": "09be64e5968fb94066a2b45d27b6db198f3b588a15c38cb456e3337b1e2e0ffb"
+      },
+      "ui_clarity_junit_sha256": "09be64e5968fb94066a2b45d27b6db198f3b588a15c38cb456e3337b1e2e0ffb",
+      "ui_clarity_correction": {
+        "reason": "Owned first-run clarity:put state before empty list,keep Retry compact at scope top,and name visible Cancel without duplicate loading text",
+        "before_runtime_source_sha256": "b695fc058234e87f3fe8a1b573e86e974b32bc9ae764ec386bc07cb4a6c46f4c",
+        "after_runtime_source_sha256": "f125579553709e3767d19677a6d1bb47a0f819d46617bf891730977e991755df",
+        "exact_inverse_proves_only_four_UI_edits": true,
+        "stateful_read_task_lifetime_and_all_other_methods_unchanged": true,
+        "affected_visual_cases": 7,
+        "other_passing_cases_not_rerun": true,
+        "initial_unsigned_artifacts_retained": true
+      }
+    },
+    "discrimination": "Published21reads metadata synchronously in constructor before review. Candidate stock task keeps Qt input/timers/Feedback responsive;current-result/export gating,unchanged metadata selection,empty/invalid/error/retry,queued/running Close,late/replaced delivery,dispatch uncertainty and signal-before-finished pass on generated read-only fixtures.",
+    "startup": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "pool_drained": true,
+      "jobs_drained": true,
+      "onboarding_repeated": false
+    },
+    "reopen": {
+      "passed": true,
+      "ready": true,
+      "ordinary_close": true,
+      "settings_saved": true,
+      "settings_reopened": true,
+      "saved_fields_preserved": true,
+      "pool_drained": true,
+      "jobs_drained": true,
+      "onboarding_repeated": false
+    },
+    "recovery": {
+      "passed": true,
+      "scope": "Generated disposable stock component transaction, no Manager/Root/Reader process",
+      "old_version": "0.4.21-alpha.1",
+      "new_version": "0.4.22-alpha.1",
+      "authenticated_retained_prior": true,
+      "old_journal_healthy": true,
+      "stale_update_rejected": true,
+      "new_signature_inventory_activated": true,
+      "prior_journal_retained": true,
+      "rollback_reference_and_payload_verified": true,
+      "installed_user_profile_access": false
+    },
+    "source_composition": {
+      "passed": true,
+      "only_Archive_discovery_owner_and_stock_imports_changed": true,
+      "all_other_dialog_classes_AST_identical": true,
+      "all_prior_Archive_methods_except_constructor_refresh_byte_identical": true,
+      "export_history_core_worker_theme_parent_Learning_unchanged": true,
+      "authenticated_prior_matches_frozen_baseline": true,
+      "private_source_untouched": true,
+      "public_file_sha256": "f125579553709e3767d19677a6d1bb47a0f819d46617bf891730977e991755df",
+      "planner": "Isolated public paths unknown to private planner;finite stock read-task/GUI lifetime/fault/metadata cases selected instead of unrelated full-suite fallback"
+    },
+    "source_delivery": {
+      "application_source_sha256": "8582eb99d86dfdc6e9862c6ca273b72f75fd976c8f824ca500f846cb99017846",
+      "native_runtime_unchanged": true,
+      "prior_runtime_sha256": "fdf701494f5ae6ce4067932de4ef5e9a4920044b328d908cb25157736fe6025f",
+      "unchanged_native_source_companion": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.6-alpha.1/MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_published_checksum": "b9e8b4b820ab6ef962f362a0e15923eb7a947d97e5a0ab34e24bbd5f37705b91  MediaOrganizer-a.0.4.6-source-notices.zip",
+      "native_source_companion_downloaded_or_reverified": false,
+      "exact_application_source_members": 847
+    },
+    "visual_review": {
+      "twelve_generated_frames_inspected": true,
+      "loading_result_error_retry_and_stock_reduced_motion_reviewed": true,
+      "full_journey_accepted": false
+    },
+    "signing": {
+      "key_id": "tag-manager-release-2026",
+      "existing_active_public_key_verified": true,
+      "no_new_key_or_trust_change": true,
+      "no_private_key_copy": true
+    },
+    "limitations": [
+      "Generated metadata fixtures only;no actual/private reports,inbox,settings/logs,clipboard,providers,uploads or Local Only data",
+      "Stock read cancellation discards results without interrupting an already running read;no global-pool shutdown or write detachment",
+      "Export/history and earlier21known-result guard remain byte-identical;synchronous writes/private Learning/reading are not delivered here",
+      "Ordinary full parent/native/DPI/AT/novice and scale acceptance remain open;source-component Qt/lifetime cases are not native safety proof",
+      "C3A blocked,retained fixtures untouched,no Root/Reader or additional native/alias probe"
+    ],
+    "assets": {
+      "BOOTSTRAP_INVENTORY.json": {
+        "size_bytes": 811786,
+        "sha256": "04b727255f07fb53e45f2d83cdacb1f3af5b6380b2a670d99394be99a230b89f"
+      },
+      "MediaOrganizer-a.0.4.22-application-source.zip": {
+        "size_bytes": 9613981,
+        "sha256": "8582eb99d86dfdc6e9862c6ca273b72f75fd976c8f824ca500f846cb99017846"
+      },
+      "MediaOrganizer-a.0.4.22-application-source.zip.sha256": {
+        "size_bytes": 113,
+        "sha256": "3a9b430a5a02d9b9e707dfea5286b5584123d62a2923edea116e7a96fe18bbd6"
+      },
+      "MediaOrganizer-a.0.4.22-windows-x64.zip": {
+        "size_bytes": 117722307,
+        "sha256": "bb65692d08dc895ca390c7bcf5f54c17a23009faf860fbac001ccaf2dd8cc25d"
+      },
+      "MediaOrganizer-a.0.4.22-windows-x64.zip.sha256": {
+        "size_bytes": 106,
+        "sha256": "dd9cf56740afdb8084e69e1be37fe5f279397992369174eb5a075e806ca5bf34"
+      },
+      "packaging-receipt.json": {
+        "size_bytes": 507,
+        "sha256": "0ae95d0d36786d647d5f0efc5decf33fd57ca4d6745fe98912b123a455becd86"
+      },
+      "release-manifest.json": {
+        "size_bytes": 1873,
+        "sha256": "bcde47e53368884a4f673d0be3d7ba20cf1d063b7251456fae26aa0d8033e795"
+      },
+      "release-manifest.json.sig": {
+        "size_bytes": 731,
+        "sha256": "6b609af8a9be3a918afec4bad0807fbdb0d9c8194713f7f6f47607fd42a5441f"
+      },
+      "RELEASE_NOTES.md": {
+        "size_bytes": 1289,
+        "sha256": "1d7a8fb0856c98123de9e4517c90ea15034edc84060f120d40ca025deea74aeb"
+      },
+      "SOURCE_DELIVERY.json": {
+        "size_bytes": 674,
+        "sha256": "58737357f5b8311949026f096608388702d56e3a14f41d8ed15d835fb9dc181f"
+      }
+    },
+    "public_source_commit": "1c0b214106caa1950e33b137f79a6dbdebb9b598",
+    "public_source_branch": "codex/organizer-archive-discovery"
+  },
+  "focused_evidence": {
+    "passed": true,
+    "return_code": 0,
+    "tests": 17,
+    "failed": [],
+    "skipped": [],
+    "bundled_qt_and_python": true,
+    "stock_pytest_junit": true,
+    "original_test_revision": "REL-02P1L1 generated read-only metadata task/lifetime/retry and Qt controls; no actual/private data/native aliases",
+    "captures": 12,
+    "actual_user_data_or_Root_execution": false,
+    "generated_fixture_preparation_only": true,
+    "private_default_application_data_access": false,
+    "junit_sha256": "5cc540cc792307d4418cb300ba4fee13e49759d9a0367aa7849c02055b18db3b",
+    "qualification": "17unique cases:10retained nonvisual passes including2targeted deferred-delete fixes,plus7UI-clarity rechecks. Only widget positioning/progress strings changed;stateful task logic untouched.",
+    "initial_attempt": {
+      "result": {
+        "passed": false,
+        "return_code": 1,
+        "tests": 17,
+        "failed": [
+          {
+            "classname": ".tmp.ship-archive-discovery-20261104.public-repo.tools.test_archive_discovery_responsiveness",
+            "name": "test_running_close_ignores_late_result_and_failure[True-False]",
+            "time": "0.045"
+          },
+          {
+            "classname": ".tmp.ship-archive-discovery-20261104.public-repo.tools.test_archive_discovery_responsiveness",
+            "name": "test_running_close_ignores_late_result_and_failure[True-True]",
+            "time": "0.037"
+          }
+        ],
+        "skipped": [],
+        "bundled_qt_and_python": true,
+        "stock_pytest_junit": true,
+        "original_test_revision": "REL-02P1L1 generated read-only metadata task/lifetime/retry and Qt controls; no actual/private data/native aliases",
+        "captures": 12,
+        "actual_user_data_or_Root_execution": false,
+        "generated_fixture_preparation_only": true,
+        "private_default_application_data_access": false,
+        "junit_sha256": "5cc540cc792307d4418cb300ba4fee13e49759d9a0367aa7849c02055b18db3b"
+      },
+      "junit_sha256": "5cc540cc792307d4418cb300ba4fee13e49759d9a0367aa7849c02055b18db3b"
+    },
+    "targeted_recheck": {
+      "result": {
+        "passed": true,
+        "return_code": 0,
+        "tests": 2,
+        "failed": [],
+        "skipped": [],
+        "bundled_qt_and_python": true,
+        "stock_pytest_junit": true,
+        "original_test_revision": "REL-02P1L1 generated read-only metadata task/lifetime/retry and Qt controls; no actual/private data/native aliases",
+        "captures": 0,
+        "actual_user_data_or_Root_execution": false,
+        "generated_fixture_preparation_only": true,
+        "private_default_application_data_access": false,
+        "junit_sha256": "45369f8bff1a8c70da83e6d4a461a8a10f9f340a5ae872f5061f75ed0ab5fc11"
+      },
+      "junit_sha256": "45369f8bff1a8c70da83e6d4a461a8a10f9f340a5ae872f5061f75ed0ab5fc11"
+    },
+    "harness_correction": {
+      "reason": "Harness processEvents does not deliver DeferredDelete;reuse canonical tools/qt_test_support.py sendPostedEvents(widget,QEvent.DeferredDelete)",
+      "before_test_sha256": "e23ff80ab85a425aeecbac6bee88bd816d9db12695bb12656f49cb2e12543599",
+      "after_test_sha256": "2d6d75639ea23fafcefc95557aa9021d7185789bae5d3714a28b14c84154a5d5",
+      "changed_function_only": "test_running_close_ignores_late_result_and_failure",
+      "product_source_unchanged": true,
+      "initial_failed_evidence_retained": true,
+      "recheck_cases": [
+        "True-False",
+        "True-True"
+      ],
+      "passing_cases_and_captures_not_rerun": true
+    },
+    "ui_clarity_recheck": {
+      "passed": true,
+      "return_code": 0,
+      "tests": 7,
+      "failed": [],
+      "skipped": [],
+      "bundled_qt_and_python": true,
+      "stock_pytest_junit": true,
+      "original_test_revision": "REL-02P1L1 generated read-only metadata task/lifetime/retry and Qt controls; no actual/private data/native aliases",
+      "captures": 12,
+      "actual_user_data_or_Root_execution": false,
+      "generated_fixture_preparation_only": true,
+      "private_default_application_data_access": false,
+      "junit_sha256": "09be64e5968fb94066a2b45d27b6db198f3b588a15c38cb456e3337b1e2e0ffb"
+    },
+    "ui_clarity_junit_sha256": "09be64e5968fb94066a2b45d27b6db198f3b588a15c38cb456e3337b1e2e0ffb",
+    "ui_clarity_correction": {
+      "reason": "Owned first-run clarity:put state before empty list,keep Retry compact at scope top,and name visible Cancel without duplicate loading text",
+      "before_runtime_source_sha256": "b695fc058234e87f3fe8a1b573e86e974b32bc9ae764ec386bc07cb4a6c46f4c",
+      "after_runtime_source_sha256": "f125579553709e3767d19677a6d1bb47a0f819d46617bf891730977e991755df",
+      "exact_inverse_proves_only_four_UI_edits": true,
+      "stateful_read_task_lifetime_and_all_other_methods_unchanged": true,
+      "affected_visual_cases": 7,
+      "other_passing_cases_not_rerun": true,
+      "initial_unsigned_artifacts_retained": true
+    }
+  },
+  "harness_correction": {
+    "reason": "Harness processEvents does not deliver DeferredDelete;reuse canonical tools/qt_test_support.py sendPostedEvents(widget,QEvent.DeferredDelete)",
+    "before_test_sha256": "e23ff80ab85a425aeecbac6bee88bd816d9db12695bb12656f49cb2e12543599",
+    "after_test_sha256": "2d6d75639ea23fafcefc95557aa9021d7185789bae5d3714a28b14c84154a5d5",
+    "changed_function_only": "test_running_close_ignores_late_result_and_failure",
+    "product_source_unchanged": true,
+    "initial_failed_evidence_retained": true,
+    "recheck_cases": [
+      "True-False",
+      "True-True"
+    ],
+    "passing_cases_and_captures_not_rerun": true
+  },
+  "ui_correction": {
+    "reason": "Owned first-run clarity:put state before empty list,keep Retry compact at scope top,and name visible Cancel without duplicate loading text",
+    "before_runtime_source_sha256": "b695fc058234e87f3fe8a1b573e86e974b32bc9ae764ec386bc07cb4a6c46f4c",
+    "after_runtime_source_sha256": "f125579553709e3767d19677a6d1bb47a0f819d46617bf891730977e991755df",
+    "exact_inverse_proves_only_four_UI_edits": true,
+    "stateful_read_task_lifetime_and_all_other_methods_unchanged": true,
+    "affected_visual_cases": 7,
+    "other_passing_cases_not_rerun": true,
+    "initial_unsigned_artifacts_retained": true
+  },
+  "source_review": {
+    "passed": true,
+    "only_Archive_discovery_owner_and_stock_imports_changed": true,
+    "all_other_dialog_classes_AST_identical": true,
+    "all_prior_Archive_methods_except_constructor_refresh_byte_identical": true,
+    "export_history_core_worker_theme_parent_Learning_unchanged": true,
+    "authenticated_prior_matches_frozen_baseline": true,
+    "private_source_untouched": true,
+    "public_file_sha256": "f125579553709e3767d19677a6d1bb47a0f819d46617bf891730977e991755df",
+    "planner": "Isolated public paths unknown to private planner;finite stock read-task/GUI lifetime/fault/metadata cases selected instead of unrelated full-suite fallback"
+  },
+  "readme": {
+    "passed": true,
+    "default_branch": "manager-a032-source-candidate-20261011",
+    "commit": "a6b6b58061c17ebb3da46dda30d1f283101c11e8",
+    "blob": "661d8a2bb33990bda26c173d8fa5cad46d8036a4",
+    "readme_sha256": "c1ca3856baa63edb802ce4432aa632c091584355c041e8e3f7efac96ee740649",
+    "public_links_checked": 15,
+    "organizer_version": "0.4.22-alpha.1",
+    "main_and_module_source_readmes_match": true,
+    "anonymous_readback": true
+  },
+  "links": [
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/issues",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.22-alpha.1/MediaOrganizer-a.0.4.22-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.4.22-alpha.1/MediaOrganizer-a.0.4.22-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.5.1-alpha.1/SuiteManager-0.5.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip.sha256",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/TagDatabase/v0.2.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.22-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.5.1-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.2.2-alpha.1",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.3.1-alpha.1",
+      "status": 200
+    }
+  ],
+  "ui_review": {
+    "all_twelve_inspected": true,
+    "captures": {
+      ".tmp/ship-archive-discovery-20261104/ui-clarity-recheck/captures/dark/loaded.png": "bd5c2c024d875605cbbe2b1d0569340c68f48a39f20438c7c5733ca0e8c89cb8",
+      ".tmp/ship-archive-discovery-20261104/ui-clarity-recheck/captures/dark/loading.png": "44dbde5891891a497d2b8522ae9b6d6fcb16a92e82b11df844ce5b53e0ea4219",
+      ".tmp/ship-archive-discovery-20261104/ui-clarity-recheck/captures/dark/retried.png": "fccb3b10da86636cbd58e307d7c360cb0f242e88afd8f3e13a0d4dc8210cf22c",
+      ".tmp/ship-archive-discovery-20261104/ui-clarity-recheck/captures/dark/unavailable.png": "0b79fddeb5357400ecb8e13c78fd306646ae71e0ae212dd3323429a089916b12",
+      ".tmp/ship-archive-discovery-20261104/ui-clarity-recheck/captures/empty/completed.png": "e3b5013606a311fb46d7c184fef9407406b07c06792d921be0ded0f6eecd1926",
+      ".tmp/ship-archive-discovery-20261104/ui-clarity-recheck/captures/invalid/completed.png": "013df173da0674c0b4c8f19f5464e21931c21fd93afe63e3ab3dc2df940c6030",
+      ".tmp/ship-archive-discovery-20261104/ui-clarity-recheck/captures/light/loaded.png": "b6f1df1c0f697fd0f1d5197c21d5a36eb7e147fba6c3632d6a4c267debd71311",
+      ".tmp/ship-archive-discovery-20261104/ui-clarity-recheck/captures/light/loading.png": "c94b0994a5a68696e117c7dedd973c86ed9770a6b51dd3aaa2ca9560d2c06e3e",
+      ".tmp/ship-archive-discovery-20261104/ui-clarity-recheck/captures/light/retried.png": "acbf28b0886e7f53538270dc931e99c633d51fbef7f477b772196628b2aa0cb3",
+      ".tmp/ship-archive-discovery-20261104/ui-clarity-recheck/captures/light/unavailable.png": "250e793c7813bf63908b8c83f16d0e77595be5de0acb50d15374290ff0e22419",
+      ".tmp/ship-archive-discovery-20261104/ui-clarity-recheck/captures/light-reduced/loaded.png": "ae0676504880bf1ac98115254cfe9c5584f28113ef8b93e497de61756c2cb010",
+      ".tmp/ship-archive-discovery-20261104/ui-clarity-recheck/captures/light-reduced/loading.png": "77dd434441f3a011ee89d2de5c4d8be6a50e373000f736ddd94bfdb88c2ace23"
+    },
+    "initial_findings_fixed": [
+      "Loading state below list",
+      "Retry stretched full width",
+      "Duplicate loading title and Close versus Cancel wording"
+    ],
+    "correction": ".tmp/ship-archive-discovery-20261104/ui-clarity-correction.json",
+    "focused_provenance": ".tmp/ship-archive-discovery-20261104/final-focused-validation.json",
+    "incidental_findings": [],
+    "full_journey_accepted": false,
+    "existing_open_boundary": "B1 synchronous ZIP/history writes and private reading;ordinary parent/native/DPI/AT/novice and scale remain open."
+  },
+  "ui_contract": {
+    "journey_id": "review-feedback-archive",
+    "level": "source_component",
+    "status": "incomplete",
+    "errors": [
+      "untested states keep this evidence level incomplete",
+      "review not accepted; preserve partial/incomplete disposition"
+    ],
+    "limitation": "Evidence validation does not establish usability, genuine independence or a novice study."
+  },
+  "private_source_pin": {
+    "qt_app/bug_report_dialog.py": "ef3ac04d58e75c2c949ae5a696a0f1d3fd636601ab9b40f69eddda43e1127d80",
+    "core/bug_report.py": "7eaef752bea6f34668c916a2fc41d37b1fa9ace3bb9876d157c5763c80963621",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c"
+  },
+  "private_application_unchanged": true,
+  "c3a_blocked": true,
+  "retained_fixtures_untouched": true,
+  "actual_private_reports_clipboard_provider_uploads": 0,
+  "new_Root_Reader_native_probe": false,
+  "broader_UI_native_novice_acceptance": "Open;component rendering heuristic only",
+  "next_action": "LRN-01G25B1 remaining async ZIP/history admission:inspect existing stock write/task ownership and non-detaching Close before separate bounded admission;retain known-result21guard and delivered22read-only discovery. Do not repeat17passing cases,153private B1campaign,C3A/E1/Merge or native trials.",
+  "validation": "Four owned Markdown audits,182pending/43runtime/18declared rows and area counts,seven-path grouped inverses,frozen plan preservation,and unchanged private application pins pass."
+}

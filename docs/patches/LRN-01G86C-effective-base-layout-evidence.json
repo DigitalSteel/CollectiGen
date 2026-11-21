@@ -1,0 +1,104 @@
+{
+  "owner": "Existing UX-01 / LRN-01G86C:empty-effective-base-card-layout",
+  "frozen": {
+    "owner": "Existing UX-01 / LRN-01G86C:empty-effective-base-card-layout",
+    "base": "afb656f2ad2f5b3904a15f1aa90893f53e9b2f1a",
+    "outcome": "Empty, explicit and inherited Effective Base result cards retain unclipped heading/result/action and separate Base override within source Tag Details at1080p, across refresh and bounded resizing. No transaction or shared component expansion.",
+    "change_to_check": {
+      "owned": [
+        "qt_app/knowledge_page.py::_build_tags card layout/import only",
+        "tests/test_learning_effective_base_layout_ui.py",
+        "affected docs/evidence/navigation"
+      ],
+      "direct_consumers": "Original Base & Composition result card in persistent/modal Tag Details; shared TagReferenceEditor unchanged.",
+      "checks": "Six original-modal synthetic cases (empty/explicit/inherited x light/dark), layout containment/minimums/order at1100x880 and1000x800, refresh, visible Close, retained source/store bytes and no dispatched save. Six current1100x880captures inspected. Final docs/journey/map/diff checks.",
+      "reuse": "Retain afb656f2 read-only behavior, prior picker/transaction campaigns and original generated-fixture/original-modal harness. Do not rerun them independently.",
+      "gates": "Internal card layout constraint only. No writer/schema/callback change, no native/package/full-suite gate qualified or waived.",
+      "routing": "Single coordinator, no agents; existing owner."
+    },
+    "research_and_reuse": "Existing card QVBoxLayout has default constraint and the generated empty-state capture shows54px allocation clipping title/result/action. Stock QLayout.SetMinimumSize is already used by TagPalette in qt_app/tag_editor.py:879. Apply it only to owning card layout, with no fixed pixel height or custom layout/controller.",
+    "selection": "Only this relevant chat active; explicit source ownership persists. Canonical queued medium presentation defect selected. F08/F09 Character service source rows remain queued; G31 host, G66B2S/G83C physical retirement, G88C native promotion and G89C actual privacy/export/artifact retain separate blockers. C3A is blocked and fixtures excluded, not a global stop.",
+    "product_fit": "Keep derived knowledge and reviewed authoring actions readable, reuse Qt size constraints, preserve separate policy/image authority and scoped recovery.",
+    "app_update": "up_to_date26.1027.30824/build22943 checked once this run.",
+    "exclusions": "No actual relationship/Category Base/store/image/reset/recovery write, no private/default/Local Only data, native/GPU/OS-drag/Root/Reader/probe/C3A or retained fixture work; no deployment/export/publication."
+  },
+  "distinct_passes": 6,
+  "first_final_run_pass": true,
+  "case_verdicts": {
+    "test_original_effective_base_card_fits_result_and_action[light-empty]": true,
+    "test_original_effective_base_card_fits_result_and_action[light-explicit]": true,
+    "test_original_effective_base_card_fits_result_and_action[light-inherited]": true,
+    "test_original_effective_base_card_fits_result_and_action[dark-empty]": true,
+    "test_original_effective_base_card_fits_result_and_action[dark-explicit]": true,
+    "test_original_effective_base_card_fits_result_and_action[dark-inherited]": true
+  },
+  "source_pins": {
+    ".tmp/lrn-effective-base-layout/component-tree/qt_app/knowledge_page.py": "35073a278087e0e4971aac18f6426135588c9f9ef45e8bf0eaca14203e232a24",
+    ".tmp/lrn-effective-base-layout/component-tree/qt_app/help_content.py": "b6f6107ab3d2476b755526c4963d21ff709b7c5c951de90d095f7a99d05ada76",
+    ".tmp/lrn-effective-base-layout/component-tree/qt_app/image_data_editor.py": "08de08d2b80bb2fa7e0f0898366d16ee1c14e4e11ea7faf62c85369089bdd993",
+    ".tmp/lrn-effective-base-layout/component-tree/qt_app/tag_editor.py": "73a62503f71ca7ecb00319fbe000114d758b03f8cae7d2a390ca3affb39759ec",
+    ".tmp/lrn-effective-base-layout/component-tree/core/tag_record_save.py": "ef8b119097d73e5b6946d6e3e63a677af78ea1b6bd91f4413d78841b74a386b2",
+    ".tmp/lrn-effective-base-layout/component-tree/core/tag_database.py": "e729ca43dc97b877e756bbc25ad314aa2b76c88e251261689b2572cdbcc0b810",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_basic_controls_ui.py": "95528066e9a70c6344487b9ff8e370baeca118d27e84e6250af2c8c9ca9d0681",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_source_return_ui.py": "ddbfef9582f54f785cba858aedde8247b757ae1562575744b9c484c88d82d9ee",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_created_delivery_ui.py": "f69d072b98a736dc1cf9bd8728ce731797d4eafeda1b3408e11d4c9dd16c9450",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_details_factory_ui.py": "716cd106d58fbdca61784db6f307b5685e44d7b59f5f3c434d5feff45d630128",
+    ".tmp/lrn-effective-base-layout/component-tree/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_identity_return_ui.py": "5d57080c110f9bd13f3a72c0ddfde4349e6a00c60e16052c749abcdb90b00edb",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_other_names_ui.py": "07850397db4c40f2fb993e3705fd47e7d2cdc04933c95c0cdba99a8aa3c47b27",
+    ".tmp/lrn-effective-base-layout/component-tree/qt_app/tag_relationship_editor.py": "abe9c7b29ffe62c00792b45228fc6f59ef1698eb9555ec13dc98feea172d4cb9",
+    ".tmp/lrn-effective-base-layout/component-tree/qt_app/tag_alias_preflight_dialog.py": "a8198cc524918dae1666954cf60c1fbafd5752de502fc396a1ec55e8903b7ccb",
+    ".tmp/lrn-effective-base-layout/component-tree/core/tag_alias_relationships.py": "0db41154f0bd5a7f9c7e5e84af3e3568d50b3fee85e21efa06a87205d1700c7e",
+    ".tmp/lrn-effective-base-layout/component-tree/qt_app/components.py": "3e92c0eb2d147b16ebda2306642b419343495eb5d9351dede04dfb3171488351",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_meaning_links_ui.py": "09d448cfc913eb7696baabad47c3dee5124aa94b7549125cadbfe386a7442f00",
+    ".tmp/lrn-effective-base-layout/component-tree/core/tag_semantic_relationships.py": "e8c8d930fd46a03bcbb730cd5ccf4b5d78295240e59507666c4aee10e36a9ffc",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_modifier_values_ui.py": "6d33df73fbc749cfdb73cec47f4f582d172d86bb55c8e104443093509d6229cc",
+    ".tmp/lrn-effective-base-layout/component-tree/core/modifier_composition.py": "622e6409a1f3ed1402cab228ea1414350109c76dcdef625bb606f03b84a30803",
+    ".tmp/lrn-effective-base-layout/component-tree/core/allowed_dimension_policy.py": "0c9dc61510a11d86982fa480da7a81c14003c855d61276adae9d9bf5ed5c15fb",
+    ".tmp/lrn-effective-base-layout/component-tree/core/knowledge_engine.py": "7a1891182d369d9ab35c549ef4c2e40ac7fbd6c064b090b7163870ae915e4939",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_tag_picker_mode_heading_ui.py": "b2d4a7667d744c5933ea8a2579184cbcb436d42d8b5e943fc156e9a58b703813",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_tag_reference_picker_layout_ui.py": "e5ddcd69550355654843664935806394096ea7ce9ff68ca0580b5ebba8bca8c4",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_effective_base_read_only_ui.py": "350953e4d28d4c19c9e3086aa8186ba7c36dfe6ccdb16ed43bc86dcf8e40adf2",
+    ".tmp/lrn-effective-base-layout/component-tree/tests/test_learning_effective_base_layout_ui.py": "fd057f79e51f05853b3eca70c50fe37496ba6b09237e55568159f35eab5d1abb",
+    "tests/test_learning_effective_base_layout_ui.py": "fd057f79e51f05853b3eca70c50fe37496ba6b09237e55568159f35eab5d1abb",
+    ".tmp/lrn-effective-base-layout/validate_final.py": "a448be5d1aeebe3d7508681e3dd7c3d4d12b749400f6fa70fa1a615d25d493a3",
+    ".tmp/lrn-effective-base-layout/initial-test.py": "fd057f79e51f05853b3eca70c50fe37496ba6b09237e55568159f35eab5d1abb"
+  },
+  "captures": {
+    ".tmp/lrn-effective-base-layout/final-validation-20261102T184424Z/captures/light-empty/00_readable_effective_base.png": "211ceddb49d0381d2346a53d57a76fdef076aa955cef8e81b78693cb846eca11",
+    ".tmp/lrn-effective-base-layout/final-validation-20261102T184424Z/captures/dark-empty/00_readable_effective_base.png": "036c3ce67cecb511abd1165e16ea30c6229fdd2ef6685eb07c830772d4a1f284",
+    ".tmp/lrn-effective-base-layout/final-validation-20261102T184424Z/captures/light-explicit/00_readable_effective_base.png": "fe48d78537c00b107ea6e6356dafb5f27a68152128774094cd5b8c1598a2f169",
+    ".tmp/lrn-effective-base-layout/final-validation-20261102T184424Z/captures/dark-explicit/00_readable_effective_base.png": "b6b6f59a06daaaa831378e4a07f2015a5a353decd27ef49217782619af823944",
+    ".tmp/lrn-effective-base-layout/final-validation-20261102T184424Z/captures/light-inherited/00_readable_effective_base.png": "6685a3b3a99a48eca252871eac17ccbf6a308d4c9ab808e65ffad57e66bd50b7",
+    ".tmp/lrn-effective-base-layout/final-validation-20261102T184424Z/captures/dark-inherited/00_readable_effective_base.png": "b95de5633e438337aeabafc8f51c54c625f4ddd0710e2f7323a91c967a2f9f98"
+  },
+  "rollback": {
+    "path": ".tmp/lrn-effective-base-layout/knowledge-page-preimage.py",
+    "sha256": "f7dda13ea51ee3894f1d317a2e9858fee78d20954bcc88e48df7f60befa7d672",
+    "parent": "afb656f2ad2f5b3904a15f1aa90893f53e9b2f1a",
+    "scope": "Retain shared dirty preimage; reverse only the card size-constraint and its QLayout import, never the full file. No installed artifact qualified."
+  },
+  "resolved": "Empty-result card clipping at source-component level; explicit/inherited states and authored controls preserved.",
+  "prior_failure_evidence": "docs/patches/LRN-01G86C-effective-base-read-only-review.json",
+  "remaining": [
+    "F08/F09 original Character typed-storage/bridge routes and remaining distinct authorities",
+    "Actual storage/native/package/DPI/AT and independent novice acceptance"
+  ],
+  "selection": "Only relevant active owner is this chat. Medium canonical queued layout bug completed. Next F08 original embedded Character typed-storage source service, separate from retained admission guards. F09 bridge/typed-storage route still queued. G31 whole host, G66B2S/G83C physical retirement, G88C native promotion and G89C actual export/privacy/artifact remain item-specific; C3A blocked.",
+  "planner": "knowledge_page maps coarsely to knowledge-tags/shell-ui. Only card minimum-size calculation/import changes; six direct modal sizing/refresh/source-retention cases are selected. No release/native/store gate waived.",
+  "publication": "Source-only; no installed deployment/export/push/CI or qualified release version.",
+  "final_gates": {
+    "documentation_audit": "Pass: five affected documentation files",
+    "navigation": {
+      "global_exit": 1,
+      "global_lines": 672,
+      "owned_reference_errors": [],
+      "disposition": "Retain unrelated existing/untracked map findings."
+    },
+    "ui_journey": "Scoped reviewed states pass with valid source/capture/execution pins. Expected whole-journey partial verdict for distinct authorities/native/novice criteria.",
+    "source_parity": "Candidate equals HEAD plus exact import/card constraint only; isolated tested snapshot exact. Shared working equals retained dirty preimage plus same two edits. Test identity exact.",
+    "self_review": "Full owned12-path patch reviewed. Stock size constraint,6first-run sizing/refresh/source-retention cases,6current inspected frames. Empty clipping fixed; explicit/inherited scope and authored controls preserved. No reruns/new findings/native operations.",
+    "version": "Local source correction only; no qualified installed/release artifact.",
+    "preparation_note": "Initial Python write-open returned EINVAL; byte equality proved source unchanged. Exact two-hunk apply_patch succeeded; source parity verified. No lost bytes or test retry."
+  }
+}

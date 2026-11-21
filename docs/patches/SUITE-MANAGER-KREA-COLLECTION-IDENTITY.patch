@@ -1,0 +1,24 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -116,4 +116,8 @@
+             return
++        identity = f"Package fingerprint: {verification.package_fingerprint}"
++        binding = verification.manifest.get("collection_version")
++        if binding is not None:
++            identity += (f"\nCollection version: {binding['version_id']}"
++                         f"\nCandidate plan: {binding['candidate_plan_fingerprint']}")
+         if report is None:
+-            binding = verification.manifest.get("collection_version")
+             self.status.setText("Package verified for manual handoff. Trainer readiness is unverified.")
+@@ -121,6 +125,2 @@
+             self.sections[2].setAccessibleName("Training dataset")
+-            identity = f"Package fingerprint: {verification.package_fingerprint}"
+-            if binding is not None:
+-                identity += (f"\nCollection version: {binding['version_id']}"
+-                             f"\nCandidate plan: {binding['candidate_plan_fingerprint']}")
+             self.sections[0].setPlainText(identity)
+@@ -165,3 +165,3 @@
+         sections = (
+-            f"Package fingerprint: {report.package_fingerprint}\nRegistered base: {report.base_resource_id}\n\n"
++            f"{identity}\nRegistered base: {report.base_resource_id}\n\n"
+             + "\n\n".join(f"{item.summary}\n{item.reason}\n{item.next_action}" for item in report.requirements),

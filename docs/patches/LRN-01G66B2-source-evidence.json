@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "roadmap_id": "LRN-01G66B2",
+  "base": "43f8c8b292a1b11172f67bfb1cd279ad43a2028a",
+  "status": "source guidance/guards implemented; Evaluate partial",
+  "source": {
+    "qt_app/model_selector_dialog.py": "d531b589a25527db110c5e68c1e13c65d4c5573311bcbd3278c3b941d136c6bd",
+    "core/model_selection.py": "1eb83666567a3814122b724f681889c12bf1ce370a1b5c8424ffc2d753cc8789",
+    "qt_app/help_content.py": "81013ea5f4815d8dcbee3b42995f30525063696a0ffaa1740143698e7d285880",
+    "qt_app/learning_help_search.py": "d9708d0e73cc7929787d2200cc395552e90f44e34d3e89bdca87ccaaf2b490dd",
+    "tests/test_learning_model_selector_custody_ui.py": "e971adcb674585f34654aa50a2556ebb69fb023a58ea6b9917b8a4cedaf3f986",
+    "tests/test_model_selection_return_evidence.py": "da428fb52ce22abd8c16fd44d6ce92ad19fe7a791a40296d00700e3078f74134",
+    "tests/test_learning_model_selector_guards_ui.py": "604b0ce16e8b33bd599960bdc48b8751160144b971822965fd796ca36c77f364",
+    "resources/learning/bundled_topics.json": "9f209e925bb6f04c63c990825c79ff41c1519f1a4929c1cdf1069ebd5998683f",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "b00c0c4ea295b888e3f5c6f197af73ec2eb388e6ba1d38806c1ca78099cabfff",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "core/model_resource_registry.py": "c5de7023bb45aa9cee458d4cd914a07446f08415d6f94bdc335d85ff1f38f2a9",
+    "core/managed_model_identity.py": "02e3144b1d6ac97050813b611825f5b2d231f763b9ca2a1ce192d9ea4e91cf24",
+    "qt_app/model_resource_dialog.py": "fb1b47a20a5e1be60c661503618f63d0bbc82dcf0a2cecdae99f86ba64e71a29",
+    "qt_app/model_workspace_dialog.py": "3774559b86a0f4a3acb71f1d61068e0cc7c2a9ee0e4c2022fcad537bedcd1766"
+  },
+  "results": {
+    ".tmp\\lrn-full\\g66b2\\final-functional.xml": {
+      "sha256": "ecbaead98061dc692ce5de0a5c02db3180c70316a8a432a61e0347e6d9274b1c",
+      "passed": 107
+    },
+    ".tmp\\lrn-full\\g66b2\\final-language-02.xml": {
+      "sha256": "ff18c2a1f22b27c95aa782a9e71c37cd6d666c82b83d3d41b8dbab961386d2b4",
+      "passed": 3
+    },
+    ".tmp\\lrn-full\\g66b2\\visual02\\results.xml": {
+      "sha256": "2373020b7465139576bb3da5dd6abbb1c0973f739bddaadebb9770dc133fa4bb",
+      "passed": 8
+    }
+  },
+  "unique_focused_cases": 107,
+  "reuse": {
+    "proof": {
+      ".tmp/lrn-full/g66b2/reuse-proof.json": "9663f227005be0168bbde3a0b055540e1d1823b9fb29bb41bff98f9d56d7f2a3"
+    },
+    "strategy": "107 baseline cases retained for unchanged behavior; three changed-language/guide checks and eight capture-route cases overlap, not added to unique total. No unchanged Models matrices/fullsuite rerun."
+  },
+  "visual": {
+    "cases": 8,
+    "captures": 30,
+    "geometry": "No issues after independent-window capture ordering",
+    "review": "docs/patches/LRN-01G66B2-source-review.json",
+    "report": {
+      ".tmp/lrn-full/g66b2/visual-review.json": "37448500973d3f125d3c018620c80176056f8989bc24bf2e3c1a4b5bd65c5c1a"
+    }
+  },
+  "product_fit": "Read exact model guidance, preserve per-model edits and completed facts, return deliberately with stock services and explicit authority.",
+  "qualification_limits": [
+    "Real root entry through actual saved model/registry/preference completion and recovery",
+    "Delayed verification/loading/read-only retry: phase, elapsed, activity/measured totals and guarded Stop captures are not yet reviewed",
+    "Uncertain partial admission recovery under G66B2S",
+    "Independent novice/editorial, accessibility/fonts/scales, ordinary/recipe density, native/package/private composition"
+  ],
+  "startup_gap": "LRN-01G66B2S",
+  "next": "Finish affected delayed-work progress/Stop source feedback using stock binding and reading-guarded owner cancellation; reconcile coordinator ownership before unknown-admission recovery.",
+  "retained_failed_evidence": {
+    ".tmp/lrn-full/g66b2/visual01/results.xml": "06b9cef7aa0ad0d0c90efd05cb1ca241d224cdbdf8bb15cbc07b44984f55bf7f",
+    ".tmp/lrn-full/g66b2/guide-contract.xml": "a46fa63a09b2e0b1d249915f4663c16074a6fb734b4d0ece4e323d3486d5d36c",
+    ".tmp/lrn-full/g66b2/final-language.xml": "433cd85460133815c1e820c70d01c3e42cb4560bcc03c5d760e6c1b5ffbe3de8"
+  },
+  "recovery": "Exact inverse/forward source copies only; no actual data recovery",
+  "release": "No deployment/export/push/CI; existing composition/native/release holds persist",
+  "protected_boundaries": "No model files, actual registry/preferences/provider operations, resets, Local Only, fixture/probe/Root/Reader trials. C3A/G16/G31 remain held.",
+  "verification": {
+    "documentation": "passed",
+    "navigation": {
+      "existing_diagnostics": 680,
+      "normalized_exact": true
+    },
+    "journey": "Incomplete as expected; missing slow captures/test references, unresolved comprehension, real-entry/qualification and partial status retained",
+    "review_receipt_sha256": "dd430fdb46f1fec62c9a5071e211bd5f0152be7d2db60da7b01cc177eba6baed",
+    "recovery": {
+      "path": ".tmp\\lrn-full\\g66b2\\recovery.json",
+      "sha256": "85d123994f66bd5dc0a4230f4798ca977abed6268c2ef33fd400bcd522b70197"
+    },
+    "planner": {
+      "modules": 338,
+      "full_checkpoint_mapping": true,
+      "choice": "Broad shared Help mapping not run; exact affected107-case ledger and source AST reuse constrain coverage."
+    }
+  }
+}

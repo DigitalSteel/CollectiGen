@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CollectiGenReadOnlyInventory</AssemblyName>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <!-- Normal Swarm extension layout; requires the separately qualified host build. -->
+  <Import Project="../../SwarmUI.extension.props" />
+</Project>

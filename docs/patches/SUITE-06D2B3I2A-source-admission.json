@@ -1,0 +1,77 @@
+{
+  "source": {
+    "parent": "618243148842f38943882de2c162b4ff942091e0",
+    "source_count": 1022,
+    "inventory_sha256": "0ba5f60edeafa1f02931cebb895d29b5215bb9fefe5776e1587c4e81bdecec4b",
+    "changed_export_paths": [
+      "docs/COMPONENT_STAGE_IDENTITY_RECOVERY.md",
+      "suite_core/discovery/component_staging.py",
+      "suite_core/tests/test_component_staging.py",
+      "tools/component-source-manifest.json",
+      "docs/COMPONENT_INSTALLED_REFERENCES.md"
+    ],
+    "full_inventory_verified": true,
+    "recovery": "scoped source revert and exact parent/preimages; no user Data restore",
+    "schema2_artifact_acquire": "unconditionally held before metadata refresh/cache/artifact activity",
+    "activation_scope": "Explicit backend staging/recovery on disposable fixture roots only; no host/profile/native/live/network/key activation."
+  },
+  "focused_exported_cases": 524,
+  "executing_origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b3i2a-20261026-1817\\public-export\\suite_core\\discovery\\component_staging.py",
+  "executing_sha256": "663129b2da4f6776c5172d5a8031a53d526ad3ee6cef4c463feb147bac7e287b",
+  "frozen_subset_stale_pins": [
+    "core/component_acquisition.py",
+    "core/component_release_identity.py",
+    "core/component_release_transport.py",
+    "release_contract.py",
+    "suite_core/discovery/component_release_signature.py",
+    "suite_core/discovery/component_staging.py",
+    "suite_core/discovery/github_component_releases.py"
+  ],
+  "self_review": "Explicit schema/maturity mode validates before enrollment; signatures verified again within transaction; full references and platform bind payload reads; bounded independently signed prior history authenticates rollback; legacy defaults and retained-code reuse preserved; new targets require absence; same-number promotion/floors explicit; original admission and handoff checks retained. No host/acquisition changes.",
+  "checks": [
+    "staging (116 cases)",
+    "payload policy",
+    "component release signatures",
+    "component acquisition",
+    "Encyclopedia installation",
+    "standalone Encyclopedia update",
+    "Manager production stage",
+    "Organizer installation"
+  ],
+  "overlap": "Earlier 111-case source run overlaps final524; not added.",
+  "scope_correction": "Swarm companion installation uses separate backup/publication service and does not import component_staging; not an affected caller. Original-host new-format integration and unexported manager_component_stage_scope admission tests remain B/native gates; existing Manager production/standalone and new typed original-admission cases cover this backend slice.",
+  "no_native_or_visual_claim": true,
+  "commit": "e26b099695c5bd24ecdd1bafd8db3b2255df2238",
+  "branch": "codex/stage-aware-recovery-20261026",
+  "pushed_sha_verified": true,
+  "reverse_source_patch_check": true,
+  "public_diff_sha256": "5c6910e3a4d01a8295eb38681d026a8e0fc49180f27e81a05a2590ccae43628c",
+  "tested_runtime_commit": "d621d7e669b6fa54bdc5f7e9b7c08368c00e5e0f",
+  "documentation_followup": {
+    "changed_paths": [
+      "docs/COMPONENT_INSTALLED_REFERENCES.md"
+    ],
+    "runtime_and_test_members_unchanged": true,
+    "tested_inventory_sha256": "dbf026acd4375dfd7b0f7aa52550d80d9940ad09508691646d0418974c85104d",
+    "final_inventory_sha256": "0ba5f60edeafa1f02931cebb895d29b5215bb9fefe5776e1587c4e81bdecec4b",
+    "reason": "Existing I1 API paragraph needed to describe newly explicit backend callers; no runtime/test change, checks reused by exact unchanged pins."
+  },
+  "ci": {
+    "commit": "e26b099695c5bd24ecdd1bafd8db3b2255df2238",
+    "status": {
+      "state": "pending",
+      "total_count": 0,
+      "statuses": []
+    },
+    "checks": {
+      "total_count": 0,
+      "runs": []
+    },
+    "actions": {
+      "total_count": 0,
+      "runs": []
+    },
+    "interpretation": "No configured check/status/action entries is no CI execution, not a CI pass."
+  },
+  "private_sources": "unchanged; backend implementation remains in isolated public source"
+}

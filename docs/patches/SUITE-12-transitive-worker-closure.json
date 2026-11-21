@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "id": "SUITE-12D",
+  "bug": "BUG-345",
+  "as_of": "2026-11-16T23:04:39.018753+00:00",
+  "status": "MATCHED_MODULE_FREEZE_PACKAGE_SIGNATURE_READBACK_COMPLETE_NATIVE_PENDING",
+  "source_commit": "f5ae3f70795f50142d1cb174e91f3a822c5a71a3",
+  "source_identity": {
+    "source_commit": "f5ae3f70795f50142d1cb174e91f3a822c5a71a3",
+    "branch": "codex/workflow-modules-20261115",
+    "remote": "https://github.com/DigitalSteel/CollectiGen.git",
+    "owned_paths": [
+      "suite_core/generate/MODULE_MANIFEST.json",
+      "suite_core/train/MODULE_MANIFEST.json",
+      "suite_core/tests/test_workflow_component_packages.py",
+      "tools/workflow_build/generate-source-manifest.json",
+      "tools/workflow_build/train-source-manifest.json"
+    ],
+    "reviewed_export_exact": true,
+    "blob_ids": {
+      "suite_core/generate/MODULE_MANIFEST.json": "448eda3323577c7801d628a356db4ba18637cb8d",
+      "suite_core/train/MODULE_MANIFEST.json": "c94c4373e5b550d24b9dc5ad16c05410061768dd",
+      "suite_core/tests/test_workflow_component_packages.py": "b2a20a9d7c748fbec69cbfb49d4deb69cbfec986",
+      "tools/workflow_build/generate-source-manifest.json": "b10513e134f593cfe4f706457fe366d9a16887c8",
+      "tools/workflow_build/train-source-manifest.json": "a00ea38b8d06a419c2ed548dc0daa4eb2c4c303a"
+    },
+    "validation": "2 invalidated closure tests pass; stock1252-file export and912/849/848 stages pass. Prior210 runtime/UI cases reused, not rerun or added twice."
+  },
+  "github_readback": {
+    "source_commit": "f5ae3f70795f50142d1cb174e91f3a822c5a71a3",
+    "remote_blobs": {
+      "suite_core/generate/MODULE_MANIFEST.json": "448eda3323577c7801d628a356db4ba18637cb8d",
+      "suite_core/tests/test_workflow_component_packages.py": "b2a20a9d7c748fbec69cbfb49d4deb69cbfec986",
+      "suite_core/train/MODULE_MANIFEST.json": "c94c4373e5b550d24b9dc5ad16c05410061768dd",
+      "tools/workflow_build/generate-source-manifest.json": "b10513e134f593cfe4f706457fe366d9a16887c8",
+      "tools/workflow_build/train-source-manifest.json": "a00ea38b8d06a419c2ed548dc0daa4eb2c4c303a"
+    },
+    "check_runs": 0,
+    "workflow_runs": 0,
+    "ci_conclusion": "No attached CI runs/checks; no CI pass claimed."
+  },
+  "retained_failure": {
+    "source": "d23aae001539dc10c0678101f626183c5fd05b12",
+    "document_sha256": "33cb5f3533e462623002ba485d3d13f3f764012789cfe559c718fbe5f50efe61",
+    "freezer_log": ".tmp\\workflow-modules-20261115\\qualification-d23-20261116\\frozen-generate\\Generate_FREEZER.log",
+    "reason": "declared-module bound insufficient: core.training_offline_policy, core.training_registry_policy, core.training_wfp_policy",
+    "result": "Generate freeze failed; Train/package/signing/native did not start."
+  },
+  "measured_transitive_dependencies": [
+    "core/training_appcontainer.py",
+    "core/training_offline_policy.py",
+    "core/training_registry_policy.py",
+    "core/training_wfp.py",
+    "core/training_wfp_policy.py"
+  ],
+  "scope": "Five existing tracked allowlisted public sources added to both module runtime/source manifests. No policy implementation, native execution, authority or updater changes. Existing rooted static regression now traverses the restricted contract imports without importing policy code.",
+  "validation": {
+    "affected_cases": 2,
+    "junit": ".tmp\\workflow-modules-20261115\\qualification-d23-20261116\\TRANSITIVE_CLOSURE_FINAL.xml",
+    "reused": "208 unaffected cases from prior210 retained;2 revised closure cases replace their previous results. No repeated cases added to totals.",
+    "export_allowlisted_files": 1252,
+    "inventory_files": 1255,
+    "stages": {
+      "manager": {
+        "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-transitive-closure-20261116\\sealed-manager-source-final\\stage",
+        "stage_sha256": "eb5ad98522e60ab37020abfc129d7c66d9406d0bc7898279d2ea956a8e77390d",
+        "source_count": 912,
+        "software_version": "0.8.0-alpha.1",
+        "manifest_sha256": "5fbb06627a1d5ecda2fbcef770776aa0d6913296c9f154edd0dc9b6b84153355",
+        "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+      },
+      "generate": {
+        "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-transitive-closure-20261116\\sealed-generate-source-final\\stage",
+        "stage_sha256": "ef48f8e187f6eb4776a9c1510f4d1a7693b495183433910fd3292217ad773942",
+        "source_count": 849,
+        "software_version": "0.1.0-alpha.1",
+        "manifest_sha256": "ee66911a62ff71f9b836fa50e732dd6d4fac76fdd8b2eacc84b328474672cece",
+        "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+      },
+      "train": {
+        "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-transitive-closure-20261116\\sealed-train-source-final\\stage",
+        "stage_sha256": "dcd269683dcf7ff1ddc994528b287bb1efc3342b13688062a073b727f7f0efb3",
+        "source_count": 848,
+        "software_version": "0.1.0-alpha.1",
+        "manifest_sha256": "9d9dd1d734c58d8d0388429cb325488f2af405414d317213c44267b64e818f78",
+        "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+      }
+    },
+    "current_distinct_connected_cases": 210
+  },
+  "corrected_build": {
+    "plan": ".tmp\\workflow-modules-20261115\\qualification-d23-20261116\\CORRECTED_BUILD_PLAN.json",
+    "state": ".tmp\\workflow-modules-20261115\\qualification-d23-20261116\\FROZEN_CANDIDATE_BUILD_STATE_CORRECTED.json",
+    "shared_document_unchanged": true,
+    "future_suite_root": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-d23-20261116\\build\\Suite",
+    "fresh_outputs": [
+      "frozen-generate-corrected",
+      "frozen-train-corrected",
+      "unsigned-generate-corrected",
+      "unsigned-train-corrected"
+    ]
+  },
+  "native_or_public_delivery": false,
+  "next_action": "Compose matching Manager0.8/bootstrap0.1.1 from current f5ae3f7 sealed Manager stage, these exact signed module offers, and unchanged33cb pending document/future Suite root. Then qualify synthetic preparation/save/reopen/Cancel/normal Close, new-tab keyboard/installed/busy/error/recovery and scoped rollback before production/public delivery.",
+  "corrected_build_state": {
+    "status": "build_only_complete",
+    "runner_pid": 48972,
+    "components": {
+      "generate": {
+        "status": "build_only_complete",
+        "output": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-d23-20261116\\frozen-generate-corrected",
+        "result": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-d23-20261116\\frozen-generate-corrected\\BUILD_RESULT.json"
+      },
+      "train": {
+        "status": "build_only_complete",
+        "output": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-d23-20261116\\frozen-train-corrected",
+        "result": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-d23-20261116\\frozen-train-corrected\\BUILD_RESULT.json"
+      }
+    },
+    "source_parent_commit": "f5ae3f70795f50142d1cb174e91f3a822c5a71a3",
+    "public_inventory_sha256": "b1608594671ba36178dca67074065c897200df1cc122848f855dd11e6115ea9a",
+    "candidate_document_sha256": "33cb5f3533e462623002ba485d3d13f3f764012789cfe559c718fbe5f50efe61",
+    "apps_launched": false,
+    "signed": false,
+    "published": false,
+    "native_qualified": false,
+    "active_component": null,
+    "updated_utc": "2026-11-16T23:00:54.667259+00:00"
+  },
+  "candidate_binding": {
+    "document_sha256": "33cb5f3533e462623002ba485d3d13f3f764012789cfe559c718fbe5f50efe61",
+    "components": [
+      "collectigen.generate",
+      "collectigen.train"
+    ],
+    "generated_sources_and_stage_match": true,
+    "missing_worker_source_now_in_payload": true,
+    "native_execution": false,
+    "published": false
+  },
+  "signature_verification": {
+    "utc": "2026-11-16T23:02:45.403813+00:00",
+    "publisher_key_id": "tag-manager-release-2026",
+    "source_commit": "f5ae3f70795f50142d1cb174e91f3a822c5a71a3",
+    "components": {
+      "generate": {
+        "manifest": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-d23-20261116\\signing-handoff\\generate\\collectigen-release.json",
+        "signature": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-d23-20261116\\signing-handoff\\generate\\collectigen-release.json.sig",
+        "manifest_sha256": "05b1a8e9dfcaad0fb4f838732846fc279ad168155a8737c05bbd27412f8fc895",
+        "signature_sha256": "15c5e524bf633cd09fd299c3d434709e65b5885a18bc3d274d371dc3cb8d8e22",
+        "artifact_sha256": "c2cdcecf6ae3c4aae7f52167085b4b716ddc75cd3f0b81b60f8249a28c677776",
+        "artifact_size_bytes": 66309426,
+        "inventory_sha256": "25d47fc63a405473f350b0ad7718376e2aa1512e48345aa2bce4f93a289301d6",
+        "publisher_signature_verified": true
+      },
+      "train": {
+        "manifest": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-d23-20261116\\signing-handoff\\train\\collectigen-release.json",
+        "signature": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-d23-20261116\\signing-handoff\\train\\collectigen-release.json.sig",
+        "manifest_sha256": "8979fc10f50966564eb33cd96b2d9e346c6d134bbd5537ed5778defe5b6681d0",
+        "signature_sha256": "3c7e3d336674f73505d50635c76af7745a69225264375608d844dd7f7aa8e06a",
+        "artifact_sha256": "6cf349d36abe7710b6fb55c24560c678487f0d9d70cb52a96068060a7a439aaf",
+        "artifact_size_bytes": 66298914,
+        "inventory_sha256": "19bc8615a697a1030ba3b1c0b1594c2b0f5fdc64fa10d64c040089736b7c1219",
+        "publisher_signature_verified": true
+      }
+    },
+    "signing_authority": "User: use R:\\",
+    "stock_signer_used": true,
+    "private_key_contents_logged_or_copied": false,
+    "native_qualified": false,
+    "published": false
+  },
+  "corrected_packages": {
+    "generate": {
+      "component_id": "collectigen.generate",
+      "version": "0.1.0-alpha.1",
+      "artifact": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-d23-20261116\\unsigned-generate-corrected\\CollectiGen-Generate-0.1.0-alpha.1-windows-x86_64.zip",
+      "archive_sha256": "c2cdcecf6ae3c4aae7f52167085b4b716ddc75cd3f0b81b60f8249a28c677776",
+      "manifest_sha256": "05b1a8e9dfcaad0fb4f838732846fc279ad168155a8737c05bbd27412f8fc895",
+      "signature_sha256": "15c5e524bf633cd09fd299c3d434709e65b5885a18bc3d274d371dc3cb8d8e22",
+      "payload_files": 1025,
+      "producer_result_sha256": "869ab540113533afd612e379baed33c2d2fe4a402eeaa6610780b7062d570ebe",
+      "sealed_inputs_sha256": "1716ee14e123bcb7f3d81b390cd7b0d29e1c7e004bb1419398616a9598f379c2",
+      "runtime_manifest_sha256": "910ce2e5e06eff57e9e122b546bff7a068de017ccd268f1260d898d270bf2f5a",
+      "apps_launched": false,
+      "native_qualified": false,
+      "published": false
+    },
+    "train": {
+      "component_id": "collectigen.train",
+      "version": "0.1.0-alpha.1",
+      "artifact": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-d23-20261116\\unsigned-train-corrected\\CollectiGen-Train-0.1.0-alpha.1-windows-x86_64.zip",
+      "archive_sha256": "6cf349d36abe7710b6fb55c24560c678487f0d9d70cb52a96068060a7a439aaf",
+      "manifest_sha256": "8979fc10f50966564eb33cd96b2d9e346c6d134bbd5537ed5778defe5b6681d0",
+      "signature_sha256": "3c7e3d336674f73505d50635c76af7745a69225264375608d844dd7f7aa8e06a",
+      "payload_files": 1024,
+      "producer_result_sha256": "4c9472222d647358ede92c840222bc3cefcfe91b9df9a6624e9de9c922593358",
+      "sealed_inputs_sha256": "669ddaa389353e7ea18f4057b009e3ae8f9212eec8791a348d41c188dc604a85",
+      "runtime_manifest_sha256": "e36411999ce8875d6b99b2d9a7527a97710ac74614e8ec5ee7b70cf5eb62fe31",
+      "apps_launched": false,
+      "native_qualified": false,
+      "published": false
+    }
+  },
+  "signing_authority": "Existing user-approved stock signer/R: custody route; no key inspection, hashing, copying, enumeration or output. Public trust verifies both exact manifests and archives."
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "AI-05R4",
+  "parent": "AI-05",
+  "status": "SOURCE_PRESENTATION_COMPLETE_PRODUCT_DELIVERY_OPEN",
+  "component": "collectigen.media-organizer",
+  "software_version": "0.7.0-alpha.1",
+  "actual_shipped_version": "0.6.0-alpha.1",
+  "source_commit": "8c2aebde51dd19f223d7c900acd6c4417327f82e",
+  "source_parent": "80ba73e76058c4d282e5fb316d49e75704abdb42",
+  "source_branch": "codex/organizer-metadata-candidate-070",
+  "public_repository": "https://github.com/DigitalSteel/CollectiGen",
+  "contract": "docs/LM_STUDIO_METADATA_PRESENTATION_SOURCE.md",
+  "owned_paths": [
+    "docs/releases/MediaOrganizer-0.7.0.md",
+    "suite_core/media_organizer/WHATS_NEW.md",
+    "suite_core/media_organizer/RELEASE_HISTORY.json",
+    "suite_core/media_organizer/MODULE_MANIFEST.json",
+    "README.md",
+    "public-source.json"
+  ],
+  "public_members": 894,
+  "public_readback": "6 immutable blobs match anonymously",
+  "code_and_historical_release_pins_unchanged": true,
+  "release_presentation_json": "Existing numeric/maturity/display identity remains correct and unchanged; no qualification field exists",
+  "package_disposition": {
+    "tested_package_sha256": "96bb4b9a9593f101ac3991faf400445379158f4f0831fe0374c2f1a982ab9b3e",
+    "tested_package_source": "80ba73e76058c4d282e5fb316d49e75704abdb42",
+    "unchanged": true,
+    "replacement_built": false,
+    "qualification_transfer_claimed": false,
+    "next": "Stock reprepare/rebuild same0.7 version from new source;verify exact code/runtime/notes deltas before qualification reuse. Exact old ZIP approval does not cover new app execution. No new probe here."
+  },
+  "qualification_limits": [
+    "Earlier exact R2 generated-response Setup evidence only;source notes name archive and source explicitly",
+    "Real authenticated server/model,inference,manual Run AI,other themes,required components and installed update/rollback remain unqualified",
+    "Unsigned,unpublished,not Manager-admitted;0.6 download links/startup instructions retained",
+    "No Root/Reader/C3A or signing-key operations;no version bump,new updater or binary publication"
+  ],
+  "ci": {
+    "workflow_runs": 0,
+    "check_runs": 0,
+    "classic_statuses": 0,
+    "classic_state": "pending",
+    "conclusion": "No attached CI;not a pass"
+  },
+  "retained_failures": [
+    {
+      "file": "update.py",
+      "reason": "Raw notes parity checker failed on preexisting different newline styles",
+      "correction": "Read-only normalized-LF comparison and historical-byte checks pass;no repeat source mutation"
+    },
+    {
+      "file": "PUBLIC_DOCUMENTATION_AUDIT.json",
+      "reason": "Selected public export lacks private documentation archival manifest;broken links empty",
+      "correction": "Audit exact selected Markdown files from canonical documentation root;PUBLIC_FILES_DOCUMENTATION_AUDIT passed without exporting private archive index"
+    }
+  ],
+  "evidence_workspace": ".tmp/ai05r4-presentation-20261115",
+  "evidence_pins": {
+    "FROZEN_PLAN.json": "a5e146caa101ec5f54cdb063b8b0922cfb2a107c83a1182cd73b7184a1ac6997",
+    "EXPORT_CHECK.json": "0b37308df6fef88994ec7a7efe75deebc94b68679afa524cee9d21ae840a232c",
+    "PUBLIC_READBACK.json": "452826ce7359173a280f2e2967219eaa6a2bcd7c3d724db5b19bc311ef0c2d55",
+    "CI_CHECK.json": "ec750507c0b5e1090ec5f028bd6ee8d0750f8cef93bb38f55fadee71d1ddb39b",
+    "PUBLIC_DOCUMENTATION_AUDIT.json": "772a58860c01911be7fd54d41a637d11c59a8e52af4cbc146eba634d98c1f771",
+    "PUBLIC_FILES_DOCUMENTATION_AUDIT.json": "df075793aca0738435ae63186d69b08f9fb3c1d70e6981218bb1028f508d620e",
+    "update.py": "a06fc50e46f68855930e2bf229d8b206987fe06187c8608ed161c6b6256888dd",
+    "validate.py": "2ab4a2c5d261550e780462c6f5932db2323e9700ec116bb64695e1b3156c3e89",
+    "readback.py": "865a8a5a198553e34844e63808b82d7e747b3c7f640996005dccf3f10fc4ff92",
+    "DOCUMENTATION_AUDIT.json": "e987dd5433af3e0771b0203919d664b2b36729fe976d50ec42490d701a5621b3",
+    "CANONICAL_SNAPSHOT.json": "711f2e22773e7b457d1504c2ef91b1f61da96466a609b55318dd5d6a3e41702b"
+  },
+  "selection": "R4 ready after R3; C3A blocked; GEN02/BUG330/LRN/FLOW retain original owner/native holds, QAHAR runtime authority absent and TRN connected acceptance partial. No competing chat owner.",
+  "product_fit": "Truthful candidate qualification and startup guidance through existing Organizer release surfaces, preserving separate Save, recovery and model authority.",
+  "next_action": "AI-05R5: stock same-version final-presentation candidate assembly and exact source/artifact delta;retain R1/R2ZIP and native holds. Signing/admission/recovery/publication remain later explicit gates.",
+  "final_validation": {
+    "documentation_audit": "passed4canonical/new Markdown files plus3public Markdown files",
+    "owned_diff_review": "six public paths,normalized notes parity,historical tails,unchanged code and actual download links retained",
+    "whitespace": "passed public six-file patch and affected canonical paths",
+    "runtime_tests": "not rerun: presentation-only; exact oldZIP evidence retained without transfer",
+    "repository_state": "public export clean;shared207tracked dirty paths preserved;four mixed canonical files remain unstaged"
+  }
+}

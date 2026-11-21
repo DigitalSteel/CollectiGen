@@ -1,0 +1,92 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -2,9 +2,10 @@
+ from functools import partial
+ from threading import Event
+ 
+-from PySide6.QtCore import Qt, QTimer
++from PySide6.QtCore import Qt, QTimer, QUrl
++from PySide6.QtGui import QDesktopServices
+ from PySide6.QtWidgets import (
+-    QDialog, QLabel, QPlainTextEdit, QPushButton, QTabWidget, QVBoxLayout,
++    QDialog, QHBoxLayout, QLabel, QPlainTextEdit, QPushButton, QTabWidget, QVBoxLayout,
+ )
+ 
+ from .resource_executor import ResourceExecutorOwner
+@@ -19,6 +20,7 @@
+         self._cancel = Event()
+         self._dataset_verifier = dataset_verifier
+         self._verification = None
++        self._handoff_folder = None
+         self._checking_dataset = False
+         self._preview_jobs = preview_jobs
+         self._registry_path = registry_path
+@@ -59,10 +61,18 @@
+         self.adapter_button.clicked.connect(self._open_adapter_preview)
+         layout.addWidget(self.adapter_button, 0, Qt.AlignLeft)
+         layout.addWidget(self.tabs, 1)
++        actions = QHBoxLayout()
++        self.folder_button = QPushButton("Open Package Folder")
++        self.folder_button.setToolTip("Find the verified package for use in your external trainer.")
++        self.folder_button.hide()
++        self.folder_button.clicked.connect(self._open_package_folder)
++        actions.addWidget(self.folder_button)
++        actions.addStretch()
+         self.return_button = QPushButton("Cancel Check and Return")
+         self.return_button.setMinimumWidth(self.return_button.fontMetrics().horizontalAdvance('Return to Applications') + 32)
+         self.return_button.clicked.connect(self.reject)
+-        layout.addWidget(self.return_button, 0, Qt.AlignRight)
++        actions.addWidget(self.return_button)
++        layout.addLayout(actions)
+ 
+         self._future = self._executor.submit(self._review, package_path, registry_path)
+         self._timer = QTimer(self)
+@@ -116,6 +126,7 @@
+         if self._checking_dataset:
+             self._checking_dataset = False
+             self.adapter_button.setEnabled(True)
++            self.folder_button.setEnabled(True)
+             self._show_dataset_receipt()
+             return
+         try:
+@@ -126,6 +137,8 @@
+         except Exception:
+             self.status.setText("Compatibility review could not finish. Return to Applications and select a current package.")
+             return
++        self._handoff_folder = verification.destination
++        self.folder_button.show()
+         identity = f"Package fingerprint: {verification.package_fingerprint}"
+         binding = verification.manifest.get("collection_version")
+         if binding is not None:
+@@ -222,6 +235,23 @@
+                 "\nRecorded model companions (verify in your Trainer)\n" + "\n".join(rows)
+             )
+ 
++    def _open_package_folder(self):
++        if self._handoff_folder is None or self._checking_dataset or self._cancel.is_set():
++            return
++        from core.training_source_io import _assert_unredirected
++
++        try:
++            _assert_unredirected(self._handoff_folder)
++            opened = self._handoff_folder.is_dir() and QDesktopServices.openUrl(
++                QUrl.fromLocalFile(str(self._handoff_folder))
++            )
++        except (OSError, RuntimeError, ValueError):
++            opened = False
++        if opened:
++            self.status.setText("Package folder opened for manual handoff. Trainer readiness is unverified.")
++        else:
++            self.status.setText("Package folder could not be opened. Return to Applications and select a current package.")
++
+     def _open_adapter_preview(self):
+         if (not self.adapter_button.isVisible() or self._checking_dataset
+                 or self._adapter_preview is not None or self._cancel.is_set()):
+@@ -255,6 +285,7 @@
+         self._checking_dataset = True
+         self.dataset_button.setEnabled(False)
+         self.adapter_button.setEnabled(False)
++        self.folder_button.setEnabled(False)
+         self.return_button.setText("Cancel Check and Return")
+         self.status.setText("Verifying the selected dataset in the isolated worker…")
+         self._timer.start(50)

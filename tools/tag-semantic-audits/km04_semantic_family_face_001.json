@@ -1,0 +1,1837 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_family_face_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-13T17:00:00+00:00",
+  "research_source": {
+    "name": "Danbooru community wiki export",
+    "version": "2026-04-28",
+    "dataset_url": "https://huggingface.co/datasets/kierarkia/danbooru-wiki-2026",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "sha256": "a68a0da07dd233dafd3fe449af40a8687b1b8eb9cecfa912d10da78d31b3fb10",
+    "license": "WTFPL-2.0"
+  },
+  "selection": {
+    "description": "The eleventh already-categorized semantic-family pass reviews every exact-source unresolved Face record together with established missing lip, nose, mouth, teeth, brow, saliva, shadow, silhouette and expression neighbors; generic, ambiguous and source-less names remain explicit existence or identity decisions.",
+    "effective_tag_count": 12287,
+    "effective_family_count": 90,
+    "exact_wiki_match_count": 67,
+    "ranked_tags": [],
+    "family_companion_tags": [
+      ":3",
+      ":<",
+      ":>",
+      "ahegao",
+      "animal",
+      "animal nose",
+      "aqua lips",
+      "aquiline nose",
+      "background character",
+      "big nose",
+      "black lips",
+      "blood",
+      "blue lips",
+      "blue nose",
+      "brown lips",
+      "chart",
+      "chestnut mouth",
+      "clenched teeth",
+      "clown nose",
+      "cosmetics",
+      "diamond mouth",
+      "disdain",
+      "dot mouth",
+      "dot nose",
+      "doyagao",
+      "drooling",
+      "dry lips",
+      "excessive nosebleed",
+      "expression chart",
+      "eyebrows",
+      "eyed silhouette",
+      "eyes in shadow",
+      "face in shadow",
+      "faceless",
+      "fangs",
+      "furrowed brow",
+      "glowing",
+      "glowing mouth",
+      "green lips",
+      "grey lips",
+      "hair over eyes",
+      "heart in mouth",
+      "heart-shaped mouth",
+      "hollow mouth",
+      "kubrick stare",
+      "large nose",
+      "lion nose",
+      "lips",
+      "lipstick",
+      "long nose",
+      "looking at viewer",
+      "lower lip only",
+      "makeup",
+      "mismatched eyebrows",
+      "mob face",
+      "mouth drool",
+      "mouth focus",
+      "mouth in shadow",
+      "multiple expressions",
+      "no mouth",
+      "no nose",
+      "nose",
+      "nosebleed",
+      "o3o",
+      "open mouth",
+      "orange lips",
+      "parted lips",
+      "partially shaded face",
+      "pink lips",
+      "pink nose",
+      "pointy nose",
+      "pout",
+      "pouty lips",
+      "profile",
+      "puckered lips",
+      "puffy lips",
+      "purple lips",
+      "rectangular mouth",
+      "red lips",
+      "red nose",
+      "runny nose",
+      "saliva",
+      "saliva trail",
+      "shaded face",
+      "sharp teeth",
+      "shiny lips",
+      "sideways mouth",
+      "silhouette",
+      "smile",
+      "smug",
+      "sneer",
+      "snot",
+      "snout",
+      "symbol in mouth",
+      "teeth",
+      "text in mouth",
+      "thick lips",
+      "torogao",
+      "triangle mouth",
+      "troll face",
+      "v-shaped eyebrows",
+      "vertical mouth",
+      "whisker markings",
+      "whiskers",
+      "white lips",
+      "white nose",
+      "yellow lips"
+    ],
+    "reviewed_graph_anchors": [
+      ":3",
+      ":<",
+      ":>",
+      "ahegao",
+      "animal",
+      "blood",
+      "chart",
+      "disdain",
+      "drooling",
+      "faceless",
+      "fangs",
+      "glowing",
+      "hair over eyes",
+      "heart in mouth",
+      "lipstick",
+      "looking at viewer",
+      "makeup",
+      "multiple expressions",
+      "no mouth",
+      "open mouth",
+      "pout",
+      "profile",
+      "puckered lips",
+      "saliva",
+      "silhouette",
+      "smile",
+      "smug",
+      "snot",
+      "teeth",
+      "thick lips",
+      "whisker markings"
+    ],
+    "previously_reviewed_tags": [
+      ":3",
+      ":<",
+      ":>",
+      "ahegao",
+      "animal",
+      "blood",
+      "chart",
+      "disdain",
+      "drooling",
+      "faceless",
+      "fangs",
+      "glowing",
+      "hair over eyes",
+      "heart in mouth",
+      "lipstick",
+      "looking at viewer",
+      "makeup",
+      "multiple expressions",
+      "no mouth",
+      "open mouth",
+      "pout",
+      "profile",
+      "puckered lips",
+      "saliva",
+      "silhouette",
+      "smile",
+      "smug",
+      "snot",
+      "teeth",
+      "thick lips",
+      "whisker markings"
+    ],
+    "missing_tag_additions": [
+      "aqua lips",
+      "grey lips",
+      "orange lips",
+      "yellow lips",
+      "white lips",
+      "shiny lips",
+      "puffy lips",
+      "dry lips",
+      "lower lip only",
+      "aquiline nose",
+      "large nose",
+      "clown nose",
+      "pink nose",
+      "excessive nosebleed",
+      "partially shaded face",
+      "eyes in shadow",
+      "diamond mouth",
+      "glowing mouth",
+      "heart-shaped mouth",
+      "hollow mouth",
+      "text in mouth",
+      "mob face",
+      "mouth focus",
+      "vertical mouth",
+      "sneer",
+      "kubrick stare",
+      "face in shadow",
+      "eyed silhouette"
+    ],
+    "existence_review_candidates": [
+      "eyebrows",
+      "pouty lips",
+      "blue nose",
+      "white nose",
+      "lion nose",
+      "big nose",
+      "mouth in shadow",
+      "background character",
+      "symbol in mouth"
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "animal nose",
+      "category": "appearance_face",
+      "notes": "A humanlike or anthropomorphic character has a small animal-like external nose, commonly a dark rhinarium shape. Literal animals, a protruding muzzle or snout, simple dot noses, and complete species identity are distinct."
+    },
+    {
+      "tag": "black lips",
+      "category": "appearance_face",
+      "notes": "The visible lips are black, usually from lipstick or another cosmetic treatment. Black mouth interiors, facial shadow, naturally dark skin around the mouth, and detached lipstick products are distinct."
+    },
+    {
+      "tag": "blue lips",
+      "category": "appearance_face",
+      "notes": "The visible lips are blue. Aqua or purple can overlap at subjective color boundaries, especially under colored lighting, so apply the most defensible observed lip color rather than manufacturing adjacent Tags."
+    },
+    {
+      "tag": "brown lips",
+      "category": "appearance_face",
+      "notes": "The visible lips are brown, whether naturally pigmented or colored by cosmetics. Surrounding brown skin, mouth shadow, black lips, and detached lipstick products are distinct."
+    },
+    {
+      "tag": "chestnut mouth",
+      "category": "appearance_face",
+      "notes": "The mouth has a chestnut-like outline with one pointed end and one rounded end, in either vertical orientation. A fully triangular mouth, V-shaped frown, chestnut object, and merely rounded open mouth are distinct."
+    },
+    {
+      "tag": "clenched teeth",
+      "category": "appearance_face",
+      "notes": "Visible upper and lower teeth are pressed tightly together. A tooth-showing grin, bared but separated teeth, grinding implied only by context, and a closed mouth hiding the teeth are distinct."
+    },
+    {
+      "tag": "cosmetics",
+      "category": "objects",
+      "notes": "Cosmetic products or tools used to apply makeup are visibly present, such as palettes, lipstick tubes, nail-polish bottles, brushes, or applicators. Makeup already worn on a face or nails without a visible product is distinct."
+    },
+    {
+      "tag": "dot mouth",
+      "category": "appearance_face",
+      "notes": "The mouth is simplified to one small dot beneath the nose. A dot nose, tiny circular open mouth, beauty mark, punctuation printed near the face, and a completely absent mouth are distinct."
+    },
+    {
+      "tag": "dot nose",
+      "category": "appearance_face",
+      "notes": "The nose is simplified to a small dot or similarly minimal mark. A deliberately prominent nose, animal-like rhinarium, facial mole, nostril, and a completely absent nose are distinct."
+    },
+    {
+      "tag": "doyagao",
+      "category": "expression",
+      "notes": "A character wears an overtly self-satisfied, cocky expression communicating pride in having done something impressive, often comically undeserved. Smugness without this performative presentation and trolling at another's expense are distinct."
+    },
+    {
+      "tag": "expression chart",
+      "category": "composition",
+      "notes": "The image arranges multiple facial expressions in a grid or chart for comparison, practice, reference, or a drawing challenge. Multiple expressions without a chart layout and a chart unrelated to facial expressions are distinct."
+    },
+    {
+      "tag": "furrowed brow",
+      "category": "appearance_face",
+      "notes": "The brow area is visibly creased or tightened, often through eyebrows whose inner ends bend or draw together. Raised eyebrows without brow tension and any particular emotion or cause are not automatic."
+    },
+    {
+      "tag": "green lips",
+      "category": "appearance_face",
+      "notes": "The visible lips are green. Aqua or yellow can overlap at subjective color boundaries, especially under colored lighting, so apply the most defensible observed lip color rather than manufacturing adjacent Tags."
+    },
+    {
+      "tag": "lips",
+      "category": "appearance_face",
+      "notes": "The fleshy borders around the mouth are especially visible, detailed, or realistically rendered. Ordinary minimally drawn anime mouths, lipstick products, lip-shaped symbols, and the mouth cavity itself are distinct."
+    },
+    {
+      "tag": "long nose",
+      "category": "appearance_face",
+      "notes": "The depicted nose projects or extends unusually far in length. A bulbous large nose, curved aquiline bridge, merely pointed tip, long snout, and complete tengu identity are distinct."
+    },
+    {
+      "tag": "mismatched eyebrows",
+      "category": "appearance_face",
+      "notes": "The eyebrows visibly differ in color from the character's hair and have enough volume for the mismatch to be discernible. Lighting shifts, extremely thin line brows, hidden brows, and left-right eyebrow asymmetry are distinct."
+    },
+    {
+      "tag": "mouth drool",
+      "category": "appearance_face",
+      "notes": "A drool-like dip is stylized directly into the mouth outline rather than showing physical saliva leaving the mouth. Actual drooling, a saliva string, skin fang, and an irregular mouth corner are distinct."
+    },
+    {
+      "tag": "no nose",
+      "category": "missing_bodypart",
+      "notes": "No discernible nose is drawn or present on the face. A tiny dot nose, nose hidden by angle, hair, mask, crop, or shadow, and an injured but present nose are distinct."
+    },
+    {
+      "tag": "nose",
+      "category": "appearance_face",
+      "notes": "The nose is drawn with conspicuous structure or realism relative to typical simplified anime styling. A tiny dot or line, absent nose, animal-like rhinarium, attached costume nose, and merely visible nostrils are distinct."
+    },
+    {
+      "tag": "nosebleed",
+      "category": "blood",
+      "notes": "Blood visibly issues from the nose. The image does not need to establish whether the cause is injury, irritation, illness, or a comic arousal convention, and the bleed alone must not infer one cause."
+    },
+    {
+      "tag": "o3o",
+      "category": "expression",
+      "notes": "A face uses an O-3-O-like mouth with loose or puckered lips, usually as a stylized face fault. The catlike :3 mouth, literal typed text, and an ordinary round open mouth are distinct."
+    },
+    {
+      "tag": "parted lips",
+      "category": "appearance_face",
+      "notes": "The lips are separated just enough to leave the mouth slightly open, with or without visible teeth. A broadly open mouth, closed lips, grin, and relaxed lips whose seam remains closed are distinct."
+    },
+    {
+      "tag": "pink lips",
+      "category": "appearance_face",
+      "notes": "The visible lips are pink, whether naturally pigmented or colored by cosmetics. Red or brown lips, surrounding blush, reflected light, and detached lipstick products are distinct."
+    },
+    {
+      "tag": "pointy nose",
+      "category": "appearance_face",
+      "notes": "The nose has a conspicuously pointed projection or tip that stands out from the other facial features. A curved aquiline bridge, generic prominent nose, animal snout, and simple triangular shadow are distinct."
+    },
+    {
+      "tag": "purple lips",
+      "category": "appearance_face",
+      "notes": "The visible lips are purple, commonly from lipstick or another cosmetic treatment. Blue or pink lips, bruising elsewhere, mouth shadow, and a detached lipstick tube are distinct."
+    },
+    {
+      "tag": "rectangular mouth",
+      "category": "appearance_face",
+      "notes": "The visible mouth outline is rectangular. A square pupil, gritted-teeth rectangle whose outer mouth shape is unclear, speech box, and ordinary open mouth are distinct."
+    },
+    {
+      "tag": "red lips",
+      "category": "appearance_face",
+      "notes": "The visible lips are red, whether naturally pigmented, stained, painted, or colored by lipstick. Blood on the mouth, surrounding blush, red mouth interior, and detached lipstick products are distinct."
+    },
+    {
+      "tag": "red nose",
+      "category": "appearance_face",
+      "notes": "The visible nose is red, including natural coloration, paint, cold or alcohol flush, or a red costume nose. The color alone does not establish a clown accessory, illness, drunkenness, or cold weather."
+    },
+    {
+      "tag": "runny nose",
+      "category": "appearance_face",
+      "notes": "Nasal mucus visibly runs from or hangs beneath the nose. A nose bubble, sneeze without visible mucus, saliva, tears, and a wet-looking nose surface are distinct."
+    },
+    {
+      "tag": "saliva trail",
+      "category": "fluid",
+      "notes": "A visible string of saliva connects two separate points, commonly two mouths after contact. Saliva hanging from one mouth, a loose strand touching only one endpoint, spider silk, and a presumed kiss are distinct."
+    },
+    {
+      "tag": "shaded face",
+      "category": "effects",
+      "notes": "The upper face or eye area is darkened as a deliberate expressive convention without a tangible lighting source. Physical cast shade, a completely hidden face, one-sided face shading, and any specific emotion or intent are distinct."
+    },
+    {
+      "tag": "sharp teeth",
+      "category": "appearance_face",
+      "notes": "Most or all visible teeth are pointed or blade-like. One or two fangs, ordinary canine teeth, a jagged mouth outline without teeth, and complete monster or animal identity are distinct."
+    },
+    {
+      "tag": "sideways mouth",
+      "category": "appearance_face",
+      "notes": "In a profile or near-profile view, the mouth is drawn on the visible side of the face rather than following the front contour. A mouth literally rotated ninety degrees, two actual mouths, and ordinary perspective distortion are distinct."
+    },
+    {
+      "tag": "snout",
+      "category": "appearance_face",
+      "notes": "The face has a protruding muzzle structure containing the nose, mouth, and jaw. A small animal-like nose on an otherwise flat face, long human nose, beak, trunk, and complete animal or furry identity are distinct."
+    },
+    {
+      "tag": "torogao",
+      "category": "expression",
+      "notes": "A character shows a quiet, trance-like expression of pleasure with softened, unfocused, or half-open features. It may be sexual or nonsexual; exaggerated manic ahegao, ordinary sleepiness, and proof of a particular act or cause are distinct."
+    },
+    {
+      "tag": "triangle mouth",
+      "category": "appearance_face",
+      "notes": "An open mouth has a clearly triangular outline. A chestnut mouth with a rounded opposing side, diamond mouth, V-shaped closed mouth, and unrelated triangle symbol are distinct."
+    },
+    {
+      "tag": "troll face",
+      "category": "expression",
+      "notes": "A character visibly gloats or sneers with satisfaction at provoking or inconveniencing someone else. The Rage Comic Trollface character, general smugness, pride in one's own achievement, and a neutral smirk are distinct."
+    },
+    {
+      "tag": "v-shaped eyebrows",
+      "category": "appearance_face",
+      "notes": "Both eyebrows slant inward to form a visible V-like arrangement. The shape can accompany anger, annoyance, smugness, or mischief, so it does not independently establish one emotion."
+    },
+    {
+      "tag": "whiskers",
+      "category": "appearance_fur",
+      "notes": "Thin tactile hairs visibly project from an animal-like muzzle or face. Drawn whisker markings, beard or mustache hair, stray cheek hair, and complete cat, walrus, or other species identity are distinct."
+    },
+    {
+      "tag": "aqua lips",
+      "id": "aqua_lips",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "The visible lips are aqua, turquoise, or blue-green. Blue and green lips may overlap at subjective boundaries, especially under colored lighting, so apply the most defensible observed color rather than manufacturing adjacent Tags."
+    },
+    {
+      "tag": "grey lips",
+      "id": "grey_lips",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "The visible lips are grey. Black and white lips can overlap at subjective boundaries, especially under lighting or desaturation, so apply the most defensible observed color rather than manufacturing adjacent Tags."
+    },
+    {
+      "tag": "orange lips",
+      "id": "orange_lips",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "The visible lips are orange, commonly from lipstick or another cosmetic treatment. Red, yellow, or brown lips, warm reflected light, and detached lipstick products are distinct."
+    },
+    {
+      "tag": "yellow lips",
+      "id": "yellow_lips",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "The visible lips are yellow, commonly from lipstick or another cosmetic treatment. Green, orange, or gold-reflected lips and detached lipstick products are distinct."
+    },
+    {
+      "tag": "white lips",
+      "id": "white_lips",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "The visible lips are white. Grey lips may overlap at a subjective boundary, while pale skin around the mouth, highlights, and a white mouth interior are distinct."
+    },
+    {
+      "tag": "shiny lips",
+      "id": "shiny_lips",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "The lips have conspicuous glossy highlights or reflected shine, often from lip gloss. Ordinary moist mouth interiors, saliva outside the lips, metallic lipstick color, and global glossy rendering are distinct."
+    },
+    {
+      "tag": "puffy lips",
+      "id": "puffy_lips",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "The lips are conspicuously large, soft, or swollen in volume. Ordinary thick lips, a puckered pose, generalized facial swelling, and the ambiguous deprecated pouty-lips label are distinct."
+    },
+    {
+      "tag": "dry lips",
+      "id": "dry_lips",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "The lips visibly appear chapped, cracked, flaky, or lacking moisture. Lip wrinkles, dry skin elsewhere, matte lipstick, scars, and ordinary line detail are distinct."
+    },
+    {
+      "tag": "lower lip only",
+      "id": "lower_lip_only",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "Only the lower lip is visibly detailed while the upper lip is omitted or minimally drawn. A cropped upper face, asymmetrical lipstick, lower-lip piercing, and a fully rendered pair of lips are distinct."
+    },
+    {
+      "tag": "aquiline nose",
+      "id": "aquiline_nose",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "The nose has a pronounced outward-curving or hooked bridge, also called Roman or aquiline. A merely long nose, pointed tip, bulbous large nose, beak, and profile shadow are distinct."
+    },
+    {
+      "tag": "large nose",
+      "id": "large_nose",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "The nose is unusually broad, bulbous, or large relative to the face. A merely long nose, aquiline bridge, pointed tip, animal snout, and source-less duplicate wording are distinct."
+    },
+    {
+      "tag": "clown nose",
+      "id": "clown_nose",
+      "add": true,
+      "aliases": [],
+      "category": "clothing_accessories",
+      "notes": "A spherical foam, rubber, or similar costume nose is visibly worn over the real nose, usually as part of clown attire. A naturally round or red nose, face paint, red blush, and a loose ball near the face are distinct."
+    },
+    {
+      "tag": "pink nose",
+      "id": "pink_nose",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "The visible nose is pink. Natural flesh tone, blush across the nose and cheeks, reflected warm light, injury redness, and a pink costume object are distinct."
+    },
+    {
+      "tag": "excessive nosebleed",
+      "id": "excessive_nosebleed",
+      "add": true,
+      "aliases": [],
+      "category": "blood",
+      "notes": "A nosebleed produces an exaggerated or abundant spray or outflow of blood, often for comic effect. An ordinary small nosebleed, unrelated blood spray, and presumed arousal or injury cause are distinct."
+    },
+    {
+      "tag": "partially shaded face",
+      "id": "partially_shaded_face",
+      "add": true,
+      "aliases": [],
+      "category": "effects",
+      "notes": "Only one side of the face is darkened by the deliberate shaded-face convention. Upper-face shading, a completely hidden face, real directional lighting, and split-tone face paint are distinct."
+    },
+    {
+      "tag": "eyes in shadow",
+      "id": "eyes_in_shadow",
+      "add": true,
+      "aliases": [],
+      "category": "effects",
+      "notes": "The area around the eyes is completely obscured by deep shadow while the eyes remain visibly distinct. Expressive upper-face shading, hair over the eyes, absent eyes, and glowing eyes without surrounding darkness are distinct."
+    },
+    {
+      "tag": "diamond mouth",
+      "id": "diamond_mouth",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "The mouth outline forms a diamond, combining an upper and lower V-like point. A triangular mouth, puckered lips, gem symbol, and a diamond-shaped pupil are distinct."
+    },
+    {
+      "tag": "glowing mouth",
+      "id": "glowing_mouth",
+      "add": true,
+      "aliases": [],
+      "category": "effects",
+      "notes": "The inside of an open mouth visibly emits light. Bright teeth, reflected external light, fire or an energy beam after it has left the mouth, and a glowing object merely held in the mouth are distinct."
+    },
+    {
+      "tag": "heart-shaped mouth",
+      "id": "heart_shaped_mouth",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "The visible mouth outline is shaped like a heart. A :3 mouth, heart inside the mouth, heart-shaped lips print, puckered lips, and an unrelated heart symbol are distinct."
+    },
+    {
+      "tag": "hollow mouth",
+      "id": "hollow_mouth",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "An open mouth appears to lead into an unnaturally deep or empty void larger than a normal oral cavity, with little or no visible anatomy. Ordinary dark mouth interiors, missing teeth, and a literal hole elsewhere in the face are distinct."
+    },
+    {
+      "tag": "text in mouth",
+      "id": "text_in_mouth",
+      "add": true,
+      "aliases": [],
+      "category": "text",
+      "notes": "Readable letters, words, numbers, or punctuation are drawn inside a character's mouth. Speech or thought text near the face, symbolic hearts in the mouth, reflected writing, and tooth markings are distinct."
+    },
+    {
+      "tag": "mob face",
+      "id": "mob_face",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "A featured character's facial features are intentionally simplified or generic enough to resemble an unimportant background character. Low image detail, distance, facelessness, chibi style, and an actually incidental crowd member are distinct."
+    },
+    {
+      "tag": "mouth focus",
+      "id": "mouth_focus",
+      "add": true,
+      "aliases": [],
+      "category": "subject_focus",
+      "notes": "The mouth is a major compositional focus, shown with unusually prominent detail or close-up emphasis. Visible lips or teeth, a close-up framing, an open mouth, and any specific mouth action are common but not required."
+    },
+    {
+      "tag": "vertical mouth",
+      "id": "vertical_mouth",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "The mouth opens sideways so its opening is rotated roughly ninety degrees from an ordinary mouth. A profile-view sideways mouth, vertical facial scar, narrow open mouth, and a speech-mark line are distinct."
+    },
+    {
+      "tag": "sneer",
+      "id": "sneer",
+      "add": true,
+      "aliases": [],
+      "category": "expression",
+      "notes": "A character shows an unmistakable smile of contempt or derisive superiority toward someone. Disdain without a smile, an angry scowl, playful smirk, neutral grin, and source-relative trolling are distinct."
+    },
+    {
+      "tag": "kubrick stare",
+      "id": "kubrick_stare",
+      "add": true,
+      "aliases": [],
+      "category": "expression",
+      "notes": "A character looks toward the viewer from beneath a slightly lowered head in a deliberately unsettling, controlled stare, optionally with a faint smile or grin. Ordinary looking at viewer, glaring, head tilt, or ominous lighting alone is insufficient."
+    },
+    {
+      "tag": "face in shadow",
+      "id": "face_in_shadow",
+      "add": true,
+      "aliases": [],
+      "category": "effects",
+      "notes": "The face is almost or completely hidden by tangible darkness or shadow, obscuring most facial detail. Expressive shaded-face convention with visible features, a one-sided shadow, faceless anatomy, and crop outside the frame are distinct."
+    },
+    {
+      "tag": "eyed silhouette",
+      "id": "eyed_silhouette",
+      "add": true,
+      "aliases": [],
+      "category": "composition",
+      "notes": "A silhouette retains visible eyes, commonly pale or round, while the rest of the figure remains an undetailed dark shape. Eyes in a shadowed but nonsilhouette face, glowing eyes alone, and an eyeless silhouette are distinct."
+    }
+  ],
+  "relationships": [
+    {
+      "kind": "specificity",
+      "source": "aqua lips",
+      "targets": [
+        "lips"
+      ],
+      "reason": "The color-qualified visible anatomy remains lips."
+    },
+    {
+      "kind": "specificity",
+      "source": "black lips",
+      "targets": [
+        "lips"
+      ],
+      "reason": "The color-qualified visible anatomy remains lips."
+    },
+    {
+      "kind": "specificity",
+      "source": "blue lips",
+      "targets": [
+        "lips"
+      ],
+      "reason": "The color-qualified visible anatomy remains lips."
+    },
+    {
+      "kind": "specificity",
+      "source": "brown lips",
+      "targets": [
+        "lips"
+      ],
+      "reason": "The color-qualified visible anatomy remains lips."
+    },
+    {
+      "kind": "specificity",
+      "source": "grey lips",
+      "targets": [
+        "lips"
+      ],
+      "reason": "The color-qualified visible anatomy remains lips."
+    },
+    {
+      "kind": "specificity",
+      "source": "green lips",
+      "targets": [
+        "lips"
+      ],
+      "reason": "The color-qualified visible anatomy remains lips."
+    },
+    {
+      "kind": "specificity",
+      "source": "orange lips",
+      "targets": [
+        "lips"
+      ],
+      "reason": "The color-qualified visible anatomy remains lips."
+    },
+    {
+      "kind": "specificity",
+      "source": "pink lips",
+      "targets": [
+        "lips"
+      ],
+      "reason": "The color-qualified visible anatomy remains lips."
+    },
+    {
+      "kind": "specificity",
+      "source": "purple lips",
+      "targets": [
+        "lips"
+      ],
+      "reason": "The color-qualified visible anatomy remains lips."
+    },
+    {
+      "kind": "specificity",
+      "source": "red lips",
+      "targets": [
+        "lips"
+      ],
+      "reason": "The color-qualified visible anatomy remains lips."
+    },
+    {
+      "kind": "specificity",
+      "source": "white lips",
+      "targets": [
+        "lips"
+      ],
+      "reason": "The color-qualified visible anatomy remains lips."
+    },
+    {
+      "kind": "specificity",
+      "source": "yellow lips",
+      "targets": [
+        "lips"
+      ],
+      "reason": "The color-qualified visible anatomy remains lips."
+    },
+    {
+      "kind": "specificity",
+      "source": "shiny lips",
+      "targets": [
+        "lips"
+      ],
+      "reason": "The exact visible lip condition remains a specific form of lips."
+    },
+    {
+      "kind": "specificity",
+      "source": "puffy lips",
+      "targets": [
+        "lips"
+      ],
+      "reason": "The exact visible lip condition remains a specific form of lips."
+    },
+    {
+      "kind": "specificity",
+      "source": "dry lips",
+      "targets": [
+        "lips"
+      ],
+      "reason": "The exact visible lip condition remains a specific form of lips."
+    },
+    {
+      "kind": "specificity",
+      "source": "lower lip only",
+      "targets": [
+        "lips"
+      ],
+      "reason": "The exact visible lip condition remains a specific form of lips."
+    },
+    {
+      "kind": "specificity",
+      "source": "aquiline nose",
+      "targets": [
+        "nose"
+      ],
+      "reason": "The exact nose shape remains a specific conspicuously rendered nose."
+    },
+    {
+      "kind": "specificity",
+      "source": "large nose",
+      "targets": [
+        "nose"
+      ],
+      "reason": "The exact nose shape remains a specific conspicuously rendered nose."
+    },
+    {
+      "kind": "specificity",
+      "source": "long nose",
+      "targets": [
+        "nose"
+      ],
+      "reason": "The exact nose shape remains a specific conspicuously rendered nose."
+    },
+    {
+      "kind": "specificity",
+      "source": "pointy nose",
+      "targets": [
+        "nose"
+      ],
+      "reason": "The exact nose shape remains a specific conspicuously rendered nose."
+    },
+    {
+      "kind": "specificity",
+      "source": "clenched teeth",
+      "targets": [
+        "teeth"
+      ],
+      "reason": "Clenched teeth necessarily show visible teeth pressed together."
+    },
+    {
+      "kind": "specificity",
+      "source": "sharp teeth",
+      "targets": [
+        "teeth"
+      ],
+      "reason": "Sharp teeth necessarily show visible pointed teeth."
+    },
+    {
+      "kind": "specificity",
+      "source": "excessive nosebleed",
+      "targets": [
+        "nosebleed"
+      ],
+      "reason": "The exaggerated blood outflow remains a specific nosebleed."
+    },
+    {
+      "kind": "specificity",
+      "source": "partially shaded face",
+      "targets": [
+        "shaded face"
+      ],
+      "reason": "One-sided expressive face shading is a specific shaded-face construction."
+    },
+    {
+      "kind": "specificity",
+      "source": "eyed silhouette",
+      "targets": [
+        "silhouette"
+      ],
+      "reason": "A dark figure retaining visible eyes remains a silhouette composition."
+    },
+    {
+      "kind": "specificity",
+      "source": "nosebleed",
+      "targets": [
+        "blood"
+      ],
+      "reason": "Visible blood issuing from the nose remains a localized blood depiction."
+    },
+    {
+      "kind": "specificity",
+      "source": "o3o",
+      "targets": [
+        "puckered lips"
+      ],
+      "reason": "The exact face fault visibly uses loose or puckered lips."
+    },
+    {
+      "kind": "specificity",
+      "source": "saliva trail",
+      "targets": [
+        "saliva"
+      ],
+      "reason": "A connecting saliva string remains visible saliva."
+    },
+    {
+      "kind": "specificity",
+      "source": "triangle mouth",
+      "targets": [
+        "open mouth"
+      ],
+      "reason": "The triangular construction is explicitly an open mouth."
+    },
+    {
+      "kind": "specificity",
+      "source": "glowing mouth",
+      "targets": [
+        "glowing"
+      ],
+      "reason": "Visible emitted light from inside the mouth is a scoped glowing effect."
+    },
+    {
+      "kind": "specificity",
+      "source": "hollow mouth",
+      "targets": [
+        "open mouth"
+      ],
+      "reason": "A visible deep void inside the mouth necessarily requires an open mouth."
+    },
+    {
+      "kind": "specificity",
+      "source": "vertical mouth",
+      "targets": [
+        "open mouth"
+      ],
+      "reason": "The sideways-opening construction remains an open mouth."
+    },
+    {
+      "kind": "entailment",
+      "source": "expression chart",
+      "targets": [
+        "chart",
+        "multiple expressions"
+      ],
+      "reason": "The exact composition necessarily combines a chart layout with multiple depicted expressions."
+    },
+    {
+      "kind": "entailment",
+      "source": "doyagao",
+      "targets": [
+        "smug"
+      ],
+      "reason": "The expression is defined by visible self-satisfaction or cocky smugness."
+    },
+    {
+      "kind": "entailment",
+      "source": "runny nose",
+      "targets": [
+        "snot"
+      ],
+      "reason": "A visibly running nose necessarily shows nasal mucus."
+    },
+    {
+      "kind": "entailment",
+      "source": "glowing mouth",
+      "targets": [
+        "open mouth"
+      ],
+      "reason": "The glowing interior must be visible through an open mouth."
+    },
+    {
+      "kind": "entailment",
+      "source": "sneer",
+      "targets": [
+        "disdain",
+        "smile"
+      ],
+      "reason": "A reviewed sneer is specifically a smiling expression of contempt."
+    },
+    {
+      "kind": "entailment",
+      "source": "kubrick stare",
+      "targets": [
+        "looking at viewer"
+      ],
+      "reason": "The exact stare requires the character to direct their gaze toward the viewer."
+    }
+  ],
+  "allowed_dimensions": [
+    {
+      "tag": "lips",
+      "family": "modifier_color",
+      "mode": "only",
+      "values": [
+        "aqua",
+        "black",
+        "blue",
+        "brown",
+        "grey",
+        "green",
+        "orange",
+        "pink",
+        "purple",
+        "red",
+        "white",
+        "yellow"
+      ],
+      "reason": "The twelve exact color-plus-lips identities form the reviewed reusable lip color family while detached colors remain composition-only."
+    }
+  ],
+  "modifier_values": [
+    {
+      "tag": "aqua lips",
+      "base": "lips",
+      "family": "modifier_color",
+      "value": "aqua"
+    },
+    {
+      "tag": "black lips",
+      "base": "lips",
+      "family": "modifier_color",
+      "value": "black"
+    },
+    {
+      "tag": "blue lips",
+      "base": "lips",
+      "family": "modifier_color",
+      "value": "blue"
+    },
+    {
+      "tag": "brown lips",
+      "base": "lips",
+      "family": "modifier_color",
+      "value": "brown"
+    },
+    {
+      "tag": "grey lips",
+      "base": "lips",
+      "family": "modifier_color",
+      "value": "grey"
+    },
+    {
+      "tag": "green lips",
+      "base": "lips",
+      "family": "modifier_color",
+      "value": "green"
+    },
+    {
+      "tag": "orange lips",
+      "base": "lips",
+      "family": "modifier_color",
+      "value": "orange"
+    },
+    {
+      "tag": "pink lips",
+      "base": "lips",
+      "family": "modifier_color",
+      "value": "pink"
+    },
+    {
+      "tag": "purple lips",
+      "base": "lips",
+      "family": "modifier_color",
+      "value": "purple"
+    },
+    {
+      "tag": "red lips",
+      "base": "lips",
+      "family": "modifier_color",
+      "value": "red"
+    },
+    {
+      "tag": "white lips",
+      "base": "lips",
+      "family": "modifier_color",
+      "value": "white"
+    },
+    {
+      "tag": "yellow lips",
+      "base": "lips",
+      "family": "modifier_color",
+      "value": "yellow"
+    }
+  ],
+  "holds": [
+    {
+      "subject": "animal nose",
+      "field": "Related Tags",
+      "candidates": [
+        "snout",
+        "animal ears",
+        "furry",
+        "animal"
+      ],
+      "reason": "A small animal-like nose does not establish a protruding muzzle, another animal trait, a character type, or a complete animal subject."
+    },
+    {
+      "subject": "chestnut mouth",
+      "field": "Related Tags",
+      "candidates": [
+        "triangle mouth",
+        ":<",
+        "round teeth"
+      ],
+      "reason": "The rounded-and-pointed outline remains distinct from a pure triangle or emoticon frown, and rounded teeth are optional rather than necessary."
+    },
+    {
+      "subject": "clenched teeth",
+      "field": "Related Tags",
+      "candidates": [
+        "angry",
+        "grin",
+        "closed mouth"
+      ],
+      "reason": "Pressed visible teeth can accompany many expressions and do not require a grin, anger, or a visually closed mouth."
+    },
+    {
+      "subject": "cosmetics",
+      "field": "Related Tags",
+      "candidates": [
+        "makeup",
+        "lipstick",
+        "nail polish"
+      ],
+      "reason": "Visible cosmetic products differ from makeup already worn and do not establish one specific product unless that object is separately recognizable."
+    },
+    {
+      "subject": "dot mouth",
+      "field": "Related Tags",
+      "candidates": [
+        "dot nose",
+        "no mouth"
+      ],
+      "reason": "A tiny mouth mark differs from a nose mark and remains visibly present rather than absent."
+    },
+    {
+      "subject": "dot nose",
+      "field": "Related Tags",
+      "candidates": [
+        "nose",
+        "no nose",
+        "animal nose"
+      ],
+      "reason": "A minimal visible nose mark differs from both prominent nose anatomy, absence, and an animal-like rhinarium."
+    },
+    {
+      "subject": "doyagao",
+      "field": "Related Tags",
+      "candidates": [
+        "smile",
+        "closed eyes",
+        "v-shaped eyebrows",
+        "troll face"
+      ],
+      "reason": "The source describes variable supporting facial and body cues; none of the optional components or a trolling-at-another context is guaranteed."
+    },
+    {
+      "subject": "expression chart",
+      "field": "Related Tags",
+      "candidates": [
+        "meme",
+        "multiple drawing challenge",
+        "reference sheet"
+      ],
+      "reason": "A chart of expressions need not be a meme, challenge template, or reference sheet even though those formats often overlap."
+    },
+    {
+      "subject": "furrowed brow",
+      "field": "Related Tags",
+      "candidates": [
+        "angry",
+        "worried",
+        "v-shaped eyebrows"
+      ],
+      "reason": "Visible brow tension can reflect several emotions, concentration, pain, or anatomy and does not establish one cause or a V-shaped eyebrow identity."
+    },
+    {
+      "subject": "mismatched eyebrows",
+      "field": "Related Tags",
+      "candidates": [
+        "eyebrows hidden by hair"
+      ],
+      "reason": "Hair-color mismatch differs from occlusion and does not establish any particular second hair-color Tag."
+    },
+    {
+      "subject": "mouth drool",
+      "field": "Related Tags",
+      "candidates": [
+        "drooling",
+        "saliva",
+        "saliva trail"
+      ],
+      "reason": "The stylized mouth-outline dip explicitly differs from physical saliva leaving the mouth."
+    },
+    {
+      "subject": "no nose",
+      "field": "Related Tags",
+      "candidates": [
+        "dot nose",
+        "nose",
+        "faceless"
+      ],
+      "reason": "Absence differs from a minimal dot, cannot suggest the missing anatomy back, and does not erase the rest of the face."
+    },
+    {
+      "subject": "nose",
+      "field": "Related Tags",
+      "candidates": [
+        "dot nose",
+        "no nose",
+        "large nose",
+        "animal nose"
+      ],
+      "reason": "The prominent-nose identity is deliberately distinct from minimal, absent, oversized, and animal-like neighboring forms."
+    },
+    {
+      "subject": "nosebleed",
+      "field": "Related Tags",
+      "candidates": [
+        "aroused",
+        "pervert"
+      ],
+      "reason": "Visible nasal blood does not establish arousal, trauma, or a character archetype without separate evidence."
+    },
+    {
+      "subject": "o3o",
+      "field": "Related Tags",
+      "candidates": [
+        ":3",
+        ":o",
+        "open mouth"
+      ],
+      "reason": "The puckered face fault differs from catlike :3 and a plain round mouth, and does not require a broadly open mouth."
+    },
+    {
+      "subject": "parted lips",
+      "field": "Related Tags",
+      "candidates": [
+        "open mouth",
+        "grin",
+        "surprised",
+        "aroused"
+      ],
+      "reason": "Slightly separated lips use parted lips rather than the distinct open mouth meaning; a slight opening does not independently establish a broadly open mouth, tooth-showing expression, emotion, or arousal."
+    },
+    {
+      "subject": "red nose",
+      "field": "Related Tags",
+      "candidates": [
+        "clown nose",
+        "cold",
+        "drunk",
+        "nose blush"
+      ],
+      "reason": "Red coloration can have many natural, cosmetic, accessory, environmental, or physical causes and does not select one."
+    },
+    {
+      "subject": "runny nose",
+      "field": "Related Tags",
+      "candidates": [
+        "sneezing",
+        "sick"
+      ],
+      "reason": "Visible mucus does not by itself establish the action or medical cause producing it."
+    },
+    {
+      "subject": "saliva trail",
+      "field": "Related Tags",
+      "candidates": [
+        "kiss",
+        "after kiss",
+        "drooling"
+      ],
+      "reason": "A connecting saliva strand commonly follows contact but does not establish a kiss or the one-endpoint drooling state."
+    },
+    {
+      "subject": "shaded face",
+      "field": "Related Tags",
+      "candidates": [
+        "angry",
+        "disgust",
+        "despair",
+        "faceless",
+        "shade"
+      ],
+      "reason": "Expressive face-local darkening does not establish one emotion, absent features, or physical cast shade."
+    },
+    {
+      "subject": "sharp teeth",
+      "field": "Related Tags",
+      "candidates": [
+        "fang",
+        "fangs",
+        "monster",
+        "animal"
+      ],
+      "reason": "A full pointed dentition differs from one or two fangs and does not establish species, character type, or intent."
+    },
+    {
+      "subject": "sideways mouth",
+      "field": "Related Tags",
+      "candidates": [
+        "vertical mouth",
+        "profile"
+      ],
+      "reason": "The profile drawing convention differs from a literally rotated mouth and does not by itself establish a complete profile composition."
+    },
+    {
+      "subject": "snout",
+      "field": "Related Tags",
+      "candidates": [
+        "animal nose",
+        "furry",
+        "animal"
+      ],
+      "reason": "A muzzle structure does not establish the separately defined flat-face animal nose or a complete species or character type."
+    },
+    {
+      "subject": "torogao",
+      "field": "Related Tags",
+      "candidates": [
+        "ahegao",
+        "aroused",
+        "fucked silly",
+        "sleepy"
+      ],
+      "reason": "Trance-like pleasure may be sexual or nonsexual and does not establish ahegao, arousal, prior acts, or ordinary sleepiness."
+    },
+    {
+      "subject": "triangle mouth",
+      "field": "Related Tags",
+      "candidates": [
+        "chestnut mouth",
+        "diamond mouth",
+        ":<",
+        ":>"
+      ],
+      "reason": "The exact open triangle remains distinct from rounded chestnut, diamond, and closed V-shaped mouth identities."
+    },
+    {
+      "subject": "troll face",
+      "field": "Related Tags",
+      "candidates": [
+        "doyagao",
+        "sneer"
+      ],
+      "reason": "A gloating expression does not establish an action, the Rage Comic character, ordinary pride, or one neighboring mouth expression."
+    },
+    {
+      "subject": "v-shaped eyebrows",
+      "field": "Related Tags",
+      "candidates": [
+        "angry",
+        "annoyed",
+        "smug",
+        "furrowed brow"
+      ],
+      "reason": "The eyebrow geometry can accompany several emotions and differs from skin or brow creasing."
+    },
+    {
+      "subject": "whiskers",
+      "field": "Related Tags",
+      "candidates": [
+        "whisker markings",
+        "cat"
+      ],
+      "reason": "Tactile facial hairs differ from drawn markings and do not establish one animal species."
+    },
+    {
+      "subject": "shiny lips",
+      "field": "Related Tags",
+      "candidates": [
+        "lipgloss",
+        "saliva"
+      ],
+      "reason": "Lip shine may be natural, stylistic, or cosmetic and does not prove applied gloss or physical saliva."
+    },
+    {
+      "subject": "puffy lips",
+      "field": "Related Tags",
+      "candidates": [
+        "thick lips",
+        "puckered lips",
+        "pout"
+      ],
+      "reason": "Large soft or swollen volume differs from ordinary thickness, an active puckering pose, and a pout emotion."
+    },
+    {
+      "subject": "lower lip only",
+      "field": "Related Tags",
+      "candidates": [
+        "lip piercing"
+      ],
+      "reason": "The exact rendering convention already preserves the lip identity; it does not establish jewelry or a second separately tagged lip fact."
+    },
+    {
+      "subject": "aquiline nose",
+      "field": "Related Tags",
+      "candidates": [
+        "long nose",
+        "pointy nose",
+        "large nose"
+      ],
+      "reason": "A curved bridge remains distinct from length, pointed tip, and generalized large size."
+    },
+    {
+      "subject": "large nose",
+      "field": "Related Tags",
+      "candidates": [
+        "long nose",
+        "pointy nose",
+        "aquiline nose"
+      ],
+      "reason": "Broad or bulbous size remains distinct from length, pointed tip, and curved aquiline bridge."
+    },
+    {
+      "subject": "clown nose",
+      "field": "Related Tags",
+      "candidates": [
+        "red nose",
+        "clown",
+        "costume"
+      ],
+      "reason": "A spherical costume accessory often overlaps red color and clown context but neither property alone is guaranteed by every depiction."
+    },
+    {
+      "subject": "pink nose",
+      "field": "Related Tags",
+      "candidates": [
+        "nose blush",
+        "red nose"
+      ],
+      "reason": "Pink coloration does not establish blush, injury redness, or the broader red-nose identity."
+    },
+    {
+      "subject": "excessive nosebleed",
+      "field": "Related Tags",
+      "candidates": [
+        "aroused nosebleed",
+        "blood splatter"
+      ],
+      "reason": "Abundant nasal blood does not prove comic arousal or a separate generalized splatter composition."
+    },
+    {
+      "subject": "partially shaded face",
+      "field": "Related Tags",
+      "candidates": [
+        "shade",
+        "sidelighting",
+        "face in shadow"
+      ],
+      "reason": "The expressive one-sided convention differs from physical lighting and from a face almost completely hidden by shadow."
+    },
+    {
+      "subject": "eyes in shadow",
+      "field": "Related Tags",
+      "candidates": [
+        "shaded face",
+        "face in shadow",
+        "glowing eyes",
+        "no eyes"
+      ],
+      "reason": "Visible eyes surrounded by tangible darkness differs from expressive shading, complete face darkness, eye absence, and luminous eye effects."
+    },
+    {
+      "subject": "diamond mouth",
+      "field": "Related Tags",
+      "candidates": [
+        "triangle mouth",
+        ":<",
+        ":>"
+      ],
+      "reason": "A complete diamond outline remains distinct from a triangle and the individual upper or lower V-shaped mouths."
+    },
+    {
+      "subject": "glowing mouth",
+      "field": "Related Tags",
+      "candidates": [
+        "breathing fire",
+        "energy",
+        "glowing eyes"
+      ],
+      "reason": "Visible inner-mouth light does not establish whether its cause is fire, energy discharge, or another glowing body part."
+    },
+    {
+      "subject": "heart-shaped mouth",
+      "field": "Related Tags",
+      "candidates": [
+        ":3",
+        "heart in mouth",
+        "puckered lips"
+      ],
+      "reason": "Whole-mouth heart geometry differs from a catlike mouth, an inset heart symbol, and puckered lips."
+    },
+    {
+      "subject": "hollow mouth",
+      "field": "Related Tags",
+      "candidates": [
+        "faceless"
+      ],
+      "reason": "An unnaturally deep void does not require absent teeth or tongue records and does not erase the rest of the face."
+    },
+    {
+      "subject": "text in mouth",
+      "field": "Related Tags",
+      "candidates": [
+        "heart in mouth"
+      ],
+      "reason": "Literal writing inside a mouth differs from non-text symbols and from speech positioned outside the mouth."
+    },
+    {
+      "subject": "mob face",
+      "field": "Related Tags",
+      "candidates": [
+        "faceless",
+        "chibi"
+      ],
+      "reason": "Intentional generic facial design differs from absent features, chibi proportions, or a character merely placed in the background."
+    },
+    {
+      "subject": "mouth focus",
+      "field": "Related Tags",
+      "candidates": [
+        "lips",
+        "teeth",
+        "close-up"
+      ],
+      "reason": "Compositional emphasis on the mouth does not require detailed lips or teeth, a specific framing distance, or any one mouth action."
+    },
+    {
+      "subject": "vertical mouth",
+      "field": "Related Tags",
+      "candidates": [
+        "sideways mouth",
+        "profile"
+      ],
+      "reason": "A literally rotated opening differs from the profile drawing convention and does not require a profile view."
+    },
+    {
+      "subject": "sneer",
+      "field": "Related Tags",
+      "candidates": [
+        "smirk",
+        "scowl",
+        "disgust"
+      ],
+      "reason": "A contemptuous smile remains distinguishable from a playful smirk, angry scowl, or nonsmiling disgust."
+    },
+    {
+      "subject": "kubrick stare",
+      "field": "Related Tags",
+      "candidates": [
+        "glaring",
+        "light smile",
+        "grin",
+        "head down"
+      ],
+      "reason": "Viewer-directed lowered-head framing does not require a glare, smile, grin, or generic head-down pose beyond the exact composition."
+    },
+    {
+      "subject": "face in shadow",
+      "field": "Related Tags",
+      "candidates": [
+        "shaded face",
+        "partially shaded face",
+        "faceless"
+      ],
+      "reason": "Tangible darkness that hides facial detail differs from expressive shading, one-sided shading, and anatomical facelessness."
+    },
+    {
+      "subject": "eyed silhouette",
+      "field": "Related Tags",
+      "candidates": [
+        "eyes in shadow",
+        "glowing eyes",
+        "faceless"
+      ],
+      "reason": "A silhouette retaining eyes differs from a shadowed visible face, generic glowing eyes, and missing facial anatomy."
+    },
+    {
+      "subject": "aqua lips",
+      "field": "Related Tags",
+      "candidates": [
+        "blue lips",
+        "green lips",
+        "lipstick"
+      ],
+      "reason": "Subjective color boundaries and lighting may overlap, but one observed lip color does not establish an adjacent color or applied lipstick as a separate fact."
+    },
+    {
+      "subject": "black lips",
+      "field": "Related Tags",
+      "candidates": [
+        "grey lips",
+        "lipstick"
+      ],
+      "reason": "Subjective color boundaries and lighting may overlap, but one observed lip color does not establish an adjacent color or applied lipstick as a separate fact."
+    },
+    {
+      "subject": "blue lips",
+      "field": "Related Tags",
+      "candidates": [
+        "aqua lips",
+        "purple lips",
+        "lipstick"
+      ],
+      "reason": "Subjective color boundaries and lighting may overlap, but one observed lip color does not establish an adjacent color or applied lipstick as a separate fact."
+    },
+    {
+      "subject": "brown lips",
+      "field": "Related Tags",
+      "candidates": [
+        "red lips",
+        "lipstick"
+      ],
+      "reason": "Subjective color boundaries and lighting may overlap, but one observed lip color does not establish an adjacent color or applied lipstick as a separate fact."
+    },
+    {
+      "subject": "grey lips",
+      "field": "Related Tags",
+      "candidates": [
+        "black lips",
+        "white lips",
+        "lipstick"
+      ],
+      "reason": "Subjective color boundaries and lighting may overlap, but one observed lip color does not establish an adjacent color or applied lipstick as a separate fact."
+    },
+    {
+      "subject": "green lips",
+      "field": "Related Tags",
+      "candidates": [
+        "aqua lips",
+        "yellow lips",
+        "lipstick"
+      ],
+      "reason": "Subjective color boundaries and lighting may overlap, but one observed lip color does not establish an adjacent color or applied lipstick as a separate fact."
+    },
+    {
+      "subject": "orange lips",
+      "field": "Related Tags",
+      "candidates": [
+        "red lips",
+        "yellow lips",
+        "lipstick"
+      ],
+      "reason": "Subjective color boundaries and lighting may overlap, but one observed lip color does not establish an adjacent color or applied lipstick as a separate fact."
+    },
+    {
+      "subject": "pink lips",
+      "field": "Related Tags",
+      "candidates": [
+        "red lips",
+        "purple lips",
+        "lipstick"
+      ],
+      "reason": "Subjective color boundaries and lighting may overlap, but one observed lip color does not establish an adjacent color or applied lipstick as a separate fact."
+    },
+    {
+      "subject": "purple lips",
+      "field": "Related Tags",
+      "candidates": [
+        "blue lips",
+        "pink lips",
+        "lipstick"
+      ],
+      "reason": "Subjective color boundaries and lighting may overlap, but one observed lip color does not establish an adjacent color or applied lipstick as a separate fact."
+    },
+    {
+      "subject": "red lips",
+      "field": "Related Tags",
+      "candidates": [
+        "pink lips",
+        "orange lips",
+        "lipstick"
+      ],
+      "reason": "Subjective color boundaries and lighting may overlap, but one observed lip color does not establish an adjacent color or applied lipstick as a separate fact."
+    },
+    {
+      "subject": "white lips",
+      "field": "Related Tags",
+      "candidates": [
+        "grey lips",
+        "lipstick"
+      ],
+      "reason": "Subjective color boundaries and lighting may overlap, but one observed lip color does not establish an adjacent color or applied lipstick as a separate fact."
+    },
+    {
+      "subject": "yellow lips",
+      "field": "Related Tags",
+      "candidates": [
+        "green lips",
+        "orange lips",
+        "lipstick"
+      ],
+      "reason": "Subjective color boundaries and lighting may overlap, but one observed lip color does not establish an adjacent color or applied lipstick as a separate fact."
+    }
+  ],
+  "identity_reviews": [
+    {
+      "tags": [
+        "big nose",
+        "large nose"
+      ],
+      "decision": "merge_candidate",
+      "reason": "The source-less shipped big-nose record has no distinct reviewed meaning while exact large nose covers the ordinary broad or bulbous size identity; preserve both IDs pending recoverable comparison."
+    },
+    {
+      "tags": [
+        "lion nose",
+        "animal nose"
+      ],
+      "decision": "keep_separate",
+      "reason": "The source-less lion-nose record has no evidence-backed definition and cannot be assumed equivalent to the generic animal-like rhinarium identity from words alone."
+    },
+    {
+      "tags": [
+        "animal nose",
+        "snout"
+      ],
+      "decision": "keep_separate",
+      "reason": "A small rhinarium on a relatively flat face differs from a protruding muzzle containing the nose, mouth, and jaw."
+    },
+    {
+      "tags": [
+        "chestnut mouth",
+        "triangle mouth"
+      ],
+      "decision": "keep_separate",
+      "reason": "Chestnut mouths combine a pointed end with a rounded end, while triangle mouths retain a fully triangular outline."
+    },
+    {
+      "tags": [
+        "dot mouth",
+        "no mouth"
+      ],
+      "decision": "keep_separate",
+      "reason": "A deliberately tiny visible mouth mark differs from complete absence of a mouth."
+    },
+    {
+      "tags": [
+        "dot nose",
+        "no nose"
+      ],
+      "decision": "keep_separate",
+      "reason": "A deliberately tiny visible nose mark differs from complete absence of a nose."
+    },
+    {
+      "tags": [
+        "doyagao",
+        "troll face"
+      ],
+      "decision": "keep_separate",
+      "reason": "Pride in one's own apparent achievement differs from gloating satisfaction at provoking or inconveniencing another."
+    },
+    {
+      "tags": [
+        "mouth drool",
+        "drooling"
+      ],
+      "decision": "keep_separate",
+      "reason": "A stylized dip in the drawn mouth outline differs from physical saliva leaving the mouth."
+    },
+    {
+      "tags": [
+        "o3o",
+        ":3"
+      ],
+      "decision": "keep_separate",
+      "reason": "Loose or puckered O-3-O lips differ from the catlike sideways-three mouth construction."
+    },
+    {
+      "tags": [
+        "parted lips",
+        "open mouth"
+      ],
+      "decision": "keep_separate",
+      "reason": "Parted lips preserves a slight opening useful for subtle identification and generation, while open mouth covers broader openings."
+    },
+    {
+      "tags": [
+        "shaded face",
+        "face in shadow"
+      ],
+      "decision": "keep_separate",
+      "reason": "Expressive upper-face darkening without a physical source differs from tangible darkness that hides nearly all facial detail."
+    },
+    {
+      "tags": [
+        "shaded face",
+        "partially shaded face"
+      ],
+      "decision": "keep_separate",
+      "reason": "Upper-face expressive shading differs from the exact one-sided shaded-face construction."
+    },
+    {
+      "tags": [
+        "sharp teeth",
+        "fangs"
+      ],
+      "decision": "keep_separate",
+      "reason": "A mostly or completely pointed dentition differs from one or a small number of enlarged fangs among ordinary teeth."
+    },
+    {
+      "tags": [
+        "sideways mouth",
+        "vertical mouth"
+      ],
+      "decision": "keep_separate",
+      "reason": "A profile drawing convention placing the mouth on the cheek differs from a mouth whose opening is literally rotated ninety degrees."
+    },
+    {
+      "tags": [
+        "torogao",
+        "ahegao"
+      ],
+      "decision": "keep_separate",
+      "reason": "Quiet trance-like pleasure differs from the exaggerated, manic sexual-ecstasy expression of ahegao."
+    },
+    {
+      "tags": [
+        "troll face",
+        "sneer"
+      ],
+      "decision": "keep_separate",
+      "reason": "Troll face requires gloating provocation context, while sneer is the broader visible smile of contempt."
+    },
+    {
+      "tags": [
+        "whiskers",
+        "whisker markings"
+      ],
+      "decision": "keep_separate",
+      "reason": "Physical tactile hairs projecting from a muzzle differ from drawn whisker-like facial lines or markings."
+    },
+    {
+      "tags": [
+        "puffy lips",
+        "thick lips"
+      ],
+      "decision": "keep_separate",
+      "reason": "Soft, enlarged, or swollen volume differs from lips whose defining feature is ordinary anatomical thickness."
+    },
+    {
+      "tags": [
+        "eyes in shadow",
+        "eyed silhouette"
+      ],
+      "decision": "keep_separate",
+      "reason": "Visible eyes surrounded by shadow on a face differ from eyes retained on an otherwise featureless silhouette composition."
+    },
+    {
+      "tags": [
+        "heart-shaped mouth",
+        "heart in mouth"
+      ],
+      "decision": "keep_separate",
+      "reason": "A mouth whose entire outline forms a heart differs from a heart symbol placed inside an otherwise visible mouth."
+    }
+  ]
+}

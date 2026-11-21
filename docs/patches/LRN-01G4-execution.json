@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "0494e6567ba54baf7a10bc32f68666b5c2c9da0444c9fd589bb99f7ae9e8bab8",
+  "runner": "tests/test_learning_page_context_ui.py",
+  "launched_entry": "pytest generic QMainWindow/PageHeader with actual composed source bodies and explicit synthetic Library; no native pages",
+  "capture_pins": {
+    ".tmp/lrn-full/page-g4/captures-frozen-06/dark-dataset/01_original_composed_guide.png": "ac96121ff0131a62c52c8650fb63a37f2fe149592f394caae3330105018437ea",
+    ".tmp/lrn-full/page-g4/captures-frozen-06/dark-dataset/02_exact_page_library.png": "1b1611742a29843de752364f67ce3c723f1ba61a1ff228de00d61165beb811d1",
+    ".tmp/lrn-full/page-g4/captures-frozen-06/dark-ingest/01_original_composed_guide.png": "b7eb36b62749055f59314ad8a0f529e81a860d80439b3aca2b320cee0a584d66",
+    ".tmp/lrn-full/page-g4/captures-frozen-06/dark-ingest/02_exact_page_library.png": "3becd2fec8749f9624e0eb694b159256460b8357d23b16557b8acdd9485a7f6d",
+    ".tmp/lrn-full/page-g4/captures-frozen-06/dark-knowledge/01_original_composed_guide.png": "240fdd3d843225fec1e8515e8e6dbce3a843cef90d176ea94cee2814ccf31a48",
+    ".tmp/lrn-full/page-g4/captures-frozen-06/dark-knowledge/02_exact_page_library.png": "ebdb634e40973e9fb1c7f5ced72e5b26b8ad9ab693f6d75bf75fee72d6b87d7f",
+    ".tmp/lrn-full/page-g4/captures-frozen-06/light-dataset/01_original_composed_guide.png": "9e99e1f1d3fda2cf84307269212913d398aef16bf79630537d05660e9c913ee9",
+    ".tmp/lrn-full/page-g4/captures-frozen-06/light-dataset/02_exact_page_library.png": "2865b577f816495603b664f1bf60d4f898ecc1ef55ab0bc28b4de74de1a3ebbe",
+    ".tmp/lrn-full/page-g4/captures-frozen-06/light-ingest/01_original_composed_guide.png": "f0884cc25e442240aef2253a44620a3ac0321006cd8e904c80e302ffc2470c5e",
+    ".tmp/lrn-full/page-g4/captures-frozen-06/light-ingest/02_exact_page_library.png": "6a229aa2192eb329d0a7fc7e116543874155f8533bdc87ca77ff4fc5d8cb2eb3",
+    ".tmp/lrn-full/page-g4/captures-frozen-06/light-knowledge/01_original_composed_guide.png": "6a71ff82fb651e9a01104c15719aacb5de8bede8afed9038b32bc97b1e3b129c",
+    ".tmp/lrn-full/page-g4/captures-frozen-06/light-knowledge/02_exact_page_library.png": "51a3e14b31010faa01559c9c74eddd0b2c229ba0645e2385ddfc6bb1877debbb"
+  },
+  "result_pins": {
+    ".tmp/lrn-full/page-g4/frozen-05.xml": "14442d7d02d04c9a782f0cbce7f6e103ec5d6115fa4dc34cbae61ea6442cd32f",
+    ".tmp/lrn-full/page-g4/captures-06.xml": "82e24a22b9bedbadf0c588262298d0dafc89e5fb67af943841eb6e6aeb5fa229"
+  },
+  "tests": [
+    "tests/test_bug_reporting.py::test_embedded_setup_component_does_not_duplicate_feedback_action",
+    "tests/test_bug_reporting.py::test_modal_feedback_action_preserves_workflow_state_and_focus",
+    "tests/test_bug_reporting.py::test_quick_closed_feedback_dialog_cancels_deferred_button_install",
+    "tests/test_context_help_navigation.py::test_help_literal_search_wraps_and_recovers_without_rewriting",
+    "tests/test_context_help_navigation.py::test_help_topics_follow_rendered_headings_and_keep_content",
+    "tests/test_context_help_navigation.py::test_short_help_does_not_offer_redundant_topic_picker",
+    "tests/test_learning_dialog_owner_ui.py::test_inline_native_owner_sources_inherit_the_shared_done_gate",
+    "tests/test_learning_dialog_owner_ui.py::test_modal_exec_loop_waits_for_refused_note_owner_finish",
+    "tests/test_learning_dialog_owner_ui.py::test_no_learning_owner_retains_result_without_importing_learning",
+    "tests/test_learning_dialog_owner_ui.py::test_owner_completion_waits_for_note_cancel_then_saved_retry",
+    "tests/test_learning_dialog_owner_ui.py::test_parent_finish_waits_for_cancelled_read_physical_return",
+    "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry",
+    "tests/test_learning_dialog_owner_ui.py::test_visible_cancel_keeps_owner_and_draft_then_save_allows_retry",
+    "tests/test_learning_focused_help_ui.py::test_f1_focused_scope_reaches_exact_existing_guide_and_library",
+    "tests/test_learning_focused_help_ui.py::test_foreign_focus_and_deleted_binding_do_not_hijack_help",
+    "tests/test_learning_focused_help_ui.py::test_multiple_dialog_scopes_share_one_f1_dispatch",
+    "tests/test_learning_focused_help_ui.py::test_nearest_scope_and_page_fallback_preserve_keyboard_draft",
+    "tests/test_learning_focused_help_ui.py::test_root_source_calls_focused_resolver_before_page_fallback",
+    "tests/test_learning_inline_context_ui.py::test_producer_identity_to_visible_shared_button_exact_topic",
+    "tests/test_learning_inline_context_ui.py::test_unknown_explicit_context_does_not_fall_back_to_matching_body",
+    "tests/test_learning_page_context_ui.py::test_header_legacy_and_unknown_identity_do_not_guess_new_context",
+    "tests/test_learning_page_context_ui.py::test_workspace_f1_composed_guide_retains_exact_library_context"
+  ],
+  "reuse_scope": "87 combined regressions without capture side effects; 20 overlapping current-source capture cases. Fresh captures are pixel-compared with previously inspected G4 views. Candidate artifacts isolate the commit from unrelated tested working-source differences."
+}

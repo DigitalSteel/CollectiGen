@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G28",
+  "phase": "Evaluate complete;retained legacy disposition",
+  "base": "767109d8c375b86a22ae1acd5cd844735ca20a9c",
+  "source_pins": {
+    "qt_app/character_reference_dialog.py": "d1dc6548421c0497773386294e6e327808b02528aceff47fa384ed75c7469db8",
+    "core/character_reference.py": "afac811b595fe2048e8a22c263199e350770414a8e680b62d3924dfccca4f833",
+    "qt_app/migration_audit.py": "394c07ba3045e1b81a39b4d2ef2df9f84525cbe682183373787d43801b96ecba",
+    "tests/test_searchable_selectors.py": "ea07d0c0ac227290164acedc1ae1e51639fa80c7ae6d9ff646d6f20ec7901a26"
+  },
+  "static_search": {
+    "command": [
+      "git",
+      "-c",
+      "safe.directory=D:/CollectiGen-Dev",
+      "grep",
+      "-n",
+      "-E",
+      "CharacterReferenceDialog|character_reference_dialog",
+      "--",
+      "*.py",
+      ":!Training/**",
+      ":!Output/**",
+      ":!data/**",
+      ":!backups/**",
+      ":!logs/**"
+    ],
+    "result_pin": {
+      ".tmp/lrn-full/g28-g29/static-reference-search.txt": "0a666e5f58f5891622c8bfc2188310cdeca98cdaa2fe71b0929f8a7dba4af0b0"
+    },
+    "conclusion": "Declaration,migration metadata and synthetic tests only;no current static production constructor",
+    "limit": "Dynamic/external use not disproven;no deletion or new routing authority"
+  },
+  "disposition": "legacy_no_current_static_caller",
+  "no_application_execution": true,
+  "parent": "LRN-01G remains incomplete",
+  "next": "Independent G29 active bridge planning",
+  "document_pin": {
+    "docs/LEARNING_CHARACTER_REFERENCE_TRIAGE.md": "999a18257c8ad8ac7710a5be20d9644c91940f1ce44420c1fdbd35f6d6e739b1"
+  }
+}

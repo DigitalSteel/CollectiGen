@@ -1,0 +1,57 @@
+{
+  "id": "SUITE-08B2",
+  "status": "PLAN_COMPLETE_CURRENT_SOURCE_REQUALIFICATION_REQUIRED",
+  "base_commit": "5c44275c791fab4e03ecbdd917e4721bc2009f9d",
+  "selection": {
+    "selected": "08B2: independent reproducible 24 setup errors",
+    "held": [
+      "C3A: explicit no-probe/trial boundary",
+      "08C: same-owner relay not admitted",
+      "07B application qualification: held"
+    ],
+    "next_lower_priority": "09: acquisition plan remains independently queued"
+  },
+  "source_pins": {
+    "suite_core/manager/async_lifecycle_bridge.py": "1fae0bd8419cf8fa6735b7546dfb361cf3e89b085081e753f009b8be6b5246c4",
+    "tests/test_diagnostic_bridge_signal.py": "28d8082186cd3135bed85ac2b5023c4d5d8bcb9d6eddca2fd2b6084ed6eba2c1",
+    "docs/DIAGNOSTIC_CANONICAL_BRIDGE_SIGNAL.md": "deb00c1ee9a075b028a49c7e7c9cff237e0ce257649d6593f854e3c8b2b1eca6",
+    "docs/DIAGNOSTIC_BRIDGE_SIGNAL_CANDIDATE.patch": "1231e44b5bc6637c34962f599f22b877ace0b2eba106f718f39014b344c25d62",
+    "docs/patches/SUITE-08B1-result.json": "4f41b9d7e19cc50f21b6d3b94d10912c97952fd97562f092016148d6b404de9a"
+  },
+  "historical_expected_sha256": "bb13562c968d475aec24610f3eab3cefd5986b7f7bb95948202a078c2cafdfa4",
+  "historical_backup": "documented exact source backup unavailable; no broad temp/native search",
+  "static_comparison": {
+    "signal_class_matches_reviewed_additions": true,
+    "observer_block_matches_reviewed_additions": true,
+    "observer_default_none": true,
+    "full_historical_source_equivalence": false,
+    "current_extensions": [
+      "metadata binding and completion",
+      "exclusive disposable module binding and worker",
+      "additional snapshot/ticket fields"
+    ]
+  },
+  "decision": "Do not call drift harmless or replace historical pin. Requalify current exact source under existing observer contract in 08B2A.",
+  "checks_defined": [
+    "preserve old fallback and historical pin; current exact source admitted separately",
+    "all 25 bridge observer checks including 24 blocked cases",
+    "three diagnostic modules plus import policy and owner-placement regressions: 86 cases",
+    "preserve no native/network/DLL/worker execution guards except existing bounded owner-placement test threads",
+    "source bytes unchanged before/after; immutable source pins and finite untracked-test patch",
+    "retain initial failures and diagnose genuine behavior failures; do not weaken assertions"
+  ],
+  "production_changes": false,
+  "tests_executed": false,
+  "native_probes": 0,
+  "retained_fixture_operations": false,
+  "public_push": false,
+  "app_update": "up_to_date 26.1023.50603 build22391",
+  "next": "SUITE-08B2A current-source observer requalification",
+  "deliverable_pin": "36929141d99088350dba251fee205ed116ee42d750bb1e5a8966f6de19048d4f",
+  "verification": {
+    "documentation_audit": "2 documents passed; zero broken links",
+    "source_comparison": "AST/default and exact reviewed additions matched; whole historical source unavailable",
+    "tests": "not run: planning only",
+    "index": "HEAD-derived roadmap hunks only; no whole dirty-file staging"
+  }
+}

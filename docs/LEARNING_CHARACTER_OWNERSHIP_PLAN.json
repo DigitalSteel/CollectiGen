@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G77",
+  "parent": "LRN-01G",
+  "phase": "Plan complete;G77A ready for bounded source implementation",
+  "source_base_commit": "5873d685b716287d09ae94100c300745ea9d5d71",
+  "selection": {
+    "prior": "G76A source complete at5873d685;do not rerun its chooser/corpus/capture evidence.",
+    "candidate": "Next retained unreviewed CharacterOwnershipDialog role after completed G69-G76 roles. Adjacent context/recovery dialogs remain separate future outcomes.",
+    "ownership": "Entire image_data_editor.py is dirty;CharacterOwnershipDialog class and immediate parent method match HEAD AST exactly. Own only this class during implementation and preserve every byte/hunk outside it. No other active owner identified for the exact class. Untracked image_format_details.py is reference-only,not adopted or changed.",
+    "holds": "C3A/G16/G31/S,all retained fixtures,Local Only,private/source composition/native/package/release limits unchanged. No repeated native blocker audit or new C3A child."
+  },
+  "source_pins": {
+    "qt_app/image_data_editor.py": "a8c7bd89d633398fb141337fe4ecae3aaea890080cad9a78501df39b0c44173d",
+    "core/character_ownership.py": "0c0d9d7bcb8ec9cb56048952c05357b3b4cac1343e1e920a59d0ca6c5fa5460c",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611"
+  },
+  "ast_pins": {
+    "qt_app/image_data_editor.py::CharacterOwnershipDialog": "d1d78cf2d9c982f571c0972854b3bb291d325590c2a113abc2fc9ff2353277a4",
+    "qt_app/image_data_editor.py::ImageDataEditor._review_character_ownership": "39f933aa0871d714dc0b6ab5f40c292ecc1a223b11851aaac5b7b546a34e3688"
+  },
+  "source_facts": {
+    "controls": [
+      "Confirmed fact selector",
+      "Character fact group selector",
+      "Confirmed owner check rows",
+      "Stage Ownership",
+      "Cancel"
+    ],
+    "fact_authority": "Exact confirmed stable Tag plus confirmed Character Identity choices supplied by CharacterOwnershipService.analyze;no owner is inferred.",
+    "ordinary_fact": "One or several checked identities plus an explicit group stage image-specific placement;no checked owners returns the ordinary fact to image-wide scope. The same Tag identity/confirmation/searchability is retained.",
+    "outfit": "Character Outfit stays an ordinary confirmed Tag and reusable System Knowledge record;review changes its per-image typed wearer relation. Group selector is hidden for outfits.",
+    "new_context": "Create only if selected means an optional per-image CharacterAnnotation for an already confirmed identity;it does not create reusable Character/System Knowledge identity or outfit records.",
+    "staging": "Accepted selection returns fact_tag_id,owner_keys,group. The parent reanalyzes and validates through set_fact_owners,updates working annotation/tag-history and local placement bookkeeping,and refreshes the Character tab. No storage save is performed by the child.",
+    "save": "Owning universal editor retains staged Save/Undo/Cancel/conflict/stale-write/read-back/recovery authority under KNOWLEDGE_ARCHITECTURE. Child Accepted alone is not a saved record acknowledgement.",
+    "validity": "Stage is enabled only for changed complete choices:ordinary selected owners need a group;outfits need no group;clearing all ordinary owners needs no group.",
+    "reading_gap": "No exact Help/F1/topic/context in the dialog;fact change currently replaces check/group state and Accepted can return without settling independent reading."
+  },
+  "reuse": {
+    "stock": "Existing ContextHelpButton/focused dispatcher,shared Library/Find/Return/notes and close_learning_libraries. Keep original fact renderer,apply-state logic and selection accessor;no service,writer,worker,queue or generic dialog framework.",
+    "existing_topics": [
+      "learning:character-tag-links",
+      "learning:character-source"
+    ],
+    "unmet": "Existing topics concern reusable Tag links and reusable Character Source creation. Neither explains exact per-image owner placement,ordinary versus outfit semantics,return to image-wide scope or Stage versus editor Save. One decision guide is warranted;do not merge adjacent context assignment or record recovery authority.",
+    "knowledge_contract": "docs/KNOWLEDGE_ARCHITECTURE.md:Optional owner authoring;source paragraphs retain Tag confirmation/stable identity and editor staging boundary."
+  },
+  "child": {
+    "id": "LRN-01G77A",
+    "phase": "Bounded source Implement/Evaluate complete;full parent saved-state/native/package/novice qualification separate",
+    "scope": "Exact character-ownership guide/context/topic,visible Help/F1/offline route,and pre-proposal/result reading guards in the single class. Preserve dirty parent module and immediate parent method exactly.",
+    "owned": [
+      "qt_app/image_data_editor.py::CharacterOwnershipDialog only",
+      "qt_app/help_content.py",
+      "qt_app/learning_help_search.py",
+      "resources/learning/bundled_topics.json",
+      "tests/test_learning_bundled_topics.py",
+      "tests/test_learning_character_ownership_ui.py",
+      "docs/patches/LRN-01G77A-reviewed-identity.json",
+      "docs/LEARNING_COHORT_TEST_OWNERSHIP.md",
+      "docs/UI_JOURNEYS.json",
+      ".agents/skills/collectigen-navigate/references/knowledge.md",
+      "docs/ROADMAP.md",
+      "CHANGELOG.md"
+    ],
+    "exclusions": [
+      "Other image_data_editor.py classes/imports/methods or dirty hunks",
+      "Untracked ImageFormatDetails owner and neighboring context/recovery dialogs",
+      "Actual ImageDataEditor/native parent construction or user image state",
+      "Canonical save,Knowledge/Metadata/TXT/image writes or actual reset/recovery",
+      "Model/AI/acquisition/Root/Reader/probe/C3A work",
+      "Deployment/export/push/CI/release/version qualification"
+    ]
+  },
+  "acceptance": [
+    "Guide names exact fact,one or several confirmed owners,required ordinary fact group,outfit wearer relation,retained unrelated contexts,and clearing all owners. Explain per-image context versus reusable identity and Stage versus editor Save/Undo/Cancel without promising whole-record or byte recovery.",
+    "Preserve original default choices,group/owner eligibility,renderer,apply-state logic and selection accessor. Keep CharacterOwnershipService and parent staging method AST exact. Use HEAD-based replacement of only the reviewed class;prove every unrelated dirty byte/hunk remains.",
+    "Rollback fact/group/owner proposals to their prior displayed draft before canonical reading settlement. Fact renderer may replace owners/groups only after approval. Guard reentry and freeze original view/facts/owners/control mappings/current draft/context before effects. Refusal retains the exact unsaved selection,not just the original analyzed fact state.",
+    "All accepted/rejected/direct done/Cancel/Escape/window Close routes settle reading before one result. Accepted must still satisfy changed/complete Stage eligibility. Recheck exact source view and draft after settlement;late change/destruction cannot stage a stale selection. Closing reading never replays refused Stage or choice.",
+    "Exact Help/F1/Library/Find/Return preserve selected ordinary/outfit fact and owner draft. Use actual isolated note Save/failure and delayed memory Help search before explicit retry. No actual image/library or canonical save;original class constructor uses detached immutable synthetic view only.",
+    "Add one explicitly reviewed character-ownership topic/context and immutable identity extension after93topics/rev75/86contexts;retain every prior topic object/binding and fixture/snapshot. Update only the global identity owner plus new dialog checks;no global test-count churn.",
+    "Run focused synthetic original-dialog/affected corpus cases,source/parent AST and class-only diff proof. Review supported1080p ordinary/outfit/unowned/read-refusal states and complete guide in both themes;validate affected map and goal-led journey as source component. Keep full original-entry/editor saved-state/native/package/accessibility/independent novice acceptance incomplete."
+  ],
+  "checks": {
+    "planning": "Bounded source/AST/contract and topic metadata inspection only;no application tests or captures.",
+    "implementation": "Preview exact owned scope with stock planner. Original class can be instantiated with CharacterOwnershipView/Fact/OwnerChoice metadata under isolated Qt profile;never instantiate dirty universal editor or inspect real records. Existing service tests/evidence remain separately scoped.",
+    "recovery": "Retain entire preimage and original class span;build candidate by replacing that exact HEAD class only. Stage narrow source/test/docs candidates and verify unrelated residuals. This is source recovery,not data/native qualification."
+  },
+  "product_fit": "Help users place one confirmed image fact on the intended confirmed Character without confusing image-specific context with System Knowledge or mistaking staged ownership for a saved image record. Reuse existing service/editor authorities and preserve raw facts/recovery/privacy boundaries.",
+  "next": "Continue next dependency-safe LRN role or explicit qualification criterion;do not repeat these class checks without changed inputs.",
+  "evaluation": {
+    "distinct_passes": 281,
+    "new_cases": 71,
+    "affected_original_cases": 1,
+    "affected_corpus_cases": 209,
+    "captures": 34,
+    "unique_pixels": 34,
+    "topics": 94,
+    "revision": "76",
+    "contexts": 87,
+    "evidence": "docs/patches/LRN-01G77A-evidence.json",
+    "limits": "Detached metadata/isolated notes;dirty module outside class preserved and unqualified. Parent/service/writer/save/recovery not executed."
+  }
+}

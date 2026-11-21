@@ -1,0 +1,41 @@
+--- a/suite_core/tests/test_manager_tag_content_entry.py
++++ b/suite_core/tests/test_manager_tag_content_entry.py
+@@ -13 +13,8 @@ from suite_core.tests.manager_hook_test_controls import main_controls
+-from tests.test_model_workspace_ui import wait
++from time import monotonic, sleep
++def wait(app, predicate):
++    deadline = monotonic() + 45
++    while not predicate() and monotonic() < deadline:
++        app.processEvents()
++        sleep(.005)
++    app.processEvents()
++    assert predicate()
+@@ -136,0 +144,24 @@ def test_normal_main_visible_stock_content_download_review_and_cancel(tmp_path,m
++                assert root_bytes(catalog) == before and settings.read_bytes() == saved
++                pane = host.pane
++                pane.connection_options.setChecked(True)
++                pane.confirm_connection.setChecked(True)
++                assert pane.connect_catalog.isEnabled(), pane.status.text()
++                pane.connect_catalog.click()
++                wait(scope.app, lambda: not host.busy and host.controller.connection_review is None)
++                assert not host.controller.error, host.controller.error
++                pane.preview.click()
++                wait(scope.app, lambda: not host.busy and host.controller.review is not None)
++                assert host.controller.review.can_apply, pane.details.toPlainText()
++                assert not pane.apply.isEnabled()
++                pane.confirm.setChecked(True)
++                assert pane.apply.isEnabled(), pane.gate.text()
++                pane.apply.click()
++                wait(scope.app, lambda: not host.busy)
++                assert not host.controller.error, host.controller.error
++                assert host.controller.result is not None, pane.status.text()
++                assert host.controller.choice.installed
++                assert root_bytes(catalog) != before
++                pane.reload.click()
++                wait(scope.app, lambda: not host.busy)
++                assert host.controller.choice.installed
++                assert not pane.apply.isEnabled()
+@@ -138 +169,2 @@ def test_normal_main_visible_stock_content_download_review_and_cancel(tmp_path,m
+-            assert root_bytes(catalog)==before and settings.read_bytes()==saved
++            if cancel:
++                assert root_bytes(catalog)==before and settings.read_bytes()==saved

@@ -1,0 +1,21 @@
+--- a/core/video_generation_draft.py
++++ b/core/video_generation_draft.py
+@@ -108,6 +108,7 @@
+             ensure_ascii=False, sort_keys=True, allow_nan=False, separators=(",", ":")) + "\n").encode("utf-8")
+     if len(raw) > MAX_JSON_BYTES:
+         raise ValueError("The video draft exceeds the supported size.")
++    _parse_video_draft(raw)
+     temporary = target.with_name(f".{target.name}.{uuid4().hex}.tmp")
+     try:
+         with temporary.open("xb") as stream:
+@@ -134,6 +135,10 @@
+     if ":" in source.name:
+         raise ValueError("Choose a regular video draft file.")
+     raw, _ = read_stable_training_source(source, max_bytes=MAX_JSON_BYTES)
++    return _parse_video_draft(raw)
++
++
++def _parse_video_draft(raw: bytes) -> VideoGenerationRequest | VideoAuthoringDraft:
+     try:
+         payload = strict_json(raw)
+     except (ValueError, RecursionError) as exc:

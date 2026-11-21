@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "journey_id": "duplicate-recycle-partial-accounting",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "qt_app/duplicate_finder_dialog.py": "d755e45549f91ee0d4edc1924c8e505531bc2a9715343d8d0b58d678194c20d2",
+    "tests/test_duplicate_review_write_custody_ui.py": "9da6033edb6143b4f3312746103ec4687efb8d7b1f970d2bce3427f4a11fe413",
+    "core/duplicate_recycle_batch.py": "85edcc1e1dcbeac376f8f42b19590cfcd2ece2e9de820103f486fc306a0128bb",
+    "tests/test_duplicate_recycle_batch.py": "67ab2d5642e6b590d312c35d0a89ecc779b5a2e0c61a0f350f44e410bcc02bc9",
+    "tests/test_duplicate_recycle_accounting_ui.py": "616947b5d0af07da553c25c6e961d02578f2d974368fe1fcf00e1c8880ee8640",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "tests/test_duplicate_finder_ui.py": "7ef4081011152d6c45da998c645149485f6d39a90a34e2bf91b2cfb7f1e6cfc3",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/LEARNING_DISTINCT_HISTORY_GUIDANCE.md": "060e347892b1f041f1c71f096c35feff70c22fb1097c972621203d60fb066f2b",
+    "core/recycle_bin.py": "4d188f14d4fdd054f98b9a98923e6e0bded503d5bf17134a63dc6f45f6b8a1a0",
+    "core/verified_transfer.py": "e55284db266b036bc4ef5da1bbdea5cc8260ce15b379011890253c9c540ed08c",
+    "core/review_safe_batch.py": "ae12b4b536441adef17c05602a4fda17f35afdff47bdd86d4b7b6363af4beba2",
+    "qt_app/recycle_bin_dialog.py": "9f16b0af703cad03965ef9b29b298849b2e7df6c6e018a8de07a2b13f3fb5ed7",
+    "docs/LEARNING_DUPLICATE_PARTIAL_RECEIPT_EVALUATION.md": "967365d22ad956b683eed34d33c0e13d02a038063c4a177eda39d2358d5a1847",
+    ".tmp/lrn-full/g43a2a/capture.py": "6d297781cfc31ce12eb70db3ea3983ea98d01afb4eca52476175d446d711f6a4"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G43A2A-integration.patch": "e2e954b3509e8709684275f80501fdd24f114bd18eb4438cc06fd137e8030a4f"
+  },
+  "states": [
+    {
+      "name": "dark-partial-cancel",
+      "capture_pins": {
+        ".tmp/lrn-full/g43a2a/visual02/captures/dark-partial-cancel/01_pending_accounting.png": "70a7f9876cf98fe2497fe177fcc186ea542491cb40523cd28805f52a715e00bc",
+        ".tmp/lrn-full/g43a2a/visual02/captures/dark-partial-cancel/02_exact_outcome.png": "a55accc0b4e1a76dbe583fd0863de47bbc61a9d24a36a36b24b8b22b4abb8884"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Retain exact known,unconfirmed and unattempted recycle-family accounting.",
+        "terms": "Confirmed means canonical callback returned;unconfirmed means invocation lacked a receipt;unattempted means no invocation.",
+        "next_action": "After acceptance wait for known or not-confirmed result;then deliberate Close/review authority.",
+        "consequences": "Cancel/currentness cannot erase returned success;manager terminal state does not establish rollback.",
+        "progress": "Stock bounded total:1of2 families,50percent,elapsed1s;accepted Close custody unchanged.",
+        "completion": "Exact counts and family paths retained across complete,cancelled and failed terminals.",
+        "recovery": "Refresh failure retains accounting and holds resolution until a successful fresh render;no replay.",
+        "primary_action": "Existing Mark Distinct/default Cancel confirmation;accepted operation disables further resolve.",
+        "action_placement": "Stock fixed footer and Close reused;no new panel.",
+        "action_label_outcome": "Known decision saved/moved result separated from not-confirmed outcome.",
+        "action_reason": "Preserve accepted result authority during a Close request.",
+        "secondary_distinction": "Read-only search cancellation remains separate;accepted write waits.",
+        "keyboard_scaling": "Close/Escape/reject/done in generated tests;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview/actions retained;scoped footer replaces stale Ready during writes. Full parent novice clarity remains unqualified."
+      },
+      "first_run_semantics": "Generated in-memory adapters,manual empty-group/pair setup and private recycle submission are component evidence only. Normal entry/search/image previews/protection/confirmation,actual recycle/journal persistence,process-crash/interrupted recovery,global Close,native/package/startup/saved-state/accessibility/novice acceptance remain untested.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Generated in-memory adapters,manual empty-group/pair setup and private recycle submission are component evidence only. Normal entry/search/image previews/protection/confirmation,actual recycle/journal persistence,process-crash/interrupted recovery,global Close,native/package/startup/saved-state/accessibility/novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "dark-partial-ambiguous",
+      "capture_pins": {
+        ".tmp/lrn-full/g43a2a/visual02/captures/dark-partial-ambiguous/02_exact_outcome.png": "a944de93bb8293f0501989907bd75efd6a51672a400bef0f154aba2ef79e2627"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Retain exact known,unconfirmed and unattempted recycle-family accounting.",
+        "terms": "Confirmed means canonical callback returned;unconfirmed means invocation lacked a receipt;unattempted means no invocation.",
+        "next_action": "After acceptance wait for known or not-confirmed result;then deliberate Close/review authority.",
+        "consequences": "Cancel/currentness cannot erase returned success;manager terminal state does not establish rollback.",
+        "progress": "Stock bounded total:1of2 families,50percent,elapsed1s;accepted Close custody unchanged.",
+        "completion": "Exact counts and family paths retained across complete,cancelled and failed terminals.",
+        "recovery": "Refresh failure retains accounting and holds resolution until a successful fresh render;no replay.",
+        "primary_action": "Existing Mark Distinct/default Cancel confirmation;accepted operation disables further resolve.",
+        "action_placement": "Stock fixed footer and Close reused;no new panel.",
+        "action_label_outcome": "Known decision saved/moved result separated from not-confirmed outcome.",
+        "action_reason": "Preserve accepted result authority during a Close request.",
+        "secondary_distinction": "Read-only search cancellation remains separate;accepted write waits.",
+        "keyboard_scaling": "Close/Escape/reject/done in generated tests;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview/actions retained;scoped footer replaces stale Ready during writes. Full parent novice clarity remains unqualified."
+      },
+      "first_run_semantics": "Generated in-memory adapters,manual empty-group/pair setup and private recycle submission are component evidence only. Normal entry/search/image previews/protection/confirmation,actual recycle/journal persistence,process-crash/interrupted recovery,global Close,native/package/startup/saved-state/accessibility/novice acceptance remain untested.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Generated in-memory adapters,manual empty-group/pair setup and private recycle submission are component evidence only. Normal entry/search/image previews/protection/confirmation,actual recycle/journal persistence,process-crash/interrupted recovery,global Close,native/package/startup/saved-state/accessibility/novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "dark-partial-refresh",
+      "capture_pins": {
+        ".tmp/lrn-full/g43a2a/visual02/captures/dark-partial-refresh/01_pending_accounting.png": "70a7f9876cf98fe2497fe177fcc186ea542491cb40523cd28805f52a715e00bc",
+        ".tmp/lrn-full/g43a2a/visual02/captures/dark-partial-refresh/02_exact_outcome.png": "f8bebf70ce63381b255a4bad05ef08668d6645ef157b54e7bd6404a3c53555b0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Retain exact known,unconfirmed and unattempted recycle-family accounting.",
+        "terms": "Confirmed means canonical callback returned;unconfirmed means invocation lacked a receipt;unattempted means no invocation.",
+        "next_action": "After acceptance wait for known or not-confirmed result;then deliberate Close/review authority.",
+        "consequences": "Cancel/currentness cannot erase returned success;manager terminal state does not establish rollback.",
+        "progress": "Stock bounded total:1of2 families,50percent,elapsed1s;accepted Close custody unchanged.",
+        "completion": "Exact counts and family paths retained across complete,cancelled and failed terminals.",
+        "recovery": "Refresh failure retains accounting and holds resolution until a successful fresh render;no replay.",
+        "primary_action": "Existing Mark Distinct/default Cancel confirmation;accepted operation disables further resolve.",
+        "action_placement": "Stock fixed footer and Close reused;no new panel.",
+        "action_label_outcome": "Known decision saved/moved result separated from not-confirmed outcome.",
+        "action_reason": "Preserve accepted result authority during a Close request.",
+        "secondary_distinction": "Read-only search cancellation remains separate;accepted write waits.",
+        "keyboard_scaling": "Close/Escape/reject/done in generated tests;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview/actions retained;scoped footer replaces stale Ready during writes. Full parent novice clarity remains unqualified."
+      },
+      "first_run_semantics": "Generated in-memory adapters,manual empty-group/pair setup and private recycle submission are component evidence only. Normal entry/search/image previews/protection/confirmation,actual recycle/journal persistence,process-crash/interrupted recovery,global Close,native/package/startup/saved-state/accessibility/novice acceptance remain untested.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Generated in-memory adapters,manual empty-group/pair setup and private recycle submission are component evidence only. Normal entry/search/image previews/protection/confirmation,actual recycle/journal persistence,process-crash/interrupted recovery,global Close,native/package/startup/saved-state/accessibility/novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-partial-cancel",
+      "capture_pins": {
+        ".tmp/lrn-full/g43a2a/visual02/captures/light-partial-cancel/01_pending_accounting.png": "ac2ba639c9d151acc92ed8b5f00ac8507f1293158d41b2ab975b04bc0bc74a0b",
+        ".tmp/lrn-full/g43a2a/visual02/captures/light-partial-cancel/02_exact_outcome.png": "5ba9afdcc056cf6466a0fae287aed1c9316eb1afc7e6190795b2ab2675e02094"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Retain exact known,unconfirmed and unattempted recycle-family accounting.",
+        "terms": "Confirmed means canonical callback returned;unconfirmed means invocation lacked a receipt;unattempted means no invocation.",
+        "next_action": "After acceptance wait for known or not-confirmed result;then deliberate Close/review authority.",
+        "consequences": "Cancel/currentness cannot erase returned success;manager terminal state does not establish rollback.",
+        "progress": "Stock bounded total:1of2 families,50percent,elapsed1s;accepted Close custody unchanged.",
+        "completion": "Exact counts and family paths retained across complete,cancelled and failed terminals.",
+        "recovery": "Refresh failure retains accounting and holds resolution until a successful fresh render;no replay.",
+        "primary_action": "Existing Mark Distinct/default Cancel confirmation;accepted operation disables further resolve.",
+        "action_placement": "Stock fixed footer and Close reused;no new panel.",
+        "action_label_outcome": "Known decision saved/moved result separated from not-confirmed outcome.",
+        "action_reason": "Preserve accepted result authority during a Close request.",
+        "secondary_distinction": "Read-only search cancellation remains separate;accepted write waits.",
+        "keyboard_scaling": "Close/Escape/reject/done in generated tests;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview/actions retained;scoped footer replaces stale Ready during writes. Full parent novice clarity remains unqualified."
+      },
+      "first_run_semantics": "Generated in-memory adapters,manual empty-group/pair setup and private recycle submission are component evidence only. Normal entry/search/image previews/protection/confirmation,actual recycle/journal persistence,process-crash/interrupted recovery,global Close,native/package/startup/saved-state/accessibility/novice acceptance remain untested.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Generated in-memory adapters,manual empty-group/pair setup and private recycle submission are component evidence only. Normal entry/search/image previews/protection/confirmation,actual recycle/journal persistence,process-crash/interrupted recovery,global Close,native/package/startup/saved-state/accessibility/novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-partial-ambiguous",
+      "capture_pins": {
+        ".tmp/lrn-full/g43a2a/visual02/captures/light-partial-ambiguous/02_exact_outcome.png": "cd432d88a5c6a420eb658a179f12862c6a55ce1780f6beec1478e38abc9e9a70"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Retain exact known,unconfirmed and unattempted recycle-family accounting.",
+        "terms": "Confirmed means canonical callback returned;unconfirmed means invocation lacked a receipt;unattempted means no invocation.",
+        "next_action": "After acceptance wait for known or not-confirmed result;then deliberate Close/review authority.",
+        "consequences": "Cancel/currentness cannot erase returned success;manager terminal state does not establish rollback.",
+        "progress": "Stock bounded total:1of2 families,50percent,elapsed1s;accepted Close custody unchanged.",
+        "completion": "Exact counts and family paths retained across complete,cancelled and failed terminals.",
+        "recovery": "Refresh failure retains accounting and holds resolution until a successful fresh render;no replay.",
+        "primary_action": "Existing Mark Distinct/default Cancel confirmation;accepted operation disables further resolve.",
+        "action_placement": "Stock fixed footer and Close reused;no new panel.",
+        "action_label_outcome": "Known decision saved/moved result separated from not-confirmed outcome.",
+        "action_reason": "Preserve accepted result authority during a Close request.",
+        "secondary_distinction": "Read-only search cancellation remains separate;accepted write waits.",
+        "keyboard_scaling": "Close/Escape/reject/done in generated tests;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview/actions retained;scoped footer replaces stale Ready during writes. Full parent novice clarity remains unqualified."
+      },
+      "first_run_semantics": "Generated in-memory adapters,manual empty-group/pair setup and private recycle submission are component evidence only. Normal entry/search/image previews/protection/confirmation,actual recycle/journal persistence,process-crash/interrupted recovery,global Close,native/package/startup/saved-state/accessibility/novice acceptance remain untested.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Generated in-memory adapters,manual empty-group/pair setup and private recycle submission are component evidence only. Normal entry/search/image previews/protection/confirmation,actual recycle/journal persistence,process-crash/interrupted recovery,global Close,native/package/startup/saved-state/accessibility/novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-partial-refresh",
+      "capture_pins": {
+        ".tmp/lrn-full/g43a2a/visual02/captures/light-partial-refresh/01_pending_accounting.png": "ac2ba639c9d151acc92ed8b5f00ac8507f1293158d41b2ab975b04bc0bc74a0b",
+        ".tmp/lrn-full/g43a2a/visual02/captures/light-partial-refresh/02_exact_outcome.png": "f4ca3c8d9ce1586c51f316300d2b457855613885f1ee775828ad84bc6e33c3d6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Retain exact known,unconfirmed and unattempted recycle-family accounting.",
+        "terms": "Confirmed means canonical callback returned;unconfirmed means invocation lacked a receipt;unattempted means no invocation.",
+        "next_action": "After acceptance wait for known or not-confirmed result;then deliberate Close/review authority.",
+        "consequences": "Cancel/currentness cannot erase returned success;manager terminal state does not establish rollback.",
+        "progress": "Stock bounded total:1of2 families,50percent,elapsed1s;accepted Close custody unchanged.",
+        "completion": "Exact counts and family paths retained across complete,cancelled and failed terminals.",
+        "recovery": "Refresh failure retains accounting and holds resolution until a successful fresh render;no replay.",
+        "primary_action": "Existing Mark Distinct/default Cancel confirmation;accepted operation disables further resolve.",
+        "action_placement": "Stock fixed footer and Close reused;no new panel.",
+        "action_label_outcome": "Known decision saved/moved result separated from not-confirmed outcome.",
+        "action_reason": "Preserve accepted result authority during a Close request.",
+        "secondary_distinction": "Read-only search cancellation remains separate;accepted write waits.",
+        "keyboard_scaling": "Close/Escape/reject/done in generated tests;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview/actions retained;scoped footer replaces stale Ready during writes. Full parent novice clarity remains unqualified."
+      },
+      "first_run_semantics": "Generated in-memory adapters,manual empty-group/pair setup and private recycle submission are component evidence only. Normal entry/search/image previews/protection/confirmation,actual recycle/journal persistence,process-crash/interrupted recovery,global Close,native/package/startup/saved-state/accessibility/novice acceptance remain untested.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Generated in-memory adapters,manual empty-group/pair setup and private recycle submission are component evidence only. Normal entry/search/image previews/protection/confirmation,actual recycle/journal persistence,process-crash/interrupted recovery,global Close,native/package/startup/saved-state/accessibility/novice acceptance remain untested."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-partial-cancel",
+      "progress_mode": "measured",
+      "progress_evidence": "50percent,1of2 families,scope and elapsed1s inspected.",
+      "phase_scope_before_wait": "Moving selected duplicate families",
+      "elapsed_evidence": "Stock elapsed1s after1100ms hold.",
+      "activity_evidence": "Bounded per-family progress;no invented ETA.",
+      "responsiveness": "tests/test_duplicate_recycle_accounting_ui.py::test_visible_partial_accounting",
+      "cancellation": "tests/test_duplicate_recycle_accounting_ui.py::test_visible_partial_accounting",
+      "failure_retry": "tests/test_duplicate_recycle_accounting_ui.py::test_visible_partial_accounting",
+      "completion": "tests/test_duplicate_recycle_accounting_ui.py::test_visible_partial_accounting",
+      "total_source": "Length of accepted immutable plans tuple:2 generated families;callback returned for1 before1100ms hold."
+    }
+  ],
+  "untested_states": [
+    "Generated in-memory adapters,manual empty-group/pair setup and private recycle submission are component evidence only. Normal entry/search/image previews/protection/confirmation,actual recycle/journal persistence,process-crash/interrupted recovery,global Close,native/package/startup/saved-state/accessibility/novice acceptance remain untested."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/visual heuristic;no novice study",
+    "finding": "BUG-329 source corrected;G43A2A Evaluate partial;127 passing checks/10 inspected final captures.",
+    "report_pins": {
+      ".tmp\\lrn-full\\g43a2a\\source-recovery.json": "61c8a39577529f94f49aff0546e6de733bf00a618b6996bc31607c7ec0989df9",
+      ".tmp\\lrn-full\\g43a2a\\astra-review.json": "08d19e7277421b38dcfd1ae8a63d35c6bcf88d6442bd1fb6de3b21a063687e64"
+    },
+    "reviewed_pins_sha256": "3786c61c83679c346ece2cdb4b5a8aa31034d06add236ce066f26044b018a8a3"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g43a2a/execution.json": "e5bf1cc52c5a81e49225406e1dd643fd62d8d6ff1bc7679114e67752b13d70c7"
+  },
+  "self_review": {
+    "boundary": "Five parent methods/two removed handlers;four existing test functions;unowned prefix/history bytes exact.16 reference pins unchanged. Canonical writers/task/manager unchanged.",
+    "failures": "All focused runs passed;review added fallible-presentation/shared-input/fresh-render guards and exact-path assertions before final127-case rerun. Earlier visual01 retained;visual02 pins final source.",
+    "scope": "Immutable copied outcomes finalized beside accumulator;per-accepted unkeyed recycle task avoids keyed coalescing bypass. Keyed search unchanged. Nonblocking Future reads distinguish never-invoked from missing receipt. Returned success retained before progress;terminal callback is not physical drain. Every generated manager drained."
+  },
+  "incidental_findings": [
+    {
+      "state": "Manual empty group fixture",
+      "severity": "evidence limitation",
+      "finding": "No search/empty previews coexist with manually configured pair;not representative full workflow.",
+      "disposition": "Component-only;real group/entry/protection and novice review stay untested."
+    },
+    {
+      "state": "Light table/borders and Duplicate search footer prefix",
+      "severity": "existing UI consistency open",
+      "finding": "Weak light borders and generic search prefix remain during writer-specific scoped footer.",
+      "disposition": "UI-06/shared theme and G43B guidance consistency review;no unrelated refactor."
+    }
+  ],
+  "limits": "Generated in-memory adapters,manual empty-group/pair setup and private recycle submission are component evidence only. Normal entry/search/image previews/protection/confirmation,actual recycle/journal persistence,process-crash/interrupted recovery,global Close,native/package/startup/saved-state/accessibility/novice acceptance remain untested. C3A/fixtures/G16/G31/Root/Reader/Local Only untouched;no actual reset or image operation;no deploy/export/push/CI."
+}

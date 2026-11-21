@@ -1,0 +1,46 @@
+{
+  "module_document_sha256": "29a3c4ab4acad0530e3d6df1eb2edf34c7396547601677164a361e8f3b15dcd9",
+  "checks": [
+    {
+      "candidate": "original4eed",
+      "result": "passed"
+    },
+    {
+      "candidate": "d53",
+      "result": "candidate_caller_roots_changed"
+    }
+  ],
+  "conclusion": "Fresh hosts are incompatible with retained exact-path candidate modules. Stock refusal is expected; no product startup defect proved.",
+  "native_or_process_execution": false,
+  "guard_unchanged": true,
+  "schema_version": 1,
+  "id": "SUITE-12D",
+  "as_of": "2026-11-16T21:55:09.440853+00:00",
+  "status": "QUALIFICATION_HOST_BINDING_MISMATCH_CONFIRMED_GUARD_PRESERVED",
+  "module_sealed_source_proof": {
+    "generate": "29a3c4ab4acad0530e3d6df1eb2edf34c7396547601677164a361e8f3b15dcd9",
+    "train": "29a3c4ab4acad0530e3d6df1eb2edf34c7396547601677164a361e8f3b15dcd9"
+  },
+  "d53_host_document_sha256": "fa51eb0005ff92f7252a068b75820fe1acf71e19010eaa289d6c448e3c756675",
+  "extra454_pipeline": {
+    "status": "failed",
+    "pid": 48696,
+    "applications_launched": false,
+    "completed": [
+      "child",
+      "pack",
+      "metadata"
+    ],
+    "current_step": "sign",
+    "updated_utc": "2026-11-16T21:02:53.447864+00:00",
+    "failed_step": "sign",
+    "exit_code": 1
+  },
+  "extra454_signing": "WindowsPowerShell5 refused script execution by policy before the stock signer ran; no signature created, no Root/app built. Do not alter execution policy; use original supported permitted host for legitimate future signing.",
+  "pack_gate_timing": "A late wrapper hold did not stop the already-started pack/metadata steps; their unsigned artifacts are retained, not usable as a matched candidate.",
+  "actual_matching_Train_startup_evidence": "docs/patches/SUITE-12-matching-train-native-evaluation.json",
+  "BUG_344_disposition": "Invalid relocated qualification inputs, not evidence of a product startup regression. No exact original exception is claimed; stock root refusal and compiled module pins conclusively invalidate that test configuration.",
+  "guard_bypassed": false,
+  "private_or_failed_fixture_Data_inspected": false,
+  "next_action": "Never move/rebind unchanged exact-path candidate modules. Rebuild all changed candidate modules and host with one shared pending document, or use qualified ordinary public profiles. Check sealed document/root pins before build/native execution."
+}

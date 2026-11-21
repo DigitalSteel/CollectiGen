@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "journey_id": "wd-setup-choice-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "qt_app/dependency_dialog.py": "4c29c37dc3df7b7848a2d8641147f8afbb9bd4bece8198c43389713c3b7bdfdc",
+    "qt_app/help_content.py": "62c7e352378cff39927b3ba6017c3e910ef60dc673b44839450ecf405ccaa59f",
+    "qt_app/learning_help_search.py": "c1d56437c72761b127642046dc44190a875e08b849a161e84e918b8b6ad5d009",
+    "resources/learning/bundled_topics.json": "5fee5096e764cd6dd122f23044fe6f858097af5b8d2bfc678e1199d4c18e66ec",
+    "tests/test_learning_library.py": "024b41d2e2b0fbbdd451517cf517c742e1dc8f4aefe2b51559ae347c79ede62e",
+    "tests/test_learning_feedback_report_ui.py": "a264ce5385b3b154b28ff1fd50ed0caaadb4aca37039f740e06ccf97071f9b0b",
+    "tests/test_learning_feedback_archive_ui.py": "35a07f0f0e2b12c220113e66a49113953eda01dd280774eafc2534be5df20507",
+    "tests/test_learning_component_management_ui.py": "7ecc9760d18d3e11d97a9c3ca15cf75af4ba63dd60fd8020c9d6fb774320f449",
+    "tests/test_learning_category_base_discovery_ui.py": "73d243c13be152615370afabc7e167b3068a881f05d8d6f581cb396f9bc9548c",
+    "tests/test_learning_character_tag_links_ui.py": "c2cb17b345f94b614673f44411a336ae1dcf9edac43c3e0583ef98d8b8342382",
+    "tests/test_learning_command_search_ui.py": "6a5c78a65f005d6c389cf7356e2b040ea6a5ee5102115d43f6797b4c952dbaa1",
+    "tests/test_learning_collections_ui.py": "df73bb9e0686f256e79b6ac096f1485fe0c51edaff57fb06d4ef93a27f8ce557",
+    "tests/test_learning_conflict_review_ui.py": "81f6754955725c7f09d23d926a7d061c473013a4cab4f83617869357cc653b8f",
+    "tests/test_learning_conflict_authoring_ui.py": "2ca3e6f641e66dcebeec1467dc9ffc9fe70acb5730fdab7403069077c70c1bd1",
+    "tests/test_learning_remembered_exceptions_ui.py": "394faf6614ffd1bd70f45923c0d85db77e88361cbba291ba2a5f4922c40c6789",
+    "tests/test_learning_image_tag_maintenance_ui.py": "a757b0a8b2821f75f250cc8503e1dc7d5c8fcca8c3b46e90d4f2f2494c3dfe69",
+    "tests/test_learning_training_txt_profile_ui.py": "78f0a184bd3d3c7ac436c020aced4b92cf935c3b18e9910a830687a2245b7ba3",
+    "tests/test_learning_projection_batch_ui.py": "2f33c274094fa269ebd89c6ad402652707068857d647d965b6fb3bc144992ce3",
+    "tests/test_learning_default_overrides_ui.py": "66a07bb22e0819eba5e258210eecf5fea063935e3f9caa93f0c5c72c7402b2c0",
+    "tests/test_learning_wd_setup_choice_ui.py": "0468092aaabd37090146dedd61cd9a25a664262d4471fe33a626d6300fb57700",
+    "core/dependencies.py": "ebf3fbfdc1c92842225bee4a85f708286162a92e8bbeafd315865e918bdacd6e",
+    "tests/test_setup_polish.py": "e31b00553dc36bbc73689a3f707f7b3d2911173604e7b6e92d4bfe1c40c5b25a",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    "docs/LEARNING_COMPONENTS_CONTEXT.md": "8569c1fd91cbe35dc75576ad619768eea307589c6fe440309b37684585ed3755",
+    ".tmp/lrn-full/g40a/capture.py": "edd8ddc2cb13985a2738ae4a923bcb41330921bfbb79af1acb9eb1940b77da8f"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G40A-integration.patch": "73e60eb2497fb0a40885396f07d38b76d6d6dc827e5d5d3d8402b70fb491240b"
+  },
+  "states": [
+    {
+      "name": "dark-wd-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g40a/visual03/captures/dark-wd-guide/01_balanced_choices.png": "5a698809c992a76245316d836576ec08bd9e1953895f5ca3a737d71fcbb962eb",
+        ".tmp/lrn-full/g40a/visual03/captures/dark-wd-guide/02_exact_choice_guide.png": "111fb39684ffc7f8207733dbf893e64eac0873e94aeaeedb29b63884b519438b",
+        ".tmp/lrn-full/g40a/visual03/captures/dark-wd-guide/03_find_acquisition_boundary.png": "9e33f2c25c0ea43990995a835ad4b1b086d5518e03975ac523494c57429d1e80",
+        ".tmp/lrn-full/g40a/visual03/captures/dark-wd-guide/04_same_configuration_returned.png": "dfc55b414738f4893d434cb62f28c8778f1e801560af1c7f536fa0cf5650c6ac"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose model IDs and matching votes before separate acquisition review.",
+        "terms": "Guide defines preset/custom,votes,single-model limits,component status versus readiness and later acquisition.",
+        "next_action": "Choose preset/custom models/votes,read Help if useful,Continue to Download Review or Cancel. Empty choice says choose at least one model.",
+        "consequences": "Only configuration is returned;no settings save/download/install/model execution. Agreement remains evidence.",
+        "progress": "Delayed local Help shows scope/elapsed1s/moving indeterminate activity;result waits for physical cancellation.",
+        "completion": "Explicit Continue returns exact IDs/votes/label. Notes/search completion does not replay it.",
+        "recovery": "Finish/save/cancel reading then deliberately retry. Actual acquisition/setup/reopen/recovery remains unexecuted.",
+        "primary_action": "Continue to Download Review is primary;disabled for zero models with explicit next-action wording.",
+        "action_placement": "Existing standard fixed dialog footer and model/vote controls retained;one secondary Help.",
+        "action_label_outcome": "Continue names later review;guide denies download/install/settings success.",
+        "action_reason": "Review selected models,vote threshold and later acquisition separately.",
+        "secondary_distinction": "Cancel/Help/Feedback separate;model/preset/vote choices stay editable during refusal.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,keyboard preset and spin Up,checkbox indicator clicks. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing source layout retained;no option pile. Shared checkbox tick/border contrast remains UI-06 acceptance work."
+      },
+      "first_run_semantics": "Detached actual chooser with fake service/component statuses/receiver;real temporary Learning;real service constructor forbidden.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DependencyDialog entry/settings save/acquisition terms/queue/download/install/probe/inference,native/global Close,saved reopen/interrupted recovery,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "dark-wd-custom",
+      "capture_pins": {
+        ".tmp/lrn-full/g40a/visual03/captures/dark-wd-custom/01_no_models_continue_disabled.png": "2953d7405708e01c1e8f20a4eb8d20753312156f3d90cf2477adf64f6ee87ba1",
+        ".tmp/lrn-full/g40a/visual03/captures/dark-wd-custom/02_custom_votes_and_status.png": "9d8243a2c09355558d4be618d2a5cd1fc5f401fd08d51511dd922b75d02e5985"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose model IDs and matching votes before separate acquisition review.",
+        "terms": "Guide defines preset/custom,votes,single-model limits,component status versus readiness and later acquisition.",
+        "next_action": "Choose preset/custom models/votes,read Help if useful,Continue to Download Review or Cancel. Empty choice says choose at least one model.",
+        "consequences": "Only configuration is returned;no settings save/download/install/model execution. Agreement remains evidence.",
+        "progress": "Delayed local Help shows scope/elapsed1s/moving indeterminate activity;result waits for physical cancellation.",
+        "completion": "Explicit Continue returns exact IDs/votes/label. Notes/search completion does not replay it.",
+        "recovery": "Finish/save/cancel reading then deliberately retry. Actual acquisition/setup/reopen/recovery remains unexecuted.",
+        "primary_action": "Continue to Download Review is primary;disabled for zero models with explicit next-action wording.",
+        "action_placement": "Existing standard fixed dialog footer and model/vote controls retained;one secondary Help.",
+        "action_label_outcome": "Continue names later review;guide denies download/install/settings success.",
+        "action_reason": "Review selected models,vote threshold and later acquisition separately.",
+        "secondary_distinction": "Cancel/Help/Feedback separate;model/preset/vote choices stay editable during refusal.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,keyboard preset and spin Up,checkbox indicator clicks. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing source layout retained;no option pile. Shared checkbox tick/border contrast remains UI-06 acceptance work."
+      },
+      "first_run_semantics": "Detached actual chooser with fake service/component statuses/receiver;real temporary Learning;real service constructor forbidden.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DependencyDialog entry/settings save/acquisition terms/queue/download/install/probe/inference,native/global Close,saved reopen/interrupted recovery,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "dark-wd-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g40a/visual03/captures/dark-wd-note/01_unsaved_note.png": "ec56f5553e70c37be89d4a634d3b5c7376dcb1a7916876c8d7c77673edb3c2dd",
+        ".tmp/lrn-full/g40a/visual03/captures/dark-wd-note/02_deliberate_continue_ready.png": "af4073acb1ab0705003dfcb541f5f7a8dc3fc7ce69a6eabf87bdce9b69e3285e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose model IDs and matching votes before separate acquisition review.",
+        "terms": "Guide defines preset/custom,votes,single-model limits,component status versus readiness and later acquisition.",
+        "next_action": "Choose preset/custom models/votes,read Help if useful,Continue to Download Review or Cancel. Empty choice says choose at least one model.",
+        "consequences": "Only configuration is returned;no settings save/download/install/model execution. Agreement remains evidence.",
+        "progress": "Delayed local Help shows scope/elapsed1s/moving indeterminate activity;result waits for physical cancellation.",
+        "completion": "Explicit Continue returns exact IDs/votes/label. Notes/search completion does not replay it.",
+        "recovery": "Finish/save/cancel reading then deliberately retry. Actual acquisition/setup/reopen/recovery remains unexecuted.",
+        "primary_action": "Continue to Download Review is primary;disabled for zero models with explicit next-action wording.",
+        "action_placement": "Existing standard fixed dialog footer and model/vote controls retained;one secondary Help.",
+        "action_label_outcome": "Continue names later review;guide denies download/install/settings success.",
+        "action_reason": "Review selected models,vote threshold and later acquisition separately.",
+        "secondary_distinction": "Cancel/Help/Feedback separate;model/preset/vote choices stay editable during refusal.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,keyboard preset and spin Up,checkbox indicator clicks. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing source layout retained;no option pile. Shared checkbox tick/border contrast remains UI-06 acceptance work."
+      },
+      "first_run_semantics": "Detached actual chooser with fake service/component statuses/receiver;real temporary Learning;real service constructor forbidden.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DependencyDialog entry/settings save/acquisition terms/queue/download/install/probe/inference,native/global Close,saved reopen/interrupted recovery,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "dark-wd-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g40a/visual03/captures/dark-wd-search/01_delayed_search.png": "e7ccb7b7e51ed12f3fcd30823ca2fa3feac041af02ba2d09d71bc9004ea74731",
+        ".tmp/lrn-full/g40a/visual03/captures/dark-wd-search/02_no_choice_replay.png": "797d03721b413f7e2f04617bf341c925e7d2ba7884d3720d3d9ca0270944b8bd"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose model IDs and matching votes before separate acquisition review.",
+        "terms": "Guide defines preset/custom,votes,single-model limits,component status versus readiness and later acquisition.",
+        "next_action": "Choose preset/custom models/votes,read Help if useful,Continue to Download Review or Cancel. Empty choice says choose at least one model.",
+        "consequences": "Only configuration is returned;no settings save/download/install/model execution. Agreement remains evidence.",
+        "progress": "Delayed local Help shows scope/elapsed1s/moving indeterminate activity;result waits for physical cancellation.",
+        "completion": "Explicit Continue returns exact IDs/votes/label. Notes/search completion does not replay it.",
+        "recovery": "Finish/save/cancel reading then deliberately retry. Actual acquisition/setup/reopen/recovery remains unexecuted.",
+        "primary_action": "Continue to Download Review is primary;disabled for zero models with explicit next-action wording.",
+        "action_placement": "Existing standard fixed dialog footer and model/vote controls retained;one secondary Help.",
+        "action_label_outcome": "Continue names later review;guide denies download/install/settings success.",
+        "action_reason": "Review selected models,vote threshold and later acquisition separately.",
+        "secondary_distinction": "Cancel/Help/Feedback separate;model/preset/vote choices stay editable during refusal.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,keyboard preset and spin Up,checkbox indicator clicks. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing source layout retained;no option pile. Shared checkbox tick/border contrast remains UI-06 acceptance work."
+      },
+      "first_run_semantics": "Detached actual chooser with fake service/component statuses/receiver;real temporary Learning;real service constructor forbidden.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DependencyDialog entry/settings save/acquisition terms/queue/download/install/probe/inference,native/global Close,saved reopen/interrupted recovery,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-wd-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g40a/visual03/captures/light-wd-guide/01_balanced_choices.png": "defcf3df592c7382deb58b5e3ad43c4ea3c8191d983baa2d36e1464c8fcc9387",
+        ".tmp/lrn-full/g40a/visual03/captures/light-wd-guide/02_exact_choice_guide.png": "b744dbd922e07108a988a0ff661d9df6e9a9a933d22f1de93a3749589d7b54a8",
+        ".tmp/lrn-full/g40a/visual03/captures/light-wd-guide/03_find_acquisition_boundary.png": "f8161f0a94933461b92585603d8c014ad0f84df9a3173cd55cf1d023a54d71de",
+        ".tmp/lrn-full/g40a/visual03/captures/light-wd-guide/04_same_configuration_returned.png": "877c828237ccd11580f841c3002f9a8fd264027b41fdb2f3477c1569757c44a6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose model IDs and matching votes before separate acquisition review.",
+        "terms": "Guide defines preset/custom,votes,single-model limits,component status versus readiness and later acquisition.",
+        "next_action": "Choose preset/custom models/votes,read Help if useful,Continue to Download Review or Cancel. Empty choice says choose at least one model.",
+        "consequences": "Only configuration is returned;no settings save/download/install/model execution. Agreement remains evidence.",
+        "progress": "Delayed local Help shows scope/elapsed1s/moving indeterminate activity;result waits for physical cancellation.",
+        "completion": "Explicit Continue returns exact IDs/votes/label. Notes/search completion does not replay it.",
+        "recovery": "Finish/save/cancel reading then deliberately retry. Actual acquisition/setup/reopen/recovery remains unexecuted.",
+        "primary_action": "Continue to Download Review is primary;disabled for zero models with explicit next-action wording.",
+        "action_placement": "Existing standard fixed dialog footer and model/vote controls retained;one secondary Help.",
+        "action_label_outcome": "Continue names later review;guide denies download/install/settings success.",
+        "action_reason": "Review selected models,vote threshold and later acquisition separately.",
+        "secondary_distinction": "Cancel/Help/Feedback separate;model/preset/vote choices stay editable during refusal.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,keyboard preset and spin Up,checkbox indicator clicks. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing source layout retained;no option pile. Shared checkbox tick/border contrast remains UI-06 acceptance work."
+      },
+      "first_run_semantics": "Detached actual chooser with fake service/component statuses/receiver;real temporary Learning;real service constructor forbidden.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DependencyDialog entry/settings save/acquisition terms/queue/download/install/probe/inference,native/global Close,saved reopen/interrupted recovery,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-wd-custom",
+      "capture_pins": {
+        ".tmp/lrn-full/g40a/visual03/captures/light-wd-custom/01_no_models_continue_disabled.png": "7226059f608aa5f44fc40a5e344f57afc6ba80fb14e16d398394a835017854e9",
+        ".tmp/lrn-full/g40a/visual03/captures/light-wd-custom/02_custom_votes_and_status.png": "a30570e9692636901e44b5d2a08aa1b3b29a3e0357e824846bc90f7b0b0b30bc"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose model IDs and matching votes before separate acquisition review.",
+        "terms": "Guide defines preset/custom,votes,single-model limits,component status versus readiness and later acquisition.",
+        "next_action": "Choose preset/custom models/votes,read Help if useful,Continue to Download Review or Cancel. Empty choice says choose at least one model.",
+        "consequences": "Only configuration is returned;no settings save/download/install/model execution. Agreement remains evidence.",
+        "progress": "Delayed local Help shows scope/elapsed1s/moving indeterminate activity;result waits for physical cancellation.",
+        "completion": "Explicit Continue returns exact IDs/votes/label. Notes/search completion does not replay it.",
+        "recovery": "Finish/save/cancel reading then deliberately retry. Actual acquisition/setup/reopen/recovery remains unexecuted.",
+        "primary_action": "Continue to Download Review is primary;disabled for zero models with explicit next-action wording.",
+        "action_placement": "Existing standard fixed dialog footer and model/vote controls retained;one secondary Help.",
+        "action_label_outcome": "Continue names later review;guide denies download/install/settings success.",
+        "action_reason": "Review selected models,vote threshold and later acquisition separately.",
+        "secondary_distinction": "Cancel/Help/Feedback separate;model/preset/vote choices stay editable during refusal.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,keyboard preset and spin Up,checkbox indicator clicks. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing source layout retained;no option pile. Shared checkbox tick/border contrast remains UI-06 acceptance work."
+      },
+      "first_run_semantics": "Detached actual chooser with fake service/component statuses/receiver;real temporary Learning;real service constructor forbidden.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DependencyDialog entry/settings save/acquisition terms/queue/download/install/probe/inference,native/global Close,saved reopen/interrupted recovery,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-wd-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g40a/visual03/captures/light-wd-note/01_unsaved_note.png": "c75debc145e3fec40a49ace00169ec5cef37c5dc463efca5ca3f99214143d8e1",
+        ".tmp/lrn-full/g40a/visual03/captures/light-wd-note/02_deliberate_continue_ready.png": "e2181bfa77b4df7fe571c0d5b0f1c65b0a0f96f3b45177f9f7dee41fb85583a7"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose model IDs and matching votes before separate acquisition review.",
+        "terms": "Guide defines preset/custom,votes,single-model limits,component status versus readiness and later acquisition.",
+        "next_action": "Choose preset/custom models/votes,read Help if useful,Continue to Download Review or Cancel. Empty choice says choose at least one model.",
+        "consequences": "Only configuration is returned;no settings save/download/install/model execution. Agreement remains evidence.",
+        "progress": "Delayed local Help shows scope/elapsed1s/moving indeterminate activity;result waits for physical cancellation.",
+        "completion": "Explicit Continue returns exact IDs/votes/label. Notes/search completion does not replay it.",
+        "recovery": "Finish/save/cancel reading then deliberately retry. Actual acquisition/setup/reopen/recovery remains unexecuted.",
+        "primary_action": "Continue to Download Review is primary;disabled for zero models with explicit next-action wording.",
+        "action_placement": "Existing standard fixed dialog footer and model/vote controls retained;one secondary Help.",
+        "action_label_outcome": "Continue names later review;guide denies download/install/settings success.",
+        "action_reason": "Review selected models,vote threshold and later acquisition separately.",
+        "secondary_distinction": "Cancel/Help/Feedback separate;model/preset/vote choices stay editable during refusal.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,keyboard preset and spin Up,checkbox indicator clicks. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing source layout retained;no option pile. Shared checkbox tick/border contrast remains UI-06 acceptance work."
+      },
+      "first_run_semantics": "Detached actual chooser with fake service/component statuses/receiver;real temporary Learning;real service constructor forbidden.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DependencyDialog entry/settings save/acquisition terms/queue/download/install/probe/inference,native/global Close,saved reopen/interrupted recovery,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-wd-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g40a/visual03/captures/light-wd-search/01_delayed_search.png": "539d97bf063e1e60e7bcfa5da9bc7403c9d90ea1b75e6091d1315a2661a5599f",
+        ".tmp/lrn-full/g40a/visual03/captures/light-wd-search/02_no_choice_replay.png": "e4d402902e630c9e8f2b3807168fe053d0ace81ff9ee946f9b349ff3e0b95e0f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Choose model IDs and matching votes before separate acquisition review.",
+        "terms": "Guide defines preset/custom,votes,single-model limits,component status versus readiness and later acquisition.",
+        "next_action": "Choose preset/custom models/votes,read Help if useful,Continue to Download Review or Cancel. Empty choice says choose at least one model.",
+        "consequences": "Only configuration is returned;no settings save/download/install/model execution. Agreement remains evidence.",
+        "progress": "Delayed local Help shows scope/elapsed1s/moving indeterminate activity;result waits for physical cancellation.",
+        "completion": "Explicit Continue returns exact IDs/votes/label. Notes/search completion does not replay it.",
+        "recovery": "Finish/save/cancel reading then deliberately retry. Actual acquisition/setup/reopen/recovery remains unexecuted.",
+        "primary_action": "Continue to Download Review is primary;disabled for zero models with explicit next-action wording.",
+        "action_placement": "Existing standard fixed dialog footer and model/vote controls retained;one secondary Help.",
+        "action_label_outcome": "Continue names later review;guide denies download/install/settings success.",
+        "action_reason": "Review selected models,vote threshold and later acquisition separately.",
+        "secondary_distinction": "Cancel/Help/Feedback separate;model/preset/vote choices stay editable during refusal.",
+        "keyboard_scaling": "Stock F1 once,Find/Return,keyboard preset and spin Up,checkbox indicator clicks. Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing source layout retained;no option pile. Shared checkbox tick/border contrast remains UI-06 acceptance work."
+      },
+      "first_run_semantics": "Detached actual chooser with fake service/component statuses/receiver;real temporary Learning;real service constructor forbidden.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual DependencyDialog entry/settings save/acquisition terms/queue/download/install/probe/inference,native/global Close,saved reopen/interrupted recovery,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-wd-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Captured scoped local Help,elapsed1s and moving activity;result refuses until physical cancellation.",
+      "phase_scope_before_wait": "Searching local Help / All local guides.",
+      "elapsed_evidence": "Monotonic1s after1100ms hold.",
+      "activity_evidence": "Stock unknown-total movement;no fabricated total.",
+      "responsiveness": "tests/test_learning_wd_setup_choice_ui.py::test_delayed_search_refuses_choice_without_replay",
+      "cancellation": "tests/test_learning_wd_setup_choice_ui.py::test_delayed_search_refuses_choice_without_replay",
+      "failure_retry": "tests/test_learning_wd_setup_choice_ui.py::test_delayed_search_refuses_choice_without_replay",
+      "completion": "tests/test_learning_wd_setup_choice_ui.py::test_delayed_search_refuses_choice_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Actual DependencyDialog entry/settings save/acquisition terms/queue/download/install/probe/inference,native/global Close,saved reopen/interrupted recovery,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested.",
+    "Full guide-scroll visual traversal/novice study unqualified."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic;no novice study",
+    "finding": "41 passing cases:26 new/15 cohort;8 Windows cases/20 final inspected captures. Full LRN goal remains active.",
+    "report_pins": {
+      ".tmp/lrn-full/g40a/source-recovery.json": "6f53361aa8bed311d20181faf8fd3674a2b60d4596f5d37e871e66bdbfe3d3c2"
+    },
+    "reviewed_pins_sha256": "fbc9301932672078b2eeb09564f182c34c480d03691696721c3e61a632928640"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g40a/execution.json": "79750ee51d406b72fc215e8db3435f41c2d2a49129b41ca415542d3ab4e4c423"
+  },
+  "cohort": "56 topics/rev35/49 contexts;55 prior objects unchanged",
+  "self_review": {
+    "class": "Constructor and empty-summary branch changed;new done/settlement. Local shiboken6 import makes the owned helper independent of an unrelated dirty module import. All remaining methods and raw bytes outside class unchanged.",
+    "writers": "Dirty dependency owner/service/tests reference-only;fake status queries only;real service constructor forbidden.",
+    "failed_evidence": "Initial phrase mismatch and two spin End assumptions corrected;3 targeted reruns pass. Visual review justified empty-summary wording correction;final41 all pass.",
+    "scope_correction": "Zero-model text previously requested1vote;now says choose at least one model. Vote limits,configuration and disabled-Continue behavior unchanged."
+  },
+  "incidental_findings": [
+    {
+      "state": "zero-model Custom choice",
+      "severity": "in-scope clarity correction",
+      "finding": "Previous summary said0models and at least1vote without explaining how to continue.",
+      "disposition": "Explicit no-model/choose-one wording;no selection/admission behavior change."
+    },
+    {
+      "state": "model checkbox indicators in themes",
+      "severity": "shared-theme acceptance open",
+      "finding": "Some captured ticks/borders are low-distinction despite checked-state/label evidence.",
+      "disposition": "UI-06/shared theme and existing BUG-325 adjacent contrast ownership;no unrelated theme edit or accessibility claim."
+    }
+  ],
+  "limits": "Actual DependencyDialog entry/settings save/acquisition terms/queue/download/install/probe/inference,native/global Close,saved reopen/interrupted recovery,private completeness/shared Pack/package,fonts/accessibility and independent novice acceptance remain untested. No C3A/fixtures/probes/Root/Reader/LocalOnly/private audit/deploy/export/push/CI."
+}

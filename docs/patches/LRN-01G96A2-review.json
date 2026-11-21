@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-anima-model-preparation-recovery",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "core/training_anima.py": "4368627fccab95e9d5d3bc38ad1fea4ddbbdc5d82483bf7e70f7c19c3040894d",
+    "core/training_process.py": "de683de03a62b016356277f3e99437cff5acd061c8d11c0c9ab0ad0758de187a",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/training_workflow_controller.py": "6ba92c198dc5d2ccdf5211e20f4a5320938955d2b46599b9100ac44966936fd4",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "tests/test_learning_validation_reading_ui.py": "a2cd7b00a96a5fd46145f8be511b93c765251cf00a9f12a33828258e26728f48",
+    "tests/test_learning_validation_preparation_ui.py": "b79d6179b1375eaaec047697560ad6b28db03a7e6d62017f6b905072105415aa",
+    "tests/test_learning_evaluation_completion_ui.py": "21e6dff761949178a1817b42cc4602858153e79e5fe467b02c5c8296b2b58ace",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_guided_review_completion_ui.py": "d7011adea114ca33de317f9402db4d00dbcdf2ada0735baea75afc17667f011b",
+    "tests/test_learning_anima_completion_ui.py": "5d5a6c2ee1fffc71f6dcdecafcf7dc9c10e8dcae9feef2832c8823c6316779e5",
+    "qt_app/training_anima_dialog.py": "4e1cc5cace5c3171544afdd0328c803878a7d58e110aef11559323c15b68ee6d",
+    "tests/test_training_anima_ui.py": "d2849d99902b2fcf2195a064f12413e42c4fc6de29758203342ecee2fb9e49db",
+    "tests/test_learning_anima_returns_ui.py": "c0939f3587ae435827bacd17e028bb4c2c369c572eab3536abec89577a08987b"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g96a2/source-proof.json": "17cf6ef5244e4b8f2bead6a5d314048a8e64cdd1b716a94f7abfebcbe7180db0",
+    ".tmp/lrn-full/g96a2/pinned-results.xml": "2f93dcbe2b0ee2bf2c51ff4d96388983f7c8379bcec93b5c0b35807d2b15745f",
+    ".tmp/lrn-full/g96a2/visible-result-check.xml": "fdb3e9832b330f210f1fda494daa8d89553d0499cab17c4ea4fcbaa6b607d71c",
+    ".tmp/lrn-full/g96a2/pinned-captures/dark-anima-completion/01_start_unconfirmed.png": "f0effc7ecc08b625949505419b2487a5d7506db85fb962ebb4ffdbd6295e29a2",
+    ".tmp/lrn-full/g96a2/pinned-captures/dark-anima-completion/02_process_outcome_unknown.png": "84d315e7b4ae5c86c733e8c41bda2c4880a6bb1093939b792e7f1220ca574e89",
+    ".tmp/lrn-full/g96a2/pinned-captures/dark-anima-returns/01_return_retained.png": "84679c546956e649f14152fc6c293604d057aa7632257dca860357dba940548e",
+    ".tmp/lrn-full/g96a2/pinned-captures/dark-anima-returns/02_return_reviewed.png": "f6810409d3417f3de596409d622ac98c7d004384bcc4d496169530d1d87abe9e",
+    ".tmp/lrn-full/g96a2/pinned-captures/light-anima-completion/01_start_unconfirmed.png": "010cc08e282e3e9eaf4c76398ce28681f3feae549ebeec1d2ccb6b89e75a9328",
+    ".tmp/lrn-full/g96a2/pinned-captures/light-anima-completion/02_process_outcome_unknown.png": "937b495d556c4ad0c3a23c4c768d94db7d1d3c94f2267f186fb04b4f07758a5e",
+    ".tmp/lrn-full/g96a2/pinned-captures/light-anima-returns/01_return_retained.png": "ffe64ee269c7f81f63461d0afd7256f80ccd2a92c550513a21c5e8cba19347a4",
+    ".tmp/lrn-full/g96a2/pinned-captures/light-anima-returns/02_return_reviewed.png": "b16b9e4dd72db1aa9b61de92854931e3787f80e7ed2a4d730499dc01365d7e95",
+    ".tmp/lrn-full/g96a2/returns-current.xml": "c7bdd4bb2cfaf45221d834b6fda3e93302f3e937b275c7851e7fdc877b374f32"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Actual-return projection hold/explicit review plus admission/process ownership in both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g96a2/pinned-captures/dark-anima-completion/01_start_unconfirmed.png": "f0effc7ecc08b625949505419b2487a5d7506db85fb962ebb4ffdbd6295e29a2",
+        ".tmp/lrn-full/g96a2/pinned-captures/dark-anima-completion/02_process_outcome_unknown.png": "84d315e7b4ae5c86c733e8c41bda2c4880a6bb1093939b792e7f1220ca574e89",
+        ".tmp/lrn-full/g96a2/pinned-captures/dark-anima-returns/01_return_retained.png": "84679c546956e649f14152fc6c293604d057aa7632257dca860357dba940548e",
+        ".tmp/lrn-full/g96a2/pinned-captures/dark-anima-returns/02_return_reviewed.png": "f6810409d3417f3de596409d622ac98c7d004384bcc4d496169530d1d87abe9e",
+        ".tmp/lrn-full/g96a2/pinned-captures/light-anima-completion/01_start_unconfirmed.png": "010cc08e282e3e9eaf4c76398ce28681f3feae549ebeec1d2ccb6b89e75a9328",
+        ".tmp/lrn-full/g96a2/pinned-captures/light-anima-completion/02_process_outcome_unknown.png": "937b495d556c4ad0c3a23c4c768d94db7d1d3c94f2267f186fb04b4f07758a5e",
+        ".tmp/lrn-full/g96a2/pinned-captures/light-anima-returns/01_return_retained.png": "ffe64ee269c7f81f63461d0afd7256f80ccd2a92c550513a21c5e8cba19347a4",
+        ".tmp/lrn-full/g96a2/pinned-captures/light-anima-returns/02_return_reviewed.png": "b16b9e4dd72db1aa9b61de92854931e3787f80e7ed2a4d730499dc01365d7e95"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1100x850 within1080p,light/dark",
+      "answers": {
+        "purpose": "Retain actual accepted Anima returns and distinguish fact notification from projection and new user intent.",
+        "terms": "A terminal label or tree_stopped truthy value is not typed matching stopped-process metadata. Exact guide remains B.",
+        "next_action": "A valid retained return with projection failure exposes one enabled primary Review Returned Result. Exact recovery reads remain separate.",
+        "consequences": "Review Returned Result invokes only the checked UI callback;original operation is not called. Read-only retained entry may follow a returned resource binding.",
+        "progress": "Original progress binding substituted;unknown startup preserves its binding and observer. Actual phases/drain remain C.",
+        "completion": "Actual Core return is preserved before signal;complete/failed/cancelled/Close do not erase it. Typed binding refusal never creates a model or restart permission.",
+        "recovery": "Explicit projection review is source-checked,reading-checked and one-shot for notifications. Close/new reading abandons resource-to-retained continuation without automatic replay.",
+        "primary_action": "Review Returned Result is primary only for eligible projection holds;Start remains disabled. Ordinary/expert hierarchy remains B.",
+        "action_placement": "Existing main review above fixed actions carries full blocker;footer short. Existing named Setup/settings/storage tasks preserved.",
+        "action_label_outcome": "Keep original guarded actions;Check Recovery names next action for missing native outcome.",
+        "action_reason": "Avoid losing an unresolved process or known retained review when a dialog result is delivered.",
+        "secondary_distinction": "No new actions or competing workflow;exact guide and ordinary/expert intent review remain B.",
+        "keyboard_scaling": "Close button,Escape,accept/reject/done/close checked with both reading markers;1100x850 both themes;native/AT/DPI unqualified.",
+        "visual_clutter": "Four new projection-held/reviewed frames plus two changed A1unknown-process frames inspected;two startup frames hash-exact to prior inspected A1. All8geometry clear;broader guide remains B."
+      },
+      "first_run_semantics": "No actual worker/progress binding,service/model/resource/qualification/process/recovery/native operation executed;original asynchronous UI tests remain unexecuted.",
+      "verdict": "partial",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Tasks,progress and native/resource services substituted;no actual operation phase or duration qualified.",
+  "untested_states": [
+    "B remaining reading/intents/source/late callbacks/exact guide",
+    "C/D exact shared-worker/progress/source/resource/service/native/drain/normal/package/AT/DPI/novice acceptance"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g96a2/execution.json": "6852aa28bd32b2f8b281e89262c011456c8a324622a10fc636f457966e2a5823"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "146distinct passing cases and8current frames qualify bounded A2source custody only;whole Anima/LRN remains incomplete.",
+    "report_pins": {
+      "docs/LEARNING_ANIMA_PLAN.json": "2a6998f6aad6c26adca5c9184cbcb0ff0b843d24df67f6636ab1859a01a072be"
+    },
+    "reviewed_pins_sha256": "3a5bd35214d4e36cfd8f67d15b827df8ceee6157c07284adff19f9ab90648f20"
+  },
+  "incidental_findings": [
+    {
+      "id": "G96-resource-retained-continuation",
+      "source": "Two original resource callbacks call open_retained_review while previous acknowledgement is busy;A1guard otherwise drops the read.",
+      "disposition": "A2 queues one exact post-ack read. Close/refused reading abandons old route and exposes explicit Review Returned Result;original copy/prepare/register operation never repeated."
+    },
+    {
+      "state": "unresolved original process",
+      "finding": "Open Another Retained Run could replace the current owner.",
+      "disposition": "Disabled while original run lacks matching stopped evidence;exact Check Recovery remains available."
+    }
+  ],
+  "retained_evidence": [
+    "66initial return cases passed;additional explicit negative bindings,Setup/retained entry/notification checks and61A1cases bring final total145.",
+    "Legacy DTO edit helper initially found duplicate source snippets;no file was written before failure. Corrected to exact AST offsets;all original assertions retained.",
+    "Preview validation consolidated for explicit resource restore;current85return cases include restored rank8 while current settings remain rank4.61A1cases reused unchanged."
+  ],
+  "change_to_check_map": "G96A2 actual-return custody for all original Anima task kinds. Capture work return before terminal;append raw receipt before type/exact-source/generation/destination checks and projection. Reuse Core Anima DTOs/process plan,not new storage parsing. Accepted notifications attempted once independent of projection;explicit Review Returned Result repeats only checked UI projection,never operation;existing exact recovery reads can escape unknown acknowledgement. Preserve original Core operation bodies/arguments. Restore the two original resource-return -> retained-review read continuations at a safe one-shot post-ack boundary (A1 busy guard otherwise drops them);Close/new reading abandons that old route and retains an explicit review hold. Adapt original synthetic Service to typed DTOs but do not run original asynchronous workers/progress. Single primary;fresh typed outcomes across prepare/resource/open/run/recovery/verify/register,late signals/Close,source/candidate/identity/ack failures and explicit recovery;affected A1 cases only,both-theme held/review frames. No actual worker/service/model/resource-copy/process/qualification/recovery/Root/Reader/probe/reset/LocalOnly/C3A/retained fixtures. B exact all-intent/guide and C/D actual qualification remain open.",
+  "post_evaluation": {
+    "cases": "146distinct passing identities:85current return cases plus61matching A1cases carried forward. Two visible disabled-Start assertions separately strengthened and passed. No G95/full Training/original asynchronous worker replay.",
+    "visual": "Eight current1100x850 frames:4new projection hold/review frames and2changed A1unknown-process frames inspected fresh;2startup frames reused by exact hash. Geometry clear. New Review Returned Result primary leaves Start disabled.",
+    "source": "Original Core operation bodies/arguments AST exact;all original asynchronous test assertions unchanged while synthetic constructors use canonical DTOs. All current task labels classified. Accepted review/registration notification attempts deduplicated;exact UI projection retry never invokes the original operation. Two original resource-to-retained reads restored at guarded one-shot post-ack boundary.",
+    "docs": "Targeted docs audit passed;no new navigation diagnostics versus680inherited. Formal partial source receipt has same28historical/incomplete errors as prior,with no pin/provenance errors. Full normal journey remains partial.",
+    "self_review": "Full owned diff reviewed. Actual returned value precedes terminal kind and UI;candidate,wrong destination/resource/model ID and unproven stop stay held. Explicit resource restore preserves reviewed adapter settings. Unknown original process cannot be replaced by Open Another. B remaining all-intent/source/guide and C/Dactual/native/source closure remain incomplete.",
+    "release": "Eligible local source checkpoint only;full LRN active. No deployment/export/push/build/version/CI,actual native worker/service/resource copy/discard/recovery/model/qualification,Root/Reader/probes/resets/C3Aor retained-fixture changes."
+  }
+}

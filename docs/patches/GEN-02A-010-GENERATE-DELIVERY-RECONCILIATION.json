@@ -1,0 +1,25 @@
+{
+  "id": "GEN-02A",
+  "level": "published artifact and caller/Close source evidence",
+  "actual_shipped_host": {
+    "component": "collectigen.generate",
+    "version": "0.1.0-alpha.1",
+    "source_commit": "1d7d9b40e57de6bfe5a219b8fe6ee767a7201d79",
+    "release_id": 449001119,
+    "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.generate/v0.1.0-alpha.1",
+    "windows_zip_sha256": "219569299ae68071659282ac7f85d237458c4bdfe520bf7e02f7433ec93624e0",
+    "asset_count": 8,
+    "delivery_receipt": "docs/patches/SUITE-12-QUALIFIED-MODULE-DELIVERY.json"
+  },
+  "runtime_members": {
+    "_internal/qt_app/generation_saved_work_dialog.py": "08fdb8a60e314e99f4389fcab3c763a9412298043c0a27977dc8690a3abb20dd",
+    "_internal/suite_core/workflow_modules/controllers.py": "a8cd830e35d3bec9b8c5641e772ec0b2685bacbfd289641f42f443a89ef1a58a",
+    "_internal/suite_core/workflow_modules/window.py": "c31ab54c0a59b8e6ee8e9bed56a227d15bbe4b8e4804e0e297617444fa66c4ef"
+  },
+  "reviewed_dialog_bytes_identical": true,
+  "late_open_and_save_guards_precede_dispatch": true,
+  "ordinary_close_holds_active_setup_modal": true,
+  "installed_picker_return_verified": false,
+  "application_launched": false,
+  "next_action": "Exercise installed normal import/export and late picker return on an authorized path that actually revokes the session. Ordinary Close while the modal is active is an independent held-Close expectation, not evidence of a revoked session."
+}

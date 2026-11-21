@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "core/learning_help_catalog.py": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "core/learning_topic_search.py": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+    "qt_app/automation_page.py": "ba73814027ef041063ad08c8c8e91504614a0da51de377c6a362046ab3718840",
+    "qt_app/components.py": "5f68e785bbc09212e6721b3b6db98f0ca496d3cdbed416555c7693718373f231",
+    "qt_app/image_data_editor.py": "a8c7bd89d633398fb141337fe4ecae3aaea890080cad9a78501df39b0c44173d",
+    "qt_app/learning_help_search.py": "23a48345e38026451f1731527313dc2b211a13f6745ccbd48c1dae7f8c8d3913",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/library_move_dialog.py": "ba14cdfd13e81dd8ce52ee5cd0d7c9d993e82d602d1eb5da6c9d12208164b5f3",
+    "qt_app/main_window.py": "51f4a314eb47ae4c9e9f128dd8399b1a51c4893abac4b0993168a6fa33bc4675",
+    "qt_app/modal_feedback.py": "84f100d91998d3e7927127e7e2df9576b846ec6e48004989c554dcc70e4bcdd5",
+    "qt_app/pages.py": "b39b9f7497759c26b50d3452897ae84ad38f414474218cb341684ad1ebb50335",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305",
+    "resources/learning/bundled_topics.json": "34956bff64397bd40a67b3c66290228ab6e4938a99fa2f82bd4fdf674be226c2",
+    "suite_core/knowledge/pack_container.py": "45e58cdaf5bc38e24d78a818f48fc4c9490424934feb7f62202565423c5130a6",
+    "tests/test_bug_reporting.py": "f619349612e8b91d4da9a64fbfa600cdda2b3c7c14563c54ac538a1422299904",
+    "tests/test_context_help_navigation.py": "a9f13f49e0d7ac9a76f038a4ddbf5982adb9061608b069a4fd7dccbcecc35c4e",
+    "tests/test_learning_dialog_owner_ui.py": "b3f9032445941f76bb95423dad790779536b5bbcffec24ce8b57bf75d0d01b9d",
+    "tests/test_learning_focused_help_ui.py": "db80c93e9dedd2aaaa327a19757d184742765c676f12fcd94b29be4c503ed700",
+    "tests/test_learning_inline_context_ui.py": "b125957d05f237fe185593c28c186d6f30df4bef37bb63bf854126cef58d3843"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G3-integration.patch": "271bb089e976992577c7c18afe9c03f1d16a41ef954752a190c8b5ba994a3994",
+    ".tmp/lrn-full/focus-g3/source-recovery.json": "e954355b15672c0d9f55d474b67a5a730c6508962d4fd96d437771d9145a608a",
+    ".tmp/lrn-full/focus-g3/map-proof.json": "96ee447ad2917f0dfb454d7842251cff76420b1cd824fe8a4fa610b32e7ea323",
+    ".tmp/lrn-full/focus-g3/geometry-summary.json": "f89066108ac73b26a06a523132718fc29496e475a9328084760d90ffb643be1b",
+    ".tmp/lrn-full/focus-g3/qualified-01.xml": "7ec1eac18aaf8a661f261697b28c23c49a539bc78f71b2eebcabb83bec8b805a",
+    ".tmp/lrn-full/focus-g3/qualified-02.xml": "899a6d73d04bd7104045c9071c8a07019d5bd85da05fd2a3508a1a0b329a2133",
+    ".tmp/lrn-full/focus-g3/test-source-01.py": "dcbb3f5d05bd95d96a500bd0dac343c24c20f7b7a7e76e2bf5d9dc4cb469a278",
+    ".tmp/lrn-full/focus-g3/test-source-02.py": "9097678949bc44e472903008fa66501a90faac35ad365a9a11dec3483c3c0507",
+    ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-ai-descriptions/geometry.jsonl": "24c9b1540b28f8a399f76beb0bc5bdfdd746e5933b262853db2a3f2d958d4bc5",
+    ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-ai-tag-models/geometry.jsonl": "84e939d7ce29ecba9bb851016a816b2ef7487f24abf883593c182856904496d5",
+    ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-image-data/geometry.jsonl": "742a7bc8e9744b5d39fa998ef8bfbf16dbe9ae7fcac812fb12d4c27d89798cc3",
+    ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-library-move/geometry.jsonl": "6ea4de18e6248fa21d024b7c6e33c587962559961aa64cf781cf1ab61c00c87b",
+    ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-related-tags/geometry.jsonl": "cb5e4e95279023811fbf035eea504de2879ee6e4c5b58838951624eef7465b98",
+    ".tmp/lrn-full/focus-g3/captures-frozen-04/light-ai-descriptions/geometry.jsonl": "f0c9542ff10818266066541cebf42ca589c58c66ee1578a272f3f6b2bebc6698",
+    ".tmp/lrn-full/focus-g3/captures-frozen-04/light-ai-tag-models/geometry.jsonl": "45f454ada700c90bcea3e61d8767559c0c0ee2214c343ee4b00b3f736fa3dccf",
+    ".tmp/lrn-full/focus-g3/captures-frozen-04/light-image-data/geometry.jsonl": "bdc81c3a6e5cfc20351100e181185ef074b034b8b9e087748ace0e7902fe1af0",
+    ".tmp/lrn-full/focus-g3/captures-frozen-04/light-library-move/geometry.jsonl": "ca4612e2d683c4acbf023b2e00ca97c65148019fc3479b07e96f56c50c46b800",
+    ".tmp/lrn-full/focus-g3/captures-frozen-04/light-related-tags/geometry.jsonl": "3a2ac37f1e4f744cb1a7424929c6b6627fe2b8861c08d3b0ddea015ce1ae1add",
+    ".tmp/lrn-full/focus-g3/candidate/qt_app/components.py": "1215ed17c1797823fac47a03ecd93d6ddd5ae1aba57a04805b0b3cb315bbda62",
+    ".tmp/lrn-full/focus-g3/candidate/qt_app/main_window.py": "09ca9c3fa5f8575a5685a82b2179ec420635680ad25560a1ba34911524edd151",
+    ".tmp/lrn-full/focus-g3/candidate/qt_app/automation_page.py": "ba73814027ef041063ad08c8c8e91504614a0da51de377c6a362046ab3718840",
+    ".tmp/lrn-full/focus-g3/candidate/qt_app/pages.py": "0de070c95d3fea1c3067b04e15473b923c3534cc87ee390d67a65719839af08e",
+    ".tmp/lrn-full/focus-g3/candidate/qt_app/image_data_editor.py": "4c6645e7a6e1e5b377c826c8226fa1d6a124a95816861b35d10460ad90f41e22",
+    ".tmp/lrn-full/focus-g3/candidate/qt_app/library_move_dialog.py": "ba14cdfd13e81dd8ce52ee5cd0d7c9d993e82d602d1eb5da6c9d12208164b5f3"
+  },
+  "states": [
+    {
+      "name": "dark-ai-descriptions",
+      "capture_pins": {
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-ai-descriptions/01_focused_working_draft.png": "6c24ebb9e9fb697065b85b601e13e62ce7acb466f2ecba846c00ef9c487ad29d",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-ai-descriptions/02_exact_original_guide.png": "bf09eb53844980ae520ab40ea3725c8ab449122c326632153a22756d87c32f17",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-ai-descriptions/03_exact_context_library.png": "baad9ffc768ccc8544700bfa7a03dd8d46cd666fcff64f913af9845485a91b8a",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-ai-descriptions/04_exact_article.png": "1873cdf5075b5eedf82052b78d54cce011f872201024f18064ebeaa900bc2050"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light, normal logical font; synthetic owner 720x420, guide/article 640x520, Library960x680 within1080p.",
+      "answers": {
+        "purpose": "F1 reaches instructions for the focused section and keeps the original working draft.",
+        "terms": "The original guide describes the current task; the Library adds separately qualified offline learning content.",
+        "next_action": "Read the original guide, open Learning Library for the exact topic, then return to the unchanged draft.",
+        "consequences": "Help and article reading do not save images, alter model settings or authorize a move; local reading history is separate.",
+        "progress": "Routing opens the existing guide immediately. Unchanged Library task activity has separate source evidence; no new wait or percentage.",
+        "completion": "Exact guide title, contextual result, article identity and saved reading-history assertions identify completion.",
+        "recovery": "Close reading to return to the exact draft. A visible Help button remains available; unknown contexts retain the existing honest fallback.",
+        "primary_action": "F1 or the existing Help button opens focused guidance; existing page Help remains the fallback outside explicit scopes.",
+        "action_placement": "No new product control: existing guide topic/find, Library footer and Return to Library keep their mature locations.",
+        "action_label_outcome": "Learning Library opens offline reading; Read Topic opens the exact selected topic; Close returns without changing the draft.",
+        "action_reason": "The section-specific guide heading and exact topic show why this guidance applies.",
+        "secondary_distinction": "Source, notes and related topics stay optional and separate from working-data changes.",
+        "keyboard_scaling": "Real F1 events, nearest fallback and one dialog dispatch pass; native DPI/CJK/assistive technology remain unqualified.",
+        "visual_clutter": "No layout addition; original shared Help/Library hierarchy is retained. Sparse owner views are synthetic harnesses."
+      },
+      "first_run_semantics": "From a focused synthetic field, F1 opens the exact original guide and visible Library/article path while preserving the draft. This does not prove actual native owner semantics.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-ai-tag-models",
+      "capture_pins": {
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-ai-tag-models/01_focused_working_draft.png": "6c24ebb9e9fb697065b85b601e13e62ce7acb466f2ecba846c00ef9c487ad29d",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-ai-tag-models/02_exact_original_guide.png": "72328ccb19021640d69bbacac6acbf43fb6f865fa5df619ad181c498dc0579ff",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-ai-tag-models/03_exact_context_library.png": "015deae18c7c32993f4c57ad1023959998eb6273bfb4dffd95711cbb82a2c483",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-ai-tag-models/04_exact_article.png": "525bda0e81ab4f5a335a3d86ee8dd4067ef63f1e017e65882b125911dabf2c47"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light, normal logical font; synthetic owner 720x420, guide/article 640x520, Library960x680 within1080p.",
+      "answers": {
+        "purpose": "F1 reaches instructions for the focused section and keeps the original working draft.",
+        "terms": "The original guide describes the current task; the Library adds separately qualified offline learning content.",
+        "next_action": "Read the original guide, open Learning Library for the exact topic, then return to the unchanged draft.",
+        "consequences": "Help and article reading do not save images, alter model settings or authorize a move; local reading history is separate.",
+        "progress": "Routing opens the existing guide immediately. Unchanged Library task activity has separate source evidence; no new wait or percentage.",
+        "completion": "Exact guide title, contextual result, article identity and saved reading-history assertions identify completion.",
+        "recovery": "Close reading to return to the exact draft. A visible Help button remains available; unknown contexts retain the existing honest fallback.",
+        "primary_action": "F1 or the existing Help button opens focused guidance; existing page Help remains the fallback outside explicit scopes.",
+        "action_placement": "No new product control: existing guide topic/find, Library footer and Return to Library keep their mature locations.",
+        "action_label_outcome": "Learning Library opens offline reading; Read Topic opens the exact selected topic; Close returns without changing the draft.",
+        "action_reason": "The section-specific guide heading and exact topic show why this guidance applies.",
+        "secondary_distinction": "Source, notes and related topics stay optional and separate from working-data changes.",
+        "keyboard_scaling": "Real F1 events, nearest fallback and one dialog dispatch pass; native DPI/CJK/assistive technology remain unqualified.",
+        "visual_clutter": "No layout addition; original shared Help/Library hierarchy is retained. Sparse owner views are synthetic harnesses."
+      },
+      "first_run_semantics": "From a focused synthetic field, F1 opens the exact original guide and visible Library/article path while preserving the draft. This does not prove actual native owner semantics.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-image-data",
+      "capture_pins": {
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-image-data/01_focused_working_draft.png": "81e0d40fc9ccb53ae03eb090b532a4a5a5f58863a76726cf33fc97de64d71486",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-image-data/02_exact_original_guide.png": "6f7449e7eec2eba0883cb9c7a6e9fc20f33b762bea07a535b367b3c1d844a171",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-image-data/03_exact_context_library.png": "9667b7467b385da14a6866f07047f7f18f54ffa8de86de1dad36d14f30ceb9c5",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-image-data/04_exact_article.png": "723cf0a5a839ceecad22c653d2ef601beddd804203553b543dddcb7b08a9eab9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light, normal logical font; synthetic owner 720x420, guide/article 640x520, Library960x680 within1080p.",
+      "answers": {
+        "purpose": "F1 reaches instructions for the focused section and keeps the original working draft.",
+        "terms": "The original guide describes the current task; the Library adds separately qualified offline learning content.",
+        "next_action": "Read the original guide, open Learning Library for the exact topic, then return to the unchanged draft.",
+        "consequences": "Help and article reading do not save images, alter model settings or authorize a move; local reading history is separate.",
+        "progress": "Routing opens the existing guide immediately. Unchanged Library task activity has separate source evidence; no new wait or percentage.",
+        "completion": "Exact guide title, contextual result, article identity and saved reading-history assertions identify completion.",
+        "recovery": "Close reading to return to the exact draft. A visible Help button remains available; unknown contexts retain the existing honest fallback.",
+        "primary_action": "F1 or the existing Help button opens focused guidance; existing page Help remains the fallback outside explicit scopes.",
+        "action_placement": "No new product control: existing guide topic/find, Library footer and Return to Library keep their mature locations.",
+        "action_label_outcome": "Learning Library opens offline reading; Read Topic opens the exact selected topic; Close returns without changing the draft.",
+        "action_reason": "The section-specific guide heading and exact topic show why this guidance applies.",
+        "secondary_distinction": "Source, notes and related topics stay optional and separate from working-data changes.",
+        "keyboard_scaling": "Real F1 events, nearest fallback and one dialog dispatch pass; native DPI/CJK/assistive technology remain unqualified.",
+        "visual_clutter": "No layout addition; original shared Help/Library hierarchy is retained. Sparse owner views are synthetic harnesses."
+      },
+      "first_run_semantics": "From a focused synthetic field, F1 opens the exact original guide and visible Library/article path while preserving the draft. This does not prove actual native owner semantics.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-library-move",
+      "capture_pins": {
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-library-move/01_focused_working_draft.png": "81e0d40fc9ccb53ae03eb090b532a4a5a5f58863a76726cf33fc97de64d71486",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-library-move/02_exact_original_guide.png": "d669f3f8f5fbdc70f398f2cc37a3e2d3bd9d2f2b98cefb847f5470e06940c4ed",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-library-move/03_exact_context_library.png": "e8a5eeb301ae33ab6ab47ba3340f89f0b53f3f31b064ffde766155695838dcd9",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-library-move/04_exact_article.png": "448d91c6864ebc2876a5f5bb9ae856aa186127c14b30d7e2fce60852aeeee0f2"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light, normal logical font; synthetic owner 720x420, guide/article 640x520, Library960x680 within1080p.",
+      "answers": {
+        "purpose": "F1 reaches instructions for the focused section and keeps the original working draft.",
+        "terms": "The original guide describes the current task; the Library adds separately qualified offline learning content.",
+        "next_action": "Read the original guide, open Learning Library for the exact topic, then return to the unchanged draft.",
+        "consequences": "Help and article reading do not save images, alter model settings or authorize a move; local reading history is separate.",
+        "progress": "Routing opens the existing guide immediately. Unchanged Library task activity has separate source evidence; no new wait or percentage.",
+        "completion": "Exact guide title, contextual result, article identity and saved reading-history assertions identify completion.",
+        "recovery": "Close reading to return to the exact draft. A visible Help button remains available; unknown contexts retain the existing honest fallback.",
+        "primary_action": "F1 or the existing Help button opens focused guidance; existing page Help remains the fallback outside explicit scopes.",
+        "action_placement": "No new product control: existing guide topic/find, Library footer and Return to Library keep their mature locations.",
+        "action_label_outcome": "Learning Library opens offline reading; Read Topic opens the exact selected topic; Close returns without changing the draft.",
+        "action_reason": "The section-specific guide heading and exact topic show why this guidance applies.",
+        "secondary_distinction": "Source, notes and related topics stay optional and separate from working-data changes.",
+        "keyboard_scaling": "Real F1 events, nearest fallback and one dialog dispatch pass; native DPI/CJK/assistive technology remain unqualified.",
+        "visual_clutter": "No layout addition; original shared Help/Library hierarchy is retained. Sparse owner views are synthetic harnesses."
+      },
+      "first_run_semantics": "From a focused synthetic field, F1 opens the exact original guide and visible Library/article path while preserving the draft. This does not prove actual native owner semantics.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-related-tags",
+      "capture_pins": {
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-related-tags/01_focused_working_draft.png": "6c24ebb9e9fb697065b85b601e13e62ce7acb466f2ecba846c00ef9c487ad29d",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-related-tags/02_exact_original_guide.png": "a21592bbd7bdc100cd464492a259879e7e174dd70294b6618dfca70ef46158a5",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-related-tags/03_exact_context_library.png": "c177ab4ff0224790c021fdd808b96f240c4d249532400d6f9f24eee92678bbb8",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/dark-related-tags/04_exact_article.png": "3a8d69e70fed94a681f66178158b41e2c13d882f4358d940e119dd12325e6f15"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light, normal logical font; synthetic owner 720x420, guide/article 640x520, Library960x680 within1080p.",
+      "answers": {
+        "purpose": "F1 reaches instructions for the focused section and keeps the original working draft.",
+        "terms": "The original guide describes the current task; the Library adds separately qualified offline learning content.",
+        "next_action": "Read the original guide, open Learning Library for the exact topic, then return to the unchanged draft.",
+        "consequences": "Help and article reading do not save images, alter model settings or authorize a move; local reading history is separate.",
+        "progress": "Routing opens the existing guide immediately. Unchanged Library task activity has separate source evidence; no new wait or percentage.",
+        "completion": "Exact guide title, contextual result, article identity and saved reading-history assertions identify completion.",
+        "recovery": "Close reading to return to the exact draft. A visible Help button remains available; unknown contexts retain the existing honest fallback.",
+        "primary_action": "F1 or the existing Help button opens focused guidance; existing page Help remains the fallback outside explicit scopes.",
+        "action_placement": "No new product control: existing guide topic/find, Library footer and Return to Library keep their mature locations.",
+        "action_label_outcome": "Learning Library opens offline reading; Read Topic opens the exact selected topic; Close returns without changing the draft.",
+        "action_reason": "The section-specific guide heading and exact topic show why this guidance applies.",
+        "secondary_distinction": "Source, notes and related topics stay optional and separate from working-data changes.",
+        "keyboard_scaling": "Real F1 events, nearest fallback and one dialog dispatch pass; native DPI/CJK/assistive technology remain unqualified.",
+        "visual_clutter": "No layout addition; original shared Help/Library hierarchy is retained. Sparse owner views are synthetic harnesses."
+      },
+      "first_run_semantics": "From a focused synthetic field, F1 opens the exact original guide and visible Library/article path while preserving the draft. This does not prove actual native owner semantics.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-ai-descriptions",
+      "capture_pins": {
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-ai-descriptions/01_focused_working_draft.png": "f3192155e335ce1bbf7c507ebf9779f0e43ca841586f41ae2f80c438610d79fb",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-ai-descriptions/02_exact_original_guide.png": "6efefaa4a7a20693713a6a7cb6d3ceb413581d2f8b3af267c3f708ebb6c178c2",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-ai-descriptions/03_exact_context_library.png": "07208d036c3059b74d069845860b1817e57563fba4a6793088f22c1a3bb4ef47",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-ai-descriptions/04_exact_article.png": "d1a5e53af41acef7b99dcc101efe652668c97eeaa4f02fa5b738e9b6e1039d36"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light, normal logical font; synthetic owner 720x420, guide/article 640x520, Library960x680 within1080p.",
+      "answers": {
+        "purpose": "F1 reaches instructions for the focused section and keeps the original working draft.",
+        "terms": "The original guide describes the current task; the Library adds separately qualified offline learning content.",
+        "next_action": "Read the original guide, open Learning Library for the exact topic, then return to the unchanged draft.",
+        "consequences": "Help and article reading do not save images, alter model settings or authorize a move; local reading history is separate.",
+        "progress": "Routing opens the existing guide immediately. Unchanged Library task activity has separate source evidence; no new wait or percentage.",
+        "completion": "Exact guide title, contextual result, article identity and saved reading-history assertions identify completion.",
+        "recovery": "Close reading to return to the exact draft. A visible Help button remains available; unknown contexts retain the existing honest fallback.",
+        "primary_action": "F1 or the existing Help button opens focused guidance; existing page Help remains the fallback outside explicit scopes.",
+        "action_placement": "No new product control: existing guide topic/find, Library footer and Return to Library keep their mature locations.",
+        "action_label_outcome": "Learning Library opens offline reading; Read Topic opens the exact selected topic; Close returns without changing the draft.",
+        "action_reason": "The section-specific guide heading and exact topic show why this guidance applies.",
+        "secondary_distinction": "Source, notes and related topics stay optional and separate from working-data changes.",
+        "keyboard_scaling": "Real F1 events, nearest fallback and one dialog dispatch pass; native DPI/CJK/assistive technology remain unqualified.",
+        "visual_clutter": "No layout addition; original shared Help/Library hierarchy is retained. Sparse owner views are synthetic harnesses."
+      },
+      "first_run_semantics": "From a focused synthetic field, F1 opens the exact original guide and visible Library/article path while preserving the draft. This does not prove actual native owner semantics.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-ai-tag-models",
+      "capture_pins": {
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-ai-tag-models/01_focused_working_draft.png": "f3192155e335ce1bbf7c507ebf9779f0e43ca841586f41ae2f80c438610d79fb",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-ai-tag-models/02_exact_original_guide.png": "6c6ce517be0146b9a2ccb6a4452b156746a8023f54d6a36bd4fbce8c0dfcf1f7",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-ai-tag-models/03_exact_context_library.png": "6f6f5b57d184f750fe75b737c3c04ab35d27bffedb9d0908c04e7c946d770c86",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-ai-tag-models/04_exact_article.png": "49df81587acb3d456fbf1d023a49b61891c7da71366d25edfa7acd469b266728"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light, normal logical font; synthetic owner 720x420, guide/article 640x520, Library960x680 within1080p.",
+      "answers": {
+        "purpose": "F1 reaches instructions for the focused section and keeps the original working draft.",
+        "terms": "The original guide describes the current task; the Library adds separately qualified offline learning content.",
+        "next_action": "Read the original guide, open Learning Library for the exact topic, then return to the unchanged draft.",
+        "consequences": "Help and article reading do not save images, alter model settings or authorize a move; local reading history is separate.",
+        "progress": "Routing opens the existing guide immediately. Unchanged Library task activity has separate source evidence; no new wait or percentage.",
+        "completion": "Exact guide title, contextual result, article identity and saved reading-history assertions identify completion.",
+        "recovery": "Close reading to return to the exact draft. A visible Help button remains available; unknown contexts retain the existing honest fallback.",
+        "primary_action": "F1 or the existing Help button opens focused guidance; existing page Help remains the fallback outside explicit scopes.",
+        "action_placement": "No new product control: existing guide topic/find, Library footer and Return to Library keep their mature locations.",
+        "action_label_outcome": "Learning Library opens offline reading; Read Topic opens the exact selected topic; Close returns without changing the draft.",
+        "action_reason": "The section-specific guide heading and exact topic show why this guidance applies.",
+        "secondary_distinction": "Source, notes and related topics stay optional and separate from working-data changes.",
+        "keyboard_scaling": "Real F1 events, nearest fallback and one dialog dispatch pass; native DPI/CJK/assistive technology remain unqualified.",
+        "visual_clutter": "No layout addition; original shared Help/Library hierarchy is retained. Sparse owner views are synthetic harnesses."
+      },
+      "first_run_semantics": "From a focused synthetic field, F1 opens the exact original guide and visible Library/article path while preserving the draft. This does not prove actual native owner semantics.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-image-data",
+      "capture_pins": {
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-image-data/01_focused_working_draft.png": "ff9e5e1c1db229ed1a020bb06c9e4a29b5ec4440c0a0d32d0282740c6a775e9c",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-image-data/02_exact_original_guide.png": "15a2d1c03ba21cb61f6d3ab15b1b9a47d29061ca134a18e70f29489eed6e40e8",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-image-data/03_exact_context_library.png": "db9e76af230fb1677f9a69c68961eac7fc7526cb9ae4af6115151d11a734835d",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-image-data/04_exact_article.png": "0e1604ec7f8eba52271222fdf7d6392b4597b3e4b4a0cb19e9de6f09a97ed823"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light, normal logical font; synthetic owner 720x420, guide/article 640x520, Library960x680 within1080p.",
+      "answers": {
+        "purpose": "F1 reaches instructions for the focused section and keeps the original working draft.",
+        "terms": "The original guide describes the current task; the Library adds separately qualified offline learning content.",
+        "next_action": "Read the original guide, open Learning Library for the exact topic, then return to the unchanged draft.",
+        "consequences": "Help and article reading do not save images, alter model settings or authorize a move; local reading history is separate.",
+        "progress": "Routing opens the existing guide immediately. Unchanged Library task activity has separate source evidence; no new wait or percentage.",
+        "completion": "Exact guide title, contextual result, article identity and saved reading-history assertions identify completion.",
+        "recovery": "Close reading to return to the exact draft. A visible Help button remains available; unknown contexts retain the existing honest fallback.",
+        "primary_action": "F1 or the existing Help button opens focused guidance; existing page Help remains the fallback outside explicit scopes.",
+        "action_placement": "No new product control: existing guide topic/find, Library footer and Return to Library keep their mature locations.",
+        "action_label_outcome": "Learning Library opens offline reading; Read Topic opens the exact selected topic; Close returns without changing the draft.",
+        "action_reason": "The section-specific guide heading and exact topic show why this guidance applies.",
+        "secondary_distinction": "Source, notes and related topics stay optional and separate from working-data changes.",
+        "keyboard_scaling": "Real F1 events, nearest fallback and one dialog dispatch pass; native DPI/CJK/assistive technology remain unqualified.",
+        "visual_clutter": "No layout addition; original shared Help/Library hierarchy is retained. Sparse owner views are synthetic harnesses."
+      },
+      "first_run_semantics": "From a focused synthetic field, F1 opens the exact original guide and visible Library/article path while preserving the draft. This does not prove actual native owner semantics.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-library-move",
+      "capture_pins": {
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-library-move/01_focused_working_draft.png": "ff9e5e1c1db229ed1a020bb06c9e4a29b5ec4440c0a0d32d0282740c6a775e9c",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-library-move/02_exact_original_guide.png": "bf3d291dd02c633be1cc6ce2bdb6ace6b1d135eb18fb091662bfe7af9c749be0",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-library-move/03_exact_context_library.png": "66ec8c7f8fe250245d1c518cbd5c0450a0b326960aed0b6ac1da36661bff954d",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-library-move/04_exact_article.png": "de070c62686db79ff68394cc45511e73af80b1e643aedfa6a222b77d00cb3706"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light, normal logical font; synthetic owner 720x420, guide/article 640x520, Library960x680 within1080p.",
+      "answers": {
+        "purpose": "F1 reaches instructions for the focused section and keeps the original working draft.",
+        "terms": "The original guide describes the current task; the Library adds separately qualified offline learning content.",
+        "next_action": "Read the original guide, open Learning Library for the exact topic, then return to the unchanged draft.",
+        "consequences": "Help and article reading do not save images, alter model settings or authorize a move; local reading history is separate.",
+        "progress": "Routing opens the existing guide immediately. Unchanged Library task activity has separate source evidence; no new wait or percentage.",
+        "completion": "Exact guide title, contextual result, article identity and saved reading-history assertions identify completion.",
+        "recovery": "Close reading to return to the exact draft. A visible Help button remains available; unknown contexts retain the existing honest fallback.",
+        "primary_action": "F1 or the existing Help button opens focused guidance; existing page Help remains the fallback outside explicit scopes.",
+        "action_placement": "No new product control: existing guide topic/find, Library footer and Return to Library keep their mature locations.",
+        "action_label_outcome": "Learning Library opens offline reading; Read Topic opens the exact selected topic; Close returns without changing the draft.",
+        "action_reason": "The section-specific guide heading and exact topic show why this guidance applies.",
+        "secondary_distinction": "Source, notes and related topics stay optional and separate from working-data changes.",
+        "keyboard_scaling": "Real F1 events, nearest fallback and one dialog dispatch pass; native DPI/CJK/assistive technology remain unqualified.",
+        "visual_clutter": "No layout addition; original shared Help/Library hierarchy is retained. Sparse owner views are synthetic harnesses."
+      },
+      "first_run_semantics": "From a focused synthetic field, F1 opens the exact original guide and visible Library/article path while preserving the draft. This does not prove actual native owner semantics.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-related-tags",
+      "capture_pins": {
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-related-tags/01_focused_working_draft.png": "f3192155e335ce1bbf7c507ebf9779f0e43ca841586f41ae2f80c438610d79fb",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-related-tags/02_exact_original_guide.png": "e581039ba17c5110a80ace38777c74028f33fbf547bfb91efa19ef87a9a980b0",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-related-tags/03_exact_context_library.png": "7add9843700cb1f52f10c546f1ff785c58c1f29a5c83562942b5a46a8f16ac1c",
+        ".tmp/lrn-full/focus-g3/captures-frozen-04/light-related-tags/04_exact_article.png": "eac29ac989d23cb97fc62d420d37bb8bd4e08fb24d03f0c694435328f0729cb4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light, normal logical font; synthetic owner 720x420, guide/article 640x520, Library960x680 within1080p.",
+      "answers": {
+        "purpose": "F1 reaches instructions for the focused section and keeps the original working draft.",
+        "terms": "The original guide describes the current task; the Library adds separately qualified offline learning content.",
+        "next_action": "Read the original guide, open Learning Library for the exact topic, then return to the unchanged draft.",
+        "consequences": "Help and article reading do not save images, alter model settings or authorize a move; local reading history is separate.",
+        "progress": "Routing opens the existing guide immediately. Unchanged Library task activity has separate source evidence; no new wait or percentage.",
+        "completion": "Exact guide title, contextual result, article identity and saved reading-history assertions identify completion.",
+        "recovery": "Close reading to return to the exact draft. A visible Help button remains available; unknown contexts retain the existing honest fallback.",
+        "primary_action": "F1 or the existing Help button opens focused guidance; existing page Help remains the fallback outside explicit scopes.",
+        "action_placement": "No new product control: existing guide topic/find, Library footer and Return to Library keep their mature locations.",
+        "action_label_outcome": "Learning Library opens offline reading; Read Topic opens the exact selected topic; Close returns without changing the draft.",
+        "action_reason": "The section-specific guide heading and exact topic show why this guidance applies.",
+        "secondary_distinction": "Source, notes and related topics stay optional and separate from working-data changes.",
+        "keyboard_scaling": "Real F1 events, nearest fallback and one dialog dispatch pass; native DPI/CJK/assistive technology remain unqualified.",
+        "visual_clutter": "No layout addition; original shared Help/Library hierarchy is retained. Sparse owner views are synthetic harnesses."
+      },
+      "first_run_semantics": "From a focused synthetic field, F1 opens the exact original guide and visible Library/article path while preserving the draft. This does not prove actual native owner semantics.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "G3 only resolves focused scope and invokes the existing synchronous guide entry. Library read/write worker paths are unchanged; current G2 delayed regressions pass in the same frozen run. Existing phase captures do not establish every native/scale state.",
+  "untested_states": [
+    "Native Root/current-page and actual editor/move workflow execution remain held; source AST seams are not native proof.",
+    "Every warning/status/advanced-control contextual link and full novice comprehension remain incomplete.",
+    "Native DPI/CJK/assistive technology, every delayed scale/theme state and forced/unmarked legacy shutdown remain unqualified.",
+    "Shared Pack committed source closure, private completeness, clean export/package/native recovery/deployment/push/CI remain open."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Codex coordinator; self-review and visual heuristic, no independent novice study",
+    "finding": "Accept the bounded G3 source routing and source captures; retain the parent as partial for all named native/context/package boundaries. Actual tested working sources and narrower candidate artifacts remain distinguished.",
+    "report_pins": {
+      "docs/patches/LRN-01G3-review.md": "7133d6b4e2b8c7ad491bdfd5d743bd73d094215060529553aba3c87bd2ead077"
+    },
+    "reviewed_pins_sha256": "72418d1a9741c2aab7ac8830b6805896370bf5e8e584f0e39175ed6f74bfa4cf"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G3-execution.json": "7238027fcd4c93b0b5ae1356124be2c59aa2f1ebe1ad20eeb907987649d5382e"
+  }
+}

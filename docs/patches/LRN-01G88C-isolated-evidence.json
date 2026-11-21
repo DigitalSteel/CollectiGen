@@ -1,0 +1,211 @@
+{
+  "owner": "LRN-01G88C",
+  "status": "Authorized isolated workflow qualified; broad G88C partial",
+  "base": "f5d63fa94ad65daa1e02c1c3c0533707d30df928",
+  "frozen": {
+    "base": "f5d63fa94ad65daa1e02c1c3c0533707d30df928",
+    "owner": "LRN-01G88C",
+    "authority": "User explicitly authorizes real promotion/save/readback/recovery using generated data in isolated temporary workspace only",
+    "outcome": "Original dialog discovers generated category/series candidates; visible selection/confirmation reaches real service native-lock/save/readback/backup and deliberate reopen. Fault injection retains actual automatic-restoration or terminal-unknown evidence.",
+    "owned": [
+      "tests/test_learning_promotion_isolated_workflow.py",
+      "docs/LEARNING_PROMOTION_ISOLATED_WORKFLOW.md",
+      "docs/patches/LRN-01G88C-isolated-evidence.json",
+      "docs/patches/LRN-01G88C-isolated-review.json",
+      "docs/patches/LRN-01G88C-isolated-ui-execution.json",
+      "docs/LEARNING_PROMOTION_READING_PLAN.json",
+      "docs/UI_JOURNEYS.json",
+      "docs/ROADMAP.md",
+      ".agents/skills/collectigen-navigate/references/knowledge.md"
+    ],
+    "production": "No production change planned; necessary frozen failures only. Independent gaps registered rather than expanding scope.",
+    "checks": "7 first-run cases: light/dark visible discovery/Apply/reopen2; participant-write and readback rollback2; pending and invalid validation refusal2; final manifest failure1. One final phase after test/source/doc preparation. Review generated visible states and hashes. Docs/journey/map/diff gates; rerun only failed/fix-invalidated.",
+    "reuse": "Original KnowledgePromotionService/RulePairAdmission/KnowledgeWriteAdmission, stock Qt review/dialog/confirmation; existing A/B/C1/C2 reading and ledger cases retained unchanged",
+    "routing": "Single coordinator; no agents",
+    "exclusions": "No actual project/user/private/default/Local Only data; generated data/defaults is newly authored inside disposable root only. No publication/download/process probe/Root/Reader/model/GPU/C3A/retained-fixture access or reset.",
+    "additional_gates": "No deployment/package/export/CI since test/evidence-only workflow; no production behavior claim. No whole-root/full-suite campaign.",
+    "product_fit": "Prove reviewed reusable-knowledge changes reach exact saved authority and guarded failure recovery without reading actual maintainer defaults",
+    "private_capability": "Existing promotion implementation and tests intentionally absent from public-source manifest. New test remains private-source qualification; no export inclusion or publication change."
+  },
+  "distinct_passes": 7,
+  "latest_verdicts": {
+    "test_visible_real_promotion_backup_and_saved_reopen[light]": {
+      "passed": true,
+      "run": ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z"
+    },
+    "test_visible_real_promotion_backup_and_saved_reopen[dark]": {
+      "passed": true,
+      "run": ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z"
+    },
+    "test_real_admission_or_validation_refuses_without_backup[pending]": {
+      "passed": true,
+      "run": ".tmp/lrn-g88c-isolated/final-validation-20261103T051722Z"
+    },
+    "test_real_admission_or_validation_refuses_without_backup[invalid]": {
+      "passed": true,
+      "run": ".tmp/lrn-g88c-isolated/final-validation-20261103T051722Z"
+    },
+    "test_real_participant_failure_restores_exact_preimages[write]": {
+      "passed": true,
+      "run": ".tmp/lrn-g88c-isolated/final-validation-20261103T051803Z"
+    },
+    "test_real_participant_failure_restores_exact_preimages[readback]": {
+      "passed": true,
+      "run": ".tmp/lrn-g88c-isolated/final-validation-20261103T051803Z"
+    },
+    "test_terminal_manifest_failure_retains_written_authority_and_backup_without_success": {
+      "passed": true,
+      "run": ".tmp/lrn-g88c-isolated/final-validation-20261103T051803Z"
+    }
+  },
+  "runs": [
+    {
+      "path": ".tmp/lrn-g88c-isolated/final-validation-20261103T051658Z",
+      "exit_code": 2,
+      "cases": []
+    },
+    {
+      "path": ".tmp/lrn-g88c-isolated/final-validation-20261103T051722Z",
+      "exit_code": 1,
+      "cases": [
+        {
+          "name": "test_visible_real_promotion_backup_and_saved_reopen[light]",
+          "passed": false
+        },
+        {
+          "name": "test_visible_real_promotion_backup_and_saved_reopen[dark]",
+          "passed": false
+        },
+        {
+          "name": "test_real_admission_or_validation_refuses_without_backup[pending]",
+          "passed": true
+        },
+        {
+          "name": "test_real_admission_or_validation_refuses_without_backup[invalid]",
+          "passed": true
+        },
+        {
+          "name": "test_real_participant_failure_restores_exact_preimages[write]",
+          "passed": false
+        },
+        {
+          "name": "test_real_participant_failure_restores_exact_preimages[readback]",
+          "passed": false
+        },
+        {
+          "name": "test_terminal_manifest_failure_retains_written_authority_and_backup_without_success",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "path": ".tmp/lrn-g88c-isolated/final-validation-20261103T051803Z",
+      "exit_code": 0,
+      "cases": [
+        {
+          "name": "test_visible_real_promotion_backup_and_saved_reopen[light]",
+          "passed": true
+        },
+        {
+          "name": "test_visible_real_promotion_backup_and_saved_reopen[dark]",
+          "passed": true
+        },
+        {
+          "name": "test_real_participant_failure_restores_exact_preimages[write]",
+          "passed": true
+        },
+        {
+          "name": "test_real_participant_failure_restores_exact_preimages[readback]",
+          "passed": true
+        },
+        {
+          "name": "test_terminal_manifest_failure_retains_written_authority_and_backup_without_success",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "path": ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z",
+      "exit_code": 0,
+      "cases": [
+        {
+          "name": "test_visible_real_promotion_backup_and_saved_reopen[light]",
+          "passed": true
+        },
+        {
+          "name": "test_visible_real_promotion_backup_and_saved_reopen[dark]",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "inspected_frames": 8,
+  "captures": {
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/dark/00_discovered.png": "3c12a2ece2875972b4d5b8d3af0d6bea9bcd40ffd642acdb375e61fba786ef2b",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/dark/01_reviewed_subset.png": "4160fc61fc082539b955fdef5976d48b44d636f672042db429cce5a381bead3c",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/dark/02_confirmation.png": "ca18b732a36f62ab93e5383c5d002ee6e3cf569f84b7954cda552b0aceb3109b",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/dark/04_saved_reopen.png": "c488825f2303dc142979a32cbbbc3518bf7ec414b31be47a846785222d3f2ea9",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/light/00_discovered.png": "ead991de1a9a56b1ae98d941f18d944453e0ad234368795b67231b6e60f75aee",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/light/01_reviewed_subset.png": "0d70ce92438f04bcfc522a879df736bc5275aa42f60c600d0d0c86e027b9c49d",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/light/02_confirmation.png": "6f2468d687d31da9617235fbcba82e086b281ca2f1045c31a34ed49e49c69562",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/light/04_saved_reopen.png": "8d619738ee6d4ff4e7cd632e637e56f776744825eb7a6715a5ce7393c9724acd"
+  },
+  "source_pins": {
+    ".tmp/lrn-g88c-isolated/component-tree/core/knowledge_promotion.py": "4df279c0116a54ae664b49c5adf732a7e64a38b866cc127e15eedf5f814aefe3",
+    ".tmp/lrn-g88c-isolated/component-tree/core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+    ".tmp/lrn-g88c-isolated/component-tree/core/knowledge_write_admission.py": "092689d980491449b53d9fc6722abfb51b7a72f85a3511657b20bd81cea6b01c",
+    ".tmp/lrn-g88c-isolated/component-tree/qt_app/knowledge_promotion_dialog.py": "b2f190ec62fa1b35219fd7b991e40dfec188fbfda68de9ec9d7e0255872e767b",
+    ".tmp/lrn-g88c-isolated/component-tree/qt_app/status_notifications.py": "d57a856753b6961a4d5f654df42629e96f4e7aa188c722451e46130050098118",
+    "tests/test_learning_promotion_isolated_workflow.py": "508cfe36c0878fe0488b98c55476dc352453ada8086962ad3c9e5d2266b26bdc",
+    ".tmp/lrn-g88c-isolated/validate_final.py": "cbe8932dd0466ef10af1b7981b4976d782978d65db72061b6ae473e7168e46f8",
+    ".tmp/lrn-g88c-isolated/component-tree/_g88_data_guard.py": "2801e2fe4b080480bd518fc5092b28fe28b52a05ff9a57b4e7088c1978a30974",
+    ".tmp/lrn-g88c-isolated/source-pins.json": "f929940f10da1918149ae380e485cf5223205132516b7271a3ab811b156b305c",
+    ".tmp/lrn-g88c-isolated/frozen.json": "2ba18442beed133169257aa76762ad142cc60be1f015032f6eee946611f2ba18"
+  },
+  "store_receipts": {
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051722Z/store-test_real_admission_or_validat0.json": "3b67a28fa2c538444d43ef0862fce36e45a448fc64628826cecafeeb736ec167",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051722Z/store-test_real_admission_or_validat1.json": "98932143c5f1675fd11337afd88e5969542c75b5dc23e70f0751a2b257984b44",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051722Z/store-test_real_participant_failure_0.json": "9189bd996eb06dad55f839a0d143dbf7ca5cf7be7afc7e28019de6333f4bac9c",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051722Z/store-test_real_participant_failure_1.json": "806579969577753659fe0a4890e7269b880dc48de13c52a79d2c039f63a0cd3a",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051722Z/store-test_terminal_manifest_failure0.json": "95f1c3bfdb154188ebd2d1506e5796d83e944a5490edc92facdc33277c6f2006",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051722Z/store-test_visible_real_promotion_ba0.json": "4f5e2344a0db39a4ff6d91ab178055d265cda7314f7bc7b931e4f34259db597b",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051722Z/store-test_visible_real_promotion_ba1.json": "6840b4f6bf3e32b7075dd2a64c74619ea8e329c157b383bf5ace1c7e59f8ec5c",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051803Z/store-test_real_participant_failure_0.json": "a750026a105049911adcb56d2d23da0fe672ddb8fbb5d0746d401e80b0bdaed4",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051803Z/store-test_real_participant_failure_1.json": "9d5194dc42477423499805525583be939815479f3778c6661d62d77b00707ff5",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051803Z/store-test_terminal_manifest_failure0.json": "3501a177c7145a4bdef616a22ef57bdb9e92ffe5f1d67be2c388f75d927c394d",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051803Z/store-test_visible_real_promotion_ba0.json": "82de252521f679ff24abd5e66b6a38f4c94d5bf34c1278f57499c018a4f4c6f2",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051803Z/store-test_visible_real_promotion_ba1.json": "083d2f55f5fcd30176440b736334f9570bbba291a2761a2aa515ca8482c77fbd",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/store-test_visible_real_promotion_ba0.json": "3458bcbd29c37167a5d64bd96b5fe10f56bce93a8e3da0bad2282c536f5cc4e9",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/store-test_visible_real_promotion_ba1.json": "af40333dd457e60514737134a9d0e639c4bf7b915b7a07bfe7b27ca723752950"
+  },
+  "review": "docs/patches/LRN-01G88C-isolated-review.json",
+  "execution": "docs/patches/LRN-01G88C-isolated-ui-execution.json",
+  "production_source_unchanged": true,
+  "remaining": [
+    "Original KnowledgePage/Root entry and full normal saved/delayed/error visible states",
+    "G88C3 terminal-manifest receipt/reconciliation; interrupted restart, power loss and concurrent-process/external-writer evidence",
+    "Independent novice/DPI/AT/native/package acceptance; publication/private/export/deployment/CI excluded"
+  ],
+  "finding": {
+    "id": "LRN-01G88C3",
+    "observed": "Final manifest fault raises after five participant outputs and complete recovery receipt, without final manifest/report; backups retained",
+    "disposition": "Separate bounded terminal-publication/recovery semantics; no false rollback/success claim or production rewrite in this qualification"
+  },
+  "publication": "No deployment/export/push/CI; private maintainer source excluded from public manifest",
+  "final_gates": {
+    "functional": "7distinct current passes;8readable final captures reviewed; first collection failure/test expectation/font failures retained. Only failed/fix-invalidated reruns.",
+    "production": "All five direct application owners match clean HEAD; no production change or deployment",
+    "source_scope": "Only new private maintainer test and exact doc/map/journey updates; unrelated working journey contents/order preserved",
+    "documentation": "Scoped documentation audit passed",
+    "navigation": {
+      "global_exit": 1,
+      "global_lines": 672,
+      "owned_reference_errors": [],
+      "disposition": "Retain unrelated existing/untracked map findings."
+    },
+    "journey": "Pinned source/result/capture/report graph valid; original-page/terminal/restart/concurrency/native/package/novice states intentionally incomplete",
+    "review": "Full owned9path patch reviewed. Existing service/writer/admission/backup/rollback reused; G88C3 new independent terminal finding recorded without production redesign.",
+    "publication": "No deployment/export/push/CI; private maintainer capability remains excluded",
+    "C3A": "Blocked;retained fixtures untouched"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "owner": "MOD-02R3C",
+  "parent": "MOD-02",
+  "phase": "Manager-only Plan complete. Package admission held.",
+  "base_commit": "5d1128167a73c1413fe52301567df76278f288b8",
+  "input_pins": {
+    "docs/patches/MOD-02R3B-manager-host-evaluation.json": "77eb8fce6d46e96c87bf3f3d7aa000042a397d2b3613cdd67b2327ba4b7e6998",
+    "docs/patches/MOD-02R3B-krea-report-public-source.json": "d4408ae815001e065d2afa4ae4f2725c15ea5c8267b0b5ad06bdfe3a1c859d9d",
+    "tools/prepare_manager_production_stage.py": "8a33fceb65f0f46b343c23a552b7892a3dc197ed46df0ecf25b8916ec6ab746e",
+    "core/manager_update_host.py": "14b1fe674c833180472fae63587ac08efe1e80e39e1da030070ae411179804bd",
+    "docs/PUBLIC_RELEASE_PROCESS.md": "949316636d7a687be99b73a924d28fe5ea1530ce758a15813677cdca89cb5f4d"
+  },
+  "scope": "Expose one read-only Krea 2 compatibility review from the ordinary Manager entry. Keep the Organizer restriction and the current standalone component inventory. No trainer execution, downloads, registry mutation, or model loading.",
+  "work": [
+    {
+      "boundary": "Entry and source composition",
+      "reuse": "Existing Manager window and worker ownership, canonical verified package reader and KreaTrainingCompatibilityService at public c7090df. Carry only the exact report dependency closure into a clean Manager export.",
+      "exit": "Open a user-selected generated package from normal Manager entry, show exact base and report evidence, return, cancel and drain on Close. Prove refusal for stale and invalid packages, byte preservation, both-theme visible review and absence of execution controls. Organizer remains excluded."
+    },
+    {
+      "boundary": "Signed release admission",
+      "reuse": "Existing public Manager exporter, prepare_public_stage, compiled update profile and stock GitHub release transport.",
+      "exit": "Pin version and build identities, trust, channel, updater hash and stock review. Use approved existing signing custody, verify the signed manifest, exact ZIP, inventory and executable, and verify readback via the stock transport. No key creation, trust override or unsigned fallback."
+    },
+    {
+      "boundary": "Authenticated rollback",
+      "reuse": "Existing ManagerUpdateHostBinding and compiled prior Recovery layout.",
+      "exit": "Before candidate update, verify the retained prior archive, manifest, signature, trust, proof, inventory and executable as one exact cohort. In a disposable Manager root exercise old-to-new update, ordinary startup/Close, protected saved-state reopen, stale/refusal and verified recovery to the admitted prior with exact state and healthy Close. Keep failed receipts and confirm no unowned process is affected."
+    }
+  ],
+  "current_gates": {
+    "entry": "Released Manager 0.5.1-alpha.1 has no Training entry or Krea report composition.",
+    "signing": "Released source has PROFILE = None. No approved Manager-specific signing profile or custody receipt was established in this review.",
+    "rollback": "Published ZIP and checksum are insufficient for the stock authenticated prior contract. No exact signed Manager prior cohort is admitted."
+  },
+  "next_action": "Separate the Manager source-entry implementation from production signing and rollback admission. Establish an approved, independently qualified signed prior baseline before attempting candidate update or calling a package deliverable.",
+  "delivery": "Use collectigen.suite-manager only after the gates pass. Keep package build, signing and release held today. No Organizer files changed."
+}

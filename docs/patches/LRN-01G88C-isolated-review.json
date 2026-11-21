@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "future-defaults-review-reading",
+  "source_pins": {
+    ".tmp/lrn-g88c-isolated/component-tree/core/knowledge_promotion.py": "4df279c0116a54ae664b49c5adf732a7e64a38b866cc127e15eedf5f814aefe3",
+    ".tmp/lrn-g88c-isolated/component-tree/core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+    ".tmp/lrn-g88c-isolated/component-tree/core/knowledge_write_admission.py": "092689d980491449b53d9fc6722abfb51b7a72f85a3511657b20bd81cea6b01c",
+    ".tmp/lrn-g88c-isolated/component-tree/qt_app/knowledge_promotion_dialog.py": "b2f190ec62fa1b35219fd7b991e40dfec188fbfda68de9ec9d7e0255872e767b",
+    ".tmp/lrn-g88c-isolated/component-tree/qt_app/status_notifications.py": "d57a856753b6961a4d5f654df42629e96f4e7aa188c722451e46130050098118",
+    "tests/test_learning_promotion_isolated_workflow.py": "508cfe36c0878fe0488b98c55476dc352453ada8086962ad3c9e5d2266b26bdc",
+    ".tmp/lrn-g88c-isolated/validate_final.py": "cbe8932dd0466ef10af1b7981b4976d782978d65db72061b6ae473e7168e46f8",
+    ".tmp/lrn-g88c-isolated/component-tree/_g88_data_guard.py": "2801e2fe4b080480bd518fc5092b28fe28b52a05ff9a57b4e7088c1978a30974",
+    ".tmp/lrn-g88c-isolated/source-pins.json": "f929940f10da1918149ae380e485cf5223205132516b7271a3ab811b156b305c",
+    ".tmp/lrn-g88c-isolated/frozen.json": "2ba18442beed133169257aa76762ad142cc60be1f015032f6eee946611f2ba18"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/dark/00_discovered.png": "3c12a2ece2875972b4d5b8d3af0d6bea9bcd40ffd642acdb375e61fba786ef2b",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/dark/01_reviewed_subset.png": "4160fc61fc082539b955fdef5976d48b44d636f672042db429cce5a381bead3c",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/dark/02_confirmation.png": "ca18b732a36f62ab93e5383c5d002ee6e3cf569f84b7954cda552b0aceb3109b",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/dark/04_saved_reopen.png": "c488825f2303dc142979a32cbbbc3518bf7ec414b31be47a846785222d3f2ea9",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/light/00_discovered.png": "ead991de1a9a56b1ae98d941f18d944453e0ad234368795b67231b6e60f75aee",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/light/01_reviewed_subset.png": "0d70ce92438f04bcfc522a879df736bc5275aa42f60c600d0d0c86e027b9c49d",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/light/02_confirmation.png": "6f2468d687d31da9617235fbcba82e086b281ca2f1045c31a34ed49e49c69562",
+    ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/light/04_saved_reopen.png": "8d619738ee6d4ff4e7cd632e637e56f776744825eb7a6715a5ce7393c9724acd"
+  },
+  "states": [
+    {
+      "name": "00_discovered",
+      "capture_pins": {
+        ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/dark/00_discovered.png": "3c12a2ece2875972b4d5b8d3af0d6bea9bcd40ffd642acdb375e61fba786ef2b",
+        ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/light/00_discovered.png": "ead991de1a9a56b1ae98d941f18d944453e0ad234368795b67231b6e60f75aee"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1180x760 original dialog / stock confirmation,light/dark within1080p",
+      "answers": {
+        "purpose": "Review exact generated changes proposed as future defaults.",
+        "terms": "Checked reusable records differ from local/user image facts.",
+        "next_action": "Apply changes generated defaults and retains a backup; no publication.",
+        "consequences": "Review subset then deliberately confirm Apply, or Close.",
+        "progress": "Synchronous small generated service; no scale/responsiveness claim.",
+        "completion": "Real saved manifest/readback and fresh original dialog leave only omitted change.",
+        "recovery": "Exact participant rollback proved in core; terminal manifest has separate retained gap.",
+        "primary_action": "Apply to Future Defaults remains the distinct primary action.",
+        "action_placement": "Original table selection and bottom action placement.",
+        "action_label_outcome": "Action label names future-defaults write; confirmation names count and backup.",
+        "action_reason": "Existing service and reusable review controls; no new Qt writer.",
+        "secondary_distinction": "Omitted choices/exclusions remain separate; no new crowding.",
+        "keyboard_scaling": "1180x760 both themes with explicit installed Segoe UI; DPI/AT unqualified.",
+        "visual_clutter": "Concise scope/status and one primary Apply; advanced omission visible."
+      },
+      "first_run_semantics": "Original dialog discovery/service/Qt controls over generated files; no original page or novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "01_reviewed_subset",
+      "capture_pins": {
+        ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/dark/01_reviewed_subset.png": "4160fc61fc082539b955fdef5976d48b44d636f672042db429cce5a381bead3c",
+        ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/light/01_reviewed_subset.png": "0d70ce92438f04bcfc522a879df736bc5275aa42f60c600d0d0c86e027b9c49d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1180x760 original dialog / stock confirmation,light/dark within1080p",
+      "answers": {
+        "purpose": "Review exact generated changes proposed as future defaults.",
+        "terms": "Checked reusable records differ from local/user image facts.",
+        "next_action": "Apply changes generated defaults and retains a backup; no publication.",
+        "consequences": "Review subset then deliberately confirm Apply, or Close.",
+        "progress": "Synchronous small generated service; no scale/responsiveness claim.",
+        "completion": "Real saved manifest/readback and fresh original dialog leave only omitted change.",
+        "recovery": "Exact participant rollback proved in core; terminal manifest has separate retained gap.",
+        "primary_action": "Apply to Future Defaults remains the distinct primary action.",
+        "action_placement": "Original table selection and bottom action placement.",
+        "action_label_outcome": "Action label names future-defaults write; confirmation names count and backup.",
+        "action_reason": "Existing service and reusable review controls; no new Qt writer.",
+        "secondary_distinction": "Omitted choices/exclusions remain separate; no new crowding.",
+        "keyboard_scaling": "1180x760 both themes with explicit installed Segoe UI; DPI/AT unqualified.",
+        "visual_clutter": "Concise scope/status and one primary Apply; advanced omission visible."
+      },
+      "first_run_semantics": "Original dialog discovery/service/Qt controls over generated files; no original page or novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "02_confirmation",
+      "capture_pins": {
+        ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/dark/02_confirmation.png": "ca18b732a36f62ab93e5383c5d002ee6e3cf569f84b7954cda552b0aceb3109b",
+        ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/light/02_confirmation.png": "6f2468d687d31da9617235fbcba82e086b281ca2f1045c31a34ed49e49c69562"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1180x760 original dialog / stock confirmation,light/dark within1080p",
+      "answers": {
+        "purpose": "Review exact generated changes proposed as future defaults.",
+        "terms": "Checked reusable records differ from local/user image facts.",
+        "next_action": "Apply changes generated defaults and retains a backup; no publication.",
+        "consequences": "Review subset then deliberately confirm Apply, or Close.",
+        "progress": "Synchronous small generated service; no scale/responsiveness claim.",
+        "completion": "Real saved manifest/readback and fresh original dialog leave only omitted change.",
+        "recovery": "Exact participant rollback proved in core; terminal manifest has separate retained gap.",
+        "primary_action": "Apply to Future Defaults remains the distinct primary action.",
+        "action_placement": "Original table selection and bottom action placement.",
+        "action_label_outcome": "Action label names future-defaults write; confirmation names count and backup.",
+        "action_reason": "Existing service and reusable review controls; no new Qt writer.",
+        "secondary_distinction": "Omitted choices/exclusions remain separate; no new crowding.",
+        "keyboard_scaling": "1180x760 both themes with explicit installed Segoe UI; DPI/AT unqualified.",
+        "visual_clutter": "Concise scope/status and one primary Apply; advanced omission visible."
+      },
+      "first_run_semantics": "Original dialog discovery/service/Qt controls over generated files; no original page or novice study.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "04_saved_reopen",
+      "capture_pins": {
+        ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/dark/04_saved_reopen.png": "c488825f2303dc142979a32cbbbc3518bf7ec414b31be47a846785222d3f2ea9",
+        ".tmp/lrn-g88c-isolated/final-validation-20261103T051847Z/captures/light/04_saved_reopen.png": "8d619738ee6d4ff4e7cd632e637e56f776744825eb7a6715a5ce7393c9724acd"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1180x760 original dialog / stock confirmation,light/dark within1080p",
+      "answers": {
+        "purpose": "Review exact generated changes proposed as future defaults.",
+        "terms": "Checked reusable records differ from local/user image facts.",
+        "next_action": "Apply changes generated defaults and retains a backup; no publication.",
+        "consequences": "Review subset then deliberately confirm Apply, or Close.",
+        "progress": "Synchronous small generated service; no scale/responsiveness claim.",
+        "completion": "Real saved manifest/readback and fresh original dialog leave only omitted change.",
+        "recovery": "Exact participant rollback proved in core; terminal manifest has separate retained gap.",
+        "primary_action": "Apply to Future Defaults remains the distinct primary action.",
+        "action_placement": "Original table selection and bottom action placement.",
+        "action_label_outcome": "Action label names future-defaults write; confirmation names count and backup.",
+        "action_reason": "Existing service and reusable review controls; no new Qt writer.",
+        "secondary_distinction": "Omitted choices/exclusions remain separate; no new crowding.",
+        "keyboard_scaling": "1180x760 both themes with explicit installed Segoe UI; DPI/AT unqualified.",
+        "visual_clutter": "Concise scope/status and one primary Apply; advanced omission visible."
+      },
+      "first_run_semantics": "Original dialog discovery/service/Qt controls over generated files; no original page or novice study.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Small synchronous generated promotion; real latency/scale and actual wait states unqualified.",
+  "untested_states": [
+    "Original KnowledgePage/Root entry and full normal saved/delayed/error visible states",
+    "G88C3 terminal-manifest receipt/reconciliation; interrupted restart, power loss and concurrent-process/external-writer evidence",
+    "Independent novice/DPI/AT/native/package acceptance; publication/private/export/deployment/CI excluded"
+  ],
+  "status": "partial",
+  "execution_pins": {
+    "docs/patches/LRN-01G88C-isolated-ui-execution.json": "d8fde6b4890684541307cd99e0eb296d7bd5b8717a1e509e39817e001a48144f"
+  },
+  "acceptance_finding": {
+    "kind": "independent_review",
+    "reviewer": "Coordinator heuristic; no independent novice study",
+    "finding": "Original visible Apply and fresh saved reopening pass with actual generated writer/backup/rollback. Parent remains partial for named original/native/terminal gaps.",
+    "report_pins": {
+      "docs/LEARNING_PROMOTION_ISOLATED_WORKFLOW.md": "81c0cf402615dfead2f164bfc3b5db546251a5e380935d73dc18761f8511d3e4"
+    },
+    "reviewed_pins_sha256": "35d6854264a1e7c3043a0cceff9d01515dc747ea560396dbc26e6168fc1808c1"
+  }
+}

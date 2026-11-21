@@ -1,0 +1,40 @@
+{
+  "item": "LRN-01G24B2",
+  "phase": "Plan/Implement/Evaluate complete within test-maintenance scope",
+  "base": "42ea703dac10174ac23e5695578d5630624bafd6",
+  "plan_pins": {
+    "docs/patches/LRN-01G24B2-plan.md": "0230b8903eee70862652d9bf02e6cd04406024a51588d936228a74bf750c8f31"
+  },
+  "source_pins": {
+    "tests/test_learning_bundled_topics.py": "bf7293f13ff49199ec1270c72400355c508f4e1cfc893d997e6889d1a5f50f70"
+  },
+  "retained_B1_source_pins": {
+    "qt_app/automation_page.py": "42979f4ec176db41ed5d389df0d4c6594f6327a911358e84d10cc7c67c0a7c67",
+    "qt_app/help_content.py": "ebf00ce6362c0f316dfbd7f780ccbff332295d3fd7bff146f378a9c44ce0166c",
+    "qt_app/learning_help_search.py": "b515efef8c940dd650d029d49780966dcba796ac6bd645a092937f9f3b3aed11",
+    "resources/learning/bundled_topics.json": "1852d243d7a5bd4019885171730f9ac36d0fe67a2e130617b52ec153ba9f4ffa",
+    "tests/test_learning_library.py": "3734ac5208bc335c9df284f7041c7a4e1759dcc65f639dae738c1fcc1f684514",
+    "tests/test_learning_legacy_values_ui.py": "c032fe7727ff14d3019b4d512ae945a916c45ecd1eadbe3d4058b703e8faac0d"
+  },
+  "G16_pins_retained": true,
+  "checks": {
+    "passed": 76,
+    "added_cases": 32,
+    "result_pins": {
+      ".tmp/lrn-full/legacy-values-g24b2/results01.xml": "a818d5140e3bdb4e43f3f231809e890189829f5c9a5db17dafaeb7afc27e1f0f",
+      ".tmp/lrn-full/legacy-values-g24b2/output01.txt": "e261fe01afbec2a7ab252b0d493022ee9d2632bbe62d257395c887026e990cec"
+    },
+    "warning": "Expected duplicate ZIP member warning from tamper-refusal fixture;no failed/skipped tests"
+  },
+  "review": {
+    "method": "Coordinator self-review against actual39 source-boundary paragraphs and qualified definitions",
+    "strength": "Snapshot date/native+package unqualification must coexist in the named boundary;explicit14 topic-specific authority statements;default statement retained;32 removal/wrong-owner/false-definition cases",
+    "limits": "Finite editorial/source checks,not proof of arbitrary prose truth or native execution",
+    "prior_evidence": "B1 historical static-test source pin intentionally remains unchanged in its receipt;all captured application/reader/input pins remain exact;B2 requalifies corpus checks at this source checkpoint"
+  },
+  "corpus": "All39 article objects and corpus bytes unchanged;revision18/32 contexts",
+  "application": "All six B1 source/test pins unchanged;no production code changes",
+  "map_version_deployment": "No public owner/entrypoint/schema/runtime changes;no map rewrite,app version,build,deployment,push or CI triggered",
+  "next": "LRN-01G24C Plan only;fullLRN active/incomplete",
+  "boundaries": "C3A/G16/fixtures held;no actual user data/native Root/Reader/model/library access"
+}

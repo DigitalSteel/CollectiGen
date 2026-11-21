@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "SUITE-06D2D2C3A1C",
+  "status": "DONE_PLAN_ONLY_NATIVE_NOT_ADMITTED",
+  "date": "2026-10-27 America/New_York",
+  "base_commit": "5d6669f3ee65acc50e5b66cb7bf039b71a08803f",
+  "evidence_pins": {
+    "docs/patches/SUITE-06D2D2C3-plan.json": "1ad230c4a8850184c4b4867101ee31b76f8f952866adb0757b44ab9483776f4f",
+    "docs/patches/SUITE-06D2D2C3A-evaluation.json": "d90bc5567965eb495b530b04beca767704b192005c721c23407d812f92b1d7d6",
+    "docs/patches/SUITE-06D2D2C3A-parent-recovery.json": "f833d3b31b4687329757b413f7d2d73a3d58d9e791e228b3b5f9b426495c8ce5",
+    "docs/patches/SUITE-06D2D2C3A1-diagnosis.json": "f7c414c0c926abd7544a7a4b7e9990bdd0658086bee06201b8f2be3ecf5d452e",
+    "docs/patches/SUITE-06D2D2C3A1B-comparison.json": "07830e1cd26f9eeaf77188e78afe874d5451ea7fd966d818e2142f3ec8c33bbf",
+    "docs/patches/SUITE-06D2D2A-static-review.json": "0fd1f21db973e0376eed3333fd4ab6ebaac4ce7130bdc17f14b02abee8b2174f",
+    "docs/patches/SUITE-06D2D1-static-custody.json": "6286d86ca8af7aca3aa77670665e2cc54fcba8d7cc6b74fca9062ea6f924a198",
+    "docs/NATIVE_PENDING_INVERSE_REFUSAL_PLAN.md": "5bd1c94d48634475257ccc1d661689b77750db1cefa470f39f101a324bc17f85"
+  },
+  "source_pins": {
+    "tests/test_completed_pack_inverse.py": "fdefb87d72b539f817cff0b36b8d96dc264d81399596ab4d64f43b442a4cd64c",
+    "tests/test_knowledge_pack_records.py": "42eee7e2def737208f9d0a90421de0dde9c7f79562e64148fd31bf5819091e4a",
+    "core/knowledge_pack.py": "e8e82915ac8374ba2e97e03ea33290ebad863893a74483ac63789dd6eb3db670",
+    "core/catalog_admission.py": "1349fbfc42953aeda94a2bcdc8b95b90632a5d08460f50833352ccc77cda8d5c"
+  },
+  "source_pins_match": true,
+  "reserved_targets": [
+    "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c3a-fresh-refusal-20261027-2",
+    "D:\\CollectiGen-Dev\\.tmp\\release-work\\suite06d2d2c3a-fresh-native-20261027-2"
+  ],
+  "targets_absent_at_verification": true,
+  "gate_ids": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10"
+  ],
+  "ready_next": "SUITE-06D2D2C3A1D fresh source fixture admission G1-G4",
+  "remaining_native_gates": [
+    "G5 exact archived image/cut",
+    "G6 first-write observation/qualification",
+    "G7 fresh original host/profile/custody",
+    "G8 exact execution/acquisition/recovery authority",
+    "G9 actual native interaction",
+    "G10 readback and original settlement"
+  ],
+  "new_fixture_generated": false,
+  "native_started": false,
+  "excluded_fixture_accessed": false,
+  "new_downloads": false,
+  "process_stop": false,
+  "product_source_changed": false,
+  "public_push": false,
+  "verification": {
+    "source_pin_count": 4,
+    "evidence_pin_count": 8,
+    "planner": "documentation only; no application tests or visual scope",
+    "limits": "Retained archived/diagnostic receipts are pinned, not fresh native or first-write proof.",
+    "receipt_pin_readback": "12 source/evidence hashes verified",
+    "target_checks": "Both exact targets absent and resolve inside intended release-work root; creation-time reparse/ownership checks remain required",
+    "roadmap": "271 stable IDs; all 74 open IDs covered exactly once; only C3A1C checked; C3A1D added",
+    "documentation_audit": "Passed for both owned Markdown documents; zero broken links and duplicate paragraphs",
+    "planner_unknown_json": "Receipt is non-executable evidence JSON; unknown-path full_at_checkpoint flag reviewed. Targeted schema/pin validation used; no application boundary or full-suite trigger changed."
+  }
+}

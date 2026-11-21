@@ -1,0 +1,15 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -32,9 +32,11 @@
+         heading = QLabel("Review a training package")
+         heading.setObjectName("sectionTitle")
+         layout.addWidget(heading)
+-        guidance = ["Review a verified SDXL LoRA or collection-bound package for manual handoff."]
++        guidance = ["Review a verified SDXL LoRA, Krea 2 LoRA, or collection-bound package for manual handoff."]
+         if registry_path is not None:
+             guidance.append("Krea 2 LoRA packages also get a registered-base check.")
++        else:
++            guidance.append("A Krea 2 registered-base check needs an admitted model registry.")
+         if dataset_verifier is not None:
+             guidance.append("When available, Verify SDXL Dataset inspects the package in an isolated worker.")
+         guidance.append("Training cannot start here.")

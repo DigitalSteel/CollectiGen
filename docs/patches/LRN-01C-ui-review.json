@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "level": "source_component",
+  "status": "partial",
+  "source_pins": {
+    "qt_app/learning_help_search.py": "cf1fab3df60d1f1e5c90ba200dfdaf0cb7a75d3ba2b8519ab212840c5dc3cac8",
+    "core/learning_help_catalog.py": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+    "core/learning_topic_search.py": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+    "qt_app/components.py": "e904b9d93b469370974489ccc06205dbceedd53fd0d0ac1609b92a0f028a7f2a",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "tests/test_learning_help_progress_ui.py": "c5c629bedfe1094964906bc2082721abadccfec6b446057e9eb85c3c1ec09d78",
+    "tests/test_learning_help_provenance_ui.py": "b8d85a8be89f4b7ea5e71827ace3117f03587d96f3faad396269ecbf0e8c307b",
+    "tests/test_learning_help_search_ui.py": "5b3748d6cf72bc229797da60628f5e547e547b1e0cd90232867110bfba2249ae",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305"
+  },
+  "artifact_pins": {},
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Shared component rule"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "01_start",
+      "capture_pins": {
+        ".tmp/lrn01c-help-progress/accepted-1x/dark/01_start.png": "7621dbee6154fd1d04f0e90887c23d371d4bed22e881e24520f0a6a7f0623e33",
+        ".tmp/lrn01c-help-progress/accepted-1x/light/01_start.png": "5688b0eea3d40dd26bb2b08d09b799d0c98068cf4769e9d3198c6df3c0c2010f",
+        ".tmp/lrn01c-help-progress/accepted-150/dark/01_start.png": "e0dd8b1cb4092ca8cc6910fa270f987d4f088dff4dc62a49908e7407d93ea4c4",
+        ".tmp/lrn01c-help-progress/accepted-150/light/01_start.png": "15b75a73c7743348ce30b8d5a2c439fbd7cc7ad997e0b16020947eafffe2e972"
+      },
+      "captures_inspected": true,
+      "supported_scale": "offscreen 1.0/1.5, dark/light, 880x650 logical",
+      "answers": {
+        "purpose": "Find read-only local guidance while knowing the actual search state.",
+        "terms": "The scope names guides; elapsed is time already spent, and Total not yet known is not an estimate or percentage.",
+        "next_action": "Enter words/Search, then wait, cancel or change query; completed results lead to Open Guide.",
+        "consequences": "Search/Cancel/Close do not edit guidance or image knowledge; held activity denotes physical cleanup.",
+        "progress": "Actual guide scope, monotonic elapsed and stock unknown-total activity remain visible until worker retirement.",
+        "completion": "Results or an honest failure/cancel notice replace activity; the original guide remains unchanged.",
+        "recovery": "Unavailable search keeps the query and explicit Search retry; changed query discards stale results.",
+        "primary_action": "Search is beside the input; Cancel Search is available only for cancellable work; Open Guide reads a selected result.",
+        "action_placement": "Phase/activity sits beside status/results; fixed footer keeps Open Guide and Close reachable.",
+        "action_label_outcome": "Searching, Stopping and Closing distinguish the actual phase and requested action.",
+        "action_reason": "Wait/Cancel decisions have visible state and scope rather than an unexplained silent pause.",
+        "secondary_distinction": "Optional Guide Details stays secondary; no new Save, writer or worker owner.",
+        "keyboard_scaling": "Focused original-guide/provenance consumers and delayed route pass; both themes at offscreen ratios 1.0/1.5.",
+        "visual_clutter": "Feedback appears only while busy; query, excerpt, results and footer fit the reviewed component bounds."
+      },
+      "first_run_semantics": "The first search needs no prior check; cancellation/Close show stopping until physical drain, without inventing progress or success.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "02_searching",
+      "capture_pins": {
+        ".tmp/lrn01c-help-progress/accepted-1x/dark/02_searching.png": "d647a736a774d03fdd80f9dc20c0bbe20495b89464c8f50a8a1b45ba731fdb75",
+        ".tmp/lrn01c-help-progress/accepted-1x/light/02_searching.png": "b80a044115c181fc156fb3748e5211fd36c4c60173f6ca90ccad3df446e41818",
+        ".tmp/lrn01c-help-progress/accepted-150/dark/02_searching.png": "049b6453a3711163291799ad4b3b72bed9a888530251f6b20790a4170ac85721",
+        ".tmp/lrn01c-help-progress/accepted-150/light/02_searching.png": "cfa5faeea14999bb80a7b554163ba87c09dd2a2956dff9f21ea70f32b8cecc3b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "offscreen 1.0/1.5, dark/light, 880x650 logical",
+      "answers": {
+        "purpose": "Find read-only local guidance while knowing the actual search state.",
+        "terms": "The scope names guides; elapsed is time already spent, and Total not yet known is not an estimate or percentage.",
+        "next_action": "Enter words/Search, then wait, cancel or change query; completed results lead to Open Guide.",
+        "consequences": "Search/Cancel/Close do not edit guidance or image knowledge; held activity denotes physical cleanup.",
+        "progress": "Actual guide scope, monotonic elapsed and stock unknown-total activity remain visible until worker retirement.",
+        "completion": "Results or an honest failure/cancel notice replace activity; the original guide remains unchanged.",
+        "recovery": "Unavailable search keeps the query and explicit Search retry; changed query discards stale results.",
+        "primary_action": "Search is beside the input; Cancel Search is available only for cancellable work; Open Guide reads a selected result.",
+        "action_placement": "Phase/activity sits beside status/results; fixed footer keeps Open Guide and Close reachable.",
+        "action_label_outcome": "Searching, Stopping and Closing distinguish the actual phase and requested action.",
+        "action_reason": "Wait/Cancel decisions have visible state and scope rather than an unexplained silent pause.",
+        "secondary_distinction": "Optional Guide Details stays secondary; no new Save, writer or worker owner.",
+        "keyboard_scaling": "Focused original-guide/provenance consumers and delayed route pass; both themes at offscreen ratios 1.0/1.5.",
+        "visual_clutter": "Feedback appears only while busy; query, excerpt, results and footer fit the reviewed component bounds."
+      },
+      "first_run_semantics": "The first search needs no prior check; cancellation/Close show stopping until physical drain, without inventing progress or success.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "03_cancel_drain",
+      "capture_pins": {
+        ".tmp/lrn01c-help-progress/accepted-1x/dark/03_cancel_drain.png": "fc2be873468a08589976e677c19456b96a8fd24a8893909f9ec8c3f2ff049486",
+        ".tmp/lrn01c-help-progress/accepted-1x/light/03_cancel_drain.png": "cf21eb2c53533da0e09be51ccbe2ac42671c09c0e4e6dba1acbb3570c6bcf040",
+        ".tmp/lrn01c-help-progress/accepted-150/dark/03_cancel_drain.png": "d012bd55441021aa7cd6ecbc517878673f612e4021e04d16f8e29ae6eac1f207",
+        ".tmp/lrn01c-help-progress/accepted-150/light/03_cancel_drain.png": "b363694b567b3707e2daead2cebb12015aae0b25818bbc059348bef8e0bad7e0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "offscreen 1.0/1.5, dark/light, 880x650 logical",
+      "answers": {
+        "purpose": "Find read-only local guidance while knowing the actual search state.",
+        "terms": "The scope names guides; elapsed is time already spent, and Total not yet known is not an estimate or percentage.",
+        "next_action": "Enter words/Search, then wait, cancel or change query; completed results lead to Open Guide.",
+        "consequences": "Search/Cancel/Close do not edit guidance or image knowledge; held activity denotes physical cleanup.",
+        "progress": "Actual guide scope, monotonic elapsed and stock unknown-total activity remain visible until worker retirement.",
+        "completion": "Results or an honest failure/cancel notice replace activity; the original guide remains unchanged.",
+        "recovery": "Unavailable search keeps the query and explicit Search retry; changed query discards stale results.",
+        "primary_action": "Search is beside the input; Cancel Search is available only for cancellable work; Open Guide reads a selected result.",
+        "action_placement": "Phase/activity sits beside status/results; fixed footer keeps Open Guide and Close reachable.",
+        "action_label_outcome": "Searching, Stopping and Closing distinguish the actual phase and requested action.",
+        "action_reason": "Wait/Cancel decisions have visible state and scope rather than an unexplained silent pause.",
+        "secondary_distinction": "Optional Guide Details stays secondary; no new Save, writer or worker owner.",
+        "keyboard_scaling": "Focused original-guide/provenance consumers and delayed route pass; both themes at offscreen ratios 1.0/1.5.",
+        "visual_clutter": "Feedback appears only while busy; query, excerpt, results and footer fit the reviewed component bounds."
+      },
+      "first_run_semantics": "The first search needs no prior check; cancellation/Close show stopping until physical drain, without inventing progress or success.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "04_cancelled",
+      "capture_pins": {
+        ".tmp/lrn01c-help-progress/accepted-1x/dark/04_cancelled.png": "ca3b9cb76990233b3589ebe5d12acdcc80fb5ab952cac9ceca8b212b4948c234",
+        ".tmp/lrn01c-help-progress/accepted-1x/light/04_cancelled.png": "829071b885e34f759e045dfd97dd1f70461343c265e535a7ed72ecc00e04a389",
+        ".tmp/lrn01c-help-progress/accepted-150/dark/04_cancelled.png": "f92d4a8372f5ebd0df0fab644a64587d95b7e29fd8b6108301b920850e966264",
+        ".tmp/lrn01c-help-progress/accepted-150/light/04_cancelled.png": "f000e9d95561bb9b7dd91b504cc6c40704ecac168da1c432008bcf6dcf21efd6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "offscreen 1.0/1.5, dark/light, 880x650 logical",
+      "answers": {
+        "purpose": "Find read-only local guidance while knowing the actual search state.",
+        "terms": "The scope names guides; elapsed is time already spent, and Total not yet known is not an estimate or percentage.",
+        "next_action": "Enter words/Search, then wait, cancel or change query; completed results lead to Open Guide.",
+        "consequences": "Search/Cancel/Close do not edit guidance or image knowledge; held activity denotes physical cleanup.",
+        "progress": "Actual guide scope, monotonic elapsed and stock unknown-total activity remain visible until worker retirement.",
+        "completion": "Results or an honest failure/cancel notice replace activity; the original guide remains unchanged.",
+        "recovery": "Unavailable search keeps the query and explicit Search retry; changed query discards stale results.",
+        "primary_action": "Search is beside the input; Cancel Search is available only for cancellable work; Open Guide reads a selected result.",
+        "action_placement": "Phase/activity sits beside status/results; fixed footer keeps Open Guide and Close reachable.",
+        "action_label_outcome": "Searching, Stopping and Closing distinguish the actual phase and requested action.",
+        "action_reason": "Wait/Cancel decisions have visible state and scope rather than an unexplained silent pause.",
+        "secondary_distinction": "Optional Guide Details stays secondary; no new Save, writer or worker owner.",
+        "keyboard_scaling": "Focused original-guide/provenance consumers and delayed route pass; both themes at offscreen ratios 1.0/1.5.",
+        "visual_clutter": "Feedback appears only while busy; query, excerpt, results and footer fit the reviewed component bounds."
+      },
+      "first_run_semantics": "The first search needs no prior check; cancellation/Close show stopping until physical drain, without inventing progress or success.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "05_unavailable",
+      "capture_pins": {
+        ".tmp/lrn01c-help-progress/accepted-1x/dark/05_unavailable.png": "8ff1f72673989cdb496980116d578898ec87ead0119f6c745578b0449ea7e81f",
+        ".tmp/lrn01c-help-progress/accepted-1x/light/05_unavailable.png": "50f563ccb28d558b9d8927b5b7da5231474c1a6471ebc38be9044d4c7f603892",
+        ".tmp/lrn01c-help-progress/accepted-150/dark/05_unavailable.png": "fe635e0ace9f850c1b5117badfc8078424eda9fcd229112ffc387617628d2357",
+        ".tmp/lrn01c-help-progress/accepted-150/light/05_unavailable.png": "b516ed74505e4b0dac2eade011aad0087594120f8e7b02bb4b657999be9dcd82"
+      },
+      "captures_inspected": true,
+      "supported_scale": "offscreen 1.0/1.5, dark/light, 880x650 logical",
+      "answers": {
+        "purpose": "Find read-only local guidance while knowing the actual search state.",
+        "terms": "The scope names guides; elapsed is time already spent, and Total not yet known is not an estimate or percentage.",
+        "next_action": "Enter words/Search, then wait, cancel or change query; completed results lead to Open Guide.",
+        "consequences": "Search/Cancel/Close do not edit guidance or image knowledge; held activity denotes physical cleanup.",
+        "progress": "Actual guide scope, monotonic elapsed and stock unknown-total activity remain visible until worker retirement.",
+        "completion": "Results or an honest failure/cancel notice replace activity; the original guide remains unchanged.",
+        "recovery": "Unavailable search keeps the query and explicit Search retry; changed query discards stale results.",
+        "primary_action": "Search is beside the input; Cancel Search is available only for cancellable work; Open Guide reads a selected result.",
+        "action_placement": "Phase/activity sits beside status/results; fixed footer keeps Open Guide and Close reachable.",
+        "action_label_outcome": "Searching, Stopping and Closing distinguish the actual phase and requested action.",
+        "action_reason": "Wait/Cancel decisions have visible state and scope rather than an unexplained silent pause.",
+        "secondary_distinction": "Optional Guide Details stays secondary; no new Save, writer or worker owner.",
+        "keyboard_scaling": "Focused original-guide/provenance consumers and delayed route pass; both themes at offscreen ratios 1.0/1.5.",
+        "visual_clutter": "Feedback appears only while busy; query, excerpt, results and footer fit the reviewed component bounds."
+      },
+      "first_run_semantics": "The first search needs no prior check; cancellation/Close show stopping until physical drain, without inventing progress or success.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "06_completed",
+      "capture_pins": {
+        ".tmp/lrn01c-help-progress/accepted-1x/dark/06_completed.png": "ae8f19b860eb090d01f4d89eac9c098095cedef17ffd67066271089ae3fb4aeb",
+        ".tmp/lrn01c-help-progress/accepted-1x/light/06_completed.png": "771f72502a646c3f3bfa4f79ee7d7b2a41ba64ed6bf87ff85ae87c1f7c341088",
+        ".tmp/lrn01c-help-progress/accepted-150/dark/06_completed.png": "f4bfa127b08919e163bf27f0a0afc54f725e9f6ef4ad4daaaa0558ffed799503",
+        ".tmp/lrn01c-help-progress/accepted-150/light/06_completed.png": "0c23b77d5cdff2429054c65c06315bc7104f5fb96c160e3edb6da3f6aef1589d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "offscreen 1.0/1.5, dark/light, 880x650 logical",
+      "answers": {
+        "purpose": "Find read-only local guidance while knowing the actual search state.",
+        "terms": "The scope names guides; elapsed is time already spent, and Total not yet known is not an estimate or percentage.",
+        "next_action": "Enter words/Search, then wait, cancel or change query; completed results lead to Open Guide.",
+        "consequences": "Search/Cancel/Close do not edit guidance or image knowledge; held activity denotes physical cleanup.",
+        "progress": "Actual guide scope, monotonic elapsed and stock unknown-total activity remain visible until worker retirement.",
+        "completion": "Results or an honest failure/cancel notice replace activity; the original guide remains unchanged.",
+        "recovery": "Unavailable search keeps the query and explicit Search retry; changed query discards stale results.",
+        "primary_action": "Search is beside the input; Cancel Search is available only for cancellable work; Open Guide reads a selected result.",
+        "action_placement": "Phase/activity sits beside status/results; fixed footer keeps Open Guide and Close reachable.",
+        "action_label_outcome": "Searching, Stopping and Closing distinguish the actual phase and requested action.",
+        "action_reason": "Wait/Cancel decisions have visible state and scope rather than an unexplained silent pause.",
+        "secondary_distinction": "Optional Guide Details stays secondary; no new Save, writer or worker owner.",
+        "keyboard_scaling": "Focused original-guide/provenance consumers and delayed route pass; both themes at offscreen ratios 1.0/1.5.",
+        "visual_clutter": "Feedback appears only while busy; query, excerpt, results and footer fit the reviewed component bounds."
+      },
+      "first_run_semantics": "The first search needs no prior check; cancellation/Close show stopping until physical drain, without inventing progress or success.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "07_close_drain",
+      "capture_pins": {
+        ".tmp/lrn01c-help-progress/accepted-1x/dark/07_close_drain.png": "34044ec3418ee09c85cc013654ed05d35e60868021053188ec9359b03c83d6ce",
+        ".tmp/lrn01c-help-progress/accepted-1x/light/07_close_drain.png": "a6d88d4e1ebc081586f0ad4cd03ff0cd60e1f770bae0d357a241c1f6d3354101",
+        ".tmp/lrn01c-help-progress/accepted-150/dark/07_close_drain.png": "6d1172a9fe1adfac59526f93753fb4b9ffbfa50d98b0c592af37b5d25f097048",
+        ".tmp/lrn01c-help-progress/accepted-150/light/07_close_drain.png": "9c3cf98f48e375a3fa71f15891b76ac41444d3d4171980e37841a1e2349daa98"
+      },
+      "captures_inspected": true,
+      "supported_scale": "offscreen 1.0/1.5, dark/light, 880x650 logical",
+      "answers": {
+        "purpose": "Find read-only local guidance while knowing the actual search state.",
+        "terms": "The scope names guides; elapsed is time already spent, and Total not yet known is not an estimate or percentage.",
+        "next_action": "Enter words/Search, then wait, cancel or change query; completed results lead to Open Guide.",
+        "consequences": "Search/Cancel/Close do not edit guidance or image knowledge; held activity denotes physical cleanup.",
+        "progress": "Actual guide scope, monotonic elapsed and stock unknown-total activity remain visible until worker retirement.",
+        "completion": "Results or an honest failure/cancel notice replace activity; the original guide remains unchanged.",
+        "recovery": "Unavailable search keeps the query and explicit Search retry; changed query discards stale results.",
+        "primary_action": "Search is beside the input; Cancel Search is available only for cancellable work; Open Guide reads a selected result.",
+        "action_placement": "Phase/activity sits beside status/results; fixed footer keeps Open Guide and Close reachable.",
+        "action_label_outcome": "Searching, Stopping and Closing distinguish the actual phase and requested action.",
+        "action_reason": "Wait/Cancel decisions have visible state and scope rather than an unexplained silent pause.",
+        "secondary_distinction": "Optional Guide Details stays secondary; no new Save, writer or worker owner.",
+        "keyboard_scaling": "Focused original-guide/provenance consumers and delayed route pass; both themes at offscreen ratios 1.0/1.5.",
+        "visual_clutter": "Feedback appears only while busy; query, excerpt, results and footer fit the reviewed component bounds."
+      },
+      "first_run_semantics": "The first search needs no prior check; cancellation/Close show stopping until physical drain, without inventing progress or success.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "02_searching",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Pinned capture shows phase, actual guide scope, elapsed and stock activity; the passing delayed test samples activity phase advance or stock reduced-motion behavior.",
+      "phase_scope_before_wait": "_update_activity publishes the actual dispatch scope before start_qt_delivery_task; physical stopping retains the original scope.",
+      "elapsed_evidence": "Qt monotonic timer advances to at least 1 s during held search and is retained through cancel; a newly closing task honestly starts at 0 s.",
+      "activity_evidence": "Stock IndeterminateActivityBar remains active through held cancellation/Close and stops only after the original task retires.",
+      "responsiveness": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "cancellation": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "failure_retry": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "completion": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close"
+    },
+    {
+      "name": "03_cancel_drain",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Pinned capture shows phase, actual guide scope, elapsed and stock activity; the passing delayed test samples activity phase advance or stock reduced-motion behavior.",
+      "phase_scope_before_wait": "_update_activity publishes the actual dispatch scope before start_qt_delivery_task; physical stopping retains the original scope.",
+      "elapsed_evidence": "Qt monotonic timer advances to at least 1 s during held search and is retained through cancel; a newly closing task honestly starts at 0 s.",
+      "activity_evidence": "Stock IndeterminateActivityBar remains active through held cancellation/Close and stops only after the original task retires.",
+      "responsiveness": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "cancellation": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "failure_retry": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "completion": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close"
+    },
+    {
+      "name": "07_close_drain",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Pinned capture shows phase, actual guide scope, elapsed and stock activity; the passing delayed test samples activity phase advance or stock reduced-motion behavior.",
+      "phase_scope_before_wait": "_update_activity publishes the actual dispatch scope before start_qt_delivery_task; physical stopping retains the original scope.",
+      "elapsed_evidence": "Qt monotonic timer advances to at least 1 s during held search and is retained through cancel; a newly closing task honestly starts at 0 s.",
+      "activity_evidence": "Stock IndeterminateActivityBar remains active through held cancellation/Close and stops only after the original task retires.",
+      "responsiveness": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "cancellation": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "failure_retry": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "completion": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close"
+    }
+  ],
+  "untested_states": [
+    "Normal root/F1/workspace preservation under retained holds",
+    "CJK/font physical-display qualification",
+    "Packaged application execution"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator heuristic review",
+    "finding": "Frozen LRN-01C delayed-search component states pass. Full Help journey remains partial; this is neither independent review nor a novice study or package qualification.",
+    "report_pins": {
+      "docs/LEARNING_HELP_SEARCH_PROGRESS.md": "dd33b04d3d821f19f6c112d16e3bb16b5c4bd5effe326e700d5e1a39b9af4da8"
+    },
+    "reviewed_pins_sha256": "6dc63383e112e4db994de831ca0d63449e4198fc141f4a2ab3a7527b790ef5dc"
+  },
+  "execution_pins": {
+    ".tmp/lrn01c-help-progress/execution.json": "1aada2134e4588ba256e466a1ebc55c6f4292952ba5b20182e1009f815929b82"
+  }
+}

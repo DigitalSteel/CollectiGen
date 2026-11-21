@@ -1,0 +1,45 @@
+{
+  "id": "LRN-01G103G1",
+  "component": "collectigen.train",
+  "source_branch": "codex/train-help-candidate-021",
+  "artifact": {
+    "candidate_source": "3c2f637325a153ea57cd13b2ed238c8bc0ddb29f",
+    "version": "0.2.1-alpha.1",
+    "stage_sha256": "204b647b56a58db8fd4969f921020c0f98875d0c44db6b41cd87e6c64d0d9dd2",
+    "archive": "D:\\CollectiGen-Dev\\.tmp\\train-help-candidate-021-r2\\release-train\\CollectiGen-Train-a.0.2.1-windows-x64.zip",
+    "archive_sha256": "0fc5d0b82d6db159ad4cabcb9d33a393646c5c8dbc62b828adae20b24c141bba",
+    "archive_bytes": 66321550,
+    "builder_status": "BUILD_ONLY_NOT_EXECUTED",
+    "published": false,
+    "signed": false
+  },
+  "unsigned_metadata_input_sha256": "c873424d598152551099fe867b87d0c36cd9cd824758f137aea0778a90ca614e",
+  "source_head_readback": true,
+  "ci": {
+    "check_runs": 0,
+    "statuses": 0,
+    "workflow_runs": 0
+  },
+  "checks": [
+    "Stock source seal and compiled producer completed",
+    "Frozen payload inventory matched",
+    "ZIP contents, archive digest, notes, manifest identity and size cap verified",
+    "Offscreen exact archived F1 wording, Trainer Setup return and synthetic drain passed"
+  ],
+  "retained_build_failure": {
+    "source": "a27a101df2d62722543f4d3baa13a893a86c8925",
+    "stage_sha256": "5b61aa772167b5e1a75122b427690b02f2d7b0fdedf4e23b2a1e5619569c3fda",
+    "reason": "workflow_readme_identity_required",
+    "correction": "Use the exact component/version in the first README line."
+  },
+  "rollback": {
+    "version": "0.2.0-alpha.1",
+    "source_commit": "d33a5f9a1e9998ae9a828df0482715958191bb0a",
+    "release_id": 449326221,
+    "archive_sha256": "44b080e6211803a56486451f51f5e55de943968ab0049dd6a2df910b60dcb43b",
+    "signature_and_archive_verified": true,
+    "rollback_exercised_for_this_candidate": false
+  },
+  "delivery_state": "Unsigned build only. Approved signature and installed evaluation remain pending.",
+  "next_action": "Resume at approved signing for exact archive 0fc5d0b82d6db159ad4cabcb9d33a393646c5c8dbc62b828adae20b24c141bba. Qualify installed Train update from authenticated 0.2.0, F1 and normal Close, saved-state preservation and rollback in a permitted isolated session. Publish only after these gates, then verify assets, feed, CI and README."
+}

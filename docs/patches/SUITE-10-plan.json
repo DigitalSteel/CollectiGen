@@ -1,0 +1,82 @@
+{
+  "id": "SUITE-10",
+  "status": "PLAN_COMPLETE_DISTRIBUTION_SELECTED_RUNTIME_ACCEPTANCE_OPEN",
+  "base_commit": "098a975bb11caec91c65ec1a211c6fc42f8e20eb",
+  "selected": "model-free exact entry and distribution closure",
+  "deferred": "model/provider execution; no exact model/configuration or separate authority selected",
+  "source_evidence_pins": {
+    "core/manager_ollama_runtime.py": "55a033e074efd3ab40b4287245de9018a7d7106ba164d9d04f18ee565b3f4e03",
+    "core/manager_ollama_selection.py": "995a647bad2691336a2261f3369faa5bc25396567382dc0b2021e8298e1699d2",
+    "suite_core/manager/owned_package_entry.py": "f903ae4b71c6da8aef50ed624b0beb433744412c86d3f046532e9143b488696e",
+    "suite_core/manager/owned_runtime_ui.py": "dc8308663d9487f620534e066ed408a14a1580f6395a462fd5a9fc51a785ab86",
+    "core/ollama_owned_windows.py": "3f6bb7bedf81bdf45d2954576c8f28ecafbd84822d12a10b296e140df5208d0a",
+    "docs/OWNED_OLLAMA_DISTRIBUTION_PLAN.md": "b11423b0221d8969f0287f787b6f11ece54df2345dd3f8ac57007964d3dbd736",
+    "docs/OLLAMA_OWNED_RUNTIME_INTEGRATION.md": "6ae76b2aa26fc54526867fa8b2f249d8e0956b00fc298196eaef3d2444f9b58d",
+    "tools/MANAGER_NATIVE_BUILD.md": "10ad249e946b5ae93e179f688cc9bd6647e682075edb8afa2f9764beaadba661",
+    "tools/manager_build/source-manifest.json": "69a65b85ab92d681bc104d30f6b5ed543b62d4eed70cf8743cc91106bdca9502",
+    "tools/public-source-manifest.json": "53692a12acbf3cbed3720598c273781d007b3076fd340d77ccc35c049a552f0a",
+    "tools/prepare_manager_production_stage.py": "8a33fceb65f0f46b343c23a552b7892a3dc197ed46df0ecf25b8916ec6ab746e",
+    "tools/build_manager_distribution.py": "93d1d44c4c926933d27fa2d9ad8baf28b0b6ea4efca321c501bd5219f5f5b8aa",
+    "tools/manager_build/CollectiGenManager.spec": "c32c5832997d74153a7fe98ff9d3139e9c1b9897af9cf9f210938bab6eed69ca",
+    ".tmp/ollama-owned-runtime-plusname-20261009/ACTUAL_EXECUTION_MANIFEST.json": "bcac2d329c71422595c79189ef67f972c2346d7b7d8b0701431be1c8c487cee4",
+    ".tmp/manager-owned-real-gui-packet-20261009/ACTUAL_RECOVERY_SUCCESS_HANDOFF.md": "b85a2f7e7a65c48dc9db9176b1e19c49a08d7bf77425d0aae15259a100e04136",
+    ".tmp/manager-owned-real-gui-packet-20261009/ACTUAL_RECOVERY_SUCCESS_MANIFEST.json": "2fb85d28e24ab9c31baba127eb6926cf31a390adc4d5e49ac451e07fbcc56cc5"
+  },
+  "static_membership": {
+    "core/manager_ollama_runtime.py": {
+      "finite_subset_match": true,
+      "public_allowlisted": true,
+      "sha256": "55a033e074efd3ab40b4287245de9018a7d7106ba164d9d04f18ee565b3f4e03"
+    },
+    "core/manager_ollama_selection.py": {
+      "finite_subset_match": true,
+      "public_allowlisted": true,
+      "sha256": "995a647bad2691336a2261f3369faa5bc25396567382dc0b2021e8298e1699d2"
+    },
+    "suite_core/manager/owned_package_entry.py": {
+      "finite_subset_match": true,
+      "public_allowlisted": true,
+      "sha256": "f903ae4b71c6da8aef50ed624b0beb433744412c86d3f046532e9143b488696e"
+    },
+    "suite_core/manager/owned_runtime_ui.py": {
+      "finite_subset_match": true,
+      "public_allowlisted": true,
+      "sha256": "dc8308663d9487f620534e066ed408a14a1580f6395a462fd5a9fc51a785ab86"
+    },
+    "core/ollama_owned_windows.py": {
+      "finite_subset_match": true,
+      "public_allowlisted": true,
+      "sha256": "3f6bb7bedf81bdf45d2954576c8f28ecafbd84822d12a10b296e140df5208d0a"
+    }
+  },
+  "selection": {
+    "selected": "10 Plan after 09 completion; no active alternate owner",
+    "held": [
+      "C3A no probes/trials",
+      "08C same-owner relay",
+      "07B application qualification"
+    ],
+    "next": "10A static closure audit; 11 independent plan afterward"
+  },
+  "checks_defined": [
+    "finite source/runtime/public membership and exact hashes",
+    "generated entry route vs explicit owned-package selector",
+    "freezer exclusions and inert default",
+    "historical packet identities vs current source; no native evidence transfer",
+    "pin exact unknowns before any patch/build; existing owner/reconciliation holds preserved"
+  ],
+  "tests_executed": false,
+  "application_processes": 0,
+  "native_probes": 0,
+  "retained_fixture_operations": false,
+  "model_actions": false,
+  "public_push": false,
+  "app_update": "up_to_date 26.1023.50603 build22391",
+  "next": "SUITE-10A static distribution closure audit",
+  "verification": {
+    "documentation_audit": "two documents passed; zero broken links",
+    "static_source": "five immediate owners match finite manifest and public membership",
+    "tests": "not run: planning only",
+    "review": "distribution selected; model/native/retained fixture authority not expanded"
+  }
+}

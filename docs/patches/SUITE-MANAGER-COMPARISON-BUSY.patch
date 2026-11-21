@@ -1,0 +1,27 @@
+--- a/qt_app/training_workflow_controller.py
++++ b/qt_app/training_workflow_controller.py
+@@ -482,7 +482,7 @@
+         from pathlib import Path
+         from core.generation_experiments import load_experiment
+         from core.generation_planning import GenerationPlan
+-        from .generation_workflow import _generation_data_root, _host, open_generation_workspace
++        from .generation_workflow import _generation_data_root, _host, _setup_window, open_generation_workspace
+         try:
+             group, path, digest = selection
+             group_id = group['id']
+@@ -508,6 +508,15 @@
+                 self._check_shutdown(); return
+             if error:
+                 source.status.setText(str(error)[:2000]); return
++            host = _host(self.parent())
++            current = getattr(host, '_generation_dialog', None)
++            setup_window = _setup_window(host)
++            if (current is not None and not current._closed
++                    and (setup_window is None or not hasattr(setup_window, 'generation_page'))):
++                source.status.setText(
++                    'Comparison batch saved. Close the open Generate draft after saving any changes, then choose Queue Missing Samples again.'
++                )
++                return
+             def opened(generation_dialog):
+                 if self._closing or source not in self.dialogs: return
+                 if not generation_dialog.runtime_allowed:

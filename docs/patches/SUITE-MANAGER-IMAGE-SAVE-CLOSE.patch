@@ -1,0 +1,9 @@
+--- a/qt_app/generation_dialog.py
++++ b/qt_app/generation_dialog.py
+@@ -4209,0 +4210,2 @@
++        if self._planning_file_picker_open:
++            return
+@@ -4213 +4215,2 @@
+-        path, _ = QFileDialog.getSaveFileName(self, "Save Generation Plan", str(self.storage_root / "generation-plan.json"), "Generation plan (*.json)")
++        path = self._choose_plan_file(QFileDialog.getSaveFileName, "Save Generation Plan",
++                                      str(self.storage_root / "generation-plan.json"), "Generation plan (*.json)")

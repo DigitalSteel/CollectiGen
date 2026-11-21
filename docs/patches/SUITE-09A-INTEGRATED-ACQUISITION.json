@@ -1,0 +1,42 @@
+{
+  "owner": "SUITE-09A",
+  "manager_stage": {
+    "stage": ".tmp/manager-component-resume-fallback-20261108/prepared/stage",
+    "stage_sha256": "7b1dd4742e9e4055b14655d95421c70c8620a142ec4e6f5a109e7fe9694faf80",
+    "parent_stage_sha256": "457fe6fea92b68ad95fd6ae2ec4d2329488d496b82b4885d843eb879d6d2901b",
+    "inventory_sha256": "b19d2c716800564ee0d2d1ece16a9cd4fe5a17d1e0ed25eb6275af81890fa33e",
+    "subset_sha256": "beb13f85cec284793571705e04a8562261634ba394bce214675a8f3d9d3e4401",
+    "source_count": 808,
+    "changed_path": "core/application_update.py",
+    "changed_source_sha256": "1bb68719b752dce1f53afd27f4082e57fe20c95c69944f2dd68aed2f3fc9062b"
+  },
+  "public_commit": "529cc5c77a35996fcbfb1f0cc743ba4a216a6292",
+  "fixtures": {
+    ".tmp/public-component-resume-fallback-20261108/tests/test_component_acquisition.py": "b2fcaeade8da3fb11dd4bf384101bc8f56422361838ac06b2a5398f631d55af5",
+    "docs/patches/SUITE-COMPONENT-RESUME-FALLBACK-test.py": "b82f4d89f7256dae44bb15fd034bb7b2336278c3f6ed28e1e249f574bbccc06b",
+    "docs/patches/SUITE-COMPONENT-RESUME-RANGE-test.py": "f9ed8242182cd916cc58039a57db60b71c1974d95a642cfd62b97eef41ae50ea",
+    "docs/patches/SUITE-COMPONENT-SIGNED-TRANSFER-BOUND-test.py": "132cee3b7560eacba9a5fb333633f2e81fe40538ce74108e98aa4a61b3cc916f"
+  },
+  "results": {
+    "manager_stage": {
+      "junit": ".tmp/manager-joined-acquisition-0.xml",
+      "sha256": "17c99d9bd7421e62f4b3dcf78d9d308f3ee47a4ab5e6d30b1a8e0f450448f86a",
+      "passed": 70
+    },
+    "public_source": {
+      "junit": ".tmp/manager-joined-acquisition-1.xml",
+      "sha256": "8fa8ad42b4a49f9bd5d9c5afd91d2226244222981fa0126515187eaffacae563",
+      "passed": 70
+    }
+  },
+  "covered": [
+    "signed offer discovery and exact identity",
+    "signature and artifact refusal",
+    "interrupted transfer cleanup and fresh retry",
+    "cached artifact preservation and quota refusal",
+    "resumed range validation and full-response fallback",
+    "signed transfer byte limit"
+  ],
+  "manager_retry_policy": "Manager cleans the failed attempt and starts a fresh verified transfer. The shared downloader can reuse a partial only when its caller retains it.",
+  "boundary": "Synthetic source evidence. No live download, install, protected trial or production rollback. Next qualify the exact installed Manager route after build admission."
+}

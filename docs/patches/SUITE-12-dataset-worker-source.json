@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "id": "SUITE-12D",
+  "as_of": "2026-11-16T22:01:33.147816+00:00",
+  "status": "SOURCE_CORRECTED_PACKAGED_QUALIFICATION_PENDING",
+  "source_commit": "e84a3d7c29ad2e3f6bf530de9e5f01ac1ba80c8e",
+  "source_pushed": true,
+  "bugs": [
+    "BUG-345",
+    "BUG-346"
+  ],
+  "product_fit": "Restore the independent Train preparation workflow using the existing worker and authenticated adapter; preserve generated-only data, cancellation, native ownership and scoped recovery.",
+  "native_evidence": "docs/patches/SUITE-12-matching-train-native-evaluation.json",
+  "fixes": {
+    "BUG-345": "Include existing core/training_restricted_loading_contract.py in Generate and Train runtime_files and sealed source closures.",
+    "BUG-346": "Recognize only the exact ModuleDatasetVerifier adapter with an exact ReviewedDatasetVerifier original for preparation visibility; actual operations keep the authenticated wrapper."
+  },
+  "consuming_components": [
+    "collectigen.generate",
+    "collectigen.train"
+  ],
+  "manager_closure_changed": false,
+  "checks": {
+    "distinct_affected_cases": 40,
+    "composition": "33 unchanged passing cases from INITIAL_VALIDATION.xml, 5 final UI cases, 2 final closure cases; overlapping runs not added",
+    "initial_failures_retained": [
+      "INITIAL_VALIDATION.log",
+      "FIRST_REVIEW_VALIDATION.log",
+      "REVIEW_VALIDATION.log",
+      "INITIAL_EXPORT.log"
+    ],
+    "final_logs": [
+      "FINAL_UI_VALIDATION.log",
+      "FINAL_CLOSURE_VALIDATION.log",
+      "FINAL_EXPORT.log"
+    ],
+    "log_root": "D:\\CollectiGen-Dev\\.tmp\\workflow-dataset-boundary-20261116",
+    "export_files": 1252,
+    "inventory_files": 1255,
+    "stages": {
+      "manager": {
+        "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-dataset-boundary-20261116\\sealed-manager-source-final\\stage",
+        "stage_sha256": "0e3a8bf8a25042e71c5f7e68b81073513a0e413c6894f8984d8bbd489514ac02",
+        "source_count": 912,
+        "software_version": "0.8.0-alpha.1",
+        "manifest_sha256": "5fbb06627a1d5ecda2fbcef770776aa0d6913296c9f154edd0dc9b6b84153355",
+        "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+      },
+      "generate": {
+        "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-dataset-boundary-20261116\\sealed-generate-source-final\\stage",
+        "stage_sha256": "8c8114883d75b4e9cdc1dfd2eb29b249ec306ea24af7ffd16273f639a27a5990",
+        "source_count": 844,
+        "software_version": "0.1.0-alpha.1",
+        "manifest_sha256": "d1770edff6f1a9b85266ed989c462a3ffbf491dafb62dd599a42e4d702b55c6c",
+        "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+      },
+      "train": {
+        "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-dataset-boundary-20261116\\sealed-train-source-final\\stage",
+        "stage_sha256": "ad76146185771160b5bec6f581c3392c8fcebbfb132d2de7e5a27de68506ebf6",
+        "source_count": 843,
+        "software_version": "0.1.0-alpha.1",
+        "manifest_sha256": "ff6838da508eb3e0ca4935af7206a72cb846cfe8509681438be442bbd46b7be3",
+        "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+      }
+    }
+  },
+  "source_identity": {
+    "commit": "e84a3d7c29ad2e3f6bf530de9e5f01ac1ba80c8e",
+    "paths": [
+      "suite_core/generate/MODULE_MANIFEST.json",
+      "suite_core/manager/krea_training_review.py",
+      "suite_core/tests/test_workflow_component_packages.py",
+      "suite_core/train/MODULE_MANIFEST.json",
+      "tests/test_workflow_worker_runtime.py",
+      "tools/workflow_build/generate-source-manifest.json",
+      "tools/workflow_build/train-source-manifest.json"
+    ],
+    "blob_ids": {
+      "suite_core/manager/krea_training_review.py": "185219cfb8266dbb7d876c7498b61a6d57b76362",
+      "tests/test_workflow_worker_runtime.py": "aaca18a4bcbf7b34d478fa861a95ca422b65efc0",
+      "suite_core/tests/test_workflow_component_packages.py": "e384539115adecd9534e6f9fb5fee5ccbba66708",
+      "tools/workflow_build/generate-source-manifest.json": "287648b98e479e994b4b1a67990e03abe7f20aa1",
+      "tools/workflow_build/train-source-manifest.json": "94f29f062f67de7096754424dd54af8f8ca8a128",
+      "suite_core/generate/MODULE_MANIFEST.json": "0fe873764ea92450928221fc99fea1f800388ffd",
+      "suite_core/train/MODULE_MANIFEST.json": "2be33e7e8d4513c6619217893afe5dd5af135c4a"
+    },
+    "reviewed_export_exact": true,
+    "patch_sha256": "197aa431bbe2bc266afe1d2ca41e77952ff64da18a572e857876b4fd48b0495b"
+  },
+  "github_readback": {
+    "commit": {
+      "sha": "e84a3d7c29ad2e3f6bf530de9e5f01ac1ba80c8e",
+      "files": [
+        {
+          "filename": "suite_core/generate/MODULE_MANIFEST.json",
+          "sha": "0fe873764ea92450928221fc99fea1f800388ffd"
+        },
+        {
+          "filename": "suite_core/manager/krea_training_review.py",
+          "sha": "185219cfb8266dbb7d876c7498b61a6d57b76362"
+        },
+        {
+          "filename": "suite_core/tests/test_workflow_component_packages.py",
+          "sha": "e384539115adecd9534e6f9fb5fee5ccbba66708"
+        },
+        {
+          "filename": "suite_core/train/MODULE_MANIFEST.json",
+          "sha": "2be33e7e8d4513c6619217893afe5dd5af135c4a"
+        },
+        {
+          "filename": "tests/test_workflow_worker_runtime.py",
+          "sha": "aaca18a4bcbf7b34d478fa861a95ca422b65efc0"
+        },
+        {
+          "filename": "tools/workflow_build/generate-source-manifest.json",
+          "sha": "287648b98e479e994b4b1a67990e03abe7f20aa1"
+        },
+        {
+          "filename": "tools/workflow_build/train-source-manifest.json",
+          "sha": "94f29f062f67de7096754424dd54af8f8ca8a128"
+        }
+      ]
+    },
+    "checks": {
+      "total_count": 0,
+      "results": []
+    },
+    "runs": {
+      "total_count": 0,
+      "results": []
+    }
+  },
+  "qualification_limits": [
+    "Source/component and sealed-input evidence only; no rebuilt native preparation pass.",
+    "No real model or training, active desktop, Reader/C3A or private/Local Only data.",
+    "No public runtime update delivered; no attached CI runs or checks."
+  ],
+  "next_action": "Implement the evidenced idle/frame deadline separation and focused Applications hierarchy in the existing connected plan, then rebuild modules and Manager/Root against one shared candidate document/root and finish preparation/Cancel/reopen/recovery/public delivery."
+}

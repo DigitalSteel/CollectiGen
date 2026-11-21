@@ -1,0 +1,1299 @@
+{
+  "parent_stage_sha256": "9b18702903b0cb99241474b2453c3c08d13e6ce00c06542ce199c0486ae1bc1a",
+  "stage": ".tmp/manager-parity-picker-followups-pwoh9ot0/stage",
+  "stage_sha256": "de919110330e6e43eee97426fb4af8bcdc3be9534cbbc0674d4c2d42f38e943b",
+  "source_rows": 809,
+  "subset_sha256": "5eadb46f8c0306d1bf8074d7a5e4bf4e118a8e5f337d17a1d5ee47c0215a6d67",
+  "inventory_sha256": "00960908155f4afed3009e0e5f85d226d632fdc9b1d2ceb8ba564b6a65b55ae4",
+  "changes": {
+    "qt_app/generation_dialog.py": {
+      "before_sha256": "2d0d029f2c5a2f1ec0c7190bef736d3b60e53b6304df184b8147d53187861d7d",
+      "after_sha256": "c6ebcc60198d365b7435e21effe36d7202d0d6c5dd12db4b54a49103ae1cdc71"
+    },
+    "suite_core/manager/window.py": {
+      "before_sha256": "be1616b67bd2014ead174a06bb0fda901ee23337f0d398aac0ed8087220483e0",
+      "after_sha256": "5453345cedeb6957defd6ef81dcc2f247b5d3c169577075e70cafc468dd30357"
+    }
+  },
+  "owner": "SUITE-10B",
+  "public_inventory": ".tmp/manager-parity-picker-followups-pwoh9ot0/public-source.json",
+  "source_manifest": ".tmp/manager-parity-picker-followups-pwoh9ot0/subset.json",
+  "source_patch_commits": [
+    "a20f581e",
+    "f3794246",
+    "982192ed"
+  ],
+  "verification": {
+    "stock_source_validator": "809 rows accepted; only the shared Generate dialog and Manager window changed.",
+    "generate_picker": "Exact staged offscreen stale selection refusal and fresh retry passed.",
+    "generate_apply": "Applications applied a synthetic imported SwarmUI setup, displayed planning guidance, saved the exact draft digest, and preserved source bytes.",
+    "training_picker": "Close held during intercepted folder selection, repeat review refused, cancel created no report, and explicit Close succeeded.",
+    "picker_junit_sha256": "a83cbef1796a1fd4fbacb0e102a66f0fb350c3ae715183a8fd32b4c301289e57"
+  },
+  "boundary": "Separate proposed source successor. The pending 9b187029 measurement remains pinned. This stage has no build or release admission.",
+  "organizer_host_boundary": {
+    "version": "0.4.23-alpha.1",
+    "archive_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+    "manifest_sha256": "cf26960230bfd8b0a977367400b03280c95c505143d600b3d16deb9d7c6066a2",
+    "entry_member_sha256": "44e626fa73fb02a359da4ee06cf43aae5243f6454ab2a8cf48ab94717af30c71",
+    "module_member_sha256": "88961fb6304a879694603d102e638d426c6754c42693028703cd246e55224505",
+    "bundled_manager_members": 53,
+    "manager_only_training_report_in_archive": false,
+    "result": "Publisher signature and artifact verified with staged Manager trust. Organizer navigation and its entry methods deny Generate and Training.",
+    "boundary": "Static readback of the retained public archive. No extraction, install, application or package execution.",
+    "local_evidence": ".tmp/manager-parity-picker-followups-pwoh9ot0/organizer-host-boundary.json",
+    "evidence_sha256": "03624b840678edfd1fffc68c58de27520fde82ab08369102cf37711be78f27e9",
+    "scope_note": "The initial broad assumption that no Manager files were bundled was disproved. The archived Organizer entry explicitly refuses both workspaces, and the Manager-only Krea report is absent."
+  },
+  "training_report_settled_close": {
+    "patch": "docs/patches/SUITE-MANAGER-TRAINING-SETTLED-CLOSE.patch",
+    "patch_sha256": "01e29bf967d2929c936c1c6f3cb9f520f4ff4251ae8a1630555ba575f48b19fd",
+    "before_sha256": "c5c31442d064d3f2b89881315facbbe71e0a7955eea022b5cb4f09c0860b57c7",
+    "after_sha256": "cd289efda46e29c0105b1e75d679bf0359c7c066048f9d74754ef04408e5c939",
+    "verification": "Offscreen Return and window Close both reproduced the timer and executor remaining active for publication after worker drain on the parent. The overlay closed the worker owner and stopped the timer in both cases. A third case kept the report open while a delayed worker drained after cancellation.",
+    "boundary": "Manager-only source overlay, simulated worker. No installed package, trainer execution, or measurement change.",
+    "integrated_stage": {
+      "stage": ".tmp/manager-parity-training-close-cavj_zpa/stage",
+      "stage_sha256": "836bb4ebd5e9697026e9a1b6ee8e4a19b1956eae4ad49966f0900f123ed81966",
+      "parent_stage_sha256": "de919110330e6e43eee97426fb4af8bcdc3be9534cbbc0674d4c2d42f38e943b",
+      "source_rows": 809,
+      "inventory_sha256": "be3236de4464c0bb9f5e70b526a98ec7dbf4e16ed321edc07c81d77489d367df",
+      "subset_sha256": "39c1cafecec432feb63ad641683193e6654e9392f966f2b5384c5f88340bc5c9",
+      "changed_path": "suite_core/manager/krea_training_review.py",
+      "before_sha256": "c5c31442d064d3f2b89881315facbbe71e0a7955eea022b5cb4f09c0860b57c7",
+      "after_sha256": "cd289efda46e29c0105b1e75d679bf0359c7c066048f9d74754ef04408e5c939",
+      "owner": "SUITE-10B",
+      "source_patch_commit": "84c006ed",
+      "public_inventory": ".tmp/manager-parity-training-close-cavj_zpa/public-source.json",
+      "source_manifest": ".tmp/manager-parity-training-close-cavj_zpa/subset.json",
+      "verification": "Stock source validation passed all 809 rows. Only the Manager Training dialog changed. An offscreen Applications run selected a generated SDXL package through an intercepted picker, verified the fingerprint and manual-handoff warning, and returned with the timer and worker settled. Manager Close passed and all package hashes matched.",
+      "boundary": "Source-only successor. The isolated measurement request remains pinned to 9b187029. No trainer, native activation, package or release.",
+      "public_offer_pin_readback": {
+        "url": "https://api.github.com/repos/DigitalSteel/CollectiGen/releases?per_page=50&page=1",
+        "listing_sha256": "4917616366af9b7a6a2684308fd92d56442ae4955ab3ef014a66c8f2aabf9e96",
+        "listing_rows": 26,
+        "results": {
+          "collectigen.media-organizer": {
+            "tag": "collectigen.media-organizer/v0.4.23-alpha.1",
+            "release_id": 434057072,
+            "exact_pinned_assets": 3
+          },
+          "collectigen.tag-encyclopedia": {
+            "tag": "collectigen.tag-encyclopedia/v0.3.1-alpha.1",
+            "release_id": 416182097,
+            "exact_pinned_assets": 3
+          },
+          "TagDatabase": {
+            "tag": "TagDatabase/v0.2.1-alpha.1",
+            "release_id": 412865338,
+            "exact_pinned_assets": 3
+          },
+          "collectigen.suite-manager": {
+            "tag": "collectigen.suite-manager/v0.5.1-alpha.1",
+            "release_id": 416550398,
+            "signed_update_metadata_available": false
+          }
+        },
+        "boundary": "GitHub listing metadata only. No download, Reader execution, native install or rollback.",
+        "local_evidence": ".tmp/manager-parity-training-close-cavj_zpa/public-offer-pin-readback.json",
+        "evidence_sha256": "85858f5c78f9c467c04351fdaceb0d3f579b252a9ecb471fff2fdb4c933eaf9e"
+      }
+    }
+  },
+  "video_draft_picker_close_guidance": {
+    "patch": "docs/patches/SUITE-MANAGER-VIDEO-PICKER-CLOSE.patch",
+    "patch_sha256": "7b4312145d395e998fa5c4572b9702c6908d160a0e779f1e57058b5a134fd18c",
+    "before_sha256": "5453345cedeb6957defd6ef81dcc2f247b5d3c169577075e70cafc468dd30357",
+    "after_sha256": "1565e5d884d9ef0fd3788ef3872a1ff047a4e152274dc10b13af5ba8494a0605",
+    "verification": "Offscreen 1920x1080 Applications opened the picker with and without an existing Video workspace. Close held with the specific status message, cancelling cleared that message and preserved the existing workspace, and explicit Manager Close completed.",
+    "boundary": "Manager-only source overlay, simulated ready entry and intercepted file picker. No decoder, runtime, or signed package executed."
+  },
+  "organizer_retry_save_diagnostic": {
+    "patch": "docs/patches/SUITE-MANAGER-ORGANIZER-SAVE-DIAGNOSTIC.patch",
+    "patch_sha256": "a43ad555ed25d17e46eb08379e24acc06cec2f8a103ee8e77f0440a77692ab4d",
+    "test": "docs/patches/SUITE-MANAGER-ORGANIZER-SAVE-DIAGNOSTIC-test.py",
+    "test_sha256": "0937e81926a36540e53082ed5adc414fde5611670d27cafc1bb783fb6b9be6af",
+    "before_sha256": "3c218c3d63db0009f7694e2c0118db19b62b89510fa8a32b8f06268b87b40454",
+    "after_sha256": "14406e9f1002140eb31c8e935ee3f448f8f6c61acb9fb64159b5d8edd5d32c5b",
+    "verification": "Two offscreen cases passed. Connection save failure preserves the diagnostic in Details, Retry Save commits the original selection without repeating acquisition, and successful setup replaces the diagnostic with Organizer guidance. The first run failed before publication with mixed fixture imports. Preloading the staged installation service resolved the harness issue.",
+    "junit_sha256": "9a56f52db54ab35bba76d595360b0ad03e8233dac8d5dbb006c31b7e6d500028",
+    "boundary": "Manager-only source overlay with inert fixture. No install on the live system or package publication."
+  },
+  "install_and_video_integrated_stage": {
+    "stage": ".tmp/manager-parity-install-video-ovkbwxqz/stage",
+    "stage_sha256": "51859429c33b4ffc0f21135c6dce041c8740e14de1d6a6cb0774beeb15166eb0",
+    "parent_stage_sha256": "836bb4ebd5e9697026e9a1b6ee8e4a19b1956eae4ad49966f0900f123ed81966",
+    "source_rows": 809,
+    "inventory_sha256": "622367b765fa2241fac584e7b97223c6a63bde01f3086a5b478757b4a1800892",
+    "subset_sha256": "4bebd4597b46c7348f15f033a05e5f539ca56cfc5ce671fad8a5dd91e159deb6",
+    "changes": {
+      "suite_core/manager/window.py": {
+        "before_sha256": "5453345cedeb6957defd6ef81dcc2f247b5d3c169577075e70cafc468dd30357",
+        "after_sha256": "1565e5d884d9ef0fd3788ef3872a1ff047a4e152274dc10b13af5ba8494a0605"
+      },
+      "suite_core/manager/organizer_acquisition_ui.py": {
+        "before_sha256": "3c218c3d63db0009f7694e2c0118db19b62b89510fa8a32b8f06268b87b40454",
+        "after_sha256": "14406e9f1002140eb31c8e935ee3f448f8f6c61acb9fb64159b5d8edd5d32c5b"
+      }
+    },
+    "owner": "SUITE-10B",
+    "source_patch_commits": [
+      "5a5050a8",
+      "23e150c4"
+    ],
+    "public_inventory": ".tmp/manager-parity-install-video-ovkbwxqz/public-source.json",
+    "source_manifest": ".tmp/manager-parity-install-video-ovkbwxqz/subset.json",
+    "verification": {
+      "source": "Stock validator accepted all 809 rows; exactly two Manager modules changed.",
+      "organizer": "Both offscreen install and connection-only Retry Save checks passed with inert fixtures.",
+      "organizer_junit_sha256": "c5e42bc3a916b4436af391604723af1222e87a129c7a446ac0d82354fd18a97c",
+      "pickers": "One exact staged offscreen Manager window verified new and existing Video chooser Close holds and then Training chooser Close with intercepted pickers. Existing Video workspace was retained; explicit Close passed."
+    },
+    "boundary": "Proposed source only. Measurement remains pinned to 9b187029. No native install, signed update, or rollback."
+  },
+  "organizer_open_requires_fresh_status": {
+    "patch": "docs/patches/SUITE-MANAGER-ORGANIZER-STALE-OPEN.patch",
+    "patch_sha256": "8385f1ca9ddb4472fefcfec4294c6381c17d50e7745d17c531da25742c6ed772",
+    "test": "docs/patches/SUITE-MANAGER-ORGANIZER-STALE-OPEN-test.py",
+    "test_sha256": "93ea888a6f473feeef21bb844d17191342acfc2af1ce247046ebf5fe8b79e5c7",
+    "before_sha256": "14406e9f1002140eb31c8e935ee3f448f8f6c61acb9fb64159b5d8edd5d32c5b",
+    "after_sha256": "0fad45988f3997fae5180e40adadf44c589abd17fb2f564c8623b5bbfbfd5b46",
+    "verification": "Offscreen test with inert package and synthetic launch/health authority. A failed check on a healthy selection disabled Open Organizer and exposed Check app status even with Details closed. Successful recheck re-enabled Open. No process launched.",
+    "junit_sha256": "f5082627560800f4ffadf4170879cd3a6148e44bd050fd38c0f3d9688c375bca",
+    "boundary": "Manager-only source overlay. Native launch, package admission and delivery remain separate.",
+    "integrated_stage": {
+      "stage": ".tmp/manager-parity-organizer-open-wuib9q_i/stage",
+      "stage_sha256": "6d449e0fb8533bd6bbe4c0227acb3ce9c7d2ebb07f824b38b4b9b337e15a8386",
+      "parent_stage_sha256": "51859429c33b4ffc0f21135c6dce041c8740e14de1d6a6cb0774beeb15166eb0",
+      "source_rows": 809,
+      "inventory_sha256": "a5d0184eb345c3703e05e5ef1d3c8aeddd227b67b4bff47982fe029e3d592ae1",
+      "subset_sha256": "4314acbf5ee986cbfc9193afd3fd71bc5aabae6d68b4ed18665a74accc93f7c2",
+      "changed_path": "suite_core/manager/organizer_acquisition_ui.py",
+      "before_sha256": "14406e9f1002140eb31c8e935ee3f448f8f6c61acb9fb64159b5d8edd5d32c5b",
+      "after_sha256": "0fad45988f3997fae5180e40adadf44c589abd17fb2f564c8623b5bbfbfd5b46",
+      "owner": "SUITE-10B",
+      "source_patch_commit": "e6b688d8",
+      "public_inventory": ".tmp/manager-parity-organizer-open-wuib9q_i/public-source.json",
+      "source_manifest": ".tmp/manager-parity-organizer-open-wuib9q_i/subset.json",
+      "verification": "Stock source validation accepted all 809 rows with one Organizer UI replacement. Two offscreen checks passed on the same stage: fresh-status refusal and retry, plus retained connection diagnostic and connection-only Retry Save. Inert package and synthetic launch/health authority.",
+      "junit_sha256": "12bba41b96a8be3ce0a611edcdd761146c28fb05d818ff2a9be65293b267582e",
+      "boundary": "Proposed source successor. The earlier 9b187029 measurement approval request remains exact. Native launch, signed build and rollback remain open."
+    }
+  },
+  "video_deferred_picker_close": {
+    "patch": "docs/patches/SUITE-MANAGER-VIDEO-DEFERRED-PICKER.patch",
+    "patch_sha256": "48c12feb497b07318f1dfe05f93560d304b854051298e57a773657da4f232fd3",
+    "changes": {
+      "qt_app/video_generation_dialog.py": {
+        "before_sha256": "24f91997dcab8e523026405cfaa32ce6ae128208d020034384e47a967d0b0283",
+        "after_sha256": "22b993732b845c9dfb2d4bd4236c4689dfa5297338125abd4ef1351d1608e1e6"
+      },
+      "suite_core/manager/window.py": {
+        "before_sha256": "1565e5d884d9ef0fd3788ef3872a1ff047a4e152274dc10b13af5ba8494a0605",
+        "after_sha256": "94b7149a1e6b8a44271890f445a65e124ad8be6b4a57a0500fc6926e14929f0b"
+      }
+    },
+    "verification": "Offscreen Applications used the real Video dialog and intercepted its deferred save continuation. The resumed picker held Manager Close with a clear notice, refused a second picker, cleared the notice on cancel, retained the original workspace, and allowed explicit Close.",
+    "boundary": "Source overlay. Deferred save completion and picker were simulated. No video runtime or package built.",
+    "integrated_stage": {
+      "stage": ".tmp/manager-parity-deferred-video-rhay82oi/stage",
+      "stage_sha256": "dd499ad5da311006f893ba0c77819cae4c13f745347abf3d1c1c54ffad23792d",
+      "parent_stage_sha256": "6d449e0fb8533bd6bbe4c0227acb3ce9c7d2ebb07f824b38b4b9b337e15a8386",
+      "source_rows": 809,
+      "public_inventory": ".tmp/manager-parity-deferred-video-rhay82oi/public-source.json",
+      "source_manifest": ".tmp/manager-parity-deferred-video-rhay82oi/subset.json",
+      "inventory_sha256": "f8a0535c93ff5dcd4bf35ca945917fe55a0b46e0dafd386268b7c5263975e111",
+      "subset_sha256": "c3dbc8f848c299dd74f3916b05e234570815edc79ee06846ba492e670ac35686",
+      "changed_paths": [
+        "qt_app/video_generation_dialog.py",
+        "suite_core/manager/window.py"
+      ],
+      "owner": "SUITE-10B",
+      "source_patch_commit": "25f4ea61",
+      "verification": "Stock validation accepted all 809 rows and only the Video dialog and Manager window changed. The staged replacements also passed an offscreen Applications replay through a real asynchronous draft save and reopen-picker cancellation. Save choice and picker responses were intercepted.",
+      "saved_draft_sha256": "c0da0183671c8c35928ada065ba033c36bcd5f1f48297ab75e88dfe4ab5617a5",
+      "local_run": ".tmp/manager-video-deferred-picker/real-save-48wsbwub",
+      "boundary": "Source-only successor. No runtime or package execution. Pending isolated measurement still targets 9b187029."
+    }
+  },
+  "image_resume_selected_draft_digest": {
+    "patch": "docs/patches/SUITE-MANAGER-IMAGE-RESUME-DIGEST.patch",
+    "patch_sha256": "6f703beeca93998a73bb111f84c5517cabe2cbc3f0edfb9dde23c85cf91a6cd8",
+    "test": "docs/patches/SUITE-MANAGER-IMAGE-RESUME-DIGEST-test.py",
+    "test_sha256": "fa19208e851055805f6c63056bf1a1c77d26379cd554199eab578e2a33f82f23",
+    "before_sha256": "c6ebcc60198d365b7435e21effe36d7202d0d6c5dd12db4b54a49103ae1cdc71",
+    "after_sha256": "25b813e5d5287c406fca0b91b2f8c245792eccb2c473b7a12ee3ce86a41aadd6",
+    "verification": "Offscreen regression used a synthetic saved draft and the stock loader. Changed bytes refused without modifying the active plan or source file, and a fresh selection prepared the exact file.",
+    "junit_sha256": "aa5f1901e5a0de3ebe0c0b954f8ecfa850f570aa6cedaa9772d2e56aad885a52",
+    "boundary": "Source overlay with simulated browser return and job runner. No generator or installed Manager package ran.",
+    "integrated_stage": {
+      "stage": ".tmp/manager-parity-image-resume-k56q654t/stage",
+      "stage_sha256": "995dd6a476b9595c6ce6c403c21e060692db074593f6d2c303546d5483793366",
+      "parent_stage_sha256": "dd499ad5da311006f893ba0c77819cae4c13f745347abf3d1c1c54ffad23792d",
+      "source_rows": 809,
+      "public_inventory": ".tmp/manager-parity-image-resume-k56q654t/public-source.json",
+      "source_manifest": ".tmp/manager-parity-image-resume-k56q654t/subset.json",
+      "inventory_sha256": "0f801c94646b503a11af4c9361e317b06ef2c28e56494100098a6cb595b0f1a0",
+      "subset_sha256": "6fc21e295c21f53b9be85f2cb878e23baf1c1c7ea1326e8963b2b09214eab3cf",
+      "changed_path": "qt_app/generation_dialog.py",
+      "owner": "SUITE-10B",
+      "source_patch_commit": "b94ae8d1",
+      "verification": "Stock validation accepted all 809 rows with one Generate dialog replacement. Three offscreen tests passed on the exact stage, covering draft byte mismatch, stale saved setup refusal and fresh selection. Browser and job runner responses were simulated.",
+      "junit_sha256": "35382aca67aeaf7e4046d81ea93d5a64f8e0c33bffb3a7b96367043271eaa1f4",
+      "boundary": "Proposed source successor. The pending isolated build measurement still targets 9b187029. No runtime, signing or rollback qualification.",
+      "bound_training_handoff": {
+        "stage_sha256": "995dd6a476b9595c6ce6c403c21e060692db074593f6d2c303546d5483793366",
+        "schema": 2,
+        "package_fingerprint": "08179e9d4a6634cdb04f466a64e9afba53823d25604f814013fefaa60dd5a11c",
+        "collection_version_id": "036624b3dd091ed9815487f70b853d4e016b9cf0b7fdbd7816c83e10323a9bca",
+        "candidate_plan_fingerprint": "53dd11fd53f26395aeb2ddae54ad77789474a850c4ec87ff14662632f5d41346",
+        "package_files_unchanged": 8,
+        "collection_renamed_after_export": true,
+        "trainer_readiness_verified": false,
+        "sandbox": ".tmp/manager-parity-image-resume-k56q654t/bound-training-review-f8u10fz2",
+        "local_evidence": ".tmp/manager-parity-image-resume-k56q654t/bound-training-handoff.json",
+        "evidence_sha256": "3d08c92fada784a1a0e10c131d04d896fcd93cb0e07b949149a871953b22f37f",
+        "scope": "Canonical collection exporter to read-only Manager Applications report, using generated inputs and an intercepted folder picker. Exact package, collection and plan identities matched after renaming the collection. Return and Close settled. No trainer, native host or signed release run."
+      }
+    }
+  },
+  "unsigned_manager_listing_integrated_stage": {
+    "stage": ".tmp/manager-parity-unsigned-listing-9kyw1xbf/stage",
+    "stage_sha256": "96864522b58d5377579345aaeb35e6f8caad0530db5706ba7aa7190a7f3af63f",
+    "parent_stage_sha256": "995dd6a476b9595c6ce6c403c21e060692db074593f6d2c303546d5483793366",
+    "source_rows": 809,
+    "public_inventory": ".tmp/manager-parity-unsigned-listing-9kyw1xbf/public-source.json",
+    "source_manifest": ".tmp/manager-parity-unsigned-listing-9kyw1xbf/subset.json",
+    "inventory_sha256": "3f64003337225fbd770d34a85764c3db6f553e760431f56d48863297482bbe83",
+    "subset_sha256": "b34f6e9b643a9baf52681b31614937c25ae5d25e676ebf2b3e0f428a4d0487f6",
+    "changed_path": "suite_core/manager/update_review_ui.py",
+    "changed_file_sha256": "23e9a3c2b1424548e9cb87869ea9d4c918efa0d3c5b4e033561d8d0b9ddb49e8",
+    "owner": "SUITE-10B",
+    "source_patch_commit": "92147a61",
+    "verification": "Stock validation accepted 808 allowlisted sources and the generated entry. Only the Manager update panel changed. Its visible Check and Close passed the synthetic unsigned listing case with no package request, Stage or Apply.",
+    "boundary": "Source-only successor. The measurement hold still targets 9b187029. Signed delivery and authenticated rollback remain open."
+  },
+  "krea_collection_identity_integrated_stage": {
+    "stage": ".tmp/manager-parity-krea-collection-s1navzx0/stage",
+    "stage_sha256": "e0f4859f334d96772487461fa760a62dc191d1b037e10a52afdcbffcd9ee645b",
+    "parent_stage_sha256": "96864522b58d5377579345aaeb35e6f8caad0530db5706ba7aa7190a7f3af63f",
+    "source_rows": 809,
+    "public_inventory": ".tmp/manager-parity-krea-collection-s1navzx0/public-source.json",
+    "source_manifest": ".tmp/manager-parity-krea-collection-s1navzx0/subset.json",
+    "inventory_sha256": "7034948f155dedd0b892ad32099f3b7db7a95fff61100b25046ccb44c8ac266c",
+    "subset_sha256": "378d37fdaaf8abc66ddd3bce11eec078c31d49144811c3e79d60532d4f12de2a",
+    "changed_path": "suite_core/manager/krea_training_review.py",
+    "patch": "docs/patches/SUITE-MANAGER-KREA-COLLECTION-IDENTITY.patch",
+    "patch_sha256": "21408372f4c5cddb394efb708166de5565e403f225f2ce5f13badd1ea164ad0d",
+    "test": "docs/patches/SUITE-MANAGER-KREA-COLLECTION-IDENTITY-test.py",
+    "test_sha256": "8914cc13e1515aa067d784d10036786243b929d3533358a2089c74b0689a37bc",
+    "before_lf_sha256": "4022c40e2a22cd3d23d3d10190ac0f0fd34793548855f1be77a31bf44b365c4d",
+    "after_lf_sha256": "8a7c09fa54af96b75a28d2cbb44bbeab2264ed3c5d36ce13f9f098ecc2570814",
+    "verification": "Stock stage validation accepted exactly one changed source. Two offscreen dialog tests verified full collection and plan identities on the collection-bound Krea report, absent on an older unbound report, with existing base, companion, read-only dataset and caption bounds intact.",
+    "boundary": "Synthetic dialog fixture. No training execution, native host, signed package or rollback qualification. Organizer keeps its existing Training restriction."
+  },
+  "krea_canonical_collection_handoff": {
+    "stage_sha256": "e0f4859f334d96772487461fa760a62dc191d1b037e10a52afdcbffcd9ee645b",
+    "test": "docs/patches/SUITE-MANAGER-KREA-COLLECTION-HANDOFF-test.py",
+    "test_sha256": "10255b46941ca28fdd83d3d66bdd4b76ba00392b684fd9bc775d25535262f3d0",
+    "verification": "Canonical collection exporter published a schema-2 Krea LoRA package from two generated images. The real Manager report verified the synthetic registered base and displayed the exact package, collection and candidate plan identities even after the collection was renamed. Readiness remained unverified, SDXL Verify was hidden, Return closed the report and every exported file matched its original bytes.",
+    "boundary": "Offscreen read-only dialog with real package and compatibility services. One focused test passed. Manager normal entry and native execution were outside this check. Organizer Training restriction, signed delivery and rollback gates still apply."
+  },
+  "krea_collection_visible_manager_handoff": {
+    "stage_sha256": "e0f4859f334d96772487461fa760a62dc191d1b037e10a52afdcbffcd9ee645b",
+    "test": "docs/patches/SUITE-MANAGER-KREA-COLLECTION-HANDOFF-test.py",
+    "test_sha256": "30a087eccac4ec18c9a792ebf40ea9ec6d5f73a1000524eb7fef6c0125991e9c",
+    "captures": {
+      "applications.png": {
+        "path": ".tmp/manager-parity-krea-collection-s1navzx0/visible-krea-entry/test_collection_export_to_read0/captures/applications.png",
+        "sha256": "a85bdac691f2ef283de83147a6e78bb3010d1814f5cfcbc190e59734aede896b",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "invalid-report.png": {
+        "path": ".tmp/manager-parity-krea-collection-s1navzx0/visible-krea-entry/test_collection_export_to_read0/captures/invalid-report.png",
+        "sha256": "b99ff83da13acc8f1978969b8a63c4810be39348364918c2d33cbaf8afad45fe",
+        "size": [
+          850,
+          630
+        ]
+      },
+      "valid-report.png": {
+        "path": ".tmp/manager-parity-krea-collection-s1navzx0/visible-krea-entry/test_collection_export_to_read0/captures/valid-report.png",
+        "sha256": "3bbe9b67c6449a367b831c0dda6a9e2d722858322722107c8b276cb442f0c22b",
+        "size": [
+          850,
+          630
+        ]
+      }
+    },
+    "verification": "One offscreen test passed on the exact Manager source stage. Applications review cancelled cleanly with no report, returned from an invalid folder with report tabs disabled, and accepted a fresh canonical Krea collection package. The exact collection and plan identities were visible, all package bytes matched, and both Return and Manager Close settled.",
+    "visual_review": "The report places the read-only boundary and base/readiness outcome before the technical identities. The failed state leaves one obvious return action and no usable report tabs. The verified report keeps technical details scrollable and Return visible.",
+    "boundary": "Actual source Applications window with an explicit generated registry and intercepted picker. Installed startup, training execution, signed delivery and authenticated rollback remain separate. Organizer source was outside scope."
+  },
+  "generate_selected_setup_import_details_stage": {
+    "stage": ".tmp/manager-parity-import-details-pjkwoi4y/stage",
+    "stage_sha256": "3e0a39641fe8be288c3cecf70c48fa08aed57a6ba5efbbbd4233961f38e018b5",
+    "parent_stage_sha256": "e0f4859f334d96772487461fa760a62dc191d1b037e10a52afdcbffcd9ee645b",
+    "source_rows": 809,
+    "public_inventory": ".tmp/manager-parity-import-details-pjkwoi4y/public-source.json",
+    "source_manifest": ".tmp/manager-parity-import-details-pjkwoi4y/subset.json",
+    "inventory_sha256": "8495d01d444a64eda9c5d5ab87fbe87e4bf5429c0191d9f118d8dd155a4d599c",
+    "subset_sha256": "5e36c2caee214ead5a8cfa755188e99dd949181677fb1193949e7a81ddc72a1f",
+    "source_commit": "0254a9a6",
+    "changed_files": {
+      "core/generation_saved_work.py": {
+        "before_sha256": "b50cd085ea7e318030be710d224f45bdbbbd46f7f678d51092020c0f1788fb41",
+        "after_sha256": "e7729240d7d7df54e5673c8d31070eca923e972f3b89a80ecbf6ebab043c6e8a"
+      },
+      "qt_app/generation_saved_work_dialog.py": {
+        "before_sha256": "9d3ed01c217acf9c8f12bd254c68cf61125fdf5d2622731de4a5bde76fb8a963",
+        "after_sha256": "eb1b281f44c07f8c3ed69c3e7274648f19211598e89c89265087a0f9c87738d3"
+      }
+    },
+    "regression_sha256": "3c767a42cb6bc6e34f67e691e01dd266934d982f793a65b6db8a02bee14969e7",
+    "verification": "Stock source validation accepted 808 allowlisted files and the generated entry. The exact two-file patch applied to the retained Manager stage. One targeted regression passed against the staged imports, covering stale refusal and fresh selection. The shared checkout run at the source commit passed 94 saved-work and UI guidance tests.",
+    "visible_browser_check": {
+      "test": "docs/patches/SUITE-MANAGER-SETUP-IMPORT-DETAILS-test.py",
+      "test_sha256": "11aa55d14deab70e80d5c6d41250e70d1cc17cdadfd1165160e41bfc10531bc7",
+      "result": "One offscreen test passed using the exact staged browser and real saved-work service. The visible Review Import Details action refused a consistent replacement of both setup and receipt without opening a details dialog. Refresh and explicit selection then showed the new preset source. Both saved files remained unchanged by review, and Close settled.",
+      "boundary": "Source dialog check with generated setups and evidence. No installed Manager or generator ran."
+    },
+    "boundary": "Source-only integration. Installed Manager, signed delivery and authenticated rollback remain open. Existing measurement still targets 9b187029."
+  },
+  "manager_component_export_source_replay": {
+    "source_stage_sha256": "3e0a39641fe8be288c3cecf70c48fa08aed57a6ba5efbbbd4233961f38e018b5",
+    "replayed_stage_sha256": "c01bc21a55864ea9250b2c01a3a599da1e3a2a11640bc8153bb44ac945c9def0",
+    "inventory_sha256": "8495d01d444a64eda9c5d5ab87fbe87e4bf5429c0191d9f118d8dd155a4d599c",
+    "subset_sha256": "5e36c2caee214ead5a8cfa755188e99dd949181677fb1193949e7a81ddc72a1f",
+    "application_sources": 808,
+    "generated_wrapper_identical": true,
+    "root_package_pin_bound": false,
+    "stage": ".tmp/manager-reviewed-source-replay-pveiij0_/replay/stage",
+    "historical_rows": [
+      {
+        "path": "core/catalog_admission.py",
+        "current_sha256": "18da458a79a2ec5c7b7373b0d01eb0067a2c33e64ce61717b135b65ecc0b3ef4",
+        "historical_join_sha256": "18da458a79a2ec5c7b7373b0d01eb0067a2c33e64ce61717b135b65ecc0b3ef4",
+        "disposition": "same"
+      },
+      {
+        "path": "core/component_release_identity.py",
+        "current_sha256": "20d4730db277ed2629391dcf64ee84ee4707151112f60608e4f24490e8b05b96",
+        "historical_join_sha256": "20d4730db277ed2629391dcf64ee84ee4707151112f60608e4f24490e8b05b96",
+        "disposition": "same"
+      },
+      {
+        "path": "core/dependencies.py",
+        "current_sha256": "c89575bef905f6c7e219629038f0efcb2475489fc9ed4e31eff28b96d8b585f4",
+        "historical_join_sha256": "c89575bef905f6c7e219629038f0efcb2475489fc9ed4e31eff28b96d8b585f4",
+        "disposition": "same"
+      },
+      {
+        "path": "core/knowledge_pack.py",
+        "current_sha256": "4f8795f9aac7787afd1b11aea5e74cd1ecbaed2c0f6e0f1cdbde77f59deb2df3",
+        "historical_join_sha256": "4f8795f9aac7787afd1b11aea5e74cd1ecbaed2c0f6e0f1cdbde77f59deb2df3",
+        "disposition": "same"
+      },
+      {
+        "path": "core/manager_launch_owner.py",
+        "current_sha256": "ea68d64cebb4288723d65596bac2fddf50f23078a756f38cb27d0301ee6d7286",
+        "historical_join_sha256": "ea68d64cebb4288723d65596bac2fddf50f23078a756f38cb27d0301ee6d7286",
+        "disposition": "same"
+      },
+      {
+        "path": "core/tag_catalog_connection.py",
+        "current_sha256": "f3bef662f245d5cde09d9f4e569942336e564ca545da2cbe4b03ca237deab1f4",
+        "historical_join_sha256": "f3bef662f245d5cde09d9f4e569942336e564ca545da2cbe4b03ca237deab1f4",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/encyclopedia/RELEASE_PRESENTATION.json",
+        "current_sha256": "ec9d6f5eb392204a84414acd5d531f9d1018e2658fb99b2a0b1ea42eddeab5ec",
+        "historical_join_sha256": "ec9d6f5eb392204a84414acd5d531f9d1018e2658fb99b2a0b1ea42eddeab5ec",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/encyclopedia/__main__.py",
+        "current_sha256": "bb51f62336fb30ea5e2a54d2ea5eed1629a24ba1b807f2e3030c209d30c9fc72",
+        "historical_join_sha256": "bb51f62336fb30ea5e2a54d2ea5eed1629a24ba1b807f2e3030c209d30c9fc72",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/encyclopedia/browser.py",
+        "current_sha256": "21e3f60f172af22b33d1578a4240e51ba66254c157333783d6075e83fadb171a",
+        "historical_join_sha256": "21e3f60f172af22b33d1578a4240e51ba66254c157333783d6075e83fadb171a",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/encyclopedia/catalog_ui.py",
+        "current_sha256": "cf7f53a3189cb666c9e98e6499795be799b54e2b63c36904abc46983bd5296a8",
+        "historical_join_sha256": "cf7f53a3189cb666c9e98e6499795be799b54e2b63c36904abc46983bd5296a8",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/encyclopedia/root_recovery_ui.py",
+        "current_sha256": "aa3146ca98abe126528d7fe327af1d3d1a67628dfdea5926a3df1b6d88598151",
+        "historical_join_sha256": "aa3146ca98abe126528d7fe327af1d3d1a67628dfdea5926a3df1b6d88598151",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/knowledge/native_tag_catalog_host.py",
+        "current_sha256": "ce228e586e73d4044c72ef1aa59afb3e65b897e7e0e4a78f7c49cc4e5832374f",
+        "historical_join_sha256": "ce228e586e73d4044c72ef1aa59afb3e65b897e7e0e4a78f7c49cc4e5832374f",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/manager/MODULE_MANIFEST.json",
+        "current_sha256": "40efbad763a4d78a5aaa8219045eca806c3d17c630ad82690a07321c94946bdf",
+        "historical_join_sha256": "40efbad763a4d78a5aaa8219045eca806c3d17c630ad82690a07321c94946bdf",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/manager/README.md",
+        "current_sha256": "c1e2868bced18b4b10646f0e55c707bbaafb036459cf22324149cdbb739c681f",
+        "historical_join_sha256": "c1e2868bced18b4b10646f0e55c707bbaafb036459cf22324149cdbb739c681f",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/manager/RELEASE_HISTORY.json",
+        "current_sha256": "b7982f9825aeec4b618ae49a68d0186af51d555412fc946634c51ce57dba2ed5",
+        "historical_join_sha256": "b7982f9825aeec4b618ae49a68d0186af51d555412fc946634c51ce57dba2ed5",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/manager/RELEASE_PRESENTATION.json",
+        "current_sha256": "7c9018a5763fb5b4c7231b62583d292034f09011d0b19b98b6feccbfa3aae2d2",
+        "historical_join_sha256": "7c9018a5763fb5b4c7231b62583d292034f09011d0b19b98b6feccbfa3aae2d2",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/manager/WHATS_NEW.md",
+        "current_sha256": "9c9291225cb445bfaa9da06b2ac0b00c49c585a600dd2042bceae0f7a59960b0",
+        "historical_join_sha256": "9c9291225cb445bfaa9da06b2ac0b00c49c585a600dd2042bceae0f7a59960b0",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/manager/bootstrap_entry.py",
+        "current_sha256": "2356912d476d420df584224bdb75128c99bef70622553c1bccd5ac8534614af0",
+        "historical_join_sha256": "d9e216082c42d490124fa316f2400b6a88694200eacc8911818fd984095fa42b",
+        "disposition": "changed"
+      },
+      {
+        "path": "suite_core/manager/database_presentation.py",
+        "current_sha256": "28a879948d2e577814cc9c99f14db6047b79ce743ae601ce18e8fb5ec9c893ac",
+        "historical_join_sha256": "28a879948d2e577814cc9c99f14db6047b79ce743ae601ce18e8fb5ec9c893ac",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/manager/encyclopedia_acquisition_binding.py",
+        "current_sha256": "5684849620e89929d46626ee3aed9a8ff706204e952804718de309af610d5f3e",
+        "historical_join_sha256": "5684849620e89929d46626ee3aed9a8ff706204e952804718de309af610d5f3e",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/manager/encyclopedia_acquisition_ui.py",
+        "current_sha256": "e36980ab4086b0e23603a03c6ffb22c9047561db1af897abcdab91f5a31106d2",
+        "historical_join_sha256": "b679740423772326ffc08cb89f2d32097bac7cb9d4814d74b42e6dc37466c3b6",
+        "disposition": "changed"
+      },
+      {
+        "path": "suite_core/manager/launcher_main.py",
+        "current_sha256": "33adf7ee200a23dd52062074697fc2a5a62c5ef611572c38308dada16d9b13e5",
+        "historical_join_sha256": "33adf7ee200a23dd52062074697fc2a5a62c5ef611572c38308dada16d9b13e5",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/manager/tag_database_controller.py",
+        "current_sha256": "1dd8f533b6df573cb4240be254f395e7fafcdb14b91a181f7bbf6115b8d99087",
+        "historical_join_sha256": "b48f22136629495d44289408fd8b3758d90992024a79a3eaec9c03892ea1185e",
+        "disposition": "changed"
+      },
+      {
+        "path": "suite_core/manager/tag_database_ui.py",
+        "current_sha256": "53a748ae5e87c162ef380a68f9e9ff6ecacaa1a43427c54292eb57f92ce877f4",
+        "historical_join_sha256": "53a748ae5e87c162ef380a68f9e9ff6ecacaa1a43427c54292eb57f92ce877f4",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/manager/window.py",
+        "current_sha256": "94b7149a1e6b8a44271890f445a65e124ad8be6b4a57a0500fc6926e14929f0b",
+        "historical_join_sha256": "be1616b67bd2014ead174a06bb0fda901ee23337f0d398aac0ed8087220483e0",
+        "disposition": "changed"
+      },
+      {
+        "path": "suite_core/media_organizer/RELEASE_PRESENTATION.json",
+        "current_sha256": "a2fe7e492e35fbb5f255a4b80aec6a102516f4dbc79a18e0938275e9abd87781",
+        "historical_join_sha256": "a2fe7e492e35fbb5f255a4b80aec6a102516f4dbc79a18e0938275e9abd87781",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/media_organizer/version.py",
+        "current_sha256": "a598be5c74f4e62982324f428e47c24039d132892d9387500e0491f166a62974",
+        "historical_join_sha256": "a598be5c74f4e62982324f428e47c24039d132892d9387500e0491f166a62974",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/manager/organizer_acquisition_binding.py",
+        "current_sha256": "504396165a71ef920e1ec487bc0fcb89213cb6348b16cf998b7efac4d19e7bb3",
+        "historical_join_sha256": "504396165a71ef920e1ec487bc0fcb89213cb6348b16cf998b7efac4d19e7bb3",
+        "disposition": "same"
+      },
+      {
+        "path": "suite_core/manager/organizer_acquisition_ui.py",
+        "current_sha256": "0fad45988f3997fae5180e40adadf44c589abd17fb2f564c8623b5bbfbfd5b46",
+        "historical_join_sha256": "4fed470ac476478f3199641968fabc4f03612da7cf0e6f3346ceeb0cf84fa5b6",
+        "disposition": "changed"
+      }
+    ],
+    "local_evidence": ".tmp/manager-reviewed-source-replay-pveiij0_/identity.json",
+    "local_evidence_sha256": "a4a43bde432d23992b4c063b43174ee6850a8ef40af1bf307544a82776778a5c",
+    "reviewed_stager_sha256": "633a3419f3ffdf3d30d211a36c948c7aca1c880bed5f693addc5b8e27278146a",
+    "boundary": "Source-only replay and historical identity comparison. Existing actor admission, exact build hold, production signing and authenticated rollback remain open."
+  },
+  "manager_final_offer_integrated_stage": {
+    "stage": ".tmp/manager-final-offer-source-547puipf/replay/stage",
+    "stage_sha256": "b552fe83f3f650e4f0c1ded5ef32975f6465461301ba9598d97a152d2bb751bb",
+    "parent_stage_sha256": "c01bc21a55864ea9250b2c01a3a599da1e3a2a11640bc8153bb44ac945c9def0",
+    "export": ".tmp/manager-final-offer-source-547puipf/export",
+    "export_rows": 992,
+    "source_rows": 809,
+    "inventory_sha256": "a1a229fec59256c89f7578fa408cd33bef136104ff03f445540018853298d8b8",
+    "subset_sha256": "ae1af1cb30da2e1478b9860624d536a65b80d5aef984c32a212ed60358b06e35",
+    "changed_path": "core/component_acquisition.py",
+    "patch_commit": "97e0c363",
+    "patch_sha256": "6a2d5afc65197886fc70bfe736a1e70c684e689b5ed10b42670dc226214a1e43",
+    "before_sha256": "90dd4a1d8615de92233b4885ea1320c6377a4e39b27bd7a2191757574b62a2e5",
+    "after_sha256": "9b1de8b57b4578c6cc9738eda5f7275304af5a78d26358741df8f0893d3cba22",
+    "verification": "Stock inventory and privacy checks accepted all 992 export files. The source validator accepted 808 application sources and the unchanged unbound wrapper. Only the acquisition module changed. The superseded-offer regression passed against the exact staged imports.",
+    "boundary": "Local source replay. Build measurement, production signing and authenticated rollback remain held."
+  },
+  "manager_direct_setup_export_integrated_stage": {
+    "stage": ".tmp/manager-direct-export-0tb5aglw/stage",
+    "stage_sha256": "9c0f0eacbd3e9f545640eecde3ebb915b5578b8379b41985dc4c51f6c257c5f1",
+    "parent_stage_sha256": "b552fe83f3f650e4f0c1ded5ef32975f6465461301ba9598d97a152d2bb751bb",
+    "export": ".tmp/manager-direct-export-0tb5aglw/export",
+    "export_rows": 992,
+    "source_rows": 809,
+    "inventory_sha256": "4763070e238443428b4bfe10b0c91a2094102c047a90f07fbbeafdcb90569537",
+    "subset_sha256": "88f0ab4fa20f74d451adfb6ce2726625768602b09e558f0871f744b75237d906",
+    "changed_path": "core/generation_saved_work.py",
+    "source_commit": "5aec655c",
+    "before_sha256": "e7729240d7d7df54e5673c8d31070eca923e972f3b89a80ecbf6ebab043c6e8a",
+    "after_sha256": "ccdc6761e9754b2db8bf071679962194eaa6bfcd1d1932219339b792cc8d1ecc",
+    "regression_sha256": "c17f5ee45e907dac771fe27fc61f01aba4eb15c7f3f27db74093b063137c7762",
+    "verification": "Two exact-stage setup export regressions passed. The stock validator accepted all 808 application sources and the identical unbound wrapper. Only the saved-work service changed. Stock inventory and privacy checks accepted the 992-file export.",
+    "boundary": "Source-only. Exact build admission, signed delivery and authenticated rollback remain open."
+  },
+  "manager_result_verification_integrated_stage": {
+    "stage": ".tmp/manager-result-verification-sywcd1fn/stage",
+    "stage_sha256": "9b679a80913a7e5eb85a63befd75feeed6ec0c87a3deae778e55980c01fb3c4c",
+    "parent_stage_sha256": "9c0f0eacbd3e9f545640eecde3ebb915b5578b8379b41985dc4c51f6c257c5f1",
+    "export": ".tmp/manager-result-verification-sywcd1fn/export",
+    "export_rows": 992,
+    "source_rows": 809,
+    "inventory_sha256": "e4a2b40a65978a37354e7124f6ebedda458776a399e978de991e4b573412b1b9",
+    "subset_sha256": "95cb9f05ecc7cee4c57ddb89d77ecbcc41833ef4c595fed61e79460089b19f0d",
+    "changed_path": "core/generation_execution.py",
+    "source_commit": "381c25ab",
+    "before_sha256": "a77dc0dc52465421cfa574436cfdb7ab9931e97372d70e8e85a84b129cfc7b51",
+    "after_sha256": "672c1ecbd5e8091c802210e121ba41d4865892a33cf63597f8a6fe446d750428",
+    "regression_sha256": "b33ed8607e513a9d67b8df345ae09ef06485f477af03eaf8f8692f2df086e73b",
+    "verification": "Four exact-stage result handoff regressions passed, including an image changed while its sidecar was read. The stock source validator accepted all 808 application files and the identical unbound wrapper. Only the generation execution module changed. All 992 export files passed stock inventory and privacy checks.",
+    "boundary": "Synthetic fixtures. Manager runtime admission, signed delivery and authenticated rollback remain open."
+  },
+  "manager_training_toolchain_integrated_export": {
+    "stage": ".tmp/manager-training-toolchain-source-430k8jjz/replay/stage",
+    "stage_sha256": "4ee851356e137ad330106d811a55bbe77d0c21e5e9c86d98d9a6ee4966265f12",
+    "parent_stage_sha256": "9b679a80913a7e5eb85a63befd75feeed6ec0c87a3deae778e55980c01fb3c4c",
+    "export": ".tmp/manager-training-toolchain-source-430k8jjz/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "85f861217df7bb6a3e6ba46ff64b183b88da536fb9c1a533408b92ab0c198e84",
+    "subset_sha256": "95cb9f05ecc7cee4c57ddb89d77ecbcc41833ef4c595fed61e79460089b19f0d",
+    "changes": {
+      "tools/prepare_manager_production_stage.py": {
+        "before_sha256": "8a33fceb65f0f46b343c23a552b7892a3dc197ed46df0ecf25b8916ec6ab746e",
+        "after_sha256": "4a52da6a8114080428b535a96181881c414cc44b34a93b748e4f2a1066cae901",
+        "source_patch_commit": "076c0871"
+      },
+      "tools/build_manager_distribution.py": {
+        "before_sha256": "0232e5b254dc5a20bba90f6e04ecdb003597b6e616f1b38ac4b93b1162d7eab2",
+        "after_sha256": "d26da608893b9a9ca28c7baebf5ee23c9c73fa8aeb00c69a0a093a96d25e2a7d",
+        "source_patch_commit": "e9d7e5e2"
+      }
+    },
+    "verification": "Patched stager and validator ran directly from the checked export. All 808 application sources and the unbound wrapper matched the parent byte for byte. Stock privacy and inventory checks accepted the 992-file export.",
+    "boundary": "Maintainer source-tool integration only. No build, freeze, signing or native execution."
+  },
+  "manager_final_rollback_pin_integrated_stage": {
+    "stage": ".tmp/manager-final-rollback-source-qp9xne0f/stage",
+    "stage_sha256": "3d43f0fc1fb071933a90dd5dd36b8b94f48165ebd8157eced46c59cd82b3e54a",
+    "parent_stage_sha256": "4ee851356e137ad330106d811a55bbe77d0c21e5e9c86d98d9a6ee4966265f12",
+    "export": ".tmp/manager-final-rollback-source-qp9xne0f/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "b00ddb1126442d7c6a8c1fbc8597e74b6835d6a32508b7368aac2ff0c4c26f21",
+    "subset_sha256": "c0df54f6917f9b22afbef79df0b71bc4b9ca33df102a89ed8f8701520ac1d6e9",
+    "changed_path": "core/manager_self_update_recovery.py",
+    "patch_commit": "3b4ba7ce",
+    "before_sha256": "21d276b42b34ee0d5c4d653dd1787876b277009a73a7d7f35dc3ab06380a9f9b",
+    "after_sha256": "1c35a4f3ad9d03761df833562782ebe86d363f50c3cb2599c57c0e0709528834",
+    "verification": "Nine exact-stage fixture repair tests passed. Only the recovery module changed. Stock source validation accepted all 808 application sources and the identical unbound Root wrapper. Stock privacy and inventory checks accepted all 992 export files.",
+    "boundary": "Source-only synthetic recovery. Production baseline, build admission, signing and installed rollback remain open."
+  },
+  "manager_rollback_health_integrated_stage": {
+    "stage": ".tmp/manager-rollback-health-source-_dgf7p64/stage",
+    "stage_sha256": "e4fe171a54df8974b8f47a77bb8a78091663731a69af76f7a843188263b5993d",
+    "parent_stage_sha256": "3d43f0fc1fb071933a90dd5dd36b8b94f48165ebd8157eced46c59cd82b3e54a",
+    "export": ".tmp/manager-rollback-health-source-_dgf7p64/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "0f9584ea8747d17d530e45bcce2eebb4efdb61820a9b684c2bdec7431aa11c12",
+    "subset_sha256": "53f8abd58caa1d71d9369fe79ff1b30a79fada77cd95b612fe4b6734e175ef45",
+    "changed_path": "core/manager_self_update_recovery.py",
+    "before_sha256": "1c35a4f3ad9d03761df833562782ebe86d363f50c3cb2599c57c0e0709528834",
+    "after_sha256": "d8aa5f6b856cc64fcf6e3d690f9722cd1c623563ba5342f740e8ab8ee67397f0",
+    "patch_commit": "7fa98c63",
+    "verification": "Both exact-stage synthetic health readback cases passed. Only the recovery module changed. Stock source validation accepted all 808 application files and the unchanged unbound wrapper. All 992 export files passed stock inventory and privacy checks.",
+    "boundary": "Source-only. Installed rollback, authenticated production baseline, build admission and signing remain open."
+  },
+  "manager_offline_training_review_integrated_stage": {
+    "stage": ".tmp/manager-offline-training-source-4jlodce5/stage",
+    "stage_sha256": "636c90e77bc03dfe9cf1c5268662e176f90a0433edbe1b7bf33f7a1ad797e1e8",
+    "parent_stage_sha256": "e4fe171a54df8974b8f47a77bb8a78091663731a69af76f7a843188263b5993d",
+    "export": ".tmp/manager-offline-training-source-4jlodce5/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "8c73851c2d2f58dbb714eea1a678a897858f1244c973148f35f5e94be3c604f0",
+    "subset_sha256": "d034c12780ee09d3c0cba00310cdc1bc39788359ee3a5b738fb5bd3006fe2257",
+    "changed_path": "suite_core/manager/window.py",
+    "before_sha256": "94b7149a1e6b8a44271890f445a65e124ad8be6b4a57a0500fc6926e14929f0b",
+    "after_sha256": "25e4e9ae41bfd06a538993f1c7792b4d0f50ea3e6d4e7be4e733da17f59a91fb",
+    "patch_commit": "575bc848",
+    "regression_sha256": "0134bbee10078aa371c014f492aa66d526426835bb8fd5bb094154f481a8b831",
+    "verification": "Both offscreen Applications cases passed on the exact integrated window. SDXL package review was available without a worker or registry. Krea base review still required registry admission. The source validator accepted 808 application files and the unchanged wrapper. All 992 export files passed inventory and privacy scans.",
+    "boundary": "Synthetic source UI and intercepted picker. Installed Manager, signed delivery and authenticated rollback remain open. Organizer Training remains restricted."
+  },
+  "manager_manual_training_captions_integrated_stage": {
+    "stage": ".tmp/manager-manual-caption-source-c8sl16j3/stage",
+    "stage_sha256": "0fe6c030b9958ad48f9c6bbeaa4010fa21cf3a2df3e0b05a71af4b292c1feacc",
+    "parent_stage_sha256": "636c90e77bc03dfe9cf1c5268662e176f90a0433edbe1b7bf33f7a1ad797e1e8",
+    "export": ".tmp/manager-manual-caption-source-c8sl16j3/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "0690448362cae3251146b06cf2ae4e6f4c70dceb3aaf633f2e1b181e4f6c24ef",
+    "subset_sha256": "000ff2bf1b124ab6f5eed1d75b9432fa541b195dafbce49f3c3a946565eb4fb7",
+    "changed_path": "suite_core/manager/krea_training_review.py",
+    "before_sha256": "8a7c09fa54af96b75a28d2cbb44bbeab2264ed3c5d36ce13f9f098ecc2570814",
+    "after_sha256": "59d7f804afd3a0adca2292993bd18cbda1107833edd1b31acb380ef80a63026b",
+    "patch_commit": "1648f451",
+    "regression_sha256": "6af9e382199c6007f3337a1dcc30a8c6b410c65ec4d282c1ad5bb10f80a79bcc",
+    "verification": "Two exact-stage tests passed. The visible Captions tab showed the exact SDXL caption and left package bytes intact. Preview bounds passed. The validator accepted all 808 sources and identical unbound wrapper. Stock inventory and privacy checks passed for all 992 export files.",
+    "boundary": "Source-only. Manager build admission, installed verification and signed delivery remain open."
+  },
+  "manager_training_review_recovery_integrated_stage": {
+    "stage": ".tmp/manager-training-recovery-export-3ximhd3z/stage",
+    "stage_sha256": "c03947c2ce14703c70e1cd8955fd114f6aa2e64b58603c63ead1e5408862534d",
+    "parent_stage_sha256": "0fe6c030b9958ad48f9c6bbeaa4010fa21cf3a2df3e0b05a71af4b292c1feacc",
+    "export": ".tmp/manager-training-recovery-export-3ximhd3z/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "28b9302023f979acc5391000a232cb61dc74f4b4206e5588c62f6488f6e2d2f6",
+    "subset_sha256": "6b08202a92777d5e84930006ba00aedeadfbc65c84bc127ec91a87f85273f9d8",
+    "changed_path": "suite_core/manager/krea_training_review.py",
+    "before_sha256": "59d7f804afd3a0adca2292993bd18cbda1107833edd1b31acb380ef80a63026b",
+    "after_sha256": "58c6c82ca94daa33951632e07af000e256665c1076ff6569a162cd7a2676cba0",
+    "patch_commit": "ba1f01f2",
+    "regression_sha256": "8bb191d7f8574a2c4cee2834dd9d7a57934548545f5ce12df41060bf284aca62",
+    "verification": "Stock source validation confirmed exactly one changed application module and the unchanged unbound wrapper. Stock inventory and privacy checks passed for all 992 export files. Five retained offscreen checks match the tested module bytes.",
+    "boundary": "Source export only. Build admission, signed updates and authenticated rollback remain required."
+  },
+  "manager_withdrawn_offer_integrated_stage": {
+    "stage": ".tmp/manager-withdrawn-offer-export-4_qxld7v/stage",
+    "stage_sha256": "03ba4266e53b7972961b99ae972a12537802ed9767aa468a0c0f4e59902e5b12",
+    "parent_stage_sha256": "c03947c2ce14703c70e1cd8955fd114f6aa2e64b58603c63ead1e5408862534d",
+    "export": ".tmp/manager-withdrawn-offer-export-4_qxld7v/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "fb77983cb61139bef5966bb20da6cb7c04ad7a0b51ab4094a7fc87914f8c82d6",
+    "subset_sha256": "66971b138d1eaf75dd81ae58ceb20bee4e90c94e3a95e631611e599fc7874dfc",
+    "changed_path": "core/component_acquisition.py",
+    "before_sha256": "9b1de8b57b4578c6cc9738eda5f7275304af5a78d26358741df8f0893d3cba22",
+    "after_sha256": "6f5a848e230de1209ca0e8fdbc5787a7dfdfbdf61e4c83b23a33ae635a6bcd31",
+    "patch_commit": "7bd7fcab",
+    "regression_sha256": "4048e448b927fb73de000b2de2645d506583e7250b4b0c241b8a12db42c86db6",
+    "exported_regression_sha256": "e4d58c743a07b9c8604daa33705629503ebebf418b6bb20d979435265d4290a3",
+    "verification": "All 63 acquisition tests passed directly from the exact export with synthetic signed feeds. Stock inventory and privacy checks accepted 992 files. Source validation accepted 808 application files and the unchanged unbound wrapper.",
+    "boundary": "Source only. Build admission, installed verification, signing and authenticated rollback remain open."
+  },
+  "manager_remix_picker_close_integrated_stage": {
+    "stage": ".tmp/manager-remix-picker-export-2tlnm5nz/stage",
+    "stage_sha256": "8ad272f3f5eea91afe1c9248fd8600de6e5a5dd98ec31244ead2ca4009bbb8cd",
+    "parent_stage_sha256": "03ba4266e53b7972961b99ae972a12537802ed9767aa468a0c0f4e59902e5b12",
+    "export": ".tmp/manager-remix-picker-export-2tlnm5nz/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "136ecee6e56fa9e37f1d66c85a8c42b2e84b3adf82bbf945d27d419736428c26",
+    "subset_sha256": "649a375b99494d2fc57cb930e4236510ad57484786e402bf88bc459af8466041",
+    "changed_path": "suite_core/manager/window.py",
+    "before_sha256": "25e4e9ae41bfd06a538993f1c7792b4d0f50ea3e6d4e7be4e733da17f59a91fb",
+    "after_sha256": "ed0c946c0e81ab0bb48b90e967d949a0a674b4305e6b2b09a5d2498b85bd4986",
+    "patch_commit": "6a752662",
+    "regression_sha256": "a0375c7692affd311374f4730c3a2fa3687a680bd850dfbfd12a00c60d05b42e",
+    "verification": "The exact staged offscreen Remix regression passed. Stock source validation accepted the single Manager window change and unchanged wrapper. All 992 export files passed inventory and privacy checks.",
+    "boundary": "Source only. Picker intercepted. Build admission, installed verification, signing and authenticated rollback remain open."
+  },
+  "manager_remix_reconnect_close_integrated_stage": {
+    "stage": ".tmp/manager-remix-reconnect-export-o9ilus9z/stage",
+    "stage_sha256": "a4f01d8af7ad98c3ea00e100096ddd6df5cfbf427dde307248547d31ffe0c73c",
+    "parent_stage_sha256": "8ad272f3f5eea91afe1c9248fd8600de6e5a5dd98ec31244ead2ca4009bbb8cd",
+    "export": ".tmp/manager-remix-reconnect-export-o9ilus9z/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "05e8e2aca932d2907f92a909afd7386ed66b52dadb121f2f060137fafe2f6be6",
+    "subset_sha256": "21da3373a83e8d6b69728d706df8f1b918214401efbbf0db7ccc82f39ba4c7ae",
+    "changed_path": "qt_app/generation_dialog.py",
+    "before_sha256": "25b813e5d5287c406fca0b91b2f8c245792eccb2c473b7a12ee3ce86a41aadd6",
+    "after_sha256": "94ced3fa81cbf140b886a63968fb09f711740f5eb8df977fa1666ba52b550d3e",
+    "patch_commit": "d31588c9",
+    "regression_sha256": "97f64a38b783604db68fdc5366e27acafdd148324fb7631893cedb56fd634bef",
+    "verification": "Both offscreen Remix chooser regressions passed on the exact stage. The original line endings were preserved. Stock source validation accepted the one-module change and unchanged wrapper. All 992 export files passed inventory and privacy checks.",
+    "boundary": "Source only. Pickers intercepted. Build admission, installed verification, signing and authenticated rollback remain open."
+  },
+  "manager_image_save_close_integrated_stage": {
+    "stage": ".tmp/manager-image-save-export-ya1yo6z8/stage",
+    "stage_sha256": "e08bf8e1e87f534638b6ac062068b8fb155510b9cf067978768913188556fa15",
+    "parent_stage_sha256": "a4f01d8af7ad98c3ea00e100096ddd6df5cfbf427dde307248547d31ffe0c73c",
+    "export": ".tmp/manager-image-save-export-ya1yo6z8/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "40ce9b031513cd233a497ec4db53876f7acd0be6438c6416ecd99ca3dd3e55c2",
+    "subset_sha256": "87e534e78115ba76007884782d53df24ef251d37103cc9619d6593dc92f3a12d",
+    "changed_path": "qt_app/generation_dialog.py",
+    "before_sha256": "94ced3fa81cbf140b886a63968fb09f711740f5eb8df977fa1666ba52b550d3e",
+    "after_sha256": "736ef07c4903ea585d7fd12e384685e3d5e2f24016960027482afdb42ea1fae9",
+    "regression_sha256": "a6b48540eb1755a96f477e5c363d25c3b967b459fb67f5778d0cb0f86967d3c7",
+    "verification": "Both offscreen Remix portable and reconnect tests passed on the exact stage. Stock validation accepted the one-module change and unchanged wrapper. All 992 export files passed inventory and privacy checks.",
+    "boundary": "Source only. Pickers intercepted. Build admission, installed verification, signing and authenticated rollback remain open."
+  },
+  "manager_training_handoff_format_integrated_stage": {
+    "stage": ".tmp/manager-training-format-export-yhig0tbp/stage",
+    "stage_sha256": "9f8b4238ab907355af354c1b21f4ec3b0a83af0923fd28664d00629873ef3547",
+    "parent_stage_sha256": "e08bf8e1e87f534638b6ac062068b8fb155510b9cf067978768913188556fa15",
+    "export": ".tmp/manager-training-format-export-yhig0tbp/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "e0f3ef96381541f6b2bfe84d2e14e01db99f9786a5a2e823cabeac15fbb5c93b",
+    "subset_sha256": "81018a984a46feaef5bd4460d63fb90c644372d88e59a8c3c8a42e00d9e5f1e8",
+    "changed_path": "suite_core/manager/krea_training_review.py",
+    "before_sha256": "58c6c82ca94daa33951632e07af000e256665c1076ff6569a162cd7a2676cba0",
+    "after_sha256": "9f0a5fc24d4d9625dfc402133081f23e5f99073e4aa57150304fe1bff6616acc",
+    "patch_commit": "07d25f45",
+    "regression_sha256": "d5a5763d76d47040dc1cf1c36daf68ea08e2a4c00fb5fd2a50283add8943de59",
+    "verification": "Five focused offscreen Training checks passed on the exact stage. Stock validation accepted the one-module change and unchanged wrapper. All 992 export files passed inventory and privacy checks.",
+    "boundary": "Source only. Pickers intercepted. Build admission, installed verification, signing and authenticated rollback remain open."
+  },
+  "manager_reference_picker_close_integrated_stage": {
+    "stage": ".tmp/manager-reference-picker-export-n23m456j/stage",
+    "stage_sha256": "956670237b53d857d998c392be270cd9eb1ed0317d0d26b463905d354d0921f9",
+    "parent_stage_sha256": "9f8b4238ab907355af354c1b21f4ec3b0a83af0923fd28664d00629873ef3547",
+    "export": ".tmp/manager-reference-picker-export-n23m456j/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "101ee06ecca518598ca2408ac01dc21e676bf8608a38f485e7db046052458b86",
+    "subset_sha256": "a769ec9e50effc3f031b01fcfcb8547afddb202b42a6a68cf3461450c98ebb81",
+    "changed_path": "qt_app/generation_dialog.py",
+    "before_sha256": "736ef07c4903ea585d7fd12e384685e3d5e2f24016960027482afdb42ea1fae9",
+    "after_sha256": "4591ca507260c0294032abeed73a20b16f094fd4c834da02f18a6465a2263e69",
+    "patch_commit": "cac3f22d",
+    "regression_sha256": "6353102214d016297920cc8c525fe6bb1c75d0c2faba8fd1ae7a62d13f2f96a7",
+    "verification": "Three focused offscreen Remix checks passed on the exact stage. Stock source validation accepted the one-module change and unchanged wrapper. All 992 export files passed inventory and privacy checks.",
+    "boundary": "Source only. Pickers intercepted. Build admission, installed verification, signing and authenticated rollback remain open."
+  },
+  "manager_video_save_picker_close_integrated_stage": {
+    "stage": ".tmp/manager-video-save-picker-export-k7ieac_z/stage",
+    "stage_sha256": "9468452224ec3ccc7077fa2cbc8fc041264966f8d9c9d1660c983a5cac1f3ace",
+    "parent_stage_sha256": "956670237b53d857d998c392be270cd9eb1ed0317d0d26b463905d354d0921f9",
+    "export": ".tmp/manager-video-save-picker-export-k7ieac_z/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "d77c54a5cfd590393e731051415b2f4369ed85daa4cd58f4c1ff357dc9c89cf3",
+    "subset_sha256": "5ef0d72fb01083eaf22dc61dd8908a82b3c5245e477423adc9449bde927750f4",
+    "changed_path": "qt_app/video_generation_dialog.py",
+    "before_sha256": "22b993732b845c9dfb2d4bd4236c4689dfa5297338125abd4ef1351d1608e1e6",
+    "after_sha256": "3fd21d1368350f32d71d9856d764ad117f6fbabe9f2f5b7c34317ee26a4587d9",
+    "patch_commit": "c89cf39a",
+    "regression_sha256": "c0854c855508fdc5df759e37ca8f3c569489635535fa125a897305af84d26d92",
+    "verification": "The exact staged offscreen Video Save Draft chooser, Cancel, Close and reopen regression passed. Stock source validation accepted the one-module change and unchanged wrapper. All 992 export files passed inventory and privacy checks.",
+    "boundary": "Source only. Pickers intercepted. Build admission, installed verification, signing and authenticated rollback remain open."
+  },
+  "manager_video_source_picker_close_integrated_stage": {
+    "stage": ".tmp/manager-video-source-picker-export-finjlszn/stage",
+    "stage_sha256": "b23cfe71e6666d0500c7edc76a0617469d4b978503d827f69b71a6d16ed50abb",
+    "parent_stage_sha256": "9468452224ec3ccc7077fa2cbc8fc041264966f8d9c9d1660c983a5cac1f3ace",
+    "export": ".tmp/manager-video-source-picker-export-finjlszn/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "f5f1e0e5321e696e4a3c4ec4d9e8dce15de48562bab6ea6088050adb0739ae7f",
+    "subset_sha256": "b1a8fbeea1602c7d091a1413877206151da627d6a4ee99138a9cc18d30008203",
+    "changed_path": "qt_app/video_generation_dialog.py",
+    "before_sha256": "3fd21d1368350f32d71d9856d764ad117f6fbabe9f2f5b7c34317ee26a4587d9",
+    "after_sha256": "85d9ce96ba1659d709acce18b175d924e6031efde874771ebfd1a60c84c64b7c",
+    "patch_commit": "bc6d4738",
+    "regression_sha256": "50cd0e64208b10c843f87d4916574822564532bc9e9139f512c9e34618bcb0a4",
+    "verification": "The exact staged offscreen Video source selection, Save, Cancel, Close and reopen regression passed. Stock source validation accepted the one-module change and unchanged wrapper. All 992 export files passed inventory and privacy checks.",
+    "boundary": "Source only. Pickers intercepted. Build admission, installed verification, signing and authenticated rollback remain open."
+  },
+  "manager_video_exact_source_reconnect_integrated_stage": {
+    "stage": ".tmp/manager-video-source-reconnect-export-7kk3qhbo/stage",
+    "stage_sha256": "9dc401c98b4a6f4d1605036c99004c45fd20bed8be49f287571cfe479665ea11",
+    "parent_stage_sha256": "b23cfe71e6666d0500c7edc76a0617469d4b978503d827f69b71a6d16ed50abb",
+    "export": ".tmp/manager-video-source-reconnect-export-7kk3qhbo/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "343d7a989335c859e604715e21c3d93eef3df7b3ff03dd2255548d7bcf3bc7f1",
+    "subset_sha256": "ea17cd1e5693f4bfc28304d6fdc29ff7c9ebacd6a1f631786edbf48c4266deac",
+    "changed_path": "qt_app/video_generation_dialog.py",
+    "before_sha256": "85d9ce96ba1659d709acce18b175d924e6031efde874771ebfd1a60c84c64b7c",
+    "after_sha256": "8643806f3e590cbe4fdb7a6c97c73a0a3e4188a7b055fcb9adc7f53248fba2d7",
+    "patch_commit": "8edfee7e",
+    "regression_sha256": "eb6d7fd75d85af28257529c9b39a615b90e2fd895d28b04f829ebd4bc647beda",
+    "verification": "The exact staged offscreen Video reconnect and save-copy regression passed. Stock source validation accepted the one-module change and unchanged wrapper. All 992 export files passed inventory and privacy checks.",
+    "boundary": "Source only. Pickers intercepted. Build admission, installed verification, signing and authenticated rollback remain open."
+  },
+  "manager_video_bounded_draft_integrated_stage": {
+    "stage": ".tmp/manager-video-bounded-draft-export-l3p8s2bk/stage",
+    "stage_sha256": "89fc647917e26d3c479b6b2f75e10ede6bc73cc972f4a2bcd476a718aba55bea",
+    "parent_stage_sha256": "9dc401c98b4a6f4d1605036c99004c45fd20bed8be49f287571cfe479665ea11",
+    "export": ".tmp/manager-video-bounded-draft-export-l3p8s2bk/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "5128704272bbbdf07d271f98b69987bfd78c70fe2f7a9a31aca4d5b86d4cee0b",
+    "subset_sha256": "7ff61566fe6dadc4a9ffae3365600680d63fdb1017ca238b6903801faad0b02d",
+    "changed_path": "core/video_generation_draft.py",
+    "before_sha256": "8a23e6d47e6949e11063c7a2e132943b8a083f0763899ac451fd845fea0ac788",
+    "after_sha256": "f82194140329ff937882326ae19726673dcd502cda5cdf106dd4673aec0f56da",
+    "patch_commit": "3233a4fb",
+    "regression_sha256": "cfd62111a8d9c56b30d0c19d5e69c42af5ff2307c8607b8edce389baf11b83ab",
+    "verification": "Five focused cases passed on the exact stage including the offscreen Video route. One symlink case skipped for unavailable privilege. Stock validation confirmed the single shared-module change and unchanged wrapper. All 992 export files passed inventory and privacy checks.",
+    "boundary": "Source only. Picker intercepted. Frozen measurement candidate remains 9dc401c9. Signing and authenticated rollback remain open."
+  },
+  "manager_video_strict_draft_integrated_stage": {
+    "stage": ".tmp/manager-video-strict-draft-export-4d_d2ye0/stage",
+    "stage_sha256": "4f3bb12cf34efb066901e9b96917dc2235b94a25b69899f2ad6e4f89c8042c02",
+    "parent_stage_sha256": "89fc647917e26d3c479b6b2f75e10ede6bc73cc972f4a2bcd476a718aba55bea",
+    "export": ".tmp/manager-video-strict-draft-export-4d_d2ye0/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "d7682b3bf5c4aad01ee5f7822078aa6bbca8c0e7af02f8edd7280ae84cda3c75",
+    "subset_sha256": "b14e95c1a091be6dd5b080cdb33bb9106560e7caf215c8cc1bfbedc25bbcbacb",
+    "changed_path": "core/video_generation_draft.py",
+    "before_sha256": "f82194140329ff937882326ae19726673dcd502cda5cdf106dd4673aec0f56da",
+    "after_sha256": "d80808bbeca17581e82a2200c8f52df3865dd35e9c8620ed61eba6b347ce9e45",
+    "patch_commit": "5922ed3c",
+    "regression_sha256": "8b256bcce0a2381d57d63478a50aa910b9ac9202fecd5ec208f391627cf73111",
+    "verification": "Six focused cases passed on the exact stage including the offscreen Video route. One symlink case skipped for unavailable privilege. Stock validation confirmed the single shared-module change and unchanged wrapper. All 992 export files passed inventory and privacy checks.",
+    "boundary": "Source only. Picker intercepted. Frozen measurement candidate remains 9dc401c9. Signing and authenticated rollback remain open."
+  },
+  "manager_target_health_readback_integrated_stage": {
+    "stage": ".tmp/manager-target-health-export-_6ig8jf0/stage",
+    "stage_sha256": "c70d05b483b551ee1b8fee8371317b868a2c246704aa7967d395bdccaa9447d6",
+    "parent_stage_sha256": "4f3bb12cf34efb066901e9b96917dc2235b94a25b69899f2ad6e4f89c8042c02",
+    "export": ".tmp/manager-target-health-export-_6ig8jf0/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "17525a00b0504a6735b80f18f8d135effdfdde924e6be769330b3e7eded31f39",
+    "subset_sha256": "c02b907d190ade67747be64dd6af249dc8a4793967a3e5d1d4bd44a221e64610",
+    "changed_path": "core/manager_self_update_recovery.py",
+    "before_sha256": "d8aa5f6b856cc64fcf6e3d690f9722cd1c623563ba5342f740e8ab8ee67397f0",
+    "after_sha256": "52aa89ee0fb5089e2076d090a1d90715de4a7025a2fae57d884da8c839772067",
+    "patch_commit": "289c169f",
+    "regression_sha256": "f874a2a149e97eb12dcf4ec88f96b5483cc3a07c66d80bc8ee2528eb7df307d6",
+    "verification": "Eighteen focused target health, rollback health and settings cases passed on the exact stage. Checkout-only fixture helpers were supplied separately. Stock validation confirmed the single recovery-module change and unchanged wrapper. All 992 export files passed inventory and privacy checks.",
+    "boundary": "Source only. Inert executable and settings. Frozen measurement candidate remains 9dc401c9. Signing and authenticated rollback remain open."
+  },
+  "manager_final_apply_readback_integrated_stage": {
+    "stage": ".tmp/manager-final-apply-export-5pltaokx/stage",
+    "stage_sha256": "2e330358f17512eb49c8a32433bf0a5f5424a8bb2c4127ae82b664e7f5cb969d",
+    "parent_stage_sha256": "c70d05b483b551ee1b8fee8371317b868a2c246704aa7967d395bdccaa9447d6",
+    "export": ".tmp/manager-final-apply-export-5pltaokx/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "9726bfaba39dbe0fb759abf40014830ae8de6303305e58edbf40dfbecc173e40",
+    "subset_sha256": "44b58f7aa9d34d0dee3dd1be08b385177b4608ed7b2f7d7ed6d2f956d980d8ae",
+    "changed_path": "core/manager_self_update_recovery.py",
+    "before_sha256": "52aa89ee0fb5089e2076d090a1d90715de4a7025a2fae57d884da8c839772067",
+    "after_sha256": "87f36c0d8b45511b98d7a586e75d3dd70f0990e6d2f22e1138556a8da32cbf77",
+    "patch_commit": "219c1f60",
+    "regression_sha256": "6301143b7fff28619c1b6e0b3dcab0ff72330be6cf1f8fa2f36d91aecced4c62",
+    "verification": "Twenty-one focused Apply, target health, rollback health and settings cases passed on the exact stage. Checkout-only fixture helpers were supplied separately. Stock validation confirmed the single recovery-module change and unchanged wrapper. All 992 export files passed inventory and privacy checks.",
+    "boundary": "Source only. Inert executable and settings. Frozen measurement candidate remains 9dc401c9. Signing and authenticated rollback remain open."
+  },
+  "manager_training_exact_counts_integrated_stage": {
+    "stage": ".tmp/manager-training-exact-counts-export-lq_2hd66/stage",
+    "stage_sha256": "8726514d925a49beb50d69128e99a2ecf09f795d863f28fcc3eb63f628195b72",
+    "parent_stage_sha256": "2e330358f17512eb49c8a32433bf0a5f5424a8bb2c4127ae82b664e7f5cb969d",
+    "export": ".tmp/manager-training-exact-counts-export-lq_2hd66/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "1f6952c6481c835c7a8322da2da5ae6d751c5e49e1be786c6697f09986bc54b0",
+    "subset_sha256": "a38f5757f8a69812c509dd32ea820164aa6f99f8d1531b3f970a8a71cdb49b26",
+    "changed_path": "suite_core/manager/krea_training_review.py",
+    "before_sha256": "9f0a5fc24d4d9625dfc402133081f23e5f99073e4aa57150304fe1bff6616acc",
+    "after_sha256": "1aac26f9fd1fefdef5bbe19036b0f158224b28a5b4253e1908686ebe612d3e5a",
+    "patch_commit": "4ed8754e",
+    "regression_sha256": "7eaa0cd70f3197855359242a6bd8da0e4afffb903df28cc94c9cbddb6cb8fec3",
+    "verification": "Five offscreen Training cases passed on the exact stage. Incomplete and mismatched worker counts held, and matching counts were displayed. Stock validation confirmed the single review-module change and unchanged wrapper. All 992 export files passed inventory and privacy checks.",
+    "boundary": "Source only. Worker replies injected and directory pickers intercepted. Frozen measurement candidate remains 9dc401c9. Signing and authenticated rollback remain open."
+  },
+  "manager_training_bounded_recheck_integrated_stage": {
+    "stage": ".tmp/manager-training-bounded-recheck-export-86t5892h/stage",
+    "stage_sha256": "0390e41f5d7964df6fcfdfd55d28ba51f8150e62d3d8196f6249d3cf869f1210",
+    "parent_stage_sha256": "8726514d925a49beb50d69128e99a2ecf09f795d863f28fcc3eb63f628195b72",
+    "export": ".tmp/manager-training-bounded-recheck-export-86t5892h/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "bff16d93e6b3889974c7cf380f0f65c854ade56aff9eea46340a34a66799bc1f",
+    "subset_sha256": "7edeab51901bebfb877604ab633b3d4d26be7590a26181686869ed792e33cb14",
+    "changed_sources": {
+      "core/training_dataset_preparation.py": {
+        "before_sha256": "75181cc40a5effc6b180573ad02fad696ec4f51dcb1667b37dbe8e55f1110601",
+        "after_sha256": "6008fbdabe3210b4a1ec1d2cb6cf981b17035050f14d7538b7c1176275c7c818"
+      },
+      "core/training_dataset_binding.py": {
+        "before_sha256": "5d674d1424380272ea2ec8a38ebb51490380d6027e19a1abd56a9db104426604",
+        "after_sha256": "947933c54447920b8433ce2c0aae216361ec55b2b9002d42e2d8f03703a93d54"
+      }
+    },
+    "patch_commit": "56a29449",
+    "verification": "Three focused exact-stage cases passed including package growth refusal, package replica verification and offscreen receipt display with the reviewed 154-file worker. Checkout fixture helpers were supplied separately. Stock source validation accepted only two changed modules and the unchanged wrapper. All 992 export files passed inventory and privacy checks.",
+    "worker_receipt_sha256": "8fa1e77d156c601053210a52b9de740e085c9e8128e9d59af182b38f02d7ded5",
+    "boundary": "Source and synthetic dataset worker only. Frozen measurement candidate remains 9dc401c9. Signing and authenticated rollback remain open."
+  },
+  "manager_training_bounded_replica_integrated_stage": {
+    "stage": ".tmp/manager-training-replica-export-boa57vak/prepared/stage",
+    "stage_sha256": "cc48ca2fbe18ea3271c7d5709a91e7a959c63c2026f76c00f5877f970aa41390",
+    "parent_stage_sha256": "0390e41f5d7964df6fcfdfd55d28ba51f8150e62d3d8196f6249d3cf869f1210",
+    "export": ".tmp/manager-training-replica-export-boa57vak/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "59f980c78794af6cdc3986913bcebc5614c1aef35276b804d01c992a5bb04f4e",
+    "subset_sha256": "eebf8361467101f75bba57b6a323aa42d22d1a7e31cabe34978acc426684b679",
+    "changed_path": "core/training_dataset_binding.py",
+    "before_sha256": "947933c54447920b8433ce2c0aae216361ec55b2b9002d42e2d8f03703a93d54",
+    "after_sha256": "ab0eee1e7767224dcceda0f4887a8dc63cc500d73fffd8e0b757013c070ccfdb",
+    "patch_commit": "f9736e70",
+    "verification": "Five staged tests passed, including manifest and artifact growth refusal, exact replica bytes and cancellation. The export passed stock inventory and privacy checks. Stock staging accepted the exact replica-function replacement and all other staged sources and the wrapper retained their prior hashes.",
+    "boundary": "Source only. Frozen measurement candidate remains 9dc401c9. Signing and authenticated rollback remain open."
+  },
+  "manager_generate_bounded_setup_integrated_stage": {
+    "stage": ".tmp/manager-generate-setup-export-s4nywk6e/prepared/stage",
+    "stage_sha256": "06435686571801a49b47b0e053d98cfd0cdc49e01cac42007ef25db0b0957413",
+    "parent_stage_sha256": "cc48ca2fbe18ea3271c7d5709a91e7a959c63c2026f76c00f5877f970aa41390",
+    "export": ".tmp/manager-generate-setup-export-s4nywk6e/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "c3df7d4a127d4067221153b2219c0a504686825a4360354787184c176e0f2267",
+    "subset_sha256": "f65c0099d863c47c0e13f98cc76a415b4a0c2a9a1fd17d5e6fca4027d6792cde",
+    "changed_path": "core/generation_recipes.py",
+    "before_sha256": "1324637599567d60defd2c2100aeb62ba300e2c15d7ccfc4b3b7d2d8db35f7f2",
+    "after_sha256": "9a706e11cde1a2acf4524720ff5b31055d62cb2f13f57b50c4372fd187a6d28e",
+    "patch_commit": "ab121e6f",
+    "verification": "179 focused recipe, saved-work and SwarmUI local-file tests passed using the staged recipe loader, JSON decoder and bounded file reader. All 992 export files passed stock inventory and privacy checks. Stock staging changed only the recipe module.",
+    "boundary": "Source only. Frozen measurement candidate remains 9dc401c9. Signing and authenticated rollback remain open."
+  },
+  "manager_generate_export_recheck_stage": {
+    "stage": ".tmp/manager-generate-export-recheck-nax_95or/prepared/stage",
+    "stage_sha256": "9cfa126d3235576d3d68aa041e7189e7ac02b3db571077f98dc8858409b630b9",
+    "parent_stage_sha256": "06435686571801a49b47b0e053d98cfd0cdc49e01cac42007ef25db0b0957413",
+    "export": ".tmp/manager-generate-export-recheck-nax_95or/export",
+    "export_rows": 992,
+    "application_sources": 808,
+    "inventory_sha256": "e055fa9dd132aeeb35b21bb0cca97efb888460dede86340fc055915276f3cf22",
+    "subset_sha256": "4ebfd998d51f29ba3f3e06ae101fc60a093f0466456099237adc56dbc2a68327",
+    "changed_path": "core/generation_saved_work.py",
+    "before_sha256": "ccdc6761e9754b2db8bf071679962194eaa6bfcd1d1932219339b792cc8d1ecc",
+    "after_sha256": "cf355c55c2af1346505d38ad1b460e7978f6dd1ddb4dc5749b1f534ad2095fde",
+    "patch_commit": "5d3354db",
+    "public_commit": "15eecc0b8d7a6b76ab281ffa329025a925622e7d",
+    "verification": "39 saved-work tests passed on both staged Manager and public Generate source. Inventory and privacy checks passed. Only the saved-work module changed in the Manager stage. Anonymous public readback matched. GitHub reported zero check runs and statuses.",
+    "boundary": "Source only. Frozen measurement candidate remains 9dc401c9. Signing and authenticated rollback remain open."
+  },
+  "manager_generate_lora_matching_stage": {
+    "application_sources": 808,
+    "changed_sources": {
+      "core/swarm_setup_file_import.py": {
+        "after_sha256": "0777019058e0e81d5fda65740132a1aee5e79c6f9773bdddf71627a5c5119605",
+        "before_sha256": "ee0ddb58c11d37261f7b2c15d4e4b852f1444e02c621f030bc2a541bb0dc5f60"
+      },
+      "qt_app/generation_manual_setup_dialog.py": {
+        "after_sha256": "d2b9eaf26c28ef955488277079e4342424918a3a3c76c34d837153cb6ff30661",
+        "before_sha256": "6f655d2a1e825d2e1c85fe795dadb91909dcf4e6838a8de1ce6316479f08139a"
+      },
+      "qt_app/generation_saved_work_dialog.py": {
+        "after_sha256": "6ee664898a7b496d6e2e93491872432af053ea43a0b3a148ea03203be8784442",
+        "before_sha256": "eb1b281f44c07f8c3ed69c3e7274648f19211598e89c89265087a0f9c87738d3"
+      },
+      "qt_app/swarm_setup_file_dialog.py": {
+        "after_sha256": "c7d26645136f6e6f3cb2f7cd224b8a0766376ec17d536fd97ac0b28049331eb8",
+        "before_sha256": "aad994837ce2244ef0e36ca2f0477f9808321af1d846fa27ae0e91f3957e9ba0"
+      }
+    },
+    "export": ".tmp/manager-generate-lora-matching-bt6ieekm/export",
+    "export_rows": 992,
+    "inventory_sha256": "70626523777addeb7a4e904834ad26faa30e47a7a5f5cf1184d702b0ef855a8c",
+    "parent_stage_sha256": "9cfa126d3235576d3d68aa041e7189e7ac02b3db571077f98dc8858409b630b9",
+    "patch_commits": [
+      "4a487971",
+      "d137f436",
+      "39c72a80"
+    ],
+    "stage": ".tmp/manager-generate-lora-matching-bt6ieekm/prepared/stage",
+    "stage_sha256": "225ca0bdbc101ba02edd23e18e2e11bb48b1f0b30adda3a92a2621a5eefde085",
+    "subset_sha256": "d40381367c09690cbda71bd42aca2352301a9d14e298d36514d3ffeee48c3bc8",
+    "verification": "13 focused exact-stage LoRA cases passed, including preview, refusal, cancel and retry, exact saved strengths, and draft application. Picker choices were synthetic. Stock inventory and privacy checks passed for all 992 export files. Only four source modules changed.",
+    "boundary": "Source only. Frozen measurement candidate remains 9dc401c9. Installed, 1080p journey, signing and authenticated rollback evidence remain open."
+  },
+  "manager_lora_picker_context_stage": {
+    "application_sources": 808,
+    "changed_sources": {
+      "qt_app/generation_manual_setup_dialog.py": {
+        "after_sha256": "85399eb8f6f1f540dcfbb6f6fa5d74dbe454346f5a291b7ec8b6888df2b32c21",
+        "before_sha256": "d2b9eaf26c28ef955488277079e4342424918a3a3c76c34d837153cb6ff30661"
+      },
+      "qt_app/model_selector_dialog.py": {
+        "after_sha256": "e6fed056e10c566809afd70f3b4c6865389ed2ffa6686a80df3c07097cbfef94",
+        "before_sha256": "b51b28aa6010bcfc247e51390a6dddf4e3f988472ea29f0ef204222b7a8c6002"
+      }
+    },
+    "export": ".tmp/manager-lora-picker-context-f50mvbv8/export",
+    "export_rows": 992,
+    "inventory_sha256": "90f62e2c83dcc0622ef7fe41c082f6e68386ba36a8d9b1830ddd833692559ae2",
+    "parent_stage_sha256": "225ca0bdbc101ba02edd23e18e2e11bb48b1f0b30adda3a92a2621a5eefde085",
+    "patch_commit": "d501e5cd",
+    "stage": ".tmp/manager-lora-picker-context-f50mvbv8/prepared/stage",
+    "stage_sha256": "74a29d2b2fe9f00f046aa54191e139342f5bc417f50499f0bd4cc5f217c737de",
+    "subset_sha256": "aea5007572d3698e7d27a1d7578b39b7a45735471b093f82d9f31d509c6cdceb",
+    "public_commit": "e79716dd45d8caadd0832b9d19ee7e3b50695aef",
+    "verification": "49 focused tests passed against each source export. The independently reproduced baseline artwork-close failure was deselected. Stock inventory and privacy checks passed. Anonymous public readback matched, with zero check runs or statuses.",
+    "boundary": "Source only. Frozen measurement candidate remains 9dc401c9. Installed Manager, signing and authenticated rollback remain open."
+  },
+  "manager_training_folder_recheck_stage": {
+    "after_sha256": "80c2c28286fd8b9043e259387f8cf83ac22accc177b90bfde40a57cd57a65305",
+    "application_sources": 808,
+    "before_sha256": "822dbc7c647d1f78f54d690801d0d9504f4028ef803594a76122b66585231ec7",
+    "changed_path": "core/training_adapter_preview.py",
+    "export": ".tmp/manager-training-folder-recheck-d52peigk/export",
+    "export_rows": 992,
+    "inventory_sha256": "a36b37577e2574c2143e88a35a3a4b30a69fa6f39f8fe063809dc85f52a99670",
+    "parent_stage_sha256": "74a29d2b2fe9f00f046aa54191e139342f5bc417f50499f0bd4cc5f217c737de",
+    "patch_commit": "a7210c53",
+    "stage": ".tmp/manager-training-folder-recheck-d52peigk/prepared/stage",
+    "stage_sha256": "c6100daf74078e003fe62f1f9e54ec2d7b88e42165064ab3bcd9d07b97b301e8",
+    "subset_sha256": "ecb0febdefaf8d54f6bdfc58fe54ad9dcc0a0802f00fee41b22777c78f57c19e",
+    "public_commit": "7fe6c2f92ec2fc748ac0357844843a87aa7fc79c",
+    "verification": "Three focused exact-source tests passed on Manager and public Krea source, including nested mutation refusal and retry. Stock inventory and privacy checks passed. Anonymous public readback matched; zero check runs or statuses.",
+    "boundary": "Source only. Frozen measurement candidate remains 9dc401c9. Installed Manager, signing and authenticated rollback remain open."
+  },
+  "manager_lora_precision_stage": {
+    "after_sha256": "5b79d275e596569c57f343999cfe179a21733ba379c6527be425e6dd28c6a4fb",
+    "application_sources": 808,
+    "before_sha256": "0777019058e0e81d5fda65740132a1aee5e79c6f9773bdddf71627a5c5119605",
+    "changed_path": "core/swarm_setup_file_import.py",
+    "export": ".tmp/manager-lora-precision-laclij0a/export",
+    "export_rows": 992,
+    "inventory_sha256": "3b35b54d2ed3fe118d0b999fea03143516327560b3e0254e671c246331519b4a",
+    "parent_stage_sha256": "c6100daf74078e003fe62f1f9e54ec2d7b88e42165064ab3bcd9d07b97b301e8",
+    "patch_commit": "78e8be9b",
+    "stage": ".tmp/manager-lora-precision-laclij0a/prepared/stage",
+    "stage_sha256": "f49c9f144f6fda5908e176571d0c497795c8b94cf68dc1281d1991739497fc50",
+    "subset_sha256": "9705590ee9682ad27d17cf4bdf7dbcf1ee578d8e3aaddf34c22bfa8210773047",
+    "public_commit": "0b27e6b2bfa247ca0e249b9d62f5a94889a72f3c",
+    "verification": "16 focused tests passed on each export, including early precision hold and unrelated preset choices. Stock inventory and privacy passed. Anonymous readback matched, with zero check runs and statuses.",
+    "boundary": "Source only. Frozen measurement candidate remains 9dc401c9. Installed Manager, signing and authenticated rollback remain open."
+  },
+  "manager_setup_registry_stage": {
+    "application_sources": 808,
+    "artifact_sha256": {
+      "data/Manager/generation/drafts/31bee044f6d349f993b9e1150e47eb06.json": "0567204edb00cdf9aebe179546d85d0543152d09683019b15b09fb1f86df4510",
+      "data/Manager/generation/recipe_import_evidence/c7b8d8a79ac1414bbf86ebd409f61a45.json": "ce88196c006174de1f8404b9509b938b5ddcb7c67fc58b15feff1c47632cf5a3",
+      "data/Manager/generation/recipes/c7b8d8a79ac1414bbf86ebd409f61a45.json": "79d021d9085639a4ab41d387d2c1c40e2b2fd04c6f08e91ef0532291acbe0908",
+      "synthetic-swarm.json": "793aacd82f91375e7c4e8354e3a0e5fb53061680b083b4fd9dbdd0b20d7ac505"
+    },
+    "changed_sources": {
+      "qt_app/generation_workflow.py": {
+        "after_sha256": "71535a9855b4c4247fdce7fdf59ad800023b6044b8a507e3baf5036157cb223a",
+        "before_sha256": "90dc685ef88c32bc40001be7d515a6c1e46601b6d279f115cc7e26efaa9d4e17"
+      },
+      "suite_core/manager/window.py": {
+        "after_sha256": "aaf892be140dbcdfa6b2491b8916ccdc24e6d813e5d3a53c1e4c56f9686d3250",
+        "before_sha256": "ed0c946c0e81ab0bb48b90e967d949a0a674b4305e6b2b09a5d2498b85bd4986"
+      }
+    },
+    "export": ".tmp/manager-setup-registry-export-_kbqjry3/export",
+    "export_rows": 992,
+    "inventory_sha256": "d3e1b68b91cc85e6807c873a56b1668132b4722f3f6879ba037cf4f3da401b97",
+    "parent_stage_sha256": "f49c9f144f6fda5908e176571d0c497795c8b94cf68dc1281d1991739497fc50",
+    "patch_commit": "4f790346",
+    "stage": ".tmp/manager-setup-registry-export-_kbqjry3/prepared/stage",
+    "stage_sha256": "03666c7b1ac2c53cee8f9dc69da7b9fcf7a7ff24b91d5810f53a6621d65f15ad",
+    "subset_sha256": "bcfc115994827315a64204d2d055d3fe18bce0cf0d2b54a666f51ee1ff55dbe1",
+    "harness_sha256": "79b206b05cca9c71f8292b16cb1d905f89af3ea15b43bdf0c194510aade8136e",
+    "verification": "Offscreen Applications used the real model picker with a synthetic registered LoRA. The scoped registry was the same in setup review and the draft. Exact ID and strengths survived save, apply and settled Close. All 992 export files passed inventory and privacy checks.",
+    "boundary": "Source only. Simulated ready entry and intercepted source chooser. Frozen measurement candidate remains 9dc401c9. Installed Manager, signing and authenticated rollback remain open."
+  },
+  "manager_swarm_encoder_evidence_stage": {
+    "after_sha256": "d9a6103bcca513c9af3581c1e67ea11a5e592fbe31c39bf2c8586b771505980d",
+    "application_sources": 808,
+    "before_sha256": "bbf25e000c6402f50b40f6b8ccd4e34566dd4e9f7011918bf692b3cda03c52c2",
+    "changed_path": "core/generation_metadata.py",
+    "export": ".tmp/manager-encoder-evidence-br3v2p_q/export",
+    "export_rows": 992,
+    "inventory_sha256": "be8b0eb2eecaebb21b6915be6593524ce7c1e238eb2db9f378d23708afff159c",
+    "parent_stage_sha256": "03666c7b1ac2c53cee8f9dc69da7b9fcf7a7ff24b91d5810f53a6621d65f15ad",
+    "patch_commit": "8fa71b37",
+    "stage": ".tmp/manager-encoder-evidence-br3v2p_q/prepared/stage",
+    "stage_sha256": "120ca4eaf7ad9d735d5cf0e3335616a791986578df3c669cde5db8ce161c16f1",
+    "subset_sha256": "66793bb378ea64ca5173ee81a0f7db2ac5b55bee972f4caab428597a26df65de",
+    "public_commit": "0c0e405f0b09b8dbf3e7cd241dd31f5a0115c6f6",
+    "verification": "62 recipe tests passed in each export, including zero, distinct encoder strengths, and malformed list retention. Stock inventory and privacy passed. Anonymous readback matched, with zero check runs and statuses.",
+    "boundary": "Source only. Frozen measurement candidate remains 9dc401c9. Installed Manager, signing and authenticated rollback remain open."
+  },
+  "manager_encoder_display_stage": {
+    "after_sha256": "7a6c91b39aeba796ef6958b26b1f7b7b8918698ea71f6cca8a02fa6ba6d48af9",
+    "application_sources": 808,
+    "before_sha256": "9d960ffaea0f3ac60dd4c88ea46ebf78fd7f958a942623a05279ac98c855d33b",
+    "changed_path": "qt_app/generation_image_setup_dialog.py",
+    "export": ".tmp/manager-encoder-display-2sap4ttv/export",
+    "export_rows": 992,
+    "inventory_sha256": "ec74fe74f76376a8d32b0c8f5d1381856bed922440658c2a02eb0c49d60d2e74",
+    "parent_stage_sha256": "120ca4eaf7ad9d735d5cf0e3335616a791986578df3c669cde5db8ce161c16f1",
+    "patch_commit": "7d229566",
+    "stage": ".tmp/manager-encoder-display-2sap4ttv/prepared/stage",
+    "stage_sha256": "908eca1e9196f82973f1a1ef611755ba3d8f4856f4505f33c2fcfc99e749d9b9",
+    "subset_sha256": "af88d7c05bc593b536fe2765b8c2186aad831411681fe3eadb1d1a061625772e",
+    "public_commit": "a61eac24e9e09d99a5274b68028e22c16fdde0dd",
+    "verification": "Two focused offscreen UI checks passed on each export with bound synthetic profiles. Initial early module imports were rejected by profile isolation before collection. Inventory and privacy checks passed. Anonymous readback matched with no CI checks or statuses.",
+    "boundary": "Source only. Frozen measurement candidate remains 9dc401c9. Installed Manager, signing and authenticated rollback remain open."
+  },
+  "manager_signed_artifact_size_stage": {
+    "after_sha256": "d9ef9f33eb8cfcdbd53b84ebd4b5bca846a93338e5ec940d73bb98fe9905a776",
+    "application_sources": 808,
+    "before_sha256": "aa49f93b13f6e6b2f73499805f16a071f09a1bb50b4b88cf38a687b7c7b4c86d",
+    "changed_path": "release_contract.py",
+    "export": ".tmp/manager-signed-artifact-size-b9b2c6rm/export",
+    "export_rows": 992,
+    "inventory_sha256": "1bf0a74b6077966f1a85c8a69d380ecae938bd4e36b8f343cbccbcadc4635a0a",
+    "parent_stage_sha256": "908eca1e9196f82973f1a1ef611755ba3d8f4856f4505f33c2fcfc99e749d9b9",
+    "patch_commit": "c42f291e",
+    "stage": ".tmp/manager-signed-artifact-size-b9b2c6rm/prepared/stage",
+    "stage_sha256": "07332388d67adf054aa7a5fe99b43131b36fe58a7d7c3dfa5e8aa43de46a630c",
+    "subset_sha256": "67b12c79b483545af39528329b8d1a7d1ce7c595df778a3d34da36330abb748b",
+    "public_commit": "eb8fdfc4a887160f4b29891a3ca7ccf28b80c002",
+    "verification": "Seven focused tests passed on each export: signed size races, cache quota and reuse, damaged cache refusal, and transfer cancellation. Initial checkout fixture collection failed on missing stage-only fixture imports and an outdated metadata-call count. The branch fixture resolved both. Stock inventory and privacy passed. Anonymous readback matched; zero checks and statuses.",
+    "boundary": "Source only. Frozen measurement candidate remains 9dc401c9. Installed Manager, signing and authenticated rollback remain open."
+  },
+  "manager_final_stage_readback": {
+    "after_sha256": "ccce2220dc44566b18a65d420abc8e9983fbf9a2745cc2bd69f92b329e6b6666",
+    "application_sources": 808,
+    "before_sha256": "e1162128d4537d9be435c6d7cc5534f45a25f61763991550f56824919bd669d2",
+    "changed_path": "suite_core/discovery/component_staging.py",
+    "export": ".tmp/manager-final-stage-readback-ofa9ch7s/export",
+    "export_rows": 992,
+    "inventory_sha256": "ec4094d33bb2d0a81cb5e25dd56f87b611c20d9820d4e8dd1ee695960fa7b68f",
+    "parent_stage_sha256": "07332388d67adf054aa7a5fe99b43131b36fe58a7d7c3dfa5e8aa43de46a630c",
+    "patch_commit": "2340bef4",
+    "stage": ".tmp/manager-final-stage-readback-ofa9ch7s/prepared/stage",
+    "stage_sha256": "f2d6d090fbfc45e0c6cbfaaf2b4d41f65893ae375bbce2152cbb4f6bf037d2ac",
+    "subset_sha256": "e03b1152ce50165a51764803f2cc30ff812f0c23868dfa823aa44e7e1a468b53",
+    "public_commit": "137c511ffd475e3b4a4690e32c84414a1a110e11",
+    "verification": "22 exact-source synthetic transaction checks passed on each export. The mutation regression preserved the prior active pointer, rollback journal and data sentinel. Public validation used a fresh clone after the first scratch clone contained test logs. The public test run explicitly bound checkout-only fixture modules after the initial collection refusal. Inventory and privacy checks passed; anonymous readback matched with zero checks and statuses.",
+    "boundary": "Source only. No native Root or Reader trial. Frozen measurement candidate remains 9dc401c9. Installed Manager, signing and authenticated rollback remain open."
+  },
+  "manager_published_stage_readback": {
+    "after_sha256": "58a16500c4eb3178376dff869b356c33f4558dfbb3405e6540f3f39cd71e8ecb",
+    "application_sources": 808,
+    "before_sha256": "ccce2220dc44566b18a65d420abc8e9983fbf9a2745cc2bd69f92b329e6b6666",
+    "changed_path": "suite_core/discovery/component_staging.py",
+    "export": ".tmp/manager-published-readback-export-jg6d6ku2/export",
+    "export_rows": 992,
+    "inventory_sha256": "8d73300f2748ba8bf9f47b3c5c31e199da19499315137d9515c7fe6553284714",
+    "parent_stage_sha256": "f2d6d090fbfc45e0c6cbfaaf2b4d41f65893ae375bbce2152cbb4f6bf037d2ac",
+    "patch_commit": "f0496af0",
+    "stage": ".tmp/manager-published-readback-export-jg6d6ku2/prepared/stage",
+    "stage_sha256": "a0459446227755416f2791a6491a6619e6aef1d39dfa450965463e48371fb6a5",
+    "subset_sha256": "fc03d4633ba329d41a1ab08a64761db3978975bdd6a9ecdb8827d218ace8f294",
+    "public_commit": "a7bae1d7fdce84d45fbe96a7a195ef043601d68d",
+    "verification": "Stock inventory and privacy validation passed. 23 exact-source synthetic transaction checks passed per export. The mutation regression refused activation, retained failed bytes and restored the prior rollback journal with the data sentinel intact. Anonymous GitHub readback matched with zero checks and statuses.",
+    "boundary": "Source only. Frozen measurement candidate remains 9dc401c9. Installed Manager, signing and authenticated rollback remain open."
+  },
+  "manager_rollback_cleanup_readback": {
+    "stage": ".tmp/manager-rollback-cleanup-z1e5ygbu/prepared/stage",
+    "stage_sha256": "062f4246127475b7f33b8eec2cf02b34e004cc54e19d85d900b523b01336c3dd",
+    "parent_stage_sha256": "a0459446227755416f2791a6491a6619e6aef1d39dfa450965463e48371fb6a5",
+    "inventory_sha256": "dfb9dc9454600dbe52b82df1af323c3dffa443634839c1cf970e733c35b7d7c2",
+    "subset_sha256": "0f9060f3a3abf044fc7140718d3d5ba0884b1792b7b91af1a09db062bc7328dc",
+    "source_count": 808,
+    "changed_path": "suite_core/discovery/component_staging.py",
+    "changed_source_sha256": "4383e0008030422103e20c08e6ab53dd4c3f90189697596a57b594de4c93b725",
+    "root_package_pin_bound": false,
+    "public_commit": "dbbff9e26b5df2885b437c639c013f0f3136e183",
+    "verification": "Reviewed export stager and distribution validator admitted all 808 files including the six declared Training and profile inputs. Only component_staging.py differs from the parent and the unbound Root wrapper matches. All 24 synthetic transaction checks passed against exact staged source. Stock export inventory and privacy passed.",
+    "boundary": "Source only. No freeze, signing, installation, native trial or authenticated rollback."
+  },
+  "manager_video_draft_envelope": {
+    "stage": ".tmp/manager-video-envelope-20261108/prepared/stage",
+    "stage_sha256": "48a0c5704def78a8c29dfc5fdf861835968881f92be1138a1e2347f50a4d54f1",
+    "parent_stage_sha256": "062f4246127475b7f33b8eec2cf02b34e004cc54e19d85d900b523b01336c3dd",
+    "inventory_sha256": "d569a8bf3d6ce83edb8f11f6962dfd06bd350d1efc25e214b3396441fce3a29f",
+    "subset_sha256": "b6bc5ad8bd6794da5590f26485764600cd4eee0d51f530c422904605b53f1394",
+    "source_count": 808,
+    "changed_path": "core/video_generation_draft.py",
+    "changed_source_sha256": "03e089d66cbbce00088abed84b98ed5e84e88fd477d135f1bc1815708de73b9b",
+    "public_commit": "deba7b581599d1dfc44d31b2e77756d979bbc579",
+    "verification": "11 focused cases passed per export, one skipped for symlink privilege. Both inventories and privacy checks passed, and anonymous GitHub readback matched with zero checks and statuses.",
+    "boundary": "Source only. Frozen measurement candidate remains 9dc401c9. No live generation, installed qualification, signing or authenticated rollback."
+  },
+  "manager_training_verifier_bundle_limit": {
+    "stage": ".tmp/manager-training-bundle-limit-20261108/prepared/stage",
+    "stage_sha256": "bf0dd09c402d9aab8de8b2445b009eeef51672875860e0f0210cbadc72510dc1",
+    "parent_stage_sha256": "48a0c5704def78a8c29dfc5fdf861835968881f92be1138a1e2347f50a4d54f1",
+    "inventory_sha256": "5f3bf6b5f16a3261d523245aa6efc2544eb359cbf2c5c0f05f230e3a4deeb287",
+    "subset_sha256": "533a0107ce3412e1d98799041a1a5aaf072c9cf63487e44a546edf6dcc8a83b0",
+    "source_count": 808,
+    "changed_path": "core/training_dataset_binding.py",
+    "changed_source_sha256": "6be2bab2167a74560f6ce21e2abe733a821731388b79a8f9d6ded90c0d30510e",
+    "public_commit": "6bd0783c5572e86852de0b275ac77ec8c7cb5eb0",
+    "verification": "Three verifier source snapshot cases passed in each source tree. Oversized code and version files were refused before open. Inventory and privacy checks passed in both exports. The pinned stage validator passed and anonymous GitHub readback matched with zero checks and statuses.",
+    "boundary": "Source only. No trainer or worker execution, signing, installed qualification or authenticated rollback."
+  },
+  "manager_signed_transfer_bound": {
+    "stage": ".tmp/manager-component-transfer-bound-20261108/prepared/stage",
+    "stage_sha256": "b59227af93b905ecef4f275c413d4b2e2f1373cf18db2718200f748dbd490601",
+    "parent_stage_sha256": "bf0dd09c402d9aab8de8b2445b009eeef51672875860e0f0210cbadc72510dc1",
+    "inventory_sha256": "7304159f60aac45606c93e7fb22e2fa9d5e9a4b3335089574738f47669887cb2",
+    "subset_sha256": "1aa8262e1ec0f330af977b6f7920030453ff233f7eb70b70b81119d7e496665b",
+    "source_count": 808,
+    "changed_path": "core/application_update.py",
+    "changed_source_sha256": "61bfe5b531749f4f9114de60cf2bd3b8b7dfe034e60a2b9bca577ec8e24e27e9",
+    "public_commit": "f96202e0fbe79914e3e421b6678d613c3e42f250",
+    "verification": "Two synthetic cases reproduced over-limit writes on the parent and passed against exact public and staged sources, including explicit retry. Stock inventory, privacy and stage validation passed. Anonymous GitHub readback matched with zero checks and statuses.",
+    "boundary": "Source only. Installed entry, signed delivery and authenticated rollback remain open."
+  },
+  "manager_generate_plan_read_guard": {
+    "stage": ".tmp/manager-generate-plan-read-20261108/prepared/stage",
+    "stage_sha256": "457fe6fea92b68ad95fd6ae2ec4d2329488d496b82b4885d843eb879d6d2901b",
+    "parent_stage_sha256": "2827c0e6001042075f7cf220f0bbee3af90ccea19ca662bc88aa4cd997e06554",
+    "inventory_sha256": "0314d15269b347f537775ee55c13be0ef900e9a953b7a1aa636a29f18a0b925b",
+    "subset_sha256": "c1acf0051e91d1d7c6e3440ce337e105af85f16aa45cf2f6459e7cd67932b8ad",
+    "source_count": 808,
+    "changed_path": "core/generation_planning.py",
+    "changed_source_sha256": "c36160ddd1f3b6bc540e2031f158eac3aaea6f0829d4f8f0436850f3239ea425",
+    "public_commit": "fb4cdbd057dcf268d7c437bf5ba195697a864d56",
+    "verification": "43 generation plan tests passed per tree. Directory and oversized sources refused before open; one symlink check skipped for Windows sandbox privilege. Inventory, privacy and stage validation passed. Anonymous readback matched with zero GitHub checks and statuses.",
+    "boundary": "Source only. No live Generate, installed qualification, signing or authenticated rollback."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "component": "collectigen.train",
+  "version": "0.2.0-alpha.1",
+  "archive_sha256": "44b080e6211803a56486451f51f5e55de943968ab0049dd6a2df910b60dcb43b",
+  "source_commit": "d33a5f9a1e9998ae9a828df0482715958191bb0a",
+  "release_id": 449326221,
+  "roadmap_id": "TRN-04C",
+  "tested_members": {
+    "suite_core/workflow_modules/controllers.py": "a8cd830e35d3bec9b8c5641e772ec0b2685bacbfd289641f42f443a89ef1a58a",
+    "core/training_run_index.py": "f27e744f70a5b153917ef8e5e2ef17cd2af109f2257085fe7d136ffd1646f13c",
+    "core/training_preflight.py": "5fb090d934e9b79a8f4c258d4c4119f5916285b66fb0b0ba8ff063ca07540ed6",
+    "core/training_package.py": "336e2236f987e8e7d78ee86177cfc729b976b2690677ac12814d3ab48309bb2d",
+    "core/training_process.py": "520bcda533d8a8b72790848fc2a1692c16a142d07fc17c3253cef913a774c21c",
+    "core/training_source_io.py": "61ce3b30374c7b454c7bf7f3b4093f2ece708a5e45ff6dc5c6162e18f69bf5"
+  },
+  "test_level": "Exact packaged callback bodies with canonical history, receipt, journal and directory checks. The task scheduler, dialog and Windows opener were intercepted.",
+  "passed": [
+    "Refused Open before Review",
+    "Handed the exact reviewed folder to the intercepted opener",
+    "Refused a stale revision and discarded a result after selection changed",
+    "Refused changed receipt and missing workspace",
+    "Refused a replacement folder between inspection and handoff",
+    "Preserved index and receipt bytes and journal tip"
+  ],
+  "native_executable_started": false,
+  "remaining": "Exercise the installed Train action with generated data, verify Windows folder handoff and missing or redirected folder refusal, and check unchanged history and normal Close."
+}

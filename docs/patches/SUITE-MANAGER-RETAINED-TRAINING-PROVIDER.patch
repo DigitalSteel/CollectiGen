@@ -1,0 +1,50 @@
+--- a/core/manager_update_host.py
++++ b/core/manager_update_host.py
+@@ -208,6 +208,47 @@
+         require(cache.is_relative_to(admitted.layout.data_root/'Manager/UpdateCache')
+             and cache.name.startswith('child-'),'compiled_child_cache_scope_required')
+         return self.service(admitted,VERSION,cache,opener=opener)
++
++    def training_proof_for_retained_baseline(self, *, session, admitted):
++        """Verify an explicitly retained baseline for this original entry."""
++        from suite_core.manager.bootstrap_entry import NormalEntrySession
++        from suite_core.discovery.manager_runtime_detached_admission import admit_installed_detached
++
++        self.check()
++        require(type(session) is NormalEntrySession and session.state == 'offered'
++                and session.admitted is admitted, 'original_training_proof_session_required')
++        session._peer()
++        profile = session.update_profile
++        require(profile is not None and profile['trust_sha256'] == self.trust_sha256
++                and profile['channel'] == self.channel, 'training_proof_session_trust_changed')
++        if self.initial_prior is None or self.initial_prior['version'] != profile['current_version']:
++            return None
++        release = self._release(admitted.layout.code_root, self.initial_prior)
++        files = release['files']
++        proof = read_manager_inventory_proof(files['proof'])
++        def metadata(name):
++            spec = files[name]
++            require(type(spec['size']) is int and 0 < spec['size'] <= MAX_METADATA_BYTES,
++                    'training_proof_metadata_bounds')
++            with Path(spec['path']).open('rb') as stream:
++                value = stream.read(spec['size'] + 1)
++            require(len(value) == spec['size'] and sha256(value).hexdigest() == spec['sha256'],
++                    'training_proof_metadata_changed')
++            return value
++        archive = Path(files['archive']['path'])
++        plan = admit_installed_detached(
++            archive, inventory_profile=PROFILE,
++            detached_inventory_bytes=proof, manifest_bytes=metadata('manifest'),
++            signature_bytes=metadata('signature'), trust_bytes=metadata('trust'),
++            expected_trust_sha256=self.trust_sha256, expected_inventory_sha256=files['inventory']['sha256'],
++            expected_version=profile['current_version'], expected_channel=self.channel,
++            installed_executable_sha256=session.binding.entry.executable_sha256,
++        )
++        require(plan.artifact_sha256 == files['archive']['sha256']
++                and manager_inventory_json(proof)['archive_size_bytes'] == files['archive']['size'],
++                'training_proof_archive_reference_changed')
++        session._peer()
++        return plan, proof
+ 
+     def _release(self, root, source):
+         release=json.loads(json.dumps(source))

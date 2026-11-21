@@ -1,0 +1,50 @@
+--- a/suite_core/tests/test_tag_database_apply_delivery.py
++++ b/suite_core/tests/test_tag_database_apply_delivery.py
+@@ -157,0 +158,47 @@
++
++
++@pytest.mark.parametrize('kind',['connection_open','connection_confirm'])
++@pytest.mark.parametrize('cancelled',[False,True])
++@pytest.mark.parametrize('status,receipts,authorized,native,next_action',[
++    ('current',0,True,False,'Preview approved content'),
++    ('supplied',0,False,False,'Preview approved content'),
++    ('current',1,True,False,'Preview approved content'),
++    ('unknown',1,True,False,'Refresh host observations'),
++    ('held',1,True,False,'Refresh host observations'),
++    ('recovery_pending',0,True,False,'Refresh host observations'),
++    ('recovery_pending',1,False,False,'Refresh host observations'),
++    ('recovery_pending',1,True,False,'Recover selected import'),
++    ('recovery_pending',1,True,True,'Recover selected import'),
++    ('recovery_pending',2,True,True,'Refresh host observations'),
++])
++def test_connected_guidance_matches_existing_action_authority(
++        tmp_path,monkeypatch,kind,cancelled,status,receipts,authorized,native,next_action):
++    from suite_core.knowledge.native_tag_catalog_host import NativeTagCatalogAdapter
++    base=stock_choice(tmp_path,lambda *a,**k:None)
++    adapter=object.__new__(NativeTagCatalogAdapter) if native else None
++    if adapter is not None:adapter.root=tmp_path
++    base.transactions.host=SimpleNamespace(root=tmp_path,
++        capture=SimpleNamespace(__self__=adapter))
++    choice=replace(base,observation_status=status,
++        recovery_receipts=tuple(tmp_path/'backups'/str(i)/'recovery.json' for i in range(receipts)),
++        native_adapter=adapter)
++    result=SimpleNamespace(choice=choice);calls=[]
++    def connected(operation,*args):
++        assert operation.enter();calls.append(operation.kind)
++        if cancelled:operation.cancel()
++        return result
++    monkeypatch.setattr(module,'_connect',connected)
++    executor=ResourceExecutorOwner();controller=module.TagDatabaseController(
++        executor=executor,settings_path=tmp_path/'settings.json',apply_authorized=authorized)
++    if kind=='connection_confirm':controller.connection_review=SimpleNamespace(token='reviewed')
++    try:
++        assert controller.connect(kind,confirmed=True);drain(controller,executor)
++        assert calls==[kind] and controller.result is result and controller.choice is choice
++        assert next_action in controller.reason
++        assert ('Recover selected import' in controller.reason)==(next_action=='Recover selected import')
++        assert ('Preview approved content' in controller.reason)==(next_action=='Preview approved content')
++        assert ('saved connection is retained' in controller.reason)==cancelled
++        assert 'admission' not in controller.reason and 'cancelled' not in controller.reason.lower()
++        assert choice.recovery_receipts==tuple(tmp_path/'backups'/str(i)/'recovery.json' for i in range(receipts))
++        assert not controller.pending and not executor.close_held and not (tmp_path/'settings.json').exists()
++    finally:executor.begin_close()

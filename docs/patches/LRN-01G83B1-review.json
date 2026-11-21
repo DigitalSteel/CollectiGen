@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "journey_id": "tag-picker-identity-returns",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "No new dispatcher/worker or actual identity operation. Tests substitute immediate raw returns/errors;actual synchronous identity creation/restoration progress,service/native recovery remain unexecuted/unqualified. Existing shared reading infrastructure reused.",
+  "untested_states": [
+    "B2 outer unconditional capture/staging/full exact guidance;actual picker parent entry,identity creation/restoration/post-save failures/saved acknowledgement,real picker Help/notes route,policy save/Undo,recovery,clean composition,native/package/accessibility and independent novice acceptance;full LRN open"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Shared picker returned identity",
+      "severity": "high",
+      "finding": "Only first restored ID/last created IDs retained;later choices/refused acceptance could lose full reported outcome.",
+      "disposition": "Add immutable tuple collection of exact raw returned objects before view/result,including cancelled/empty/existing-only distinctions."
+    },
+    {
+      "screen": "Unreturned identity error",
+      "severity": "medium",
+      "finding": "Old no-save claim could not be proven when service raises after a possible save.",
+      "disposition": "Plain-text unconfirmed saved state,kept separately from known outcomes;no service redesign or invented IDs."
+    },
+    {
+      "screen": "Unconfirmed error action row",
+      "severity": "medium",
+      "evidence_before": ".tmp/lrn-full/g83b1/captures-1/dark-picker-identity-return/unconfirmed.png",
+      "finding": "Create Exact Tag remained immediately available despite unconfirmed saved state.",
+      "disposition": "Class-local uncertainty hold suppresses subsequent identity resolution and persists through search;existing selection remains.7affected checks and4current frames pass;earlier captures retained."
+    }
+  ],
+  "source_pins": {
+    "qt_app/tag_relationship_editor.py": "853668aa702023541d0eaadb7f660d934879d54481c15f2205f7918c278ab7b7",
+    "tests/test_learning_tag_picker_identity_returns_ui.py": "b453663c060e63edc1fe572e5ef33363b628bf401102c33c44c477346950b675",
+    "qt_app/knowledge_page.py": "738d832fbc34c15de3eff0e6e2f51f7295f1ec70d5e6ad4ed6a88838a60d3722",
+    "core/confirmed_tag_identity.py": "f087f4443fd94282f417d40adfb23c2cb5331ae1868a6beab56e72fdb40444d9",
+    "qt_app/tag_identity_review.py": "70ea2e95b57683fc725eb3bc1a47d453a8ad62bb9db2765ad91ff04a83dbcbbf",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/help_content.py": "4a364123fab4ee8560caffe4b5d907ae94245aa6e8671a50dc3b9d77e19287e4",
+    "qt_app/learning_help_search.py": "8cf60f8971a372b9becf70ef898e044588c4f9ab7b3d62403bb5910199f0574f",
+    "resources/learning/bundled_topics.json": "b8b3ccf1b0239e42d0df9639571a7f8561cce0988faba6b16fee32da8782f3e6",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "docs/patches/LRN-01G82A-reviewed-identity.json": "9778923d4e93e1bc2ccf5a4e31a774c2ddfe0891fd8b00af7ded1902998265c1"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g83b1/captures-2/dark-picker-identity-return/existing.png": "825434de3de3294fffc0bae067251e172e7fa16f5b308fe74af91bd46d1128d4",
+    ".tmp/lrn-full/g83b1/captures-2/dark-picker-identity-return/unconfirmed.png": "0a0e20abcecb7d0cdd7758f3ee3534ebedcda98351564610a4b13a1374aa4e83",
+    ".tmp/lrn-full/g83b1/captures-2/light-picker-identity-return/existing.png": "b3b3490e539bd3a7a514cb688ee46f3837724cd692280d1b4fb56fb9a2051f11",
+    ".tmp/lrn-full/g83b1/captures-2/light-picker-identity-return/unconfirmed.png": "949fbfef775b1f9ff31a6a0d296f57a2ae630dc0e66988f0065e37ae6a2ef032"
+  },
+  "states": [
+    {
+      "name": "Shared Tag picker selection and unconfirmed identity state",
+      "capture_pins": {
+        ".tmp/lrn-full/g83b1/captures-2/dark-picker-identity-return/existing.png": "825434de3de3294fffc0bae067251e172e7fa16f5b308fe74af91bd46d1128d4",
+        ".tmp/lrn-full/g83b1/captures-2/dark-picker-identity-return/unconfirmed.png": "0a0e20abcecb7d0cdd7758f3ee3534ebedcda98351564610a4b13a1374aa4e83",
+        ".tmp/lrn-full/g83b1/captures-2/light-picker-identity-return/existing.png": "b3b3490e539bd3a7a514cb688ee46f3837724cd692280d1b4fb56fb9a2051f11",
+        ".tmp/lrn-full/g83b1/captures-2/light-picker-identity-return/unconfirmed.png": "949fbfef775b1f9ff31a6a0d296f57a2ae630dc0e66988f0065e37ae6a2ef032"
+      },
+      "captures_inspected": true,
+      "supported_scale": "4current light/dark frames;760x560picker within1080p",
+      "answers": {
+        "purpose": "Choose existing reusable vocabulary or deliberately confirm exact identity through existing question.",
+        "terms": "Reusable System Knowledge is independent of later image/policy review;unknown saved state is not failure-with-no-effect.",
+        "next_action": "Choose existing Tag,or Close and review System Knowledge when saved state is unconfirmed.",
+        "consequences": "Cancel does not roll back reported identity effects;raw outcomes/uncertainty remain separate from selected ID.",
+        "progress": "Actual synchronous identity operation not executed or qualified;no fabricated saved completion.",
+        "completion": "Original selection/modal result;API retains reported outcomes independently. Actual parent consumption is B2.",
+        "recovery": "Uncertainty survives edits/Close;further identity resolution held in this picker,existing choice accessible.",
+        "primary_action": "Original blue Choose Tag for existing selection;no new identity action after unknown saved state.",
+        "action_placement": "Original fixed actions and inline error above them;no new panels/layout.",
+        "action_label_outcome": "Plain unconfirmed-state text gives Close/review recovery instead of no-save certainty.",
+        "action_reason": "Avoid erasing reported families or immediately repeating an uncertain identity operation.",
+        "secondary_distinction": "Known returned objects do not automatically authorize policy staging or imply every return saved.",
+        "keyboard_scaling": "Existing choose control,Return-blocked uncertainty and both themes checked;full accessibility unqualified.",
+        "visual_clutter": "No new visible control;reuse existing status/action row and readable name column."
+      },
+      "first_run_semantics": "Original shared picker with detached metadata and fake identity returns;no actual identity service/writer/review",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "24source cases and4inspected frames qualify only shared returned-outcome/uncertainty boundary;B2 and actual service/full workflow incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G83B1-evidence.json": "de8d6e9017fe33831a3b70fef6fff6bee6155140ac3f41da99a58c5d3eac284f"
+    },
+    "reviewed_pins_sha256": "6552facd3e1457b933fa1a393901699dd3e1a6c9e2a4169f1af148f761a6a82c"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g83b1/execution.json": "dfec9f6d5dd6f8ec96e62292a3dd1966ea411cd63809fe4337ed18ee1f4c7044"
+  }
+}

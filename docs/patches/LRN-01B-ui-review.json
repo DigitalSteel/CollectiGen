@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "level": "source_component",
+  "status": "partial",
+  "source_pins": {
+    "qt_app/learning_help_search.py": "4c6f1be18227ef7e08513544e1158ef3bb59b6ec6de6383a06358fd30bf631b1",
+    "core/learning_help_catalog.py": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+    "core/learning_topic_search.py": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+    "qt_app/components.py": "e904b9d93b469370974489ccc06205dbceedd53fd0d0ac1609b92a0f028a7f2a",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305",
+    "tests/test_learning_help_provenance_ui.py": "b8d85a8be89f4b7ea5e71827ace3117f03587d96f3faad396269ecbf0e8c307b",
+    "tests/test_learning_help_search_ui.py": "5b3748d6cf72bc229797da60628f5e547e547b1e0cd90232867110bfba2249ae",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "tools/qt_test_support.py": "fb75f6e78660356dfec06750fb30cbea44020c97b0988b58b850456669ee9b14"
+  },
+  "artifact_pins": {},
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Shared component rule"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "01_empty",
+      "capture_pins": {
+        ".tmp/lrn01b-help-provenance/reviewed-1x/dark/01_empty.png": "7621dbee6154fd1d04f0e90887c23d371d4bed22e881e24520f0a6a7f0623e33",
+        ".tmp/lrn01b-help-provenance/reviewed-1x/light/01_empty.png": "5688b0eea3d40dd26bb2b08d09b799d0c98068cf4769e9d3198c6df3c0c2010f",
+        ".tmp/lrn01b-help-provenance/reviewed-150/dark/01_empty.png": "e0dd8b1cb4092ca8cc6910fa270f987d4f088dff4dc62a49908e7407d93ea4c4",
+        ".tmp/lrn01b-help-provenance/reviewed-150/light/01_empty.png": "15b75a73c7743348ce30b8d5a2c439fbd7cc7ad997e0b16020947eafffe2e972"
+      },
+      "captures_inspected": true,
+      "supported_scale": "offscreen 1.0 and 1.5; dark/light; 880x650 logical",
+      "answers": {
+        "purpose": "Inspect evidence for the selected local read-only guide.",
+        "terms": "Source, author, reviewer, license and as-of labels describe declared metadata; unrecorded means missing evidence.",
+        "next_action": "Search before selection; Open Guide reads the selected original; Guide Details optionally inspects metadata.",
+        "consequences": "Reading or disclosing evidence does not save, confirm knowledge or verify compatibility.",
+        "progress": "Metadata formatting is synchronous; delayed search progress remains separately incomplete under LRN-01C.",
+        "completion": "Exact selected evidence is visible; changing query removes it and disables the disclosure.",
+        "recovery": "Clear/change the query or choose another guide; original guidance remains unchanged.",
+        "primary_action": "Search beside the query, then Open Guide in the fixed footer.",
+        "action_placement": "Optional Guide Details sits beside the selected metadata summary above the fixed footer.",
+        "action_label_outcome": "Guide Details reveals evidence; Hide Guide Details returns space to results.",
+        "action_reason": "Inspect provenance before relying on instructions, without implying approval.",
+        "secondary_distinction": "Details is optional and disabled without selection; there is no Save action.",
+        "keyboard_scaling": "Visible Tab/Space disclosure and focused Ctrl+End reach long text at offscreen ratios 1.0/1.5, both themes.",
+        "visual_clutter": "Default compact; expanded 120-pixel scroll area leaves results, excerpt and footer reachable."
+      },
+      "first_run_semantics": "No previous search, review or approval is assumed; empty/cleared views ask for selection, selected views preserve actual or missing evidence.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "02_selected_compact",
+      "capture_pins": {
+        ".tmp/lrn01b-help-provenance/reviewed-1x/dark/02_selected_compact.png": "af622ab527e9fba68470c2d5fe69389e8919caf1116eefd014faa215219038bd",
+        ".tmp/lrn01b-help-provenance/reviewed-1x/light/02_selected_compact.png": "fc2c21b77110d3527d94caf23dca7274f30f1e97ed0f8085f97dac1625d6719b",
+        ".tmp/lrn01b-help-provenance/reviewed-150/dark/02_selected_compact.png": "6668edad92380803e07979b7c2a8c524a4419d05ceb825a7ec11f3163a2db2a7",
+        ".tmp/lrn01b-help-provenance/reviewed-150/light/02_selected_compact.png": "7c3c57f59ce9e75f3c9fc4ee4397c0dbff7ae748737ce9dda105b6410b7c00ca"
+      },
+      "captures_inspected": true,
+      "supported_scale": "offscreen 1.0 and 1.5; dark/light; 880x650 logical",
+      "answers": {
+        "purpose": "Inspect evidence for the selected local read-only guide.",
+        "terms": "Source, author, reviewer, license and as-of labels describe declared metadata; unrecorded means missing evidence.",
+        "next_action": "Search before selection; Open Guide reads the selected original; Guide Details optionally inspects metadata.",
+        "consequences": "Reading or disclosing evidence does not save, confirm knowledge or verify compatibility.",
+        "progress": "Metadata formatting is synchronous; delayed search progress remains separately incomplete under LRN-01C.",
+        "completion": "Exact selected evidence is visible; changing query removes it and disables the disclosure.",
+        "recovery": "Clear/change the query or choose another guide; original guidance remains unchanged.",
+        "primary_action": "Search beside the query, then Open Guide in the fixed footer.",
+        "action_placement": "Optional Guide Details sits beside the selected metadata summary above the fixed footer.",
+        "action_label_outcome": "Guide Details reveals evidence; Hide Guide Details returns space to results.",
+        "action_reason": "Inspect provenance before relying on instructions, without implying approval.",
+        "secondary_distinction": "Details is optional and disabled without selection; there is no Save action.",
+        "keyboard_scaling": "Visible Tab/Space disclosure and focused Ctrl+End reach long text at offscreen ratios 1.0/1.5, both themes.",
+        "visual_clutter": "Default compact; expanded 120-pixel scroll area leaves results, excerpt and footer reachable."
+      },
+      "first_run_semantics": "No previous search, review or approval is assumed; empty/cleared views ask for selection, selected views preserve actual or missing evidence.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "03_unknown_details",
+      "capture_pins": {
+        ".tmp/lrn01b-help-provenance/reviewed-1x/dark/03_unknown_details.png": "efdc340e28a993b4386bf3907f31410bae7f02289c20c8cd2fe3051b2893ba10",
+        ".tmp/lrn01b-help-provenance/reviewed-1x/light/03_unknown_details.png": "64b8504bc8c8063cdd29fe4c8d2201d53cd1145d5bb98e2aa457415fa156ef5c",
+        ".tmp/lrn01b-help-provenance/reviewed-150/dark/03_unknown_details.png": "4a22091a89217cad97ccaa4eeadabe7dc80b4611293f7847e51ed65c0a89bfb9",
+        ".tmp/lrn01b-help-provenance/reviewed-150/light/03_unknown_details.png": "3d8ad271c0ec29864612a7910d69dd9843001c66e0ae1d83c2c8f623203bba33"
+      },
+      "captures_inspected": true,
+      "supported_scale": "offscreen 1.0 and 1.5; dark/light; 880x650 logical",
+      "answers": {
+        "purpose": "Inspect evidence for the selected local read-only guide.",
+        "terms": "Source, author, reviewer, license and as-of labels describe declared metadata; unrecorded means missing evidence.",
+        "next_action": "Search before selection; Open Guide reads the selected original; Guide Details optionally inspects metadata.",
+        "consequences": "Reading or disclosing evidence does not save, confirm knowledge or verify compatibility.",
+        "progress": "Metadata formatting is synchronous; delayed search progress remains separately incomplete under LRN-01C.",
+        "completion": "Exact selected evidence is visible; changing query removes it and disables the disclosure.",
+        "recovery": "Clear/change the query or choose another guide; original guidance remains unchanged.",
+        "primary_action": "Search beside the query, then Open Guide in the fixed footer.",
+        "action_placement": "Optional Guide Details sits beside the selected metadata summary above the fixed footer.",
+        "action_label_outcome": "Guide Details reveals evidence; Hide Guide Details returns space to results.",
+        "action_reason": "Inspect provenance before relying on instructions, without implying approval.",
+        "secondary_distinction": "Details is optional and disabled without selection; there is no Save action.",
+        "keyboard_scaling": "Visible Tab/Space disclosure and focused Ctrl+End reach long text at offscreen ratios 1.0/1.5, both themes.",
+        "visual_clutter": "Default compact; expanded 120-pixel scroll area leaves results, excerpt and footer reachable."
+      },
+      "first_run_semantics": "No previous search, review or approval is assumed; empty/cleared views ask for selection, selected views preserve actual or missing evidence.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "04_exact_details",
+      "capture_pins": {
+        ".tmp/lrn01b-help-provenance/reviewed-1x/dark/04_exact_details.png": "1311d9754227cb1ea5445f2d63b8cb644b7f55fec27875989af3e557e9f310fd",
+        ".tmp/lrn01b-help-provenance/reviewed-1x/light/04_exact_details.png": "76476d5183ead2d341c33b3385e371964e7913e51c53ac75e0b8ee6f1fdf24e9",
+        ".tmp/lrn01b-help-provenance/reviewed-150/dark/04_exact_details.png": "f70139d22fb14bfa012bb2cb5f87635a750d7376be289abc3e348de6a9bf868c",
+        ".tmp/lrn01b-help-provenance/reviewed-150/light/04_exact_details.png": "49bc27963836e844941c82c7126bbdbb1f9a22c4f29774c126dd88c59abff7da"
+      },
+      "captures_inspected": true,
+      "supported_scale": "offscreen 1.0 and 1.5; dark/light; 880x650 logical",
+      "answers": {
+        "purpose": "Inspect evidence for the selected local read-only guide.",
+        "terms": "Source, author, reviewer, license and as-of labels describe declared metadata; unrecorded means missing evidence.",
+        "next_action": "Search before selection; Open Guide reads the selected original; Guide Details optionally inspects metadata.",
+        "consequences": "Reading or disclosing evidence does not save, confirm knowledge or verify compatibility.",
+        "progress": "Metadata formatting is synchronous; delayed search progress remains separately incomplete under LRN-01C.",
+        "completion": "Exact selected evidence is visible; changing query removes it and disables the disclosure.",
+        "recovery": "Clear/change the query or choose another guide; original guidance remains unchanged.",
+        "primary_action": "Search beside the query, then Open Guide in the fixed footer.",
+        "action_placement": "Optional Guide Details sits beside the selected metadata summary above the fixed footer.",
+        "action_label_outcome": "Guide Details reveals evidence; Hide Guide Details returns space to results.",
+        "action_reason": "Inspect provenance before relying on instructions, without implying approval.",
+        "secondary_distinction": "Details is optional and disabled without selection; there is no Save action.",
+        "keyboard_scaling": "Visible Tab/Space disclosure and focused Ctrl+End reach long text at offscreen ratios 1.0/1.5, both themes.",
+        "visual_clutter": "Default compact; expanded 120-pixel scroll area leaves results, excerpt and footer reachable."
+      },
+      "first_run_semantics": "No previous search, review or approval is assumed; empty/cleared views ask for selection, selected views preserve actual or missing evidence.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "04b_details_end",
+      "capture_pins": {
+        ".tmp/lrn01b-help-provenance/reviewed-1x/dark/04b_details_end.png": "5eb29c0737df5737c1ef3fba4ca3b1101b932c6c4e425110cb514eb337aa77aa",
+        ".tmp/lrn01b-help-provenance/reviewed-1x/light/04b_details_end.png": "13a2adf283047f7b62c25f13e53ed4107d29c079db8b97c3effc8aab75007c4d",
+        ".tmp/lrn01b-help-provenance/reviewed-150/dark/04b_details_end.png": "1aeee3c83a51348dea3db4fa19b2f7bfa824444e3e5407acf4565c19c8cbd329",
+        ".tmp/lrn01b-help-provenance/reviewed-150/light/04b_details_end.png": "8868fbd9ddd500f174a52a9801f3a0ea33768c28a77adaa798b915ab468e9d23"
+      },
+      "captures_inspected": true,
+      "supported_scale": "offscreen 1.0 and 1.5; dark/light; 880x650 logical",
+      "answers": {
+        "purpose": "Inspect evidence for the selected local read-only guide.",
+        "terms": "Source, author, reviewer, license and as-of labels describe declared metadata; unrecorded means missing evidence.",
+        "next_action": "Search before selection; Open Guide reads the selected original; Guide Details optionally inspects metadata.",
+        "consequences": "Reading or disclosing evidence does not save, confirm knowledge or verify compatibility.",
+        "progress": "Metadata formatting is synchronous; delayed search progress remains separately incomplete under LRN-01C.",
+        "completion": "Exact selected evidence is visible; changing query removes it and disables the disclosure.",
+        "recovery": "Clear/change the query or choose another guide; original guidance remains unchanged.",
+        "primary_action": "Search beside the query, then Open Guide in the fixed footer.",
+        "action_placement": "Optional Guide Details sits beside the selected metadata summary above the fixed footer.",
+        "action_label_outcome": "Guide Details reveals evidence; Hide Guide Details returns space to results.",
+        "action_reason": "Inspect provenance before relying on instructions, without implying approval.",
+        "secondary_distinction": "Details is optional and disabled without selection; there is no Save action.",
+        "keyboard_scaling": "Visible Tab/Space disclosure and focused Ctrl+End reach long text at offscreen ratios 1.0/1.5, both themes.",
+        "visual_clutter": "Default compact; expanded 120-pixel scroll area leaves results, excerpt and footer reachable."
+      },
+      "first_run_semantics": "No previous search, review or approval is assumed; empty/cleared views ask for selection, selected views preserve actual or missing evidence.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "05_cleared",
+      "capture_pins": {
+        ".tmp/lrn01b-help-provenance/reviewed-1x/dark/05_cleared.png": "7621dbee6154fd1d04f0e90887c23d371d4bed22e881e24520f0a6a7f0623e33",
+        ".tmp/lrn01b-help-provenance/reviewed-1x/light/05_cleared.png": "5688b0eea3d40dd26bb2b08d09b799d0c98068cf4769e9d3198c6df3c0c2010f",
+        ".tmp/lrn01b-help-provenance/reviewed-150/dark/05_cleared.png": "e0dd8b1cb4092ca8cc6910fa270f987d4f088dff4dc62a49908e7407d93ea4c4",
+        ".tmp/lrn01b-help-provenance/reviewed-150/light/05_cleared.png": "15b75a73c7743348ce30b8d5a2c439fbd7cc7ad997e0b16020947eafffe2e972"
+      },
+      "captures_inspected": true,
+      "supported_scale": "offscreen 1.0 and 1.5; dark/light; 880x650 logical",
+      "answers": {
+        "purpose": "Inspect evidence for the selected local read-only guide.",
+        "terms": "Source, author, reviewer, license and as-of labels describe declared metadata; unrecorded means missing evidence.",
+        "next_action": "Search before selection; Open Guide reads the selected original; Guide Details optionally inspects metadata.",
+        "consequences": "Reading or disclosing evidence does not save, confirm knowledge or verify compatibility.",
+        "progress": "Metadata formatting is synchronous; delayed search progress remains separately incomplete under LRN-01C.",
+        "completion": "Exact selected evidence is visible; changing query removes it and disables the disclosure.",
+        "recovery": "Clear/change the query or choose another guide; original guidance remains unchanged.",
+        "primary_action": "Search beside the query, then Open Guide in the fixed footer.",
+        "action_placement": "Optional Guide Details sits beside the selected metadata summary above the fixed footer.",
+        "action_label_outcome": "Guide Details reveals evidence; Hide Guide Details returns space to results.",
+        "action_reason": "Inspect provenance before relying on instructions, without implying approval.",
+        "secondary_distinction": "Details is optional and disabled without selection; there is no Save action.",
+        "keyboard_scaling": "Visible Tab/Space disclosure and focused Ctrl+End reach long text at offscreen ratios 1.0/1.5, both themes.",
+        "visual_clutter": "Default compact; expanded 120-pixel scroll area leaves results, excerpt and footer reachable."
+      },
+      "first_run_semantics": "No previous search, review or approval is assumed; empty/cleared views ask for selection, selected views preserve actual or missing evidence.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Selected metadata is synchronous. Original async search is unchanged; delayed phase visuals remain unqualified under LRN-01C, not passed by this receipt.",
+  "untested_states": [
+    "LRN-01C delayed-search activity and elapsed visuals",
+    "Normal root/F1/workspace preservation under retained holds",
+    "CJK rendering with the tested offscreen font",
+    "Packaged application execution"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator heuristic review",
+    "finding": "Selected provenance states meet the frozen LRN-01B component boundary. The full Help journey remains incomplete; this is not independent review, a novice study or packaged acceptance.",
+    "report_pins": {
+      "docs/LEARNING_HELP_PROVENANCE.md": "ce304e46274f22dcf89fe83c8b964d3230babf847526b4f42bf3712ea374ed4a"
+    },
+    "reviewed_pins_sha256": "2fa372e3eb712f9b4d1443f050aa4969df7f391739ce1129b0daffc42530de60"
+  },
+  "execution_pins": {
+    ".tmp/lrn01b-help-provenance/execution.json": "9ba75102331f1d2e6aa2b023088607ef60cda70c793f8a9a5f1d4cbf4d9bc95f"
+  }
+}

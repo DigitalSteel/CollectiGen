@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G68A",
+  "base": "6377a071c476cac2b314b0d895e2b51db763b604",
+  "phase": "Source implemented;Evaluate partial",
+  "source_pins": {
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/learning_library_dialog.py": "df8817ef28ddc02679fe4662e52120ed83788fec54a1ea20e0f72169527579a8",
+    "tests/test_category_workspace.py": "3b84081d189c587f7c06b3ac93a49e15aaf95cc90c7080a173484dee73637704",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "core/category_registry.py": "b91b9ca81a823741c2e83bf56c0fef6128e4154c59681547a5ce7721ff20db86",
+    "qt_app/category_workspace.py": "b96853d958060b40623c0916608f6e4d9f4eceb85998c603c9b7380ab235404e",
+    "qt_app/help_content.py": "6266d3b02b9e43b37bf69459e9d882ecb59c30b580f6ac2936a786f9f2e9a715",
+    "qt_app/learning_help_search.py": "50f5998c5cdb946aec3525ab5ddf794288aac768ef102c8ee75a1329759ef1f5",
+    "resources/learning/bundled_topics.json": "dcd39afcb222a5e2bb23ad6e9fe57478659b1235d5a5b62f374cd5e631d2bd16",
+    "tests/test_learning_category_creation_ui.py": "c342f0376ef97ac9f08eb1cd2b217013b389c3f5db0d022f6abd8c344211a6fc"
+  },
+  "distinct_passes": 35,
+  "reviewed_captures": 18,
+  "known_failure": "Historical global shipped-identity snapshot;H12 separately owns current snapshot reconciliation.",
+  "review_receipt": "docs/patches/LRN-01G68A-source-review.json",
+  "remaining": [
+    "H12 global shipped identity snapshot reconciliation",
+    "Original Category Workspace/Tag decisions entry,actual catalog transaction,saved caller refresh/recovery",
+    "Physical transaction progress,native/package,full keyboard/accessibility and independent novice acceptance"
+  ],
+  "limits": "No actual Category transaction/reset/merge/Local Only/Root/Reader/native/probe/deploy/export/push/CI/version claim. C3A/fixtures/G16/G31/S unchanged.",
+  "next": "H12 current identity fixture;reuse all unchanged Category behavior/captures.",
+  "final_verification": {
+    "docs": "passed",
+    "journey_review": {
+      "journey_id": "category-creation-reading",
+      "level": "source_component",
+      "status": "incomplete",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ],
+      "limitation": "Evidence validation does not establish usability, genuine independence or a novice study."
+    },
+    "global_manifest": "Existing diagnostics retained;new Category journey explicitly adds visible_controls_only=false because actual entry/transaction is not qualified.",
+    "navigation": "Prior diagnostic multiset unchanged;new test/document paths explicitly allowed.",
+    "isolation": "Only CategoryCreationDialog and3imports change in mixed module;all other AST and immediate factory/persistence/busy methods exact. Prior83 topic objects and historical shipped identity snapshot exact. Global snapshot failure retained under H12.",
+    "recovery": {
+      ".tmp/lrn-full/g68a/recovery.json": "f97a30973c4fcccf519e57c99c56bdfad7b6a9499bf7667d2ea129d8fc2318e6"
+    },
+    "goal": "active;full LRN incomplete"
+  }
+}

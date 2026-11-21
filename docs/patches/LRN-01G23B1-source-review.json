@@ -1,0 +1,749 @@
+{
+  "schema_version": 1,
+  "journey_id": "generate-reusable-setup-from-image",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "core/generation_recipes.py": "493fe03063913913ae3e6876ff5f567d9b4b2a751808194fa9dbed08cd50f818",
+    "core/generation_saved_work.py": "5206cdb7c2e0e0f63ea8422f488c9de5810bae620bdceb4b12db1521b7a30cb5",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/generation_character_setup_dialog.py": "31877c0179f1e6749bc990879980ab0d60abda7a6f34060ac5bd4aafa4077ed0",
+    "qt_app/generation_dialog.py": "39023acf355a92918b39592f307636df5300823d16710f1f0627ac43b80d4312",
+    "qt_app/generation_image_setup_dialog.py": "203d3d9dac15db9af43d1a753db581a7892d09001fc24aac6e2d406f74bbef68",
+    "qt_app/generation_manual_setup_dialog.py": "c3ced58aff51e15961dff1455d5ae7dacfbf7220e1a3925f1ac65ff8076eb7e8",
+    "qt_app/generation_setup_save.py": "88e4ae0cc0db47eb0bd4cd0f62ba16608b702e46f3dd95b5f3f2324b6dc1b511",
+    "qt_app/help_content.py": "553b4faf8249ee83821250a7987b1b1188615874f37ba1ee73d1d2f4c7dbe8ad",
+    "qt_app/learning_help_search.py": "c349f40282f59da678ec1e3e48b39ef0a9b88fab53cdeb60494111c2fa0c07f1",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "qt_app/swarm_setup_file_dialog.py": "aad994837ce2244ef0e36ca2f0477f9808321af1d846fa27ae0e91f3957e9ba0",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "resources/learning/bundled_topics.json": "37c15ad9c4e9f2427ec92c33b20846924089a2437cd2f8d62f8bd1198089f5d3",
+    "tests/test_ai_evaluation.py": "fb894e72a604bb14d72a45a97aa4c3e45e88c48e1e2ac7a98140e4f697ac2544",
+    "tests/test_description_exclusions.py": "62b517a7a3e698394476c22cd12a3a674d57e60cc63d4e72c6aef0c0c7e30a7b",
+    "tests/test_description_exclusions_dialog.py": "74dd9d560c79e996534d018fc94c5f0976d99323998ba986dd3e096e36c04c05",
+    "tests/test_generation_dialog.py": "d240088bb818b791c618862f1c93bf28976c1ef0cc448b84821da6ac8948b6bd",
+    "tests/test_generation_image_setup_ui.py": "72004769b88c5c9e8ecbf09eed4c0cfc30acbec74aaedc64527d789c60c7e45c",
+    "tests/test_generation_manual_setup_ui.py": "1c90bfc7cb6c4457f663a7c1773a007c40dfa9f25a82c0d3d1b527fb7287add5",
+    "tests/test_generation_recipes.py": "a007466512f0ac1a783e223c91f65cd7941e99cbb0491c2bcef035a634edabe8",
+    "tests/test_generation_saved_work.py": "8998e50f07cd2e44162c21ff10c4286683784638cb02d08acc2d3a019ddde8ea",
+    "tests/test_joy_quality_comparison.py": "3a94f0a080324c82c61f394b38d0217ed52afd7af36d3ce53a321798caba371a",
+    "tests/test_learning_ai_evaluation_ui.py": "416bfb8a8b5bb227fa79f19f38f24eb329bb412f51e7e6d7426cbe9a1c7a08e2",
+    "tests/test_learning_caption_lifetime_ui.py": "44b1932d5e3001425a89b4bf22e63455b6e3c8783d9cf9e3f4d07da6464bcfe6",
+    "tests/test_learning_caption_review_ui.py": "62163f4474fc3349c147d2788fbaebd9c14aa4b63acf39ab6395cdef7d60b345",
+    "tests/test_learning_description_ignores_ui.py": "807eb39af0ccf54150d5badad6720f2b93fc091e408350da79867031d96aa6e6",
+    "tests/test_learning_dialog_owner_ui.py": "67cc6d3d9b89c66b5723f6057d5bc8373be20eea05f0ae02562e62436681c22d",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_guide_completion_ui.py": "409b413864797664877ee8569bdf2d73e4430388f1ae9a5cfe2b220a2e2995a2",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "tests/test_learning_image_setup_ui.py": "8db28d8fafead52f0393e71f0648c285eefdf722f7f5b076255ca3477d7ca37a",
+    "tests/test_learning_library.py": "c3100d8c913abdc42efcbe919634452f36141054fd762ac80818a8fbf8fe22b6",
+    "tests/test_learning_library_destination_ui.py": "e1a82d1d831a2596c3e288a88c787c0d5ca8a46282efd95d416691f44fd274d1",
+    "tests/test_learning_library_dialog_ui.py": "6f537ce87a6fda95d5ba5a8eb2ed4e2155b2888a64e90e5d82114855199ccfef",
+    "tests/test_learning_library_entry_ui.py": "999fcc695877b4f4fb53d6d4d072480802b821c7a1adaf1d5cd899f40eeb9af1",
+    "tests/test_learning_library_profile_ui.py": "18db7483696671e77852810449981ba0cf6700c9afe940565eaa6efa54a6e509",
+    "tests/test_learning_library_scope_ui.py": "6fb26f0a05124945f919e80ae03f5d96680c739786c25f0af6fd0126b7174050",
+    "tests/test_learning_manual_setup_ui.py": "a5ee404cfb8db8f05c499ac5eb56b12b63a683d5752e84bb5cd3e902968942d9",
+    "tests/test_learning_owner_search_ui.py": "6a8c8f426a6f6859455dd4fee6d8856511d704784050b5a9c662f89a4508b8c4",
+    "tests/test_learning_preferred_context_ui.py": "a7a7082b266cf5b1c870f2a7181891b0f6c13d458496461167526ddfc880986f",
+    "tests/test_learning_preset_context_ui.py": "886b435be0ebaa8c6cf5acf32a1fa2dc52d0d8029c3bfddba50b3e4a76e362ed",
+    "tests/test_library_profiles.py": "91df758973dff67c3fedc440891a8811187f23ac468820426b2d579fd041df95"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G23B1-integration.patch": "67d346c87d03b710f3033ec4c350f80ec42f769d0159b2a6c7b5c2b00383a113",
+    ".tmp/lrn-full/image-setup-g23b1/scope.json": "31911e9768149e8a76dd5d372ea4b4c60346bf96f80d7a59403c52b2758ce6ce",
+    ".tmp/lrn-full/image-setup-g23b1/article-body.md": "36c352d4c9f04438b852b961a366361e198d623a8456a657c48fbd3421c89041",
+    ".tmp/lrn-full/image-setup-g23b1/article-draft.json": "2906d85310dee2085cee50336df29271f692db880e83bf9e609d81a0129ecab8",
+    ".tmp/lrn-full/image-setup-g23b1/editorial-review.json": "b0bdccf6b49a7f200d50a593d407d09807f2be38e943370ab0549db0898574c6",
+    ".tmp/lrn-full/image-setup-g23b1/retained-pins.json": "443248bea6af49be3263ebfcd1840950f94ea79655e56f0675e2a947ab7fe2e9",
+    ".tmp/lrn-full/image-setup-g23b1/verification-plan.json": "964a51543b880e5f7905994f967868123e000929f61cdc9560904334d1d5ad33",
+    ".tmp/lrn-full/image-setup-g23b1/check-selection.json": "c745b11b6b61f624a8492043597748d561c65399949e9e9bfacdaced9ba2377d",
+    ".tmp/lrn-full/image-setup-g23b1/source-recovery.json": "852c73183599053048b4e73797e56c0ec445435735713f7311b3182d4ba69ec4",
+    ".tmp/lrn-full/image-setup-g23b1/input-proof.json": "c2c2a5a915d6e86eba925de4c66573684d65a9f232900d70ea684c335ec392be",
+    ".tmp/lrn-full/image-setup-g23b1/geometry-summary.json": "e746e8ebdb18b987d5596928c2fb58c7019b2af19e9f5478cb676dc84e0ef7d9",
+    ".tmp/lrn-full/image-setup-g23b1/visual-finding.json": "93d02d7a075393224b63bb267e1dc56f9fbc25aea3b2a8fe7ebcbab91fdd1af2",
+    ".tmp/lrn-full/image-setup-g23b1/qualified-01.xml": "910a4e60faa956e77486827e9deb61b2250e819676b92986a43fa6ca2c392cce",
+    ".tmp/lrn-full/image-setup-g23b1/diagnostic-03.xml": "4ffae9f027b28ed515ce2ee6ab20b4fafdf4a55db1a62bec83a1b99e647a9b76",
+    ".tmp/lrn-full/image-setup-g23b1/qualified-06.xml": "290160c84922aee3fa2c71f4ff6b8807999d45244d03af9a12ddab7b238c6311",
+    ".tmp/lrn-full/image-setup-g23b1/advanced-07.xml": "a4b91eaee49a74b8caeb0611046a1dfaabed6631844b7b9d088e474fe7697994",
+    ".tmp/lrn-full/image-setup-g23b1/qualified-08.xml": "443688f1fc6080995b79edf695f7975ef8a41212ba04233d805745ecf1b0e8d7",
+    ".tmp/lrn-full/image-setup-g23b1/qualified-09.xml": "2b4c99ed956d99debfe40f9e5807746a221e4032cf06f32e82afa70b0051043b",
+    ".tmp/lrn-full/image-setup-g23b1/affected-before-visual-fix.xml": "03187c0823ffab6a2e76d1453615a60306be4bbf326e8d4e8fe1776b620b8d18",
+    ".tmp/lrn-full/image-setup-g23b1/affected.xml": "1f2aa26e16decfaaafef3fe4a1d08be00aef89d8171fff6ba619de8c9e8a79bf",
+    ".tmp/lrn-full/image-setup-g23b1/candidate/CHANGELOG.md": "f33f67bae9a8f86b30d1aeb5e0a3457794aaadac00158cb6a7afa7a3f61e026f",
+    ".tmp/lrn-full/image-setup-g23b1/candidate/docs/LEARNING_CONTEXT_INVENTORY.md": "fad6952d406c6cb5d2d01945a206299b2e98fa2a240d7cbe853e952268ef79d5",
+    ".tmp/lrn-full/image-setup-g23b1/candidate/docs/LEARNING_IMAGE_SETUP_CONTEXT.md": "7117d59f3dc00a08e09283cd701344881ab56bd282738dcf17e2d92e778cbe18",
+    ".tmp/lrn-full/image-setup-g23b1/candidate/docs/LEARNING_LIBRARY_COMPLETION_AUDIT.md": "3fd4076b9bb95cb85265d1d942c002b621ded6ececd7cf3039af12e1ad7c89b9",
+    ".tmp/lrn-full/image-setup-g23b1/candidate/docs/LEARNING_LIBRARY_CONTRACT.md": "d3eca3ba65df074ba2934eee2731fb9b21d2e04da0ec19fd0697b4f4707c86d5",
+    ".tmp/lrn-full/image-setup-g23b1/candidate/docs/LEARNING_LIBRARY_EVIDENCE.md": "3232fa4e57798b7f5eaba10c0a02e9c28d19a16eccae633d6c34fcb15a86c826",
+    ".tmp/lrn-full/image-setup-g23b1/candidate/docs/ROADMAP.md": "b754a9d9d86c8bb821e67a56906edc05356e97ea7436db64c4f5ccbbaece049b",
+    ".tmp/lrn-full/image-setup-g23b1/candidate/docs/UI_JOURNEYS.json": "80ff679d00203f3fc47b2ad243bc0dc32ff2eaba797f85e685fdd5be507e6c75",
+    ".tmp/lrn-full/image-setup-g23b1/candidate/qt_app/generation_dialog.py": "39023acf355a92918b39592f307636df5300823d16710f1f0627ac43b80d4312",
+    ".tmp/lrn-full/image-setup-g23b1/candidate/qt_app/generation_image_setup_dialog.py": "203d3d9dac15db9af43d1a753db581a7892d09001fc24aac6e2d406f74bbef68",
+    ".tmp/lrn-full/image-setup-g23b1/candidate/qt_app/help_content.py": "dd66c59a3d555acb8676fd5e413a470f5521edea1f5c1dbdd8e61657786bf09d",
+    ".tmp/lrn-full/image-setup-g23b1/candidate/qt_app/learning_help_search.py": "684de535d681004ea4900ebc118dc5e0456323cc23d0e628328f5aef23d26c1b",
+    ".tmp/lrn-full/image-setup-g23b1/candidate/tests/test_learning_library.py": "2f16c90ec49fbbc79a77d9245edaa043b4ca36b70e35015cdf9faa85cb1a3a01",
+    ".tmp/lrn-full/image-setup-g23b1/candidate/tools/public-source-manifest.json": "029ef6c7cffeef3b793aaddbe0457a2b1cd8f7d1f08c414006ab1028b0e7b337",
+    ".tmp/lrn-full/image-setup-g23b1/candidate/resources/learning/bundled_topics.json": "d01198be1ee8287a3e051bc054305ecd962b9637be2ee016be05052ff183778f",
+    ".tmp/lrn-full/image-setup-g23b1/candidate/.agents/skills/collectigen-navigate/references/creation.md": "ba03e120a353483bcc15e57bf76569bdcb2b9d77de56912a7791267b912f8bf5"
+  },
+  "states": [
+    {
+      "name": "dark-advanced",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/dark-advanced/01_recorded_settings_and_authored_copy.png": "48206450e465ba4b9c21f7fd286ab1d8d3212f763f61e034922c180a40591826"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-busy",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/dark-busy/01_pending_save.png": "fc2e9314472511e2a84d5728d78ec2db2137ba85e1b9e9a433cb7e9aa3390ca3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-candidate",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/dark-candidate/01_uncertain_candidate_unapplied.png": "52fd510668b065ba0f6c9074b55639620384cbb3cea959e1254377cba9012012"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-image",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/dark-image/01_reviewed_image_text.png": "e4c1992063533a12c95494182f76ebd7d53c0099f3c7b3ae6e4caba4afb8adce",
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/dark-image/02_exact_image_guide.png": "5b7be70a1d1812d6eafc8213405d9cf34b0306a3fcd25a4776598f4e9dba45b1",
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/dark-image/03_qualified_find_save.png": "4d30690896863a63df5775c8466c4a429e131a2192647504b2df22ae2e570a7e",
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/dark-image/04_review_after_reading.png": "d403a507ce045d6bd4e29fc5fb200e58bf5184aa0234db398a0549fd46272192"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-note",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/dark-note/01_failed_note_refuses_setup_save.png": "0041b240298a4f3c11f39966b654ba58f8bc3476f9bce3c53232b7a1911e5493"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-published",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/dark-published/01_saved_reading_unsettled.png": "fd5a2399d457175e797f897d9499bb9e58c4908127a0b9998cbde9b1e744c710"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-retry-False",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/dark-retry-False/01_unconfirmed_save_review.png": "99a1fc101094f9713ce6498493a3e596f3015de0f87da80000038d8a03c5e6dd"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-retry-True",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/dark-retry-True/01_unconfirmed_save_review.png": "99a1fc101094f9713ce6498493a3e596f3015de0f87da80000038d8a03c5e6dd"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-search",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/dark-search/01_reading_search_drain.png": "f6be81df1da2afd9f203a56d0516e9a80b30e5caa7aab6158dbd22158efe2106"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-shutdown",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/dark-shutdown/01_pending_save.png": "fc2e9314472511e2a84d5728d78ec2db2137ba85e1b9e9a433cb7e9aa3390ca3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-stale-before_dispatch",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/dark-stale-before_dispatch/01_stale_source_refusal.png": "05c1f66cef9cf52c52486b7071fb21c134f21dc2fedae04281af803d42945cc5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-stale-inside_worker",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/dark-stale-inside_worker/01_stale_source_refusal.png": "cfab865aa42ce1e48b5144fd8fa1cb8a92d030931e97075e17c3d78590f9943f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-advanced",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/light-advanced/01_recorded_settings_and_authored_copy.png": "7c71e491f296b93dfc66500ad8e01ac13437f2c2851f798e7fee8e9f2f56e2f1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-busy",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/light-busy/01_pending_save.png": "d5509ef75cc5e7bef218666ae27197c1694cfc2331bb0bb3bb8649a6e7ec16c4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-candidate",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/light-candidate/01_uncertain_candidate_unapplied.png": "647b731165d6c842e5a069306123abe97e03ce2edef275764eee6dbfa6406fd2"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-image",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/light-image/01_reviewed_image_text.png": "d639c0aa5648a829e539216c01684cbc343a8838c14759760232970b73071915",
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/light-image/02_exact_image_guide.png": "40fcf7d8143b64f60398324ebd49768cb0d04846afdc0c45fc3ca5de9dc75670",
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/light-image/03_qualified_find_save.png": "12a35341eef70cf2d3e4c80fa07e8011d5e89a643e1ee909de14f0ca48015dd1",
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/light-image/04_review_after_reading.png": "e59ef1cb2eb28641aa28c5572d57057e1cfdbb28c2914a6d14de30266ac4fc64"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-note",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/light-note/01_failed_note_refuses_setup_save.png": "00a1d6cbac6efc43290aa2ded34908cc304ac07c0638965a31a052052309a00b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-published",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/light-published/01_saved_reading_unsettled.png": "7273104950acfd17f20f8a71e82610980f94050fb44f4bc64220f26fe4b32f44"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-search",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/light-search/01_reading_search_drain.png": "bb577683efc75001be5e224f85c78033e70bd183cd90d84b10937681b2b74b4e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-shutdown",
+      "capture_pins": {
+        ".tmp/lrn-full/image-setup-g23b1/captures-09/light-shutdown/01_pending_save.png": "d5509ef75cc5e7bef218666ae27197c1694cfc2331bb0bb3bb8649a6e7ec16c4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source960x880 and shared readers within1080p,dark/light,normal SegoeUI10.",
+      "answers": {
+        "purpose": "Choose reusable image evidence and read guidance without losing reviewed choices.",
+        "terms": "Saved text,edited copies,uncertain candidates and recorded settings retain separate meaning and authority.",
+        "next_action": "Choose/copy explicit text or settings,Review,read Help if needed,then deliberately Save;Finish only after confirmed publication.",
+        "consequences": "Owning callback publishes a local setup;reading does not change image facts,apply a request or run AI.",
+        "progress": "One local setup and monotonic elapsed/stock activity while IO is held;search shows its own drain state.",
+        "completion": "Canonical JSON/one-file/byte-identical retry;known saved path and Finish remain visible when reading refuses Close.",
+        "recovery": "Reading preflight precedes mutation/cancel;stale source requires reselection;uncertain failures require deliberate retry.",
+        "primary_action": "Review Proposed Setup then Save Setup;Help secondary;Finish Saved Setup acknowledges existing publication.",
+        "action_placement": "Mature image task tabs,review/exact disclosure and platform footer homes preserved;optional advanced choices accessible.",
+        "action_label_outcome": "Use in Setup authors a chosen candidate;Save publishes;Finish does not republish.",
+        "action_reason": "Separate reusable wishes from source facts and avoid assuming a candidate or reviewed proposal is saved.",
+        "secondary_distinction": "Help/Find/Return and separate Save Note cannot request analysis or save a recipe.",
+        "keyboard_scaling": "Focused F1,Find/Return,visible checkbox keyboard use;both themes960x880/shared readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "Existing task tabs and secondary Help;F01 clipped unavailable text corrected with short label and clear external hint."
+      },
+      "first_run_semantics": "Actual standalone image controls plus real synthetic GenerationDialog callback/IO;parent entry invoked through its source method,not a native image workflow. Candidates/late reading are defensive component preparation;no image or model execution.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual scoped local activity and elapsed before physical return.",
+      "phase_scope_before_wait": "All local guides or one local image setup,known before wait.",
+      "elapsed_evidence": "Search0s/save1s visible;monotonic source timer;no model timing claim.",
+      "activity_evidence": "Stock moving/reduced-motion-aware activity.",
+      "responsiveness": "tests/test_learning_image_setup_ui.py::test_image_help_search_physical_return_precedes_callback",
+      "cancellation": "tests/test_learning_image_setup_ui.py::test_image_help_search_physical_return_precedes_callback",
+      "failure_retry": "tests/test_learning_image_setup_ui.py::test_image_deliberate_retry_preserves_operation_and_single_file",
+      "completion": "tests/test_learning_image_setup_ui.py::test_image_help_search_physical_return_precedes_callback"
+    },
+    {
+      "name": "dark-busy",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual scoped local activity and elapsed before physical return.",
+      "phase_scope_before_wait": "All local guides or one local image setup,known before wait.",
+      "elapsed_evidence": "Search0s/save1s visible;monotonic source timer;no model timing claim.",
+      "activity_evidence": "Stock moving/reduced-motion-aware activity.",
+      "responsiveness": "tests/test_learning_image_setup_ui.py::test_image_real_io_busy_and_owner_shutdown_delivers_saved_outcome",
+      "cancellation": "tests/test_learning_image_setup_ui.py::test_image_real_io_busy_and_owner_shutdown_delivers_saved_outcome",
+      "failure_retry": "tests/test_learning_image_setup_ui.py::test_image_deliberate_retry_preserves_operation_and_single_file",
+      "completion": "tests/test_learning_image_setup_ui.py::test_image_real_io_busy_and_owner_shutdown_delivers_saved_outcome"
+    },
+    {
+      "name": "dark-shutdown",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual scoped local activity and elapsed before physical return.",
+      "phase_scope_before_wait": "All local guides or one local image setup,known before wait.",
+      "elapsed_evidence": "Search0s/save1s visible;monotonic source timer;no model timing claim.",
+      "activity_evidence": "Stock moving/reduced-motion-aware activity.",
+      "responsiveness": "tests/test_learning_image_setup_ui.py::test_image_real_io_busy_and_owner_shutdown_delivers_saved_outcome",
+      "cancellation": "tests/test_learning_image_setup_ui.py::test_image_real_io_busy_and_owner_shutdown_delivers_saved_outcome",
+      "failure_retry": "tests/test_learning_image_setup_ui.py::test_image_deliberate_retry_preserves_operation_and_single_file",
+      "completion": "tests/test_learning_image_setup_ui.py::test_image_real_io_busy_and_owner_shutdown_delivers_saved_outcome"
+    },
+    {
+      "name": "light-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual scoped local activity and elapsed before physical return.",
+      "phase_scope_before_wait": "All local guides or one local image setup,known before wait.",
+      "elapsed_evidence": "Search0s/save1s visible;monotonic source timer;no model timing claim.",
+      "activity_evidence": "Stock moving/reduced-motion-aware activity.",
+      "responsiveness": "tests/test_learning_image_setup_ui.py::test_image_help_search_physical_return_precedes_callback",
+      "cancellation": "tests/test_learning_image_setup_ui.py::test_image_help_search_physical_return_precedes_callback",
+      "failure_retry": "tests/test_learning_image_setup_ui.py::test_image_deliberate_retry_preserves_operation_and_single_file",
+      "completion": "tests/test_learning_image_setup_ui.py::test_image_help_search_physical_return_precedes_callback"
+    },
+    {
+      "name": "light-busy",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual scoped local activity and elapsed before physical return.",
+      "phase_scope_before_wait": "All local guides or one local image setup,known before wait.",
+      "elapsed_evidence": "Search0s/save1s visible;monotonic source timer;no model timing claim.",
+      "activity_evidence": "Stock moving/reduced-motion-aware activity.",
+      "responsiveness": "tests/test_learning_image_setup_ui.py::test_image_real_io_busy_and_owner_shutdown_delivers_saved_outcome",
+      "cancellation": "tests/test_learning_image_setup_ui.py::test_image_real_io_busy_and_owner_shutdown_delivers_saved_outcome",
+      "failure_retry": "tests/test_learning_image_setup_ui.py::test_image_deliberate_retry_preserves_operation_and_single_file",
+      "completion": "tests/test_learning_image_setup_ui.py::test_image_real_io_busy_and_owner_shutdown_delivers_saved_outcome"
+    },
+    {
+      "name": "light-shutdown",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Actual scoped local activity and elapsed before physical return.",
+      "phase_scope_before_wait": "All local guides or one local image setup,known before wait.",
+      "elapsed_evidence": "Search0s/save1s visible;monotonic source timer;no model timing claim.",
+      "activity_evidence": "Stock moving/reduced-motion-aware activity.",
+      "responsiveness": "tests/test_learning_image_setup_ui.py::test_image_real_io_busy_and_owner_shutdown_delivers_saved_outcome",
+      "cancellation": "tests/test_learning_image_setup_ui.py::test_image_real_io_busy_and_owner_shutdown_delivers_saved_outcome",
+      "failure_retry": "tests/test_learning_image_setup_ui.py::test_image_deliberate_retry_preserves_operation_and_single_file",
+      "completion": "tests/test_learning_image_setup_ui.py::test_image_real_io_busy_and_owner_shutdown_delivers_saved_outcome"
+    }
+  ],
+  "untested_states": [
+    "Native Root/Reader/image acquisition,actual images,AI/model/resources/hardware unexecuted.",
+    "Native DPI/CJK/accessibility,independent novice and packaged acceptance open.",
+    "FullLRN/G/H/context/private completeness/source closure/export/package/deploy/push/CI incomplete;C3A/G16 held."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic;no independent novice study",
+    "finding": "Accept frozen G23B1 synthetic connected reading/temporary save only;native/fullLRN acceptance incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G23B1-review.md": "c7a8b0619f6c6ce0aa750fb3c3d85a89ed1c81b252cd2b8ad99155f587f8ffb6"
+    },
+    "reviewed_pins_sha256": "8a25b18f8dd07cdacdf5e66aebd37c4ca49e84341c1a9f663b114270084e353b"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G23B1-execution.json": "41288c5d7faa13401853c8cc2a1a9638045ca76316381690e9cb488b88e5661e"
+  }
+}

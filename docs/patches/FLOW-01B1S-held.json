@@ -1,0 +1,72 @@
+{
+  "id": "FLOW-01B1S",
+  "status": "CANDIDATE_HELD_OWNED_SOURCE_RECOVERED",
+  "base_commit": "089238202bc9dc0e20971e63e8cfab4d4b3b2d51",
+  "reports": {
+    "initial": {
+      "tests": 17,
+      "passed": 16,
+      "failures": 1,
+      "failure_kind": "fixture used deleted review widget"
+    },
+    "corrected_shell": {
+      "result": "native access violation before new action",
+      "junit_produced": false,
+      "cause": "unconfirmed"
+    }
+  },
+  "source_recovery": {
+    "core/collection_training_drafts.py": {
+      "before": "24d4d1e7b3325c8c9ac9fba425dd9e2b5649a148f28ddaa91b32f3772fd5a953",
+      "candidate": "332c2ac705ce1212e197aa39a724a2d5e9bfc587248a286db26a13de16bedc68"
+    },
+    "qt_app/training_candidate_plan_dialog.py": {
+      "before": "4aec76314e962022822765d29a3b3f248ce21e15767d049c45216444763445cd",
+      "candidate": "01b1ec707beaab666446fe8e89a28eaaa8b9d5b1dc8ce5386d62a10fae7af4cc"
+    },
+    "tests/test_collection_training_export_shell_ui.py": {
+      "before": "698cc889ca4e9a177ed49d2e50e6f8032c8ffeae8308639431033b89b3148bea",
+      "candidate": "2b12021d12a1b293e970e350d273e4db8e5ffaa2d68cbbcc87e3eafba422599c"
+    },
+    "tests/test_bound_profile_companions.py": {
+      "before": "bc6bb0e4e4e5db629dcfb1054082cebb191080a4fb59dcca91db614dec749213",
+      "candidate": "8b244012f0b1f0791e569cb8a979b4ab1fd5e02f3264aefb0acdfb9061395777"
+    }
+  },
+  "source_pins": {
+    "core/collection_training_drafts.py": "24d4d1e7b3325c8c9ac9fba425dd9e2b5649a148f28ddaa91b32f3772fd5a953",
+    "qt_app/training_candidate_plan_dialog.py": "4aec76314e962022822765d29a3b3f248ce21e15767d049c45216444763445cd",
+    "tests/test_collection_training_export_shell_ui.py": "698cc889ca4e9a177ed49d2e50e6f8032c8ffeae8308639431033b89b3148bea",
+    "tests/test_bound_profile_companions.py": "bc6bb0e4e4e5db629dcfb1054082cebb191080a4fb59dcca91db614dec749213"
+  },
+  "evidence_pins": {
+    ".tmp/flow01b1s-typed-save-20261028/SCOPE.json": "b60f5997f3e450589931077e3983b2608d8cb10cfd22008b172e2914f70c2e21",
+    ".tmp/flow01b1s-typed-save-20261028/focused.xml": "7e5bcd41a3669d07c280fa332861795c025abf8d19052114fd511ef16da6c2d5",
+    ".tmp/flow01b1s-typed-save-20261028/focused.log": "f2b7a074dd6596d88a2ca0247a892bd363569fa6e80d28ccddea84ee6b76f826",
+    ".tmp/flow01b1s-typed-save-20261028/final.log": "2c60f0395b8cb59704b5e6a9cae8e3009c6d29d9c9982df1fc5ad13fa5378db1",
+    ".tmp/flow01b1s-typed-save-20261028/SCOPED_RECOVERY.json": "d24e456c861dcaa243c9fd86650a2d0a92d45332c8a7e13ed84640ea0e0e4fb9",
+    ".tmp/flow01b1s-typed-save-20261028/runner.py": "0e1eb1e84eb3af82edf742414fbbd96edad9282037f45f5b1132b9f6d1a24c95",
+    ".tmp/flow01b1s-typed-save-20261028/check-plan.json": "a1e5667f21337c8c912f08ab0e1443027b339e3fe79af1fb35e769419fe6d3a3",
+    ".tmp/flow01b1s-typed-save-20261028/before-map.txt": "af332166255613f2f16b81152d3db6a652d9749449576e6cafe9fdf7071c4588",
+    ".tmp/flow01b1s-typed-save-20261028/collection_training_drafts.candidate.py": "332c2ac705ce1212e197aa39a724a2d5e9bfc587248a286db26a13de16bedc68",
+    ".tmp/flow01b1s-typed-save-20261028/test_bound_profile_companions.candidate.py": "8b244012f0b1f0791e569cb8a979b4ab1fd5e02f3264aefb0acdfb9061395777",
+    ".tmp/flow01b1s-typed-save-20261028/test_collection_training_export_shell_ui.candidate.py": "2b12021d12a1b293e970e350d273e4db8e5ffaa2d68cbbcc87e3eafba422599c",
+    ".tmp/flow01b1s-typed-save-20261028/training_candidate_plan_dialog.candidate.py": "01b1ec707beaab666446fe8e89a28eaaa8b9d5b1dc8ce5386d62a10fae7af4cc"
+  },
+  "candidate_patch_sha256": "e1e2f5280fffc20042b6095aad2f9c4aa5f7332ddc72449e3f7f9594d68c964d",
+  "report_sha256": "9e76e296cd7b688c5de44d24d7ee2e47c43ca7253e967b393f0cfe2f58d1891a",
+  "candidate_deployed": false,
+  "ui_accepted": false,
+  "public_push": false,
+  "retained_fixture_operations": false,
+  "additional_native_trial_after_failure": false,
+  "next": "FLOW-01B1F source/evidence-only native Refresh Libraries diagnosis",
+  "app_update": "up_to_date 26.1023.50603 build22391",
+  "verification": {
+    "source_recovery": "all four owned preimages restored/readback verified",
+    "candidate_patch": "stock forward zero-context check passes against recovered source",
+    "tests": "16 component passes retained; shell not qualified; native cause unknown",
+    "documentation_audit": "two documents passed; zero broken links",
+    "review": "no relaunch after fatal; independent diagnostic scope named; no acceptance/push/deployment"
+  }
+}

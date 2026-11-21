@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "journey_id": "guided-tag-review-completion",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/guided_review_dialog.py": "348bebede86a39e09b1d1b6ecc77e4a88941bd92af7eb72b90d513066fff8c4c",
+    "qt_app/help_content.py": "41373f83a130cfc9454ff225f0ba561c12384a83fd35a4b36af12717de5757c0",
+    "qt_app/learning_help_search.py": "139c980bb4d183a38a79efbca8c7bfcb5014c5e0c5914289ed637f1bff0b4410",
+    "qt_app/learning_library_dialog.py": "214a9291144498416461e4e987db5388b0f144b04a40468839cb1d17aff9f31f",
+    "resources/learning/bundled_topics.json": "a1455d7a9c35ef34c40d2a4ba55eec8132ed188d1dfa5d08f21702b7fde3a6e1",
+    "tests/test_learning_guided_review_guidance_ui.py": "7a6f10a55ae5ddbaf4fc3afbd126c6be6e8b42c44643c6d15fa5b8393b2e0742",
+    "tests/test_learning_guided_review_completion_ui.py": "d7011adea114ca33de317f9402db4d00dbcdf2ada0735baea75afc17667f011b",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_setup_export_review_ui.py": "ccf6668914a06e059183dc2f730103f3f9f8cc7df209fc31d4b5979286b6c930",
+    "tests/test_learning_bundled_topics.py": "018547b09dfa6e43f5076001f43a8178014dfefd106881ffd6a041a9ca8d2c9b",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "core/guided_review.py": "fc8c60621fcc00ba3f918c0f4fa199a6f8277177a307c0ea97c68d7f021aafad",
+    "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/review_page.py": "793c2411889a5c3bf6301790777b54816d5d5497946e5fcf5cc66b56fd88d930",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/01_header_help.png": "d29d5d55a15ecf2bebc26095d9f369312ce8f8fdd6f3a13d1946117b6b4d2492",
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/02_help_article_00.png": "9bb486f52ae63a3a896fb08382bfd1d9cb8383b91acb36a97ec185f316ea9bc6",
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/02_help_article_01.png": "519e690e3f62ee807aa773c304e3072b1e8e6e68070090437a9c8ca58333b30a",
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/02_help_article_02.png": "00753ea4c086202f1cc3a844907b8a2c24249468315ab797b69bd696c4ed2bbf",
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/02_help_article_03.png": "22069d691da6c7eecefa68a3129e0a89103433f46c1512bfe70549ce578fdd2e",
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/02_help_article_04.png": "76d11f9bddc5dabe2f3402c193fb93668158d9313553bfda1d2ccf86ce5a4f5d",
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/02_help_article_05.png": "50bdd34ffab2b1b364d53b128d3de4478c678fc9528faef0f8862d4b0748ebf5",
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/02_help_article_06.png": "111f9ec6f9981eb7771674ef1930b8271779d15c850df13b1412bece0633911b",
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/03_library_article_00.png": "ee7e739f4350beee7f76e4e7f8dbdce59cd16f51e693c8a22df019309c68c974",
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/03_library_article_01.png": "06b1f5e0ad189aacd706f5aaebf9b30cf143f91a83c3d9b6e1b0821643dfd3ae",
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/03_library_article_02.png": "690bdf457d31cdd7cdc4bcd0efc5b071ae56737650c5470020e8d432fa3847ca",
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/03_library_article_03.png": "ddc48ccc23b2c57522320696cab64293530975b096e8318139e145580cb750fa",
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/04_find_exact_recovery.png": "39e645eec1ec8a182b10bb98753f5ed495a629a673e36247a0fb09205c580cd9",
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/05_return_to_library.png": "e6bfc26302949003a1e3c71c896d097726cadcceb3c1ebb532e8582f3a729bda",
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/06_review_preserved.png": "76d67382142282e6b719a4d69845dc7117d32313535cbf8995be384b46259302",
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-note/01_note_holds_queue.png": "7088ff647bd1b7f4d0dc0f030c32aa2a5ab8c091b969fe28571beded73b5779d",
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-note/02_deliberate_retry_ready.png": "30e00c17fd0f486eacf423daadbc9925611a2e29e9a61f2f67cefe9ca0936bd2",
+    ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-note/03_memory_queue_complete.png": "fbe4827c2cfec12f4c2d497c4be07a63501420145e243ac41151d94f7e5a2b5f",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/01_header_help.png": "0b054fbca03a42b3d1295171dc857c1bc8691f59a985e8c169fd4e25f41389e4",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/02_help_article_00.png": "30c5b47d7fa8574399b53d6717bf37b6af9af68bdea99e85192107aa3f0cbcf3",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/02_help_article_01.png": "5ea3871a6ab4f7db166b2e5768c0d536f0fc4d9c69e716583c3dc601117a2d5e",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/02_help_article_02.png": "a0ddfc420391e957b19b5eb9108379d738bbf61543ba123e302bcf69ebe260ec",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/02_help_article_03.png": "37d9c88a97ad4e716fbf2695a005a4a2d498795f43c5430d39d0960a829cb18a",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/02_help_article_04.png": "36e38195d21a7b68a78b7dde0bbfdeae0598fd1b14a08cf9261970adae5980c3",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/02_help_article_05.png": "2f011e5edb03c415c3fa40753a2f18dd3b6bde4e11666cf5a7dd9e81c99f727c",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/02_help_article_06.png": "6f6bfadc1481985b227e92c5dc31cfb0e3353f2af0caa474bbcd6bee37321954",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/03_library_article_00.png": "6985386eb7f6b23aa2e2232b19528b4e70a51264517d58550cb3c667d72b369f",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/03_library_article_01.png": "66f889995a85ebca9e5b44d394a0f8ba3594983d0bb0f37d4ac09b1a11743344",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/03_library_article_02.png": "b8315d0213c16156a64a3fe1025e6f7b859e1e0bb2539f3c2d34f994e2851d97",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/03_library_article_03.png": "496edb66cd6272703609416277c1d0102cd619933f79810e82e46e832751a981",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/04_find_exact_recovery.png": "4532259c0ded0a36f81084a47c28a632e0cb8048b65091abbda87510a74da70f",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/05_return_to_library.png": "9da0aa4eccd371477bc78ac629d022bce9cabce10f2fc303691360bd7350f530",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/06_review_preserved.png": "6a292aca6f2229815f4d42a668f3a5507f1dc15315cca73234a98c5dbb2673b0",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-note/01_note_holds_queue.png": "1f64a6fdcc99a506e219225de1acb7ec5e0db005578208045cb2b503bcd17547",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-note/02_deliberate_retry_ready.png": "1ce51bb4920debff3d76befd883369ff823e58044f77ad409e0e9f3c5e58b38c",
+    ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-note/03_memory_queue_complete.png": "7232ef5ef57041832a2da0ca67204d7aa7dd56bd8d2f8758bee4dc1a3fefb4e0"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Original empty Guided Review;exact Help/F1/full article/Library/Find/Return;isolated note hold and explicit retry in both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/01_header_help.png": "d29d5d55a15ecf2bebc26095d9f369312ce8f8fdd6f3a13d1946117b6b4d2492",
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/02_help_article_00.png": "9bb486f52ae63a3a896fb08382bfd1d9cb8383b91acb36a97ec185f316ea9bc6",
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/02_help_article_01.png": "519e690e3f62ee807aa773c304e3072b1e8e6e68070090437a9c8ca58333b30a",
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/02_help_article_02.png": "00753ea4c086202f1cc3a844907b8a2c24249468315ab797b69bd696c4ed2bbf",
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/02_help_article_03.png": "22069d691da6c7eecefa68a3129e0a89103433f46c1512bfe70549ce578fdd2e",
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/02_help_article_04.png": "76d11f9bddc5dabe2f3402c193fb93668158d9313553bfda1d2ccf86ce5a4f5d",
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/02_help_article_05.png": "50bdd34ffab2b1b364d53b128d3de4478c678fc9528faef0f8862d4b0748ebf5",
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/02_help_article_06.png": "111f9ec6f9981eb7771674ef1930b8271779d15c850df13b1412bece0633911b",
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/03_library_article_00.png": "ee7e739f4350beee7f76e4e7f8dbdce59cd16f51e693c8a22df019309c68c974",
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/03_library_article_01.png": "06b1f5e0ad189aacd706f5aaebf9b30cf143f91a83c3d9b6e1b0821643dfd3ae",
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/03_library_article_02.png": "690bdf457d31cdd7cdc4bcd0efc5b071ae56737650c5470020e8d432fa3847ca",
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/03_library_article_03.png": "ddc48ccc23b2c57522320696cab64293530975b096e8318139e145580cb750fa",
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/04_find_exact_recovery.png": "39e645eec1ec8a182b10bb98753f5ed495a629a673e36247a0fb09205c580cd9",
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/05_return_to_library.png": "e6bfc26302949003a1e3c71c896d097726cadcceb3c1ebb532e8582f3a729bda",
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-guide/06_review_preserved.png": "76d67382142282e6b719a4d69845dc7117d32313535cbf8995be384b46259302",
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-note/01_note_holds_queue.png": "7088ff647bd1b7f4d0dc0f030c32aa2a5ab8c091b969fe28571beded73b5779d",
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-note/02_deliberate_retry_ready.png": "30e00c17fd0f486eacf423daadbc9925611a2e29e9a61f2f67cefe9ca0936bd2",
+        ".tmp/lrn-full/g74c/captures-sealed/dark-guided-review-note/03_memory_queue_complete.png": "fbe4827c2cfec12f4c2d497c4be07a63501420145e243ac41151d94f7e5a2b5f",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/01_header_help.png": "0b054fbca03a42b3d1295171dc857c1bc8691f59a985e8c169fd4e25f41389e4",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/02_help_article_00.png": "30c5b47d7fa8574399b53d6717bf37b6af9af68bdea99e85192107aa3f0cbcf3",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/02_help_article_01.png": "5ea3871a6ab4f7db166b2e5768c0d536f0fc4d9c69e716583c3dc601117a2d5e",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/02_help_article_02.png": "a0ddfc420391e957b19b5eb9108379d738bbf61543ba123e302bcf69ebe260ec",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/02_help_article_03.png": "37d9c88a97ad4e716fbf2695a005a4a2d498795f43c5430d39d0960a829cb18a",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/02_help_article_04.png": "36e38195d21a7b68a78b7dde0bbfdeae0598fd1b14a08cf9261970adae5980c3",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/02_help_article_05.png": "2f011e5edb03c415c3fa40753a2f18dd3b6bde4e11666cf5a7dd9e81c99f727c",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/02_help_article_06.png": "6f6bfadc1481985b227e92c5dc31cfb0e3353f2af0caa474bbcd6bee37321954",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/03_library_article_00.png": "6985386eb7f6b23aa2e2232b19528b4e70a51264517d58550cb3c667d72b369f",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/03_library_article_01.png": "66f889995a85ebca9e5b44d394a0f8ba3594983d0bb0f37d4ac09b1a11743344",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/03_library_article_02.png": "b8315d0213c16156a64a3fe1025e6f7b859e1e0bb2539f3c2d34f994e2851d97",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/03_library_article_03.png": "496edb66cd6272703609416277c1d0102cd619933f79810e82e46e832751a981",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/04_find_exact_recovery.png": "4532259c0ded0a36f81084a47c28a632e0cb8048b65091abbda87510a74da70f",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/05_return_to_library.png": "9da0aa4eccd371477bc78ac629d022bce9cabce10f2fc303691360bd7350f530",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-guide/06_review_preserved.png": "6a292aca6f2229815f4d42a668f3a5507f1dc15315cca73234a98c5dbb2673b0",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-note/01_note_holds_queue.png": "1f64a6fdcc99a506e219225de1acb7ec5e0db005578208045cb2b503bcd17547",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-note/02_deliberate_retry_ready.png": "1ce51bb4920debff3d76befd883369ff823e58044f77ad409e0e9f3c5e58b38c",
+        ".tmp/lrn-full/g74c/captures-sealed/light-guided-review-note/03_memory_queue_complete.png": "7232ef5ef57041832a2da0ca67204d7aa7dd56bd8d2f8758bee4dc1a3fefb4e0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "36current frames: original1800x1000 review plus stock bounded Help/Library/Reader within1920x1080;light/dark. No native/package or populated-image claim.",
+      "answers": {
+        "purpose": "Review one missing image topic and consult exact guidance without approving a decision.",
+        "terms": "Topic absence,rejecting one proposal,defer,Character Source,wearer,Image Knowledge and Training TXT have separate meanings.",
+        "next_action": "Build Queue when ready;read Help or exact Library article;settle notes before deliberately choosing an operation again.",
+        "consequences": "Reading and Save Note affect only reading authority. No proposal,history restore or image decision is approved by the guide.",
+        "progress": "Existing worker phases remain G74B-owned;this change adds no worker. Isolated note save physically awaited;no earlier action runs on completion.",
+        "completion": "Full article/Find/Return preserves original choices;explicit post-note retry builds a memory queue. Actual image saved completion unqualified.",
+        "recovery": "Retained decisions and unverified TXT need exact history/editor recovery. Legacy journal attempt differs from current Review Saved Changes;no immediate Undo promise.",
+        "primary_action": "Build Queue remains the blue empty-view primary action;small header Help is secondary.",
+        "action_placement": "One header Help on existing title row;scope controls and fixed footer retain existing homes.",
+        "action_label_outcome": "Help/F1 opens the exact guide. Save Note saves independent prose. Review Saved Changes compares exact history.",
+        "action_reason": "Choose the precise image assertion and preserve saved facts without confusing notes or recovery with approval.",
+        "secondary_distinction": "Article Find/Return and notes stay in shared Learning surfaces;no new save/reset or crowded action group.",
+        "keyboard_scaling": "Focused F1,Ctrl+F/Return and visible Return to Library exercised. 36frames fit supported1080p;native frames/full accessibility unqualified.",
+        "visual_clutter": "No new image panel or settings group. Header Help reuses existing component;full detail stays in scrollable guide and shared Library."
+      },
+      "first_run_semantics": "Build Queue is the single empty-view primary action. Help and note save are explicitly separate from image decisions. Refused reading leaves original choices,then user deliberately retries.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "C adds guide and reading preflight,no new background worker. Existing G74B task timing is reused. Source isolated note-save IO physically awaited;actual scan/write latency,complete elapsed feedback and full operational phase acceptance remain unqualified.",
+  "untested_states": [
+    "Full Review Center entry through actual image queue,decision,history/editor/recovery and saved completion",
+    "Actual image/Knowledge/TXT/history operations,large-library workload and complete elapsed/accessibility behavior",
+    "Native/package/full application and independent novice acceptance"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Unavailable action while reading",
+      "severity": "Owned corrected",
+      "finding": "Empty/unavailable decision/navigation actions must not disturb independent reading;availability gates and focused negative test preserve the reader."
+    },
+    {
+      "screen": "Late preview/confirmation/factory return",
+      "severity": "Owned corrected",
+      "finding": "Recheck before conflict confirmation and after confirmation/factory return. Retain raw operation/history/legacy return before later refusal;held legacy image cannot repeat effect."
+    },
+    {
+      "screen": "Source guide authority",
+      "severity": "Owned corrected",
+      "finding": "Initial metadata check required explicit no-approval authority and exactly one appended identity. Correct only new prose and finite current-list guard;immutable snapshot retained."
+    },
+    {
+      "screen": "Source empty review and injected image state",
+      "severity": "Unqualified",
+      "finding": "These source captures do not prove populated image/editor/history flow or independent novice comprehension. Keep journey partial."
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "63new Guided,209cohort and15affected task cases (287distinct latest) plus36reviewed current frames establish bounded guidance/reading source criteria. Full actual image/native/package/novice journey remains partial.",
+    "report_pins": {
+      "docs/patches/LRN-01G74C-source-evidence.json": "76c909557526845c41abfa111f04f01f33d81462cebd33927076b09d4395e335",
+      ".tmp\\lrn-full\\g74c\\reuse-proof.json": "7f5606cfbe4cf7b8b3284b5604530c0c0910a54ebc11009f338d027310a52955"
+    },
+    "reviewed_pins_sha256": "81fb6abf7162e694bf160423ad050b3b9f11d56ec79bbd73447cb93106f0caa0"
+  },
+  "execution_pins": {
+    ".tmp\\lrn-full\\g74c\\execution.json": "53aa61f13dfad922a0bf0384cad93dfc7818c41b033a9b8d6eae4f15ed5d76fe"
+  }
+}

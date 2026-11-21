@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "journey_id": "duplicate-preflight-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "qt_app/duplicate_preflight_dialog.py": "683c714cb5012273d838a9480f3687229ba8141f2fecf16135c8a4bb3134f938",
+    "qt_app/help_content.py": "a84d5f9866fb2581fe03bd890bb59f69cbabf4528c380a862e16daafc783f927",
+    "qt_app/learning_help_search.py": "58c5d2d74729248dfb1adcf4189916f5efff4832c4b4ab8eb1cd5b16fa69f1c0",
+    "resources/learning/bundled_topics.json": "9f27dd3d52fb193efc00cea374adda233ae94262d94198693a6f097c1b8ba167",
+    "tests/test_learning_library.py": "478649779a4412997466ec18247c51f08488cd43a8626dc5e4ab1931b6065777",
+    "tests/test_learning_feedback_report_ui.py": "8a7a6c2bdcc75db2e2151b5bcb0dced6105ddb11488fcfd0d0948e7649de1602",
+    "tests/test_learning_feedback_archive_ui.py": "259b577f75ea470d3c215112f6965f1fa5ff8d9f071cdefb71fe8d9d56ba847a",
+    "tests/test_learning_component_management_ui.py": "55d9025afff9c04ab31208d94b657c3f4d41723477c3d8a50febcd06c55db374",
+    "tests/test_learning_category_base_discovery_ui.py": "57b6596175d2847c9150da077c7cba6b9d2c0b151142a1f54ae4fd74fa118cbc",
+    "tests/test_learning_character_tag_links_ui.py": "3e468b5520b31bb9d0f5ba3d8a53df64c813b06ce720fb697492d626b97d235e",
+    "tests/test_learning_command_search_ui.py": "c0d4aa18a5638575ea2fb60de10da03c9e6996c86c4aa3b23b172f6e9cea8133",
+    "tests/test_learning_collections_ui.py": "925d1673d6fe8262f6f3032209c862a5fcf427c095b1e14092dfed1e1feec745",
+    "tests/test_learning_conflict_review_ui.py": "ce1ad62e8efa2d9ffbce05ab3aa81e1eb1c38fa2fa47faca1a362bb688245201",
+    "tests/test_learning_conflict_authoring_ui.py": "d8ec849046da572e34c21bf5fc91e5bc419972650e85b0d0258d61ed090f80a2",
+    "tests/test_learning_remembered_exceptions_ui.py": "350208b9ff4583e17224ada9bf2c4fadacef5b71c807e9ef8e537f7dc570d255",
+    "tests/test_learning_image_tag_maintenance_ui.py": "ef559d4512c1fe157aef847815927b8258b99bf39af4cbe27d2f5e7b05e9ebc1",
+    "tests/test_learning_training_txt_profile_ui.py": "e8df458e2369829922271fa2c4701542e88e79dbe7e7ee26332ee1aa763a8b6b",
+    "tests/test_learning_projection_batch_ui.py": "31118b086916e3651cb82dc0a3fb9fbf9436050562186e7df05751ecbf72c4e9",
+    "tests/test_learning_default_overrides_ui.py": "2a9e1cab1be864e3d05efca7c174ec40be5d369aac7826bc2a5705634b0f38e4",
+    "tests/test_learning_wd_setup_choice_ui.py": "53fb57def050c1b640ad430088c72659ec9ec531723f7a02251358e3615ea0dc",
+    "tests/test_learning_related_updates_ui.py": "8973c29f7e9b546637871327542fa0e06a8a92a937589f0ceaca08767ff7205b",
+    "tests/test_learning_distinct_history_ui.py": "50f5ad6d283d592456753b2fe7c6ae3c4c33b36d4a5d1a3143b071adcb6e96e5",
+    "tests/test_learning_duplicate_review_ui.py": "2893f2eed1bd23cb332c458ed1fb6aaeb9b15422e9988e0bed4565d07f7e780f",
+    "tests/test_learning_preflight_ui.py": "19e0b4513358aba97b64a3ec4b1c256be19ea54b1a7aadcc32314e169201181d",
+    "qt_app/ingest_page.py": "499d8a1284cd7e28211b5790d0ba2f38d64dc078263d403f6328f29bbc9ecf75",
+    "qt_app/duplicate_finder_dialog.py": "1f06a58e5b177dc9bf7788cfa1e0a969fd74c058690679e6d26ef7b5461f214e",
+    "core/duplicate_preflight.py": "a513f7e1aefc2b8ec96117d1ae56f7b5b44882579ee30173a8f18f7bea6d9dcb",
+    "core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "tests/test_duplicate_preflight_custody_ui.py": "201be4b932c517509f1b532f357b1e44655ba68bf2d7302ed2115011b94a03e9",
+    "tests/test_ingest_preflight_custody_ui.py": "f7392471b13858e0690e187d7eea06220383064531ea3a469647b2ac1737af5e",
+    "tests/test_duplicate_review_write_custody_ui.py": "9da6033edb6143b4f3312746103ec4687efb8d7b1f970d2bce3427f4a11fe413",
+    "tests/test_duplicate_preflight_ui.py": "40dee5b777d35f67cbe34d5e0eb27a1a3878d565ca880ff22a800b70115c4a1f",
+    "docs/LEARNING_DUPLICATE_PREFLIGHT_PLAN.md": "b6ada933f8ecc8dff8c6f1dc33245c60a740d95327ac73af3a455d34f69087e1",
+    "docs/LEARNING_INGEST_PREFLIGHT_CUSTODY_FIX.md": "8e3b6efc8d3d9791a94542c3f2e512adabfdeab1a9d6954b915271470c1fe65e",
+    ".tmp/lrn-full/g44b/capture.py": "280c57f7255f1f68fcb2b9a7826393d980449fad624abe9b6f6321632f2eca05"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G44B-integration.patch": "3ff7bfed032179c7269504ab6c9a09eb0cc609d42d5435be9e67313eccc55f0d"
+  },
+  "states": [
+    {
+      "name": "dark-preparation-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g44b/visual04/captures/dark-preparation-guide/01_preflight_entry.png": "43acfaf1798f36f33ccb0b7ef53ddec23e0cd960f7a39e89b16e895289b14359",
+        ".tmp/lrn-full/g44b/visual04/captures/dark-preparation-guide/02_exact_guide.png": "59a14062f57f952ec1393e41a030bdf5b992ceba519fa573ef365e5ce12d8114",
+        ".tmp/lrn-full/g44b/visual04/captures/dark-preparation-guide/03_find_resume.png": "50b197726050d425ca7d9c7c4dd36da2316398c1ca97a62fd6e4e67421c3e2cf",
+        ".tmp/lrn-full/g44b/visual04/captures/dark-preparation-guide/04_same_preflight.png": "32fd05ddc579e79c9a53c701e1d0e804347898921dda8790a88b4bd3f6e9589b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand optional incoming-to-Dataset duplicate evidence before continuing or opening separate review.",
+        "terms": "Exact/visual candidate evidence;coverage unavailable differs from no matches;frozen currentness differs from cached badges.",
+        "next_action": "Review scope/coverage,Resume if needed,then deliberately review or Start Preparation unchanged.",
+        "consequences": "Guide never filters selected images or authorizes decision/recycle;notes and accepted results keep separate authority.",
+        "progress": "Stock scoped check and delayed local Help search activity;elapsed1s/unknown total,not preparation execution.",
+        "completion": "Same preflight state after reading;refused pending currentness action cleared without replay.",
+        "recovery": "Save/finish reading then deliberately retry;source recovery only.",
+        "primary_action": "Existing Start Preparation only for preparation;gallery Close;Help secondary.",
+        "action_placement": "Stock status/footer and HelpRole;exact guide/Library/Find/Return reused.",
+        "action_label_outcome": "Check Incoming Duplicates fits;purpose and coverage explained in guide.",
+        "action_reason": "Understand frozen scope before independent actions.",
+        "secondary_distinction": "Read-only Cancel Check differs from accepted nested write custody.",
+        "keyboard_scaling": "One owner F1 plus hidden nested fixture shortcut;Windows supported1080p,DPR2,SegoeUI10.",
+        "visual_clutter": "One secondary Help button;no new panel or duplicate workflow."
+      },
+      "first_run_semantics": "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "dark-gallery-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g44b/visual04/captures/dark-gallery-guide/01_preflight_entry.png": "57c70a2d07ec890adaf7610931fb73f4a5b329aabe83105f49576b8ec9238767",
+        ".tmp/lrn-full/g44b/visual04/captures/dark-gallery-guide/02_exact_guide.png": "59a14062f57f952ec1393e41a030bdf5b992ceba519fa573ef365e5ce12d8114",
+        ".tmp/lrn-full/g44b/visual04/captures/dark-gallery-guide/03_find_resume.png": "50b197726050d425ca7d9c7c4dd36da2316398c1ca97a62fd6e4e67421c3e2cf",
+        ".tmp/lrn-full/g44b/visual04/captures/dark-gallery-guide/04_same_preflight.png": "8046320819e4cb58484217613433cf314610690ec9d6676aec34ec461e4925af"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand optional incoming-to-Dataset duplicate evidence before continuing or opening separate review.",
+        "terms": "Exact/visual candidate evidence;coverage unavailable differs from no matches;frozen currentness differs from cached badges.",
+        "next_action": "Review scope/coverage,Resume if needed,then deliberately review or Start Preparation unchanged.",
+        "consequences": "Guide never filters selected images or authorizes decision/recycle;notes and accepted results keep separate authority.",
+        "progress": "Stock scoped check and delayed local Help search activity;elapsed1s/unknown total,not preparation execution.",
+        "completion": "Same preflight state after reading;refused pending currentness action cleared without replay.",
+        "recovery": "Save/finish reading then deliberately retry;source recovery only.",
+        "primary_action": "Existing Start Preparation only for preparation;gallery Close;Help secondary.",
+        "action_placement": "Stock status/footer and HelpRole;exact guide/Library/Find/Return reused.",
+        "action_label_outcome": "Check Incoming Duplicates fits;purpose and coverage explained in guide.",
+        "action_reason": "Understand frozen scope before independent actions.",
+        "secondary_distinction": "Read-only Cancel Check differs from accepted nested write custody.",
+        "keyboard_scaling": "One owner F1 plus hidden nested fixture shortcut;Windows supported1080p,DPR2,SegoeUI10.",
+        "visual_clutter": "One secondary Help button;no new panel or duplicate workflow."
+      },
+      "first_run_semantics": "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "dark-preflight-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g44b/visual04/captures/dark-preflight-note/01_unsaved_note.png": "357adb6d6a28d201fa8786f604e5f9f56cf44a98e62ccfa60b7837daf6a4ea89",
+        ".tmp/lrn-full/g44b/visual04/captures/dark-preflight-note/02_retry_ready.png": "21b7243efc3959f96acfdce703c90b81d61bc14e2632540c21ca066ee7d0cac2"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand optional incoming-to-Dataset duplicate evidence before continuing or opening separate review.",
+        "terms": "Exact/visual candidate evidence;coverage unavailable differs from no matches;frozen currentness differs from cached badges.",
+        "next_action": "Review scope/coverage,Resume if needed,then deliberately review or Start Preparation unchanged.",
+        "consequences": "Guide never filters selected images or authorizes decision/recycle;notes and accepted results keep separate authority.",
+        "progress": "Stock scoped check and delayed local Help search activity;elapsed1s/unknown total,not preparation execution.",
+        "completion": "Same preflight state after reading;refused pending currentness action cleared without replay.",
+        "recovery": "Save/finish reading then deliberately retry;source recovery only.",
+        "primary_action": "Existing Start Preparation only for preparation;gallery Close;Help secondary.",
+        "action_placement": "Stock status/footer and HelpRole;exact guide/Library/Find/Return reused.",
+        "action_label_outcome": "Check Incoming Duplicates fits;purpose and coverage explained in guide.",
+        "action_reason": "Understand frozen scope before independent actions.",
+        "secondary_distinction": "Read-only Cancel Check differs from accepted nested write custody.",
+        "keyboard_scaling": "One owner F1 plus hidden nested fixture shortcut;Windows supported1080p,DPR2,SegoeUI10.",
+        "visual_clutter": "One secondary Help button;no new panel or duplicate workflow."
+      },
+      "first_run_semantics": "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "dark-preflight-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g44b/visual04/captures/dark-preflight-search/01_delayed_search.png": "9c49102a5447c486c80e915db23397ccb04655f457dca0289d4990f9a0b3734b",
+        ".tmp/lrn-full/g44b/visual04/captures/dark-preflight-search/02_deliberate_cancel.png": "bd0aa7453ee43e2b726c869469905a916c62fdfb342dddbed30a283b01e3493c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand optional incoming-to-Dataset duplicate evidence before continuing or opening separate review.",
+        "terms": "Exact/visual candidate evidence;coverage unavailable differs from no matches;frozen currentness differs from cached badges.",
+        "next_action": "Review scope/coverage,Resume if needed,then deliberately review or Start Preparation unchanged.",
+        "consequences": "Guide never filters selected images or authorizes decision/recycle;notes and accepted results keep separate authority.",
+        "progress": "Stock scoped check and delayed local Help search activity;elapsed1s/unknown total,not preparation execution.",
+        "completion": "Same preflight state after reading;refused pending currentness action cleared without replay.",
+        "recovery": "Save/finish reading then deliberately retry;source recovery only.",
+        "primary_action": "Existing Start Preparation only for preparation;gallery Close;Help secondary.",
+        "action_placement": "Stock status/footer and HelpRole;exact guide/Library/Find/Return reused.",
+        "action_label_outcome": "Check Incoming Duplicates fits;purpose and coverage explained in guide.",
+        "action_reason": "Understand frozen scope before independent actions.",
+        "secondary_distinction": "Read-only Cancel Check differs from accepted nested write custody.",
+        "keyboard_scaling": "One owner F1 plus hidden nested fixture shortcut;Windows supported1080p,DPR2,SegoeUI10.",
+        "visual_clutter": "One secondary Help button;no new panel or duplicate workflow."
+      },
+      "first_run_semantics": "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-preparation-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g44b/visual04/captures/light-preparation-guide/01_preflight_entry.png": "8d007443566fd56468c85eede9abe68f07d8ee7958a321f3e0b87e72b22f1dbf",
+        ".tmp/lrn-full/g44b/visual04/captures/light-preparation-guide/02_exact_guide.png": "3a992abbf5e0395782eb88b7aa4547a799464d9e81c19628ce5b98e38b20bc98",
+        ".tmp/lrn-full/g44b/visual04/captures/light-preparation-guide/03_find_resume.png": "c52311609bc6b852a358f87f58a0b6cb64cdeff81c572772bcdc97553bd6aa44",
+        ".tmp/lrn-full/g44b/visual04/captures/light-preparation-guide/04_same_preflight.png": "3301f3a9fa812a73516d41c5b76475bc64e9a987644b8836bd9df0a59e0bd8bd"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand optional incoming-to-Dataset duplicate evidence before continuing or opening separate review.",
+        "terms": "Exact/visual candidate evidence;coverage unavailable differs from no matches;frozen currentness differs from cached badges.",
+        "next_action": "Review scope/coverage,Resume if needed,then deliberately review or Start Preparation unchanged.",
+        "consequences": "Guide never filters selected images or authorizes decision/recycle;notes and accepted results keep separate authority.",
+        "progress": "Stock scoped check and delayed local Help search activity;elapsed1s/unknown total,not preparation execution.",
+        "completion": "Same preflight state after reading;refused pending currentness action cleared without replay.",
+        "recovery": "Save/finish reading then deliberately retry;source recovery only.",
+        "primary_action": "Existing Start Preparation only for preparation;gallery Close;Help secondary.",
+        "action_placement": "Stock status/footer and HelpRole;exact guide/Library/Find/Return reused.",
+        "action_label_outcome": "Check Incoming Duplicates fits;purpose and coverage explained in guide.",
+        "action_reason": "Understand frozen scope before independent actions.",
+        "secondary_distinction": "Read-only Cancel Check differs from accepted nested write custody.",
+        "keyboard_scaling": "One owner F1 plus hidden nested fixture shortcut;Windows supported1080p,DPR2,SegoeUI10.",
+        "visual_clutter": "One secondary Help button;no new panel or duplicate workflow."
+      },
+      "first_run_semantics": "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-gallery-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g44b/visual04/captures/light-gallery-guide/01_preflight_entry.png": "d8422a787a73eb0183dc4eea07d6d72997f4ddce01273d1c4a81634c98b2d680",
+        ".tmp/lrn-full/g44b/visual04/captures/light-gallery-guide/02_exact_guide.png": "2e490e8a645fb08fb46ded522341abfa97809e875b56eec5f684f5079d2904fc",
+        ".tmp/lrn-full/g44b/visual04/captures/light-gallery-guide/03_find_resume.png": "dbec685dba240ff4691c75eeab43f4363270cadad4aabcaf6ce67faa925b454d",
+        ".tmp/lrn-full/g44b/visual04/captures/light-gallery-guide/04_same_preflight.png": "1fb376a50bece36c7a31306e78210648ca933c35468b30a0b6ac3f88abbc8968"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand optional incoming-to-Dataset duplicate evidence before continuing or opening separate review.",
+        "terms": "Exact/visual candidate evidence;coverage unavailable differs from no matches;frozen currentness differs from cached badges.",
+        "next_action": "Review scope/coverage,Resume if needed,then deliberately review or Start Preparation unchanged.",
+        "consequences": "Guide never filters selected images or authorizes decision/recycle;notes and accepted results keep separate authority.",
+        "progress": "Stock scoped check and delayed local Help search activity;elapsed1s/unknown total,not preparation execution.",
+        "completion": "Same preflight state after reading;refused pending currentness action cleared without replay.",
+        "recovery": "Save/finish reading then deliberately retry;source recovery only.",
+        "primary_action": "Existing Start Preparation only for preparation;gallery Close;Help secondary.",
+        "action_placement": "Stock status/footer and HelpRole;exact guide/Library/Find/Return reused.",
+        "action_label_outcome": "Check Incoming Duplicates fits;purpose and coverage explained in guide.",
+        "action_reason": "Understand frozen scope before independent actions.",
+        "secondary_distinction": "Read-only Cancel Check differs from accepted nested write custody.",
+        "keyboard_scaling": "One owner F1 plus hidden nested fixture shortcut;Windows supported1080p,DPR2,SegoeUI10.",
+        "visual_clutter": "One secondary Help button;no new panel or duplicate workflow."
+      },
+      "first_run_semantics": "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-preflight-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g44b/visual04/captures/light-preflight-note/01_unsaved_note.png": "82667c0d354c7e409ad3c8327ab635de721fc0ba464b6c92570de42663808f85",
+        ".tmp/lrn-full/g44b/visual04/captures/light-preflight-note/02_retry_ready.png": "550fc9f897400c9dd35ff1494be68e3d665c4fbbac518251d8acf513d8845a6a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand optional incoming-to-Dataset duplicate evidence before continuing or opening separate review.",
+        "terms": "Exact/visual candidate evidence;coverage unavailable differs from no matches;frozen currentness differs from cached badges.",
+        "next_action": "Review scope/coverage,Resume if needed,then deliberately review or Start Preparation unchanged.",
+        "consequences": "Guide never filters selected images or authorizes decision/recycle;notes and accepted results keep separate authority.",
+        "progress": "Stock scoped check and delayed local Help search activity;elapsed1s/unknown total,not preparation execution.",
+        "completion": "Same preflight state after reading;refused pending currentness action cleared without replay.",
+        "recovery": "Save/finish reading then deliberately retry;source recovery only.",
+        "primary_action": "Existing Start Preparation only for preparation;gallery Close;Help secondary.",
+        "action_placement": "Stock status/footer and HelpRole;exact guide/Library/Find/Return reused.",
+        "action_label_outcome": "Check Incoming Duplicates fits;purpose and coverage explained in guide.",
+        "action_reason": "Understand frozen scope before independent actions.",
+        "secondary_distinction": "Read-only Cancel Check differs from accepted nested write custody.",
+        "keyboard_scaling": "One owner F1 plus hidden nested fixture shortcut;Windows supported1080p,DPR2,SegoeUI10.",
+        "visual_clutter": "One secondary Help button;no new panel or duplicate workflow."
+      },
+      "first_run_semantics": "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-preflight-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g44b/visual04/captures/light-preflight-search/01_delayed_search.png": "cd8910019b07805a62f927dbb9d19c82bff4eaa30e94e8cdaef996a6e32812c8",
+        ".tmp/lrn-full/g44b/visual04/captures/light-preflight-search/02_deliberate_cancel.png": "178503cb2e52f513c5c51aeba07c0064711e650d4b73bbb6729e1baebd64fa1a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Understand optional incoming-to-Dataset duplicate evidence before continuing or opening separate review.",
+        "terms": "Exact/visual candidate evidence;coverage unavailable differs from no matches;frozen currentness differs from cached badges.",
+        "next_action": "Review scope/coverage,Resume if needed,then deliberately review or Start Preparation unchanged.",
+        "consequences": "Guide never filters selected images or authorizes decision/recycle;notes and accepted results keep separate authority.",
+        "progress": "Stock scoped check and delayed local Help search activity;elapsed1s/unknown total,not preparation execution.",
+        "completion": "Same preflight state after reading;refused pending currentness action cleared without replay.",
+        "recovery": "Save/finish reading then deliberately retry;source recovery only.",
+        "primary_action": "Existing Start Preparation only for preparation;gallery Close;Help secondary.",
+        "action_placement": "Stock status/footer and HelpRole;exact guide/Library/Find/Return reused.",
+        "action_label_outcome": "Check Incoming Duplicates fits;purpose and coverage explained in guide.",
+        "action_reason": "Understand frozen scope before independent actions.",
+        "secondary_distinction": "Read-only Cancel Check differs from accepted nested write custody.",
+        "keyboard_scaling": "One owner F1 plus hidden nested fixture shortcut;Windows supported1080p,DPR2,SegoeUI10.",
+        "visual_clutter": "One secondary Help button;no new panel or duplicate workflow."
+      },
+      "first_run_semantics": "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-preflight-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Scope,elapsed1s,unknown total and moving activity.",
+      "phase_scope_before_wait": "Searching local Help/all local guides",
+      "elapsed_evidence": "Elapsed1s after1100ms hold.",
+      "activity_evidence": "Stock moving activity;no invented total.",
+      "responsiveness": "tests/test_learning_preflight_ui.py::test_delayed_help_search_refuses_cancel_without_replay",
+      "cancellation": "tests/test_learning_preflight_ui.py::test_delayed_help_search_refuses_cancel_without_replay",
+      "failure_retry": "tests/test_learning_preflight_ui.py::test_delayed_help_search_refuses_cancel_without_replay",
+      "completion": "tests/test_learning_preflight_ui.py::test_delayed_help_search_refuses_cancel_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial/visual heuristic;no novice study",
+    "finding": "G44B source implemented;181 final passes/24 inspected Windows captures;Evaluate partial,LRN/G/H open.",
+    "report_pins": {
+      ".tmp/lrn-full/g44b/source-recovery.json": "e4ca851a5cbbbe7b09b3e07a8f17da4ecead3d233404210ae59c8ee22f754587"
+    },
+    "reviewed_pins_sha256": "5a11d5c2b037f923fe82ea01d6f3ff1034bf03771a5e50d29c18f3d4ae3dd265"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g44b/execution.json": "988247f8818f72489ef011c00bdc2445b67cda2ac849da223e889e672abe6fb3"
+  },
+  "self_review": {
+    "boundary": "11 named parent methods only;three nested worker callables AST exact;parent completion/accepted nested result writers and Ingest unchanged.",
+    "corpus": "60topics/rev39/53contexts;all59prior topic objects exact;19exact corpus assertion joins.",
+    "authority": "No real reset,image operation,probe,Root/Reader/native or Local Only inspection.",
+    "failures": "Initial text assertion used does rather than do;correct expectation. First native capture stopped after initial entry at F1 without retained main traceback because old error hook swallowed it. Eager nested fixture/native focus is an inference,not a proven runtime cause. Hide nested fixture for pre-review guide route and wait for focus;improve error reporting. Visual02 clipped long title;shorten it. Self-review found initial reading refusal must expose manual Resume;fix without replay. Final181checks/visual04pass."
+  },
+  "incidental_findings": [
+    {
+      "state": "Guide title",
+      "severity": "owned clarity",
+      "finding": "Long title clipped in preparation-sized Help.",
+      "disposition": "Use Check Incoming Duplicates;final captures reviewed."
+    },
+    {
+      "state": "Suppressed preflight kickoff",
+      "severity": "evidence limitation",
+      "finding": "Blank zero-scope result and Preparing footer are injected fixture state.",
+      "disposition": "Not normal readiness/entry proof."
+    },
+    {
+      "state": "Library topic title/reader",
+      "severity": "existing shared layout acceptance",
+      "finding": "Long topic title wraps;Find content viewport remains short but readable.",
+      "disposition": "Existing shared Learning/UI-06 acceptance;no unrelated layout edit."
+    },
+    {
+      "state": "Guide body scroll",
+      "severity": "acceptance boundary",
+      "finding": "Heading and Resume Find inspected;full scroll not traversed.",
+      "disposition": "Remain partial."
+    }
+  ],
+  "limits": "Actual preflight constructors with automatic kickoff suppressed and manual nested fixture;guide controls/temporary notes/generated delayed search. Real Ingest/modal entry,full guide scroll,actual-data/global/native/package/recovery/accessibility/novice acceptance remain untested. C3A/fixtures/G16/G31/privacy/release holds retained;no deploy/export/push/CI.",
+  "retained_runs": {
+    ".tmp/lrn-full/g44b/frozen.json": "e904f0314c9c63a20685e7a20b0ef0535609da47c57b48b1dc2729ea60bf83cd",
+    ".tmp/lrn-full/g44b/focused-01.log": "9630cc6f61112fe9bab88cd7275701ee172b54d330904bd86906a815e3dad9ca",
+    ".tmp/lrn-full/g44b/focused-01.xml": "57b75c18f32dc83cbc4b14808ea0894f729648e960474b0008a87acfc812e5d5",
+    ".tmp/lrn-full/g44b/focused-02.log": "618fb9564d13160f6fb1bf94a08e7986212c9c0b22f136d57cadfa973dddccc8",
+    ".tmp/lrn-full/g44b/focused-02.xml": "d19cabf5583cd6c42bc6948f94737a6db09fd8d4505a081359f9ac0a70808acc",
+    ".tmp/lrn-full/g44b/focused-03.log": "4b18e2f8145738b1fd8a9e892e98ed27b7c2d58fade9e1164fa5a6001689d04b",
+    ".tmp/lrn-full/g44b/focused-03.xml": "a033f6cf22994c003d7b0a9c298befbdfa500183ce7e4d330b8de10d8ef97fbf",
+    ".tmp/lrn-full/g44b/focused-04.log": "70c15a7bde88a5f3cdf5c8ec16ac7fac72e1753594a8a55041cbf592659d19e8",
+    ".tmp/lrn-full/g44b/focused-04.xml": "dba32a6ebe26c42957b198469d04bb7d681844c3ab6dc8d715adb149fec444c5",
+    ".tmp/lrn-full/g44b/focused-05.log": "5e70ec2d7a0c7cd969f5811cd27a8669c3cdfaf1f1e5f73da79383080c3c364a",
+    ".tmp/lrn-full/g44b/focused-05.xml": "d23ea6482ece26ac2470d9541b73aa685171582aeae86fffc2af84ed180fe924",
+    ".tmp/lrn-full/g44b/capture-01.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".tmp/lrn-full/g44b/capture-02.log": "4c98700ea38bcee4fa7cc31ff882ba8ea4ed2fa34f8173c3595eb329289d47ea",
+    ".tmp/lrn-full/g44b/capture-03.log": "4c98700ea38bcee4fa7cc31ff882ba8ea4ed2fa34f8173c3595eb329289d47ea",
+    ".tmp/lrn-full/g44b/capture-04.log": "4c98700ea38bcee4fa7cc31ff882ba8ea4ed2fa34f8173c3595eb329289d47ea",
+    ".tmp/lrn-full/g44b/visual04/RESULT.json": "2617262dd97abe5e209801eb3cc0508d2be9df490d5b9b947cc59b28124789b5",
+    ".tmp/lrn-full/g44b/source-recovery.json": "e4ca851a5cbbbe7b09b3e07a8f17da4ecead3d233404210ae59c8ee22f754587",
+    ".tmp/lrn-full/g44b/map-owned.json": "387e2ee09ca5b6c7a1c265d18eb79da74c5edf14247244e6c0ef874039421e3a"
+  }
+}

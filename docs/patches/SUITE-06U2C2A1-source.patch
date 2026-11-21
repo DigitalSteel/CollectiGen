@@ -1,0 +1,7 @@
+diff --git a/suite_core/manager/tag_database_ui.py b/suite_core/manager/tag_database_ui.py
+index 3af0641..23bcb9f 100644
+--- a/suite_core/manager/tag_database_ui.py
++++ b/suite_core/manager/tag_database_ui.py
+@@ -224 +224 @@ class TagDatabasePane(QWidget):
+-        if (delivered and self.controller.last_operation in {"connection_confirm", "connection_open"}
++        if (delivered and self.controller.last_operation == "connection_confirm"

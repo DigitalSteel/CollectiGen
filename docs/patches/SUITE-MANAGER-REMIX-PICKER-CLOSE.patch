@@ -1,0 +1,31 @@
+--- a/suite_core/manager/window.py
++++ b/suite_core/manager/window.py
+@@ -1273 +1273 @@
+-        _IMAGE_PICKER_CLOSE_NOTICE = "Close held. Finish or close the image draft chooser, then close Manager again."
++        _IMAGE_PICKER_CLOSE_NOTICE = "Close held. Finish or close the image chooser, then close Manager again."
+@@ -1291 +1291 @@
+-            if (self.close_policy.pending or getattr(self, "_generation_source_task", None) is not None
++            if (self._image_draft_picker_open or getattr(self, "_generation_source_task", None) is not None
+@@ -1297,3 +1297,9 @@
+-            path, _ = QFileDialog.getOpenFileName(
+-                self, "Choose an image for a Remix plan", "",
+-                "Images (*.png *.jpg *.jpeg *.webp)")
++            self._image_draft_picker_open = True
++            try:
++                path, _ = QFileDialog.getOpenFileName(
++                    self, "Choose an image for a Remix plan", "",
++                    "Images (*.png *.jpg *.jpeg *.webp)")
++            finally:
++                self._image_draft_picker_open = False
++                if self.statusBar().currentMessage() == self._IMAGE_PICKER_CLOSE_NOTICE:
++                    self.statusBar().clearMessage()
+@@ -2004,0 +2011,4 @@
++            if self._image_draft_picker_open:
++                self.statusBar().showMessage(self._IMAGE_PICKER_CLOSE_NOTICE)
++                event.ignore()
++                return
+@@ -2011,4 +2020,0 @@
+-                event.ignore()
+-                return
+-            if self._image_draft_picker_open:
+-                self.statusBar().showMessage(self._IMAGE_PICKER_CLOSE_NOTICE)

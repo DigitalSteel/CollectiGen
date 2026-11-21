@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "journey_id": "preparation-impact-reading-custody",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "tests/test_learning_preparation_impact_completion_ui.py": "459e2da1fc6d47daf21e1e2214408c9c7845a9cc9973942bd23599337f2b8c5d",
+    "tests/test_preparation_impact_ui.py": "ccb9097f45207aadc4898c79c497bea098883d07e18ca14e93d5dced56b0b8e7",
+    "qt_app/preparation_impact_dialog.py": "011c30f7fdff75f00f75be91d234c6a39eedce4bf2c694aec33a3ef150718ce5",
+    "core/preparation_policy_impact.py": "501b27dd0fd9d916b941c8ca5924d6f7c5f72a34d2712797ef0da5df7553349a",
+    "core/preparation_workflow.py": "fc46be0cd5b2f01a8cc6f2c5c8d2ada7b52ba21cc28ccb96599a0035ca7b0db5",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "qt_app/preparation_controls.py": "53b2e96dbde1ea9009de16b08e1bc73ff5674671deed00de823126a9cae7b210",
+    "qt_app/dataset_page.py": "2b9b1a35f1e20feda4b1865275fe5b8e75d3690d5f179408147279eb839bc927",
+    "qt_app/ingest_page.py": "499d8a1284cd7e28211b5790d0ba2f38d64dc078263d403f6328f29bbc9ecf75"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g100a1/boundaries-final.xml": "329f4b08e1ef9f13357d66171a167c0ad29828a5b29bf3727cd0ce9374d7fbba",
+    ".tmp/lrn-full/g100a1/visible-final.xml": "ab81b2888ea0b5d66a420a81b3746a6bba4b9fecf9420014042ba114b61c18ff",
+    ".tmp/lrn-full/g100a1/completion.xml": "153d0008dd48e1de2555301d6a8f6ff6158c71616350e56b3f7e89d5b52fc2b1",
+    ".tmp/lrn-full/g100a1/result-ledger.json": "46bdb3cd821e5d0bc27ae514febaa80000f0d595c8820e4d288794466e0d2238",
+    ".tmp/lrn-full/g100a1/drift-final.xml": "4dcc158a8200d71de1776d7af1e449e20fd2abceefcbff73b11d10f48823705a",
+    ".tmp/lrn-full/g100a1/visible-qualified.xml": "fab87b20d5f710dd6e92f892016808b9a4257e3cd22250d8b21bf599474bc8c5",
+    ".tmp/lrn-full/g100a1/captures-sealed/preparation-impact/dark_01_checking.png": "0335485dbd2a961cab8ad3d774b12d7686f5d5736e83ae2bd8fdf8e78914cd36",
+    ".tmp/lrn-full/g100a1/captures-sealed/preparation-impact/light_01_checking.png": "64c78078b2662c156425658012bf110372a7dc9cbf611581866d6535637f4c18",
+    ".tmp/lrn-full/g100a1/captures-sealed/preparation-impact/dark_02_assessed.png": "e184b3f93eae14b769a3078801a00eed093c950a710c41216894fc7c76e7c55b",
+    ".tmp/lrn-full/g100a1/captures-sealed/preparation-impact/light_02_assessed.png": "e8decff2559b4317bc386bc6f596ce497b474aac52fcef1d9310fca64e55dc63",
+    ".tmp/lrn-full/g100a1/captures-sealed/preparation-impact/dark_03_stopping.png": "d867115637fc52e0973f4f76f62c60225515680f8db6525280390ed46809deef",
+    ".tmp/lrn-full/g100a1/captures-sealed/preparation-impact/light_03_stopping.png": "e88007539effc6c84c8ac46bcff0ddb606ccdd4927dfbf624891edc2aa007687",
+    ".tmp/lrn-full/g100a1/captures-sealed/preparation-impact/dark_04_settled_return.png": "d628ad58c531801c5263215cee8c2e36f8ae5e68f00f13ef862c6c762bea535e",
+    ".tmp/lrn-full/g100a1/captures-sealed/preparation-impact/light_04_settled_return.png": "b4f7565150ca7730d21aaf79a98f23376c67d445b7a69d2bac2d3ff1a581a7b1",
+    ".tmp/lrn-full/g100a1/sealed.xml": "0ce52f857164911a7c105a3c5b81c504d17a9fae4217875221113bead74bfaf6"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Current evidence check, light/dark",
+      "capture_pins": {
+        ".tmp/lrn-full/g100a1/captures-sealed/preparation-impact/dark_01_checking.png": "0335485dbd2a961cab8ad3d774b12d7686f5d5736e83ae2bd8fdf8e78914cd36",
+        ".tmp/lrn-full/g100a1/captures-sealed/preparation-impact/light_01_checking.png": "64c78078b2662c156425658012bf110372a7dc9cbf611581866d6535637f4c18"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1000x720 within1080p, light/dark",
+      "answers": {
+        "purpose": "Check current preparation evidence without starting preparation.",
+        "scope": "Two synthetic image paths; original options/context/service/jobs/owner frozen.",
+        "terms": "Needs review is current Description evidence, not a prediction of AI output.",
+        "next_action": "Cancel Check during the read; Back to Options after settlement; deliberately recheck only unchanged sources.",
+        "consequences": "No image or settings writes; parent Start remains separate.",
+        "progress": "Checking and stopping states remain visible; original task retained through logical terminal. Animation/elapsed/native drain acceptance not claimed.",
+        "completion": "Two reviewed synthetic rows visible after actual controlled function return; terminal payload alone cannot manufacture them.",
+        "recovery": "Refused/new reading abandons old return; captured report/error persists through projection failure. A2 still owes user-visible original evidence review.",
+        "primary_action": "Cancel Check while active, Back to Options after settlement.",
+        "action_placement": "Existing fixed footer beside progress with original bounded table and paging.",
+        "action_label_outcome": "Back to Options returns without preparing images.",
+        "action_reason": "Review evidence before deciding to start preparation.",
+        "secondary_distinction": "Planned steps and filtering remain inspection; Check Current Evidence is a separate deliberate read after failure.",
+        "keyboard_scaling": "1000x720 light/dark source frames and Escape/result tests; physical keyboard/accessibility/DPI acceptance remains open.",
+        "visual_clutter": "Table fits; no clipping/overlap in inspected frames. Repeated footer status is logged for A2, not silently accepted as full clarity."
+      },
+      "first_run_semantics": "Controlled current evidence only; no existing assessment or AI result implied.",
+      "verdict": "partial",
+      "confusions": [
+        "A2 exact guide and retained-assessment inspection incomplete.",
+        "Repeated status/footer copy requires connected A2 review."
+      ]
+    },
+    {
+      "name": "Assessed current evidence, light/dark",
+      "capture_pins": {
+        ".tmp/lrn-full/g100a1/captures-sealed/preparation-impact/dark_02_assessed.png": "e184b3f93eae14b769a3078801a00eed093c950a710c41216894fc7c76e7c55b",
+        ".tmp/lrn-full/g100a1/captures-sealed/preparation-impact/light_02_assessed.png": "e8decff2559b4317bc386bc6f596ce497b474aac52fcef1d9310fca64e55dc63"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1000x720 within1080p, light/dark",
+      "answers": {
+        "purpose": "Check current preparation evidence without starting preparation.",
+        "scope": "Two synthetic image paths; original options/context/service/jobs/owner frozen.",
+        "terms": "Needs review is current Description evidence, not a prediction of AI output.",
+        "next_action": "Cancel Check during the read; Back to Options after settlement; deliberately recheck only unchanged sources.",
+        "consequences": "No image or settings writes; parent Start remains separate.",
+        "progress": "Checking and stopping states remain visible; original task retained through logical terminal. Animation/elapsed/native drain acceptance not claimed.",
+        "completion": "Two reviewed synthetic rows visible after actual controlled function return; terminal payload alone cannot manufacture them.",
+        "recovery": "Refused/new reading abandons old return; captured report/error persists through projection failure. A2 still owes user-visible original evidence review.",
+        "primary_action": "Cancel Check while active, Back to Options after settlement.",
+        "action_placement": "Existing fixed footer beside progress with original bounded table and paging.",
+        "action_label_outcome": "Back to Options returns without preparing images.",
+        "action_reason": "Review evidence before deciding to start preparation.",
+        "secondary_distinction": "Planned steps and filtering remain inspection; Check Current Evidence is a separate deliberate read after failure.",
+        "keyboard_scaling": "1000x720 light/dark source frames and Escape/result tests; physical keyboard/accessibility/DPI acceptance remains open.",
+        "visual_clutter": "Table fits; no clipping/overlap in inspected frames. Repeated footer status is logged for A2, not silently accepted as full clarity."
+      },
+      "first_run_semantics": "Controlled current evidence only; no existing assessment or AI result implied.",
+      "verdict": "partial",
+      "confusions": [
+        "A2 exact guide and retained-assessment inspection incomplete.",
+        "Repeated status/footer copy requires connected A2 review."
+      ]
+    },
+    {
+      "name": "Original check stopping, light/dark",
+      "capture_pins": {
+        ".tmp/lrn-full/g100a1/captures-sealed/preparation-impact/dark_03_stopping.png": "d867115637fc52e0973f4f76f62c60225515680f8db6525280390ed46809deef",
+        ".tmp/lrn-full/g100a1/captures-sealed/preparation-impact/light_03_stopping.png": "e88007539effc6c84c8ac46bcff0ddb606ccdd4927dfbf624891edc2aa007687"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1000x720 within1080p, light/dark",
+      "answers": {
+        "purpose": "Check current preparation evidence without starting preparation.",
+        "scope": "Two synthetic image paths; original options/context/service/jobs/owner frozen.",
+        "terms": "Needs review is current Description evidence, not a prediction of AI output.",
+        "next_action": "Cancel Check during the read; Back to Options after settlement; deliberately recheck only unchanged sources.",
+        "consequences": "No image or settings writes; parent Start remains separate.",
+        "progress": "Checking and stopping states remain visible; original task retained through logical terminal. Animation/elapsed/native drain acceptance not claimed.",
+        "completion": "Two reviewed synthetic rows visible after actual controlled function return; terminal payload alone cannot manufacture them.",
+        "recovery": "Refused/new reading abandons old return; captured report/error persists through projection failure. A2 still owes user-visible original evidence review.",
+        "primary_action": "Cancel Check while active, Back to Options after settlement.",
+        "action_placement": "Existing fixed footer beside progress with original bounded table and paging.",
+        "action_label_outcome": "Back to Options returns without preparing images.",
+        "action_reason": "Review evidence before deciding to start preparation.",
+        "secondary_distinction": "Planned steps and filtering remain inspection; Check Current Evidence is a separate deliberate read after failure.",
+        "keyboard_scaling": "1000x720 light/dark source frames and Escape/result tests; physical keyboard/accessibility/DPI acceptance remains open.",
+        "visual_clutter": "Table fits; no clipping/overlap in inspected frames. Repeated footer status is logged for A2, not silently accepted as full clarity."
+      },
+      "first_run_semantics": "Controlled current evidence only; no existing assessment or AI result implied.",
+      "verdict": "partial",
+      "confusions": [
+        "A2 exact guide and retained-assessment inspection incomplete.",
+        "Repeated status/footer copy requires connected A2 review."
+      ]
+    },
+    {
+      "name": "Settled with abandoned old return, light/dark",
+      "capture_pins": {
+        ".tmp/lrn-full/g100a1/captures-sealed/preparation-impact/dark_04_settled_return.png": "d628ad58c531801c5263215cee8c2e36f8ae5e68f00f13ef862c6c762bea535e",
+        ".tmp/lrn-full/g100a1/captures-sealed/preparation-impact/light_04_settled_return.png": "b4f7565150ca7730d21aaf79a98f23376c67d445b7a69d2bac2d3ff1a581a7b1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1000x720 within1080p, light/dark",
+      "answers": {
+        "purpose": "Check current preparation evidence without starting preparation.",
+        "scope": "Two synthetic image paths; original options/context/service/jobs/owner frozen.",
+        "terms": "Needs review is current Description evidence, not a prediction of AI output.",
+        "next_action": "Cancel Check during the read; Back to Options after settlement; deliberately recheck only unchanged sources.",
+        "consequences": "No image or settings writes; parent Start remains separate.",
+        "progress": "Checking and stopping states remain visible; original task retained through logical terminal. Animation/elapsed/native drain acceptance not claimed.",
+        "completion": "Two reviewed synthetic rows visible after actual controlled function return; terminal payload alone cannot manufacture them.",
+        "recovery": "Refused/new reading abandons old return; captured report/error persists through projection failure. A2 still owes user-visible original evidence review.",
+        "primary_action": "Cancel Check while active, Back to Options after settlement.",
+        "action_placement": "Existing fixed footer beside progress with original bounded table and paging.",
+        "action_label_outcome": "Back to Options returns without preparing images.",
+        "action_reason": "Review evidence before deciding to start preparation.",
+        "secondary_distinction": "Planned steps and filtering remain inspection; Check Current Evidence is a separate deliberate read after failure.",
+        "keyboard_scaling": "1000x720 light/dark source frames and Escape/result tests; physical keyboard/accessibility/DPI acceptance remains open.",
+        "visual_clutter": "Table fits; no clipping/overlap in inspected frames. Repeated footer status is logged for A2, not silently accepted as full clarity."
+      },
+      "first_run_semantics": "Controlled current evidence only; no existing assessment or AI result implied.",
+      "verdict": "partial",
+      "confusions": [
+        "A2 exact guide and retained-assessment inspection incomplete.",
+        "Repeated status/footer copy requires connected A2 review."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Controlled task held pending explicitly; checking/stopping frames and cancellation tested, but responsiveness/elapsed/native drain are not accepted by this source-only custody step and remain A2/B.",
+  "untested_states": [
+    "Exact contextual Help/F1/offline guide and saved notes",
+    "User-visible retained original assessment review",
+    "Original Prepare entry and actual evidence/AI data",
+    "Physical worker drain, native/package/AT/DPI and independent novice acceptance"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/component heuristic reviewer",
+    "finding": "A1 custody only: 62 focused plus5 existing cases pass;8 inspected frames. Full LRN and connected A2/B incomplete.",
+    "report_pins": {
+      "docs/LEARNING_PREPARATION_IMPACT_PLAN.json": "e68ffebe9c13d3357bedfc5612a237c1f9eac51be4133c9955cf9fd341161f86"
+    },
+    "reviewed_pins_sha256": "c94532ce7ab992e9996a51b4a200ccea6e65193a45f8838db9fe154d3368fa45"
+  },
+  "incidental_findings": [
+    {
+      "id": "G100-footer-duplication",
+      "severity": "Low clarity/clutter",
+      "state": "Assessed and settled-return footer, both themes",
+      "disposition": "Assign to A2 connected hierarchy review; preserve current source evidence and do not claim novice acceptance."
+    }
+  ],
+  "retained_evidence": {
+    "distinct_cases": 67,
+    "focused_cases": 62,
+    "latest_verdicts": {
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[reject-complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[reject-failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[reject-cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[accept-complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[accept-failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[accept-cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[other-complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[other-failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[other-cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[close-complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[close-failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[close-cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[escape-complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[escape-failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[escape-cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[none-complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[none-failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_return_retained_across_terminal_and_every_close[none-cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[reject-collectigenLearningLibraryOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[reject-collectigenLearningSearchOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[accept-collectigenLearningLibraryOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[accept-collectigenLearningSearchOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[other-collectigenLearningLibraryOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[other-collectigenLearningSearchOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[close-collectigenLearningLibraryOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[close-collectigenLearningSearchOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[escape-collectigenLearningLibraryOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_refused_reading_precedes_cancel_and_return_without_replay[escape-collectigenLearningSearchOwner]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_reading_abandons_initial_check_until_explicit_action": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_new_reader_after_close_abandons_pending_result[complete]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_new_reader_after_close_abandons_pending_result[failed]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_new_reader_after_close_abandons_pending_result[cancelled]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_source_replacement_cannot_redirect_work_or_cancel_or_adopt[context]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_source_replacement_cannot_redirect_work_or_cancel_or_adopt[options]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_source_replacement_cannot_redirect_work_or_cancel_or_adopt[is_current]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_forged_signal_cannot_invent_report": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_malformed_or_partial_reports_never_present_completed_counts[foreign]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_malformed_or_partial_reports_never_present_completed_counts[partial]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_malformed_or_partial_reports_never_present_completed_counts[duplicate]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_malformed_or_partial_reports_never_present_completed_counts[status]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_malformed_or_partial_reports_never_present_completed_counts[cancelled-partial]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_malformed_or_partial_reports_never_present_completed_counts[wrong-type]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_uncertain_start_keeps_original_task_and_cancels_once": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_cancel_failure_does_not_release_or_retry_original_work": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_synchronous_cancel_terminal_delivers_once_after_intent_unwinds": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_actual_error_survives_late_signal_and_display_failure": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_source_mutation_during_reading_abandons_start_and_close": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_controlled_wait_result_and_retained_error_frames[light]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/sealed.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_controlled_wait_result_and_retained_error_frames[dark]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/sealed.xml"
+      },
+      "tests.test_preparation_impact_ui::test_impact_pages_keep_exact_scope_and_bound_widgets[10000]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/drift-final.xml"
+      },
+      "tests.test_preparation_impact_ui::test_impact_pages_keep_exact_scope_and_bound_widgets[20000]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/drift-final.xml"
+      },
+      "tests.test_preparation_impact_ui::test_late_changed_or_cancelled_report_is_discarded": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_preparation_impact_ui::test_page_shutdown_cancels_owned_impact_dialog[dataset]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_preparation_impact_ui::test_page_shutdown_cancels_owned_impact_dialog[ingest]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_new_reader_opened_then_closed_still_abandons_pending_return": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_reentrant_reader_close_cannot_start_cancel_or_return": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_predicate_exception_and_mutation_never_dispatch": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_view_controls_settle_reading_and_consume_old_gesture[filter]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/drift-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_view_controls_settle_reading_and_consume_old_gesture[steps]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/drift-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_view_controls_settle_reading_and_consume_old_gesture[next]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/drift-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_cancel_before_job_identity_keeps_observer_until_later_identity": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_successful_raw_assessment_survives_broken_projection": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/boundaries-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_close_display_failure_cannot_drop_actual_result_or_block_return": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/visible-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_drift_after_presentation_cannot_relabel_old_counts_as_new_scope[predicate]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/drift-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_drift_after_presentation_cannot_relabel_old_counts_as_new_scope[context]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/drift-final.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_checked_return_is_not_acknowledged_as_presented_when_projection_declines[cancelled-report]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/sealed.xml"
+      },
+      "tests.test_learning_preparation_impact_completion_ui::test_checked_return_is_not_acknowledged_as_presented_when_projection_declines[drift-at-projection]": {
+        "passed": true,
+        "result": ".tmp/lrn-full/g100a1/sealed.xml"
+      }
+    },
+    "retained_initial_failure": "completion.xml: 47 passed, 2 screenshot setup failures from nonexistent theme helper; corrected to existing qt_app.theme.apply_theme. No runtime failure masked by retry.",
+    "source_identity": {
+      "qt_app/preparation_impact_dialog.py": "011c30f7fdff75f00f75be91d234c6a39eedce4bf2c694aec33a3ef150718ce5",
+      "tests/test_learning_preparation_impact_completion_ui.py": "459e2da1fc6d47daf21e1e2214408c9c7845a9cc9973942bd23599337f2b8c5d",
+      "tests/test_preparation_impact_ui.py": "ccb9097f45207aadc4898c79c497bea098883d07e18ca14e93d5dced56b0b8e7"
+    },
+    "additional_review_fix": "After assessment, source drift clears current projection and disables recheck; frozen original scope never takes a replacement context count. Two new cases plus affected paging/filter/steps pass.",
+    "projection_acknowledgement": "Checked cancelled report or scope change inside projection retains original report without acknowledging current presentation; two focused cases pass."
+  },
+  "change_to_check_map": "Single primary. PreparationImpactDialog and controlled tests only; Core DTO/service/factory semantics, caller, page shutdown and shared worker unchanged. Freeze original receivers and capture actual read return/error before terminal; direct original manager cancellation preserves observer (task.cancel detaches). All result routes settle independent reading before effects; unknown startup retains ownership; pending close waits logical terminal and abandons on new/refusing reading. Source mismatch/invalid report/display failure retain diagnostics, never adopt stale results. Explicit read retry only unchanged sources; no automatic replay. Existing bounded table/progress/footer preserved. Test controlled tasks/services and safe synthetic scale/presentation/page shutdown; no original service or actual image read. Captured light/dark waiting/result/held states; source component only. A2 exact Help/offline guide still pending, B actual entry/worker drain/native/package/novice held. No Root/Reader/probe/reset/C3A/fixtures/LocalOnly.",
+  "post_evaluation": {
+    "met": [
+      "Freeze original context/images/options/service/jobs/owner before asynchronous submission; replacement cannot redirect execution/cancellation/notification.",
+      "Capture actual preview return/error before terminal; validate typed exact scope and complete statuses; forged/duplicate signals cannot invent assessment.",
+      "Retain original task after uncertain start and through cancellation until logical terminal; cancel once through original manager without disconnecting observer.",
+      "All done/accept/reject/Escape/Close routes settle independent notes before cancellation or result; reentrant/refusing/new reading abandons old request.",
+      "Current source and draft checked across reading and completion; held report/error retained independently from table/display failure; deliberate retry never silently adopts changed scope.",
+      "Existing synthetic scale/presentation and page shutdown remain correct. Source/component visual evidence only; no real image/AI/worker/native entry."
+    ],
+    "source_proof": "Core DTO/service, context factory, caller/pages/shared worker unchanged; all protected hashes and all unrelated existing test ASTs verified.",
+    "limits": "Source/component only. Logical terminal is not physical drain. Original entry, saved authority, actual reading/AI/native, package/DPI/AT/novice remain unqualified.",
+    "finding": "G100-footer-duplication: current footer repeats status in its summary line and detail; low clarity/clutter finding assigned to connected A2 hierarchy review. No layout/guide acceptance claimed by A1.",
+    "next": "LRN-01G100A2: exact contextual Help/F1/offline guide and read-only retained-assessment review; reuse A1 custody tests and pins, change only affected checks.",
+    "source_drift_fix": "After assessment, source drift clears current projection and disables recheck; frozen original scope never takes a replacement context count. Two new cases plus affected paging/filter/steps pass.",
+    "projection_acknowledgement": "Checked cancelled report or scope change inside projection retains original report without acknowledging current presentation; two focused cases pass."
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g100a1/execution.json": "226f2f9fabcaaa4248b4b2c6baa40640cfaf6054fbc29f906a5567b380cee8eb"
+  },
+  "capture_reuse_proof": "All eight final current-source captures are byte-identical to the eight already inspected captures-final images. No repeated visual inspection required."
+}

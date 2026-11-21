@@ -1,0 +1,230 @@
+--- a/core/generation_execution.py
++++ b/core/generation_execution.py
+@@ -28,5 +28,5 @@
+ from .generation_transport import LocalTransport, strict_json
+ from .model_resource_registry import inspect_model_resource
+-from .training_source_io import _assert_unredirected, _identity
++from .training_source_io import _assert_unredirected, _identity, read_stable_training_source
+ 
+ ADAPTER_ID = "collectigen.swarmui.t2i.v1"
+@@ -710,4 +710,7 @@
+ 
+ 
++_MAX_RECEIPT_BYTES = 8 * 1024 * 1024
++
++
+ class GenerationExecutionService:
+     def __init__(self, storage_root, jobs):
+@@ -725,27 +728,30 @@
+     def _read(self, job_id):
+         path = self._path(job_id) / "receipt.json"
+-        _assert_unredirected(path)
+-        if path.stat().st_size > 8 * 1024 * 1024:
+-            raise ValueError("Generation receipt is too large.")
+-        result = strict_json(path.read_bytes())
+-        if (result.get("job_id") != job_id or result.get("schema_version") != 1
++        raw, _ = read_stable_training_source(path, max_bytes=_MAX_RECEIPT_BYTES)
++        result = strict_json(raw)
++        if (not isinstance(result, dict) or result.get("job_id") != job_id or result.get("schema_version") != 1
+                 or not re.fullmatch(r"[a-f0-9]{64}", str(result.get("fingerprint", "")))):
+             raise ValueError("Unsupported generation receipt")
+-        prepared = deepcopy(result.get("prepared", {}))
++        prepared = result.get("prepared")
++        outputs = result.get("outputs", [])
++        if not isinstance(prepared, dict) or not isinstance(outputs, list):
++            raise ValueError("Unsupported generation receipt")
++        prepared = dict(prepared)
+         fingerprint = prepared.pop("fingerprint", None)
+         if fingerprint != result["fingerprint"] or digest(prepared) != fingerprint:
+             raise ValueError("Retained generation request is corrupt or changed.")
+-        for output in result.get("outputs", []):
+-            if output.get("path") != str(self._path(job_id) / "result.png"):
++        for output in outputs:
++            if not isinstance(output, dict) or output.get("path") != str(path.with_name("result.png")):
+                 raise ValueError("Retained output path is outside its exact job.")
+         return result
+ 
+     def _write(self, receipt):
+-        if len(json.dumps(receipt, ensure_ascii=False).encode()) > 8 * 1024 * 1024:
++        if len(json.dumps(receipt, ensure_ascii=False).encode()) > _MAX_RECEIPT_BYTES:
+             raise ValueError("Generation receipt exceeds its bounded storage limit; use neutral export.")
+         target = self._path(receipt["job_id"]) / "receipt.json"
+         _assert_unredirected(target)
+         if target.exists():
+-            atomic_verified_bytes(target.with_suffix(".previous.json"), target.read_bytes())
++            previous, _ = read_stable_training_source(target, max_bytes=_MAX_RECEIPT_BYTES)
++            atomic_verified_bytes(target.with_suffix(".previous.json"), previous)
+         write_verified_json(target, receipt, label="Generation job receipt")
+ 
+@@ -1328,4 +1334,8 @@
+     def verified_output_paths(self, expected_receipt):
+         """Recheck the exact displayed receipt and files before an Ingest handoff."""
++        return [output["path"] for output in self.review_verified_result(expected_receipt)["outputs"]]
++
++    def review_verified_result(self, expected_receipt):
++        """Read the exact verified result without recovering or contacting the generator."""
+         with _LOCK:
+             receipt = self._read(expected_receipt.get("job_id", ""))
+@@ -1333,5 +1343,5 @@
+                 raise ValueError("The retained result changed; recover and review it before sending to Ingest.")
+             self._check_outputs(receipt)
+-            return [output["path"] for output in receipt["outputs"]]
++            return receipt
+ 
+     def _check_outputs(self, receipt, *, max_verification_bytes=None):
+--- a/suite_core/manager/window.py
++++ b/suite_core/manager/window.py
+@@ -1275,4 +1275,5 @@
+                     generation_runtime_allowed=False, video_decoder_lifetime=VideoDecoderLifetime(),
+                     checked_image_connection=self.checked_image_connection,
++                    review_verified_image_results=True,
+                 )
+             return self.state
+--- a/qt_app/generation_workflow.py
++++ b/qt_app/generation_workflow.py
+@@ -557,4 +557,5 @@
+             characters=characters, outfits=outfits, runtime_allowed=runtime_allowed,
+             checked_connection=checked_connection,
++            review_verified_results=getattr(state, "review_verified_image_results", False),
+             checked_connection_provider=provider if checked_connection is not None else None,
+             parent=host)
+--- a/qt_app/generation_dialog.py
++++ b/qt_app/generation_dialog.py
+@@ -111,4 +111,5 @@
+         checked_connection=None,
+         checked_connection_provider=None,
++        review_verified_results=False,
+         parent=None,
+     ) -> None:
+@@ -131,4 +132,5 @@
+         self._checked_connection = checked_connection
+         self._checked_connection_provider = checked_connection_provider
++        self._review_verified_results = review_verified_results and not runtime_allowed
+         self.storage_root = Path(storage_root)
+         self.source_record = GenerationRecord.from_dict(source_record.to_dict()) if source_record else None
+@@ -239,7 +241,8 @@
+         self.tabs.addTab(self._build_advanced_tab(), "Advanced")
+         connection = self._build_connection_tab()
+-        results_tab = self.tabs.addTab(self._scroll(self._build_results_tab()), "Results && Queue")
++        results_label = "Verified Results" if self._review_verified_results else "Results && Queue"
++        results_tab = self.tabs.addTab(self._scroll(self._build_results_tab()), results_label)
+         self._readiness_tab_index = self.tabs.addTab(self._scroll(connection), "Readiness")
+-        self.tabs.setTabVisible(results_tab, self.runtime_allowed)
++        self.tabs.setTabVisible(results_tab, self.runtime_allowed or self._review_verified_results)
+         self.tabs.setTabVisible(self._readiness_tab_index, self.runtime_allowed or self._checked_connection is not None)
+         body = QHBoxLayout()
+@@ -1878,5 +1881,5 @@
+         self.history_choice = QComboBox(); self.history_button = QPushButton("Refresh Recent Jobs")
+         self.history_choice.activated.connect(self._select_history)
+-        self.recover_button = QPushButton("Open or Recover Selected Job")
++        self.recover_button = QPushButton("Open Verified Result" if self._review_verified_results else "Open or Recover Selected Job")
+         self.history_button.clicked.connect(self.load_history); self.recover_button.clicked.connect(self.recover_selected)
+         history_row = QHBoxLayout(); history_row.addWidget(self.history_button); history_row.addWidget(self.history_choice, 1); history_row.addWidget(self.recover_button)
+@@ -1908,4 +1911,9 @@
+         layout.addWidget(self.outcome_toggle); layout.addWidget(outcome)
+         layout.addWidget(self.results_experiment_button, 0, Qt.AlignLeft)
++        if self._review_verified_results:
++            self.results_status.setText("Refresh Manager's recent jobs, then open and preview a verified result.")
++            for widget in (self.ingest_button, self.finish_result_button, self.result_action,
++                           self.result_action_button, self.outcome_toggle, self.results_experiment_button):
++                widget.hide()
+         layout.addStretch(1)
+         return page
+@@ -2663,5 +2671,5 @@
+         self.history_choice.setEnabled(idle)
+         selected_job = self.history_choice.currentData()
+-        self.recover_button.setEnabled(self.runtime_allowed and idle and isinstance(selected_job, dict)
++        self.recover_button.setEnabled((self.runtime_allowed or self._review_verified_results) and idle and isinstance(selected_job, dict)
+                                        and bool(selected_job.get("job_id")))
+         selection_needs_open = self._selected_job_needs_open()
+@@ -2677,5 +2685,5 @@
+             self.opened_result_status.setText("Choose a recent job and open or recover it to review its result.")
+         self.opened_result_status.setVisible(bool(self.receipt or self.history_choice.count()))
+-        outcome_available = bool(self.receipt and not selection_needs_open)
++        outcome_available = bool(self.receipt and not selection_needs_open and not self._review_verified_results)
+         self.outcome_toggle.setVisible(outcome_available)
+         self.outcome_toggle.setEnabled(outcome_available and idle)
+@@ -2802,4 +2810,6 @@
+ 
+     def finish_result(self):
++        if self._review_verified_results:
++            return
+         if (self._pending or self._execution_active() or self._selected_job_needs_open()
+                 or not self.receipt or self.receipt.get("state") != "verified"):
+@@ -3143,4 +3153,6 @@
+ 
+     def create_result_draft(self):
++        if self._review_verified_results:
++            return
+         if (not self.receipt or self.receipt.get("state") != "verified" or self._pending
+                 or self._execution_active() or self._selected_job_needs_open()):
+@@ -3964,5 +3976,6 @@
+         outputs = self.receipt.get("outputs") or []
+         if self.receipt.get("state") == "verified" and outputs:
+-            self.status.setText("Verified results are ready to send through Ingest.")
++            self.status.setText("Verified result opened. Preview it here." if self._review_verified_results
++                                else "Verified results are ready to send through Ingest.")
+         else: self.status.setText("The generator outcome needs review before results can enter Ingest.")
+         self._update_actions()
+@@ -3983,4 +3996,6 @@
+ 
+     def record_outcome(self) -> None:
++        if self._review_verified_results:
++            return
+         if self._selected_job_needs_open() or self._pending:
+             self.status.setText("Open or recover the selected job before recording its outcome.")
+@@ -4007,4 +4022,6 @@
+         )
+     def send_verified_to_ingest(self) -> None:
++        if self._review_verified_results:
++            return
+         if (self._pending or self._ingest_issue or self._selected_job_needs_open()
+                 or not self.receipt or self.receipt.get("state") != "verified"):
+@@ -4047,4 +4064,6 @@
+         service = GenerationExecutionService(self.storage_root, self.jobs)
+         def done(receipts):
++            if self._review_verified_results:
++                receipts = [receipt for receipt in receipts if receipt.get("state") == "verified"]
+             previous = self.history_choice.currentData()
+             previous_id = str(previous.get("job_id") or "") if isinstance(previous, dict) else ""
+@@ -4068,5 +4087,6 @@
+                     self.result_preview.hide()
+                 self._history_context = True
+-                self.status.setText("Retained generation jobs loaded. Select one to recover its current receipt.")
++                self.status.setText("Select a verified result to open." if self._review_verified_results
++                                    else "Retained generation jobs loaded. Select one to recover its current receipt.")
+                 if on_open:
+                     self.tabs.setCurrentIndex(3)
+@@ -4076,9 +4096,10 @@
+                     self.history_choice.setFocus(Qt.OtherFocusReason)
+             else:
+-                self.status.setText("No retained generation jobs are available. Start a new request, or load a saved plan.")
++                self.status.setText("Manager has no verified results to review." if self._review_verified_results
++                                    else "No retained generation jobs are available. Start a new request, or load a saved plan.")
+         self._run("history", service.history, done)
+ 
+     def recover_selected(self) -> None:
+-        if not self._require_generation_runtime():
++        if not self._review_verified_results and not self._require_generation_runtime():
+             return
+         receipt = self.history_choice.currentData()
+@@ -4087,5 +4108,6 @@
+         from core.generation_execution import GenerationExecutionService
+         service = GenerationExecutionService(self.storage_root, self.jobs)
+-        self.status.setText("Reconciling the retained local session without resubmitting…")
++        self.status.setText("Checking the retained verified result…" if self._review_verified_results
++                            else "Reconciling the retained local session without resubmitting…")
+         expected_id = str(receipt["job_id"])
+         def opened(current):
+@@ -4094,5 +4116,10 @@
+                 return
+             self.receive_receipt(current)
+-        self._run("recovery", lambda: service.recover(expected_id, adapter=self.adapter), opened,
++        def open_result():
++            if self._review_verified_results:
++                return service.review_verified_result(receipt)
++            return service.recover(expected_id, adapter=self.adapter)
++
++        self._run("recovery", open_result, opened,
+                   lambda error: self.status.setText(
+                       f"Could not open the selected job. {error} Retry Open or Recover Selected Job."))

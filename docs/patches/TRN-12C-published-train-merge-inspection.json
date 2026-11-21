@@ -1,0 +1,34 @@
+{
+  "component": "collectigen.train",
+  "version": "0.2.0-alpha.1",
+  "source_commit": "d33a5f9a1e9998ae9a828df0482715958191bb0a",
+  "runtime_sha256": "44b080e6211803a56486451f51f5e55de943968ab0049dd6a2df910b60dcb43b",
+  "release_id": 449326221,
+  "id": "TRN-12C",
+  "package_members": {
+    "core/training_merge_inspection.py": "baa8a213269cf9dc745f26fa8a54ad5e7e93472ab752e09125ba240f5973bfe9",
+    "qt_app/training_merge_dialog.py": "3cf6ab8f49a053f49a22f9019e44ff1847eca022009af5e770dfe7ea0ddfcabe",
+    "suite_core/workflow_modules/controllers.py": "a8cd830e35d3bec9b8c5641e772ec0b2685bacbfd289641f42f443a89ef1a58a",
+    "suite_core/workflow_modules/window.py": "c31ab54c0a59b8e6ee8e9bed56a227d15bbe4b8e4804e0e297617444fa66c4ef"
+  },
+  "test_level": "Published archive controller, dialog, worker and read-only service composed offscreen with a generated input pair and a simulated chooser.",
+  "checks": [
+    "Matching LoRA pair reported no structural conflicts",
+    "Checkpoint blend reported no qualified mapping",
+    "Synthetic machine-local metadata was held",
+    "All three cases drained, closed and preserved exact input bytes with no output",
+    "Shipped More menu binds the tested controller, and the private writer module is absent"
+  ],
+  "harness_notes": [
+    "The combined writer/inspection checkout test could not collect because the public package deliberately excludes the writer module. The focused run generated inputs without importing that module.",
+    "The initial test expected a core message verbatim and omitted the shared Feedback control. Updated assertions matched the visible presentation, without app changes."
+  ],
+  "installed_executable_started": false,
+  "remaining": "Verify installed Train More > Inspect or Merge LoRA through the Windows chooser, Help, stop/drain and normal Close using generated inputs. Preserve all production Merge holds.",
+  "selection": {
+    "TRN-01C1": "Organizer UI lane has a separate owner and shared-file coordination requirement.",
+    "TRN-11": "Requires separately qualified experiment and trainer baselines.",
+    "TRN-12C": "Published read-only Train inspector can be exercised independently from the active Generate build.",
+    "SUITE-06D2D2C3A": "Execution hold."
+  }
+}

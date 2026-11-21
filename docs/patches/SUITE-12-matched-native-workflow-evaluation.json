@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "id": "SUITE-12D",
+  "as_of": "2026-11-17T00:34:02.199601+00:00",
+  "status": "INSTALL_GENERATE_SAVE_REOPEN_HANDOFF_PASS_TRAIN_NESTED_VERIFIER_FAILURE_RETAINED",
+  "source_commit": "f5ae3f70795f50142d1cb174e91f3a822c5a71a3",
+  "candidate_sha256": "dd15e9fd42933fa60fd02e53804dcbdeb8dea864017507c4b196f1c410c41c0f",
+  "phases": {
+    "installation": {
+      "schema_version": 1,
+      "id": "SUITE-12D",
+      "as_of": "2026-11-16T23:59:30.461883+00:00",
+      "candidate_sha256": "dd15e9fd42933fa60fd02e53804dcbdeb8dea864017507c4b196f1c410c41c0f",
+      "source_commit": "f5ae3f70795f50142d1cb174e91f3a822c5a71a3",
+      "phase": "fresh installation and normal close complete",
+      "Generate": "Signed exact candidate discovered, confirmation enabled, real progress elapsed/Cancel visible, files installed and explicit restart guidance.",
+      "Train": "Signed exact candidate discovered and installed; explicit restart guidance.",
+      "cancel_attempt": "Command24 stale-control guard refused after completed install; not executed and not a cancellation pass. No retry/reinstall.",
+      "normal_settlement": {
+        "status": "terminal",
+        "root_exit_code": 0,
+        "active_desktop_unchanged": true,
+        "marker_preserved": true,
+        "thread_desktop_restored": true,
+        "desktop_handle_closed": true
+      },
+      "pre_reopen_immutable_files_verified": 2357,
+      "captures_inspected": [
+        "uia-003.png Applications task hierarchy",
+        "uia-011.png Generate busy progress/Cancel/elapsed"
+      ],
+      "UI_observation": "Clear default workflow branch, secondary management, scoped confirmation and app-specific progress. No full packaged novice/keyboard/recovery acceptance inferred.",
+      "next": "Reopen same new generated profile; original admitted Generate saved request/reopen/Close to Train startup/preparation/Cancel/recovery.",
+      "public_delivery": false
+    },
+    "Generate": {
+      "candidate": "dd15e9fd42933fa60fd02e53804dcbdeb8dea864017507c4b196f1c410c41c0f",
+      "entry": "Manager Applications > Open Generate > New Image > real prompt editor",
+      "save": "Real autosave and Close Workspace; Resume Draft picker, select exact generated row, Resume Selected Draft.",
+      "readback": "Synthetic offline parity A: a blue paper boat on a white table.",
+      "readback_method": "Read-only UIA ValuePattern from reopened editor",
+      "passed": true,
+      "generation_or_model_execution": false
+    },
+    "Train": "Original single Applications Open after normal Generate Close reaches actual Train window; no startup timeout observed. Canonical generated two-image package opens via protected native picker. Prepare action now visible.",
+    "worker": "One original Verify SDXL Dataset fails in before-create input verification; no retry or overlapping preparation.",
+    "worker_first_error": "The input verifier returned an invalid response size.",
+    "worker_event_state": "reserved -> failed; outputs_verified false, tree_stopped true; process.log empty.",
+    "cause_classification": "Source-confirmed nested verifier chooses sys.executable (frozen Train/Generate GUI) while outer stock service selected signed reviewed worker Python. Native receipt establishes missing/invalid response, not the exact child command.",
+    "normal_close": {
+      "status": "terminal",
+      "root_exit_code": 0,
+      "active_desktop_unchanged": true,
+      "marker_preserved": true,
+      "thread_desktop_restored": true,
+      "desktop_handle_closed": true
+    },
+    "immutable_files_unchanged": 2357
+  },
+  "limits": [
+    "No real model, generation or training",
+    "No active-desktop input, Reader/C3A or separate Root trial; only original launcher in approved workflow",
+    "No private/Local Only data, old fixture Data or live native downloads",
+    "Install Cancel command lost race to successful completion and was refused before action; not a cancellation pass",
+    "Preparation/save/reopen/Cancel/rollback and complete packaged UI remain unqualified"
+  ],
+  "new_findings": {
+    "worker": "Register BUG-347 / SUITE-12D4; explicitly bind existing admitted verifier Python/inventory, no new worker/provisioning/admission route.",
+    "Applications": {
+      "owner": "SUITE-12D3",
+      "state": "Applications after ordinary restart with both modules admitted",
+      "evidence": "uia-003.json/png",
+      "finding": "Open Generate/Train enabled, but each card still shows initial Evaluation candidate / Find guidance and omits installed version. Installed-state clarity criterion remains failed.",
+      "severity": "medium usability",
+      "disposition": "In-scope source correction after current bounded native campaign settles; keep full UI acceptance incomplete, do not alter loaded candidate.",
+      "additional_startup_feedback_finding": {
+        "evidence": [
+          "uia-005.json",
+          "uia-006.json"
+        ],
+        "observation": "Manager reported Workflow is open while no Generate window was yet observed in the same private desktop; the original single launch later produced its actual window.",
+        "disposition": "Startup wording/progress clarity remains incomplete under SUITE-12D3. No native timeout exception or startup failure is inferred from the early bounded observer wait."
+      }
+    },
+    "review": {
+      "owner": "UI-06 / training package review owner",
+      "evidence": [
+        "uia-028.png",
+        "uia-030.json"
+      ],
+      "findings": [
+        {
+          "severity": "medium comprehension",
+          "state": "verified generated package start",
+          "finding": "Intro lists unrelated model families; three similarly styled Verify/Prepare/Settings actions and repeated choose-X-or-Y-or-Z next-step text do not establish a clear first route. Fingerprint detail crowds default readiness.",
+          "disposition": "Existing UI-06 followthrough; broader Train review redesign excluded from current Applications child. Keep packaged novice acceptance incomplete."
+        },
+        {
+          "severity": "needs source triage",
+          "state": "dataset verification busy",
+          "finding": "Prepare SDXL Dataset remains enabled while Verify and Settings disable and Cancel Check and Return is shown. No concurrent action attempted; no data-corruption/concurrency claim.",
+          "disposition": "Inspect existing busy/owner guards after campaign settles; do not start Prepare while verification is active."
+        }
+      ]
+    }
+  },
+  "research_reuse": "Existing read-only Astra/high reviewer reused; confirmed source chain and recommended exact pin-preserving stock route. No files/tests/apps/probes/Data reads by reviewer.",
+  "next_action": "Implement bounded BUG-347 nested input-verifier runtime forwarding plus existing Applications installed/startup status fixes; synthetic dispatch/refusal/cleanup tests only, no standalone native probe. Preserve all old artifacts and native first failure. Rebuild only invalidated qualified artifacts before resuming dependent worker/recovery delivery."
+}

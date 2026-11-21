@@ -1,0 +1,111 @@
+{
+  "item": "LRN-01G83B2",
+  "status": "Bounded source complete;full workflow incomplete",
+  "base": "9bc607893385bd7df07896f63cb340b19101f181",
+  "product_fit": "Explain exact-value policy decisions and preserve independent reading/identity effects using existing picker,preview and parent persistence authority.",
+  "source_pins": {
+    "qt_app/knowledge_page.py": "c8ee6670091cfcd3b1c3ef1bb75ae4326bd11c31f7aa4d728454bf6ee82a43c9",
+    "qt_app/help_content.py": "ec2ac5255938896743386c6422106b8476e1664b1298f7d8e6778a4a796c11ae",
+    "qt_app/learning_help_search.py": "5254823854519260b5eec65ab58871c2b123e869f49599146d6254037ad1d5b8",
+    "resources/learning/bundled_topics.json": "3087d721e3cd8293fe21acea5a2b0e81f3be71f66cb3fa09ddb13e2b6f51202e",
+    "tests/test_learning_modifier_compatibility_ui.py": "1ca0b13da55e764ea82e4b7d38941c9e62396372cd60e86cd7ca25e90dcecfa2",
+    "qt_app/tag_relationship_editor.py": "853668aa702023541d0eaadb7f660d934879d54481c15f2205f7918c278ab7b7",
+    "qt_app/tag_identity_review.py": "70ea2e95b57683fc725eb3bc1a47d453a8ad62bb9db2765ad91ff04a83dbcbbf",
+    "core/confirmed_tag_identity.py": "f087f4443fd94282f417d40adfb23c2cb5331ae1868a6beab56e72fdb40444d9",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/browse_components.py": "d3826a7498463bee949b0fafb3e7635e2316e1c66eb8dac0bfe5ea65324c297d",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "docs/patches/LRN-01G82A-reviewed-identity.json": "9778923d4e93e1bc2ccf5a4e31a774c2ddfe0891fd8b00af7ded1902998265c1"
+  },
+  "source_proof": {
+    "outside_class_bytes_exact": true,
+    "original_stage_algorithms_and_A_done_AST_exact_after_name_normalization": [
+      "stage_added_tag_ids",
+      "stage_reviewed_tag_ids",
+      "stage_removed_tag_ids",
+      "_undo_staged",
+      "done"
+    ],
+    "unchanged_original_methods": [
+      "_active_ids",
+      "_compatibility_load_context",
+      "_complete_compatibility_result",
+      "_counts_changed",
+      "_entry_source_key",
+      "_evidence",
+      "_group_id",
+      "_group_text",
+      "_groups_for_id",
+      "_groups_text",
+      "_load_callable_terminal",
+      "_load_failed",
+      "_loaded_entries",
+      "_matches_source_filter",
+      "_matching_rows",
+      "_planned_outcome",
+      "_poll_compatibility_load",
+      "_provenance_label",
+      "_refresh",
+      "_remove_selected",
+      "_result_scope_for_id",
+      "_retain_compatibility_load",
+      "_retain_selected",
+      "_same_compatibility_load_context",
+      "_scope_for_id",
+      "_scope_text",
+      "_selected_ids",
+      "_selection_changed",
+      "_set_loading",
+      "_settle_compatibility_load_reading",
+      "_show_load_wait",
+      "_start_load",
+      "_update_selection_context",
+      "original_ids",
+      "policy_fingerprints",
+      "reject",
+      "requested_ids",
+      "reviewed_ids",
+      "staged_preview_rows"
+    ],
+    "ambiguous_prepare_done_pin": "Original global short-name lookup pins another class done,not ModifierCompatibilityDialog.done. Explicit class-qualified normalized AST comparison above is the actual A completion proof."
+  },
+  "checks": {
+    "distinct_passes": 52,
+    "new_outer_cases": 37,
+    "affected_A_cases": 10,
+    "selected_corpus_cases": 5,
+    "result_pins": {
+      ".tmp/lrn-full/g83b2/integration.xml": "2535b2751543447695859a65aaea5037d5de3e4d759ec137b2c31e00a9981ee8",
+      ".tmp/lrn-full/g83b2/current.xml": "9029a173055aae93567fd3dd29b836c55486b21830c198efa7a0ce87336e7e00",
+      ".tmp/lrn-full/g83b2/reading.xml": "93210f24905095e68f1c44e9ebc86a29d5c0261616863e89ff9becf1eede0744"
+    },
+    "reuse": "A loading,shared B1 picker and G82 preview evidence reused;only direct integration,10affected A cases and5identity/editorial assertions selected. No full workbench/corpus/native repeat.",
+    "failure_disposition": "Initial missing-record assertion patched wrong QMessageBox class;app uses FooterMessageBox alias. Corrected test observes original warning;no runtime change. Initial Help round-trip snapshot included unfocused model-only selection;corrected helper uses actual viewport click and freezes after focus settles. Both original failed logs retained."
+  },
+  "identity": {
+    "topics": 99,
+    "revision": 81,
+    "contexts": 92,
+    "prior": "98topic objects and91context bindings retained exactly;immutable prior snapshots/fixtures unchanged"
+  },
+  "review": {
+    "frames": 30,
+    "inspected": "All5contact sheets;full Help/offline scroll extent,Find/Return,selected/staged/pending/uncertain/refused states in both themes. No geometry issues. Fixed original Review and Save/Cancel homes retained;Continue highlights the one pending choice.",
+    "incidental_findings": []
+  },
+  "limits": "Synthetic original outer dialog and real isolated reading only;fake picker/preview/service metadata. No actual identity creation/restoration,policy save/Undo,reset,private/user data,probe,Root/Reader,native/package/recovery/deploy/export/push/CI/release. Mixed dirty reference inputs are not clean-export qualification. G83C admission/physical-drain and actual parent/service/saved/novice acceptance remain unresolved;full LRN incomplete. C3A/retained fixtures and owner holds preserved.",
+  "next": "Do not repeat completed A/B1/B2/G82/corpus checks. G83C uncertain dispatch admission and physical drain remain unresolved. Actual parent/identity/policy/saved/Undo/recovery/native/package/novice acceptance needs its existing qualified authority boundary;otherwise select next independent unfinished LRN owner from canonical queue.",
+  "verification": {
+    "documentation": "9owned docs pass;no broken links or duplicate paragraphs.",
+    "navigation": "Initial JSON plan link rejected;owned row corrected to existing architecture reference. Current680inherited diagnostics line-normalized identical to B1;no new diagnostic.",
+    "journey": "New policy-reading journey deliberately partial alongside unchanged A loading journey;all existing objects and inherited manifest diagnostics retained. Review validates evidence structure and explicitly remains incomplete for actual parent/services/saved/native/package/novice.",
+    "self_review": "Entire exact owned source/test/guide/doc delta reviewed. Every outside-class byte unchanged;original stage algorithms and A completion body AST exact after method rename. Unchanged A helpers/parent and protected picker/writers/fixtures pinned. No actual operation performed.",
+    "checks": "52distinct passing cases:37new outer,10affected A,5selected corpus assertions.30inspected light/dark frames with no geometry issues. Original failures retained and test assumptions corrected. Only3new notes/search cases run after current37-function runner extension;previous34test bodies/source implementation unchanged and reused. No repeated whole workbench/corpus/native checks.",
+    "scope": "One bounded G83B2 source checkpoint;existing draft/save/service authority retained. Full LRN and G83C admission qualification remain incomplete. No version increment:internal source child,not approved runnable checkpoint.",
+    "limits": "Mixed dirty reference inputs are not clean-export qualification. No deploy/export/push/CI/native/identity/policy save/Undo/reset/Root/Reader/private data operations. C3A and fixtures preserved."
+  }
+}

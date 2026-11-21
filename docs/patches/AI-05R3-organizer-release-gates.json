@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "id": "AI-05R3",
+  "status": "STATIC_RELEASE_GATE_ASSESSMENT_COMPLETE",
+  "baseline": {
+    "path": ".tmp/ai05i-package-20261115/minor-build/package/MediaOrganizer-a.0.6.0-windows-x64.zip",
+    "sha256": "9748283b339c68bc8b27a2f48fa98ae0055b291507bfe873c229afe9a286af0c",
+    "bytes": 117745114,
+    "members": 4522
+  },
+  "candidate": {
+    "path": ".tmp/ai05r1-organizer-070-20261115/attempt2/package/MediaOrganizer-a.0.7.0-windows-x64.zip",
+    "sha256": "96bb4b9a9593f101ac3991faf400445379158f4f0831fe0374c2f1a982ab9b3e",
+    "bytes": 117762708,
+    "members": 4527
+  },
+  "source_commit": "80ba73e76058c4d282e5fb316d49e75704abdb42",
+  "delta": {
+    "unchanged_count": 4507,
+    "added": [
+      "core/lmstudio_backend.py",
+      "core/lmstudio_description.py",
+      "core/lmstudio_description_transport.py",
+      "core/lmstudio_image_preparation.py",
+      "docs/releases/MediaOrganizer-0.7.0.md"
+    ],
+    "removed": [],
+    "changed": [
+      {
+        "path": "BOOTSTRAP_INVENTORY.json",
+        "baseline_sha256": "b67c7e1475480960527988b2ba5fe7711820494e3fb16f167c659e14a2fad317",
+        "candidate_sha256": "28ed242a68062d90aac2012aca195be964c995de817991bc4dc6f8a3e00a8315"
+      },
+      {
+        "path": "README.md",
+        "baseline_sha256": "f3fa00b64089b64a50a1f645ff8ae5b8265b1ae80a8048ebaff596c7350ad7ec",
+        "candidate_sha256": "fffeafdbe7349664ad7deebaea24f7a4f734ce6ad208d00aaf1a9a6c743d3965"
+      },
+      {
+        "path": "RELEASE_NOTES.md",
+        "baseline_sha256": "1f687343af6eff5b15fd68652d579abdacb077c693b9a0fb2941fd3953f160df",
+        "candidate_sha256": "d0d91d72040d29cacc613e5211470f5553de56f3f85da0be2f57f758da0f9ac3"
+      },
+      {
+        "path": "RUNTIME_MANIFEST.json",
+        "baseline_sha256": "3599b4c124d1b37153b1fddb4be70562759ceed07e17f208d0e2f2993ba3e82a",
+        "candidate_sha256": "2d297b8cdf3fc1c7adca068d4fdc01bcad6e5becbe11d10899785605ace74aa9"
+      },
+      {
+        "path": "core/ai_interrogation.py",
+        "baseline_sha256": "e1743db489f3e5e70eeffa0f26823e88e0c945086b53e52f1572d0312b9968fd",
+        "candidate_sha256": "ba6f06b122cc4f3e1d5c7c4126a3c357d0e11530d7cd8461d9a666687c7826b7"
+      },
+      {
+        "path": "core/lmstudio_discovery.py",
+        "baseline_sha256": "f65940a574daa6d3abad7cd185bd1532700d9a61e269d08db35d7ee5d26c00e0",
+        "candidate_sha256": "61ab891f68ba40da642d203c8a9dbf08004c1a179d45bf61989ca4509d7250a0"
+      },
+      {
+        "path": "core/lmstudio_transport.py",
+        "baseline_sha256": "d43bb2195d528c211ea96943b859ca27022f329aabf6c08724c03bbec708dd3e",
+        "candidate_sha256": "13b33fbb7d6832eae2c27ded5601ae333ea180b9a5338a1fe2e7de27ae5f2a0d"
+      },
+      {
+        "path": "core/preparation_workflow.py",
+        "baseline_sha256": "fc46be0cd5b2f01a8cc6f2c5c8d2ada7b52ba21cc28ccb96599a0035ca7b0db5",
+        "candidate_sha256": "1eb330f4825af9ce6ef73e49984958698ab73a784751875f5b454fb2048db8e5"
+      },
+      {
+        "path": "qt_app/ai_run_dialog.py",
+        "baseline_sha256": "df81b54e8270037ff244a1e9d52e052de65bf73c59932b950638e70b69896882",
+        "candidate_sha256": "153255a0a5fa18a3a81d3cc23d4329be59af45311b924d6dfe0fffbb805d0d69"
+      },
+      {
+        "path": "qt_app/lmstudio_connection_dialog.py",
+        "baseline_sha256": "79cbb945078fb7687691ef209c422fe7eeacc64bff2a995c62964d2b182a5ae8",
+        "candidate_sha256": "0831dc61fe4b71c407f81faa8f3223fdd11504e2c350e7dedadf6c991fd66687"
+      },
+      {
+        "path": "suite_core/media_organizer/MODULE_MANIFEST.json",
+        "baseline_sha256": "d31737cb3c524b311c7ad162e09ef0db827023d822f89dbca76af486c4edf6e9",
+        "candidate_sha256": "835033ab5c5b6dc45756c2bd8f1689f3605597bd2df5b1b0b78d91214968eebf"
+      },
+      {
+        "path": "suite_core/media_organizer/RELEASE_HISTORY.json",
+        "baseline_sha256": "d8a05d82f6e47853231d05c874a5b237ac4f87eb3ef87c8cfcaa5da3ae79606b",
+        "candidate_sha256": "5048db5558f71f42c82b864a3a566f93f11cae0032795bcf73201ff45c88c8bf"
+      },
+      {
+        "path": "suite_core/media_organizer/RELEASE_PRESENTATION.json",
+        "baseline_sha256": "d6dbbe5ccda51b378721838ca8d3d711999e9185c78eacffac1bd9b1eee9ad3e",
+        "candidate_sha256": "8ee44408dd31fb4131ffc07c470986f48df1110a92cf582c13f8bbaafbd283f1"
+      },
+      {
+        "path": "suite_core/media_organizer/WHATS_NEW.md",
+        "baseline_sha256": "d9c97c74ba25a42ce21debb34e7a72e8948991b4609537a0d65c9b417aa9553e",
+        "candidate_sha256": "5815cbe04c28dd7a5f83d03732b5641fcec03b899561b2a99b510c17e513a9ca"
+      },
+      {
+        "path": "suite_core/media_organizer/version.py",
+        "baseline_sha256": "e2449445315ceafabd3b2f31b1d69faa5c9e2e7fe00adec0ec9ad5b0dfb1bffc",
+        "candidate_sha256": "366942f3d5a7d79caec8476c8f7bac5c4ac40d30fb4ff03934947a28a86ebb01"
+      }
+    ]
+  },
+  "owner_comparison": [
+    {
+      "owner": "release_contract.py",
+      "members": [
+        {
+          "path": "release_contract.py",
+          "candidate_sha256": "a3b53668035520683e88473383fd2aaa2fa452b1cf2c7bb24083e3eab4a1c647",
+          "baseline_sha256": "a3b53668035520683e88473383fd2aaa2fa452b1cf2c7bb24083e3eab4a1c647",
+          "unchanged": true
+        },
+        {
+          "path": "suite_core/manager/offline_preview/release_contract.py",
+          "candidate_sha256": "a3b53668035520683e88473383fd2aaa2fa452b1cf2c7bb24083e3eab4a1c647",
+          "baseline_sha256": "a3b53668035520683e88473383fd2aaa2fa452b1cf2c7bb24083e3eab4a1c647",
+          "unchanged": true
+        }
+      ],
+      "present": true,
+      "interpretation": "All selected existing members byte-identical"
+    },
+    {
+      "owner": "update_core.py",
+      "members": [],
+      "present": false,
+      "interpretation": "Selected path absent in candidate; no embedded-owner or trust-presence claim. This is not a new dependency diagnosis."
+    },
+    {
+      "owner": "core/application_update.py",
+      "members": [
+        {
+          "path": "core/application_update.py",
+          "candidate_sha256": "0482711d9afe34893f802a0e17c3a18b8f6cccd5bd094ad2f08decebe00003d2",
+          "baseline_sha256": "0482711d9afe34893f802a0e17c3a18b8f6cccd5bd094ad2f08decebe00003d2",
+          "unchanged": true
+        }
+      ],
+      "present": true,
+      "interpretation": "All selected existing members byte-identical"
+    },
+    {
+      "owner": "suite_core/discovery/component_release_signature.py",
+      "members": [
+        {
+          "path": "suite_core/discovery/component_release_signature.py",
+          "candidate_sha256": "1a9b5d28ac4fd5d11de9637d74a191dbed82a8d63bf4dcb61317642206d532e6",
+          "baseline_sha256": "1a9b5d28ac4fd5d11de9637d74a191dbed82a8d63bf4dcb61317642206d532e6",
+          "unchanged": true
+        }
+      ],
+      "present": true,
+      "interpretation": "All selected existing members byte-identical"
+    },
+    {
+      "owner": "suite_core/discovery/component_staging.py",
+      "members": [
+        {
+          "path": "suite_core/discovery/component_staging.py",
+          "candidate_sha256": "e1162128d4537d9be435c6d7cc5534f45a25f61763991550f56824919bd669d2",
+          "baseline_sha256": "e1162128d4537d9be435c6d7cc5534f45a25f61763991550f56824919bd669d2",
+          "unchanged": true
+        }
+      ],
+      "present": true,
+      "interpretation": "All selected existing members byte-identical"
+    },
+    {
+      "owner": "suite_core/discovery/offline_component_producer.py",
+      "members": [
+        {
+          "path": "suite_core/discovery/offline_component_producer.py",
+          "candidate_sha256": "ae8399f38fa12af7f5329056ec1291bcd7a49dcf7368e6359ae16f02c4c72ef8",
+          "baseline_sha256": "ae8399f38fa12af7f5329056ec1291bcd7a49dcf7368e6359ae16f02c4c72ef8",
+          "unchanged": true
+        }
+      ],
+      "present": true,
+      "interpretation": "All selected existing members byte-identical"
+    },
+    {
+      "owner": "suite_core/installation.py",
+      "members": [
+        {
+          "path": "suite_core/installation.py",
+          "candidate_sha256": "39df63e80b87064a11ecfc61c34b761a0e0652b6e085c5d30d30a1eb2673892f",
+          "baseline_sha256": "39df63e80b87064a11ecfc61c34b761a0e0652b6e085c5d30d30a1eb2673892f",
+          "unchanged": true
+        }
+      ],
+      "present": true,
+      "interpretation": "All selected existing members byte-identical"
+    },
+    {
+      "owner": "data/defaults/release-trust.json",
+      "members": [],
+      "present": false,
+      "interpretation": "Selected path absent in candidate; no embedded-owner or trust-presence claim. This is not a new dependency diagnosis."
+    }
+  ],
+  "presentation": {
+    "notes_members": [
+      "docs/releases/MediaOrganizer-0.7.0.md"
+    ],
+    "candidate_wording_present": true,
+    "finding": "R1 embedded notes still state packaged startup and saved-state unqualified. R2 supersedes that only for exact generated-response Setup campaign. Final release wording/source/artifact binding must be reconciled before publication."
+  },
+  "baseline_authentication": {
+    "prior_receipt": "docs/patches/ORGANIZER-060-LMSTUDIO-DELIVERY.json",
+    "prior_signed_receipt": ".tmp/ai05i-package-20261115/SIGNED_ADMISSION_AND_RECOVERY.json",
+    "archive_hash_reverified": true,
+    "signature_reverified_this_step": false,
+    "actual_rollback_executed": false
+  },
+  "qualification_reuse": "R2 exact candidate native/generated Setup evidence remains valid for unchanged ZIP; no new app execution. Byte equality is not new installed update or rollback acceptance.",
+  "gates": [
+    {
+      "gate": "Final truthful release presentation",
+      "state": "Required",
+      "next": "Narrow source/presentation child, same software version; assess byte-bound impact before new build or reuse."
+    },
+    {
+      "gate": "Approved existing signing custody and exact metadata",
+      "state": "Not exercised",
+      "next": "Use existing authorized signing route only; never inspect/discover/copy private key or enroll signer."
+    },
+    {
+      "gate": "Signed archive admission and authenticated recovery pair",
+      "state": "Open for candidate",
+      "next": "Existing component verifier/producer with exact new signed envelope and retained0.6 recovery; no activation authority inferred."
+    },
+    {
+      "gate": "Installed update or failed-start rollback",
+      "state": "Unverified; execution held",
+      "next": "Original probe limits apply; do not manufacture installed acceptance from static or prior evidence."
+    },
+    {
+      "gate": "Assets, feed, CI and README delivery",
+      "state": "Not published",
+      "next": "Only after applicable qualification; immutable assets, exact anonymous readbacks and default-branch README verification."
+    }
+  ],
+  "signed": false,
+  "published": false,
+  "actual_shipped_version": "0.6.0-alpha.1",
+  "application_executed": false,
+  "product_fit": "Retain a recoverable Organizer upgrade through existing release/update services, preserving original user authority and separate inference qualification.",
+  "contract": "docs/LM_STUDIO_METADATA_RELEASE_GATES.md",
+  "evidence_workspace": ".tmp/ai05r3-release-gates-20261115",
+  "pins": {
+    "FROZEN_PLAN.json": "9e14c6ec32688aa5f841897947cd14955e3b34d820d1d57951029359a71305dc",
+    "ARCHIVE_COMPARISON.json": "3f7f15b1fa7e0059fa19df32a006affe75ea5554e514b3fcfaa5c50a6fbfe79c",
+    "audit.py": "1189d837a9c4735631a5731dec6854a41b3feaf15d7719da6f8ca0eebffbe531",
+    "DOCUMENTATION_AUDIT.json": "4afa26e9b91e77bb04f6e03ab9fc2344818d35c325e13b3c423c8ecf3b26cd06",
+    "CANONICAL_SNAPSHOT.json": "417022f04200d2d0c319ad62b3e56c437bfa120e176fd9d931454beac6750f7d"
+  },
+  "inspection_notes": [
+    "Two attempted canonical release-manifest.json reads under package output paths were absent. No signature verification attempted; retained baseline authenticated receipt remains historical evidence.",
+    "No private key location was enumerated or read. Existing authorized identity is documented by0.6 delivery; current signer availability is not established.",
+    "No change to runtime/source/presentation during this static child. No version bump, build, publication or passing campaign repeated."
+  ],
+  "validation": {
+    "documentation_audit": "passed, four affected Markdown files",
+    "selected_existing_owner_bytes": "all equal",
+    "diff_check": "passed on reconciled canonical files",
+    "planner": "evidence-only: no mapped code tests; broad fallback not a whole-suite trigger",
+    "app_update_check": "up_to_date26.1111.21308/build27194; checked once",
+    "active_owner_check": "This CollectiGen chat active; two unrelated chats idle; no competing owner"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "item": "LRN-01G82A",
+  "status": "Bounded source complete;full journey incomplete",
+  "base": "ec5ec81f847d495b1ccf3ffc3925b3448877c8a7",
+  "product_fit": "Make exact reusable compatibility decisions understandable before a saved policy batch,using existing paging/reading and preserving save,Undo and image-data authority.",
+  "source_pins": {
+    "qt_app/knowledge_page.py": "67c9deb2fabeb25cdd2726a0a3527b59d694dda639df9abe0c47403884f27622",
+    "qt_app/help_content.py": "4a364123fab4ee8560caffe4b5d907ae94245aa6e8671a50dc3b9d77e19287e4",
+    "qt_app/learning_help_search.py": "8cf60f8971a372b9becf70ef898e044588c4f9ab7b3d62403bb5910199f0574f",
+    "resources/learning/bundled_topics.json": "b8b3ccf1b0239e42d0df9639571a7f8561cce0988faba6b16fee32da8782f3e6",
+    "tests/test_learning_bundled_topics.py": "9055b6d431e15b963cab6e9a001ae6fb2d37fbb92c64f88647caac48c7d3f716",
+    "tests/test_learning_modifier_batch_preview_ui.py": "f4df4c6e015f23d6629c1c0541d356e7f5327f4f4554b0ad7ce949283c70b733",
+    "docs/patches/LRN-01G82A-reviewed-identity.json": "9778923d4e93e1bc2ccf5a4e31a774c2ddfe0891fd8b00af7ded1902998265c1",
+    "qt_app/browse_components.py": "d3826a7498463bee949b0fafb3e7635e2316e1c66eb8dac0bfe5ea65324c297d",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "docs/patches/LRN-01G81A-reviewed-identity.json": "c801c47724e7d11113ae407719157bc8c2568a21fea7bfb99eb14b8bd3e33c6d"
+  },
+  "checks": {
+    "distinct_passes": 51,
+    "new_preview_cases": 46,
+    "selected_corpus_cases": 5,
+    "result_pins": {
+      ".tmp/lrn-full/g82a/guards.xml": "e61f904eeb59a639c379fe2c00f92367a0f21a4eb50bd8f77f52ef6f12f5bf2b",
+      ".tmp/lrn-full/g82a/selection-corrected.xml": "15c857560cf4da94f60f3d0e706a0456678ee74d7618f8f3d6ac093079c02432",
+      ".tmp/lrn-full/g82a/search-marker-corrected.xml": "437749ed356bf8d1fd67e67984a6fdda96b55e80d1b8361a9f999a2169d1ea87",
+      ".tmp/lrn-full/g82a/metadata.xml": "79cf11225ec01b6d9464da67a5ba6506809b10112e729bd21acb2eee08c2bad7",
+      ".tmp/lrn-full/g82a/metadata-current.xml": "a6277b92afd8db0d4ad575ce3001ecad0ef6033365ec76e154ca31844b3114e5",
+      ".tmp/lrn-full/g82a/visible.xml": "439d9ed0812110649c8f419e0e2a4be5211d5ed2278c0be1eb3bae1c1a9a5201"
+    },
+    "failure_disposition": "Initial guards20failed:unsupported QTreeView.selectRow test call;corrected to actual viewport row click. Nine wrong-marker failures then identified test used collectigenLearningHelpSearchOwner instead of canonical collectigenLearningSearchOwner;corrected9cases pass. Initial metadata1failed:source-scope required standard snapshot/authority wording;body corrected,authorship+snapshot refreshed. Original failed logs retained;no runtime failures waived.",
+    "reuse": "18initial unaffected guard passes plus corrected affected cases and8visual cases deduplicated;5affected corpus identities/editorial/source-reference checks.209case whole corpus not repeated.",
+    "source_proof": "Every outside-class byte and outer _review_staged_changes AST exact;original _counts_changed AST retained;HEAD candidate excludes unrelated Knowledge work."
+  },
+  "identity": {
+    "topics": 98,
+    "revision": 80,
+    "contexts": 91,
+    "prior": "97topic objects/90bindings exact;immutable prior snapshots/fixtures unchanged"
+  },
+  "review": {
+    "frames": 22,
+    "unique_pixels": 22,
+    "artifact_pins": {
+      ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/01_preview.png": "a554e06ca2796cbde2dc13e8480a80464321bf1227c67734b762b868c3c2e591",
+      ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/02_guide_00.png": "546a0553bac092a5f2801deca21ba0beb923c27abe935c307e5c778800a792cf",
+      ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/02_guide_01.png": "d0112a10c56810fcc56d23c69fbe06b2d5a63c8163c29faad5ec2e12e4627e3e",
+      ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/02_guide_02.png": "5f96246283aa84e60797870e558580907fc84b9d5423105d29cb0618837cd27f",
+      ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/03_offline_00.png": "7b73dd0ca836b167f501f2e82c07210dea59c435d2e6e08b522dc05a519d94ce",
+      ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/03_offline_01.png": "a19b24a8d678ffaf7630a26415ec8fb111f48fdaebc9fd89a948cb2ba54d71d9",
+      ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/04_find.png": "949065b82a5801aa9b9f844f0bf1cd5d3fa52e9fae9467f58dba4e51bc343a12",
+      ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-guide/05_return.png": "749904e825404e11533b227ebb5b669a0372a866cce2e7c202073aa9a19096fa",
+      ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-state/empty.png": "97523a741781b34c5f64852713b7879e5ee0acadfe54327a047e14c51948fd3e",
+      ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-state/loaded.png": "9afd790b595626668c2e33e2410ce5b3704062027acb0fad90cc37dba8a2ddda",
+      ".tmp/lrn-full/g82a/captures-1/dark-modifier-batch-state/refused.png": "29e9f870cb6221a5c0f8ec5543d3a4cf3b26858848a6c780696e2d5031fb6db2",
+      ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/01_preview.png": "2e3533ebd0779ddaeb35ef367cd7507f4eacaa448aeb46722e0814b77570cb95",
+      ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/02_guide_00.png": "4ec0f06576350fc7bfaeef1319ecc32bc2740ede5f42d38117715397afac8a98",
+      ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/02_guide_01.png": "6d37a4112708dc0499c07ea2fcceb36190405675b0f63d8af91300c30056107f",
+      ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/02_guide_02.png": "6f2dd660941e1f3aa72e71fb4b46f14f51f7426b641324245bdf7b411d9017fb",
+      ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/03_offline_00.png": "150599eb2b8efd88580fadc65661ff82371d7cde17b21864095f685102f7fea6",
+      ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/03_offline_01.png": "db9be7e624fd9ea8324cc80b029548b5ca09ac801b523065d8b02e3f83bb6d3b",
+      ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/04_find.png": "9232bcdc767c4d22371e6bdc5065e26bf22f618d342b0c41eb2915151ddf5cb9",
+      ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-guide/05_return.png": "c8e329c52fa485c99acee0f33360df86be8f6d50c2a46d0efbc9d8e64330e593",
+      ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-state/empty.png": "86bc96cdf087b595161b34d759a478fe3a4e55260ba1464c0ca2441b9885064a",
+      ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-state/loaded.png": "129999030ad857064b0d90262c9599957bb3c0ff668f822fcd08bb368aa63346",
+      ".tmp/lrn-full/g82a/captures-1/light-modifier-batch-state/refused.png": "bd3cf81795e1ca0461210891b39fdd11e0e987c87869376703b9a30e9b742deb"
+    },
+    "finding": "All6contact sheets inspected:ordinary/paged/empty/refused preview and full Help/offline/Find/Return in both themes;6columns,original primary Apply and Back retained. Fixed status shows retry without silent replay. No new visual confusion observed.",
+    "incidental_findings": []
+  },
+  "limits": "Synthetic original preview/reading only in mixed dirty checkout;not clean export. Actual KnowledgePage/outer review construction and policy operations forbidden. No actual policy save,Undo,reset,recovery,private Knowledge access,probe,Root/Reader,native/package/deploy/export/push/CI/release. C3A,fixtures and owner holds unchanged. Full LRN incomplete.",
+  "next": "Next retained undispositioned LRN role;reuse unaffected reading/corpus evidence. Full actual-entry/native/package/novice and owner holds remain open.",
+  "verification": {
+    "documentation": "8owned documents pass;0broken links/duplicates",
+    "navigation": "Initial row linked dirty untracked browse_components extraction;corrected to tracked public components API. Both model/row class ASTs match canonical HEAD definitions exactly;no dirty extraction adopted. Final normalized diagnostics unchanged versus G81A.",
+    "journey": "One new partial original-preview journey;prior objects/manifest diagnostics exact. Review intentionally incomplete for actual parent/save/Undo/recovery/native/package/accessibility/independent novice criteria.",
+    "self_review": "Reviewed full owned preview/guide/tests/docs candidates. Original count/paging model and outer parent AST retained;all outside-class bytes exact. Apply checks complete original row set,labels and owner/control identity;Back remains possible after stale-state reading settlement. Empty preview cannot accept. No new writer/executor or parent edit.",
+    "planner": "Coarse knowledge-tags/learning-library/shell-ui mapping narrowed to46original-leaf/reading cases and5affected corpus assertions. Existing shared infrastructure evidence reused;no whole workbench/corpus/native loop.",
+    "tests": "51distinct passes;46new+5metadata;22inspected light/dark frames/22unique pixels. Test API/marker failures and standard article-source wording corrected with affected-case reruns only;original failures retained.",
+    "limits": "Mixed dirty reference inputs are not clean-export qualification. No actual policy operation,parent construction,private/user data,reset,Undo or native/package/recovery trial. C3A and retained fixtures untouched;whole LRN remains open.",
+    "recovery": "One protected navigation file could not be truncated because a user-mapped section was open;exact content comparison and atomic replacement succeeded,with unrelated rows preserved."
+  }
+}

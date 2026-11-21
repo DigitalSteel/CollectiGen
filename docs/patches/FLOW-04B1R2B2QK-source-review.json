@@ -1,0 +1,110 @@
+{
+  "id": "FLOW-04B1R2B2QK",
+  "status": "SYNTHETIC_SOURCE_DISCRIMINATOR_COMPLETE_EXPLAINED_WORKING_METADATA",
+  "base_commit": "c8491b9d",
+  "source_pins": {
+    "tests/test_editor_refinement_revalidation.py": "e06b9862d290cbece533202b5d4e2c2417c9da57ba9da2bd2f83d758d6864902",
+    "qt_app/image_data_editor.py": "9cb3966c078d64534f8db11794dcb3522ad25f475401cfabb12a46efea7cb72c",
+    "qt_app/refinement_observation.py": "e18a81089b61c2d0a515c0372f060edfe2152174f4136f192f809a222e4b5ecd",
+    "core/confirmed_tag_identity.py": "f087f4443fd94282f417d40adfb23c2cb5331ae1868a6beab56e72fdb40444d9",
+    "core/image_record.py": "dd5c7bf9e42e90614faf2e67546ca5af0b9ca8992eb615c933419e9c9ac5754c",
+    "tests/test_editor_refinement_observation.py": "fdc701bb96bdd2db9291fd69940c0ac412b5d335cc87d9eeac8a4f817179caca",
+    "tests/test_relation_native_editor_ui.py": "5ca2b4ec575ac5ee8e726b30932b4de6a408f96b820b0bef0a31dd1d5716ca78",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/UNDO_IDENTITY_BINDING_EVALUATION.md": "14076be5a5bdc77d6d87637442915be873bdbba0361cedc062d0b5c0f6a74af9"
+  },
+  "artifact_pins": {
+    ".tmp/flow04-undo-identity-20261028/dark-final.log": "5ec3fa437f825960d5f540cc5f6b46e4cba8f6459a70a6eb095a2c72cefd591d",
+    ".tmp/flow04-undo-identity-20261028/dark-visible.log": "282b165d6d7c94755e30bdb103b5773ea8c3d37ef125efac6c0d0b2cba06dc8e",
+    ".tmp/flow04-undo-identity-20261028/docs.log": "70c7f5c0198ce357a02b342e5c53834ff78b03c345b0c3097ba092083441ceb5",
+    ".tmp/flow04-undo-identity-20261028/journey.log": "fb7bac416e7d1a0ff8da3befa9e08e07175e2cf319d7e5c774f26a40d34d4481",
+    ".tmp/flow04-undo-identity-20261028/light-final.log": "ac16e1b45e54407739f89db5cabdfd9fbbd417ed1e12001baae94c318c0aa472",
+    ".tmp/flow04-undo-identity-20261028/light-visible.log": "62daa6a74378251e08d68ad22f8441cbab2a619dc5698fea3b60b5f151b5abb6",
+    ".tmp/flow04-undo-identity-20261028/light.log": "3e4f998fc4d96f99064bd8c9fa688587865aa55a570b76715a22887ff86dc221",
+    ".tmp/flow04-undo-identity-20261028/scope.json": "e0bc7c75ffba9521089ef13a3163bd93cc8140a3ea2e0b869217d98d212dce95",
+    ".tmp/flow04-undo-identity-20261028/plan.json": "6749d42cbf3abdfc79c57dd6dd46616f3d89dc480648b050d1a35cc2c9ec1008",
+    ".tmp/flow04-undo-identity-20261028/ROADMAP.index.md": "0566ffe2883f6abf4f74e9cc91d0e32beabf3ca1a840164db884b3c805276707",
+    ".tmp/flow04-undo-identity-20261028/UI_JOURNEYS.index.json": "ca7b70837c9e4ca9191a144d8490341c0de491ab323cb1c33827d2289d44afd2",
+    ".tmp/flow04-undo-identity-20261028/light/02-identity-undo-clean-baseline.png": "2ec54ca9754a9b83b0883cc89dd3bf9003a9c67291d91e8909ab2241eb056718",
+    ".tmp/flow04-undo-identity-20261028/light/03-identity-saved-reopened-baseline.png": "d4c52a947de248f462de49107152a55b1fde4fd067ceba808a6c9b4216c447e5",
+    ".tmp/flow04-undo-identity-20261028/light/05-identity-undo-clean-failed.png": "8906a5d12a39041e669a22c127f575124f8cf17917ff7474bf402cce18493887",
+    ".tmp/flow04-undo-identity-20261028/light/06-identity-saved-reopened-failed.png": "d4c52a947de248f462de49107152a55b1fde4fd067ceba808a6c9b4216c447e5",
+    ".tmp/flow04-undo-identity-20261028/light-final/19-identity-undo-clean-baseline.png": "2ec54ca9754a9b83b0883cc89dd3bf9003a9c67291d91e8909ab2241eb056718",
+    ".tmp/flow04-undo-identity-20261028/light-final/20-identity-saved-reopened-baseline.png": "d4c52a947de248f462de49107152a55b1fde4fd067ceba808a6c9b4216c447e5",
+    ".tmp/flow04-undo-identity-20261028/light-final/22-identity-undo-clean-failed.png": "8906a5d12a39041e669a22c127f575124f8cf17917ff7474bf402cce18493887",
+    ".tmp/flow04-undo-identity-20261028/light-final/23-identity-saved-reopened-failed.png": "d4c52a947de248f462de49107152a55b1fde4fd067ceba808a6c9b4216c447e5",
+    ".tmp/flow04-undo-identity-20261028/dark-final/19-identity-undo-clean-baseline.png": "a322245e38ff7f698796ef7d71c19efca63df70aea5ff9922762877fc9a0e28f",
+    ".tmp/flow04-undo-identity-20261028/dark-final/20-identity-saved-reopened-baseline.png": "9d3496fdba0c4f623df1efd290f1f4c483aa63f72a1a78b1e381fb47a2acd35f",
+    ".tmp/flow04-undo-identity-20261028/dark-final/22-identity-undo-clean-failed.png": "49562aa97d7f44e92622a407b30159024a402f349e0448c25b5d0e4b3eee1761",
+    ".tmp/flow04-undo-identity-20261028/dark-final/23-identity-saved-reopened-failed.png": "9d3496fdba0c4f623df1efd290f1f4c483aa63f72a1a78b1e381fb47a2acd35f",
+    ".tmp/flow04-undo-identity-20261028/light-visible/02-identity-undo-clean-baseline.png": "2ec54ca9754a9b83b0883cc89dd3bf9003a9c67291d91e8909ab2241eb056718",
+    ".tmp/flow04-undo-identity-20261028/light-visible/03-identity-saved-reopened-baseline.png": "62fea1e359b88c8c45f6a2aee654e310e2dd06d5b800f7bcdffbfafffe4e9b9e",
+    ".tmp/flow04-undo-identity-20261028/light-visible/05-identity-undo-clean-failed.png": "8906a5d12a39041e669a22c127f575124f8cf17917ff7474bf402cce18493887",
+    ".tmp/flow04-undo-identity-20261028/light-visible/06-identity-saved-reopened-failed.png": "62fea1e359b88c8c45f6a2aee654e310e2dd06d5b800f7bcdffbfafffe4e9b9e",
+    ".tmp/flow04-undo-identity-20261028/dark-visible/02-identity-undo-clean-baseline.png": "a322245e38ff7f698796ef7d71c19efca63df70aea5ff9922762877fc9a0e28f",
+    ".tmp/flow04-undo-identity-20261028/dark-visible/03-identity-saved-reopened-baseline.png": "25bbf7a1e39aee883ada90e6c9c9e5164eb73513276c3707c74964b97df4f864",
+    ".tmp/flow04-undo-identity-20261028/dark-visible/05-identity-undo-clean-failed.png": "49562aa97d7f44e92622a407b30159024a402f349e0448c25b5d0e4b3eee1761",
+    ".tmp/flow04-undo-identity-20261028/dark-visible/06-identity-saved-reopened-failed.png": "25bbf7a1e39aee883ada90e6c9c9e5164eb73513276c3707c74964b97df4f864"
+  },
+  "historical_pins": {
+    "docs/PENDING_DETAIL_FAILURE_EVALUATION.md": "d37cb9218f0a1d3af4779a72e336c6b17531933864a3c9aff6ed2490a0d36d63",
+    "docs/patches/FLOW-04B1R2B2QJ-source-review.json": "15a1d4bca299bd34c2afd4b0500cf455665e8b057aba407bd4dd57752f2d514c",
+    ".tmp/flow04-pending-failure-20261028/light.log": "82558fbbc2dfb6eaa93158938939551048607fd085b0a88fedc410090c9dfd47",
+    ".tmp/flow04-pending-failure-20261028/light-final.log": "1bf411fa866cc2b4983b74db2f185b19dc15470eb7dc990e2382a495ca8dc304",
+    ".tmp/flow04-pending-failure-20261028/dark.log": "ffe181eb7bc4221f38fd134a96a774dce2c87ab53b608d90f88b195dd6d398c4"
+  },
+  "results": {
+    "baseline": "ordinary Stage/Undo retains same known extra binding as failed-read/Undo",
+    "persistence": "independent visible description edit Save/reopen retains original identity map and facts/source plus new description; no image-byte change, both routes/themes",
+    "revalidation_light": "9 passed in 11.66s",
+    "revalidation_dark": "9 passed in 11.72s",
+    "final_visible_light": "2 overlapping route cases passed in 3.86s",
+    "final_visible_dark": "2 overlapping route cases passed in 3.91s",
+    "docs": "passed; zero broken links/duplicate paragraphs",
+    "journey": "manifest passed; full journey remains partial"
+  },
+  "criterion_revision": {
+    "literal_cache_equality": "Still false; original failures preserved, not relabelled as passed",
+    "justification": "Discriminating baseline confirms not failure-specific; existing ImageRecord pruning and confirmed-value contract; saved map verified after independent edit",
+    "accepted": "restored confirmed facts/raw source and unchanged existing draft during failed read; saved identities canonical",
+    "test_change": "replace conditional expected failure with exact-known-cache allowance only; unknown differences still fail",
+    "no_application_fix": "No saved identity defect demonstrated; no blanket pruning or new writer justified"
+  },
+  "review": {
+    "method": "reviewer heuristic",
+    "inspected": [
+      "light-visible/03-identity-saved-reopened-baseline.png",
+      "dark-visible/06-identity-saved-reopened-failed.png",
+      "dark-visible/02-identity-undo-clean-baseline.png"
+    ],
+    "finding": "Saved description visible after reopen with clean footer; original confirmed facts restored after Undo; no new owned clipping/confusion observed",
+    "untested": [
+      "gallery/real object recognition",
+      "full novice/advanced keyboard/scaling",
+      "application-wide owner shutdown",
+      "Save custody native first-write and package acceptance"
+    ]
+  },
+  "selection": {
+    "no_competing_owner": true,
+    "chosen": "QK ready discriminator after safe app restart",
+    "other_holds": [
+      "C3A explicit no-probe/retained-fixture boundary",
+      "SUITE-07B original-entry/visible no-probe hold",
+      "SUITE-08C same-owner relay absent",
+      "SUITE-10B immutable export/actor admission hold"
+    ],
+    "next": "Q remaining F1 refusal paths/preview recognition then ordered keyboard/scaling/global shutdown"
+  },
+  "app_update": {
+    "installedVersion": "26.1023.51421",
+    "installedBuildVersion": "22530",
+    "status": "up_to_date"
+  },
+  "application_source_changed": false,
+  "deployed": false,
+  "public_push": false,
+  "retained_fixture_operations": false,
+  "root_reader_probe_launch": false,
+  "shared_cache_access": false
+}

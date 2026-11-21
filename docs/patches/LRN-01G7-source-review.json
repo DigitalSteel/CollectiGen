@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "core/learning_help_catalog.py": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "core/learning_topic_search.py": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+    "qt_app/components.py": "4f4dfdf1616b04ef769915341733d7888c6d857b4f6c041beb27ea4535f0ef68",
+    "qt_app/dialog_lifetime.py": "84af350357f209d292e8ebf9438b41f06cc72bd7cacd4c1aa7bef2d9541f225d",
+    "qt_app/generation_regions_dialog.py": "0bea36b8bba13e0f2b9c393284300ef404b5d5f055c807a13d3bc5b85ec64eea",
+    "qt_app/help_content.py": "3c511a80bf65f434513e1dfdd880c3afd17ce8fd904300f9345f7a587615b40e",
+    "qt_app/image_data_editor.py": "a8c7bd89d633398fb141337fe4ecae3aaea890080cad9a78501df39b0c44173d",
+    "qt_app/learning_help_search.py": "f4f8f5fc5cad01ebe02edd132a9565a3bd5679d9769aa20aead27fb90776307f",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/library_move_dialog.py": "ba14cdfd13e81dd8ce52ee5cd0d7c9d993e82d602d1eb5da6c9d12208164b5f3",
+    "qt_app/media_library_dialog.py": "6b55a85993fb3995b3b82017af4800f72322836d4dc34d599f7386df03728962",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/model_resource_dialog.py": "63d1606fede3cddb75749b1dd686307da21bbf0ae1b59e26e7bde77e8a53e197",
+    "qt_app/model_workspace_dialog.py": "6388a272f8c27339b38b973f4c2befa4c1778dc44058b4e1d2debe48515e40e7",
+    "qt_app/problems_dialog.py": "3618250cdaed9b02ddc4e05e136600a897975a0398cf01d6302ea0ec264aaa2b",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "qt_app/video_ingest_dialog.py": "571bf443227a0da29baf17eb7b56f0e3c40f91f0fb3d122fca7af92a965939c9",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305",
+    "resources/learning/bundled_topics.json": "435167a1ad60dee924e70efc4738c840c440a0c5f718c1c2239d9f21365081bd",
+    "suite_core/knowledge/pack_container.py": "45e58cdaf5bc38e24d78a818f48fc4c9490424934feb7f62202565423c5130a6",
+    "tests/test_bug_reporting.py": "f619349612e8b91d4da9a64fbfa600cdda2b3c7c14563c54ac538a1422299904",
+    "tests/test_context_help_navigation.py": "a9f13f49e0d7ac9a76f038a4ddbf5982adb9061608b069a4fd7dccbcecc35c4e",
+    "tests/test_learning_bundled_topics.py": "da63333a58a69911af6bd6c4b70f664237b7fe14881a22418bd50afe18245d88",
+    "tests/test_learning_dialog_owner_ui.py": "67cc6d3d9b89c66b5723f6057d5bc8373be20eea05f0ae02562e62436681c22d",
+    "tests/test_learning_focused_help_ui.py": "357c49e03a71f6e4e5a4f8a0663ba1b4456451dd83b7c951daee4a8ff7573feb",
+    "tests/test_learning_guide_completion_ui.py": "409b413864797664877ee8569bdf2d73e4430388f1ae9a5cfe2b220a2e2995a2",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "tests/test_learning_help_progress_ui.py": "c5c629bedfe1094964906bc2082721abadccfec6b446057e9eb85c3c1ec09d78",
+    "tests/test_learning_inline_context_ui.py": "b125957d05f237fe185593c28c186d6f30df4bef37bb63bf854126cef58d3843",
+    "tests/test_learning_library.py": "765cde226cbf1e1e674eeed02ed36bb3231e7c3bb217553724490cd739a34f0c",
+    "tests/test_learning_library_dialog_ui.py": "6f537ce87a6fda95d5ba5a8eb2ed4e2155b2888a64e90e5d82114855199ccfef",
+    "tests/test_learning_library_entry_ui.py": "999fcc695877b4f4fb53d6d4d072480802b821c7a1adaf1d5cd899f40eeb9af1",
+    "tests/test_learning_page_context_ui.py": "7e9a0a4370bcfd07040ce4fae96cc686ff9fb1639397e9d8ae1a4e29dbbf93bf",
+    "tests/test_learning_plain_owner_ui.py": "40ae02cfa06edaa2c3caa29ccb6c62f3cfc44688b63ee30bef061596ce32f18a",
+    "tests/test_learning_problems_context_ui.py": "5496fd73c692dcb4d7982b2141a0fd4073c57207c9fdf74a06410a05c0e7e0f8"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G7-integration.patch": "c076a00897533631beb543793571e68a510203a37b703ecfb50bccd48786f020",
+    ".tmp/lrn-full/problems-g7/source-recovery.json": "c66e98de04baa1ac2cd7b98877bdf0f342e9fa5ecc60bf8bb53e7a13a81b8487",
+    ".tmp/lrn-full/problems-g7/input-proof.json": "25b2a7fbc151731430ed945f87c886c8c254e6f6a60c0bdedb1c7e8f5875ed28",
+    ".tmp/lrn-full/problems-g7/editorial-review.json": "22dcc9f654d8f762419d440685f883fdaaa0001692dbd453612f61144c400794",
+    ".tmp/lrn-full/problems-g7/article-draft.json": "968f609b0c3ff6194aaa7a1742e2d6104c86006370dc2be6716693d645d7baaa",
+    ".tmp/lrn-full/problems-g7/map-proof.json": "96ee447ad2917f0dfb454d7842251cff76420b1cd824fe8a4fa610b32e7ea323",
+    ".tmp/lrn-full/problems-g7/geometry-summary.json": "df88e86a986c3f4181d3b4b2878dad2a8494b450c7196596825db2a8bf303b02",
+    ".tmp/lrn-full/problems-g7/content-01.xml": "7d41e0e8a489319899569884bf60c455fb503f02f29e8c63a29de35a3c0738fe",
+    ".tmp/lrn-full/problems-g7/content-failed-01.json": "12a113e19068f7da33dd31037e0f724d869d44d7701930bfc82aa4814e39db80",
+    ".tmp/lrn-full/problems-g7/captures-03/dark-problems/geometry.jsonl": "d1e1eb0210276719bf41609dc5346d766d8a67966f07ad034e114296ca0c45d5",
+    ".tmp/lrn-full/problems-g7/captures-03/light-problems/geometry.jsonl": "73bcf62ef631505fc1951c1b8d48fedda78435cd9cd856f8b84931a5bda74ec2",
+    ".tmp/lrn-full/problems-g7/candidate/qt_app/problems_dialog.py": "3618250cdaed9b02ddc4e05e136600a897975a0398cf01d6302ea0ec264aaa2b",
+    ".tmp/lrn-full/problems-g7/candidate/qt_app/help_content.py": "3c511a80bf65f434513e1dfdd880c3afd17ce8fd904300f9345f7a587615b40e",
+    ".tmp/lrn-full/problems-g7/candidate/qt_app/learning_help_search.py": "f4f8f5fc5cad01ebe02edd132a9565a3bd5679d9769aa20aead27fb90776307f",
+    ".tmp/lrn-full/problems-g7/candidate/resources/learning/bundled_topics.json": "435167a1ad60dee924e70efc4738c840c440a0c5f718c1c2239d9f21365081bd",
+    ".tmp/lrn-full/problems-g7/candidate/tests/test_learning_library.py": "765cde226cbf1e1e674eeed02ed36bb3231e7c3bb217553724490cd739a34f0c"
+  },
+  "states": [
+    {
+      "name": "dark-problems",
+      "capture_pins": {
+        ".tmp/lrn-full/problems-g7/captures-03/dark-problems/01_problems_source_guide.png": "968111c06a9c82bbe0162e7e2aec4c86dbcdb7a4466ebae2b185f9075730925e",
+        ".tmp/lrn-full/problems-g7/captures-03/dark-problems/02_exact_problems_library.png": "4eb52731179d65404171657d3d9863951f7adb4864658d63237922fcc301826b",
+        ".tmp/lrn-full/problems-g7/captures-03/dark-problems/03_qualified_recovery_article.png": "1eafd1ad0015fb67e0168cbfca272f6a5e313bf5ad7ec1f91f88252599a49dec",
+        ".tmp/lrn-full/problems-g7/captures-03/dark-problems/04_find_recovery_choice.png": "0789c1aaf9c86dd564b7655984d7459897cff71db3db0e09ab916bc76ce3bf4e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; shared guide/article640x520 and Library960x680 within1080p. Native Problems layout not executed.",
+      "answers": {
+        "purpose": "Explain the Problems recovery choices before changing image facts, generation drafts or locations.",
+        "terms": "Edit, Generate, exact move history and Organize are separate decisions; Problems is not a universal undo.",
+        "next_action": "Use Help/F1, read the exact Problems topic, find the relevant choice, then return to the unchanged review.",
+        "consequences": "Reading updates private history only; it does not perform a recovery action or grant image/model/runtime authority.",
+        "progress": "The guide opens through the existing entry; Library work uses existing bounded activity. Ready captures do not claim all pending states.",
+        "completion": "Exact context/topic/history, literal Find and Return are verified before the synthetic draft is checked unchanged.",
+        "recovery": "Retain the exact failure and original scope. Use the owning reviewed recovery path; no native recovery result is inferred from reading.",
+        "primary_action": "Existing recovery commands keep their own authority. A single secondary Help footer control and F1 open instructions.",
+        "action_placement": "Help uses the existing QDialogButtonBox HelpRole next to Close, matching the mature Move to Library footer pattern.",
+        "action_label_outcome": "Help opens guidance; Learning Library reads a qualified topic; Return to Library and Close preserve the original review.",
+        "action_reason": "The guide names the actual choices and explains why their consequences differ.",
+        "secondary_distinction": "Source, notes and related topics stay optional and separate from working-data changes.",
+        "keyboard_scaling": "Real F1 events, nearest fallback and one dialog dispatch pass; native DPI/CJK/assistive technology remain unqualified.",
+        "visual_clutter": "One secondary Help control, no added panel. Shared topic/find/provenance/related/return hierarchy remains intact."
+      },
+      "first_run_semantics": "Both visible Help and F1 reach exact recovery guidance without choosing a recovery action. Beginner reading and expert Find retain the original synthetic review and separate history authority.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-problems",
+      "capture_pins": {
+        ".tmp/lrn-full/problems-g7/captures-03/light-problems/01_problems_source_guide.png": "11ce86035b30d7326558ae7ede30c1a8b59be4b27fa6e242da442f819cd65ac7",
+        ".tmp/lrn-full/problems-g7/captures-03/light-problems/02_exact_problems_library.png": "7cbc4a8ca79d96142908391b45d1251e5fd77341f3500d762410893c3d9e3bf4",
+        ".tmp/lrn-full/problems-g7/captures-03/light-problems/03_qualified_recovery_article.png": "9ff6f93a2cf16cc9c27712367ce78d6cf5dcb9bacc4ac27204ae831fbc223be0",
+        ".tmp/lrn-full/problems-g7/captures-03/light-problems/04_find_recovery_choice.png": "37850507b469de7e9172cce1817972a241c878b9ca191e459878ff3229c8cd08"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; shared guide/article640x520 and Library960x680 within1080p. Native Problems layout not executed.",
+      "answers": {
+        "purpose": "Explain the Problems recovery choices before changing image facts, generation drafts or locations.",
+        "terms": "Edit, Generate, exact move history and Organize are separate decisions; Problems is not a universal undo.",
+        "next_action": "Use Help/F1, read the exact Problems topic, find the relevant choice, then return to the unchanged review.",
+        "consequences": "Reading updates private history only; it does not perform a recovery action or grant image/model/runtime authority.",
+        "progress": "The guide opens through the existing entry; Library work uses existing bounded activity. Ready captures do not claim all pending states.",
+        "completion": "Exact context/topic/history, literal Find and Return are verified before the synthetic draft is checked unchanged.",
+        "recovery": "Retain the exact failure and original scope. Use the owning reviewed recovery path; no native recovery result is inferred from reading.",
+        "primary_action": "Existing recovery commands keep their own authority. A single secondary Help footer control and F1 open instructions.",
+        "action_placement": "Help uses the existing QDialogButtonBox HelpRole next to Close, matching the mature Move to Library footer pattern.",
+        "action_label_outcome": "Help opens guidance; Learning Library reads a qualified topic; Return to Library and Close preserve the original review.",
+        "action_reason": "The guide names the actual choices and explains why their consequences differ.",
+        "secondary_distinction": "Source, notes and related topics stay optional and separate from working-data changes.",
+        "keyboard_scaling": "Real F1 events, nearest fallback and one dialog dispatch pass; native DPI/CJK/assistive technology remain unqualified.",
+        "visual_clutter": "One secondary Help control, no added panel. Shared topic/find/provenance/related/return hierarchy remains intact."
+      },
+      "first_run_semantics": "Both visible Help and F1 reach exact recovery guidance without choosing a recovery action. Beginner reading and expert Find retain the original synthetic review and separate history authority.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "G7 adds content and a synchronous standard Help entry, reusing existing Library read/index/history controllers. Current affected tests cover those controllers and data. Captured ready states do not qualify every native/pending/scale variant.",
+  "untested_states": [
+    "Actual Problems/native Root/Reader/owning layout and all real recovery actions remain held or unexecuted.",
+    "Full warning/status/setting/advanced-term coverage, native DPI/CJK/assistive technology and independent novice comprehension remain open.",
+    "Real-profile corpus upgrade, global shared-shell, forced destruction/direct Qt-base done and native runtime recovery remain unqualified.",
+    "Shared Pack committed source/private completeness, clean export/package/deployment/push/CI remain open."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Codex coordinator; separate source/editorial pass and visual heuristic, no independent novice study",
+    "finding": "Accept bounded G7 source content/entry and exact tested input composition. Preserve all prior24 records and parent partial status; native recovery and full contextual/package gates remain open.",
+    "report_pins": {
+      "docs/patches/LRN-01G7-review.md": "18a0c31d83454779094cbaa5835a4408aced9b637da3aa261bc7b5cd6a1d1f42"
+    },
+    "reviewed_pins_sha256": "24eb31e0516ae58ac14875457baa5ff6342c6a07d7b2738fdaaa01317074d6f4"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G7-execution.json": "0558ef2cea493a4482d94e4265c3165e9665e87e44fb1fc25a4b47ea22734b4d"
+  }
+}

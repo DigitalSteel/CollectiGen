@@ -1,0 +1,37 @@
+{
+  "base": "ce3dce8a33ebe71d7809ab0275412decf64d5fe6",
+  "phase": "Plan complete;G37A ready",
+  "source_pins": {
+    "qt_app/dataset_page.py": "4ebe5ec2ee773f67f7e052bc91bce6ec41ea8bec4946f15a34ab6fd9d476ddc2",
+    "qt_app/export_profile_dialog.py": "ea5c3b794bdd1cce0ce83df00a89c63a1e2900e08e946261c94fc6e392001bae",
+    "qt_app/training_txt_export_dialog.py": "9ce542016074e10dea002d143f5539c70db398d93d98bdfb47195b3f04c0a694",
+    "core/export_profile.py": "cb8edabbcf0d2625831af220fbf99c4794675774438e1d86123a426a88d7c48e",
+    "core/export_profile_store.py": "8659bceadaa38e19d32a3404b2b191a2a6dd57e3c298046d0dbc93598d3e6973",
+    "core/dataset_export.py": "c7b6f4926f3b31ba178453e603f476263e4cd3ef5615d75ebb95db1dcd9fb56e",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/learning_help_search.py": "593f6707e19cb936bcd0bf6a14e4857e035181f49f9a58fced751c9672dd9414",
+    "resources/learning/bundled_topics.json": "8da7a529eeb469765a3ae54f59f9f5a2a55c6ffb492e192f68a920c650680f37",
+    "tests/test_export_profiles.py": "978855fd6e5f06b8c51f74ed66c028973a9536c0103dc2d1e0820510240dcd6d",
+    "tests/test_training_txt_export_ui.py": "506849c7ddb124d4ab6f041b999e2fde0fe4e6c1d2364595505168fcc9d9cb3e",
+    "tests/test_training_txt_export_journey_ui.py": "1be9b954ed4572566cde64502ab6aa433ac784c4b26899941bc5f4cf858ae6a8"
+  },
+  "document_pin": {
+    "docs/LEARNING_TRAINING_TXT_PROFILE_PLAN.md": "40638c47b9eccfca027062248da09d9fa7040f1cf662654aa0448986c68287ad"
+  },
+  "Dataset_AST_matches_HEAD": {
+    "_TrainingTXTExportDialog": true,
+    "_export_training_captions": true
+  },
+  "counts": {
+    "identities": 193,
+    "infrastructure": 9,
+    "joins": 35,
+    "legacy": 2,
+    "holds": 2,
+    "reviewed_open": 1,
+    "initial_reviews": 144
+  },
+  "owned_boundary": "Chooser class and exact guide/context/cohort/tests only. Caller,manager,stores and export writers reference-only.",
+  "authority": "Plan only;no application/native/export/profile writer/private data/C3A/fixtures/Root/Reader execution."
+}

@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "journey_id": "generate-compose-imported-swarm-presets",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "conftest.py": "7f50b385297e84f7c75189fa14f9cff87d1a0f7fa17c244e8a7b48c81cfb8b55",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "core/generation_saved_work.py": "5206cdb7c2e0e0f63ea8422f488c9de5810bae620bdceb4b12db1521b7a30cb5",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "core/swarm_setup_file_import.py": "acec2b5de36637cb5cbdeac911cb70e9b929b2e23e5e65b90e091597a4ce02fc",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/generation_manual_setup_dialog.py": "ead46c970684b40df1097178d01c937ca2fb066ceb8a958f0949303b46b823dc",
+    "qt_app/generation_saved_work_dialog.py": "8a7ee58f8fc426ff50bbca222fb04f3303dd8b27f4255805b501ed6e21ccf664",
+    "qt_app/generation_setup_save.py": "88e4ae0cc0db47eb0bd4cd0f62ba16608b702e46f3dd95b5f3f2324b6dc1b511",
+    "qt_app/help_content.py": "92c6a57c561193bac27ca0314b26b581a53da5014f428b05dc9710ac41dc3f48",
+    "qt_app/learning_help_search.py": "432d39f2bcdd38f738a155eaa46fa50790eeaf5a9528a71176c81da0bbbf6344",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/swarm_setup_file_dialog.py": "8fe701d8343b8081e8baaff9d6786347b512a7bdb17cf1bae340654eaef5392d",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305",
+    "resources/learning/bundled_topics.json": "f09a6fa9a4d1489409826422edb450624101dbbf07f9cf4656208ff3b02dda4f",
+    "tests/test_generation_manual_setup_ui.py": "1c90bfc7cb6c4457f663a7c1773a007c40dfa9f25a82c0d3d1b527fb7287add5",
+    "tests/test_learning_dialog_owner_ui.py": "67cc6d3d9b89c66b5723f6057d5bc8373be20eea05f0ae02562e62436681c22d",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "tests/test_learning_library_entry_ui.py": "999fcc695877b4f4fb53d6d4d072480802b821c7a1adaf1d5cd899f40eeb9af1",
+    "tests/test_learning_manual_setup_ui.py": "a5ee404cfb8db8f05c499ac5eb56b12b63a683d5752e84bb5cd3e902968942d9",
+    "tests/test_learning_owner_setup_ui.py": "c834c58d092ea76dcca6c0bfa6464947eb04ba6de330aa0f6dada696674dab06",
+    "tests/test_learning_swarm_setup_ui.py": "157f48744f4ce33ab23654cc0a7a0856328306b5ee5aa16ff8c1e8600db172b7",
+    "tests/test_swarm_setup_file_import.py": "2b91e824b99affc331c0cf1bb784cf0ec46da593d1f9b65b88822bcab5eba6ef",
+    "tests/test_swarm_setup_file_journey_ui.py": "ae880e63069d659f0f3a0e4e4cfb94c25e1b42c503ee11b6cf28d156f2bfbcb2",
+    "tests/test_swarm_setup_file_ui.py": "2ed0d25465fc6ca1f188f94bf146f36494073feb90fa9f9b58e5fc3c15fec424"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G23D1-integration.patch": "a17a4584acd57c248abb233bc7cc3c4a53bb148f962048215e4ad6a97203c663",
+    ".tmp/lrn-full/swarm-setup-g23d1/scope.json": "e62132e068de493031bf503210131f8a419e408a08ca4ce48953a9337a0941e9",
+    ".tmp/lrn-full/swarm-setup-g23d1/guide-text.txt": "462fabfbe1f82752592e85d38f44cbacc870da00b0a666daedeaaae284119fdd",
+    ".tmp/lrn-full/swarm-setup-g23d1/verification-plan.json": "74288dec41c92975e22022607906197e9ee8822007a5701b619a6200bbcc6702",
+    ".tmp/lrn-full/swarm-setup-g23d1/check-selection.json": "56749093a40de88b5c3d6a83ccf6bbe64478adf48def7f8b670e1b9a8c3d70e0",
+    ".tmp/lrn-full/swarm-setup-g23d1/source-recovery.json": "cbc4e20896a3cd329aa659ed54521c1d7d52a432cc4f727020f664ccdfd6eb44",
+    ".tmp/lrn-full/swarm-setup-g23d1/retained-pins.json": "6578ac3d45160973742f84d44d83f7cfedb59ebd84a2c507d05841fb8c3b228a",
+    ".tmp/lrn-full/swarm-setup-g23d1/final-source-pins.json": "cd2e341b084a6eb37c5b737784cc56b77d2c4f5e5645ce1fadee52ff111d012f",
+    ".tmp/lrn-full/swarm-setup-g23d1/geometry-summary.json": "d40d06d112d152f97017eef71d7b14ce7f1b6e89b8544b6b612b3e2607e981e8",
+    ".tmp/lrn-full/swarm-setup-g23d1/visual-inspection-ledger.json": "41de3b377357571938e70eb167e430816477804e2ae16ace475741d46d0b72bc",
+    ".tmp/lrn-full/swarm-setup-g23d1/focused-01.xml": "d007300feed78f419afad7d8386e843341c597ddfe8aba3964d6b7fa632dd17e",
+    ".tmp/lrn-full/swarm-setup-g23d1/focused-02.xml": "1d8ebbca10ca949d4dc46555e4e0fa07b1c05dc0010fae719bc272dd165e6ecc",
+    ".tmp/lrn-full/swarm-setup-g23d1/focused-03.xml": "237cb01297a110973fb4a1eb3b7af0d326471f45c0ec35988155973be7de7479",
+    ".tmp/lrn-full/swarm-setup-g23d1/qualified-04.xml": "6c227e45e0945de0368e6f1ea180f39683bfb8fc8f66de60fbae8cb9e355631e",
+    ".tmp/lrn-full/swarm-setup-g23d1/affected-before-final-guide-xml": "7926ce184d11fc16cdcc18e5a860057d20988fef81e9a5efb66f2cf5bd998227",
+    ".tmp/lrn-full/swarm-setup-g23d1/affected.xml": "44fab93a02ce1500113480e22c532677515d7e94068e85f62de6c64c9bb02929",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/CHANGELOG.md": "2fba3afc80da55f7c786d2aade77cc259849784119cfbd266bdbe5c42a33ed7c",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/CHANGELOG.md.working-before": "8adbe0000f4c13cac83ca6590e4562e65a6b9d08f84481783bc2b61005e0f56c",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/creation.md.working-before": "26c7dba5560aaae523a621c72155b5a2d5036c7462e45a335e4c6ecc619d2fd0",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/LEARNING_CONTEXT_INVENTORY.md.working-before": "4dcd26d637abe0a945b6b81a6b4fa27bcdd219175ebc651bc92f0cc3a9a3a516",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/LEARNING_LIBRARY_COMPLETION_AUDIT.md.working-before": "081f727dfd6a77ca7113ba8557968d1d5c54d0ff3b45c126bb68084503954e36",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/LEARNING_LIBRARY_CONTRACT.md.working-before": "24c2b24fd89e67c8cd72e6774c7ca722d7f716e8a3ad115b134749686ddf7c8f",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/LEARNING_LIBRARY_EVIDENCE.md.working-before": "e37af052aba33a919ab2102ed8d4e1848d7289551f915f97688f44d99ad16255",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/LEARNING_SWARM_SETUP_CONTEXT.md.working-before": "72eaa5ec560998bfbff7741524aa0e79b23c8858990871afcd29132ef6ba1335",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/public-source-manifest.json.working-before": "213c2b01b481154f2f8f85aaea746be6d0768da1f17bb9db0f94848d9aa2378a",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/ROADMAP.md.working-before": "485e5fe24732970e45f503c052f4788c4077b82f573785f10d6a441f4815fcd4",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/UI_JOURNEYS.json.working-before": "a21aa262af682a7d9425d276df14848f4455fbe63f1b27545c3a2234d37010d1",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/docs/LEARNING_CONTEXT_INVENTORY.md": "6a7b9436ad58898806ff19a5383edb9628e6031d10d4a51340c4dcb4f3d02506",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/docs/LEARNING_LIBRARY_COMPLETION_AUDIT.md": "a61421600d1659214894a2c2c6df726131bfae5af312e11e514f69a4144726e3",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/docs/LEARNING_LIBRARY_CONTRACT.md": "2fbeb1fdb4243ecfa76e576401f3e8c84a4b0ebdca1b80e7d9cf2e297426b515",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/docs/LEARNING_LIBRARY_EVIDENCE.md": "4c0c40140d93ea72d2ffef0ae95303d7e47cdee266313be2e8a65f4a73ec02db",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/docs/LEARNING_SWARM_SETUP_CONTEXT.md": "65c3832c0a216560c84729c929ef93cf88f85aa9b72675de20d05c70ce978d01",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/docs/ROADMAP.md": "2252974a63acd194ca25810a2ca9c4c70f2e82e25cec216539ed0d4a87e7b915",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/docs/UI_JOURNEYS.json": "948a82c31750a455117359288062bc840fea5c8d888c1b2c5389fb1338a5d310",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/tools/public-source-manifest.json": "d531f3406216cbd26c354238ce1fa2bdaafbd573809a57a5a5250141059c9396",
+    ".tmp/lrn-full/swarm-setup-g23d1/candidate/.agents/skills/collectigen-navigate/references/creation.md": "94f3a99e806db2d094b11ae2c4f96affaa18911c1991a62f49673403dd6d78af"
+  },
+  "states": [
+    {
+      "name": "dark-composed",
+      "capture_pins": {
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/dark-composed/01_unresolved_setting_choices.png": "6dd928206651545ba53b712ae754acbc87c833abd38180c67c43ea9bcf512247",
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/dark-composed/02_stale_source_retains_authored_words.png": "5068690e04ac79b7402051d317e075e53457f886245e8271ddb5c066a62ef5a3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal font/two themes;source within1000x900,shared readers within1080p",
+      "answers": {
+        "purpose": "Reuse selected local Swarm preset text/settings in one reviewed setup.",
+        "terms": "Source names,omitted syntax,exact model copies and authored words have separate authority.",
+        "next_action": "Choose file,preset/conflicts,Use,Review,Save;Help opens exact import instructions.",
+        "consequences": "Save Note,setup publication,later Apply and generation are distinct.",
+        "progress": "Visible one-export scope,elapsed,moving activity and stopping wait until physical return.",
+        "completion": "Known local saved path and all-tab lock;Finish once;Keep for Later returns to saved setups.",
+        "recovery": "Resolve reading or changed source;retain corrections,reaccept and re-review;no replayed action.",
+        "primary_action": "Choose SwarmUI File then Use Selected Preset/Combination,Review and Save.",
+        "action_placement": "Existing source/model/setup tabs,local source actions and base footer retained.",
+        "action_label_outcome": "Help opens exact existing import subsection;Save publishes;Finish does not publish.",
+        "action_reason": "Preserve deliberate reuse without treating source names or inert syntax as execution.",
+        "secondary_distinction": "Optional composition/model matching remain separated;Help/Library/note never reads a file.",
+        "keyboard_scaling": "F1 and Find/Return;normal SegoeUI10,two themes1000x900 within1080p;native scaling open.",
+        "visual_clutter": "Single secondary Help,existing tabs/disclosures/status;no extra article or competing primary route."
+      },
+      "first_run_semantics": "Actual lightweight Saved Generation Setups/local import modal plus generated files;private seams and defensive late-note interleaving remain component evidence;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-entry",
+      "capture_pins": {
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/dark-entry/01_source_empty.png": "5f819624632ddc3cd36b70a5d39cf9440e0bab87c3261d7016db29c7be70b217",
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/dark-entry/02_reviewed_from_saved_home.png": "235e2497c1a70ea210211a638099b0c7bdc39f65c2a5c85d8d6f30bdba8db213",
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/dark-entry/03_saved_keep_for_later.png": "82cc5fb63830c143f7eae4f6a61a82c21642b3b42bf6cc2b826b32d064c8514e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal font/two themes;source within1000x900,shared readers within1080p",
+      "answers": {
+        "purpose": "Reuse selected local Swarm preset text/settings in one reviewed setup.",
+        "terms": "Source names,omitted syntax,exact model copies and authored words have separate authority.",
+        "next_action": "Choose file,preset/conflicts,Use,Review,Save;Help opens exact import instructions.",
+        "consequences": "Save Note,setup publication,later Apply and generation are distinct.",
+        "progress": "Visible one-export scope,elapsed,moving activity and stopping wait until physical return.",
+        "completion": "Known local saved path and all-tab lock;Finish once;Keep for Later returns to saved setups.",
+        "recovery": "Resolve reading or changed source;retain corrections,reaccept and re-review;no replayed action.",
+        "primary_action": "Choose SwarmUI File then Use Selected Preset/Combination,Review and Save.",
+        "action_placement": "Existing source/model/setup tabs,local source actions and base footer retained.",
+        "action_label_outcome": "Help opens exact existing import subsection;Save publishes;Finish does not publish.",
+        "action_reason": "Preserve deliberate reuse without treating source names or inert syntax as execution.",
+        "secondary_distinction": "Optional composition/model matching remain separated;Help/Library/note never reads a file.",
+        "keyboard_scaling": "F1 and Find/Return;normal SegoeUI10,two themes1000x900 within1080p;native scaling open.",
+        "visual_clutter": "Single secondary Help,existing tabs/disclosures/status;no extra article or competing primary route."
+      },
+      "first_run_semantics": "Actual lightweight Saved Generation Setups/local import modal plus generated files;private seams and defensive late-note interleaving remain component evidence;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-help",
+      "capture_pins": {
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/dark-help/01_reviewed_local_import.png": "07aace5d3149f875e25a83d1fbae4b86675dfa5a00a70d51ddba63cf1445a04e",
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/dark-help/02_reused_generate_guide.png": "1c471e0faf9579f314c9a5affd4d33795bfb243fc5ce2d1d8c7712f027e9ff24",
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/dark-help/03_existing_article_find.png": "7e62410bd45b2be2257f974cdfc37dc0a3043c1e2b1cdd0d1173cb29ff428c44"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal font/two themes;source within1000x900,shared readers within1080p",
+      "answers": {
+        "purpose": "Reuse selected local Swarm preset text/settings in one reviewed setup.",
+        "terms": "Source names,omitted syntax,exact model copies and authored words have separate authority.",
+        "next_action": "Choose file,preset/conflicts,Use,Review,Save;Help opens exact import instructions.",
+        "consequences": "Save Note,setup publication,later Apply and generation are distinct.",
+        "progress": "Visible one-export scope,elapsed,moving activity and stopping wait until physical return.",
+        "completion": "Known local saved path and all-tab lock;Finish once;Keep for Later returns to saved setups.",
+        "recovery": "Resolve reading or changed source;retain corrections,reaccept and re-review;no replayed action.",
+        "primary_action": "Choose SwarmUI File then Use Selected Preset/Combination,Review and Save.",
+        "action_placement": "Existing source/model/setup tabs,local source actions and base footer retained.",
+        "action_label_outcome": "Help opens exact existing import subsection;Save publishes;Finish does not publish.",
+        "action_reason": "Preserve deliberate reuse without treating source names or inert syntax as execution.",
+        "secondary_distinction": "Optional composition/model matching remain separated;Help/Library/note never reads a file.",
+        "keyboard_scaling": "F1 and Find/Return;normal SegoeUI10,two themes1000x900 within1080p;native scaling open.",
+        "visual_clutter": "Single secondary Help,existing tabs/disclosures/status;no extra article or competing primary route."
+      },
+      "first_run_semantics": "Actual lightweight Saved Generation Setups/local import modal plus generated files;private seams and defensive late-note interleaving remain component evidence;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-note",
+      "capture_pins": {
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/dark-note/01_failed_note_retains_import.png": "57118bb6ecb17d2dbef19f3b28a87bfc188d658481c0349fd568d588b841a73a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal font/two themes;source within1000x900,shared readers within1080p",
+      "answers": {
+        "purpose": "Reuse selected local Swarm preset text/settings in one reviewed setup.",
+        "terms": "Source names,omitted syntax,exact model copies and authored words have separate authority.",
+        "next_action": "Choose file,preset/conflicts,Use,Review,Save;Help opens exact import instructions.",
+        "consequences": "Save Note,setup publication,later Apply and generation are distinct.",
+        "progress": "Visible one-export scope,elapsed,moving activity and stopping wait until physical return.",
+        "completion": "Known local saved path and all-tab lock;Finish once;Keep for Later returns to saved setups.",
+        "recovery": "Resolve reading or changed source;retain corrections,reaccept and re-review;no replayed action.",
+        "primary_action": "Choose SwarmUI File then Use Selected Preset/Combination,Review and Save.",
+        "action_placement": "Existing source/model/setup tabs,local source actions and base footer retained.",
+        "action_label_outcome": "Help opens exact existing import subsection;Save publishes;Finish does not publish.",
+        "action_reason": "Preserve deliberate reuse without treating source names or inert syntax as execution.",
+        "secondary_distinction": "Optional composition/model matching remain separated;Help/Library/note never reads a file.",
+        "keyboard_scaling": "F1 and Find/Return;normal SegoeUI10,two themes1000x900 within1080p;native scaling open.",
+        "visual_clutter": "Single secondary Help,existing tabs/disclosures/status;no extra article or competing primary route."
+      },
+      "first_run_semantics": "Actual lightweight Saved Generation Setups/local import modal plus generated files;private seams and defensive late-note interleaving remain component evidence;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-read",
+      "capture_pins": {
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/dark-read/00_reading_selected_file.png": "1198c5bb016ac804e3a6f6eda0a9e81ef109065f0659dbd91beb1fd3879ebe9a",
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/dark-read/01_stopping_waits_for_physical_return.png": "a7eaebeda49665fbb8161eee2d7d334d24010dd7d8b65f49fc9a542f963838ba"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal font/two themes;source within1000x900,shared readers within1080p",
+      "answers": {
+        "purpose": "Reuse selected local Swarm preset text/settings in one reviewed setup.",
+        "terms": "Source names,omitted syntax,exact model copies and authored words have separate authority.",
+        "next_action": "Choose file,preset/conflicts,Use,Review,Save;Help opens exact import instructions.",
+        "consequences": "Save Note,setup publication,later Apply and generation are distinct.",
+        "progress": "Visible one-export scope,elapsed,moving activity and stopping wait until physical return.",
+        "completion": "Known local saved path and all-tab lock;Finish once;Keep for Later returns to saved setups.",
+        "recovery": "Resolve reading or changed source;retain corrections,reaccept and re-review;no replayed action.",
+        "primary_action": "Choose SwarmUI File then Use Selected Preset/Combination,Review and Save.",
+        "action_placement": "Existing source/model/setup tabs,local source actions and base footer retained.",
+        "action_label_outcome": "Help opens exact existing import subsection;Save publishes;Finish does not publish.",
+        "action_reason": "Preserve deliberate reuse without treating source names or inert syntax as execution.",
+        "secondary_distinction": "Optional composition/model matching remain separated;Help/Library/note never reads a file.",
+        "keyboard_scaling": "F1 and Find/Return;normal SegoeUI10,two themes1000x900 within1080p;native scaling open.",
+        "visual_clutter": "Single secondary Help,existing tabs/disclosures/status;no extra article or competing primary route."
+      },
+      "first_run_semantics": "Actual lightweight Saved Generation Setups/local import modal plus generated files;private seams and defensive late-note interleaving remain component evidence;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-save",
+      "capture_pins": {
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/dark-save/01_pending_local_save.png": "082152aae1929205dd647af34214e35ad2a2e42fda73515ca509baa4daaadfc4",
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/dark-save/02_known_saved_all_tabs_locked.png": "5e86ab49acf3c47017a7dfd1de6ac76004ea7aeb4ca89c71c5a2e600145f008f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal font/two themes;source within1000x900,shared readers within1080p",
+      "answers": {
+        "purpose": "Reuse selected local Swarm preset text/settings in one reviewed setup.",
+        "terms": "Source names,omitted syntax,exact model copies and authored words have separate authority.",
+        "next_action": "Choose file,preset/conflicts,Use,Review,Save;Help opens exact import instructions.",
+        "consequences": "Save Note,setup publication,later Apply and generation are distinct.",
+        "progress": "Visible one-export scope,elapsed,moving activity and stopping wait until physical return.",
+        "completion": "Known local saved path and all-tab lock;Finish once;Keep for Later returns to saved setups.",
+        "recovery": "Resolve reading or changed source;retain corrections,reaccept and re-review;no replayed action.",
+        "primary_action": "Choose SwarmUI File then Use Selected Preset/Combination,Review and Save.",
+        "action_placement": "Existing source/model/setup tabs,local source actions and base footer retained.",
+        "action_label_outcome": "Help opens exact existing import subsection;Save publishes;Finish does not publish.",
+        "action_reason": "Preserve deliberate reuse without treating source names or inert syntax as execution.",
+        "secondary_distinction": "Optional composition/model matching remain separated;Help/Library/note never reads a file.",
+        "keyboard_scaling": "F1 and Find/Return;normal SegoeUI10,two themes1000x900 within1080p;native scaling open.",
+        "visual_clutter": "Single secondary Help,existing tabs/disclosures/status;no extra article or competing primary route."
+      },
+      "first_run_semantics": "Actual lightweight Saved Generation Setups/local import modal plus generated files;private seams and defensive late-note interleaving remain component evidence;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-composed",
+      "capture_pins": {
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/light-composed/01_unresolved_setting_choices.png": "2827442116b08535a55a9e1726a1585d76589da6dbbb8554f66a95d7835dbd3b",
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/light-composed/02_stale_source_retains_authored_words.png": "f2472eecb7412070e2453e4fa5f87aec9f57876e56c7a0ac200830453514e2b4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal font/two themes;source within1000x900,shared readers within1080p",
+      "answers": {
+        "purpose": "Reuse selected local Swarm preset text/settings in one reviewed setup.",
+        "terms": "Source names,omitted syntax,exact model copies and authored words have separate authority.",
+        "next_action": "Choose file,preset/conflicts,Use,Review,Save;Help opens exact import instructions.",
+        "consequences": "Save Note,setup publication,later Apply and generation are distinct.",
+        "progress": "Visible one-export scope,elapsed,moving activity and stopping wait until physical return.",
+        "completion": "Known local saved path and all-tab lock;Finish once;Keep for Later returns to saved setups.",
+        "recovery": "Resolve reading or changed source;retain corrections,reaccept and re-review;no replayed action.",
+        "primary_action": "Choose SwarmUI File then Use Selected Preset/Combination,Review and Save.",
+        "action_placement": "Existing source/model/setup tabs,local source actions and base footer retained.",
+        "action_label_outcome": "Help opens exact existing import subsection;Save publishes;Finish does not publish.",
+        "action_reason": "Preserve deliberate reuse without treating source names or inert syntax as execution.",
+        "secondary_distinction": "Optional composition/model matching remain separated;Help/Library/note never reads a file.",
+        "keyboard_scaling": "F1 and Find/Return;normal SegoeUI10,two themes1000x900 within1080p;native scaling open.",
+        "visual_clutter": "Single secondary Help,existing tabs/disclosures/status;no extra article or competing primary route."
+      },
+      "first_run_semantics": "Actual lightweight Saved Generation Setups/local import modal plus generated files;private seams and defensive late-note interleaving remain component evidence;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-entry",
+      "capture_pins": {
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/light-entry/01_source_empty.png": "5e18fd412779de9d14385fd144e25293f093ad3eb37a0eafb0f761a69daf8b88",
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/light-entry/02_reviewed_from_saved_home.png": "4847b8f8f2fe865eb3b215a8140f5b1aa166267e8df3d4060abbe13b31642a9f",
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/light-entry/03_saved_keep_for_later.png": "26a98838842db1ac340466dfe5d2066112f6b38c1a95aa314cb7fb28c347db16"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal font/two themes;source within1000x900,shared readers within1080p",
+      "answers": {
+        "purpose": "Reuse selected local Swarm preset text/settings in one reviewed setup.",
+        "terms": "Source names,omitted syntax,exact model copies and authored words have separate authority.",
+        "next_action": "Choose file,preset/conflicts,Use,Review,Save;Help opens exact import instructions.",
+        "consequences": "Save Note,setup publication,later Apply and generation are distinct.",
+        "progress": "Visible one-export scope,elapsed,moving activity and stopping wait until physical return.",
+        "completion": "Known local saved path and all-tab lock;Finish once;Keep for Later returns to saved setups.",
+        "recovery": "Resolve reading or changed source;retain corrections,reaccept and re-review;no replayed action.",
+        "primary_action": "Choose SwarmUI File then Use Selected Preset/Combination,Review and Save.",
+        "action_placement": "Existing source/model/setup tabs,local source actions and base footer retained.",
+        "action_label_outcome": "Help opens exact existing import subsection;Save publishes;Finish does not publish.",
+        "action_reason": "Preserve deliberate reuse without treating source names or inert syntax as execution.",
+        "secondary_distinction": "Optional composition/model matching remain separated;Help/Library/note never reads a file.",
+        "keyboard_scaling": "F1 and Find/Return;normal SegoeUI10,two themes1000x900 within1080p;native scaling open.",
+        "visual_clutter": "Single secondary Help,existing tabs/disclosures/status;no extra article or competing primary route."
+      },
+      "first_run_semantics": "Actual lightweight Saved Generation Setups/local import modal plus generated files;private seams and defensive late-note interleaving remain component evidence;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-help",
+      "capture_pins": {
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/light-help/01_reviewed_local_import.png": "254c74bd542d042c34ec87c22ad79facee92e41b5e593f52b4563b41ff074055",
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/light-help/02_reused_generate_guide.png": "cdc3c99acdb57f3471078c98f44035f10f527e8541604e6d5011a25efcb21db2",
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/light-help/03_existing_article_find.png": "163e055a5613f2e1cca582b084cb44f49502143becaeb7f82bfc5bc5fd497a67"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal font/two themes;source within1000x900,shared readers within1080p",
+      "answers": {
+        "purpose": "Reuse selected local Swarm preset text/settings in one reviewed setup.",
+        "terms": "Source names,omitted syntax,exact model copies and authored words have separate authority.",
+        "next_action": "Choose file,preset/conflicts,Use,Review,Save;Help opens exact import instructions.",
+        "consequences": "Save Note,setup publication,later Apply and generation are distinct.",
+        "progress": "Visible one-export scope,elapsed,moving activity and stopping wait until physical return.",
+        "completion": "Known local saved path and all-tab lock;Finish once;Keep for Later returns to saved setups.",
+        "recovery": "Resolve reading or changed source;retain corrections,reaccept and re-review;no replayed action.",
+        "primary_action": "Choose SwarmUI File then Use Selected Preset/Combination,Review and Save.",
+        "action_placement": "Existing source/model/setup tabs,local source actions and base footer retained.",
+        "action_label_outcome": "Help opens exact existing import subsection;Save publishes;Finish does not publish.",
+        "action_reason": "Preserve deliberate reuse without treating source names or inert syntax as execution.",
+        "secondary_distinction": "Optional composition/model matching remain separated;Help/Library/note never reads a file.",
+        "keyboard_scaling": "F1 and Find/Return;normal SegoeUI10,two themes1000x900 within1080p;native scaling open.",
+        "visual_clutter": "Single secondary Help,existing tabs/disclosures/status;no extra article or competing primary route."
+      },
+      "first_run_semantics": "Actual lightweight Saved Generation Setups/local import modal plus generated files;private seams and defensive late-note interleaving remain component evidence;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-note",
+      "capture_pins": {
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/light-note/01_failed_note_retains_import.png": "d9d5e88f0c8d8cd7b6117564c93d457e2878c7f36aa0a519e59aaeff6138d616"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal font/two themes;source within1000x900,shared readers within1080p",
+      "answers": {
+        "purpose": "Reuse selected local Swarm preset text/settings in one reviewed setup.",
+        "terms": "Source names,omitted syntax,exact model copies and authored words have separate authority.",
+        "next_action": "Choose file,preset/conflicts,Use,Review,Save;Help opens exact import instructions.",
+        "consequences": "Save Note,setup publication,later Apply and generation are distinct.",
+        "progress": "Visible one-export scope,elapsed,moving activity and stopping wait until physical return.",
+        "completion": "Known local saved path and all-tab lock;Finish once;Keep for Later returns to saved setups.",
+        "recovery": "Resolve reading or changed source;retain corrections,reaccept and re-review;no replayed action.",
+        "primary_action": "Choose SwarmUI File then Use Selected Preset/Combination,Review and Save.",
+        "action_placement": "Existing source/model/setup tabs,local source actions and base footer retained.",
+        "action_label_outcome": "Help opens exact existing import subsection;Save publishes;Finish does not publish.",
+        "action_reason": "Preserve deliberate reuse without treating source names or inert syntax as execution.",
+        "secondary_distinction": "Optional composition/model matching remain separated;Help/Library/note never reads a file.",
+        "keyboard_scaling": "F1 and Find/Return;normal SegoeUI10,two themes1000x900 within1080p;native scaling open.",
+        "visual_clutter": "Single secondary Help,existing tabs/disclosures/status;no extra article or competing primary route."
+      },
+      "first_run_semantics": "Actual lightweight Saved Generation Setups/local import modal plus generated files;private seams and defensive late-note interleaving remain component evidence;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-read",
+      "capture_pins": {
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/light-read/00_reading_selected_file.png": "a0b2c7f29e1f2cbf963d143dff0c7b2eb521d23e3a0ff0fa05f413dc067c0da1",
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/light-read/01_stopping_waits_for_physical_return.png": "a29001987f429d3432f39997099dbf2ccfcbe09a4dce518845848e98ac84b0e3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal font/two themes;source within1000x900,shared readers within1080p",
+      "answers": {
+        "purpose": "Reuse selected local Swarm preset text/settings in one reviewed setup.",
+        "terms": "Source names,omitted syntax,exact model copies and authored words have separate authority.",
+        "next_action": "Choose file,preset/conflicts,Use,Review,Save;Help opens exact import instructions.",
+        "consequences": "Save Note,setup publication,later Apply and generation are distinct.",
+        "progress": "Visible one-export scope,elapsed,moving activity and stopping wait until physical return.",
+        "completion": "Known local saved path and all-tab lock;Finish once;Keep for Later returns to saved setups.",
+        "recovery": "Resolve reading or changed source;retain corrections,reaccept and re-review;no replayed action.",
+        "primary_action": "Choose SwarmUI File then Use Selected Preset/Combination,Review and Save.",
+        "action_placement": "Existing source/model/setup tabs,local source actions and base footer retained.",
+        "action_label_outcome": "Help opens exact existing import subsection;Save publishes;Finish does not publish.",
+        "action_reason": "Preserve deliberate reuse without treating source names or inert syntax as execution.",
+        "secondary_distinction": "Optional composition/model matching remain separated;Help/Library/note never reads a file.",
+        "keyboard_scaling": "F1 and Find/Return;normal SegoeUI10,two themes1000x900 within1080p;native scaling open.",
+        "visual_clutter": "Single secondary Help,existing tabs/disclosures/status;no extra article or competing primary route."
+      },
+      "first_run_semantics": "Actual lightweight Saved Generation Setups/local import modal plus generated files;private seams and defensive late-note interleaving remain component evidence;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-save",
+      "capture_pins": {
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/light-save/01_pending_local_save.png": "d3947ca3331e30d3021193935bcb729fc346e4d094df2502c0f4ae463b083dde",
+        ".tmp/lrn-full/swarm-setup-g23d1/captures-04/light-save/02_known_saved_all_tabs_locked.png": "d301d415571b7541ac41e3e3ce0fdcda4f064630ffa00aa60d72d60b1e1cf9b4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Normal font/two themes;source within1000x900,shared readers within1080p",
+      "answers": {
+        "purpose": "Reuse selected local Swarm preset text/settings in one reviewed setup.",
+        "terms": "Source names,omitted syntax,exact model copies and authored words have separate authority.",
+        "next_action": "Choose file,preset/conflicts,Use,Review,Save;Help opens exact import instructions.",
+        "consequences": "Save Note,setup publication,later Apply and generation are distinct.",
+        "progress": "Visible one-export scope,elapsed,moving activity and stopping wait until physical return.",
+        "completion": "Known local saved path and all-tab lock;Finish once;Keep for Later returns to saved setups.",
+        "recovery": "Resolve reading or changed source;retain corrections,reaccept and re-review;no replayed action.",
+        "primary_action": "Choose SwarmUI File then Use Selected Preset/Combination,Review and Save.",
+        "action_placement": "Existing source/model/setup tabs,local source actions and base footer retained.",
+        "action_label_outcome": "Help opens exact existing import subsection;Save publishes;Finish does not publish.",
+        "action_reason": "Preserve deliberate reuse without treating source names or inert syntax as execution.",
+        "secondary_distinction": "Optional composition/model matching remain separated;Help/Library/note never reads a file.",
+        "keyboard_scaling": "F1 and Find/Return;normal SegoeUI10,two themes1000x900 within1080p;native scaling open.",
+        "visual_clutter": "Single secondary Help,existing tabs/disclosures/status;no extra article or competing primary route."
+      },
+      "first_run_semantics": "Actual lightweight Saved Generation Setups/local import modal plus generated files;private seams and defensive late-note interleaving remain component evidence;Root unconstructed",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-read",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Visible scoped stock activity and elapsed before real IO return",
+      "phase_scope_before_wait": "One local JSON export or reviewed local setup,displayed before wait",
+      "elapsed_evidence": "1s from monotonic source/save timers",
+      "activity_evidence": "Actual moving source/save activity;source reduced-motion seam checked",
+      "responsiveness": "tests/test_learning_swarm_setup_ui.py::test_real_source_read_retains_observer_until_physical_return",
+      "cancellation": "tests/test_learning_swarm_setup_ui.py::test_real_source_read_retains_observer_until_physical_return",
+      "failure_retry": "tests/test_learning_swarm_setup_ui.py::test_uncertain_import_retry_keeps_one_operation_and_file",
+      "completion": "tests/test_learning_swarm_setup_ui.py::test_real_source_read_retains_observer_until_physical_return"
+    },
+    {
+      "name": "dark-save",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Visible scoped stock activity and elapsed before real IO return",
+      "phase_scope_before_wait": "One local JSON export or reviewed local setup,displayed before wait",
+      "elapsed_evidence": "1s from monotonic source/save timers",
+      "activity_evidence": "Actual moving source/save activity;source reduced-motion seam checked",
+      "responsiveness": "tests/test_learning_swarm_setup_ui.py::test_confirmed_save_late_note_locks_all_tabs_finish_once",
+      "cancellation": "tests/test_learning_swarm_setup_ui.py::test_confirmed_save_late_note_locks_all_tabs_finish_once",
+      "failure_retry": "tests/test_learning_swarm_setup_ui.py::test_uncertain_import_retry_keeps_one_operation_and_file",
+      "completion": "tests/test_learning_swarm_setup_ui.py::test_confirmed_save_late_note_locks_all_tabs_finish_once"
+    },
+    {
+      "name": "light-read",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Visible scoped stock activity and elapsed before real IO return",
+      "phase_scope_before_wait": "One local JSON export or reviewed local setup,displayed before wait",
+      "elapsed_evidence": "1s from monotonic source/save timers",
+      "activity_evidence": "Actual moving source/save activity;source reduced-motion seam checked",
+      "responsiveness": "tests/test_learning_swarm_setup_ui.py::test_real_source_read_retains_observer_until_physical_return",
+      "cancellation": "tests/test_learning_swarm_setup_ui.py::test_real_source_read_retains_observer_until_physical_return",
+      "failure_retry": "tests/test_learning_swarm_setup_ui.py::test_uncertain_import_retry_keeps_one_operation_and_file",
+      "completion": "tests/test_learning_swarm_setup_ui.py::test_real_source_read_retains_observer_until_physical_return"
+    },
+    {
+      "name": "light-save",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Visible scoped stock activity and elapsed before real IO return",
+      "phase_scope_before_wait": "One local JSON export or reviewed local setup,displayed before wait",
+      "elapsed_evidence": "1s from monotonic source/save timers",
+      "activity_evidence": "Actual moving source/save activity;source reduced-motion seam checked",
+      "responsiveness": "tests/test_learning_swarm_setup_ui.py::test_confirmed_save_late_note_locks_all_tabs_finish_once",
+      "cancellation": "tests/test_learning_swarm_setup_ui.py::test_confirmed_save_late_note_locks_all_tabs_finish_once",
+      "failure_retry": "tests/test_learning_swarm_setup_ui.py::test_uncertain_import_retry_keeps_one_operation_and_file",
+      "completion": "tests/test_learning_swarm_setup_ui.py::test_confirmed_save_late_note_locks_all_tabs_finish_once"
+    }
+  ],
+  "untested_states": [
+    "Actual user file/profile/library/account/model/native Root/Reader and package unexecuted",
+    "Native DPI/CJK/accessibility and independent novice review open",
+    "FullLRN/G/H/source/private completeness/export/deploy/push/CI incomplete;C3A/G16 held"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic;no independent novice study",
+    "finding": "Accept frozen G23D1 temporary local-file reading/import/save boundary only;fullLRN/native/package incomplete",
+    "report_pins": {
+      "docs/patches/LRN-01G23D1-review.md": "38f4f1867938fb76addd1e6272644916d945d589c271f884e4cf83b2a23499fe"
+    },
+    "reviewed_pins_sha256": "59484014848c9262166248adc9e6977ac23943237141771c2a2df8ea4c066bf0"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G23D1-execution.json": "29fd3ae8763ff34c922727c857b80145cd67fc93766e7ee0d3519c939a7ed72e"
+  }
+}

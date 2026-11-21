@@ -1,0 +1,18 @@
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -37,0 +38 @@
++        self.setProperty("collectigenLearningSearchOwner", True)
+@@ -350 +351 @@
+-    """Honor each marked child owner's note/work Close boundary before shutdown."""
++    """Honor marked instructional notes and search work before owner completion."""
+@@ -352 +353,2 @@
+-        if isValid(dialog) and dialog.property("collectigenLearningLibraryOwner"):
++        if isValid(dialog) and (dialog.property("collectigenLearningLibraryOwner")
++                                or dialog.property("collectigenLearningSearchOwner")):
+--- a/qt_app/dialog_lifetime.py
++++ b/qt_app/dialog_lifetime.py
+@@ -6 +6 @@
+-    """Honor marked child Learning state before an ordinary dialog result."""
++    """Honor marked child Learning state/work before an ordinary dialog result."""
+@@ -11,0 +12 @@
++               or child.property("collectigenLearningSearchOwner")

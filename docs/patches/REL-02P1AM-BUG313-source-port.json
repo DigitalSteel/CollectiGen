@@ -1,0 +1,104 @@
+{
+  "owner": "REL-02P1AM",
+  "boundary": "BUG-313 exact original three-row Organizer clean-public source port only;downloadable update and current newer label cohort remain open",
+  "evidence_pins": {
+    ".tmp/bug313-source-port-20261105/plan.json": "11168c41a995072744127db54996177331d4daf0e85317facf0b1903bcf73acc",
+    ".tmp/bug313-source-port-20261105/validation.json": "97d2add1bc50ef29a2701827dea395ea3acbe9557aa760f741694e6bdef00450",
+    ".tmp/bug313-source-port-20261105/baseline.xml": "5a3d35a71da6d95f9bbb1d4f5dd272daa6c624d34eb5de0c00f15d84cea2d2b5",
+    ".tmp/bug313-source-port-20261105/patched.xml": "201b4739d424b982600145b09d12e106ca887fcd1f37008c499f472acc115d37",
+    ".tmp/bug313-source-port-20261105/public-push.json": "8712299c6a79e7e47bbb0773417567a6824a7eb9f7de7c3b718896c452cacd68",
+    ".tmp/bug313-source-port-20261105/ci-snapshot.json": "0d0663c182b78183af5e03938beca38626a4266a8895c51eec7a07cf27c598b5",
+    ".tmp/bug313-source-port-20261105/all-event-runs.json": "f318a094d88b2f82621765937ae8167ad0a55fe5bd91f623d037bb74dd81bb69",
+    "docs/patches/REL-02P1AE-BUG313-label-source.json": "e2aa2ffbf22daf0fa273cd824193365b329ce654b45ca65ab6709cb81b9bad7f",
+    ".tmp/bug313-source-port-20261105/public-source/core/component_release_identity.py": "3697bcca20d969d8be5a0371b71ecc6fa940b6017a601d56afc3a68649a1252c",
+    ".tmp/bug313-source-port-20261105/public-source/tools/test_component_release_label_rows.py": "1e8b3d7de79b484addee4e659598e6612056af846404b444ec9c7bbabbd4a47f",
+    ".tmp/bug313-source-port-20261105/public-source/public-source.json": "c385094b94b4f299186b63bbf23738f823455af723089a56f1f72db62c986a9f",
+    ".tmp/bug313-source-port-20261105/public-source/SOURCE_DELIVERY_SUPPLEMENT.md": "553f524688f73b017e30146902d29c7b1065506c4bbb5347b737db15dc9e6abd"
+  },
+  "public_source": {
+    "source_commit": "c02c3d34cb968bc7912ada2100d095304aef3b23",
+    "branch": "codex/organizer-release-label-rows",
+    "remote": "https://github.com/DigitalSteel/CollectiGen.git",
+    "commit_url": "https://github.com/DigitalSteel/CollectiGen/commit/c02c3d34cb968bc7912ada2100d095304aef3b23",
+    "clean_export_only": true,
+    "remote_ref_readback": true,
+    "package_delivery_open": true,
+    "no_release_or_default_branch_change": true
+  },
+  "owned_public_paths": [
+    "core/component_release_identity.py",
+    "tools/test_component_release_label_rows.py",
+    "public-source.json",
+    "SOURCE_DELIVERY_SUPPLEMENT.md"
+  ],
+  "runtime_module_sha256": "3697bcca20d969d8be5a0371b71ecc6fa940b6017a601d56afc3a68649a1252c",
+  "exact_original_approved_postimage": true,
+  "validation_results": [
+    {
+      "stage": "baseline",
+      "exit_code": 1,
+      "cases": 3,
+      "failures": 3,
+      "errors": 0,
+      "junit_sha256": "5a3d35a71da6d95f9bbb1d4f5dd272daa6c624d34eb5de0c00f15d84cea2d2b5"
+    },
+    {
+      "stage": "patched",
+      "exit_code": 0,
+      "cases": 21,
+      "failures": 0,
+      "errors": 0,
+      "junit_sha256": "201b4739d424b982600145b09d12e106ca887fcd1f37008c499f472acc115d37"
+    }
+  ],
+  "only_explicit_rows_changed_in_runtime_AST": true,
+  "manifest_exact_inverse": true,
+  "observations": [
+    "Implemented the already approved original Manager0.5.0/Reader0.2.2/Organizer0.4.6 rows in clean public parent77524c1f. Runtime module exactly matches original reviewed postimage3697bcca;formatter,ordering,unknown-wire behavior,signed versions,trust and admission ASTs are unchanged.",
+    "Three new label regressions fail on the unchanged published source and pass after the source port. The complete focused pure suite passes21 cases;aliases,embedded wire spelling,unknown-version fallback,maturity and ordering guards remain exercised. No Qt,profile,data,network/provider or native app operation is part of those tests.",
+    "Exactly four public paths changed:runtime module,pure test,exact inventory rows/count and source-delivery supplement. No private/shared checkout history,defaults,keys,Learning,existing app versions,release assets or default branch changed. Initial exact-postimage placement rejection and metadata line-ending review are retained locally;only invalidated metadata checks were refreshed,not passing tests.",
+    "The clean public branch was pushed and exact commit ref read back. GitHub connector reports no statuses and no PR runs;unfiltered all-event Actions query for the exact SHA reports0runs. No workflow files are present in this branch. Absence is not a CI pass.",
+    "This source child may close its frozen boundary while BUG313 product delivery remains open. Published Organizer0.4.23/Reader0.3.1 still have the old mapping source identified in REL02P1AE. Newer actual component metadata labels remain a separately admitted finite source/release gate;no current-label or fixed-binary completeness is claimed.",
+    "Before a qualified downloadable successor:freeze actual version/current mapping and canonical notes;compose through existing component payload/builder;qualify affected visible consumers,source/runtime identity,startup/saved-state/Close and applicable signed feed/admission/recovery;publish exact assets and update/read back README links/check applicable CI. Do not replace those gates with source tests or a source push."
+  ],
+  "original_qualification": "BUG313 canonical Fixed-awaiting-verification remains. Reader source port and Organizer actual packaged visible/normal-app/novice/DPI/keyboard/update/recovery gates remain open. No new build/version,tag,release,signature or deployment is claimed.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1AM-BUG313-source-port.json"
+    ],
+    "owned_public_paths": [
+      "core/component_release_identity.py",
+      "tools/test_component_release_label_rows.py",
+      "public-source.json",
+      "SOURCE_DELIVERY_SUPPLEMENT.md"
+    ],
+    "scope": "Port exact reviewed source fix in isolated public worktree;pure discriminator tests;source commit/push/CI and five-path private delivery reconciliation",
+    "routing": "single coordinator;no worker",
+    "checks": "3expected baseline failures/21patched pure passes;approved postimage and runtime AST inverse;four-path source/inventory/privacy review;clean public ref readback/CI absence;three Markdown audits;grouped private inverses;row-only semantic delta/count/status;cached/postcommit readback",
+    "additional_gates": "Product release version/current labels/visible/package/signature/feed/recovery gates remain required;no Qt/native/Root/Reader/C3A,fixture or private/default/data operation"
+  },
+  "selection": {
+    "active_owner": "Other inspected CollectiGen chat idle;no duplicate active implementation",
+    "priority": "BUG295 contained;BUG298/294,SUITE08C,SUITE10B,FLOW01B1S and original component/host holds remain. C3A no-probe unchanged.",
+    "selected": "Advanced exact missing Organizer BUG313 source correction from prior evidence into bounded public implementation;no repeated source census or blocked-host planning"
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Deliver known component labels through the existing explicit formatter while preserving exact signed identity and admission,using clean public source and existing component producers rather than exporting dirty maintainer history.",
+  "not_executed": [
+    "Qt/UI captures,app startup/save/reopen/Close,ordinary user acceptance",
+    "Native/Root/Reader/C3A/probe or retained fixtures",
+    "Private/default/Local Only image/model/prompt/profile/data reads",
+    "Build/version/tag/release/signing/deployment/update/recovery",
+    "Default-branch/README/release-asset changes"
+  ],
+  "next_action": "REL-02P1/BUG313: prepare one finite Organizer release cohort from publicc02c3d34,including its actual current version/display metadata and notes,through existing payload/builder and qualification transactions. Keep Reader port/current labels and original native/visible gates explicit. Do not repeat21passes or recreate an updater;no source-only delivery success claim.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and retained publication/handoff evidence pins pass. No application checks needed for unchanged-runtime delivery reconciliation."
+}

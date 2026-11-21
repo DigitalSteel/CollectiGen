@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G61",
+  "parent": "LRN-01G",
+  "phase": "Plan complete before implementation",
+  "child": "LRN-01G61A",
+  "base": "e6dcc473b64c9148b6e55b421d710ee1da301098",
+  "source_pins": {
+    "qt_app/ingest_add_batch_dialog.py": "921420f7ae29726a4ffa932aa9631bc9ec447f56d2719eb01dfe7f2aa31b73ba",
+    "qt_app/ingest_import_dialog.py": "299d231fe03ee68216bf896f11cb36eb6b61a2cd2202ea5689e7e1c1700306c6",
+    "core/ingest_add_batch.py": "e811459f2dbe1ff1d06c62a34c759b8abe11d3cb49efaf39453ff9768e6a3cd1",
+    "core/ingest_import.py": "5a53aaabc22c28194849937fe81a69a24836f439bf525822729ca375c98e5f3a",
+    "core/verified_transfer.py": "e55284db266b036bc4ef5da1bbdea5cc8260ce15b379011890253c9c540ed08c",
+    "core/library_profiles.py": "494945434d31c231a05a0cab7a423fa5edbc02edc20f28895440b3b2cd90501b",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/help_content.py": "a8468e6d0a6e8bbf6b858ac9c3a45dd4a6b42dfafc7c5f4f1bf3778a9d1368a9",
+    "qt_app/learning_help_search.py": "291ef3bc944ab488cc848348185195796ce7399b4587a9c361d3f86a10a1304d",
+    "resources/learning/bundled_topics.json": "f2430b8554a9ce67cca36f786ac5b6158e7af0bb88fd9da46a3c721b71903fe2",
+    "tests/test_learning_bundled_topics.py": "0a6041dff24049264fe32720bf4763706f5af9b5cb84366c5a201dce44029809",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "ba5ccf459b8baad847d8b593f263e65e03c3cb4bed609003c5c0f9eb3d17034f"
+  },
+  "roles": [
+    "SavedAddBatchDialog",
+    "IngestImportPreviewDialog",
+    "IngestImportPreviewDialog fixed saved action"
+  ],
+  "selection": "Two clean related Ingest review widgets from retained inventory;existing source/core ownership retained. Dirty IngestPage parent unexecuted;no actual selections,transfers,journal or profile access.",
+  "reuse": "FeedbackEnabledDialog already inherits stock done;ContextHelpButton/section_help and close_learning_libraries before SavedAddBatchDialog._choose. Existing image-workflow guide does not explain exact family methods,preview paging or saved/held batch branches;one precise shared article. H5 single snapshot replaces repeated global UI metadata edits.",
+  "guide": {
+    "context": "ingest-import-review",
+    "topic_id": "learning:ingest-import-review",
+    "body": "## Review the exact images and destination\n\nAdd Images brings selected image families into Ingest for later review. An image family includes the image and the accompanying files named in the preview. Read the destination name, declared storage role and exact root before choosing an add method. A folder selection can preserve its subfolders; selected individual files are added directly to the displayed Ingest folder. Adding images is separate from confirming imported descriptions,Tags or Image Knowledge.\n\n## Choose Copy or Move deliberately\n\nCopy to Ingest leaves the original family in place. Its offered Undo removes only unchanged imported copies while the originals still match. Move to Ingest can remove the originals only after the destination family passes read-back verification; a same-volume rename and a verified copy followed by source removal are different transfer methods. Read the Complete family column and the current action's space requirements.\n\nSwitching Copy and Move updates readiness,space,exact paths and the action label. A family ready for one method may be held for the other. Copy Ready Images to Ingest or Move Ready Images to Ingest applies only to the displayed ready scope,not to every selected or unsupported entry. Cancel returns without requesting the transfer.\n\n## Inspect held,duplicate and unsupported entries\n\nThe readiness summary separates ready families,duplicates skipped and entries needing attention. An exact duplicate already in Ingest is not added again; its source remains unchanged. A collision,missing family member,unavailable transfer preview or action-specific error is not permission to rename,overwrite or retry blindly. Review the displayed reason and correct the owning cause before making a fresh preview.\n\nSelect a row and use Show Exact Paths to inspect every source and planned destination member. Previous Preview Page and Next Preview Page change the visible rows,not the whole planned scope. The page label identifies which part of a larger plan you are viewing. Unsupported entries remain explicitly skipped. If no image is ready,resolve the reported setup or preview problem before continuing.\n\n## Confirm a storage-boundary crossing for this exact scope\n\nA declared Local Only boundary crossing requires its separate confirmation. Review the complete families and destinations before checking it. The confirmation applies to that preview;it does not authorize later uploads,network model work or a different scope. Ordinary readiness and current-source checks still apply. Help and reading notes grant no transfer or sharing authority.\n\n## Continue or finish a saved Add Images selection\n\nReview Saved Add Images separates completed,not-started and held families. Completed receipts are not added again. Review Remaining Images opens a fresh preview of unstarted families with the saved Copy or Move method fixed. Continue Remaining Images is the later action on that preview;opening it is not itself a copy or move.\n\nDiscard Unstarted Selection removes only the unstarted saved selection after its owning confirmation. It does not remove completed images or History. To intentionally use changed source files,choose Add Images again for a fresh preview. Closing the saved review keeps the selection.\n\nIf a family has an uncertain attempt,the saved review holds continuation and discard. Read the recorded recovery details instead of retrying the uncertain family. Unstarted families remain saved. When every family has a completed receipt,Finish Saved Batch closes out that saved batch without copying or moving the images again.\n\n## Keep reading separate from the add decision\n\nHelp or F1 opens the guide for this review. Use its sections,Library,Find and Return without losing Copy/Move,confirmation,selected row,preview page or the saved-batch choice. Save Note stores your independent reading note;it does not add images or change the saved selection.\n\nUnsaved or failed notes and active Help work can hold completion. Finish or cancel the reading task,return to the review and deliberately choose the original action again. A refused action is not replayed. Keep the exact error and reported result if an operation is held or fails;completed and uncertain work must be reviewed through its existing recovery rather than resubmitted automatically. Closing a result does not undo a transfer.\n",
+    "related": [
+      "learning:image-workflow",
+      "learning:library-move",
+      "learning:recovery"
+    ]
+  },
+  "frozen_changes": [
+    "Two secondary stock Help rows:Saved batch summary and import destination heading. Imports only;no widget layout redesign.",
+    "Settle stock reading before saved choice changes. Import retains inherited done;ordinary method,confirmation,row,page edits unchanged.",
+    "One new review-needed topic/context and one explicit H5 snapshot update;prior73topics exact. No old-dialog metadata changes."
+  ],
+  "checks": [
+    "Three constructor admissions using canonical synthetic state/plan/transfer records;forbid stores,planners,transfer engines and live profile enumeration.",
+    "Saved review/discard/finish intent held before assignment;held batch only Close. Import Copy/Move,exact path/page/confirmation preserved through reading;fixed saved method remains fixed.",
+    "Unsupported/duplicate/action-specific/no-ready/boundary branches and251-row pagination;no real source/hash/transfer/Undo.",
+    "One representative note failure/readback and delayed Help search/cancel/drain;shared runtime pins reused.",
+    "Both-theme owner layouts,one shared full guide per theme;whole-module AST preservation,source-copy recovery,concise receipt/journey/nav/docs and combined local commit. Central snapshot/global coverage only;unchanged H5 mutation tests not rerun."
+  ],
+  "limits": [
+    "Full LRN/G/H/original Ingest entry,parent admission/source revalidation/real copy/move/discard/recovery/native/package/private/novice/editorial acceptance remain open.",
+    "C3A blocked;fixtures/G16/G31/Local Only/unrelated preserved. No actual copy/move/discard/reset/probe/Root/Reader;no deployment/export/push/CI;app version unchanged."
+  ]
+}

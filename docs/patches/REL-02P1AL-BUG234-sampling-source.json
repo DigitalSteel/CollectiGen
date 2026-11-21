@@ -1,0 +1,95 @@
+{
+  "owner": "REL-02P1AL",
+  "boundary": "BUG-234 exact saved sampling/rendered-edit/next-step source only;actual Generate entry/native execution and current model/range qualification excluded",
+  "evidence_pins": {
+    ".tmp/ship-archive-write-20261104/postpublication-validation.json": "3803f209c1da5287d72ec677c5a3cbf86c129e7a33d01a7939c72c2ad2eb3af1",
+    ".tmp/ship-archive-write-20261104/readme-final-readback.json": "d84ecd2a59c9ce5c8ead1ead23309893d526eaec094d7be1733aa66a134bbe55",
+    "docs/patches/REL-02P1AJ-BUG237-host-source.json": "ba5ca55b8cb9cfddceffbd488dd35c1aa36c06f104eb1ba2a88a0de4d510aac2",
+    "docs/WORKFLOW_CLARITY_VERIFICATION.md": "7a3dfb09d039cf03be90e955129e9c49cb1bf3a7ca0b276edb2298bad925dbf5",
+    "docs/BUG_BACKLOG.md": "08f324337d46ed7a0088c919fa4d03f2c728c98e3cb13e47f633a8a68bd3b16f",
+    "qt_app/generation_dialog.py": "4b4483a919a3c9f104133157b24bf569c1707f7116d0ebf10187f5d5f3f4da2c",
+    ".tmp/ship-archive-write-20261104/anonymous-readback/MediaOrganizer-a.0.4.23-windows-x64.zip": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+    ".tmp/ship-archive-write-20261104/anonymous-readback/MediaOrganizer-a.0.4.23-application-source.zip": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2"
+  },
+  "component": "collectigen.media-organizer",
+  "software_version": "0.4.23-alpha.1",
+  "source_commit": "77524c1f187e66b8ec02001592a706cd3955cf27",
+  "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.23-alpha.1",
+  "archive_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+  "application_source_sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2",
+  "source_path": "qt_app/generation_dialog.py",
+  "runtime_source_member_sha256": "3751cdebae832d0a07ada9a7e6b01f104e032b0a988c76d7ddd7bb7b0a3b6b88",
+  "whole_private_public_module_byte_equal": false,
+  "selected_methods": [
+    {
+      "method": "_request_field_values",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "5738ead47d7be8495f356f391f6e115e6d91c387b4cfe99f77acdf55e8353210"
+    },
+    {
+      "method": "_edit",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "ba93691add089f7a6182b317522474deda52672721f1676aa51f0c22a2887f89"
+    },
+    {
+      "method": "_refresh_from_plan",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "5871589ee28d7811e56a3bc583e2d881ccc69b03d22dc68ea642f4853bab9624"
+    },
+    {
+      "method": "_refresh_review",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "8e2d63c311c53989bd618b18f5efb9f90db2b8e76c3c4442cce966e46b118841"
+    },
+    {
+      "method": "_show_next_step",
+      "whole_private_public_AST_equal": true,
+      "AST_sha256": "d22a513e08814d3b0f90e56a0977258abe2ccf9f2078539509dc4e2ca96dba89"
+    }
+  ],
+  "organizer_entry_sha256": "44e626fa73fb02a359da4ee06cf43aae5243f6454ab2a8cf48ab94717af30c71",
+  "generation_hook_AST_sha256": "2a40f7fcf16461801e50d546285b54cf969b569f9927ce0b511e07fe4c1958d3",
+  "reused_host_receipt": "docs/patches/REL-02P1AJ-BUG237-host-source.json",
+  "observations": [
+    "Exact runtime/source member matches and five selected methods have identical private/public ASTs. The whole Qt module/constructor and broader generation lifecycle differ elsewhere and are not accepted wholesale.",
+    "_refresh_from_plan uses blank only for None when rendering text fields,so zero seed/CFG is explicit;spin controls have their established unspecified representation. It records _displayed_request after rendering. _edit sends only values changed from that rendered baseline,retaining untouched exact sampling values instead of reconstructing every field from widget defaults/clamps.",
+    "_refresh_review discloses saved width/height/steps beyond simple widget values. _show_next_step source is pinned as the existing navigation helper,not a new execution/adapter admission result. Constructor seed policies,generator preflight,resource/source evidence,submission and actual draft save/reopen remain outside this subset.",
+    "Current Organizer entry exposes a callable open_generation_workspace that returns optional-workflow unavailable and excludes Generate page7. Source presence does not establish a usable current Organizer Generate route. Reused host identity is exact;no unsupported-page enablement or generator module/version is inferred.",
+    "Original3 failing reproductions,75 distinct generation/guidance checks and12 synthetic generation captures retain their September16 source/runtime/fixture identity and failure history. The64 collection checks and3collection captures belong to BUG235 and are not transferred. No old campaign was rerun or converted into present package/normal-app/native/quality acceptance.",
+    "This remains original High-severity BUG234 request-preservation scope. No actual request,model,pixel,prompt,library,provider/GPU/server or saved user plan was read or executed. Existing signed Organizer/source/README identities do not qualify actual generation,adapter ranges or subjective output quality."
+  ],
+  "original_qualification": "BUG234 canonical Fixed-awaiting-verification remains. Exact sampling preservation source is bundled,but actual current Organizer Generate host is unavailable. Original consolidated user workflow,saved roundtrip,novice/native/adapter/range/output-quality and launch criteria remain under their original owners.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1AL-BUG234-sampling-source.json"
+    ],
+    "scope": "five-path docs/index only;BUG234 saved-sampling source and current host gate",
+    "checks": "two approved ZIP hashes;exact runtime/source member;five private/public method AST identities;current Generate hook and reused page7 exclusion identity;three Markdown audits;grouped inverses;row-only delta/count/status;cached/postcommit readback",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "Any actual request/UI/draft/generator/provider/model/GPU operation requires original admitted host/execution/preflight/quality gates. No host enablement,new module,native/Root/Reader/C3A trial or fixture/data access"
+  },
+  "selection": {
+    "active_owner": "Other inspected CollectiGen chat idle;no duplicate active implementation",
+    "priority": "BUG295 contained;BUG298/294,SUITE08C,SUITE10B,FLOW01B1S and BUG315/313/237/235 keep exact source/host/owner holds. C3A no-probe boundary unchanged.",
+    "selected": "Next independent High-severity BUG234 completed source/current Generate hook intake;host evidence reused,not another blocked-host planning child"
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Preserve exact authored generation intent through existing plan/render/edit owners,disclose simplified control limits,and distinguish usable component entry from bundled generic source without changing launch authority.",
+  "not_executed": [
+    "No source edits,imports,application tests,UI/screenshots/request/plan/library/model/provider/GPU/generation operation",
+    "No native/Root/Reader/C3A/probe or retained fixture access",
+    "No actual/private/default/Local Only data access",
+    "No signing,download,push,release,feed or activation",
+    "No repeated settled build/native/publication/README campaigns"
+  ],
+  "next_action": "REL-02P1/BUG234: retain exact sampling/source/hook pins;resume connected generation qualification under original admitted GEN08 consumer/host and adapter preflight,not by enabling Organizer Generate. Continue first independent unreconciled pending row after inspecting its canonical scope;preserve original component delivery/native/C3A gates and do not repeat this source comparison or historical campaigns.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and retained publication/handoff evidence pins pass. No application checks needed for unchanged-runtime delivery reconciliation."
+}

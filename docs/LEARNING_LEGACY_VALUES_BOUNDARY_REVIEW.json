@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G24B",
+  "phase": "Plan only",
+  "evaluated_head": "9926b1d134ce982a6902550f637e6af6b009211b",
+  "source_pins": {
+    "qt_app/automation_page.py": "6c6ca74e38bdfc0c97a8ecfbd43bae442b4080157787d9bf5940a9ed9d92f928",
+    "core/automation_repository.py": "dd3e0beb0d7c800dd2e36f33696f19f1ab67753a55705a2a4ee736a155ff6a3a",
+    "core/automation_rules.py": "07c1cb9cf1d8f92b75ba158de31cca584b3fad638ac77d8350c15413bfbcc67b",
+    "qt_app/help_content.py": "83bcb6670abac892b56df0376fcd065da34b687d950c678b2174daa9819b89c2",
+    "qt_app/learning_help_search.py": "de9edacf0de20f0501ffc65b982c979ff180c733d28f88726595508f7165f0d6",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "tests/test_automation_ownership.py": "23660526fe48679e268a5fc46d4835c6a04af4f0545a9a2bcaca83bfb6481f47",
+    "tests/test_automation_repository.py": "f6e07ffee040e77225d1ee366816e9936c1df7ecabe54d909d3508d327c45a9d",
+    "tests/test_rules_reusable_values_journey_ui.py": "435a527e7f66b470f2421176a9960af1d630734c27d7150b3d7b13bd4ade4951",
+    "tests/test_learning_rule_editor_ui.py": "ebbf3cd8183ee51db7ddd820c2051b9645a0247541429778cc269be96e1a2d73",
+    "resources/learning/bundled_topics.json": "f4af0adf48b3fd00ea7ea6dd7960b99a0dc42c28d5bf48b9796c07dee532e542"
+  },
+  "reuse": {
+    "existing": "Inline legacy list/scope explanation and G24A rule-authoring topic distinguish lists from Tag identities. They do not explain exact Save List/collision/stale/reopen handling.",
+    "writer": "AutomationPage.edit_variable closure \u2192 repository.set_variable/edit_variable \u2192 _mutate_user \u2192 verified user mutation;retain defaults-current guard.",
+    "reading": "G24A/shared Help,owner preflight and known-saved result patterns;no new generic writer or framework."
+  },
+  "findings": {
+    "callback": "Void success:absence of exception,not truthiness. Parent currently returns None.",
+    "preflight": "_save normalizes values then calls save_callback before accept;marked reading would veto only after possible publication. No current Help/note-loss bug reproduction claimed.",
+    "replay": "No current _saving/_saved_once guard;adding reading must prevent callback repetition after acknowledged publication and hold reentrant result paths.",
+    "identity": "edit_variable captures origin and opening values;changed/disappeared original or normalized rename collision refuses. It deliberately does not rewrite rule consumers.",
+    "origins": "User override is distinct from Default/Default + User/User. Renaming a default hides the former default via an empty override;does not rename consumer tokens.",
+    "failure": "save_failed records an actual callback exception and triggers parent refresh after Cancel. Reading refusal must not set it. Error does not prove no publication;no unconditional retry/idempotency claim.",
+    "reopen": "No in-dialog Reload control. Preserve explicit Cancel/reopen/current-review path;do not silently rebase old draft or replace original expected-values guard.",
+    "ownership": "Other Automation dialogs and Root/native rule conversion remain outside B1."
+  },
+  "decisions": {
+    "child": "LRN-01G24B1",
+    "context": "automation-legacy-values",
+    "topic": "learning:automation-legacy-values",
+    "content": "One focused correction/recovery guide,not an automatic article per dialog. Reuse Rule authoring,Tag and safety topics;allow related future legacy-list surfaces to reuse the same topic.",
+    "scope": "Explicit Help/F1/Library/readers,pre-callback guards,known-saved Finish and current canonical temporary store/collision/stale/reopen evidence.",
+    "authority": "Generated temporary list/rule/Knowledge/Learning stores and lightweight AutomationPage/editor only;no actual user lists/images,Root/Reader,conversion,model or retained fixtures.",
+    "deferred": "Intent migration and projection repair remain independent;fullLRN/native/package/human/export/private-completeness unqualified."
+  },
+  "application_imports_or_execution": false,
+  "application_tests": "None for Plan;Root-based legacy journey is a source reference only;B1 must supply an allowed lightweight route",
+  "corpus": "Unchanged38/revision17/31 contexts",
+  "C3A": "Blocked;fixtures untouched;G16 held"
+}

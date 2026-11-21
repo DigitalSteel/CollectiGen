@@ -1,0 +1,36 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "ac7266747156e1357ef8e421a5d400c0da02e502d20c60b92325faf8260b6901",
+  "runner": ".tmp/lrn-f14/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/01_original_factory_synthetic_panel.png": "32f06dae4babf8d88592c7f256119a6d8487908dbd82d7ce853ca00759da0d19",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/02_exact_f1_guide.png": "fac2bdf8ff0bb95c29d7fafd4498736a5d6d7b8e69ea8bc40edce7bb140ee425",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/03_exact_offline_article.png": "edef6bb3b66ac1ede963263805815d59dfc21cc2581e1c4498c33ee0570245bd",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/04_article_find.png": "3fc1be132f0cda624686284c277bc4e17ee56ed429531f4a7206f1187a909c9a",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/04b_embedded_save_admission.png": "26004206f5634341cb41bc0e20acbfae6d7b13a2dd6ca6afda75401cbd84b0b6",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/04c_appearance_scope.png": "c32ea8791a3676352edca66920664302159959ebfc3825c20faebb86908d4d63",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/04d_uncertain_outcome.png": "32007a05da52164cc16dc3a6487715b48a069dcfd9eda0bc4c8d8c28e6a61d8d",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/05_explicit_return_preserves_draft.png": "d29d4b0ba7c93f8632b1e067340b67948f0f40c41848edd48b8c77cc43f7736f",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/01_original_factory_synthetic_panel.png": "f576742ab740b6b110da90ad5753c87e32820c052c2f01e2659af0a5b18e0d4b",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/02_exact_f1_guide.png": "4a152af1ac471a3ca9fdddeb0243299faa43eddb791092633f754f2d7ac1c04c",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/03_exact_offline_article.png": "8f27a6e796ceae62ec366cab783c75a7a593c40b815a19599d0e2796b2a45d54",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/04_article_find.png": "274903d649010ad1355ac6d11570fcd4e9bf3d5e4c9b076cc105a395bbcc1638",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/04b_embedded_save_admission.png": "ff5a66588e5b96b781a704ac97211c9d189a9ef495d54657b531b2a521991aec",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/04c_appearance_scope.png": "d0cc4da9fa486e2d64d83e21a450aeca29b5f4ebac01b39adb99c3f02b864763",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/04d_uncertain_outcome.png": "8be780c6c8020df9b67629934deb7d6f26635678fc2d6856864cc6881d09a7e9",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/05_explicit_return_preserves_draft.png": "445ef4697eade8a264bfd7a31f0e4a704bd0d25fdd2b24d99ba1a241b64ecb1c"
+  },
+  "result_pins": {
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/junit.xml": "3133e55a507882ea239abf4341f716a14c2cc7d37867ae0ffa42ead7cea04ed2"
+  },
+  "tests": [
+    "tests/test_learning_tag_guidance_ui.py::test_existing_topic_matches_one_exact_help_authority",
+    "tests/test_learning_tag_guidance_ui.py::test_guide_distinguishes_current_save_and_uncertain_outcomes",
+    "tests/test_learning_tag_guidance_ui.py::test_original_help_find_and_return_preserve_draft"
+  ],
+  "runs": [
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/run.json"
+  ],
+  "reuse": "Original factory test/Help/Library/reader; first final run only. No earlier save or native campaign."
+}

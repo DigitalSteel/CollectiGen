@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "journey_id": "model-selector-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/model_selector_dialog.py": "d531b589a25527db110c5e68c1e13c65d4c5573311bcbd3278c3b941d136c6bd",
+    "core/model_selection.py": "1eb83666567a3814122b724f681889c12bf1ce370a1b5c8424ffc2d753cc8789",
+    "qt_app/help_content.py": "81013ea5f4815d8dcbee3b42995f30525063696a0ffaa1740143698e7d285880",
+    "qt_app/learning_help_search.py": "d9708d0e73cc7929787d2200cc395552e90f44e34d3e89bdca87ccaaf2b490dd",
+    "tests/test_learning_model_selector_custody_ui.py": "e971adcb674585f34654aa50a2556ebb69fb023a58ea6b9917b8a4cedaf3f986",
+    "tests/test_model_selection_return_evidence.py": "da428fb52ce22abd8c16fd44d6ce92ad19fe7a791a40296d00700e3078f74134",
+    "tests/test_learning_model_selector_guards_ui.py": "604b0ce16e8b33bd599960bdc48b8751160144b971822965fd796ca36c77f364",
+    "resources/learning/bundled_topics.json": "9f209e925bb6f04c63c990825c79ff41c1519f1a4929c1cdf1069ebd5998683f",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "b00c0c4ea295b888e3f5c6f197af73ec2eb388e6ba1d38806c1ca78099cabfff",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "core/model_resource_registry.py": "c5de7023bb45aa9cee458d4cd914a07446f08415d6f94bdc335d85ff1f38f2a9",
+    "core/managed_model_identity.py": "02e3144b1d6ac97050813b611825f5b2d231f763b9ca2a1ce192d9ea4e91cf24",
+    "qt_app/model_resource_dialog.py": "fb1b47a20a5e1be60c661503618f63d0bbc82dcf0a2cecdae99f86ba64e71a29",
+    "qt_app/model_workspace_dialog.py": "3774559b86a0f4a3acb71f1d61068e0cc7c2a9ee0e4c2022fcad537bedcd1766"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-import/01_selector.png": "434895a27e1d3907d07ccf8e42ef99a83d9d5ba3bfca55a378a3fd04bcdf562a",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-import/02_library.png": "d2677cedda1d629a1488f3dcdb9ae5bf96459028705803342f3b106c92940b84",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-import/03_article.png": "cafdbdf6ef131238c90dc959444531552c7f99a0282ac1b3cfdc1c197d3f799a",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-ordinary/01_selector.png": "d23df592f2f90b0de6344f0ce4751200ad400778c70c80111c506a744399bbfd",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-ordinary/02_library.png": "d2677cedda1d629a1488f3dcdb9ae5bf96459028705803342f3b106c92940b84",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-ordinary/03_article.png": "cafdbdf6ef131238c90dc959444531552c7f99a0282ac1b3cfdc1c197d3f799a",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-ordinary/04_article_scroll_00.png": "b23f9ff16f8d955db10f6218de7ec564fa6b5a8ae80189931eb18de456191fbc",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-ordinary/04_article_scroll_01.png": "27081fd944283040278751c2bb47dd4c9cf62d800bfcbe464b5ee2955a49c75e",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-ordinary/05_source_review.png": "877668cc11a5ecf3b0ce81aeea118f70c356c83be7f98a0fd712b2eba1bfb2bc",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-recipe/01_selector.png": "5155bd381d0bcbf53cc469eb888e8483091c2be4984f3fc6495a2e3d0079009c",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-recipe/02_library.png": "d2677cedda1d629a1488f3dcdb9ae5bf96459028705803342f3b106c92940b84",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-recipe/03_article.png": "cafdbdf6ef131238c90dc959444531552c7f99a0282ac1b3cfdc1c197d3f799a",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-task/01_selector.png": "cb660e71c5fe3dd86773715f913d028022f65f87b97e77c55453fd99a5e0e65f",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-task/02_library.png": "d2677cedda1d629a1488f3dcdb9ae5bf96459028705803342f3b106c92940b84",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-task/03_article.png": "cafdbdf6ef131238c90dc959444531552c7f99a0282ac1b3cfdc1c197d3f799a",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-import/01_selector.png": "99b0c23927682a38cdb6414d9aaab127a36f3be16a422156cd472126b9bb40ad",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-import/02_library.png": "69b4138a7c61f9c6a5b0796e9275889ec9d6427c86f2d35c2265b5f27e28d85f",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-import/03_article.png": "8c102bef8d71aaeee6e808914b41a096c19cd69823b69ba0ecb289ab96fd021e",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-ordinary/01_selector.png": "4af632e4d95f9825427956acde2873571b93c3c70ccf55f6d8567be820cc9e70",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-ordinary/02_library.png": "69b4138a7c61f9c6a5b0796e9275889ec9d6427c86f2d35c2265b5f27e28d85f",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-ordinary/03_article.png": "8c102bef8d71aaeee6e808914b41a096c19cd69823b69ba0ecb289ab96fd021e",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-ordinary/04_article_scroll_00.png": "a58afad212fdbe0297f1fa403d3ea434787b79dd8529fd6def4d7335c938947d",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-ordinary/04_article_scroll_01.png": "a9d8059123a70b93a195e991ee47ca3bf5c2d763ec48614ed445e9153df8cad4",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-ordinary/05_source_review.png": "cd3f2b5c29431de79203a9b75324e28ba3392920f80f8d6663ae82888d4b6c2b",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-recipe/01_selector.png": "64afb98f1f43a025089ee55b4e8e9ef6850ab24005734e8123e1bbdeed553676",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-recipe/02_library.png": "69b4138a7c61f9c6a5b0796e9275889ec9d6427c86f2d35c2265b5f27e28d85f",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-recipe/03_article.png": "8c102bef8d71aaeee6e808914b41a096c19cd69823b69ba0ecb289ab96fd021e",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-task/01_selector.png": "463a4d8435ca870a25892fa6096c4c5be57ccf665e49d712af54e6a0a17594bf",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-task/02_library.png": "69b4138a7c61f9c6a5b0796e9275889ec9d6427c86f2d35c2265b5f27e28d85f",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-task/03_article.png": "8c102bef8d71aaeee6e808914b41a096c19cd69823b69ba0ecb289ab96fd021e",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-import/geometry.jsonl": "e8a576d8360d904450f82468e07c03239b4bff56204028efe276288eed0b2e0e",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-ordinary/geometry.jsonl": "4813e98101c1b93865e0f2d013f1a0fa26c7e80c11b5a4d0a30133f80f8a6659",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-recipe/geometry.jsonl": "de28c572e0283a1dc61cfa3b8b4e975a9aac1c7e15facd8d793d78496a67eb6d",
+    ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-task/geometry.jsonl": "ec36a7b61376bc69df9f29c0537a56f00be56fb598640187d39952463135176b",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-import/geometry.jsonl": "a7f46871a586773deeee1677d1684c7a3182bf7374247853927a5a6cba1fbc07",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-ordinary/geometry.jsonl": "7bd5f1ea3f96352d31b03aa23b42ce7e5429e57e2a865d19a5d3154e7080cb4a",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-recipe/geometry.jsonl": "7fe0a3be6f33e187d66ddacbe12c9fcd1ce32aa3b6e61088bf29d80f08b1c8aa",
+    ".tmp/lrn-full/g66b2/visual02/captures/light-selector-task/geometry.jsonl": "1986deb3076f1687b3095ff8255cb19de92deab898cc1b676142dcb4cdc49c99",
+    ".tmp/lrn-full/g66b2/visual02/results.xml": "2373020b7465139576bb3da5dd6abbb1c0973f739bddaadebb9770dc133fa4bb",
+    ".tmp/lrn-full/g66b2/reuse-proof.json": "9663f227005be0168bbde3a0b055540e1d1823b9fb29bb41bff98f9d56d7f2a3"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "selector-modes",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-import/01_selector.png": "434895a27e1d3907d07ccf8e42ef99a83d9d5ba3bfca55a378a3fd04bcdf562a",
+        ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-ordinary/01_selector.png": "d23df592f2f90b0de6344f0ce4751200ad400778c70c80111c506a744399bbfd",
+        ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-recipe/01_selector.png": "5155bd381d0bcbf53cc469eb888e8483091c2be4984f3fc6495a2e3d0079009c",
+        ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-task/01_selector.png": "cb660e71c5fe3dd86773715f913d028022f65f87b97e77c55453fd99a5e0e65f",
+        ".tmp/lrn-full/g66b2/visual02/captures/light-selector-import/01_selector.png": "99b0c23927682a38cdb6414d9aaab127a36f3be16a422156cd472126b9bb40ad",
+        ".tmp/lrn-full/g66b2/visual02/captures/light-selector-ordinary/01_selector.png": "4af632e4d95f9825427956acde2873571b93c3c70ccf55f6d8567be820cc9e70",
+        ".tmp/lrn-full/g66b2/visual02/captures/light-selector-recipe/01_selector.png": "64afb98f1f43a025089ee55b4e8e9ef6850ab24005734e8123e1bbdeed553676",
+        ".tmp/lrn-full/g66b2/visual02/captures/light-selector-task/01_selector.png": "463a4d8435ca870a25892fa6096c4c5be57ccf665e49d712af54e6a0a17594bf"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source Qt Windows 1080p test surface, Segoe UI, dark/light; no full accessibility/scaling qualification",
+      "answers": {
+        "purpose": "Choose an exact model or collect an import proposal, then read task guidance.",
+        "terms": "Guide separates cached metadata, exact declaration, verified selection history and actual execution.",
+        "next_action": "Use Model or Use File Choice in Import is primary; Help/Find/Return support deliberate review.",
+        "consequences": "Reading does not authorize a model operation; preferences and completed effects stay independent.",
+        "progress": "Static ready states reviewed; delayed verification/loading feedback remains incomplete.",
+        "completion": "Correct shared guide and source disclosure reached via visible Help/Library controls. Guarded choice completion is component-tested separately.",
+        "recovery": "Explicit retry/reload after a hold; source-copy recovery only; unknown admission stays G66B2S.",
+        "primary_action": "Filled Use action on selector; Read Topic/Return on reading surfaces, with mode-specific consequences above.",
+        "action_placement": "Primary selector action in stock footer; reader Return/Close fixed beneath the article.",
+        "visual_clutter": "Task mode discloses advanced options; ordinary/recipe footer remains dense. Article has named sections/Find and source details stay disclosed.",
+        "action_label_outcome": "Use Model applies an accepted choice; Use File Choice in Import collects a proposal; Read Topic opens the named guidance.",
+        "action_reason": "Review the matching declaration and exact file before deliberately returning it; reading has no model-operation authority.",
+        "secondary_distinction": "Use remains filled; Help, management and preference actions remain secondary and retain separate consequences.",
+        "keyboard_scaling": "Help/F1 source routes tested; full focus-order, font and scaling/accessibility acceptance remains unverified."
+      },
+      "first_run_semantics": "No claim of completed execution from stored metadata or a prior verified selection; no invented novice participant.",
+      "verdict": "partial",
+      "confusions": [
+        "Broader novice comprehension and dense ordinary/recipe action row remain unqualified."
+      ]
+    },
+    {
+      "name": "library-source",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-import/02_library.png": "d2677cedda1d629a1488f3dcdb9ae5bf96459028705803342f3b106c92940b84",
+        ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-ordinary/02_library.png": "d2677cedda1d629a1488f3dcdb9ae5bf96459028705803342f3b106c92940b84",
+        ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-ordinary/05_source_review.png": "877668cc11a5ecf3b0ce81aeea118f70c356c83be7f98a0fd712b2eba1bfb2bc",
+        ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-recipe/02_library.png": "d2677cedda1d629a1488f3dcdb9ae5bf96459028705803342f3b106c92940b84",
+        ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-task/02_library.png": "d2677cedda1d629a1488f3dcdb9ae5bf96459028705803342f3b106c92940b84",
+        ".tmp/lrn-full/g66b2/visual02/captures/light-selector-import/02_library.png": "69b4138a7c61f9c6a5b0796e9275889ec9d6427c86f2d35c2265b5f27e28d85f",
+        ".tmp/lrn-full/g66b2/visual02/captures/light-selector-ordinary/02_library.png": "69b4138a7c61f9c6a5b0796e9275889ec9d6427c86f2d35c2265b5f27e28d85f",
+        ".tmp/lrn-full/g66b2/visual02/captures/light-selector-ordinary/05_source_review.png": "cd3f2b5c29431de79203a9b75324e28ba3392920f80f8d6663ae82888d4b6c2b",
+        ".tmp/lrn-full/g66b2/visual02/captures/light-selector-recipe/02_library.png": "69b4138a7c61f9c6a5b0796e9275889ec9d6427c86f2d35c2265b5f27e28d85f",
+        ".tmp/lrn-full/g66b2/visual02/captures/light-selector-task/02_library.png": "69b4138a7c61f9c6a5b0796e9275889ec9d6427c86f2d35c2265b5f27e28d85f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source Qt Windows 1080p test surface, Segoe UI, dark/light; no full accessibility/scaling qualification",
+      "answers": {
+        "purpose": "Choose an exact model or collect an import proposal, then read task guidance.",
+        "terms": "Guide separates cached metadata, exact declaration, verified selection history and actual execution.",
+        "next_action": "Use Model or Use File Choice in Import is primary; Help/Find/Return support deliberate review.",
+        "consequences": "Reading does not authorize a model operation; preferences and completed effects stay independent.",
+        "progress": "Static ready states reviewed; delayed verification/loading feedback remains incomplete.",
+        "completion": "Correct shared guide and source disclosure reached via visible Help/Library controls. Guarded choice completion is component-tested separately.",
+        "recovery": "Explicit retry/reload after a hold; source-copy recovery only; unknown admission stays G66B2S.",
+        "primary_action": "Filled Use action on selector; Read Topic/Return on reading surfaces, with mode-specific consequences above.",
+        "action_placement": "Primary selector action in stock footer; reader Return/Close fixed beneath the article.",
+        "visual_clutter": "Task mode discloses advanced options; ordinary/recipe footer remains dense. Article has named sections/Find and source details stay disclosed.",
+        "action_label_outcome": "Use Model applies an accepted choice; Use File Choice in Import collects a proposal; Read Topic opens the named guidance.",
+        "action_reason": "Review the matching declaration and exact file before deliberately returning it; reading has no model-operation authority.",
+        "secondary_distinction": "Use remains filled; Help, management and preference actions remain secondary and retain separate consequences.",
+        "keyboard_scaling": "Help/F1 source routes tested; full focus-order, font and scaling/accessibility acceptance remains unverified."
+      },
+      "first_run_semantics": "No claim of completed execution from stored metadata or a prior verified selection; no invented novice participant.",
+      "verdict": "partial",
+      "confusions": [
+        "Broader novice comprehension and dense ordinary/recipe action row remain unqualified."
+      ]
+    },
+    {
+      "name": "article-full-scroll",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-import/03_article.png": "cafdbdf6ef131238c90dc959444531552c7f99a0282ac1b3cfdc1c197d3f799a",
+        ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-ordinary/03_article.png": "cafdbdf6ef131238c90dc959444531552c7f99a0282ac1b3cfdc1c197d3f799a",
+        ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-ordinary/04_article_scroll_00.png": "b23f9ff16f8d955db10f6218de7ec564fa6b5a8ae80189931eb18de456191fbc",
+        ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-ordinary/04_article_scroll_01.png": "27081fd944283040278751c2bb47dd4c9cf62d800bfcbe464b5ee2955a49c75e",
+        ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-recipe/03_article.png": "cafdbdf6ef131238c90dc959444531552c7f99a0282ac1b3cfdc1c197d3f799a",
+        ".tmp/lrn-full/g66b2/visual02/captures/dark-selector-task/03_article.png": "cafdbdf6ef131238c90dc959444531552c7f99a0282ac1b3cfdc1c197d3f799a",
+        ".tmp/lrn-full/g66b2/visual02/captures/light-selector-import/03_article.png": "8c102bef8d71aaeee6e808914b41a096c19cd69823b69ba0ecb289ab96fd021e",
+        ".tmp/lrn-full/g66b2/visual02/captures/light-selector-ordinary/03_article.png": "8c102bef8d71aaeee6e808914b41a096c19cd69823b69ba0ecb289ab96fd021e",
+        ".tmp/lrn-full/g66b2/visual02/captures/light-selector-ordinary/04_article_scroll_00.png": "a58afad212fdbe0297f1fa403d3ea434787b79dd8529fd6def4d7335c938947d",
+        ".tmp/lrn-full/g66b2/visual02/captures/light-selector-ordinary/04_article_scroll_01.png": "a9d8059123a70b93a195e991ee47ca3bf5c2d763ec48614ed445e9153df8cad4",
+        ".tmp/lrn-full/g66b2/visual02/captures/light-selector-recipe/03_article.png": "8c102bef8d71aaeee6e808914b41a096c19cd69823b69ba0ecb289ab96fd021e",
+        ".tmp/lrn-full/g66b2/visual02/captures/light-selector-task/03_article.png": "8c102bef8d71aaeee6e808914b41a096c19cd69823b69ba0ecb289ab96fd021e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source Qt Windows 1080p test surface, Segoe UI, dark/light; no full accessibility/scaling qualification",
+      "answers": {
+        "purpose": "Choose an exact model or collect an import proposal, then read task guidance.",
+        "terms": "Guide separates cached metadata, exact declaration, verified selection history and actual execution.",
+        "next_action": "Use Model or Use File Choice in Import is primary; Help/Find/Return support deliberate review.",
+        "consequences": "Reading does not authorize a model operation; preferences and completed effects stay independent.",
+        "progress": "Static ready states reviewed; delayed verification/loading feedback remains incomplete.",
+        "completion": "Correct shared guide and source disclosure reached via visible Help/Library controls. Guarded choice completion is component-tested separately.",
+        "recovery": "Explicit retry/reload after a hold; source-copy recovery only; unknown admission stays G66B2S.",
+        "primary_action": "Filled Use action on selector; Read Topic/Return on reading surfaces, with mode-specific consequences above.",
+        "action_placement": "Primary selector action in stock footer; reader Return/Close fixed beneath the article.",
+        "visual_clutter": "Task mode discloses advanced options; ordinary/recipe footer remains dense. Article has named sections/Find and source details stay disclosed.",
+        "action_label_outcome": "Use Model applies an accepted choice; Use File Choice in Import collects a proposal; Read Topic opens the named guidance.",
+        "action_reason": "Review the matching declaration and exact file before deliberately returning it; reading has no model-operation authority.",
+        "secondary_distinction": "Use remains filled; Help, management and preference actions remain secondary and retain separate consequences.",
+        "keyboard_scaling": "Help/F1 source routes tested; full focus-order, font and scaling/accessibility acceptance remains unverified."
+      },
+      "first_run_semantics": "No claim of completed execution from stored metadata or a prior verified selection; no invented novice participant.",
+      "verdict": "partial",
+      "confusions": [
+        "Broader novice comprehension and dense ordinary/recipe action row remain unqualified."
+      ]
+    }
+  ],
+  "delayed_phases": [
+    {
+      "name": "metadata-loading",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "NOT REVIEWED: delayed source capture and responsive input evidence still required.",
+      "phase_scope_before_wait": "Task label is set before start; no current visual acceptance of delayed phase.",
+      "elapsed_evidence": "NOT VERIFIED",
+      "total_source": null,
+      "activity_evidence": "NOT VERIFIED",
+      "responsiveness": null,
+      "cancellation": null,
+      "failure_retry": null,
+      "completion": null
+    },
+    {
+      "name": "exact-model-verification",
+      "progress_mode": "measured",
+      "progress_evidence": "NOT REVIEWED: delayed source capture and responsive input evidence still required.",
+      "phase_scope_before_wait": "Task label is set before start; no current visual acceptance of delayed phase.",
+      "elapsed_evidence": "NOT VERIFIED",
+      "total_source": "Canonical verification current/total bytes; visible binding not yet qualified.",
+      "activity_evidence": null,
+      "responsiveness": null,
+      "cancellation": null,
+      "failure_retry": null,
+      "completion": null
+    },
+    {
+      "name": "held-choice-readonly-recheck",
+      "progress_mode": "measured",
+      "progress_evidence": "NOT REVIEWED: delayed source capture and responsive input evidence still required.",
+      "phase_scope_before_wait": "Task label is set before start; no current visual acceptance of delayed phase.",
+      "elapsed_evidence": "NOT VERIFIED",
+      "total_source": "Canonical verification current/total bytes; visible binding not yet qualified.",
+      "activity_evidence": null,
+      "responsiveness": null,
+      "cancellation": null,
+      "failure_retry": null,
+      "completion": null
+    }
+  ],
+  "untested_states": [
+    "Real root entry through actual saved model/registry/preference completion and recovery",
+    "Delayed verification/loading/read-only retry: phase, elapsed, activity/measured totals and guarded Stop captures are not yet reviewed",
+    "Uncertain partial admission recovery under G66B2S",
+    "Independent novice/editorial, accessibility/fonts/scales, ordinary/recipe density, native/package/private composition"
+  ],
+  "incidental_findings": [
+    {
+      "owner": "LRN-01G66B2",
+      "severity": "open workflow qualification",
+      "screen": "Ordinary/recipe selector footer",
+      "finding": "Dense row of secondary actions and elided summary; same scope is visible above. Task mode has a simpler primary path. No full novice acceptance.",
+      "disposition": "Keep journey partial; reuse stock placement and review affected slow phases next."
+    },
+    {
+      "owner": "LRN-01G66B2S",
+      "severity": "source safety gap",
+      "screen": "Unknown coordinator start failure",
+      "finding": "Enrollment can precede thread.start; no returned handle is not proof of no work.",
+      "disposition": "Explicit attention hold; reconcile shared coordinator owner before recovery implementation."
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic reviewer",
+    "finding": "Source guidance and guard subset reviewed; full journey remains partial because slow feedback, admission recovery, true entry and broader acceptance remain unverified.",
+    "report_pins": {
+      ".tmp/lrn-full/g66b2/visual-review.json": "37448500973d3f125d3c018620c80176056f8989bc24bf2e3c1a4b5bd65c5c1a",
+      ".tmp/lrn-full/g66b2/reuse-proof.json": "9663f227005be0168bbde3a0b055540e1d1823b9fb29bb41bff98f9d56d7f2a3"
+    },
+    "reviewed_pins_sha256": "73da3483d4e5615cf1b71804c1364da6620ceb5f871902295539710f9546f34b"
+  },
+  "execution_pins": {
+    ".tmp\\lrn-full\\g66b2\\execution.json": "e3decd83216548ab31bdb5637334db6d66bf3a2652f7477b609ac1c14f220480"
+  }
+}

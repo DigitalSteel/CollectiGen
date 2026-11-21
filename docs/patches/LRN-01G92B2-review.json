@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "journey_id": "model-cache-reading-completion",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/model_cache_dialog.py": "171cf5de91c97f9ad6cfc6f1ec062c679115b97ca82547bb8445e5395adf97f6",
+    "tests/test_learning_model_cache_choices_ui.py": "12da77cc413e41cadc933b425d9c935683dc63ad5fccbd6aabdd1d6b387619d8",
+    "core/model_cache.py": "1c3b1d4f6b1106a94a6f1fdd5900e6235b9b0b60d4d6ad017aaae1bddb5172f1",
+    "core/model_use_leases.py": "206542ca66dbd6a120a92ab86dc5999cbfcd13ba2252e661139e31c3385e1c90",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "tests/test_learning_model_cache_completion_ui.py": "cafe18224b4c30a6ae7e47a57e614bd4a04ce87982e3adf54b4f1da993b69a9c",
+    "tests/test_learning_model_cache_decisions_ui.py": "b64e2025f03a724079dac5854ab5494ff5f643fe24e71404d77ed6a897906878",
+    "qt_app/learning_help_search.py": "412eb1f1777141c2e079c024cb26429c978ab6e99caa94d01f8aaddce72a41f4"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g92b2/final-captures/dark-cache-choices/01_choice_held.png": "19dd89b258045d40f02641f3a31d1ee5eeaf37ec17b690dbb6e400fdcfb68f63",
+    ".tmp/lrn-full/g92b2/final-captures/dark-cache-choices/02_passive_disclosure.png": "d74dffa1b84d5ecd22b812148ce9951a28e6c00498937e3eff421c845f716e15",
+    ".tmp/lrn-full/g92b2/final-captures/dark-cache-choices/03_explicit_retry.png": "cdc8b4b0375a847a368918325c6504207826648ea885a59bfd6503c9b7f4ad46",
+    ".tmp/lrn-full/g92b2/final-captures/light-cache-choices/01_choice_held.png": "32e85ab5414244ec1474431d70e60227716391b6627c0f1d0f2e9cb725e99c97",
+    ".tmp/lrn-full/g92b2/final-captures/light-cache-choices/02_passive_disclosure.png": "579541f58b5b95a76c96d24768d4c3bd7d5cabec0f6fb75ca0d014c3dc3e8694",
+    ".tmp/lrn-full/g92b2/final-captures/light-cache-choices/03_explicit_retry.png": "5192d329f4891dcf7db712e5de9a61985025b16cf25267b92906600ebb31495a"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Populated choice hold,passive disclosure and deliberate retry in both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g92b2/final-captures/dark-cache-choices/01_choice_held.png": "19dd89b258045d40f02641f3a31d1ee5eeaf37ec17b690dbb6e400fdcfb68f63",
+        ".tmp/lrn-full/g92b2/final-captures/dark-cache-choices/02_passive_disclosure.png": "d74dffa1b84d5ecd22b812148ce9951a28e6c00498937e3eff421c845f716e15",
+        ".tmp/lrn-full/g92b2/final-captures/dark-cache-choices/03_explicit_retry.png": "cdc8b4b0375a847a368918325c6504207826648ea885a59bfd6503c9b7f4ad46",
+        ".tmp/lrn-full/g92b2/final-captures/light-cache-choices/01_choice_held.png": "32e85ab5414244ec1474431d70e60227716391b6627c0f1d0f2e9cb725e99c97",
+        ".tmp/lrn-full/g92b2/final-captures/light-cache-choices/02_passive_disclosure.png": "579541f58b5b95a76c96d24768d4c3bd7d5cabec0f6fb75ca0d014c3dc3e8694",
+        ".tmp/lrn-full/g92b2/final-captures/light-cache-choices/03_explicit_retry.png": "5192d329f4891dcf7db712e5de9a61985025b16cf25267b92906600ebb31495a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1080x760 component frames within1080p;exact editor fit also tested at1000/1080width",
+      "answers": {
+        "purpose": "Settle independent reading before cache choice or review/navigation changes.",
+        "terms": "Exact archive,recorded type/family and media stay visible;full cache concepts await B3 guide.",
+        "next_action": "Finish/save reading then deliberately retry;no press/release replay.",
+        "consequences": "No cache effects;passive disclosures/scrolling and programmatic projection remain available.",
+        "progress": "No actual worker starts;existing progress binding and physical drain remain C.",
+        "completion": "Held selection preserved;fresh gesture changes check state. Intercepted previews dispatch once;no saved operation claim.",
+        "recovery": "Stale proposal/owner invalidates review. Late folder setup requires deliberate recorded-state reload;setup is not undone.",
+        "primary_action": "Preview Preparation beside checked archive choices;Review Recommended Cleanup beside target.",
+        "action_placement": "Tab-local context/actions retained;required source editors now fit viewport.",
+        "action_label_outcome": "Prepare Reviewed Copies,Release Reviewed Manual Pin,Delete Reviewed Fast Copies and Resume Reviewed Operation retain original meanings.",
+        "action_reason": "Respect note/search decisions and reject stale proposals before requesting effects.",
+        "secondary_distinction": "Cleanup customization disclosed;destructive reviewed action remains disabled without actual review.",
+        "keyboard_scaling": "Native Qt input cases cover keys,popup,wheel,spin,paste,IME and paired release;1000/1080width. AT/DPI/native unqualified.",
+        "visual_clutter": "Populated archive row fits. Cleanup still scrolls horizontally and full content/hierarchy remains B3."
+      },
+      "first_run_semantics": "Synthetic metadata rows are component projections,not actual file verification or saved cache state.",
+      "verdict": "partial",
+      "confusions": [
+        "B3 exact cache concepts/Help and full hierarchy review incomplete;cleanup columns require horizontal scrolling."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Every cache/lease/registry/setup effect and worker producer intercepted;no actual slow phase ran. C retains real progress/cancellation/drain/save/recovery qualification.",
+  "untested_states": [
+    "B3 exact Help/F1/offline guide and full goal hierarchy",
+    "C actual services/workers/cache/lease/setup/save/recovery/slow work and source hold closure",
+    "D normal entry/native/package/AT/DPI/novice;C3A blocked and fixtures untouched"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g92b2/execution.json": "ba2953128bbd9ec71371152a2fadb3f607ed71953ef7bbcebda4495be2d0be61"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic reviewer",
+    "finding": "158distinct passing cases and6inspected frames qualify bounded B2/B3A source changes plus affected A/B1 regression. Full LRN/cache workflow remains incomplete.",
+    "report_pins": {
+      "docs/LEARNING_MODEL_CACHE_READING_PLAN.json": "7c2d962c8bc461c9fe9a39c5878f29daddeea1b6ada32a768152a7fb3e9e8613"
+    },
+    "reviewed_pins_sha256": "cb851f987c8582a16bd7cf98a9fad60d97057ef5feb34dd442c809df8cad96b0"
+  }
+}

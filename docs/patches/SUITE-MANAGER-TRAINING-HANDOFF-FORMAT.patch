@@ -1,0 +1,6 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -142,0 +143,3 @@
++                f"Package adapter: {configuration.adapter_id} (version {configuration.adapter_version})\n"
++                f"Settings schema: {configuration.schema_version}\n"
++                "Copy the requested settings into your trainer. This package does not contain a trainer-specific configuration.\n\n"

@@ -1,0 +1,335 @@
+--- a/qt_app/duplicate_preflight_dialog.py
++++ b/qt_app/duplicate_preflight_dialog.py
+@@ -19 +19,2 @@
+-from .components import bind_status_footer,compact_button,refresh_status_footer,set_progress_bar
++from .components import ContextHelpButton,bind_status_footer,compact_button,refresh_status_footer,set_progress_bar
++from .help_content import section_help
+@@ -358,0 +360,5 @@
++        self.help_button=ContextHelpButton(
++            "Check Incoming Duplicates",section_help("duplicate-preflight"),self,
++            learning_context="duplicate-preflight",focus_scope=self,
++        )
++        self.buttons.addButton(self.help_button,QDialogButtonBox.HelpRole)
+@@ -374,0 +381,3 @@
++        if not self._settle_learning_reading():
++            self.retry_button.show()
++            return
+@@ -576,0 +586 @@
++        if action and not self._settle_learning_reading():return
+@@ -629,0 +640,2 @@
++        if action and not self._settle_learning_reading():
++            self._refresh_currentness(); return
+@@ -706,0 +719 @@
++        if not self._settle_learning_reading():return
+@@ -716,0 +730 @@
++        if not self._settle_learning_reading():return
+@@ -726,0 +741 @@
++        if not self._settle_learning_reading():return
+@@ -736,0 +752 @@
++        if not self._settle_learning_reading():return
+@@ -767,0 +784 @@
++        if not self._settle_learning_reading():return
+@@ -775,0 +793 @@
++        if not self._settle_learning_reading():return
+@@ -790,2 +808,4 @@
+-            return close_learning_libraries(self)
+-        return True
++            if not close_learning_libraries(self):return False
++        from shiboken6 import isValid
++        guide=self.help_button._help_dialog
++        return guide is None or not isValid(guide) or guide.close()
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -755,0 +756,2 @@
++DUPLICATE_PREFLIGHT_HELP = '## Decide whether to check before continuing\n\nThis optional check compares the exact submitted incoming images with explicitly included Dataset libraries. Only incoming-to-Dataset pairs are checked, not incoming-to-incoming pairs or excluded libraries. Check the displayed image and library counts before using the result.\n\nBefore preparation, Start Preparation continues with the same selected images and choices. The duplicate check does not filter the preparation scope, remove a match or edit images. In the gallery purpose, Close returns from this evidence check; there is no Start Preparation action. Gallery check options are a separate choice before this window.\n\n## Understand matches, coverage and currentness\n\nExact bytes and identical decoded pixels are checked by default. If visual similarity was explicitly included, the displayed inclusive range adds candidate evidence that requires review; a similarity score is not a confirmed image fact or permission to recycle. No duplicate result is available while the check is still preparing or running.\n\nRead coverage and exclusions as well as the match count. Unavailable included libraries, unreadable files or held comparison issues are not no matches. No included Dataset images means evidence is unavailable; it does not prove the incoming images are unique. Nothing is removed by this check.\n\nThe result belongs to the exact submitted scope. Changed incoming choices or included Dataset paths require Resume Check or a new owning check. Start Preparation and Open Duplicate Review confirm exact currentness again in the background before continuing. An old badge or cached fingerprint is not current permission to proceed.\n\n## Pause, resume or review deliberately\n\nCancel Check stops this read-only observation; completed fingerprints can remain cached. Choose Resume Check deliberately after a pause or failure. Read the exact failure before trying again. Closing Help does not cancel a check, submit a preparation or change a decision.\n\nOpen Duplicate Review opens a separate review for the frozen incoming-to-Dataset evidence. Compare the images and their current facts before any Mark Distinct or reviewed Recycle plan. That review owns its own confirmation, complete-family move, result accounting and recovery. This guide grants no private-data access, storage crossing or actual reset. A preflight result is not a completed recycle operation or proof of a usable rollback artifact.\n\n## Keep reading and actions separate\n\nUse Help or F1 for this exact guide, the Learning Library for offline reading and Find within the guide, then Return to Learning Library. Learning notes have their own Save Note authority. Resolve unsaved notes, failed note saves or an active local-guide search before starting, resuming, cancelling, handing off or closing this check. Then deliberately retry the refused action; it does not replay automatically.\n\nIf reading opens while currentness is being confirmed, the returned result is retained but the pending action is cleared before a refused handoff. Saving a note does not start preparation or reopen review. Already accepted nested decisions retain their result owner; wait for Duplicate Review and deliberately retry outer completion. Read-only cancellation and accepted-write custody have different consequences.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Synthetic source, reading and component checks do not establish full Ingest entry, global shutdown, actual user-data safety, installed-package recovery, hardware or independent novice acceptance. Missing coverage and unverified outcomes remain explicit.\n'
++
+@@ -756,0 +759 @@
++    "duplicate-preflight": DUPLICATE_PREFLIGHT_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "duplicate-preflight": "learning:duplicate-preflight",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "38",
++  "revision": "39",
+@@ -2276,0 +2277,38 @@
++    },
++    {
++      "topic_id": "learning:duplicate-preflight",
++      "revision": "1",
++      "title": "Check incoming-to-Dataset duplicates before preparation or gallery review",
++      "body": "## Decide whether to check before continuing\n\nThis optional check compares the exact submitted incoming images with explicitly included Dataset libraries. Only incoming-to-Dataset pairs are checked, not incoming-to-incoming pairs or excluded libraries. Check the displayed image and library counts before using the result.\n\nBefore preparation, Start Preparation continues with the same selected images and choices. The duplicate check does not filter the preparation scope, remove a match or edit images. In the gallery purpose, Close returns from this evidence check; there is no Start Preparation action. Gallery check options are a separate choice before this window.\n\n## Understand matches, coverage and currentness\n\nExact bytes and identical decoded pixels are checked by default. If visual similarity was explicitly included, the displayed inclusive range adds candidate evidence that requires review; a similarity score is not a confirmed image fact or permission to recycle. No duplicate result is available while the check is still preparing or running.\n\nRead coverage and exclusions as well as the match count. Unavailable included libraries, unreadable files or held comparison issues are not no matches. No included Dataset images means evidence is unavailable; it does not prove the incoming images are unique. Nothing is removed by this check.\n\nThe result belongs to the exact submitted scope. Changed incoming choices or included Dataset paths require Resume Check or a new owning check. Start Preparation and Open Duplicate Review confirm exact currentness again in the background before continuing. An old badge or cached fingerprint is not current permission to proceed.\n\n## Pause, resume or review deliberately\n\nCancel Check stops this read-only observation; completed fingerprints can remain cached. Choose Resume Check deliberately after a pause or failure. Read the exact failure before trying again. Closing Help does not cancel a check, submit a preparation or change a decision.\n\nOpen Duplicate Review opens a separate review for the frozen incoming-to-Dataset evidence. Compare the images and their current facts before any Mark Distinct or reviewed Recycle plan. That review owns its own confirmation, complete-family move, result accounting and recovery. This guide grants no private-data access, storage crossing or actual reset. A preflight result is not a completed recycle operation or proof of a usable rollback artifact.\n\n## Keep reading and actions separate\n\nUse Help or F1 for this exact guide, the Learning Library for offline reading and Find within the guide, then Return to Learning Library. Learning notes have their own Save Note authority. Resolve unsaved notes, failed note saves or an active local-guide search before starting, resuming, cancelling, handing off or closing this check. Then deliberately retry the refused action; it does not replay automatically.\n\nIf reading opens while currentness is being confirmed, the returned result is retained but the pending action is cleared before a refused handoff. Saving a note does not start preparation or reopen review. Already accepted nested decisions retain their result owner; wait for Duplicate Review and deliberately retry outer completion. Read-only cancellation and accepted-write custody have different consequences.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Synthetic source, reading and component checks do not establish full Ingest entry, global shutdown, actual user-data safety, installed-package recovery, hardware or independent novice acceptance. Missing coverage and unverified outcomes remain explicit.\n",
++      "kind": "decision-guide",
++      "source": "qt_app/duplicate_preflight_dialog.py::DuplicatePreflightDialog; core/duplicate_preflight.py",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
++      "as_of": "2026-10-30",
++      "synonyms": [
++        "Duplicate Check Before Preparation",
++        "Check Gallery Images for Duplicates",
++        "Resume Check",
++        "Start Preparation",
++        "incoming-to-Dataset"
++      ],
++      "tags": [
++        "knowledge",
++        "safety",
++        "recovery"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-30"
++        ]
++      ],
++      "links": [
++        "learning:duplicate-review",
++        "learning:recovery"
++      ],
++      "contexts": [
++        "duplicate-preflight"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 59
++    assert len(content.articles) == 60
+--- a/tests/test_learning_feedback_report_ui.py
++++ b/tests/test_learning_feedback_report_ui.py
+@@ -53 +53 @@
+-    assert len(d['topics'])==59 and d['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(d['topics'])==60 and d['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- a/tests/test_learning_feedback_archive_ui.py
++++ b/tests/test_learning_feedback_archive_ui.py
+@@ -67 +67 @@
+-    assert len(cohort['topics'])==59 and cohort['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(cohort['topics'])==60 and cohort['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- a/tests/test_learning_component_management_ui.py
++++ b/tests/test_learning_component_management_ui.py
+@@ -72 +72 @@
+-    assert len(j['topics'])==59 and j['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(j['topics'])==60 and j['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- a/tests/test_learning_category_base_discovery_ui.py
++++ b/tests/test_learning_category_base_discovery_ui.py
+@@ -53 +53 @@
+-    assert len(j['topics'])==59 and j['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(j['topics'])==60 and j['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- a/tests/test_learning_character_tag_links_ui.py
++++ b/tests/test_learning_character_tag_links_ui.py
+@@ -111 +111 @@
+-    assert len(j['topics'])==59 and j['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(j['topics'])==60 and j['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- a/tests/test_learning_command_search_ui.py
++++ b/tests/test_learning_command_search_ui.py
+@@ -39 +39 @@
+-    assert len(d['topics'])==59 and d['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(d['topics'])==60 and d['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- a/tests/test_learning_collections_ui.py
++++ b/tests/test_learning_collections_ui.py
+@@ -48 +48 @@
+-    assert len(data['topics'])==59 and data['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(data['topics'])==60 and data['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- a/tests/test_learning_conflict_review_ui.py
++++ b/tests/test_learning_conflict_review_ui.py
+@@ -80 +80 @@
+-    assert len(d['topics'])==59 and d['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(d['topics'])==60 and d['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- a/tests/test_learning_conflict_authoring_ui.py
++++ b/tests/test_learning_conflict_authoring_ui.py
+@@ -28 +28 @@
+-    assert len(d['topics'])==59 and d['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(d['topics'])==60 and d['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- a/tests/test_learning_remembered_exceptions_ui.py
++++ b/tests/test_learning_remembered_exceptions_ui.py
+@@ -41 +41 @@
+-    assert len(d['topics'])==59 and d['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(d['topics'])==60 and d['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- a/tests/test_learning_image_tag_maintenance_ui.py
++++ b/tests/test_learning_image_tag_maintenance_ui.py
+@@ -24 +24 @@
+-    assert len(d['topics'])==59 and d['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(d['topics'])==60 and d['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- a/tests/test_learning_training_txt_profile_ui.py
++++ b/tests/test_learning_training_txt_profile_ui.py
+@@ -81 +81 @@
+-    assert len(cohort['topics'])==59 and cohort['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(cohort['topics'])==60 and cohort['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- a/tests/test_learning_projection_batch_ui.py
++++ b/tests/test_learning_projection_batch_ui.py
+@@ -50 +50 @@
+-    assert len(cohort['topics'])==59 and cohort['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(cohort['topics'])==60 and cohort['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- a/tests/test_learning_default_overrides_ui.py
++++ b/tests/test_learning_default_overrides_ui.py
+@@ -69 +69 @@
+-    assert len(cohort['topics'])==59 and cohort['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(cohort['topics'])==60 and cohort['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- a/tests/test_learning_wd_setup_choice_ui.py
++++ b/tests/test_learning_wd_setup_choice_ui.py
+@@ -68 +68 @@
+-    assert len(cohort['topics'])==59 and cohort['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(cohort['topics'])==60 and cohort['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- a/tests/test_learning_related_updates_ui.py
++++ b/tests/test_learning_related_updates_ui.py
+@@ -65 +65 @@
+-    assert len(c['topics'])==59 and c['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(c['topics'])==60 and c['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- a/tests/test_learning_distinct_history_ui.py
++++ b/tests/test_learning_distinct_history_ui.py
+@@ -40 +40 @@
+-    assert len(c['topics'])==59 and c['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(c['topics'])==60 and c['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- a/tests/test_learning_duplicate_review_ui.py
++++ b/tests/test_learning_duplicate_review_ui.py
+@@ -39 +39 @@
+-    assert len(c['topics'])==59 and c['revision']=='38' and len(LEARNING_CONTEXT_TOPICS)==52
++    assert len(c['topics'])==60 and c['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
+--- /dev/null
++++ b/tests/test_learning_preflight_ui.py
+@@ -0,0 +1,142 @@
++"""Exact preflight guide/reading joins;generated owners and no actual scans."""
++from types import SimpleNamespace as NS
++from threading import Event
++from pathlib import Path
++import json
++import pytest
++from PySide6.QtCore import Qt
++from PySide6.QtGui import QShortcut
++from PySide6.QtWidgets import QApplication,QDialog,QMessageBox,QPushButton
++from PySide6.QtTest import QTest
++from shiboken6 import isValid
++import test_duplicate_preflight_custody_ui as outer
++from test_learning_distinct_history_ui import Reading
++from test_learning_rule_intent_ui import reading
++from test_learning_focused_help_ui import library,wait_for,capture
++
++
++@pytest.fixture
++def owner(qt_test_scope,monkeypatch):
++    p=outer.make(qt_test_scope,monkeypatch)
++    try:yield p
++    finally:outer.cleanup(p)
++
++
++def snapshot(p):
++    d=p.d
++    return (d._pending_action,d.prepared,d.report,d._task,d._task_phase,d._closed,
++            d._report_current,tuple(p.finished),tuple(p.o.attempts),d._freshness_timer.isActive())
++
++
++def ready(p):
++    d=p.d;d.prepared=NS(scope=NS(id='generated-currentness'));d.report=NS(groups=(object(),))
++    d._report_current=True
++
++
++def test_exact_preflight_corpus_and_source_context():
++    from qt_app.help_content import SECTION_HELP
++    from qt_app.learning_help_search import LEARNING_CONTEXT_TOPICS
++    c=json.loads(Path('resources/learning/bundled_topics.json').read_bytes())
++    t=next(t for t in c['topics'] if t['topic_id']=='learning:duplicate-preflight')
++    assert len(c['topics'])==60 and c['revision']=='39' and len(LEARNING_CONTEXT_TOPICS)==53
++    assert t['body']==SECTION_HELP['duplicate-preflight'] and LEARNING_CONTEXT_TOPICS['duplicate-preflight']==t['topic_id']
++    assert set(t['links'])<={x['topic_id'] for x in c['topics']}
++    for term in ['incoming-to-Dataset','does not filter','not no matches','Resume Check','Save Note','does not replay','accepted nested','complete-family','do not establish']:
++        assert term in t['body'],term
++
++
++def test_initial_reading_refusal_leaves_deliberate_resume_available(owner,monkeypatch):
++    p=owner;d=p.d;calls=[];d.prepared=NS(scope=NS(id='generated-resume'))
++    monkeypatch.setattr(d,'_start_search',lambda prepared:calls.append(prepared))
++    c=Reading(d,'collectigenLearningLibraryOwner');assert d.retry_button.isHidden()
++    d.start_check();assert not d.retry_button.isHidden() and d._task is None and not calls
++    c.refuse=False;c.close();QTest.qWait(20);assert not calls
++    QTest.mouseClick(d.retry_button,Qt.LeftButton);assert calls==[d.prepared]
++    d.prepared=None
++
++
++@pytest.mark.parametrize('purpose',['preparation','gallery'])
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_visible_f1_library_find_return(qt_test_scope,monkeypatch,library,purpose,theme):
++    from qt_app.theme import apply_theme
++    p=outer.make(qt_test_scope,monkeypatch,purpose);d=p.d
++    try:
++        # Guide entry precedes nested review; the shared custody fixture creates
++        # that child eagerly, so hide it rather than competing for native focus.
++        p.o.d.hide();d._review_dialog=None
++        apply_theme(p.scope.app,theme,False);before=snapshot(p)
++        assert sum(s.key().toString()=='F1' for s in d.findChildren(QShortcut))==2 # outer and nested review
++        assert (d.continue_button is None)==(purpose=='gallery')
++        group=theme+'-'+purpose+'-guide';capture(d,group,'01_preflight_entry')
++        d.activateWindow();d.raise_();d.setFocus();wait_for(d.hasFocus);QTest.keyClick(d,Qt.Key_F1)
++        wait_for(lambda:d.help_button._help_dialog is not None);g=d.help_button._help_dialog
++        capture(g,group,'02_exact_guide')
++        QTest.mouseClick(next(b for b in g.findChildren(QPushButton) if b.accessibleName()=='Open offline Learning Library'),Qt.LeftButton)
++        wait_for(lambda:library[1] and library[1][-1]._task is None and library[1][-1]._reader is not None)
++        l=library[1][-1];assert l._context=='duplicate-preflight';r=l._reader
++        QTest.keyClick(r.guide,Qt.Key_F,Qt.ControlModifier);QTest.keyClicks(r.find_text,'Resume Check');QTest.keyClick(r.find_text,Qt.Key_Return)
++        assert 'Match ' in r.find_status.text();capture(r,group,'03_find_resume')
++        QTest.mouseClick(next(b for b in r.findChildren(QPushButton) if b.accessibleName()=='Return to Learning Library'),Qt.LeftButton)
++        l.close();g.close();assert snapshot(p)==before;capture(d,group,'04_same_preflight')
++    finally:outer.cleanup(p)
++
++
++@pytest.mark.parametrize('marker',['collectigenLearningLibraryOwner','collectigenLearningSearchOwner'])
++@pytest.mark.parametrize('route',['start','cancel','continue','review','validate','handoff','edit','organize','accept','reject','done','close','escape'])
++def test_reading_refuses_before_intent_task_or_handoff(owner,monkeypatch,marker,route):
++    p=owner;d=p.d;ready(p);effects=[]
++    d._task=NS(cancel=lambda:effects.append('cancel'));d._task_phase='generated-held';d._pending_action='generated-no-replay'
++    monkeypatch.setattr(d,'_dataset_page',lambda:effects.append('dataset') or None)
++    c=Reading(d,marker);before=snapshot(p)
++    actions={'start':d.start_check,'cancel':d.cancel_work,'continue':d.continue_preparation,'review':d.open_review,
++             'validate':lambda:d._validate_currentness('continue'),'handoff':d._open_review_current,
++             'edit':lambda:d._edit_requested('generated-no-access'),'organize':lambda:d._organize_requested('generated-no-access'),
++             'accept':d.accept,'reject':d.reject,'done':lambda:d.done(QDialog.Accepted),'close':d.close,'escape':lambda:QTest.keyClick(d,Qt.Key_Escape)}
++    actions[route]();assert snapshot(p)==before and not effects and d.isVisible()
++    c.refuse=False;c.close();QTest.qWait(20);assert snapshot(p)==before and not effects
++    d._task=None;d._task_phase='';d._pending_action='';d.prepared=None;d.report=None
++
++
++@pytest.mark.parametrize('action',['continue','review'])
++@pytest.mark.parametrize('marker',['collectigenLearningLibraryOwner','collectigenLearningSearchOwner'])
++def test_currentness_delivery_discards_refused_pending_action(owner,action,marker):
++    p=owner;d=p.d;ready(p);d._pending_action=action;d._task=object();d._task_phase='currentness'
++    c=Reading(d,marker);d._currentness_ready(('generated-currentness',True))
++    assert d._task is None and not d._pending_action and d._report_current and not p.finished and d._review_dialog is p.o.d
++    c.refuse=False;c.close();QTest.qWait(20);assert not p.finished and d._review_dialog is p.o.d and not d._pending_action
++    d.prepared=None;d.report=None
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_real_note_refusal_then_deliberate_completion(owner,library,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    p=owner;d=p.d;apply_theme(p.scope.app,theme,False);g,l=reading(d,library);l._reader.close()
++    l.note.setPlainText('Generated preflight note');monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel)
++    capture(l,theme+'-preflight-note','01_unsaved_note');d.close();assert not p.finished and not d._closed
++    QTest.mouseClick(l.save_note_button,Qt.LeftButton);wait_for(lambda:l._task is None and not l._note_dirty())
++    l.close();g.close();QTest.qWait(20);assert not p.finished
++    capture(d,theme+'-preflight-note','02_retry_ready');d.close();assert p.finished==[QDialog.Rejected] and not p.o.attempts
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++def test_delayed_help_search_refuses_cancel_without_replay(owner,monkeypatch,theme):
++    from qt_app.theme import apply_theme
++    import qt_app.learning_help_search as helper
++    from core.learning_help_catalog import help_guide_topics
++    p=owner;d=p.d;apply_theme(p.scope.app,theme,False)
++    monkeypatch.setattr(helper,'bundled_help_topics',lambda:help_guide_topics([('generated:preflight','Generated preflight','## Resume\n\nReview.','synthetic:G44B')]))
++    entered,release=Event(),Event()
++    def held(*a,**k):entered.set();assert release.wait(10);assert not k['should_continue']();raise InterruptedError('Generated Help cancellation')
++    monkeypatch.setattr(helper,'search_help_guides',held);QTest.mouseClick(d.help_button,Qt.LeftButton);g=d.help_button._help_dialog
++    QTest.mouseClick(next(b for b in g.findChildren(QPushButton) if b.accessibleName()=='Search all local Help guides'),Qt.LeftButton);search=g._learning_search_dialog
++    cancelled=[];d._task=NS(cancel=lambda:cancelled.append(True));d._task_phase='generated-readonly'
++    try:
++        QTest.keyClicks(search.query,'preflight');QTest.keyClick(search.query,Qt.Key_Return);wait_for(entered.is_set);QTest.qWait(1100)
++        capture(search,theme+'-preflight-search','01_delayed_search');d.cancel_work();assert not cancelled and d._task is not None
++        release.set();wait_for(lambda:not isValid(search) or not search.isVisible());QTest.qWait(20);assert not cancelled
++        g.close();d.cancel_work();assert cancelled==[True] and d._task is None
++        capture(d,theme+'-preflight-search','02_deliberate_cancel')
++    finally:
++        release.set()
++        if isValid(search):wait_for(lambda:search._task is None)
++        d._task=None;d._task_phase=''

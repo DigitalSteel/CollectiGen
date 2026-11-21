@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "roadmap_id": "SUITE-12D",
+  "as_of": "2026-11-17T18:09:51.581257+00:00",
+  "authorization": "User answered can you do it directly to the exact two-unpublished-draft/14-public-asset approval question. Automatic review accepted the authorized action; no further draft-upload approval is pending.",
+  "result": "Both unpublished prerelease drafts and14 exact public assets uploaded/read back; stock production HTTPS Manager child built and checkpoint verified. Not a published or native-qualified update.",
+  "repository": "DigitalSteel/CollectiGen",
+  "repository_id": 1301951104,
+  "manager_source": "ef812250af6c04a3bae36a4c98cb1954af58b82f",
+  "module_source": "1d7d9b40e57de6bfe5a219b8fe6ee767a7201d79",
+  "product_fit": "Manager remains the management/install/update/connection UI; independent workflow packages retain original signed admission and recovery. Use stock production transport, not a new updater.",
+  "releases": {
+    "generate": {
+      "release_id": 449001119,
+      "tag": "collectigen.generate/v0.1.0-alpha.1",
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/untagged-f81e7ac6195bb39195f6",
+      "draft": true,
+      "assets": 7,
+      "all_server_sha256_match": true
+    },
+    "train": {
+      "release_id": 449001382,
+      "tag": "collectigen.train/v0.1.0-alpha.1",
+      "url": "https://github.com/DigitalSteel/CollectiGen/releases/tag/untagged-069a0e57d10c0c32d88b",
+      "draft": true,
+      "assets": 7,
+      "all_server_sha256_match": true
+    }
+  },
+  "manager_child": {
+    "status": "stock_production_child_and_module_bindings_verified",
+    "manager_child_sha256": "05266952355ca663112f5d986191a7a2b8ebcdd98b81cf8cfa2c3e93e913c3fd",
+    "checkpoint_sha256": "97a56c6900ffc23b96e4f94cd952448cb3d9598bddd4d9054d71ec14231688bd",
+    "host_document_sha256": "a5e1de45ea84d18ecf6c4d514620bcc7984bd25bb10c51f8c64b543c9a7323d6",
+    "module_policy_documents": {
+      "generate": "94fb6e0c220d0e44a4c7027ae02396fdf9a7af894f64a37410814843875be30e",
+      "train": "6f99d65ee2cd8a48f79850128c63dda174505f7a2d568ca35981ea1c38454627"
+    },
+    "qualification_mapping_present": false,
+    "stock_https_transport": true,
+    "new_binary_native_qualified": false,
+    "public_delivery": false
+  },
+  "reused_checks": "Manager runtime source ef81225 remains unchanged:111 source cases and H13 targeted native Cancel/Close/fresh-health/exact-draft checks. H11 preparation/history/rollback and unchanged H10 signed module evidence retained. These do not qualify the new HTTPS configuration or public downloads.",
+  "evidence": [
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-final-guides-20261117\\GITHUB_DRAFT_ASSETS.json",
+      "sha256": "cbdae0c1cf63b85aa0b26f2e0b132ff3323842bf8bb4ebd1589ddb9ca3fd0299"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-production-delivery-20261117\\DRAFT_SERVER_READBACK.json",
+      "sha256": "277c61e7e611016db8dedb3a711d6da9aaf5e40372ee01f5859293367559681b"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-production-delivery-20261117\\PRODUCTION_INPUT_RESULT.json",
+      "sha256": "391fae5b12cb6f162790e5153606fd7eca2a0dceabcd51eafd414d5b9057dc63"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-production-delivery-20261117\\PRODUCTION_CHILD_GATE.json",
+      "sha256": "483794e37713362a262244b3f826ede8d91d15597b7124183067cff9855c6008"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-production-delivery-20261117\\CHILD_BUILD_STATE.json",
+      "sha256": "a9deb8beb40218c831c5d1a10a14b8a27b5bf20b010746342810080800f00dfc"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-production-delivery-20261117\\production-host\\SEALED_INPUTS.json",
+      "sha256": "324671ce39001e300d322314c11212822ff69de278e74d684550e2300668fe61"
+    }
+  ],
+  "authority": {
+    "stored_git_credential_used_only_in_memory": true,
+    "authorization_header_forwarded_to_redirects": false,
+    "signing_key_or_private_fixtures_uploaded": false,
+    "prior_releases_modified": false,
+    "publication_performed": false
+  },
+  "qualification_limits": [
+    "Required actual non-elevated Windows startup remains unverified; prior disposable account/profile removed",
+    "Draft download URLs are temporary untagged URLs; production version-tag URLs require final publication readback",
+    "Manager child is unsigned, awaits stock NUPKG/signature/baseline/Root assembly; not a deployable complete Suite ZIP",
+    "No public HTTP download/feed/admission/default README/CI success claim; existing public README remains accurate for prior releases"
+  ],
+  "next_action": "Continue existing stock NUPKG packaging, exact metadata signing/baseline admission and Root assembly from child checkpoint97a56c69 without module rebuild/version bump. Retain final publication hold for native release-host and public HTTPS/download/feed/README gates; no unchanged Windows-token probes."
+}

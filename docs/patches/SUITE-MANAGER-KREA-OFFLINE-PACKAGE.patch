@@ -1,0 +1,30 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -110,7 +110,7 @@
+                 raise ValueError("Return to Applications and choose " + " or ".join(available) + ".")
+             return verification, configuration, None
+         if registry_path is None:
+-            raise ValueError("Krea 2 review needs an admitted model registry. Return to Applications and choose a package supported in this session.")
++            return verification, configuration, None
+         report = KreaTrainingCompatibilityService().report(
+             verification, ModelResourceRegistry(registry_path), should_cancel=self._cancel.is_set, limits=limits,
+         )
+@@ -151,10 +151,16 @@
+             identity += (f"\nCollection version: {binding['version_id']}"
+                          f"\nCandidate plan: {binding['candidate_plan_fingerprint']}")
+         if report is None:
+-            self.status.setText("Package verified for manual handoff. Trainer readiness is unverified.")
++            krea_review_held = (configuration.target_model_family.casefold() in {"krea 2", "krea2"}
++                                and configuration.output_kind == "lora")
++            self.status.setText(
++                "Package verified for manual handoff. Krea 2 compatibility review needs an admitted model registry."
++                if krea_review_held else "Package verified for manual handoff. Trainer readiness is unverified."
++            )
+             self.tabs.setTabText(2, "Dataset")
+             self.sections[2].setAccessibleName("Training dataset")
+-            self.sections[0].setPlainText(identity)
++            self.sections[0].setPlainText(identity + (
++                "\n\nRegistered base and trainer readiness are unverified." if krea_review_held else ""))
+             if (self._registry_path is not None and self._preview_jobs is not None
+                     and configuration.target_model_family.casefold() == "sdxl"
+                     and configuration.output_kind == "lora"):

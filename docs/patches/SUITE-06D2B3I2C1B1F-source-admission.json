@@ -1,0 +1,94 @@
+{
+  "source": {
+    "base": "4470cd19f8417214a68b382034ac091a47e03a25",
+    "changed": [
+      "docs/COMPONENT_MATURITY_ADMISSION.md",
+      "docs/READER_HOST_IDENTITY.md",
+      "suite_core/discovery/component_staging.py",
+      "suite_core/tests/test_component_staging.py",
+      "tests/test_standalone_encyclopedia_update.py"
+    ],
+    "source_count": 1025,
+    "inventory_sha256": "547beb3f7cb62b2b7adab606a5f384bf3d828eec776973654ecd18ce02b9cabf",
+    "all_members_verified": true,
+    "reverse_patch_checked": true,
+    "level": "Source/component only; real fixture signatures and inert archives, injected original host/process/HTTP where declared. No production network artifact or native/UI/package qualification.",
+    "commit": "ae0950ea0393fc71ef4498682f1f9422fa6289b1",
+    "pushed_sha_verified": true,
+    "focused_exported_cases": 354,
+    "source_only": true
+  },
+  "scope": {
+    "base": "4470cd19f8417214a68b382034ac091a47e03a25",
+    "owned": [
+      "suite_core/discovery/component_staging.py",
+      "suite_core/tests/test_component_staging.py",
+      "tests/test_standalone_encyclopedia_update.py",
+      "docs/READER_HOST_IDENTITY.md",
+      "docs/COMPONENT_MATURITY_ADMISSION.md"
+    ],
+    "preimages": {
+      "suite_core/discovery/component_staging.py": "663129b2da4f6776c5172d5a8031a53d526ad3ee6cef4c463feb147bac7e287b",
+      "suite_core/tests/test_component_staging.py": "2c67adfcc84078a882fa7e40fb6305a55b8925871b5704c9572e47f2e664a067",
+      "tests/test_standalone_encyclopedia_update.py": "5868aae1d2942c44a09a2e7613f149715f8028f4db74cc708cded65d7f19e5ca",
+      "docs/READER_HOST_IDENTITY.md": "d4a59e4645fddbc1ae0182122dca7e5bb61b1fc413928ef2ed7ba63eb49b49b9",
+      "docs/COMPONENT_MATURITY_ADMISSION.md": "4c871193ea28eb68d0f5c41d10ec2baac9663d8532255b3c586bfcee8a957c12"
+    },
+    "final_source_sha256": {
+      "suite_core/discovery/component_staging.py": "8b0c2bfa55e9926cc5f712cdb50efb80a3d5e752a0f57f046cd48539a3613916",
+      "suite_core/tests/test_component_staging.py": "cc0b2186ce61d0c48a79fcf9225255a4e62095671ec269ced3dbf2b69d1290dd",
+      "tests/test_standalone_encyclopedia_update.py": "d7185261a91b9c2793bddfee712d92dd0e074cfb19fa3f4e5d3d048aa5756006",
+      "docs/READER_HOST_IDENTITY.md": "a43f9fb193415547dc47f6d3a568c9c216f5f27689331ff22df137b29555db54",
+      "docs/COMPONENT_MATURITY_ADMISSION.md": "dccd56f35ea2be25e0dcdfe5d0b79222e29d7e0eaebb19865d3c69d3296a08ab"
+    },
+    "routing": "Single implementation owner; existing canonical helper settles this mechanical alignment, no extra agent.",
+    "reuse": "require_component_maturity_upgrade is the only schema2 ordering/floor decision. Existing transaction authentication/preflight/journal/payload/recovery is unchanged; schema1 ensure_supported_upgrade branch unchanged.",
+    "checks": "Six exact signed staging, pure identity, original host, installer/Organizer and Data modules. Coarse201-module planner mapped to touched internal gate/direct consumers; no Qt/profile/native/schema migration expansion.",
+    "API": "Schema2 canonical ReleaseContractError is wrapped as StagingHold with canonical cause text; owned old floor-message expectation updated. Bounded consumer search found no other reliance on old internal floor/identity codes.",
+    "navigation": "Internal helper body reuse; no owner, entrypoint or test location change. No navigation rewrite/validator trigger.",
+    "frozen_runtime_stale_pins": [
+      "core/component_acquisition.py",
+      "core/component_release_identity.py",
+      "core/component_release_transport.py",
+      "core/encyclopedia_connection.py",
+      "core/encyclopedia_installation.py",
+      "core/encyclopedia_update_binding.py",
+      "core/encyclopedia_update_check.py",
+      "core/manager_launch_owner.py",
+      "release_contract.py",
+      "suite_core/discovery/component_release_signature.py",
+      "suite_core/discovery/component_staging.py",
+      "suite_core/discovery/github_component_releases.py",
+      "suite_core/encyclopedia/bootstrap_entry.py",
+      "suite_core/manager/bootstrap_entry.py"
+    ],
+    "product_fit": "Metadata and installation agree on signed numeric support and maturity while preserving original consent, signed prior custody and recoverable Data boundaries."
+  },
+  "ci": {
+    "commit": "ae0950ea0393fc71ef4498682f1f9422fa6289b1",
+    "status": {
+      "state": "pending",
+      "total_count": 0,
+      "statuses": []
+    },
+    "checks": {
+      "total_count": 0,
+      "runs": []
+    },
+    "actions": {
+      "total_count": 0,
+      "runs": []
+    },
+    "interpretation": "No configured check/status/action entries is no CI execution, not a CI pass."
+  },
+  "checks": {
+    "targeted": "8 passed, overlaps final",
+    "source": "354 passed",
+    "final_export": "354 passed, zero failure/error/skip; exact1025 members verified. Counts overlap, not additive."
+  },
+  "post_evaluation": "Canonical schema2 floor is numeric inclusive of maturities; legacy needs strictly higher numeric target; schema2 same-number maturity promotions preserve order. Below-floor/equal/downgrade/legacy same-base refuse. Schema1 branch, signed target/current admission, exact prior custody, journal/data and recovery remain unchanged.",
+  "evidence_level": "Signed disposable package fixture transactions and synthetic Data sentinels; original host crypto/process/HTTP injection remains explicit. No actual native/UI/package or production archive/rollback qualification.",
+  "navigation": "Internal helper body reuse; existing entrypoint, owners and test locations unchanged. No map rewrite trigger.",
+  "next": "SUITE-06D2C Plan isolated native-toolchain admission; prepare concrete offline install/recovery before any separate installation authority. Existing approved Pillow cache/hash does not authorize installation/other downloads.",
+  "limits": "C NOT_ADMITTED. Ordinary acquire(schema2), normal profiles and actual root/archive/CDN/rollback/toolchain/final-build-pin/native/UI/package gates remain."
+}

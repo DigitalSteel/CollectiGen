@@ -1,0 +1,16 @@
+--- a/tools/training_dataset_profile_worker.py
++++ b/tools/training_dataset_profile_worker.py
+@@ -58,7 +58,12 @@
+         sys.path.insert(0, str(ROOT / 'tools'))
+         from training_runtime_probe import install_guard
+         denials = install_guard(Path.cwd(), (site, sys.base_prefix, selection['root']),
+-            blocked_roots=(ROOT / 'core', ROOT / 'data/user', ROOT / 'data/cache'), read_files=(ROOT / 'version.py', expected_path))
++            blocked_roots=(ROOT / 'core', ROOT / 'data/user', ROOT / 'data/cache'),
++            # Under Python 3.13 -S, a venv can report Scripts as base_prefix.
++            # Admit only the running interpreter's canonical stdlib ZIP.
++            read_files=((Path(sys._base_executable).resolve().parent /
++                         f'python{sys.version_info.major}{sys.version_info.minor}.zip').resolve(),
++                        ROOT / 'version.py', expected_path))
+         value = selected.profile_report(selected.binding(selection))
+         try:
+             service = importlib.import_module(package.__name__ + '.training_dataset_binding')

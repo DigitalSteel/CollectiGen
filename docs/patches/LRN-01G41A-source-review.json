@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "journey_id": "related-updates-guidance",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "qt_app/downstream_review_dialog.py": "d00c46af7c020ec587f6cd930c1b011115096a18584652672b2c2942693dd4d1",
+    "qt_app/help_content.py": "c832384508e41165582e39f76e0367a4787d44b726a048cb088d2ed8cdb48d8d",
+    "qt_app/learning_help_search.py": "bb2e81089473c612e0f7ec19d338a07fc33f5efefe76d49b203546b8856416e9",
+    "resources/learning/bundled_topics.json": "1eb6bb62a0063135b8759678c34df4b7dc583bcf7a1b281e43627ee6c784469f",
+    "tests/test_learning_library.py": "a8cff5e81ffd8776df07178c49155eb787604229e2e6a77a894980498b9e57c3",
+    "tests/test_learning_feedback_report_ui.py": "673db8de1843b80d8a25b9c87c22d3c005201def48543d942bfa74f3b6885d6a",
+    "tests/test_learning_feedback_archive_ui.py": "2965aa42d32ca5b33b93edab81aa2c2cf5d3ffe46f90e2d9bb4f576df7f41f49",
+    "tests/test_learning_component_management_ui.py": "97bf4207f020658bfe42d93d061126b44934f97d1d1d4aea38925a5b155b19ff",
+    "tests/test_learning_category_base_discovery_ui.py": "c9bfbd97d6c27659008bf89b6cb0365aad14062589c1da567be09e7bee9ab27a",
+    "tests/test_learning_character_tag_links_ui.py": "f52651bf873633c8e7ef034af30bbef2e7f9d75e21c88d7bb62fbf112bdd4afd",
+    "tests/test_learning_command_search_ui.py": "febc628e57f5b6f9a80ef18eee5c0b22dfe1d93e8b7a7c23c05765aabb67ece6",
+    "tests/test_learning_collections_ui.py": "3b651a93a044308f957a047922a053bdac7317dd19ae1357d30c0a8d0d9e1899",
+    "tests/test_learning_conflict_review_ui.py": "bb3dfa0cb790dadcd13eec63fafa8a1cf4b8ca0719175d3f787175a01099be0b",
+    "tests/test_learning_conflict_authoring_ui.py": "7a3d40f410f8c47116a8ae1ac82f8842bedfe5b54f193f7b0b6645047edbc157",
+    "tests/test_learning_remembered_exceptions_ui.py": "6c992e5df05c241c04f38050131da1b6b315aa2a7d65a54632068c87aa6d655c",
+    "tests/test_learning_image_tag_maintenance_ui.py": "2190ebcbf154098f7c9bace815fcacd15fd5b0af9973d5b657637b1607a76cf1",
+    "tests/test_learning_training_txt_profile_ui.py": "902c0796694278f71e949a30e04deb4968ec4d1bd3b51cadc894f3d299e67a64",
+    "tests/test_learning_projection_batch_ui.py": "4a68322032f4265712706fa72f4a5878ee3aa8dcf18f05f84d4d3e1f9458ad6b",
+    "tests/test_learning_default_overrides_ui.py": "a048e5af30566f3637c3ec12a170a640fb68c48faaf8c7127b3173d726dc7d1f",
+    "tests/test_learning_wd_setup_choice_ui.py": "f0cf6db832982fa37b5d11744b16a627b821852f2785ca8fc48c9e39529aa607",
+    "tests/test_learning_related_updates_ui.py": "a0dc4193134aef83d92dc63656904f87c269b81ce39defcd2250428e4da9d4cd",
+    "core/downstream_updates.py": "698a02f0328ab7bd9071ad5283d22bb9f767d4f81ddf623a3d152ef75c11159f",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "tests/test_dashboard.py": "df98184bc7ef3a9e02f9666468f04755e369a3119cf8b1414171e76c427803b6",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    ".tmp/lrn-full/g41a/capture.py": "c8ce4f5fcd83e5ccc8b95032fb79c7e8f802b2c6d09a2a36749845f91290c08b"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G41A-integration.patch": "d0d9d8605ff36346d4b5321b8c534094fcff8f4005ab205128a888c10e67798d"
+  },
+  "states": [
+    {
+      "name": "dark-related-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g41a/visual03/captures/dark-related-guide/01_pending_checklist.png": "c9f7f721d3a2b872dd0fe8b555e32c83c1c09589dccf331429f3bc7c42e57298",
+        ".tmp/lrn-full/g41a/visual03/captures/dark-related-guide/01b_bottom_recovery_and_actions.png": "d3ccc16a7805c4af5608902cc8d09d628545707ecb1cf62e7f2210f2cfbdbd54",
+        ".tmp/lrn-full/g41a/visual03/captures/dark-related-guide/02_exact_guide.png": "9e849aa370c1968c50acad0aad342f4c6135219c0d2cbd29d8bf96295b29cea6",
+        ".tmp/lrn-full/g41a/visual03/captures/dark-related-guide/03_find_dismissal_boundary.png": "d1039766a38bc0b395ddcd8091947bd92c7e3b01fe772ee70fdd188f5f0f6215",
+        ".tmp/lrn-full/g41a/visual03/captures/dark-related-guide/04_unchanged_return.png": "3d5fc9895792167daf52bf4a4890127af2bfee34d0768e09ca4869621d98a53b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review separate saved System Knowledge follow-ups without treating a reminder as file completion.",
+        "terms": "Guide separates identity,Training TXT,Metadata,organization,revision and optional recovery.",
+        "next_action": "Start with first pending step;read exact scope,then explicitly check or dismiss only the optional reminder.",
+        "consequences": "Only exact scope/revision signals leave this component;actual store writes/jobs/recovery unexecuted.",
+        "progress": "Delayed local Help shows scope,elapsed1s and indeterminate activity;requests wait for physical cancellation.",
+        "completion": "Fake receiver removes only the explicit Metadata reminder;no file-update or actual persistent dismissal claim.",
+        "recovery": "Save/finish/cancel reading then deliberately retry;optional previous recovery is separate from pending work.",
+        "primary_action": "Numbered first pending check is named by the introduction;per-row reviews retain separate authority. Existing equal emphasis is UI-06 acceptance work,not a hierarchy pass.",
+        "action_placement": "Row-local review/dismissal and fixed Close/Help/Feedback footer retained;full bottom reached by keyboard End.",
+        "action_label_outcome": "Check/Review names next review;Dismiss Reminder explicitly skips a reminder rather than updates files.",
+        "action_reason": "Each saved target scope has independent preview/confirmation/recovery.",
+        "secondary_distinction": "Optional Dismiss distinct from Check;identity/recovery never dismissible.",
+        "keyboard_scaling": "Stock F1 once,Find/Return and keyboard full scroll;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing checklist retained;one secondary Help;no global Apply or new option stack."
+      },
+      "first_run_semantics": "Actual detached checklist;generated immutable notices/fake signal receivers;real temporary Learning notes;store constructor forbidden.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual Dashboard entry,reminder store writes/stale guard/save failure,Dataset preview/confirmation/jobs,identity/projection/recovery,native/global Close,packaged startup/saved reopen/recovery,private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "dark-related-advanced",
+      "capture_pins": {
+        ".tmp/lrn-full/g41a/visual03/captures/dark-related-advanced/01_unknown_count_and_recovery.png": "2e2823d2e4722dde31b2e76824944037ab760e8da095d24f7c733b87ff024092",
+        ".tmp/lrn-full/g41a/visual03/captures/dark-related-advanced/02_zero_is_not_current.png": "08f441e11422010b2a84d34f41106be230688118ab5ae8fb281dbdff0b8ff549",
+        ".tmp/lrn-full/g41a/visual03/captures/dark-related-advanced/03_recovery_only.png": "b9dde9cc2a3977113c1ab63fdb71f39077a214bcbefa84ba81f3eb392c2c1649",
+        ".tmp/lrn-full/g41a/visual03/captures/dark-related-advanced/04_no_reminders.png": "d59ba17b4762c8da840e4ba4602c37f2aa38ac82cc01f7cbf648c4633e3e071a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review separate saved System Knowledge follow-ups without treating a reminder as file completion.",
+        "terms": "Guide separates identity,Training TXT,Metadata,organization,revision and optional recovery.",
+        "next_action": "Start with first pending step;read exact scope,then explicitly check or dismiss only the optional reminder.",
+        "consequences": "Only exact scope/revision signals leave this component;actual store writes/jobs/recovery unexecuted.",
+        "progress": "Delayed local Help shows scope,elapsed1s and indeterminate activity;requests wait for physical cancellation.",
+        "completion": "Fake receiver removes only the explicit Metadata reminder;no file-update or actual persistent dismissal claim.",
+        "recovery": "Save/finish/cancel reading then deliberately retry;optional previous recovery is separate from pending work.",
+        "primary_action": "Numbered first pending check is named by the introduction;per-row reviews retain separate authority. Existing equal emphasis is UI-06 acceptance work,not a hierarchy pass.",
+        "action_placement": "Row-local review/dismissal and fixed Close/Help/Feedback footer retained;full bottom reached by keyboard End.",
+        "action_label_outcome": "Check/Review names next review;Dismiss Reminder explicitly skips a reminder rather than updates files.",
+        "action_reason": "Each saved target scope has independent preview/confirmation/recovery.",
+        "secondary_distinction": "Optional Dismiss distinct from Check;identity/recovery never dismissible.",
+        "keyboard_scaling": "Stock F1 once,Find/Return and keyboard full scroll;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing checklist retained;one secondary Help;no global Apply or new option stack."
+      },
+      "first_run_semantics": "Actual detached checklist;generated immutable notices/fake signal receivers;real temporary Learning notes;store constructor forbidden.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual Dashboard entry,reminder store writes/stale guard/save failure,Dataset preview/confirmation/jobs,identity/projection/recovery,native/global Close,packaged startup/saved reopen/recovery,private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "dark-related-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g41a/visual03/captures/dark-related-note/01_unsaved_note.png": "7f1e5a97d355abb70631a525a41a11df085e0604dfadd556d2e86116fe3be54d",
+        ".tmp/lrn-full/g41a/visual03/captures/dark-related-note/02_fake_receiver_completion.png": "19996da7a48ca2a25af15cae128185711695bdf50cf82b8d5f6b39d5c4f48bcc"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review separate saved System Knowledge follow-ups without treating a reminder as file completion.",
+        "terms": "Guide separates identity,Training TXT,Metadata,organization,revision and optional recovery.",
+        "next_action": "Start with first pending step;read exact scope,then explicitly check or dismiss only the optional reminder.",
+        "consequences": "Only exact scope/revision signals leave this component;actual store writes/jobs/recovery unexecuted.",
+        "progress": "Delayed local Help shows scope,elapsed1s and indeterminate activity;requests wait for physical cancellation.",
+        "completion": "Fake receiver removes only the explicit Metadata reminder;no file-update or actual persistent dismissal claim.",
+        "recovery": "Save/finish/cancel reading then deliberately retry;optional previous recovery is separate from pending work.",
+        "primary_action": "Numbered first pending check is named by the introduction;per-row reviews retain separate authority. Existing equal emphasis is UI-06 acceptance work,not a hierarchy pass.",
+        "action_placement": "Row-local review/dismissal and fixed Close/Help/Feedback footer retained;full bottom reached by keyboard End.",
+        "action_label_outcome": "Check/Review names next review;Dismiss Reminder explicitly skips a reminder rather than updates files.",
+        "action_reason": "Each saved target scope has independent preview/confirmation/recovery.",
+        "secondary_distinction": "Optional Dismiss distinct from Check;identity/recovery never dismissible.",
+        "keyboard_scaling": "Stock F1 once,Find/Return and keyboard full scroll;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing checklist retained;one secondary Help;no global Apply or new option stack."
+      },
+      "first_run_semantics": "Actual detached checklist;generated immutable notices/fake signal receivers;real temporary Learning notes;store constructor forbidden.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual Dashboard entry,reminder store writes/stale guard/save failure,Dataset preview/confirmation/jobs,identity/projection/recovery,native/global Close,packaged startup/saved reopen/recovery,private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "dark-related-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g41a/visual03/captures/dark-related-search/01_delayed_search.png": "8354a12a85efd0f69527eeaa46f68b1eefc65f8d2f1733a5b00cfbdf1db2f708",
+        ".tmp/lrn-full/g41a/visual03/captures/dark-related-search/02_explicit_recovery_request.png": "34df8504be5a97d17926b4a4a3d6078c01b7b4a1f8fee247f099900cc52037b4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review separate saved System Knowledge follow-ups without treating a reminder as file completion.",
+        "terms": "Guide separates identity,Training TXT,Metadata,organization,revision and optional recovery.",
+        "next_action": "Start with first pending step;read exact scope,then explicitly check or dismiss only the optional reminder.",
+        "consequences": "Only exact scope/revision signals leave this component;actual store writes/jobs/recovery unexecuted.",
+        "progress": "Delayed local Help shows scope,elapsed1s and indeterminate activity;requests wait for physical cancellation.",
+        "completion": "Fake receiver removes only the explicit Metadata reminder;no file-update or actual persistent dismissal claim.",
+        "recovery": "Save/finish/cancel reading then deliberately retry;optional previous recovery is separate from pending work.",
+        "primary_action": "Numbered first pending check is named by the introduction;per-row reviews retain separate authority. Existing equal emphasis is UI-06 acceptance work,not a hierarchy pass.",
+        "action_placement": "Row-local review/dismissal and fixed Close/Help/Feedback footer retained;full bottom reached by keyboard End.",
+        "action_label_outcome": "Check/Review names next review;Dismiss Reminder explicitly skips a reminder rather than updates files.",
+        "action_reason": "Each saved target scope has independent preview/confirmation/recovery.",
+        "secondary_distinction": "Optional Dismiss distinct from Check;identity/recovery never dismissible.",
+        "keyboard_scaling": "Stock F1 once,Find/Return and keyboard full scroll;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing checklist retained;one secondary Help;no global Apply or new option stack."
+      },
+      "first_run_semantics": "Actual detached checklist;generated immutable notices/fake signal receivers;real temporary Learning notes;store constructor forbidden.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual Dashboard entry,reminder store writes/stale guard/save failure,Dataset preview/confirmation/jobs,identity/projection/recovery,native/global Close,packaged startup/saved reopen/recovery,private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-related-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g41a/visual03/captures/light-related-guide/01_pending_checklist.png": "8cb0d6ac851b5e792b47d52880921debaba1dd599c0d7d3002c1af5093632c58",
+        ".tmp/lrn-full/g41a/visual03/captures/light-related-guide/01b_bottom_recovery_and_actions.png": "ffe8e28c01600555c823c47b9ccf183b26353d8d70cb4e270f13a0b413d0371f",
+        ".tmp/lrn-full/g41a/visual03/captures/light-related-guide/02_exact_guide.png": "f24caa30fbee51bab9fcdf1a65f98e940eea0d41e6c0a42607920e7efe8ada0d",
+        ".tmp/lrn-full/g41a/visual03/captures/light-related-guide/03_find_dismissal_boundary.png": "637cc5ca48100887d65c83d8a5fa0bf42698ec7a301648388c5df3bcb3688eb9",
+        ".tmp/lrn-full/g41a/visual03/captures/light-related-guide/04_unchanged_return.png": "4a9ff657def3b90c58ae99af944fcbcbfab0bc25cfde72dc526d3987d0814975"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review separate saved System Knowledge follow-ups without treating a reminder as file completion.",
+        "terms": "Guide separates identity,Training TXT,Metadata,organization,revision and optional recovery.",
+        "next_action": "Start with first pending step;read exact scope,then explicitly check or dismiss only the optional reminder.",
+        "consequences": "Only exact scope/revision signals leave this component;actual store writes/jobs/recovery unexecuted.",
+        "progress": "Delayed local Help shows scope,elapsed1s and indeterminate activity;requests wait for physical cancellation.",
+        "completion": "Fake receiver removes only the explicit Metadata reminder;no file-update or actual persistent dismissal claim.",
+        "recovery": "Save/finish/cancel reading then deliberately retry;optional previous recovery is separate from pending work.",
+        "primary_action": "Numbered first pending check is named by the introduction;per-row reviews retain separate authority. Existing equal emphasis is UI-06 acceptance work,not a hierarchy pass.",
+        "action_placement": "Row-local review/dismissal and fixed Close/Help/Feedback footer retained;full bottom reached by keyboard End.",
+        "action_label_outcome": "Check/Review names next review;Dismiss Reminder explicitly skips a reminder rather than updates files.",
+        "action_reason": "Each saved target scope has independent preview/confirmation/recovery.",
+        "secondary_distinction": "Optional Dismiss distinct from Check;identity/recovery never dismissible.",
+        "keyboard_scaling": "Stock F1 once,Find/Return and keyboard full scroll;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing checklist retained;one secondary Help;no global Apply or new option stack."
+      },
+      "first_run_semantics": "Actual detached checklist;generated immutable notices/fake signal receivers;real temporary Learning notes;store constructor forbidden.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual Dashboard entry,reminder store writes/stale guard/save failure,Dataset preview/confirmation/jobs,identity/projection/recovery,native/global Close,packaged startup/saved reopen/recovery,private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-related-advanced",
+      "capture_pins": {
+        ".tmp/lrn-full/g41a/visual03/captures/light-related-advanced/01_unknown_count_and_recovery.png": "976f14410b668edd27d0c9eadcdefc2704d8d4023abca3767297946dc05b4122",
+        ".tmp/lrn-full/g41a/visual03/captures/light-related-advanced/02_zero_is_not_current.png": "8ccde6ce6f9bf338aa75e950049a8a0b0b14d5ca3278ccc641fab7bbf2f9d4db",
+        ".tmp/lrn-full/g41a/visual03/captures/light-related-advanced/03_recovery_only.png": "c8d3ec675991933d4cfc29863856fba240c681c0d228d1858ccd185fb7298635",
+        ".tmp/lrn-full/g41a/visual03/captures/light-related-advanced/04_no_reminders.png": "a9ee98167cf631ee835e591e7dfdd291197b76239133802ceac1e63fef25bfd2"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review separate saved System Knowledge follow-ups without treating a reminder as file completion.",
+        "terms": "Guide separates identity,Training TXT,Metadata,organization,revision and optional recovery.",
+        "next_action": "Start with first pending step;read exact scope,then explicitly check or dismiss only the optional reminder.",
+        "consequences": "Only exact scope/revision signals leave this component;actual store writes/jobs/recovery unexecuted.",
+        "progress": "Delayed local Help shows scope,elapsed1s and indeterminate activity;requests wait for physical cancellation.",
+        "completion": "Fake receiver removes only the explicit Metadata reminder;no file-update or actual persistent dismissal claim.",
+        "recovery": "Save/finish/cancel reading then deliberately retry;optional previous recovery is separate from pending work.",
+        "primary_action": "Numbered first pending check is named by the introduction;per-row reviews retain separate authority. Existing equal emphasis is UI-06 acceptance work,not a hierarchy pass.",
+        "action_placement": "Row-local review/dismissal and fixed Close/Help/Feedback footer retained;full bottom reached by keyboard End.",
+        "action_label_outcome": "Check/Review names next review;Dismiss Reminder explicitly skips a reminder rather than updates files.",
+        "action_reason": "Each saved target scope has independent preview/confirmation/recovery.",
+        "secondary_distinction": "Optional Dismiss distinct from Check;identity/recovery never dismissible.",
+        "keyboard_scaling": "Stock F1 once,Find/Return and keyboard full scroll;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing checklist retained;one secondary Help;no global Apply or new option stack."
+      },
+      "first_run_semantics": "Actual detached checklist;generated immutable notices/fake signal receivers;real temporary Learning notes;store constructor forbidden.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual Dashboard entry,reminder store writes/stale guard/save failure,Dataset preview/confirmation/jobs,identity/projection/recovery,native/global Close,packaged startup/saved reopen/recovery,private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-related-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g41a/visual03/captures/light-related-note/01_unsaved_note.png": "90d0d2ad4f593c851906d98203b6913236eaee32758a5648ab4178c746bbf88b",
+        ".tmp/lrn-full/g41a/visual03/captures/light-related-note/02_fake_receiver_completion.png": "8c3624fa62df14c2376f7538fa6ed836cc813ce3593d1bb17975da323f4a1dd0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review separate saved System Knowledge follow-ups without treating a reminder as file completion.",
+        "terms": "Guide separates identity,Training TXT,Metadata,organization,revision and optional recovery.",
+        "next_action": "Start with first pending step;read exact scope,then explicitly check or dismiss only the optional reminder.",
+        "consequences": "Only exact scope/revision signals leave this component;actual store writes/jobs/recovery unexecuted.",
+        "progress": "Delayed local Help shows scope,elapsed1s and indeterminate activity;requests wait for physical cancellation.",
+        "completion": "Fake receiver removes only the explicit Metadata reminder;no file-update or actual persistent dismissal claim.",
+        "recovery": "Save/finish/cancel reading then deliberately retry;optional previous recovery is separate from pending work.",
+        "primary_action": "Numbered first pending check is named by the introduction;per-row reviews retain separate authority. Existing equal emphasis is UI-06 acceptance work,not a hierarchy pass.",
+        "action_placement": "Row-local review/dismissal and fixed Close/Help/Feedback footer retained;full bottom reached by keyboard End.",
+        "action_label_outcome": "Check/Review names next review;Dismiss Reminder explicitly skips a reminder rather than updates files.",
+        "action_reason": "Each saved target scope has independent preview/confirmation/recovery.",
+        "secondary_distinction": "Optional Dismiss distinct from Check;identity/recovery never dismissible.",
+        "keyboard_scaling": "Stock F1 once,Find/Return and keyboard full scroll;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing checklist retained;one secondary Help;no global Apply or new option stack."
+      },
+      "first_run_semantics": "Actual detached checklist;generated immutable notices/fake signal receivers;real temporary Learning notes;store constructor forbidden.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual Dashboard entry,reminder store writes/stale guard/save failure,Dataset preview/confirmation/jobs,identity/projection/recovery,native/global Close,packaged startup/saved reopen/recovery,private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    },
+    {
+      "name": "light-related-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g41a/visual03/captures/light-related-search/01_delayed_search.png": "7d74baa1546bc02a36f9eeb96e68b66a75b0733d78798e7605d25f6f91ebfb14",
+        ".tmp/lrn-full/g41a/visual03/captures/light-related-search/02_explicit_recovery_request.png": "68a889b4c1389c01ae72173b7563399e9c7f769f5a022ffd7bb7923795e73f15"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Review separate saved System Knowledge follow-ups without treating a reminder as file completion.",
+        "terms": "Guide separates identity,Training TXT,Metadata,organization,revision and optional recovery.",
+        "next_action": "Start with first pending step;read exact scope,then explicitly check or dismiss only the optional reminder.",
+        "consequences": "Only exact scope/revision signals leave this component;actual store writes/jobs/recovery unexecuted.",
+        "progress": "Delayed local Help shows scope,elapsed1s and indeterminate activity;requests wait for physical cancellation.",
+        "completion": "Fake receiver removes only the explicit Metadata reminder;no file-update or actual persistent dismissal claim.",
+        "recovery": "Save/finish/cancel reading then deliberately retry;optional previous recovery is separate from pending work.",
+        "primary_action": "Numbered first pending check is named by the introduction;per-row reviews retain separate authority. Existing equal emphasis is UI-06 acceptance work,not a hierarchy pass.",
+        "action_placement": "Row-local review/dismissal and fixed Close/Help/Feedback footer retained;full bottom reached by keyboard End.",
+        "action_label_outcome": "Check/Review names next review;Dismiss Reminder explicitly skips a reminder rather than updates files.",
+        "action_reason": "Each saved target scope has independent preview/confirmation/recovery.",
+        "secondary_distinction": "Optional Dismiss distinct from Check;identity/recovery never dismissible.",
+        "keyboard_scaling": "Stock F1 once,Find/Return and keyboard full scroll;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing checklist retained;one secondary Help;no global Apply or new option stack."
+      },
+      "first_run_semantics": "Actual detached checklist;generated immutable notices/fake signal receivers;real temporary Learning notes;store constructor forbidden.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Actual Dashboard entry,reminder store writes/stale guard/save failure,Dataset preview/confirmation/jobs,identity/projection/recovery,native/global Close,packaged startup/saved reopen/recovery,private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain untested."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-related-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Scoped local Help,elapsed1s and moving activity;request refuses until physical cancellation.",
+      "phase_scope_before_wait": "Searching local Help / All local guides.",
+      "elapsed_evidence": "Monotonic1s after1100ms hold.",
+      "activity_evidence": "Stock unknown-total movement;no fabricated total.",
+      "responsiveness": "tests/test_learning_related_updates_ui.py::test_delayed_search_refuses_recovery_without_replay",
+      "cancellation": "tests/test_learning_related_updates_ui.py::test_delayed_search_refuses_recovery_without_replay",
+      "failure_retry": "tests/test_learning_related_updates_ui.py::test_delayed_search_refuses_recovery_without_replay",
+      "completion": "tests/test_learning_related_updates_ui.py::test_delayed_search_refuses_recovery_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Actual Dashboard entry,reminder store writes/stale guard/save failure,Dataset preview/confirmation/jobs,identity/projection/recovery,native/global Close,packaged startup/saved reopen/recovery,private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain untested.",
+    "Full guide-scroll visual traversal and independent novice comprehension not qualified."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic;no novice study",
+    "finding": "48 distinct passing cases:32new/16cohort;8 Windows cases/26 inspected source captures. Full LRN remains active.",
+    "report_pins": {
+      ".tmp/lrn-full/g41a/source-recovery.json": "8e9272d5463d9be62de003437435387bc491a6cb28302c637870b48562056820"
+    },
+    "reviewed_pins_sha256": "ddfa1883bd3c06522c52cff740d6068fce8f1da7d471efd2f9277dea8ea87869"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g41a/execution.json": "aaeb8ee2e60d9b68e5b6fa0ee81aa407f21f2b0b0f0e5b516428583bdd5a819c"
+  },
+  "cohort": "57 topics/rev36/50contexts;56 prior objects unchanged",
+  "self_review": {
+    "owner": "Constructor/imports/_row routing plus four reading/signal/result helpers;refresh byte-identical;DTO/caller/store/tests reference-only.",
+    "writers": "No actual reminder dismissal,identity/projection/Metadata/caption/organization/recovery performed.",
+    "failed_evidence": "Full-scroll extension initially hit light-theme maximum19->20 after queued reflow;process layout then explicitly End again. Retain1pass/1failure and corrected2pass run. Visual review then exposed clipped recovery click evidence;add visible scrollbar traversal and click-point assertions,rereun32 new cases and final8 Windows cases. No application source behavior change."
+  },
+  "incidental_findings": [
+    {
+      "state": "Populated checklist row actions",
+      "severity": "shared UI acceptance open",
+      "finding": "Existing Check and optional Dismiss have similar emphasis despite distinct effects. Numbering and introduction name first pending step;not a proven novice hierarchy.",
+      "disposition": "UI-06 consistency/hierarchy acceptance owner;no broad redesign or automatic Apply in this source join."
+    }
+  ],
+  "limits": "Actual Dashboard entry,reminder store writes/stale guard/save failure,Dataset preview/confirmation/jobs,identity/projection/recovery,native/global Close,packaged startup/saved reopen/recovery,private completeness/shared Pack,fonts/accessibility and independent novice acceptance remain untested. C3A/fixtures/Root/Reader/LocalOnly untouched;no actual reset/probe/deploy/export/push/CI."
+}

@@ -1,0 +1,141 @@
+{
+  "owner": "TRN-13A5",
+  "plan": {
+    "owner": "TRN-13A5",
+    "classification": "Correct owned artifact-tag research failure and compare exact publisher pair metadata",
+    "frozen_scope": "Use retained A4 indexes without refetch;standard packaging Windows CPython3.11 cpython_tags plus compatible_tags. Correct exact A3 count interpretation,then compare only Torch2.14.0/TorchVision0.29.0 cu130 publisher pair and xformers0.0.35. Fetch declared-hash PEP658 metadata and HEAD sizes only. No wheel bodies,other channels,solver rerun or old pin edits.",
+    "checks": "py39-none-win and cp39-abi3-win recognized;exact snapshot/hash/A3/managed pyvenv pins unchanged;corrected counts and selected metadata hashes/version/dependency comparison;document/inverse audit. No application/native tests.",
+    "reuse": "Official retained indexes and pair,packaging tags/wheel/requirements APIs,standard HTML/email parsers;no custom matcher/resolver/installer.",
+    "product_fit": "Correct a false blocker and separate declared packaging compatibility from a qualified native Training environment without changing active models or data.",
+    "routing": "Single primary;no delegation",
+    "authority": "Private metadata research only;no package/model download or install,build,module import,GPU/driver/model inspection,Root/Reader/native/C3A/probe or execution tuple."
+  },
+  "packaging_version": "26.3",
+  "retained_index_pins": {
+    "torch": "21f31329a9a69e337f1041f16bd23ec283defb7ecdd029c9a11fbef199b88217",
+    "torchvision": "f8dd86057d8a3fd5a055075d72406662ea0c82d4a829c615822cd901e15ca36f",
+    "xformers": "547915155d4f173155a602a9739bb0b2343b81ab3e347b26c771bf4d59fdb789"
+  },
+  "source_pins": {
+    "D:/CollectiGen-Dev/docs/patches/TRN-13A3-stock-resolution.json": "c86251c6ada2124c85e43babf1fa4ace3231766720152a01b13e4276962e97f3",
+    "D:/CollectiGen-Dev/docs/patches/TRN-13A4-cu130-artifacts.json": "7ca774a9c6657919c032b4322cbf52bb9fb188c7bb10922bca2aca66b6db6248",
+    "D:/CollectiGen-Dev/.venv/pyvenv.cfg": "26a5971900cc0151ecb66fa4dea11d5e661c2a484fe8a5ddf93b641d605755e3"
+  },
+  "corrected_A3_target_counts": {
+    "torch": 1,
+    "torchvision": 0,
+    "xformers": 1
+  },
+  "correction": "A4 custom tag filter excluded generic py39-none-win_amd64,which standard CPython3.11 compatible_tags accepts. Xformers0.0.35 absence claim is withdrawn;TorchVision0.29.2 gap remains. Original A4 receipt/snapshots retained unchanged.",
+  "publisher_pair_metadata": [
+    {
+      "filename": "torch-2.14.0+cu130-cp311-cp311-win_amd64.whl",
+      "version": "2.14.0+cu130",
+      "base_version": "2.14.0",
+      "target_tags": [
+        "cp311-cp311-win_amd64"
+      ],
+      "url": "https://download-r2.pytorch.org/whl/cu130/torch-2.14.0%2Bcu130-cp311-cp311-win_amd64.whl",
+      "declared_wheel_sha256": "00fb5440e7560b3b21e5e24567c6096fec4ef65b50a7ef1a105ebed5755eef7e",
+      "metadata_declaration": "sha256=15c0ebb4c9fc0c06bb6bd9e94dfed831dd843206442340525dd0fd70757027a9",
+      "package": "torch",
+      "metadata_sha256": "15c0ebb4c9fc0c06bb6bd9e94dfed831dd843206442340525dd0fd70757027a9",
+      "metadata_bytes": 37982,
+      "license": null,
+      "license_expression": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "filelock",
+        "typing-extensions>=4.10.0",
+        "setuptools>=77.0.3",
+        "sympy>=1.13.3",
+        "networkx>=2.5.1",
+        "jinja2",
+        "fsspec>=0.8.5",
+        "optree>=0.13.0; extra == \"optree\"",
+        "opt-einsum>=3.3; extra == \"opt-einsum\"",
+        "pyyaml; extra == \"pyyaml\""
+      ],
+      "wheel_payload_hash_verified": false,
+      "head_status": 200,
+      "head_size_bytes": 1990587822,
+      "head_reused_from_A4": true,
+      "torch_constraints": [],
+      "torch_2_14_0_cu130_satisfies_declared_torch_specifiers": true
+    },
+    {
+      "filename": "torchvision-0.29.0+cu130-cp311-cp311-win_amd64.whl",
+      "version": "0.29.0+cu130",
+      "base_version": "0.29.0",
+      "target_tags": [
+        "cp311-cp311-win_amd64"
+      ],
+      "url": "https://download-r2.pytorch.org/whl/cu130/torchvision-0.29.0%2Bcu130-cp311-cp311-win_amd64.whl",
+      "declared_wheel_sha256": "a580d805c23960847317f3974f7586dd321af6e177018c459b90e493007aeb08",
+      "metadata_declaration": "sha256=8febe0175bebe0b30bec7daa59de3a7587d2d3aabfa7bd4fadaa7de976431535",
+      "package": "torchvision",
+      "metadata_sha256": "8febe0175bebe0b30bec7daa59de3a7587d2d3aabfa7bd4fadaa7de976431535",
+      "metadata_bytes": 5813,
+      "license": "BSD",
+      "license_expression": null,
+      "requires_python": ">=3.10,!=3.14.1",
+      "requires_dist": [
+        "numpy",
+        "torch (==2.14.0)",
+        "pillow (!=8.3.*,>=5.3.0)",
+        "gdown (>=4.7.3) ; extra == 'gdown'",
+        "scipy ; extra == 'scipy'"
+      ],
+      "wheel_payload_hash_verified": false,
+      "head_status": 200,
+      "head_size_bytes": 6406123,
+      "torch_constraints": [
+        "torch==2.14.0"
+      ],
+      "torch_2_14_0_cu130_satisfies_declared_torch_specifiers": true
+    },
+    {
+      "filename": "xformers-0.0.35-py39-none-win_amd64.whl",
+      "version": "0.0.35",
+      "base_version": "0.0.35",
+      "target_tags": [
+        "py39-none-win_amd64"
+      ],
+      "url": "https://download.pytorch.org/whl/cu130/xformers-0.0.35-py39-none-win_amd64.whl",
+      "declared_wheel_sha256": "517d5a92d0b08393185f02580cf03ad17e9db12d739fc21e790ed1393df85cf4",
+      "metadata_declaration": "sha256=d879b4142a36d8f9dfc48b747bd7d194776d7f7c041c196b63326424edbee05a",
+      "package": "xformers",
+      "metadata_sha256": "d879b4142a36d8f9dfc48b747bd7d194776d7f7c041c196b63326424edbee05a",
+      "metadata_bytes": 1028,
+      "license": null,
+      "license_expression": null,
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "torch>=2.10",
+        "numpy"
+      ],
+      "wheel_payload_hash_verified": false,
+      "head_status": 200,
+      "head_size_bytes": 4800048,
+      "torch_constraints": [
+        "torch>=2.10"
+      ],
+      "torch_2_14_0_cu130_satisfies_declared_torch_specifiers": true
+    }
+  ],
+  "supported_execution_tuples": [],
+  "no_wheel_payload_install_or_model_execution": true,
+  "selection": "Codex current26.1029.61003/build24614;other inspected chats idle/notLoaded. Correct owned false blocker first,then use A4 discriminating evidence for separate pair comparison. Canonical safety/private/native/C3A/Root/Reader/actual-host holds remain item-specific.",
+  "checkpoint_validation": "Five owned Markdown audits passed;exact correction/append inverses and JSON inverse preserve unrelated work/counts/criteria. Standard target tags,corrected1/0/1 counts and three exact metadata hashes/specifiers verified;original A4 receipt,A3 and managed pyvenv pins unchanged. No application/runtime test or native acceptance.",
+  "boundary": "Owned A4 tag-interpretation correction and separate publisher-pair metadata comparison complete;no environment admitted",
+  "retained_A4_receipt_sha256": "7ca774a9c6657919c032b4322cbf52bb9fb188c7bb10922bca2aca66b6db6248",
+  "proposed_three_wheel_plus_model_subtotal_bytes": 3505094321,
+  "remaining_gates": [
+    "Full channel-specific stock resolution including the six A2 direct pins and explicit proposed TorchVision0.29.0 constraint",
+    "Exact artifact acquisition/license/build and installed native/kernel readiness",
+    "Tokenizer/template/mask and separately authorized train/save/reload/evaluate/stop/checkpoint/cleanup",
+    "Existing actual Training host/public composition and signed package delivery"
+  ],
+  "next_action": "Freeze and run a separate channel-specific stock resolver comparison using the evidenced Torch2.14.0+cu130/TorchVision0.29.0+cu130/xformers0.0.35 proposal,leaving A2/A3 intact;do not install or treat declared specifiers as native proof.",
+  "validation": "Retained successful A4 snapshot hashes unchanged;standard CPython3.11 Windows tags accept py39-none and cp39-abi3;corrected original counts1/0/1. Three exact selected sidecar hashes/version identities,HEAD sizes and declared Torch specifiers checked. Original A4 receipt kept byte-exact;no wheel/model payload/install/trainer execution."
+}

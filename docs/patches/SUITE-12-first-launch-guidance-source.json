@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "SUITE-12D",
+  "bug": "BUG-343",
+  "as_of": "2026-11-16T20:57:36.685900+00:00",
+  "status": "FAILURE_GUIDANCE_SOURCE_FIXED_PUSHED_NATIVE_CAUSE_OPEN",
+  "source_commit": "4541bbc7cf0644367a3fce12f71fbc371986e9e0",
+  "source_url": "https://github.com/DigitalSteel/CollectiGen/commit/4541bbc7cf0644367a3fce12f71fbc371986e9e0",
+  "owned_paths": [
+    "suite_core/manager/workflow_applications_ui.py",
+    "tests/test_workflow_install_confirmation.py",
+    "tools/manager_build/source-manifest.json"
+  ],
+  "source_pushed": true,
+  "reviewed_export_exact": true,
+  "remote_git_blob_ids_match": {
+    "suite_core/manager/workflow_applications_ui.py": "8c29b405ad69e73a6763811812f32be14ca05445",
+    "tests/test_workflow_install_confirmation.py": "07b0c2788fbed891e1c155b5a3a2896113e59d29",
+    "tools/manager_build/source-manifest.json": "97620444f58948c0cee0f9fe8901a01f485f1053"
+  },
+  "patch_sha256": "f432067ee111a9245ce1cd6d0e5efa077bcdbd662c7d732270d297f67f647ec2",
+  "passing_cases": 7,
+  "new_cases": 2,
+  "failures": 0,
+  "warning": "cache_dir option unknown when cache provider disabled; no failures",
+  "source_stage": {
+    "status": "ALLOWLISTED_SOURCE_AND_SEALED_INPUT_PASSED",
+    "id": "SUITE-12D",
+    "export": "D:\\CollectiGen-Dev\\.tmp\\workflow-launch-guidance-20261116\\reviewed-export",
+    "allowlisted_files": 1252,
+    "inventoried_files": 1255,
+    "public_inventory_sha256": "ee5d568e384c979edd8a0c1b9dc9f792157848ead201e193d22e9d8895a05910",
+    "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-launch-guidance-20261116\\sealed-manager-source\\stage",
+    "stage_sha256": "28bda6fdc7da5a54159ff97b5f49e1ec27f2fbf5e7666182107df283ec31848a",
+    "source_rows": 912,
+    "software_version": "0.8.0-alpha.1",
+    "production_defaults_retained": true,
+    "worker_or_module_artifacts_rebuilt": false,
+    "native_or_application_execution": false,
+    "signed": false,
+    "delivered": false,
+    "limits": "Source inventory/privacy and stock input sealing only; not actual frozen, signed or native installed qualification."
+  },
+  "reuse": "Set existing panel review-attempt flag before the original Open operation; original Details disclosure/Check Again renderer and async executor retained. Reader unaffected.",
+  "functional_evidence": "Both synthetic component services are launched once via real Open controls, fail through original executor/poll, then real Manage and Details controls expose the original error and matching Check Again. Viewing error never relaunches. No native admission proof inferred.",
+  "ui_journey": "manager-disposable-module-install-recover partial; component failure route reviewed, new packaged visible failure branch unqualified",
+  "native_evidence": "docs/patches/SUITE-12-progress-host-native-evaluation.json",
+  "native_startup_cause_fixed": false,
+  "BUG-344_status": "Generate startup remains unclassified; no first exception/actor diagnostic captured. Do not assume identical cause to BUG342.",
+  "versions_changed": false,
+  "module_artifacts_rebuilt": false,
+  "native_or_application_trial_after_source_change": false,
+  "delivered": false,
+  "delivery_route": "Existing collectigen.suite-manager0.8 parent SUITE-12D; no separate module or evidence-only version.",
+  "ci": {
+    "check_runs": 0,
+    "workflow_runs": 0,
+    "pass_claimed": false
+  },
+  "self_review": [
+    "One presentation flag at existing Open entry; no launch retry, auth, process/native owner, timeout, staging/recovery or data semantics change.",
+    "Actual7 affected Qt cases pass; source inventory1252 allowlisted files and912-row stock stage validate.",
+    "Three committed/remote Git blobs exactly match reviewed export; unknown input-manifest planner path uses stock stage validation, no full-suite run.",
+    "Originald53 native failures and normal shutdown retained;2357 host/fixture members unchanged; no private/Reader/C3A/models/active-desktop access."
+  ],
+  "next_action": "Build only affected Manager host from4541bbc using unchanged signed modules. Resume one fresh native first-launch failure branch to capture the actual error and isolate BUG344; do not replay passing campaigns or change deadlines speculatively.",
+  "evidence": {
+    ".tmp\\workflow-launch-guidance-20261116\\PLAN.json": "e9b2792b127798c707624efadfd323f8d8c2a2cfab380ef6ae43afc46788d7c2",
+    ".tmp\\workflow-launch-guidance-20261116\\VALIDATION.xml": "5d8fe9f38b7453316dc93a676df1bc893bd21dbaeb1226081c9c2f94562f7890",
+    ".tmp\\workflow-launch-guidance-20261116\\REVIEW.diff": "f432067ee111a9245ce1cd6d0e5efa077bcdbd662c7d732270d297f67f647ec2",
+    ".tmp\\workflow-launch-guidance-20261116\\SOURCE_EXPORT_AND_STAGE.json": "c6635e70f608ab4d1d8302e8c1f30446eebed9602157dddbb3d37a8ff1f84840",
+    ".tmp\\workflow-launch-guidance-20261116\\GITHUB_READBACK.json": "2a1e21c583f6221d394a241f9478ff28a396b738334574395f43a61492429078"
+  },
+  "documentation_audit": {
+    "status": "passed",
+    "affected_files": 3,
+    "broken_links": 0
+  }
+}

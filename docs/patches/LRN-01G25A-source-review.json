@@ -1,0 +1,195 @@
+{
+  "source_pins": {
+    "qt_app/bug_report_dialog.py": "01eb36cbc90df44b761adefa4bf4db7afe97bc2bb72d44aa55b604d90c593205",
+    "qt_app/help_content.py": "e72d531a04a5abd610788e163a927789dd825672e705917b253dcd610122b961",
+    "qt_app/learning_help_search.py": "d6a10493b08607b9bf5541ac1eb680e8022a6a50469d757ec1af7d7dd7a040c2",
+    "resources/learning/bundled_topics.json": "54c7f36a7e6d48bc552d6a120991350c39e52ac628ac528d2169384f2963d328",
+    "tests/test_learning_library.py": "e50bd11d74b2ad040fa6d2d09485851c143ca574fe234f418535b733bc991444",
+    "tests/test_learning_feedback_report_ui.py": "895628544ac9704ecbab9976f023a10e2b486408110b1db49608aacda2552f75",
+    "core/bug_report.py": "84deeaecae5236c1d53492881ebe3441eebe18485dd61fa3645a9264e874389d",
+    "tests/test_bug_reporting.py": "f619349612e8b91d4da9a64fbfa600cdda2b3c7c14563c54ac538a1422299904",
+    "core/support_bundle.py": "c570c70f35e69a562fa282ac7070f3ffd61bb23726efd48b06304fa6aa9031dc",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_rule_intent_ui.py": "3f896a4a680d9e1142adb3f4aef41e1728000c32bc37a2dc2ee3af05a0aa2c6d",
+    "tools/qt_test_support.py": "fb75f6e78660356dfec06750fb30cbea44020c97b0988b58b850456669ee9b14",
+    ".tmp\\lrn-full\\g25a\\capture.py": "a187a6a083c03d2fa317307fdd61a0e65a8047e2ca171a3b7e8ba0d497f59497"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G25A-integration.patch": "4ca4bc2899551130950bc92f9982aacfaba25946fadb2e9c371382af64d2ead9"
+  },
+  "schema_version": 1,
+  "journey_id": "review-local-feedback-report",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "report-privacy-reading-and-save",
+      "capture_pins": {
+        ".tmp/lrn-full/g25a/visual04/captures/dark/01_feedback_form.png": "cc25f1a97e0e7d10285cad62c991a5b44f6c8fd147b59525f11e1dbd26c3b074",
+        ".tmp/lrn-full/g25a/visual04/captures/dark/02_exact_feedback_help.png": "1f8e59989ad413a94af70319802f4fc0b61a6d2028e03110da90739bd56e7c56",
+        ".tmp/lrn-full/g25a/visual04/captures/dark/03_find_zip_outcome.png": "c67b263f59c0f114b6ceb44160b843f27065a7b261de958f1043d9bc4720127d",
+        ".tmp/lrn-full/g25a/visual04/captures/dark-pending/01_physical_save_wait.png": "459d998cbaf3654b6ed0aafddc1f4efa0a9da0c4f410424d25120fb85ff4c93b",
+        ".tmp/lrn-full/g25a/visual04/captures/dark-pending/02_known_saved_waiting_for_note.png": "1906d15f4bb99ff32545b3e57542f74f8bbeebe6ef89e5769f84a75bb9cd8774",
+        ".tmp/lrn-full/g25a/visual04/captures/dark-pending-zip-failure/01_physical_save_wait.png": "d3eed44bba2c9c07a5fada693910f1407a84eb2e7a88c7f1d947a10d43700a3c",
+        ".tmp/lrn-full/g25a/visual04/captures/dark-pending-zip-failure/02_known_saved_waiting_for_note.png": "7146571357328f93132ace79a5f1e1fd2d21fd0459cc4ac32f8d60028c926089",
+        ".tmp/lrn-full/g25a/visual04/captures/dark-prepare/01_responsive_preparation.png": "646c10cd7cb4e7d5a8c411511f74e545fd2558258eedec94d3a0b0c8c7eb9e16",
+        ".tmp/lrn-full/g25a/visual04/captures/dark-save/01_privacy_review.png": "29fe366107699ac79cbf1e23b1e778cc4a8b648764bf46fc118eaf0b42ae41ed",
+        ".tmp/lrn-full/g25a/visual04/captures/dark-zip-failure/01_privacy_review.png": "5779bbe12223c1b3837f7bad7193459b21d0d00997eadbc1f91c698541e7973d",
+        ".tmp/lrn-full/g25a/visual04/captures/light/01_feedback_form.png": "fed7585b44064f3b58357272d64134c344d635b233df084a15952496268ad95a",
+        ".tmp/lrn-full/g25a/visual04/captures/light/02_exact_feedback_help.png": "dd75c6b978a25213eb7bc8d14b8999ec9c29e602047cad3204844e4c2c7f8a8f",
+        ".tmp/lrn-full/g25a/visual04/captures/light/03_find_zip_outcome.png": "acdd47b5123b6edc2ea0ea5ee1fd115594f51065ebc286568f5388ed81559e84",
+        ".tmp/lrn-full/g25a/visual04/captures/light-pending/01_physical_save_wait.png": "37c502712ca2cddc294c946c02baab36c4d0c547925bbcefa299213735237a4f",
+        ".tmp/lrn-full/g25a/visual04/captures/light-pending/02_known_saved_waiting_for_note.png": "f5f640f0ea716a9c3e11a3f2aaa624cf6bd4073c62cb46638785e0f4592c3329",
+        ".tmp/lrn-full/g25a/visual04/captures/light-pending-zip-failure/01_physical_save_wait.png": "b3e68d4b9cc2d1511855ce8f8eec287af456548c2294cede221485f2c0d5db3f",
+        ".tmp/lrn-full/g25a/visual04/captures/light-pending-zip-failure/02_known_saved_waiting_for_note.png": "524472f0a2e8be767af73832617aefe720d08c19bb55e02de4280ca1df5931f7",
+        ".tmp/lrn-full/g25a/visual04/captures/light-prepare/01_responsive_preparation.png": "af224a9aef64911dbc7a7f9372aa32efd517514c5c6d1b1ac75c3cbca71f59c8",
+        ".tmp/lrn-full/g25a/visual04/captures/light-save/01_privacy_review.png": "0550b45fa2ff1ace5cb8e467b9b975eca6ccb4e69c2d5091eea19e8bf1388930",
+        ".tmp/lrn-full/g25a/visual04/captures/light-zip-failure/01_privacy_review.png": "ac3908ea265b1b91a2a1ff9e5a5aedba5ab0dcd2b8cd8b6144833802cab6e2a5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows Qt1920x1080 logical screen,DPR2,Segoe UI10,dark/light",
+      "answers": {
+        "purpose": "Prepare/review local feedback before deciding to share.",
+        "terms": "Report,privacy manifest,optional ZIP and tracking versus publication explained.",
+        "next_action": "Review and Save opens privacy;Save Reviewed Report publishes locally.",
+        "consequences": "Optional data requires opt-in and exact review;reading/Save Note never send feedback.",
+        "progress": "Phase,elapsed and stock indeterminate activity;Qt input and Help continue while physical worker runs.",
+        "completion": "Known saved outcome and optional ZIP warning;Finish/Close delivers once.",
+        "recovery": "Failed validation refuses Copy;uncertain Save is not no-save proof;optional failure preserves report;deliberate retry only.",
+        "primary_action": "Review and Save then Save Reviewed Report then Finish Saved Report.",
+        "action_placement": "Existing dialog bottom action row and shared footer;Help secondary.",
+        "action_label_outcome": "Review,Copy,Save and Finish name different outcomes;Save Note separate.",
+        "action_reason": "Privacy preview precedes local save;guide explains transfer authority.",
+        "secondary_distinction": "Copy and Help do not publish;Cancel before save does not autosave.",
+        "keyboard_scaling": "F1,Ctrl+F,Find Return/Escape tested;full accessibility/fonts/scales remain open.",
+        "visual_clutter": "Existing staged form and privacy tabs;one exact guide reused from C1. No clipping/overlap seen;no geometry pass. Canonical preview past-tense footer is reviewed artifact text,not execution evidence."
+      },
+      "first_run_semantics": "Opt-ins excluded;review before local save;separate note and sharing authority.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "report-privacy-reading-and-save",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Reviewed local preparation/Save/optional ZIP phase and unknown total",
+      "phase_scope_before_wait": "Selected local feedback details or reviewed report and optional ZIP",
+      "elapsed_evidence": "Elapsed1s in both themes",
+      "activity_evidence": "Stock moving activity,Help/Find input during wait",
+      "responsiveness": "tests/test_learning_feedback_report_ui.py::test_save_waits_for_worker_and_preserves_known_save_during_notes",
+      "cancellation": "tests/test_learning_feedback_report_ui.py::test_save_waits_for_worker_and_preserves_known_save_during_notes",
+      "failure_retry": "tests/test_learning_feedback_report_ui.py::test_save_waits_for_worker_and_preserves_known_save_during_notes",
+      "completion": "tests/test_learning_feedback_report_ui.py::test_save_waits_for_worker_and_preserves_known_save_during_notes"
+    }
+  ],
+  "untested_states": [
+    "Native MainWindow/Root/Reader and installed/package entry",
+    "Actual optional providers and their snapshot latency",
+    "Independent novice,accessibility/fonts/scales",
+    "Slow physical storage/concurrency/crash recovery",
+    "Other-owner G16 and full H acceptance/source export"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic",
+    "finding": "Accept bounded G25A source route:105 affected passes,12 Windows Qt cases/20 reviewed captures. Full journey remains partial.",
+    "report_pins": {
+      ".tmp\\lrn-full\\g25a\\source-recovery.json": "8ca01991ef02e8811bb0fb17ce0b1feb989ab273033e2156b7d5ba17de32ad09"
+    },
+    "reviewed_pins_sha256": "cc9b5f3fc8fbfc221a6290bae16a1b00688d63c5ce000d1d7fd2530c37215dfc"
+  },
+  "execution_pins": {
+    ".tmp\\lrn-full\\g25a\\execution.json": "04e3561916f5d8d6faae29f9c3b944a1045ea6d03cd76a740d1d59f8888c94ea"
+  },
+  "component_results": {
+    "final_affected": {
+      ".tmp\\lrn-full\\g25a\\affected-final-4.xml": "66e4482d481d4aa041af990deee8b64814d142a35383e9e5fb9ddb9081bb60e2"
+    },
+    "windows": {
+      ".tmp\\lrn-full\\g25a\\visual04\\RESULT.json": "ad8dfc03d86146c101e41a8d78a1ad95dc1d0c155a16e81ae7e7620e5d38d5d8"
+    },
+    "retained_failed_or_superseded": [
+      "reading-1:21 passed/4 missing required generated form-field failures;fixture corrected",
+      "refusal-before:three stale-Copy/unexpected optional-failure regressions reproduced and fixed",
+      "visual01:immediate saved-status capture empty;stock footer refresh and visible summary assertion added",
+      "visible-status-before:wrong notice-field assertion;owned generated-only run interrupted safely,no XML completion",
+      "visual02/affected-final:pass before destination-lock refinement;superseded by final identities",
+      "affected-final-2:104 passed/one generated checkbox click missed indicator;keyboard route corrected",
+      "affected-final-3/visual03:105 passed and12 Windows cases before UTF-8 repair/final warning summary;superseded"
+    ]
+  },
+  "self_review": "Archive class unchanged;canonical core writer unchanged;stock worker/lifetime/footer reused. All41 prior topic objects equal. BUG-323 in-scope fixed;generated destination disabled-state retained. Optional failures never erase acknowledged report. Final UTF-8/whitespace and HEAD-based document hunks reviewed;unrelated generation whitespace removed. Existing41 topic objects and journey objects preserved;one additive context/topic/journey.",
+  "limitations": "Intermediate unpublished source checkpoint only;no deploy/export/push/CI or app-version bump. Known Pack source/private-completeness gates,G16 ownership and H/native/package/human remain. No actual inbox/clipboard/log/screenshot/user reports,Local Only,retained fixtures,C3A/probe/Root/Reader trial.",
+  "validation_results": {
+    "documentation": {
+      "exit": 0,
+      "status": "passed",
+      "errors": []
+    },
+    "journey": {
+      "exit": 0,
+      "status": "passed",
+      "errors": []
+    },
+    "review": {
+      "exit": 1,
+      "status": "failed",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ]
+    },
+    "map": {
+      "global_errors": 680,
+      "baseline_errors": 680,
+      "identical": true,
+      "owned_targets": "valid;semantic owner reviewed",
+      "allowlisted_new_test": "tests/test_learning_feedback_report_ui.py"
+    },
+    "tested_source_pins": "unchanged",
+    "private_completeness": "not invoked;source closure/native/Local Only authority gates retained",
+    "backlog": {
+      "baseline_errors": [
+        "BUG-317 has unknown status 'Fixed — verified for Reader 0.3.1 fresh Manager installation'"
+      ],
+      "current_errors": [
+        "BUG-317 has unknown status 'Fixed — verified for Reader 0.3.1 fresh Manager installation'"
+      ],
+      "identical": true,
+      "BUG-323": "valid resolved source entry"
+    },
+    "roadmap_final": "passed",
+    "backlog_documentation": "passed"
+  },
+  "selection_record": {
+    "selected": "LRN-01G25A from completed G25 frozen child;source-independent of C3A/G16",
+    "ownership": "Owned paths clean at entry;other dirty source excluded;single coordinator",
+    "next": "Separate Archive child Plan against current source,without implementation here",
+    "C3A": "blocked;retained fixtures untouched,no probes/trials/planning churn",
+    "update": "26.1027.30824 build22943 up_to_date"
+  }
+}

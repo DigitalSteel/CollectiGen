@@ -1,0 +1,145 @@
+{
+  "owner": "AI-05E1",
+  "bug": "BUG-336",
+  "boundary": "Frozen source fix/evaluation complete;actual Organizer/private consumer/package gates remain open",
+  "evidence_pins": {
+    ".tmp/ai05e1-fix-20261105/plan.json": "9f3e9c2cd304ec60a4f473bec32036c4732688c5753b2a6f935195ea399e2a73",
+    ".tmp/ai05e1-fix-20261105/validation.json": "670a484fa261c108fd10c7b16209162adcb1db2800b37b8915e78f2e929cd6e5",
+    ".tmp/ai05e1-fix-20261105/public-push.json": "46a4b85eeeff41f6b6ae84055e5f19cebc6dd69cf104e4212f49fdbac1836c63",
+    ".tmp/ai05e1-fix-20261105/ci-readback.json": "5f5dbca72d5c34b0bf463e17ad00ea287fbc5c2bc27e38c2fb47f755fcd3ecfb",
+    ".tmp/ai05e1-fix-20261105/focused.xml": "1c0a8ccf6c2e03769f29e5b1c0989d21f9987dd334d1c20ae73db359e9fbcb79",
+    ".tmp/ai05e1-fix-20261105/pytest.ini": "578fc1cd12d8d642df8eff41d71d5119626e9f88f21fafadba6b1092ac840a93",
+    ".tmp/ai05e1-fix-20261105/source-recovery-before.py": "241306abde2f1e67a96970182d621a01c378759200e836d50a0592ac5f546bf8",
+    ".tmp/ai05e1-fix-20261105/source-recovery-after.py": "6f715861f1828bbc001b9a53d3f32c7d1e28aef7726a2163b2875bf97fb4a371",
+    ".tmp/ai05e1-fix-20261105/source-addition.bin": "0f2ebe2aae1366dca865500a1f762b7f100efc70daf29ac2d9566706169f8ee4",
+    ".tmp/ai05e1-fix-20261105/planner-source.json": "feda6752ce973fa55eb154485f14bc41f3d46455698428d60b9c1b1351180089",
+    "docs/LM_STUDIO_CONSUMER_PLAN.md": "a533127ee3dc96757e3373d7ce9bb1f2622a87b8fe31dcb100cf90d41eff2fd9",
+    "docs/patches/AI-05E-consumer-plan.json": "b5a186d11f5757388a00d5c815e02aac212b4ebf09708dfea7f277dff390ffd1",
+    ".tmp/ai05e1-fix-20261105/public-source/core/settings.py": "6f715861f1828bbc001b9a53d3f32c7d1e28aef7726a2163b2875bf97fb4a371",
+    ".tmp/ai05e1-fix-20261105/public-source/tests/test_lmstudio_settings_preservation.py": "78f788084bdf33ae32efcdcb12dd3964814349852086c066fb5e9e498bc32955",
+    ".tmp/ai05e1-fix-20261105/public-source/public-source.json": "154ca570cc77fe17c6421a54ae644712dcefcbdf421a1558be6463a3dbe2833a",
+    ".tmp/ai05e1-fix-20261105/public-source/SOURCE_DELIVERY_SUPPLEMENT.md": "ecee0c97f1484501eb17d5fd0379f14c18a1e2b38557a5dc3678783d2e1846a2",
+    ".tmp/ai05e1-fix-20261105/public-source/core/lmstudio_connection_settings.py": "f5418af8fe97e478291a6067c993b5e961b0c6bf2dd6547c667d5f1f9befc4b6",
+    ".tmp/ai05e1-fix-20261105/public-source/core/backend_connection_settings.py": "de7b95d35e4f7f79ea073ac0f6c9eeea8db471746a6e2b6b31d44c879b38b31b",
+    ".tmp/ai05e1-fix-20261105/public-source/core/lmstudio_transport.py": "d43bb2195d528c211ea96943b859ca27022f329aabf6c08724c03bbec708dd3e",
+    ".tmp/ai05e1-fix-20261105/public-source/core/lmstudio_discovery.py": "f65940a574daa6d3abad7cd185bd1532700d9a61e269d08db35d7ee5d26c00e0",
+    ".tmp/ai05e1-fix-20261105/public-source/core/training_source_io.py": "4ba0433a7fe3dd1faa146fd16d5ccebbeb53c8d1ce864193a4dc2b24fbe5dfed",
+    ".tmp/ai05e1-fix-20261105/public-source/core/history_configuration.py": "39df65d52352aa871a5389220117ef6c066c46bee114d5d124420bbe0b5396b2"
+  },
+  "source_validation": {
+    "owner": "AI-05E1",
+    "baseline": "75b76baaa9aa9b8a277c892d7a856df82503ed25",
+    "owned_paths": [
+      "core/settings.py",
+      "tests/test_lmstudio_settings_preservation.py",
+      "public-source.json",
+      "SOURCE_DELIVERY_SUPPLEMENT.md"
+    ],
+    "pins": {
+      "core/settings.py": "6f715861f1828bbc001b9a53d3f32c7d1e28aef7726a2163b2875bf97fb4a371",
+      "tests/test_lmstudio_settings_preservation.py": "78f788084bdf33ae32efcdcb12dd3964814349852086c066fb5e9e498bc32955",
+      "public-source.json": "154ca570cc77fe17c6421a54ae644712dcefcbdf421a1558be6463a3dbe2833a",
+      "SOURCE_DELIVERY_SUPPLEMENT.md": "ecee0c97f1484501eb17d5fd0379f14c18a1e2b38557a5dc3678783d2e1846a2"
+    },
+    "reuse": {
+      "core/lmstudio_connection_settings.py": "f5418af8fe97e478291a6067c993b5e961b0c6bf2dd6547c667d5f1f9befc4b6",
+      "core/backend_connection_settings.py": "de7b95d35e4f7f79ea073ac0f6c9eeea8db471746a6e2b6b31d44c879b38b31b",
+      "core/lmstudio_transport.py": "d43bb2195d528c211ea96943b859ca27022f329aabf6c08724c03bbec708dd3e",
+      "core/lmstudio_discovery.py": "f65940a574daa6d3abad7cd185bd1532700d9a61e269d08db35d7ee5d26c00e0",
+      "core/training_source_io.py": "4ba0433a7fe3dd1faa146fd16d5ccebbeb53c8d1ce864193a4dc2b24fbe5dfed",
+      "core/history_configuration.py": "39df65d52352aa871a5389220117ef6c066c46bee114d5d124420bbe0b5396b2"
+    },
+    "tests": {
+      "distinct_passed": 13,
+      "receipt": "focused.xml",
+      "receipt_sha256": "1c0a8ccf6c2e03769f29e5b1c0989d21f9987dd334d1c20ae73db359e9fbcb79",
+      "scope": "Explicit isolated synthetic settings/history targets;actual canonical ordinary save and separate preference service;no real profile/server/secret/native UI access"
+    },
+    "source_recovery": {
+      "before_sha256": "241306abde2f1e67a96970182d621a01c378759200e836d50a0592ac5f546bf8",
+      "after_sha256": "6f715861f1828bbc001b9a53d3f32c7d1e28aef7726a2163b2875bf97fb4a371",
+      "exact_inverse": true,
+      "not_installed_rollback": true
+    },
+    "self_review": [
+      "Five-line current-target extension preservation alongside existing Ollama rule;present JSON value copied without interpretation,absent key removes stale extra. No generic merge or private settings adoption.",
+      "13 distinct source cases: fresh control,stale create/Forget/change,unknown/future/null/list/string preservation,absent state,explicit recovery replacement,late target refusal with retained prior/prepared evidence and original readback restore. Existing D1 46 and writer15 campaigns retained,not repeated.",
+      "Exact byte inverse proves all other writer/serializer/lock/history/currentness/readback/rollback code unchanged. Six dependency files exact. Four-path public inventory/count/privacy and append-only notes verified.",
+      "Source-only fix;BUG336 remains awaiting actual consumer/package verification. Original Setup/UI/provider/socket/auth/JIT/inference/native/recovery/novice gates remain open. Published0.4.23 unchanged;no version/build/release or README asset claim."
+    ],
+    "app_update": {
+      "status": "up_to_date",
+      "installedVersion": "26.1029.61003",
+      "installedBuildVersion": "24614"
+    },
+    "selection": "Codex current26.1029.61003/build24614;other inspected chats idle. New reproducible BUG336 precedes actual AI05 consumer. Existing SUITE08C/10B producer/actor,FLOW/C3A/native/private-source holds unchanged and item-specific.",
+    "product_fit": "Preserve explicit local-server/model preferences through ordinary Organizer saves using the original lock/history/recovery,without enabling AI or controlling external resources.",
+    "next_action": "Freeze the bounded inert preference panel against actual clean Organizer Setup ownership;keep actual refresh/provider/socket/auth/JIT/inference/native/package gates separate. No new probe/Root/Reader trial or private managed-source adoption.",
+    "planner_review": {
+      "source_plan": "planner-source.json",
+      "suites": [
+        "core-smoke",
+        "settings-startup",
+        "setup-ai"
+      ],
+      "test_modules": 61,
+      "full_at_checkpoint": true,
+      "unknown_paths": [],
+      "visual_scopes": [],
+      "routing_decision": "Broad root classification includes dirty/unconnected application boundaries. Exact public-source byte inverse and six immutable dependencies justify 13 focused synthetic canonical-writer regressions for this frozen source-only fix. Actual app/native/package gates remain open;this is not full-checkpoint coverage."
+    }
+  },
+  "public_push": {
+    "commit": "a0c2272aecc369d7108ab345778f2cf7371fb85d",
+    "branch": "codex/lmstudio-preference-preservation",
+    "parent": "75b76baaa9aa9b8a277c892d7a856df82503ed25",
+    "remote": "https://github.com/DigitalSteel/CollectiGen.git",
+    "clean": true,
+    "private_history_pushed": false,
+    "source_only": true
+  },
+  "github_readback": {
+    "commit": "a0c2272aecc369d7108ab345778f2cf7371fb85d",
+    "parent": [
+      "75b76baaa9aa9b8a277c892d7a856df82503ed25"
+    ],
+    "files": [
+      {
+        "path": "SOURCE_DELIVERY_SUPPLEMENT.md",
+        "blob": "16c3fb6dc20ef773595b624f592a35ff5b8e5d83"
+      },
+      {
+        "path": "core/settings.py",
+        "blob": "797adff6ac974bf61d971a3e4accebdfbcca5b8a"
+      },
+      {
+        "path": "public-source.json",
+        "blob": "ba176996ac1b7589d633d9843e3839db75a4fc30"
+      },
+      {
+        "path": "tests/test_lmstudio_settings_preservation.py",
+        "blob": "5400187d67ffd750bc0beeb760eff67f3ac0d372"
+      }
+    ],
+    "actions": {
+      "total_count": 0
+    },
+    "statuses": []
+  },
+  "observations": [
+    "Five-line current-file LM preference preservation rule added beside existing Ollama rule. Ordinary saves copy entire current JSON value or remove stale absent key;no interpretation/generic merge. Explicit preference Save/Forget and recovery replacement retain authority.",
+    "13 distinct synthetic actual-source cases pass,including two prior retained counterexamples,changed selection,fresh/absent controls,future/unknown/null/list/string values,explicit recovery replacement,late refusal with retained evidence and current-preference readback restore.",
+    "Exact byte inverse to public75b76baa and retained pre/post source recovery proof;not installed rollback. Six reused service/path/history sources unchanged. Four-path allowlisted inventory/privacy/append-only notes pass. Broad planner61modules/full checkpoint retained with bounded source-only reasoning;no full-checkpoint claim.",
+    "Clean public a0c2272a is exact four-file child of75b76baa on codex/lmstudio-preference-preservation;intended remote/ref and GitHub parent/blobs match. No Actions runs/statuses reported;not CI pass.",
+    "BUG336 fixed at source,awaiting actual consumer/package verification. Private managed settings,real settings/profile/server/credentials,UI/provider activation,inference,JIT/hardware/native/Root/Reader/C3A/probe remain untouched. No new module/updater/version/build/deployment/release or README asset claim;published0.4.23 unchanged."
+  ],
+  "product_fit": "Preserve explicit local-server/model preferences through ordinary Organizer saves using the original lock/history/recovery,without enabling AI or controlling external resources.",
+  "selection": "Codex current26.1029.61003/build24614;other inspected chats idle. New reproducible BUG336 precedes actual AI05 consumer. Existing SUITE08C/10B producer/actor,FLOW/C3A/native/private-source holds unchanged and item-specific.",
+  "app_update": {
+    "status": "up_to_date",
+    "installedVersion": "26.1029.61003",
+    "installedBuildVersion": "24614"
+  },
+  "next_action": "Freeze the bounded inert preference panel against actual clean Organizer Setup ownership;keep actual refresh/provider/socket/auth/JIT/inference/native/package gates separate. No new probe/Root/Reader trial or private managed-source adoption.",
+  "validation": "Four owned Markdown audits,exact grouped HEAD/working inverses,exact completed-child removal and scoped BUG336 status/source receipt update,unchanged unrelated JSON/criteria and retained source/artifact pins pass. 13 focused source cases and exact GitHub readback separately retained;CI absent and actual UI/native/package acceptance open."
+}

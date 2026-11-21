@@ -1,0 +1,34 @@
+{
+  "owner": "QAHAR-02",
+  "base_commit": "6f096f3e7ed68b1bbded71e6c4e70480fb89f489",
+  "input_pins": {
+    "core/generation_execution.py": "a77dc0dc52465421cfa574436cfdb7ab9931e97372d70e8e85a84b129cfc7b51",
+    "tests/test_generation_execution.py": "b81c1e8d4fdd79762df1643e843ee1cb82cd6683d5291bc7111eb7c2e0465f70",
+    "tools/suite-harness.json": "9ece17feb8a6f695dba277b44482d58b9e66d43b60332dd5d4978b282fba2003"
+  },
+  "selection": "Codex 25241 current. LRN-01 retains ownership. QA-03E awaits an admitted public maintainer cohort. SUITE-10B lacks immutable source and actor/grant admission. Krea delivery lacks a shipped Training host. C3A remains held.",
+  "candidate": "One local SwarmUI text-to-image job using an explicitly admitted existing SDXL model, synthetic text, fixed seed, one output, no image input, and an owned scratch destination. Exact endpoint, build, model hash, sampler, scheduler and supported size must be bound at admission.",
+  "reuse": "Use SwarmLocalAdapter.prepare and GenerationExecutionService.submit with explicit confirmation. Reuse canonical output verification, lineage and GenerationExecutionService.recover. Retain manual export if the candidate cannot be admitted.",
+  "admission": "Require explicit permission to submit the generated prompt to the named local endpoint, plus exact model/build/resource, no live-data input, owned output and reviewed cancellation/drain behavior. No live endpoint, models, prompt, acquisition or server access was used here.",
+  "acceptance": "Pin the reviewed request and one exact output identity. Verify durable completion and lineage readback before any import. In separate bounded cases prove pre-submit cancellation sends no request, ambiguous disconnect holds without replay and original owner drains. Preserve failures and leave quality unmeasured.",
+  "preparation_checkpoint": {
+    "status": "prepared for later qualification at user direction; skip live testing",
+    "request": "Create one fresh source-free neutral plan with synthetic text, fixed seed, one output and an owned scratch destination. Preserve the plan digest and review the adapter payload and loss before submission.",
+    "sequence": [
+      "On a later authorized run, pin the local endpoint, Swarm build, exact installed SDXL checkpoint and digest, sampler, scheduler and resolution.",
+      "Use the existing SwarmLocalAdapter prepare path and GenerationExecutionService. Persist the reviewed plan and exact payload identity before the one explicitly confirmed submit.",
+      "Reopen the durable result, verify output identity and lineage before import, and drain the original owner. Keep an ambiguous result held without replay."
+    ],
+    "retained_offline_evidence": "SUITE-INSTALL-AND-PARITY-PRIORITIES.json parity_baseline.generate.export_to_simulated_execution",
+    "open": "No endpoint or model was selected for live execution. No live submission or qualification was performed. No shipped runtime claim.",
+    "neutral_request": {
+      "path": "docs/patches/QAHAR-02-synthetic-neutral-request.json",
+      "sha256": "49b8e8afe4a21bde9400d644b51c78977b833b4103e3d1fab4379280d77e1e58",
+      "plan_digest": "1545062a30decc32bef582b6f37cab59075cd2802933dfef032075393a9649b9",
+      "seed": 42123,
+      "shape": "1024 by 1024 draft intent; bind supported size at admission"
+    }
+  },
+  "next_action": "Admit one exact local SwarmUI connection and model with explicit generated-job authority before implementing or running the recipe. Continue other eligible work while held.",
+  "delivery": "Existing generation harness qualification. No standalone component, source behavior, binary or release change."
+}

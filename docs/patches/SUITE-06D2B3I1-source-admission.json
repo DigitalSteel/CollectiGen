@@ -1,0 +1,62 @@
+{
+  "source": {
+    "parent": "b8849acc22ef4ceb310e3505cf6cb464c78aa701",
+    "source_count": 1021,
+    "inventory_sha256": "6b4a2ea5b9383c3b7ec927c571ba6053e07997a4fda1b6351edd39e7de03fae9",
+    "changed_export_paths": [
+      "docs/COMPONENT_INSTALLED_REFERENCES.md",
+      "suite_core/discovery/component_staging.py",
+      "suite_core/tests/test_component_staging.py",
+      "tools/component-source-manifest.json"
+    ],
+    "full_inventory_verified": true,
+    "recovery": "scoped source revert and exact parent/preimages; no user Data restore",
+    "no_profile_installer_native_actual_network_or_key_activation": true,
+    "schema2_artifact_acquire": "unconditionally held before metadata refresh/cache/artifact activity"
+  },
+  "focused_exported_cases": 383,
+  "pure_new_cases": 51,
+  "executing_origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b3i1-20261026-1717\\public-export\\suite_core\\discovery\\component_staging.py",
+  "executing_sha256": "403889de8108bcf2ec16c846d0945a2c42ff1204452b5b4b3fba8d36b00cfc77",
+  "existing_runtime_functions_byte_unchanged": true,
+  "frozen_subset_stale_pins": [
+    "core/component_acquisition.py",
+    "core/component_release_identity.py",
+    "core/component_release_transport.py",
+    "release_contract.py",
+    "suite_core/discovery/component_release_signature.py",
+    "suite_core/discovery/component_staging.py",
+    "suite_core/discovery/github_component_releases.py"
+  ],
+  "no_native_or_visual_claim": true,
+  "failed_evidence": [
+    "source-focused.xml: fixture guard interfered with pytest reporting; legacy signed fixture floor corrected",
+    "source-focused-r2.xml: 382 passed, one Windows sandbox hardlink permission failure",
+    "failed-export-concurrent-test: test started before export completion; privacy scan correctly refused generated logs; 383 cases there do not qualify accepted export"
+  ],
+  "overlap": "All earlier runs overlap final383; never summed",
+  "self_review": "Pure canonical identity helpers reuse existing version/path/verified DTO; exact types/fields/digests bind references; existing staging functions byte-unchanged, no production consumer added; DTO does not grant provenance or ownership; schema2 acquire guard unchanged.",
+  "commit": "618243148842f38943882de2c162b4ff942091e0",
+  "branch": "codex/installed-reference-rules-20261026",
+  "pushed_sha_verified": true,
+  "reverse_source_patch_check": true,
+  "public_diff_sha256": "3cebb71b87a8f845aadd714160ef31e3348c51d1d74fb28df203bbff4837edb7",
+  "ci": {
+    "commit": "618243148842f38943882de2c162b4ff942091e0",
+    "status": {
+      "state": "pending",
+      "total_count": 0,
+      "statuses": []
+    },
+    "checks": {
+      "total_count": 0,
+      "runs": []
+    },
+    "actions": {
+      "total_count": 0,
+      "runs": []
+    },
+    "interpretation": "No configured check/status/action entries is no CI execution, not a CI pass."
+  },
+  "private_sources": "unchanged; implementation isolated in reviewed public source"
+}

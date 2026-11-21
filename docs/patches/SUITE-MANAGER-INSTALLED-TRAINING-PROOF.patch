@@ -1,0 +1,36 @@
+--- a/suite_core/discovery/manager_runtime_detached_admission.py
++++ b/suite_core/discovery/manager_runtime_detached_admission.py
+@@ -210,7 +210,22 @@
+     return result
+ 
+ 
+-def admit_detached(archive, *, inventory_profile, detached_inventory_bytes,
++def admit_detached(archive, *, current_version, **evidence):
++    """Admit a signed update only if it upgrades the installed version."""
++    require(type(current_version) is str and current_version, "installed_version_required")
++    return _admit_detached(archive, current_version=current_version, **evidence)
++
++
++def admit_installed_detached(archive, *, installed_executable_sha256, **evidence):
++    """Reverify an installed release for worker binding, without update authority."""
++    plan = _admit_detached(archive, current_version=None, **evidence)
++    rows = manager_inventory_json(evidence["detached_inventory_bytes"])["files"]
++    installed = next(row for row in rows if row["path"] == PAYLOAD_ENTRY)
++    require(installed["sha256"] == installed_executable_sha256, "installed_manager_image_changed")
++    return plan
++
++
++def _admit_detached(archive, *, inventory_profile, detached_inventory_bytes,
+                    manifest_bytes, signature_bytes, trust_bytes,
+                    expected_trust_sha256, expected_inventory_sha256,
+                    expected_version, expected_channel, current_version,
+@@ -226,7 +241,8 @@
+         expected_architecture=expected_architecture)
+     release = verify_release_manifest(manifest_bytes, signature_bytes,
+         _json(trust_bytes, "trust"), expected_channel=expected_channel)
+-    ensure_supported_upgrade(current_version, release)
++    if current_version is not None:
++        ensure_supported_upgrade(current_version, release)
+     manager_inventory_json(detached_inventory_bytes)  # strict bounded JSON
+     require(sha256(detached_inventory_bytes).hexdigest() == expected_inventory_sha256
+             == verified.artifact.portable_manifest_sha256, "detached_inventory_pin")

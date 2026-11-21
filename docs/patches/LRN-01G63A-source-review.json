@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "journey_id": "model-workflow-guidance-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/model_workflow_guidance_dialog.py": "0e8cdc42c5417cf8608767868e00f143241a8e78bf324529f9789c42f7061e29",
+    "qt_app/help_content.py": "cd3e86e6bb81b53a7f8cbf5aa165faf5202f5e10968e6f63983c94390d90dcff",
+    "qt_app/learning_help_search.py": "6a15e351ed73a68eaf88ad7d30c8e9d2b58621e005e21662b05e99aaec2b46dc",
+    "resources/learning/bundled_topics.json": "e23ac071963564e1a4274e91f1c6828b611354d1c08e165c5355c467ef310917",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "e80174af3ca2eaf956d227cda803210bc9e3b31433b0a7b4365eb4a9c55e0a14",
+    "tests/test_learning_model_guidance_ui.py": "71fd05a452716df9f9023d47894c54f94d7bf91eb87d80bb62e05c35c49e03db",
+    "core/model_workflow_guidance.py": "001b8490a34ee350714bc75e186a4baaee3e2ba7505b1a045a06678f8ecc2218",
+    "tests/test_model_workflow_guidance_ui.py": "e86b99a96a06dade833797f4bb7e4c60957eacac8ab3b14db106309d50df59ac",
+    "core/training_configuration.py": "4c12f1d2c7deddaea80d853693f3fb9c416c3ef768467bcf0e01404e78defa05",
+    "core/training_presets.py": "13cff5453801fb271fda008a87daab13b6e4275dfa72768db2b79c3128c49d8f",
+    "qt_app/model_companion_workflow.py": "ade8113ecdc4c77fa96b92557629c10c68da5ee8b181a9376a53217c317b5524",
+    "qt_app/model_companion_readiness_dialog.py": "87dd41ca7fdf6822a243b99e1f454e871ac0e4f7949a830d125e983ba7867ed5",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "tests/test_learning_ingest_import_review_ui.py": "675396ec8f4598fc2725e8686858aeb88f16aa46f80c4f23aea32b994990b8de",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "data/model_workflow_baseline.json": "751df980a86705b89cabfda5d3f6c92f1b21ef4c36de3a1cb67722b0fc3fb683",
+    ".tmp/lrn-full/g63/capture.py": "f627cf0ba82e7ef14f2bcdeabddc7d3e95d7aacf594e9c5897a785fdef42da9f"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "planning-modes-and-return",
+      "capture_pins": {
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-generation/01_guided_recommendation.png": "bf9dc144c31d8029320fe9cc4efc419eebf49272c0bcb2194becd0c3297219ff",
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-generation/02_customization_retained.png": "5747ba88a342992c156ce188bbaed633d04c165230149b6a391877f57d446f16",
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/01_owner_preview.png": "55a343cb4a2b2d150d6e5016498ce8d8690b7af582aa21af304c3a56a98f13f8",
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/05_exact_plan_return.png": "3305578bed623c384685215bfc449ff55d35f05ca7375334ff263bd202124226",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-generation/01_guided_recommendation.png": "c34cab326813c28136284ee5f9ce030dcac0d15bf5c36d009077e46fa2b7846e",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-generation/02_customization_retained.png": "b04e68717eead5a81b0d38265d90be5023646bcb11a6850fa7edf3670f3d5704",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/01_owner_preview.png": "ada30cbef6ad7f2a322ddc3ebf8be46daba1656c180053fc8847cfa1e932447b",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/05_exact_plan_return.png": "10c66cc290538a3adc1d42e121b133e7a7d2f95fcd55e8eeae6a64ddd49741e3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes",
+      "answers": {
+        "purpose": "Review evidence-backed settings for the exact model and goal before explicit handoff.",
+        "terms": "Catalog awareness,adapter availability,machine fit,file verification and output quality remain separate claims.",
+        "next_action": "Read current evidence and reasons,finish reading work,then deliberately build/restore or use the reviewed settings.",
+        "consequences": "Settings handoff only;no knowledge update,reconciliation,model preparation,measurement or execution performed.",
+        "progress": "No new slow implementation. Shared reading/note/search workers unchanged;actual knowledge/companion operations remain excluded.",
+        "completion": "Reading/child refusal leaves accepted settings/profile empty. After settled deliberate retry,the selected configuration is retained;Library note and exact draft return separately verified.",
+        "recovery": "No reading replay. Pending knowledge-file state stays exact while held. Six-file disposable source-copy recovery only.",
+        "primary_action": "Build/Review Recommendation,then use the reviewed settings;Cancel stays separate.",
+        "action_placement": "One secondary stock Help at introduction;existing task/resource/tab/expert/footer layout unchanged.",
+        "action_label_outcome": "Use returns settings rather than running or preparing;knowledge-file preview/apply/recovery stay separate.",
+        "action_reason": "Current dated evidence,exact target/adapter/resource authority and explicit review precede acceptance.",
+        "secondary_distinction": "Reading note does not save model bindings,knowledge updates,training profiles or Generate requests.",
+        "keyboard_scaling": "F1,Find,full guide scroll extents and visible Library/Return;Windows1920x1080logical,DPR2,SegoeUI10,both themes. Full font/accessibility/novice acceptance open.",
+        "visual_clutter": "Secondary Help fits. Short shared reader,large training resource region and simultaneous filled Build/Use actions retain H/UI-06 findings."
+      },
+      "first_run_semantics": "Named source dialog with supplied canonical synthetic machine/registry/adapter metadata and read-only shipped baseline. Isolated Library,not actual application parents or execution qualification.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual parents,novice/layout/editorial,native/package/private and data recovery incomplete."
+      ]
+    },
+    {
+      "name": "full-help-and-reader",
+      "capture_pins": {
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/02_help_00.png": "76cddc996f378b3bb0dbba4237e528193e2f18ff7cf05442affe46c3ff969e59",
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/02_help_01.png": "6f5fab41341c5af3e44039c57e6efdc69f870461b182c5bdfeddd4300cd71f19",
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/02_help_02.png": "847644fe631f6bd27863c5638cf93a65c418dcea40b1106df3034f84a27222ce",
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/02_help_03.png": "e5e361a981eedcfd18204ab83dc101a397a7d4e80c9be49ee819cfc1a7c11d65",
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/02_help_04.png": "7ce3372f300f64d46971f7e79d4ba71f62cd520e3ba1fc7ad10f616799a353d2",
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/03_reader_00.png": "d9a337eae6c2742bfff8e6e7247dd05cf83f88edb69fa49e916feab68daf1e47",
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/03_reader_01.png": "6c0afa0e53042949cb1364a4894570d9e17a0f22898130cce88b5184b1164df1",
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/03_reader_02.png": "d632dde63b69e1cd2c453386cdbe940a3cfc9bd3522a81c86bdd1949ce8870e4",
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/03_reader_03.png": "ab009dfa72ff60f149fcef701e3eeb26b3a15ee5c2e5826e061a3950996410d8",
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/03_reader_04.png": "7d7edd08f70acf4b5c234ddc3720708cc452cd908e272edb04d7c0b5d989b2bd",
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/03_reader_05.png": "ab076d642e0cf0b00daf6d4d65866f4fdd0afdc61590c0e853a628f28783e1d0",
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/03_reader_06.png": "ae242a9fe242821be3e2d558074233db5adccfac86ffd22d60ce388dff006fa2",
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/03_reader_07.png": "f69aadb889ec85bdd4155fd571d8b03c3d1a6689135ee863de3fc40a95f46e3a",
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/03_reader_08.png": "ec257d2d978449d7e54c8658fdbba9cb4c618b4b587220dd34e968abe41b3b9e",
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/03_reader_09.png": "73e3832d6e93d4d19490698bfead7a19ed1a7dd92a5785f821d68739732676a6",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/02_help_00.png": "57b3f38a4360175ec94830e78bb2c35b8f8ce32b3df7995062b8027a8164fa94",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/02_help_01.png": "2402dd509c657da947c11f33e01e7b0dfe2a4677f50a566a2a25a0eb444366db",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/02_help_02.png": "d6550e3faf77b906eed5b196741d534000acd339b1abfa6d2767e2fb3429354c",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/02_help_03.png": "c90c337c5f7e3131fabc9b1b1930fa6ae8f410e9377f8e6df386b9e1b70e7ce3",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/02_help_04.png": "eeddf52b5266a8d36c730259bceefc389d2b183f03934a62ec38d521c12c8c26",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/03_reader_00.png": "a5c47180c67ac0b0ee2ce8ceddb87a8a5c4574a1f100b3d7a0ab7f0492a8cefb",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/03_reader_01.png": "5116a7aeee04e4c801912a63cd6fb19e89839cbd3b35e612b1297fa37808e642",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/03_reader_02.png": "aceac1ed0b2903530ff2dadf1785d33d16edbafa086536a910a3c4bc744272a7",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/03_reader_03.png": "ab9408d626282de2e480133aa079abbde945c8a0c59af954146f04c020f7d7f3",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/03_reader_04.png": "376e52028942671ace95013c9d13620d7d41848934e8d3b2c615070a937d69f8",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/03_reader_05.png": "e454dc2f7745fe5da3bf99d9e21bf548445f39bbb9569df65ae1333b38532ec0",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/03_reader_06.png": "934681c0a848e85ab8e8536829762d7a8a5c12f17b2b7a5eac9ab018454dd615",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/03_reader_07.png": "69647f297d7c58d8b08ae2caae95da1a44f86eb8d04afb3906a2f13246987041",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/03_reader_08.png": "a96a855f8f27f52404b949ee62f19d6a105d79b024a7915a6345c72ebf192ed5",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/03_reader_09.png": "c65155ce2ce9b847bbe35263a2cadad7f24cd025fd4d198d686b1e9ea0a0dc53"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes",
+      "answers": {
+        "purpose": "Review evidence-backed settings for the exact model and goal before explicit handoff.",
+        "terms": "Catalog awareness,adapter availability,machine fit,file verification and output quality remain separate claims.",
+        "next_action": "Read current evidence and reasons,finish reading work,then deliberately build/restore or use the reviewed settings.",
+        "consequences": "Settings handoff only;no knowledge update,reconciliation,model preparation,measurement or execution performed.",
+        "progress": "No new slow implementation. Shared reading/note/search workers unchanged;actual knowledge/companion operations remain excluded.",
+        "completion": "Reading/child refusal leaves accepted settings/profile empty. After settled deliberate retry,the selected configuration is retained;Library note and exact draft return separately verified.",
+        "recovery": "No reading replay. Pending knowledge-file state stays exact while held. Six-file disposable source-copy recovery only.",
+        "primary_action": "Build/Review Recommendation,then use the reviewed settings;Cancel stays separate.",
+        "action_placement": "One secondary stock Help at introduction;existing task/resource/tab/expert/footer layout unchanged.",
+        "action_label_outcome": "Use returns settings rather than running or preparing;knowledge-file preview/apply/recovery stay separate.",
+        "action_reason": "Current dated evidence,exact target/adapter/resource authority and explicit review precede acceptance.",
+        "secondary_distinction": "Reading note does not save model bindings,knowledge updates,training profiles or Generate requests.",
+        "keyboard_scaling": "F1,Find,full guide scroll extents and visible Library/Return;Windows1920x1080logical,DPR2,SegoeUI10,both themes. Full font/accessibility/novice acceptance open.",
+        "visual_clutter": "Secondary Help fits. Short shared reader,large training resource region and simultaneous filled Build/Use actions retain H/UI-06 findings."
+      },
+      "first_run_semantics": "Named source dialog with supplied canonical synthetic machine/registry/adapter metadata and read-only shipped baseline. Isolated Library,not actual application parents or execution qualification.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual parents,novice/layout/editorial,native/package/private and data recovery incomplete."
+      ]
+    },
+    {
+      "name": "saved-independent-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g63/visual01/captures/dark-model-guidance-training/04_saved_note.png": "1da08d5142a2c72749929bbfd0083b60612e50e74722696370f8f326aa10a65b",
+        ".tmp/lrn-full/g63/visual01/captures/light-model-guidance-training/04_saved_note.png": "5990eecd8e9354894430af8564494dae0a7b6e6bf35493ccefaa900276babdd6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes",
+      "answers": {
+        "purpose": "Review evidence-backed settings for the exact model and goal before explicit handoff.",
+        "terms": "Catalog awareness,adapter availability,machine fit,file verification and output quality remain separate claims.",
+        "next_action": "Read current evidence and reasons,finish reading work,then deliberately build/restore or use the reviewed settings.",
+        "consequences": "Settings handoff only;no knowledge update,reconciliation,model preparation,measurement or execution performed.",
+        "progress": "No new slow implementation. Shared reading/note/search workers unchanged;actual knowledge/companion operations remain excluded.",
+        "completion": "Reading/child refusal leaves accepted settings/profile empty. After settled deliberate retry,the selected configuration is retained;Library note and exact draft return separately verified.",
+        "recovery": "No reading replay. Pending knowledge-file state stays exact while held. Six-file disposable source-copy recovery only.",
+        "primary_action": "Build/Review Recommendation,then use the reviewed settings;Cancel stays separate.",
+        "action_placement": "One secondary stock Help at introduction;existing task/resource/tab/expert/footer layout unchanged.",
+        "action_label_outcome": "Use returns settings rather than running or preparing;knowledge-file preview/apply/recovery stay separate.",
+        "action_reason": "Current dated evidence,exact target/adapter/resource authority and explicit review precede acceptance.",
+        "secondary_distinction": "Reading note does not save model bindings,knowledge updates,training profiles or Generate requests.",
+        "keyboard_scaling": "F1,Find,full guide scroll extents and visible Library/Return;Windows1920x1080logical,DPR2,SegoeUI10,both themes. Full font/accessibility/novice acceptance open.",
+        "visual_clutter": "Secondary Help fits. Short shared reader,large training resource region and simultaneous filled Build/Use actions retain H/UI-06 findings."
+      },
+      "first_run_semantics": "Named source dialog with supplied canonical synthetic machine/registry/adapter metadata and read-only shipped baseline. Isolated Library,not actual application parents or execution qualification.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual parents,novice/layout/editorial,native/package/private and data recovery incomplete."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "One guide/context and synchronous before-intent/completion guards only;no new worker or slow operation implementation. Shared reading/note/search representative evidence reused from unchanged components. Actual knowledge/file/companion operations unexecuted and unqualified.",
+  "untested_states": [
+    "Actual Training/Generate parents and private/shared source composition",
+    "Actual knowledge-file preview/apply/reconcile/recovery,companion verification/drain and model execution or machine measurement",
+    "Native/package/private/data/global recovery and independent novice/editorial/full keyboard/font/layout"
+  ],
+  "retained_files": {
+    ".tmp/lrn-full/g63/baseline-test.py": "354952797013f8f2280ab805949191167cceed91fd101444e215a7bc45c9f229",
+    ".tmp/lrn-full/g63/admission.xml": "7d5878854559d4543c8776091312ddde3febd1619515a10c08a3d746d79c1aa1",
+    ".tmp/lrn-full/g63/admission.log": "78fe18c51226eba46d045543327d648b3708b5f47cd138f1e7c8d86057b6838a",
+    ".tmp/lrn-full/g63/focused-01-test.py": "b9d811d5de079315320004b3314faa63f3787c79732380bd04b5bd0e210e8480",
+    ".tmp/lrn-full/g63/focused-01.xml": "1511ee9fcf1fd196fd06557d5d003697c63c2e1f114a8a649414a559f75f08c4",
+    ".tmp/lrn-full/g63/focused-02.xml": "91505102e9bdb75b772db491cb9ef4f6a93de65e6ba4eaeee349a57d5667ce49",
+    ".tmp/lrn-full/g63/case-ledger.json": "625b3e72f0ded8eb585e58932481758c0649e7e3578ea0a623c29a05ac810f2e",
+    ".tmp/lrn-full/g63/source-proof.json": "8f18f4f86a800221108476a0a05e54639a67466b0061429fb4b56a4b35e7c642",
+    ".tmp/lrn-full/g63/recovery.json": "4143e3dc7d6cbecf497d506544fb6ffc9f75219e5a43adbbcfcb9d255c92e134",
+    ".tmp/lrn-full/g63/visual01/RESULT.json": "c7f53ad535a2750897995fc37034800fcef4890b3f8da285541f5398b2b54b66",
+    ".tmp/lrn-full/g63/visual-review.json": "835878b0ef11d6e62642852761f21586fc979a114893164a460a66bc2b16ba35"
+  },
+  "unique_focused_cases": 27,
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "existing hierarchy/layout limitation",
+      "screen": "Planning first viewport and shared reader",
+      "evidence": "40captures/7sheets reviewed. Large training resource region,short shared reader and simultaneous filled Build/Use buttons;new Help fits.",
+      "disposition": "Keep novice/layout/editorial criteria open;no unrelated layout or execution-readiness changes."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g63/execution.json": "92efabc9fd1fce5b09a664c96727d83c5538b9e8116815ce7343537dd62a2bd0"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source reviewer",
+    "finding": "G63 Plan/G63A source join and result-before-reading fix:27unique passes,4Windows cases/40reviewed captures,6file source-copy recovery.75oldarticles exact;76topics/rev58/69contexts. Full LRN and original entry/knowledge operations/companion/native/package/private/novice/data recovery remain open.",
+    "report_pins": {
+      ".tmp/lrn-full/g63/visual01/RESULT.json": "c7f53ad535a2750897995fc37034800fcef4890b3f8da285541f5398b2b54b66",
+      ".tmp/lrn-full/g63/visual-review.json": "835878b0ef11d6e62642852761f21586fc979a114893164a460a66bc2b16ba35"
+    },
+    "reviewed_pins_sha256": "9e5acb5fba1db837afb98a9f1323cba4917ae2f78e5a0f3e8c37b52373c6392a"
+  }
+}

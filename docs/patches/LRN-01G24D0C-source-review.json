@@ -1,0 +1,201 @@
+{
+  "source_pins": {
+    "core/projection_rule_repair.py": "74d233b6a94d958641e6d94d2dae0ce04f5e7f658c0d1e7b6c1cf72b53cfc804",
+    "qt_app/automation_page.py": "c2210176114da50933a77f708d58bb14ae64d45e8b3d746142a9e40c1a929866",
+    "tests/test_projection_rule_repair.py": "7eaf4937abfca82c526076d60dc72f281ce7012b1ddb1e3710488b4f74abd185",
+    "core/operation_journal.py": "03c4869bbd1afb74032bdc9e014a5b2dda9a2f830fa65f425ce6b80d77017088",
+    "core/history_versions.py": "b7096fa8f28707f0be28d1a9b3ca2c6548310217065f917b92ccdb8bc9588eb6",
+    "core/tag_storage_decode.py": "361567bc6f759f43bdfcbacb2a558bfd0856e6364b9e62420754aac4ba5d0e2f",
+    "core/automation_repository.py": "dd3e0beb0d7c800dd2e36f33696f19f1ab67753a55705a2a4ee736a155ff6a3a",
+    "core/automation_rules.py": "07c1cb9cf1d8f92b75ba158de31cca584b3fad638ac77d8350c15413bfbcc67b",
+    "core/tag_database.py": "5873f6f97bdd015575f5ff973cd222914a10a83f89c9135ff35ea6938a3528bc",
+    "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2",
+    "core/modifier_composition.py": "9498b5bb45d16e5f11e5d128ccd3720ca9de37ba998aa580fa647681c3b7ad2b",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "tools/qt_test_support.py": "fb75f6e78660356dfec06750fb30cbea44020c97b0988b58b850456669ee9b14",
+    ".tmp\\lrn-full\\repair-g24d0c\\capture.py": "1399cffe51b10ef7fcfac733ec4f561198f7780466aae956d2e00baf9f3623ee",
+    ".tmp\\lrn-full\\repair-g24d0c\\inspect_details03.py": "869a3ae357f221d1926f5a6b608cf52f7515e474ed67a2082f624d54aaf615aa"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G24D0C-integration.patch": "dfaf31c63a9dd9b2d342e359a5a98b19ec41be2a55230bcfdd41436d73d46c5e"
+  },
+  "schema_version": 1,
+  "journey_id": "recover-interrupted-projection-rules",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "recovery-route",
+      "capture_pins": {
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\dark-repair-cancel\\01_pending_entry.png": "ab717c97ced880dcb7ccd49247c8a02bc3586e15ce638b984e71c0ed9d1b7fb4",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\dark-repair-cancel\\02_confirmation.png": "55335a5ba33abdd971f25feb5db0da35d35d0caa65936b7bb995fdd39a72f05a",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\dark-repair-delay_close\\03_responsive_delayed_phase.png": "b77d4c9a2ee869cdea9aacc17a801d9c1161a2f082c9061645ab461438b162d4",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\dark-repair-delay_close\\04_recovered_current_rules.png": "76d376bcf22ae00d9b0dd2509cce29e6b6685b6964edb5ef240358e9d8e1c2fb",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\dark-repair-recover\\01_pending_entry.png": "ab717c97ced880dcb7ccd49247c8a02bc3586e15ce638b984e71c0ed9d1b7fb4",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\dark-repair-recover\\02_confirmation.png": "55335a5ba33abdd971f25feb5db0da35d35d0caa65936b7bb995fdd39a72f05a",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\dark-repair-recover\\04_recovered_current_rules.png": "22e35baaa705aa977671bcc400f5fb170c2324c0ec7d93b59ce4154670d661ea",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\dark-repair-recover\\05_fresh_repair_review.png": "5595fa8a14c603d47a4dd72e02d596776e869182ede5b85badf43b814ebd8465",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\dark-undo-diverged\\04_recovery_held.png": "9c7e290ef2babf3813f92e0af92b97cdd97f1cff1d9abc368c2a5fd1ad9e1295",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\dark-undo-diverged\\05_pending_hold_preserved.png": "9c7e290ef2babf3813f92e0af92b97cdd97f1cff1d9abc368c2a5fd1ad9e1295",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\dark-undo-recover\\04_recovered_current_rules.png": "6fa3f2c7793f6c7bcccfda2b9eda198dc64e30ee8fbed6cae9eaf8769d97849f",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\dark-undo-recover\\05_fresh_repair_review.png": "5595fa8a14c603d47a4dd72e02d596776e869182ede5b85badf43b814ebd8465",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\light-repair-cancel\\01_pending_entry.png": "9a11cb5b3ac54be47ec472a313df53c51a8c98c98a467b138c1952622213042b",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\light-repair-cancel\\02_confirmation.png": "cccd26e2d0eb8e51ed6ab710ed4dec1a70f83da7dd31b3b2fe18564d8fcfa1c2",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\light-repair-delay_close\\03_responsive_delayed_phase.png": "ee74c3517f7fb21439f477cdc7a3a4bba655db0742a13b1f75d42e366cd84eb9",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\light-repair-delay_close\\04_recovered_current_rules.png": "808480504b72c30cc0c4ef56c07e8a6ff4d6458f256fa0feb366ec6318cee777",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\light-repair-recover\\01_pending_entry.png": "9a11cb5b3ac54be47ec472a313df53c51a8c98c98a467b138c1952622213042b",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\light-repair-recover\\02_confirmation.png": "cccd26e2d0eb8e51ed6ab710ed4dec1a70f83da7dd31b3b2fe18564d8fcfa1c2",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\light-repair-recover\\04_recovered_current_rules.png": "1d747b69b5a40447b6fb752089aa9cbaa98bcd22e45fa4a79e47269bb0b8f030",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\light-repair-recover\\05_fresh_repair_review.png": "eadba2afbe18011d58fc23ec8c35499116edae0ce8b95e2202dfaa8551323c27",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\light-undo-diverged\\04_recovery_held.png": "17651bda9fab84665b7a0e4f6a5a1214067dc0a31f3741dc13fb6ab26dd531cf",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\light-undo-diverged\\05_pending_hold_preserved.png": "17651bda9fab84665b7a0e4f6a5a1214067dc0a31f3741dc13fb6ab26dd531cf",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\light-undo-recover\\04_recovered_current_rules.png": "27506c2a95bff8f275503b869e6f5a44d9a2b1b475302480fa5ea3d646c0fcee",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual01\\captures\\light-undo-recover\\05_fresh_repair_review.png": "eadba2afbe18011d58fc23ec8c35499116edae0ce8b95e2202dfaa8551323c27",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual03\\captures\\dark-undo-diverged\\06_error_details.png": "b167abebd3b3282484a210d8439296bb4b8f3c305aec78951f19c53d94bb8d8e",
+        ".tmp\\lrn-full\\repair-g24d0c\\visual03\\captures\\light-undo-diverged\\06_error_details.png": "75f7e12faa295803a8ac7d5e0abd4005bcdf99ecca5101fe0bfefb00e67510d1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows Qt,1920x1080 logical screen,DPR2,Segoe UI10,dark/light;actual page/dialog/footer",
+      "answers": {
+        "purpose": "Settle unfinished repair or Undo before new repair work.",
+        "terms": "Before-state rollback and retained backups are plain;fresh repair proof jargon remains D1.",
+        "next_action": "Review Interrupted Rule Recovery,then Yes or No.",
+        "consequences": "Own recorded before state;original operation marked stopped;image facts unchanged.",
+        "progress": "Actual phase,elapsed time and moving unknown-total activity.",
+        "completion": "Read-back files and honest rolled-back status;fresh review/ordinary Undo exercised.",
+        "recovery": "Newer/invalid data held;More Status shows exact reason;acknowledged writes have stale-guarded raw rollback.",
+        "primary_action": "One filled primary recovery action while pending.",
+        "action_placement": "Existing repair panel;confirmation and shared footer fit logical1080p.",
+        "action_label_outcome": "Review precedes explicit confirmation;No leaves files untouched.",
+        "action_reason": "Pending status explains why new repair is held.",
+        "secondary_distinction": "No declines confirmation;More Status discloses detail.",
+        "keyboard_scaling": "Typed filter input responsive in delayed case;full keyboard/accessibility remains untested.",
+        "visual_clutter": "Pending/recovery states clear;fresh proof jargon and blank table retained for D1."
+      },
+      "first_run_semantics": "No earlier repair success implied;pending hold leads to explicit rollback review.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "recovery-route",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Shared phase and Total not yet known,no fake percentage",
+      "phase_scope_before_wait": "Checking interrupted rule records;no changes yet",
+      "elapsed_evidence": "Elapsed1s in retained captures",
+      "activity_evidence": "Moving stock activity segment asserted and captured",
+      "responsiveness": "tests/test_projection_rule_repair.py::test_visible_source_recovery_route",
+      "cancellation": "tests/test_projection_rule_repair.py::test_visible_source_recovery_route",
+      "failure_retry": "tests/test_projection_rule_repair.py::test_visible_source_recovery_route",
+      "completion": "tests/test_projection_rule_repair.py::test_visible_source_recovery_route"
+    }
+  ],
+  "untested_states": [
+    "Full native/enrolled Root/Reader and packaged journey",
+    "Actual process interruption/interprocess/crash consistency",
+    "Real hardlink fixture (Windows access denied)",
+    "Full keyboard/accessibility and independent novice study",
+    "Slow physical storage",
+    "Fresh repair proof guidance and unconditional completed-restore wording under D1"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source review",
+    "finding": "Accept frozen D0C detached/unbound correction only;92 passed,1 skipped,12 Windows Qt component cases and26 directly reviewed captures. Broader journey remains partial.",
+    "report_pins": {
+      ".tmp\\lrn-full\\repair-g24d0c\\source-recovery.json": "d57f6d1de14994544471ed52c282942f21a4edaa25e3d2c35e5073d2fedcd66c"
+    },
+    "reviewed_pins_sha256": "25660f12c03bef33c53d41679234a2133c049f61d0c86388a206f9f62357e5b8"
+  },
+  "execution_pins": {
+    ".tmp\\lrn-full\\repair-g24d0c\\execution.json": "ca7aa9175a4da95c499c2a03683e945993132950ad79a41a6e480ac843e02ee9"
+  },
+  "component_results": {
+    "checkpoint": {
+      ".tmp\\lrn-full\\repair-g24d0c\\checkpoint.xml": "5b44e85d0034871047b5324828ed85b6872ba37cf85af0dba0ba33e76dce274d"
+    },
+    "windows": {
+      ".tmp\\lrn-full\\repair-g24d0c\\visual01\\RESULT.json": "78a4c2cc23386cf6d58900fabf3dc95bf1b3852b970986e3f984bc94d274ba1f",
+      ".tmp\\lrn-full\\repair-g24d0c\\visual03\\RESULT.json": "ca9e9e28c23560545909cd92281b0210fa7d6fd90de1a901b5697259eac09753"
+    },
+    "affected": {
+      ".tmp\\lrn-full\\repair-g24d0c\\affected-1.xml": "af5a274242f712ee75a45dd5301d484dc7eb7fd052383e1191e10c19c65ec590"
+    },
+    "retained_failed_runs": [
+      "ui-1.txt",
+      "ui-2.xml",
+      "visual02.txt"
+    ],
+    "affected_disposition": "189 passed;one unrelated dirty modifier/source expectation failure;one known guided-intake drift deselected. Not full-suite success."
+  },
+  "self_review": "All targets/snapshots/read-set checked before guarded writes;unknown fields/newer data preserved;linked Undo and terminal acknowledgement failure covered. Stock worker/reservation avoids self-queue and premature Close detachment. Native binding explicitly refuses. Source pin/recovery proof separate from user-data and deployed recovery.",
+  "limitations": "Full journey partial;real hardlink skipped;in-process lock only;semantic recovery distinct from raw rollback. Dirty dependency source closure incomplete. No native/package/host/first-write,export/deploy/push/CI/version claim. C3A/G16 held.",
+  "validation_results": {
+    "documentation": {
+      "exit": 0,
+      "status": "passed",
+      "errors": null,
+      "review": null
+    },
+    "journey": {
+      "exit": 0,
+      "status": "passed",
+      "errors": [],
+      "review": null
+    },
+    "review": {
+      "exit": 1,
+      "status": "failed",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ],
+      "review": null
+    },
+    "backlog": {
+      "exit": 1,
+      "status": "failed",
+      "errors": [
+        "BUG-317 has unknown status 'Fixed — verified for Reader 0.3.1 fresh Manager installation'"
+      ],
+      "review": null
+    },
+    "navigation": {
+      "global_errors": 680,
+      "baseline_errors": 680,
+      "identical_errors": true,
+      "owned_targets": "all valid;semantic ownership reviewed"
+    },
+    "source_and_reference_pins": "unchanged"
+  },
+  "selection_record": {
+    "parent": "LRN-01 selected under completed PLAN-01 decomposition",
+    "selected": "LRN-01G24D0C unfinished started child;BUG-321 safety/recovery takes precedence over new D1 Help",
+    "ownership": "Only this chat active at entry;no other owner files/index/processes taken over",
+    "excluded": "C3A/G16 held;retained fixtures untouched;no new probes or Root/Reader trials",
+    "next": "Frozen LRN-01G24D1 source reading/proposal child;new implementation held for user Codex update/restart"
+  }
+}

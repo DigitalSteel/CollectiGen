@@ -1,0 +1,90 @@
+{
+  "owner": "QA-03",
+  "base_commit": "1359b4bfd9a2de0067cb2b1864e26c677435bf2e",
+  "scope": "Local synthetic pytest observer only. Evaluate typed classification of individual reports. Keep all runner behavior unchanged.",
+  "selection": "Build 25241 current. LRN-01 retains its owner. SUITE-10B requires an immutable source cohort and helper actor/grant admission. REL-02P1E1 lacks the original clipping discriminator. TRN-13A awaits separate acquisition authority. C3A remains held.",
+  "evidence_root": "D:/CollectiGen-Dev/.tmp/heartbeat-20261106T0759",
+  "input_pins": {
+    "tools/test_checkpoint.py": "353a92ff24840cfdc3059b17505075c1b014f843b8679bea84b40ce3e74cfdf7",
+    "docs/patches/QA-03-checkpoint-continuation-plan.json": "f7698319d21d022256e0b27ea415acae140173c5d0d35e515f95adaa4185b5de",
+    "docs/patches/QA-03-checkpoint-continuation-admission.json": "de6be0dd6c8eeef25a400f1300ea274c38ae5398409de7ea784d422f14e92e26"
+  },
+  "artifacts": {
+    "observe.py": "89e9cee99117309831fbdef28ca8277393f4f8551fcba25082dfb24f1def1f46",
+    "events.json": "55c7b5276464c04b9ad23d6e3ea7827400cf77da0d34e83362dd625fa26b7afb",
+    "pytest.log": "ee1c306950ab0a1d92f61408941f25d13fef874a2fa4c57f8e82d31beb62f749",
+    "test_discriminator.py": "b5034ad43d0acd4d61f97eb6e0e53a2fcf93b6e49ea7dcc4e5701483ec3d9a26",
+    "pytest.ini": "578fc1cd12d8d642df8eff41d71d5119626e9f88f21fafadba6b1092ac840a93"
+  },
+  "pytest_version": "8.4.2",
+  "observed_reports": [
+    {
+      "case": "test_assertion",
+      "phase": "call",
+      "outcome": "failed",
+      "exception_type": "AssertionError",
+      "expected_failure": false,
+      "admitted": true
+    },
+    {
+      "case": "test_runtime",
+      "phase": "call",
+      "outcome": "failed",
+      "exception_type": "RuntimeError",
+      "expected_failure": false,
+      "admitted": false
+    },
+    {
+      "case": "test_setup",
+      "phase": "setup",
+      "outcome": "failed",
+      "exception_type": "RuntimeError",
+      "expected_failure": false,
+      "admitted": false
+    },
+    {
+      "case": "test_teardown",
+      "phase": "call",
+      "outcome": "passed",
+      "exception_type": null,
+      "expected_failure": false,
+      "admitted": false
+    },
+    {
+      "case": "test_teardown",
+      "phase": "teardown",
+      "outcome": "failed",
+      "exception_type": "RuntimeError",
+      "expected_failure": false,
+      "admitted": false
+    },
+    {
+      "case": "test_expected_failure",
+      "phase": "call",
+      "outcome": "skipped",
+      "exception_type": "AssertionError",
+      "expected_failure": true,
+      "admitted": false
+    },
+    {
+      "case": "test_unexpected_pass",
+      "phase": "call",
+      "outcome": "failed",
+      "exception_type": null,
+      "expected_failure": false,
+      "admitted": false
+    },
+    {
+      "case": "test_skipped",
+      "phase": "setup",
+      "outcome": "skipped",
+      "exception_type": "Skipped",
+      "expected_failure": false,
+      "admitted": false
+    }
+  ],
+  "result": "Only an ordinary failed call with exact AssertionError matched. Runtime, setup, teardown, expected failure, strict unexpected pass and skip did not match.",
+  "remaining": "This is report-level evidence. The mixed module must still stop because it includes other errors. A fresh complete module receipt, source/fixture currentness and positively settled process tree remain necessary. Production fail-fast remains in force.",
+  "delivery": "Private maintainer evidence under existing suite verification. No runtime package applies.",
+  "next_action": "Evaluate whether existing process ownership can supply a bounded settlement receipt before integrating any typed classifier. Keep complete-gate cost separate."
+}

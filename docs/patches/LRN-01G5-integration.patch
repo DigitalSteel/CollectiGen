@@ -1,0 +1,67 @@
+--- a/qt_app/modal_feedback.py
++++ b/qt_app/modal_feedback.py
+@@ -14,0 +15 @@
++from .dialog_lifetime import LearningOwnerDialog
+@@ -42 +43 @@
+-class FeedbackEnabledDialog(QDialog):
++class FeedbackEnabledDialog(LearningOwnerDialog):
+@@ -61,11 +61,0 @@
+-
+-    def done(self, result: int) -> None:
+-        # QDialog accept/reject/done can finish without a child's closeEvent.
+-        # Preserve its note/work authority before hiding or emitting a result.
+-        if any(child.property("collectigenLearningLibraryOwner")
+-               for child in self.findChildren(QDialog)):
+-            # Ordinary component dialogs need no Learning runtime dependency.
+-            from .learning_help_search import close_learning_libraries
+-            if not close_learning_libraries(self):
+-                return
+-        super().done(result)
+--- a/qt_app/generation_regions_dialog.py
++++ b/qt_app/generation_regions_dialog.py
+@@ -4,0 +5 @@
++from .dialog_lifetime import LearningOwnerDialog
+@@ -9 +10 @@
+-from PySide6.QtWidgets import (QDialog, QDoubleSpinBox, QFormLayout, QGroupBox,
++from PySide6.QtWidgets import (QDoubleSpinBox, QFormLayout, QGroupBox,
+@@ -81 +82 @@
+-class GenerationRegionsDialog(QDialog):
++class GenerationRegionsDialog(LearningOwnerDialog):
+--- a/qt_app/video_ingest_dialog.py
++++ b/qt_app/video_ingest_dialog.py
+@@ -15,3 +15,4 @@
+-
+-
+-class VideoIngestDialog(QDialog):
++from .dialog_lifetime import LearningOwnerDialog
++
++
++class VideoIngestDialog(LearningOwnerDialog):
+--- a/tests/test_learning_dialog_owner_ui.py
++++ b/tests/test_learning_dialog_owner_ui.py
+@@ -33 +33 @@
+-def make_owner(scope,tmp_path,*,deletes=True,kind='accept',nested=False):
++def make_owner(scope,tmp_path,*,deletes=True,kind='accept',nested=False,owner_type=None):
+@@ -37 +37 @@
+-    owner=FeedbackEnabledDialog();owner.setWindowTitle('Synthetic inline owner')
++    owner=(owner_type or FeedbackEnabledDialog)();owner.setWindowTitle('Synthetic inline owner')
+--- /dev/null
++++ b/qt_app/dialog_lifetime.py
+@@ -0,0 +1,17 @@
++"""Minimal Qt owner completion boundary, independent of optional Feedback UI."""
++from PySide6.QtWidgets import QDialog
++
++
++class LearningOwnerDialog(QDialog):
++    """Honor marked child Learning state before an ordinary dialog result."""
++
++    def done(self, result: int) -> None:
++        # QDialog accept/reject/done can finish without a child's closeEvent.
++        # Preserve its note/work authority before hiding or emitting a result.
++        if any(child.property("collectigenLearningLibraryOwner")
++               for child in self.findChildren(QDialog)):
++            # Ordinary component dialogs need no Learning runtime dependency.
++            from .learning_help_search import close_learning_libraries
++            if not close_learning_libraries(self):
++                return
++        super().done(result)

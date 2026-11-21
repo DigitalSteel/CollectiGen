@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "journey_id": "model-relocation-reading-completion",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "qt_app/help_content.py",
+      "section": "MODEL_RELOCATION_HELP"
+    },
+    {
+      "path": "resources/learning/bundled_topics.json",
+      "section": "Organize exact registered model copies"
+    }
+  ],
+  "source_pins": {
+    "qt_app/model_relocation_dialog.py": "bc0efa8c4d04a8cbc24ba2a16659f560335de1be2a218a1d8fb5098e54f3202e",
+    "qt_app/help_content.py": "e62f2294dc8171af5a0845426b5ce283fefc87e5a448bc2da86852c749d1e3ce",
+    "qt_app/learning_help_search.py": "fdfc6adc8a2a775184e13880b4ec234f70f51bb319244ed12d5f131cd40faf61",
+    "resources/learning/bundled_topics.json": "806785a222ea12f0e6ebfd122f0c47d8462651e9228ff3bab3da20b24e5897bb",
+    "tests/test_learning_model_relocation_completion_ui.py": "0a17f104e00bdf0c8f2b6f6070551bf90582bd814d168947bf37478e2dcaf1ea",
+    "tests/test_learning_model_relocation_returns_ui.py": "28872a6e787ace4c3233e6d1c5e5e38c443f9adfbb9557a7a1bf566c329a9f80",
+    "tests/test_learning_bundled_topics.py": "51267bef04406b09f9af4996f960b78d06ce8ff4007631928d04cb844b2194af",
+    "tests/test_learning_training_history_guidance_ui.py": "e2dacd4e319b9f67ceba23c07132457f563149f11bcad9595c671cf5ab6747a8"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g99a2/current-captures/dark-relocation-completion/01_exact_move_review.png": "1e2ccef727626ece6fa4a6c50b45abfe069a2709ab856287ea20c1a113ffd4cb",
+    ".tmp/lrn-full/g99a2/current-captures/dark-relocation-completion/03_known_move_held.png": "b926d3a111782745ab91c77f8ddeab7dcfbb1bc0c1450c1496ad1e220235f26b",
+    ".tmp/lrn-full/g99a2/current-captures/dark-relocation-completion/04_original_evidence.png": "b66758af29e346b42638f46990414c1adf3ce8358e12904b96bc3a60d9385dc5",
+    ".tmp/lrn-full/g99a2/current-captures/dark-relocation-completion/05_explicit_reload.png": "e57e216aed38927e91f700797a5e454c1d424c72c1d302839a72b068cef97d04",
+    ".tmp/lrn-full/g99a2/current-captures/light-relocation-completion/01_exact_move_review.png": "b30c6c9ae935040d8a3ecf8d4b754dd9496492d60dde6867abf43e91ae040715",
+    ".tmp/lrn-full/g99a2/current-captures/light-relocation-completion/03_known_move_held.png": "25582a5d810d05e2b73195bf31d5539405913a4b5c24b7e4c6825bf7e163f3ed",
+    ".tmp/lrn-full/g99a2/current-captures/light-relocation-completion/04_original_evidence.png": "cd727b7aa956e9f3535c220bbd3555b447f25b1a2e99ffd75568518763ea3015",
+    ".tmp/lrn-full/g99a2/current-captures/light-relocation-completion/05_explicit_reload.png": "af02a271e5954b3057d18ce770954acc5070252bba47da3161cbc83c249ffba2",
+    ".tmp/lrn-full/g99a2/captures/dark-relocation-completion/02_full_guide_00.png": "6828dffcdc6d4878a98d372a4342a5341fb84553478f41a58f700c6520f160d2",
+    ".tmp/lrn-full/g99a2/captures/dark-relocation-completion/02_full_guide_01.png": "80ffeca9b4206ca8b969ceb255f18964780518d54e351bb1644aa2e458527a80",
+    ".tmp/lrn-full/g99a2/captures/dark-relocation-completion/02_full_guide_02.png": "0249f75442fe8ba1e53ed010d35215818ca6e398eca0916caf9e71293bb54465",
+    ".tmp/lrn-full/g99a2/captures/light-relocation-completion/02_full_guide_00.png": "a19c76881777d35a1a8da5d5938f94a7b023e2986b3d48e8f43afb8e8d18b050",
+    ".tmp/lrn-full/g99a2/captures/light-relocation-completion/02_full_guide_01.png": "f262cf97fbb2e459dc6692022cfe6820e0360303ee5a466fee350c71cb194cb1",
+    ".tmp/lrn-full/g99a2/captures/light-relocation-completion/02_full_guide_02.png": "ff19b07bcd841d2978f81ad51633011647a4f55be586a72ecd6c3f42fa51e8d3",
+    ".tmp/lrn-full/g99a2/completion.xml": "219b48b98e5dd6af255f9d8b353ab954ad9bbd762baef061b6de316cab895566",
+    ".tmp/lrn-full/g99a2/affected.xml": "bee898a6cf277edf7294d2223328744d59c01f1db9af882a19c872e501ac1de1",
+    ".tmp/lrn-full/g99a2/boundaries-final.xml": "3bdca06cf217071cbf29269331f871e0c8befb7d8687f192791a802ffad8a2ad",
+    ".tmp/lrn-full/g99a2/visible-final.xml": "e28c9e4d3f4f4fbdbe541aa452d6729557d9bcb22ff25ce2043bed48b1c7300e",
+    ".tmp/lrn-full/g99a2/parent-final.xml": "f3c219aa81dda7526cfe28d3c466ea973d35ba43f738c90cc5baf93ea001db8d",
+    ".tmp/lrn-full/g99a2/reentrant-parent.xml": "9543c3acf6fe0ac8fe153e6829abdef214555576c00cb32857a6053c9a2da3fd",
+    ".tmp/lrn-full/g99a2/source-proof.json": "0b0880df2415e5cbd1b813ccfd192f140173b4b00e1c55e3656b5dcb768f7bed",
+    ".tmp/lrn-full/g99a2/result-ledger.json": "ba4ae6aac7bb27c65b270edc5bcd92a5a03e8e633464b72706202481c98db80e",
+    ".tmp/lrn-full/g99a2/failed-source-final.xml": "c36269086471658583e402625c01c39c1179be6fb68a9abaa4d285d216f32490"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Exactmoveproposal,heldresult,originalevidence,explicitReloadandfullguide,both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g99a2/current-captures/dark-relocation-completion/01_exact_move_review.png": "1e2ccef727626ece6fa4a6c50b45abfe069a2709ab856287ea20c1a113ffd4cb",
+        ".tmp/lrn-full/g99a2/current-captures/dark-relocation-completion/03_known_move_held.png": "b926d3a111782745ab91c77f8ddeab7dcfbb1bc0c1450c1496ad1e220235f26b",
+        ".tmp/lrn-full/g99a2/current-captures/dark-relocation-completion/04_original_evidence.png": "b66758af29e346b42638f46990414c1adf3ce8358e12904b96bc3a60d9385dc5",
+        ".tmp/lrn-full/g99a2/current-captures/dark-relocation-completion/05_explicit_reload.png": "e57e216aed38927e91f700797a5e454c1d424c72c1d302839a72b068cef97d04",
+        ".tmp/lrn-full/g99a2/current-captures/light-relocation-completion/01_exact_move_review.png": "b30c6c9ae935040d8a3ecf8d4b754dd9496492d60dde6867abf43e91ae040715",
+        ".tmp/lrn-full/g99a2/current-captures/light-relocation-completion/03_known_move_held.png": "25582a5d810d05e2b73195bf31d5539405913a4b5c24b7e4c6825bf7e163f3ed",
+        ".tmp/lrn-full/g99a2/current-captures/light-relocation-completion/04_original_evidence.png": "cd727b7aa956e9f3535c220bbd3555b447f25b1a2e99ffd75568518763ea3015",
+        ".tmp/lrn-full/g99a2/current-captures/light-relocation-completion/05_explicit_reload.png": "af02a271e5954b3057d18ce770954acc5070252bba47da3161cbc83c249ffba2",
+        ".tmp/lrn-full/g99a2/captures/dark-relocation-completion/02_full_guide_00.png": "6828dffcdc6d4878a98d372a4342a5341fb84553478f41a58f700c6520f160d2",
+        ".tmp/lrn-full/g99a2/captures/dark-relocation-completion/02_full_guide_01.png": "80ffeca9b4206ca8b969ceb255f18964780518d54e351bb1644aa2e458527a80",
+        ".tmp/lrn-full/g99a2/captures/dark-relocation-completion/02_full_guide_02.png": "0249f75442fe8ba1e53ed010d35215818ca6e398eca0916caf9e71293bb54465",
+        ".tmp/lrn-full/g99a2/captures/light-relocation-completion/02_full_guide_00.png": "a19c76881777d35a1a8da5d5938f94a7b023e2986b3d48e8f43afb8e8d18b050",
+        ".tmp/lrn-full/g99a2/captures/light-relocation-completion/02_full_guide_01.png": "f262cf97fbb2e459dc6692022cfe6820e0360303ee5a466fee350c71cb194cb1",
+        ".tmp/lrn-full/g99a2/captures/light-relocation-completion/02_full_guide_02.png": "ff19b07bcd841d2978f81ad51633011647a4f55be586a72ecd6c3f42fa51e8d3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1200x800owner/760x720articlewithin1080p,light/dark",
+      "answers": {
+        "purpose": "Organizeexactmodelcopiesandinspectoriginaloutcomeswithoutrepeatmoves.",
+        "scope": "Exactsource/type/family/media/checkedrows/operation andoriginalregistry/service/jobs/parent;notesindependent.",
+        "terms": "Preview,move,Coreoutcome,registryread,retirement,recoveryandreadingaresparatefacts.",
+        "next_action": "ReviewOriginalResultwhenheld;explicitReloadonlycheckedunchangedowner,otherwiseBack/reopen. Doneonlyunheld.",
+        "consequences": "ReadingorfailednoteSavecannotauthorizefileoperation;sourcechangesabandonoldintent. Noactualmovesexecuted.",
+        "progress": "Originaltaskremainsowned;wait/CancelSafelyvisible. Physicaldrain/timingoriginalworkerqualificationremainsB.",
+        "completion": "110focusedcasesgreen;253corpus/guidepassesretainedwithresolvedoldexpectations.14framesinspected. Fullnativeworkflowincomplete.",
+        "recovery": "Originalfactsanddiagnosticreadonly;noCore/oldcallbackreplay. FreshReloadisread-onlyandpreservesevidence.",
+        "primary_action": "Moveforcheckedreadyreview,OriginalResultforhold,Reloadaftercheckedreview,Doneafterunheldcompletion.",
+        "action_placement": "Tab-localchoices/move/recoveryandsharedbottomreturn;Helpinheading andgoal-ledworkflowline.",
+        "action_label_outcome": "OriginalResultshowscapturedfacts;Reloadreadscurrentrecords;Done/Backsettlesreadingandreturns,notundo.",
+        "action_reason": "Preventlostoutcomes,staleproposalreplayandprematureparentclose.",
+        "secondary_distinction": "FolderSetup,notes,preview,moveandrecoverykeepseparateauthorities.",
+        "keyboard_scaling": "Sourcecheckboxfreshgesture/F1both themes;14currentowner/fullguideframeswithin1080p. ActualAT/DPI/keyboard/novicequalificationremainsB.",
+        "visual_clutter": "Heldtablelabelledprevious/read-only;Reloadclearsoldrows;duplicateerrorsdeduplicated. Exactguidefullscrollinspected. Criticalcompanion/enginewarningsretainedinglobalandrowdetail;nohiddenoperationauthority."
+      },
+      "first_run_semantics": "VisiblecontrolswithfakeRegistry/service/Task;stockHelp/LibraryandisolatedtemporarynoteSave. NotnormalModelsentryorindependentnovicestudy.",
+      "verdict": "partial",
+      "confusions": [
+        "ActualModelsentry/workerdrain/filemove/registry/recovery/native/package/AT/DPI/noviceacceptanceremainsheldunderB."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Noactualrelocationworkertiming/drainqualified;controlledtasksandstockisolatedLearningoperationsonly.",
+  "untested_states": [
+    "BactualModelsentry/sharedproducer/sourceclosure",
+    "Actualfilecopy/registrypublication/retirement/recovery",
+    "Native/package/AT/DPI/independentnoviceacceptance"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g99a2/execution.json": "21699d1432ee31d76839d6a55bf47484ad35b6e02161e82c50f663b8cbbb0654"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primarysource/editorialheuristicreviewer",
+    "finding": "A2sourceconnectedworkflowpasses;110focusedcases/253otherpassesfromlatestverdictledger;14inspectedframes. FullLRNremainsopen.",
+    "report_pins": {
+      "docs/LEARNING_MODEL_RELOCATION_PLAN.json": "799cd4e9da20879b9d49f1ab42c1f8bae746937ea07a2b6ba67a1c3ee3a17394"
+    },
+    "reviewed_pins_sha256": "baf3c89c6bf29230057303559b187bfcabddc9adf0d4089c701cc00c7444ed9c"
+  },
+  "incidental_findings": [
+    {
+      "id": "G99-held-preview-label",
+      "severity": "Medium clarity",
+      "source": "Initialheldcapturesretainedreadycountsinoldpreview.",
+      "disposition": "Previouspreviewlabel;freshReload clearsoldrows. Currentframesinspected."
+    },
+    {
+      "id": "G99-original-evidence-after-reload",
+      "severity": "Medium continuity",
+      "source": "Initialreloadhidaccess toknownoriginalfacts.",
+      "disposition": "Read-onlyOriginalResult staysavailable;no oldcallback/operation replay."
+    },
+    {
+      "id": "G99-parent-signal-authority",
+      "severity": "High completion authority",
+      "source": "Rawfinishedsignal mustnotforwardparentbeforeactualsettlement oragain.",
+      "disposition": "Settled-result/context/request-token guardconsumesonecontinuation;forgedfinished/source-change/reentrancycasespass."
+    },
+    {
+      "id": "G99-file-count-label",
+      "severity": "Low copy",
+      "source": "Both01_exact_move_review captures retain original plural Move1CheckedFiles label.",
+      "disposition": "Reviewed/notplanned inthisboundary:action/outcomeclear;retain forUI-06copycleanup withoutreplayingthecompletedguard/guidechecks."
+    },
+    {
+      "id": "G99-failed-setup-source",
+      "severity": "High source scope",
+      "source": "Source mutation followed bysetup/factory exception mustnotestablishfreshcontext.",
+      "disposition": "Failedreturnbranch rechecksoriginalowner/callback/selection;OSError/TypeErrorcasespasswithnoCoreeffect."
+    }
+  ],
+  "retained_evidence": [
+    "Initialcompletion61pass/1testphrasefailure;affected293pass/2oldCloseexpectationsfail. Wordingtestcorrected;A1Closeexpectationsstrengthenedforrequiredreview. Latestverdicts359distinctpass;allinitialevidenceretained.",
+    "103focusedboundariespassaftertask/sourceguards;2visiblecasesrerunonlyforstale-preview/primaryupdates;5parentcasesand1reentrantparentcasepassafterone-shotguard. 106focusedunion,notrun-sum.",
+    "6unchangedfullguideframesreused;8currentownerframesinspected. Noarbitraryfull609module/native/model-operationcycle.",
+    "Fournewfailedsetup/policyOSError/TypeErrorcasesandsixaffectedcasespassafterfinalsource-failureguard. Focusedunion110;latestoverallunion363. NoUI/body/corpusinputchangerequiringrecaptureorrereplay."
+  ],
+  "change_to_check_map": "G99A2 connected sourceworkflow only. PreserveA1capture/splitCorewrite/read/typedfacts/originalreceiver andcancelbody. Reuse stock reading/ContextHelp/Library. Guard all explicitread/write/choice/setup/history/recovery/cancel/results/parentcompletion beforeeffects;source/selection/operation/consent/context checked across reading;newreader/refusal abandons oldintent/close/continuation. Native mutablegesture consumes oldgesture;passive scroll allowed. Held originalresult read-only projection never invokesCore oroldcallback;allow deliberate Reload onlyforcheckedunchangedsources,otherwiseClose/reopen. Parentcontinuation once afteroriginaltask+reading,neverafterabandonedclose. Exactguide+oneadditive topic/context,cohort97/113topics/106bindings;prior112objects/105bindings exact. Global snapshot ownsnewcohort;H8Ctransitiontest scopedto3frozenobjects;historyguide findsownID. Focused fakeRegistry/service/Task andisolatedLearningnote cases plusaffectedA1/currentcorpus,light/darkvisiblecontrols/guide. Noactualmodel/registry/workerdrain/native/package/Root/Reader/probe/reset/C3A/fixtures/LocalOnly. Singleprimary,noagents. AffectedA1testaddedtoscope:twoheldread-failureCloseexpectations now requireexplicitoriginal-evidence review beforeClose;allrawfact/assertions preserved.",
+  "post_evaluation": {
+    "result": "G99A2 bounded sourceconnected complete:110focusedrelocationcases+253othercorpus/guidepasses fromlatestverdictledger;14inspectedframes. ActualBheld/fullLRNopen.",
+    "self_review": "Fullowned runtime/test/content/docs diff reviewed. A1actualcapture/splitwrite-read/typedfacts/originalcancel/presentation Coreargs preserved. Stockreading/source/choice/task/setup/error/result/one-shotparentguards;readonlyoriginalprojection neverCore/oldcallback. OriginalevidencepersistsafterReload;staleproposalclear/label andDoneprimaryqualified. Prior112topicobjects/105bindings exact;oneadditiveguide/context.",
+    "verification": "103focusedcasespassaftertask/contextguards;2affectedvisualcasesrerunafterstaleview/hierarchychange;5parent+1reentrantparentpassafterone-shotguard;4newfailedsetup/policycasesand6affectedcasespassafterfailureguard. Distinctfocusedunion110,notrunsum. 252corpus+1historyguidecases retainedpassing;initial3failedexpectationsresolvedbylaterpasses,failedXMLpreserved. No broad/full/native/modeloperationcycle.",
+    "documentation": "Targetedfinalaudit passed;same680mapdiagnostics and28partial/inheritedjourneyerrors;nonewprovenanceerrors. Loworiginalsingular/pluralcopyissue recordedreviewed/notplannedunderUI-06;doesnotchangeactions.",
+    "limits": "No actualModelsentry/model/registry/move/recovery/physicaldrain/native/package/Root/Reader/probe/reset/C3A/fixtures/LocalOnlyoperation. Core/caller/sharedworker bytesunchanged;no owneradoption/deploy/export/push/version/CI.",
+    "next": "G99Bheldexactcaller/sharedproducer/sourceclosure andactualdataauthority. AdvanceindependentunfinishedH15role afterexistingplan/technicaldependency lookup;donotrepeatsettledG99/G80/C3Aevidence."
+  }
+}

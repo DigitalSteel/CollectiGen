@@ -1,0 +1,316 @@
+{
+  "roadmap_id": "SUITE-10B",
+  "measurement_sha256": "0195287f77a10fa9fcac3f08956ca8ff323cf169df288dcefd6ce691b85459b1",
+  "measured_stage_sha256": "ab97e43ffc7f84326a68a25fa51f69898646c3d62917948cb4f1e5a89f8a9f9f",
+  "measured_archive_sha256": "6b10e0fa855b3affc8c35cafd4cc2bd2fd0473bb3aba5f8e621aed7900b31e4d",
+  "measured_stage_generated_root_wrapper_sha256": "a45d42beb0170854be6fa6ea07f0a8ac090497180383f0a76098731ed9a78be7",
+  "candidate_inventory_sha256": "f87e27e840d694ca1da19aa2f08cd7ae8fd879e77f53936182b99e7251206ece",
+  "measured_source_rows": 804,
+  "candidate_source_rows": 809,
+  "identical": 749,
+  "delta": {
+    "core/component_acquisition.py": {
+      "measured": "04304db96f595b6d7a1a9f62e6645c506a3ea9ae642d73b2c2efec22172b93ce",
+      "candidate": "47386a394312a3e42f32e06619782d2c847d77cfcdc673b84274d16b624fff7f",
+      "owner_area": "Component acquisition"
+    },
+    "core/encyclopedia_installation.py": {
+      "measured": "770ed26a7a86165219d47259060fec48993eb03b0bdf822dae44829521f9afcf",
+      "candidate": "0953a3df062292c775be7033b50846c58bac75bf1e280290863c0b444b6de335",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "core/generation_execution.py": {
+      "measured": "a77dc0dc52465421cfa574436cfdb7ab9931e97372d70e8e85a84b129cfc7b51",
+      "candidate": "0de29aadd9459ee345adce9720dcff8e42e41ba6569584b5835913e61eee9ca1",
+      "owner_area": "Generate and Ingest"
+    },
+    "core/generation_experiments.py": {
+      "measured": "273475091b129964df7e84b1827f3ce32802314952464f46026bac4be7277821",
+      "candidate": "1505080cdf77b30cd7ebc6516c57a439db9a5898091a5e7ac7cb4f57a05d10b1",
+      "owner_area": "Generate and Ingest"
+    },
+    "core/generation_metadata.py": {
+      "measured": "bbf25e000c6402f50b40f6b8ccd4e34566dd4e9f7011918bf692b3cda03c52c2",
+      "candidate": "d9a6103bcca513c9af3581c1e67ea11a5e592fbe31c39bf2c8586b771505980d",
+      "owner_area": "Generate and Ingest"
+    },
+    "core/generation_planning.py": {
+      "measured": "eaa591c8ca4e62639a13d637a82faf86be1f2c704d163b6f04e04fb9b5c15f61",
+      "candidate": "c36160ddd1f3b6bc540e2031f158eac3aaea6f0829d4f8f0436850f3239ea425",
+      "owner_area": "Generate and Ingest"
+    },
+    "core/generation_recipes.py": {
+      "measured": "493fe03063913913ae3e6876ff5f567d9b4b2a751808194fa9dbed08cd50f818",
+      "candidate": "9a706e11cde1a2acf4524720ff5b31055d62cb2f13f57b50c4372fd187a6d28e",
+      "owner_area": "Generate and Ingest"
+    },
+    "core/generation_saved_work.py": {
+      "measured": "c719d8b5d6d67d06a794c830198fd8e068dbe13a737ef68e1b7bebc2deac580c",
+      "candidate": "cf355c55c2af1346505d38ad1b460e7978f6dd1ddb4dc5749b1f534ad2095fde",
+      "owner_area": "Generate and Ingest"
+    },
+    "core/ingest_import.py": {
+      "measured": "5a53aaabc22c28194849937fe81a69a24836f439bf525822729ca375c98e5f3a",
+      "candidate": "b94071102493795ab811d0e4d4241c20abc7d1d9368d6d726ed258414d22e1a6",
+      "owner_area": "Generate and Ingest"
+    },
+    "core/krea_training_compatibility.py": {
+      "measured": "580d8e78c7fd011500c7f535fcbd9f7164bcecbe10271d4aff6f9d72feeabc73",
+      "candidate": "7d9ca50be080d65725e449a85d36c2054a6e3729d37204b661b4ec8d8e873891",
+      "owner_area": "Training"
+    },
+    "core/manager_self_update_recovery.py": {
+      "measured": "6a7156987e6eb2f70471f3df9dfd3824ccc258a64e41f29d5ef8581c005ecd40",
+      "candidate": "21d276b42b34ee0d5c4d653dd1787876b277009a73a7d7f35dc3ab06380a9f9b",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "core/manager_stock_hook_provider.py": {
+      "measured": "7cb761a8cd34ca9a5b74615db8acd86ca93b6ab774f5b8e17c83e0c96edb92f5",
+      "candidate": "f7275b571d0335b3e8b55f74f7176662ed9a4e1442eca71e8c80bf8bb4d52846",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "core/manager_successor_admission.py": {
+      "measured": "084f7f3d0df2d32bffa29031777c19a686e3c3fa4513a6d77b18fe05c9e3f45e",
+      "candidate": "17ddb86f741e0e4ab23d485e247d73c5387ef5f267ea157d5ec13f32517e84d8",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "core/manager_update_host.py": {
+      "measured": "14b1fe674c833180472fae63587ac08efe1e80e39e1da030070ae411179804bd",
+      "candidate": "e69077a3bb63ad42a11435c8226970d36258e1102c86d9e63074e02df12b4355",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "core/manager_update_service.py": {
+      "measured": "20d5ab3f73c89096b0671543f7006dbe5c82c3f7163678bbae784bfb85486c17",
+      "candidate": "555950014e090f8c74449894491e2ace56a9fd263c6513d687e8dda5ea6ad9ae",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "core/swarm_runtime.py": {
+      "measured": "63a1f4618733f7f8dff5c533fbcc265d59a0c92209279484ae73ea1122c25941",
+      "candidate": "0e163d5c54a4da391101e9589333f944655427c02bf7d956115cdb14a01c3ff0",
+      "owner_area": "Generate and Ingest"
+    },
+    "core/swarm_setup_file_import.py": {
+      "measured": "acec2b5de36637cb5cbdeac911cb70e9b929b2e23e5e65b90e091597a4ce02fc",
+      "candidate": "5b79d275e596569c57f343999cfe179a21733ba379c6527be425e6dd28c6a4fb",
+      "owner_area": "Generate and Ingest"
+    },
+    "core/tag_default_acquisition.py": {
+      "measured": "291b60a41cb4570e872f37447a2c382b602545128a62ceb6bafe780daaf00131",
+      "candidate": "99e0d3ff71d061d897c1a17a330d4f85315f66415aa51dd7b6d17a84b03821e1",
+      "owner_area": "Component acquisition"
+    },
+    "core/tag_default_package.py": {
+      "measured": "8c205b57659271b04d134bed2ac59231db2c891958effc9d4362edfe23b8e888",
+      "candidate": "a89e4decb91089715001df0ed4ec28b90fcd48e00024be57b556bf98b4939d1b",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "core/training_adapter_preview.py": {
+      "measured": "3c14416e9467ca5c2331ba02cd9151ba167af5d6658d7129700db51ebbf65cd5",
+      "candidate": "822dbc7c647d1f78f54d690801d0d9504f4028ef803594a76122b66585231ec7",
+      "owner_area": "Training"
+    },
+    "core/training_dataset_binding.py": {
+      "measured": "f7f434f7d525f69bf35a489365f04f6af8031eafd18c2f9f9ac585c0bb60244f",
+      "candidate": "6be2bab2167a74560f6ce21e2abe733a821731388b79a8f9d6ded90c0d30510e",
+      "owner_area": "Training"
+    },
+    "core/training_dataset_preparation.py": {
+      "measured": "75181cc40a5effc6b180573ad02fad696ec4f51dcb1667b37dbe8e55f1110601",
+      "candidate": "6008fbdabe3210b4a1ec1d2cb6cf981b17035050f14d7538b7c1176275c7c818",
+      "owner_area": "Training"
+    },
+    "core/training_evaluation.py": {
+      "measured": "c2efe9647919d10f7806410cf98e8a139f2885261ccca08db7d8d324300784ed",
+      "candidate": "64fc42c18e740eb9b4c80cff194decafa0d9fe7a2baab9e35ab09518a607fb76",
+      "owner_area": "Training"
+    },
+    "core/training_package.py": {
+      "measured": "1aeab67bfde6840331e57a54f1daeb392e956546b5965d5efcb32d9bc63e478f",
+      "candidate": "593c600f6fdd86fdfde516793e3d47164805897ca2fd8d12271ad44a6de9b333",
+      "owner_area": "Training"
+    },
+    "core/training_preflight.py": {
+      "measured": "4b2d17f0f9bafb876e287aca462584b9abba2f9de902ce02e95431382f77b6b5",
+      "candidate": "54306523b509135f819af42f7c6f30216b4ca564f3dc186132f607469b4063bd",
+      "owner_area": "Training"
+    },
+    "core/video_generation_draft.py": {
+      "measured": "8a23e6d47e6949e11063c7a2e132943b8a083f0763899ac451fd845fea0ac788",
+      "candidate": "03e089d66cbbce00088abed84b98ed5e84e88fd477d135f1bc1815708de73b9b",
+      "owner_area": "Generate and Ingest"
+    },
+    "qt_app/generation_dialog.py": {
+      "measured": "35704e8d6d474219c04c52fade053b1d027369e555c31786e40336d30073b87c",
+      "candidate": "9129daf6c1f84569cd5c4b2d12c1e81a6276a68b0ee49b7e7dabba50e9ece1cd",
+      "owner_area": "Generate and Ingest"
+    },
+    "qt_app/generation_experiment_dialog.py": {
+      "measured": "a7b66ad345d40ed7dd84441a6232a9e0599ad478251ba1e57bf22a3eab990eba",
+      "candidate": "43cb12234a422b68af1b6df737690b060f509b2220d536c6a0fc81fb80ebe602",
+      "owner_area": "Generate and Ingest"
+    },
+    "qt_app/generation_manual_setup_dialog.py": {
+      "measured": "6f655d2a1e825d2e1c85fe795dadb91909dcf4e6838a8de1ce6316479f08139a",
+      "candidate": "85399eb8f6f1f540dcfbb6f6fa5d74dbe454346f5a291b7ec8b6888df2b32c21",
+      "owner_area": "Generate and Ingest"
+    },
+    "qt_app/generation_saved_work_dialog.py": {
+      "measured": "8a7ee58f8fc426ff50bbca222fb04f3303dd8b27f4255805b501ed6e21ccf664",
+      "candidate": "e92e15d3face6e31e33d6c74e7efd9dbfea33e9817dacddac1c3d8b00033212b",
+      "owner_area": "Generate and Ingest"
+    },
+    "qt_app/generation_workflow.py": {
+      "measured": "5ae02392dd41540f8610f33b1ed86368f16c7de8a2d9d3ab6563dfeecde33826",
+      "candidate": "dbb729b637fa68b856f2c1b3053c42ad02ad0a62ddb5f69ed144d811f84a0b7f",
+      "owner_area": "Generate and Ingest"
+    },
+    "qt_app/ingest_page.py": {
+      "measured": "2b76d4c1a619cc3687a100d1f1874f0d858cf077b4b974d4b217dfca8f724f5b",
+      "candidate": "b34e3b022caea2d25da898db583a79bc92333c620e1342da48e94a6dc9890ae2",
+      "owner_area": "Generate and Ingest"
+    },
+    "qt_app/model_selector_dialog.py": {
+      "measured": "b51b28aa6010bcfc247e51390a6dddf4e3f988472ea29f0ef204222b7a8c6002",
+      "candidate": "e6fed056e10c566809afd70f3b4c6865389ed2ffa6686a80df3c07097cbfef94",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "qt_app/swarm_runtime_widget.py": {
+      "measured": "b4a709b98eea787aff85b45ee42f831f8d37474eb1b3b7576f948cc9b5dcb284",
+      "candidate": "00508177439bd7a2e33c62fadd08eee3417d319a6bf894cb06fcf80dd20414a4",
+      "owner_area": "Generate and Ingest"
+    },
+    "qt_app/swarm_setup_file_dialog.py": {
+      "measured": "aad994837ce2244ef0e36ca2f0477f9808321af1d846fa27ae0e91f3957e9ba0",
+      "candidate": "c7d26645136f6e6f3cb2f7cd224b8a0766376ec17d536fd97ac0b28049331eb8",
+      "owner_area": "Generate and Ingest"
+    },
+    "qt_app/training_adapter_preview_dialog.py": {
+      "measured": "459c1ee9a982eb3e25b3dd41a4ac3979d13ba12afb36620318e3ac76e4cecc36",
+      "candidate": "f32b17a7a0b660aca0fd6a600904727afceacc936e16e189c42c178ba2b7972a",
+      "owner_area": "Training"
+    },
+    "qt_app/training_workflow_controller.py": {
+      "measured": "4dd23007eb573cf3aa63833f6feaa27da37ae865945537268fad446d08fcacac",
+      "candidate": "aca3d7406ad394bc82bbfbd14839226846377889399f5c452701880ddc207ce2",
+      "owner_area": "Training"
+    },
+    "qt_app/video_generation_dialog.py": {
+      "measured": "24f91997dcab8e523026405cfaa32ce6ae128208d020034384e47a967d0b0283",
+      "candidate": "8643806f3e590cbe4fdb7a6c97c73a0a3e4188a7b055fcb9adc7f53248fba2d7",
+      "owner_area": "Generate and Ingest"
+    },
+    "release_contract.py": {
+      "measured": "a3b53668035520683e88473383fd2aaa2fa452b1cf2c7bb24083e3eab4a1c647",
+      "candidate": "aa49f93b13f6e6b2f73499805f16a071f09a1bb50b4b88cf38a687b7c7b4c86d",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "suite_core/discovery/component_release_signature.py": {
+      "measured": "1a9b5d28ac4fd5d11de9637d74a191dbed82a8d63bf4dcb61317642206d532e6",
+      "candidate": "5304f6d09c3c5e37daf6362e600ecc2631d5a113a0e9dccf08d9423c61cf0207",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "suite_core/discovery/component_staging.py": {
+      "measured": "e1162128d4537d9be435c6d7cc5534f45a25f61763991550f56824919bd669d2",
+      "candidate": "8fbb01c72c431ee041adc99182094555cb3071936bf208056a907d8f465c8ad4",
+      "owner_area": "Component acquisition"
+    },
+    "suite_core/discovery/manager_runtime_detached_admission.py": {
+      "measured": "a895e1271d0784c42a7833885a5c6732d2a8c9a1a5c29240d65f5ac16bad1fff",
+      "candidate": "19e7471565d4f2084baac0e591437ed847f1465afc905e1e96610db5d5aafe48",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "suite_core/encyclopedia/RELEASE_HISTORY.json": {
+      "measured": null,
+      "candidate": "2f874b86bf558c4548df6f804ce514f4e533d58d0fb1cf4320d3eec8bceb6d98",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "suite_core/encyclopedia/WHATS_NEW.md": {
+      "measured": null,
+      "candidate": "8b808f8f52a38facb2bceb1559624d2e892a55b07e9eae0988a4e73bb8e977ec",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "suite_core/encyclopedia/catalog_ui.py": {
+      "measured": "894ab55c2e25509cd785adda1da03a775fcaaf515ce729304d9cb9499de3cf7f",
+      "candidate": "cf7f53a3189cb666c9e98e6499795be799b54e2b63c36904abc46983bd5296a8",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "suite_core/encyclopedia/default_acquisition_controller.py": {
+      "measured": "f17e5f66777fef79a6f97786504079066699601526078e6e4cb85634c51aaefe",
+      "candidate": "050e3f7e47eecd8ca9438034c6368ebc742ef27de44cd05c89af69e5c305cead",
+      "owner_area": "Component acquisition"
+    },
+    "suite_core/manager/MODULE_MANIFEST.json": {
+      "measured": "eb402be02d52648822a919329e895650c66381fe8bf588824ad9ca3f18664acc",
+      "candidate": "8fcf8397141366ea81f3dbcd67510c677e5c5769b70f394a7018e5f4b3bfd327",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "suite_core/manager/bootstrap_entry.py": {
+      "measured": "d9e216082c42d490124fa316f2400b6a88694200eacc8911818fd984095fa42b",
+      "candidate": "2356912d476d420df584224bdb75128c99bef70622553c1bccd5ac8534614af0",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "suite_core/manager/encyclopedia_acquisition_ui.py": {
+      "measured": "3dc42aac3488d44bb7411f8ececc101e440f731ca3383b7109d30b0061324453",
+      "candidate": "e36980ab4086b0e23603a03c6ffb22c9047561db1af897abcdab91f5a31106d2",
+      "owner_area": "Component acquisition"
+    },
+    "suite_core/manager/entry_binding.py": {
+      "measured": "650830b6b5a9be183f0e5439bdcce40e05282c3f6f20b183433cf0131bb81c65",
+      "candidate": "8ca9370d2e857f04d75d06e1d728530819ab51bb44759c49cef6de4a50fc5b4a",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "suite_core/manager/frozen_entry.py": {
+      "measured": "45378a465e85cc418e4d96bed17439dabd4024cc7553c3256c7718239f945dfd",
+      "candidate": "c447401010acdb969d8e188ecf71c29cf4d451db8b4605fee43192ad5541e3d4",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "suite_core/manager/krea_training_review.py": {
+      "measured": "42df23212ef554a6048fe12fe3de1c23331ae35f694e4b99620f91131a0e2c98",
+      "candidate": "b53f9765ad2588373bc00e6499d8dbb200da873f1929fe52db253c91d8b7ef24",
+      "owner_area": "Training"
+    },
+    "suite_core/manager/organizer_acquisition_binding.py": {
+      "measured": "504396165a71ef920e1ec487bc0fcb89213cb6348b16cf998b7efac4d19e7bb3",
+      "candidate": "a51484e4565a040b2b1bf801b1ef6798d739cfa57391057c83014e8e9b7cad54",
+      "owner_area": "Component acquisition"
+    },
+    "suite_core/manager/organizer_acquisition_ui.py": {
+      "measured": "4fed470ac476478f3199641968fabc4f03612da7cf0e6f3346ceeb0cf84fa5b6",
+      "candidate": "333739dd8f7ce8c748d8a46b3b122066d95fdbdd07309cce902d6edc6e8147c5",
+      "owner_area": "Component acquisition"
+    },
+    "suite_core/manager/public_release_trust.json": {
+      "measured": null,
+      "candidate": "ef58994610d2684cbfbb97ddb29b171d27e4d76aa51339a11a0964367a97b826",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "suite_core/manager/tag_database_controller.py": {
+      "measured": "b48f22136629495d44289408fd8b3758d90992024a79a3eaec9c03892ea1185e",
+      "candidate": "1dd8f533b6df573cb4240be254f395e7fafcdb14b91a181f7bbf6115b8d99087",
+      "owner_area": "Component acquisition"
+    },
+    "suite_core/manager/window.py": {
+      "measured": "a7ff4da5b4fcc5fe3c242d5a17d171633d19106f5c581b52c71baed50eb84b95",
+      "candidate": "ef3bc73b8a2014d9331b70a2ac9f9a847f0686dfb6c771d14c516b6c255b08ad",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "tools/optional-ai-profiles.json": {
+      "measured": null,
+      "candidate": "4181e1c9bda9e0bbce7006a62442643a88a7c05c45d82c4015aa6e785ab5d393",
+      "owner_area": "Shared source or runtime admission"
+    },
+    "tools/training_dataset_profile_worker.py": {
+      "measured": "0668f30b8dad24c28d4424fb3c95e0eab4fff53f3819a7277f2b565ec1e0eac1",
+      "candidate": "b473df154f05f4b7869f146af0984981fc419be92bea235fdc202f24d25c4eea",
+      "owner_area": "Training"
+    },
+    "tools/training_preflight_worker.py": {
+      "measured": null,
+      "candidate": "0a281a694d0da17ca1a15009586b98bbef439676bff7f3e41527a45a98079500",
+      "owner_area": "Training"
+    }
+  },
+  "measured_archive_refusal": "archive_size",
+  "boundary": "Source inventory comparison only. Prior 804-source measurement authorization and size evidence apply only to the measured archive.",
+  "next": "Review the changed sources by owner and independently admit the exact original helper actor and grant. Keep the production build, signing, native trials and authenticated rollback gates in place."
+}

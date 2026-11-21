@@ -1,0 +1,85 @@
+{
+  "item": "LRN-01G83B1",
+  "status": "Bounded shared returned-outcome/uncertainty source complete;full workflow incomplete",
+  "base": "d1bbf772c4c9e7dbe5fb9c8d81272af499d79fc9",
+  "product_fit": "Preserve full reported identity effects and honest uncertainty before parent policy intent,using canonical picker/services rather than reconstructing saves from selected IDs.",
+  "source_pins": {
+    "qt_app/tag_relationship_editor.py": "853668aa702023541d0eaadb7f660d934879d54481c15f2205f7918c278ab7b7",
+    "tests/test_learning_tag_picker_identity_returns_ui.py": "b453663c060e63edc1fe572e5ef33363b628bf401102c33c44c477346950b675",
+    "qt_app/knowledge_page.py": "738d832fbc34c15de3eff0e6e2f51f7295f1ec70d5e6ad4ed6a88838a60d3722",
+    "core/confirmed_tag_identity.py": "f087f4443fd94282f417d40adfb23c2cb5331ae1868a6beab56e72fdb40444d9",
+    "qt_app/tag_identity_review.py": "70ea2e95b57683fc725eb3bc1a47d453a8ad62bb9db2765ad91ff04a83dbcbbf",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/help_content.py": "4a364123fab4ee8560caffe4b5d907ae94245aa6e8671a50dc3b9d77e19287e4",
+    "qt_app/learning_help_search.py": "8cf60f8971a372b9becf70ef898e044588c4f9ab7b3d62403bb5910199f0574f",
+    "resources/learning/bundled_topics.json": "b8b3ccf1b0239e42d0df9639571a7f8561cce0988faba6b16fee32da8782f3e6",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "docs/patches/LRN-01G82A-reviewed-identity.json": "9778923d4e93e1bc2ccf5a4e31a774c2ddfe0891fd8b00af7ded1902998265c1"
+  },
+  "checks": {
+    "distinct_passes": 24,
+    "result_pins": {
+      ".tmp/lrn-full/g83b1/returns.xml": "021534f97f8b6caf0ed31de0203687571d0356e6e5f78f0dd6b4f9966ee1928f",
+      ".tmp/lrn-full/g83b1/empty-return.xml": "57de80c5b798bd8af44665dd767b7341382ccf8735a40dba02c9733a40cd1672",
+      ".tmp/lrn-full/g83b1/visible.xml": "9760cc28552a63e1a4a0762289fe47e13f00d53f773213cb45629990bfa9c055",
+      ".tmp/lrn-full/g83b1/uncertainty-current.xml": "926576a5784cb8d82dd2fc9ce8291b5ff9ba265d89887e72fcf6cdc0f26d4b9e",
+      ".tmp/lrn-full/g83b1/visible-current.xml": "3a8e413aad3e640e4f1a07c05aa084b5c46c1271784108e9ce7c7d547703ab00"
+    },
+    "proof": "Every outside-picker byte exact;all original methods except constructor/refresh/resolve/error presentation AST exact. Service plan/commit/require_existing/review call arguments unchanged. Outer compatibility source and identity writers exact protected pins.",
+    "reuse": "16initial return cases+1empty+4visual+3new uncertainty cases deduplicated. After visual finding,only7affected functional checks and4visible cases refreshed. No A53/G82/corpus/layout suite repeated."
+  },
+  "api": {
+    "identity_outcomes": "Immutable tuple collection;raw objects exact,not a deep-frozen serialization. Membership alone does not imply a saved effect.",
+    "identity_uncertainty": "Retained error text for unreturned operation;no claimed saved IDs or rollback. Blocks further identity resolution in current picker,not existing-only selection.",
+    "parent_next": "B2 must capture both accessors after every exec result,before late guards;loaded policy cache/fingerprints not certified fresh by a shared identity write."
+  },
+  "review": {
+    "current_frames": 4,
+    "unique_pixels": 4,
+    "artifact_pins": {
+      ".tmp/lrn-full/g83b1/captures-2/dark-picker-identity-return/existing.png": "825434de3de3294fffc0bae067251e172e7fa16f5b308fe74af91bd46d1128d4",
+      ".tmp/lrn-full/g83b1/captures-2/dark-picker-identity-return/unconfirmed.png": "0a0e20abcecb7d0cdd7758f3ee3534ebedcda98351564610a4b13a1374aa4e83",
+      ".tmp/lrn-full/g83b1/captures-2/light-picker-identity-return/existing.png": "b3b3490e539bd3a7a514cb688ee46f3837724cd692280d1b4fb56fb9a2051f11",
+      ".tmp/lrn-full/g83b1/captures-2/light-picker-identity-return/unconfirmed.png": "949fbfef775b1f9ff31a6a0d296f57a2ae630dc0e66988f0065e37ae6a2ef032"
+    },
+    "inspection": "All4current dark/light existing and unconfirmed-error frames inspected. Original readable name/table and fixed Choose/Cancel homes retained;unknown state removes creation action and explains Close/review.",
+    "incidental_findings": [
+      {
+        "screen": "Shared picker returned identity",
+        "severity": "high",
+        "finding": "Only first restored ID/last created IDs retained;later choices/refused acceptance could lose full reported outcome.",
+        "disposition": "Add immutable tuple collection of exact raw returned objects before view/result,including cancelled/empty/existing-only distinctions."
+      },
+      {
+        "screen": "Unreturned identity error",
+        "severity": "medium",
+        "finding": "Old no-save claim could not be proven when service raises after a possible save.",
+        "disposition": "Plain-text unconfirmed saved state,kept separately from known outcomes;no service redesign or invented IDs."
+      },
+      {
+        "screen": "Unconfirmed error action row",
+        "severity": "medium",
+        "evidence_before": ".tmp/lrn-full/g83b1/captures-1/dark-picker-identity-return/unconfirmed.png",
+        "finding": "Create Exact Tag remained immediately available despite unconfirmed saved state.",
+        "disposition": "Class-local uncertainty hold suppresses subsequent identity resolution and persists through search;existing selection remains.7affected checks and4current frames pass;earlier captures retained."
+      }
+    ]
+  },
+  "consultation": "Reused confirmed gpt-6-astra/high read-only reviewer established shared raw receipt necessity and outer unconditional capture boundary. No worker edits/tests/data operations.",
+  "identity": "Cohort98topics/rev80/91contexts,Help/context source and immutable identity fixtures unchanged.",
+  "limits": "Original shared picker with detached synthetic metadata/plans and fake service/review returns only. Actual identity service construction and automation authority forbidden. No actual identity creation/restoration,policy staging/save/Undo,reset,recovery,private/user data,probe,Root/Reader,native/package/deploy/export/push/CI/release. Mixed dirty inputs not clean export. Collection covers returned outcomes,not unreturned post-save effects;uncertainty is not rollback evidence. B2 outer consumption/guidance and whole LRN remain open;C3A/fixtures/owner holds unchanged.",
+  "next": "G83B2 outer unconditional capture of outcomes+uncertainty,then exact guidance/pre-intent guards. No G83A/G82/corpus/native rerun;C admission and actual identity/recovery/full parent acceptance remain open.",
+  "verification": {
+    "documentation": "6owned documents pass;0broken links/duplicate paragraphs. Final plan phase clarified B1 dependency met/B2 ready without changing scope or links.",
+    "navigation": "No new/removed normalized diagnostics versus G83A. New row maps both additive picker APIs;no consumer/writer adoption.",
+    "journey": "Shared identity-return journey partial;all prior objects/manifest diagnostics exact. Original entries,actual identity writes/service outcomes,B2 consumption/full reading/guidance,native/package/recovery/novice incomplete.",
+    "self_review": "Reviewed full exact picker/test/doc candidates. Append raw outcome before result inspection,selected/created fields or acceptance. Tuple collection preserves exact raw objects/unknown fields without deep serialization or saved-effect inference. Separate uncertainty blocks identity resolution after error/search;existing selection remains. Every outside-picker byte and outer class/writers unchanged. Original methods outside4frozen functions and service invocation arguments AST exact.",
+    "bug_disposition": "Targeted BUG_BACKLOG lookup retains BUG-059 manual confirmation-ingress ownership;B1 is shared return support,not image-ingress/service/recovery acceptance or duplicate bug closure. No identity writer change.",
+    "checks": "24distinct source cases and4current inspected light/dark frames/4unique pixels.16initial+1empty+4visual+3new uncertainty cases deduplicated;after exact visual finding only7affected checks and4views refreshed. No corpus,A53/G82/whole Knowledge/layout/native repetition.",
+    "limits": "Returned outcomes and unreturned uncertainty are separate. No actual service/writer/automation authority,identity creation/restoration,policy operation,reset,recovery/private data/probe/Root/Reader/native/package/export/deploy/push/CI/release. Mixed dirty reference inputs not clean export. C3A/fixtures/other holds preserved;whole LRN open.",
+    "next": "G83B2 capture identity_outcomes and identity_uncertainty immediately after every picker exec result,before late reading/context guards;then finish exact outer guidance and pre-intent workflow. G83C admission recovery remains open."
+  }
+}

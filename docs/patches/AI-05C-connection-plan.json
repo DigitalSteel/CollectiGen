@@ -1,0 +1,50 @@
+{
+  "owner": "AI-05C",
+  "boundary": "Plan-only fixed-route discovery connection and source implementation child;no HTTP or client implementation",
+  "evidence_pins": {
+    ".tmp/ai05b-parser-20261105/public-source/core/lmstudio_discovery.py": "f65940a574daa6d3abad7cd185bd1532700d9a61e269d08db35d7ee5d26c00e0",
+    ".tmp/ai05b-parser-20261105/public-source/core/generation_transport.py": "01476539bcb96bcbe488fbf5c46f42783f3410bcddd7db5bb43c8ee47d17bbd3",
+    ".tmp/ai05b-parser-20261105/public-source/core/manager_ollama_service.py": "bb0466a13923392633c81da17f7eb6217fa076f8a4a496d99de6a10da254eb6b",
+    "suite_core/discovery/ollama_readonly.py": "5e958f40d4a72a736df32bc25daf5ac74b91cc4064193bd81108df066f6f2464",
+    "docs/LM_STUDIO_ANALYSIS_PLAN.md": "cbcfcd3e98d6e81f407d9eff2c34f86c1928cd79c5a0b789ebe68d97f94a8f29",
+    "docs/patches/AI-05B-discovery-source.json": "d1ae1ba98511b6995f37faf60340b99ae836872d96af6f0acd92a476ccdb49c8",
+    "docs/LM_STUDIO_DISCOVERY_CONNECTION.md": "f1d222ffb9d1d86c5e7f10f4fa03ec6d5649d34834f772b2db674385c0716a95"
+  },
+  "public_source": "b87c88845653689bfe1a50bf7cd538b8644865c1",
+  "protocol_sources": [
+    "https://lmstudio.ai/docs/developer/rest/list",
+    "https://lmstudio.ai/docs/developer/core/authentication"
+  ],
+  "observations": [
+    "AI05B57case parser evidence remains complete and was not rerun. Exact public parser/strict JSON/endpoint source and LocalModelApi.stream_chat socket-abort/physical-drain pattern inspected and pinned. Private fixed-GET Ollama code is only an untracked pattern;not copied/adopted or made an export prerequisite.",
+    "Official route is a parameterless GET/api/v1/models;authentication,when enabled,uses bearer tokens. Frozen C1 accepts an explicit numeric-loopback HTTP endpoint with explicit port and an optional per-invocation token. No default endpoint,secret lookup/storage,redirect,proxy,retry,polling or fallback. Future network/TLS/secret custody remains separate.",
+    "New discriminating transport boundary:parser57passes do not establish HTTP framing,timeout,cancellation or owned socket/watch drain. Contract binds fixed relative GET/no body,status/content/framing/byte checks,monotonic total budget and conservative cancellation. Existing Ollama POST authority cannot be borrowed for discovery.",
+    "C1 owns only one client module/new synthetic test module and exact public inventory/notes from b87c8884. Injected adapters qualify source behavior,not real socket/Windows or server interoperability. Physical watch/socket settlement is a frozen criterion;no shared server stop,cancel acknowledgement,inference or readiness claim.",
+    "AI05C completes planning only. Actual Organizer settings/UI/secret/source ownership,JIT-policy,exact vision inference/evidence/hardware,native/package/recovery/novice criteria remain open. No application imports/tests,network/model/server/credential/data access,version/build/deployment/push/publication or native/probe/Root/Reader/C3A trial."
+  ],
+  "change_to_check_map": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/LM_STUDIO_DISCOVERY_CONNECTION.md",
+      "docs/patches/AI-05C-connection-plan.json"
+    ],
+    "direct_consumers": "Planning contract only;future C1 fixed GET uses existing immutable ModelInventory. No active application consumer.",
+    "selected_checks": "Four Markdown audits;exact transform/source pins and one new pending route;unchanged original statuses;staged diff check",
+    "reused_evidence": "Fresh exact clean publicB source and canonical parent;B57cases retained without rerun;official API route/auth docs",
+    "additional_gates": "C1 synthetic source criteria;actual socket/server,secret persistence,UI,inference and package gates remain future independently admitted scope",
+    "routing": "One primary planning owner;no delegation,process or dirty-source takeover"
+  },
+  "product_fit": "Refresh explicit chosen local-server metadata through existing bounded source patterns while preserving external runtime ownership,confirmed facts and actual recovery authority.",
+  "selection": "Other inspected CollectiGen chat idle;B pure source complete/publicb87c8884. Critical BUG295 containment and BUG298/294 native holds unchanged;SUITE08C producer relay,SUITE10B exact29diff/actor,FLOW01 recovery,FLOW04 custody and LRN producer/actual holds remain item-specific. The next independent AI05 connection planning step does not depend on those native/adoption holds.",
+  "app_update": {
+    "status": "up_to_date",
+    "installedVersion": "26.1029.61003",
+    "installedBuildVersion": "24614",
+    "installedReleaseChannel": "prod"
+  },
+  "next_action": "Implement AI05C1 fixed-GET source client from publicb87c8884 using injected synthetic connection/socket tests;do not contact an actual server,read tokens/settings or add UI/inference. Prove owned watch/socket drain and sanitized failures before source close;actual socket/interoperability/package qualification remains open.",
+  "validation": "Four owned Markdown audits,exact grouped inverses,exact one-child coverage increment and unchanged original criteria/bug statuses and retained publication/handoff evidence pins pass. Planning-only boundary;no application checks or model requests required."
+}

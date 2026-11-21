@@ -1,0 +1,18 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "641a6b7056ca90fc9b87c2b0b94a8ff0fcccaa54603f21325642b9cffc60e406",
+  "runner": ".tmp/flow04b1r2a-20261028/runner.py",
+  "capture_pins": {
+    ".tmp/flow04b1r2a-20261028/dark-final-captures/complete-cleanup-retained.png": "93d52629c5cf3a66d302fdc045a8ae3ba0f031b9c82e2fa90e38ccacf4f88759",
+    ".tmp/flow04b1r2a-20261028/light-final-captures/complete-cleanup-retained.png": "d2e036d74f682ed96f55ae2009d4b61905d8fab2ca4797b7635ad0e1db9d7268"
+  },
+  "result_pins": {
+    ".tmp/flow04b1r2a-20261028/dark-final.xml": "dcab7b15baedad2802339b4415bc3e641bce3d0f1c08d562b869cbdd3cef4d7f",
+    ".tmp/flow04b1r2a-20261028/light-final.xml": "a7408b7d77b78aa3935bc3c2fc723b5128fc9bcb2960dcaf0c14e1380497d54e"
+  },
+  "tests": [
+    "tests/test_job_progress_drain.py::test_terminal_footer_retains_exact_scope_until_worker_drains",
+    "tests/test_job_progress_drain.py::test_drain_guard_rejects_noncallable_without_claiming_owner"
+  ]
+}

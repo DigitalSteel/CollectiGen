@@ -1,0 +1,143 @@
+--- a/core/collection_training_drafts.py
++++ b/core/collection_training_drafts.py
+@@ -24,0 +25,20 @@
++
++    def save_preparation_intent(self,plan,name,profile,version_store,collection_version):
++        """Create an explicit typed intent from the exact already reviewed version."""
++        from .collection_training_version import CollectionTrainingVersion
++        from .collection_training_profiles import prepare
++        from .training_profile_companions import ProfileCompanionDraftStore
++        from .training_plan_drafts import TrainingPlanDraftSaveResult
++        version=CollectionTrainingVersion.from_bytes(json.dumps(collection_version).encode("utf-8"))
++        store,collection_id,fingerprint=self.context
++        evidence=version.to_dict()
++        if (evidence["collection"]["id"]!=collection_id
++                or group_fingerprint(evidence["collection"])!=fingerprint
++                or evidence["candidate_plan"]!=plan.to_manifest_dict()):
++            raise ValueError("Reviewed Collection version differs; reopen and review the exact draft.")
++        preparation=prepare(version,plan,profile)
++        companion_store=ProfileCompanionDraftStore(self.store.path)
++        registered=companion_store.save_preparation(preparation,version_store,store,name)
++        self.store.load()
++        draft=self.store.drafts_by_id[registered.draft_id]
++        return TrainingPlanDraftSaveResult(draft,True,registered.backup_directory)
+--- a/qt_app/training_candidate_plan_dialog.py
++++ b/qt_app/training_candidate_plan_dialog.py
+@@ -1290,0 +1291,6 @@
++        self.save_preparation_button=QPushButton("Save SDXL Preparation Draft…")
++        self.save_preparation_button.setToolTip("Save an SDXL LoRA preparation intent from the exact saved Collection version. This does not install or run training.")
++        self.save_preparation_button.setVisible(callable(getattr(draft_store,"save_preparation_intent",None)))
++        self.save_preparation_button.setEnabled(self.draft is not None and self.draft.collection_version is not None)
++        self.save_preparation_button.clicked.connect(self._save_preparation_draft)
++        self.tabs.widget(3).layout().addWidget(self.save_preparation_button)
+@@ -1885,0 +1892,29 @@
++    def _save_preparation_draft(self) -> None:
++        if (self.task_pool is None or self._review_busy or self._refresh_required
++                or self._draft_save_task is not None or self.draft is None
++                or self.draft.collection_version is None):
++            self.draft_status.setText("Save and review a Collection draft first. No preparation intent was saved.")
++            return
++        name,accepted=QInputDialog.getText(self,"Save SDXL Preparation Draft",
++            "Preparation draft name (intent only; no training starts)",text=self.draft.name+" — SDXL preparation")
++        if not accepted:return
++        from core.collection_training_profiles import PreparationProfile
++        from core.training_adapter_preview import SOURCE_REVISION
++        from core.collection_training_version_store import CollectionTrainingVersionStore
++        from core.paths import USER_DATA_DIR
++        profile=PreparationProfile("sd-scripts.sdxl-lora",SOURCE_REVISION)
++        version=self.draft.collection_version
++        plan=self.plan
++        self._set_draft_save_busy(True)
++        def save(_progress):
++            return self.draft_store.save_preparation_intent(plan,name,profile,
++                CollectionTrainingVersionStore(USER_DATA_DIR/"collection_training_versions"),version)
++        task=ProgressCallTask(save);self._draft_save_task=task
++        task.signals.complete.connect(self._preparation_draft_saved)
++        task.signals.failed.connect(self._draft_save_failed)
++        start_qt_delivery_task(self.task_pool,task)
++
++    def _preparation_draft_saved(self,result) -> None:
++        self._draft_saved(result)
++        self.draft_status.setText(f"Saved SDXL preparation draft “{result.draft.name}”. Resource and runtime checks are still required; no training started.")
++
+@@ -1952,0 +1988 @@
++        self.save_preparation_button.setEnabled(not busy and not self._refresh_required and self.draft is not None and self.draft.collection_version is not None)
+@@ -1963,0 +2000 @@
++        self.save_preparation_button.setEnabled(not self._review_busy and not self._refresh_required and self.draft.collection_version is not None)
+--- a/tests/test_collection_training_export_shell_ui.py
++++ b/tests/test_collection_training_export_shell_ui.py
+@@ -217 +217 @@
+-        QTest.keyClicks(name, "Hero study draft")
++        QTest.keyClicks(name, "Hero SDXL preparation" if prompt.windowTitle()=="Save SDXL Preparation Draft" else "Hero study draft")
+@@ -309,0 +310,37 @@
++
++    # Explicit advanced action, after the ordinary reviewed package route.
++    _wait(lambda:training._review is None and training._task is None,qt_test_scope)
++    QTest.mouseClick(training.items.viewport(),Qt.LeftButton,
++        pos=training.items.visualItemRect(training.items.topLevelItem(0)).center())
++    QTest.mouseClick(training.open_button,Qt.LeftButton)
++    _wait(lambda:training._review is not None,qt_test_scope,seconds=30)
++    reopened=training._review
++    name_timer.start()
++    QTest.mouseClick(reopened.save_draft_button,Qt.LeftButton)
++    _wait(lambda:reopened._draft_save_task is None,qt_test_scope,seconds=35)
++    QTest.mouseClick(reopened.tabs.tabBar(),Qt.LeftButton,pos=reopened.tabs.tabBar().tabRect(3).center())
++    assert reopened.save_preparation_button.isVisible()
++    exact_version=reopened.draft.collection_version
++    name_timer.start()
++    QTest.mouseClick(reopened.save_preparation_button,Qt.LeftButton)
++    _wait(lambda:reopened._draft_save_task is None and reopened.draft.name=="Hero SDXL preparation",qt_test_scope,seconds=35)
++    assert reopened.draft.collection_version==exact_version
++    assert "no training started" in reopened.draft_status.text()
++    saved=TrainingPlanDraftStore(tmp_path/"drafts.json").drafts_by_id[reopened.draft.draft_id]
++    assert saved.collection_version==exact_version
++    raw=json.loads((tmp_path/"drafts.json").read_text())
++    companion=raw["collection_profile_companions_candidate_v1"][saved.draft_id]
++    assert companion["collection_version_id"]==exact_version["version_id"]
++    assert companion["execution_ready"] is False
++    capture(window,"10_typed_preparation_saved")
++    typed_id=saved.draft_id
++    QTest.mouseClick(reopened.close_button,Qt.LeftButton)
++    _wait(lambda:training._review is None and training._task is None,qt_test_scope)
++    item=next(training.items.topLevelItem(i) for i in range(training.items.topLevelItemCount())
++        if training.items.topLevelItem(i).text(0)=="Hero SDXL preparation")
++    QTest.mouseClick(training.items.viewport(),Qt.LeftButton,pos=training.items.visualItemRect(item).center())
++    QTest.mouseClick(training.open_button,Qt.LeftButton)
++    _wait(lambda:training._review is not None,qt_test_scope,seconds=30)
++    assert training._review.draft.draft_id==typed_id
++    assert training._review.draft.collection_version==exact_version
++    capture(window,"11_typed_preparation_reopened")
+--- a/tests/test_bound_profile_companions.py
++++ b/tests/test_bound_profile_companions.py
+@@ -43,0 +44,31 @@
++
++
++def test_explicit_collection_adapter_saves_the_reviewed_version_without_recapture(tmp_path):
++    from core.collection_training_drafts import CollectionTrainingDraftStore
++    from core.concept_groups import group_fingerprint
++    collection, paths, current, preparation, versions, drafts = setup(tmp_path)
++    exact = json.loads(preparation.version.to_bytes())
++    evidence = preparation.version.to_dict()
++    adapter = CollectionTrainingDraftStore(drafts, (collection, evidence['collection']['id'],
++        group_fingerprint(evidence['collection'])))
++    result = adapter.save_preparation_intent(current, 'Explicit intent', preparation.profile, versions, exact)
++    assert result.draft.collection_version == exact
++    assert drafts.drafts_by_id[result.draft.draft_id].collection_version == exact
++    loaded = lineage.ProfileCompanionDraftStore(drafts.path).reload_preparation(
++        result.draft.draft_id, versions, collection, current)
++    assert loaded.preparation.version.version_id == exact['version_id']
++
++
++def test_explicit_collection_adapter_stale_save_preserves_existing_draft(tmp_path):
++    from core.collection_training_drafts import CollectionTrainingDraftStore
++    from core.concept_groups import group_fingerprint
++    collection, paths, current, preparation, versions, drafts = setup(tmp_path)
++    drafts.save_manifest(current.to_manifest_dict(), 'Original')
++    before = drafts.path.read_bytes()
++    evidence = preparation.version.to_dict(); gid = evidence['collection']['id']
++    adapter = CollectionTrainingDraftStore(drafts, (collection, gid, group_fingerprint(evidence['collection'])))
++    collection.edit(gid, 'Changed', '', expected_revision=collection.snapshot()[1])
++    with pytest.raises(ValueError, match='stale'):
++        adapter.save_preparation_intent(current, 'Must refuse', preparation.profile, versions,
++            json.loads(preparation.version.to_bytes()))
++    assert drafts.path.read_bytes() == before

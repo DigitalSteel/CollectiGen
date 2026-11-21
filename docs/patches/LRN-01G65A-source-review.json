@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "journey_id": "model-import-choice-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/model_import_plan_dialog.py": "e1a757980d856346eb8365361cb16193eb42fcd429f9cf6029bde775662f593a",
+    "qt_app/help_content.py": "22756ff6069f04449019ba9433e16acc21ebb80b652ac9ac6710a92b17c9cbc0",
+    "qt_app/learning_help_search.py": "481f185875bb309d1dd59b80e971088279b8e942aaff0e7c73ff4dfcd24e9656",
+    "resources/learning/bundled_topics.json": "b421daa25ea1fbf39383c964302621e8272f85923c54daeb97455446403a2b5a",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "841cec504052172e4a743362f35861d83cc1e7c6610992c27a616287cf7d33b4",
+    "tests/test_learning_model_import_choices_ui.py": "eb7a7879f414a01a33890d123bd685156194c7ae51bcb6daf6d18dc382ace4e0",
+    "CHANGELOG.md": "df021b8f1e1dc643e86d4da182e1b9111740cdd609be17b96c9d4a992fb42ef5",
+    ".agents/skills/collectigen-navigate/references/creation.md": "c7a60edc2a970974309201faf44c90238e1e1622009839b66269af8c2dd11163",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_library_dialog.py": "df8817ef28ddc02679fe4662e52120ed83788fec54a1ea20e0f72169527579a8",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "core/model_import_builder.py": "71d29eaab1a3c30dda8b6ffc92d1abc269b9e6d03d287f41e4fd14ddc0367362",
+    "core/model_import_plan.py": "d79eb7d2e2e2946e0cea7f84f8e274702ae4c17420967851c956ce3ed0b2596d",
+    "core/model_import_receipts.py": "94700a916fcbc0f05f8c2732cd7eab86731d878a1431560afcb5776d937665f6",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_ingest_import_review_ui.py": "675396ec8f4598fc2725e8686858aeb88f16aa46f80c4f23aea32b994990b8de",
+    ".tmp/lrn-full/g65/capture-qualified.py": "a5e0ef077330ac54ca863382205baa8c3dfd2a8119a2104beb5723b8ee3f0dc3",
+    ".tmp/lrn-full/g65/capture.py": "035b532f60b5d0cb29363a0592dd40171598c71dc753d0924fd3ce94196bfc11"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "choice-and-empty-paging",
+      "capture_pins": {
+        ".tmp/lrn-full/g65/visual01/captures/dark-split/01_choice.png": "8e4989aee423ee3d74040301b00c8c93cbf10e118e405d8440ada51c427fb5fc",
+        ".tmp/lrn-full/g65/visual01/captures/dark-split/02_exact_return.png": "8e4989aee423ee3d74040301b00c8c93cbf10e118e405d8440ada51c427fb5fc",
+        ".tmp/lrn-full/g65/visual01/captures/light-saved-empty/01_empty.png": "3cf6713fb5f40ee70c1f63592d39a10261c6cebb5ff9be63c8777022b3ce0305",
+        ".tmp/lrn-full/g65/visual01/captures/light-split/01_choice.png": "75938065a35c324bbb43e6585d1d5def28bdd2056e5f543ee039c375fd222882",
+        ".tmp/lrn-full/g65/visual01/captures/light-split/02_exact_return.png": "75938065a35c324bbb43e6585d1d5def28bdd2056e5f543ee039c375fd222882",
+        ".tmp/lrn-full/g65/visual01/captures/light-split-paging/01_draft_page.png": "2c7aa38baa58fe3fb00fa1af185ddc2ae3dd90f033b283934a2e59dff9925a6c",
+        ".tmp/lrn-full/g65/visual03/captures/dark-saved/01_choice.png": "d719529db317c90c16e05b336ecdae320773f63c7521f0033b2f35ecd70d1de9",
+        ".tmp/lrn-full/g65/visual03/captures/light-saved/01_choice.png": "d847f282efb229c6d0ddf16ec3325945e12f45fd0a4a67ac8db4510722f741c1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes;empty/paging light",
+      "answers": {
+        "purpose": "Choose recorded work to review,or split an exact current file choice without executing an import.",
+        "terms": "Recorded progress,saved approval identity,exact plan,original/new split groups and independent note have distinct authority.",
+        "next_action": "Select a saved row or a nonempty split subset,finish reading,and explicitly review or confirm.",
+        "consequences": "Only picker results change;the original parent owns later receipt validation,approval and actual work. Nothing registers,moves,prepares or runs here.",
+        "progress": "No new worker;supplied metadata renders synchronously and pages by100. Existing shared reading workers reused;no new progress claim.",
+        "completion": "Guarded result and saved/Browse fields publish only after reading settles and deliberate retry. Visible Return retains exact selection/page/checks.",
+        "recovery": "Cancel returns without accepting the choice;refused completion retains drafts and never replays. Six-file source-copy reversal only,not real receipt/model/data recovery.",
+        "primary_action": "Review Selected Import or Create Separate Choice is the existing filled action;empty review is disabled.",
+        "action_placement": "Help beside purpose;choice table/details/counts and existing footer stay in place.",
+        "action_label_outcome": "Review opens recorded work without resuming it;Create Separate Choice returns a draft subset for later review.",
+        "action_reason": "Review only the intended saved source or split exact files into two nonempty groups.",
+        "secondary_distinction": "Browse Exact Plan is advanced;Cancel accepts no change;Save Note saves only a reading note.",
+        "keyboard_scaling": "F1,Find,full guide/reader scroll,stock actions;Windows1920x1080logical,DPR2,SegoeUI10,both themes. All fonts/accessibility remain open.",
+        "visual_clutter": "One secondary Help,existing primary footer and page/count placement retained. Existing Library density remains a shared H/UI-06/editorial limit."
+      },
+      "first_run_semantics": "Synthetic metadata only;original parents/files not constructed. Review does not resume work;checked draft is not an accepted split.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry,parent/native/package/private/novice/accessibility/data recovery acceptance incomplete."
+      ]
+    },
+    {
+      "name": "full-help-and-reader",
+      "capture_pins": {
+        ".tmp/lrn-full/g65/visual03/captures/dark-saved/02_help_00.png": "03c12ce44cccf43f178fca53a577d0a262abc858f1f9bcbffc2585dec36e70d2",
+        ".tmp/lrn-full/g65/visual03/captures/dark-saved/02_help_01.png": "03fd0de2e0a0d15966d82c87ba5c42fd7d1212ce5f579ffe0b7b4fd099f1a58a",
+        ".tmp/lrn-full/g65/visual03/captures/dark-saved/02_help_02.png": "347d8213508742bb2147de62c1a8a021b70e6cdf17c931282114f01f58142a28",
+        ".tmp/lrn-full/g65/visual03/captures/dark-saved/02_help_03.png": "b5d5f8da7cf8ed2d706d4c725241183fdd7c09c264220cabe912641185c2f337",
+        ".tmp/lrn-full/g65/visual03/captures/dark-saved/03_reader_00.png": "f00477d019b8773024bf96e1cb290640ef5b076902e207eba80fe5c09e801d2d",
+        ".tmp/lrn-full/g65/visual03/captures/dark-saved/03_reader_01.png": "726b0abdfca9e2d3219569eb7f55cfd0d6b97ff452e4639e7ca014791a516b10",
+        ".tmp/lrn-full/g65/visual03/captures/light-saved/02_help_00.png": "06da841b7baaab7e9c7e9aa6fdf6a2c4bb42f1a5fe878c8c1f03349228a89856",
+        ".tmp/lrn-full/g65/visual03/captures/light-saved/02_help_01.png": "785d224cff54e21f864e858a21704170c4bdaf095914fb2f05a2b3dfc632c5f5",
+        ".tmp/lrn-full/g65/visual03/captures/light-saved/02_help_02.png": "0835ec9e082e69486945c2b9ecfbd875d3f36b392572b05f0ceb8a8345313b3e",
+        ".tmp/lrn-full/g65/visual03/captures/light-saved/02_help_03.png": "7b5d1ca025ed5258f28abe07efe214bb15ef366a47feab62dbd0931e666194d1",
+        ".tmp/lrn-full/g65/visual03/captures/light-saved/03_reader_00.png": "6575c225ccb060de06562478d04a26922433aa8291d9fe010e2ac3b78234ad58",
+        ".tmp/lrn-full/g65/visual03/captures/light-saved/03_reader_01.png": "607349b11a05485f4b2eb05462acdade837da9afa6ded02139b610bceb0b2002"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes;empty/paging light",
+      "answers": {
+        "purpose": "Choose recorded work to review,or split an exact current file choice without executing an import.",
+        "terms": "Recorded progress,saved approval identity,exact plan,original/new split groups and independent note have distinct authority.",
+        "next_action": "Select a saved row or a nonempty split subset,finish reading,and explicitly review or confirm.",
+        "consequences": "Only picker results change;the original parent owns later receipt validation,approval and actual work. Nothing registers,moves,prepares or runs here.",
+        "progress": "No new worker;supplied metadata renders synchronously and pages by100. Existing shared reading workers reused;no new progress claim.",
+        "completion": "Guarded result and saved/Browse fields publish only after reading settles and deliberate retry. Visible Return retains exact selection/page/checks.",
+        "recovery": "Cancel returns without accepting the choice;refused completion retains drafts and never replays. Six-file source-copy reversal only,not real receipt/model/data recovery.",
+        "primary_action": "Review Selected Import or Create Separate Choice is the existing filled action;empty review is disabled.",
+        "action_placement": "Help beside purpose;choice table/details/counts and existing footer stay in place.",
+        "action_label_outcome": "Review opens recorded work without resuming it;Create Separate Choice returns a draft subset for later review.",
+        "action_reason": "Review only the intended saved source or split exact files into two nonempty groups.",
+        "secondary_distinction": "Browse Exact Plan is advanced;Cancel accepts no change;Save Note saves only a reading note.",
+        "keyboard_scaling": "F1,Find,full guide/reader scroll,stock actions;Windows1920x1080logical,DPR2,SegoeUI10,both themes. All fonts/accessibility remain open.",
+        "visual_clutter": "One secondary Help,existing primary footer and page/count placement retained. Existing Library density remains a shared H/UI-06/editorial limit."
+      },
+      "first_run_semantics": "Synthetic metadata only;original parents/files not constructed. Review does not resume work;checked draft is not an accepted split.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry,parent/native/package/private/novice/accessibility/data recovery acceptance incomplete."
+      ]
+    },
+    {
+      "name": "note-and-exact-return",
+      "capture_pins": {
+        ".tmp/lrn-full/g65/visual03/captures/dark-saved/04_note.png": "a422476374852d70263cf829501751941ea0922571ca4fbdd759603016c7120c",
+        ".tmp/lrn-full/g65/visual03/captures/dark-saved/05_exact_return.png": "d719529db317c90c16e05b336ecdae320773f63c7521f0033b2f35ecd70d1de9",
+        ".tmp/lrn-full/g65/visual03/captures/light-saved/04_note.png": "b0f621f8e687b91dfdaf39a98ad83aae9b4d30d0d3e1006708fcea59fdb543d2",
+        ".tmp/lrn-full/g65/visual03/captures/light-saved/05_exact_return.png": "d847f282efb229c6d0ddf16ec3325945e12f45fd0a4a67ac8db4510722f741c1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes;empty/paging light",
+      "answers": {
+        "purpose": "Choose recorded work to review,or split an exact current file choice without executing an import.",
+        "terms": "Recorded progress,saved approval identity,exact plan,original/new split groups and independent note have distinct authority.",
+        "next_action": "Select a saved row or a nonempty split subset,finish reading,and explicitly review or confirm.",
+        "consequences": "Only picker results change;the original parent owns later receipt validation,approval and actual work. Nothing registers,moves,prepares or runs here.",
+        "progress": "No new worker;supplied metadata renders synchronously and pages by100. Existing shared reading workers reused;no new progress claim.",
+        "completion": "Guarded result and saved/Browse fields publish only after reading settles and deliberate retry. Visible Return retains exact selection/page/checks.",
+        "recovery": "Cancel returns without accepting the choice;refused completion retains drafts and never replays. Six-file source-copy reversal only,not real receipt/model/data recovery.",
+        "primary_action": "Review Selected Import or Create Separate Choice is the existing filled action;empty review is disabled.",
+        "action_placement": "Help beside purpose;choice table/details/counts and existing footer stay in place.",
+        "action_label_outcome": "Review opens recorded work without resuming it;Create Separate Choice returns a draft subset for later review.",
+        "action_reason": "Review only the intended saved source or split exact files into two nonempty groups.",
+        "secondary_distinction": "Browse Exact Plan is advanced;Cancel accepts no change;Save Note saves only a reading note.",
+        "keyboard_scaling": "F1,Find,full guide/reader scroll,stock actions;Windows1920x1080logical,DPR2,SegoeUI10,both themes. All fonts/accessibility remain open.",
+        "visual_clutter": "One secondary Help,existing primary footer and page/count placement retained. Existing Library density remains a shared H/UI-06/editorial limit."
+      },
+      "first_run_semantics": "Synthetic metadata only;original parents/files not constructed. Review does not resume work;checked draft is not an accepted split.",
+      "verdict": "partial",
+      "confusions": [
+        "Original entry,parent/native/package/private/novice/accessibility/data recovery acceptance incomplete."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Two dictionary-only choice leaves add stock Help and completion guards;no new worker/operation. Existing isolated reading note/search exercised;their unchanged delay/cancel/failure matrices retained,not replayed. Actual receipt/model/main-parent work excluded.",
+  "untested_states": [
+    "Actual Models/SwarmUI/main import entry,receipt validation and import approval/execution",
+    "Actual model files,registration,provider/network,real preferences/profiles and data recovery",
+    "Independent novice/editorial,fullfont/accessibility,installed/native/package/private/source composition acceptance"
+  ],
+  "retained_files": {
+    ".tmp/lrn-full/g65/baseline-test.py": "a4ca17854f549e1171778f9e9aab9f3787dc9a2c1e49ccf7b8f84107670f7419",
+    ".tmp/lrn-full/g65/admission.xml": "e06f96651e8ef8a9d057de71e6cd304fbde5dc8c7729f1ccf62837238d951192",
+    ".tmp/lrn-full/g65/admission-corrected.xml": "e42db5769e348b5d85af82ca11675defd9f4a19e1a4059d8e9c819a57c0aae42",
+    ".tmp/lrn-full/g65/focused-01.xml": "cb750213d42d44c1b403e7a9c6e02ed9cf505ce2247ffcba1827c1a72eeee01d",
+    ".tmp/lrn-full/g65/focused-02.xml": "934a3a98e0790c4231d2d89b7cca43d38614f7eb370b343a928f7028b7e48702",
+    ".tmp/lrn-full/g65/copy-edit-check.xml": "d3f411672738b42778b482f7d4a06cd41d59821922055f99468de5672d5c920a",
+    ".tmp/lrn-full/g65/source-proof.json": "7a6af719fed6c4d9bb0f4e9f9e1676350195d949d5bcd7f204923b629af95e65",
+    ".tmp/lrn-full/g65/recovery.json": "ab7ce1a4712910487d75449923fd5dbf3ac9b4c41f6ff8294714c15e7c016331",
+    ".tmp/lrn-full/g65/visual01/RESULT.json": "16a515910c87c829286102414ef0bb591a072aec677890778ad1bf89887cae20",
+    ".tmp/lrn-full/g65/visual02/RESULT.json": "a516319bfc9f826d791241c2a3be84bb2c253225a3fdb857ddac0c98d6000c59",
+    ".tmp/lrn-full/g65/visual-final.json": "af235a6f2db3206e9827ebcae6c31dddac4b882777252daeeb1161baf0a3fdde",
+    ".tmp/lrn-full/g65/visual-review.json": "1de1aa39677a8eb09587ad27fecf97ec46597a232ba15d43a00feaa2675e5eac",
+    ".tmp/lrn-full/g65/qualification.xml": "e98f59062db2f981caf06825e7ceb8bab7274061e05e77978e8a16400db91ebb",
+    ".tmp/lrn-full/g65/metadata.xml": "ca3ee8ffca9643f5c6c35fe1a6276f3866ac6060f626bc22b8f87e1b32ed18ad",
+    ".tmp/lrn-full/g65/metadata-baseline.json": "675f1aada08fe44537927117385b58bdee53989cff2906b1d001ea99f2cce42d",
+    ".tmp/lrn-full/g65/source-proof-qualified.json": "7689dcc7421aace0c754c99066698b831f2b8ac7075a3955c568221f0318fce9",
+    ".tmp/lrn-full/g65/recovery-qualified.json": "fbd20eef95cdf5c69411af014a8c67fdad2c013150edd0723019ef4eeae0598b",
+    ".tmp/lrn-full/g65/visual03/RESULT.json": "f014ea08b01712eb40559426f2f5a9dc83d29cc45656253d00d885932e25452c",
+    ".tmp/lrn-full/g65/visual-qualified.json": "57125cc19c6b07bbd032dcafb6ae9af7123ca70f52ce0a0414ba5d77e0944ec4",
+    ".tmp/lrn-full/g65/visual-qualified-review.json": "5b54cfa80afe9835e4a53c01d83d282c8dbf5ae0ff631e83aacc75b0e4749ad5"
+  },
+  "unique_focused_cases": 23,
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "existing shared density/novice acceptance",
+      "screen": "Library results/detail/note and full guide scrolling",
+      "evidence": "24current captures reviewed;primary owner actions remain clear but shared reading density/scroll comprehension is not independently qualified.",
+      "disposition": "Keep existing shared editorial/novice acceptance open;no unrelated redesign."
+    },
+    {
+      "owner": "LRN-01G65A",
+      "severity": "minor guide copy",
+      "screen": "Split paging guide paragraph",
+      "evidence": "up to100 corrected to up to 100;2fullreading routes recaptured only.",
+      "disposition": "Fixed;old captures retained and replaced only for affected routes."
+    },
+    {
+      "owner": "LRN-01H10",
+      "severity": "Existing LRN metadata contract/evidence gap",
+      "screen": "Bundled guide source boundary and source references",
+      "evidence": "Two broader tests fail on unchanged model-usage paragraph and WD_SETUP_PRESETS constant. Direct pre-G65 counterexamples retained in metadata-baseline.json;new article passes strengthened exact contract.",
+      "disposition": "Separate H10 freezes the correction;do not silently claim full corpus checks passed or alter unrelated guide owners in G65A."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g65/execution-qualified.json": "30f44ac9f671937890ab052fb61bd1efb9d226e01f355c61c9b53e66564eff44"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source reviewer",
+    "finding": "G65 Plan/G65A source-only result:23unique focused passes,6Windows cases/24current reviewed captures,6file source-copy recovery. Main review ASTexact;77prior topics/70bindings unchanged. Full LRN and actual parents/native/package/novice acceptance incomplete. Two preexisting broader metadata failures retained under H10;new article boundary/source references pass.",
+    "report_pins": {
+      ".tmp/lrn-full/g65/visual-qualified.json": "57125cc19c6b07bbd032dcafb6ae9af7123ca70f52ce0a0414ba5d77e0944ec4",
+      ".tmp/lrn-full/g65/visual-qualified-review.json": "5b54cfa80afe9835e4a53c01d83d282c8dbf5ae0ff631e83aacc75b0e4749ad5"
+    },
+    "reviewed_pins_sha256": "2b785c697e645c2b0ab622b736961fd3e5dd06755b84795e6301503aface7054"
+  }
+}

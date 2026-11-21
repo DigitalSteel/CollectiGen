@@ -1,0 +1,92 @@
+{
+  "owner": "MOD-02R1",
+  "boundary": "Research/evidence complete;no catalog/runtime adoption or executable model support",
+  "research": {
+    "owner": "MOD-02R1",
+    "scope": "Public primary-source research only;AST/TOML parse,never execution",
+    "checked_on": "2026-11-05",
+    "upstream_code_commit": "db3984fbc6e13b34c0064990fc2d95ac64d00058",
+    "source_normalization": "Retained source text uses LF and one final newline;hashes identify local text snapshots,not weight artifacts",
+    "upstream_text_pins": {
+      ".tmp/mod02-krea-evidence-20261105/upstream/autoencoder.txt": "6267361bccedee3b38f574f373d70425392b50b5d737b9f96a81ded59335d1b6",
+      ".tmp/mod02-krea-evidence-20261105/upstream/encoder.txt": "f9fdc7d103c5d1c1a27d0a6785f0d4e2a76a3cce3925f7ecd02ce3089e42e144",
+      ".tmp/mod02-krea-evidence-20261105/upstream/inference.txt": "a9f04f66aa687d2880d047c9e36fc3d46f3ff78ae05a03316a0d020cf6e3a5f7",
+      ".tmp/mod02-krea-evidence-20261105/upstream/pyproject.txt": "e037bab2215daf8b2308b17005589d2b0c760f17b66a8800efc1802b6659af4f"
+    },
+    "existing_source_pins": {
+      "data/model_workflow_baseline.json": "751df980a86705b89cabfda5d3f6c92f1b21ef4c36de3a1cb67722b0fc3fb683",
+      "docs/MODEL_WORKFLOW_KNOWLEDGE.md": "39f93d115b1d67d1e7bd40d131af14a9a7dbed3538498f15a329f00a0a797b22",
+      ".tmp/ai05f1-ui-20261105/public-source/core/generation_prompt_profiles.py": "d601fde57b892a29db681ef3eee4e67cb846d46f46c30e7ca0fde6b860231ce6"
+    },
+    "observed_cli_defaults": {
+      "--steps": 28,
+      "--cfg": 4.5,
+      "--y1": 0.5,
+      "--y2": 1.15,
+      "--width": 1024,
+      "--height": 1024,
+      "--num-images": 1,
+      "--seed": 0,
+      "--checkpoint": "oss_raw",
+      "--mu": null,
+      "--output": "sample"
+    },
+    "dependency_declaration": {
+      "name": "krea-2-oss",
+      "version": "0.1.0",
+      "description": "Minimal inference code for the Krea 2 (K2) diffusion model",
+      "readme": "README.md",
+      "requires-python": ">=3.12",
+      "dependencies": [
+        "torch>=2.9.0",
+        "transformers==4.57.1",
+        "safetensors>=0.4.0",
+        "pillow>=10.0.0",
+        "einops>=0.7.0",
+        "diffusers>=0.32.0",
+        "click>=8.4.1"
+      ]
+    },
+    "claims_and_limits": [
+      "Official RAW training/Turbo inference guidance retained as publisher claim;no interchange/runtime result inferred.",
+      "Static CLI defaults are not variant examples;future adapter must bind explicit effective settings.",
+      "Official selected inference source separately loads Qwen3VL4B and QwenImageVAE with unpinned repository loads;companion revisions and actual artifacts remain unqualified.",
+      "Code license and checkpoint community-license identity are distinct;no license agreement or acquisition decision.",
+      "HF model-card pages read anonymously;metadata API inaccessible via web tool,so no immutable weight revision/hash claimed. No credentials/gate bypass/weight downloads.",
+      "Existing catalog and prompt-profile choices/resource estimates remain unchanged;no adapter,managed dependency,model/GUI/native/probe run or private data access."
+    ],
+    "verification": "AST/TOML facts and existing-source pins checked;research-only,not runtime tests",
+    "next_action": "Inspect one immutable upstream training example under existing TRN03/TRN04 ownership;map exact inputs/settings/outputs before any adapter or acquisition/fit qualification. Research/adoption/package remain distinct."
+  },
+  "evidence_pins": {
+    ".tmp/mod02-krea-evidence-20261105/assessment.json": "0b9052865c58b2f4f3154dbada8ba62c722512df2758fc593d4c81f99e71a487",
+    "docs/KREA2_SOURCE_QUALIFICATION.md": "e94d593556dec008abb16584634bcce47c72f0e72f165d94a95feb1d2012b93f",
+    "data/model_workflow_baseline.json": "751df980a86705b89cabfda5d3f6c92f1b21ef4c36de3a1cb67722b0fc3fb683",
+    ".tmp/ai05f1-ui-20261105/public-source/core/generation_prompt_profiles.py": "d601fde57b892a29db681ef3eee4e67cb846d46f46c30e7ca0fde6b860231ce6"
+  },
+  "change_to_check_map": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/MODEL_WORKFLOW_KNOWLEDGE.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/KREA2_SOURCE_QUALIFICATION.md",
+      "docs/patches/MOD-02R1-krea-source-research.json"
+    ],
+    "direct_consumers": "Private research contract and MOD02 delivery record only;future versioned knowledge/recipe and TRN/GEN owners",
+    "checks": "Static upstream AST/TOML facts,immutable code anchor,unchanged baseline/profile pins;five Markdown audits,exact owned inverse/JSON preservation",
+    "reuse": "Existing model identity,catalog schema,prompt profiles and source research exception;no new store/adapter/updater",
+    "additional_gates": "Model weights/companions/runtime/license/acquisition,adapter/hardware/quality/native/package all unqualified;no execution or catalog adoption",
+    "routing": "Single primary research owner;no agents or private source-owner takeover"
+  },
+  "product_fit": "Make variant/effective-setting and companion evidence explicit for later guidance while preserving current verified routes,Image Knowledge and user resource choices.",
+  "selection": "Codex current26.1029.61003/build24614;other inspected relevant chats idle. Broader queue includes HIST01/COLLAB01/MOD02 beyond existing native/private owner holds. MOD02 explicitly admits source research without installed models/live jobs;bounded Krea2 immutable-source research proceeds independently of C3A/BUG294/server/package gates.",
+  "app_update": {
+    "status": "up_to_date",
+    "installedVersion": "26.1029.61003",
+    "installedBuildVersion": "24614"
+  },
+  "next_action": "Inspect one immutable upstream training example under existing TRN03/TRN04 ownership;map exact inputs/settings/outputs before any adapter or acquisition/fit qualification. Research/adoption/package remain distinct.",
+  "validation": "Five owned Markdown audits,exact grouped HEAD/working append inverses,only MOD02 research/action fields and derived joins changed;all counts/statuses/parent criteria/other JSON/baseline/profile/upstream text pins preserved. Static upstream AST/TOML facts checked without import/execution;no model,GUI/native/probe or package check required by private research boundary."
+}

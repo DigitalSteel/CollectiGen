@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "exact-model-copy-recovery",
+  "status": "partial",
+  "source_pins": {
+    "qt_app/model_selector_dialog.py": "ffe1af6a4efefb062b7d55b41d656e1963e2529f916513c89d7c07780dba918c",
+    "qt_app/model_resource_dialog.py": "fb1b47a20a5e1be60c661503618f63d0bbc82dcf0a2cecdae99f86ba64e71a29",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "core/model_workspace.py": "6dcfba2217f3730a0f377fb64682dcf1c9f354e38c712d8c231c7f530022b57d",
+    "core/model_resource_registry.py": "c5de7023bb45aa9cee458d4cd914a07446f08415d6f94bdc335d85ff1f38f2a9",
+    "tests/test_model_workspace_ui.py": "c480c6c84890bc73bede311d0e03775ec93ad68bfb736fa1f83a436ca1a1055a",
+    "tests/test_model_selector_ui.py": "9653d1e599dc2d268d08926648eb790e12b299ed442bb7a1583e97aca682e761",
+    "tests/test_learning_known_folders_admission_ui.py": "74f9194e50b9d53534b7947627242d67b64c330f502a45220e042212d9d26212",
+    "tests/test_learning_exact_copy_custody_ui.py": "59a9506c86dcac2a4afb8adb7fea719470ff26abd5d8169ecaa02ea714be623a",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "tools/qt_test_support.py": "fb75f6e78660356dfec06750fb30cbea44020c97b0988b58b850456669ee9b14",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "qt_app/model_workspace_dialog.py": "5c545b4ee16fc041b7299eff1ce5e0324bc61426c09f4d7715c8ac5647afc455",
+    "qt_app/help_content.py": "df7b38a3a6b7ae2d1c5b67d76f84df5e532b01f7941f057ddfa36993dd75dc92",
+    "qt_app/learning_help_search.py": "cfe2d5d56baaf1b67dd85ad0553ef4266730d90820878186d32ce09ecd0960d3",
+    "resources/learning/bundled_topics.json": "a9af311567f89aaf609b450115c5d4226c8b7231ff6e87107436e1e356703b6a",
+    "tests/test_learning_exact_copy_admission_ui.py": "3faea6da93b5b9faf99af0769a55d17e955a297d03a9577ea973b6aff4bdb25e",
+    "tests/test_learning_exact_copy_guidance_ui.py": "38508a0f3f0b14bcb0526002409faee984b31b33ccf68cdcbb7beb0ff351a7e4"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g67c3/visual01/captures/dark-attention/01_uncertain.png": "e3b1dc989d0f7860238cf07d4086450d0f2e8430f6e39d3eeceaa23e769ac7ee",
+    ".tmp/lrn-full/g67c3/visual01/captures/dark-attention/02_close_pending.png": "cf08ebd4760d7f211344279bf11461619d5c601f461e64cdc48d88fbd2a218ed",
+    ".tmp/lrn-full/g67c3/visual01/captures/dark-attention/03_no_identity.png": "6001966e52e862ab59e9873898764d709d1f80416954aabf62dedc96be6c0d1d",
+    ".tmp/lrn-full/g67c3/visual01/captures/dark-attention/04_terminal.png": "2d735b7913d19ab0ee2cdf95b60be104bfdfc5798ef605f4c76cf8d3060c228b",
+    ".tmp/lrn-full/g67c3/visual01/captures/dark-custody/01_returned_attachment.png": "0d0cd41e1cf38391461daa7c4e036802b0b85a1295179f658e50904dbe818950",
+    ".tmp/lrn-full/g67c3/visual01/captures/dark-custody/02_partial_recovery.png": "448bc906a5035f4a1da7d11f73132c1f959f23a261b38e53d18d8b489dace63e",
+    ".tmp/lrn-full/g67c3/visual01/captures/dark-custody/03_invalid_return.png": "54fbf6c8a30c39f9b6fe137edf78df41f732eeec341d6c37e1841169b097c420",
+    ".tmp/lrn-full/g67c3/visual01/captures/dark-guide/01_start.png": "514b5321735c5cc1f0f0571b82762c9392c9a401f783b189af69e3621222065b",
+    ".tmp/lrn-full/g67c3/visual01/captures/dark-guide/02_help.png": "cc8409f5b72739c49aaced5db6e1a9e17d59e950b7e0631b83c4ea6a5494f833",
+    ".tmp/lrn-full/g67c3/visual01/captures/dark-guide/06_unknown_work.png": "c98bdfe490d0abacbd7313751682ff9b5585331da3a3f3eb4d8f057075fea48b",
+    ".tmp/lrn-full/g67c3/visual01/captures/dark-guide/07_measured_work.png": "da921329e854232aa92ca412685aa4b06fb8803b145229f04455099e4dbc298f",
+    ".tmp/lrn-full/g67c3/visual01/captures/dark-guide/08_stop.png": "48b956138e51077c662537708a0703bab22bb995809723596180126d3ff3f11d",
+    ".tmp/lrn-full/g67c3/visual01/captures/dark-guide/09_reading_held_result.png": "7a4837029a651835c2d3f0fb1d3722da23c78b2dd191c4930425978d1025181d",
+    ".tmp/lrn-full/g67c3/visual01/captures/light-attention/01_uncertain.png": "3ba6899441a661410eb4a335089bf9e08312802d2e451ef0f7218bc7f0b40366",
+    ".tmp/lrn-full/g67c3/visual01/captures/light-attention/02_close_pending.png": "4f8a063cfbac434bc5fcef2ce7c4dbfde4211e4cba1da1e125a786f469028808",
+    ".tmp/lrn-full/g67c3/visual01/captures/light-attention/03_no_identity.png": "d4f53afa8a04e6571007484d12ffc9a0dbe03e3ef510214b03699a3ff48f3d99",
+    ".tmp/lrn-full/g67c3/visual01/captures/light-attention/04_terminal.png": "677eb134e4a6f40338d5fa04a05ae638413c48cb322afe9ec305c63e388c09c8",
+    ".tmp/lrn-full/g67c3/visual01/captures/light-custody/01_returned_attachment.png": "6543ac7af5d9bbbcfcf1bf099ab8ade778c693990d14e7e5bcd1786dbb4ff567",
+    ".tmp/lrn-full/g67c3/visual01/captures/light-custody/02_partial_recovery.png": "4b6b278e46078d5bbcd946845c76e2c5c8da5905c33d08230ec71cb465cbaff2",
+    ".tmp/lrn-full/g67c3/visual01/captures/light-custody/03_invalid_return.png": "259345c375242ae229142b0e3effa9320fc3d08659c747eb09b06847eb8cf4c0",
+    ".tmp/lrn-full/g67c3/visual01/captures/light-guide/01_start.png": "72a5cbef5f19d405ea1f5bb7012d6255dc2a757ecefa76cbc14a0686f07b7082",
+    ".tmp/lrn-full/g67c3/visual01/captures/light-guide/02_help.png": "d99d55428135878bcdf63a3d17a19b543c33df7ad6e8c5c9b2b1265ee52fa655",
+    ".tmp/lrn-full/g67c3/visual01/captures/light-guide/06_unknown_work.png": "8c43a1a5c26d66a067915157c93f25e08c11fc19ece04c4a0bdfa90a57256730",
+    ".tmp/lrn-full/g67c3/visual01/captures/light-guide/07_measured_work.png": "0fa0c1e39e3d6a49785ea9304dc96e1120966c9d6e1dbb5042849fe51ea74e61",
+    ".tmp/lrn-full/g67c3/visual01/captures/light-guide/08_stop.png": "3652f2114035912d566731fc0433eba010c655d317742701e38eecf8d2812d18",
+    ".tmp/lrn-full/g67c3/visual01/captures/light-guide/09_reading_held_result.png": "6df62e46fbd0b59b1298298dd057f2e48798b5d29989cd073da50ceb47ff79a2",
+    ".tmp/lrn-full/g67c3/visual02/captures/dark-guide/03_article.png": "1560dba36a495e17edd5fdf4effdd1dfda905df08f6129e65dddf67ff487fa30",
+    ".tmp/lrn-full/g67c3/visual02/captures/dark-guide/03_article_scroll_00.png": "974bcebbb009520ac4a8d243096b28b6d8a00dc3892c5e7032b098495d4f93eb",
+    ".tmp/lrn-full/g67c3/visual02/captures/dark-guide/04_find.png": "5fc5c04302f24180603eeeec2267d7f1e14426052597ebc6cec872aaaaf0853a",
+    ".tmp/lrn-full/g67c3/visual02/captures/dark-guide/05_library.png": "547f819ea4e92c42bb1be8fee5e5ec55363180590dedac37a3aa2d804e03715e",
+    ".tmp/lrn-full/g67c3/visual02/captures/light-guide/03_article.png": "057d767c2552913a8fa000f092c033e562efeba57fbb8390bc8ccf3d1d5a0e47",
+    ".tmp/lrn-full/g67c3/visual02/captures/light-guide/03_article_scroll_00.png": "4b30c35912fbfdbae962df7631ac88dc8368b16075c3e626ca477f0093f99bd5",
+    ".tmp/lrn-full/g67c3/visual02/captures/light-guide/04_find.png": "97c67014b5e45e58a175c76d79085d72aad1bcd61fcef4da443fca8f80316d98",
+    ".tmp/lrn-full/g67c3/visual02/captures/light-guide/05_library.png": "4ee0c58b36d40a350fe43bebcfff93b04d73f7504fc41f3234ce56d65e5cf784",
+    ".tmp/lrn-full/g67c3/visual01/captures/dark-attention/geometry.jsonl": "ebdf279e3d2fc896b235768579a12a319edddcb46264d8bb68a1a84ec04b15da",
+    ".tmp/lrn-full/g67c3/visual01/captures/dark-custody/geometry.jsonl": "8317ff00be075df4baf69e58c66e7c812c28c6ce3a12d28c9f9953981097733e",
+    ".tmp/lrn-full/g67c3/visual01/captures/dark-guide/geometry.jsonl": "4bda19f4f8cc37e30493b4f4162edfdd75c0647b42b3efbf8953a71c9e42b12a",
+    ".tmp/lrn-full/g67c3/visual01/captures/light-attention/geometry.jsonl": "20691d1fb0998137461a95b61e73ecc464904185cd5aad5a775ef91181443faa",
+    ".tmp/lrn-full/g67c3/visual01/captures/light-custody/geometry.jsonl": "9c83bab3dd0028747a17a88e736db8d333a1a04982eda1390cc8cb53c6e2c2b9",
+    ".tmp/lrn-full/g67c3/visual01/captures/light-guide/geometry.jsonl": "6b1e57d1b99cc388512e432fd324028b08c556ad465e8d3105598bb9775d17b8",
+    ".tmp/lrn-full/g67c3/visual02/captures/dark-guide/geometry.jsonl": "b46187105a85e47f51304ff84c9757df0fafa0231310879c7c6c6d48ab347ae4",
+    ".tmp/lrn-full/g67c3/visual02/captures/light-guide/geometry.jsonl": "0b86bc621164636f4a9220474da6904a2b1e57158fbc28ea760c9b9a9f907690",
+    ".tmp/lrn-full/g67c3/reuse-proof.json": "10786b8c01b8320d3878170afb6c37befb00714285f899b1cda87b28d77358e4",
+    ".tmp/lrn-full/g67c3/visual-review.json": "4565200aab121a70086c30cc6f8b8520f64a50d203190c7a6b5243b770aa767f"
+  },
+  "states": [
+    {
+      "name": "guide_help_find_library",
+      "capture_pins": {
+        ".tmp/lrn-full/g67c3/visual01/captures/dark-guide/01_start.png": "514b5321735c5cc1f0f0571b82762c9392c9a401f783b189af69e3621222065b",
+        ".tmp/lrn-full/g67c3/visual01/captures/dark-guide/02_help.png": "cc8409f5b72739c49aaced5db6e1a9e17d59e950b7e0631b83c4ea6a5494f833",
+        ".tmp/lrn-full/g67c3/visual01/captures/light-guide/01_start.png": "72a5cbef5f19d405ea1f5bb7012d6255dc2a757ecefa76cbc14a0686f07b7082",
+        ".tmp/lrn-full/g67c3/visual01/captures/light-guide/02_help.png": "d99d55428135878bcdf63a3d17a19b543c33df7ad6e8c5c9b2b1265ee52fa655",
+        ".tmp/lrn-full/g67c3/visual02/captures/dark-guide/03_article.png": "1560dba36a495e17edd5fdf4effdd1dfda905df08f6129e65dddf67ff487fa30",
+        ".tmp/lrn-full/g67c3/visual02/captures/dark-guide/03_article_scroll_00.png": "974bcebbb009520ac4a8d243096b28b6d8a00dc3892c5e7032b098495d4f93eb",
+        ".tmp/lrn-full/g67c3/visual02/captures/dark-guide/04_find.png": "5fc5c04302f24180603eeeec2267d7f1e14426052597ebc6cec872aaaaf0853a",
+        ".tmp/lrn-full/g67c3/visual02/captures/dark-guide/05_library.png": "547f819ea4e92c42bb1be8fee5e5ec55363180590dedac37a3aa2d804e03715e",
+        ".tmp/lrn-full/g67c3/visual02/captures/light-guide/03_article.png": "057d767c2552913a8fa000f092c033e562efeba57fbb8390bc8ccf3d1d5a0e47",
+        ".tmp/lrn-full/g67c3/visual02/captures/light-guide/03_article_scroll_00.png": "4b30c35912fbfdbae962df7631ac88dc8368b16075c3e626ca477f0093f99bd5",
+        ".tmp/lrn-full/g67c3/visual02/captures/light-guide/04_find.png": "97c67014b5e45e58a175c76d79085d72aad1bcd61fcef4da443fca8f80316d98",
+        ".tmp/lrn-full/g67c3/visual02/captures/light-guide/05_library.png": "4ee0c58b36d40a350fe43bebcfff93b04d73f7504fc41f3234ce56d65e5cf784"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source child1000x700,article1000x840,Library960x680 logical,DPR2;no physical1080p/native frame claim.",
+      "answers": {
+        "purpose": "Recover the location of one existing registered model without moving/loading it or redeclaring its facts.",
+        "terms": "Exact copy means matching full identity;Add Verified Location and Recover Registry are separate from choosing a model to use. Unconfirmed launch means original work may still exist.",
+        "next_action": "Choose/inspect one exact copy,review its identity/path/size,then explicitly Add. Settle reading before new intent;Back refreshes retained effects without replay.",
+        "consequences": "A returned location operation may already be a no-op. Cancellation,Rejected or failed display does not erase returned facts. It does not prove new publication or a rollback.",
+        "progress": "One stock footer names phase,scope,elapsed and unknown activity or reported MiB. Original Stop requests cancellation;unconfirmed admission stays owned attention.",
+        "completion": "Returned facts are acknowledged before actual LearningOwner reading veto or Close. Progress retires while reading may keep the window open;settle reading and choose Back deliberately.",
+        "recovery": "Known retained publication offers explicit existing recovery;partial/invalid returns hold repeat. No new worker or mutation queue. Return to refresh the original caller.",
+        "primary_action": "Back is the deliberate next step for retained/invalid/partial terminal result;Add and chooser remain disabled. During original admission hold,Stop retains cancellation request role.",
+        "action_placement": "Stop stays in the footer;attention directly above it,Back at the existing return position.",
+        "action_label_outcome": "Back keeps Close pending,as visible status explains. Stop requests cancellation,not guaranteed rollback.",
+        "action_reason": "Avoid losing observation or starting duplicate inspection/publication work.",
+        "secondary_distinction": "Add/recovery/chooser cannot replace held work. Existing details show original verified-copy or inspection context.",
+        "keyboard_scaling": "Visible mouse Stop/Back exercised;full keyboard/accessibility and physical scale matrix unqualified.",
+        "visual_clutter": "Exact Help beside purpose,one healthy footer phase,stable Add/Back/Stop controls. Full article scroll inspected;advanced identity/path remain selectable."
+      },
+      "first_run_semantics": "Recover one existing location;inspection,Add,model use and private Learning Save Note have separate authorities.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "unknown_work",
+      "capture_pins": {
+        ".tmp/lrn-full/g67c3/visual01/captures/dark-guide/06_unknown_work.png": "c98bdfe490d0abacbd7313751682ff9b5585331da3a3f3eb4d8f057075fea48b",
+        ".tmp/lrn-full/g67c3/visual01/captures/light-guide/06_unknown_work.png": "8c43a1a5c26d66a067915157c93f25e08c11fc19ece04c4a0bdfa90a57256730"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source child1000x700,article1000x840,Library960x680 logical,DPR2;no physical1080p/native frame claim.",
+      "answers": {
+        "purpose": "Recover the location of one existing registered model without moving/loading it or redeclaring its facts.",
+        "terms": "Exact copy means matching full identity;Add Verified Location and Recover Registry are separate from choosing a model to use. Unconfirmed launch means original work may still exist.",
+        "next_action": "Choose/inspect one exact copy,review its identity/path/size,then explicitly Add. Settle reading before new intent;Back refreshes retained effects without replay.",
+        "consequences": "A returned location operation may already be a no-op. Cancellation,Rejected or failed display does not erase returned facts. It does not prove new publication or a rollback.",
+        "progress": "One stock footer names phase,scope,elapsed and unknown activity or reported MiB. Original Stop requests cancellation;unconfirmed admission stays owned attention.",
+        "completion": "Returned facts are acknowledged before actual LearningOwner reading veto or Close. Progress retires while reading may keep the window open;settle reading and choose Back deliberately.",
+        "recovery": "Known retained publication offers explicit existing recovery;partial/invalid returns hold repeat. No new worker or mutation queue. Return to refresh the original caller.",
+        "primary_action": "Back is the deliberate next step for retained/invalid/partial terminal result;Add and chooser remain disabled. During original admission hold,Stop retains cancellation request role.",
+        "action_placement": "Stop stays in the footer;attention directly above it,Back at the existing return position.",
+        "action_label_outcome": "Back keeps Close pending,as visible status explains. Stop requests cancellation,not guaranteed rollback.",
+        "action_reason": "Avoid losing observation or starting duplicate inspection/publication work.",
+        "secondary_distinction": "Add/recovery/chooser cannot replace held work. Existing details show original verified-copy or inspection context.",
+        "keyboard_scaling": "Visible mouse Stop/Back exercised;full keyboard/accessibility and physical scale matrix unqualified.",
+        "visual_clutter": "Exact Help beside purpose,one healthy footer phase,stable Add/Back/Stop controls. Full article scroll inspected;advanced identity/path remain selectable."
+      },
+      "first_run_semantics": "Recover one existing location;inspection,Add,model use and private Learning Save Note have separate authorities.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "measured_work",
+      "capture_pins": {
+        ".tmp/lrn-full/g67c3/visual01/captures/dark-guide/07_measured_work.png": "da921329e854232aa92ca412685aa4b06fb8803b145229f04455099e4dbc298f",
+        ".tmp/lrn-full/g67c3/visual01/captures/light-guide/07_measured_work.png": "0fa0c1e39e3d6a49785ea9304dc96e1120966c9d6e1dbb5042849fe51ea74e61"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source child1000x700,article1000x840,Library960x680 logical,DPR2;no physical1080p/native frame claim.",
+      "answers": {
+        "purpose": "Recover the location of one existing registered model without moving/loading it or redeclaring its facts.",
+        "terms": "Exact copy means matching full identity;Add Verified Location and Recover Registry are separate from choosing a model to use. Unconfirmed launch means original work may still exist.",
+        "next_action": "Choose/inspect one exact copy,review its identity/path/size,then explicitly Add. Settle reading before new intent;Back refreshes retained effects without replay.",
+        "consequences": "A returned location operation may already be a no-op. Cancellation,Rejected or failed display does not erase returned facts. It does not prove new publication or a rollback.",
+        "progress": "One stock footer names phase,scope,elapsed and unknown activity or reported MiB. Original Stop requests cancellation;unconfirmed admission stays owned attention.",
+        "completion": "Returned facts are acknowledged before actual LearningOwner reading veto or Close. Progress retires while reading may keep the window open;settle reading and choose Back deliberately.",
+        "recovery": "Known retained publication offers explicit existing recovery;partial/invalid returns hold repeat. No new worker or mutation queue. Return to refresh the original caller.",
+        "primary_action": "Back is the deliberate next step for retained/invalid/partial terminal result;Add and chooser remain disabled. During original admission hold,Stop retains cancellation request role.",
+        "action_placement": "Stop stays in the footer;attention directly above it,Back at the existing return position.",
+        "action_label_outcome": "Back keeps Close pending,as visible status explains. Stop requests cancellation,not guaranteed rollback.",
+        "action_reason": "Avoid losing observation or starting duplicate inspection/publication work.",
+        "secondary_distinction": "Add/recovery/chooser cannot replace held work. Existing details show original verified-copy or inspection context.",
+        "keyboard_scaling": "Visible mouse Stop/Back exercised;full keyboard/accessibility and physical scale matrix unqualified.",
+        "visual_clutter": "Exact Help beside purpose,one healthy footer phase,stable Add/Back/Stop controls. Full article scroll inspected;advanced identity/path remain selectable."
+      },
+      "first_run_semantics": "Recover one existing location;inspection,Add,model use and private Learning Save Note have separate authorities.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "stop_and_reading_result",
+      "capture_pins": {
+        ".tmp/lrn-full/g67c3/visual01/captures/dark-guide/08_stop.png": "48b956138e51077c662537708a0703bab22bb995809723596180126d3ff3f11d",
+        ".tmp/lrn-full/g67c3/visual01/captures/dark-guide/09_reading_held_result.png": "7a4837029a651835c2d3f0fb1d3722da23c78b2dd191c4930425978d1025181d",
+        ".tmp/lrn-full/g67c3/visual01/captures/light-guide/08_stop.png": "3652f2114035912d566731fc0433eba010c655d317742701e38eecf8d2812d18",
+        ".tmp/lrn-full/g67c3/visual01/captures/light-guide/09_reading_held_result.png": "6df62e46fbd0b59b1298298dd057f2e48798b5d29989cd073da50ceb47ff79a2"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source child1000x700,article1000x840,Library960x680 logical,DPR2;no physical1080p/native frame claim.",
+      "answers": {
+        "purpose": "Recover the location of one existing registered model without moving/loading it or redeclaring its facts.",
+        "terms": "Exact copy means matching full identity;Add Verified Location and Recover Registry are separate from choosing a model to use. Unconfirmed launch means original work may still exist.",
+        "next_action": "Choose/inspect one exact copy,review its identity/path/size,then explicitly Add. Settle reading before new intent;Back refreshes retained effects without replay.",
+        "consequences": "A returned location operation may already be a no-op. Cancellation,Rejected or failed display does not erase returned facts. It does not prove new publication or a rollback.",
+        "progress": "One stock footer names phase,scope,elapsed and unknown activity or reported MiB. Original Stop requests cancellation;unconfirmed admission stays owned attention.",
+        "completion": "Returned facts are acknowledged before actual LearningOwner reading veto or Close. Progress retires while reading may keep the window open;settle reading and choose Back deliberately.",
+        "recovery": "Known retained publication offers explicit existing recovery;partial/invalid returns hold repeat. No new worker or mutation queue. Return to refresh the original caller.",
+        "primary_action": "Back is the deliberate next step for retained/invalid/partial terminal result;Add and chooser remain disabled. During original admission hold,Stop retains cancellation request role.",
+        "action_placement": "Stop stays in the footer;attention directly above it,Back at the existing return position.",
+        "action_label_outcome": "Back keeps Close pending,as visible status explains. Stop requests cancellation,not guaranteed rollback.",
+        "action_reason": "Avoid losing observation or starting duplicate inspection/publication work.",
+        "secondary_distinction": "Add/recovery/chooser cannot replace held work. Existing details show original verified-copy or inspection context.",
+        "keyboard_scaling": "Visible mouse Stop/Back exercised;full keyboard/accessibility and physical scale matrix unqualified.",
+        "visual_clutter": "Exact Help beside purpose,one healthy footer phase,stable Add/Back/Stop controls. Full article scroll inspected;advanced identity/path remain selectable."
+      },
+      "first_run_semantics": "Recover one existing location;inspection,Add,model use and private Learning Save Note have separate authorities.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "original_admission",
+      "capture_pins": {
+        ".tmp/lrn-full/g67c3/visual01/captures/dark-attention/01_uncertain.png": "e3b1dc989d0f7860238cf07d4086450d0f2e8430f6e39d3eeceaa23e769ac7ee",
+        ".tmp/lrn-full/g67c3/visual01/captures/dark-attention/02_close_pending.png": "cf08ebd4760d7f211344279bf11461619d5c601f461e64cdc48d88fbd2a218ed",
+        ".tmp/lrn-full/g67c3/visual01/captures/dark-attention/03_no_identity.png": "6001966e52e862ab59e9873898764d709d1f80416954aabf62dedc96be6c0d1d",
+        ".tmp/lrn-full/g67c3/visual01/captures/dark-attention/04_terminal.png": "2d735b7913d19ab0ee2cdf95b60be104bfdfc5798ef605f4c76cf8d3060c228b",
+        ".tmp/lrn-full/g67c3/visual01/captures/light-attention/01_uncertain.png": "3ba6899441a661410eb4a335089bf9e08312802d2e451ef0f7218bc7f0b40366",
+        ".tmp/lrn-full/g67c3/visual01/captures/light-attention/02_close_pending.png": "4f8a063cfbac434bc5fcef2ce7c4dbfde4211e4cba1da1e125a786f469028808",
+        ".tmp/lrn-full/g67c3/visual01/captures/light-attention/03_no_identity.png": "d4f53afa8a04e6571007484d12ffc9a0dbe03e3ef510214b03699a3ff48f3d99",
+        ".tmp/lrn-full/g67c3/visual01/captures/light-attention/04_terminal.png": "677eb134e4a6f40338d5fa04a05ae638413c48cb322afe9ec305c63e388c09c8"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source child1000x700,article1000x840,Library960x680 logical,DPR2;no physical1080p/native frame claim.",
+      "answers": {
+        "purpose": "Recover the location of one existing registered model without moving/loading it or redeclaring its facts.",
+        "terms": "Exact copy means matching full identity;Add Verified Location and Recover Registry are separate from choosing a model to use. Unconfirmed launch means original work may still exist.",
+        "next_action": "Choose/inspect one exact copy,review its identity/path/size,then explicitly Add. Settle reading before new intent;Back refreshes retained effects without replay.",
+        "consequences": "A returned location operation may already be a no-op. Cancellation,Rejected or failed display does not erase returned facts. It does not prove new publication or a rollback.",
+        "progress": "One stock footer names phase,scope,elapsed and unknown activity or reported MiB. Original Stop requests cancellation;unconfirmed admission stays owned attention.",
+        "completion": "Returned facts are acknowledged before actual LearningOwner reading veto or Close. Progress retires while reading may keep the window open;settle reading and choose Back deliberately.",
+        "recovery": "Known retained publication offers explicit existing recovery;partial/invalid returns hold repeat. No new worker or mutation queue. Return to refresh the original caller.",
+        "primary_action": "Back is the deliberate next step for retained/invalid/partial terminal result;Add and chooser remain disabled. During original admission hold,Stop retains cancellation request role.",
+        "action_placement": "Stop stays in the footer;attention directly above it,Back at the existing return position.",
+        "action_label_outcome": "Back keeps Close pending,as visible status explains. Stop requests cancellation,not guaranteed rollback.",
+        "action_reason": "Avoid losing observation or starting duplicate inspection/publication work.",
+        "secondary_distinction": "Add/recovery/chooser cannot replace held work. Existing details show original verified-copy or inspection context.",
+        "keyboard_scaling": "Visible mouse Stop/Back exercised;full keyboard/accessibility and physical scale matrix unqualified.",
+        "visual_clutter": "Exact Help beside purpose,one healthy footer phase,stable Add/Back/Stop controls. Full article scroll inspected;advanced identity/path remain selectable."
+      },
+      "first_run_semantics": "Recover one existing location;inspection,Add,model use and private Learning Save Note have separate authorities.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "returned_effects",
+      "capture_pins": {
+        ".tmp/lrn-full/g67c3/visual01/captures/dark-custody/01_returned_attachment.png": "0d0cd41e1cf38391461daa7c4e036802b0b85a1295179f658e50904dbe818950",
+        ".tmp/lrn-full/g67c3/visual01/captures/dark-custody/02_partial_recovery.png": "448bc906a5035f4a1da7d11f73132c1f959f23a261b38e53d18d8b489dace63e",
+        ".tmp/lrn-full/g67c3/visual01/captures/dark-custody/03_invalid_return.png": "54fbf6c8a30c39f9b6fe137edf78df41f732eeec341d6c37e1841169b097c420",
+        ".tmp/lrn-full/g67c3/visual01/captures/light-custody/01_returned_attachment.png": "6543ac7af5d9bbbcfcf1bf099ab8ade778c693990d14e7e5bcd1786dbb4ff567",
+        ".tmp/lrn-full/g67c3/visual01/captures/light-custody/02_partial_recovery.png": "4b6b278e46078d5bbcd946845c76e2c5c8da5905c33d08230ec71cb465cbaff2",
+        ".tmp/lrn-full/g67c3/visual01/captures/light-custody/03_invalid_return.png": "259345c375242ae229142b0e3effa9320fc3d08659c747eb09b06847eb8cf4c0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source child1000x700,article1000x840,Library960x680 logical,DPR2;no physical1080p/native frame claim.",
+      "answers": {
+        "purpose": "Recover the location of one existing registered model without moving/loading it or redeclaring its facts.",
+        "terms": "Exact copy means matching full identity;Add Verified Location and Recover Registry are separate from choosing a model to use. Unconfirmed launch means original work may still exist.",
+        "next_action": "Choose/inspect one exact copy,review its identity/path/size,then explicitly Add. Settle reading before new intent;Back refreshes retained effects without replay.",
+        "consequences": "A returned location operation may already be a no-op. Cancellation,Rejected or failed display does not erase returned facts. It does not prove new publication or a rollback.",
+        "progress": "One stock footer names phase,scope,elapsed and unknown activity or reported MiB. Original Stop requests cancellation;unconfirmed admission stays owned attention.",
+        "completion": "Returned facts are acknowledged before actual LearningOwner reading veto or Close. Progress retires while reading may keep the window open;settle reading and choose Back deliberately.",
+        "recovery": "Known retained publication offers explicit existing recovery;partial/invalid returns hold repeat. No new worker or mutation queue. Return to refresh the original caller.",
+        "primary_action": "Back is the deliberate next step for retained/invalid/partial terminal result;Add and chooser remain disabled. During original admission hold,Stop retains cancellation request role.",
+        "action_placement": "Stop stays in the footer;attention directly above it,Back at the existing return position.",
+        "action_label_outcome": "Back keeps Close pending,as visible status explains. Stop requests cancellation,not guaranteed rollback.",
+        "action_reason": "Avoid losing observation or starting duplicate inspection/publication work.",
+        "secondary_distinction": "Add/recovery/chooser cannot replace held work. Existing details show original verified-copy or inspection context.",
+        "keyboard_scaling": "Visible mouse Stop/Back exercised;full keyboard/accessibility and physical scale matrix unqualified.",
+        "visual_clutter": "Exact Help beside purpose,one healthy footer phase,stable Add/Back/Stop controls. Full article scroll inspected;advanced identity/path remain selectable."
+      },
+      "first_run_semantics": "Recover one existing location;inspection,Add,model use and private Learning Save Note have separate authorities.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [
+    {
+      "name": "unknown_work",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Stock original-task footer visible before synthetic delayed terminal.",
+      "phase_scope_before_wait": "One exact-copy inspection,attachment or retained-publication reconciliation;no model use.",
+      "elapsed_evidence": "Elapsed2s visible;monotonic start advanced synthetically.",
+      "activity_evidence": "Moving activity for unknown total;measured25 of100MiB from fake canonical-job snapshot. Style-hint reduced-motion branch checked,not OS setting.",
+      "responsiveness": "tests/test_learning_exact_copy_guidance_ui.py::test_stock_unknown_total_elapsed_activity_and_original_stop",
+      "cancellation": "tests/test_learning_exact_copy_guidance_ui.py::test_stop_during_reading_preserves_reading_and_original_observer",
+      "failure_retry": "tests/test_learning_exact_copy_guidance_ui.py::test_reading_refusal_precedes_copy_intent_and_never_replays",
+      "completion": "tests/test_learning_exact_copy_guidance_ui.py::test_terminal_parent_close_waits_for_reading_with_acknowledgement_retained"
+    },
+    {
+      "name": "measured_work",
+      "progress_mode": "measured",
+      "progress_evidence": "Stock original-task footer visible before synthetic delayed terminal.",
+      "phase_scope_before_wait": "One exact-copy inspection,attachment or retained-publication reconciliation;no model use.",
+      "elapsed_evidence": "Elapsed2s visible;monotonic start advanced synthetically.",
+      "activity_evidence": "Moving activity for unknown total;measured25 of100MiB from fake canonical-job snapshot. Style-hint reduced-motion branch checked,not OS setting.",
+      "responsiveness": "tests/test_learning_exact_copy_guidance_ui.py::test_stock_unknown_total_elapsed_activity_and_original_stop",
+      "cancellation": "tests/test_learning_exact_copy_guidance_ui.py::test_stop_during_reading_preserves_reading_and_original_observer",
+      "failure_retry": "tests/test_learning_exact_copy_guidance_ui.py::test_reading_refusal_precedes_copy_intent_and_never_replays",
+      "completion": "tests/test_learning_exact_copy_guidance_ui.py::test_terminal_parent_close_waits_for_reading_with_acknowledgement_retained",
+      "total_source": "Synthetic BackgroundJob-compatible get snapshot current25,total100,unitMiB. Production source core/model_workspace.py reports exact-copy totals;actual operation not executed."
+    }
+  ],
+  "untested_states": [
+    "Real Models/selector entry,picker,saved caller state and actual model/hash/location/registry operations",
+    "Physical worker drain,permanent uncertainty recovery,forced destruction,native/package",
+    "Full keyboard/accessibility,OS reduced-motion setting and independent novice acceptance"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Exact-copy guide article/Library",
+      "severity": "Owned editorial correction complete",
+      "finding": "Simplified technical returned-effects title to Recover an exact model location. Only2 title-dependent visual cases repeated;raw prior captures retained."
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary heuristic source reviewer",
+    "finding": "Bounded guide/reading/progress source behavior reviewed through160 distinct passing cases and34 selected current captures. Whole journey and LRN remain partial.",
+    "report_pins": {
+      ".tmp/lrn-full/g67c3/reuse-proof.json": "10786b8c01b8320d3878170afb6c37befb00714285f899b1cda87b28d77358e4",
+      ".tmp/lrn-full/g67c3/visual-review.json": "4565200aab121a70086c30cc6f8b8520f64a50d203190c7a6b5243b770aa767f"
+    },
+    "reviewed_pins_sha256": "cc5a614bc6a1b1176848b648c7bce0364d8029b1e35d311da9ff373e7fb3fab8"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g67c3/execution.json": "d32ab90d6f7e5ff3e500bc99eff965052963ff689b9b6143b754c73f00c9badc"
+  }
+}

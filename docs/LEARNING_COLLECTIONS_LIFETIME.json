@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G32A1",
+  "phase": "source component prerequisite complete; G32A connected guidance pending",
+  "base": "86126f16f22c8103e0859a03534217638d955db0",
+  "tested_source": {
+    "qt_app/concept_group_dialog.py": "9f60bd4e1deb37cab82954a9f721bf2154749f59feca86294156c172ff9b60b2",
+    "tests/test_learning_collections_lifetime.py": "55cd3056eaa858b45ad6cbbe3151ce562f354330dc00b45d2f4acf216f7d5e38",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_help_search.py": "abef0b73266549ce44d998aaa5fa66b7e77e3a310b3580ec0a30384d7f22bfa0",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "tests/test_concept_group_dialog.py": "a8aa0ed10c01814071634ff2ced900eef695bfe5c18f7c2b5cb443b56172575a",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da"
+  },
+  "tests": {
+    "final": {
+      "path": ".tmp\\lrn-full\\g32a1\\affected-2.xml",
+      "sha256": "4ddb72f4260e1f8f00c5634bc31e778278365630d8795e05665208f9a0298916",
+      "passed": 45,
+      "deselected": 7
+    },
+    "retained_initial": "affected-1.xml:44 passed,1 failed; real async reader closed without finished notification. Added queued destroyed notification, not a blind retry.",
+    "component_runs": "component-1 and component-2 each22 passes; second strengthened cancelled-goal retry/snapshot checks"
+  },
+  "reuse": "canonical marked Learning children, stock settlement, existing background signal and queued Qt delivery; no Dataset edit",
+  "planner": "coarse shell-ui/concept suites248 modules; selected exact source component and fake-store collection lifecycle consumers; omitted actual Dataset/store/native/UI routes deliberately unqualified",
+  "ui": "No new Help entry/layout or article; source-only generated windows/private injection do not establish connected or novice acceptance. Existing dataset-collection-to-training and Learning journey remain incomplete.",
+  "remaining": "Connect exact G32A Help/F1/Library/Find/Return guide; actual note/search visible routes and affected 1080p review; native/global/package/human gates stay open",
+  "safety": "C3A/G16/G31 holds and retained fixtures untouched;no probes/native trials;dirty callers/stores unchanged",
+  "recovery": {
+    "patch": "1587cb9789381eacebddc5d8fe5e8326b81014ea525473514e8cb533b496ede2",
+    "inverse_forward": "pass in disposable scoped source copy; LF-normalized comparison honors Git autocrlf",
+    "retained_harness_failures": "First patch had Windows-translated CRLF and did not apply; corrected LF patch. Second inverse/forward applied but raw equality failed because Git autocrlf materialized CRLF; final comparison normalizes only line endings. Actual source never reversed.",
+    "actual_source_reversal": false,
+    "native_or_user_data_recovery": false
+  }
+}

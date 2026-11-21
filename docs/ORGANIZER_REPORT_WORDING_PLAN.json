@@ -1,0 +1,105 @@
+{
+  "owner": "REL-02P1J",
+  "phase": "Plan complete;no implementation or release",
+  "implementation_child": "REL-02P1J1",
+  "finding": "UX-01/report-preview-saved-wording",
+  "component": "collectigen.media-organizer",
+  "baseline": {
+    "version": "0.4.19-alpha.1",
+    "source_commit": "9fc6f1de706991c27f1add2a3fa0c11990685323",
+    "source_file": "core/bug_report.py",
+    "source_sha256": "7eaef752bea6f34668c916a2fc41d37b1fa9ace3bb9876d157c5763c80963621",
+    "public_release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.19-alpha.1"
+  },
+  "product_fit": "Make review text truthful before and after Save while preserving exact reviewed evidence, user sharing authority and original reports.",
+  "selection": {
+    "active_owner": "This CollectiGen chat only; index empty",
+    "completed_safety_delivery": "BUG-323 in0.4.18 and BUG-324 in0.4.19;BUG-327/328/329/330 public custody patches already delivered with original actual/native gates open",
+    "candidates": [
+      {
+        "id": "SUITE-06D2D2C3A",
+        "blocker": "User execution hold;no additional probe,Root/Reader or fixture change"
+      },
+      {
+        "id": "REL-02P1E1",
+        "blocker": "No new clipping discriminator; original16 comparison already settled"
+      },
+      {
+        "id": "TRN-12C/BUG-331",
+        "blocker": "Missing admitted public Training/Merge host and clean public API composition"
+      },
+      {
+        "id": "UX-01/report-preview-saved-wording",
+        "blocker": null,
+        "reason": "Known original public preview confusion;no conflicting active owner or technical dependency on held items"
+      }
+    ]
+  },
+  "change_to_check": {
+    "owned_paths": [
+      "core/bug_report.py::PreparedBugReport.human_readable",
+      "core/bug_report.py::prepare_bug_report privacy manifest notice",
+      "tools/test_report_wording.py (new public-only focused module)",
+      "affected component release metadata/notes/source recipe/README"
+    ],
+    "direct_consumers": [
+      "BugReportDialog/BugReportPrivacyDialog report preview and Copy",
+      "prepare_bug_report report_md_sha256",
+      "save_bug_report exact report.md and manifest bytes",
+      "load_bug_report stored digest validation",
+      "export_feedback_archive immutable stored bytes"
+    ],
+    "routing": "Single owner;no agent",
+    "reuse": "Existing canonical renderer,privacy manifest,loader,writer,Qt dialog,19 stock component builder/signer/recovery/publish/readback;no new storage,updater,template service or schema"
+  },
+  "source_findings": [
+    "PreparedBugReport.human_readable footer asserts past Save before Save",
+    "Privacy manifest notice also asserts saved state while visible in review",
+    "prepare_bug_report hashes rendered Markdown and privacy manifest into immutable evidence/fingerprint;writer persists exact renderer output",
+    "load_bug_report validates stored hashes against stored files,not the current rendering template. Legacy acceptance must prove that source interpretation with generated19reports"
+  ],
+  "proposed_literals": [
+    {
+      "before": "This report was saved locally. CollectiGen did not upload or transmit it.",
+      "after": "This report was prepared locally. CollectiGen did not upload or transmit it."
+    },
+    {
+      "before": "This report is saved locally and is never uploaded automatically. ",
+      "after": "This report is prepared locally and is never uploaded automatically. "
+    }
+  ],
+  "frozen_scope": "Two presentation literals only in exact public19core. Do not edit hash algorithms,schema,loader,writer,deduplication,archive,Qt source,private Learning/default data or existing saved files. If these cannot meet criteria,record a distinct concrete blocker before expanding.",
+  "criteria": [
+    "Current generated Report and Privacy previews avoid claiming Save already happened;copy/saved content remain truthful",
+    "Existing19generated report directories load/export under candidate without changing any stored bytes or hashes;tampering still refuses",
+    "New generated preparation hashes and privacy fingerprints describe exactly the new rendered/manifest bytes;valid save/reopen/archive and same-version duplicate tracking remain correct",
+    "Generated bug/workflow/feature fields and optional synthetic attachment remain exact;only proposed template literals and resulting expected hashes/fingerprints differ",
+    "Actual original privacy dialog controls in light/dark show both tabs;review first-time action hierarchy and correction/error retention. Full parent/native/DPI/AT/novice remain partial,not silently passed",
+    "Qualified independent Organizer patch release with exact source/build,notes,checksums,signed metadata,authenticated19rollback,original admitted idle saved-state/Close,anonymous nine-asset/feed/CI/defaultREADME links"
+  ],
+  "validation_phase": "One final phase after source/tests/notes implemented: finite generated legacy/new/hash/tamper/dedup/export checks and affected Qt source-component frames,then exact stock release gates. Do not rerun passing prior readiness/archive/private campaigns. No application tests for this planning child.",
+  "additional_gate_triggers": "Hash/schema/loader/writer changes exceed this frozen child;failed stored-evidence compatibility is an in-scope failure to resolve without rewriting old data. New unrelated findings route separately. Native aliases/races/real reports/private data remain excluded.",
+  "limits": "Generated new fixtures only;no actual reports/logs/settings/private inbox/clipboard/provider/Local Only,retained fixtures,Root/Reader,C3A or additional native probe. Existing approved signer custody only;never copy keys or enable unattended installs/restarts.",
+  "versioning": "No version bump for Plan. J1 selects next available compatible Organizer patch only when qualified for delivery;19 remains current until then.",
+  "delivery_route": {
+    "profile": "runtime",
+    "component_id": "collectigen.media-organizer",
+    "module_manifest": "suite_core/media_organizer/MODULE_MANIFEST.json",
+    "package_pending": true,
+    "no_standalone_feedback_module": true
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "next_action": "REL-02P1J1: clone exact public0.4.19 source;apply only the two neutral prepared-state literals;write generated legacy/new/hash/tamper/dedup/export and affected Qt cases;then final qualification and signed package/README delivery. Preserve all excludes.",
+  "implementation_delivery": {
+    "owner": "REL-02P1J1",
+    "version": "0.4.20-alpha.1",
+    "source_commit": "06f88c823e889b7415f49c8bb0904aead5f88ecf",
+    "receipt": "docs/patches/REL-02P1J1-report-wording-delivery.json",
+    "full_journey_accepted": false,
+    "next_action": "LRN-01G25B1 delivery intake: compare exact public0.4.20 FeedbackArchiveDialog discovery/export/completion with the completed responsive archive source receipt;check BUG-325 current indicator provenance/ownership first. Do not adopt private Learning,repeat153passing source cases or reopen C3A/E1/Merge holds."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "FLOW-01",
+  "status": "PLAN_COMPLETE_CONNECTED_ACCEPTANCE_PENDING",
+  "base_commit": "397cba1b42a76e05095e85f090cc576546a16807",
+  "source_pins": {
+    "docs/COLLECTION_TRAINER_CONNECTED_PLAN.md": "c66064f87aa349b3466dfe69010ec126988db721e054d509591de10c7b5ede63",
+    "docs/COLLECTION_TRAINING_HANDOFF.md": "fb17e8e054569ac865a20b2491447ffe5a55c0a3591e2156ff8aa3109e6dbb0f",
+    "core/collection_training_version.py": "04725d61cf3c46da305893b14bcb59b449a61ad203bbc79db125931280c1f3f7",
+    "core/collection_training_version_store.py": "063b2bcad3c25fca6803f9d87d4bd7f13f20b40386724541e8daf1f50bd437e7",
+    "core/collection_training_drafts.py": "24d4d1e7b3325c8c9ac9fba425dd9e2b5649a148f28ddaa91b32f3772fd5a953",
+    "core/collection_training_profiles.py": "cb75358ca44ed33568e1c932987deea30ee0524d8f8981a8f3060ab7f6b2e081",
+    "core/training_profile_companions.py": "2598be49fa586c20b94c94ae4e0ba21f46d147a65fec81c3591b45c1c6abacf6",
+    "core/training_plan_drafts.py": "4d1dd625aaa0ee94d21fb89222dea0e64fb3715dc926d8e7a11058b6ba9c2515",
+    "core/training_package.py": "1aeab67bfde6840331e57a54f1daeb392e956546b5965d5efcb32d9bc63e478f",
+    "core/training_workspace.py": "a99b21f4335049a06def56eea3826778a86103cb439d148dccbcd3c099c95948",
+    "qt_app/dataset_page.py": "8a799f71ba827ca5a4fe108c83c0047b3c4cd0e8010bd08c5f816078282de59d",
+    "qt_app/training_page.py": "9eab7114a6a19c705c29adcf2c7ef024fc9e34332cce1274d33f99d68d82e6c1",
+    "qt_app/training_package_dialog.py": "b41e192f76b693353c7ce70ff4e4cade53ddee64b6d7d3ebd7c4695fd4729819",
+    "tests/test_collection_training_drafts.py": "ca8c3ca67dd9ce4406a30fec22d168d348776b3c2134285bad26fc21c76f0d26",
+    "tests/test_collection_training_export_shell_ui.py": "fde55e1dbe241d3c8e63a39a2f5ca578635323db63cf23769b3c1112c7187ecd",
+    "tests/test_training_profile_companions.py": "023e5bd1e078b560a7d25e8a7721b2adfd4287fa9865ff426abc06ecd1121f11",
+    "docs/UI_JOURNEYS.json": "c2422b8f5efd926dd63129584d52de76a5fd1d0d97588ad2716fd1281040cada"
+  },
+  "selected_host": "Organizer Training > Prepare and canonical TrainingPlanDraftStore; no new standalone Trainer",
+  "selected_profile": "sd-scripts.sdxl-lora preparation intent only; resource holds retained",
+  "children": {
+    "FLOW-01A": "ready pure synthetic component evaluation; existing companion tests plus five pure draft cases",
+    "FLOW-01B": "after A, reconcile/qualify exact visible version/package/typed draft continuity; only demonstrated gaps implemented"
+  },
+  "journey": "dataset-collection-to-training",
+  "checks": [
+    "immutable exact collection/version/plan and package binding",
+    "same companion/draft saved and reopened",
+    "stale collection/image/plan refusal without overwrite",
+    "Cancel and late result leave original saved evidence",
+    "original receipt recovery under same collection lease",
+    "affected 1080p visible states and stock review gate in B"
+  ],
+  "tests_executed": false,
+  "ui_inspected": false,
+  "application_processes": 0,
+  "native_probes": 0,
+  "retained_fixture_operations": false,
+  "public_push": false,
+  "app_update": "up_to_date 26.1023.50603 build22391",
+  "selection": {
+    "selected": "FLOW-01 ready Plan after 11 disposition",
+    "held": [
+      "C3A no probes/trials",
+      "08C same-owner relay",
+      "07B application",
+      "10B source/actor prerequisites"
+    ],
+    "next": "FLOW-01A component evaluation"
+  },
+  "verification": {
+    "documentation_audit": "two documents passed; zero broken links",
+    "reuse": "existing bound drafts/package export and typed companion save/reload located",
+    "tests": "not run: Plan only",
+    "review": "parent remains open; pure evaluation precedes visible acceptance; existing dirty ownership preserved"
+  }
+}

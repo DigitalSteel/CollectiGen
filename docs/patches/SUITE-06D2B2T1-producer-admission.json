@@ -1,0 +1,166 @@
+{
+  "id": "SUITE-06D2B2T1",
+  "phase": "Done: isolated producer timezone/runtime admission only",
+  "private_base": "03fbac75e9384283515f4274bb7b76ae56d36c0d",
+  "accepted_public": "ae0950ea0393fc71ef4498682f1f9422fa6289b1",
+  "authority": "Direct human approval: Allow this download and isolated installation; one pinned wheel and named producer target only",
+  "producer_target": "D:\\CollectiGen-Dev\\.tmp\\release-work\\encyclopedia-producer-b2t1-20261026-1\\venv",
+  "interpreter_sha256": "9b7bffc26240463c965a2a2a5fada1d8e741c21c25cd2e977728c339b82d9977",
+  "wheel": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b2t-plan-20261026\\wheel-cache\\tzdata-2026.5-py2.py3-none-any.whl",
+    "bytes": 347996,
+    "sha256": "b683bd1b6659ddcd810ff02ad09ba821d4bf1065072805063eb35c49617905ac"
+  },
+  "tzdata_version": "2026.5",
+  "iana_version": "2026e",
+  "ny_resource_sha256": "d7f2206b3a45989fc9ad63d558922532fa7352280d5f87176bf1db79cb1d1fa9",
+  "owner_pins": {
+    "tools/build_component_package.py": "0cbb81ec66e28c0860777b60cc301f3ab5c04afd52b6b6857383885a1e577663",
+    "core/component_release_identity.py": "88eb34384b97551a634e07b05f8e255864766fee4884703f88bf24c52c6d03fa",
+    "suite_core/discovery/component_release_signature.py": "aff5bdf0b555c72138784418d96e727c28071c6245fe59251473a9bd14f856eb"
+  },
+  "evidence_dir": ".tmp/suite06d2b2t1-approved",
+  "evidence_files": {
+    "INPUTS.json": {
+      "sha256": "cde26d31946e93495150b3275a842d858c4e8c44d4f2655dd1c4fda5f9fc343c",
+      "bytes": 738
+    },
+    "ACQUISITION.json": {
+      "sha256": "f833204074fb1d2c6af811d3b193060165dbd67ac320fa152fe19a5c2f96ee42",
+      "bytes": 1245
+    },
+    "LOCK.json": {
+      "sha256": "878c0001a77c18a1d799ac1a26c97e5ecbefa1a84aa316b1574117b27f922fcd",
+      "bytes": 172
+    },
+    "QUALIFICATION.json": {
+      "sha256": "124ae4fdaabe06b40509efed86dc09edb6c437e1bf9e32f4020a3f737fceff34",
+      "bytes": 4060
+    },
+    "RECOVERY.json": {
+      "sha256": "4945ae68bd5c35913955714591d04c6577aeea68c8c3c8d9e090eb6eb99c7ecc",
+      "bytes": 1542
+    },
+    "BEFORE.json": {
+      "sha256": "da35345cad821650858b4ec721b0f8495cef87dc2e60fd641f079e43ef469f31",
+      "bytes": 87803
+    },
+    "AFTER.json": {
+      "sha256": "da35345cad821650858b4ec721b0f8495cef87dc2e60fd641f079e43ef469f31",
+      "bytes": 87803
+    },
+    "prepare.py": {
+      "sha256": "530e72acc99b12271ffe00ccc91376a2f4c070c376b80c3d4b6a6ff5376d4ec2",
+      "bytes": 7570
+    },
+    "qualify.py": {
+      "sha256": "3c46317d92df03d01a0be0ce787394d3eeb7470fee990bd426411a8caf8ec9e5",
+      "bytes": 6480
+    },
+    "recovery.py": {
+      "sha256": "18ba5ae45010f1d4f35c676b8c585fe8156e949dc4ea453447b89c73e2a217f8",
+      "bytes": 3894
+    },
+    "recover-owned.ps1": {
+      "sha256": "97828c5b013c7eee084cb71b40946d15845c682424250954bfd83ef16cd78a00",
+      "bytes": 1294
+    },
+    "pinned-tzdata.zi": {
+      "sha256": "a37ece24ccd153ebad2c458f430023eb6811f6c6648c77096442a22e3b5065cf",
+      "bytes": 104917
+    },
+    "license-LICENSE": {
+      "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46",
+      "bytes": 625
+    },
+    "license-LICENSE_APACHE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "create.json": {
+      "sha256": "84d2f5c7756561038e3eaf9926074d2f43682e0ceb656bc769e58b46ddc35a9d",
+      "bytes": 408
+    },
+    "create.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "created-identity.json": {
+      "sha256": "a46d2130aa624a62baea528b8618e62e3e7a8c4ccd8d179f114bfac35fe06a12",
+      "bytes": 471
+    },
+    "created-identity.log": {
+      "sha256": "95023602295522ba0669fad575f033b2e28e804b9091aa4c393eabfe871e20f6",
+      "bytes": 288
+    },
+    "install.json": {
+      "sha256": "11975726927465fd5d4f44101ab859c42c7d4f56d155602f91850271a5af5820",
+      "bytes": 638
+    },
+    "install.log": {
+      "sha256": "50d69c56ef4977f4c903498f8b7dc25a40c4e626b471a152bccde4bc080ce640",
+      "bytes": 278
+    },
+    "qualify.json": {
+      "sha256": "f59270f725a586974d57d9886eb04950fbeb3ec8bc18e9827e4d6b06964eca91",
+      "bytes": 326
+    },
+    "qualify.log": {
+      "sha256": "8fd0448533671895d8ced2530304ccc3a15c2f1c555f4e5a798133017da4fa9e",
+      "bytes": 131
+    },
+    "missing-data.json": {
+      "sha256": "f8c55faf75479df0157ef9a23b74b648d98e1df1d3747f81a23b1b8c99683314",
+      "bytes": 356
+    },
+    "missing-data.log": {
+      "sha256": "06691267d619cace1c0e9670238650dadeb3fdb0854173da99c21f191dc9e575",
+      "bytes": 99
+    },
+    "pip-check.json": {
+      "sha256": "b7bdac98cc37da25c10f33819f85f05dbca3658b7e54ba425f772ead59eede2b",
+      "bytes": 415
+    },
+    "pip-check.log": {
+      "sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+      "bytes": 31
+    },
+    "recovery-positive.json": {
+      "sha256": "0c1dd60266bc74d44038f493d2a461e619bae5495beaaf2466c67a7fe8587206",
+      "bytes": 1723
+    },
+    "recovery-positive.log": {
+      "sha256": "92432736d08ca76d935095eb531ea331c1f14792a2e9570169c6edfde2a61b6b",
+      "bytes": 120
+    }
+  },
+  "checks": {
+    "bounded_no_redirect_acquisition": true,
+    "wheel_length_hash_metadata_license_zip_checks": true,
+    "exact_one_distribution_target_origin": true,
+    "pip_check": true,
+    "stock_producer_import": true,
+    "dst_date_vectors_through_identity_validator": 12,
+    "fold_assignment_checks": 2,
+    "identity_refusals": 6,
+    "missing_database_refusal": true,
+    "utc_with_and_without_database": true,
+    "preflight_and_failure_stop_refusals": 10,
+    "recovery_refusals": 5,
+    "scoped_cleanup_sibling_preserved": true,
+    "scoped_existing_inventories_unchanged": {
+      "retained": 29,
+      "project": 439,
+      "build_toolchain": 42
+    },
+    "install_temp_cleanup_warnings": false
+  },
+  "limits": [
+    "Existing environment snapshots cover interpreter/config, installed package metadata/RECORD/INSTALLER/direct_url and project pip sources; not all package bytes/bytecode.",
+    "Synthetic literal source/module/history/notes passed the actual identity validator. Producer import passed; full signed-baseline-to-archive production packaging was not exercised.",
+    "No product build/freezer, signing, actual release/date/profile selection, artifact/native/UI/package acceptance, installed rollback qualification, deployment or public push.",
+    "No data offset substitutes or global timezone/managed environment changes. No additional downloads beyond the approved wheel.",
+    "C remains NOT_ADMITTED; fourteen final source pins and exact profile/artifact/rollback gates remain open."
+  ],
+  "next": "SUITE-06D2D Plan: freeze exact original-root/Reader archive and code/data rollback-pair custody; no archive acquisition authority inherited."
+}

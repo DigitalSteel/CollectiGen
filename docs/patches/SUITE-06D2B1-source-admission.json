@@ -1,0 +1,66 @@
+{
+  "source": {
+    "parent": "ba14cd09afc845f515cff9acbcdc97a27063f7c2",
+    "source_count": 1016,
+    "inventory_sha256": "55da87086598e44559930eec9203041b27227ec2996bebd7a02ba838706c386f",
+    "changed_export_paths": [
+      "core/component_release_identity.py",
+      "docs/COMPONENT_MATURITY_ADMISSION.md",
+      "release_contract.py",
+      "suite_core/discovery/component_release_signature.py",
+      "suite_core/tests/test_component_release_signature.py",
+      "tests/test_component_release_identity.py",
+      "tools/component-source-manifest.json"
+    ],
+    "full_inventory_verified": true,
+    "recovery": "scoped source revert to parent; exact source/allowlist preimages retained; no catalog/Data restoration",
+    "frozen_stage": "D1 proof belongs to its exact source. Three frozen pins now stale; regenerate in a separately bounded stage child before build. No new finite-source dependency is needed: identity module was already enrolled.",
+    "no_native_application_or_profile_activation": true
+  },
+  "executing_origins": {
+    "release_contract.py": {
+      "origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b1-20261026-1353\\public-export\\release_contract.py",
+      "sha256": "3c35bf72f1ed8910c07649b26abcb5863d8105a781ecf72adf63a54ebee4adbb"
+    },
+    "core/component_release_identity.py": {
+      "origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b1-20261026-1353\\public-export\\core\\component_release_identity.py",
+      "sha256": "60a8a70bc03d6c44c2da44924d95ee1a841be9d0ba2a0034f16413cb2ccc7d1c"
+    },
+    "suite_core/discovery/component_release_signature.py": {
+      "origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b1-20261026-1353\\public-export\\suite_core\\discovery\\component_release_signature.py",
+      "sha256": "aff5bdf0b555c72138784418d96e727c28071c6245fe59251473a9bd14f856eb"
+    }
+  },
+  "focused_exported_cases": 240,
+  "frozen_subset_stale_pins": [
+    "core/component_release_identity.py",
+    "release_contract.py",
+    "suite_core/discovery/component_release_signature.py"
+  ],
+  "signature_fixture": "existing disposable key only; no release signing",
+  "self_review": "default shared verifier remains schema1; v2 only explicit component adapter, original signed bytes reused; no producer/feed/acquisition API or activation changes; positional verified-result construction retains defaults",
+  "no_native_or_visual_claim": true,
+  "commit": "1797af66e94e329543794bb22d6e73ccabb1ebc6",
+  "branch": "codex/component-maturity-admission-20261026",
+  "pushed_sha_verified": true,
+  "reverse_source_patch_check": true,
+  "public_diff_sha256": "c51c1767ac17db7595d6cfbce5e6f4ca68084761bdfdd2597b7a185000f264a6",
+  "ci": {
+    "commit": "1797af66e94e329543794bb22d6e73ccabb1ebc6",
+    "status": {
+      "state": "pending",
+      "total_count": 0,
+      "statuses": []
+    },
+    "checks": {
+      "total_count": 0,
+      "runs": []
+    },
+    "actions": {
+      "total_count": 0,
+      "runs": []
+    },
+    "interpretation": "No configured check/status/action entries is no CI execution, not a CI pass."
+  },
+  "private_sources": "unchanged; implemented only in isolated public source"
+}

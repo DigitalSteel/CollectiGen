@@ -1,0 +1,49 @@
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -3,0 +4 @@
++from datetime import date
+@@ -15 +16 @@
+-from .components import ContextHelpDialog, compact_button
++from .components import ContextHelpDialog, DisclosureButton, compact_button
+@@ -98 +99 @@
+-        self.source = QLabel("Review dates and individual reviewer details are not recorded in these guides.")
++        self.source = QLabel("Select a guide to inspect its source and review details.")
+@@ -102,0 +104,10 @@
++        self.guide_details = QPlainTextEdit()
++        self.guide_details.setReadOnly(True)
++        self.guide_details.setTextInteractionFlags(Qt.TextSelectableByMouse | Qt.TextSelectableByKeyboard)
++        self.guide_details.setAccessibleName("Selected guide provenance")
++        self.guide_details.setMaximumHeight(120)
++        self.details_button = DisclosureButton("Guide Details", "Hide Guide Details", self.guide_details)
++        self.details_button.setAutoDefault(False)
++        self.details_button.setEnabled(False)
++        layout.addWidget(self.details_button)
++        layout.addWidget(self.guide_details)
+@@ -141 +152 @@
+-        self.source.setText("Review dates and individual reviewer details are not recorded in these guides.")
++        self.source.setText("Select a guide to inspect its source and review details.")
+@@ -142,0 +154,3 @@
++        self.details_button.setChecked(False)
++        self.details_button.setEnabled(False)
++        self.guide_details.clear()
+@@ -217,0 +232,5 @@
++            self.details_button.setChecked(False)
++            self.details_button.setEnabled(False)
++            self.guide_details.clear()
++            self.source.setText("Select a guide to inspect its source and review details.")
++            self.source.setToolTip("")
+@@ -223,2 +242,12 @@
+-        self.source.setText(f"Bundled guide: {match.topic.title}\nReview date: not recorded. Search does not verify freshness.")
+-        self.source.setToolTip(match.topic.source)
++        topic = match.topic
++        review_date = "not recorded" if topic.as_of == date.min else topic.as_of.isoformat()
++        self.source.setText(f"Guide: {topic.title}\nAs-of date: {review_date}. Search does not verify freshness.")
++        self.source.setToolTip(topic.source)
++        applicability = "\n".join(f"  {tool}: {version}" for tool, version in topic.applicability)
++        self.guide_details.setPlainText(
++            f"Source: {topic.source}\nRevision: {topic.revision}\n"
++            f"Author: {topic.author}\nReviewer: {topic.reviewer}\n"
++            f"License: {topic.license}\nAs-of date: {review_date}\n"
++            f"Declared applicability:\n{applicability or '  Not recorded'}\n"
++            "These details do not verify freshness or compatibility with your installed tools.")
++        self.details_button.setEnabled(True)

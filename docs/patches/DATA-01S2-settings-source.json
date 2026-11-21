@@ -1,0 +1,118 @@
+{
+  "owner": "DATA-01S2",
+  "boundary": "Frozen canonical writer source fix/evaluation complete;BUG335 fixed-source awaiting actual/package verification",
+  "evidence_pins": {
+    ".tmp/settings-guard-fix-20261105/plan.json": "04d0bb0eb48f2b6f3a71844adc2b9f2d3a5f16dd5d8350be19a6930ccfbb1a29",
+    ".tmp/settings-guard-fix-20261105/validation.json": "f8c686343a164dad9494ca3fa04bfe27e25e2be5e3b9d3d14336bbcf7fa18753",
+    ".tmp/settings-guard-fix-20261105/public-push.json": "30b42e22199c2ebd0ce43e17e31a60d042614eab2582785d42671a1778c9ecfb",
+    ".tmp/settings-guard-fix-20261105/ci-readback.json": "577195f4b5d8e91ff2e2f6a5f383d082a65cbe9bbb8c7cecbdd97e4b09935e57",
+    ".tmp/settings-guard-fix-20261105/focused.xml": "580579230baa8c34c98f38f5e98dab454bf803e75b66a17bd8b0b68f1b5e5744",
+    "docs/patches/DATA-01S1-settings-publication.json": "583852957968a6e61c2396f92586489af660a37f87d282312925e433bcbc7e01",
+    ".tmp/settings-guard-fix-20261105/source-recovery/settings-preimage.py": "62e5899d188a43b543a9007faa37d14e788863d89a102dda7a247a75c8aa9a95",
+    ".tmp/settings-guard-fix-20261105/source-recovery/settings-postimage.py": "241306abde2f1e67a96970182d621a01c378759200e836d50a0592ac5f546bf8",
+    ".tmp/settings-guard-fix-20261105/source-recovery/settings.patch": "952926afb1e3a6587fa1167927af5dac6280cbba1d7cfba615b0bb0d96ca3cd7",
+    ".tmp/settings-guard-fix-20261105/public-source/core/settings.py": "241306abde2f1e67a96970182d621a01c378759200e836d50a0592ac5f546bf8",
+    ".tmp/settings-guard-fix-20261105/public-source/tests/test_settings_publication_currentness.py": "e104ff566678ee8510c839e160202577eb2bfec08bc49f06dfb821de8a76fd28",
+    ".tmp/settings-guard-fix-20261105/public-source/public-source.json": "8c3b442703115abb050b2acca47bb5e6dfadd2124d20dab5b11cb107d4d4ad99",
+    ".tmp/settings-guard-fix-20261105/public-source/SOURCE_DELIVERY_SUPPLEMENT.md": "1f91830c2e0509bfdd0a2422bc55c9ef32efc9f37a73d10d90428be3afcf93e6",
+    ".tmp/settings-fix-checkpoint-20261105/backlog-status.json": "dfa46563e50c8297f05c4c417fec1766abc88a3b9c8f9dc0a0bde3353316bc11"
+  },
+  "source_validation": {
+    "owner": "DATA-01S2",
+    "baseline": "6e20971f6bbba8cafe4d96f5145fea7742d9f53c",
+    "owned_paths": [
+      "core/settings.py",
+      "tests/test_settings_publication_currentness.py",
+      "public-source.json",
+      "SOURCE_DELIVERY_SUPPLEMENT.md"
+    ],
+    "pins": {
+      "core/settings.py": "241306abde2f1e67a96970182d621a01c378759200e836d50a0592ac5f546bf8",
+      "tests/test_settings_publication_currentness.py": "e104ff566678ee8510c839e160202577eb2bfec08bc49f06dfb821de8a76fd28",
+      "public-source.json": "8c3b442703115abb050b2acca47bb5e6dfadd2124d20dab5b11cb107d4d4ad99",
+      "SOURCE_DELIVERY_SUPPLEMENT.md": "1f91830c2e0509bfdd0a2422bc55c9ef32efc9f37a73d10d90428be3afcf93e6"
+    },
+    "tests": {
+      "passed": 15,
+      "xml_sha256": "580579230baa8c34c98f38f5e98dab454bf803e75b66a17bd8b0b68f1b5e5744",
+      "scope": "Actual public canonical writer and normal AppSettings/BackendConnectionSettings over explicit disposable files;no actual profile/settings/alias/native/model/server access"
+    },
+    "runtime_scope": "Only local pre-publication hold class,late bounded unredirected target observation/currentness refusal,and separate exception branch inside existing _save_locked. AST inverse equals entire original module.",
+    "source_recovery": {
+      "preimage_sha256": "62e5899d188a43b543a9007faa37d14e788863d89a102dda7a247a75c8aa9a95",
+      "postimage_sha256": "241306abde2f1e67a96970182d621a01c378759200e836d50a0592ac5f546bf8",
+      "patch_sha256": "952926afb1e3a6587fa1167927af5dac6280cbba1d7cfba615b0bb0d96ca3cd7",
+      "reverse_apply_check_passed": true,
+      "scope": "Exact source evidence only;not installed rollback qualification"
+    },
+    "self_review": [
+      "Changed/created/deleted/unreadable and mock redirect-refused target/temp cases preserve current state and exact available history/prepared evidence;held branch never enters post-publication target read/rollback.",
+      "Late read bounded to previous length plus one;normal create/replace/readback and BackendConnectionSettings roundtrip/stale rejection pass. Existing mismatch restore,foreign post-publication state preservation and restore-failure honesty pass.",
+      "No signature/API/store/transaction engine change;exact original runtime AST outside added guard/hold branch. Private dirty managed-settings source untouched. Final observation plus advisory lock is not atomic CAS against arbitrary later writers.",
+      "Four-file public source/inventory/privacy scope and source reversal checked. Actual app startup/Close/settings recovery,new signed package/update/rollback and novice acceptance remain open;published Organizer0.4.23 still has original bytes."
+    ],
+    "app_update": {
+      "status": "up_to_date",
+      "version": "26.1029.61003",
+      "build": "24614"
+    },
+    "selection": "Codex current;other inspected chat idle. Reproducible High BUG335 takes precedence over AI05 saved configuration;C3A/SUITE08C/SUITE10B/FLOW/native holds unchanged and scoped",
+    "product_fit": "Refuse detectable newer settings changes while preserving stock recovery and explicit retry authority",
+    "next_action": "Retain exact public fix for guarded original-host source/package/recovery qualification under current execution limits;do not run a new probe/Root/Reader trial. Independent source work may use fixed public writer without adopting dirty private managed source."
+  },
+  "public_push": {
+    "commit": "38b4cf4baccef223db613115ce09bdc8aa70d38a",
+    "branch": "codex/settings-publication-currentness",
+    "parent": "6e20971f6bbba8cafe4d96f5145fea7742d9f53c",
+    "remote": "https://github.com/DigitalSteel/CollectiGen.git",
+    "clean": true,
+    "private_history_pushed": false,
+    "source_only": true
+  },
+  "github_readback": {
+    "commit": "38b4cf4baccef223db613115ce09bdc8aa70d38a",
+    "parent": [
+      "6e20971f6bbba8cafe4d96f5145fea7742d9f53c"
+    ],
+    "files": [
+      {
+        "path": "SOURCE_DELIVERY_SUPPLEMENT.md",
+        "blob": "9c5c82e05642549f9f3a151b0ebf2f1198bad4e9"
+      },
+      {
+        "path": "core/settings.py",
+        "blob": "54a8d98a9034c8c18892e4cbf894ca61681f204c"
+      },
+      {
+        "path": "public-source.json",
+        "blob": "4693b94bf314c1eb991418e22ee24034c872d9c0"
+      },
+      {
+        "path": "tests/test_settings_publication_currentness.py",
+        "blob": "88bdcb7b095abdae98528a26266a83d99417aa17"
+      }
+    ],
+    "actions": {
+      "total_count": 0,
+      "workflow_runs": []
+    },
+    "statuses": [],
+    "interpretation": "No reported workflow/status is absent CI evidence,not CI pass."
+  },
+  "observations": [
+    "The canonical writer now revalidates unredirected target/temp paths and reads at most prior target length plus one after temp preparation/before replace. Different/created/deleted/unverifiable target is held with available history/temp left in place. Separate local SettingsRecoveryRequiredError subtype bypasses post-publication recovery so a refusal never follows or restores an unverified/foreign target.",
+    "Fifteen focused actual-public-writer synthetic cases pass on first final run:normal create/replace/history/readback,late change/create/delete/unreadable/large target and mocked path refusals,temp-write failure,original restore/foreign post-publication preservation/restore failure,ordinary AppSettings save/load and existing backend extension roundtrip/stale refusal. No real alias or user settings/image/profile/server/model/Root/Reader/native trial.",
+    "AST inverse restores the entire original core/settings.py after removing only local hold class/late guard/separate exception branch. Existing signature,serializer,lock/history/readback/restore logic and every other method/module stay exact. Source pre/post images and inverse patch check retained;not an installed rollback artifact.",
+    "Public38b4cf4b is a clean four-file child of6e20971f on codex/settings-publication-currentness. Exact source inventory changes one new test plus affected settings/supplement entries;source notes append only. Exact remote/GitHub parent/file readback pass. No reported CI run/status is not CI pass. Private dirty managed-settings source untouched;no whole-checkout export.",
+    "Source guard meets the detectable-late-change boundary;the advisory lock/final observation is not atomic CAS against arbitrary writers after that observation. BUG335 stays Fixed-awaiting-verification,not Resolved. Published Organizer0.4.23 and installed copies still have original code;actual original-host source/adoption,save/reopen/Close,package/update/rollback/native/novice acceptance remains open. No build/version/deployment/signing/release/new updater or C3A/probe trial."
+  ],
+  "product_fit": "Refuse detectable newer settings changes while preserving stock recovery and explicit retry authority",
+  "selection": "Codex current;other inspected chat idle. Reproducible High BUG335 takes precedence over AI05 saved configuration;C3A/SUITE08C/SUITE10B/FLOW/native holds unchanged and scoped",
+  "app_update": {
+    "status": "up_to_date",
+    "version": "26.1029.61003",
+    "build": "24614"
+  },
+  "next_action": "Retain exact public fix for guarded original-host source/package/recovery qualification under current execution limits;do not run a new probe/Root/Reader trial. Independent source work may use fixed public writer without adopting dirty private managed source.",
+  "validation": "Four owned Markdown audits,exact grouped inverses,exact completed-source-child removal and BUG335 status transition;unrelated criteria/statuses unchanged and retained publication/handoff evidence pins pass. Fifteen actual-public-writer synthetic checks/source reversal retained;no real settings/native/package recovery claim. Canonical bug_backlog_status passes;BUG335 remains non-resolved Fixed-awaiting-verification."
+}

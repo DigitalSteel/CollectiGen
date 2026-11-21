@@ -1,0 +1,38 @@
+name: Development checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: development-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  collaboration-checks:
+    if: github.event.repository.private
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install pytest
+        run: python -m pip install "pytest>=8,<9"
+      - name: Check roadmap entry point
+        run: python -B tools/roadmap_slice.py --preface-only
+      - name: Check the contributor export boundary
+        shell: pwsh
+        run: >-
+          python -B -m pytest -q tests/test_public_source.py
+          -k "contributor_guide or unprepared_tree_before_content_scan"

@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "id": "AI-05L1",
+  "parent": "AI-05",
+  "phase": "Bounded source preparation/backend implementation complete",
+  "public_commit": "51b33f18ef6fdd227cf0dfaef883c57747bb8de7",
+  "branch": "codex/lmstudio-description-backend",
+  "base": "12acc83b8eaf1c2cf53e962f146cdedf08b3d049",
+  "owned_files": [
+    "core/lmstudio_image_preparation.py",
+    "core/lmstudio_backend.py",
+    "tests/test_lmstudio_image_preparation.py",
+    "tests/test_lmstudio_backend.py",
+    "public-source.json",
+    "SOURCE_DELIVERY_SUPPLEMENT.md"
+  ],
+  "implementation": {
+    "preparation": "Canonical bounded stable image read/shared decoder;in-memory orientation/white-alpha RGBPNG,no resize or metadata copy;closed owned image/buffer resources.",
+    "backend": "Required injected dispatcher,no defaultlive endpoint/token/provider;one call,typed model/instance/request correlation and postcallback source-currentness before canonical InterrogationResult.",
+    "evidence": "Original result_to_evidence conversion and cache comparison;semantic settings separated from perimage/statistics audit;unknown revision/effective settings explicit.",
+    "authority": "No source/family writes,evidence persistence,fact acceptance,provider/factory/settings/Qt changes,local model lifecycle or actual server policy grant.",
+    "failure": "Stable codes,cancellation retains InterruptedError compatibility and not_sent/outcome_unknown;transportcleanup flags retained."
+  },
+  "test_identity": {
+    "distinct_passed_cases": 40,
+    "preparation_cases": 17,
+    "backend_conversion_cases": 23,
+    "skipped": 0,
+    "pillow_version": "12.3.0",
+    "unchanged_canonical_owners": {
+      "core/lmstudio_description.py": "9c660232da666146839e386398cd178307a22220e8f9edce42f56bc014f8c101",
+      "core/lmstudio_description_transport.py": "d6ab33ebe44f117d5472c36b0a9ca40775476ea976cd3368350a5809aec0c6fd",
+      "core/ai_interrogation.py": "e1743db489f3e5e70eeffa0f26823e88e0c945086b53e52f1572d0312b9968fd",
+      "core/automatic_ai_analysis.py": "282ec46c931c2811f121abba212762264325ed3d9f74050189bea92282c53627",
+      "core/image_derivatives.py": "60e3d0e08b6f17dd1d16251c673fea61a3003e7374053c8d52daa9254cfe250b",
+      "core/training_source_io.py": "61ce3b30374c7b454c7bf7f7f3b4093f2ece708a5e45ff6dc5c6162e18f69bf5",
+      "core/annotation.py": "9ea4f2e5255ce58a33a74dd7fd41fb814a31dd111a6de38e4724c0c2d1e1b85e"
+    },
+    "owned_source_pins": {
+      "core/lmstudio_image_preparation.py": "bf9a8305e0ae5a08a74cbb870a3a6da76fe480c20be60ed73e3febe8f93f17fe",
+      "core/lmstudio_backend.py": "1fd1fe4bd190e615ac96833e5cc3d6bcc309dfda4b5302be79b1551d89b40259",
+      "tests/test_lmstudio_image_preparation.py": "fb2549c93159a4216da96b00bcfaf83e8758f641b0b7740e472beb9e68af7ca2",
+      "tests/test_lmstudio_backend.py": "fd55fa79273acb712cb77f0bc0d520e60230672b415455b2c5c0bbd1a08ab029"
+    },
+    "levels": "Actual generated-image preparation,original result/evidence conversion and original cache comparison with controlled record fixture;not service persistence/UI or model inference.",
+    "redirect_limit": "Canonical-reader refusal propagation tested;no new physical Windows reparse trial.",
+    "image_metadata_limit": "Raw source decoding necessarily encounters embedded metadata;no auxiliary family/prompt file read,and no metadata copied into PNG/audit.",
+    "maps": "No private app service/entrypoint adopted;public source checkout has no private navigation map."
+  },
+  "stock_public_checks": {
+    "inventory_findings": [],
+    "privacy_findings": [],
+    "selected_members": 889,
+    "additional_members": [
+      "core/lmstudio_backend.py",
+      "core/lmstudio_image_preparation.py",
+      "tests/test_lmstudio_backend.py",
+      "tests/test_lmstudio_image_preparation.py"
+    ],
+    "new_version_or_binary": false
+  },
+  "public_readback": {
+    "commit": "51b33f18ef6fdd227cf0dfaef883c57747bb8de7",
+    "branch": "codex/lmstudio-description-backend",
+    "files": [
+      {
+        "path": "core/lmstudio_image_preparation.py",
+        "blob": "dc22ba16526436e8aaa7e7f2b056e6320973966e",
+        "sha256": "bf9a8305e0ae5a08a74cbb870a3a6da76fe480c20be60ed73e3febe8f93f17fe",
+        "exact_anonymous_readback": true
+      },
+      {
+        "path": "core/lmstudio_backend.py",
+        "blob": "e705c5d990325d1773f83c0dcc144c57946b5f94",
+        "sha256": "1fd1fe4bd190e615ac96833e5cc3d6bcc309dfda4b5302be79b1551d89b40259",
+        "exact_anonymous_readback": true
+      },
+      {
+        "path": "tests/test_lmstudio_image_preparation.py",
+        "blob": "ef0837eadbb82d3368039d7741122d29233a1815",
+        "sha256": "fb2549c93159a4216da96b00bcfaf83e8758f641b0b7740e472beb9e68af7ca2",
+        "exact_anonymous_readback": true
+      },
+      {
+        "path": "tests/test_lmstudio_backend.py",
+        "blob": "d163d5828f0173f00c9254fb6561f9dbe69bae01",
+        "sha256": "fd55fa79273acb712cb77f0bc0d520e60230672b415455b2c5c0bbd1a08ab029",
+        "exact_anonymous_readback": true
+      },
+      {
+        "path": "public-source.json",
+        "blob": "57c601612e7c28b72ac9323639e1c98306fcc617",
+        "sha256": "80d57ecc301d61373fbaadd4d13942ca4bb04a6dd47b3ed21abdf2b5edd71438",
+        "exact_anonymous_readback": true
+      },
+      {
+        "path": "SOURCE_DELIVERY_SUPPLEMENT.md",
+        "blob": "6c78d636e348c62f7fc9dd1710d6b966707643bd",
+        "sha256": "0d47df81dc32d0e93057fd40fb862e1fb3bfc9b02ef18bf1d4d49b9f798d8bbc",
+        "exact_anonymous_readback": true
+      }
+    ],
+    "ci": {
+      "check_runs": 0,
+      "workflow_runs": 0,
+      "checks": [],
+      "runs": [],
+      "no_attached_ci_is_not_pass": true
+    }
+  },
+  "final_evaluation": {
+    "distinct_passed_cases": 40,
+    "preparation_cases": 17,
+    "backend_cases": 23,
+    "skipped": 0,
+    "initial_failures": 0,
+    "passing_campaigns_repeated": false,
+    "source_family_preservation": "Actual generated fixtures;adversarial source mutation deliberately refused,not restored or claimed unchanged.",
+    "real_persistence_or_visible_review": false
+  },
+  "plan_precision": "Embedded metadata is necessarily encountered during decoding of original encoded bytes. No auxiliary family/prompt file is read,and no source metadata is copied to payload/audit. This clarifies the original wording without expanding data authority.",
+  "delivery": {
+    "route": "collectigen.media-organizer",
+    "new_binary_or_version": false,
+    "current_shipped": "0.6.0-alpha.1",
+    "current_package_contains_change": false,
+    "production_provider_active": false,
+    "remaining": "Existing persisted/visible provider-review integration and external-request progress/cancel presentation;exact server/JIT/model/credential qualification;then signed Organizer package delivery."
+  },
+  "actual_server_model_profile_or_user_image_access": false,
+  "held_C3A_Root_Reader_retained_fixture_boundaries_changed": false,
+  "ci": "No attached workflow or check runs;not a CI pass.",
+  "next_action": "Freeze existing manual provider/review service integration,including original factory routing and external submission/cancel progress. Preserve actualserver/JIT/model admission before any live inference;do not repeat source-only or shipped package campaigns.",
+  "product_fit": "Return attributable unreviewed local descriptions while preserving original image/generator evidence,external runtime ownership and existing review authority.",
+  "evidence_pins": {
+    "FROZEN_PLAN.json": "6c61b2bbb8be0eedec4041860e83a7b05d4f26c34f814b1c6542deabcc2e9f90",
+    "CHECK_PLAN.json": "3c22b2d46bb97b08d2ee167a8ab826430120d11040144635300281dd24f6fc4a",
+    "FINAL_INITIAL.xml": "2f3c434ccd6e11bba4d6ba32d7b30fcb74a3f1821944c8e17576115cf7635545",
+    "FINAL_INITIAL.log": "ddcc063399c15e08a6d26df57657f32dbb72f920af20919f10144bd5d18bab15",
+    "SOURCE_TEST_IDENTITY.json": "4ae01630b885e8b0054b2f7690b1f0e36f2dffad053d92a27b27d26c1038b2d5",
+    "FINAL_PUBLIC_CHECKS.json": "3437fd518176c2619abde1fc1d3f0830ccbe5a3e8c5d4bf1d109685ee6285f86",
+    "PUBLIC_READBACK_AND_CI.json": "6316e11ab29148b19d3ad39cbc76ba963e19846d61d704b02678b4fa9e706658"
+  }
+}

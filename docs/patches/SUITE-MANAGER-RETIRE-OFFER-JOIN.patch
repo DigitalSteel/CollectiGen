@@ -1,0 +1,57 @@
+--- a/core/component_acquisition.py
++++ b/core/component_acquisition.py
+@@ -312,27 +312,33 @@
+         expected = self._expected_offer
+         if expected is None and not refresh_listing:
+             return
+-        if expected is not None:
+-            expected.check_offer(offer)
+-        changed = (EXACT_OFFER_HOLD if expected is not None else
+-                   "The reviewed release changed during preparation. No update was staged.")
+-        release = offer.release
+-        listing, repository_id = self._listing(should_cancel)
+-        selected = discover_releases(listing, component_id=release.component_id, channel=release.channel,
+-            current_version=offer.current_version, complete=True).candidate
+-        if expected is not None:
+-            expected.check_locator(selected)
+-        if selected != offer.locator or repository_id != offer.repository_id:
+-            raise ExactOfferHold(changed)
+-        message = self._fetch(offer.manifest_url, should_cancel)
+-        signature = self._fetch(offer.signature_url, should_cancel)
+-        if message != offer.manifest_bytes or signature != offer.signature_bytes:
+-            raise ExactOfferHold(changed)
+-        verified = verify_component_release(message, signature, self.trust,
+-            expected_component=release.component_id, expected_version=release.software_version,
+-            expected_channel=release.channel, expected_os=release.os, expected_architecture=release.architecture)
+-        if verified != offer.release:
+-            raise ExactOfferHold(changed)
++        try:
++            if expected is not None:
++                expected.check_offer(offer)
++            changed = (EXACT_OFFER_HOLD if expected is not None else
++                       "The reviewed release changed during preparation. No update was staged.")
++            release = offer.release
++            listing, repository_id = self._listing(should_cancel)
++            selected = discover_releases(listing, component_id=release.component_id, channel=release.channel,
++                current_version=offer.current_version, complete=True).candidate
++            if expected is not None:
++                expected.check_locator(selected)
++            if selected != offer.locator or repository_id != offer.repository_id:
++                raise ExactOfferHold(changed)
++            message = self._fetch(offer.manifest_url, should_cancel)
++            signature = self._fetch(offer.signature_url, should_cancel)
++            if message != offer.manifest_bytes or signature != offer.signature_bytes:
++                raise ExactOfferHold(changed)
++            verified = verify_component_release(message, signature, self.trust,
++                expected_component=release.component_id, expected_version=release.software_version,
++                expected_channel=release.channel, expected_os=release.os, expected_architecture=release.architecture)
++            if verified != offer.release:
++                raise ExactOfferHold(changed)
++        except ExactOfferHold:
++            key = offer.release.manifest_sha256
++            if self._offers.get(key) is offer:
++                del self._offers[key]
++            raise
+         self._check_inflight_offer(offer, should_cancel)
+ 
+     def _check_inflight_offer(self, offer, should_cancel):

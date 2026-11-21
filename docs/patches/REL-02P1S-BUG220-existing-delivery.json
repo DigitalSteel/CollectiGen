@@ -1,0 +1,118 @@
+{
+  "owner": "REL-02P1S",
+  "boundary": "BUG-220 shared Prepare defaults/fingerprint choice/reuse-age shipped-source subset only;policy layout,Setup compatibility and downstream execution excluded",
+  "component": "collectigen.media-organizer",
+  "software_version": "0.4.23-alpha.1",
+  "source_commit": "77524c1f187e66b8ec02001592a706cd3955cf27",
+  "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.23-alpha.1",
+  "archive_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+  "application_source_sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2",
+  "source_members_exact_to_downloaded_runtime": true,
+  "source_pins": {
+    "qt_app/preparation_controls.py": "53b2e96dbde1ea9009de16b08e1bc73ff5674671deed00de823126a9cae7b210",
+    "core/preparation_workflow.py": "fc46be0cd5b2f01a8cc6f2c5c8d2ada7b52ba21cc28ccb96599a0035ca7b0db5"
+  },
+  "private_source_pins": {
+    "qt_app/preparation_controls.py": "53b2e96dbde1ea9009de16b08e1bc73ff5674671deed00de823126a9cae7b210",
+    "core/preparation_workflow.py": "6924f66da3565ffc349a6f8536be4212f8eef1094ec2c896e6c6c3fec60f480b"
+  },
+  "whole_private_public_module_byte_equal": {
+    "qt_app/preparation_controls.py": true,
+    "core/preparation_workflow.py": false
+  },
+  "selected_nodes": [
+    {
+      "path": "qt_app/preparation_controls.py",
+      "class_name": "PreparationControls",
+      "method": "__init__",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "27387a346f809e6b5267a37559a93794a23f82596c7aaa92d74ca20ae8ad88fd"
+    },
+    {
+      "path": "qt_app/preparation_controls.py",
+      "class_name": "PreparationControls",
+      "method": "refresh_from_settings",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "a3b297ddd4df8372f621bda2c07eff6c575c3dd44b90ce0d2629c15b5773d15e"
+    },
+    {
+      "path": "qt_app/preparation_controls.py",
+      "class_name": "PreparationControls",
+      "method": "options",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "8a21945c7f9cede996b902efe14fbe9af0dee1667b1b2b2a625e3ad6bcc7c960"
+    },
+    {
+      "path": "qt_app/preparation_controls.py",
+      "class_name": "PreparationControls",
+      "method": "_action_requested",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "a72db22b1fb0156d89b65c6da8c63c71f88717b009b7dc1de18964eff39ca9b6"
+    },
+    {
+      "path": "qt_app/preparation_controls.py",
+      "class_name": "PreparationControls",
+      "method": "create_options_dialog",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "c4812dfb7c86c13f0cf6df2abc5f97ae819e35277151ccbf4370ef2d1fc88c28"
+    },
+    {
+      "path": "qt_app/preparation_controls.py",
+      "class_name": "PreparationControls",
+      "method": "persist_settings",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "40aac0106a21060ccb29dbde06888ce521da54aa5dc08d42ebb46628119736e7"
+    },
+    {
+      "path": "core/preparation_workflow.py",
+      "class_name": "PreparationOptions",
+      "method": "maximum_ai_age_seconds",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "1cf651fb3abae68daecf4785c9a06c1292d266fa1a5ab1a013e7421a46149236"
+    }
+  ],
+  "observations": [
+    "Shared full Prepare creates the fingerprint choice outside the optional Ingest duplicate-preflight callback branch;fingerprinting and comparison remain distinct choices.",
+    "Reuse units include Hours,Days and explicit Months(30days). PreparationOptions.maximum_ai_age_seconds maps months to30*86400 seconds.",
+    "Remember preparation and duplicate choices is checked by default in full mode. Accepted,current-scope Start and continued preflight precede opted-in default saving. Cancelled dialog/stale scope/unavailable or cancelled preflight returns before that save and dispatch.",
+    "An ordinary opted-in settings-save exception restores captured in-memory fields and refuses preparation dispatch. This is not new proof of disk atomicity or post-write recovery.",
+    "Selected shared methods match the shipped source;whole private modules differ. No policy Save-layout,Setup sync,Dataset fingerprint publication,editor refresh,storage transaction or actual execution qualification is transferred."
+  ],
+  "original_qualification": "BUG-220 stays Fixed-awaiting-verification. Original172focused tests/nine modules and19supported1080pcaptures retain their original provenance and were not rerun;original Setup regression and its later correction/evidence stay at their owner. Consolidated normal-app settings/preparation acceptance remains open. Source subset presence does not close policy/Setup/Dataset/editor/native/novice/DPI/AT or disk-recovery criteria.",
+  "reused_public_verification": "REL-02P1M1 unchanged23signature/inventory/download/source/README evidence only;Archive-specific behavior checks do not qualify Prepare defaults or fingerprint execution.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1S-BUG220-existing-delivery.json"
+    ],
+    "scope": "five-path documentation/provenance only;no application/UI/core change or launch",
+    "checks": "two exact retained ZIP members/public source;seven private/public method AST identities;three Markdown audits;grouped inverses;unchanged pending counts/criteria/bug status;cached diff and postcommit verification",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "Any runtime delta,settings transaction or actual UI/fingerprint trial needs its appropriate frozen boundary;none is performed here"
+  },
+  "selection": {
+    "active_owner": "Other model-benchmark chat idle;no overlapping active implementation observed",
+    "critical_precedence": "BUG295 production conversion contained/held;BUG298/294 lacks native discriminator. No new trial.",
+    "other_candidates": "SUITE08C same-owner relay,SUITE10B immutable source/actor,FLOW01B1S native shell,FLOW04 read/custody and QP/QPR closure,TRN12C host and TRN13A2 resolver/CUDA/mask/authority gates unchanged. QA03A/B/C complete.",
+    "selected": "Independent completed BUG220 shared-defaults source intake;policy/layout and consumer execution kept separate. C3A not a global stop."
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Recognize existing shared preparation choices and explicit default-save refusal through original option/settings owners;preserve one-run choice,scope,authority and recovery without another binary for unchanged source.",
+  "not_executed": [
+    "Application/core changes/tests/launch/screenshots or normal UI inspection",
+    "Settings/fingerprint/provider/model execution or actual disk save/recovery",
+    "Actual/private/default/Local Only data or retained fixture access",
+    "New version/build/sign/push/publication",
+    "Root/Reader/C3A/additional native/probe/alias trial",
+    "Model/GPU/server/process access"
+  ],
+  "next_action": "REL-02P1: assess BUG-220 policy-editor and corrected Setup compatibility source as a separate finite source-delivery intake;retain real-workflow/native acceptance. Do not repeat shared-defaults,C3A/LLM planning or passing campaigns.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and private/public source pins pass. No application checks needed for unchanged-runtime provenance."
+}

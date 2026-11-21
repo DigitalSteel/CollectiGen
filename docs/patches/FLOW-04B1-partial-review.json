@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "journey_id": "image-review-specific-detail",
+  "status": "partial",
+  "level": "source_component",
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    "docs/IMAGE_REFINEMENT_JOURNEY_PLAN.md": "7590f0ececf0357416dbb9f8367eff216b5f879ff84250dd5f98f85a8c82f5b8",
+    "docs/TAG_REFINEMENT_PLAN.md": "912d1946704a45a510a93b6bd6142264731ec57e39f5048fda0ddeaa29d07f06",
+    "docs/RELATION_RULE_SERVICE.md": "104d59107d6ac30739da6ff86f2e299d1f6e9fd1bd973b3f3136e7094512f2f6",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/UI_JOURNEYS.json": "c2422b8f5efd926dd63129584d52de76a5fd1d0d97588ad2716fd1281040cada",
+    "core/tag_refinement_plan.py": "d3ee1f67d6b19e48b5bf90f26acaf753f39a32ce9274fd06ea13dc28c1c502a2",
+    "core/relation_native_snapshot.py": "ac68240397e4d64138d887a9fe7472a6f159b3dc92cb0f8fa26499c2d79782f6",
+    "core/confirmed_tag_identity.py": "f087f4443fd94282f417d40adfb23c2cb5331ae1868a6beab56e72fdb40444d9",
+    "qt_app/image_data_editor.py": "9dac6d7f02b7ef3de219364567f0dcbd187ca7d6b635b38fac159c14010ef971",
+    "qt_app/tag_identity_review.py": "492e9d3d8a44dcf3e5b2a2ed6e08c73ed76a3bdb3fea62a5d70c40e190a102b2",
+    "tests/test_tag_refinement_plan.py": "8f15d307760fdc5ffa23918ef86f95f4295f713fce7faf4ff2e9beccf204caf7",
+    "tests/test_tag_active_refinement.py": "6d483948ad375b097e6eb2ef18ea798936b45fd71467675de540c43f48e2bdd4",
+    "tests/test_relation_native_snapshot.py": "cb06f08b32fb50b17f013be312dc3723f25e7c83500670bb1aaf304644780e43",
+    "tests/test_relation_native_editor_ui.py": "5ca2b4ec575ac5ee8e726b30932b4de6a408f96b820b0bef0a31dd1d5716ca78",
+    "qt_app/components.py": "e904b9d93b469370974489ccc06205dbceedd53fd0d0ac1609b92a0f028a7f2a",
+    "qt_app/status_notifications.py": "d57a856753b6961a4d5f654df42629e96f4e7aa188c722451e46130050098118",
+    "qt_app/modal_feedback.py": "f3ba20fd3597f199225605c6f477c25ecee4219d182756306c319548677481d5",
+    ".tmp/flow04b1-outcomes-20261028/test_outcomes.py": "5395790283e9c639d951ff145653e061877c736e81d0330f42e62969a4e4bd4c",
+    ".tmp/flow04b1-outcomes-20261028/runner.py": "ea13b84a0ca40ac2031c5258e9ba26273a2559b312d1b4b312822fc4bbe0e4d7"
+  },
+  "artifact_pins": {
+    ".tmp/flow04b1-outcomes-20261028/dark-captures/01-noop-start.png": "9a5783b6ce513cc991dc3cdac620b97c99ebb1c25ce8727c1d736ec8490a1af5",
+    ".tmp/flow04b1-outcomes-20261028/dark-captures/02-noop-decision.png": "c9dc349d9083237f7b3084ac5f0da35c21f6aa15557ab2702f56f5a7bb4ada9b",
+    ".tmp/flow04b1-outcomes-20261028/dark-captures/03-noop-result.png": "41f08980881936e8e9f9cf91e319e9ced5a22b5971600f198176bb1f6bbaa402",
+    ".tmp/flow04b1-outcomes-20261028/dark-captures/04-noop-start.png": "9a5783b6ce513cc991dc3cdac620b97c99ebb1c25ce8727c1d736ec8490a1af5",
+    ".tmp/flow04b1-outcomes-20261028/dark-captures/05-noop-decision.png": "c9dc349d9083237f7b3084ac5f0da35c21f6aa15557ab2702f56f5a7bb4ada9b",
+    ".tmp/flow04b1-outcomes-20261028/dark-captures/06-noop-result.png": "41f08980881936e8e9f9cf91e319e9ced5a22b5971600f198176bb1f6bbaa402",
+    ".tmp/flow04b1-outcomes-20261028/dark-captures/07-noop-start.png": "9a5783b6ce513cc991dc3cdac620b97c99ebb1c25ce8727c1d736ec8490a1af5",
+    ".tmp/flow04b1-outcomes-20261028/dark-captures/08-noop-decision.png": "c9dc349d9083237f7b3084ac5f0da35c21f6aa15557ab2702f56f5a7bb4ada9b",
+    ".tmp/flow04b1-outcomes-20261028/dark-captures/09-noop-result.png": "41f08980881936e8e9f9cf91e319e9ced5a22b5971600f198176bb1f6bbaa402",
+    ".tmp/flow04b1-outcomes-20261028/dark-captures/10-review-selected.png": "3c5f4856e7432b97db4aab7e51f376f05b688c87246e2dbc36b9f6ba7493375f",
+    ".tmp/flow04b1-outcomes-20261028/dark-captures/11-snapshot-before-wait.png": "0b743fafeb2b03c4ba0ac16366fbc0ec8b28838ca5e9043ac96aca19d6bea3d9",
+    ".tmp/flow04b1-outcomes-20261028/dark-captures/12-snapshot-after-wait.png": "c9dc349d9083237f7b3084ac5f0da35c21f6aa15557ab2702f56f5a7bb4ada9b",
+    ".tmp/flow04b1-outcomes-20261028/dark-captures/13-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1-outcomes-20261028/dark-captures/14-save-before-wait.png": "4d764ef54486fdd5493c2dbf05305a51a4b1d8b3a24e801ac58b80c725b77ced",
+    ".tmp/flow04b1-outcomes-20261028/dark-captures/15-save-after-reopen.png": "ed2e5a3724cb0351f5ce0a7251d1cb0608c31cc6d4d4ad3321e12a8c96f2a8d9",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/01-noop-start.png": "9a5783b6ce513cc991dc3cdac620b97c99ebb1c25ce8727c1d736ec8490a1af5",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/02-noop-decision.png": "c9dc349d9083237f7b3084ac5f0da35c21f6aa15557ab2702f56f5a7bb4ada9b",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/03-noop-result.png": "41f08980881936e8e9f9cf91e319e9ced5a22b5971600f198176bb1f6bbaa402",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/04-noop-start.png": "9a5783b6ce513cc991dc3cdac620b97c99ebb1c25ce8727c1d736ec8490a1af5",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/05-noop-decision.png": "c9dc349d9083237f7b3084ac5f0da35c21f6aa15557ab2702f56f5a7bb4ada9b",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/06-noop-result.png": "41f08980881936e8e9f9cf91e319e9ced5a22b5971600f198176bb1f6bbaa402",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/07-noop-start.png": "9a5783b6ce513cc991dc3cdac620b97c99ebb1c25ce8727c1d736ec8490a1af5",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/08-noop-decision.png": "c9dc349d9083237f7b3084ac5f0da35c21f6aa15557ab2702f56f5a7bb4ada9b",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/09-noop-result.png": "41f08980881936e8e9f9cf91e319e9ced5a22b5971600f198176bb1f6bbaa402",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/10-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/11-stale-refusal-summary.png": "42a59e6870b44e72f16c9c770a8a88fb8997eb82dafdafbe90f638d11223eef2",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/12-stale-refusal-details.png": "7117361af302dec3a274e80dda8baa664704fd9f607cfd550d54d854789b4075",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/13-snapshot-before-wait.png": "0b743fafeb2b03c4ba0ac16366fbc0ec8b28838ca5e9043ac96aca19d6bea3d9",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/14-snapshot-after-wait.png": "c9dc349d9083237f7b3084ac5f0da35c21f6aa15557ab2702f56f5a7bb4ada9b",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/15-review-selected.png": "e302958cbaeafef17f264071d702528f969f3141ba1fad03d295ed586397a20a",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/16-save-before-wait.png": "4d764ef54486fdd5493c2dbf05305a51a4b1d8b3a24e801ac58b80c725b77ced",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/17-save-after-reopen.png": "ed2e5a3724cb0351f5ce0a7251d1cb0608c31cc6d4d4ad3321e12a8c96f2a8d9",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/01-noop-start.png": "dc3b5f8178b4f3c18cc9d5872f8dba910f850308a63472a356799fd30fccd763",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/02-noop-decision.png": "a863e4d701bd6f1b641730096cee00c0591089c04a0d6e03cfaeecf8f47bcb2a",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/03-noop-result.png": "9b34d6fb68e24d04dbc521b9d2f695b813fb96fa06d0431290babd77fc735450",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/04-noop-start.png": "dc3b5f8178b4f3c18cc9d5872f8dba910f850308a63472a356799fd30fccd763",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/05-noop-decision.png": "a863e4d701bd6f1b641730096cee00c0591089c04a0d6e03cfaeecf8f47bcb2a",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/06-noop-result.png": "9b34d6fb68e24d04dbc521b9d2f695b813fb96fa06d0431290babd77fc735450",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/07-noop-start.png": "dc3b5f8178b4f3c18cc9d5872f8dba910f850308a63472a356799fd30fccd763",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/08-noop-decision.png": "a863e4d701bd6f1b641730096cee00c0591089c04a0d6e03cfaeecf8f47bcb2a",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/09-noop-result.png": "9b34d6fb68e24d04dbc521b9d2f695b813fb96fa06d0431290babd77fc735450",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/10-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/11-stale-refusal-summary.png": "ffddaddb9dc9bf0c29d4192776da9198aa2829b7f2162f8c2ce2e47e27f4485d",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/12-stale-refusal-details.png": "d30b9793ae0dee28a96401c60516b2e17989ae14c6a93a81e2663a4efda1ab45",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/13-snapshot-before-wait.png": "c7714bcb90e89b438d3bdf4afecad62179726c331bcba54ff5bd59f497fcc1e2",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/14-snapshot-after-wait.png": "a863e4d701bd6f1b641730096cee00c0591089c04a0d6e03cfaeecf8f47bcb2a",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/15-review-selected.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/16-save-before-wait.png": "6edd32054cc35c8df768ec240ee796f0e1f865f2b2f97b2c0b001a52c0f1eaec",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/17-save-after-reopen.png": "a0da99df370b7df80857d066bcc6861f184c138607dd995f3e7920123619007f",
+    ".tmp/flow04b1-outcomes-20261028/dark.xml": "85dbe3c7d1e50857e32aab07ffaf89d994c74826ea3122b6d1155663ec85df68",
+    ".tmp/flow04b1-outcomes-20261028/dark2.xml": "aca65d1b11e7d613f2f4454fcffed30879c5e81d8d79e658633bba249f46ef71",
+    ".tmp/flow04b1-outcomes-20261028/light.xml": "ea49982db558d9ea2674e32fcc9365ce9680329dc30581453aaf536913744a4d",
+    ".tmp/flow04b1-outcomes-20261028/dark.log": "19645e6e33c53fae7c47d9012e74a20766ccc60a17a5096b0c55c211d1214843",
+    ".tmp/flow04b1-outcomes-20261028/dark2.log": "83a51e57c59819020a63779d4e442c5f9c652124195e4f34ebc8b9302ebd5b42",
+    ".tmp/flow04b1-outcomes-20261028/light.log": "48996a494445a5d71c7616a2c4ef77ee240ee131acb4507f541b7f2a63ad8ecf",
+    ".tmp/flow04b1-outcomes-20261028/runner.initial.py": "a44d77d6375b28b1d618557765b88246bb38870f2807ad0f60a6167189536ca6",
+    ".tmp/flow04b1-outcomes-20261028/test_outcomes.initial.py": "535024ec79a88b1f71e81d202d90f2ed9cbcc10b07d891e4c622d53efd81174e",
+    ".tmp/flow04b1-outcomes-20261028/SCOPE.json": "b9bc83bbe494977b6bb331a6175b0ba702b7b26893a76bf6c49221f2706eb763",
+    ".tmp/flow04b1-outcomes-20261028/check-plan.json": "731221566608cfb6c6442c3ac1b85897e13b68c3658bceadd60936911a0fd051"
+  },
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "## Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "## States, accessibility, and layout"
+    }
+  ],
+  "states": [
+    {
+      "name": "dark2-02-noop-decision",
+      "capture_pins": {
+        ".tmp/flow04b1-outcomes-20261028/dark2-captures/02-noop-decision.png": "c9dc349d9083237f7b3084ac5f0da35c21f6aa15557ab2702f56f5a7bb4ada9b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "820x560 dialog within 1080p test",
+      "answers": {
+        "purpose": "Original-preserving Keep/Skip/Cancel visible; empty focused occurrence lacks a visible label/placeholder. Add Specific disabled until choice.",
+        "terms": "Original-preserving Keep/Skip/Cancel visible; empty focused occurrence lacks a visible label/placeholder. Add Specific disabled until choice.",
+        "next_action": "Original-preserving Keep/Skip/Cancel visible; empty focused occurrence lacks a visible label/placeholder. Add Specific disabled until choice.",
+        "consequences": "Original-preserving Keep/Skip/Cancel visible; empty focused occurrence lacks a visible label/placeholder. Add Specific disabled until choice.",
+        "progress": "Original-preserving Keep/Skip/Cancel visible; empty focused occurrence lacks a visible label/placeholder. Add Specific disabled until choice.",
+        "completion": "Original-preserving Keep/Skip/Cancel visible; empty focused occurrence lacks a visible label/placeholder. Add Specific disabled until choice.",
+        "recovery": "Original-preserving Keep/Skip/Cancel visible; empty focused occurrence lacks a visible label/placeholder. Add Specific disabled until choice.",
+        "primary_action": "Original-preserving Keep/Skip/Cancel visible; empty focused occurrence lacks a visible label/placeholder. Add Specific disabled until choice.",
+        "action_placement": "Original-preserving Keep/Skip/Cancel visible; empty focused occurrence lacks a visible label/placeholder. Add Specific disabled until choice.",
+        "action_label_outcome": "Original-preserving Keep/Skip/Cancel visible; empty focused occurrence lacks a visible label/placeholder. Add Specific disabled until choice.",
+        "action_reason": "Original-preserving Keep/Skip/Cancel visible; empty focused occurrence lacks a visible label/placeholder. Add Specific disabled until choice.",
+        "secondary_distinction": "Original-preserving Keep/Skip/Cancel visible; empty focused occurrence lacks a visible label/placeholder. Add Specific disabled until choice.",
+        "keyboard_scaling": "Focused selector visible at captured scale; full keyboard/scaling not tested.",
+        "visual_clutter": "Original-preserving Keep/Skip/Cancel visible; empty focused occurrence lacks a visible label/placeholder. Add Specific disabled until choice."
+      },
+      "first_run_semantics": "No inference of prior review or completion; generated fixture and reviewer heuristic only.",
+      "verdict": "partial",
+      "confusions": [
+        "FLOW-04B-F1 scope/hierarchy remains",
+        "FLOW-04B1-F3 delayed responsiveness unqualified"
+      ]
+    },
+    {
+      "name": "light-02-noop-decision",
+      "capture_pins": {
+        ".tmp/flow04b1-outcomes-20261028/light-captures/02-noop-decision.png": "a863e4d701bd6f1b641730096cee00c0591089c04a0d6e03cfaeecf8f47bcb2a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "820x560 dialog within 1080p test",
+      "answers": {
+        "purpose": "Same no-op choices and Feedback visible after queued production insertion. Exact occurrence has no inferred selection.",
+        "terms": "Same no-op choices and Feedback visible after queued production insertion. Exact occurrence has no inferred selection.",
+        "next_action": "Same no-op choices and Feedback visible after queued production insertion. Exact occurrence has no inferred selection.",
+        "consequences": "Same no-op choices and Feedback visible after queued production insertion. Exact occurrence has no inferred selection.",
+        "progress": "Same no-op choices and Feedback visible after queued production insertion. Exact occurrence has no inferred selection.",
+        "completion": "Same no-op choices and Feedback visible after queued production insertion. Exact occurrence has no inferred selection.",
+        "recovery": "Same no-op choices and Feedback visible after queued production insertion. Exact occurrence has no inferred selection.",
+        "primary_action": "Same no-op choices and Feedback visible after queued production insertion. Exact occurrence has no inferred selection.",
+        "action_placement": "Same no-op choices and Feedback visible after queued production insertion. Exact occurrence has no inferred selection.",
+        "action_label_outcome": "Same no-op choices and Feedback visible after queued production insertion. Exact occurrence has no inferred selection.",
+        "action_reason": "Same no-op choices and Feedback visible after queued production insertion. Exact occurrence has no inferred selection.",
+        "secondary_distinction": "Same no-op choices and Feedback visible after queued production insertion. Exact occurrence has no inferred selection.",
+        "keyboard_scaling": "Focused selector visible at captured scale; full keyboard/scaling not tested.",
+        "visual_clutter": "Same no-op choices and Feedback visible after queued production insertion. Exact occurrence has no inferred selection."
+      },
+      "first_run_semantics": "No inference of prior review or completion; generated fixture and reviewer heuristic only.",
+      "verdict": "partial",
+      "confusions": [
+        "FLOW-04B-F1 scope/hierarchy remains",
+        "FLOW-04B1-F3 delayed responsiveness unqualified"
+      ]
+    },
+    {
+      "name": "dark2-12-stale-refusal-details",
+      "capture_pins": {
+        ".tmp/flow04b1-outcomes-20261028/dark2-captures/12-stale-refusal-details.png": "7117361af302dec3a274e80dda8baa664704fd9f607cfd550d54d854789b4075"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080",
+      "answers": {
+        "purpose": "More Status exposes changed policy source and Reload instruction; no draft staged; normal Close succeeds. Condensed reason still needs a disclosure.",
+        "terms": "More Status exposes changed policy source and Reload instruction; no draft staged; normal Close succeeds. Condensed reason still needs a disclosure.",
+        "next_action": "More Status exposes changed policy source and Reload instruction; no draft staged; normal Close succeeds. Condensed reason still needs a disclosure.",
+        "consequences": "More Status exposes changed policy source and Reload instruction; no draft staged; normal Close succeeds. Condensed reason still needs a disclosure.",
+        "progress": "More Status exposes changed policy source and Reload instruction; no draft staged; normal Close succeeds. Condensed reason still needs a disclosure.",
+        "completion": "More Status exposes changed policy source and Reload instruction; no draft staged; normal Close succeeds. Condensed reason still needs a disclosure.",
+        "recovery": "More Status exposes changed policy source and Reload instruction; no draft staged; normal Close succeeds. Condensed reason still needs a disclosure.",
+        "primary_action": "More Status exposes changed policy source and Reload instruction; no draft staged; normal Close succeeds. Condensed reason still needs a disclosure.",
+        "action_placement": "More Status exposes changed policy source and Reload instruction; no draft staged; normal Close succeeds. Condensed reason still needs a disclosure.",
+        "action_label_outcome": "More Status exposes changed policy source and Reload instruction; no draft staged; normal Close succeeds. Condensed reason still needs a disclosure.",
+        "action_reason": "More Status exposes changed policy source and Reload instruction; no draft staged; normal Close succeeds. Condensed reason still needs a disclosure.",
+        "secondary_distinction": "More Status exposes changed policy source and Reload instruction; no draft staged; normal Close succeeds. Condensed reason still needs a disclosure.",
+        "keyboard_scaling": "Focused selector visible at captured scale; full keyboard/scaling not tested.",
+        "visual_clutter": "More Status exposes changed policy source and Reload instruction; no draft staged; normal Close succeeds. Condensed reason still needs a disclosure."
+      },
+      "first_run_semantics": "No inference of prior review or completion; generated fixture and reviewer heuristic only.",
+      "verdict": "partial",
+      "confusions": [
+        "FLOW-04B-F1 scope/hierarchy remains",
+        "FLOW-04B1-F3 delayed responsiveness unqualified"
+      ]
+    },
+    {
+      "name": "dark2-16-save-before-wait",
+      "capture_pins": {
+        ".tmp/flow04b1-outcomes-20261028/dark2-captures/16-save-before-wait.png": "4d764ef54486fdd5493c2dbf05305a51a4b1d8b3a24e801ac58b80c725b77ced"
+      },
+      "captures_inspected": true,
+      "supported_scale": "1920x1080",
+      "answers": {
+        "purpose": "Pending addition shows Unsaved changes and Save Changes. No saving phase is shown; deliberate latency starves the Qt event loop.",
+        "terms": "Pending addition shows Unsaved changes and Save Changes. No saving phase is shown; deliberate latency starves the Qt event loop.",
+        "next_action": "Pending addition shows Unsaved changes and Save Changes. No saving phase is shown; deliberate latency starves the Qt event loop.",
+        "consequences": "Pending addition shows Unsaved changes and Save Changes. No saving phase is shown; deliberate latency starves the Qt event loop.",
+        "progress": "Pending addition shows Unsaved changes and Save Changes. No saving phase is shown; deliberate latency starves the Qt event loop.",
+        "completion": "Pending addition shows Unsaved changes and Save Changes. No saving phase is shown; deliberate latency starves the Qt event loop.",
+        "recovery": "Pending addition shows Unsaved changes and Save Changes. No saving phase is shown; deliberate latency starves the Qt event loop.",
+        "primary_action": "Pending addition shows Unsaved changes and Save Changes. No saving phase is shown; deliberate latency starves the Qt event loop.",
+        "action_placement": "Pending addition shows Unsaved changes and Save Changes. No saving phase is shown; deliberate latency starves the Qt event loop.",
+        "action_label_outcome": "Pending addition shows Unsaved changes and Save Changes. No saving phase is shown; deliberate latency starves the Qt event loop.",
+        "action_reason": "Pending addition shows Unsaved changes and Save Changes. No saving phase is shown; deliberate latency starves the Qt event loop.",
+        "secondary_distinction": "Pending addition shows Unsaved changes and Save Changes. No saving phase is shown; deliberate latency starves the Qt event loop.",
+        "keyboard_scaling": "Focused selector visible at captured scale; full keyboard/scaling not tested.",
+        "visual_clutter": "Pending addition shows Unsaved changes and Save Changes. No saving phase is shown; deliberate latency starves the Qt event loop."
+      },
+      "first_run_semantics": "No inference of prior review or completion; generated fixture and reviewer heuristic only.",
+      "verdict": "partial",
+      "confusions": [
+        "FLOW-04B-F1 scope/hierarchy remains",
+        "FLOW-04B1-F3 delayed responsiveness unqualified"
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "untested_states": [
+    "responsive delayed read/save with phase/activity/elapsed",
+    "failure/retry and in-flight cancellation/Close",
+    "complete ordered light/dark novice and keyboard/scaling review"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary coordinator",
+    "finding": "NOT ACCEPTED: additional outcomes pass; conditional delay starvation is reproduced. F2 is timing, F1 stays open.",
+    "report_pins": {
+      "docs/IMAGE_REFINEMENT_OUTCOME_EVALUATION.md": "e8a95d81d19f604cf671a390196baa678767efa35bda900e3d2d7ab17ee3cc1a"
+    },
+    "reviewed_pins_sha256": "c63b2a8b16d02a7550c2b697f0d16b365f4d07350aabc0391a67df117d9224e9"
+  },
+  "results": {
+    "dark_initial": "5 passed / 1 test assumption failure; retained",
+    "dark2": "6 passed in 6.35s",
+    "light": "6 passed in 6.12s"
+  },
+  "findings": {
+    "FLOW-04B-F1": "open scope/action clarity",
+    "FLOW-04B-F2": "explained zero-delay Feedback insertion; no theme fix",
+    "FLOW-04B1-F3": "confirmed event-loop starvation under injected latency, not ordinary latency measurement"
+  },
+  "selection": {
+    "selected": "FLOW-04B1 finite additional outcome evaluation",
+    "next": "FLOW-04B1D correction contract",
+    "held": [
+      "C3A explicit trial hold",
+      "FLOW-01B1F native evidence",
+      "FLOW-02 package",
+      "07B application",
+      "08C diagnostic relay",
+      "10B distribution"
+    ]
+  },
+  "retained_fixture_operations": false,
+  "source_changed": false,
+  "public_push": false,
+  "execution_pins": {
+    "docs/patches/FLOW-04B1-execution.json": "1edb2903bf9dc6e8ca6b1111f1b5a01506a3d2b21fbd6fcd4157ecf3e0d21343"
+  }
+}

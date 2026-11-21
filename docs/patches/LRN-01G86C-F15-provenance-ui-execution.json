@@ -1,0 +1,22 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "75ae5de808c894c4b0b6a88154a379082f1a60badbf5a91d707cb00e543ffbf9",
+  "runner": ".tmp/lrn-f15-provenance/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-f15-provenance/final-validation-20261102T224205Z/captures/dark-empty/00_direct_read_only_provenance.png": "07d6f42428ed171639e05610446691c179345c1cf03213516fcd8e13110400c7",
+    ".tmp/lrn-f15-provenance/final-validation-20261102T224205Z/captures/dark-records/00_direct_read_only_provenance.png": "e590c46cbcf37381347ef5c37e7e50d3eebc1e3a5229ffce0d59e121307b6a7a",
+    ".tmp/lrn-f15-provenance/final-validation-20261102T224205Z/captures/light-empty/00_direct_read_only_provenance.png": "9d6d95e040e03ea7d5769113fedd8af8ce2c3fa00e4fcd7727653266902cb220",
+    ".tmp/lrn-f15-provenance/final-validation-20261102T224205Z/captures/light-records/00_direct_read_only_provenance.png": "3ad082cbc3dffd3ae4bdae8750f96010016f47c24718132c56e60fa5db0b843f"
+  },
+  "result_pins": {
+    ".tmp/lrn-f15-provenance/final-validation-20261102T224205Z/junit.xml": "50a52fd1593fa2e676aebe2cd4a8e25a7df896c4d826c2bd135aa607f71c2b71"
+  },
+  "tests": [
+    "tests/test_learning_tag_provenance_source_ui.py::test_original_provenance_is_direct_plain_read_only_and_keeps_drafts"
+  ],
+  "runs": [
+    ".tmp/lrn-f15-provenance/final-validation-20261102T224205Z/run.json"
+  ],
+  "reuse": "Original record projection/Tag panel/viewer, F11-F14 lifetime/guide components;4first-run cases only."
+}

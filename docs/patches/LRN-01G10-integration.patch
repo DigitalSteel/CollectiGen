@@ -1,0 +1,84 @@
+--- a/qt_app/dependency_dialog.py
++++ b/qt_app/dependency_dialog.py
+@@ -21 +21,3 @@
+-from .components import compact_button,set_progress_bar
++from .components import ContextHelpButton,compact_button,set_progress_bar
++from .help_content import section_help
++from .learning_help_search import close_learning_libraries
+@@ -264 +266,5 @@
+-        title.setObjectName("sectionTitle" if embedded else "pageTitle"); layout.addWidget(title)
++        title.setObjectName("sectionTitle" if embedded else "pageTitle")
++        title_row=QHBoxLayout(); title_row.addWidget(title,1)
++        self.help_button=ContextHelpButton("Components",section_help("components"),
++            self,learning_context="components",focus_scope=self)
++        title_row.addWidget(self.help_button); layout.addLayout(title_row)
+@@ -757,0 +764,4 @@
++    def reject(self):
++        if not close_learning_libraries(self):return
++        super().reject()
++
+@@ -758,0 +769 @@
++        if not close_learning_libraries(self):event.ignore();return
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -297,0 +298,3 @@
++COMPONENTS_HELP = '## Choose the setup task for your goal\n\nUse **Install or Repair** when a local capability is missing or needs attention. Review the exact capability and its displayed readiness; a component being listed does not prove a model or runtime can execute your workflow. Setup does not restart the original task: return to it, review its choices and deliberately start it again.\n\nUse **Offline Transfer** to review a local pack or export a verified installed resource. Use **Technical Inventory** to inspect component status, version and location. **Check Again** refreshes inventory evidence; it is separate from installing or repairing a component. A focused setup view may hide other tasks: **Show Other Setup Options…** reveals them without completing or restarting your original work.\n\n## Distinguish the three kinds of pack\n\n- **Import Model Pack…** reads a selected CollectiGen model pack. The confirmation identifies the model, exact revision, unpacked size/file count, license/source and destination. Review these before confirming; a valid archive is not proof of model quality or runtime compatibility.\n- **Import AI Components…** reads an optional AI Python environment pack. Its review identifies profiles, Python version, runtime platform and unpacked size. Model weights are separate. The source preserves the previous environment if verification or replacement fails; keep the exact failure and use the owning recovery path.\n- Learning Packs carry instructional topics. Import them through **Learning Packs…** in the Learning Library, not through the model or AI-component controls. They do not transfer private reading notes or grant model/runtime authority.\n\nModel and AI-component import read only the selected local pack without a network request. **Export Installed Model…** and **Export AI Components…** use verified installed resources; if export is unavailable, inspect its status and current inventory rather than inferring that a download is required. Choose the exact target machine/runtime deliberately. Pack integrity does not establish publisher authenticity or grant a license you do not have.\n\n## Keep local tools and acquisition separate\n\n**Choose Local ExifTool…** selects and verifies an existing executable without downloading or copying it. That is an executable/tool decision, not a Learning Pack import. For an existing upscaler file, use **Get Upscaler Models…** in Install or Repair, then its **Use Existing File** route. Opening a catalog does not itself download a model. Review any acquisition, installation or executable choice through its own confirmation.\n\n## Follow the confirmed queue and the displayed failure\n\nThe **Confirmed setup queue** shows already-confirmed work in order. Waiting work can be cancelled independently; failed work can be retried after prerequisites are corrected. Reading this guide neither confirms setup nor cancels work. Preserve the exact failure and resource identity, correct the named prerequisite, and use the owning review/retry path. Do not treat closing Setup or reading a successful inventory check as proof that the original workflow completed.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Installed-package behavior, native safety and exact model/backend/runtime compatibility remain unqualified here. Reading changes no setup choices, model files, Image Knowledge, System Knowledge or automation rules. Reading history/notes stay separate from setup, transfer and execution authority.\n'
++
++
+@@ -298,0 +302 @@
++    "components": COMPONENTS_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -344,0 +345 @@
++    "components": "learning:components",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "5",
++  "revision": "6",
+@@ -973,0 +974,40 @@
++    },
++    {
++      "topic_id": "learning:components",
++      "revision": "1",
++      "title": "Choose component setup or offline transfer deliberately",
++      "body": "## Choose the setup task for your goal\n\nUse **Install or Repair** when a local capability is missing or needs attention. Review the exact capability and its displayed readiness; a component being listed does not prove a model or runtime can execute your workflow. Setup does not restart the original task: return to it, review its choices and deliberately start it again.\n\nUse **Offline Transfer** to review a local pack or export a verified installed resource. Use **Technical Inventory** to inspect component status, version and location. **Check Again** refreshes inventory evidence; it is separate from installing or repairing a component. A focused setup view may hide other tasks: **Show Other Setup Options…** reveals them without completing or restarting your original work.\n\n## Distinguish the three kinds of pack\n\n- **Import Model Pack…** reads a selected CollectiGen model pack. The confirmation identifies the model, exact revision, unpacked size/file count, license/source and destination. Review these before confirming; a valid archive is not proof of model quality or runtime compatibility.\n- **Import AI Components…** reads an optional AI Python environment pack. Its review identifies profiles, Python version, runtime platform and unpacked size. Model weights are separate. The source preserves the previous environment if verification or replacement fails; keep the exact failure and use the owning recovery path.\n- Learning Packs carry instructional topics. Import them through **Learning Packs…** in the Learning Library, not through the model or AI-component controls. They do not transfer private reading notes or grant model/runtime authority.\n\nModel and AI-component import read only the selected local pack without a network request. **Export Installed Model…** and **Export AI Components…** use verified installed resources; if export is unavailable, inspect its status and current inventory rather than inferring that a download is required. Choose the exact target machine/runtime deliberately. Pack integrity does not establish publisher authenticity or grant a license you do not have.\n\n## Keep local tools and acquisition separate\n\n**Choose Local ExifTool…** selects and verifies an existing executable without downloading or copying it. That is an executable/tool decision, not a Learning Pack import. For an existing upscaler file, use **Get Upscaler Models…** in Install or Repair, then its **Use Existing File** route. Opening a catalog does not itself download a model. Review any acquisition, installation or executable choice through its own confirmation.\n\n## Follow the confirmed queue and the displayed failure\n\nThe **Confirmed setup queue** shows already-confirmed work in order. Waiting work can be cancelled independently; failed work can be retried after prerequisites are corrected. Reading this guide neither confirms setup nor cancels work. Preserve the exact failure and resource identity, correct the named prerequisite, and use the owning review/retry path. Do not treat closing Setup or reading a successful inventory check as proof that the original workflow completed.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Installed-package behavior, native safety and exact model/backend/runtime compatibility remain unqualified here. Reading changes no setup choices, model files, Image Knowledge, System Knowledge or automation rules. Reading history/notes stay separate from setup, transfer and execution authority.\n",
++      "kind": "decision-guide",
++      "source": "qt_app/dependency_dialog.py::DependencyDialog; core/dependencies.py::DependencyService",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-29)",
++      "as_of": "2026-10-29",
++      "synonyms": [
++        "Offline Transfer",
++        "Technical Inventory",
++        "component pack",
++        "setup queue"
++      ],
++      "tags": [
++        "model-workflows",
++        "safety",
++        "recovery",
++        "components"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-29"
++        ]
++      ],
++      "links": [
++        "learning:model-workflow",
++        "learning:library",
++        "learning:recovery",
++        "learning:safety"
++      ],
++      "contexts": [
++        "components"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 26
++    assert len(content.articles) == 27

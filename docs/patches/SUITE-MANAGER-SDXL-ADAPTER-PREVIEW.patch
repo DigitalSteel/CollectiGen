@@ -1,0 +1,61 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -14 +14 @@
+-    def __init__(self, package_path, registry_path, parent, *, dataset_verifier=None):
++    def __init__(self, package_path, registry_path, parent, *, dataset_verifier=None, preview_jobs=None):
+@@ -22,0 +23,3 @@
++        self._preview_jobs = preview_jobs
++        self._registry_path = registry_path
++        self._adapter_preview = None
+@@ -53,0 +57,4 @@
++        self.adapter_button = QPushButton("Review SDXL Trainer Settings?")
++        self.adapter_button.hide()
++        self.adapter_button.clicked.connect(self._open_adapter_preview)
++        layout.addWidget(self.adapter_button, 0, Qt.AlignLeft)
+@@ -110,0 +118 @@
++            self.adapter_button.setEnabled(True)
+@@ -130,0 +139,5 @@
++            if (self._registry_path is not None and self._preview_jobs is not None
++                    and configuration.target_model_family.casefold() == "sdxl"
++                    and configuration.output_kind == "lora"):
++                self._verification = verification
++                self.adapter_button.show()
+@@ -211,0 +225,20 @@
++    def _open_adapter_preview(self):
++        if (not self.adapter_button.isVisible() or self._checking_dataset
++                or self._adapter_preview is not None or self._cancel.is_set()):
++            return
++        from core.model_resource_registry import ModelResourceRegistry
++        from qt_app.training_adapter_preview_dialog import TrainingAdapterPreviewDialog
++
++        preview = TrainingAdapterPreviewDialog(
++            self._verification, ModelResourceRegistry(self._registry_path),
++            self._preview_jobs, self, availability=lambda _package, _recipe: False,
++        )
++        self._adapter_preview = preview
++        try:
++            preview.exec()
++        finally:
++            self._adapter_preview = None
++            preview.deleteLater()
++            if self._cancel.is_set():
++                self.reject()
++
+@@ -223,0 +257 @@
++        self.adapter_button.setEnabled(False)
+@@ -348,0 +383,3 @@
++        if self._adapter_preview is not None:
++            self._adapter_preview.reject()
++            return
+@@ -358 +395 @@
+-        if self._executor.close_held:
++        if self._adapter_preview is not None or self._executor.close_held:
+--- a/suite_core/manager/window.py
++++ b/suite_core/manager/window.py
+@@ -1453 +1453,5 @@
+-            dialog = KreaTrainingReviewDialog(destination, registry_path, self, dataset_verifier=dataset_verifier)
++            state = self.generation_state() if registry_path is not None else None
++            dialog = KreaTrainingReviewDialog(
++                destination, registry_path, self, dataset_verifier=dataset_verifier,
++                preview_jobs=state.jobs if state is not None else None,
++            )

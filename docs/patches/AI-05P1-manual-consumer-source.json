@@ -1,0 +1,689 @@
+{
+  "schema_version": 1,
+  "id": "AI-05P1",
+  "parent": "AI-05",
+  "phase": "Injected manual source UI/service workflow qualified; live/package delivery open",
+  "public_commit": "f11baee96be44b886bbd2480c5803ec7ad052479",
+  "branch": "codex/lmstudio-manual-consumer",
+  "base": "500f946bce9f97b93e963f37a325f70b24c6389d",
+  "owned_files": [
+    "qt_app/ai_run_dialog.py",
+    "tests/test_lmstudio_manual_consumer_ui.py",
+    "public-source.json",
+    "SOURCE_DELIVERY_SUPPLEMENT.md"
+  ],
+  "product_fit": "Manual external descriptions retain existing job, evidence and review authority.",
+  "selection": {
+    "app": "up_to_date26.1111.21308/build27194",
+    "other_active_owner": false,
+    "chosen": "Ready P1 from frozen P after complete N/O;C3A and true technical dependents remain held;existing queue/candidate selection reused from P planning with no new competing source defect established"
+  },
+  "verification": {
+    "distinct_passed_cases": 10,
+    "initial_campaign": "FINAL_INITIAL.xml:3pass/6failed;fixture keyboard/font/encoding failures retained",
+    "failed_evidence_retained": [
+      "FINAL_INITIAL.log",
+      "DIAGNOSTIC_STALE.log",
+      "DIAGNOSTIC_WORKER.log",
+      "CORRECTED_ROUTES.log"
+    ],
+    "criterion_corrections": [
+      "Original evidence policy worker needed a bounded20second fixture wait;4second thread trace retained,not a production timeout change",
+      "Completion status no longer retains running text",
+      "Metadata refresh explicitly excludes image analysis/model loading",
+      "Unsupported loaded-image state has an actionable refusal"
+    ],
+    "component_receipts": [
+      {
+        "receipt": ".tmp/ai05p1-manual-20261115/advanced-reviewed/test_manual_consumer_generated0/RESULT.json",
+        "sha256": "a889f5d6bfc9d35e41c034f90e2f16ab26dcdd2fb116eceb2ce89f3bda2cda6a",
+        "result": {
+          "case": "blocked",
+          "passed": true,
+          "captures": [
+            {
+              "name": "local-default",
+              "path": "local-default.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            },
+            {
+              "name": "external-before-refresh",
+              "path": "external-before-refresh.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            },
+            {
+              "name": "instance-selected",
+              "path": "instance-selected.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            },
+            {
+              "name": "advanced-options",
+              "path": "advanced-options.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            }
+          ],
+          "discovery_count": 1,
+          "request_count": 0,
+          "profile_paths_bound": true,
+          "source_component_only": true,
+          "actual_server_or_model": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05p1-manual-20261115/final-states/test_manual_consumer_generated1/RESULT.json",
+        "sha256": "d4ef93cd074395a04ba6d193a58ae253ad45ae3d176b32a7cd520715fadef2c9",
+        "result": {
+          "case": "switch_back",
+          "passed": true,
+          "captures": [
+            {
+              "name": "local-default",
+              "path": "local-default.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            },
+            {
+              "name": "external-before-refresh",
+              "path": "external-before-refresh.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            }
+          ],
+          "discovery_count": 0,
+          "request_count": 0,
+          "profile_paths_bound": true,
+          "source_component_only": true,
+          "actual_server_or_model": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05p1-manual-20261115/final-states/test_manual_consumer_generated2/RESULT.json",
+        "sha256": "2b3d35366362a93c4235203f3c1c5c153bb093629514a5337f9411a218f7c276",
+        "result": {
+          "case": "stale",
+          "passed": true,
+          "captures": [
+            {
+              "name": "local-default",
+              "path": "local-default.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            },
+            {
+              "name": "external-before-refresh",
+              "path": "external-before-refresh.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            },
+            {
+              "name": "instance-selected",
+              "path": "instance-selected.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            },
+            {
+              "name": "stale-refused",
+              "path": "stale-refused.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            }
+          ],
+          "discovery_count": 1,
+          "request_count": 0,
+          "profile_paths_bound": true,
+          "source_component_only": true,
+          "actual_server_or_model": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05p1-manual-20261115/review-corrected/test_manual_consumer_generated2/RESULT.json",
+        "sha256": "501e09310a271f30f0daacb4eb78d03513356a224468d82143e6f71db0352654",
+        "result": {
+          "case": "cancel",
+          "passed": true,
+          "captures": [
+            {
+              "name": "local-default",
+              "path": "local-default.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "external-before-refresh",
+              "path": "external-before-refresh.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "instance-selected",
+              "path": "instance-selected.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "request-pending",
+              "path": "request-pending.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "result",
+              "path": "result.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            }
+          ],
+          "discovery_count": 1,
+          "request_count": 1,
+          "profile_paths_bound": true,
+          "source_component_only": true,
+          "actual_server_or_model": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05p1-manual-20261115/metadata-reviewed/test_manual_consumer_generated0/RESULT.json",
+        "sha256": "2bb571db30218bcff4c5d9772c52b60bfae57d397fd265af764d17e7f06bb242",
+        "result": {
+          "case": "refresh_close",
+          "passed": true,
+          "captures": [
+            {
+              "name": "local-default",
+              "path": "local-default.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            },
+            {
+              "name": "external-before-refresh",
+              "path": "external-before-refresh.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            },
+            {
+              "name": "metadata-pending",
+              "path": "metadata-pending.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            }
+          ],
+          "discovery_count": 1,
+          "request_count": 0,
+          "profile_paths_bound": true,
+          "source_component_only": true,
+          "actual_server_or_model": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05p1-manual-20261115/final-states/test_manual_consumer_generated5/RESULT.json",
+        "sha256": "1e8c80ebe46e0012e2144c9e204ecf8aa5056bf8487bf53dc86de13f99c55478",
+        "result": {
+          "case": "preferences",
+          "passed": true,
+          "captures": [
+            {
+              "name": "local-default",
+              "path": "local-default.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            },
+            {
+              "name": "external-before-refresh",
+              "path": "external-before-refresh.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            }
+          ],
+          "discovery_count": 0,
+          "request_count": 0,
+          "profile_paths_bound": true,
+          "source_component_only": true,
+          "actual_server_or_model": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05p1-manual-20261115/review-corrected/test_manual_consumer_generated0/RESULT.json",
+        "sha256": "1df6b6cd203b0637a6ee996540466b221a2ce9020a38fc7c46bb963608271724",
+        "result": {
+          "case": "success",
+          "passed": true,
+          "captures": [
+            {
+              "name": "local-default",
+              "path": "local-default.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "external-before-refresh",
+              "path": "external-before-refresh.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "instance-selected",
+              "path": "instance-selected.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "request-pending",
+              "path": "request-pending.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "result",
+              "path": "result.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "review",
+              "path": "review.png",
+              "width": 1400,
+              "height": 950,
+              "theme": "dark"
+            },
+            {
+              "name": "saved-reopen",
+              "path": "saved-reopen.png",
+              "width": 1400,
+              "height": 950,
+              "theme": "dark"
+            }
+          ],
+          "discovery_count": 1,
+          "request_count": 1,
+          "profile_paths_bound": true,
+          "source_component_only": true,
+          "actual_server_or_model": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05p1-manual-20261115/review-corrected/test_manual_consumer_generated1/RESULT.json",
+        "sha256": "ff3f149aee1bbe26add03daa01fad7e1a7cac265a14f09ab57ce80c7b6429c04",
+        "result": {
+          "case": "selection",
+          "passed": true,
+          "captures": [
+            {
+              "name": "local-default",
+              "path": "local-default.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "external-before-refresh",
+              "path": "external-before-refresh.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "instance-selected",
+              "path": "instance-selected.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "request-pending",
+              "path": "request-pending.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "result",
+              "path": "result.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "review",
+              "path": "review.png",
+              "width": 1400,
+              "height": 950,
+              "theme": "dark"
+            },
+            {
+              "name": "saved-reopen",
+              "path": "saved-reopen.png",
+              "width": 1400,
+              "height": 950,
+              "theme": "dark"
+            }
+          ],
+          "discovery_count": 1,
+          "request_count": 1,
+          "profile_paths_bound": true,
+          "source_component_only": true,
+          "actual_server_or_model": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05p1-manual-20261115/review-corrected/test_manual_consumer_generated3/RESULT.json",
+        "sha256": "6730a8049487b983ba84c8bfa540b2912e8d82e557839c4f29f7962ec1fefe7f",
+        "result": {
+          "case": "error",
+          "passed": true,
+          "captures": [
+            {
+              "name": "local-default",
+              "path": "local-default.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "external-before-refresh",
+              "path": "external-before-refresh.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "instance-selected",
+              "path": "instance-selected.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "request-pending",
+              "path": "request-pending.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "result",
+              "path": "result.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            },
+            {
+              "name": "retry-result",
+              "path": "retry-result.png",
+              "width": 980,
+              "height": 900,
+              "theme": "dark"
+            }
+          ],
+          "discovery_count": 2,
+          "request_count": 2,
+          "profile_paths_bound": true,
+          "source_component_only": true,
+          "actual_server_or_model": false,
+          "blocked_operations": []
+        }
+      },
+      {
+        "receipt": ".tmp/ai05p1-manual-20261115/metadata-failure-reviewed/test_manual_consumer_generated0/RESULT.json",
+        "sha256": "6a7af7816a11b9a8f49d5b96660c5d8c333da4ce745bdeba576c299fefb40265",
+        "result": {
+          "case": "no_vision",
+          "passed": true,
+          "captures": [
+            {
+              "name": "local-default",
+              "path": "local-default.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            },
+            {
+              "name": "external-before-refresh",
+              "path": "external-before-refresh.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            },
+            {
+              "name": "instance-selected",
+              "path": "instance-selected.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            },
+            {
+              "name": "refresh-unavailable",
+              "path": "refresh-unavailable.png",
+              "width": 980,
+              "height": 900,
+              "theme": "light"
+            }
+          ],
+          "discovery_count": 3,
+          "request_count": 0,
+          "profile_paths_bound": true,
+          "source_component_only": true,
+          "actual_server_or_model": false,
+          "blocked_operations": []
+        }
+      }
+    ],
+    "ui_review": {
+      "status": "accepted",
+      "level": "source_component",
+      "inspected_states": 13,
+      "receipt": ".tmp\\ai05p1-manual-20261115\\review-root\\evidence\\REVIEW.json",
+      "validator": ".tmp\\ai05p1-manual-20261115\\UI_JOURNEY_REVIEW.json",
+      "execution": ".tmp\\ai05p1-manual-20261115\\review-root\\evidence\\EXECUTION.json",
+      "review_method": "Coordinator heuristic explicit acceptance;no novice study/independent review or packaged relabel"
+    },
+    "public_export": {
+      "members": 891,
+      "inventory": [],
+      "privacy": [],
+      "unchanged_dependency_pins": {
+        "core/ai_interrogation.py": "ba6f06b122cc4f3e1d5c7c4126a3c357d0e11530d7cd8461d9a666687c7826b7",
+        "core/lmstudio_backend.py": "3c5bed007fab678ccf48462b010840dfad59fd119fc74dbc21fff0183af118c5",
+        "core/preparation_workflow.py": "1eb330f4825af9ce6ef73e49984958698ab73a784751875f5b454fb2048db8e5",
+        "core/lmstudio_connection_settings.py": "f5418af8fe97e478291a6067c993b5e961b0c6bf2dd6547c667d5f1f9befc4b6",
+        "core/lmstudio_discovery.py": "f65940a574daa6d3abad7cd185bd1532700d9a61e269d08db35d7ee5d26c00e0",
+        "core/lmstudio_description.py": "9c660232da666146839e386398cd178307a22220e8f9edce42f56bc014f8c101",
+        "core/lmstudio_description_transport.py": "d6ab33ebe44f117d5472c36b0a9ca40775476ea976cd3368350a5809aec0c6fd",
+        "core/lmstudio_image_preparation.py": "bf9a8305e0ae5a08a74cbb870a3a6da76fe480c20be60ed73e3febe8f93f17fe",
+        "qt_app/image_data_editor.py": "8efd084f111f5265635d2a1582a85d82018c0275ff824ec2b036fd1c0be9b980",
+        "qt_app/lmstudio_connection_dialog.py": "79cbb945078fb7687691ef209c422fe7eeacc64bff2a995c62964d2b182a5ae8",
+        "qt_app/workers.py": "7b0df8b344fa853876412a6b2ea209af65974945286bc590402942bfd40be991"
+      }
+    },
+    "anonymous_readback": {
+      "commit": "f11baee96be44b886bbd2480c5803ec7ad052479",
+      "branch": "codex/lmstudio-manual-consumer",
+      "files": [
+        {
+          "path": "qt_app/ai_run_dialog.py",
+          "blob": "e2651863627c7820de6a4e84e1423f3c401da5fa",
+          "sha256": "9459c7364f9345c9e84a7795b692e0e12f544469fdda2910666a1a6fe6b6ef5c",
+          "exact_anonymous_readback": true
+        },
+        {
+          "path": "tests/test_lmstudio_manual_consumer_ui.py",
+          "blob": "9b7a60f6621dbbbcaff249af700d8bbf27a8f3ee",
+          "sha256": "e6fbfa4ebc749e307137a1276d3ab6bf78ea68fc70e49ec6d1b146ebf2dd3026",
+          "exact_anonymous_readback": true
+        },
+        {
+          "path": "public-source.json",
+          "blob": "5d0332a961595e70e696bd0ae03caf9b03a37763",
+          "sha256": "b6a9ad603590eb3f2317336936ad563f39918b22cbe80ea5170d52ac3441a06d",
+          "exact_anonymous_readback": true
+        },
+        {
+          "path": "SOURCE_DELIVERY_SUPPLEMENT.md",
+          "blob": "537e9c330a37231a0316e3cd54b456adae34b5d3",
+          "sha256": "9a2aa9dc46223fc8f45a9f39fef2783653e5b5d6402b7aaf6bb19d205c0e62e9",
+          "exact_anonymous_readback": true
+        }
+      ],
+      "ci": {
+        "check_runs": 0,
+        "workflow_runs": 0,
+        "checks": [],
+        "runs": [],
+        "no_attached_ci_is_not_pass": true
+      }
+    },
+    "reused": "Unchanged N36/O7 and J/K/L/source-reader/persistence/packaged campaigns not repeated;affected/fix-invalidated cases only",
+    "navigation": "Public source checkout has no private .agents maps;private application owners remain untouched. Existing manual-consumer contract and canonical journey carry the affected source/test references;no private map export or whole-map validity claim.",
+    "documentation_audit": {
+      "status": "passed",
+      "broken_links": 0,
+      "files": 3,
+      "receipt": ".tmp\\ai05p1-manual-20261115\\DOCUMENTATION_AUDIT.json"
+    }
+  },
+  "delivery": {
+    "component": "collectigen.media-organizer",
+    "current_shipped": "0.6.0-alpha.1",
+    "published_package_contains_feature": false,
+    "new_binary_or_version": false,
+    "runtime_delivery_open": true
+  },
+  "limitations": [
+    "Default live dispatch absent;P2 exact-server/JIT/effects/model/resource/credential qualification remains required",
+    "Original source dialog/worker/job/record/decision/editor used;fixture connects Review result to original editor,not a published application/main-window launch",
+    "Original OperationJournal used;actual native history/catalog enrollment and packaged recovery not qualified",
+    "No server/model/GPU/training/user-library/Root/Reader/C3A trial"
+  ],
+  "next_action": "Keep P2 at its exact live-execution qualification boundary;select the next independent dependency-safe queue item rather than treating P2 as a global stop. Do not bind live transport or publish an inference build from injected source proof.",
+  "canonical_journey_snapshot": {
+    "id": "manual-lmstudio-description-review",
+    "roadmap_ids": [
+      "AI-05P1",
+      "AI-05",
+      "UI-06"
+    ],
+    "goal": "Choose an external description provider for an explicit image selection,then review and save its generated finding without changing the local AI configuration.",
+    "start": {
+      "surface": "Run AI dialog for an explicit generated image selection",
+      "action": "Choose LM Studio server,review Connection Preferences,explicitly Refresh Models and choose a loaded image instance."
+    },
+    "audiences": {
+      "new_user": {
+        "default_route": "Choose provider,inspect connection and selected instance,Run AI,Review Findings,Use Selected,Save Changes and reopen.",
+        "ease_check": "Understand scope,unavailable execution,review authority and that cancellation does not stop server work.",
+        "overload_guard": "Local remains default;external description-only choices and advanced prompt/output options remain separate."
+      },
+      "advanced_user": {
+        "entry": "Description Options disclosure in the same run.",
+        "customization": "Edit prompt/output and return without changing saved local settings.",
+        "continuity": "Switch-back restores local choices;failed-only retry needs a fresh external instance selection."
+      }
+    },
+    "consistency": {
+      "reference": "Existing Run AI result/retry workflow and original ImageDataEditor description review",
+      "shared_patterns": [
+        "Existing fixed action/status row,job ownership,worker delivery and explicit review/save.",
+        "Existing independent preference editor and stale guards."
+      ],
+      "departures": [
+        "External request uses no local model loading/readiness or memory-fit estimate.",
+        "Normal live dispatch remains absent pending exact-server qualification."
+      ]
+    },
+    "steps": [
+      {
+        "action": "Inspect saved connection or Save/reopen through Connection Preferences.",
+        "expected": "No automatic request or local-model setting change."
+      },
+      {
+        "action": "Explicitly Refresh Models and choose a loaded vision instance.",
+        "expected": "No default instance selection;unsupported declarations and stale connection cannot start a request."
+      },
+      {
+        "action": "Run the injected generated description and choose Review Findings.",
+        "expected": "Original unreviewed evidence and original explicit decision/Save/reopen preserve confirmed prose and raw source evidence."
+      },
+      {
+        "action": "Cancel,review unknown outcome or explicitly retry failed images.",
+        "expected": "Owned client work settles;unknown server outcome remains explicit;retry creates no duplicate evidence."
+      }
+    ],
+    "completion": {
+      "visible": "Original result counts lead to findings review;original editor Save/reopen retains chosen prose.",
+      "authority": "Generated source dependency only;original jobs/history/evidence/review own writes. No live execution grant."
+    },
+    "recovery": [
+      {
+        "trigger": "Missing live binding,unavailable preference or stale selection",
+        "expected": "No job/POST;review connection and explicitly refresh."
+      },
+      {
+        "trigger": "Cancellation,timeout or cleanup failure",
+        "expected": "Per-image unknown/not-sent detail;client cleanup/Close and explicit failed-only retry preserve completed evidence."
+      }
+    ],
+    "automation": {
+      "status": "partial",
+      "visible_controls_only": true,
+      "tests": [
+        ".tmp/ai05h-organizer-source/tests/test_lmstudio_manual_consumer_ui.py::test_manual_consumer_generated_source"
+      ],
+      "visual_runner": ".tmp/ai05h-organizer-source/tests/test_lmstudio_manual_consumer_ui.py",
+      "captures": [
+        {
+          "stage": "start",
+          "path": ".tmp/ai05p1-manual-20261115/review-root/evidence/captures/local-default.png"
+        },
+        {
+          "stage": "decision",
+          "path": ".tmp/ai05p1-manual-20261115/review-root/evidence/captures/advanced-options.png"
+        },
+        {
+          "stage": "completion",
+          "path": ".tmp/ai05p1-manual-20261115/review-root/evidence/captures/saved-reopen.png"
+        },
+        {
+          "stage": "recovery",
+          "path": ".tmp/ai05p1-manual-20261115/review-root/evidence/captures/stale-refused.png"
+        }
+      ],
+      "notes": "Source widget/service cohort only. Published application entry,actual server/JIT/model and signed runtime delivery remain under P2."
+    }
+  },
+  "checkpoint_scope": "Only owned contract appendix and immutable evidence staged;canonical roadmap/delivery/journey updates retain unrelated shared dirty work unstaged."
+}

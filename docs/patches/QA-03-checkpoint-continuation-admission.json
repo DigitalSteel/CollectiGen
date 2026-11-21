@@ -1,0 +1,37 @@
+{
+  "owner": "QA-03",
+  "base_commit": "9d18d8b549268e48e715677aa6779369b7e62038",
+  "scope": "Synthetic stock pytest JUnit discrimination and static review of existing process settlement. No application or native trial.",
+  "selection": "Build 25241 current. LRN-01 retains existing ownership. SUITE-10B awaits immutable source and actor/grant admission. REL-02P1E1 awaits clipping evidence. TRN-13A awaits acquisition authority. C3A remains held.",
+  "inputs": {
+    "tools/test_checkpoint.py": "353a92ff24840cfdc3059b17505075c1b014f843b8679bea84b40ce3e74cfdf7",
+    "core/training_process_windows.py": "6e57d93200d9c74bc4f4c68aa2f8f302f8db531ab708a3200f3f3473173425c6",
+    "docs/patches/QA-03-checkpoint-continuation-plan.json": "f7698319d21d022256e0b27ea415acae140173c5d0d35e515f95adaa4185b5de"
+  },
+  "pytest_version": "8.4.2",
+  "observed_exit_code": 1,
+  "observed_junit_elements": {
+    "test_assertion": [
+      "failure"
+    ],
+    "test_runtime": [
+      "failure"
+    ],
+    "test_setup": [
+      "error"
+    ],
+    "test_teardown": [
+      "error"
+    ]
+  },
+  "retained_artifacts": {
+    "pytest.xml": "8e8d35bfbe3e3c6abb1ddb5f0fe46e0851ab7b10e872921df6ab07f8d392b5a0",
+    "pytest.log": "3522878a7fb7051d5fbeb3579ce3cc1c1a7e1a3dfacc8d02654614e28223e9f5",
+    "test_discriminator.py": "b9633c0f1943030abaeb8c0008cad0e8e5af66ef51fe8944c37f5cf7820312da",
+    "pytest.ini": "578fc1cd12d8d642df8eff41d71d5119626e9f88f21fafadba6b1092ac840a93"
+  },
+  "finding": "Stock report element categories distinguish setup and teardown errors here. Assertion failure and another test-body exception share the failure element, so that category and exit code cannot authorize continuation.",
+  "settlement": "Checkpoint execute waits on its direct subprocess and attempts tree cleanup on timeout. The normal path has no positive descendant-settlement receipt. The existing WindowsTrainingJob accounting is a candidate reuse seam. Its compatibility with checkpoint launch remains unverified.",
+  "delivery": "Private maintainer evidence through existing suite verification. No runtime package applies.",
+  "next_action": "Keep fail-fast. Implementation admission requires typed assertion-only evidence and a positively settled owned process tree. Validate any proposed reuse against a finite synthetic cohort before connecting it to the runner. Full-gate cost remains open."
+}

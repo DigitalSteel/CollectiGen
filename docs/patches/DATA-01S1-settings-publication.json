@@ -1,0 +1,97 @@
+{
+  "owner": "DATA-01S1",
+  "boundary": "Bounded settings-publication safety evaluation complete;BUG335 registered,narrow S2 fix frozen;no fix applied",
+  "evidence_pins": {
+    ".tmp/settings-publication-evaluation-20261105/evaluation.json": "a4a17c26733e18f29438499810f6d44ec46de7cf236c48904e38e3f2f3e88bc8",
+    ".tmp/evaluate-settings-publication-20261105.py": "62ac67154cc5270037b6073233b096ba886987de629c7ba5836c5fba62baf6f4",
+    ".tmp/ai05c1-transport-20261105/public-source/core/settings.py": "62e5899d188a43b543a9007faa37d14e788863d89a102dda7a247a75c8aa9a95",
+    ".tmp/ai05c1-transport-20261105/public-source/core/backend_connection_settings.py": "de7b95d35e4f7f79ea073ac0f6c9eeea8db471746a6e2b6b31d44c879b38b31b",
+    ".tmp/settings-guard-checkpoint-20261105/backlog-status.json": "dfa46563e50c8297f05c4c417fec1766abc88a3b9c8f9dc0a0bde3353316bc11"
+  },
+  "evaluation": {
+    "owner": "DATA-01S1",
+    "phase": "Bounded source evaluation complete;no fix applied",
+    "finding": "BUG-335 candidate:late non-cooperating settings change overwritten without refusal",
+    "source_commit": "6e20971f6bbba8cafe4d96f5145fea7742d9f53c",
+    "public_settings_sha256": "62e5899d188a43b543a9007faa37d14e788863d89a102dda7a247a75c8aa9a95",
+    "public_writer_ast_sha256": "d4bb2877770955bf69992087a1acb050cb79812975a69b26fbcf3c54e4725345",
+    "current_private_writer_ast_sha256": "1e7e4b845f70583db6fa96c5c79df032b49297a45c224c67eb57b18222087edf",
+    "public_private_writer_ast_equal": false,
+    "cases": [
+      {
+        "case": "control",
+        "returned_success": true,
+        "error_type": null,
+        "injected_late_change": false,
+        "final_is_our_payload": true,
+        "foreign_change_preserved": false,
+        "original_snapshot_exact": true,
+        "before_sha256": "b11fed682df7fa5a70baf89ea2de12e97efe00ce9550707f48705e9317126324",
+        "foreign_sha256": "9f31f65b59c5de39c3a2900c4faf8afdc767522546dc2a1a77f3ffbed6ec2a94",
+        "final_sha256": "f26c9716c86b9011910b29e712247d983d0172520f8badf840cd22151280822e"
+      },
+      {
+        "case": "late-change",
+        "returned_success": true,
+        "error_type": null,
+        "injected_late_change": true,
+        "final_is_our_payload": true,
+        "foreign_change_preserved": false,
+        "original_snapshot_exact": true,
+        "before_sha256": "b11fed682df7fa5a70baf89ea2de12e97efe00ce9550707f48705e9317126324",
+        "foreign_sha256": "9f31f65b59c5de39c3a2900c4faf8afdc767522546dc2a1a77f3ffbed6ec2a94",
+        "final_sha256": "f26c9716c86b9011910b29e712247d983d0172520f8badf840cd22151280822e"
+      }
+    ],
+    "guarded_fixture_write_opens": 9,
+    "evidence_level": "Two deterministic generated actual public AppSettings writer cases under its canonical lock;hook changes synthetic target after temp write and before replace. Not OS-race/actual user-data/installed/native/recovery qualification.",
+    "scope": "Only explicit new synthetic settings/history/lock/temp files under owned evaluation root;no profile/AppState/Root/Reader/model/server/Local Only or existing user settings opened. No application source or C3A fixtures changed.",
+    "retained_evidence": "Both original snapshots and synthetic final files retained;no cleanup deletion",
+    "next_action": "Freeze narrow canonical writer stale-guard/recovery criteria under DATA-01S2 before any LM Studio settings writer. Preserve dirty private settings ownership;no broad source adoption or new writer.",
+    "published_affected_members": [
+      {
+        "archive": "MediaOrganizer-a.0.4.23-application-source.zip",
+        "sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2",
+        "member": "core/settings.py",
+        "member_sha256": "62e5899d188a43b543a9007faa37d14e788863d89a102dda7a247a75c8aa9a95"
+      },
+      {
+        "archive": "MediaOrganizer-a.0.4.23-windows-x64.zip",
+        "sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+        "member": "core/settings.py",
+        "member_sha256": "62e5899d188a43b543a9007faa37d14e788863d89a102dda7a247a75c8aa9a95"
+      }
+    ],
+    "published_component": "collectigen.media-organizer",
+    "published_version": "0.4.23-alpha.1",
+    "private_delta_disposition": "Current dirty _save_locked changes managed-settings intent/preservation/acceptance only;publication block still lacks late pre-replace current-byte/redirect observation. No private writer executed or adopted."
+  },
+  "frozen_fix": {
+    "owner": "DATA-01S2",
+    "baseline": "6e20971f6bbba8cafe4d96f5145fea7742d9f53c",
+    "owned_source": "Exact public core/settings.py publication edge,new focused synthetic regression module,and affected public inventory/notes;private dirty managed-settings source is not adopted",
+    "acceptance": [
+      "Refuse a changed/created/deleted/unverifiable target present at final observation after temp preparation and before replace;keep newer target exact,no success or automatic retry.",
+      "Reuse canonical unredirected-path guard before the late read/publication;no real alias/native/Root/Reader trial. Do not follow newly redirected target/temp paths.",
+      "Retain prior verified history and attempted temp evidence;preserve original successful-save and exact rollback/readback/recovery behavior. Existing writer lock remains;do not add a writer/store/transaction engine.",
+      "Generated control,late replace/create/delete/read refusal,path-guard refusal and existing publication/readback/restore branches verify no foreign overwrite or false rollback;no actual user settings.",
+      "Bound the claim:final observation detects a change already present there;ordinary Path.replace is not an atomic CAS against an arbitrary writer after that observation. Preserve/explain advisory coordination limit.",
+      "Exact public-only source patch/checks/inventory,narrow commit/push/readback/CI;actual app startup/settings/recovery and qualified versioned package remain separate. No private managed intent source or whole checkout export."
+    ]
+  },
+  "observations": [
+    "AI05 saved-settings planning discovered a canonical integrity gap;priority corrected before adding another settings consumer. Two disposable actual-public-writer cases under the stock lock establish ordinary control success and silent overwrite of a synthetic newer target inserted after temp write/before replace. The original history snapshot contains only older bytes;no user-data loss observed.",
+    "Exact affected core/settings.py bytes occur in both retained published Organizer0.4.23 source/runtime archives at verified archive hashes. Public metadata source6e20971f leaves that module unchanged. Existing private dirty method adds managed-intent/protection/acceptance,not a late publication guard;no private source executed or adopted.",
+    "Backlog search found no same canonical writer late-publication finding. Existing stale model/update connection findings have different producers/transactions. Register BUG335 High integrity/possible preference-loss risk with source-component evidence;do not claim an actual OS race,installed/native or user-data incident.",
+    "Keep AI05B/C1 source results and actual connection/JIT/secret/UI/native gates. New saved configuration depends on S2;pure existing discovery and unrelated independent work do not. No new LM settings implementation,source fix,version/build/deployment/push/publication or C3A/probe/Root/Reader trial."
+  ],
+  "product_fit": "Preserve newer user settings and honest recovery before extending provider choices;reuse the canonical settings lock/history/atomic writer and preserve unrelated owner work.",
+  "selection": "Codex current;other inspected CollectiGen chat idle. Existing C3A/Root/Reader/native,FLOW custody and SUITE08C/10B source/actor holds unchanged. Independent AI05 settings reuse inspection exposed a higher-severity canonical writer criterion;bounded safety evaluation takes precedence,not a global queue stop.",
+  "app_update": {
+    "status": "up_to_date",
+    "installedVersion": "26.1029.61003",
+    "installedBuildVersion": "24614"
+  },
+  "next_action": "Implement DATA01S2 exact public canonical writer guard and synthetic recovery/stale regressions from6e20971f;preserve dirty managed-settings source. No new LM settings consumer before this gate;no additional native/probe/Root/Reader trial.",
+  "validation": "Four owned Markdown audits,exact grouped inverses,exact one-child/one-bug increments and unchanged original criteria/statuses and retained publication/handoff evidence pins pass. Two generated actual-public-writer evaluation cases retained;no real settings/native/package recovery claim. Canonical bug_backlog_status passes with BUG335 Open and no errors."
+}

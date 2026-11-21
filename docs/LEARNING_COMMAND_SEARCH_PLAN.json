@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G30",
+  "phase": "Plan complete;G30A ready",
+  "base": "121dc143625ba106da9918a981feae6b9c0ea833",
+  "source_pins": {
+    "qt_app/command_bar.py": "a78dec472ed667d2ce7abed3cfcad356dcdd6fd62b2109e86d2d17a68c71ad90",
+    "core/command_search.py": "497a326acf4a2c35b7d408a4e7f5f93b5d4a47b22dd5ea080a604b716c863181",
+    "qt_app/workspace_commands.py": "426cf7cd8ff96bcfb59909eff44598bd75b0977727299246dfecafdf3a773469",
+    "tests/test_command_bar.py": "66400621149a6c2d3a4b0994dd67d2ca4535d271d7edfca4ea9401cbadcbda78",
+    "qt_app/learning_help_search.py": "78ae727370aa49a2c44856bd0a32af3118dc5495d33a90d519a0a3a23c2c0511",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/help_content.py": "3e09f89b47d70df8daebe2eacb2e6cd7fc4ee29ff7441549f3ed988b02b22c56",
+    "resources/learning/bundled_topics.json": "dd257f93e9af3c8f28c48e97a5c48f15e2ee6af208d8d3b26065ab2b990e630c",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda"
+  },
+  "selection": "First remaining clean frozen role after G29A;dirty preceding roles reference-only",
+  "reuse": "rank_commands/UiCommand/stock readers/lifetime/zero-delay invoke;no custom dispatch engine",
+  "gap": "No exact command discovery guide or reading guards;preserve action versus reveal and close-before-invoke",
+  "owned_next": "CommandSearchDialog methods/shared guidance/new synthetic tests and directly affected assertions/metadata only",
+  "counts": {
+    "identities": 193,
+    "infrastructure": 9,
+    "source_joins": 29,
+    "legacy": 2,
+    "G16_hold": 1,
+    "reviewed_open": 1,
+    "initial_review": 151
+  },
+  "no_application_execution": true,
+  "next": "Implement frozen G30A",
+  "document_pin": {
+    "docs/LEARNING_COMMAND_SEARCH_PLAN.md": "9f96050a517aab4da17ba7f4c0e629e7efa2f4275810ebb571c8290b12b1c271"
+  }
+}

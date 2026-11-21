@@ -1,0 +1,30 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "3763159190405571067bc8fc8429e7d9da517b6ca45178702ae6461f68af5162",
+  "runner": ".tmp/lrn-g86c-f02/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-g86c-f02/final-validation-20261102T152801Z/captures/light-tag-basic-controls/00_batched_draft.png": "b0a6f26c17a539af615941e5508de1ed7884ea5d4c06d8c8d315afdf2ff714c6",
+    ".tmp/lrn-g86c-f02/final-validation-20261102T152801Z/captures/dark-tag-basic-controls/00_batched_draft.png": "2ef58c9ddf0d917fe8627fb2cda82f19c02006071a88bb11dac12d3c51f58478",
+    ".tmp/lrn-g86c-f02/final-validation-20261102T152801Z/captures/light-tag-basic-controls/01_saved_controls.png": "17e6ae6e8de5dc89f0e201284398edf2f2f267c00556fb3205765328ffb308eb",
+    ".tmp/lrn-g86c-f02/final-validation-20261102T152801Z/captures/dark-tag-basic-controls/01_saved_controls.png": "e5c160a3be243be2e79d7f607aea516357bc1bef65ae100297f684c0816a75ea"
+  },
+  "result_pins": {
+    ".tmp/lrn-g86c-f02/final-validation-20261102T152150Z/junit.xml": "4ef22ecde6cb1ba102b0f5ffed23f78917bdd38a76052e876a3cabba3e7852d3",
+    ".tmp/lrn-g86c-f02/final-validation-20261102T152324Z/junit.xml": "33181c21221957cd5f6643c043167394a906de494429dacc527c4ed1c775a7e8",
+    ".tmp/lrn-g86c-f02/final-validation-20261102T152515Z/junit.xml": "09d2d0cb59ee07680b9085a71bfe1cc3227e2882885cf952630930554d430560",
+    ".tmp/lrn-g86c-f02/final-validation-20261102T152557Z/junit.xml": "54a1cb874840f40b325db8d8aef25cf6826bc5c93e300c1ec05727c84125a7b5",
+    ".tmp/lrn-g86c-f02/final-validation-20261102T152801Z/junit.xml": "cde58f372b5ccdcc9e4f82522aee71421fddc5e24cb3228c2cd28392b3e12a8b"
+  },
+  "tests": [
+    "tests/test_learning_tag_basic_controls_ui.py::test_combined_modal_changes_publish_membership_not_rating_only"
+  ],
+  "runs": [
+    ".tmp/lrn-g86c-f02/final-validation-20261102T152150Z/run.json",
+    ".tmp/lrn-g86c-f02/final-validation-20261102T152324Z/run.json",
+    ".tmp/lrn-g86c-f02/final-validation-20261102T152515Z/run.json",
+    ".tmp/lrn-g86c-f02/final-validation-20261102T152557Z/run.json",
+    ".tmp/lrn-g86c-f02/final-validation-20261102T152801Z/run.json"
+  ],
+  "reuse": "11distinct verdicts across one final phase and exact failure/fix-invalidated subsets. Prior save-chain campaigns untouched; all failed/invalidated inputs retained. Other functional cases retain their source snapshots; visual presenter correction covered by two current combined themes."
+}

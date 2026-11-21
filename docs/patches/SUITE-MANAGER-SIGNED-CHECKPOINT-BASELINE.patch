@@ -1,0 +1,29 @@
+--- a/suite_core/discovery/manager_runtime_detached_admission.py
++++ b/suite_core/discovery/manager_runtime_detached_admission.py
+@@ -225,6 +225,26 @@
+     return plan
+ 
+ 
++def admit_checkpointed_baseline(archive, *, checkpoint, detached_inventory_bytes,
++                                expected_channel, **signed_evidence):
++    """Match a signed baseline to a child checkpoint already read back by the producer."""
++    frozen = {name: (row['bytes'], row['sha256']) for name, row in checkpoint['child_tree'].items()
++              if row != {'directory': True}}
++    generated = {PACKAGE_STUB, 'Squirrel.exe', 'sq.version'}
++    require(not generated.intersection(checkpoint['child_tree']), 'baseline_generated_payload_collision')
++    require(frozen.get(PAYLOAD_ENTRY) == (checkpoint['child_executable_bytes'],
++            checkpoint['child_executable_sha256']), 'baseline_checkpoint_executable_changed')
++    plan = admit_installed_detached(
++        archive, inventory_profile=PROFILE, detached_inventory_bytes=detached_inventory_bytes,
++        expected_version=checkpoint['software_version'], expected_channel=expected_channel,
++        installed_executable_sha256=checkpoint['child_executable_sha256'], **signed_evidence)
++    inventory = manager_inventory_json(detached_inventory_bytes)
++    payload = {row['path']: (row['size_bytes'], row['sha256']) for row in inventory['files']
++               if row['path'] not in generated}
++    require(payload == frozen, 'baseline_frozen_child_inventory_changed')
++    return plan
++
++
+ def _admit_detached(archive, *, inventory_profile, detached_inventory_bytes,
+                    manifest_bytes, signature_bytes, trust_bytes,
+                    expected_trust_sha256, expected_inventory_sha256,

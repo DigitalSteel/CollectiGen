@@ -1,0 +1,47 @@
+{
+  "ids": [
+    "BUG-234",
+    "BUG-338",
+    "BUG-339"
+  ],
+  "level": "source component behavior plus published runtime byte binding",
+  "source_under_test": "5c7a6ac8cb1f7a9830d5ad4da8cb2895008cdac2",
+  "published_release": {
+    "component": "collectigen.generate",
+    "version": "0.1.0-alpha.1",
+    "source_commit": "1d7d9b40e57de6bfe5a219b8fe6ee767a7201d79",
+    "release_id": 449001119,
+    "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.generate/v0.1.0-alpha.1",
+    "windows_zip_sha256": "219569299ae68071659282ac7f85d237458c4bdfe520bf7e02f7433ec93624e0",
+    "asset_count": 8,
+    "delivery_receipt": "docs/patches/SUITE-12-QUALIFIED-MODULE-DELIVERY.json"
+  },
+  "identical_runtime_component_members": {
+    "qt_app/generation_dialog.py": "bce33cf3eb1d73a72d7ddb6c1f06e71c3b30aa4bfebc9d31cb2a806d1bca17fc",
+    "qt_app/generation_page.py": "20eeb53d3cadb16731d9bac9b857db08fc94493cae7f59db3304b3b6eff9fc29",
+    "suite_core/workflow_modules/window.py": "c31ab54c0a59b8e6ee8e9bed56a227d15bbe4b8e4804e0e297617444fa66c4ef"
+  },
+  "distinct_cases": 4,
+  "report_pins": {
+    ".tmp/generate-known-bugs-20261118/GENERATOR-KNOWN-UI.xml": "ab221cf6aa80e17c6cdbe07cd3dbc70d087d2ea07b5f9a31f155522f04cbe156",
+    ".tmp/generate-known-bugs-20261118/GENERATOR-VISUAL-COMPONENT.xml": "48e973f182d9829dc3996a235cf28d10959635f2496d706e948209d9604f39b9"
+  },
+  "capture_pins": {
+    ".tmp/generate-known-bugs-20261118/captures/generate-cancelled-outcome-1080p.png": "4d6cedaeace9de7d44a1e1795e9ce95937c1a340a8e25879a690536678a8bc70",
+    ".tmp/generate-known-bugs-20261118/captures/generate-readiness-details-collapsed-1080p.png": "08d6b143299d21285776cf4f69bbde650f80387091ca6dfbe80bf7500c8a2172"
+  },
+  "scope": [
+    "Zero, unspecified and out-of-range sampling survive unrelated edits and saved reopen.",
+    "Readiness diagnostics follow the technical details disclosure.",
+    "Injected terminal cancellation clears in-progress messaging and retains the receipt object."
+  ],
+  "incidental_findings": [
+    "Collapsed Readiness has a large gap between its disclosure and check actions.",
+    "Cancelled Results retains a verified-image heading even when no verified result is open."
+  ],
+  "disposition": "Route layout and hierarchy observations to the existing Generate UI consistency owner under UI-06; no overlapping edits.",
+  "limits": [
+    "Isolated offscreen components and disposable data only; no actual adapter submission/cancellation or installed executable.",
+    "Native UI, real generator behavior and human comprehension remain unverified."
+  ]
+}

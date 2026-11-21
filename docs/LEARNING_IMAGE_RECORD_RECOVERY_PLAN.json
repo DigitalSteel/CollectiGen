@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G79",
+  "parent": "LRN-01G",
+  "phase": "Bounded source child complete;actual recovery and full LRN acceptance open",
+  "source_base_commit": "88ced59571b795f84eb6a035d119742dba48667d",
+  "selection": {
+    "completed": "G78A/B source complete. Reuse prior guard/corpus/visual evidence;G78B resolved the independent picker finding. No repeated census or C3A investigation.",
+    "candidate": "ImageRecordRecoveryDialog is the next distinct retained editor role. Recovery decisions have immediate parent save/discard consequences;do not reuse staged-context wording.",
+    "ownership": "Exact class and immediate _recover_stale_record caller match HEAD AST. Own only this class in the dirty editor;all surrounding bytes and parent remain reference-only. Single coordinator,no delegation.",
+    "holds": "C3A,G16,G31,S,retained fixtures,Local Only,source composition/native/package/release holds unchanged. No probes,Root/Reader trials,actual resets or actual recovery execution."
+  },
+  "source_pins": {
+    "qt_app/image_data_editor.py": "fba1697cf2762c75d6f06787f5232fc2a54c34fb4098c2a39db54ef560caee95",
+    "core/image_record_recovery.py": "fa67b6581be791893d272f0942c4663ea5dad0ea554b84e2e4038177bdd1b1d6",
+    "resources/learning/bundled_topics.json": "1abba2b51066691ca9225d2d5b3d2093b2a944a1a6b702e5df169add6a8359e2"
+  },
+  "ast_pins": {
+    "ImageRecordRecoveryDialog": "884e6ba51439c6b476f5873b734eb4f091591b81381a18f9839f0c8d92af67ae",
+    "_recover_stale_record": "4b7f0882009df16b8f1d32ddf7fc7d646247a8341b1d65b978dea190cd16a78b"
+  },
+  "source_facts": {
+    "input": "Detached ImageRecordRecoveryPlan with base/current/local annotations,fingerprints,caption-change flag and exact conflict IDs. Frozen dataclass contains mutable dictionaries;object identity alone cannot prove unchanged decisions.",
+    "choices": "Every displayed overlap needs Keep Current or Use My Change;Apply disabled until complete. Nonoverlapping changes are combined by the existing service;no-conflict review can Apply directly.",
+    "apply": "APPLY is Accepted. Parent immediately calls ImageRecordRecoveryService.apply,adopts its returned saved record and marks persisted_changes;this is not a staged-only handoff or a second Save review.",
+    "bulk": "Use My Changes for All… asks a default-Cancel confirmation,chooses local for every displayed conflict and accepts. Parent then attempts the same saved-reconciliation path. Unrelated newest changes remain the service responsibility.",
+    "discard": "Reload and Discard My Changes returns DISCARD_LOCAL=2. Parent loads newest record and adopts it,discarding every staged editor change,not merely displayed conflicts. No Image Knowledge save is performed by that branch.",
+    "keep": "Keep Editing,Escape and Close return without saving or discarding staged editor edits. Parent explains that nothing was saved and permits a later explicit Save review.",
+    "service": "Existing apply requires all conflict choices,checks current sidecar fingerprint before merge and again around verified backup/write,retains failure/recovery authority. A pure child guard cannot detect actual disk changes or qualify rollback.",
+    "other_authorities": "Caption-change warning says Training TXT stays unchanged;Metadata and image pixels stay outside recovery. Existing service and parent own saved acknowledgement,history/backup,stale conflict and failed-write handling.",
+    "gap": "No exact guide/context/Help/F1 or independent-reading guard in this class. Existing generic recovery,Problems,editor and saved-history articles do not explain these current/local/bulk/reload decisions;history restoration explicitly concerns saved history rather than an unsaved editor draft."
+  },
+  "reuse": {
+    "stock": "ContextHelpButton,focused F1,offline Library/Find/Return/notes and close_learning_libraries. Retain original choices accessor and apply eligibility;local guard only,no shared framework,worker,writer or recovery orchestration.",
+    "evidence": "Original class/caller and core/image_record_recovery.py plan/apply source inspected. Existing test_history_editor.py exercises the parent with a substituted dialog;it is not proof of this child reading boundary.",
+    "unmet": "Exact stale Image Knowledge decision guidance;reading must settle before per-conflict choice,bulk confirmation or any terminal result. Separate from existing history recovery articles."
+  },
+  "child": {
+    "id": "LRN-01G79A",
+    "phase": "Bounded source Implement/Evaluate complete",
+    "scope": "Add exact stale-record recovery guide and pre-choice/confirmation/result reading guards in ImageRecordRecoveryDialog only.",
+    "owned": [
+      "qt_app/image_data_editor.py::ImageRecordRecoveryDialog only",
+      "qt_app/help_content.py",
+      "qt_app/learning_help_search.py",
+      "resources/learning/bundled_topics.json",
+      "tests/test_learning_image_record_recovery_ui.py",
+      "tests/test_learning_bundled_topics.py",
+      "docs/patches/LRN-01G79A-reviewed-identity.json",
+      "docs/LEARNING_IMAGE_RECORD_RECOVERY_PLAN.json",
+      "docs/ROADMAP.md",
+      "CHANGELOG.md",
+      "docs/UI_JOURNEYS.json",
+      "docs/LEARNING_COHORT_TEST_OWNERSHIP.md",
+      ".agents/skills/collectigen-navigate/references/knowledge.md"
+    ],
+    "exclusions": [
+      "Every other dirty editor class/import/method and parent caller",
+      "Core merge/fingerprint/backup/save/discard/recovery behavior",
+      "Actual ImageRecord construction,service.plan/apply or record/path reads",
+      "Actual image/Knowledge/Metadata/TXT/user data,reset/recovery,Root/Reader/probe/native/package/deployment/export/push/CI/release work"
+    ]
+  },
+  "acceptance": [
+    "Exact article distinguishes current newest saved value versus local staged value;unresolved/all-complete/no-overlap states;Apply and confirmed bulk trigger parent save attempts;Reload discards all staged editor work;Keep Editing preserves it. Explain unchanged TXT/Metadata/pixels and separate notes without promising successful backup/write/recovery.",
+    "Rollback any proposed row choice to the actual prior displayed unsaved choices before canonical reading settlement. Preserve all prior edits on refusal. Dirty/failed notes or pending Help search require explicit retry and never replay a refused result.",
+    "Guard bulk confirmation before opening and after returning. Cancel preserves every prior choice. Yes may set all displayed local choices and return exactly one valid APPLY only after reading/current-context revalidation;no per-row recursive dispatch or eligibility bypass.",
+    "Freeze original plan identity and deep plan values,conflict IDs/order/labels/current/local text,choice-widget identities/mappings,draft and enabled state across nested reading/confirmation. Changed/destroyed context must not emit stale APPLY or DISCARD_LOCAL. Do not inspect actual files or mistake deep plan equality for disk-freshness proof.",
+    "Apply still requires complete original choices. Keep Editing/Cancel after reading may safely dismiss a stale review;discard/save intentions require original current plan. Guard direct accept/reject/done,visible actions,Escape and window Close with one delivery and no automatic replay.",
+    "Construct only original child with synthetic plan/conflict values and nonexistent synthetic image path. Forbid universal editor/record construction and recovery service plan/apply by sentinels. Check row/bulk/result routes,confirmation cancel/late change,reentry/destruction,no-conflict/caption-change states,actual isolated notes and delayed memory Help search.",
+    "Review original synthetic child Help/F1/offline full article,Find/Return and overlapping/no-overlap/TXT/refusal states in both themes within1080p. Keep actual original editor entry,parent saved/discard/backup/rollback/native/package/accessibility/independent novice acceptance incomplete.",
+    "Extend95topics/rev77/88contexts once,retaining all95prior topic objects/88bindings and immutable fixtures/predecessors. Run only new child/affected corpus checks and any directly justified existing pure child case;do not run parent recovery/mutation tests automatically.",
+    "Retain whole source preimage and prove every byte outside this class plus parent AST unchanged. Preview exact owned-path checks,review candidate/diff/doc/map/journey evidence and make a narrow local source commit;no app-version or release qualification."
+  ],
+  "checks": {
+    "planning": "Read-only source/caller/AST and exact existing-topic comparison;documentation audit and diff integrity only. No application tests,captures or recovery services.",
+    "implementation": "Focused original child with synthetic plans/isolated Qt profile;actual notes/Help search. Core parent/service are forbidden execution boundaries,not assumed passing or replaced acceptance.",
+    "additional_gates": "Changed visible state=>UI-review/goal-led partial journey;new guide=>affected corpus identity/editorial checks;changed map=>map validator. Full saved/native/package evidence remains held,not a global stop to independent source work."
+  },
+  "product_fit": "Make the stale-save decision understandable before combining or discarding image facts;reuse existing recovery/backup authorities and preserve staged edits,raw evidence,privacy and deliberate user choice.",
+  "next": "Next dependency-safe LRN role/criterion;do not rerun unchanged G79A evidence.",
+  "evaluation": {
+    "distinct_passes": 298,
+    "new_cases": 89,
+    "corpus_cases": 209,
+    "current_captures": 38,
+    "evidence": "docs/patches/LRN-01G79A-evidence.json",
+    "limits": "Synthetic plan/child only;record/editor/service plan/apply forbidden by sentinels. Actual save/discard/backup/recovery/native/package/novice unqualified."
+  }
+}

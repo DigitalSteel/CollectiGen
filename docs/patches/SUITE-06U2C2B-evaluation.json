@@ -1,0 +1,63 @@
+{
+  "id": "SUITE-06U2C2B",
+  "phase": "Evaluate",
+  "status": "done_bounded_evaluation",
+  "public_commit": "34d5308cac5d50010338d5a4e0e0f90377076caa",
+  "source_pins_match": true,
+  "declared_review_pins_match": true,
+  "tracked_public_checkout_clean": true,
+  "reused_results": {
+    "final.xml": 98,
+    "host-drain.xml": 2,
+    "host-aligned.xml": 6
+  },
+  "total_distinct_cases": 106,
+  "new_application_tests": 0,
+  "evidence_pins": {
+    ".tmp/suite06u2c2a-20261027/final.xml": "bd90f549bc809687fce57c763cf1c6ae902c2c54d7f2d070f83dcbea10246e3b",
+    ".tmp/suite06u2c2a-20261027/host-drain.xml": "97fa69c39bef2886900926ef2db42ffca2663d36d3495da9326437f3d406eae1",
+    ".tmp/suite06u2c2a-20261027/host-aligned.xml": "1916d26797a571df4e80c00fc95ab19f6afad91ef80ee89b945c9e6396ff1adb",
+    "docs/patches/SUITE-06U2C2A-result.json": "c1457561a99b16fe60ca690694505951069a55acc2dc7389851c523c1e40646b",
+    "docs/patches/SUITE-06U2C2A-source-review.json": "868049fb9022bbe1baafccaa02fc85b72fe9ec4f90ffbc387bd755904d7860bd",
+    "docs/patches/SUITE-06D2D2C2-native.json": "6687b22d71478cd92c1b8e562d9b8fe50515167b2f22e3ba078b46a24e66211c",
+    "docs/READER_CONNECTED_ADMISSION_EVALUATION.md": "158ec31886e8113a7eeda6260c4f3687436da14be4345cb13d08e4cd35c91f14",
+    "docs/STANDALONE_ROLLBACK_PAIR_PLAN.md": "f340894feb3336bc4af33175c2eec5a8eb8fbc9ba8289cc4037a25bed3b27d61"
+  },
+  "app_update": {
+    "status": "up_to_date",
+    "version": "26.1021.31345",
+    "build": "21828"
+  },
+  "ownership": "Only this roadmap chat active; prior bounded workers completed. No messages, new workers or native processes launched.",
+  "decision": "No new missing transaction implementation demonstrated. Reuse original services. Current Reader entry has bounded source acceptance only; full connected/native/package workflow remains partial.",
+  "gaps": [
+    {
+      "owner": "SUITE-06D2D2C2",
+      "boundary": "Saved original native reopen, then failure/recovery and schema7 qualification",
+      "status": "open; existing owner, no duplicate child"
+    },
+    {
+      "owner": "SUITE-06D2B3I2C",
+      "boundary": "Connected original-host identity and current source/artifact/visible acceptance",
+      "status": "open; historical admission audit predates later children and cannot be treated as current all-pass or current all-blocked"
+    },
+    {
+      "owner": "SUITE-06D2D2",
+      "boundary": "Usable rollback pair or explicit safe refusal without data downgrade",
+      "status": "open; first enrollment/Close does not prove inverse or saved recovery"
+    },
+    {
+      "owner": "SUITE-06U2C2B",
+      "boundary": "Current source presentation versus older native archive evidence",
+      "status": "source-only; no artifact or novice acceptance transfer"
+    }
+  ],
+  "scope_correction": "D2D2 parent still says held before native despite its C2 first-loop result. Reconcile parent to partial native evidence while retaining all untested saved/recovery/schema7 criteria.",
+  "next": "SUITE-06D2D2C2: revalidate exact retired synthetic fixture identity/custody, then one original saved reopen. Do not substitute current source into archived binaries or start a new build/installer. If identities, custody, authority or synthetic profile admission differ, checkpoint exact blocker before launch.",
+  "limits": [
+    "Declared pins and retained XML checked; not a new full dependency inventory or application execution",
+    "No native fixture, live catalog, Local Only data or model data read",
+    "No new build, deployment, download, binary launch or public push",
+    "Mixed working UI manifest remains partial and unstaged; scoped receipt remains authoritative only for its stated level"
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "journey_id": "model-usage-confirmed-close",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/model_usage_dialog.py": "d7326ffa3f03529131add5425bca43815a877a0eeefd392e5ffe33c0f312bc5a",
+    "tests/test_learning_model_usage_close_ui.py": "07dd440494d95750c15d35ad247add2ad44625fefc736cd01914084084178a4f",
+    "core/model_usage.py": "ae60368ee310107a410783e00b33c45fe39760054d4b4e53be2c5024c4e2eea1",
+    "core/model_storage_policy.py": "771f27a72414e63be31824240fd54e3d5445acddafdecfa27ba061678077af9e",
+    "core/model_storage_recommendations.py": "a496edf059e07da53f8d406e7847c125c4cebdfd9c18e94d2b8f35ba86a09386",
+    "core/model_resource_registry.py": "c5de7023bb45aa9cee458d4cd914a07446f08415d6f94bdc335d85ff1f38f2a9",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "tests/test_model_usage_ui.py": "c75efaa34a5e3ee66cf03649b7772188bde4f37f97dab3a913d587859069a89b",
+    "tests/test_model_storage_recommendations.py": "7595779922f38ea03b55c59f50589e58cd090846a7209927a14e461b7ce76b87",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_help_search.py": "f691960032c5d68e6ea77f69f58312703a2e06fc0b8ce08967e711e81a74f81e",
+    "qt_app/model_workspace_dialog.py": "6388a272f8c27339b38b973f4c2befa4c1778dc44058b4e1d2debe48515e40e7",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    ".tmp/lrn-full/g62/capture-final.py": "227b7c90523a0ae8e648d45d93667f3dfae432c03aa7a836f79a4eac659d692a",
+    ".tmp/lrn-full/g62/test_prewrite_cancel.py": "a24e4fb896956f9ff5cfc2ac31ebfad46c227f120946be89d9c01a8676c30cd0"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "confirmed-write-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g62/visual02/captures/dark-usage-button-success/01_confirmed_write.png": "e1c0b447ad2791eeb975e7eaa5ebe83a70cd8c31764c7308989af0de70ddb790",
+        ".tmp/lrn-full/g62/visual02/captures/dark-usage-parent-failure/01_confirmed_write.png": "e1c0b447ad2791eeb975e7eaa5ebe83a70cd8c31764c7308989af0de70ddb790",
+        ".tmp/lrn-full/g62/visual02/captures/light-usage-button-success/01_confirmed_write.png": "933d79faf23f5866e7ba5f6f4679d81eab05c4f14bc7cb77dda1ada15f5f3439",
+        ".tmp/lrn-full/g62/visual02/captures/light-usage-parent-failure/01_confirmed_write.png": "933d79faf23f5866e7ba5f6f4679d81eab05c4f14bc7cb77dda1ada15f5f3439"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes",
+      "answers": {
+        "purpose": "Finish a confirmed preference change before closing this owner.",
+        "terms": "Successful callable acknowledgement is distinct from queued cancellation or a failed save;Close is not undo.",
+        "next_action": "Wait for the current confirmation to settle;review the current saved state after a cancelled or failed operation.",
+        "consequences": "Only injected memory writes executed here;no actual policy,tracking,reset,model file or measurement.",
+        "progress": "Saving reviewed model usage preference,monotonic Elapsed1s and active unknown-total indicator;Close requests a wait.",
+        "completion": "Success retains changed and exact notice before Close/parent continuation;failure and queued cancellation never claim success.",
+        "recovery": "No retry/replay. Read jobs retain existing cancel/drain. Two-file disposable source-copy recovery only.",
+        "primary_action": "Close remains available during the confirmed write and waits for its exact outcome.",
+        "action_placement": "Existing review and footer rails with stock WindowJobProgress;no new action home.",
+        "action_label_outcome": "Close and wait tooltip explain that closing does not undo the confirmation.",
+        "action_reason": "Reviewed confirmation is already admitted;owner completion must retain its acknowledged result.",
+        "secondary_distinction": "Review/discard/prepare stay disabled during saving;global cancellation before callable admission remains distinct.",
+        "keyboard_scaling": "Existing visible controls at Windows1920x1080logical,DPR2,SegoeUI10,both themes;general keyboard/font/accessibility acceptance remains open.",
+        "visual_clutter": "Stock progress reused. Existing disabled checkbox contrast,neutral action rails and no-op review clarity retained under G62A/UI-06."
+      },
+      "first_run_semantics": "Real named widget with canonical synthetic descriptors;injected memory-only writer. Direct selection prepares component state;not actual Models parent or persisted preference acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual parent,storage readback,native/package/private recovery and independent novice/layout acceptance remain open."
+      ]
+    },
+    {
+      "name": "close-wait-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g62/visual02/captures/dark-usage-button-success/02_waiting_for_exact_result.png": "7bd86d0974c68e3904cac6d01d37ae023e9c13422e814b7918d1a76ee4312a97",
+        ".tmp/lrn-full/g62/visual02/captures/dark-usage-parent-failure/02_waiting_for_exact_result.png": "af1054ff1fd279e981c1e33f8d8017425a56e0a7c4e88f9b9c82b537ad880b79",
+        ".tmp/lrn-full/g62/visual02/captures/light-usage-button-success/02_waiting_for_exact_result.png": "0eccbd6529eae0c706d75e2e0e319050683c0bd30c59f7822659bf76350983cf",
+        ".tmp/lrn-full/g62/visual02/captures/light-usage-parent-failure/02_waiting_for_exact_result.png": "c80226001abee97e568b8aa0fcc55d70139492b465bac4ef4456f12c7e58d07b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes",
+      "answers": {
+        "purpose": "Finish a confirmed preference change before closing this owner.",
+        "terms": "Successful callable acknowledgement is distinct from queued cancellation or a failed save;Close is not undo.",
+        "next_action": "Wait for the current confirmation to settle;review the current saved state after a cancelled or failed operation.",
+        "consequences": "Only injected memory writes executed here;no actual policy,tracking,reset,model file or measurement.",
+        "progress": "Saving reviewed model usage preference,monotonic Elapsed1s and active unknown-total indicator;Close requests a wait.",
+        "completion": "Success retains changed and exact notice before Close/parent continuation;failure and queued cancellation never claim success.",
+        "recovery": "No retry/replay. Read jobs retain existing cancel/drain. Two-file disposable source-copy recovery only.",
+        "primary_action": "Close remains available during the confirmed write and waits for its exact outcome.",
+        "action_placement": "Existing review and footer rails with stock WindowJobProgress;no new action home.",
+        "action_label_outcome": "Close and wait tooltip explain that closing does not undo the confirmation.",
+        "action_reason": "Reviewed confirmation is already admitted;owner completion must retain its acknowledged result.",
+        "secondary_distinction": "Review/discard/prepare stay disabled during saving;global cancellation before callable admission remains distinct.",
+        "keyboard_scaling": "Existing visible controls at Windows1920x1080logical,DPR2,SegoeUI10,both themes;general keyboard/font/accessibility acceptance remains open.",
+        "visual_clutter": "Stock progress reused. Existing disabled checkbox contrast,neutral action rails and no-op review clarity retained under G62A/UI-06."
+      },
+      "first_run_semantics": "Real named widget with canonical synthetic descriptors;injected memory-only writer. Direct selection prepares component state;not actual Models parent or persisted preference acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual parent,storage readback,native/package/private recovery and independent novice/layout acceptance remain open."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "close-wait-both-themes",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Existing stock phase and active unknown-total progress;Close wait remains responsive.",
+      "phase_scope_before_wait": "Saving reviewed model usage preference",
+      "elapsed_evidence": "1100ms controlled hold and Elapsed1s assertion in both theme capture cases.",
+      "activity_evidence": "Stock activity visible and active,timer active;no invented total.",
+      "responsiveness": "tests/test_learning_model_usage_close_ui.py::test_acknowledged_preference_outcome_survives_close",
+      "cancellation": ".tmp/lrn-full/g62/test_prewrite_cancel.py::test_cancel_queued_confirmed_preference_has_no_acknowledgement",
+      "failure_retry": "tests/test_learning_model_usage_close_ui.py::test_acknowledged_preference_outcome_survives_close",
+      "completion": "tests/test_learning_model_usage_close_ui.py::test_acknowledged_preference_outcome_survives_close"
+    }
+  ],
+  "untested_states": [
+    "Actual Models parent/original application entry and persisted preference readback",
+    "Actual tracking/reset/storage/model execution;native/package/private and data/global recovery",
+    "Independent novice/editorial,font/accessibility and existing disabled-control contrast/action hierarchy"
+  ],
+  "retained_files": {
+    ".tmp/lrn-full/g62/frozen.json": "805dda81a94289d5f3c72096b1e969b10b7dd79d92fd3e351fb1dca3cbf2b58d",
+    ".tmp/lrn-full/g62/source-proof.json": "b0eadd642a2f99260952330022491913372a9bf6a4f1171b3e05db021ade375d",
+    ".tmp/lrn-full/g62/admission.xml": "65d253ed474c92d05f6b95948dbc5f68e9a55efbdec00b44378c1a49fbce795d",
+    ".tmp/lrn-full/g62/admission.log": "bcc80e004b57c9fa52b0fd93650f097107102a08e2f25f92fe60f96947d57ece",
+    ".tmp/lrn-full/g62/focused-01.xml": "19079172fe1051f8d37926ade2f5bb0ee71245451eb2371de6b4a74b72b896b6",
+    ".tmp/lrn-full/g62/focused-03.xml": "0cf8b46fcde69f30c8f7066b2d2cd5cc1a31495447db8e26809c09e3a9cdf27e",
+    ".tmp/lrn-full/g62/prewrite-01.xml": "509f495cb7357959b53bf1e5dc17508f1d67145c818ffce37d13aa6c31a2044b",
+    ".tmp/lrn-full/g62/recovery.json": "ff6f2e2aced9dbcb7e9d5a891ea672491685980ab99a65145c190ebc671bea4b",
+    ".tmp/lrn-full/g62/visual02/RESULT.json": "624fda346c8b617d87752e5067b11ebff5b46e0d229a26e8decdf003432239a0",
+    ".tmp/lrn-full/g62/visual-review.json": "cec56e67d20b8b7b03cd238113cefea479f0ab537db5ef983f32267f3d73ebed"
+  },
+  "unique_focused_cases": 13,
+  "incidental_findings": [
+    {
+      "owner": "LRN-01G62A/UI-06",
+      "severity": "existing clarity/layout limitation",
+      "screen": "Model Usage review and busy light-theme companion checkbox",
+      "evidence": "Final8captures reviewed. Disabled checkbox low contrast and existing neutral action rail;earlier no-op intent exposed unchanged review clarity.",
+      "disposition": "Retain for next contextual-reading/clarity review;no shared theme rewrite or actual preference operation. Full novice/layout acceptance incomplete."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g62/execution.json": "4291594d0c9e9308d3be1017198c6b20a480c4f4644d0da57d03f613ea800972"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source reviewer",
+    "finding": "Bounded A1 source result-loss fix:13unique post-change checks,4Windows cases/8reviewed captures,two-file source-copy recovery. No actual preference or reset;full LRN and original-entry/native/package/private/novice/data recovery incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/g62/visual02/RESULT.json": "624fda346c8b617d87752e5067b11ebff5b46e0d229a26e8decdf003432239a0",
+      ".tmp/lrn-full/g62/visual-review.json": "cec56e67d20b8b7b03cd238113cefea479f0ab537db5ef983f32267f3d73ebed"
+    },
+    "reviewed_pins_sha256": "04ed45edecb9b0c667256de7eb1e2d438fa44b3b3048fc8b7a8583f37060eeac"
+  }
+}

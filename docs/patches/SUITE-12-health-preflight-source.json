@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "id": "SUITE-12D13B",
+  "bug": "BUG-356",
+  "source": "46e7352bcf98aca1d5cacbbaf687f147119e8c40",
+  "source_pushed": true,
+  "checks": {
+    "passed": 68,
+    "failed": 0,
+    "junit": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-image-exit-20261117\\HEALTH_PREFLIGHT_CHECKS.xml",
+      "sha256": "4833ff712f435c5cba2c019c9ebf5c31f4832aaedf0fdc39b4ae7d17e209cb4f"
+    }
+  },
+  "discriminator": {
+    "candidate_sha256": "bcfb817f46ebd82dd38dbe2068d617ecd0f235add48b581a8ba0a46fe7e40c5b",
+    "capture": {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-image-exit-20261117\\native-health\\uia-022.png",
+      "sha256": "b84bd8079014c6013a6d23e872f9fb184c8a0b7480a9743a7ebf7cee1c8e4eeb"
+    },
+    "diagnostic": "original_component_scope_required",
+    "phase": "activated",
+    "original_actor_diagnostic_absent": true,
+    "settlement": {
+      "files_verified": 2356,
+      "unchanged": true,
+      "root_exit_code": 0,
+      "active_desktop_unchanged": true,
+      "thread_desktop_restored": true,
+      "desktop_handle_closed": true,
+      "health_accepted": false
+    }
+  },
+  "correction": "Original kernel health preflight passes authenticated roots/owner directly. Reuse exact signed reconstruction for that observation; signed publication still requires original service scope, with checks before/after. Original mutation lock/stale/native-health gates unchanged.",
+  "check_selection": "Coarse planner maps52 modules and one unknown manifest; bounded direct signed workflow installation/recovery and actual Qt future-completion modules selected. Existing owner/native framing evidence reused; no Reader native or unrelated suite run.",
+  "module_rebuilds": false,
+  "new_native_health_accepted": false,
+  "published": false,
+  "delivered": false,
+  "next": "Exact workflow-health-preflight-20261117 stock Manager/Root build, serial original signed install and each module Open/Close/status; then UI/public delivery gates.",
+  "remote": {
+    "sha": "46e7352bcf98aca1d5cacbbaf687f147119e8c40",
+    "parent": "570ed7e62c867c27a9dcc24a18062a45766d3fcc",
+    "files": [
+      {
+        "path": "core/workflow_installation.py",
+        "git_blob": "b506d4abd976886cd0de113af1e31ac4d1be6ecf"
+      },
+      {
+        "path": "suite_core/manager/encyclopedia_acquisition_ui.py",
+        "git_blob": "2c1a5adc5350fcbd41de2b0b47500f8741d301c3"
+      },
+      {
+        "path": "tests/test_workflow_install_confirmation.py",
+        "git_blob": "87bd02b96701bc5a8c0c12b2f52b640757dd1e8c"
+      },
+      {
+        "path": "tests/test_workflow_installation.py",
+        "git_blob": "d3cdedaae99763005334a6edff928f57b7ea668e"
+      },
+      {
+        "path": "tools/manager_build/source-manifest.json",
+        "git_blob": "fbba91b206f76ce6163b88ddfe0260260e35f346"
+      }
+    ],
+    "anonymous_git_blob_readback": true,
+    "check_runs": 0,
+    "workflow_runs": 0,
+    "ci_interpretation": "Absence of configured CI is not a passing CI claim."
+  }
+}

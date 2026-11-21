@@ -1,0 +1,55 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -24,6 +24,7 @@
+         self._checking_dataset = False
+         self._checking_handoff = False
+         self._handoff_fingerprint = None
++        self._krea_package = False
+         self._preview_jobs = preview_jobs
+         self._registry_path = registry_path
+         self._adapter_preview = None
+@@ -146,6 +147,12 @@
+             return
+         self._handoff_folder = verification.destination
+         self._handoff_fingerprint = verification.package_fingerprint
++        self._krea_package = (configuration.target_model_family.casefold() in {"krea 2", "krea2"}
++                              and configuration.output_kind == "lora")
++        if self._krea_package:
++            self.folder_button.setToolTip(
++                "Inspect the verified package files. The Krea 2 trainer cannot use this folder directly."
++            )
+         self.folder_button.show()
+         identity = f"Package fingerprint: {verification.package_fingerprint}"
+         binding = verification.manifest.get("collection_version")
+@@ -153,16 +160,14 @@
+             identity += (f"\nCollection version: {binding['version_id']}"
+                          f"\nCandidate plan: {binding['candidate_plan_fingerprint']}")
+         if report is None:
+-            krea_review_held = (configuration.target_model_family.casefold() in {"krea 2", "krea2"}
+-                                and configuration.output_kind == "lora")
+             self.status.setText(
+                 "Package verified for manual handoff. Krea 2 compatibility review needs an admitted model registry."
+-                if krea_review_held else "Package verified for manual handoff. Trainer readiness is unverified."
++                if self._krea_package else "Package verified for manual handoff. Trainer readiness is unverified."
+             )
+             self.tabs.setTabText(2, "Dataset")
+             self.sections[2].setAccessibleName("Training dataset")
+             self.sections[0].setPlainText(identity + (
+-                "\n\nRegistered base and trainer readiness are unverified." if krea_review_held else ""))
++                "\n\nRegistered base and trainer readiness are unverified." if self._krea_package else ""))
+             if (self._registry_path is not None and self._preview_jobs is not None
+                     and configuration.target_model_family.casefold() == "sdxl"
+                     and configuration.output_kind == "lora"):
+@@ -289,7 +294,11 @@
+         for button in (self.folder_button, self.adapter_button, self.dataset_button):
+             button.setEnabled(True)
+         if QDesktopServices.openUrl(QUrl.fromLocalFile(str(self._handoff_folder))):
+-            self.status.setText("Package folder opened for manual handoff. Trainer readiness is unverified.")
++            self.status.setText(
++                "Package folder opened for inspection. The Krea 2 trainer cannot use this folder directly."
++                if self._krea_package else
++                "Package folder opened for manual handoff. Trainer readiness is unverified."
++            )
+         else:
+             self.status.setText("Package folder could not be opened. Return to Applications and select a current package.")
+ 

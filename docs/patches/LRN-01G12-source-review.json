@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "core/dependencies.py": "ebf3fbfdc1c92842225bee4a85f708286162a92e8bbeafd315865e918bdacd6e",
+    "core/learning_help_catalog.py": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "core/learning_topic_search.py": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+    "core/model_storage_policy.py": "771f27a72414e63be31824240fd54e3d5445acddafdecfa27ba061678077af9e",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dependency_dialog.py": "089a8b7be36b281a094ce7f4c8f857b112f861c73e86ee407ffdff0c3ad9931d",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/folder_locations.py": "e34fd6342de61e516e3e00a17b3443dc0d33c466d6f24bc105e0c42a4ded6473",
+    "qt_app/generation_regions_dialog.py": "0bea36b8bba13e0f2b9c393284300ef404b5d5f055c807a13d3bc5b85ec64eea",
+    "qt_app/help_content.py": "201619ad0376c7a11cc25577c3e9412daf497ca91a8af847d123a228d38846b3",
+    "qt_app/image_data_editor.py": "a8c7bd89d633398fb141337fe4ecae3aaea890080cad9a78501df39b0c44173d",
+    "qt_app/learning_help_search.py": "a31fd80c643d64228bf96f410cc7019549175776663281c27ae3afcb40b4995d",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/library_move_dialog.py": "ba14cdfd13e81dd8ce52ee5cd0d7c9d993e82d602d1eb5da6c9d12208164b5f3",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "qt_app/media_library_dialog.py": "6b55a85993fb3995b3b82017af4800f72322836d4dc34d599f7386df03728962",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/model_resource_dialog.py": "63d1606fede3cddb75749b1dd686307da21bbf0ae1b59e26e7bde77e8a53e197",
+    "qt_app/model_storage_policy_editor.py": "c73cb18f1f1f1f4a123a8eb420463011a3692f361ac7c3640f77a4e6a006ea3f",
+    "qt_app/model_workspace_dialog.py": "6388a272f8c27339b38b973f4c2befa4c1778dc44058b4e1d2debe48515e40e7",
+    "qt_app/problems_dialog.py": "3618250cdaed9b02ddc4e05e136600a897975a0398cf01d6302ea0ec264aaa2b",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "qt_app/video_ingest_dialog.py": "571bf443227a0da29baf17eb7b56f0e3c40f91f0fb3d122fca7af92a965939c9",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305",
+    "resources/learning/bundled_topics.json": "d8249ef04ef78fa4d602cf39ed0ca26ee09a5925c7b84f78fc0fa2d2668ca290",
+    "suite_core/knowledge/pack_container.py": "45e58cdaf5bc38e24d78a818f48fc4c9490424934feb7f62202565423c5130a6",
+    "tests/test_bug_reporting.py": "f619349612e8b91d4da9a64fbfa600cdda2b3c7c14563c54ac538a1422299904",
+    "tests/test_context_help_navigation.py": "a9f13f49e0d7ac9a76f038a4ddbf5982adb9061608b069a4fd7dccbcecc35c4e",
+    "tests/test_learning_bundled_topics.py": "da63333a58a69911af6bd6c4b70f664237b7fe14881a22418bd50afe18245d88",
+    "tests/test_learning_components_context_ui.py": "175d3d118637837beec72f65d934b4b80f40002cd498a437137c10ac8ca29318",
+    "tests/test_learning_dialog_owner_ui.py": "67cc6d3d9b89c66b5723f6057d5bc8373be20eea05f0ae02562e62436681c22d",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_guide_completion_ui.py": "409b413864797664877ee8569bdf2d73e4430388f1ae9a5cfe2b220a2e2995a2",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "tests/test_learning_help_entry_ui.py": "f4f98e5c088d6ca78672941bf47135d5acbc0e4ac9132d387552da957a64dba6",
+    "tests/test_learning_help_progress_ui.py": "c5c629bedfe1094964906bc2082721abadccfec6b446057e9eb85c3c1ec09d78",
+    "tests/test_learning_help_search_ui.py": "5b3748d6cf72bc229797da60628f5e547e547b1e0cd90232867110bfba2249ae",
+    "tests/test_learning_inline_context_ui.py": "b125957d05f237fe185593c28c186d6f30df4bef37bb63bf854126cef58d3843",
+    "tests/test_learning_library.py": "3cf7f5e2df1a8de344667d9e61dd620471eb05d000d6f14cdc254386204d435d",
+    "tests/test_learning_library_dialog_ui.py": "6f537ce87a6fda95d5ba5a8eb2ed4e2155b2888a64e90e5d82114855199ccfef",
+    "tests/test_learning_library_entry_ui.py": "999fcc695877b4f4fb53d6d4d072480802b821c7a1adaf1d5cd899f40eeb9af1",
+    "tests/test_learning_notice_ui.py": "02aabf2d0f3a12c9e919387960bd19f95c6db6768720997d662ee1dce9aac6f8",
+    "tests/test_learning_owner_search_ui.py": "6a8c8f426a6f6859455dd4fee6d8856511d704784050b5a9c662f89a4508b8c4",
+    "tests/test_learning_page_context_ui.py": "7e9a0a4370bcfd07040ce4fae96cc686ff9fb1639397e9d8ae1a4e29dbbf93bf",
+    "tests/test_learning_plain_owner_ui.py": "40ae02cfa06edaa2c3caa29ccb6c62f3cfc44688b63ee30bef061596ce32f18a",
+    "tests/test_learning_problems_context_ui.py": "5496fd73c692dcb4d7982b2141a0fd4073c57207c9fdf74a06410a05c0e7e0f8",
+    "tests/test_learning_storage_context_ui.py": "98e762a6b031f5f99adc40d4376647ba36332cc03d85a2b2f38177ba7df514ca",
+    "tests/test_learning_topic_search.py": "a55a3b33ecc4a6cff21df2947b9f9e189dc5e200772112be95cfeba7818b3f0d",
+    "tests/test_model_storage_policy_editor.py": "b036713188de968dfa2ef3e071658cbc82f0e77f8341105716799e78bb403965",
+    "tests/test_status_footer.py": "588bee22a4c0a280e9a4ae96094b60700dc686bcaf61f7ee21351baa48fa561b",
+    "tests/test_status_notifications.py": "b606f312db9a2bb1d3c6155c0cbb2d0c07ea301a5077bcfefa50773dc4d3ff35"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G12-integration.patch": "b0eacbdad9140531582c68f006b508d34a17e4a196d3be103968ce2e70672181",
+    ".tmp/lrn-full/owner-search-g12/source-recovery.json": "203df0748a4d52859d0cb4e1a438249d7d1891fe5d6f773c4e838781291a8790",
+    ".tmp/lrn-full/owner-search-g12/map-proof.json": "96ee447ad2917f0dfb454d7842251cff76420b1cd824fe8a4fa610b32e7ea323",
+    ".tmp/lrn-full/owner-search-g12/geometry-summary.json": "173f4981f87d8aaf5738a98c8238b1e0337f8b8c695debbab2c5fa456973f4fa",
+    ".tmp/lrn-full/owner-search-g12/baseline-01.xml": "bd0a0df088770a8241b6b162a77f9409ba55c3d7cc11924517cf2114ba7aee25",
+    ".tmp/lrn-full/owner-search-g12/qualified-02.xml": "83c2dd65aceaa115c52790dc72065b65306f117a0c0adc992cb0546e2195b602",
+    ".tmp/lrn-full/owner-search-g12/input-proof.json": "0ce15d62988f7e736d4b6f5bc7e386ec69f7ecc690ff499d5d744c4292a97e05",
+    ".tmp/lrn-full/owner-search-g12/plan.json": "11b306d7718eeb5400f197677e98f7a6f306856d6bfa183a35e8d3cd34c15a09",
+    ".tmp/lrn-full/owner-search-g12/learning_help_search.py.before": "db959b4354d9d90a4cecaa6a05ea5b862d9e17230674a0e6ec7a55efa687a8ac",
+    ".tmp/lrn-full/owner-search-g12/dialog_lifetime.py.before": "84af350357f209d292e8ebf9438b41f06cc72bd7cacd4c1aa7bef2d9541f225d",
+    ".tmp/lrn-full/owner-search-g12/candidate/qt_app/learning_help_search.py": "a31fd80c643d64228bf96f410cc7019549175776663281c27ae3afcb40b4995d",
+    ".tmp/lrn-full/owner-search-g12/candidate/qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    ".tmp/lrn-full/context-inventory/explicit-producers.json": "2bf7d355a65b6842ce8c24a93199c7733f2d07f9b5af49a265aeead2d503e229",
+    ".tmp/lrn-full/context-inventory/dialog-producers.json": "b76f0658122e2dc5e4069ad50d7050fe8396f550de52396c88fa50a867accc6e",
+    ".tmp/lrn-full/context-inventory/resolution-proof.json": "8130b639f002be848f34943f545bdef31cdb71e3790c6355d53fd725ff48406c",
+    ".tmp/lrn-full/owner-search-g12/captures-04/dark-owner-accept/geometry.jsonl": "96a1362498faff212a82a3b2cad213fa4b24f938b000ddb1832701e3d04352ff",
+    ".tmp/lrn-full/owner-search-g12/captures-04/dark-owner-window-close/geometry.jsonl": "8b8959988bab8ea489fc0f53d163021c42802b32d99901b7df66e8e6cfe4bebb",
+    ".tmp/lrn-full/owner-search-g12/captures-04/light-owner-accept/geometry.jsonl": "24dc1f1d6247892adb074efdba9c15f42a181e4826c62545d153e69060fa5e43",
+    ".tmp/lrn-full/owner-search-g12/captures-04/light-owner-window-close/geometry.jsonl": "32061b52c17dc1c0fbfe0d0e1d9525ca5e22c4c86ad729fa9f42dbefa3029752"
+  },
+  "states": [
+    {
+      "name": "dark-owner-accept",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-search-g12/captures-04/dark-owner-accept/01_legacy_search_pending.png": "76e7f79225e36cf7f6eab90e2fb9882c3cbcd2e8492dec49661fe15c06e6b642",
+        ".tmp/lrn-full/owner-search-g12/captures-04/dark-owner-accept/02_owner_waits_for_physical_return.png": "2125cd838180dccb93056e00d5a0148c5d76907261595134539a3a1f9277ef5a",
+        ".tmp/lrn-full/owner-search-g12/captures-04/dark-owner-accept/03_owner_retained_after_drain.png": "87e8f9ea5603502cdd24a225719622b7d9cffc1a21d2ce9476e4dc72572339d1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; generic owner720x420 and real shared search880x650 within1080p. Native Root/layout not executed.",
+      "answers": {
+        "purpose": "Search original local Help while retaining the originating owner until physical search return.",
+        "terms": "Query and All local guides identify read-only search scope; work total remains unknown.",
+        "next_action": "Request owner completion; wait for the visible search Closing phase, then deliberately retry after physical return.",
+        "consequences": "Search is read-only. An owner result is withheld, with no automatic replay, and the original draft remains unchanged.",
+        "progress": "Captured pending/draining scope, Elapsed0s and stock indeterminate activity remain visible. Current G6/progress checks establish timer advancement, failure and retry.",
+        "completion": "Physical return closes the search; the originating owner remains until explicit retry emits exactly its original result.",
+        "recovery": "Repeated completion attempts still refuse while work is active; hidden search is protected, and idle/no-child paths keep their ordinary result.",
+        "primary_action": "The originating action keeps its authority; search Close requests cooperative cancellation only.",
+        "action_placement": "Existing shared Help/Search controls and activity remain in their mature positions. No new control is added.",
+        "action_label_outcome": "Closing after the search stops describes the wait; explicit owner retry retains the original result.",
+        "action_reason": "Cancellation request does not mean the physical task has returned, so owner completion must wait.",
+        "secondary_distinction": "No added panel/banner or competing primary action; stock progress and closing feedback explain the retained state.",
+        "keyboard_scaling": "Actual owner Escape and supported Qt result routes pass with normal logical font. Native font/assistive/scale acceptance stays open.",
+        "visual_clutter": "Unchanged search hierarchy keeps query, scope, phase/activity, results and Close readable in both themes."
+      },
+      "first_run_semantics": "Actual Help/Search controls start synthetic held work; repeated owner completion waits without draft loss or result replay. Physical return precedes deliberate retry.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-owner-window-close",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-search-g12/captures-04/dark-owner-window-close/01_legacy_search_pending.png": "5e0285f964a2b4e67507ce0ca39b6be72fa66c3f0e2a74d08ef52339c2b9d6b5",
+        ".tmp/lrn-full/owner-search-g12/captures-04/dark-owner-window-close/02_owner_waits_for_physical_return.png": "2125cd838180dccb93056e00d5a0148c5d76907261595134539a3a1f9277ef5a",
+        ".tmp/lrn-full/owner-search-g12/captures-04/dark-owner-window-close/03_owner_retained_after_drain.png": "9786abfaeeb413b31f6b28448421092418c3c9fd8fe6487edb2569e43d650ff9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; generic owner720x420 and real shared search880x650 within1080p. Native Root/layout not executed.",
+      "answers": {
+        "purpose": "Search original local Help while retaining the originating owner until physical search return.",
+        "terms": "Query and All local guides identify read-only search scope; work total remains unknown.",
+        "next_action": "Request owner completion; wait for the visible search Closing phase, then deliberately retry after physical return.",
+        "consequences": "Search is read-only. An owner result is withheld, with no automatic replay, and the original draft remains unchanged.",
+        "progress": "Captured pending/draining scope, Elapsed0s and stock indeterminate activity remain visible. Current G6/progress checks establish timer advancement, failure and retry.",
+        "completion": "Physical return closes the search; the originating owner remains until explicit retry emits exactly its original result.",
+        "recovery": "Repeated completion attempts still refuse while work is active; hidden search is protected, and idle/no-child paths keep their ordinary result.",
+        "primary_action": "The originating action keeps its authority; search Close requests cooperative cancellation only.",
+        "action_placement": "Existing shared Help/Search controls and activity remain in their mature positions. No new control is added.",
+        "action_label_outcome": "Closing after the search stops describes the wait; explicit owner retry retains the original result.",
+        "action_reason": "Cancellation request does not mean the physical task has returned, so owner completion must wait.",
+        "secondary_distinction": "No added panel/banner or competing primary action; stock progress and closing feedback explain the retained state.",
+        "keyboard_scaling": "Actual owner Escape and supported Qt result routes pass with normal logical font. Native font/assistive/scale acceptance stays open.",
+        "visual_clutter": "Unchanged search hierarchy keeps query, scope, phase/activity, results and Close readable in both themes."
+      },
+      "first_run_semantics": "Actual Help/Search controls start synthetic held work; repeated owner completion waits without draft loss or result replay. Physical return precedes deliberate retry.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-owner-accept",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-search-g12/captures-04/light-owner-accept/01_legacy_search_pending.png": "fbd416501dd5846cff72a9d01f5d2f66ad340fd32cf745a634cef97c2ab68d8c",
+        ".tmp/lrn-full/owner-search-g12/captures-04/light-owner-accept/02_owner_waits_for_physical_return.png": "09d05cc2fb60d25a7951fde070ebd9a2765a56e643db199c6d564398515b139b",
+        ".tmp/lrn-full/owner-search-g12/captures-04/light-owner-accept/03_owner_retained_after_drain.png": "03c29fe2fd6fc78ee49eb496471681c56150d392ba44604e7e184badf1fedda9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; generic owner720x420 and real shared search880x650 within1080p. Native Root/layout not executed.",
+      "answers": {
+        "purpose": "Search original local Help while retaining the originating owner until physical search return.",
+        "terms": "Query and All local guides identify read-only search scope; work total remains unknown.",
+        "next_action": "Request owner completion; wait for the visible search Closing phase, then deliberately retry after physical return.",
+        "consequences": "Search is read-only. An owner result is withheld, with no automatic replay, and the original draft remains unchanged.",
+        "progress": "Captured pending/draining scope, Elapsed0s and stock indeterminate activity remain visible. Current G6/progress checks establish timer advancement, failure and retry.",
+        "completion": "Physical return closes the search; the originating owner remains until explicit retry emits exactly its original result.",
+        "recovery": "Repeated completion attempts still refuse while work is active; hidden search is protected, and idle/no-child paths keep their ordinary result.",
+        "primary_action": "The originating action keeps its authority; search Close requests cooperative cancellation only.",
+        "action_placement": "Existing shared Help/Search controls and activity remain in their mature positions. No new control is added.",
+        "action_label_outcome": "Closing after the search stops describes the wait; explicit owner retry retains the original result.",
+        "action_reason": "Cancellation request does not mean the physical task has returned, so owner completion must wait.",
+        "secondary_distinction": "No added panel/banner or competing primary action; stock progress and closing feedback explain the retained state.",
+        "keyboard_scaling": "Actual owner Escape and supported Qt result routes pass with normal logical font. Native font/assistive/scale acceptance stays open.",
+        "visual_clutter": "Unchanged search hierarchy keeps query, scope, phase/activity, results and Close readable in both themes."
+      },
+      "first_run_semantics": "Actual Help/Search controls start synthetic held work; repeated owner completion waits without draft loss or result replay. Physical return precedes deliberate retry.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-owner-window-close",
+      "capture_pins": {
+        ".tmp/lrn-full/owner-search-g12/captures-04/light-owner-window-close/01_legacy_search_pending.png": "fbd416501dd5846cff72a9d01f5d2f66ad340fd32cf745a634cef97c2ab68d8c",
+        ".tmp/lrn-full/owner-search-g12/captures-04/light-owner-window-close/02_owner_waits_for_physical_return.png": "09d05cc2fb60d25a7951fde070ebd9a2765a56e643db199c6d564398515b139b",
+        ".tmp/lrn-full/owner-search-g12/captures-04/light-owner-window-close/03_owner_retained_after_drain.png": "441e105544dcc228c5d15dbfaabf58196d14acb986c0dd23e2f7d268db8df7df"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; generic owner720x420 and real shared search880x650 within1080p. Native Root/layout not executed.",
+      "answers": {
+        "purpose": "Search original local Help while retaining the originating owner until physical search return.",
+        "terms": "Query and All local guides identify read-only search scope; work total remains unknown.",
+        "next_action": "Request owner completion; wait for the visible search Closing phase, then deliberately retry after physical return.",
+        "consequences": "Search is read-only. An owner result is withheld, with no automatic replay, and the original draft remains unchanged.",
+        "progress": "Captured pending/draining scope, Elapsed0s and stock indeterminate activity remain visible. Current G6/progress checks establish timer advancement, failure and retry.",
+        "completion": "Physical return closes the search; the originating owner remains until explicit retry emits exactly its original result.",
+        "recovery": "Repeated completion attempts still refuse while work is active; hidden search is protected, and idle/no-child paths keep their ordinary result.",
+        "primary_action": "The originating action keeps its authority; search Close requests cooperative cancellation only.",
+        "action_placement": "Existing shared Help/Search controls and activity remain in their mature positions. No new control is added.",
+        "action_label_outcome": "Closing after the search stops describes the wait; explicit owner retry retains the original result.",
+        "action_reason": "Cancellation request does not mean the physical task has returned, so owner completion must wait.",
+        "secondary_distinction": "No added panel/banner or competing primary action; stock progress and closing feedback explain the retained state.",
+        "keyboard_scaling": "Actual owner Escape and supported Qt result routes pass with normal logical font. Native font/assistive/scale acceptance stays open.",
+        "visual_clutter": "Unchanged search hierarchy keeps query, scope, phase/activity, results and Close readable in both themes."
+      },
+      "first_run_semantics": "Actual Help/Search controls start synthetic held work; repeated owner completion waits without draft loss or result replay. Physical return precedes deliberate retry.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-owner-accept",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "01 pending and02 owner-wait captures retain read-only query, scope, Closing phase and unknown total.",
+      "phase_scope_before_wait": "Searching local Help and All local guides are set by the unchanged stock search controller before the held call.",
+      "elapsed_evidence": "New captures show Elapsed0s; current G6 held-search and named progress checks verify timer advancement beyond0 and failure/retry.",
+      "activity_evidence": "Existing stock indeterminate activity is visible in both phases; no timer/bar/motion implementation changed. Native visual/motion qualification remains open.",
+      "responsiveness": "tests/test_learning_owner_search_ui.py::test_owner_waits_for_real_legacy_search_return_without_library",
+      "cancellation": "tests/test_learning_owner_search_ui.py::test_owner_waits_for_real_legacy_search_return_without_library",
+      "failure_retry": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "completion": "tests/test_learning_owner_search_ui.py::test_owner_waits_for_real_legacy_search_return_without_library"
+    },
+    {
+      "name": "dark-owner-window-close",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "01 pending and02 owner-wait captures retain read-only query, scope, Closing phase and unknown total.",
+      "phase_scope_before_wait": "Searching local Help and All local guides are set by the unchanged stock search controller before the held call.",
+      "elapsed_evidence": "New captures show Elapsed0s; current G6 held-search and named progress checks verify timer advancement beyond0 and failure/retry.",
+      "activity_evidence": "Existing stock indeterminate activity is visible in both phases; no timer/bar/motion implementation changed. Native visual/motion qualification remains open.",
+      "responsiveness": "tests/test_learning_owner_search_ui.py::test_owner_waits_for_real_legacy_search_return_without_library",
+      "cancellation": "tests/test_learning_owner_search_ui.py::test_owner_waits_for_real_legacy_search_return_without_library",
+      "failure_retry": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "completion": "tests/test_learning_owner_search_ui.py::test_owner_waits_for_real_legacy_search_return_without_library"
+    },
+    {
+      "name": "light-owner-accept",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "01 pending and02 owner-wait captures retain read-only query, scope, Closing phase and unknown total.",
+      "phase_scope_before_wait": "Searching local Help and All local guides are set by the unchanged stock search controller before the held call.",
+      "elapsed_evidence": "New captures show Elapsed0s; current G6 held-search and named progress checks verify timer advancement beyond0 and failure/retry.",
+      "activity_evidence": "Existing stock indeterminate activity is visible in both phases; no timer/bar/motion implementation changed. Native visual/motion qualification remains open.",
+      "responsiveness": "tests/test_learning_owner_search_ui.py::test_owner_waits_for_real_legacy_search_return_without_library",
+      "cancellation": "tests/test_learning_owner_search_ui.py::test_owner_waits_for_real_legacy_search_return_without_library",
+      "failure_retry": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "completion": "tests/test_learning_owner_search_ui.py::test_owner_waits_for_real_legacy_search_return_without_library"
+    },
+    {
+      "name": "light-owner-window-close",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "01 pending and02 owner-wait captures retain read-only query, scope, Closing phase and unknown total.",
+      "phase_scope_before_wait": "Searching local Help and All local guides are set by the unchanged stock search controller before the held call.",
+      "elapsed_evidence": "New captures show Elapsed0s; current G6 held-search and named progress checks verify timer advancement beyond0 and failure/retry.",
+      "activity_evidence": "Existing stock indeterminate activity is visible in both phases; no timer/bar/motion implementation changed. Native visual/motion qualification remains open.",
+      "responsiveness": "tests/test_learning_owner_search_ui.py::test_owner_waits_for_real_legacy_search_return_without_library",
+      "cancellation": "tests/test_learning_owner_search_ui.py::test_owner_waits_for_real_legacy_search_return_without_library",
+      "failure_retry": "tests/test_learning_help_progress_ui.py::test_delayed_help_activity_cancel_failure_retry_completion_and_close",
+      "completion": "tests/test_learning_owner_search_ui.py::test_owner_waits_for_real_legacy_search_return_without_library"
+    }
+  ],
+  "untested_states": [
+    "Actual native Root/Reader/owning workflow/shared-shell startup and shutdown remain held or unexecuted.",
+    "Full context/setting/warning/advanced-term triage, native DPI/CJK/assistive technology and independent novice comprehension remain open.",
+    "Direct explicit Qt-base done, forced destruction and other unmarked non-instructional worker owners remain outside this bounded source result.",
+    "Clean Pack source closure/private completeness/export/package/deploy/push/CI remain open."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Codex coordinator; source self-review and visual heuristic, no independent novice study",
+    "finding": "Accept bounded G12 marked legacy-search owner preflight,190 current checks and12 inspected views; G11 is only a finite inventory. Preserve parent partial status and native/context/package gates.",
+    "report_pins": {
+      "docs/patches/LRN-01G12-review.md": "dc3abc26db9fbf9a2f4ede7b30b038c9b745897e32185a9553e899ee2846a4a7"
+    },
+    "reviewed_pins_sha256": "43b242bc01ca86a55071929bc7424e36d123521d7f71fc152e1f16ff465cd5fa"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G12-execution.json": "c40960fe210a8117c6dcf0bab2cd0e5911990d69223fb7da8f0441d0957109ad"
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "level": "source_component",
+  "source_pins": {
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/core/automation_rule_conversion.py": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/core/background_jobs.py": "b12b3cf2b1e7d9dfd56dd6d70e19d15ce969fbdf7ee2fad4e42952c8204d2440",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/core/catalog_admission.py": "2d260cef76e2bbc7043ac14047dcce54156fabb4b7052cfb55d41f3589cb77dd",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/core/catalog_identity_codec.py": "6f75f8e5b3ffe07052e7ad768b74aaee6ec8265e70dcefde779395ec588d1159",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/core/generation_prompt_profiles.py": "688aad7ff52e9e401f8cd211386d07431fec5296d69ea388536eace5adfc1f19",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/core/history_versions.py": "b7096fa8f28707f0be28d1a9b3ca2c6548310217065f917b92ccdb8bc9588eb6",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/core/knowledge_editor_context.py": "9663478fd71cbbddf7e9c459a20098563a3f52b5dd50c4879df9e150d502acda",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/core/knowledge_pack.py": "836874d817721d2a199adbd916bac918f30afef06430ff87fa4e645e7d37cf79",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/core/knowledge_write_admission.py": "092689d980491449b53d9fc6722abfb51b7a72f85a3511657b20bd81cea6b01c",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/core/learning_help_catalog.py": "cdeebc3c5e69028205b3d5b76108f83d38ffbd201508316d8d6929bcbe912713",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/core/organizer_prompt_export.py": "a1078ce7bf4d33f185bab67164af1e709591483736963e1b1a47b0513711987a",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/qt_app/category_workspace.py": "010c9af864a51ad0a973b46cfb2afe2ca30c5d62a41e6b8e68bd2c420ccd73d8",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/qt_app/completed_pack_restore_dialog.py": "61c9fead768fc331bbc7eabe835edc3e89a1eda52affac1ee007b0764c5b8a80",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/qt_app/dataset_page.py": "1fff12106e4feaef9d5a7417a6f753979e535ece0ffc7e10205357976fe55e3d",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/qt_app/help_content.py": "1274116ad5e397bc3411a5e81c3b0f207d88b535ee270bc7484d45a1fdb731a6",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/qt_app/image_tag_batch_dialog.py": "4ca351c4f3623c5a5212e8c4f4c95ada38c983f4c5875033722a191aa2b92305",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/qt_app/image_tag_removal_dialog.py": "7d60534844b2517025bd4f629fac0b15aa669a7db1423aa1a80530345166008e",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/qt_app/ingest_page.py": "60964d63e4112004ec4d16352bb44500d5ddee35d4977e3769b2b78357fb2770",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/qt_app/knowledge_page.py": "7197278b700a5f832b162a2ea0e0d401216f40b407a34551b861a999688642da",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/qt_app/learning_help_search.py": "25aac591f812961a2c34d2b7a0d616f59d85cd7a027c58ebf48257f00f385246",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/qt_app/organizer_prompt_dialog.py": "26a492327cd50edc01d032e5b0940bb07f39110a1da3be8e234dde7d76b6d826",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/qt_app/workers.py": "5e21f72fa0e60c482650ceb0ae3c7fc33f3b03255017ce3134ac032a02f95d9e",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/suite_core/encyclopedia/catalog_ui.py": "b827be838768fb282ee3801e28bcd1fae7041644177f3426dba0acd2adeca5b1",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/qt_app/history_task_lifetime.py": "b81b77917dda0784294b1654682bb6216d1a8081a3dd895d660ccb302823ec74",
+    ".tmp/lrn-full/remaining-source-handoffs/component-tree/suite_core/manager/ui_cards.py": "043e79b9c86c3ec1e837a3f2e298a3a0543e2ba11b585d03ed0eed6fe1bfba38",
+    "tests/test_learning_organizer_prompt_ui.py": "050f19e2d13b255108e24deeea51d032c117fe172d010da61c1e3aabee148238",
+    "tests/test_learning_completed_pack_host_ui.py": "8a01fb9279fb11bac9ae1dd7628be0be37eccf7c637b59ad20cbaf01a228745a",
+    "tests/test_learning_tag_details_factory_ui.py": "fe24a409e92f55a9318b5eba8428638e94b95a64dc5fad39eaefb16dddc6820a",
+    "tests/test_learning_image_tag_scoped_ui.py": "b39d83376f945a967f2bd1154d2fd9509cf40a69bdf391921807f498c6d5c013",
+    ".tmp/lrn-full/remaining-source-handoffs/validate_final.py": "952da886f7a7cfa561073e5c2a6ed4dd4cbc73b74628f3c6bba721657326ff41"
+  },
+  "artifact_pins": {},
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "G16 inspected source reading states",
+      "capture_pins": {
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T053736Z/captures/light-organizer-prompt/02b_article_find_match.png": "64f7751e1c238709afcca70f9642a5c3ee7fa3e664c455de6eb79ee6df00f46f",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T053736Z/captures/light-organizer-prompt/04_returned_draft.png": "b48e8a6a0f60e94e13d2697a3c0a94f04922cfe6341104cc0f1bf14f8e3817eb",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T053736Z/captures/dark-organizer-prompt/02b_article_find_match.png": "ab62a03dde818cdbb9bf54bd5537a833dd5965dfeb724b386161f4b04a958150",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T053736Z/captures/dark-organizer-prompt/04_returned_draft.png": "89064e2d02fdde1aa677c77947c0eff3670a0e5c9ce92b610a8e7216dd8ef595"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark source windows fit supported1920x1080; SegoeUI10 source fixture, not installed DPI/AT acceptance",
+      "answers": {
+        "purpose": "Compose reviewed image text into a prompt. Reading changes no source consent or saved authority.",
+        "terms": "Compose reviewed image text into a prompt. Reading changes no source consent or saved authority.",
+        "consequences": "Compose reviewed image text into a prompt. Reading changes no source consent or saved authority.",
+        "next_action": "Copy/export the reviewed draft only",
+        "progress": "Guide Find/results are visible; original slow-operation evidence is unqualified.",
+        "completion": "Return preserves the original draft/review; service completion remains its original owner.",
+        "recovery": "Refusal requires fresh intent; saved effects and error evidence remain retained.",
+        "primary_action": "Copy/export the reviewed draft only",
+        "action_placement": "Stock Help header and fixed reading Return/Close footer; application authority stays outside the guide.",
+        "action_label_outcome": "The guide names the exact action and distinguishes saved notes from application effects.",
+        "action_reason": "Inspect scope and consequences before the original effect.",
+        "secondary_distinction": "Help/Find/Return and explicit Cancel are separate from apply/restore/create.",
+        "keyboard_scaling": "F1 and Ctrl+F exercised in source; native DPI/AT not qualified.",
+        "visual_clutter": "Named guide and attached Find reuse mature reading components; synthetic/full-panel limits remain explicit."
+      },
+      "first_run_semantics": "Compose reviewed image text into a prompt. Copy/export the reviewed draft only",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "G31 inspected source reading states",
+      "capture_pins": {
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T054231Z/captures/light-completed-pack-reading/01_original_restore_owner.png": "0a8fb83bdc12ed82630392dcb57406e33586704c91ab4a8de2c8b47314fcd681",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T054231Z/captures/light-completed-pack-reading/02_exact_guide_0.png": "9c86d412b9c90e3f934339f21a7ae47b86e74f10cd9d7e12118077d209212c72",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T054231Z/captures/light-completed-pack-reading/02_exact_guide_1.png": "51912200548b8b53390a9010377e2f15303e06d2f33884cdeee2d61291bb1cf2",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T054231Z/captures/light-completed-pack-reading/03_article_find_match.png": "c872c633e3f013b1a5b63a4651971fa596f7b78248b8605ee43a4ac39411e591",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T054231Z/captures/light-completed-pack-reading/04_return_preserves_original_review.png": "1df08742fe6c38bda29b9dfa364cc872b0a7fc083fc200b2c88e1492afa6cbbc",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T054231Z/captures/dark-completed-pack-reading/01_original_restore_owner.png": "e85e1e6e6fae158b1f961ab74ddd5ae4b49854e9958a79320aa7c8aa66c61811",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T054231Z/captures/dark-completed-pack-reading/02_exact_guide_0.png": "4d203c6d112fa69a2a6608460983058e93e72f0ee16a4aead81c94a4412d1096",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T054231Z/captures/dark-completed-pack-reading/02_exact_guide_1.png": "a5b7f0ee7b78bc2a2f18aa8cb0f13c639a26509699d60a42a24d1409eb4abec2",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T054231Z/captures/dark-completed-pack-reading/03_article_find_match.png": "b1e76a32d77f931607e19f1950e969856cb4ee24bf9b7484f170987e5760a4f1",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T054231Z/captures/dark-completed-pack-reading/04_return_preserves_original_review.png": "21d14fed1c8648e0738a9b22d2e4da9934438883b4854c71f7c7b835f2178229"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark source windows fit supported1920x1080; SegoeUI10 source fixture, not installed DPI/AT acceptance",
+      "answers": {
+        "purpose": "Read the exact completed-import comparison. Reading changes no source consent or saved authority.",
+        "terms": "Read the exact completed-import comparison. Reading changes no source consent or saved authority.",
+        "consequences": "Read the exact completed-import comparison. Reading changes no source consent or saved authority.",
+        "next_action": "Open the original saved catalog connection before comparison",
+        "progress": "Guide Find/results are visible; original slow-operation evidence is unqualified.",
+        "completion": "Return preserves the original draft/review; service completion remains its original owner.",
+        "recovery": "Refusal requires fresh intent; saved effects and error evidence remain retained.",
+        "primary_action": "Open the original saved catalog connection before comparison",
+        "action_placement": "Stock Help header and fixed reading Return/Close footer; application authority stays outside the guide.",
+        "action_label_outcome": "The guide names the exact action and distinguishes saved notes from application effects.",
+        "action_reason": "Inspect scope and consequences before the original effect.",
+        "secondary_distinction": "Help/Find/Return and explicit Cancel are separate from apply/restore/create.",
+        "keyboard_scaling": "F1 and Ctrl+F exercised in source; native DPI/AT not qualified.",
+        "visual_clutter": "Named guide and attached Find reuse mature reading components; synthetic/full-panel limits remain explicit."
+      },
+      "first_run_semantics": "Read the exact completed-import comparison. Open the original saved catalog connection before comparison",
+      "verdict": "partial",
+      "confusions": [
+        "Original-state coverage/hierarchy remains incomplete; see retained findings."
+      ]
+    },
+    {
+      "name": "G80 inspected source reading states",
+      "capture_pins": {
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/light-image-tag-batch/01_original_synthetic_review.png": "3984976c0e74db656b594f807f7852e0448c3aaafa9a3d6f65ac3b4b28573527",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/light-image-tag-batch/02_exact_f1_guide.png": "6841376d1cbf0abbbc0d1fcf237f2b417e9b926c93a8d9fd6e9415fdb1a33202",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/light-image-tag-batch/03_exact_offline_article.png": "f8652dd22ecc0144bff827507c3dd422b171658baf85fc8de6d52de3557af570",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/light-image-tag-batch/04_article_find.png": "c0e95e479394749ae0fba77c00e0d02a3d1e5e824ce529006dbc7f327ced8a88",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/light-image-tag-batch/05_explicit_return_preserves_review.png": "6cda76ec2f68be512ba3997348fbd1ea64fc89b74218d5a0f8f37cdcebdb2c52",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/light-image-tag-removal/01_original_synthetic_review.png": "53c0d6c9315e6c63a2d7b125e48ed5dd17a13f2e9eafaeeaa7e2dae7c45ce169",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/light-image-tag-removal/02_exact_f1_guide.png": "f26704570611d9bb32cf2732118e775dd5f9215fb1ad69988ecc699530a03000",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/light-image-tag-removal/03_exact_offline_article.png": "4a47a84799ef1ea5d78e92e781e8f1c7019a92424c0b6366c2f5f2969cd55cc5",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/light-image-tag-removal/04_article_find.png": "6f10868132f7ec88e0fabbc89aab54b15c8a8cc252c70fd658eacb3261a5c479",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/light-image-tag-removal/05_explicit_return_preserves_review.png": "1211d2edfb8a0b77a49819e0b339b7bc00d077a3f607c1b8afdb2007b68d7512",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/dark-image-tag-batch/01_original_synthetic_review.png": "fc50afb52bb86f084923d2f2f9e954b8e4d19eb105ce5ae05eeffb52b257d665",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/dark-image-tag-batch/02_exact_f1_guide.png": "d4fd41f9c8520191e6f4ef5bb00dbe1176b41cf1c5c3f211c9383000f13e5206",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/dark-image-tag-batch/03_exact_offline_article.png": "1dca68b7932acbe0d4da31b66d23dc0ec1c425138bf551ead49313a368b5fce1",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/dark-image-tag-batch/04_article_find.png": "a45d0c60d89de7c0e5119f55a97a0cb3a5c75e8d149b984fa02111a161fadee7",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/dark-image-tag-batch/05_explicit_return_preserves_review.png": "7fb84be8ce0de448ce3c6ea56ad9731391829bc4aba9e5bfe34353699b918d7f",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/dark-image-tag-removal/01_original_synthetic_review.png": "dbc1b5a3177b73cc2cd84f579693d86d12944f691819e093f81e3ffcfb0b7cd3",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/dark-image-tag-removal/02_exact_f1_guide.png": "3a3a2c6eb81f9e049f06480e2418202f89fa1058ab477ba9760aca987fe337de",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/dark-image-tag-removal/03_exact_offline_article.png": "410b5393c566807fe0e72079ef1ce5b52d38319bc7c0c817be384d35f3cb474b",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/dark-image-tag-removal/04_article_find.png": "dfaaebaccdc2239187e3d72d3ba418d430f2af23463c585d97641bc0cc490063",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T052729Z/captures/dark-image-tag-removal/05_explicit_return_preserves_review.png": "53e24d1d57e2be1d03194f91e1d2f1e8037584dc532dfc97db0432ab9ece7f48"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark source windows fit supported1920x1080; SegoeUI10 source fixture, not installed DPI/AT acceptance",
+      "answers": {
+        "purpose": "Review selected image facts before explicit batch/remove decisions. Reading changes no source consent or saved authority.",
+        "terms": "Review selected image facts before explicit batch/remove decisions. Reading changes no source consent or saved authority.",
+        "consequences": "Review selected image facts before explicit batch/remove decisions. Reading changes no source consent or saved authority.",
+        "next_action": "Review eligibility and choose the named write action only after reading",
+        "progress": "Guide Find/results are visible; original slow-operation evidence is unqualified.",
+        "completion": "Return preserves the original draft/review; service completion remains its original owner.",
+        "recovery": "Refusal requires fresh intent; saved effects and error evidence remain retained.",
+        "primary_action": "Review eligibility and choose the named write action only after reading",
+        "action_placement": "Stock Help header and fixed reading Return/Close footer; application authority stays outside the guide.",
+        "action_label_outcome": "The guide names the exact action and distinguishes saved notes from application effects.",
+        "action_reason": "Inspect scope and consequences before the original effect.",
+        "secondary_distinction": "Help/Find/Return and explicit Cancel are separate from apply/restore/create.",
+        "keyboard_scaling": "F1 and Ctrl+F exercised in source; native DPI/AT not qualified.",
+        "visual_clutter": "Named guide and attached Find reuse mature reading components; synthetic/full-panel limits remain explicit."
+      },
+      "first_run_semantics": "Review selected image facts before explicit batch/remove decisions. Review eligibility and choose the named write action only after reading",
+      "verdict": "partial",
+      "confusions": [
+        "Original-state coverage/hierarchy remains incomplete; see retained findings."
+      ]
+    },
+    {
+      "name": "G86 inspected source reading states",
+      "capture_pins": {
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T053736Z/captures/light-tag-details-factory/03_exact_offline_article.png": "3aac2eea1e729b6b00876aa59f5326da1525b792577a92bd558d9d9fa3792af9",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T053736Z/captures/light-tag-matching-close/01_explicit_continuation_after_reading.png": "dfa739e18014b4dbdf56b3d2ccd618d5b2b8f09c0e9f701fdeb33847f8e77349",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T053736Z/captures/light-tag-matching-explicit-matching-review/01_explicit_continuation_after_reading.png": "dfa739e18014b4dbdf56b3d2ccd618d5b2b8f09c0e9f701fdeb33847f8e77349",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T053736Z/captures/dark-tag-details-factory/03_exact_offline_article.png": "bdda635ee1d1389e2a3145d2f6485003398bdd7501b3391cbd4d67f73d14be0a",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T053736Z/captures/dark-tag-matching-close/01_explicit_continuation_after_reading.png": "c2050925d0afeef018d816e4ee0dde3cfe32e9734e796659727687fbeda87760",
+        ".tmp/lrn-full/remaining-source-handoffs/final-validation-20261102T053736Z/captures/dark-tag-matching-explicit-matching-review/01_explicit_continuation_after_reading.png": "c2050925d0afeef018d816e4ee0dde3cfe32e9734e796659727687fbeda87760"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark source windows fit supported1920x1080; SegoeUI10 source fixture, not installed DPI/AT acceptance",
+      "answers": {
+        "purpose": "Retain saved Tag identity and explicit follow-on review. Reading changes no source consent or saved authority.",
+        "terms": "Retain saved Tag identity and explicit follow-on review. Reading changes no source consent or saved authority.",
+        "consequences": "Retain saved Tag identity and explicit follow-on review. Reading changes no source consent or saved authority.",
+        "next_action": "Continue Matching Image Review is distinct from Close",
+        "progress": "Guide Find/results are visible; original slow-operation evidence is unqualified.",
+        "completion": "Return preserves the original draft/review; service completion remains its original owner.",
+        "recovery": "Refusal requires fresh intent; saved effects and error evidence remain retained.",
+        "primary_action": "Continue Matching Image Review is distinct from Close",
+        "action_placement": "Stock Help header and fixed reading Return/Close footer; application authority stays outside the guide.",
+        "action_label_outcome": "The guide names the exact action and distinguishes saved notes from application effects.",
+        "action_reason": "Inspect scope and consequences before the original effect.",
+        "secondary_distinction": "Help/Find/Return and explicit Cancel are separate from apply/restore/create.",
+        "keyboard_scaling": "F1 and Ctrl+F exercised in source; native DPI/AT not qualified.",
+        "visual_clutter": "Named guide and attached Find reuse mature reading components; synthetic/full-panel limits remain explicit."
+      },
+      "first_run_semantics": "Retain saved Tag identity and explicit follow-on review. Continue Matching Image Review is distinct from Close",
+      "verdict": "partial",
+      "confusions": [
+        "Original-state coverage/hierarchy remains incomplete; see retained findings."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "This partial review covers inspected guide/Find/Return and idle synthetic states. Original application and Library delayed/scale states are listed as untested rather than declared absent.",
+  "untested_states": [
+    "Original full Tag panel/independent embedded autosave (G86C)",
+    "Representative original image rows and delayed/result/recovery states (G80)",
+    "Actual original parent/host, native worker/admission/retirement, data recovery, package, DPI/AT and independent novice states"
+  ],
+  "acceptance_finding": {
+    "kind": "independent_review",
+    "reviewer": "Codex coordinator with separate source-guide reviewer; heuristic, no novice study",
+    "finding": "Functional source criteria pass; full visible journey acceptance stays partial for the explicit source coverage/hierarchy and actual/native limits.",
+    "report_pins": {
+      "docs/patches/LRN-01-source-handoffs-visual-review.md": "67c5e18167c24b4b8039632e557c92f90949a8aa751e8eb9963cdd30865dcba0"
+    },
+    "reviewed_pins_sha256": "2a42217763bd5bc496190fdb1d226c674a56321a453542f9b18eb7058837c35d"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01-source-handoffs-ui-execution.json": "09b6a6f60ba35e2bc2d00448d7bf9aa480f9b3b37466534610a878c06c5fbb2b"
+  },
+  "status": "partial"
+}

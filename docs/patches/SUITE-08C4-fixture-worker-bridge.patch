@@ -1,0 +1,83 @@
+--- a/suite_core/manager/async_lifecycle_bridge.py
++++ b/suite_core/manager/async_lifecycle_bridge.py
+@@ -105 +105,18 @@
+-                 ollama_scope=None, ollama_factory=None, admission_observer=None, metadata_binding=None, disposable_module_binding=None):
++                 ollama_scope=None, ollama_factory=None, admission_observer=None, metadata_binding=None, disposable_module_binding=None, fixture_diagnostic_factory=None):
++        if fixture_diagnostic_factory is not None and (
++                fixture_mode is not True or not callable(controller_factory)
++                or not callable(fixture_diagnostic_factory) or ollama_scope is not None
++                or ollama_factory is not None or metadata_binding is not None
++                or disposable_module_binding is not None):
++            raise ValueError('exclusive_fixture_diagnostics_required')
++        if fixture_diagnostic_factory is not None:
++            from inspect import signature
++            try:
++                signature(controller_factory).bind()
++                signature(controller_factory).bind(failure_observer=None)
++            except (TypeError, ValueError):
++                raise ValueError('optional_fixture_failure_observer_required') from None
++        self._fixture_diagnostic_factory = fixture_diagnostic_factory
++        self._fixture_diagnostic_capture = None
++        self._fixture_diagnostic_status = None
++        self._fixture_diagnostic_failed = False
+@@ -503,0 +521,5 @@
++            if self._fixture_diagnostic_capture is not None:
++                try:
++                    if not self._fixture_diagnostic_capture.relay.publish(signal):
++                        self._fixture_diagnostic_failed = True
++                except Exception: self._fixture_diagnostic_failed = True
+@@ -504,0 +527,18 @@
++
++    @property
++    def fixture_diagnostic_status(self): return self._fixture_diagnostic_status
++
++    @property
++    def fixture_diagnostic_failed(self): return self._fixture_diagnostic_failed
++
++    def _fixture_diagnostic_step(self, *, close=False):
++        capture = self._fixture_diagnostic_capture
++        if capture is None: return
++        try:
++            if close: capture.close()
++            else: capture.drain()
++            self._fixture_diagnostic_status = capture.status()
++            if self._fixture_diagnostic_status.incomplete:
++                self._fixture_diagnostic_failed = True
++        except Exception:
++            self._fixture_diagnostic_failed = True
+@@ -545 +585,15 @@
+-            candidate = factory()
++            if self._fixture_diagnostic_factory is not None:
++                try:
++                    from ..diagnostic_worker_candidate import WorkerDiagnosticCapture
++                    diagnostic = self._fixture_diagnostic_factory(self.bridge_id)
++                    if (type(diagnostic) is not WorkerDiagnosticCapture
++                            or diagnostic.owner_thread != get_ident()
++                            or diagnostic.bridge_id != self.bridge_id):
++                        raise ValueError('original_worker_capture_required')
++                    self._fixture_diagnostic_capture = diagnostic
++                except Exception:
++                    self._fixture_diagnostic_failed = True
++            if self._fixture_diagnostic_capture is None:
++                candidate = factory()
++            else:
++                candidate = factory(failure_observer=self._fixture_diagnostic_capture.failure_observer)
+@@ -554,0 +609 @@
++                self._fixture_diagnostic_step()
+@@ -566,0 +622,8 @@
++                diagnostic_context = None
++                if self._fixture_diagnostic_capture is not None and ticket.operation in ('dispatch', 'poll'):
++                    try:
++                        diagnostic_context = self._fixture_diagnostic_capture.operation(ticket)
++                        diagnostic_context.__enter__()
++                    except Exception:
++                        self._fixture_diagnostic_failed = True
++                        diagnostic_context = None
+@@ -623,0 +687,5 @@
++                finally:
++                    if diagnostic_context is not None:
++                        try: diagnostic_context.__exit__(None, None, None)
++                        except Exception: self._fixture_diagnostic_failed = True
++                    self._fixture_diagnostic_step()
+@@ -633,0 +702 @@
++            self._fixture_diagnostic_step(close=True)

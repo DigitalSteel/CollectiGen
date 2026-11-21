@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "journey_id": "setup-review-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/generation_recipe_dialog.py": "1e1ee87b0f29f589c1009041ce4e46d7634028127690a23f50b65a37bd0ad82f",
+    "qt_app/help_content.py": "06cdb1da0a6640757d14f5c041e33da2b47c0a62957e6329b5fbaa6c12f7a743",
+    "qt_app/learning_help_search.py": "11edc854bfc23f7079bb4fb8a3c1d81208d785f2c99bc2e83734707c8430c362",
+    "resources/learning/bundled_topics.json": "54e8cdbbecd57818e967bd991ecd701a6b4a7843c49ce12b160565d62ff7f181",
+    "tests/test_learning_category_base_discovery_ui.py": "cb92e7782d803aeaddc607da510daf9ec06b376853b7ba32a9e979899da036a7",
+    "tests/test_learning_character_tag_links_ui.py": "b9241e545094fb7831b98777873899a9c8af8cd0aabbf9217c7105c6a97a8f3f",
+    "tests/test_learning_collections_ui.py": "9678b1743e00cd414fe6b0b4ee91811441919d0124ae2dcb840b2663ec4f98a0",
+    "tests/test_learning_command_search_ui.py": "ac82015dd8f74302cac7b2e314c43490d12759b3e27b328b91f17af6f40b734b",
+    "tests/test_learning_component_management_ui.py": "76a3da50f4ca450b642b0249096680ce076a0000e0ff4afbf183c569613e24e9",
+    "tests/test_learning_conflict_authoring_ui.py": "ac8a0e389dd8f121735fd67c447620d86dc5c52ad75d3c1e19a9f16eb91cea35",
+    "tests/test_learning_conflict_review_ui.py": "6e2f8279ec9cdc3debc644a1bd11eaeb833bd115123dc90534cd38d9af1a2f78",
+    "tests/test_learning_default_overrides_ui.py": "7950b7e5e7abaea5866bd72b1efd4d97c11a5302038760ad7f10aeae5a4ce9bf",
+    "tests/test_learning_distinct_history_ui.py": "bdf70a1501fe100b6292d3714571fb41ba2210cf1cad3ab0c1b2fc5c5230b5a8",
+    "tests/test_learning_duplicate_review_ui.py": "27ea2488a30c8a668a5fcaa2d28c544b970b4a5c373680fadbaa2cda7984013e",
+    "tests/test_learning_external_evidence_import_ui.py": "a1e7ca99ff6028df46e64e3b2a70a5456128bc397e1567275f16859743d59cca",
+    "tests/test_learning_feedback_archive_ui.py": "2034721c160d7488e3708c44db60ef88c93da03c1adab5ed00945cfa9d1062ae",
+    "tests/test_learning_feedback_report_ui.py": "01a337da43faeb4e98b126be17c3c0e236325e11ea1a343532d075a82bdd898d",
+    "tests/test_learning_folder_locations_ui.py": "02d3e19780881ee8bd0cd38622347d0925aa8353cccc9cd718e3dc7768e65640",
+    "tests/test_learning_gallery_options_ui.py": "202b51b76f2c6728fac66d4547ef91926ee086ca51b901cd2c9b0bd8586bd013",
+    "tests/test_learning_generation_alternatives_ui.py": "04d55695d05b721ad751ae7afcdc05166fc2fe3559a68ac57c34ae8515760102",
+    "tests/test_learning_image_finishing_ui.py": "88c54c8dd811c61499f93abc189b6038ce4d3abe098a1b952b88eb24f7171f6c",
+    "tests/test_learning_image_request_ui.py": "3b1c41be1a016f500a83b714b1a3700fce401262c27d0047c7d9706ea7b9b08c",
+    "tests/test_learning_image_tag_maintenance_ui.py": "b9051fd343b6c98f8f4501b8ab41f9c57eef7b74e05ef81528aefd6189eb09bd",
+    "tests/test_learning_preflight_ui.py": "cda37dff0fb04398be35867227cc6bf199cbd658845879e1a7f9bae5bc8f7dc5",
+    "tests/test_learning_projection_batch_ui.py": "c7090c39f55b72a924f01b368c46a0bf6db5268d4a287ce2788e96353f4f449c",
+    "tests/test_learning_projection_repair_ui.py": "a5e0c61516472b6c3733f2f7a5b8e6dfeceac7521ca861733c42a7f0ab8bef6c",
+    "tests/test_learning_related_topic_repair_ui.py": "4ea137b54db5c844f80db95f86dba2908b6e5492ed08482d94c8483127d832e0",
+    "tests/test_learning_related_updates_ui.py": "e97942289980df0dc60f5f6ba34c9ef9dba93283a0df92870d85b0fec7aa9bb3",
+    "tests/test_learning_remembered_exceptions_ui.py": "6a3d616447084875ffdccbc4ff503e3649769d60bd14c33bd50d04714b7a5192",
+    "tests/test_learning_remix_mask_ui.py": "aded0faaf82d24341a75aefd0b2f760b420559d87b5a416553ad784fb53f925d",
+    "tests/test_learning_saved_text_copy_ui.py": "089f9f0aba77d3b06b54b4cc7be1effce0414677f945e5e54e76906a84137515",
+    "tests/test_learning_source_example_ui.py": "146f36129a80a2bb1878bd6b3b83201616a1d95c82c55039d9236bed02470613",
+    "tests/test_learning_training_profile_manager_ui.py": "d0d9119fa2c385e7c8a5f2fe35c398ffabddc452dfcd19866d38da26ed298901",
+    "tests/test_learning_training_txt_profile_ui.py": "2c42405205e583b4dd15fb0492e39774e99cdd2f4f9469cbd2ba68380b3ca95d",
+    "tests/test_learning_wd_setup_choice_ui.py": "cedfd97248c2c0b5acbfb9424e20c8090a34c4351041290262e683a272229c1c",
+    "tests/test_learning_setup_review_ui.py": "86c26c84cc394dfa0f603384dbe9eb87d4fdf3d971ee0c0a1d55b4a51f784600",
+    "core/generation_recipes.py": "493fe03063913913ae3e6876ff5f567d9b4b2a751808194fa9dbed08cd50f818",
+    "tests/test_generation_recipe_ui.py": "fde198d0436e1a06eb9f5abca6bae1384318888d11a8596a8f0da3965947091e",
+    "tests/test_generation_recipes.py": "a007466512f0ac1a783e223c91f65cd7941e99cbb0491c2bcef035a634edabe8",
+    "qt_app/generation_dialog.py": "4b4483a919a3c9f104133157b24bf569c1707f7116d0ebf10187f5d5f3f4da2c",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "docs/LEARNING_CONTEXT_CURRENT_RECONCILIATION.json": "69ac98613ebd4c3f9fac64b4860992a871c07def75007abdf1a289537f15ac64",
+    ".tmp/lrn-full/g56a/capture.py": "86874b17372eb81935924016c16417c1c2e62ba016a029e2e3ac7e41d6bdecc9"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "dark-setup-review-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-guide/01_default_review.png": "8aded4a81bdfea6e571c07ca373390a2ad0fa8b10d119c03d93a68c185ea16cb",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-guide/01_review_extent_00.png": "8aded4a81bdfea6e571c07ca373390a2ad0fa8b10d119c03d93a68c185ea16cb",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-guide/02_exact_prompt_opt_in.png": "9c1ca94f9cef5e3f0c26e85ed3281c02b1b446826e80d970773112e21e86ee96",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-guide/03_help_00.png": "500f99139f68b42bb60ce618c9b89a733ce6ede72bf25771fd1abee60f2c9b1b",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-guide/03_help_01.png": "93dae2489a9fb02e2037b9a945b4e83695523cf471dbecff3293e0b122180522",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-guide/03_help_02.png": "06b8f541364ad47fe3b5f02dbaf4a1ccc844bd16884e369bec98287e9fc7223a",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-guide/03_help_03.png": "43374d18054328068da9dee7894bd7a1b3e164ea6f6115bcd4c03d2adcb7d6d8",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-guide/03_help_04.png": "416db3e0039808524ad946b1967d406a76051b488dac9de828d65e6221fe2a1a",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-guide/04_reader_00.png": "80fe6aa9be235db2318cd1481795461c58dc4f09d2b41bebef403faeb603db91",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-guide/04_reader_01.png": "4581212ed4d56c49b2e037ed6f1d694dd64817e15fb5fd062b7ab9398928be02",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-guide/04_reader_02.png": "32f943489bd79cbcd5d82c0f20181fabc825d21ad210f303d648034befe30d28",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-guide/04_reader_03.png": "46ebe073346c2420d11d4b45be00ee6a7781d8b4afe69deec25239ec560e5fce",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-guide/04_reader_04.png": "f9bb4f6eb287b6301260163a54835704c20398bb9119cb77f1e3706339175c7c",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-guide/04_reader_05.png": "66b43c2b230ef28896c0477153a5de0bfe12a7ccd475615b2fdba63e88f6d716",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-guide/04_reader_06.png": "4a3ad7ea3172b04eb9361c5825b3234de258c57a6acf741c9730b714391d538f",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-guide/04_reader_07.png": "533349d464581fb6a1f6fddd14105bbe39c16859c74a0647e2021d58732f9865",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-guide/04_reader_08.png": "a7476206dd1293382478eb258357d1bfcbd8e90d1fb45e81f57134a807c31ab0"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Compare a saved setup with the current request before Apply or a separate exact-location handoff.",
+        "terms": "Prompt opt-in,partial settings,retained components and independent Models outcome explained.",
+        "next_action": "Read changes,choose prompt replacement deliberately,finish reading then Apply Reviewed Setup or Locate Exact Copy.",
+        "consequences": "Apply returns a proposal without a job;confirmed Models location is separate and survives Cancel. Current synthetic plan and recipe stay unchanged.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity;cancel/drain prevents replay. Injected Models rechecking labels are presentation only.",
+        "completion": "Visible Apply accepts the canonical selected proposal;recording-only Locate receives chosen identity/role. No actual Models execution.",
+        "recovery": "Failed note holds intent before refresh/callback/result;Save Note/readback then explicit retry. Cancel does not undo an independently confirmed Models outcome.",
+        "primary_action": "Apply Reviewed Setup names the final request decision;Help and Locate remain secondary.",
+        "action_placement": "Help beside intro;resource recovery,scrollable review,exact-details disclosure and fixed result footer retained.",
+        "action_label_outcome": "Apply Reviewed Setup adopts no job;Locate Exact Copy hands off separately;Cancel leaves the request unchanged.",
+        "action_reason": "Prompt replacement is opt-in;rechecking disables Apply/Locate;exact identity and readiness remain separate.",
+        "secondary_distinction": "Prompt toggles,resource choice and exact-details disclosure remain ordinary draft review;note settlement guards intent and completion.",
+        "keyboard_scaling": "F1,Find,full-guide scrolling and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes. General fonts/accessibility/novice review open.",
+        "visual_clutter": "One secondary Help fits;90px review minimum restores compact450/expanded620 limits. Shared Library short preview/reader density remains full-H/UI-06;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real review widget with synthetic canonical plans/recipe dictionaries,isolated profile,forbidden actual Models constructor. Recording-only Locate callback;location/rechecking flags injected. Component evidence only.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/actual Models/novice acceptance incomplete;shared Library density remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "dark-setup-review-apply",
+      "capture_pins": {
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-apply/01_failed_note_holds_intent.png": "8d68a7dae209fcca633a6a1b3c9809cdfcc134cc06e9995fd2fcbeede6d44bcc",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-apply/02_deliberate_retry_ready.png": "2d22626f2dce67bfb3c4edc0f122186471be3f83eed2b295dace3f8c98e17e63"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Compare a saved setup with the current request before Apply or a separate exact-location handoff.",
+        "terms": "Prompt opt-in,partial settings,retained components and independent Models outcome explained.",
+        "next_action": "Read changes,choose prompt replacement deliberately,finish reading then Apply Reviewed Setup or Locate Exact Copy.",
+        "consequences": "Apply returns a proposal without a job;confirmed Models location is separate and survives Cancel. Current synthetic plan and recipe stay unchanged.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity;cancel/drain prevents replay. Injected Models rechecking labels are presentation only.",
+        "completion": "Visible Apply accepts the canonical selected proposal;recording-only Locate receives chosen identity/role. No actual Models execution.",
+        "recovery": "Failed note holds intent before refresh/callback/result;Save Note/readback then explicit retry. Cancel does not undo an independently confirmed Models outcome.",
+        "primary_action": "Apply Reviewed Setup names the final request decision;Help and Locate remain secondary.",
+        "action_placement": "Help beside intro;resource recovery,scrollable review,exact-details disclosure and fixed result footer retained.",
+        "action_label_outcome": "Apply Reviewed Setup adopts no job;Locate Exact Copy hands off separately;Cancel leaves the request unchanged.",
+        "action_reason": "Prompt replacement is opt-in;rechecking disables Apply/Locate;exact identity and readiness remain separate.",
+        "secondary_distinction": "Prompt toggles,resource choice and exact-details disclosure remain ordinary draft review;note settlement guards intent and completion.",
+        "keyboard_scaling": "F1,Find,full-guide scrolling and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes. General fonts/accessibility/novice review open.",
+        "visual_clutter": "One secondary Help fits;90px review minimum restores compact450/expanded620 limits. Shared Library short preview/reader density remains full-H/UI-06;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real review widget with synthetic canonical plans/recipe dictionaries,isolated profile,forbidden actual Models constructor. Recording-only Locate callback;location/rechecking flags injected. Component evidence only.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/actual Models/novice acceptance incomplete;shared Library density remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "dark-setup-review-locate",
+      "capture_pins": {
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-locate/01_failed_note_holds_intent.png": "8d68a7dae209fcca633a6a1b3c9809cdfcc134cc06e9995fd2fcbeede6d44bcc",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-locate/02_deliberate_retry_ready.png": "216f0e46224b3c2664590f48cb1bf78a7d611013952f7228a839c3179c5f73cb"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Compare a saved setup with the current request before Apply or a separate exact-location handoff.",
+        "terms": "Prompt opt-in,partial settings,retained components and independent Models outcome explained.",
+        "next_action": "Read changes,choose prompt replacement deliberately,finish reading then Apply Reviewed Setup or Locate Exact Copy.",
+        "consequences": "Apply returns a proposal without a job;confirmed Models location is separate and survives Cancel. Current synthetic plan and recipe stay unchanged.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity;cancel/drain prevents replay. Injected Models rechecking labels are presentation only.",
+        "completion": "Visible Apply accepts the canonical selected proposal;recording-only Locate receives chosen identity/role. No actual Models execution.",
+        "recovery": "Failed note holds intent before refresh/callback/result;Save Note/readback then explicit retry. Cancel does not undo an independently confirmed Models outcome.",
+        "primary_action": "Apply Reviewed Setup names the final request decision;Help and Locate remain secondary.",
+        "action_placement": "Help beside intro;resource recovery,scrollable review,exact-details disclosure and fixed result footer retained.",
+        "action_label_outcome": "Apply Reviewed Setup adopts no job;Locate Exact Copy hands off separately;Cancel leaves the request unchanged.",
+        "action_reason": "Prompt replacement is opt-in;rechecking disables Apply/Locate;exact identity and readiness remain separate.",
+        "secondary_distinction": "Prompt toggles,resource choice and exact-details disclosure remain ordinary draft review;note settlement guards intent and completion.",
+        "keyboard_scaling": "F1,Find,full-guide scrolling and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes. General fonts/accessibility/novice review open.",
+        "visual_clutter": "One secondary Help fits;90px review minimum restores compact450/expanded620 limits. Shared Library short preview/reader density remains full-H/UI-06;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real review widget with synthetic canonical plans/recipe dictionaries,isolated profile,forbidden actual Models constructor. Recording-only Locate callback;location/rechecking flags injected. Component evidence only.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/actual Models/novice acceptance incomplete;shared Library density remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "dark-setup-review-search-apply",
+      "capture_pins": {
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-search-apply/01_waiting_search.png": "9e33dd07bde812fe52b099bdd43cf1a67e55b78946576ecd451c3ad07abc8d16",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-search-apply/02_deliberate_retry_ready.png": "d095fb89b3db47b4b255bcaf5f41273ea79a07d2977b2380081b14453cbe9748"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Compare a saved setup with the current request before Apply or a separate exact-location handoff.",
+        "terms": "Prompt opt-in,partial settings,retained components and independent Models outcome explained.",
+        "next_action": "Read changes,choose prompt replacement deliberately,finish reading then Apply Reviewed Setup or Locate Exact Copy.",
+        "consequences": "Apply returns a proposal without a job;confirmed Models location is separate and survives Cancel. Current synthetic plan and recipe stay unchanged.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity;cancel/drain prevents replay. Injected Models rechecking labels are presentation only.",
+        "completion": "Visible Apply accepts the canonical selected proposal;recording-only Locate receives chosen identity/role. No actual Models execution.",
+        "recovery": "Failed note holds intent before refresh/callback/result;Save Note/readback then explicit retry. Cancel does not undo an independently confirmed Models outcome.",
+        "primary_action": "Apply Reviewed Setup names the final request decision;Help and Locate remain secondary.",
+        "action_placement": "Help beside intro;resource recovery,scrollable review,exact-details disclosure and fixed result footer retained.",
+        "action_label_outcome": "Apply Reviewed Setup adopts no job;Locate Exact Copy hands off separately;Cancel leaves the request unchanged.",
+        "action_reason": "Prompt replacement is opt-in;rechecking disables Apply/Locate;exact identity and readiness remain separate.",
+        "secondary_distinction": "Prompt toggles,resource choice and exact-details disclosure remain ordinary draft review;note settlement guards intent and completion.",
+        "keyboard_scaling": "F1,Find,full-guide scrolling and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes. General fonts/accessibility/novice review open.",
+        "visual_clutter": "One secondary Help fits;90px review minimum restores compact450/expanded620 limits. Shared Library short preview/reader density remains full-H/UI-06;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real review widget with synthetic canonical plans/recipe dictionaries,isolated profile,forbidden actual Models constructor. Recording-only Locate callback;location/rechecking flags injected. Component evidence only.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/actual Models/novice acceptance incomplete;shared Library density remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "dark-setup-review-search-locate",
+      "capture_pins": {
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-search-locate/01_waiting_search.png": "9e33dd07bde812fe52b099bdd43cf1a67e55b78946576ecd451c3ad07abc8d16",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-search-locate/02_deliberate_retry_ready.png": "6b1d9cd33120960ad0023007f2039f60eb3140e1a4cd6cfd2c7d00d162e8e005"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Compare a saved setup with the current request before Apply or a separate exact-location handoff.",
+        "terms": "Prompt opt-in,partial settings,retained components and independent Models outcome explained.",
+        "next_action": "Read changes,choose prompt replacement deliberately,finish reading then Apply Reviewed Setup or Locate Exact Copy.",
+        "consequences": "Apply returns a proposal without a job;confirmed Models location is separate and survives Cancel. Current synthetic plan and recipe stay unchanged.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity;cancel/drain prevents replay. Injected Models rechecking labels are presentation only.",
+        "completion": "Visible Apply accepts the canonical selected proposal;recording-only Locate receives chosen identity/role. No actual Models execution.",
+        "recovery": "Failed note holds intent before refresh/callback/result;Save Note/readback then explicit retry. Cancel does not undo an independently confirmed Models outcome.",
+        "primary_action": "Apply Reviewed Setup names the final request decision;Help and Locate remain secondary.",
+        "action_placement": "Help beside intro;resource recovery,scrollable review,exact-details disclosure and fixed result footer retained.",
+        "action_label_outcome": "Apply Reviewed Setup adopts no job;Locate Exact Copy hands off separately;Cancel leaves the request unchanged.",
+        "action_reason": "Prompt replacement is opt-in;rechecking disables Apply/Locate;exact identity and readiness remain separate.",
+        "secondary_distinction": "Prompt toggles,resource choice and exact-details disclosure remain ordinary draft review;note settlement guards intent and completion.",
+        "keyboard_scaling": "F1,Find,full-guide scrolling and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes. General fonts/accessibility/novice review open.",
+        "visual_clutter": "One secondary Help fits;90px review minimum restores compact450/expanded620 limits. Shared Library short preview/reader density remains full-H/UI-06;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real review widget with synthetic canonical plans/recipe dictionaries,isolated profile,forbidden actual Models constructor. Recording-only Locate callback;location/rechecking flags injected. Component evidence only.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/actual Models/novice acceptance incomplete;shared Library density remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "dark-setup-review-location",
+      "capture_pins": {
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-location/01_recorded_location_rechecking.png": "a9f6dff4f7ac41714255019ac19f453d1997ceb3bfe4fbbdf040a469d24816cc",
+        ".tmp/lrn-full/g56a/visual03/captures/dark-setup-review-location/02_recorded_location_retained.png": "a2ce7b46bf86ff4a37fb70dafdaa33a097d8520f964a4de8485631dfaec1727b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Compare a saved setup with the current request before Apply or a separate exact-location handoff.",
+        "terms": "Prompt opt-in,partial settings,retained components and independent Models outcome explained.",
+        "next_action": "Read changes,choose prompt replacement deliberately,finish reading then Apply Reviewed Setup or Locate Exact Copy.",
+        "consequences": "Apply returns a proposal without a job;confirmed Models location is separate and survives Cancel. Current synthetic plan and recipe stay unchanged.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity;cancel/drain prevents replay. Injected Models rechecking labels are presentation only.",
+        "completion": "Visible Apply accepts the canonical selected proposal;recording-only Locate receives chosen identity/role. No actual Models execution.",
+        "recovery": "Failed note holds intent before refresh/callback/result;Save Note/readback then explicit retry. Cancel does not undo an independently confirmed Models outcome.",
+        "primary_action": "Apply Reviewed Setup names the final request decision;Help and Locate remain secondary.",
+        "action_placement": "Help beside intro;resource recovery,scrollable review,exact-details disclosure and fixed result footer retained.",
+        "action_label_outcome": "Apply Reviewed Setup adopts no job;Locate Exact Copy hands off separately;Cancel leaves the request unchanged.",
+        "action_reason": "Prompt replacement is opt-in;rechecking disables Apply/Locate;exact identity and readiness remain separate.",
+        "secondary_distinction": "Prompt toggles,resource choice and exact-details disclosure remain ordinary draft review;note settlement guards intent and completion.",
+        "keyboard_scaling": "F1,Find,full-guide scrolling and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes. General fonts/accessibility/novice review open.",
+        "visual_clutter": "One secondary Help fits;90px review minimum restores compact450/expanded620 limits. Shared Library short preview/reader density remains full-H/UI-06;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real review widget with synthetic canonical plans/recipe dictionaries,isolated profile,forbidden actual Models constructor. Recording-only Locate callback;location/rechecking flags injected. Component evidence only.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/actual Models/novice acceptance incomplete;shared Library density remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-setup-review-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-guide/01_default_review.png": "cd6af6b18aa524dc22429a6ecdccf1653ecf38d312291ecb4bb8eed033154621",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-guide/01_review_extent_00.png": "cd6af6b18aa524dc22429a6ecdccf1653ecf38d312291ecb4bb8eed033154621",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-guide/02_exact_prompt_opt_in.png": "9a153ea8abb35422d4a6d96a05b1d8932d01c33b7041f5ed15baddad3cd0a2a3",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-guide/03_help_00.png": "42ece93fefdd5811baad73566b8085c7002588777e5bd7182c7e9bf7ffd8a383",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-guide/03_help_01.png": "98e8ec67b8a4a824181951bf10d243966b783fb5330422a6b5d3fded70d7d511",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-guide/03_help_02.png": "b05a5692c9d2a7a97a132cd18466cf1fb0adca89611e90d935f993a2a674482d",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-guide/03_help_03.png": "88fdbe34b76695dcfd876ef9bda0978d6acbb5d6fe27a2bc78031156343d98cc",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-guide/03_help_04.png": "59028e91ec14c724137f6732a8a668b7ddbb240e81b1f0dbec44bb11405e2d21",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-guide/04_reader_00.png": "9ce069198863dfe321a6334b1ccd24aadb3b31daacf9918d2857a7a0dfeac109",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-guide/04_reader_01.png": "10e98794af39b18f3724663aa2814d7b204a55cd687688add33586334fea81c7",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-guide/04_reader_02.png": "e99174ac928a11a5fc552ae93503a0018ed5822b759b304de27fb378d325f8d1",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-guide/04_reader_03.png": "7e9ed0401942ce85110808423aaa7504678d30b6a8e4cf3bf4678f901452b458",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-guide/04_reader_04.png": "df02371a1842a202db3a0bcc5912e7de556591203bf878abb04d8135c9d8b708",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-guide/04_reader_05.png": "586c79894f9680e4fb0d4a3c61ce289697cfedbb747047b6a51b2b816ce1b112",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-guide/04_reader_06.png": "75e3316657e51b45bf04c24006fcfb50a79f3cf9c5c745c2815e16f6a61a830a",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-guide/04_reader_07.png": "91ed4995bdc3dafee4e220be3a3ab8b7e320f3b61e35d089490f1c03a3d4fe12",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-guide/04_reader_08.png": "66461f1dac3a3c4608a72a6c379a673b966ebd1f8455182a89a02c5c39419039"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Compare a saved setup with the current request before Apply or a separate exact-location handoff.",
+        "terms": "Prompt opt-in,partial settings,retained components and independent Models outcome explained.",
+        "next_action": "Read changes,choose prompt replacement deliberately,finish reading then Apply Reviewed Setup or Locate Exact Copy.",
+        "consequences": "Apply returns a proposal without a job;confirmed Models location is separate and survives Cancel. Current synthetic plan and recipe stay unchanged.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity;cancel/drain prevents replay. Injected Models rechecking labels are presentation only.",
+        "completion": "Visible Apply accepts the canonical selected proposal;recording-only Locate receives chosen identity/role. No actual Models execution.",
+        "recovery": "Failed note holds intent before refresh/callback/result;Save Note/readback then explicit retry. Cancel does not undo an independently confirmed Models outcome.",
+        "primary_action": "Apply Reviewed Setup names the final request decision;Help and Locate remain secondary.",
+        "action_placement": "Help beside intro;resource recovery,scrollable review,exact-details disclosure and fixed result footer retained.",
+        "action_label_outcome": "Apply Reviewed Setup adopts no job;Locate Exact Copy hands off separately;Cancel leaves the request unchanged.",
+        "action_reason": "Prompt replacement is opt-in;rechecking disables Apply/Locate;exact identity and readiness remain separate.",
+        "secondary_distinction": "Prompt toggles,resource choice and exact-details disclosure remain ordinary draft review;note settlement guards intent and completion.",
+        "keyboard_scaling": "F1,Find,full-guide scrolling and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes. General fonts/accessibility/novice review open.",
+        "visual_clutter": "One secondary Help fits;90px review minimum restores compact450/expanded620 limits. Shared Library short preview/reader density remains full-H/UI-06;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real review widget with synthetic canonical plans/recipe dictionaries,isolated profile,forbidden actual Models constructor. Recording-only Locate callback;location/rechecking flags injected. Component evidence only.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/actual Models/novice acceptance incomplete;shared Library density remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-setup-review-apply",
+      "capture_pins": {
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-apply/01_failed_note_holds_intent.png": "e19d87abcfe6c446e5aed192d4c69ca05062d6ba7992970582aa8be026df611a",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-apply/02_deliberate_retry_ready.png": "bffccc9b74a1586f5446000b29433d0881c5dd4f89ed8f659ed1da16651bd160"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Compare a saved setup with the current request before Apply or a separate exact-location handoff.",
+        "terms": "Prompt opt-in,partial settings,retained components and independent Models outcome explained.",
+        "next_action": "Read changes,choose prompt replacement deliberately,finish reading then Apply Reviewed Setup or Locate Exact Copy.",
+        "consequences": "Apply returns a proposal without a job;confirmed Models location is separate and survives Cancel. Current synthetic plan and recipe stay unchanged.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity;cancel/drain prevents replay. Injected Models rechecking labels are presentation only.",
+        "completion": "Visible Apply accepts the canonical selected proposal;recording-only Locate receives chosen identity/role. No actual Models execution.",
+        "recovery": "Failed note holds intent before refresh/callback/result;Save Note/readback then explicit retry. Cancel does not undo an independently confirmed Models outcome.",
+        "primary_action": "Apply Reviewed Setup names the final request decision;Help and Locate remain secondary.",
+        "action_placement": "Help beside intro;resource recovery,scrollable review,exact-details disclosure and fixed result footer retained.",
+        "action_label_outcome": "Apply Reviewed Setup adopts no job;Locate Exact Copy hands off separately;Cancel leaves the request unchanged.",
+        "action_reason": "Prompt replacement is opt-in;rechecking disables Apply/Locate;exact identity and readiness remain separate.",
+        "secondary_distinction": "Prompt toggles,resource choice and exact-details disclosure remain ordinary draft review;note settlement guards intent and completion.",
+        "keyboard_scaling": "F1,Find,full-guide scrolling and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes. General fonts/accessibility/novice review open.",
+        "visual_clutter": "One secondary Help fits;90px review minimum restores compact450/expanded620 limits. Shared Library short preview/reader density remains full-H/UI-06;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real review widget with synthetic canonical plans/recipe dictionaries,isolated profile,forbidden actual Models constructor. Recording-only Locate callback;location/rechecking flags injected. Component evidence only.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/actual Models/novice acceptance incomplete;shared Library density remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-setup-review-locate",
+      "capture_pins": {
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-locate/01_failed_note_holds_intent.png": "e19d87abcfe6c446e5aed192d4c69ca05062d6ba7992970582aa8be026df611a",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-locate/02_deliberate_retry_ready.png": "6a0b1ff86211d814a98d018ca1a7b82aaa7611cec9bada868d59069b89d338f9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Compare a saved setup with the current request before Apply or a separate exact-location handoff.",
+        "terms": "Prompt opt-in,partial settings,retained components and independent Models outcome explained.",
+        "next_action": "Read changes,choose prompt replacement deliberately,finish reading then Apply Reviewed Setup or Locate Exact Copy.",
+        "consequences": "Apply returns a proposal without a job;confirmed Models location is separate and survives Cancel. Current synthetic plan and recipe stay unchanged.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity;cancel/drain prevents replay. Injected Models rechecking labels are presentation only.",
+        "completion": "Visible Apply accepts the canonical selected proposal;recording-only Locate receives chosen identity/role. No actual Models execution.",
+        "recovery": "Failed note holds intent before refresh/callback/result;Save Note/readback then explicit retry. Cancel does not undo an independently confirmed Models outcome.",
+        "primary_action": "Apply Reviewed Setup names the final request decision;Help and Locate remain secondary.",
+        "action_placement": "Help beside intro;resource recovery,scrollable review,exact-details disclosure and fixed result footer retained.",
+        "action_label_outcome": "Apply Reviewed Setup adopts no job;Locate Exact Copy hands off separately;Cancel leaves the request unchanged.",
+        "action_reason": "Prompt replacement is opt-in;rechecking disables Apply/Locate;exact identity and readiness remain separate.",
+        "secondary_distinction": "Prompt toggles,resource choice and exact-details disclosure remain ordinary draft review;note settlement guards intent and completion.",
+        "keyboard_scaling": "F1,Find,full-guide scrolling and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes. General fonts/accessibility/novice review open.",
+        "visual_clutter": "One secondary Help fits;90px review minimum restores compact450/expanded620 limits. Shared Library short preview/reader density remains full-H/UI-06;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real review widget with synthetic canonical plans/recipe dictionaries,isolated profile,forbidden actual Models constructor. Recording-only Locate callback;location/rechecking flags injected. Component evidence only.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/actual Models/novice acceptance incomplete;shared Library density remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-setup-review-search-apply",
+      "capture_pins": {
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-search-apply/01_waiting_search.png": "4e3b16bd7769e012c060a98345c5898ce5dbcb53d232e7b9ca1d8ad8379aab12",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-search-apply/02_deliberate_retry_ready.png": "3005cbee4222c9c743ae33c2f2ecdbc7dc8a5c6fc97f529c62c3dbc2aae18673"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Compare a saved setup with the current request before Apply or a separate exact-location handoff.",
+        "terms": "Prompt opt-in,partial settings,retained components and independent Models outcome explained.",
+        "next_action": "Read changes,choose prompt replacement deliberately,finish reading then Apply Reviewed Setup or Locate Exact Copy.",
+        "consequences": "Apply returns a proposal without a job;confirmed Models location is separate and survives Cancel. Current synthetic plan and recipe stay unchanged.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity;cancel/drain prevents replay. Injected Models rechecking labels are presentation only.",
+        "completion": "Visible Apply accepts the canonical selected proposal;recording-only Locate receives chosen identity/role. No actual Models execution.",
+        "recovery": "Failed note holds intent before refresh/callback/result;Save Note/readback then explicit retry. Cancel does not undo an independently confirmed Models outcome.",
+        "primary_action": "Apply Reviewed Setup names the final request decision;Help and Locate remain secondary.",
+        "action_placement": "Help beside intro;resource recovery,scrollable review,exact-details disclosure and fixed result footer retained.",
+        "action_label_outcome": "Apply Reviewed Setup adopts no job;Locate Exact Copy hands off separately;Cancel leaves the request unchanged.",
+        "action_reason": "Prompt replacement is opt-in;rechecking disables Apply/Locate;exact identity and readiness remain separate.",
+        "secondary_distinction": "Prompt toggles,resource choice and exact-details disclosure remain ordinary draft review;note settlement guards intent and completion.",
+        "keyboard_scaling": "F1,Find,full-guide scrolling and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes. General fonts/accessibility/novice review open.",
+        "visual_clutter": "One secondary Help fits;90px review minimum restores compact450/expanded620 limits. Shared Library short preview/reader density remains full-H/UI-06;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real review widget with synthetic canonical plans/recipe dictionaries,isolated profile,forbidden actual Models constructor. Recording-only Locate callback;location/rechecking flags injected. Component evidence only.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/actual Models/novice acceptance incomplete;shared Library density remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-setup-review-search-locate",
+      "capture_pins": {
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-search-locate/01_waiting_search.png": "2b02e1a9b6e9370c46fc04a915f17bf86cd79b166566f8684095e4fb70f275d9",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-search-locate/02_deliberate_retry_ready.png": "5f413b3a2922a6a2490411d820b86515dd172b41dbf1d54c6f6638db091845c1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Compare a saved setup with the current request before Apply or a separate exact-location handoff.",
+        "terms": "Prompt opt-in,partial settings,retained components and independent Models outcome explained.",
+        "next_action": "Read changes,choose prompt replacement deliberately,finish reading then Apply Reviewed Setup or Locate Exact Copy.",
+        "consequences": "Apply returns a proposal without a job;confirmed Models location is separate and survives Cancel. Current synthetic plan and recipe stay unchanged.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity;cancel/drain prevents replay. Injected Models rechecking labels are presentation only.",
+        "completion": "Visible Apply accepts the canonical selected proposal;recording-only Locate receives chosen identity/role. No actual Models execution.",
+        "recovery": "Failed note holds intent before refresh/callback/result;Save Note/readback then explicit retry. Cancel does not undo an independently confirmed Models outcome.",
+        "primary_action": "Apply Reviewed Setup names the final request decision;Help and Locate remain secondary.",
+        "action_placement": "Help beside intro;resource recovery,scrollable review,exact-details disclosure and fixed result footer retained.",
+        "action_label_outcome": "Apply Reviewed Setup adopts no job;Locate Exact Copy hands off separately;Cancel leaves the request unchanged.",
+        "action_reason": "Prompt replacement is opt-in;rechecking disables Apply/Locate;exact identity and readiness remain separate.",
+        "secondary_distinction": "Prompt toggles,resource choice and exact-details disclosure remain ordinary draft review;note settlement guards intent and completion.",
+        "keyboard_scaling": "F1,Find,full-guide scrolling and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes. General fonts/accessibility/novice review open.",
+        "visual_clutter": "One secondary Help fits;90px review minimum restores compact450/expanded620 limits. Shared Library short preview/reader density remains full-H/UI-06;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real review widget with synthetic canonical plans/recipe dictionaries,isolated profile,forbidden actual Models constructor. Recording-only Locate callback;location/rechecking flags injected. Component evidence only.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/actual Models/novice acceptance incomplete;shared Library density remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-setup-review-location",
+      "capture_pins": {
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-location/01_recorded_location_rechecking.png": "42eed7103b69ca5098b61073dd93f60dcbcf38c2eefb55acde67ba938f8a3732",
+        ".tmp/lrn-full/g56a/visual03/captures/light-setup-review-location/02_recorded_location_retained.png": "909748ded00fc46c080b83014df5a6d1983f17663cc347cba1d0ecaf63564d56"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Compare a saved setup with the current request before Apply or a separate exact-location handoff.",
+        "terms": "Prompt opt-in,partial settings,retained components and independent Models outcome explained.",
+        "next_action": "Read changes,choose prompt replacement deliberately,finish reading then Apply Reviewed Setup or Locate Exact Copy.",
+        "consequences": "Apply returns a proposal without a job;confirmed Models location is separate and survives Cancel. Current synthetic plan and recipe stay unchanged.",
+        "progress": "Held Help worker shows scope,Elapsed1s and unknown-total activity;cancel/drain prevents replay. Injected Models rechecking labels are presentation only.",
+        "completion": "Visible Apply accepts the canonical selected proposal;recording-only Locate receives chosen identity/role. No actual Models execution.",
+        "recovery": "Failed note holds intent before refresh/callback/result;Save Note/readback then explicit retry. Cancel does not undo an independently confirmed Models outcome.",
+        "primary_action": "Apply Reviewed Setup names the final request decision;Help and Locate remain secondary.",
+        "action_placement": "Help beside intro;resource recovery,scrollable review,exact-details disclosure and fixed result footer retained.",
+        "action_label_outcome": "Apply Reviewed Setup adopts no job;Locate Exact Copy hands off separately;Cancel leaves the request unchanged.",
+        "action_reason": "Prompt replacement is opt-in;rechecking disables Apply/Locate;exact identity and readiness remain separate.",
+        "secondary_distinction": "Prompt toggles,resource choice and exact-details disclosure remain ordinary draft review;note settlement guards intent and completion.",
+        "keyboard_scaling": "F1,Find,full-guide scrolling and Return at Windows1920x1080logical/DPR2/SegoeUI10 in both themes. General fonts/accessibility/novice review open.",
+        "visual_clutter": "One secondary Help fits;90px review minimum restores compact450/expanded620 limits. Shared Library short preview/reader density remains full-H/UI-06;no new owned clipping observed."
+      },
+      "first_run_semantics": "Real review widget with synthetic canonical plans/recipe dictionaries,isolated profile,forbidden actual Models constructor. Recording-only Locate callback;location/rechecking flags injected. Component evidence only.",
+      "verdict": "partial",
+      "confusions": [
+        "Original parent/native/package/actual Models/novice acceptance incomplete;shared Library density remains full-H/UI-06."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-setup-review-search-apply",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Held Help worker shows scope,Elapsed1s and active unknown-total bar;intent refuses,cancel/drain,no replay,explicit retry only.",
+      "phase_scope_before_wait": "Search local Help/All local guides published before wait.",
+      "elapsed_evidence": "1100ms hold with Elapsed1s assertion.",
+      "activity_evidence": "Stock active indeterminate indicator;no invented total.",
+      "responsiveness": "tests/test_learning_setup_review_ui.py::test_delayed_setup_review_help_holds_intent_without_replay",
+      "cancellation": "tests/test_learning_setup_review_ui.py::test_delayed_setup_review_help_holds_intent_without_replay",
+      "failure_retry": "tests/test_learning_setup_review_ui.py::test_delayed_setup_review_help_holds_intent_without_replay",
+      "completion": "tests/test_learning_setup_review_ui.py::test_delayed_setup_review_help_holds_intent_without_replay"
+    },
+    {
+      "name": "dark-setup-review-search-locate",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Held Help worker shows scope,Elapsed1s and active unknown-total bar;intent refuses,cancel/drain,no replay,explicit retry only.",
+      "phase_scope_before_wait": "Search local Help/All local guides published before wait.",
+      "elapsed_evidence": "1100ms hold with Elapsed1s assertion.",
+      "activity_evidence": "Stock active indeterminate indicator;no invented total.",
+      "responsiveness": "tests/test_learning_setup_review_ui.py::test_delayed_setup_review_help_holds_intent_without_replay",
+      "cancellation": "tests/test_learning_setup_review_ui.py::test_delayed_setup_review_help_holds_intent_without_replay",
+      "failure_retry": "tests/test_learning_setup_review_ui.py::test_delayed_setup_review_help_holds_intent_without_replay",
+      "completion": "tests/test_learning_setup_review_ui.py::test_delayed_setup_review_help_holds_intent_without_replay"
+    },
+    {
+      "name": "light-setup-review-search-apply",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Held Help worker shows scope,Elapsed1s and active unknown-total bar;intent refuses,cancel/drain,no replay,explicit retry only.",
+      "phase_scope_before_wait": "Search local Help/All local guides published before wait.",
+      "elapsed_evidence": "1100ms hold with Elapsed1s assertion.",
+      "activity_evidence": "Stock active indeterminate indicator;no invented total.",
+      "responsiveness": "tests/test_learning_setup_review_ui.py::test_delayed_setup_review_help_holds_intent_without_replay",
+      "cancellation": "tests/test_learning_setup_review_ui.py::test_delayed_setup_review_help_holds_intent_without_replay",
+      "failure_retry": "tests/test_learning_setup_review_ui.py::test_delayed_setup_review_help_holds_intent_without_replay",
+      "completion": "tests/test_learning_setup_review_ui.py::test_delayed_setup_review_help_holds_intent_without_replay"
+    },
+    {
+      "name": "light-setup-review-search-locate",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Held Help worker shows scope,Elapsed1s and active unknown-total bar;intent refuses,cancel/drain,no replay,explicit retry only.",
+      "phase_scope_before_wait": "Search local Help/All local guides published before wait.",
+      "elapsed_evidence": "1100ms hold with Elapsed1s assertion.",
+      "activity_evidence": "Stock active indeterminate indicator;no invented total.",
+      "responsiveness": "tests/test_learning_setup_review_ui.py::test_delayed_setup_review_help_holds_intent_without_replay",
+      "cancellation": "tests/test_learning_setup_review_ui.py::test_delayed_setup_review_help_holds_intent_without_replay",
+      "failure_retry": "tests/test_learning_setup_review_ui.py::test_delayed_setup_review_help_holds_intent_without_replay",
+      "completion": "tests/test_learning_setup_review_ui.py::test_delayed_setup_review_help_holds_intent_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Original Generate > Use Saved Setup entry and actual parent adoption;native/package/hardware/global recovery;independent novice/font/accessibility",
+    "Actual saved resources,Models registry/ExactModelCopyDialog/location writes and production recheck delay/cancellation/error recovery;recording/injected presentation only"
+  ],
+  "unique_focused_cases": 66,
+  "retained_files": {
+    ".tmp/lrn-full/g56a/frozen.json": "8b92a12f72804b218584068907f8b1af4b51033d2e182f644bc76a76ee24b08e",
+    ".tmp/lrn-full/g56a/constructor-admission.xml": "e2fbb3ca94709259d83486551a8ce8b407e35bfb767826ddc3310c72325e4c2d",
+    ".tmp/lrn-full/g56a/focused-01.xml": "db17ff59389429216638357319b60eb0b183ef4f1c03ba4f6627530f9b53fb5a",
+    ".tmp/lrn-full/g56a/final-focused.xml": "960236de14b32cf1cd366694ca85fd6d7ce8fecb091c4bb092b7da8363397aa6",
+    ".tmp/lrn-full/g56a/source-proof02.json": "c0d3767ce810147879c18da86ab01cf76c57e291407308cd3d83928937144db5",
+    ".tmp/lrn-full/g56a/recovery02.json": "5ef5992d0acac76f39eaf315a7044ebc7dc4489392e9e5f91b10043267490303",
+    ".tmp/lrn-full/g56a/capture-03.log": "cd7618b24db2f5702248821479c45dfb5fe776452f8838c86868c512c8fe3fda",
+    ".tmp/lrn-full/g56a/geometry02/RESULT.json": "ef38101a3a9bad037e16becfbc2ce544d71de5207585e1b2f7e8a95ea969f6d0",
+    ".tmp/lrn-full/g56a/visual03/RESULT.json": "b75067e4f34db12a58c912646aa2d05c7510b9767deb1d391a867a37292ab714"
+  },
+  "incidental_findings": [
+    {
+      "owner": "LRN-01G56A",
+      "severity": "frozen-criterion failure corrected",
+      "screen": "Windows10pt compact setup review",
+      "evidence": "First Windows capture failed <=450. Exact HEAD and changed synthetic widgets both reached489 despite maximumHeight450. Review viewport minimum130->90 now passes compact450/expanded620;review text remains scrollable.",
+      "disposition": "Bounded correction to satisfy frozen height criterion;historical Plan JSON retained;source-proof02 isolates this additional line."
+    },
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "existing evidence limitation",
+      "screen": "Shared Learning Library and full reader",
+      "evidence": "All54captures inspected in nine sheets. Exact guide readable through scroll;Library preview and reader viewport remain short with long title.",
+      "disposition": "Retain existing shared-layout/novice acceptance gap;no unrelated Library rewrite."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g56a/execution.json": "a5aec2dccc884148b6a0804ffdf8c41e64008b26b9be01e05cd5066946f8ce1e"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "54captures/12Windows cases inspected;66unique focused passes. Exact guide,Apply/Locate preflights and stock completion verified. Compact-height failure corrected;recording-only location evidence. Original parent/actual Models/native/package/novice acceptance incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/g56a/visual03/RESULT.json": "b75067e4f34db12a58c912646aa2d05c7510b9767deb1d391a867a37292ab714"
+    },
+    "reviewed_pins_sha256": "26b1832abdee6c54fe2403566ba716e9e686529d8da1fded875a7128851de85e"
+  }
+}

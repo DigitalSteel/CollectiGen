@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "roadmap_id": "SUITE-12D",
+  "result": "release_host_standard_user_gate_unverified",
+  "candidate_sha256": "fd7cdecae2d047cd60405b195a6b122801568a2859e2d1d09660f1affe8a51ea",
+  "authorization": "Explicit disposable standard-account creation and exact generated-profile cleanup; standing application-testing authority; no further testing approval pending.",
+  "observed": {
+    "actual_nonadmin_token": true,
+    "metadata_and_owned_write_passed": true,
+    "shared_window_station_acl_changed": false,
+    "global_security_policy_changed": false,
+    "application_attempts": 1,
+    "root_result": "normal startup aborted before Manager/workflow creation; original Job creation native_failure; ordinary normal Close exits1",
+    "independent_native_discriminator": "Same account/private station, stock PowerShell kernel CreateJobObjectW with a fresh Local name independently returns AccessDenied5. This does not prove a product defect or ordinary interactive-user behavior.",
+    "final_kernel_probe_note": "PowerShell null-to-string marshalling means the row labelled unnamed is not used as proof of a native NULL-name call."
+  },
+  "evidence": [
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-standard-user-20261117\\account-phase-001.log",
+      "sha256": "0bf23e27059e10b172927056357db50c4520965f5e6442db8a8e40db2d3df536"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-standard-user-20261117\\account-phase-003.log",
+      "sha256": "36157f1f8b5dc61a6851be1c2131d5c19f2638e04e71689bf85596e2dfacea01"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-standard-user-20261117\\probe\\RESULT.json",
+      "sha256": "89fedab0f20c6fa5b313c37073699cf344922185a417e91066e9204a38cb0faa"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-standard-user-20261117\\probe\\KERNEL_JOBS.json",
+      "sha256": "a3488da275f6f0f60e99919992049f68200aa1f9a1149fea352e2b3af34675d0"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-standard-user-20261117\\probe\\FINAL.json",
+      "sha256": "440d0e17c3209da850067b5f5d1f59356c160bcf0c2dade648d778c45802a59e"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-standard-user-20261117\\native-install\\FINAL.json",
+      "sha256": "68ca3dcf6e75762eac0119188ce154b6cc62ae993d5608c442c867e18a06260f"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-standard-user-20261117\\ORIGINAL_ROOT_CLOSE.json",
+      "sha256": "a0876daf03f56ee57eeb81491d388595e6a5192111d188cf0f9045dd8a263cec"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-standard-user-20261117\\IMMUTABLE_READBACK.json",
+      "sha256": "321e5419ee0abbe83124c21a5c970a0b36b06de65f9e08d7b8a23e07f8d57d8b"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-standard-user-20261117\\ACCOUNT_STATE.json",
+      "sha256": "61237e96d8c54e53365864c9c3af73452f4421a9feb5bb48a29b9c0d856b5e0e"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-standard-user-20261117\\CLEANUP_READBACK.json",
+      "sha256": "23b9f122046253b8b8b983a6c70b9f5cd0cf474fa0f211810bbe807c2f3c9e65"
+    }
+  ],
+  "cleanup": {
+    "account_absent": true,
+    "profile_record_absent": true,
+    "created_profile_path_absent": true,
+    "original_root_absent": true,
+    "original_driver_absent": true,
+    "owned_fixture_sid_grants_removed": true,
+    "password_persisted": false
+  },
+  "immutable_files": 2356,
+  "blocker": "Current secondary-logon/private-station execution context refuses native Job allocation before child creation. Do not repeat unchanged runs or change shared station/namespace ACLs, UAC, AppLocker or other security policy.",
+  "candidate_resume_point": "Retained fd7cdeca Manageref81225 plus signed Generate21956929/Train2ae738ad. Resume only the non-elevated launcher/install/module Close-health gate on a supported normal-user token/session that permits ordinary Job creation; reuse all completed functional/preparation/recovery checks.",
+  "independent_next_action": "Finish sanitized public validation/source/assets preparation and production acquisition-profile assembly; actual publication/download/feed/default-README qualification remains open. No new module version, Root/Reader/C3A trial or private trainer/data export."
+}

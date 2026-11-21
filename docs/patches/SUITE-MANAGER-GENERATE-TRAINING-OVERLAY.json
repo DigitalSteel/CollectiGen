@@ -1,0 +1,2087 @@
+{
+  "parent_inventory_sha256": "25c39a10c1943ce7341f293ad72f1742fe1b4737e4509be9a83694137bfdc6e5",
+  "changes": {
+    "core/generation_saved_work.py": {
+      "before": {
+        "sha256": "95adbfd8f4ae4d1eec00d9c5ba19b5c4185839258cb9c388016a8d699f163b5d",
+        "size_bytes": 36767
+      },
+      "after": {
+        "sha256": "c5b0f6a33b9971c9785918c9b94eab8c4d4c6414776cc7c7682f92e619ae44a0",
+        "size_bytes": 37004
+      }
+    },
+    "qt_app/generation_dialog.py": {
+      "before": {
+        "size_bytes": 268558,
+        "sha256": "35704e8d6d474219c04c52fade053b1d027369e555c31786e40336d30073b87c"
+      },
+      "after": {
+        "sha256": "58a3ead78c67c85ec282feb398cf702a254a484b28a08ecef9a87d69afff1b75",
+        "size_bytes": 268885
+      }
+    },
+    "suite_core/manager/krea_training_review.py": {
+      "before": {
+        "sha256": "485620da2fc2c7d401c2489681008ceb85d827352558efda5ccd6c87b0fb2fad",
+        "size_bytes": 14564
+      },
+      "after": {
+        "sha256": "5570e4ad3d237cca70c412dc573deabb2f67b362bac482ee4ca4e64bd1c7d516",
+        "size_bytes": 14586
+      }
+    }
+  },
+  "candidate_inventory_sha256": "9c0142b677bddb242c7335a50c7fd5ad0dd07099754d545409a1b4145f3547e1",
+  "overlay": "SUITE-MANAGER-GENERATE-TRAINING-OVERLAY.zip",
+  "overlay_sha256": "412d0fa81f1898360fe6428fd9f3c742f372f342ca90bd0b557d780de02f4e66",
+  "verification": "Stock inventory and privacy scan, offscreen Manager Applications portable request export and collision refusal, and SDXL cancellation and return with a synthetic package and delayed verifier.",
+  "boundary": "Isolated source handoff. Production source admission, signing and installed rollback remain open.",
+  "measured_cohort_comparison": {
+    "measured_manifest_sha256": "407f06d0c6a18ad0b6deff15ecc63f72c35e7a72b4dc4cfd1fa9a63aca00f76f",
+    "proposed_manifest_sha256": "a151834a8940d47eb428287e9d99a8211345190a39e621c85775089bccd0feb9",
+    "serialization": "Measured row order and keys; replace bytes and sha256 from the joined inventory; JSON indent 2 with final LF.",
+    "measured_rows": 804,
+    "candidate_inventory_rows": 992,
+    "changes": [
+      {
+        "path": "core/component_acquisition.py",
+        "measured_sha256": "04304db96f595b6d7a1a9f62e6645c506a3ea9ae642d73b2c2efec22172b93ce",
+        "candidate_sha256": "01372f54dd759be52b27a5bd7ab69161d8a698e450c7c8141a74cab2e75eac1d"
+      },
+      {
+        "path": "core/generation_saved_work.py",
+        "measured_sha256": "c719d8b5d6d67d06a794c830198fd8e068dbe13a737ef68e1b7bebc2deac580c",
+        "candidate_sha256": "c5b0f6a33b9971c9785918c9b94eab8c4d4c6414776cc7c7682f92e619ae44a0"
+      },
+      {
+        "path": "core/krea_training_compatibility.py",
+        "measured_sha256": "580d8e78c7fd011500c7f535fcbd9f7164bcecbe10271d4aff6f9d72feeabc73",
+        "candidate_sha256": "a47a98e0b653a6767e4c2954fafabf9b3fd236dc00dc367022ed65dcf3a83e28"
+      },
+      {
+        "path": "core/swarm_setup_file_import.py",
+        "measured_sha256": "acec2b5de36637cb5cbdeac911cb70e9b929b2e23e5e65b90e091597a4ce02fc",
+        "candidate_sha256": "23b2023d2d852abd67525325446c042548fbf46ddaf0bd0da8ae29df6cc92c79"
+      },
+      {
+        "path": "core/tag_default_package.py",
+        "measured_sha256": "8c205b57659271b04d134bed2ac59231db2c891958effc9d4362edfe23b8e888",
+        "candidate_sha256": "a89e4decb91089715001df0ed4ec28b90fcd48e00024be57b556bf98b4939d1b"
+      },
+      {
+        "path": "core/training_adapter_preview.py",
+        "measured_sha256": "3c14416e9467ca5c2331ba02cd9151ba167af5d6658d7129700db51ebbf65cd5",
+        "candidate_sha256": "00239e7bfc2c452202fd1bfd9f1ffbc6d55f545e77cbd2af0ff7a988783bef37"
+      },
+      {
+        "path": "core/training_package.py",
+        "measured_sha256": "1aeab67bfde6840331e57a54f1daeb392e956546b5965d5efcb32d9bc63e478f",
+        "candidate_sha256": "c503fcf1845a1a5f150a435fc4445913b1e38e4e364a94ed067baa2fa53aed9a"
+      },
+      {
+        "path": "qt_app/generation_dialog.py",
+        "measured_sha256": "35704e8d6d474219c04c52fade053b1d027369e555c31786e40336d30073b87c",
+        "candidate_sha256": "58a3ead78c67c85ec282feb398cf702a254a484b28a08ecef9a87d69afff1b75"
+      },
+      {
+        "path": "qt_app/generation_saved_work_dialog.py",
+        "measured_sha256": "8a7ee58f8fc426ff50bbca222fb04f3303dd8b27f4255805b501ed6e21ccf664",
+        "candidate_sha256": "b2de6f836305bd1ca87125e032bf164f060cb22b363de5857e12be83d21edb4e"
+      },
+      {
+        "path": "qt_app/generation_workflow.py",
+        "measured_sha256": "5ae02392dd41540f8610f33b1ed86368f16c7de8a2d9d3ab6563dfeecde33826",
+        "candidate_sha256": "4afaa95e731ffff40a5082040532db231c3df1abbc315549c03ae256b273ae27"
+      },
+      {
+        "path": "release_contract.py",
+        "measured_sha256": "a3b53668035520683e88473383fd2aaa2fa452b1cf2c7bb24083e3eab4a1c647",
+        "candidate_sha256": "aa49f93b13f6e6b2f73499805f16a071f09a1bb50b4b88cf38a687b7c7b4c86d"
+      },
+      {
+        "path": "suite_core/discovery/component_release_signature.py",
+        "measured_sha256": "1a9b5d28ac4fd5d11de9637d74a191dbed82a8d63bf4dcb61317642206d532e6",
+        "candidate_sha256": "5304f6d09c3c5e37daf6362e600ecc2631d5a113a0e9dccf08d9423c61cf0207"
+      },
+      {
+        "path": "suite_core/manager/krea_training_review.py",
+        "measured_sha256": "42df23212ef554a6048fe12fe3de1c23331ae35f694e4b99620f91131a0e2c98",
+        "candidate_sha256": "5570e4ad3d237cca70c412dc573deabb2f67b362bac482ee4ca4e64bd1c7d516"
+      },
+      {
+        "path": "suite_core/manager/window.py",
+        "measured_sha256": "a7ff4da5b4fcc5fe3c242d5a17d171633d19106f5c581b52c71baed50eb84b95",
+        "candidate_sha256": "ee51e3e6aceb5e05b43d1a6bc59b134b10ba9a5479dd7070d8760b6a7c4c7db0"
+      }
+    ],
+    "missing_rows": 0,
+    "python_rows_outside_runtime_manifest": 0,
+    "boundary": "Read-only comparison and proposed manifest. No stage, build, admission or actor/grant validation."
+  },
+  "create_only_picker_followup": {
+    "parent_inventory": {
+      "sha256": "9c0142b677bddb242c7335a50c7fd5ad0dd07099754d545409a1b4145f3547e1",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "c7930fcb4c3c4396eae57b848a7f499f560f2811a4143e16ed231dc3945f3dd1",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "qt_app/generation_dialog.py": {
+        "before": {
+          "sha256": "58a3ead78c67c85ec282feb398cf702a254a484b28a08ecef9a87d69afff1b75",
+          "size_bytes": 268885
+        },
+        "after": {
+          "sha256": "4dbef7ae03f3309dac167ebee74707cf47bfe0cc0821ed6c20afa8dd33a6c681",
+          "size_bytes": 269043
+        }
+      },
+      "qt_app/generation_saved_work_dialog.py": {
+        "before": {
+          "sha256": "b2de6f836305bd1ca87125e032bf164f060cb22b363de5857e12be83d21edb4e",
+          "size_bytes": 35655
+        },
+        "after": {
+          "sha256": "2b58c7040d10b8b7c908bed951b3652afa2aa630118392e2a06482af86ea5f71",
+          "size_bytes": 35697
+        }
+      }
+    },
+    "replay": "Apply only the Export Generation Request picker option from 19ae0926 and the Export One Saved Item picker option from c6e88b02 to the two pinned call sites. Retain the candidate call-site context and line endings.",
+    "verification": "Stock public-source checks and two offscreen Manager Applications routes passed. File pickers and normal-entry session were supplied by the harness."
+  },
+  "training_capability_guidance": {
+    "parent_inventory": {
+      "sha256": "c7930fcb4c3c4396eae57b848a7f499f560f2811a4143e16ed231dc3945f3dd1",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "c9fec88b372e726d9fe4862ca76b2e040149bb7bd21c065ce7b54da545300119",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "suite_core/manager/krea_training_review.py": {
+        "before": {
+          "sha256": "5570e4ad3d237cca70c412dc573deabb2f67b362bac482ee4ca4e64bd1c7d516",
+          "size_bytes": 14586
+        },
+        "after": {
+          "sha256": "61e11ae70d83eddd0096e98c5a60c42365041698235e289976770da68565fa59",
+          "size_bytes": 15221
+        }
+      },
+      "suite_core/manager/window.py": {
+        "before": {
+          "sha256": "ee51e3e6aceb5e05b43d1a6bc59b134b10ba9a5479dd7070d8760b6a7c4c7db0",
+          "size_bytes": 184976
+        },
+        "after": {
+          "sha256": "f0370412399bed13d6f39d4f5795c6bdca96e3a0992f53d871b4e3c919e6d291",
+          "size_bytes": 184971
+        }
+      }
+    },
+    "patch": "SUITE-MANAGER-TRAINING-CAPABILITIES.patch",
+    "patch_sha256": "4f0bf36fecf1263d2c799e5b7db0f6af8aca48c8faa27f4752d166f97203924b",
+    "verification": "Offscreen Manager Applications: SDXL-only guidance, Krea refusal with no admitted registry, and Krea read-only report with admitted synthetic registry. Intercepted picker; no trainer or dataset verifier executed. Stock public source scan passed.",
+    "overlay": "SUITE-MANAGER-TRAINING-CAPABILITIES-OVERLAY.zip",
+    "overlay_pin": {
+      "sha256": "a03c5383ab5107afd77c4f97182affdf6c0f1cf7a216e10f89b00c7ac6f6d5e0",
+      "size_bytes": 44509
+    },
+    "replay": "Use the byte-preserving overlay for exact source replay. The text patch is for review because line-ending normalization changes file identity."
+  },
+  "open_workspace_export_close": {
+    "parent_inventory": {
+      "sha256": "c9fec88b372e726d9fe4862ca76b2e040149bb7bd21c065ce7b54da545300119",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "1a34c011825d34c295cbf1d26be6e91b1bb1a672ff6ac164aeec34854ebef115",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "qt_app/generation_dialog.py": {
+        "before": {
+          "sha256": "4dbef7ae03f3309dac167ebee74707cf47bfe0cc0821ed6c20afa8dd33a6c681",
+          "size_bytes": 269043
+        },
+        "after": {
+          "sha256": "ab7794918c1676ed7518540f4b8bc37bb0ba6a3bdefb0cbb6661e920baac90eb",
+          "size_bytes": 269621
+        }
+      }
+    },
+    "replay": "Apply the planning export Close guard from f37bc47f to the pinned workspace file, preserving line endings."
+  },
+  "open_workspace_external_import": {
+    "parent_inventory": {
+      "sha256": "1a34c011825d34c295cbf1d26be6e91b1bb1a672ff6ac164aeec34854ebef115",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "b2dfc32f33886c7e3147d6b0c0295ad5e476f2e3fc6363aa1bc3ec2cc731aec1",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "qt_app/generation_dialog.py": {
+        "before": {
+          "sha256": "ab7794918c1676ed7518540f4b8bc37bb0ba6a3bdefb0cbb6661e920baac90eb",
+          "size_bytes": 269621
+        },
+        "after": {
+          "sha256": "2f9e38c67fb6351b443c8697e67b90f5bf7518548d2a790cff30c47fdecbbf63",
+          "size_bytes": 270305
+        }
+      }
+    },
+    "replay": "Apply the external import changes inside _choose_load from e59f5c36, retaining the existing candidate picker and recovery routes.",
+    "verification": "Stock public-source checks and offscreen Manager Applications load, edit, Close and Resume. One managed draft, unchanged external request, and no generator lookup."
+  },
+  "open_workspace_import_close": {
+    "parent_inventory": {
+      "sha256": "b2dfc32f33886c7e3147d6b0c0295ad5e476f2e3fc6363aa1bc3ec2cc731aec1",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "d82c27d2be398a76b8565b4b1b63922af10dd1912fd8575ff88e29a058a665dc",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "qt_app/generation_dialog.py": {
+        "before": {
+          "sha256": "2f9e38c67fb6351b443c8697e67b90f5bf7518548d2a790cff30c47fdecbbf63",
+          "size_bytes": 270305
+        },
+        "after": {
+          "sha256": "e254733c9348bf48adc94d556c75e79a8ad1c0cd183180ff4c4877e6f95c50b5",
+          "size_bytes": 270660
+        }
+      }
+    },
+    "replay": "Port the shared planning picker guard from 3d88d764, preserving the candidate's existing learning-library boundary.",
+    "verification": "Stock inventory and privacy scan and offscreen Manager Applications import cancellation, retry, Close, Resume and export collision checks. Intercepted pickers and simulated entry session."
+  },
+  "open_workspace_picker_autosave": {
+    "parent_inventory": {
+      "sha256": "d82c27d2be398a76b8565b4b1b63922af10dd1912fd8575ff88e29a058a665dc",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "f262c919b1406c074f6e8b58fbcc213ba23be64894751417fd0520649ffb5f03",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "qt_app/generation_dialog.py": {
+        "before": {
+          "sha256": "e254733c9348bf48adc94d556c75e79a8ad1c0cd183180ff4c4877e6f95c50b5",
+          "size_bytes": 270660
+        },
+        "after": {
+          "sha256": "b5c5c24eb18eae1f773b4be35c644043fc30255d265ee05f46eb75f3000fd962",
+          "size_bytes": 270714
+        }
+      }
+    },
+    "replay": "Apply the autosave guard in 35c1aad9 to the pinned Generation dialog, preserving line endings.",
+    "verification": "Stock public-source checks and offscreen Applications: timer during export picker, close held, successful export and collision refusal, Close saved local edit, Resume reopened exact digest."
+  },
+  "recovery_picker_close": {
+    "parent_inventory": {
+      "sha256": "f262c919b1406c074f6e8b58fbcc213ba23be64894751417fd0520649ffb5f03",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "fb10e3d83c31f41837915bdf15fc02374dc394b4708655bad408502d14075b20",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "qt_app/generation_dialog.py": {
+        "before": {
+          "sha256": "b5c5c24eb18eae1f773b4be35c644043fc30255d265ee05f46eb75f3000fd962",
+          "size_bytes": 270714
+        },
+        "after": {
+          "sha256": "2d0d029f2c5a2f1ec0c7190bef736d3b60e53b6304df184b8147d53187861d7d",
+          "size_bytes": 270969
+        }
+      }
+    },
+    "patch": "SUITE-MANAGER-RECOVERY-PICKER-CLOSE.patch",
+    "patch_sha256": "3889de95120ce7504c7efc2e0137e07695e52b03d15cf652ed6e1702b6012e1e",
+    "verification": "Offscreen Applications, Close held at both intercepted recovery dialogs, cancelled confirmation, explicit retry, no pending recovery, unchanged source and draft, ordinary Close. Stock inventory and privacy checks passed."
+  },
+  "consolidated_replay": {
+    "parent_inventory": {
+      "sha256": "25c39a10c1943ce7341f293ad72f1742fe1b4737e4509be9a83694137bfdc6e5",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "fb10e3d83c31f41837915bdf15fc02374dc394b4708655bad408502d14075b20",
+      "size_bytes": 158704
+    },
+    "overlay": "SUITE-MANAGER-GENERATE-TRAINING-CONSOLIDATED.zip",
+    "overlay_pin": {
+      "sha256": "12898d63066e9426514c17e2aa19a1fc5be4b95acb8262e20b49b17c24dfc056",
+      "size_bytes": 120580
+    },
+    "changes": {
+      "core/generation_saved_work.py": {
+        "before": {
+          "sha256": "95adbfd8f4ae4d1eec00d9c5ba19b5c4185839258cb9c388016a8d699f163b5d",
+          "size_bytes": 36767
+        },
+        "after": {
+          "sha256": "c5b0f6a33b9971c9785918c9b94eab8c4d4c6414776cc7c7682f92e619ae44a0",
+          "size_bytes": 37004
+        }
+      },
+      "qt_app/generation_dialog.py": {
+        "before": {
+          "size_bytes": 268558,
+          "sha256": "35704e8d6d474219c04c52fade053b1d027369e555c31786e40336d30073b87c"
+        },
+        "after": {
+          "sha256": "2d0d029f2c5a2f1ec0c7190bef736d3b60e53b6304df184b8147d53187861d7d",
+          "size_bytes": 270969
+        }
+      },
+      "qt_app/generation_saved_work_dialog.py": {
+        "before": {
+          "sha256": "b2de6f836305bd1ca87125e032bf164f060cb22b363de5857e12be83d21edb4e",
+          "size_bytes": 35655
+        },
+        "after": {
+          "sha256": "2b58c7040d10b8b7c908bed951b3652afa2aa630118392e2a06482af86ea5f71",
+          "size_bytes": 35697
+        }
+      },
+      "suite_core/manager/window.py": {
+        "before": {
+          "sha256": "ee51e3e6aceb5e05b43d1a6bc59b134b10ba9a5479dd7070d8760b6a7c4c7db0",
+          "size_bytes": 184976
+        },
+        "after": {
+          "sha256": "f0370412399bed13d6f39d4f5795c6bdca96e3a0992f53d871b4e3c919e6d291",
+          "size_bytes": 184971
+        }
+      },
+      "suite_core/manager/krea_training_review.py": {
+        "before": {
+          "sha256": "485620da2fc2c7d401c2489681008ceb85d827352558efda5ccd6c87b0fb2fad",
+          "size_bytes": 14564
+        },
+        "after": {
+          "sha256": "61e11ae70d83eddd0096e98c5a60c42365041698235e289976770da68565fa59",
+          "size_bytes": 15221
+        }
+      }
+    },
+    "boundary": "Byte-exact source replay for SUITE-10B review. No stage, build, signing, native trial or install.",
+    "proposed_measured_cohort_sha256": "f48f8df4a1046bf98b086279727c6eab1adf24f19e2bce2970305064b0534cca",
+    "measured_cohort_changed_paths": [
+      "core/component_acquisition.py",
+      "core/generation_saved_work.py",
+      "core/krea_training_compatibility.py",
+      "core/swarm_setup_file_import.py",
+      "core/tag_default_package.py",
+      "core/training_adapter_preview.py",
+      "core/training_package.py",
+      "qt_app/generation_dialog.py",
+      "qt_app/generation_saved_work_dialog.py",
+      "qt_app/generation_workflow.py",
+      "release_contract.py",
+      "suite_core/discovery/component_release_signature.py",
+      "suite_core/manager/krea_training_review.py",
+      "suite_core/manager/window.py"
+    ],
+    "verification": "Exact inventory reproduced from pinned parent and five archived members. Stock public-source inventory and privacy checks passed; all 804 measured-cohort paths present and Python paths runtime-declared."
+  },
+  "training_manual_handoff_seed": {
+    "parent_inventory": {
+      "sha256": "fb10e3d83c31f41837915bdf15fc02374dc394b4708655bad408502d14075b20",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "5d676c9946832238f486556a05dc9bef08f043ba090d5596fe5f9b42a2d6f2df",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "suite_core/manager/krea_training_review.py": {
+        "before": {
+          "sha256": "61e11ae70d83eddd0096e98c5a60c42365041698235e289976770da68565fa59",
+          "size_bytes": 15221
+        },
+        "after": {
+          "sha256": "f67548d41ed92ef7757f3d5a710a429100dfa247ae5128b376091c16f453e203",
+          "size_bytes": 15270
+        }
+      }
+    },
+    "replay": "In the manual handoff settings text, insert f\"Seed: {configuration.seed}\\n\" immediately after the learning rate line, preserving source line endings.",
+    "verification": "Stock public-source checks and offscreen Manager Applications with generated SDXL package. Exact seed 4294967295 and learning rate 1e-09 visible. Package unchanged; no trainer or worker launched."
+  },
+  "acquisition_damaged_cache_retry": {
+    "parent_inventory": {
+      "sha256": "5d676c9946832238f486556a05dc9bef08f043ba090d5596fe5f9b42a2d6f2df",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "ccafd1eb8b095e87dd4f567161fc99dea9ee4e06d6cb7e8cb0ca2cb80c21f821",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "core/component_acquisition.py": {
+        "before": {
+          "sha256": "01372f54dd759be52b27a5bd7ab69161d8a698e450c7c8141a74cab2e75eac1d",
+          "size_bytes": 21633
+        },
+        "after": {
+          "sha256": "c4c7c9c5b718828b77a0a70f56b61593e65e213aae3624c8eaf9737e333a125d",
+          "size_bytes": 22368
+        }
+      },
+      "tests/test_component_acquisition.py": {
+        "before": {
+          "sha256": "7ca5d83ef01fcdf43554f0fa7db039c4ebd7735ea50e48aa7edf226e91a516c9",
+          "size_bytes": 17646
+        },
+        "after": {
+          "sha256": "e27f6576072a72786556694a93f087403f1fb7a1d4b6b9ac4d580f7e516e7026",
+          "size_bytes": 18670
+        }
+      }
+    },
+    "overlay": "SUITE-MANAGER-DAMAGED-CACHE-RETRY-OVERLAY.zip",
+    "overlay_pin": {
+      "sha256": "f3530c45537dbb9aff8f28ebe530cc0a26c3db062e31f9c8581e119974d5d18e",
+      "size_bytes": 11141
+    },
+    "verification": "59 acquisition tests passed, including signed cache damage refusal, explicit fresh retry, retention and quota hold. Stock inventory and privacy checks passed. No live download or native launch.",
+    "live_organizer_verification": {
+      "inventory_sha256": "ccafd1eb8b095e87dd4f567161fc99dea9ee4e06d6cb7e8cb0ca2cb80c21f821",
+      "release_id": 434057072,
+      "asset_id": 709858531,
+      "verified_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+      "damaged_sha256": "89cd48a6da1c0f0c180e5c16c184491eee55f422b6b5b2ff9bb710fd740e481a",
+      "artifact_requests": 2,
+      "scope": "Anonymous signed download, owned cache mutation, refusal, explicit fresh retry, verified reuse. No extraction or installation."
+    },
+    "live_tag_database_verification": {
+      "inventory_sha256": "ccafd1eb8b095e87dd4f567161fc99dea9ee4e06d6cb7e8cb0ca2cb80c21f821",
+      "release_id": 412865338,
+      "asset_id": 640764487,
+      "verified_sha256": "9c361e0e99d1680d28b357cfc142cd65eae60f0e46a86beb8e3dbefc3458fd97",
+      "damaged_sha256": "b1e9ae551b589c9ca8e122d700fb9aa6451c7649bd321ba0fe1e0950489ff422",
+      "artifact_requests": 2,
+      "foundation": "3019a499b0aa7cf6f1fc176439d4d9cfd80aa56b82061c658286644099624735",
+      "scope": "Live anonymous Tag Database cache refusal, explicit fresh retry and disposable preparation. No catalog Apply."
+    }
+  },
+  "acquisition_cache_capacity_guidance": {
+    "parent_inventory": {
+      "sha256": "ccafd1eb8b095e87dd4f567161fc99dea9ee4e06d6cb7e8cb0ca2cb80c21f821",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "5dd5a12276e9fe99daa5d751f35d5445f919991c5fda032805794507dd6575fc",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "core/component_acquisition.py": {
+        "before": {
+          "sha256": "c4c7c9c5b718828b77a0a70f56b61593e65e213aae3624c8eaf9737e333a125d",
+          "size_bytes": 22368
+        },
+        "after": {
+          "sha256": "12117492f62e2ad51357db46601d44cf35d2d382afb877b094160e190d7e30a6",
+          "size_bytes": 22634
+        }
+      },
+      "suite_core/manager/encyclopedia_acquisition_ui.py": {
+        "before": {
+          "sha256": "3dc42aac3488d44bb7411f8ececc101e440f731ca3383b7109d30b0061324453",
+          "size_bytes": 28505
+        },
+        "after": {
+          "sha256": "b679740423772326ffc08cb89f2d32097bac7cb9d4814d74b42e6dc37466c3b6",
+          "size_bytes": 28832
+        }
+      }
+    },
+    "overlay": "SUITE-MANAGER-CACHE-CAPACITY-OVERLAY.zip",
+    "overlay_pin": {
+      "sha256": "169edc94fbe857b82bc387f696a12b732a6620c490e44b3d6a1971f7809a8f7d",
+      "size_bytes": 12626
+    },
+    "verification": "Three focused cache quota checks, stock public-source checks and offscreen Organizer retry with a synthetic signed feed. No staging, install or native execution."
+  },
+  "tag_database_cache_capacity_guidance": {
+    "parent_inventory": {
+      "sha256": "5dd5a12276e9fe99daa5d751f35d5445f919991c5fda032805794507dd6575fc",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "e919373b497a3156a47050a8aa733906c9d5fbaeedf32f8b377f3eab8c3ae2b5",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "suite_core/encyclopedia/catalog_ui.py": {
+        "before": {
+          "sha256": "894ab55c2e25509cd785adda1da03a775fcaaf515ce729304d9cb9499de3cf7f",
+          "size_bytes": 79444
+        },
+        "after": {
+          "sha256": "cf7f53a3189cb666c9e98e6499795be799b54e2b63c36904abc46983bd5296a8",
+          "size_bytes": 79683
+        }
+      },
+      "suite_core/encyclopedia/default_acquisition_controller.py": {
+        "before": {
+          "sha256": "f17e5f66777fef79a6f97786504079066699601526078e6e4cb85634c51aaefe",
+          "size_bytes": 5849
+        },
+        "after": {
+          "sha256": "050e3f7e47eecd8ca9438034c6368ebc742ef27de44cd05c89af69e5c305cead",
+          "size_bytes": 6043
+        }
+      }
+    },
+    "overlay": "SUITE-MANAGER-TAG-CACHE-CAPACITY-OVERLAY.zip",
+    "overlay_pin": {
+      "sha256": "939de90158c571c83280cc28d758a7678af503dd87a10bc7d088ff669357a9cf",
+      "size_bytes": 17827
+    },
+    "verification": "Offscreen Tag Database cache quota message using exact signed release replay and synthetic baseline. No import or native catalog. Stock inventory and privacy checks passed."
+  },
+  "joined_acquisition_training_source_review": {
+    "inventory_sha256": "e919373b497a3156a47050a8aa733906c9d5fbaeedf32f8b377f3eab8c3ae2b5",
+    "changed_since_consolidated": [
+      "core/component_acquisition.py",
+      "suite_core/encyclopedia/catalog_ui.py",
+      "suite_core/encyclopedia/default_acquisition_controller.py",
+      "suite_core/manager/encyclopedia_acquisition_ui.py",
+      "suite_core/manager/krea_training_review.py",
+      "tests/test_component_acquisition.py"
+    ],
+    "proposed_measured_cohort_sha256": "bac5a075b6b0dfe5ef0df1a59dc0d0a4a5d13a91035e81bfc2fbdcc71b048755",
+    "changed_since_measured": [
+      "core/component_acquisition.py",
+      "core/generation_saved_work.py",
+      "core/krea_training_compatibility.py",
+      "core/swarm_setup_file_import.py",
+      "core/tag_default_package.py",
+      "core/training_adapter_preview.py",
+      "core/training_package.py",
+      "qt_app/generation_dialog.py",
+      "qt_app/generation_saved_work_dialog.py",
+      "qt_app/generation_workflow.py",
+      "release_contract.py",
+      "suite_core/discovery/component_release_signature.py",
+      "suite_core/encyclopedia/catalog_ui.py",
+      "suite_core/encyclopedia/default_acquisition_controller.py",
+      "suite_core/manager/encyclopedia_acquisition_ui.py",
+      "suite_core/manager/krea_training_review.py",
+      "suite_core/manager/window.py"
+    ],
+    "verification": "All 804 measured paths present and Python paths runtime-declared. Five changed runtime members and one test since consolidated source. No Organizer source or Manager module manifest changes. 59 acquisition tests passed on this exact tree.",
+    "boundary": "Source-only cohort comparison. Source admission, actor/grant, signing and installed rollback remain open."
+  },
+  "training_manual_handoff_settings_completion": {
+    "parent_inventory": {
+      "sha256": "e919373b497a3156a47050a8aa733906c9d5fbaeedf32f8b377f3eab8c3ae2b5",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "5da9c0c577dfb505e725005dfdadd698ebfe9b501cce967e383b756100a5eaed",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "suite_core/manager/krea_training_review.py": {
+        "before": {
+          "sha256": "f67548d41ed92ef7757f3d5a710a429100dfa247ae5128b376091c16f453e203",
+          "size_bytes": 15270
+        },
+        "after": {
+          "sha256": "9cfe6ae59b137a135bef5e62191981986dc25d011d4dad149cf69ff888f6f4aa",
+          "size_bytes": 15974
+        }
+      }
+    },
+    "overlay": "SUITE-MANAGER-TRAINING-HANDOFF-COMPLETE-SETTINGS.zip",
+    "overlay_pin": {
+      "sha256": "a77719f9758defff261a40697ea602413c88e978b2c8a007093dea2e587fe835",
+      "size_bytes": 4367
+    },
+    "verification": "Stock inventory and privacy checks and offscreen Manager Applications Training Settings from a generated SDXL package. Intercepted picker, exact settings, unchanged package, no trainer or dataset execution."
+  },
+  "draft_and_krea_recovery_source_handoff": {
+    "parent_inventory": {
+      "sha256": "5da9c0c577dfb505e725005dfdadd698ebfe9b501cce967e383b756100a5eaed",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "2057f052723bbfc5df8c3aa454650419c91a9122c462090e68dbe47d122af6df",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "core/generation_saved_work.py": {
+        "before": {
+          "sha256": "c5b0f6a33b9971c9785918c9b94eab8c4d4c6414776cc7c7682f92e619ae44a0",
+          "size_bytes": 37004
+        },
+        "after": {
+          "sha256": "81174ceed5deb4fda2fcf0907f0e79608f52ea8f469d6cb36119e04e588d887e",
+          "size_bytes": 36997
+        }
+      },
+      "core/krea_training_compatibility.py": {
+        "before": {
+          "sha256": "a47a98e0b653a6767e4c2954fafabf9b3fd236dc00dc367022ed65dcf3a83e28",
+          "size_bytes": 11078
+        },
+        "after": {
+          "sha256": "1c75b9041610f278474f77de3537bdf15145d0711da318abf7b8a018eb1db920",
+          "size_bytes": 11365
+        }
+      }
+    },
+    "source_commits": [
+      "c1b2ed5f",
+      "af94c515"
+    ],
+    "overlay": "SUITE-MANAGER-DRAFT-AND-KREA-RECOVERY.zip",
+    "overlay_pin": {
+      "sha256": "c0749f3b68f8127abdd4105c1e4cb63c0620b4255be6a9057946fb0c5c0e29c3",
+      "size_bytes": 13230
+    },
+    "verification": "The two-member overlay reconstructed the exact candidate inventory. Stock inventory and privacy checks passed. Generate import recovery was checked on the immediate predecessor. Krea registry refusal and retry were checked on this candidate.",
+    "boundary": "Source handoff only. Visual readability, source admission, approved signing and authenticated installed rollback remain open."
+  },
+  "reviewed_setup_export_manager_source": {
+    "parent_inventory": {
+      "sha256": "dd01491d446e0e0a2dbcd082d69457d7f56ee5e618758b597fc435a0939528fe",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "67cce2e3388ca58cee779bafdc2a077e14e6aa033192e77c350f3db1ff9a2af8",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "suite_core/manager/window.py": {
+        "before": {
+          "sha256": "f0370412399bed13d6f39d4f5795c6bdca96e3a0992f53d871b4e3c919e6d291",
+          "size_bytes": 184971
+        },
+        "after": {
+          "sha256": "bf292f05b79ab09b70b31f674bff4c335784bae63d09f02f4990e26452bd839f",
+          "size_bytes": 184996
+        }
+      },
+      "qt_app/generation_saved_work_dialog.py": {
+        "before": {
+          "sha256": "2b58c7040d10b8b7c908bed951b3652afa2aa630118392e2a06482af86ea5f71",
+          "size_bytes": 35697
+        },
+        "after": {
+          "sha256": "bb6bae0bdd33ceac3078bec2a62739a6c4fba48607bb1afffa119ae0fe0d512c",
+          "size_bytes": 35890
+        }
+      },
+      "core/generation_saved_work.py": {
+        "before": {
+          "sha256": "761d520a4f7a1c2a5ced50b06f0c8d16f117b342937d7b6a4f7fb75cd409ab5c",
+          "size_bytes": 37029
+        },
+        "after": {
+          "sha256": "3e58283f5fc63966103e1a4cd52313e92a38f4141f76c59320e446a5eb5fbc06",
+          "size_bytes": 37176
+        }
+      }
+    },
+    "overlay": "SUITE-MANAGER-REVIEWED-SETUP-EXPORT.zip",
+    "overlay_pin": {
+      "sha256": "9dd7c7a7ba5b416d2f88c235288f93670de73a475d9cd305f564b9383083e84b",
+      "size_bytes": 58277
+    },
+    "verification": "Manager Applications offscreen with synthetic entry and intercepted picker. Collision preserved bytes, explicit retry exported settings with prompts omitted by default, and Manager closed. Stock inventory and privacy checks passed.",
+    "boundary": "Isolated source candidate. No runtime lookup, native package, signed delivery or installed rollback verification."
+  },
+  "portable_setup_import_manager_source": {
+    "parent_inventory": {
+      "sha256": "67cce2e3388ca58cee779bafdc2a077e14e6aa033192e77c350f3db1ff9a2af8",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "49700213290002213ddc91075f39183bfe40e7d2b9b13c88b1687da24ddf391b",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "qt_app/generation_saved_work_dialog.py": {
+        "before": {
+          "sha256": "bb6bae0bdd33ceac3078bec2a62739a6c4fba48607bb1afffa119ae0fe0d512c",
+          "size_bytes": 35890
+        },
+        "after": {
+          "sha256": "d0fe9dbf8ad222bf86223bb1d03758efeb89111491bc321291621a502954f2f2",
+          "size_bytes": 36231
+        }
+      },
+      "suite_core/manager/window.py": {
+        "before": {
+          "sha256": "bf292f05b79ab09b70b31f674bff4c335784bae63d09f02f4990e26452bd839f",
+          "size_bytes": 184996
+        },
+        "after": {
+          "sha256": "be1616b67bd2014ead174a06bb0fda901ee23337f0d398aac0ed8087220483e0",
+          "size_bytes": 184998
+        }
+      }
+    },
+    "overlay": "SUITE-MANAGER-SETUP-TRANSFER.zip",
+    "overlay_pin": {
+      "sha256": "1603848cc8b76af261f0b403c968ecb594268b2303255a079b531c3b5860e25e",
+      "size_bytes": 49144
+    },
+    "verification": "Applications chooser imported a prior Manager CollectiGen export into a fresh workspace, selected the exact local copy, applied settings through review, saved the draft digest and closed. Intercepted picker and simulated entry. Inventory and privacy checks passed.",
+    "boundary": "Source-only candidate. Native picker, visual readability and installed signed delivery remain open."
+  },
+  "swarm_preset_import_manager_source": {
+    "parent_inventory": {
+      "sha256": "49700213290002213ddc91075f39183bfe40e7d2b9b13c88b1687da24ddf391b",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "d8996ff330a7f0e5969ee164e3fa04728deb0986e293f98193190ca7b730ab25",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "qt_app/generation_saved_work_dialog.py": {
+        "before": {
+          "sha256": "d0fe9dbf8ad222bf86223bb1d03758efeb89111491bc321291621a502954f2f2",
+          "size_bytes": 36231
+        },
+        "after": {
+          "sha256": "9b925607e57a25891011c4595be50c060bf3a486ee41543f9e138c74b7b442cc",
+          "size_bytes": 36263
+        }
+      }
+    },
+    "overlay": "SUITE-MANAGER-SWARM-PRESET-IMPORT.zip",
+    "overlay_pin": {
+      "sha256": "a39a4fc323ab94c2bf060dc1f82177052658c8118adfee1b827bcf9f0a778d6c",
+      "size_bytes": 8825
+    },
+    "verification": "Offscreen Applications chooser imported a synthetic local SwarmUI preset, reviewed and saved exact prompt and steps, retained local evidence and closed. Inventory and privacy passed.",
+    "boundary": "Simulated Manager entry and intercepted picker. Source only. No generator execution, installed qualification or release."
+  },
+  "swarm_preset_review_in_new_image": {
+    "parent_inventory": {
+      "sha256": "d8996ff330a7f0e5969ee164e3fa04728deb0986e293f98193190ca7b730ab25",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "c672162a28c0d1ba4fd5a8ef6b668fa291dcc99716c32662d7d7d2a651d03d6b",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "qt_app/generation_saved_work_dialog.py": {
+        "before": {
+          "sha256": "9b925607e57a25891011c4595be50c060bf3a486ee41543f9e138c74b7b442cc",
+          "size_bytes": 36263
+        },
+        "after": {
+          "sha256": "03b1a8ffc2df689bd145569b92e26fbc469f347542201330db62d7cee687f641",
+          "size_bytes": 36643
+        }
+      }
+    },
+    "overlay": "SUITE-MANAGER-SWARM-REVIEW-HANDOFF.zip",
+    "overlay_pin": {
+      "sha256": "b56a6081b008fe450b506b180c072749f50ea8728f69a972fd8b7b2f99352b7a",
+      "size_bytes": 8900
+    },
+    "verification": "Offscreen Manager imported a synthetic SwarmUI preset, selected Review in New Image, explicitly included the prompt, applied exact settings and closed with the saved draft digest. Original bytes and local import evidence retained. Stock inventory and privacy passed.",
+    "boundary": "Simulated entry and intercepted picker. Planning only. Installed and signed delivery remain open."
+  },
+  "consolidated_manager_parity_review": {
+    "boundary": "Local source review candidate. SUITE-10B source and actor/grant admission, signed delivery and authenticated rollback remain open.",
+    "candidate_inventory": {
+      "sha256": "c672162a28c0d1ba4fd5a8ef6b668fa291dcc99716c32662d7d7d2a651d03d6b",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "core/generation_saved_work.py": {
+        "after": {
+          "sha256": "3e58283f5fc63966103e1a4cd52313e92a38f4141f76c59320e446a5eb5fbc06",
+          "size_bytes": 37176
+        },
+        "before": {
+          "sha256": "c5b0f6a33b9971c9785918c9b94eab8c4d4c6414776cc7c7682f92e619ae44a0",
+          "size_bytes": 37004
+        }
+      },
+      "core/krea_training_compatibility.py": {
+        "after": {
+          "sha256": "1c75b9041610f278474f77de3537bdf15145d0711da318abf7b8a018eb1db920",
+          "size_bytes": 11365
+        },
+        "before": {
+          "sha256": "a47a98e0b653a6767e4c2954fafabf9b3fd236dc00dc367022ed65dcf3a83e28",
+          "size_bytes": 11078
+        }
+      },
+      "qt_app/generation_saved_work_dialog.py": {
+        "after": {
+          "sha256": "03b1a8ffc2df689bd145569b92e26fbc469f347542201330db62d7cee687f641",
+          "size_bytes": 36643
+        },
+        "before": {
+          "sha256": "2b58c7040d10b8b7c908bed951b3652afa2aa630118392e2a06482af86ea5f71",
+          "size_bytes": 35697
+        }
+      },
+      "suite_core/manager/window.py": {
+        "after": {
+          "sha256": "be1616b67bd2014ead174a06bb0fda901ee23337f0d398aac0ed8087220483e0",
+          "size_bytes": 184998
+        },
+        "before": {
+          "sha256": "f0370412399bed13d6f39d4f5795c6bdca96e3a0992f53d871b4e3c919e6d291",
+          "size_bytes": 184971
+        }
+      }
+    },
+    "files": 992,
+    "overlay": "SUITE-MANAGER-PARITY-REVIEW-OVERLAY.zip",
+    "overlay_pin": {
+      "sha256": "ca5c175986ffcfd1544fe0d8df34305b8804fa70e89abb6f3a161af544ff498a",
+      "size_bytes": 62454
+    },
+    "parent_inventory": {
+      "sha256": "5da9c0c577dfb505e725005dfdadd698ebfe9b501cce967e383b756100a5eaed",
+      "size_bytes": 158704
+    },
+    "verification": "Four-file direct replay reproduced the exact 992-path source inventory. Stock inventory and privacy checks passed. Prior Generate and Training evidence retains its own tested source identity.",
+    "proposed_804_source_manifest": {
+      "sha256": "5899330cfc52dcf47a68a7b6b6fbf770016f1e433faf10efb67e71395f498e03",
+      "size_bytes": 134346
+    },
+    "source_manifest_boundary": "Retains the prior 804-row path set and uses exact replayed bytes. Proposed for review only. Earlier measurements do not transfer."
+  },
+  "manager_setup_transfer_picker_guard": {
+    "parent_inventory": {
+      "sha256": "c672162a28c0d1ba4fd5a8ef6b668fa291dcc99716c32662d7d7d2a651d03d6b",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "9d45bfdc8b873d0721b6fd343daa7a6bbbeb2048b57dab52e8cbe567be1183d0",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "qt_app/generation_saved_work_dialog.py": {
+        "before": {
+          "sha256": "03b1a8ffc2df689bd145569b92e26fbc469f347542201330db62d7cee687f641",
+          "size_bytes": 36643
+        },
+        "after": {
+          "sha256": "2ebbedf3815b7beb6e3b9ddd77786f81b819fb3a7eac57596dde1c1212969e51",
+          "size_bytes": 37106
+        }
+      }
+    },
+    "overlay": "SUITE-MANAGER-SETUP-PICKER-GUARD.zip",
+    "overlay_pin": {
+      "sha256": "35abf28b9b85b578b5275f944fe32026929b5c5e6221d9a00e3dbfd05de18e99",
+      "size_bytes": 8957
+    },
+    "verification": "Two offscreen Manager Applications checks held chooser and Manager Close through intercepted import and export pickers. Cancel/retry, exact draft save and export collision preservation passed. Inventory and privacy passed.",
+    "boundary": "Source only. Simulated entry and intercepted pickers. Installed qualification and signed rollback remain open."
+  },
+  "missing_cache_cross_component_retry": {
+    "parent_inventory": {
+      "sha256": "9d45bfdc8b873d0721b6fd343daa7a6bbbeb2048b57dab52e8cbe567be1183d0",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "7f321132b7e86231fb13f794fd50edd271531f8184d2788924625cc374b25c44",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "core/component_acquisition.py": {
+        "before": {
+          "sha256": "12117492f62e2ad51357db46601d44cf35d2d382afb877b094160e190d7e30a6",
+          "size_bytes": 22634
+        },
+        "after": {
+          "sha256": "cc5184d703ef7e338c5e8e56aa4bcf3806fd02c52fc18c972781f20d51b8c744",
+          "size_bytes": 22613
+        }
+      },
+      "tests/test_component_acquisition.py": {
+        "before": {
+          "sha256": "e27f6576072a72786556694a93f087403f1fb7a1d4b6b9ac4d580f7e516e7026",
+          "size_bytes": 18670
+        },
+        "after": {
+          "sha256": "ac0adde43dfc495be5a3e40ef3ae18b355aa980a936b742e496f8bc0edcc9f96",
+          "size_bytes": 19174
+        }
+      }
+    },
+    "overlay": "SUITE-MANAGER-MISSING-CACHE-OVERLAY.zip",
+    "overlay_pin": {
+      "sha256": "98f255b14053663fc16aa0f1a32289fd84e0c29830f2d6c03a2dd7efc67840ca",
+      "size_bytes": 11320
+    },
+    "verification": "60 synthetic signed acquisition tests passed. A missing cached artifact did not block a different component at the exact quota. Stock inventory and privacy checks passed.",
+    "boundary": "Isolated source candidate. No installed acquisition or signing."
+  },
+  "cache_missing_during_hash_retry": {
+    "parent_inventory": {
+      "sha256": "7f321132b7e86231fb13f794fd50edd271531f8184d2788924625cc374b25c44",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "cf3839b106654d9e4ebfee1634ce66433c0d3d50f93557ca6a9034d4c15a68f2",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "core/component_acquisition.py": {
+        "before": {
+          "sha256": "cc5184d703ef7e338c5e8e56aa4bcf3806fd02c52fc18c972781f20d51b8c744",
+          "size_bytes": 22613
+        },
+        "after": {
+          "size_bytes": 22634,
+          "sha256": "cc493c7b48c8dcf658dd68c711b984cbecd5e75215c79128d4578181a4fb532a"
+        }
+      },
+      "tests/test_component_acquisition.py": {
+        "before": {
+          "sha256": "ac0adde43dfc495be5a3e40ef3ae18b355aa980a936b742e496f8bc0edcc9f96",
+          "size_bytes": 19174
+        },
+        "after": {
+          "size_bytes": 20069,
+          "sha256": "3161126ab39d7adf9f12e5414af4c30165630608408e5c488a9005dd98cf8a3d"
+        }
+      }
+    },
+    "overlay": "SUITE-MANAGER-CACHE-HASH-RACE.zip",
+    "overlay_pin": {
+      "sha256": "f0211909097330189a74a0724a7a1ec3547ab4058f6ba493d6c35537648da1f6",
+      "size_bytes": 11491
+    },
+    "verification": "61 synthetic signed acquisition tests passed. Cache file removed between size check and hash produced explicit retry guidance and no fresh attempt until retry. Stock inventory and privacy passed.",
+    "boundary": "Isolated source only. Installed behavior and signed delivery remain open."
+  },
+  "stale_setup_export_manager_source": {
+    "parent_inventory": {
+      "sha256": "cf3839b106654d9e4ebfee1634ce66433c0d3d50f93557ca6a9034d4c15a68f2",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "ec65ffdbbf6e80dd66b8a8e0c436287d2852b789607082bd970f054990e3f19a",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "core/generation_saved_work.py": {
+        "before": {
+          "sha256": "3e58283f5fc63966103e1a4cd52313e92a38f4141f76c59320e446a5eb5fbc06",
+          "size_bytes": 37176
+        },
+        "after": {
+          "sha256": "30556dd11ba178aab0f1f55561146a51601a9105a2ffb52deea563a0b1971be6",
+          "size_bytes": 37398
+        }
+      },
+      "qt_app/generation_saved_work_dialog.py": {
+        "before": {
+          "sha256": "2ebbedf3815b7beb6e3b9ddd77786f81b819fb3a7eac57596dde1c1212969e51",
+          "size_bytes": 37106
+        },
+        "after": {
+          "sha256": "c3879cea7111de806fcf7b50dd522b079937aff8a80cabf29b4b3e31b7fd78e2",
+          "size_bytes": 37171
+        }
+      }
+    },
+    "overlay": "SUITE-MANAGER-STALE-SETUP-EXPORT.zip",
+    "overlay_pin": {
+      "sha256": "59eff5c8e66fdd2ff688cc99fd6a09e39060ba407e5ca986aa51b2fd0ae1786e",
+      "size_bytes": 18197
+    },
+    "verification": "Offscreen Applications rejected a changed selected setup before opening export review or picker. Refresh accepted the current setup, a competing file was preserved, and explicit retry exported exact settings without prompts. Inventory and privacy checks passed.",
+    "boundary": "Simulated entry and intercepted picker. Source qualification only."
+  },
+  "manager_manual_training_companions": {
+    "parent_inventory": {
+      "sha256": "ec65ffdbbf6e80dd66b8a8e0c436287d2852b789607082bd970f054990e3f19a",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "293f4489ee62718aea43d75be690bd4ef2b6d6e685a40f7eace70442be4485bc",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "suite_core/manager/krea_training_review.py": {
+        "before": {
+          "sha256": "9cfe6ae59b137a135bef5e62191981986dc25d011d4dad149cf69ff888f6f4aa",
+          "size_bytes": 15974
+        },
+        "after": {
+          "sha256": "54e3a18cba4b037e4bc2e97d1c07e3b2e95c4ab94f70ac882111ae2e34fd4db8",
+          "size_bytes": 16485
+        }
+      }
+    },
+    "overlay": "SUITE-MANAGER-TRAINING-COMPANIONS.zip",
+    "overlay_pin": {
+      "sha256": "947d763384d2adf531d11ec7894579d8c473c6bdf499cbdf4a83e91ae99e1ce1",
+      "size_bytes": 4476
+    },
+    "verification": "Offscreen Manager Applications showed exact synthetic SDXL companion slot, role and identity in Settings, retained unverified trainer readiness and preserved package bytes. Stock inventory and privacy passed.",
+    "boundary": "Read-only source candidate. Intercepted picker. No dataset verifier invocation or trainer execution."
+  },
+  "manager_krea_training_companions": {
+    "parent_inventory": {
+      "sha256": "293f4489ee62718aea43d75be690bd4ef2b6d6e685a40f7eace70442be4485bc",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "aad23ce8f05397768d8af801b944069e4f76d9cdf9235d0ac93ab873c6160296",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "suite_core/manager/krea_training_review.py": {
+        "before": {
+          "sha256": "54e3a18cba4b037e4bc2e97d1c07e3b2e95c4ab94f70ac882111ae2e34fd4db8",
+          "size_bytes": 16485
+        },
+        "after": {
+          "sha256": "0a9074b2d3a651c56ed82e32066d4aa31f65b929c01838152f35e34763c431a0",
+          "size_bytes": 16599
+        }
+      }
+    },
+    "overlay": "SUITE-MANAGER-KREA-COMPANIONS.zip",
+    "overlay_pin": {
+      "sha256": "10c3e268f991cf7ff976cbdca0b85405e5698376db21ba4ec042acac6e5f9559",
+      "size_bytes": 4496
+    },
+    "verification": "Offscreen Manager Krea and SDXL Settings both showed exact recorded companion identity and retained unverified trainer readiness. Both packages stayed unchanged. Stock inventory and privacy passed.",
+    "boundary": "Read-only source candidate with intercepted pickers. No trainer execution or installed delivery."
+  },
+  "durable_manager_parity_review_overlay": {
+    "parent_inventory": {
+      "sha256": "5da9c0c577dfb505e725005dfdadd698ebfe9b501cce967e383b756100a5eaed",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "aad23ce8f05397768d8af801b944069e4f76d9cdf9235d0ac93ab873c6160296",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "core/component_acquisition.py": {
+        "before": {
+          "sha256": "12117492f62e2ad51357db46601d44cf35d2d382afb877b094160e190d7e30a6",
+          "size_bytes": 22634
+        },
+        "after": {
+          "sha256": "cc493c7b48c8dcf658dd68c711b984cbecd5e75215c79128d4578181a4fb532a",
+          "size_bytes": 22634
+        }
+      },
+      "core/generation_saved_work.py": {
+        "before": {
+          "sha256": "c5b0f6a33b9971c9785918c9b94eab8c4d4c6414776cc7c7682f92e619ae44a0",
+          "size_bytes": 37004
+        },
+        "after": {
+          "sha256": "30556dd11ba178aab0f1f55561146a51601a9105a2ffb52deea563a0b1971be6",
+          "size_bytes": 37398
+        }
+      },
+      "core/krea_training_compatibility.py": {
+        "before": {
+          "sha256": "a47a98e0b653a6767e4c2954fafabf9b3fd236dc00dc367022ed65dcf3a83e28",
+          "size_bytes": 11078
+        },
+        "after": {
+          "sha256": "1c75b9041610f278474f77de3537bdf15145d0711da318abf7b8a018eb1db920",
+          "size_bytes": 11365
+        }
+      },
+      "qt_app/generation_saved_work_dialog.py": {
+        "before": {
+          "sha256": "2b58c7040d10b8b7c908bed951b3652afa2aa630118392e2a06482af86ea5f71",
+          "size_bytes": 35697
+        },
+        "after": {
+          "sha256": "c3879cea7111de806fcf7b50dd522b079937aff8a80cabf29b4b3e31b7fd78e2",
+          "size_bytes": 37171
+        }
+      },
+      "suite_core/manager/krea_training_review.py": {
+        "before": {
+          "sha256": "9cfe6ae59b137a135bef5e62191981986dc25d011d4dad149cf69ff888f6f4aa",
+          "size_bytes": 15974
+        },
+        "after": {
+          "sha256": "0a9074b2d3a651c56ed82e32066d4aa31f65b929c01838152f35e34763c431a0",
+          "size_bytes": 16599
+        }
+      },
+      "suite_core/manager/window.py": {
+        "before": {
+          "sha256": "f0370412399bed13d6f39d4f5795c6bdca96e3a0992f53d871b4e3c919e6d291",
+          "size_bytes": 184971
+        },
+        "after": {
+          "sha256": "be1616b67bd2014ead174a06bb0fda901ee23337f0d398aac0ed8087220483e0",
+          "size_bytes": 184998
+        }
+      },
+      "tests/test_component_acquisition.py": {
+        "before": {
+          "sha256": "e27f6576072a72786556694a93f087403f1fb7a1d4b6b9ac4d580f7e516e7026",
+          "size_bytes": 18670
+        },
+        "after": {
+          "sha256": "3161126ab39d7adf9f12e5414af4c30165630608408e5c488a9005dd98cf8a3d",
+          "size_bytes": 20069
+        }
+      }
+    },
+    "overlay": "docs/patches/SUITE-MANAGER-PARITY-REVIEW-SOURCE-OVERLAY.zip",
+    "overlay_pin": {
+      "sha256": "351a44d67864ef6b298e43536b8060ac0dae054cec12ed0c1cb7394d2ac58c4b",
+      "size_bytes": 78513
+    },
+    "verification": "Seven-file direct replay reproduced the exact candidate inventory and passed stock privacy and inventory checks.",
+    "boundary": "Source replacement archive only. Source and actor admission, native build, signing and rollback remain open."
+  },
+  "manager_incomplete_training_companions": {
+    "parent_inventory": {
+      "sha256": "aad23ce8f05397768d8af801b944069e4f76d9cdf9235d0ac93ab873c6160296",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "57f57857b5939446b93f8e69dfbec398c08f447e0b302fd623dc75f57da16d11",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "suite_core/manager/krea_training_review.py": {
+        "before": {
+          "sha256": "0a9074b2d3a651c56ed82e32066d4aa31f65b929c01838152f35e34763c431a0",
+          "size_bytes": 16599
+        },
+        "after": {
+          "sha256": "39a5d97e65eda3675376cd3246ddaf05d6bbbb374b228df52fb774a72ccc05d3",
+          "size_bytes": 16770
+        }
+      }
+    },
+    "overlay": "docs/patches/SUITE-MANAGER-INCOMPLETE-COMPANIONS-OVERLAY.zip",
+    "overlay_pin": {
+      "sha256": "ec3bc36c17e6d4b199e882aea76d1e344692a65faf74aeae026af15317fe974c",
+      "size_bytes": 4545
+    },
+    "verification": "Both offscreen Training routes displayed the exact VAE identity and an incomplete text-encoder slot as unspecified. Both retained unverified readiness and left package bytes unchanged. Inventory and privacy checks passed.",
+    "boundary": "Source-only follow-up to the durable Manager parity overlay. Simulated package selection; installed delivery open."
+  },
+  "manager_training_dataset_role_counts": {
+    "parent_inventory": {
+      "sha256": "57f57857b5939446b93f8e69dfbec398c08f447e0b302fd623dc75f57da16d11",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "d2a6a5a5ea2ecc8ec13f0b6d76b4c96e6f477a8cbc37a1c5e7e18c1ce5971aae",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "suite_core/manager/krea_training_review.py": {
+        "before": {
+          "sha256": "39a5d97e65eda3675376cd3246ddaf05d6bbbb374b228df52fb774a72ccc05d3",
+          "size_bytes": 16770
+        },
+        "after": {
+          "sha256": "0cf7b689cbc2440a2a3a47c2fd0b1d655b378241b93bb026f58d108a9cefa1de",
+          "size_bytes": 16928
+        }
+      }
+    },
+    "overlay": "docs/patches/SUITE-MANAGER-TRAINING-DATASET-COUNTS-OVERLAY.zip",
+    "overlay_pin": {
+      "sha256": "acf468b5530ff0ee2c9fd7d5b341e7777373f39fdb1f95c8976519ca0b88ba9c",
+      "size_bytes": 4582
+    },
+    "verification": "Both offscreen Manager Training routes displayed exact included, excluded, training, validation and holdout counts from a generated package. Companion evidence and package bytes were preserved. Inventory and privacy passed.",
+    "boundary": "Read-only source candidate with intercepted pickers. No training worker, installed package or release."
+  },
+  "manager_training_dataset_exclusions": {
+    "parent_inventory": {
+      "sha256": "d2a6a5a5ea2ecc8ec13f0b6d76b4c96e6f477a8cbc37a1c5e7e18c1ce5971aae",
+      "size_bytes": 158704
+    },
+    "candidate_inventory": {
+      "sha256": "c37561dcf3278fcddc1b52ca701c072d83a5e559ff8221962b830e3ce2a7bd84",
+      "size_bytes": 158704
+    },
+    "changes": {
+      "suite_core/manager/krea_training_review.py": {
+        "before": {
+          "sha256": "0cf7b689cbc2440a2a3a47c2fd0b1d655b378241b93bb026f58d108a9cefa1de",
+          "size_bytes": 16928
+        },
+        "after": {
+          "sha256": "36090cf186d6e74f8cdbd14a4af37cbf24ef719d38a8523b894d4443942d6468",
+          "size_bytes": 17348
+        }
+      }
+    },
+    "overlay": "docs/patches/SUITE-MANAGER-TRAINING-EXCLUSIONS-OVERLAY.zip",
+    "overlay_pin": {
+      "sha256": "9f106357763aefcb12a77a666be48fee107be812f0d5ea0eb3fe1936a74017fe",
+      "size_bytes": 4664
+    },
+    "verification": "Both offscreen Manager Training routes showed the exact exclusion identity and reason from the verified package manifest. Dataset counts, companion evidence and package bytes were preserved. Inventory and privacy passed.",
+    "boundary": "Read-only source candidate with intercepted pickers. No installed package, trainer execution or release."
+  },
+  "combined_source_review_stage": {
+    "scratch": ".tmp/manager-combined-review-j30n3vky",
+    "parent_stage_sha256": "5a5a60c84ae9cbe06776598f8bd9e8e90ffd9028135326a65ab382c9e9130e7e",
+    "stage_sha256": "f505b64a74c35f32b621ae628ce90b13e5e0bc77512a93c254f64e95ddc1fbad",
+    "inventory_sha256": "5929d9a2cf9b29e7cac55b10888cffe5bcf5ac21edd1445e254f457d86cc5da7",
+    "subset_sha256": "2c8127b5cc162fb17380a49120535eb5373f7a9576a7b60ee2f131f44d94e01e",
+    "source_rows": 806,
+    "replay": "From the pinned Video profile review stage input, apply the two tracked patches in this receipt and substitute the two pinned Training source blobs. Normalize the patch outputs to LF before verifying their recorded hashes, since Git for Windows applied CRLF. Use the previously pinned scoped source-review stager.",
+    "verification": "Every staged row matched its byte pin. Exactly five files changed from the parent and there were no added or removed paths. All 44 focused Krea and SDXL preview tests passed using application imports from this combined stage, with one pytest cache_dir warning because the cache provider was disabled.",
+    "boundary": "Source review only. Earlier standalone Generate and update tests are not combined installed-entry evidence. Root package binding, source admission, signing, installed rollback and runtime qualification remain open."
+  },
+  "manager_training_proof_bounds": {
+    "parent_stage_sha256": "55f78ae05883671a63185ff1a83ba2049c7fed9d548c9613c0677d9ef7d99172",
+    "patch": "docs/patches/SUITE-MANAGER-TRAINING-PROOF-BOUNDS.patch",
+    "patch_sha256": "f049627bca418b45f32476d48547671f7b3bbddd7cef3e95024b761785870afa",
+    "before_sha256": "650830b6b5a9be183f0e5439bdcce40e05282c3f6f20b183433cf0131bb81c65",
+    "after_lf_sha256": "5624f8cce8c5a7980bbc4171ddf567615474e8d76d3eec601318a90fa1a016d7",
+    "verification": "The staged Training entry now uses the Manager detached inventory parser. With the measured 170642-byte proof and matching executable bytes in scratch, it reached the existing TrainingReview ownership gate without creating data or starting a worker. It refused an oversized proof, changed proof bytes and mismatched executable bytes.",
+    "worker_binding_verification": "Replayed the patch against the exact Training stage. With the synthetic owned TrainingReview directory supplied, the same proof bound all 154 verified worker files into a ReviewedDatasetVerifier and wrote one inventory receipt. A changed interpreter was refused and produced no second inventory. Subprocess creation was denied throughout.",
+    "owned_workspace_candidate": {
+      "patch": "docs/patches/SUITE-MANAGER-TRAINING-WORKSPACE.patch",
+      "patch_sha256": "466773def2b306088ca54f26e96a9d3159a311c0d329c31a6f37f800304ed591",
+      "after_lf_sha256": "8ca9370d2e857f04d75d06e1d728530819ab51bb44759c49cef6de4a50fc5b4a",
+      "replay": "Apply after the Training proof bounds patch to the same normalized LF source.",
+      "verification": "Synthetic binding refused a missing Manager data parent without creating it and refused changed proof bytes without creating TrainingReview. The direct binder did not provision the directory by default. Opt-in created exactly the Manager-owned child and was idempotent. Worker inventory projection and provisioning were stubbed for this filesystem-boundary check.",
+      "composed_verification": "The two exact entry patches replayed together against the retained Training stage. With the measured proof and matching installed bytes, the default binder refused the missing workspace. Opt-in created TrainingReview and bound all 154 real worker files. Repeating opt-in retained the same worker fingerprint and wrote a distinct inventory receipt. Subprocess creation was denied. The plan and layout were synthetic; no package or worker was installed or launched."
+    },
+    "installed_proof_candidate": {
+      "patch": "docs/patches/SUITE-MANAGER-INSTALLED-TRAINING-PROOF.patch",
+      "patch_sha256": "3f96a56a0cd1682a0e76773551477601024af3bfd9ae3e043906ad9cf5bff3fb",
+      "before_sha256": "b87945c509388d6ff2ca018224989390c38d86df136c4141a5c9e827a4e97c8f",
+      "after_lf_sha256": "b43c9cbbc675249d26d7c408cbc10eaaae473f4da9d28c0b4e265da85e76714d",
+      "verification": "The existing update admission refused a correctly signed same-version package. A separate installed-package entry reused signature, trust, archive and exact proof verification and required the installed executable hash. It accepted the exact fixture and refused a wrong executable or signature. Update admission still refused same-version and missing-current-version calls.",
+      "boundary": "Synthetic signed input only. The installed verifier confers no update or worker execution authority and is not wired into the frozen entry."
+    },
+    "retained_baseline_provider_candidate": {
+      "patch": "docs/patches/SUITE-MANAGER-RETAINED-TRAINING-PROVIDER.patch",
+      "patch_sha256": "c39beb1d96a28d626370725c5bf6b1a77d88e2659bf549c35cda66e6de4861d6",
+      "before_sha256": "06d34171acc55b5ee389d77b060fc4f8f02fdfde8c2cca9c462080a6f1a9fca2",
+      "after_lf_sha256": "23da4aca9841084aa02ba2ae612f9f9cc684c3dc8fcf8e4a15d9be4347673e72",
+      "verification": "A synthetic original-entry session and fixture-signed retained package produced the exact plan and proof. The adapter refused drift in executable identity and session trust and returned no proof for a different current version. The channel peer check was stubbed and invoked before and after the successful verification. The composed provider used the authenticated detached inventory size rather than a later filesystem observation. It accepted the exact hash and size from the stock fixture-signed package and refused independent offer pin changes using real detached admission. Session and path-resolution authority were synthetic.",
+      "boundary": "Initial retained baseline adapter only. The child build does not receive initial_prior in the existing profile. No production entry wiring, successor lookup, worker launch or rollback was performed."
+    },
+    "baseline_offer_candidate": {
+      "patch": "docs/patches/SUITE-MANAGER-TRAINING-BASELINE-OFFER.patch",
+      "patch_sha256": "cb19c3f799f9f2de5a0f67559fc3503ffedc6b9f96b2a44a009c91d3d342c824",
+      "before_sha256": "d9e216082c42d490124fa316f2400b6a88694200eacc8911818fd984095fa42b",
+      "after_lf_sha256": "b8906ce7f09a278be627851f19e7a67d00690fa9d9cf16c216fab28572cb7e34",
+      "verification": "The scratch validator accepted a 1048-byte seven-file pin document for a 170642-byte proof, which cannot fit the existing 65536-byte control frame. It refused path escapes, drive paths, alternate separators, case-folded duplicate paths, stale versions and mismatched trust, executable or inventory pins. Replay after Windows path validation accepted a normal reference and rejected device names, trailing dots and spaces, forbidden and control characters, and a duplicate file pin. The downstream wire overlay applied and both resulting modules compiled.",
+      "boundary": "Pure offer validation only. Existing wire producers and consumers remain unchanged. The child still must reopen the guarded files and verify signed bytes independently."
+    },
+    "baseline_wire_candidate": {
+      "patch": "docs/patches/SUITE-MANAGER-TRAINING-OFFER-WIRE.patch",
+      "patch_sha256": "c99813a824d8d4d3a5287171963322db553ddc7adb4daf4a1da9d08d543e8c36",
+      "bootstrap_after_lf_sha256": "72b03f9a9141b3d0a18329c2d1ae808698f9252c73a54b3f599bf2244cd8ab94",
+      "service_after_lf_sha256": "ee9ae6c5f5f32389e4e7786720c10fd58b4689de342c6e7e1eb168db2196b2dd",
+      "replay": "Apply after the Training baseline offer validator to normalized LF sources in the retained Training stage.",
+      "verification": "The exact child startup decoder accepted a compact baseline with the matching update profile on a synthetic original channel and preserved the legacy offer with no baseline. It refused the baseline without an update profile and a stale baseline version. The host field defaults to None. Root offer construction validates the optional field before sending it.",
+      "boundary": "Source-only sender and decoder overlay. The harness supplied channel witnesses and frames without a native Root trial. Existing compiled profiles do not populate the field or activate a child provider."
+    },
+    "baseline_provider_wiring_candidate": {
+      "patch": "docs/patches/SUITE-MANAGER-TRAINING-PROVIDER-WIRING.patch",
+      "patch_sha256": "350e4b5ddf603781f4056b774da597d37a07cf2828f47eae72d2462327331f3a",
+      "host_after_lf_sha256": "c77f1730eb2383e96ec1b7c188d7b829f19d9d418ba9fe833c25640dbbaca41d",
+      "frozen_entry_after_lf_sha256": "c447401010acdb969d8e188ecf71c29cf4d451db8b4605fee43192ad5541e3d4",
+      "replay": "Apply after the installed proof, retained provider, baseline validator and wire patches to normalized LF sources.",
+      "verification": "The scratch-composed child verifier had no compiled prior and returned no proof without a session offer. It reopened the offered fixture-signed baseline and produced the exact plan and proof. A changed signature file refused. The compiled host opt-in defaults to false and the patched frozen entry imported successfully.",
+      "dispatch_verification": "All seven Training source overlays replayed together. The real frozen entry handed the exact fixture-signed proof to the injected Manager launch callback on a matching synthetic session. An offer without a Training reference reached the callback without a worker proof. An offered reference with no compiled profile held before the callback. Native channel acceptance, SDK startup and the update configure reply were synthetic.",
+      "boundary": "Synthetic child proof verification and dispatch. Root sending is source-reviewed only. The renderer requires explicit Root opt-in. No native channel, worker launch or successor path was qualified."
+    },
+    "baseline_renderer_candidate": {
+      "patch": "docs/patches/SUITE-MANAGER-TRAINING-BASELINE-RENDERER.patch",
+      "patch_sha256": "c912dccf02c21aa8a80cdfeea839ed461b794635f07bf6d12b959229c657f33b",
+      "before_lf_sha256": "0888d8f88bb0d2282a10820f3e132692f31b2eb822bd486fb530833989ffbaff",
+      "after_lf_sha256": "080e44c28abd3e4f100c888a8c947d252306243f2f3d3d235cd8882102c1be33",
+      "replay": "Normalize the retained renderer to LF, apply the Manager asset redirect renderer patch, then apply this patch.",
+      "verification": "Synthetic renderer inputs emitted the Training opt-in only on Root with an explicit boolean and retained prior. Child output kept initial_prior=None and did not emit the flag. The exact GitHub CDN transport identity was retained. Invalid opt-in values, missing prior and sealed-local opt-in were refused. Default sealed-local rendering still passed."
+    },
+    "terminal_successor_training_candidate": {
+      "patch": "docs/patches/SUITE-MANAGER-TRAINING-SUCCESSOR.patch",
+      "patch_sha256": "a97f6b92582b7bd1d47aa15965c0ef1cf7db4831f476ee44d2cd1d1fa2a7e9bb",
+      "successor_after_lf_sha256": "4495fee247a4f53d492b15c5a07721bcfd02df45dbac694702a169724169c277",
+      "host_after_lf_sha256": "85e1b58fa1e63fe5cf0db330ec06c6b8abb774a33508654c00c07ef41f62c128",
+      "replay": "Apply after the retained Training provider and provider wiring to normalized LF stage sources.",
+      "verification": "The composed modules compiled. Twelve successor tests passed using the patched successor and staged dependencies. The extended terminal test exported the seven exact retained pins as Recovery-relative paths and refused projection after installed payload drift. The host opt-in branch was source-reviewed. The first harness import failed on divergent checkout dependencies and was corrected to use the retained stage. The passing run emitted the existing cache_dir warning.",
+      "boundary": "Disposable fixture-signed terminal target; no production enrollment, native trial, rollback execution or package publication."
+    },
+    "terminal_successor_child_admission": {
+      "test": "docs/patches/SUITE-MANAGER-TRAINING-SUCCESSOR-test.py",
+      "test_sha256": "ce13fb0fa81ff2fdb0f10a8897835a76eeef2dc7ed54b7d3be52bcc39e3b11c2",
+      "result": "One combined regression passed with six candidate overlays. The opted-in compiled Root host retrieved the signed terminal release through the ordinary successor binding. NormalOwnerRoute emitted the length-prefixed offer and NormalEntrySession.accept consumed those exact bytes before independent child archive and inventory verification. Missing update profile and post-offer signature tampering were refused. Settings stayed byte-identical.",
+      "boundary": "Ordinary Manager startup after a verified terminal update. Channel I/O and native witnesses were simulated. The immediate replacement health route has a separate contract. Physical startup, worker execution, and actual rollback remain unverified."
+    },
+    "next": "Qualify terminal successor handoff through the actual entry when the source cohort and protected execution gates are satisfied. Production signing and authenticated rollback remain separate.",
+    "boundary": "The measured archive contains worker inventory rows. The first harness incorrectly expected no worker and encountered the owned-directory gate. The corrected check verifies that gate using a synthetic admission plan. Production signed proof provisioning, worker execution and release remain open."
+  },
+  "manager_sdxl_manual_review": {
+    "parent_stage_sha256": "d8a6b9573cc27f9bf92253991cae67c90758e3e9cda6fef8b0fafa2558f8000e",
+    "patch": "docs/patches/SUITE-MANAGER-SDXL-MANUAL-REVIEW.patch",
+    "patch_sha256": "8f2eaace0c963b6611f1743ecfa4e8e9ca8e38f9619b1f51c0c4d3b79b070853",
+    "before_sha256": "36090cf186d6e74f8cdbd14a4af37cbf24ef719d38a8523b894d4443942d6468",
+    "after_lf_sha256": "7bbe32a5ca8fefab316638da52e94fe343988491adedc612688db3f95f07eda0",
+    "verification": "The staged Manager Applications action verified and displayed a synthetic SDXL LoRA package without a collection binding or admitted dataset worker. It showed dataset counts, exclusions and manual settings, kept the worker action hidden and Trainer readiness unverified, preserved package bytes and closed.",
+    "guidance_verification": "The offscreen Applications route showed explicit SDXL LoRA manual review guidance and said training cannot start here. The dataset worker action stayed hidden and exact package readback and Close passed. The harness is retained at .tmp/manager-sdxl-guidance-jve_cze4/guidance-smoke.py.",
+    "combined_training_stage": {
+      "scratch": ".tmp/manager-training-cohort-5nh92tks",
+      "stage_sha256": "55f78ae05883671a63185ff1a83ba2049c7fed9d548c9613c0677d9ef7d99172",
+      "inventory_sha256": "54ecc21b4f0aeb31a14b500b27b4f65af7737a364b90b99cbf94659136ef41e6",
+      "subset_sha256": "e6f09dee63b4b8c4d8952592bb73b7fb44f054a40102f1914ee81a602e0579c9",
+      "verification": "Exactly the Manager Training review file changed across the same 806 staged rows. Every hash matched. The SDXL manual handoff and Krea 2 registered-base report both passed through the offscreen Manager Applications action on this exact stage."
+    },
+    "boundary": "Offscreen Manager source with intercepted pickers and synthetic packages. The package verification requirement, Krea registry check, signed worker gate and Organizer Training restriction remain in effect. The new source stage is unbound and awaits admission and signed delivery."
+  },
+  "manager_planning_setup_guard": {
+    "parent_stage_sha256": "23262149a10b81a7c1df108552cb1c5dd134328fc8ce377d4ca95b676b9efc78",
+    "shared_commit": "73e87a59",
+    "setup_return_commit": "c4ccd10f",
+    "patch": "docs/patches/SUITE-MANAGER-PLANNING-SETUP-GUARD.patch",
+    "patch_sha256": "7abb14dd314cc24eb531a7212a3409bc7c826cb86558c4d609a9ec83d44245bb",
+    "before_sha256": "4afaa95e731ffff40a5082040532db231c3df1abbc315549c03ae256b273ae27",
+    "after_lf_sha256": "90dc685ef88c32bc40001be7d515a6c1e46601b6d279f115cc7e26efaa9d4e17",
+    "verification": "Six offscreen workflow checks passed with the patched module loaded from scratch and the dialog imported from the exact Manager stage. Planning stayed disconnected from generator Setup. A runtime-enabled shell with multiple-workspace support returned to the same saved draft and did not apply a new request made during Setup. Pytest emitted one cache_dir warning with its cache provider disabled.",
+    "boundary": "Source overlay and synthetic Qt host evidence. The existing Manager stage was not modified. Normal installed Manager entry and signed delivery remain open."
+  },
+  "combined_organizer_profile_check": {
+    "stage_sha256": "f505b64a74c35f32b621ae628ce90b13e5e0bc77512a93c254f64e95ddc1fbad",
+    "compiled_profile_sha256": "420a991a726ca2cd0c9f031752a0506ae165b3853914b245246b85fe5c5e11ee",
+    "verification": "The exact staged Organizer factory accepted the compiled public trust and offer for release 434057072 and used its release-manifest metadata names. It refused a foreign settings file before creating a cache. The admitted settings path produced a Manager-owned cache and a service bound to the original synthetic session without writing settings.",
+    "boundary": "Factory construction with a synthetic normal session and network denied. No release download, installation, Root or Reader trial. The combined stage still has no compiled Manager self-update profile."
+  },
+  "manager_draft_export_guard": {
+    "parent_stage_sha256": "391106b2ee963ba341ab379b87c82a474394d5c8d5a9bcccdb8d10064fc33fea",
+    "shared_source_commit": "0b6be7b6",
+    "regression_commit": "3f3d5d3d",
+    "patch": "docs/patches/SUITE-MANAGER-DRAFT-EXPORT-GUARD.patch",
+    "patch_sha256": "b4ba42aeef0cc38f9ac7c6ce2b1275afb4ee83986208cd703cbb9f8084ef3e61",
+    "patched_source_sha256": {
+      "core/generation_saved_work.py": "dfde19e454c37edfd63489cc06623cb6260612c5691a4dea081bf535dac13df2",
+      "qt_app/generation_saved_work_dialog.py": "9d3ed01c217acf9c8f12bd254c68cf61125fdf5d2622731de4a5bde76fb8a963"
+    },
+    "verification": "The patch applies cleanly to the retained stage. The offscreen staged Saved Work browser refused a draft changed while the save picker was open. Refresh and reselection exported the exact replacement, preserved source bytes and allowed Close.",
+    "boundary": "Browser component evidence using an intercepted picker and synchronous test jobs. The two replacements were loaded in memory and the retained stage was left intact. Normal Manager entry, source readmission and signed delivery remain separate."
+  },
+  "manager_generate_saved_selection_replay": {
+    "parent_stage_sha256": "55f78ae05883671a63185ff1a83ba2049c7fed9d548c9613c0677d9ef7d99172",
+    "source_range": "fc0f9380^..634b5e94",
+    "paths": {
+      "core/generation_saved_work.py": {
+        "before_lf_sha256": "dfde19e454c37edfd63489cc06623cb6260612c5691a4dea081bf535dac13df2",
+        "after_lf_sha256": "eed49a610376d7a67afcf7306a91ba760e0c0636164d4acd6a61f7c566c72986"
+      },
+      "core/generation_experiments.py": {
+        "before_lf_sha256": "273475091b129964df7e84b1827f3ce32802314952464f46026bac4be7277821",
+        "after_lf_sha256": "9b0d3dd6f6091e8dd7ed07222b020b8e97364860225d2f7265eb7f69d9f2f9f3"
+      },
+      "qt_app/generation_experiment_dialog.py": {
+        "before_lf_sha256": "9e369a1639ef49338b74f292f0f9cf52843a7c0d98c08ceec07ea99e8f0e67b1",
+        "after_lf_sha256": "a4d7c2a9a0af19bb739f9b94d0422c09ed8c896c9e704165ce04f344029e01d5"
+      }
+    },
+    "verification": "The scoped Git range applied cleanly to all three normalized LF stage preimages and each postimage compiled. Both exact committed core test modules ran with the patched source and staged dependencies. 49 passed, with the existing cache_dir warning.",
+    "boundary": "Source compatibility in a disposable overlay. The retained stage was preserved. Visible group reopen evidence is from the main source journey; the Manager installed entry, signed release and rollback remain open.",
+    "next": "Include these three exact replacements together in the next admitted Manager source cohort. The Qt selected-digest requirement depends on the core saved-work fingerprint."
+  },
+  "manager_mixed_feed_discovery": {
+    "owner": "SUITE-10B Manager self-update discovery",
+    "parent_stage_sha256": "391106b2ee963ba341ab379b87c82a474394d5c8d5a9bcccdb8d10064fc33fea",
+    "source_pins": {
+      "core/component_acquisition.py": "cc493c7b48c8dcf658dd68c711b984cbecd5e75215c79128d4578181a4fb532a",
+      "core/manager_update_service.py": "20d5ab3f73c89096b0671543f7006dbe5c82c3f7163678bbae784bfb85486c17"
+    },
+    "observed": "The staged Manager update service suppressed a valid synthetic signed Manager 0.5.2-alpha.1 offer because an unrelated Organizer listing lacked the metadata pair expected by Manager. Discovery returned signed_asset_pair_required and left no Manager offer.",
+    "reuse": "With the same listing and trust, the staged acquisition service's explicit typed Manager scope admitted the Manager update and verified the inert downloaded bytes. This uses the stock complete-listing, signature and artifact checks.",
+    "candidate_patch": "docs/patches/SUITE-MANAGER-SCOPED-UPDATE-DISCOVERY.patch",
+    "patch_sha256": "59ce9a5fff3b2147cdb0efb07ea038647684a430cde91f539599175df5dd1ec8",
+    "patched_source_sha256": "06d2c769747336ef31eb5799e74c7ac947ab17ae9f14d7086380a3fdc00907de",
+    "candidate_verification": "The staged update service loaded the one-hunk replacement in memory. It discovered, prepared and revalidated the exact fixture-signed Manager package from a mixed listing without requesting Organizer assets. Removing or invalidating Manager's own signature cleared the offer and prepared stage and made no second artifact request.",
+    "next": "Carry the scoped discovery patch into the next admitted Manager source cohort. Preserve exact-offer binding, signing and authenticated rollback.",
+    "boundary": "Synthetic feed and disposable fixture trust. This check does not qualify production metadata, installation or rollback. The current public Manager release still has no signed metadata pair."
+  },
+  "manager_mixed_feed_refresh_replay": {
+    "parent_stage_sha256": "55f78ae05883671a63185ff1a83ba2049c7fed9d548c9613c0677d9ef7d99172",
+    "test": "docs/patches/SUITE-MANAGER-MIXED-FEED-REFRESH-test.py",
+    "test_sha256": "ee8ddf4235ae48acf04c077a8a29c7ac093af14ebd521a4defdd5f54963e69b5",
+    "staged_scoped_service_lf_sha256": "06d2c769747336ef31eb5799e74c7ac947ab17ae9f14d7086380a3fdc00907de",
+    "patched_acquisition_lf_sha256": "ee2a54268f0fa2f81639a904fdd306072c421f64b5cc49183cccb3ab2e6bd804",
+    "verification": "The refresh case in the retained test applies to this earlier replay. The retained stage already included exact Manager-scoped discovery. Reapplying that patch was rejected because its postimage was present. Applying only the stale-offer patch and exercising the staged service passed one fixture-signed mixed-feed regression. Manager prepared its package without requesting Organizer assets. Removing Manager signature listing metadata invalidated the old acquisition before another request. Restoring the metadata permitted a fresh exact review and preparation.",
+    "boundary": "Synthetic feed and package. Installed update, production signing and authenticated rollback remain open.",
+    "next": "Carry the exact acquisition patch into the next admitted cohort alongside the existing scoped Manager service."
+  },
+  "manager_self_update_post_transfer_offer_check": {
+    "parent_stage_sha256": "55f78ae05883671a63185ff1a83ba2049c7fed9d548c9613c0677d9ef7d99172",
+    "patch": "docs/patches/SUITE-MANAGER-SELF-UPDATE-POST-TRANSFER.patch",
+    "patch_sha256": "b6b07ec6e5af89e88f6feaea0ddff66550185559fe5aecbfc26dd729e4f36438",
+    "test": "docs/patches/SUITE-MANAGER-MIXED-FEED-REFRESH-test.py",
+    "test_sha256": "ee8ddf4235ae48acf04c077a8a29c7ac093af14ebd521a4defdd5f54963e69b5",
+    "replay": "Apply after the acquisition stale-offer patch to the retained stage with scoped Manager discovery already present.",
+    "acquisition_after_lf_sha256": "d7f7205cc33e9b90a4ac366b772e4d598a43312178a2976a4e4049a7f51f4a7d",
+    "service_after_lf_sha256": "bde255ef0ff7da47c9907e9def843875a9a7dd945ba99c067363626c07408b7d",
+    "verification": "Both mixed-feed cases passed using fixture-signed Manager bytes. Withdrawing the Manager signature listing during transfer prevented staging and required a fresh discovery. Restoration permitted a fresh exact preparation. No Organizer asset was requested. The later wording regression passed both mixed-feed cases and confirmed that Manager reports no update was staged. A separate offscreen replay before the wording change with the exact overlay imports passed six existing visible update checks for signed staging, accepted and refused Apply handoff, failed rediscovery, changed archive and cancel/Close. The initial checkout-context run had three staging failures. The isolated harness passed the baseline control and the six patched cases.",
+    "boundary": "Explicit online recheck during Prepare. Offline recovery and handoff use their existing signed readback. Production feed, installation and authenticated rollback remain open."
+  },
+  "manager_install_post_transfer_offer_check": {
+    "parent_stage_sha256": "55f78ae05883671a63185ff1a83ba2049c7fed9d548c9613c0677d9ef7d99172",
+    "patch": "docs/patches/SUITE-MANAGER-INSTALL-POST-TRANSFER.patch",
+    "patch_sha256": "5871ea7bbc08b56e25ffad12c2f7f36866d8b52c74fc07b577d9f4c12ff17634",
+    "test": "docs/patches/SUITE-MANAGER-INSTALL-POST-TRANSFER-test.py",
+    "test_sha256": "ac32de3c6a6ad0822d46dfc391147a68f7930cbedc0633383215984e130ecba3",
+    "before_lf_sha256": "12757ac13d865892b73a6de35ffe3e75002900b858be6a5391becb94442e004e",
+    "after_lf_sha256": "2de0d2868bef346d11293e8c67aded3b2d3297fed5be05835777f6dd7bbdb640",
+    "verification": "A signature listing entry removed during the exact artifact transfer blocked installation before staging and left settings intact. The one-shot confirmation was consumed and fresh review after restoration succeeded. The added test and all 21 stock install tests passed. Three stock tests first failed to import the synthetic signing fixture and passed after correcting the harness path.",
+    "boundary": "Stock shared install transaction with simulated owner, transport and signature verifier. Organizer inherits this path. No native Root or Reader trial, live download or release.",
+    "next": "Carry the patch with the next admitted Manager component-install cohort."
+  },
+  "manager_combined_runtime_source_candidate": {
+    "base_stage_sha256": "55f78ae05883671a63185ff1a83ba2049c7fed9d548c9613c0677d9ef7d99172",
+    "source_hash_encoding": "The before_lf_sha256 fields use LF. The historical after_lf_sha256 fields actually use CRLF. Retain their values for compatibility and use manager_combined_parity_replay for the exact LF stage identity.",
+    "normalized_sources": {
+      "core/component_acquisition.py": {
+        "before_lf_sha256": "82ce6d609ad15f2bcdf76c7d73c559ffa312bac6e8ff99c203372ae6daf0550c",
+        "after_lf_sha256": "d7f7205cc33e9b90a4ac366b772e4d598a43312178a2976a4e4049a7f51f4a7d"
+      },
+      "core/encyclopedia_installation.py": {
+        "before_lf_sha256": "12757ac13d865892b73a6de35ffe3e75002900b858be6a5391becb94442e004e",
+        "after_lf_sha256": "2de0d2868bef346d11293e8c67aded3b2d3297fed5be05835777f6dd7bbdb640"
+      },
+      "core/generation_experiments.py": {
+        "before_lf_sha256": "273475091b129964df7e84b1827f3ce32802314952464f46026bac4be7277821",
+        "after_lf_sha256": "9b0d3dd6f6091e8dd7ed07222b020b8e97364860225d2f7265eb7f69d9f2f9f3"
+      },
+      "core/generation_saved_work.py": {
+        "before_lf_sha256": "dfde19e454c37edfd63489cc06623cb6260612c5691a4dea081bf535dac13df2",
+        "after_lf_sha256": "eed49a610376d7a67afcf7306a91ba760e0c0636164d4acd6a61f7c566c72986"
+      },
+      "core/manager_successor_admission.py": {
+        "before_lf_sha256": "c654c399c7a223ea3a40cadfeda15d91f95a89065efdf5f99b26f7b4e13e2591",
+        "after_lf_sha256": "4495fee247a4f53d492b15c5a07721bcfd02df45dbac694702a169724169c277"
+      },
+      "core/manager_update_host.py": {
+        "before_lf_sha256": "06d34171acc55b5ee389d77b060fc4f8f02fdfde8c2cca9c462080a6f1a9fca2",
+        "after_lf_sha256": "85e1b58fa1e63fe5cf0db330ec06c6b8abb774a33508654c00c07ef41f62c128"
+      },
+      "core/manager_update_service.py": {
+        "before_lf_sha256": "06d2c769747336ef31eb5799e74c7ac947ab17ae9f14d7086380a3fdc00907de",
+        "after_lf_sha256": "9383efb2e86bf3f06690c62c4e026e66a8946e449ab2ccc4b5f8728544bf7646"
+      },
+      "qt_app/generation_experiment_dialog.py": {
+        "before_lf_sha256": "9e369a1639ef49338b74f292f0f9cf52843a7c0d98c08ceec07ea99e8f0e67b1",
+        "after_lf_sha256": "a4d7c2a9a0af19bb739f9b94d0422c09ed8c896c9e704165ce04f344029e01d5"
+      },
+      "suite_core/discovery/manager_runtime_detached_admission.py": {
+        "before_lf_sha256": "b87945c509388d6ff2ca018224989390c38d86df136c4141a5c9e827a4e97c8f",
+        "after_lf_sha256": "074839a4bc12e0e77e73337ffbdabfeebaa20af4a82c41d96130d96c48c57f1c"
+      },
+      "suite_core/manager/bootstrap_entry.py": {
+        "before_lf_sha256": "2da29e048b31959d47f1f7b5066825b2afbdda89e65e1a5408eee0f8ee321d35",
+        "after_lf_sha256": "72b03f9a9141b3d0a18329c2d1ae808698f9252c73a54b3f599bf2244cd8ab94"
+      },
+      "suite_core/manager/entry_binding.py": {
+        "before_lf_sha256": "c1ac5c9e32dc813385dddb8dd035937478e10401a9795a56eeb2675864307bd1",
+        "after_lf_sha256": "6c54e9cd408caa2188234d9f27f83d6585ea03cdcb99af2ac4b62f625da36946"
+      },
+      "suite_core/manager/frozen_entry.py": {
+        "before_lf_sha256": "bca9ada05115522607705437f2d0156cac2558018a632594121566a0ae08f6c2",
+        "after_lf_sha256": "caef899b500695de2ddb1b171a20971ae9e0f5da61d158916ded8670cabf70db"
+      }
+    },
+    "ordered_patches": [
+      {
+        "file": "SUITE-MANAGER-ACQUISITION-STALE-OFFER.patch",
+        "sha256": "3cc2974f5b678a71822a8d2084ad9700d218f0412a94df6866014a1cae718841"
+      },
+      {
+        "file": "SUITE-MANAGER-SELF-UPDATE-POST-TRANSFER.patch",
+        "sha256": "b6b07ec6e5af89e88f6feaea0ddff66550185559fe5aecbfc26dd729e4f36438"
+      },
+      {
+        "file": "SUITE-MANAGER-INSTALL-POST-TRANSFER.patch",
+        "sha256": "5871ea7bbc08b56e25ffad12c2f7f36866d8b52c74fc07b577d9f4c12ff17634"
+      },
+      {
+        "file": "SUITE-MANAGER-TRAINING-PROOF-BOUNDS.patch",
+        "sha256": "f049627bca418b45f32476d48547671f7b3bbddd7cef3e95024b761785870afa"
+      },
+      {
+        "file": "SUITE-MANAGER-TRAINING-WORKSPACE.patch",
+        "sha256": "466773def2b306088ca54f26e96a9d3159a311c0d329c31a6f37f800304ed591"
+      },
+      {
+        "file": "SUITE-MANAGER-INSTALLED-TRAINING-PROOF.patch",
+        "sha256": "3f96a56a0cd1682a0e76773551477601024af3bfd9ae3e043906ad9cf5bff3fb"
+      },
+      {
+        "file": "SUITE-MANAGER-RETAINED-TRAINING-PROVIDER.patch",
+        "sha256": "c39beb1d96a28d626370725c5bf6b1a77d88e2659bf549c35cda66e6de4861d6"
+      },
+      {
+        "file": "SUITE-MANAGER-TRAINING-BASELINE-OFFER.patch",
+        "sha256": "cb19c3f799f9f2de5a0f67559fc3503ffedc6b9f96b2a44a009c91d3d342c824"
+      },
+      {
+        "file": "SUITE-MANAGER-TRAINING-OFFER-WIRE.patch",
+        "sha256": "c99813a824d8d4d3a5287171963322db553ddc7adb4daf4a1da9d08d543e8c36"
+      },
+      {
+        "file": "SUITE-MANAGER-TRAINING-PROVIDER-WIRING.patch",
+        "sha256": "350e4b5ddf603781f4056b774da597d37a07cf2828f47eae72d2462327331f3a"
+      },
+      {
+        "file": "SUITE-MANAGER-TRAINING-SUCCESSOR.patch",
+        "sha256": "a97f6b92582b7bd1d47aa15965c0ef1cf7db4831f476ee44d2cd1d1fa2a7e9bb"
+      }
+    ],
+    "generate_source_range": "fc0f9380^..634b5e94",
+    "generate_diff_sha256": "6f3a24fbe7ee1b7109e301a3cb023ca2ed0746922ed47b01af697e3d3483633b",
+    "verification": "All touched files compiled. Fifty-three focused cases passed against the same disposable composition, covering Generate Saved Work, mixed-feed withdrawal, component install confirmation and signed Training successor handoff.",
+    "boundary": "Twelve source replacements only. No production profile renderer, actor/grant approval, new full inventory, freeze, package, native trial or rollback qualification.",
+    "next": "Use these exact replacements as one input to SUITE-10B source admission and separately resolve the owned-helper contract."
+  },
+  "manager_combined_source_preflight": {
+    "stager_path": ".tmp/manager-video-contract-y56o_ozy/source-review-stager.py",
+    "stager_sha256": "633a3419f3ffdf3d30d211a36c948c7aca1c880bed5f693addc5b8e27278146a",
+    "stager_replay_patch": "docs/patches/SUITE-MANAGER-SIX-INPUT-REVIEW-STAGER.patch",
+    "stager_replay_patch_sha256": "0e7138c41008d308516ec20a55ef77d0e3e3b0813e13330f25aa159931e1e135",
+    "stager_stock_sha256": "8a33fceb65f0f46b343c23a552b7892a3dc197ed46df0ecf25b8916ec6ab746e",
+    "stager_stock_lf_sha256": "bee996f363129b5147593d4df7131b644164519517ff630329e3981e4c9ec0d9",
+    "stager_replay_check": "Apply with git -c core.autocrlf=false apply to the normalized stock stager. The exact scratch bytes were reproduced. Six named inputs passed and unrelated, private and traversing paths refused. Default Git CRLF conversion changed the first replay byte identity.",
+    "candidate_inventory_sha256": "b5759b7b43a897015a7e13e08dc29255accc3221dd0a4d1d33e2a66ce2184a11",
+    "candidate_subset_sha256": "4f167b3302b4e5ca9337f9cafac10d2f3839fb8138e92faacf950e80bd15ccae",
+    "runtime_manifest_sha256": "40efbad763a4d78a5aaa8219045eca806c3d17c630ad82690a07321c94946bdf",
+    "subset_rows": 805,
+    "staged_rows": 806,
+    "verification": "Exact replay of 12 replacements, pinned scoped review stager and stock validate_sources passed. The stale subset pin was refused. The stock unmodified stager refused the six tools inputs. The earlier five-tool stager patch requires zero-context replay and does not include the Video profile JSON, so the already pinned six-input review stager was used.",
+    "boundary": "Disposable source-only preflight with derived inventory pins and an unbound generated Root wrapper. It grants no production admission or executable build, and does not run PyInstaller import analysis."
+  },
+  "manager_combined_producer_profile_review": {
+    "patches": [
+      {
+        "file": "SUITE-MANAGER-SIX-INPUT-REVIEW-STAGER.patch",
+        "sha256": "0e7138c41008d308516ec20a55ef77d0e3e3b0813e13330f25aa159931e1e135"
+      },
+      {
+        "file": "SUITE-MANAGER-ASSET-REDIRECT-PROFILE.patch",
+        "sha256": "44aab83fa7e898798f78fe0cff61f6996a4244bca32f7331726070d080deffa1"
+      },
+      {
+        "file": "SUITE-MANAGER-TRAINING-BASELINE-RENDERER.patch",
+        "sha256": "c912dccf02c21aa8a80cdfeea839ed461b794635f07bf6d12b959229c657f33b"
+      }
+    ],
+    "producer_lf_sha256": "d2090856124ddc4f83f58815d02da0f7b693ff5f8fa3984926552a73792a0a33",
+    "stock_root_function_ast_sha256": "45824982973557d9b0e83b5f4e98b2849b7ae1dec499c52afd04a89282e3d209",
+    "verification": "All three producer patches applied together. The full module rendered a matching explicit CDN transport for Root and child, and only Root received the Training opt-in and retained prior. Both emitted sources parsed. The stock isolated AST renderer accepted the same root function and rendered the default unbound and package-bound wrappers unchanged. Explicit profile rendering through that isolated function failed because the builder loads only root_entry and never binds the profile renderer or its inputs.",
+    "next": "Under source and producer admission, bind exact reviewed public profile bytes to the existing builder. Seal the child config before its freeze and render Root only after the child package pin is final. Preserve stock default and sealed-qualification isolation.",
+    "boundary": "Source-only check with inert profile inputs. No build, production profile activation, signer or rollback data."
+  },
+  "manager_builder_profile_binding_candidate": {
+    "patch": "docs/patches/SUITE-MANAGER-BUILDER-COMPILED-PROFILE.patch",
+    "patch_sha256": "231ba094086253a08cc6413acff1f4d895e9af6360853a16d818950d5518e004",
+    "after_lf_sha256": "d671261517386e78659ecd7a1d84c427da777f6c525bf6819e01c6e5e337238d",
+    "verification": "Synthetic two-pass build confirmed the child profile was sealed without the retained prior, Root received the prior and Training flag after the child package pin, and bad profile hash, bad renderer hash and incomplete pin set refused before build work. The other stock builder cases passed except the unrelated module-card import case, whose subprocess could not see qt_app from the isolated harness directory and passed in the checkout. Seven follow-up checks passed, including the default two-pass path. Configured builds refused baseline version, channel or trust mismatches before build work and refused frozen executable hash or size mismatches before package binding and Root freeze. An exact synthetic match completed both passes.",
+    "boundary": "Existing builder source overlay and fake freeze only. Does not produce, authenticate or install a baseline. Production signing, reproducible baseline identity, actor qualification and actual rollback remain open."
+  },
+  "manager_builder_child_checkpoint_candidate": {
+    "patch": "docs/patches/SUITE-MANAGER-BUILDER-CHILD-CHECKPOINT.patch",
+    "patch_sha256": "25e995bf1b1a2a12f6680e9b0173727117c554446e4936d8bef314d6ec55ef09",
+    "after_lf_sha256": "ae4173dfb383a0bef5765acc24d2ad81b59962eebb3db74da30cd943104b4f9c",
+    "replay": "Apply after the compiled-profile builder patch. Use the separately pinned combined producer renderer.",
+    "verification": "Five simulated builder cases passed. Explicit child-only mode retained the verified child tree and executable, sealed inputs, stage and analysis hashes, and stopped before Root freeze. Missing profile, a Root prior and a Training opt-in field were refused before tool inspection. The default two-pass build passed.",
+    "next": "Implement a separately pinned continuation that verifies the checkpoint and exact signed archive, then builds only Root while preserving the child bytes.",
+    "boundary": "Source candidate and simulated freeze only. No baseline signing, executable production or native execution."
+  },
+  "manager_builder_checkpoint_readback_candidate": {
+    "patch": "docs/patches/SUITE-MANAGER-BUILDER-CHECKPOINT-READBACK.patch",
+    "patch_sha256": "6ccc7c45dd60de91f025b8be547045a08949ed843fce31ec9174741378801e95",
+    "after_lf_sha256": "73d61176d147a65e0c08c56269b1dee47e52a548a12116b6c48f923770b89a9d",
+    "replay": "Apply after compiled-profile builder and child checkpoint patches.",
+    "verification": "Seven simulated tests passed. The verifier accepted the exact child and independently rejected changed checkpoint, sealed inputs, stage receipt, analysis, frozen tree and an already-advanced output.",
+    "next": "Use this readback before comparing an authenticated stock archive inventory with the exact frozen tree and producing a fresh Root continuation.",
+    "boundary": "Read-only source candidate and synthetic frozen output. Signed baseline comparison and Root continuation remain open."
+  },
+  "manager_signed_checkpoint_baseline_candidate": {
+    "patch": "docs/patches/SUITE-MANAGER-SIGNED-CHECKPOINT-BASELINE.patch",
+    "patch_sha256": "5e61d78a89c891a5aa4b5e32da6be73ec30e321e04235bfad2029388389cec79",
+    "after_lf_sha256": "19e7471565d4f2084baac0e591437ed847f1465afc905e1e96610db5d5aafe48",
+    "replay": "Apply after the installed Training proof patch to the same detached admission module.",
+    "verification": "All 77 detached-admission cases passed, including six new fixture-signed comparisons. The exact checkpoint tree passed. A validly signed archive with changed, missing or extra frozen payload was refused, as were an invalid signature and generated-member collision.",
+    "boundary": "Signed payload comparison for a checkpoint that has already passed builder readback. Directory rows have no archive payload. Only the required Velopack execution stub, updater and sq.version may be additional files. Production signing, packaging and rollback remain open.",
+    "next": "Integrate the checkpoint and signed archive readbacks into the existing Root-only builder continuation."
+  },
+  "manager_builder_baseline_readback_candidate": {
+    "patch": "docs/patches/SUITE-MANAGER-BUILDER-BASELINE-READBACK.patch",
+    "patch_sha256": "9d2290cec87c073951ebcb105f3d33da404a3058278494538dae6c09e916633a",
+    "after_lf_sha256": "3820292d2927f37f3e976052a611b84e5d9fc6a6fe14ecc2e19fe8365d1ceaa6",
+    "replay": "Apply after the builder checkpoint readback patch. Runtime verifier needs both installed proof and signed checkpoint baseline overlays.",
+    "verification": "Six cases used the actual fixture-signed stock archive and a synthetic verified checkpoint result. The exact retained release passed. Changed trust, archive pin, inventory, duplicate file and Recovery traversal refused.",
+    "boundary": "Read-only retained baseline verification. The checkpoint readback is independently verified in its own tests. No native execution, production signing or Root continuation ran.",
+    "next": "Call the verified baseline bridge from a fresh Root-only continuation and preserve the original child checkpoint directory."
+  },
+  "manager_builder_root_continuation_candidate": {
+    "patch": "docs/patches/SUITE-MANAGER-BUILDER-ROOT-CONTINUATION.patch",
+    "patch_sha256": "f00d37d8dc4db2a6ca3f30353905312da9da2b51b00bf8c29bedab9c33992cf0",
+    "after_lf_sha256": "49013d483509caddd941533039955451c86299b2618d4405fd5b2572cec4eaf3",
+    "replay": "Apply after compiled profile, child checkpoint, checkpoint readback and baseline readback builder patches.",
+    "verification": "Five simulated tests passed. Root-only continuation copied the pinned child, matched the original source, tool, profile and stage identities, and checked the baseline before and after Root. Only the Root freeze callback ran on continuation. Changed child, changed profile and a refused baseline stopped before output. The original checkpoint and child tree matched the packaged child. Default two-pass build passed.",
+    "boundary": "Fake freeze and stubbed baseline bridge in this integration test. Real fixture-signed verification has its separate receipt. The builder output still needs the existing release assembly to place the retained Recovery baseline and stock updater. No production build, native execution, signing, publication or rollback trial.",
+    "next": "Verify the signed baseline bridge and Root continuation together, then reconcile distribution assembly and installer custody under SUITE-10B."
+  },
+  "manager_signed_root_continuation_replay": {
+    "test": "docs/patches/SUITE-MANAGER-SIGNED-ROOT-CONTINUATION-test.py",
+    "test_sha256": "e3152b91323dc8f6a5eae6d3911379e726f8fa09d56410cf5dd042e3f71fa7b5",
+    "replay": "Use the composed builder and producer overlays including baseline assembly, plus the runtime stage with both signed baseline verifier overlays. Point the stock builder fixture ROOT at the scratch producer and include the compiled child profile source in its synthetic required paths.",
+    "verification": "Two tests passed with the stock signature and detached inventory verifier and simulated freeze. The test archive contains the exact frozen child files plus required Velopack members. Valid signature permitted only Root to freeze on continuation and preserved the checkpoint and child tree. A malformed signature with matching descriptor file size and hash refused before new output.",
+    "next": "Reconcile production release assembly of the retained Recovery bytes and stock updater under SUITE-10B.",
+    "boundary": "Disposable signing key and simulated freezer. No production package, installation, signer access or rollback trial."
+  },
+  "manager_builder_baseline_assembly_candidate": {
+    "patch": "docs/patches/SUITE-MANAGER-BUILDER-BASELINE-ASSEMBLY.patch",
+    "patch_sha256": "c3a808d205dc1209c58bd5474c3ef0c184fe4ccb026fb9bbce8d7bd8b9cb8881",
+    "after_lf_sha256": "cadcb9e4d2ba0e75c8e885eb6bb332090e623c8a67cc4085456f29b703aa0208",
+    "replay": "Apply after the Root continuation builder patch.",
+    "verification": "Three composed cases passed with stock signed archive admission and simulated freeze. The fresh Suite contained the unchanged checkpoint files, exactly the three signed generated members, the pinned updater and all seven retained Recovery files. Changed signature and updater refused before output. No Data directory was created.",
+    "boundary": "Fresh distribution assembly source candidate. Updater bytes in the test were an inert x64 PE fixture, not stock Velopack. Native launch, package admission and rollback remain unverified.",
+    "next": "Qualify the real stock updater source and the exact assembled layout under the authorized release route."
+  },
+  "manager_builder_stock_updater_identity_candidate": {
+    "patch": "docs/patches/SUITE-MANAGER-BUILDER-STOCK-UPDATER-IDENTITY.patch",
+    "patch_sha256": "3c75e9134d4e10628e899840496349573a7361d047507fc22dd81de29881b5d3",
+    "after_lf_sha256": "bb175fb0e648f97e473b1ab312fe612158eedf6726f9f334c1ec58318ea74367",
+    "replay": "Apply after baseline assembly. Run the retained signed continuation regression with all earlier builder and verifier overlays.",
+    "measured_full_archive_sha256": "6b10e0fa855b3affc8c35cafd4cc2bd2fd0473bb3aba5f8e621aed7900b31e4d",
+    "measured_portable_zip_sha256": "d27173727463bc60ab2f27154acd830c051ad2aaa0cd96d85b4e124bb9c1de42",
+    "stock_updater_sha256": "acefb4a2cb46cc77ed3c2364db17f8bd2a25e2197cfeae56cd85e88a7ac21ac5",
+    "stock_updater_bytes": 5208576,
+    "verification": "In the authorized 804-source Velopack measurement, full archive lib/app/Squirrel.exe and same-run portable Update.exe were identical x64 PE bytes. The builder now requires the signed Squirrel.exe row to agree with the reviewed updater pin. Four fixture-signed continuation cases passed, including refusal of an otherwise valid signed package carrying a different updater.",
+    "boundary": "Historical real updater bytes checked statically and current source tested with an inert updater. No production signer, new freeze, updater execution or rollback trial."
+  },
+  "manager_builder_portable_marker_candidate": {
+    "patch": "docs/patches/SUITE-MANAGER-BUILDER-PORTABLE-MARKER.patch",
+    "patch_sha256": "6de40e1126bb0307c6ebb1ff512a0364aa2214f7a49a1006c4d63e2307e5989b",
+    "after_lf_sha256": "421b64965fe02a38d0db629445fcf934b8705c5247cf68c0614f61cbd863be7e",
+    "replay": "Apply after stock updater identity. The retained stock portable ZIP contains an empty .portable marker beside Update.exe.",
+    "verification": "Four signed continuation tests passed. The valid assembly put an exact zero-byte .portable marker next to Apps/Manager/Update.exe, retained signed payload and baseline files, and left the child checkpoint unchanged. The existing host _retain method creates packages before stock apply, so no placeholder package state was added.",
+    "boundary": "Fixture-signed archives and simulated freezes. Native portable discovery, package application and rollback remain unverified."
+  },
+  "manager_training_review_inspection_limits": {
+    "patch": "docs/patches/SUITE-MANAGER-TRAINING-REVIEW-INSPECTION-LIMITS.patch",
+    "patch_sha256": "f59ce0908ec3f7ac856c7dc1f4bdfe5dbcdf2626c56cf27b0e5598a7812918c1",
+    "after_lf_sha256": {
+      "core/krea_training_compatibility.py": "56a6f3ec4ae33e62ace3e635da47a6cbe1259b7aaf113f10a99f83bab08303e2",
+      "suite_core/manager/krea_training_review.py": "082b9ad9ae84087a8d1bdd75c315e995f88e8fe17c6fe3579ee39d735fff853a"
+    },
+    "verification": "All 18 Krea tests passed against the two patched stage modules. The real Manager review worker passed the same stock reference limits through initial package verification and independent Krea re-verification. A low entry ceiling was enforced on the second verification.",
+    "boundary": "Manager read-only package review now uses existing reference inspection limits including 4 GiB total. Default shared callers retain their prior behavior. Worker-level synthetic evidence only. Organizer Training restriction and signed delivery gates remain.",
+    "next": "Include both replacements in the next admitted Manager Training cohort."
+  },
+  "manager_training_review_limit_guidance": {
+    "patch": "docs/patches/SUITE-MANAGER-TRAINING-REVIEW-LIMIT-GUIDANCE.patch",
+    "patch_sha256": "0b1d4cfb39c626457fb4e0f86371393cd06be5c2f9c6a7a7b1a95f8e25537662",
+    "applies_after": "manager_training_review_inspection_limits",
+    "after_lf_sha256": {
+      "core/training_package.py": "593c600f6fdd86fdfde516793e3d47164805897ca2fd8d12271ad44a6de9b333",
+      "core/krea_training_compatibility.py": "7d9ca50be080d65725e449a85d36c2054a6e3729d37204b661b4ec8d8e873891",
+      "suite_core/manager/krea_training_review.py": "1062bec3b6f9949099fa248073b50949157aa155371b5cd80b9b2ee1a2c72129"
+    },
+    "verification": "Both overlays applied in order to the retained Manager stage. Seventeen existing Krea cases and the focused synthetic worker check passed. Initial review and independent Krea verification return smaller-package guidance on a low entry ceiling. A corrupt manifest retains the generic verification message.",
+    "boundary": "Source overlay and worker-level evidence. Visible packaged behavior and signed delivery are pending.",
+    "next": "Submit the exact restaged source cohort for SUITE-10B admission."
+  },
+  "manager_training_guidance_stage": {
+    "scratch": ".tmp/manager-training-guidance-cohort-hh510rla",
+    "stage_sha256": "2888eba940b476547f4776237f04aa762da10e6236d392d91dd97fe5ddbe3ca0",
+    "inventory_sha256": "6a3585fa4cfde2397aeea9491e92d3edcb790bcc39507a08e964cee45e1634ca",
+    "subset_sha256": "4df0cb079b1e2081323041beb8658914a0d0333a11f36599fcad52393bb7b494",
+    "stager_patch": "docs/patches/SUITE-MANAGER-TRAINING-STAGE-INPUTS.patch",
+    "stager_patch_sha256": "a6f90275c129c5992913e83ef476893ce9174a9ed04a7e6a79b1f09e0522704f",
+    "stager_before_lf_sha256": "bee996f363129b5147593d4df7131b644164519517ff630329e3981e4c9ec0d9",
+    "stager_after_lf_sha256": "7fc0a5a58d50437fdabd7e4becd16dd942cc28d2ca2625445744cab4e3a8b044",
+    "verification": "The stock stager initially refused the six manifest-listed Training tools and profiles. The scoped stager overlay admitted those exact pinned inputs in the public candidate path, refused an unlisted tool and preserved the non-public scope. Verified all 806 staged rows and confirmed that only the three Training guidance source hashes changed.",
+    "boundary": "Isolated source preflight. The generated wrapper remains unbound. No freeze, signing, installation, native trial or release occurred."
+  },
+  "manager_combined_parity_replay": {
+    "scratch": ".tmp/manager-combined-parity-g8ga0zdl",
+    "stage_sha256": "86b4e1bb0c059520b86f243e3d063be0acc5403409198670b1151e6539bd2372",
+    "inventory_sha256": "de46243cdffe9a0c967af6fdf2fda85ec4b19c577f639c3112e729a869379436",
+    "subset_sha256": "f15e2eac456815684cd3ac7686a351d59d3c38995569147653c6912376b3abcc",
+    "inputs": "Start at manager_training_guidance_stage. Apply the eleven pinned ordered patches and the pinned Generate diff in manager_combined_runtime_source_candidate to its twelve LF-normalized preimages.",
+    "verification": "All 806 rows passed readback, and only the twelve replay paths differ from the guidance stage. Saved Work, component acquisition and Krea compatibility ran against this stage with 109 passing tests. Of the historical 29 audit rows, 23 runtime rows match the previous source join, bootstrap_entry.py is overlaid, and the five archive-only member pins remain unchanged.",
+    "hash_reconciliation": "Re-read all 806 exact staged rows. Converting each of the twelve LF postimages to CRLF without changing any other byte reproduced every historical postimage hash. Converting back reproduced each exact staged file and all twelve compiled. No staged bytes or historical pins changed.",
+    "limit": "Exact replay hashes are retained in composition.json beside the stage. Test collection initially lacked the synthetic signing fixture and a later harness attempt bound paths before isolation. The successful run set the owned profile before import and confirmed staged module origins.",
+    "next": "Use the exact LF stage identity for source admission. Normal owned-helper actor and grant qualification, signed delivery and authenticated rollback remain separate gates.",
+    "measured_archive_readback": {
+      "archive_sha256": "6b10e0fa855b3affc8c35cafd4cc2bd2fd0473bb3aba5f8e621aed7900b31e4d",
+      "proof_sha256": "7ac3a23e07d3e94eab3f0dee42947575b6b47fde421df742a4f2d59d900c8e53",
+      "verification": "The exact combined candidate's detached admission code regenerated the prior 170642-byte proof for all 1137 members of the measured 804-source archive without a limit override. The bounded proof reader returned the pinned bytes. The Manager archive cap plus one refused before hashing and the proof cap plus one refused before readback. The shared archive cap stayed 64 MiB.",
+      "rollback_reader_verification": "The exact combined candidate's compiled update profile and Windows stock hook both verified the same retained 804-source archive against the existing synthetic trust, signed manifest, executable pin and inventory. Both refused an oversized proof, a changed proof pin and invalid signature data. Used the candidate's limits without overrides. A stub supplied retained-context custody. No production signer, native execution or rollback transaction was exercised.",
+      "boundary": "The measured archive belongs to the earlier 804-source build. This is detached proof compatibility and refusal evidence. Candidate package size, approved signing, authenticated rollback and publication remain open."
+    },
+    "published_followup_reconciliation": {
+      "receipt": "docs/patches/SUITE-MANAGER-PARITY-SOURCE-FOLLOWUP.json",
+      "overlay_sha256": "7614a5932484c8ed356d7d129750e10c2a6760a9f188968257874326973118be",
+      "verification": "Verified every runtime preimage against the retained 804-source stage and every postimage against the pinned follow-up archive. Four runtime rows already match after LF normalization. Three merge cleanly to the existing combined candidate. Reviewed the remaining ten overlapping hunks across six files. They retain the combined candidate's cache retry, portable export helper, Setup transfer, bounded Krea verification and SDXL registered-base checks. The resolved merge equals the existing candidate for all thirteen runtime rows.",
+      "boundary": "No replay or pin change required. The fourteenth archive row is a regression test outside the freezer. Initial collection stopped on excluded pack-producer fixtures.",
+      "tag_database_cancellation": "Both archive-hash cancellation cases passed with the exact archived regression test and the Tag Database preparation and acquisition modules imported from this stage. The isolated harness supplied checkout-only pack-producer helpers to generate synthetic signed Foundation data. Cancellation before preparation left the destination absent. Cancellation on the later readback retained the owned partial output. Both preserved the acquired archive bytes. Network, process launch and activation were denied. Installed Manager and rollback qualification remain open."
+    }
+  },
+  "manager_recovery_custody_proof_bound": {
+    "patch": "docs/patches/SUITE-MANAGER-RECOVERY-PROOF-BOUND.patch",
+    "patch_sha256": "d4ce0d7aad76a25a1169b6ec761548a1a080b506462499d16a4acff23c3426e2",
+    "before_lf_sha256": "5b72e5b7a087648c3679056967b5184d48fdeced097b2d333e6138b0c16432d3",
+    "after_lf_sha256": "e6b677e79ec965ea7845f19d147ec20f477d705ea7a92939484bf894a71fe2f4",
+    "verification": "The existing recovery custody check hashed the retained proof before the stock rollback reader could enforce its limit. The overlay reuses the bounded pinned proof reader after the custody path check. Synthetic release validation accepted exact bytes, rejected a changed same-size proof and rejected a one-over declared size without opening the proof. An open spy confirmed the preimage opened that proof.",
+    "boundary": "Isolated source and synthetic rollback verification. Production signing, baseline custody and an actual rollback remain open.",
+    "integrated_stage": {
+      "scratch": ".tmp/manager-parity-recovery-stage-_qbgir85",
+      "stage_sha256": "b399f78c71f620f3bcb8ba8ffdc0a24648518f1f439147ff06537b2cf99019b4",
+      "inventory_sha256": "d9b3aa84f501573118fece4b9ad403d92cdb7c78994f12a8a137805910ed2891",
+      "subset_sha256": "00f30106291e99e90dbf2fb973bf57983a006b27a3ec10b54aa0a6873f03c3ff",
+      "verification": "Stock source validation passed all 806 rows. Only manager_self_update_recovery.py changed from the combined parity stage. The staged stock rollback reader verified the retained synthetic signature and measured archive using real ManagerRecovery retained-context file validation in disposable custody. A one-over declared proof size refused before opening the proof.",
+      "scope": "The synthetic custody harness reused one fixture release for the prior and target records. No transaction, rollback dispatch or process launch was exercised."
+    }
+  },
+  "manager_tag_default_offer_post_transfer": {
+    "patch": "docs/patches/SUITE-MANAGER-TAG-OFFER-POST-TRANSFER.patch",
+    "patch_sha256": "4e7996a613afe5601b85aece647d927de4624bd50101a01f457e35a9c62ae4d5",
+    "test": "docs/patches/SUITE-MANAGER-TAG-OFFER-POST-TRANSFER-test.py",
+    "test_sha256": "60363a7737655cd93f38fd18849c0440fd430866878929b6a3f9e492898394b2",
+    "before_lf_sha256": "291b60a41cb4570e872f37447a2c382b602545128a62ceb6bafe780daaf00131",
+    "after_lf_sha256": "99e0d3ff71d061d897c1a17a330d4f85315f66415aa51dd7b6d17a84b03821e1",
+    "verification": "The exact staged preimage accepted an offer withdrawn during the transfer. The overlay reuses stock signed listing revalidation before returning the acquired payload for preparation. The new regression and ten existing Tag Database acquisition checks passed. A withdrawn listing consumed the confirmation. Restoring the listing and reviewing it again returned exact bytes.",
+    "boundary": "Synthetic feed and source-stage evidence. Installed activation and signed Manager delivery remain open.",
+    "integrated_stage": {
+      "scratch": ".tmp/manager-parity-tag-stage-slzc7mri",
+      "stage_sha256": "d34866f1a8f3bce374ff3ab86cef1c01a1b75daa4b1a51d812879b91a37b4b89",
+      "inventory_sha256": "d08e894e44d80a5d91c96b9e79c82a9390b825191ea01600e3ebba0558593944",
+      "subset_sha256": "4c58b6ed636e36701b7209e1a2aa830f052aad88d795d103b4d6d7d0aee2c0fd",
+      "verification": "Stock source validation passed all 806 rows. Only tag_default_acquisition.py changed from the recovery-integrated stage. Thirteen focused cases passed against the resulting stage, covering signed acquisition, withdrawal and fresh review, and both archive-hash cancellation boundaries. Checkout-only pack-producer helpers supplied synthetic fixtures."
+    }
+  },
+  "manager_embedded_encyclopedia_help_closure": {
+    "scratch": ".tmp/manager-parity-help-stage-6alruh6q",
+    "stage_sha256": "42db329582607987a41f9f50a9e23b3a65a2c041d4ed22eb04b0c6eaf7f70c5e",
+    "inventory_sha256": "d08e894e44d80a5d91c96b9e79c82a9390b825191ea01600e3ebba0558593944",
+    "subset_sha256": "4b02d1dbc0b3412d0aa312c8b5bb31a8531173a2bdc1c2dd6d052a926fe1e34f",
+    "added_path": "suite_core/encyclopedia/RELEASE_HISTORY.json",
+    "added_sha256": "2f874b86bf558c4548df6f804ce514f4e533d58d0fb1cf4320d3eec8bceb6d98",
+    "added_bytes": 6092,
+    "verification": "Three ordinary Manager entry checks failed on missing embedded Encyclopedia release history. Added the exact file already pinned in the public inventory to the freezer subset. Stock source validation passed all 807 rows and each prior row was unchanged. Fifteen focused Organizer and Encyclopedia binding checks passed, including the three offscreen Manager entry checks. Two checkout tests that expect disabled profiles were deselected because the staged profiles are explicitly populated.",
+    "boundary": "Offscreen Manager with synthetic sessions and signed fixture data. The stock spec includes staged rows as data inputs. No native Root or Reader trial, release freeze, production signing or publication ran.",
+    "generate_training_recheck": {
+      "verification": "Sixty-eight Generate Saved Work core and offscreen UI and Krea compatibility checks passed on this exact stage. The existing SDXL Manager Applications smoke opened a synthetic package through the visible review button, showed dataset roles and exact handoff settings, kept the dataset worker unavailable, preserved package bytes and closed.",
+      "capture": ".tmp/manager-parity-training-review-x1165c5b/settings.png",
+      "boundary": "Synthetic package, intercepted picker and directly constructed offscreen Manager window. Component evidence. Installed entry, live trainer and generator execution, and packaged delivery remain open."
+    }
+  },
+  "manager_packaged_tag_database_trust_closure": {
+    "scratch": ".tmp/manager-parity-trust-stage-nkxivd9s",
+    "stage_sha256": "c1133b1942fbb3fccc57353a783447a81b756b0c6bd2d2677a12139c31de5a6e",
+    "inventory_sha256": "d08e894e44d80a5d91c96b9e79c82a9390b825191ea01600e3ebba0558593944",
+    "subset_sha256": "bda986c88ec2c5b740007a6d960788d24ae9542b6579e2a1eb5eebe7a2248941",
+    "added_path": "suite_core/manager/public_release_trust.json",
+    "added_sha256": "ef58994610d2684cbfbb97ddb29b171d27e4d76aa51339a11a0964367a97b826",
+    "added_bytes": 724,
+    "verification": "The pinned public trust resource was missing from the freezer subset used by the frozen Tag Database route. Stock source validation passed all 808 rows after adding the exact inventory bytes. Every prior row remained byte-identical. With the frozen path branch selected, the stock lazy opt-in read the staged resource and constructed the published registration before reaching an intercepted factory. No network or settings write occurred.",
+    "boundary": "No trust key change or enrollment. Source-stage verification using simulated frozen path selection. Packaged activation and signed delivery remain open."
+  },
+  "manager_builder_required_runtime_resources": {
+    "patch": "docs/patches/SUITE-MANAGER-REQUIRED-RUNTIME-RESOURCES.patch",
+    "patch_sha256": "33bb0abd863dd441c05c75ebe10268998193d170df1f6fa25d6b4eff29d73fdf",
+    "before_lf_sha256": "03dc27ec4f74d6e1fe1e024244da1c1deeb8876efd49a4beda1f61b54a85b530",
+    "after_lf_sha256": "45e1d6031a0fb04ddae74f015a86078e1c229b7fa0f3a6d5723c04d61b87312d",
+    "verification": "The stock builder source validator accepted the 806-row and 807-row stages despite omitted runtime data. The overlay rejects both before tool inspection and accepts the exact 808-row stage. Existing inventory and subset checks still pin resource bytes.",
+    "fixture_patch": "docs/patches/SUITE-MANAGER-REQUIRED-RUNTIME-RESOURCES-tests.patch",
+    "fixture_patch_sha256": "ccf33cce9e572f667a61753cae598256d67a8b86f1d7e870b006dceb11a62be6",
+    "fixture_before_lf_sha256": "7d60d99b551bb5c51ac5558826fd09cdb155807cdc2339b8e0dfa5f98218efaf",
+    "fixture_after_lf_sha256": "96e8157130d46a472e8b07fdda5d59a7f82ce29141c8e4cb20d01473a162eb01",
+    "fixture_verification": "Applied both patches in isolation. Fourteen focused builder tests passed. Each coherent one-resource omission refused before tool inspection and output creation. The complete fixture passed the simulated two-pass assembly.",
+    "boundary": "Builder and fixture overlays. Carry them together with the next approved Manager packaging recipe. No real freeze or runtime execution."
+  },
+  "manager_release_recipe_composed_recheck": {
+    "scratch": ".tmp/manager-release-replay-_flpbapv",
+    "builder_lf_sha256": "032e63aa0172f15225893f1b25dcd4922c32409637330986ddc7ff16b55f7995",
+    "producer_lf_sha256": "d2090856124ddc4f83f58815d02da0f7b693ff5f8fa3984926552a73792a0a33",
+    "detached_admission_lf_sha256": "19e7471565d4f2084baac0e591437ed847f1465afc905e1e96610db5d5aafe48",
+    "verification": "Composed the three producer patches, eight ordered builder patches, resource guard and fixture patch, and signed checkpoint baseline verifier over the current 808-row stage module. All four signed continuation cases passed with both required runtime resources in the simulated frozen child. Exact signed assembly passed and invalid signature, changed updater bytes and a different signed updater each refused.",
+    "boundary": "Synthetic continuation with simulated freezes. Production build authority, signing and authenticated rollback remain open.",
+    "integrated_stage": {
+      "scratch": ".tmp/manager-parity-verifier-stage-36p4sya5",
+      "stage_sha256": "d325b5935212bf90c9f1c94a6510dffa0f1f8b46a645210594b45c830077acea",
+      "inventory_sha256": "4f6f15b1fcc98c08eb28959ed074d30784b7b1da1569ef07445b6d09b5047c70",
+      "subset_sha256": "c8c8fd2cbdb2b5878e29355eef02fc5d027c8cfaa9ae16ab271f779194d40a84",
+      "verification": "Applied the pinned signed checkpoint baseline patch to the 808-row trust-complete stage. The composed builder's stock source validation passed. Only manager_runtime_detached_admission.py changed. All four continuation cases passed with the verifier and release contract imported from the exact stage and both freezes simulated.",
+      "generate_portability_verification": "All 83 Swarm setup file tests passed against the staged translator. The cases cover qualified local import/export, prompt opt-in and literal round trip, exact model evidence, composition and refusal of settings that cannot be represented. This covers offline GEN-12 portability on the integrated Manager source. QAHAR-02 remains prepared with live testing skipped at user direction. No backend, model or package was executed."
+    }
+  },
+  "manager_training_malformed_receipt_retry": {
+    "patch": "docs/patches/SUITE-MANAGER-TRAINING-RECEIPT-RETRY.patch",
+    "patch_sha256": "a4ec39b699fcf39414ec11edd9829c500230d2b5ddaa0c05e8b7b683b7f01a6f",
+    "before_lf_sha256": "1062bec3b6f9949099fa248073b50949157aa155371b5cd80b9b2ee1a2c72129",
+    "after_lf_sha256": "e993edbff0dd555a13c563e4bb68d64d6e66651279bcbc1ef27d0e1b7314f75c",
+    "verification": "The preimage tested receipt status against a set, which raises for an unhashable JSON value. With the overlay, the offscreen SDXL dialog rejected an array status, displayed its existing unusable-receipt message and re-enabled Verify SDXL Dataset. An explicit retry on the same package showed the valid fixture receipt and Close passed. Package bytes matched.",
+    "capture": ".tmp/manager-receipt-retry-x5fj0j41/retry.png",
+    "boundary": "Synthetic worker response and directly constructed dialog. Installed and signed delivery remain open.",
+    "integrated_stage": {
+      "scratch": ".tmp/manager-parity-receipt-stage-tqu4ed2s",
+      "stage_sha256": "d84a854dc4dbc2c9d697ad8ed971aaef74e807cfa8fe216ad260a05db7b9507f",
+      "inventory_sha256": "ced22d7e53552be381dc9e270db7cd94335b2f631bdb7cf464929f61779aa52e",
+      "subset_sha256": "21ee9d77748fc21f9f75b3ee2b9960a006127c4740cc9d421fd354037a3ae5fc",
+      "verification": "The composed builder validated all 808 rows. Only the Manager review dialog changed from the verifier-integrated stage. The staged file compiled and its bytes matched the offscreen-tested postimage."
+    }
+  },
+  "manager_builder_bounded_input_read": {
+    "patch": "docs/patches/SUITE-MANAGER-BUILDER-BOUNDED-INPUT-READ.patch",
+    "patch_sha256": "4ec46b5482c203fadf7e8a5669b9352c91fcee60ac7965cbd165f4df42116378",
+    "before_lf_sha256": "032e63aa0172f15225893f1b25dcd4922c32409637330986ddc7ff16b55f7995",
+    "after_lf_sha256": "a1ced01718b1cd4e6b6352030134ae83b516e169e9a8165cc5c7abd0852d2e2b",
+    "verification": "The composed builder previously used an unbounded read after the file-size check. A simulated growing input was accepted by the raw reader. The overlay limits the read to the observed size plus one byte and refuses size drift. The same fixture stopped after three bytes and refused. All four fixture-signed continuation cases passed using the latest Manager stage and simulated freezes.",
+    "boundary": "Builder overlay only. Carry after the composed recipe resource guard. No production build, signing or rollback ran."
+  },
+  "manager_recovery_custody_inventory_bound": {
+    "patch": "docs/patches/SUITE-MANAGER-RECOVERY-INVENTORY-BOUND.patch",
+    "patch_sha256": "b3a69bfce90ee2c15640886c0d801ad2bc47c130e9c9b1d061ef020648cb4996",
+    "before_lf_sha256": "e6b677e79ec965ea7845f19d147ec20f477d705ea7a92939484bf894a71fe2f4",
+    "after_lf_sha256": "21d276b42b34ee0d5c4d653dd1787876b277009a73a7d7f35dc3ab06380a9f9b",
+    "verification": "The proof and inventory are retained as separate files with the same payload and limit. The custody validator previously opened the inventory before applying that limit. The overlay accepts exact synthetic custody bytes, rejects changed inventory bytes and rejects an oversized declared inventory before open. An open spy confirmed the preimage opened that inventory.",
+    "boundary": "Production signing and authenticated rollback remain open.",
+    "integrated_stage": {
+      "scratch": ".tmp/manager-parity-inventory-stage-gxptz0wv",
+      "stage_sha256": "8e26a02b0f99e2aa8ffa4a442628f6890562918f8b035b9e578657c0e0053f43",
+      "inventory_sha256": "cc984348646308aa8f9dfea933c4b2a9ad2939d11711b6638f21ff2f18cc245f",
+      "subset_sha256": "1b277844901e8757970ee88d9546352879eae47442e1839e94a928019b3cfdc8",
+      "verification": "The composed builder with bounded input reads validated all 808 rows. Only manager_self_update_recovery.py changed. The staged stock rollback reader accepted the fixture-signed measured archive with real retained-context validation. It refused the one-over inventory before opening it. Synthetic prior and target referred to the same fixture release. No rollback dispatch or native execution ran."
+    }
+  },
+  "manager_embedded_encyclopedia_release_notes_closure": {
+    "scratch": ".tmp/manager-parity-release-notes-stage-6rnfskeu",
+    "stage_sha256": "7e9a02f66d4a7c3a913f79c366f34e9529be51b5dca9957c9329eda59182a710",
+    "inventory_sha256": "cc984348646308aa8f9dfea933c4b2a9ad2939d11711b6638f21ff2f18cc245f",
+    "subset_sha256": "38b449f3ebe0fae75f4249bb53a340c706e573dd0b660b0f3e44b1755702bc8b",
+    "added_path": "suite_core/encyclopedia/WHATS_NEW.md",
+    "added_sha256": "8b808f8f52a38facb2bceb1559624d2e892a55b07e9eae0988a4e73bb8e977ec",
+    "added_bytes": 7852,
+    "verification": "Added the existing pinned public notes used by the embedded Encyclopedia What's New surface. The composed builder accepted all 809 rows. Each prior row remained byte-identical. Staged Help projection resolved the reviewed current notes and dated history from the exact files.",
+    "boundary": "Source input and Help projection check. No change to notes, standalone component, build, signing or publication.",
+    "organizer_signed_install_recheck": {
+      "harness": ".tmp/manager-organizer-signed-route-tyllwsij/test_signed_organizer_route.py",
+      "verification": "Three cases passed on the exact 809-row stage. The stock Manager installer installed the retained publisher-signed Organizer 0.4.23-alpha.1 into a disposable root. Explicit first-install recovery cleared the saved Organizer selection and preserved the unrelated settings sentinel. Changed manifest and signature each refused before requesting the archive.",
+      "boundary": "Offline replay of the exact published bytes with simulated stage authority. No installed Manager entry, native Open or Close, prior-version rollback, new signature or publication."
+    }
+  },
+  "manager_training_checkpoint_worker_required": {
+    "patch": "docs/patches/SUITE-MANAGER-BUILDER-REQUIRE-TRAINING-WORKER.patch",
+    "patch_sha256": "322e68a9a997d82643da9489cf62d46ced267f3b53649fd6abecca10b32662f2",
+    "before_lf_sha256": "a1ced01718b1cd4e6b6352030134ae83b516e169e9a8165cc5c7abd0852d2e2b",
+    "after_lf_sha256": "45f9167c91eb50128ef62510d177690da9a74fc4d81b4c88c67204d41bf19e91",
+    "test_patch": "docs/patches/SUITE-MANAGER-BUILDER-REQUIRE-TRAINING-WORKER-tests.patch",
+    "test_patch_sha256": "584e9ca9ec9301e896e709dcdc880c20c4b033a5cd772122d9fb4a545b16cc0b",
+    "verification": "The measured 804-source archive contains 154 training-worker files including python.exe. The composed child builder does not stage those files. Exact signed baseline matching already requires all non-Velopack files in the sealed child tree. The new guard refuses Training opt-in when the signed checkpoint lacks worker rows. Five simulated signed continuation cases passed, including refusal before continuation output for a valid signed package with no worker.",
+    "next": "Use the worker-staging overlay below for the approved child build.",
+    "boundary": "Builder overlay and inert worker fixture only. No executable, trainer or protected host ran."
+  },
+  "manager_training_checkpoint_worker_staging": {
+    "patch": "docs/patches/SUITE-MANAGER-BUILDER-STAGE-TRAINING-WORKER.patch",
+    "patch_sha256": "65cc5890a2e54d351067011c1844f42bc1a2040062d75a46147c59234dd23bbd",
+    "before_lf_sha256": "45f9167c91eb50128ef62510d177690da9a74fc4d81b4c88c67204d41bf19e91",
+    "after_lf_sha256": "2a1acb602cfe6f138db732ed7aaf0f9dc4972f776152ccd0e8486775feb9944f",
+    "test_patch": "docs/patches/SUITE-MANAGER-BUILDER-STAGE-TRAINING-WORKER-tests.patch",
+    "test_patch_sha256": "edf51d97b5535de8177c54f9deebcce692df692367459a3c407dd5a5005708b2",
+    "verification": "Reused the measured producer's exact worker staging helper. The fresh child-only build takes an explicit worker directory and inventory pin, copies and reads back the reviewed bytes before sealing the child tree, and carries the worker inventory pin into continuation. Five signed continuation cases passed with simulated freezes. The real copy path staged inert bytes and a wrong pin refused before tool inspection or output.",
+    "retained_worker_readback": {
+      "receipt": ".tmp/manager-reviewed-worker-stage-8hdmr0_7/RESULT.json",
+      "worker_inventory_sha256": "e165ae25bb18f4cd7f5937d661bc41bde4ba22ccf3000a2d8552b5cdf0e414d4",
+      "verification": "The exact builder helper copied the reviewed 154-file, 35767630-byte worker into a fresh disposable child tree. Source and staged inventories matched. Every worker file also matched the independently pinned measured Velopack archive by path, byte length and SHA-256."
+    },
+    "boundary": "Worker byte closure and builder evidence. The current 809-row stage has no fresh child freeze or package measurement. SUITE-10B build admission, production signing custody and authenticated rollback remain open. No interpreter execution or publication."
+  },
+  "manager_training_checkpoint_worker_seal": {
+    "patch": "docs/patches/SUITE-MANAGER-BUILDER-VERIFY-TRAINING-WORKER-SEAL.patch",
+    "patch_sha256": "dc589d15854586ff6a7b5bee18fc03cc1b07db61917f37e7cde484e3dcfd3fce",
+    "before_lf_sha256": "2a1acb602cfe6f138db732ed7aaf0f9dc4972f776152ccd0e8486775feb9944f",
+    "after_lf_sha256": "1f74dc457b1170284ddb5a0f01ace3ead6b6a38c0e39ddf50c3045e83f68d5e9",
+    "test_patch": "docs/patches/SUITE-MANAGER-BUILDER-VERIFY-TRAINING-WORKER-SEAL-tests.patch",
+    "test_patch_sha256": "5d6f0c4bc36d2048b60cd1a2190fc17b2a55ff76df11e10f2103a4ccbb6cb4aa",
+    "verification": "Training-enabled continuation now compares the worker inventory projected from the authenticated package proof with the worker inventory sealed by the child builder. All six simulated signed continuation cases passed. A changed worker inventory pin with freshly recomputed checkpoint envelope hashes and otherwise valid signed bytes refused before continuation output.",
+    "boundary": "Builder overlay and simulated freezes. Exact production build, signing and rollback remain open."
+  },
+  "manager_exact_build_input_preflight": {
+    "patch": "docs/patches/SUITE-MANAGER-BUILDER-EXACT-CLI-INPUTS.patch",
+    "patch_sha256": "5bd7ffafab008706fbb2035e5dd3ec40b4abedb6c34487ee97bdb270df14cc51",
+    "before_lf_sha256": "1f74dc457b1170284ddb5a0f01ace3ead6b6a38c0e39ddf50c3045e83f68d5e9",
+    "after_lf_sha256": "f4e7c14199c012791f8d3b5ec97bd31cf2f3ddec3df38d17e028fbfe0f45959e",
+    "tool_inputs_sha256": "15358dc8679e26f539267ca98dab0ab11493c82daa7bbbc6ef4b7146a5d20cce",
+    "verification": "Verified the exact 809-row source stage, renderer and unbound wrapper, nine SDK files, five stock templates, six notices, the retained interpreter and Velopack CLI hashes. The builder CLI overlay exposes the reviewed subset and tool inputs already accepted by its API. Inert parser checks confirmed explicit paths and historical defaults are passed through.",
+    "boundary": "Static preflight and inert parser only. The earlier measurement permission was scoped to 804 sources. The 809-row child build remains held under SUITE-10B. Bind reviewed stock apply evidence to the real compiled profile and keep production signing and authenticated rollback separate."
+  },
+  "manager_proposed_measurement_inputs": {
+    "owner": "SUITE-10B",
+    "stage": ".tmp/manager-parity-receipt-counts-945qr8mb/output/stage",
+    "stage_sha256": "b924669a12ac2ab01aad2716bbd2e16325507e7faf4b0f21198c48d1adb337c0",
+    "public_inventory": ".tmp/manager-parity-receipt-counts-945qr8mb/source/public-source.json",
+    "public_inventory_sha256": "2d44032340993ca41650a03d7115620a0342905e5f53fb2c9a45c6042e2d622a",
+    "source_manifest": ".tmp/manager-parity-receipt-counts-945qr8mb/subset.json",
+    "source_manifest_sha256": "64775f313fac2c6297c16fa65e73eb8ef0f28076cfb80c3edb93e13506deedf3",
+    "stage_rows": 809,
+    "training_worker_root": ".tmp/manager-reviewed-worker-stage-8hdmr0_7/child/training-worker/python",
+    "training_worker_inventory_sha256": "e165ae25bb18f4cd7f5937d661bc41bde4ba22ccf3000a2d8552b5cdf0e414d4",
+    "boundary": "Proposed child-only measurement inputs. Hold the build pending exact admission. Signing, Root continuation and authenticated rollback have separate gates."
+  },
+  "manager_swarm_zero_cfg_export": {
+    "patch": "docs/patches/SUITE-MANAGER-SWARM-ZERO-CFG.patch",
+    "patch_sha256": "0ba3ff37a2d42a37a7868d956bafdf7cfd2ecf51d58a81a6b69b69c7080b4c9d",
+    "test": "docs/patches/SUITE-MANAGER-SWARM-ZERO-CFG-test.py",
+    "test_sha256": "cd1c84eb80be5b20ca236dacd60a274e468959e410c53661c644f77d99de018a",
+    "before_lf_sha256": "23b2023d2d852abd67525325446c042548fbf46ddaf0bd0da8ae29df6cc92c79",
+    "after_lf_sha256": "960794de98533eea93b527f54d8361b2a55596701c12087b28637a99e4eb7470",
+    "verification": "The staged preimage refused a valid numeric CFG value encoded as negative zero. Export now uses the existing Swarm zero scalar representation for all numeric zero forms. The three new export/reimport cases and 83 stock portability tests passed with prompts omitted by default.",
+    "boundary": "Offline GEN-12 verification. No Swarm runtime or live job was used. Build admission and signed delivery remain open.",
+    "integrated_stage": {
+      "scratch": ".tmp/manager-parity-swarm-zero-stage-dh10cpfz",
+      "stage_sha256": "549183cc441345fa19cf3ae88e93a8629063492bd9f2345701bab6c6b163874f",
+      "inventory_sha256": "b1882782dd75dba497eb664c9f27379277e14b3e507aedb4a0295663caaadb56",
+      "subset_sha256": "51ca1c1f6bb5bbd86b3ada0225dee0b39e58321c1b65f039b9d2b3110ffa8998",
+      "verification": "The composed builder accepted all 809 staged rows. Only swarm_setup_file_import.py changed. The three zero-CFG cases and 83 stock Swarm portability tests passed against this exact stage."
+    }
+  },
+  "manager_setup_explicit_resource_clear_export": {
+    "patch": "docs/patches/SUITE-MANAGER-SETUP-RESOURCE-CLEAR.patch",
+    "patch_sha256": "5e702184eaac113e92e377216d1ee2b9412e46b78788d6e2a4f5eb399e92dd9d",
+    "test": "docs/patches/SUITE-MANAGER-SETUP-RESOURCE-CLEAR-test.py",
+    "test_sha256": "f70b05c1fecc35a55e2d6d4672d51d817e3c28e912f009580f795ae6e60f2385",
+    "after_lf_sha256": {
+      "core/swarm_setup_file_import.py": "ee0ddb58c11d37261f7b2c15d4e4b852f1444e02c621f030bc2a541bb0dc5f60",
+      "core/generation_saved_work.py": "6e0a8e19516f034b3efc6b0c390cbf8edba2caeaaba0392cd3e406aef1afa114"
+    },
+    "verification": "Reproduced both preimage failures. A legacy setup with explicit empty resources was silently stripped by Swarm export and a clear-only setup was refused by native export. The overlay preserves the clear in CollectiGen JSON and refuses Swarm export with guidance. Structured empty merges still export supported scalars. All 120 targeted offline tests passed.",
+    "boundary": "Offline GEN-12 source verification. No live Swarm execution or release.",
+    "integrated_stage": {
+      "scratch": ".tmp/manager-parity-setup-clear-stage-71dd3qcv",
+      "stage_sha256": "a96b94a09749dcfbfdc1189d2e4d86289c96dfae46c45fa48d325ab3a2e79da6",
+      "inventory_sha256": "8895d2de35016da550a2e2d04412b3fe56aa867cbe374d0b5f1b32e20c93caf4",
+      "subset_sha256": "b008d7e11bd7e64a351c45f877df190414a0578036245f5e626a024ddfd99ae7",
+      "verification": "The composed builder validated all 809 rows. Only the two export modules changed from the zero-CFG stage. All 120 focused Swarm setup and Saved Work cases passed against the exact new stage.",
+      "native_roundtrip": "A further focused run passed 60 tests against the same stage. The new regression saved a clear-only legacy setup, exported it, imported it into a separate workspace and previewed clearing a synthetic existing LoRA. The original setup bytes and current plan remained unchanged."
+    }
+  },
+  "manager_setup_explicit_resource_clear_summary": {
+    "patch": "docs/patches/SUITE-MANAGER-SETUP-RESOURCE-CLEAR-SUMMARY.patch",
+    "patch_sha256": "f8f1ba3887a1738e20c4556d69d87ff21f9dd065db2e3200c8251287600fc1c5",
+    "test": "docs/patches/SUITE-MANAGER-SETUP-RESOURCE-CLEAR-SUMMARY-test.py",
+    "test_sha256": "6ff11f0d12fdc9c41ff5bc4efe730c4879e37a8b3c66562977ca1f08f94f3447",
+    "before_lf_sha256": "6e0a8e19516f034b3efc6b0c390cbf8edba2caeaaba0392cd3e406aef1afa114",
+    "after_lf_sha256": "7d1086f36b293e45c8ff26e200af027b4114f0d9278ad60775a8015e890e9bea",
+    "verification": "Saved Work now labels a legacy explicit resource clear as Clears model components. The existing apply preview already shows the selected components changing to none. The summary regression and 51 Saved Work core and offscreen UI tests passed.",
+    "boundary": "Source-stage and component evidence for generate-reuse-saved-setup. Installed Manager and signed delivery remain open.",
+    "integrated_stage": {
+      "scratch": ".tmp/manager-parity-clear-summary-stage-agev943c",
+      "stage_sha256": "b9085093a08ff690c68cd9b8bc3fe3e352999d8e701fb020072a4894340ce4cb",
+      "inventory_sha256": "c01806896d23aa52124d70ddfa5ec51bc1fd19a39c2c7f8ecfd02051405ca51f",
+      "subset_sha256": "3635fa993effeaa28844a64acb8ccb4cd620e9c20a960d5c4734deda7900a0a1",
+      "verification": "The composed builder validated all 809 rows. Only generation_saved_work.py changed from the resource-clear stage. Thirty-six focused Saved Work tests passed against the exact resulting stage."
+    }
+  },
+  "manager_setup_clear_retained_checkpoint_note": {
+    "patch": "docs/patches/SUITE-MANAGER-SETUP-CLEAR-CHECKPOINT-NOTE.patch",
+    "patch_sha256": "64317b97832f76320c4e02b8149a2665cb5127fa6817e3ed36590051655ad74a",
+    "test": "docs/patches/SUITE-MANAGER-SETUP-CLEAR-CHECKPOINT-NOTE-test.py",
+    "test_sha256": "988e3b4271ef5ae9f8f94f3c81cc21dd9e39598db6bd1d13b83ac35e218066b5",
+    "before_lf_sha256": "493fe03063913913ae3e6876ff5f567d9b4b2a751808194fa9dbed08cd50f818",
+    "after_lf_sha256": "1324637599567d60defd2c2100aeb62ba300e2c15d7ccfc4b3b7d2d8db35f7f2",
+    "verification": "The shared setup preview now explains when an explicit legacy component clear leaves the separately selected checkpoint in place. It omits that note when the setup replaces the checkpoint. The new regression and 57 stock recipe tests passed.",
+    "boundary": "Core preview evidence. The existing Manager dialog consumes these notes. No live generation or installed UI validation.",
+    "integrated_stage": {
+      "scratch": ".tmp/manager-parity-checkpoint-note-stage-11mx0d2i",
+      "stage_sha256": "4281790fe8e0aa4b327a66779fd8b090d100e72c179e1ed15bd877fefa034cd3",
+      "inventory_sha256": "978ce2d64ca315bda75108622fc7e6fbb37f281b7996a3af85da59e7d346ff9a",
+      "subset_sha256": "7bc0f3166b9467dc77614afefd4489a610ad46f86284af97c0f3108784e16960",
+      "verification": "The composed builder validated all 809 rows. Only generation_recipes.py changed from the clear-summary stage. All 58 focused recipe tests passed against the resulting stage."
+    }
+  },
+  "manager_training_replica_cancellation_stage": {
+    "source_commit": "d33556e1",
+    "source_diff_sha256": "3b814e24789b710b9be2d51436ead2f153b64b7acd618d7c68a0f80ef39f1910",
+    "source_path": "core/training_dataset_binding.py",
+    "before_sha256": "f7f434f7d525f69bf35a489365f04f6af8031eafd18c2f9f9ac585c0bb60244f",
+    "after_sha256": "5d674d1424380272ea2ec8a38ebb51490380d6027e19a1abd56a9db104426604",
+    "scratch": ".tmp/manager-parity-replica-cancel-e490e8_g",
+    "stage_sha256": "3377d853aef18d14b967a7bbe429686e898e55a8baf8b621f244e67ff740a9c4",
+    "inventory_sha256": "1d54a57ad844c0bf204995f6766226fa1e5bb8506b9cb715f1ee14296368b408",
+    "subset_sha256": "409645d5f858d5bfe8231463d9ccf70e2d49e04ca667328d4dc07069d79da3a0",
+    "verification": "Applied only the existing Training replica cancellation diff. The composed builder validated all 809 rows with one changed module. Ten focused replica tests passed using the exact stage.",
+    "boundary": "Training preparation component evidence. Manager's read-only report is a separate route. No trainer, native host trial, package or release."
+  },
+  "sdxl_preview_base_evidence": {
+    "parent_stage_sha256": "391106b2ee963ba341ab379b87c82a474394d5c8d5a9bcccdb8d10064fc33fea",
+    "source_commit": "e9da55aa175a587445ba44be844014cb3b7d47f9",
+    "replacement_path": "core/training_adapter_preview.py",
+    "replacement_sha256": "822dbc7c647d1f78f54d690801d0d9504f4028ef803594a76122b66585231ec7",
+    "verification": "All 27 adapter preview tests passed using the committed replacement loaded in memory with the stage's package and registry services. The suite covers stale model evidence, cancellation and the read-only proposal. Pytest emitted one cache_dir configuration warning with its cache provider disabled.",
+    "boundary": "Shared adapter preview source compatibility. Manager's manual SDXL review calls the package verifier directly and this check does not qualify its visible route or any trainer execution.",
+    "next": "Carry the exact preview source into the next admitted cohort if that cohort ships the adapter preview. The Manager package still requires signed update admission and authenticated rollback."
+  },
+  "manager_krea_base_disappearance": {
+    "parent_stage_sha256": "391106b2ee963ba341ab379b87c82a474394d5c8d5a9bcccdb8d10064fc33fea",
+    "source_commit": "6133baa1",
+    "changes": {
+      "core/krea_training_compatibility.py": {
+        "before": {
+          "sha256": "1c75b9041610f278474f77de3537bdf15145d0711da318abf7b8a018eb1db920",
+          "size_bytes": 11365
+        },
+        "after": {
+          "sha256": "b69495d190e694cc290187afdd230e502e37621a79c3a6425c4ce713da67727c",
+          "size_bytes": 11566
+        }
+      }
+    },
+    "smoke_sha256": "3c85b126362a52d66ac3d8a114dbd8b8cacb2420aca1e0be3254fbcf4a1fc823",
+    "verification": "Offscreen Manager showed the missing-base refusal with report tabs disabled, then successfully reviewed the restored exact base on explicit retry. Verified package bytes were unchanged and Close succeeded.",
+    "boundary": "Exact staged application files with the one committed replacement. Synthetic model and intercepted picker. No installed build or signed delivery."
+  },
+  "manager_initial_unsigned_listing": {
+    "parent_stage_sha256": "995dd6a476b9595c6ce6c403c21e060692db074593f6d2c303546d5483793366",
+    "patch": "docs/patches/SUITE-MANAGER-UNSIGNED-LISTING.patch",
+    "patch_sha256": "7cb93a9d148aa5c7ae92f35be926728757baaf4ba1c0b5c990cf0b52066e7c80",
+    "test": "docs/patches/SUITE-MANAGER-UNSIGNED-LISTING-test.py",
+    "test_sha256": "fac414a28783758b7056da59d1549ccdb27261c0d4e61a9ab26278a2805cdd73",
+    "before_lf_sha256": "1c7d29339dfe8307ebd0b7eed039ddfb854c9e63a6e1a0db0cc1e70c8663e2e0",
+    "after_lf_sha256": "d4a4d823d55e90fe917822364e601a2b45e0abf939b119b17c32771cf8cdceb5",
+    "verification": "Offscreen Update Review used the visible Check control and real staged discovery against a synthetic newer Manager listing with only a ZIP. The baseline exposed the internal error code. The candidate explained that the publisher must supply signed metadata. Both made one listing request, left the cache owner marker alone, disabled Stage and Apply, and closed cleanly.",
+    "boundary": "Panel-level source evidence. Signing, installed Manager, package delivery and authenticated rollback remain open.",
+    "next": "Apply this panel-only patch to the next authorized Manager cohort without changing the frozen measurement source."
+  }
+}

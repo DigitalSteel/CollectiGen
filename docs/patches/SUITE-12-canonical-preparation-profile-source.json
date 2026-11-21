@@ -1,0 +1,102 @@
+{
+  "id": "SUITE-12D5",
+  "bug": "BUG-348",
+  "phase": "source Evaluate complete; packaged native/delivery remain parent",
+  "product_fit": "Restore canonical supported profile at original module preparation boundary; reuse retained worker, package and recovery authorities, preserve exact software checks and user data.",
+  "owned_paths": [
+    {
+      "path": "core/training_dataset_binding.py",
+      "sha256": "4dbbecf2a04da4e2bcf5284490bd6e6d5b88cc4b00841fce74fd3e852814667d"
+    },
+    {
+      "path": "tests/test_workflow_worker_runtime.py",
+      "sha256": "7f88602c8ddf87bb51ae4c0eab38a2716181e8a40423cfa1115256e8b8cb0560"
+    },
+    {
+      "path": "tools/manager_build/source-manifest.json",
+      "sha256": "99b010b4f8773dd8aaf3c4c6d00bcdd082699029bc28977aacf0d3b4150593ab"
+    },
+    {
+      "path": "tools/workflow_build/generate-source-manifest.json",
+      "sha256": "81da3c5e714b68abc937987577d43730e8fcc4bf03f135adf3110274370b2154"
+    },
+    {
+      "path": "tools/workflow_build/train-source-manifest.json",
+      "sha256": "da6a2e57727551377e95abe81b3cbfb287ee1c337b15056b2ac66974e9ec6c8d"
+    }
+  ],
+  "checks": {
+    "args": [
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--import-mode=importlib",
+      "tests/test_workflow_worker_runtime.py",
+      "suite_core/tests/test_workflow_component_packages.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 18.162039900082164,
+    "level": "Synthetic source/module composition/package checks only; no native worker/trainer/model or release qualification"
+  },
+  "self_review": "One runtime forwarding argument plus actual module-to-reviewed composition cases. Canonical profile agrees with existing prepare_package default; generic preflight default protected. Jobs remain retained, call count drains on normal or cancelled completion, generated package stays byte-exact, selection memory closes. No application UI/admission/version/runtime package dependency changed.",
+  "planner": "Isolated public paths unknown; selected direct worker-runtime and component-package consumers explicitly. No native/real-model/trainer tests run by pytest.",
+  "limits": "Source58 cases only; original rebuilt full preparation/Cancel/reopen/recovery and production delivery remain SUITE-12D.",
+  "native_prior": "Exact90f166a1 original sessions terminal Root0;2357 immutable suite members and111 source-only export files unchanged. Actual source/profile mismatch discriminated by stock read-only metadata.",
+  "approach_review": "Use original canonical profile and existing stock exporters/builders. Preserve exact candidate document/root/offer guards; no injected source or protocol shortcuts. Later build only after source/export checks.",
+  "source_commit": "f4731f5287556bb2dea7b5dd588392a8b1f96d5e",
+  "github_readback": {
+    "sha": "f4731f5287556bb2dea7b5dd588392a8b1f96d5e",
+    "parent": "df9cd86681076a7d2daee4c58526d96f05e021a6",
+    "files": [
+      {
+        "path": "core/training_dataset_binding.py",
+        "git_blob": "b8fe2c57683ca0abe386be996149b3e390491ca2"
+      },
+      {
+        "path": "tests/test_workflow_worker_runtime.py",
+        "git_blob": "3e34bcee6dacbbb07e59f246df3133a82cf229e9"
+      },
+      {
+        "path": "tools/manager_build/source-manifest.json",
+        "git_blob": "ba4ff31e0f9e91ecc50cd120ea34c81017be5b69"
+      },
+      {
+        "path": "tools/workflow_build/generate-source-manifest.json",
+        "git_blob": "72171874875f051b0f1659c7a1aeb751459cf916"
+      },
+      {
+        "path": "tools/workflow_build/train-source-manifest.json",
+        "git_blob": "612de79f801d7373cf0d6a26f85a905d49a307d2"
+      }
+    ],
+    "check_runs": 0,
+    "workflow_runs": 0
+  },
+  "sealed_stages": {
+    "manager": {
+      "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-preparation-profile-20261117\\sealed-manager-source-final\\stage",
+      "stage_sha256": "0d75d5d77def11d40912471ad867fd01197dfac3a18de2cacec5838778503444",
+      "source_count": 912,
+      "software_version": "0.8.0-alpha.1",
+      "manifest_sha256": "5fbb06627a1d5ecda2fbcef770776aa0d6913296c9f154edd0dc9b6b84153355",
+      "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+    },
+    "generate": {
+      "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-preparation-profile-20261117\\sealed-generate-source-final\\stage",
+      "stage_sha256": "d8962c2882033a7bb8287bf58a98794105b0f29c9b1dd0d837406c53b821cc82",
+      "source_count": 849,
+      "software_version": "0.1.0-alpha.1",
+      "manifest_sha256": "ee66911a62ff71f9b836fa50e732dd6d4fac76fdd8b2eacc84b328474672cece",
+      "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+    },
+    "train": {
+      "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-preparation-profile-20261117\\sealed-train-source-final\\stage",
+      "stage_sha256": "529b841e05bc53d6113cfc750f2e56ce955e9c4001c8d150ffdd3fc2706608ac",
+      "source_count": 848,
+      "software_version": "0.1.0-alpha.1",
+      "manifest_sha256": "9d9dd1d734c58d8d0388429cb325488f2af405414d317213c44267b64e818f78",
+      "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+    }
+  },
+  "next_build": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-profile-20261117"
+}

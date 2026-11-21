@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "roadmap_id": "LRN-01G67A",
+  "base": "a204500653dd1f0cb3637e1a47f149c4729659b4",
+  "status": "Source implementation and bounded review complete; Evaluate partial",
+  "source": {
+    "qt_app/model_workspace_dialog.py": "3939701b696dbbe2165d869746f005c5e78746b0e2b91f60fb75091690da50a2",
+    "qt_app/help_content.py": "cb7eb387b8a70dddef8289c7d5ca5737fecd9eeed6b68727b40c3d97242d33a6",
+    "qt_app/learning_help_search.py": "539fa0d6987f3248d4f4a2da85135fe8e7bddf7b6de92c575cb0236b2635a056",
+    "resources/learning/bundled_topics.json": "7b20a4a1dc0a9ea51ac1ab12fe100f165834007f34dcb996b67ff3db7cee653f",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/test_learning_model_file_review_ui.py": "8152e6ff865fbbd6d0f1b39d8ff4d04717e51c36328f69621d028deec9d74961",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/learning_library_dialog.py": "df8817ef28ddc02679fe4662e52120ed83788fec54a1ea20e0f72169527579a8"
+  },
+  "results": {
+    ".tmp/lrn-full/g67a/focused01.xml": {
+      "sha256": "66c68a8cb39c3eb8803aecd2e375dc6388a817cb7df1392fe67745e065920de8",
+      "passed": 26,
+      "failed": 3
+    },
+    ".tmp/lrn-full/g67a/affected02.xml": {
+      "sha256": "22a574edc68a1ee65cc4237e6b40c7f3cc3cb5b0a0420a39ae7c78162747273d",
+      "passed": 6,
+      "failed": 0
+    },
+    ".tmp/lrn-full/g67a/metadata.xml": {
+      "sha256": "44e72b8230cc72cd380ce44d9d6fa0b21413519e99bfc5243111d52c55ba7d1b",
+      "passed": 206,
+      "failed": 0
+    },
+    ".tmp/lrn-full/g67a/visual01/results.xml": {
+      "sha256": "39d69767a90cb9e45669b5b31471964cb6f3fb087ed640a44f8d56930dc127dd",
+      "passed": 6,
+      "failed": 0
+    },
+    ".tmp/lrn-full/g67a/visual02/results.xml": {
+      "sha256": "642a97f8be79d5c71a7de868d42175e8a417c5241706ace297f10410d6b90a5c",
+      "passed": 2,
+      "failed": 0
+    },
+    ".tmp/lrn-full/g67a/visual03/results.xml": {
+      "sha256": "30cc8e1e7b08cbc7ac8037f552f094b0ca6711fb94d64200eb814c6e8d9f1847",
+      "passed": 5,
+      "failed": 0
+    },
+    ".tmp/lrn-full/g67a/search-controls.xml": {
+      "sha256": "80a1773d585a4b85653befa9ee6e20317405d9799d664169538816345b463530",
+      "passed": 6,
+      "failed": 0
+    }
+  },
+  "passed_distinct": 252,
+  "child_cases": 46,
+  "metadata_cases": 206,
+  "captures_reviewed": 40,
+  "cohort": {
+    "topics": 81,
+    "revision": "63",
+    "contexts": 74,
+    "prior_topics_exact": 80,
+    "prior_contexts_exact": 73
+  },
+  "review_receipt": "docs/patches/LRN-01G67A-source-review.json",
+  "reuse": {
+    ".tmp/lrn-full/g67a/reuse-proof.json": "9f83ccb4b956cbc79ff2a748bf3c2cb5160048895638da68baf0dde312d2c104"
+  },
+  "product_fit": "Make batch model-file review understandable without turning Help or a review decision into parent registration/import/execution authority.",
+  "authority": "Source only; no live file/hash/scan/model/registry/profile/provider/reset, Local Only, retained native fixtures, probe/Root/Reader, deployment/export/push/CI. Actual parent entry/write/native/package/novice remains unverified. C3A/G16/G31 unchanged.",
+  "remaining": [
+    "Real parent Models entry and its stale-review/registration/import capture continuation; source test constructs only the child with explicit metadata",
+    "Actual file identity verification, saved registry/import state and recovery; original physical worker drain, native/package/private composition",
+    "Independent novice/editorial acceptance, complete keyboard/accessibility/font/scaling coverage and parent-visible saved completion",
+    "Known-folder and exact-copy helper workers remain separate G67B/G67C; S indefinite never-entry and G16/G31/C3A holds unchanged"
+  ],
+  "next": "LRN-01G67B: resolve/freeze known-folder original-admission and reading lifetime before implementation; G67C exact-copy custody remains separate. No C3A/fixture/native reopening.",
+  "final_verification": {
+    "documentation": "passed,0errors",
+    "navigation": "680unchanged normalized baseline findings;new test explicitly allowlisted",
+    "guide_isolation": "Remove one new Help constant/mapping and one context binding:both complete module ASTs exact. All80prior corpus objects/73bindings exact.",
+    "source_isolation": "One class base/constructor/page/empty rendering plus one import. Every other workspace module AST exact;dirty parent/provider work remains residual. HEAD candidate class exact.",
+    "review": {
+      "journey_id": "model-file-review-reading",
+      "level": "source_component",
+      "status": "incomplete",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ],
+      "limitation": "Evidence validation does not establish usability, genuine independence or a novice study."
+    },
+    "journey_remaining": "visible_controls_only=false honestly retains synthetic construction/direct completion/private reader preparation;true parent entry/saved completion and broader acceptance incomplete. No evidence-integrity errors.",
+    "planner": {
+      "suites": [
+        "learning-library",
+        "model-workflows",
+        "shell-ui"
+      ],
+      "test_module_count": 337,
+      "full_at_checkpoint": true,
+      "unknown_paths": [
+        "resources/learning/bundled_topics.json",
+        "tests/fixtures/learning_shipped_identity_snapshot.json"
+      ],
+      "decision": "337-module coarse checkpoint includes all Models/shared shell consumers; JSON cohort/snapshot are unknown planner paths. Use changed-scope46child+206metadata checks and exact other-code/topic preservation. Full runnable/package checkpoint is not claimed; broader acceptance remains open."
+    },
+    "recovery": {
+      ".tmp/lrn-full/g67a/recovery.json": "a2013d941ef43ca962ec7e54b10d801e71ea060928089eb33a75c6491242c227"
+    },
+    "version": "No version bump:local non-runnable source slice,full LRN/runnable checkpoint incomplete",
+    "release": "No deployment/export/push/CI,actual model/hash/registry/provider/reset,Local Only,retained native fixtures or Root/Reader/probe."
+  }
+}

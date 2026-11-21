@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "journey_id": "main-model-import-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/model_import_plan_dialog.py": "4727796c692c8d524f2511ea7489b23aa17eae535d247f3a7187138568a9e6eb",
+    "tests/test_learning_import_viewport_ui.py": "4f0fea32ea09a8194c1c7c5aeac83eb2270ac24fd93bbb7a8008931bb7876208",
+    "qt_app/help_content.py": "7910428a51c27573ca97a4e1c94d98e4eaaf68184e8516c805a6dbd49faddabb",
+    "qt_app/learning_help_search.py": "42fe3287a632808b88d4853d13af49b68c0e2a70dce17e94ba0aac834c08482a",
+    "resources/learning/bundled_topics.json": "e75973fa0bb5904cefe544e36b5d31b1cd3f7da83ea626b4c9d1ded8cb2d249e",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "c9fab1274258e2270b32a8f0a6d4fa8b27224cd62eb19532550710651579d0e4",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "core/model_import_plan.py": "d79eb7d2e2e2946e0cea7f84f8e274702ae4c17420967851c956ce3ed0b2596d",
+    "core/model_import_receipts.py": "94700a916fcbc0f05f8c2732cd7eab86731d878a1431560afcb5776d937665f6",
+    "core/model_import_builder.py": "71d29eaab1a3c30dda8b6ffc92d1abc269b9e6d03d287f41e4fd14ddc0367362",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "tests/test_learning_model_import_review_ui.py": "ef0d1469224d34ac9e614a7a3e7ac8240d2ae474fb2d4d51ae532696ebc9e8c2",
+    "qt_app/model_workspace_dialog.py": "6388a272f8c27339b38b973f4c2befa4c1778dc44058b4e1d2debe48515e40e7",
+    "qt_app/image_data_editor.py": "a8c7bd89d633398fb141337fe4ecae3aaea890080cad9a78501df39b0c44173d",
+    "qt_app/ingest_page.py": "499d8a1284cd7e28211b5790d0ba2f38d64dc078263d403f6328f29bbc9ecf75",
+    ".tmp/lrn-full/h11/capture-complete-frame.py": "9f8290435ce37a7202d09522e3c24e16deefeed02f03b8e6165ab440c8566fd5"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "expanded-options-and-details",
+      "capture_pins": {
+        ".tmp/lrn-full/h11/visual04/captures/dark-import-viewport/01_expanded_options.png": "c0ba2ed88acd927b39d9bc736669a5dec39cc58f1b97399ca570298cbc398abb",
+        ".tmp/lrn-full/h11/visual04/captures/dark-import-viewport/02_exact_details.png": "62be4afec692385b5033830ef53ec0e0c5c417774a34b2f1d0a5ad1e30b7a6b5",
+        ".tmp/lrn-full/h11/visual04/captures/light-import-viewport/01_expanded_options.png": "afdd2da3cbf05b27560ebf14a8789d5b8e19bf99548fec330b99d6352b3c4d60",
+        ".tmp/lrn-full/h11/visual04/captures/light-import-viewport/02_exact_details.png": "b4fcc03073c6ad2b5fe4a4581ac9b09c5d5f1f6963256f01c92fbab77693ca5b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,1920x1032workarea,DPR2,SegoeUI10,both themes",
+      "answers": {
+        "purpose": "Inspect selected model choices and planned steps alongside optional import consequences.",
+        "terms": "Choice table,step table,More options and exact consequences retain existing labels and authority.",
+        "next_action": "Open options/details,read selected rows,then return or deliberately use the existing review/apply actions.",
+        "consequences": "Only table minima,splitter collapse and disclosure-window positioning changed;no source/model/receipt/import work performed.",
+        "progress": "No new worker;receiver-owned0mslayout callback only. Existing import progress/cancellation code and evidence remain unchanged.",
+        "completion": "Three ordinary rows per table visible,footer on screen and exact supplied selections/review/options retained after Help and collapse.",
+        "recovery": "Noncollapsing panes retain readable minimums;closed owner skips queued positioning. Two-file source-copy inverse/forward only,not data recovery.",
+        "primary_action": "Existing filled Apply Reviewed Plan retained in supplied review;no new primary action or data authority.",
+        "action_placement": "Tables remain above their contextual controls,options/exact details stay disclosed,and footer remains reachable.",
+        "action_label_outcome": "Existing More options and Show/Hide Exact Files labels remain;reading/geometry does not apply an import.",
+        "action_reason": "Keep exact selection and consequences visible while inspecting expert options.",
+        "secondary_distinction": "Help,disclosures and splitter adjust presentation only;existing guards and approval/cancel authority unchanged.",
+        "keyboard_scaling": "Supported1920x1080logical/1032workarea,DPR2,SegoeUI10,both themes;adversarial splitter API component checks and visible disclosure/Help route. Fullfonts/accessibility/smallerscreens remain open.",
+        "visual_clutter": "Collapsed table finding resolved for tested source states;no new panels or duplicate actions. Broader options density and novice comprehension remain incomplete."
+      },
+      "first_run_semantics": "Synthetic named-owner metadata fixture only. Actual source/receipt/readiness not run;visible-control geometry is not original application-entry qualification.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual entry,fullfonts/smallerscreens/novice/editorial/accessibility/native/package/private/recovery incomplete."
+      ]
+    },
+    {
+      "name": "return-and-minimums",
+      "capture_pins": {
+        ".tmp/lrn-full/h11/visual04/captures/dark-import-splitter/01_bounded_splitter.png": "c0ba2ed88acd927b39d9bc736669a5dec39cc58f1b97399ca570298cbc398abb",
+        ".tmp/lrn-full/h11/visual04/captures/dark-import-viewport/03_collapsed_return.png": "d4a53686e5375699adec52f8144a387812a9a7ad9520960d9c0008d74c876684",
+        ".tmp/lrn-full/h11/visual04/captures/light-import-splitter/01_bounded_splitter.png": "afdd2da3cbf05b27560ebf14a8789d5b8e19bf99548fec330b99d6352b3c4d60",
+        ".tmp/lrn-full/h11/visual04/captures/light-import-viewport/03_collapsed_return.png": "b76a0f0e3a77cf1db7f0643d7896be8734c66abd14a9f79e1f947e1ebca534a8"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,1920x1032workarea,DPR2,SegoeUI10,both themes",
+      "answers": {
+        "purpose": "Inspect selected model choices and planned steps alongside optional import consequences.",
+        "terms": "Choice table,step table,More options and exact consequences retain existing labels and authority.",
+        "next_action": "Open options/details,read selected rows,then return or deliberately use the existing review/apply actions.",
+        "consequences": "Only table minima,splitter collapse and disclosure-window positioning changed;no source/model/receipt/import work performed.",
+        "progress": "No new worker;receiver-owned0mslayout callback only. Existing import progress/cancellation code and evidence remain unchanged.",
+        "completion": "Three ordinary rows per table visible,footer on screen and exact supplied selections/review/options retained after Help and collapse.",
+        "recovery": "Noncollapsing panes retain readable minimums;closed owner skips queued positioning. Two-file source-copy inverse/forward only,not data recovery.",
+        "primary_action": "Existing filled Apply Reviewed Plan retained in supplied review;no new primary action or data authority.",
+        "action_placement": "Tables remain above their contextual controls,options/exact details stay disclosed,and footer remains reachable.",
+        "action_label_outcome": "Existing More options and Show/Hide Exact Files labels remain;reading/geometry does not apply an import.",
+        "action_reason": "Keep exact selection and consequences visible while inspecting expert options.",
+        "secondary_distinction": "Help,disclosures and splitter adjust presentation only;existing guards and approval/cancel authority unchanged.",
+        "keyboard_scaling": "Supported1920x1080logical/1032workarea,DPR2,SegoeUI10,both themes;adversarial splitter API component checks and visible disclosure/Help route. Fullfonts/accessibility/smallerscreens remain open.",
+        "visual_clutter": "Collapsed table finding resolved for tested source states;no new panels or duplicate actions. Broader options density and novice comprehension remain incomplete."
+      },
+      "first_run_semantics": "Synthetic named-owner metadata fixture only. Actual source/receipt/readiness not run;visible-control geometry is not original application-entry qualification.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual entry,fullfonts/smallerscreens/novice/editorial/accessibility/native/package/private/recovery incomplete."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "No worker or new slow operation. Stock receiver-owned0msQt layout-position callback only;closed-owner case tested. Prior G65B1 import worker/progress/reading guards remain ASTexact and their matrices are not replayed.",
+  "untested_states": [
+    "Actual Models/main parent entry,source/receipt/model/import/provider/Fast/native recovery and coherent verified review",
+    "Smaller displays,allfonts/scales,independent novice/editorial/accessibility and broader optional-control density",
+    "Native/package/private/source composition and actual data recovery;C3A/Root/Reader holds unchanged"
+  ],
+  "retained_files": {
+    ".tmp/lrn-full/h11/baseline-test.py": "ade020f056e5b2276dad189fa1bbb2551315760619fd78632b9701d009884ed2",
+    ".tmp/lrn-full/h11/admission.xml": "ae891923ec74c48892935896888bd8403493196ea3b5951a9b4bff04e51cb848",
+    ".tmp/lrn-full/h11/focused-01.xml": "fa381dd50a30719d0d4320692638a3bc645b4763739441f6c0343af8a8e8cabe",
+    ".tmp/lrn-full/h11/focused-02.xml": "d4d077521d96c2547170d311be54972b7a903136f641dbee8fa9d52aa0aad708",
+    ".tmp/lrn-full/h11/focused-03.xml": "b668e61502fe852f638e12945958b1abf4fe86bad7110e7e534f2f0a940fae18",
+    ".tmp/lrn-full/h11/focused-04.xml": "0247ee3ae976e6fb1dbf6fb455556fc638459cc3e127731b152d6d8b1d5f053b",
+    ".tmp/lrn-full/h11/visual01/RESULT.json": "40f98ba11bbb933f907106212a89a5c873431417a1d1cd7c8d6db3179b361a9c",
+    ".tmp/lrn-full/h11/visual02/RESULT.json": "10b56e80f8b1175b7e679facbffb638d94035948c1c878edf4f3b5a6ee29dcea",
+    ".tmp/lrn-full/h11/visual03/RESULT.json": "b1a66f70638e9775825be17f476195896875b6bd840730723376c0e6c19e6d1a",
+    ".tmp/lrn-full/h11/visual04/RESULT.json": "6a249b457d1b936a974dafe2c9b7848eb2e7635a86f54f3669c54d10f8f83893",
+    ".tmp/lrn-full/h11/capture.log": "2dd69a83520c9bef0e94bfc72861398bec1731e3312ffebaf39edac495d99536",
+    ".tmp/lrn-full/h11/capture-final.log": "f0fa95463ec62b75e1d8d73299d2faf10c23588ceaaa567368f8c24def6a46ae",
+    ".tmp/lrn-full/h11/capture-settled.log": "d0da055a5a3b93777a76e170464d48fe0fe700a8cd03ad3147f462c640cdc630",
+    ".tmp/lrn-full/h11/trace.log": "02c0ebca047a6b89678a4269f048395774b7e96a047289d96826dab4d1e5bedc",
+    ".tmp/lrn-full/h11/source-proof.json": "3a04f3761cba19b0baf7ba6cf66a2642606264894c01eb4a65b1a65bbbcd0789",
+    ".tmp/lrn-full/h11/recovery.json": "80f11494da4f91fce0f3a98cc4f0bb86c8ca31416bf47435d52afa3e3a33f3de",
+    ".tmp/lrn-full/h11/visual-review.json": "551b00b8e0cb8e194edf6e559d49c2e0c7e95c3970796aa4ed2061dd0c975053"
+  },
+  "unique_focused_cases": 6,
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H11A",
+      "severity": "Resolved supported-viewport defect",
+      "screen": "More options with exact details",
+      "evidence": "Original nearlycollapsedtable;nativeframe overflow and Widget/Window frame discrepancy retained;final8captures show92pxviewports/20pxrows and frames fullyon screen.",
+      "disposition": "Source fix passes;actual entry/novice/fonts/native/package still incomplete."
+    },
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "Remaining broader workflow/evidence limit",
+      "screen": "Supplied import review and expert options",
+      "evidence": "SourceNotRead/suppliedReady and acquisition choices are injected metadata;options remain dense despite readable tables.",
+      "disposition": "No actual readiness or novice acceptance claim;integrated UI-06review gates untouched."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/h11/execution.json": "90bd3fac30750a4f6cf3f0b5f279cb64561bb6faeeef18b5a7a7d67cf7d4e56c"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source-layout reviewer",
+    "finding": "H11A source viewport fix:6focused passes,4clean Windowscases/8reviewed captures,2file source-copy recovery.3rows per table and decorated frames on screen. Full main journey/LRN/native/package/novice acceptance remains incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/h11/visual04/RESULT.json": "6a249b457d1b936a974dafe2c9b7848eb2e7635a86f54f3669c54d10f8f83893",
+      ".tmp/lrn-full/h11/visual-review.json": "551b00b8e0cb8e194edf6e559d49c2e0c7e95c3970796aa4ed2061dd0c975053",
+      ".tmp/lrn-full/h11/source-proof.json": "3a04f3761cba19b0baf7ba6cf66a2642606264894c01eb4a65b1a65bbbcd0789"
+    },
+    "reviewed_pins_sha256": "b0b4d0f5a1304837b6d1bf04ebc2495cb15c8426bd1080cbc7a98bae54cb4a2d"
+  }
+}

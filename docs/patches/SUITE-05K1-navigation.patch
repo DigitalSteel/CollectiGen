@@ -1,0 +1,15 @@
+--- a/.agents/skills/collectigen-navigate/references/development.md
++++ b/.agents/skills/collectigen-navigate/references/development.md
+@@ -367,0 +368,12 @@
++
++
++Bounded keyboard connection review: `tools/acceptance/manager_catalog_recipe.py::keyboard_result`
++checks the keyboard_review scenario; `tests/test_manager_catalog_recipe.py::test_original_manager_keyboard_connection_review`
++owns the explicit pinned Windows route and `tests/test_manager_catalog_recipe.py::test_keyboard_oracle_refuses_shortcuts_or_missing_review`
++rejects forbidden input/missing review. Original main/controller/host/Qt controls
++remain the owners. The finite observer sends keys/text only to actual focus,
++records one saved-open and read-only review, then keyboard collapse/return;
++normal Close cleanup is outside that segment. Six native dark/light frames and
++exact saved-state/retirement evidence are scoped to K1, not all keyboard routes,
++all scales or the full journey. See docs/MANAGER_CATALOG_RECIPE.md and the L1
++geometry brief before expanding the harness.

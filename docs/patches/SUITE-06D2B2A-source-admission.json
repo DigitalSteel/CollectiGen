@@ -1,0 +1,71 @@
+{
+  "source": {
+    "parent": "1797af66e94e329543794bb22d6e73ccabb1ebc6",
+    "source_count": 1017,
+    "inventory_sha256": "5ddc958c643114fda22d44209ce7fbd42c349f0bcf9390377e6bb6fea2c66a77",
+    "changed_export_paths": [
+      "core/component_release_identity.py",
+      "docs/COMPONENT_PRODUCER_IDENTITY.md",
+      "suite_core/tests/test_component_package_builder.py",
+      "tools/build_component_package.py",
+      "tools/component-source-manifest.json"
+    ],
+    "full_inventory_verified": true,
+    "legacy_byte_comparison": {
+      "BOOTSTRAP_INVENTORY.json": "028f82a6c9c0bd59fe99e793f0bb747e06518d811bcfc0453b1236e092d95788",
+      "fixture-0.1.0-alpha.9.zip": "f6f95b930925818a08a53d9c73afdc5cd2b1d67361f28c4d023ff2a833bb2093",
+      "packaging-receipt.json": "af93929f82d8b9795ae1bfbe29f75dbbc763838fdc639b74a8674c1c96a93578",
+      "release-manifest.input.json": "dbd093ea72cc26b9bd712208d9f8f0bd5cd793d8ff93e40472b0492bfa57fb2c"
+    },
+    "timezone_hold": "No installed IANA database in project Python; UTC fixtures use builtin UTC. Actual America/New_York preparation remains held. No install/download attempted.",
+    "recovery": "scoped source revert; parent and exact source preimages retained; no user catalog/Data restore",
+    "no_native_profile_feed_signing_install": true
+  },
+  "focused_exported_cases": 309,
+  "executing_origins": {
+    "core/component_release_identity.py": {
+      "origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b2a-20261026-1453\\public-export\\core\\component_release_identity.py",
+      "sha256": "88eb34384b97551a634e07b05f8e255864766fee4884703f88bf24c52c6d03fa"
+    },
+    "tools/build_component_package.py": {
+      "origin": "D:\\CollectiGen-Dev\\.tmp\\suite06d2b2a-20261026-1453\\public-export\\tools\\build_component_package.py",
+      "sha256": "0cbb81ec66e28c0860777b60cc301f3ab5c04afd52b6b6857383885a1e577663"
+    }
+  },
+  "frozen_subset_stale_pins": [
+    "core/component_release_identity.py",
+    "release_contract.py",
+    "suite_core/discovery/component_release_signature.py"
+  ],
+  "failure_evidence": [
+    "first.xml: missing Path test import, corrected",
+    "corrected.xml: actual project IANA database absent; UTC builtin supported explicitly, other unavailable zones still held",
+    "utc.xml:106 passed after correction",
+    "source-final.xml:252 passed; overlaps final exported run"
+  ],
+  "self_review": "original producer retained; opt-in pinned finite inputs only; default schema1 bytes unchanged; AST source never executes; logical receipt hashes omit local paths; pre/post-output input drift guarded; no app/native/signing/install authority",
+  "no_native_or_visual_claim": true,
+  "commit": "edf2e3b915180cf55215dd89e9cc7b457abf39f6",
+  "branch": "codex/component-producer-identity-20261026",
+  "pushed_sha_verified": true,
+  "reverse_source_patch_check": true,
+  "public_diff_sha256": "3f102c3ed664931cfa5fd406c91dcaec725c5a4d80e87e21942534e1f214ac16",
+  "ci": {
+    "commit": "edf2e3b915180cf55215dd89e9cc7b457abf39f6",
+    "status": {
+      "state": "pending",
+      "total_count": 0,
+      "statuses": []
+    },
+    "checks": {
+      "total_count": 0,
+      "runs": []
+    },
+    "actions": {
+      "total_count": 0,
+      "runs": []
+    },
+    "interpretation": "No configured check/status/action entries is no CI execution, not a CI pass."
+  },
+  "private_source": "preserved; implementation is isolated public source only"
+}

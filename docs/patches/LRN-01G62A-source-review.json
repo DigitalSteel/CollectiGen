@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "journey_id": "model-usage-contextual-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/model_usage_dialog.py": "8517e560ede2973dec223cc483e434c07598a0d90e50e347914909d2748ca6cb",
+    "qt_app/help_content.py": "5bda51328d0a326cd3dffa3deb3defc2a42bd2b7f47b44b5d8cf0ffbe2705b85",
+    "qt_app/learning_help_search.py": "b4bbb756becca7ad47b444b001422ddb6e14d421d7983908143f6497890e3ce0",
+    "resources/learning/bundled_topics.json": "15d833d9335d308034bd7642ccca152a4b5f1666e7c61ae97dde27a0d5c324f0",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "5966d14efee1250f9244f5bd544819b5134407526a42f893fbf2a7e049ad477e",
+    "tests/test_learning_model_usage_reading_ui.py": "233fdb87b6a9efddacdf8365cf1f32bd4d0c866d0a9f7b80fcdcf256ba9e2878",
+    "core/model_usage.py": "ae60368ee310107a410783e00b33c45fe39760054d4b4e53be2c5024c4e2eea1",
+    "core/model_storage_policy.py": "771f27a72414e63be31824240fd54e3d5445acddafdecfa27ba061678077af9e",
+    "core/model_storage_recommendations.py": "a496edf059e07da53f8d406e7847c125c4cebdfd9c18e94d2b8f35ba86a09386",
+    "core/model_resource_registry.py": "c5de7023bb45aa9cee458d4cd914a07446f08415d6f94bdc335d85ff1f38f2a9",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "tests/test_model_usage_ui.py": "c75efaa34a5e3ee66cf03649b7772188bde4f37f97dab3a913d587859069a89b",
+    "tests/test_model_storage_recommendations.py": "7595779922f38ea03b55c59f50589e58cd090846a7209927a14e461b7ce76b87",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/model_workspace_dialog.py": "6388a272f8c27339b38b973f4c2befa4c1778dc44058b4e1d2debe48515e40e7",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "tests/test_learning_model_usage_close_ui.py": "07dd440494d95750c15d35ad247add2ad44625fefc736cd01914084084178a4f",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    ".tmp/lrn-full/g62a/capture.py": "5e27002676e65dcf0e4244b47e0b0674a327252f7409c076beb06b8ef2c3dd6c"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "owner-and-exact-return",
+      "capture_pins": {
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-history/01_independent_tracking_draft.png": "f2c3b587212da3216e5aabb916d47d75a7c69189317b71a785004c493f1ca7b2",
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-reading/01_reviewed_owner.png": "e773e8c40df04848bb865d0ee2c3000e60fb0258660148d3d70ca55826b3ea43",
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-reading/05_exact_owner_return.png": "90b2f684c5c39b222f300de4c64c129e8801b6e07412d06fd8e356f266d85ecd",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-history/01_independent_tracking_draft.png": "358d0b65bcbdcb544d086fbca30d7fb623921e21cbed78ab940a15d6c4f488c8",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-reading/01_reviewed_owner.png": "edc5e9bfac8e7e2625c5e6f4ccb47269a725f2318816b3c35885d554f5f9ad19",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-reading/05_exact_owner_return.png": "79738afc58acd2ec7b4a7c96a36e6dce2990753667f7bbfc5a10914d73057316"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes",
+      "answers": {
+        "purpose": "Choose placement/retention or optional successful-use tracking with the right authority and consequences.",
+        "terms": "Future verified successes,retention policy,known companions and later preparation are separate from selections,files,pins and model execution.",
+        "next_action": "Read the exact guide,finish notes/work,then deliberately retry the named owner action.",
+        "consequences": "Reading and notes are independent;no actual policy,tracking,reset,measurement or model operation executed here.",
+        "progress": "No new worker implementation. Existing shared reading and A1 progress reused;A1 _run AST exact and8affected outcome cases rerun once after owner wiring.",
+        "completion": "Help/Library/Find/note/Return retain exact selected resource,retention,companion setting,review,details and task;held actions never replay.",
+        "recovery": "Refused reading retains flags/intent/result/continuation. Acknowledged outcome retained through late holds. Six-file source-copy text recovery only;actual data recovery unqualified.",
+        "primary_action": "Review or Confirm the exact named change;Help is secondary and Close remains separate.",
+        "action_placement": "Stock Help at introduction;existing task/review/footer rails and details disclosure unchanged.",
+        "action_label_outcome": "Refresh rereads;measurement and setup/preparation stay separate;reading never authorizes their execution.",
+        "action_reason": "Finish unsaved/failed/active reading before new intent;accepted-result follow-up reload remains independent.",
+        "secondary_distinction": "History reset is separate,not secure erase;retention does not copy/delete/load/cleanup or release active/manual pins.",
+        "keyboard_scaling": "F1,Find,full scroll extents and visible Library/Return;Windows1920x1080logical,DPR2,SegoeUI10,both themes. Full font/accessibility/novice acceptance open.",
+        "visual_clutter": "One secondary Help. Existing short reader viewport,compact expanded-details review and neutral action hierarchy retain H/UI-06 findings."
+      },
+      "first_run_semantics": "Real named owner with canonical synthetic registry descriptors and isolated Library;fixture selection prepares component state. Not actual Models parent or persisted preference acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual entry/parent,novice/layout/editorial,native/package/private and data recovery remain open."
+      ]
+    },
+    {
+      "name": "full-help-and-reader",
+      "capture_pins": {
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-reading/02_help_00.png": "54be6e253c6bfc8f1a96d64db8df4cf773fee4403f408a8316881961cf9f81fe",
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-reading/02_help_01.png": "4f8823d2b3d3a4b7ecd7add39bade80c58dce9f171c75d778ed2a0bbbaa62719",
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-reading/02_help_02.png": "f60de196dd4914636a1b4570aa3f6a756dbe5f3c8d904ef2b641e969f6bae865",
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-reading/02_help_03.png": "062f2a2c9599e6e8765c52c4918ccbabad694336b174eb52093cc7c17b8c85a9",
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-reading/02_help_04.png": "afd39acdb1c7c831542a51d79437776c290e778a5551efb2d3663d49a7831bed",
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-reading/03_reader_00.png": "e5b2bb11586cd3e45264c0c0737165c1ab5d690b7326d22836350e65665b2340",
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-reading/03_reader_01.png": "2860c16f644e31b8c449f6718072dc7098aebb3771b2b597536a749025702380",
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-reading/03_reader_02.png": "82a412afa74657f6263ffa11a790cb3287873caaa139036c8fc9bf0861d31a6e",
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-reading/03_reader_03.png": "51699b025c5f09b3509fb0655ffdf87d5081986a32fae545d4eafd936ac50f55",
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-reading/03_reader_04.png": "09495119ba509d9334af95de4aa4a00892287eacf4c2ea46ece198b7871c84d6",
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-reading/03_reader_05.png": "f42a4aff19b3c65e1d06a8ae23e7a0dd5e25e6d49e16c7e7b33291d4b00b4607",
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-reading/03_reader_06.png": "cee6e34b472871ae844fd67c1cc747081d6c075c40ad7df3b19d26e39ab74224",
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-reading/03_reader_07.png": "e4000d3a3bce436a3725f6b4630f00258662f4e71b89b23b801d9651f835f623",
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-reading/03_reader_08.png": "e75844c4d0a988458f23c0f8587ac4e2b06ebb586c5bf610e0449a6e6d095634",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-reading/02_help_00.png": "da92ad1d898402f809d3451e9dbd7e3c57daaa598d5d32f97af306ff5a795391",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-reading/02_help_01.png": "9307e85651bedb706c574cf96cbcdeb5b0ad3c79f6b539cdf65b4e986222c96a",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-reading/02_help_02.png": "7099411ac1cbf2eeb16600a8ded02bb3669bf193a711aa5c7b3fcb16708dcd8e",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-reading/02_help_03.png": "30a0bf3415c0b170a0849e76341fd670004339e1ec81fe392966412497b2e1e4",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-reading/02_help_04.png": "5c49850c7db179f09721e8a917c6cdf5ee6a2f07f5ea0d153a4b14f182fcf72f",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-reading/03_reader_00.png": "62a4aa0d7848fdffb2344a01319077c4b46ba737b4daa752e9b27ce6dc3e7ea9",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-reading/03_reader_01.png": "1c68b74d4cb01a592dc81a20333eb7df8f8a2d7a3f55637e8fa9591942a0d59f",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-reading/03_reader_02.png": "de9501af8d1de06b3bdfe007e46f5e651a2c0c8cf6f928fdc6f4d51e95bee17f",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-reading/03_reader_03.png": "919da826a23100c4aec0898996b8ec35f3d905ad3b0b05a066c44197f433f139",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-reading/03_reader_04.png": "2ba696b18c37a0936354be0296a1afa3425b48ff9ff402cc1996bd1d5510a2a4",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-reading/03_reader_05.png": "5d9331085f38862ce28cfb3a41fe26f72af63565d9bc72e9da14092fe05335a8",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-reading/03_reader_06.png": "994e8c81b46e9ca311ace906d3fe4081e4e7632be0453db383c881f8c15cce40",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-reading/03_reader_07.png": "aba64b2f551b91a3c174506a279a0f197e650ec0a3c30e5104c55b1e408a5435",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-reading/03_reader_08.png": "a6a2a790ca4d195cd75da984d25c6b52c50a3816ac71ff171dd09c040045f7d7"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes",
+      "answers": {
+        "purpose": "Choose placement/retention or optional successful-use tracking with the right authority and consequences.",
+        "terms": "Future verified successes,retention policy,known companions and later preparation are separate from selections,files,pins and model execution.",
+        "next_action": "Read the exact guide,finish notes/work,then deliberately retry the named owner action.",
+        "consequences": "Reading and notes are independent;no actual policy,tracking,reset,measurement or model operation executed here.",
+        "progress": "No new worker implementation. Existing shared reading and A1 progress reused;A1 _run AST exact and8affected outcome cases rerun once after owner wiring.",
+        "completion": "Help/Library/Find/note/Return retain exact selected resource,retention,companion setting,review,details and task;held actions never replay.",
+        "recovery": "Refused reading retains flags/intent/result/continuation. Acknowledged outcome retained through late holds. Six-file source-copy text recovery only;actual data recovery unqualified.",
+        "primary_action": "Review or Confirm the exact named change;Help is secondary and Close remains separate.",
+        "action_placement": "Stock Help at introduction;existing task/review/footer rails and details disclosure unchanged.",
+        "action_label_outcome": "Refresh rereads;measurement and setup/preparation stay separate;reading never authorizes their execution.",
+        "action_reason": "Finish unsaved/failed/active reading before new intent;accepted-result follow-up reload remains independent.",
+        "secondary_distinction": "History reset is separate,not secure erase;retention does not copy/delete/load/cleanup or release active/manual pins.",
+        "keyboard_scaling": "F1,Find,full scroll extents and visible Library/Return;Windows1920x1080logical,DPR2,SegoeUI10,both themes. Full font/accessibility/novice acceptance open.",
+        "visual_clutter": "One secondary Help. Existing short reader viewport,compact expanded-details review and neutral action hierarchy retain H/UI-06 findings."
+      },
+      "first_run_semantics": "Real named owner with canonical synthetic registry descriptors and isolated Library;fixture selection prepares component state. Not actual Models parent or persisted preference acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual entry/parent,novice/layout/editorial,native/package/private and data recovery remain open."
+      ]
+    },
+    {
+      "name": "saved-independent-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g62a/visual01/captures/dark-model-usage-reading/04_saved_reading_note.png": "3fe8958bdf14f42596bb973734811c200b625369c8e3dc962f7175646ab13a8c",
+        ".tmp/lrn-full/g62a/visual01/captures/light-model-usage-reading/04_saved_reading_note.png": "2ae98ec8747d747b0536718eb160ac0232c83e2ffedcc1a1063a13c444622b12"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical,DPR2,SegoeUI10,both themes",
+      "answers": {
+        "purpose": "Choose placement/retention or optional successful-use tracking with the right authority and consequences.",
+        "terms": "Future verified successes,retention policy,known companions and later preparation are separate from selections,files,pins and model execution.",
+        "next_action": "Read the exact guide,finish notes/work,then deliberately retry the named owner action.",
+        "consequences": "Reading and notes are independent;no actual policy,tracking,reset,measurement or model operation executed here.",
+        "progress": "No new worker implementation. Existing shared reading and A1 progress reused;A1 _run AST exact and8affected outcome cases rerun once after owner wiring.",
+        "completion": "Help/Library/Find/note/Return retain exact selected resource,retention,companion setting,review,details and task;held actions never replay.",
+        "recovery": "Refused reading retains flags/intent/result/continuation. Acknowledged outcome retained through late holds. Six-file source-copy text recovery only;actual data recovery unqualified.",
+        "primary_action": "Review or Confirm the exact named change;Help is secondary and Close remains separate.",
+        "action_placement": "Stock Help at introduction;existing task/review/footer rails and details disclosure unchanged.",
+        "action_label_outcome": "Refresh rereads;measurement and setup/preparation stay separate;reading never authorizes their execution.",
+        "action_reason": "Finish unsaved/failed/active reading before new intent;accepted-result follow-up reload remains independent.",
+        "secondary_distinction": "History reset is separate,not secure erase;retention does not copy/delete/load/cleanup or release active/manual pins.",
+        "keyboard_scaling": "F1,Find,full scroll extents and visible Library/Return;Windows1920x1080logical,DPR2,SegoeUI10,both themes. Full font/accessibility/novice acceptance open.",
+        "visual_clutter": "One secondary Help. Existing short reader viewport,compact expanded-details review and neutral action hierarchy retain H/UI-06 findings."
+      },
+      "first_run_semantics": "Real named owner with canonical synthetic registry descriptors and isolated Library;fixture selection prepares component state. Not actual Models parent or persisted preference acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual entry/parent,novice/layout/editorial,native/package/private and data recovery remain open."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Guide/context and before-intent/completion guard wiring only;no new slow implementation. Existing shared Library note/search representative G61A evidence retained;A1 _run AST exact,8affected outcome variants rerun in this27case batch. No new delayed phase or execution qualification claimed.",
+  "untested_states": [
+    "Actual Models parent/original application entry and persisted policy/tracking/reset/readback",
+    "Native/package/private/source-composition and actual model/hardware/data/global recovery",
+    "Independent novice/editorial/full keyboard/font/layout and existing shared density/action hierarchy"
+  ],
+  "retained_files": {
+    ".tmp/lrn-full/g62a/change-check-map.json": "0c0af369b5149d6cdf837999a5ab7dccc086125fea4d5ca869be5a1efbf82728",
+    ".tmp/lrn-full/g62a/focused-01.xml": "9ec56960dd49ee3bf11631c732f7ee5a327b5296cd19fab3295d972544efa69f",
+    ".tmp/lrn-full/g62a/source-proof.json": "8df544108147ad12bd2fda4f1f9c8ed497133632dd842af8b71cc5965c00b030",
+    ".tmp/lrn-full/g62a/recovery.json": "22a1952438d7a98d059ac47d01df5b502cd12fb01bb9f6dd488f23961079d086",
+    ".tmp/lrn-full/g62a/visual01/RESULT.json": "8bd347815a0c883d0ce472a028c7285c5178fe9f8807e316b4c4ea801060e097",
+    ".tmp/lrn-full/g62a/visual-review.json": "8262da05c1dc0d80604bd200d1146a7ad3f5765aa5d472c042b1a1017086f024"
+  },
+  "unique_focused_cases": 27,
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "existing layout/clarity limitation",
+      "screen": "Shared reader and owner review with Details expanded",
+      "evidence": "36captures/6sheets inspected. Short reader viewport;compact owner review and neutral primary hierarchy retained. A1 busy light-checkbox contrast/no-op review findings remain.",
+      "disposition": "Keep full novice/layout/editorial acceptance incomplete. No unrelated shared layout/theme or policy changes."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g62a/execution.json": "3d40d4c2b3ae45bcf555b1c5b7b341447f857dfc953ed01b065c9a725caa9d6c"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source reviewer",
+    "finding": "One Model Usage source join implemented:27focused passes,4Windows cases/36reviewed captures,6file source-copy text recovery.74existing articles exact;75topics/rev57/68contexts. Full LRN and original entry/native/package/private/novice/data recovery remain incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/g62a/visual01/RESULT.json": "8bd347815a0c883d0ce472a028c7285c5178fe9f8807e316b4c4ea801060e097",
+      ".tmp/lrn-full/g62a/visual-review.json": "8262da05c1dc0d80604bd200d1146a7ad3f5765aa5d472c042b1a1017086f024"
+    },
+    "reviewed_pins_sha256": "c87e2da324f2a08a0a75df930fb8edf8e3c8e6ece6d81cfe1c2719eea3a9961b"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "SUITE-12D",
+  "scope": "Reconcile the 16 malformed canonical status fields in the workflow backlog cohort, preserving each prior disposition and exact evidence.",
+  "as_of": "2026-11-18T20:03:30Z",
+  "reference_commit": "d387ed4ed4cf6220c6f4329fefa991a893fe9cff",
+  "outcomes": {
+    "BUG-343": "Fixed \u2014 awaiting verification",
+    "BUG-345": "Fixed \u2014 awaiting verification",
+    "BUG-346": "Fixed \u2014 awaiting verification",
+    "BUG-350": "Fixed \u2014 awaiting verification",
+    "BUG-352": "Fixed \u2014 awaiting verification",
+    "BUG-355": "Fixed \u2014 awaiting verification",
+    "BUG-342": "Resolved",
+    "BUG-344": "Closed \u2014 not a defect",
+    "BUG-347": "Resolved",
+    "BUG-348": "Resolved",
+    "BUG-349": "Resolved",
+    "BUG-351": "Resolved",
+    "BUG-353": "Resolved",
+    "BUG-354": "Resolved",
+    "BUG-356": "Resolved",
+    "BUG-357": "Resolved"
+  },
+  "evidence": {
+    "validator": "tools/bug_backlog_status.py --require-all-status",
+    "entry_count": 352,
+    "errors": [],
+    "prior_malformed_count": 16
+  },
+  "limits": "Documentation and disposition only. Existing qualification scope, package routes, checkpoints, and release state retain their authority. First-launch failure remediation, affected worker verification, saved preparations, installed cancellation and UI Automation evidence remain open where listed.",
+  "selection": {
+    "SUITE-12D": "Selected independent backlog status repair after validation exposed 16 malformed entries.",
+    "GEN-06D1": "Organizer source review awaits integration; Generate 358c9baa publication approval remains separate.",
+    "TRN-01C1": "Organizer source branch awaits owner integration. Other Organizer audit chat is active on preparation UI qualification.",
+    "LRN-01G103G1": "Train package requires exact production signing approval.",
+    "TRN-04D": "Installed worker, revocation and normal Close remain unqualified.",
+    "QAHAR-04": "Exact provider/model admission remains pending.",
+    "SUITE-06D2D2C3A": "Existing execution hold."
+  },
+  "next": "Keep the six dispositions awaiting verification with their existing owners."
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G21",
+  "phase": "Plan only",
+  "base_commit": "e475c09e4c3f7b3b7d4cbcac566c15d3a038948f",
+  "source_pins": {
+    "qt_app/joy_quality_dialog.py": "16666364994bb3bb7512f887536b931f7fd7c185b90a983cd35908e652ec153a",
+    "tests/test_joy_quality_comparison.py": "3a94f0a080324c82c61f394b38d0217ed52afd7af36d3ce53a321798caba371a",
+    "qt_app/pages.py": "8299f62f02a55ce4938f7bbdab0d566edd655c9ba5852dafff729af9ff42e977",
+    "qt_app/gallery.py": "8d767e72b2e6a26472a136309c4f079b9c6f5fc2b46026698b2ac23e4682717f",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/ai_evaluation_dialog.py": "474cebeb0a14f821ce2d7815b1f21d61a46c981d001b890098024cc9fb46a759",
+    "qt_app/help_content.py": "6d4a29acb60340b086f9d5303edde78dbea5d765f1ffd900f92ac41e1e5cac42",
+    "qt_app/learning_help_search.py": "af3f5ecacef41825e480b639aa969482b125f612f37dd9757d58b5ba7a595770",
+    "resources/learning/bundled_topics.json": "45176bb96021ead5202491302c999b36ebe70a1fc91428fd0cda2632c96f39e1"
+  },
+  "deliverable_pins": {
+    "docs/LEARNING_CAPTION_COMPARISON_CONTEXT.md": "3a3c2c539f23fe7aad36fdfad1338dbab53c76261db7c243b795d3f481d69630",
+    "docs/LEARNING_CONTEXT_TRIAGE.md": "22b8575f5c106bd89e41825e81985629fd26663aa0dd6ca0025dbed12536aa1b"
+  },
+  "selection": "LRN G independent clean dialog;G16 ownership hold preserved;H source/private/native/package prerequisites unresolved. G21A lifetime before G21B reading.",
+  "ownership": "Joy dialog and existing tests tracked clean;Setup dirty reference only;single coordinator,no delegation.",
+  "source_finding": "No explicit clear in Joy class/base;caller reports discarded but test mocks dialog. Actual retained-parent retention not yet executed or claimed confirmed.",
+  "reuse": "Existing Qt scope,ProtectedImageView.clear,AI-review explicit discard and shared reading preflight. No new lifecycle framework.",
+  "next_action": "G21A synthetic retained-parent discriminator then only confirmed in-scope cleanup fix.",
+  "execution": "None;source planning and documentation only. No model/resource/Setup/Root/Reader/clipboard/private data.",
+  "app_update": "fresh prior-turn up_to_date26.1023.51421/build22530/prod",
+  "limits": "C3A blocked;fixtures/G16 untouched;LRN/G/H/native/human/export/package remain incomplete."
+}

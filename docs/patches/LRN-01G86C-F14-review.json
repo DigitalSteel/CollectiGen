@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    ".tmp/lrn-f14/component-tree/qt_app/knowledge_page.py": "f18e683ae128e248e359c509827b39910728525fdbb9fa1c9c7d8f02c9e0db6c",
+    ".tmp/lrn-f14/component-tree/qt_app/help_content.py": "89d13148e2a552409beba5fd21195aa3cc386dd2f028cb13cd4ec664e565b004",
+    ".tmp/lrn-f14/component-tree/qt_app/image_data_editor.py": "08de08d2b80bb2fa7e0f0898366d16ee1c14e4e11ea7faf62c85369089bdd993",
+    ".tmp/lrn-f14/component-tree/qt_app/tag_editor.py": "73a62503f71ca7ecb00319fbe000114d758b03f8cae7d2a390ca3affb39759ec",
+    ".tmp/lrn-f14/component-tree/core/tag_record_save.py": "ef8b119097d73e5b6946d6e3e63a677af78ea1b6bd91f4413d78841b74a386b2",
+    ".tmp/lrn-f14/component-tree/core/tag_database.py": "e729ca43dc97b877e756bbc25ad314aa2b76c88e251261689b2572cdbcc0b810",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_tag_basic_controls_ui.py": "95528066e9a70c6344487b9ff8e370baeca118d27e84e6250af2c8c9ca9d0681",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_tag_source_return_ui.py": "ddbfef9582f54f785cba858aedde8247b757ae1562575744b9c484c88d82d9ee",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_tag_created_delivery_ui.py": "f69d072b98a736dc1cf9bd8728ce731797d4eafeda1b3408e11d4c9dd16c9450",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_tag_details_factory_ui.py": "d2cd4e0365d24dfc0d48b105e042ac6c53fa32d999c3474e6caec21abfac6a1a",
+    ".tmp/lrn-f14/component-tree/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_tag_identity_return_ui.py": "5d57080c110f9bd13f3a72c0ddfde4349e6a00c60e16052c749abcdb90b00edb",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_tag_other_names_ui.py": "07850397db4c40f2fb993e3705fd47e7d2cdc04933c95c0cdba99a8aa3c47b27",
+    ".tmp/lrn-f14/component-tree/qt_app/tag_relationship_editor.py": "abe9c7b29ffe62c00792b45228fc6f59ef1698eb9555ec13dc98feea172d4cb9",
+    ".tmp/lrn-f14/component-tree/qt_app/tag_alias_preflight_dialog.py": "a8198cc524918dae1666954cf60c1fbafd5752de502fc396a1ec55e8903b7ccb",
+    ".tmp/lrn-f14/component-tree/core/tag_alias_relationships.py": "0db41154f0bd5a7f9c7e5e84af3e3568d50b3fee85e21efa06a87205d1700c7e",
+    ".tmp/lrn-f14/component-tree/qt_app/components.py": "3e92c0eb2d147b16ebda2306642b419343495eb5d9351dede04dfb3171488351",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_tag_meaning_links_ui.py": "09d448cfc913eb7696baabad47c3dee5124aa94b7549125cadbfe386a7442f00",
+    ".tmp/lrn-f14/component-tree/core/tag_semantic_relationships.py": "e8c8d930fd46a03bcbb730cd5ccf4b5d78295240e59507666c4aee10e36a9ffc",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_tag_modifier_values_ui.py": "6d33df73fbc749cfdb73cec47f4f582d172d86bb55c8e104443093509d6229cc",
+    ".tmp/lrn-f14/component-tree/core/modifier_composition.py": "622e6409a1f3ed1402cab228ea1414350109c76dcdef625bb606f03b84a30803",
+    ".tmp/lrn-f14/component-tree/core/allowed_dimension_policy.py": "0c9dc61510a11d86982fa480da7a81c14003c855d61276adae9d9bf5ed5c15fb",
+    ".tmp/lrn-f14/component-tree/core/knowledge_engine.py": "7a1891182d369d9ab35c549ef4c2e40ac7fbd6c064b090b7163870ae915e4939",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_tag_picker_mode_heading_ui.py": "b2d4a7667d744c5933ea8a2579184cbcb436d42d8b5e943fc156e9a58b703813",
+    ".tmp/lrn-f14/component-tree/tests/test_tag_reference_picker_layout_ui.py": "e5ddcd69550355654843664935806394096ea7ce9ff68ca0580b5ebba8bca8c4",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_effective_base_read_only_ui.py": "350953e4d28d4c19c9e3086aa8186ba7c36dfe6ccdb16ed43bc86dcf8e40adf2",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_effective_base_layout_ui.py": "fd057f79e51f05853b3eca70c50fe37496ba6b09237e55568159f35eab5d1abb",
+    ".tmp/lrn-f14/component-tree/qt_app/character_record_editor.py": "2dc0b73b8abec0be25532bd7647fe7e7ef03c5846620238158d3d6c438992af6",
+    ".tmp/lrn-f14/component-tree/core/character_record_edit.py": "2499f92e72c0c23a0b16116be08333fddccdcea44c9fd4ff49b129537fda2338",
+    ".tmp/lrn-f14/component-tree/core/character_database.py": "c32eae7a9ed9221683efd774a461a801cf5a3968f00fcfbfce8aecaa6221b376",
+    ".tmp/lrn-f14/component-tree/core/character_storage_transaction.py": "f522208187a02b0f214dd7d9cdde483a963f344f0cb0f11d1b2a48cf5e849e77",
+    ".tmp/lrn-f14/component-tree/core/character_projection_storage.py": "1e65a30e6ee2c22aa97387c4fd314ade87f10bdf44c9cec6214c2eb03c19d4fc",
+    ".tmp/lrn-f14/component-tree/core/character_relationships.py": "5b48e7f24c1321edc46f6bec17e70032464fda3fc38527cb99268d75e780c096",
+    ".tmp/lrn-f14/component-tree/qt_app/dialog_lifetime.py": "c15bea910226a03fd4229936ec0efd7ca436a0a19f9a25adba1da037633fe40f",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_character_independent_save_ui.py": "7120ae536ea1d6b118631389d012051adcb361a7421007c0366431e1f72f6c56",
+    ".tmp/lrn-f14/component-tree/core/character_tag_bridge.py": "4cc14e17f25c19b695c1764b3aec94b7ce784c7d4eac73679698f1008692f906",
+    ".tmp/lrn-f14/component-tree/core/relationship_workspace.py": "d6381b3d81d4046e5547260e5282ae5b05b813f0838d0b7c4264d97de4e2623b",
+    ".tmp/lrn-f14/component-tree/core/modifier_role_decisions.py": "82b4f72f52b1b17ffccd541ba9b9e71c0b10b9d08e86a842f9097b9958d4493b",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_character_continuation_ui.py": "a29196f7149368b05aaf616cc4448a575d5c2b78bb1f9e9fae4848796f1299b7",
+    ".tmp/lrn-f14/component-tree/qt_app/workers.py": "5e21f72fa0e60c482650ceb0ae3c7fc33f3b03255017ce3134ac032a02f95d9e",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_independent_policy_save_ui.py": "946bcffa066e708340bfd62e24dfad9202ff9e5842bc72d17c40789641fc5397",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_explicit_automation_handoff_ui.py": "f04a680c75e7fe903bc18bd5324154e967374c7b9c15139968a3e34fdeca20a9",
+    ".tmp/lrn-f14/component-tree/qt_app/tag_appearance_editor.py": "ee53d2fd90d5ad2334f66366caff0d5a279d60b94e8b199251bf54178ddb24a9",
+    ".tmp/lrn-f14/component-tree/core/tag_appearance.py": "e60b77ad5c3d9045b44ececaa938a125e818134237d88ee9ec756cd9690492be",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_independent_appearance_ui.py": "10efce9cf631935f7d9f178f682056971b374439048915daaf9fcbc98d154d8c",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_tag_distinct_outcomes_ui.py": "a6ad18bcf894739ee480d8a6176721f6e6dc2c401bf84342220e5adf6042ecd0",
+    ".tmp/lrn-f14/component-tree/tests/test_learning_tag_guidance_ui.py": "d4c6b07e1c4c236a7958870eb01b7906bb5ebbe7204984521b0472b3c5c2d117",
+    ".tmp/lrn-f14/component-tree/resources/learning/bundled_topics.json": "2a2fe737344f681f73c0628d51829570d7c65b8c01fc6d8b629899d8834c2f6c",
+    "qt_app/help_content.py": "89d13148e2a552409beba5fd21195aa3cc386dd2f028cb13cd4ec664e565b004",
+    "resources/learning/bundled_topics.json": "2a2fe737344f681f73c0628d51829570d7c65b8c01fc6d8b629899d8834c2f6c",
+    "tests/test_learning_tag_details_factory_ui.py": "d2cd4e0365d24dfc0d48b105e042ac6c53fa32d999c3474e6caec21abfac6a1a",
+    "tests/test_learning_tag_guidance_ui.py": "d4c6b07e1c4c236a7958870eb01b7906bb5ebbe7204984521b0472b3c5c2d117",
+    ".tmp/lrn-f14/validate_final.py": "4cc4e47917e1f14b10547335c7e5b870743aa3dac94b7d83c6232d0814c4e317"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/01_original_factory_synthetic_panel.png": "32f06dae4babf8d88592c7f256119a6d8487908dbd82d7ce853ca00759da0d19",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/02_exact_f1_guide.png": "fac2bdf8ff0bb95c29d7fafd4498736a5d6d7b8e69ea8bc40edce7bb140ee425",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/03_exact_offline_article.png": "edef6bb3b66ac1ede963263805815d59dfc21cc2581e1c4498c33ee0570245bd",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/04_article_find.png": "3fc1be132f0cda624686284c277bc4e17ee56ed429531f4a7206f1187a909c9a",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/04b_embedded_save_admission.png": "26004206f5634341cb41bc0e20acbfae6d7b13a2dd6ca6afda75401cbd84b0b6",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/04c_appearance_scope.png": "c32ea8791a3676352edca66920664302159959ebfc3825c20faebb86908d4d63",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/04d_uncertain_outcome.png": "32007a05da52164cc16dc3a6487715b48a069dcfd9eda0bc4c8d8c28e6a61d8d",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/05_explicit_return_preserves_draft.png": "d29d4b0ba7c93f8632b1e067340b67948f0f40c41848edd48b8c77cc43f7736f",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/01_original_factory_synthetic_panel.png": "f576742ab740b6b110da90ad5753c87e32820c052c2f01e2659af0a5b18e0d4b",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/02_exact_f1_guide.png": "4a152af1ac471a3ca9fdddeb0243299faa43eddb791092633f754f2d7ac1c04c",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/03_exact_offline_article.png": "8f27a6e796ceae62ec366cab783c75a7a593c40b815a19599d0e2796b2a45d54",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/04_article_find.png": "274903d649010ad1355ac6d11570fcd4e9bf3d5e4c9b076cc105a395bbcc1638",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/04b_embedded_save_admission.png": "ff5a66588e5b96b781a704ac97211c9d189a9ef495d54657b531b2a521991aec",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/04c_appearance_scope.png": "d0cc4da9fa486e2d64d83e21a450aeca29b5f4ebac01b39adb99c3f02b864763",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/04d_uncertain_outcome.png": "8be780c6c8020df9b67629934deb7d6f26635678fc2d6856864cc6881d09a7e9",
+    ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/05_explicit_return_preserves_draft.png": "445ef4697eade8a264bfd7a31f0e4a704bd0d25fdd2b24d99ba1a241b64ecb1c"
+  },
+  "states": [
+    {
+      "name": "01_original_factory_synthetic_panel",
+      "capture_pins": {
+        ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/01_original_factory_synthetic_panel.png": "32f06dae4babf8d88592c7f256119a6d8487908dbd82d7ce853ca00759da0d19",
+        ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/01_original_factory_synthetic_panel.png": "f576742ab740b6b110da90ad5753c87e32820c052c2f01e2659af0a5b18e0d4b"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source factory1020x720; guide640x520; reader800x720, both themes within1080p",
+      "answers": {
+        "purpose": "Edit one reusable Tag while retaining independent saved outcomes and reading state.",
+        "terms": "Tag, Character, policy and appearance profile saves are distinguished; may-have-completed remains uncertain.",
+        "consequences": "Reading, Find and Return do not save or replay the original action; completed independent writes remain saved.",
+        "next_action": "Use the existing guide/Find/Return; choose a workflow action separately after reading.",
+        "progress": "Generated offline article load is awaited; no model/native job or external search.",
+        "completion": "Exact existing topic/body is displayed; original draft and zero action events are asserted on Return.",
+        "recovery": "Failed/uncertain save text retains original outcome authority; no actual reset/recovery is offered as automatic work.",
+        "primary_action": "Library/Return/Close are distinct reading actions, separate from Tag save/create.",
+        "action_placement": "Mature shared Help/reader fixed Find and bottom return controls retained.",
+        "action_label_outcome": "F1/Help open this exact guide; Learning Library and Return state their reading destinations.",
+        "action_reason": "One existing topic/context reused; no duplicate article or new navigation.",
+        "secondary_distinction": "Related topic/search remain secondary to local guide and Return.",
+        "keyboard_scaling": "F1 and Ctrl+F exercised; guide640x520,reader800x720,factory1020x720 in both themes; native DPI/AT not qualified.",
+        "visual_clutter": "Readable scrollable article; no new controls; factory synthetic panel is labelled and excluded from product acceptance."
+      },
+      "first_run_semantics": "Exact current save/outcome guide and visible Find/Return preserved; synthetic full-editor context does not prove novice comprehension.",
+      "verdict": "partial",
+      "confusions": [
+        "Synthetic field panel excludes whole-editor/independent novice comprehension."
+      ]
+    },
+    {
+      "name": "02_exact_f1_guide",
+      "capture_pins": {
+        ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/02_exact_f1_guide.png": "fac2bdf8ff0bb95c29d7fafd4498736a5d6d7b8e69ea8bc40edce7bb140ee425",
+        ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/02_exact_f1_guide.png": "4a152af1ac471a3ca9fdddeb0243299faa43eddb791092633f754f2d7ac1c04c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source factory1020x720; guide640x520; reader800x720, both themes within1080p",
+      "answers": {
+        "purpose": "Edit one reusable Tag while retaining independent saved outcomes and reading state.",
+        "terms": "Tag, Character, policy and appearance profile saves are distinguished; may-have-completed remains uncertain.",
+        "consequences": "Reading, Find and Return do not save or replay the original action; completed independent writes remain saved.",
+        "next_action": "Use the existing guide/Find/Return; choose a workflow action separately after reading.",
+        "progress": "Generated offline article load is awaited; no model/native job or external search.",
+        "completion": "Exact existing topic/body is displayed; original draft and zero action events are asserted on Return.",
+        "recovery": "Failed/uncertain save text retains original outcome authority; no actual reset/recovery is offered as automatic work.",
+        "primary_action": "Library/Return/Close are distinct reading actions, separate from Tag save/create.",
+        "action_placement": "Mature shared Help/reader fixed Find and bottom return controls retained.",
+        "action_label_outcome": "F1/Help open this exact guide; Learning Library and Return state their reading destinations.",
+        "action_reason": "One existing topic/context reused; no duplicate article or new navigation.",
+        "secondary_distinction": "Related topic/search remain secondary to local guide and Return.",
+        "keyboard_scaling": "F1 and Ctrl+F exercised; guide640x520,reader800x720,factory1020x720 in both themes; native DPI/AT not qualified.",
+        "visual_clutter": "Readable scrollable article; no new controls; factory synthetic panel is labelled and excluded from product acceptance."
+      },
+      "first_run_semantics": "Exact current save/outcome guide and visible Find/Return preserved; synthetic full-editor context does not prove novice comprehension.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "03_exact_offline_article",
+      "capture_pins": {
+        ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/03_exact_offline_article.png": "edef6bb3b66ac1ede963263805815d59dfc21cc2581e1c4498c33ee0570245bd",
+        ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/03_exact_offline_article.png": "8f27a6e796ceae62ec366cab783c75a7a593c40b815a19599d0e2796b2a45d54"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source factory1020x720; guide640x520; reader800x720, both themes within1080p",
+      "answers": {
+        "purpose": "Edit one reusable Tag while retaining independent saved outcomes and reading state.",
+        "terms": "Tag, Character, policy and appearance profile saves are distinguished; may-have-completed remains uncertain.",
+        "consequences": "Reading, Find and Return do not save or replay the original action; completed independent writes remain saved.",
+        "next_action": "Use the existing guide/Find/Return; choose a workflow action separately after reading.",
+        "progress": "Generated offline article load is awaited; no model/native job or external search.",
+        "completion": "Exact existing topic/body is displayed; original draft and zero action events are asserted on Return.",
+        "recovery": "Failed/uncertain save text retains original outcome authority; no actual reset/recovery is offered as automatic work.",
+        "primary_action": "Library/Return/Close are distinct reading actions, separate from Tag save/create.",
+        "action_placement": "Mature shared Help/reader fixed Find and bottom return controls retained.",
+        "action_label_outcome": "F1/Help open this exact guide; Learning Library and Return state their reading destinations.",
+        "action_reason": "One existing topic/context reused; no duplicate article or new navigation.",
+        "secondary_distinction": "Related topic/search remain secondary to local guide and Return.",
+        "keyboard_scaling": "F1 and Ctrl+F exercised; guide640x520,reader800x720,factory1020x720 in both themes; native DPI/AT not qualified.",
+        "visual_clutter": "Readable scrollable article; no new controls; factory synthetic panel is labelled and excluded from product acceptance."
+      },
+      "first_run_semantics": "Exact current save/outcome guide and visible Find/Return preserved; synthetic full-editor context does not prove novice comprehension.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "04_article_find",
+      "capture_pins": {
+        ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/04_article_find.png": "3fc1be132f0cda624686284c277bc4e17ee56ed429531f4a7206f1187a909c9a",
+        ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/04_article_find.png": "274903d649010ad1355ac6d11570fcd4e9bf3d5e4c9b076cc105a395bbcc1638"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source factory1020x720; guide640x520; reader800x720, both themes within1080p",
+      "answers": {
+        "purpose": "Edit one reusable Tag while retaining independent saved outcomes and reading state.",
+        "terms": "Tag, Character, policy and appearance profile saves are distinguished; may-have-completed remains uncertain.",
+        "consequences": "Reading, Find and Return do not save or replay the original action; completed independent writes remain saved.",
+        "next_action": "Use the existing guide/Find/Return; choose a workflow action separately after reading.",
+        "progress": "Generated offline article load is awaited; no model/native job or external search.",
+        "completion": "Exact existing topic/body is displayed; original draft and zero action events are asserted on Return.",
+        "recovery": "Failed/uncertain save text retains original outcome authority; no actual reset/recovery is offered as automatic work.",
+        "primary_action": "Library/Return/Close are distinct reading actions, separate from Tag save/create.",
+        "action_placement": "Mature shared Help/reader fixed Find and bottom return controls retained.",
+        "action_label_outcome": "F1/Help open this exact guide; Learning Library and Return state their reading destinations.",
+        "action_reason": "One existing topic/context reused; no duplicate article or new navigation.",
+        "secondary_distinction": "Related topic/search remain secondary to local guide and Return.",
+        "keyboard_scaling": "F1 and Ctrl+F exercised; guide640x520,reader800x720,factory1020x720 in both themes; native DPI/AT not qualified.",
+        "visual_clutter": "Readable scrollable article; no new controls; factory synthetic panel is labelled and excluded from product acceptance."
+      },
+      "first_run_semantics": "Exact current save/outcome guide and visible Find/Return preserved; synthetic full-editor context does not prove novice comprehension.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "04b_embedded_save_admission",
+      "capture_pins": {
+        ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/04b_embedded_save_admission.png": "26004206f5634341cb41bc0e20acbfae6d7b13a2dd6ca6afda75401cbd84b0b6",
+        ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/04b_embedded_save_admission.png": "ff5a66588e5b96b781a704ac97211c9d189a9ef495d54657b531b2a521991aec"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source factory1020x720; guide640x520; reader800x720, both themes within1080p",
+      "answers": {
+        "purpose": "Edit one reusable Tag while retaining independent saved outcomes and reading state.",
+        "terms": "Tag, Character, policy and appearance profile saves are distinguished; may-have-completed remains uncertain.",
+        "consequences": "Reading, Find and Return do not save or replay the original action; completed independent writes remain saved.",
+        "next_action": "Use the existing guide/Find/Return; choose a workflow action separately after reading.",
+        "progress": "Generated offline article load is awaited; no model/native job or external search.",
+        "completion": "Exact existing topic/body is displayed; original draft and zero action events are asserted on Return.",
+        "recovery": "Failed/uncertain save text retains original outcome authority; no actual reset/recovery is offered as automatic work.",
+        "primary_action": "Library/Return/Close are distinct reading actions, separate from Tag save/create.",
+        "action_placement": "Mature shared Help/reader fixed Find and bottom return controls retained.",
+        "action_label_outcome": "F1/Help open this exact guide; Learning Library and Return state their reading destinations.",
+        "action_reason": "One existing topic/context reused; no duplicate article or new navigation.",
+        "secondary_distinction": "Related topic/search remain secondary to local guide and Return.",
+        "keyboard_scaling": "F1 and Ctrl+F exercised; guide640x520,reader800x720,factory1020x720 in both themes; native DPI/AT not qualified.",
+        "visual_clutter": "Readable scrollable article; no new controls; factory synthetic panel is labelled and excluded from product acceptance."
+      },
+      "first_run_semantics": "Exact current save/outcome guide and visible Find/Return preserved; synthetic full-editor context does not prove novice comprehension.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "04c_appearance_scope",
+      "capture_pins": {
+        ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/04c_appearance_scope.png": "c32ea8791a3676352edca66920664302159959ebfc3825c20faebb86908d4d63",
+        ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/04c_appearance_scope.png": "d0cc4da9fa486e2d64d83e21a450aeca29b5f4ebac01b39adb99c3f02b864763"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source factory1020x720; guide640x520; reader800x720, both themes within1080p",
+      "answers": {
+        "purpose": "Edit one reusable Tag while retaining independent saved outcomes and reading state.",
+        "terms": "Tag, Character, policy and appearance profile saves are distinguished; may-have-completed remains uncertain.",
+        "consequences": "Reading, Find and Return do not save or replay the original action; completed independent writes remain saved.",
+        "next_action": "Use the existing guide/Find/Return; choose a workflow action separately after reading.",
+        "progress": "Generated offline article load is awaited; no model/native job or external search.",
+        "completion": "Exact existing topic/body is displayed; original draft and zero action events are asserted on Return.",
+        "recovery": "Failed/uncertain save text retains original outcome authority; no actual reset/recovery is offered as automatic work.",
+        "primary_action": "Library/Return/Close are distinct reading actions, separate from Tag save/create.",
+        "action_placement": "Mature shared Help/reader fixed Find and bottom return controls retained.",
+        "action_label_outcome": "F1/Help open this exact guide; Learning Library and Return state their reading destinations.",
+        "action_reason": "One existing topic/context reused; no duplicate article or new navigation.",
+        "secondary_distinction": "Related topic/search remain secondary to local guide and Return.",
+        "keyboard_scaling": "F1 and Ctrl+F exercised; guide640x520,reader800x720,factory1020x720 in both themes; native DPI/AT not qualified.",
+        "visual_clutter": "Readable scrollable article; no new controls; factory synthetic panel is labelled and excluded from product acceptance."
+      },
+      "first_run_semantics": "Exact current save/outcome guide and visible Find/Return preserved; synthetic full-editor context does not prove novice comprehension.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "04d_uncertain_outcome",
+      "capture_pins": {
+        ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/04d_uncertain_outcome.png": "32007a05da52164cc16dc3a6487715b48a069dcfd9eda0bc4c8d8c28e6a61d8d",
+        ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/04d_uncertain_outcome.png": "8be780c6c8020df9b67629934deb7d6f26635678fc2d6856864cc6881d09a7e9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source factory1020x720; guide640x520; reader800x720, both themes within1080p",
+      "answers": {
+        "purpose": "Edit one reusable Tag while retaining independent saved outcomes and reading state.",
+        "terms": "Tag, Character, policy and appearance profile saves are distinguished; may-have-completed remains uncertain.",
+        "consequences": "Reading, Find and Return do not save or replay the original action; completed independent writes remain saved.",
+        "next_action": "Use the existing guide/Find/Return; choose a workflow action separately after reading.",
+        "progress": "Generated offline article load is awaited; no model/native job or external search.",
+        "completion": "Exact existing topic/body is displayed; original draft and zero action events are asserted on Return.",
+        "recovery": "Failed/uncertain save text retains original outcome authority; no actual reset/recovery is offered as automatic work.",
+        "primary_action": "Library/Return/Close are distinct reading actions, separate from Tag save/create.",
+        "action_placement": "Mature shared Help/reader fixed Find and bottom return controls retained.",
+        "action_label_outcome": "F1/Help open this exact guide; Learning Library and Return state their reading destinations.",
+        "action_reason": "One existing topic/context reused; no duplicate article or new navigation.",
+        "secondary_distinction": "Related topic/search remain secondary to local guide and Return.",
+        "keyboard_scaling": "F1 and Ctrl+F exercised; guide640x520,reader800x720,factory1020x720 in both themes; native DPI/AT not qualified.",
+        "visual_clutter": "Readable scrollable article; no new controls; factory synthetic panel is labelled and excluded from product acceptance."
+      },
+      "first_run_semantics": "Exact current save/outcome guide and visible Find/Return preserved; synthetic full-editor context does not prove novice comprehension.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "05_explicit_return_preserves_draft",
+      "capture_pins": {
+        ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/dark-tag-details-factory/05_explicit_return_preserves_draft.png": "d29d4b0ba7c93f8632b1e067340b67948f0f40c41848edd48b8c77cc43f7736f",
+        ".tmp/lrn-f14/final-validation-20261102T221048Z/captures/light-tag-details-factory/05_explicit_return_preserves_draft.png": "445ef4697eade8a264bfd7a31f0e4a704bd0d25fdd2b24d99ba1a241b64ecb1c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Source factory1020x720; guide640x520; reader800x720, both themes within1080p",
+      "answers": {
+        "purpose": "Edit one reusable Tag while retaining independent saved outcomes and reading state.",
+        "terms": "Tag, Character, policy and appearance profile saves are distinguished; may-have-completed remains uncertain.",
+        "consequences": "Reading, Find and Return do not save or replay the original action; completed independent writes remain saved.",
+        "next_action": "Use the existing guide/Find/Return; choose a workflow action separately after reading.",
+        "progress": "Generated offline article load is awaited; no model/native job or external search.",
+        "completion": "Exact existing topic/body is displayed; original draft and zero action events are asserted on Return.",
+        "recovery": "Failed/uncertain save text retains original outcome authority; no actual reset/recovery is offered as automatic work.",
+        "primary_action": "Library/Return/Close are distinct reading actions, separate from Tag save/create.",
+        "action_placement": "Mature shared Help/reader fixed Find and bottom return controls retained.",
+        "action_label_outcome": "F1/Help open this exact guide; Learning Library and Return state their reading destinations.",
+        "action_reason": "One existing topic/context reused; no duplicate article or new navigation.",
+        "secondary_distinction": "Related topic/search remain secondary to local guide and Return.",
+        "keyboard_scaling": "F1 and Ctrl+F exercised; guide640x520,reader800x720,factory1020x720 in both themes; native DPI/AT not qualified.",
+        "visual_clutter": "Readable scrollable article; no new controls; factory synthetic panel is labelled and excluded from product acceptance."
+      },
+      "first_run_semantics": "Exact current save/outcome guide and visible Find/Return preserved; synthetic full-editor context does not prove novice comprehension.",
+      "verdict": "partial",
+      "confusions": [
+        "Synthetic field panel excludes whole-editor/independent novice comprehension."
+      ]
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Only fresh offline article loading; no long native job or workflow execution.",
+  "untested_states": [
+    "Full Tag editor/shell, native/installed package/DPI/AT and independent novice comprehension",
+    "Separate reading-note durability and actual save/native/reset/recovery effects retain existing owners/evidence"
+  ],
+  "status": "partial",
+  "execution_pins": {
+    "docs/patches/LRN-01G86C-F14-ui-execution.json": "9996ce67e1767f5837b5c088bd74e950bd76f752896fc1e5d60aea3600ec82ae"
+  },
+  "acceptance_finding": {
+    "kind": "independent_review",
+    "reviewer": "Coordinator heuristic; no novice study",
+    "finding": "Current reading guide source criteria pass with no new guide UI confusion; full editor/native and independent comprehension remain partial.",
+    "report_pins": {
+      "docs/LEARNING_TAG_GUIDANCE.md": "3008ee00a91ed5a05a1e904670e7eb2acfcccc871dc6c5494de55a2fbf6a8bfe"
+    },
+    "reviewed_pins_sha256": "ac7266747156e1357ef8e421a5d400c0da02e502d20c60b92325faf8260b6901"
+  }
+}

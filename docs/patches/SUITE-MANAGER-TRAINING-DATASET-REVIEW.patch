@@ -1,0 +1,19 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -113,2 +113,14 @@
+-            self.sections[2].setPlainText(
+-                "\n".join(f"{role.title()}: {counts[role]}" for role in ("training", "validation", "holdout")))
++            roles = ("training", "validation", "holdout")
++            items = verification.manifest["package_plan"]["items"]
++            lines = [f"{role.title()}: {counts[role]}" for role in roles]
++            lines.extend(("", "Verified package files"))
++            for item in items[:100]:
++                lines.extend((
++                    "",
++                    f"{item['role'].title()} · {item['effective_exposures']} planned exposures",
++                    f"Image: {item['image_path']}",
++                    f"Caption: {item['caption_path']}",
++                ))
++            if len(items) > 100:
++                lines.extend(("", f"Showing 100 of {len(items):,} items. See the package manifest for the full list."))
++            self.sections[2].setPlainText("\n".join(lines))

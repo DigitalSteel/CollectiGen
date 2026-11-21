@@ -1,0 +1,427 @@
+--- a/qt_app/capability_manager_dialog.py
++++ b/qt_app/capability_manager_dialog.py
+@@ -3 +3,3 @@
+-from PySide6.QtCore import QSize,QThreadPool,Qt
++import time
++
++from PySide6.QtCore import QSize,QThreadPool,Qt,QTimer
+@@ -5 +7 @@
+-    QDialogButtonBox,QHeaderView,QHBoxLayout,QLabel,QPlainTextEdit,QPushButton,QTreeWidget,
++    QDialog,QDialogButtonBox,QHeaderView,QHBoxLayout,QLabel,QPlainTextEdit,QPushButton,QTreeWidget,
+@@ -7,0 +10 @@
++from shiboken6 import isValid
+@@ -13 +16,3 @@
+-from .components import DisclosureButton,compact_button
++from .components import ContextHelpButton,DisclosureButton,IndeterminateActivityBar,bind_status_footer,compact_button
++from .help_content import section_help
++from .learning_help_search import close_learning_libraries
+@@ -32,0 +38,2 @@
++        self._delivered=False;self._finishing=False;self._check_pending=None
++        self.finished.connect(lambda _result:setattr(self,"_delivered",True))
+@@ -118,0 +126,5 @@
++        self.close_button=buttons.button(QDialogButtonBox.Close)
++        self.help_button=ContextHelpButton("Manage Installed AI Components",
++            section_help("component-management"),self,
++            learning_context="component-management",focus_scope=self)
++        buttons.addButton(self.help_button,QDialogButtonBox.HelpRole)
+@@ -119,0 +132,26 @@
++        self._check_phase=QLabel(self);self._check_phase.setWordWrap(True)
++        self._check_activity=IndeterminateActivityBar(self)
++        self._check_phase.hide();self._check_activity.hide()
++        self._check_binding=bind_status_footer(self,self._check_phase,self._check_activity,follow_visibility=True)
++        self._check_timer=QTimer(self);self._check_timer.setInterval(100)
++        self._check_timer.timeout.connect(self._poll_runtime_check)
++
++    def _settle_reading(self):
++        if self._delivered or self.runtime_check_task is not None:return False
++        if not close_learning_libraries(self):return False
++        guide=self.help_button._help_dialog
++        return guide is None or not isValid(guide) or not guide.isVisible() or guide.close()
++
++    def _request_feedback(self):
++        if self._settle_reading():super()._request_feedback()
++
++    def done(self,result):
++        if self._finishing or not self._settle_reading():return
++        if result==QDialog.Accepted and not self.requested_action[0]:return
++        self._finishing=True
++        try:super().done(result)
++        finally:self._finishing=False
++
++    def closeEvent(self,event):
++        if self._finishing or not self._settle_reading():event.ignore()
++        else:super().closeEvent(event)
+@@ -197,0 +236,3 @@
++            # Qt retires the replaced cell widget later. Hide its placeholder
++            # immediately so it cannot paint over the component name meanwhile.
++            self.table.itemWidget(item,3).hide()
+@@ -202,2 +243,4 @@
+-        if self.runtime_check_task is not None:
+-            return
++        if self.capability!="wd" or not self._settle_reading():return
++        try:task=AsyncCallTask(self.service.check_wd_runtime_import)
++        except Exception as exc:
++            self._show_runtime_failure(str(exc));return
+@@ -205,2 +248,2 @@
+-        self.runtime_check_status.setText("Checking native AI Tag runtime in this Python environment…")
+-        task=AsyncCallTask(self.service.check_wd_runtime_import)
++        self.table.setEnabled(False);self.close_button.setEnabled(False)
++        self._check_pending=None;self._check_started=time.monotonic()
+@@ -210 +253,17 @@
+-        QThreadPool.globalInstance().start(task,-1)
++        self.runtime_check_status.setText("Checking this Python environment's AI Tag native load; no model inference.")
++        self._poll_runtime_check();self._check_phase.show()
++        self._check_activity.set_active(True,"AI Tag runtime check");self._check_activity.show()
++        self._check_timer.start()
++        try:
++            # Stock tryStart gives an explicit non-admission result instead of
++            # accumulating a queued native check behind unrelated pool work.
++            if not QThreadPool.globalInstance().tryStart(task):
++                self._clear_runtime_wait()
++                self._show_runtime_failure("The worker pool is busy; this check was not queued.")
++        except Exception as exc:
++            # An exception is not proof that dispatch never happened. Retain
++            # custody rather than allowing another check/action to escape.
++            self.runtime_check_status.setText(
++                "Runtime check dispatch could not be confirmed. No automatic retry. "
++                "Close waits for physical return; retain this failure.\n"+str(exc)
++            )
+@@ -213 +272,14 @@
+-        self.runtime_check_task=None
++        self._check_pending=("complete",result)
++
++    def _runtime_check_failed(self,_message: str) -> None:
++        self._check_pending=("failed",_message)
++
++    def _poll_runtime_check(self):
++        task=self.runtime_check_task
++        if task is None:return
++        elapsed=int(time.monotonic()-self._check_started)
++        self._check_phase.setText(f"Checking this Python environment's AI Tag native load · Elapsed {elapsed}s · Total not yet known. Close waits for physical return; choose again afterward.")
++        if self._check_pending is None or not task.is_finished():return
++        state,result=self._check_pending
++        self._clear_runtime_wait()
++        if state!="complete":self._show_runtime_failure(result);return
+@@ -215,2 +286,0 @@
+-        self.runtime_check_button.setEnabled(True)
+-        self.runtime_check_button.setText("Check Again")
+@@ -221 +291,3 @@
+-    def _runtime_check_failed(self,_message: str) -> None:
++    def _clear_runtime_wait(self):
++        self._check_timer.stop();self._check_activity.set_active(False)
++        self._check_activity.hide();self._check_phase.hide()
+@@ -222,0 +295,5 @@
++        self._check_pending=None;self.table.setEnabled(True);self.close_button.setEnabled(True)
++        self.runtime_check_button.setEnabled(True)
++        self.runtime_check_button.setText("Check Again")
++
++    def _show_runtime_failure(self,message=""):
+@@ -226,0 +304 @@
++            +("\n"+message if message else "")
+@@ -228,0 +307 @@
++        self.runtime_row.setToolTip(1,self.runtime_check_status.text())
+@@ -288,0 +368 @@
++        if not self._settle_reading():return
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -335,0 +336,2 @@
++COMPONENT_MANAGEMENT_HELP = "## Choose one component action deliberately\n\nUse **Manage AI Tags** or **Manage AI Descriptions** to review the displayed component state and choose one model or shared-runtime action. Opening the manager, reading Help and saving a Learning note do not install, repair or remove anything. An Install, Repair or Uninstall choice returns to Setup's existing review and confirmation. It is not proof that installation finished. Return to your original image task, review readiness and deliberately start it again afterward.\n\n## Keep model files and the shared runtime separate\n\nEach model has its own row and can be installed or uninstalled independently. The shared runtime stays grouped so its required packages remain compatible. **Repair** reviews reinstalling that capability's runtime; model files remain a separate choice. **Uninstall** can remove the selected model or capability runtime after the owning Setup review. Read the exact target and consequences there before confirming. A hardware-unavailable row is not made executable by reading this guide.\n\nInstalled means the displayed files or packages were observed. It does not prove native loading, a compatible model, sufficient memory, successful inference or output quality. A focused entry highlights the requested model without selecting an install action. **Show Technical Details…** reveals exact component versions and locations; these are evidence to inspect, not a second set of installation controls. Close the disclosure to return to the ordinary table without losing focus or observations.\n\n## Distinguish Check Runtime from inventory and inference\n\nFor an installed AI Tag runtime, **Check Runtime** checks native loading in this Python environment. The existing service uses an isolated child interpreter and a bounded timeout; it does not open images or run a model. A successful load reports only that check, not successful tagging or every provider/model combination. A failed check explains the missing load or repair need; retain the exact outcome. This differs from the parent Components view's inventory **Check Again**. Here, **Check Again** deliberately repeats this native-load check after its previous work returns.\n\nDuring a check, the scoped phase, elapsed time and moving activity have an unknown total. Help remains available; component actions and Close wait for the callable to physically return. Finishing reading does not automatically run a delayed action. If the worker pool does not accept a check, no check is queued by this manager: deliberately retry later. If dispatch cannot be confirmed, retain the failure and wait for physical return; an exception does not prove no check started. No automatic retry or forced interruption is promised.\n\nWhen a check returns, its observation remains visible. Failure does not silently install, repair, remove or run anything. Correct the named prerequisite through the owning Setup review, then deliberately check again. A prior observation can remain available after a failed attempt; it is not fresh success for that later attempt. Do not infer that closing the manager completed your original task.\n\n## Read and return before publishing a choice\n\nHelp or F1 opens this exact guide. Learning Library, Find and Return preserve capability, focused model, technical disclosure and displayed observations. **Save Note** saves a private reading note, not a component choice or Setup confirmation. Unsaved notes, a failed note save or a physical guide search can refuse an action, Check Runtime, Feedback or completion before side effects. Settle reading and deliberately choose again; a refused action never replays itself.\n\nAn accepted component choice is handed to Setup once. **Close** without a choice makes no install/removal selection. The Feedback button opens the separate reviewed-local-report route; it is not an installation or upload. Reading does not grant network acquisition, executable, license, uninstall or Local Only authority. Use the broader Components guide for confirmed queue and offline model/environment packs, and keep Learning Packs in the Learning Library.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Generated controls and fabricated services qualify the named source reading/action-handoff only. Actual native checks, installed resources, Setup confirmation/persistence, downloads, removal, Root/Reader and installed packages remain unqualified here. Fonts/accessibility, hardware fit, model quality and independent novice acceptance need their own evidence. Reading guidance changes no Image Knowledge, System Knowledge, model files, runtime environment or setup queue. No retained-fixture or native-trial permission follows from this guide.\n"
++
+@@ -336,0 +339 @@
++    "component-management": COMPONENT_MANAGEMENT_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "component-management": "learning:component-management",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "22",
++  "revision": "23",
+@@ -1655,0 +1656,40 @@
++    },
++    {
++      "topic_id": "learning:component-management",
++      "revision": "1",
++      "title": "Manage installed AI components deliberately",
++      "body": "## Choose one component action deliberately\n\nUse **Manage AI Tags** or **Manage AI Descriptions** to review the displayed component state and choose one model or shared-runtime action. Opening the manager, reading Help and saving a Learning note do not install, repair or remove anything. An Install, Repair or Uninstall choice returns to Setup's existing review and confirmation. It is not proof that installation finished. Return to your original image task, review readiness and deliberately start it again afterward.\n\n## Keep model files and the shared runtime separate\n\nEach model has its own row and can be installed or uninstalled independently. The shared runtime stays grouped so its required packages remain compatible. **Repair** reviews reinstalling that capability's runtime; model files remain a separate choice. **Uninstall** can remove the selected model or capability runtime after the owning Setup review. Read the exact target and consequences there before confirming. A hardware-unavailable row is not made executable by reading this guide.\n\nInstalled means the displayed files or packages were observed. It does not prove native loading, a compatible model, sufficient memory, successful inference or output quality. A focused entry highlights the requested model without selecting an install action. **Show Technical Details…** reveals exact component versions and locations; these are evidence to inspect, not a second set of installation controls. Close the disclosure to return to the ordinary table without losing focus or observations.\n\n## Distinguish Check Runtime from inventory and inference\n\nFor an installed AI Tag runtime, **Check Runtime** checks native loading in this Python environment. The existing service uses an isolated child interpreter and a bounded timeout; it does not open images or run a model. A successful load reports only that check, not successful tagging or every provider/model combination. A failed check explains the missing load or repair need; retain the exact outcome. This differs from the parent Components view's inventory **Check Again**. Here, **Check Again** deliberately repeats this native-load check after its previous work returns.\n\nDuring a check, the scoped phase, elapsed time and moving activity have an unknown total. Help remains available; component actions and Close wait for the callable to physically return. Finishing reading does not automatically run a delayed action. If the worker pool does not accept a check, no check is queued by this manager: deliberately retry later. If dispatch cannot be confirmed, retain the failure and wait for physical return; an exception does not prove no check started. No automatic retry or forced interruption is promised.\n\nWhen a check returns, its observation remains visible. Failure does not silently install, repair, remove or run anything. Correct the named prerequisite through the owning Setup review, then deliberately check again. A prior observation can remain available after a failed attempt; it is not fresh success for that later attempt. Do not infer that closing the manager completed your original task.\n\n## Read and return before publishing a choice\n\nHelp or F1 opens this exact guide. Learning Library, Find and Return preserve capability, focused model, technical disclosure and displayed observations. **Save Note** saves a private reading note, not a component choice or Setup confirmation. Unsaved notes, a failed note save or a physical guide search can refuse an action, Check Runtime, Feedback or completion before side effects. Settle reading and deliberately choose again; a refused action never replays itself.\n\nAn accepted component choice is handed to Setup once. **Close** without a choice makes no install/removal selection. The Feedback button opens the separate reviewed-local-report route; it is not an installation or upload. Reading does not grant network acquisition, executable, license, uninstall or Local Only authority. Use the broader Components guide for confirmed queue and offline model/environment packs, and keep Learning Packs in the Learning Library.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-30. Generated controls and fabricated services qualify the named source reading/action-handoff only. Actual native checks, installed resources, Setup confirmation/persistence, downloads, removal, Root/Reader and installed packages remain unqualified here. Fonts/accessibility, hardware fit, model quality and independent novice acceptance need their own evidence. Reading guidance changes no Image Knowledge, System Knowledge, model files, runtime environment or setup queue. No retained-fixture or native-trial permission follows from this guide.\n",
++      "kind": "decision-guide",
++      "source": "qt_app/capability_manager_dialog.py::CapabilityManagerDialog; qt_app/dependency_dialog.py::DependencyDialog.manage_capability",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
++      "as_of": "2026-10-30",
++      "synonyms": [
++        "Manage AI Tags",
++        "Manage AI Descriptions",
++        "Check Runtime",
++        "Repair shared runtime"
++      ],
++      "tags": [
++        "model-workflows",
++        "safety",
++        "recovery",
++        "components"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-30"
++        ]
++      ],
++      "links": [
++        "learning:components",
++        "learning:common-errors",
++        "learning:recovery",
++        "learning:safety"
++      ],
++      "contexts": [
++        "component-management"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 43
++    assert len(content.articles) == 44
+--- a/tests/test_learning_feedback_report_ui.py
++++ b/tests/test_learning_feedback_report_ui.py
+@@ -53 +53 @@
+-    assert len(d['topics'])==43 and d['revision']=='22' and len(LEARNING_CONTEXT_TOPICS)==36
++    assert len(d['topics'])==44 and d['revision']=='23' and len(LEARNING_CONTEXT_TOPICS)==37
+--- a/tests/test_learning_feedback_archive_ui.py
++++ b/tests/test_learning_feedback_archive_ui.py
+@@ -67 +67 @@
+-    assert len(cohort['topics'])==43 and cohort['revision']=='22' and len(LEARNING_CONTEXT_TOPICS)==36
++    assert len(cohort['topics'])==44 and cohort['revision']=='23' and len(LEARNING_CONTEXT_TOPICS)==37
+--- /dev/null
++++ b/tests/test_learning_component_management_ui.py
+@@ -0,0 +1,228 @@
++"""Generated management controls and fake observations; no installed-resource access."""
++import json
++from pathlib import Path
++from threading import Event
++from types import SimpleNamespace
++
++import pytest
++from PySide6.QtCore import Qt,QThreadPool
++from PySide6.QtTest import QTest
++from PySide6.QtWidgets import QDialog,QPushButton,QApplication,QMessageBox
++from shiboken6 import isValid
++from core.dependencies import DependencyService,OptionalRuntimeImportCheck
++from qt_app import capability_manager_dialog as ui,modal_feedback
++from test_learning_focused_help_ui import library,wait_for,capture
++from test_learning_rule_intent_ui import reading
++
++
++class FakeService(DependencyService):
++    def __init__(self,settings=None):
++        self.settings=settings or SimpleNamespace(plain_language_model=ui.JOYCAPTION_MODEL,joycaption_quantization='bf16')
++        self.checks=0
++        self.observation=OptionalRuntimeImportCheck(True,'Generated native-load observation only; no inference.')
++
++    def component(self,name):
++        first_wd=next(iter(ui.WD_TAGGER_MODELS));first_joy=next(iter(ui.PLAIN_LANGUAGE_MODELS))
++        installed=name in (set(self.WD_PACKAGES)|set(self.JOY_BASE_PACKAGES)|
++            {self.JOY_HARDWARE_COMPONENT,self.wd_component_name(first_wd),self.plain_language_component_name(first_joy)})
++        return SimpleNamespace(installed=installed,version='generated-1' if installed else '',location='Generated component location' if installed else '')
++
++    def check_wd_runtime_import(self):
++        self.checks+=1
++        return self.observation
++
++
++@pytest.fixture
++def safe(monkeypatch):
++    hosts=[];sent=[];clipboard=[]
++    monkeypatch.setattr(QApplication,'clipboard',lambda:SimpleNamespace(setText=clipboard.append))
++    monkeypatch.setattr(QMessageBox,'warning',lambda *a,**k:QMessageBox.Cancel)
++    def host(_):hosts.append(True);return lambda **kw:sent.append(kw)
++    monkeypatch.setattr(modal_feedback,'_feedback_host',host)
++    def forbidden(*a,**k):pytest.fail('Real dependency construction/native check is excluded')
++    monkeypatch.setattr(DependencyService,'__init__',forbidden)
++    monkeypatch.setattr(DependencyService,'check_wd_runtime_import',forbidden)
++    return hosts,sent,clipboard
++
++
++def show(scope,capability='wd',focused=False):
++    service=FakeService();models=ui.WD_TAGGER_MODELS if capability=='wd' else ui.PLAIN_LANGUAGE_MODELS
++    identity=list(models)[-1] if focused else next(iter(models))
++    d=scope.show(ui.CapabilityManagerDialog(service,capability,focus_model_id=identity),size=(1120,680))
++    return d,service,identity
++
++
++def model_action(d,identity):
++    models=ui.WD_TAGGER_MODELS if d.capability=='wd' else ui.PLAIN_LANGUAGE_MODELS
++    label=models[identity][0]
++    item=next(d.table.topLevelItem(i) for i in range(d.table.topLevelItemCount()) if d.table.topLevelItem(i).text(0)==label)
++    d.table.scrollToItem(item)
++    return d.table.itemWidget(item,3)
++
++
++def finish_note(lib):
++    QTest.mouseClick(lib.save_note_button,Qt.LeftButton);wait_for(lambda:lib._task is None)
++    assert not lib._note_dirty()
++
++
++def test_exact_management_guide_and_existing_article_authority():
++    from qt_app.help_content import SECTION_HELP
++    from qt_app.learning_help_search import LEARNING_CONTEXT_TOPICS
++    j=json.loads(Path('resources/learning/bundled_topics.json').read_bytes());t=next(t for t in j['topics'] if t['topic_id']=='learning:component-management')
++    assert len(j['topics'])==44 and j['revision']=='23' and len(LEARNING_CONTEXT_TOPICS)==37
++    assert LEARNING_CONTEXT_TOPICS['component-management']==t['topic_id'] and SECTION_HELP['component-management']==t['body']
++    for text in ['Save Note','Check Runtime','Check Again','physically return','Setup','Uninstall','native loading','Image Knowledge']:
++        assert text in t['body']
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++@pytest.mark.parametrize('capability',['wd','joy'])
++def test_visible_reading_focus_technical_details_and_one_action(qt_test_scope,library,safe,theme,capability):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);d,service,identity=show(qt_test_scope,capability,True)
++    selected=d.table.currentItem();before=d.technical_text.toPlainText();assert selected is not None and d.requested_action==('','')
++    assert len([b for b in d.table.findChildren(QPushButton) if b.isVisibleTo(d) and b.text()=='Repair…'])==1
++    group=theme+'-'+capability;capture(d,group,'01_component_scope')
++    d.activateWindow();d.table.setFocus();QTest.keyClick(d,Qt.Key_F1)
++    wait_for(lambda:d.help_button._help_dialog is not None);capture(d.help_button._help_dialog,group,'02_exact_management_help')
++    guide,lib=reading(d,library);assert lib._context=='component-management';reader=lib._reader
++    QTest.keyClick(reader.guide,Qt.Key_F,Qt.ControlModifier);QTest.keyClicks(reader.find_text,'Check Runtime');QTest.keyClick(reader.find_text,Qt.Key_Return)
++    assert 'Match ' in reader.find_status.text();capture(reader,group,'03_find_runtime_authority')
++    QTest.mouseClick(next(b for b in reader.findChildren(QPushButton) if b.accessibleName()=='Return to Learning Library'),Qt.LeftButton)
++    wait_for(lambda:not isValid(reader) or not reader.isVisible());lib.close();guide.close()
++    assert d.table.currentItem() is selected and d.technical_text.toPlainText()==before
++    QTest.mouseClick(d.technical_toggle,Qt.LeftButton);assert d.technical_text.isVisible()
++    capture(d,group,'04_advanced_technical_scope');QTest.mouseClick(d.technical_toggle,Qt.LeftButton)
++    assert not d.technical_text.isVisible();finished=[];consumed=[]
++    d.finished.connect(finished.append);d.accepted.connect(lambda:consumed.append(d.requested_action))
++    action=model_action(d,identity);expected='uninstall_model' if action.text().startswith('Uninstall') else 'install_model'
++    QTest.mouseClick(action,Qt.LeftButton)
++    assert finished==[QDialog.Accepted] and consumed==[(expected,identity)]
++    d._choose('install_runtime');d.accept();d.reject();assert finished==[QDialog.Accepted]
++    assert service.checks==0 and not any(safe)
++
++
++@pytest.mark.parametrize('route',['action','check','feedback','accept','done','reject','close','escape'])
++def test_note_veto_precedes_action_check_feedback_and_result(qt_test_scope,library,safe,route):
++    d,service,identity=show(qt_test_scope);guide,lib=reading(d,library);lib._reader.close();lib.note.setPlainText('Generated management note')
++    finished=[];d.finished.connect(finished.append)
++    if route=='action':QTest.mouseClick(model_action(d,identity),Qt.LeftButton)
++    elif route=='check':QTest.mouseClick(d.runtime_check_button,Qt.LeftButton)
++    elif route=='feedback':QTest.mouseClick(d._feedback_button,Qt.LeftButton)
++    elif route=='done':d.done(QDialog.Accepted)
++    elif route=='escape':d.activateWindow();QTest.keyClick(d,Qt.Key_Escape)
++    else:getattr(d,route)()
++    assert d.isVisible() and lib._note_dirty() and not finished and d.requested_action==('','')
++    assert service.checks==0 and not any(safe)
++    finish_note(lib);assert not finished and service.checks==0 and d.requested_action==('','')
++    lib.close();guide.close();QTest.mouseClick(d.close_button,Qt.LeftButton);assert finished==[QDialog.Rejected]
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++@pytest.mark.parametrize('failure',[False,True])
++def test_delayed_fake_check_waits_for_physical_return_and_retains_reading(qt_test_scope,library,monkeypatch,safe,theme,failure):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False);d,service,identity=show(qt_test_scope)
++    entered,release=Event(),Event();original=service.check_wd_runtime_import
++    def held():
++        entered.set();assert release.wait(10)
++        if failure:raise OSError('Generated native-load check refusal')
++        return original()
++    monkeypatch.setattr(service,'check_wd_runtime_import',held)
++    QTest.mouseClick(d.runtime_check_button,Qt.LeftButton);wait_for(entered.is_set)
++    try:
++        QTest.qWait(1100);task=d.runtime_check_task
++        assert task is not None and d._check_activity.active and 'Elapsed 1' in d._check_phase.text()
++        assert not d.table.isEnabled() and not d.close() and d.requested_action==('','')
++        d._choose('install_runtime');d._request_feedback();assert not any(safe) and d.runtime_check_task is task
++        capture(d,theme+'-check-'+str(failure),'01_physical_check_wait')
++        guide,lib=reading(d,library);lib._reader.close();lib.note.setPlainText('Generated note during check')
++        # Signal delivery alone cannot release ownership before callable return.
++        task.signals.complete.emit(service.observation);QTest.qWait(20)
++        assert d.runtime_check_task is task and d.runtime_check is None and not task.is_finished()
++    finally:release.set()
++    wait_for(lambda:d.runtime_check_task is None)
++    assert d.isVisible() and lib._note_dirty() and d.requested_action==('','') and d.table.isEnabled()
++    assert ('did not finish' in d.runtime_check_status.text()) if failure else d.runtime_check is service.observation
++    capture(d,theme+'-check-'+str(failure),'02_returned_observation')
++    finished=[];d.finished.connect(finished.append);QTest.mouseClick(model_action(d,identity),Qt.LeftButton)
++    assert not finished and d.requested_action==('','')
++    finish_note(lib);lib.close();guide.close();QTest.mouseClick(model_action(d,identity),Qt.LeftButton)
++    assert finished==[QDialog.Accepted] and service.checks==(0 if failure else 1) and not any(safe)
++
++
++def test_task_creation_failure_and_pool_refusal_require_explicit_retry(qt_test_scope,monkeypatch,safe):
++    d,service,_=show(qt_test_scope);original=ui.AsyncCallTask
++    def fail(_):raise RuntimeError('Generated task construction refusal')
++    monkeypatch.setattr(ui,'AsyncCallTask',fail);QTest.mouseClick(d.runtime_check_button,Qt.LeftButton)
++    assert d.runtime_check_task is None and service.checks==0 and 'did not finish' in d.runtime_check_status.text()
++    monkeypatch.setattr(ui,'AsyncCallTask',original);pool=ui.QThreadPool
++    monkeypatch.setattr(ui,'QThreadPool',SimpleNamespace(globalInstance=lambda:SimpleNamespace(tryStart=lambda *a:False)))
++    QTest.mouseClick(d.runtime_check_button,Qt.LeftButton);assert d.runtime_check_task is None and service.checks==0
++    monkeypatch.setattr(ui,'QThreadPool',pool);QTest.mouseClick(d.runtime_check_button,Qt.LeftButton)
++    wait_for(lambda:d.runtime_check_task is None);assert service.checks==1 and d.runtime_check is service.observation
++    QTest.mouseClick(d.close_button,Qt.LeftButton);assert d.requested_action==('','') and not any(safe)
++
++
++def test_dispatch_exception_retains_custody_until_confirmed_physical_return(qt_test_scope,monkeypatch,safe):
++    d,service,_=show(qt_test_scope);entered,release=Event(),Event();original=service.check_wd_runtime_import;pool=QThreadPool.globalInstance()
++    def held():entered.set();assert release.wait(10);return original()
++    service.check_wd_runtime_import=held
++    def ambiguous(task):
++        assert pool.tryStart(task)
++        raise RuntimeError('Generated exception after accepted dispatch')
++    monkeypatch.setattr(ui,'QThreadPool',SimpleNamespace(globalInstance=lambda:SimpleNamespace(tryStart=ambiguous)))
++    QTest.mouseClick(d.runtime_check_button,Qt.LeftButton)
++    try:
++        wait_for(entered.is_set);assert 'could not be confirmed' in d.runtime_check_status.text()
++        assert d.runtime_check_task is not None and not d.close() and service.checks==0
++        d._choose('install_runtime');assert d.requested_action==('','')
++    finally:release.set()
++    wait_for(lambda:d.runtime_check_task is None);assert d.runtime_check is service.observation and service.checks==1
++    QTest.mouseClick(d.close_button,Qt.LeftButton);assert not any(safe)
++
++
++def test_failed_note_save_and_physical_search_refuse_choice_until_retry(qt_test_scope,library,monkeypatch,safe):
++    import qt_app.learning_help_search as helper
++    from core.learning_help_catalog import help_guide_topics
++    d,service,identity=show(qt_test_scope);guide,lib=reading(d,library);lib._reader.close();lib.note.setPlainText('Generated manager note')
++    original=library[0].save_note
++    monkeypatch.setattr(library[0],'save_note',lambda *a,**k:(_ for _ in ()).throw(ValueError('Generated note refusal')))
++    QTest.mouseClick(lib.save_note_button,Qt.LeftButton);wait_for(lambda:lib._task is None)
++    QTest.mouseClick(model_action(d,identity),Qt.LeftButton);assert lib._note_dirty() and d.requested_action==('','')
++    monkeypatch.setattr(library[0],'save_note',original);finish_note(lib);lib.close()
++    entered,release=Event(),Event();topics=help_guide_topics([('synthetic:manager','Generated manager','## Manager\n\nReview.','synthetic:G26A')])
++    def held(*a,**k):entered.set();assert release.wait(10);assert not k['should_continue']();raise InterruptedError('Generated search return')
++    monkeypatch.setattr(helper,'bundled_help_topics',lambda:topics);monkeypatch.setattr(helper,'search_help_guides',held)
++    QTest.mouseClick(next(b for b in guide.findChildren(QPushButton) if b.accessibleName()=='Search all local Help guides'),Qt.LeftButton);search=guide._learning_search_dialog
++    try:
++        QTest.keyClicks(search.query,'Manager');QTest.keyClick(search.query,Qt.Key_Return);wait_for(entered.is_set)
++        QTest.mouseClick(model_action(d,identity),Qt.LeftButton);assert d.requested_action==('','')
++        release.set();wait_for(lambda:not isValid(search) or not search.isVisible());assert d.requested_action==('','')
++        QTest.mouseClick(model_action(d,identity),Qt.LeftButton);assert d.result()==QDialog.Accepted and service.checks==0 and not any(safe)
++    finally:
++        release.set()
++        if isValid(search):wait_for(lambda:search._task is None)
++
++
++def test_stock_feedback_and_empty_acceptance_preserve_existing_authority(qt_test_scope,safe):
++    d,service,_=show(qt_test_scope);finished=[];d.finished.connect(finished.append)
++    d.accept();assert not finished and d.requested_action==('','')
++    QTest.mouseClick(d._feedback_button,Qt.LeftButton);assert len(safe[0])==len(safe[1])==1
++    assert safe[1][0]['origin'] is d and safe[1][0]['modal_workflow']=='Installed AI component management'
++    QTest.mouseClick(d.close_button,Qt.LeftButton);assert finished==[QDialog.Rejected] and service.checks==0 and not safe[2]
++
++
++@pytest.mark.parametrize('name',[
++    'test_capability_manager_lists_each_model_with_one_plain_language_action',
++    'test_focused_component_manager_selects_the_requested_model',
++    'test_installed_ai_tag_runtime_offers_visible_repair_without_losing_uninstall',
++    'test_ai_tag_runtime_check_reports_native_failure_beside_repair',
++    'test_description_manager_keeps_installed_runtime_removable_without_gpu',
++])
++def test_original_manager_cases_with_fabricated_service(qt_test_scope,monkeypatch,tmp_path,safe,name):
++    import test_dependency_removal as legacy
++    # Existing cases construct a real service whose constructor runs recovery.
++    # Reuse only these five bodies with an explicit fabricated constructor.
++    monkeypatch.setattr(legacy,'DependencyService',FakeService)
++    getattr(legacy,name)(monkeypatch,tmp_path)

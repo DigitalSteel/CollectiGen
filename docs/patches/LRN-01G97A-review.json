@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "journey_id": "training-run-review-orientation",
+  "level": "source_component",
+  "status": "partial",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/training_restore_dialog.py": "90729231174efb2d273b5bc8594d4ddd122a8e534a5129a1bacb541a794face1",
+    "tests/test_learning_training_restore_ui.py": "2424912f88da46065f33cc1cd2dd3b345f2d54ff3e434b38cf9f85cd7f11fbc1",
+    "tests/test_training_restore_dialog.py": "7cb14d6619df4351b073bb4ae368f709a97b9364b199d43ee4caa58c6ce29534"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g97a/captures/dark-training-restore/01_admission_unconfirmed.png": "ed8778bbd2930304af373fb44ce31061671c51e13f22e9ebe6f1b1a4cab84f55",
+    ".tmp/lrn-full/g97a/captures/dark-training-restore/02_return_held.png": "6af577f417365af6f31897ebdb606d1a4a81ea4ea1a6e64d26db745cf7351385",
+    ".tmp/lrn-full/g97a/captures/dark-training-restore/03_return_reviewed.png": "a88d391ea013ba505816b65155282125d8662e195ac25f2689ac1ac56f7e2e5b",
+    ".tmp/lrn-full/g97a/captures/light-training-restore/01_admission_unconfirmed.png": "054259675c19c546d75ca8b9263643b2d72c98962a7592b95e6d9f72895d717f",
+    ".tmp/lrn-full/g97a/captures/light-training-restore/02_return_held.png": "14267d17a5164109f7db85dfd6fe853f846eb74fd7361f32491aaeac5bc347e5",
+    ".tmp/lrn-full/g97a/captures/light-training-restore/03_return_reviewed.png": "3e71d4c479b3a0000b4bd098a43a0c15a1c889472448d594713bfb68e5dde895",
+    ".tmp/lrn-full/g97a/source-proof.json": "33445e9195a55e11b44f3c44f7243299433bc4df9faf237b6d3ae41a7ef7189a",
+    ".tmp/lrn-full/g97a/results.xml": "7661f033e258358e6869284c696196ac4cf88b416a1cf4fd0aa1bdb0d1b89672",
+    ".tmp/lrn-full/g97a/behavior-final.xml": "193c3d94708c3df79f39c9df9f093b30479ca275a4e87d4eb2e3e6c0b1df2cfb",
+    ".tmp/lrn-full/g97a/source-final.xml": "9164ad164f752c51176009914740298894123de7dd64d728d9a7d326d353d113"
+  },
+  "evaluation_method": "reviewer_heuristic",
+  "states": [
+    {
+      "name": "Selected Training restore startup uncertainty,held returned result and acknowledged readiness review in both themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g97a/captures/dark-training-restore/01_admission_unconfirmed.png": "ed8778bbd2930304af373fb44ce31061671c51e13f22e9ebe6f1b1a4cab84f55",
+        ".tmp/lrn-full/g97a/captures/dark-training-restore/02_return_held.png": "6af577f417365af6f31897ebdb606d1a4a81ea4ea1a6e64d26db745cf7351385",
+        ".tmp/lrn-full/g97a/captures/dark-training-restore/03_return_reviewed.png": "a88d391ea013ba505816b65155282125d8662e195ac25f2689ac1ac56f7e2e5b",
+        ".tmp/lrn-full/g97a/captures/light-training-restore/01_admission_unconfirmed.png": "054259675c19c546d75ca8b9263643b2d72c98962a7592b95e6d9f72895d717f",
+        ".tmp/lrn-full/g97a/captures/light-training-restore/02_return_held.png": "14267d17a5164109f7db85dfd6fe853f846eb74fd7361f32491aaeac5bc347e5",
+        ".tmp/lrn-full/g97a/captures/light-training-restore/03_return_reviewed.png": "3e71d4c479b3a0000b4bd098a43a0c15a1c889472448d594713bfb68e5dde895"
+      },
+      "captures_inspected": true,
+      "supported_scale": "850x420 within1080p,light/dark",
+      "answers": {
+        "purpose": "Open one explicitly selected retained Training review;recover an existing process separately from launching a new run.",
+        "terms": "A terminal label or tree_stopped truthy value is not typed matching stopped-process metadata. Exact guide remains B.",
+        "next_action": "Uncertain admission waits for the original observer;held known return offers Review Returned Result without operation replay.",
+        "consequences": "Close requests one safe cancellation and waits. Actual recovery/index outcomes remain distinct from a cancelled onward run intent.",
+        "progress": "Original progress binding substituted;unknown startup preserves its binding and observer. Actual phases/drain remain C.",
+        "completion": "50passing controlled cases prove bounded source custody,not real saved-state/native completion.",
+        "recovery": "Actual known return survives late complete/failed/cancelled/Close;untyped or changed-source result stays held. Source holds require Bexact-source recovery guidance.",
+        "primary_action": "Explicit Review Returned Result is primary only for a valid projection hold;Check Process Recovery remains disabled until acknowledgement.",
+        "action_placement": "Existing main review above fixed actions carries full blocker;footer short. Existing named Setup/settings/storage tasks preserved.",
+        "action_label_outcome": "Keep original guarded actions;Check Recovery names next action for missing native outcome.",
+        "action_reason": "Avoid losing an unresolved process or known retained review when a dialog result is delivered.",
+        "secondary_distinction": "No new actions or competing workflow;exact guide and ordinary/expert intent review remain B.",
+        "keyboard_scaling": "Close button,Escape,accept/reject/done/close checked with both reading markers;1100x850 both themes;native/AT/DPI unqualified.",
+        "visual_clutter": "Six850x420 light/dark frames inspected. Full startup/hold/recovery text visible,selectable workspace and fixed actions;no clipping/overlap. Exact guide and full ordinary hierarchy remain B.",
+        "scope": "Selected run ID,revision,plan fingerprint anddestination;native/index/package operations stubbed,notqualified."
+      },
+      "first_run_semantics": "Controlled component only;normal Training/history entry not exercised. Source-review heuristics,not an uncoached novice study.",
+      "verdict": "partial",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [],
+  "no_delayed_work_reason": "Actual worker/progress/source closure remains C;controlled tasks qualify ownership boundaries only,not timing or native responsiveness.",
+  "untested_states": [
+    "Bfull reading-before-intents,exact-source reopening,Help/F1/offline guide",
+    "Cactual worker/controller/source,process/journal/index/package/readback/recovery",
+    "Dnormal Training/history/Root/native/package/AT/DPI/novice/saved-state acceptance"
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g97a/execution.json": "b7f376cfd82872469e060ed7a15a6fd018b331b36d7759f6df99051f9443e8b2"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source/editorial heuristic reviewer",
+    "finding": "50distinct passing controlled cases and6inspected frames qualify bounded Aonly. Full Trainingrestore/LRN remains incomplete.",
+    "report_pins": {
+      "docs/LEARNING_TRAINING_RESTORE_PLAN.json": "9a62fec0abf98c17ad483b483df09b864d2583e41be18e00d137d6a14963683b"
+    },
+    "reviewed_pins_sha256": "ad65eae8744b67803d6e5680c63c054e016ba2da12ab0f366ca6b222e6a70a80"
+  },
+  "incidental_findings": [
+    {
+      "id": "G97-start-exception-terminal",
+      "severity": "High ownership",
+      "source": "Start exception previously fabricated _finish and released the only task observer.",
+      "disposition": "A retains original observer/start diagnostic until its original terminal;late postcompletion start error cannot resurrect it."
+    },
+    {
+      "id": "G97-close-discarded-return",
+      "severity": "High recovery/accounting",
+      "source": "_finish previously closed before retaining/projecting actual recovery result and saved-index flag.",
+      "disposition": "A records the actual return before terminal delivery;recovery facts project once even afterClose. Cancelled open does not emit an onward run request."
+    },
+    {
+      "id": "G97-source-retry-adoption",
+      "severity": "High source authority",
+      "source": "Initial projection retry could treat a source changed during reading/parent callback as a new resume context.",
+      "disposition": "A latches source hold;old result cannot handoff or replay. Ten affected source/handoff cases pass. Bmust explain and connect exact-source recovery;wholejourney partial."
+    },
+    {
+      "id": "G97-legacy-queue-contract",
+      "severity": "Test contract",
+      "source": "Original queued-start failure test inferred terminal admission from exception.",
+      "disposition": "Narrow assertion now expects original observer and explicitly simulates terminal before dismissal. Other original functions AST exact. Actual asynchronous worker/module not run;C gate remains."
+    }
+  ],
+  "retained_evidence": [
+    "Initial44cases passed. Added five negative cases;final47behavior cases pass. Source/handoff review found retry-source adoption gap;fixed with explicit source hold and ten affected cases pass. Union50distinct identities;initial6frames remain exact on their unchanged ordinary state branches.",
+    "Original queued-start exception assertion adapted;actual worker module remains unexecuted and outside this proof."
+  ],
+  "change_to_check_map": "G97Plan/A only:one retained TrainingRestoreDialog,read-only initial open plus explicit original recovery. Keep original Core operation bodies/arguments;actual return ledger precedes signal/projection,one original observer through start uncertainty,cancel once,allresult/read/finish/source guards. Execution context handoff remains separate user intent and suppressed onClose;known recovery result/saved-index flag preserved even late failed/cancelled/Close. Typed selectedrun/destination/source refusals;projection failure explicit review only,no operation retry. Single primary;focused controlled tasks/typed DTOs and light/dark held frames. History browser separate/unowned. Reuse Anima/G95 source patterns and canonical Core dataclasses;no new orchestration/service. No original worker,process/journal/index/package/resource operation,Root/Reader,probe/reset/C3A/fixtures/LocalOnly. Bfullintent/guide,Cactualsource/native andDnormal/package/AT/DPI/novice remain separate.",
+  "post_evaluation": {
+    "result": "G97Plan/A bounded source complete:50distinct passing controlled component cases/6inspected light-dark frames. FullLRN active;Bready,C/Dheld.",
+    "tests": "Only new selected-Training-restore module. Initial44cases;47finalbehavior cases afterfive negatives;tenaffected source/handoff cases aftersourcehold fix. Union50identities. Original asynchronousworker module unexecuted,notpassing. Narrow legacyqueueassertion aligned;allother functions ASTexact.",
+    "self_review": "Fullowned runtime/test/docs diff reviewed. Original _open and _recover methods ASTexact. Known return precedes terminal/projection. Cancellation once;unknownstart retains original observer. Close never creates onward intent. Projection retry does not callCore or duplicatehandoff. Invalidtype/run/destination/stop/savedflag/source staysheld.",
+    "docs": "Targeted documentation audit passed. Map has no new diagnostics versus680inherited. Formal partial source receipt same28inherited/incomplete errors;no new provenance/pin errors. Sixclear850x420light/dark frames;Bguide/exactsource reopening/actualC/Dnotaccepted.",
+    "boundaries": "No original worker/process/journal/index/package/model/resource operations,Root/Reader,probes,resets,C3Aor retained-fixture activity. Original unowned controller/history/sharedsources pinned andpreserved.",
+    "repository": "Local sourcecheckpoint only,not runnable milestonecompletion;no version/build/deployment/export/push/CI ornativequalification. Allunrelated dirtywork excluded.",
+    "next_action": "G97Breading-before-intents and exactsource-recovery/Help/F1/offlineguide. Do not repeat settledAchecks withoutchangedinputs. C/Dactualsource/native/normal/package/AT/DPI/novice remainsheld."
+  }
+}

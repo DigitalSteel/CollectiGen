@@ -1,0 +1,84 @@
+{
+  "item": "LRN-01G78A",
+  "status": "Bounded source complete;full journey acceptance incomplete",
+  "base": "8f59b0e79fdb0ae5247f27f87b94c25de07414e6",
+  "source_pins": {
+    "qt_app/image_data_editor.py": "fba1697cf2762c75d6f06787f5232fc2a54c34fb4098c2a39db54ef560caee95",
+    "qt_app/help_content.py": "0d7f5e9771dfc7d03d505560c4e56a1f0afb4567af1f4cf23e8a12f72a7c7991",
+    "qt_app/learning_help_search.py": "efab57e22f23b3c3dc3a21d917e7def93e13d29f0f6fdd0feccc3c6953c8c3b0",
+    "resources/learning/bundled_topics.json": "1abba2b51066691ca9225d2d5b3d2093b2a944a1a6b702e5df169add6a8359e2",
+    "tests/test_learning_bundled_topics.py": "bd2d9042042e1580ad5bee1da0bc44fcd60c45fc84d0b643fa4a19e45670e840",
+    "tests/test_learning_image_context_ui.py": "1e1f7dadc4ae5814b1c5bf9dd0e344804ab42c346261707c887df960b041a24c",
+    "docs/patches/LRN-01G78A-reviewed-identity.json": "1cf38f0656cd3ef8c41c8471b338e7d3e5bafde45091cec04d89c60e966e8112",
+    "core/image_contexts.py": "4c6b7287d1de1e7fddf2c4445802eb6cedb7a00c1f0f12428776df1582f786c2",
+    "qt_app/tag_relationship_editor.py": "f7ac5e1084f147628335320387633787b90bbae75e743fed7f5113b14dcd42c4",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "docs/patches/LRN-01G77A-reviewed-identity.json": "d029a8d66b00d898ee25b970d90282a4a91493f0724b67e722550548b54b666b"
+  },
+  "class_boundary": {
+    "prefix": "b69861d9a091620c9d55bfcdf4d900efbc4446304866f9187ce604bee131a7d0",
+    "suffix": "3d1d46ab66e8e5f9e336cb9ab9a3dc663283561736b1c282f7ec0e099321d19e",
+    "original_class": "a940cf2b2f51c8c617445521d1091be7418bd3f1d55a6fa229ccec3f7154fc5f"
+  },
+  "parent_ast_pin": "82d977888b03014e8f23fc41f050d3742b909bc97498e31db9677e54fd81543f",
+  "product_fit": "Help users scope confirmed facts to a secondary view without confusing scene placement,Character ownership or reusable Knowledge;reuse current partition/picker/editor authorities and preserve privacy/recovery boundaries.",
+  "checks": {
+    "distinct_passes": 303,
+    "new_cases": 93,
+    "existing_child_cases": 1,
+    "corpus_cases": 209,
+    "results": {
+      ".tmp/lrn-full/g78a/guards.xml": "06a5cae1ac46614726a48677ff9b8b4eb4e7ab9c6a4a0eef3dc5e0cfeaecbc9b",
+      ".tmp/lrn-full/g78a/visible.xml": "23bd8888e6cd5fab828aee0f688de08d07c74d7d7df39f67798ae52c6a751237",
+      ".tmp/lrn-full/g78a/corpus.xml": "9386fb657feafcd3bc2f04a3c154ffd265e233d4aadb252c385eccdd4b51ff02",
+      ".tmp/lrn-full/g78a/integration-fixed.xml": "9ed77b2592820f52a3a147643e2fc327c3d017a9e86649c87f1042fdec4391a2",
+      ".tmp/lrn-full/g78a/additional.xml": "f0cdf51457c12f9da46cee9497121ff17e9b80aae3e1cd7edd09b1c0e2cd51c5"
+    },
+    "reuse": "Unchanged G77A evidence not rerun. Initial207corpus passes reused;two failed integration checks fixed and passed,plus refreshed snapshot owner. Added8specific cases run alone. Final6content/guide checks refresh authority phrase/order;no duplicated counts.",
+    "failures_retained": [
+      ".tmp/lrn-full/g78a/corpus.xml",
+      ".tmp/lrn-full/g78a/integration-fixes.xml"
+    ],
+    "resolution": "First attempted helper stopped before edits on an overbroad phrase-count assertion;its subsequent test run still failed. Precise constant-scoped correction then passed6checks. No tests or failed artifacts weakened/overwritten.",
+    "proof": "Every byte outside ImageContextAssignmentDialog exact. Original _destination_changed,_owner_changed,assignment and parent method AST preserved. Canonical core/picker source unchanged."
+  },
+  "review": {
+    "current_captures": 34,
+    "geometry": "No issues",
+    "finding": "Complete Help/offline scroll,Find/Return,Main/new Tag/object/refusal and actual nested picker reviewed in both themes. Existing primary Set/Cancel and conditional advanced controls retained. Source reviewer heuristic only.",
+    "capture_reuse": "Latest22guide frames replace earlier22;12unchanged state/picker frames retained. Original and failed captures kept.",
+    "incidental_findings": [
+      {
+        "id": "LRN-01G78B",
+        "severity": "low",
+        "screen": "Choose Context Owner Tag default760px",
+        "evidence": [
+          ".tmp/lrn-full/g78a/captures-1/dark-context-picker/01_eligible_owner.png",
+          ".tmp/lrn-full/g78a/captures-1/light-context-picker/01_eligible_owner.png"
+        ],
+        "finding": "Default name column elides Synthetic window despite unused horizontal space. Existing row tooltip/accessibility retains full name and stable ID;not a selection corruption.",
+        "disposition": "Separate shared-picker owner followup;shared implementation excluded from G78A."
+      }
+    ]
+  },
+  "identity": {
+    "topics": 95,
+    "revision": "77",
+    "contexts": 88,
+    "prior": "94topic objects/87bindings retained exactly"
+  },
+  "limits": "Isolated metadata/synthetic original child and picker only;dirty surrounding editor and dependencies remain unqualified. No actual parent/editor/service/record/Knowledge/Metadata/TXT/image/reset/recovery/native/Root/Reader/deploy/export/push/CI/release operation. Full LRN remains open.",
+  "next": "G78B shared picker readability or next dependency-safe LRN role;no repeat without changed inputs.",
+  "verification": {
+    "documentation": "8owned documents passed;no broken links or duplicate paragraphs",
+    "navigation": "No added or removed normalized diagnostics versus G77A. Initial map process lacked safe.directory;retained failure,reran once with per-process Git config. No repository/global configuration mutation.",
+    "journey": "Full journey remains incomplete. Known untested parent/native/package/novice states retained;new unresolved shared-picker name-elision finding registered G78B. Validator correctly refuses full review acceptance rather than silently accepting it.",
+    "self_review": "Full exact class diff reviewed. Destination/owner renderers,assignment accessor,parent caller AST and all bytes outside class preserved;current prior draft precedes canonical reading. Picker launch/return and one result guarded;stale review retains safe Cancel. Eligible-record snapshots avoid scanning every unrelated Knowledge record on each draft change.",
+    "planner": "Coarse learning-library/shell-ui/smoke mapping reviewed. Exact new child,existing child eligibility and209affected corpus cases selected;no arbitrary whole dirty editor/shell/full/native/package runs.",
+    "source": "303distinct supported cases,93new;34current inspected frames. Prior207corpus cases reused and failed2resolved;current snapshot owner rechecked. Additional specific cases and guide refresh are deduplicated. Working dirty module/dependencies are test inputs,not clean-export qualification.",
+    "limits": "Whole LRN and full original-entry/saved-state/package/novice acceptance remain open. No actual data/reset/recovery/native/Root/Reader/C3A operation."
+  }
+}

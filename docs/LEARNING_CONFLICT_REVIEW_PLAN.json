@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G33",
+  "phase": "Plan complete;G33A ready",
+  "base": "7d2b6b641be0e0da0cb6ebb465201cb4c1e24da2",
+  "source_pins": {
+    "qt_app/conflict_review_dialog.py": "ec6c47412c330748928ff9a33524ab50430c8bc7fc35f70949dd7f0e2d380f99",
+    "qt_app/review_page.py": "069dc98bde48f33f9c466ea20549d4c7c82b20a345315aa284ee00ababc71a0d",
+    "core/conflict_review.py": "74ff8ed363ab84b666a8463c115e87464c016daebc1f106363b4c90686ae94ed",
+    "core/conflict_rules.py": "a41f470dbe9119d7d535194eab66f485b10411a53a2b726da40e1fe5d3de8893",
+    "tests/test_conflict_review_ui.py": "81d04a1e4ee06dc48e5bc04a29056aabb457f792fcadce2f4031f8d7414c7289",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_help_search.py": "43e6524115f6f935c554fbe51abae6039f60d742fa56d234c48afb03169a5eb6",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/help_content.py": "b2ee692f75f25c7591d5673014017e9179fad131d42cb270cee53306ad63ca8a",
+    "resources/learning/bundled_topics.json": "f78bac461e0cc4feb2e8e82f947f7ac62635d99fb1ba1ba32e5196b8fc21ddd9",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611"
+  },
+  "reference_only": [
+    "core/conflict_rules.py"
+  ],
+  "owned_parent_hunk": "ReviewCenterPage.has_active_background_work conflict-dialog aggregation only",
+  "counts": {
+    "identities": 193,
+    "infrastructure": 9,
+    "source_joins": 31,
+    "legacy": 2,
+    "holds": 2,
+    "reviewed_open": 1,
+    "initial_review": 148
+  },
+  "next": "Implement G33A at generated source boundary;acceptance stays partial until required review/native/package/human criteria pass",
+  "no_application_execution": true,
+  "document_pin": {
+    "docs/LEARNING_CONFLICT_REVIEW_PLAN.md": "0549c98c0f5c781bf21d284f3df657c12e922ed81d91d72e3087734e425d5c09"
+  }
+}

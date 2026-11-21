@@ -1,0 +1,84 @@
+{
+  "id": "QA-03F",
+  "status": "Complete private test-bootstrap guard correction",
+  "classification": "Test-only maintainer change; no product runtime, profile implementation, application or release change",
+  "frozen_plan": "D:\\CollectiGen-Dev\\.tmp\\qa-03f-20261114\\FROZEN_PLAN.json",
+  "cause": "Global namespace assertion included exact core.profile_paths loaded by canonical conftest/test_profile_isolation before diagnostic collection.",
+  "implementation": "Original strict assert_diagnostic_import_boundary and PURE_CORE_MODULES remain strict. Dedicated pytest wrapper attributes only exact core.profile_paths when all three canonical source module paths and original function bindings agree. No generic exemption API, module deletion, profile callback execution or broad core allowance.",
+  "sources": {
+    "tests/test_diagnostic_import_policy.py": {
+      "sha256": "65a338f0a21d327b0a054589b82c269dce97a9b8e60789903c3e8fe5359d0526",
+      "bytes": 3353
+    },
+    "tests/test_diagnostic_import_bootstrap.py": {
+      "sha256": "5bb7b09602f99776837ff5814d1dd641356c2dc995d10498a1949ff656a85de7",
+      "bytes": 3546
+    }
+  },
+  "caller_deltas": [
+    {
+      "path": "tests/test_diagnostic_lifecycle_binding.py",
+      "before_sha256": "725a309b922fe1439d055862092424c711bc1ec073464b63c625c717dedef54f",
+      "after_sha256": "de155ae63f9434ca05acafcd4cb8a734e285eed007343fbc4114b2f03ced00e8",
+      "replacement_occurrences": 2,
+      "all_other_bytes_unchanged": true
+    },
+    {
+      "path": "tests/test_diagnostic_bridge_signal.py",
+      "before_sha256": "6d18f42ea3c64fbf0bf8d968729b4fa22205410d0a4d433a14c0b5273c4811cc",
+      "after_sha256": "0d0f8300aa07685388cf2df90db25a37a68cc622bb367b99e6f01cbfe4a06087",
+      "replacement_occurrences": 2,
+      "all_other_bytes_unchanged": true
+    },
+    {
+      "path": "tests/test_diagnostic_patched_lifecycle.py",
+      "before_sha256": "6d32376aaaadd250b20732b2a0f0abf21f34cbe50e4e283d0e263ec5789faf78",
+      "after_sha256": "da491fadf949ef211a74a36ff7fd5485a9ee25c5bf5e6f2b0df91ef865fe17b8",
+      "replacement_occurrences": 2,
+      "all_other_bytes_unchanged": true
+    }
+  ],
+  "finite_caller_patch": {
+    "path": "docs/patches/QA-03F-diagnostic-bootstrap-callers.patch",
+    "sha256": "07e55cb13c5c46beb9176017bd9be5c54b75dbe0d2eadabb5416e2896ab55397",
+    "whole_preexisting_untracked_files_committed": false,
+    "reverse_check_passed": true,
+    "format": "Zero-context unified diff; apply with --unidiff-zero and exact preimage pins"
+  },
+  "final_validation": {
+    "passed": 40,
+    "failed": 0,
+    "report": "D:\\CollectiGen-Dev\\.tmp\\qa-03f-20261114\\FINAL.xml",
+    "scope": "Original policy negatives, new exact-bootstrap/provenance/foreign namespace negatives and only three affected original import assertions",
+    "previous45_behavioral_cases_repeated": false,
+    "profile_and_runtime_pins_unchanged": {
+      "conftest.py": "7f50b385297e84f7c75189fa14f9cff87d1a0f7fa17c244e8a7b48c81cfb8b55",
+      "tools/test_profile_isolation.py": "e0449cbd578d19c1aeaea628b6d6af6a447386bb894bca21bc464f40d36942f8",
+      "core/profile_paths.py": "6bebb1a54c9376c049898ac8a1537f29b498a80d8d6865c8fb73a15ae96c1375",
+      "suite_core/diagnostic_admission_relay.py": "ab73362d48cfac64b73ec02899f25a429ab04ce04c04f141b7cb619ef3aca8d9",
+      "suite_core/manager/async_lifecycle_bridge.py": "1fae0bd8419cf8fa6735b7546dfb361cf3e89b085081e753f009b8be6b5246c4",
+      "suite_core/diagnostic_lifecycle_binding.py": "b74470fe25a79876c0e07634282c0bbf854b0b6928cd3d90f990e217ad2cc07d"
+    }
+  },
+  "retained_failed_evidence": [
+    ".tmp/suite-08c2-20261114/FINAL.xml: original45pass/1 bootstrap failure",
+    ".tmp/suite-08c2-20261114/BASELINE_IMPORT_FAILURE.xml: reproduced without new relay/test",
+    ".tmp/suite-08c2-20261114/ISOLATED_IMPORT_RESULT.json: actual relay passed unchanged strict product policy"
+  ],
+  "scope_limits": [
+    "Pytest namespace attribution is not call-site import tracing or proof against cached re-import after bootstrap. Default product policy still rejects core.profile_paths and the retained fresh-interpreter relay check has its own explicit scope.",
+    "No original diagnostic lifecycle behavior cases rerun or retotalled; unchanged runtime pins and existing45 passes retained.",
+    "Source cohort includes pre-existing private/untracked fixtures. This is not a clean public export, production composition or packaged/native qualification."
+  ],
+  "product_fit": "Make diagnostic test feedback useful while preserving test-directory isolation and strict product dependency exclusions.",
+  "delivery_route": "Private maintainer-only; no binary/version/module ID/public push/CI or installed update. Future product delivery remains with actual owning host.",
+  "next": "Resume SUITE-08C original-worker component composition: drain/retire on original owner, with late-after-exit admission explicitly incomplete; do not activate Help recording or run app/Reader/C3A trials.",
+  "navigation_validation": {
+    "global_errors": 664,
+    "introduced_errors": [],
+    "removed_errors": [],
+    "whole_shared_map_passed": false,
+    "scope": "New test helper/function and test-file targets only; unchanged shared-map baseline is not claimed passing"
+  },
+  "initial_patch_whitespace_failure": "Full-context patch blank lines carried the unified context marker; final zero-context finite patch avoids trailing whitespace. Original full-context evidence retained in task scratch."
+}

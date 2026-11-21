@@ -1,0 +1,11 @@
+--- a/suite_core/manager/window.py
++++ b/suite_core/manager/window.py
+@@ -554 +554 @@
+-            self.krea_training_review_button.setVisible(not view.synthetic and (krea_registry_path is not None or dataset_verifier is not None))
++            self.krea_training_review_button.setVisible(not view.synthetic)
+@@ -596 +596 @@
+-            training_panel.setVisible(not view.synthetic and (krea_registry_path is not None or dataset_verifier is not None))
++            training_panel.setVisible(not view.synthetic)
+@@ -1414 +1414 @@
+-                or (registry_path is None and dataset_verifier is None) or self._krea_review_dialog is not None):
++                or self._krea_review_dialog is not None):

@@ -1,0 +1,25 @@
+--- a/suite_core/manager/window.py
++++ b/suite_core/manager/window.py
+@@ -550,0 +551 @@
++            self._training_package_picker_open = False
+@@ -1397,0 +1399,2 @@
++        _TRAINING_PICKER_CLOSE_NOTICE = "Close held. Finish or close the training package chooser, then close Manager again."
++
+@@ -1400 +1403,2 @@
+-            if self.view.synthetic or self.close_policy.pending or (registry_path is None and dataset_verifier is None) or self._krea_review_dialog is not None:
++            if (self.view.synthetic or self.close_policy.pending or self._training_package_picker_open
++                or (registry_path is None and dataset_verifier is None) or self._krea_review_dialog is not None):
+@@ -1404 +1408,7 @@
+-            destination = QFileDialog.getExistingDirectory(self, "Select the training package")
++            self._training_package_picker_open = True
++            try:
++                destination = QFileDialog.getExistingDirectory(self, "Select the training package")
++            finally:
++                self._training_package_picker_open = False
++                if self.statusBar().currentMessage() == self._TRAINING_PICKER_CLOSE_NOTICE:
++                    self.statusBar().clearMessage()
+@@ -1975,0 +1986,4 @@
++            if self._training_package_picker_open:
++                self.statusBar().showMessage(self._TRAINING_PICKER_CLOSE_NOTICE)
++                event.ignore()
++                return

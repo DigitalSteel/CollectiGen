@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "journey_id": "automation-value-review-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/reusable_value_migration_dialog.py": "ccef0919400bc5b33ed54f2e354d153833a154357472163e715893547aea3d95",
+    "qt_app/help_content.py": "ada2954443ef3efcaa231283035b5001394e92d23be9ea5aa026091ed5dd0508",
+    "qt_app/learning_help_search.py": "e4031f802630e9569a8f54e4c42951426bf5aebfb128a80bc0bf6cc7591e8e7e",
+    "resources/learning/bundled_topics.json": "b015a13edaabd3d74f0818338fc4af08c196fdebd8542da5a52f32149abdc505",
+    "tests/test_learning_category_base_discovery_ui.py": "5c2d055af07855c29a1aee3a2ca2492e5551526a7c3b922a1e176de01cff7297",
+    "tests/test_learning_character_tag_links_ui.py": "dbb52a9d1e2cee3123bdc569231ac96d03ff550d81cc6ef53fc7c13a6eef144f",
+    "tests/test_learning_collections_ui.py": "fb9db9f00202626257c9b9e8b88aea86e26e891f364be7d0df4face5df06c0b2",
+    "tests/test_learning_command_search_ui.py": "fd29bc873d11069047de52eb533d15c9a616b63f6141fc54f1e3906b643e2f1c",
+    "tests/test_learning_component_management_ui.py": "b4d714df1ff334898c7016b037c89bc48220b0570a12eee19dbc9b09c827a8c0",
+    "tests/test_learning_conflict_authoring_ui.py": "271cac2e852368469bdc87d52c8ceb8daf94e630bcb52edfd88767761867a7c9",
+    "tests/test_learning_conflict_review_ui.py": "dd969d8350dc25c9c6ae604b8c45a7cd168943818788910d44a1b0e190b3b5a4",
+    "tests/test_learning_default_overrides_ui.py": "2264fe3a6ea214b433e5972ba0b108d1dffa3bbcb49beca8758062069125347e",
+    "tests/test_learning_distinct_history_ui.py": "c10d6be35531fe16e2343d419aa32bda7aa62a70272905be3ca2a2801a1ac7a9",
+    "tests/test_learning_duplicate_review_ui.py": "64a36cdf5812f8638e1598ed428ddabd2279d0bf6fc82c123ceaa89d54c218a1",
+    "tests/test_learning_external_evidence_import_ui.py": "81587e91cc6eb6d9cb4b9dfa40007196f75ae9f18a3d38983bb18d1168503cb0",
+    "tests/test_learning_feedback_archive_ui.py": "1ffcccb1605f0a362c2403fef9eeb816d31032e3d014d8575e61e78298cc8595",
+    "tests/test_learning_feedback_report_ui.py": "e83bca66429693f6c47aebb735822b956c9b70c6029bfddae08ddd56bd1ccb1e",
+    "tests/test_learning_folder_locations_ui.py": "3acc5d356c9225a06a59824ea78f2c59b69dd1028a9f764427b8a89bb33d469b",
+    "tests/test_learning_gallery_options_ui.py": "94564833f9c225dce63718415b6dac17383491f65ad58d02cbc3a25f04004b6d",
+    "tests/test_learning_generation_alternatives_ui.py": "713ad3f7c52e29f840a7721f4dace5d016015015809d2130740d921bd3f03f3b",
+    "tests/test_learning_image_finishing_ui.py": "10661a9f52f9409e5e7662cc4f23421302f4d301bfc59add6599fa13f2b9daf2",
+    "tests/test_learning_image_request_ui.py": "59df6c2f9ffd1de654f8feb265137b8f82ae3a7a1db4ab7dac230d81c4ec968e",
+    "tests/test_learning_image_tag_maintenance_ui.py": "c414242d83d445e629ab2f010cfcabc72c51eb9287f7bd9bf7ac4f84de23ac9d",
+    "tests/test_learning_preflight_ui.py": "da8ae952b741ae436d652e9cbfd8e3360b3fbd426c80330544f4b5270addaf37",
+    "tests/test_learning_projection_batch_ui.py": "4fc532aebd5e25a1dbb4b4b7f4d9c640fbaf835d215b61f876d4b07f5871e00f",
+    "tests/test_learning_projection_repair_ui.py": "2e4f8946beb6f84e5d4473f448d827063e51d6e388a0fc7bc4aa981610223a73",
+    "tests/test_learning_related_topic_repair_ui.py": "4e3f169e65bbd33486c385991719a666ce44cee217ab76df62e660bdfbcb3b2b",
+    "tests/test_learning_related_updates_ui.py": "254411495a7e22236cc94bda2dd4763661a8e7e15f59402986b6120931fe1108",
+    "tests/test_learning_remembered_exceptions_ui.py": "f66273b9153b0c641989aadb3fcdf1689ae679d974f84b0e2988b9600045394e",
+    "tests/test_learning_remix_mask_ui.py": "1364821067147c8e636582323278389b24bdda89c27484b4b4068a3118763678",
+    "tests/test_learning_saved_text_copy_ui.py": "4916a7ebe37d8825090f56a0daa88db4048beb87c3e58df5b70bfa4f081bbc42",
+    "tests/test_learning_setup_export_review_ui.py": "5e08a2d6587821a78f2d998a885e34684de136ad18a3f52fa69a23dc3876d143",
+    "tests/test_learning_setup_review_ui.py": "5e899318479ec633f88c2a69a975fd349aa8ddf34396568398dd5552e79c2119",
+    "tests/test_learning_source_example_ui.py": "0951697c023792b004510b88904ce9565fc3ae77b6e32bd4791c4c0b11f4c418",
+    "tests/test_learning_training_profile_manager_ui.py": "750f55cc38c3cb33d4b613d5dcd79bde7b4244e044d20a308e8af2db34a52ff3",
+    "tests/test_learning_training_review_batch_ui.py": "b0a8f977231acf247d116c9040d73c647fdbcfdd575228a6cefac364fc5c2ac4",
+    "tests/test_learning_training_txt_profile_ui.py": "86ac986db7227682182647dbc5283d24bad52f724698b2d2c6fc26fa002f91c4",
+    "tests/test_learning_wd_setup_choice_ui.py": "8a0346d05ea6787fdc35de6f399215cae0f369e9f88c595ea04c537f7b214e05",
+    "core/reusable_value_authority.py": "73cfa084701380d66e0de71932c6aea5dd5f1f90e6fdc82aa94e270b56eaa23d",
+    "tests/test_reusable_value_authority.py": "33051796ee0ec934ef57b978c6cceb73115947c4561aa5f0a3a9ad4d22ed9db4",
+    "tests/test_rules_reusable_values_journey_ui.py": "435a527e7f66b470f2421176a9960af1d630734c27d7150b3d7b13bd4ade4951",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/automation_page.py": "74b81b462898a44881cafeca4fe5d52f5e709ff87c07bc96a050b38018633cea",
+    "tests/test_learning_legacy_value_review_batch_ui.py": "f6b992932331d1c0ffd4a0e12f8aacffb897c70da28115394a91f1f433e362d1",
+    ".tmp/lrn-full/g59a/capture.py": "cb50be939a2a2c1bc0ccf5a10597a230d90a9dbe6685b68d952f805d173dc22f"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "legacy-review-authority-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-authority/01_default.png": "614d4c188861d576d6c1318f6d62857e1ab0b75773e39eb71a58fa8dd92e4161",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-authority/02_edited.png": "3981d81703050f8ccc0a9c0cc88f9ea3db79d6b2adc680bafa80e40b3a6c1476",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-authority/01_default.png": "4b7b5e6f796b05b4fe6a05be9e42d212ca709a941d3477fe3a899894c0028b72",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-authority/02_edited.png": "72c9c8733cc7b7667e37fb8954ea3ca312dd26adfdee902d2d4c1b85dddf7489"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Review lexical authority,stable Tag meaning or companion binding compatibility before returning a result to Automation.",
+        "terms": "Every value,rationale20characters and full consumer acknowledgement;retirement absent for a used list.",
+        "next_action": "Read the current review title,complete its required review,settle reading,then deliberately retry its named action.",
+        "consequences": "Reviewed modal result only;no actual retirement,binding write,migration,backup/undo or change to Tags/rules/Image Knowledge.",
+        "progress": "Current readiness is explicit;one compatibility representative shows Help scope,Elapsed1s and unknown-total activity with cancellation.",
+        "completion": "Accepted only on explicit settled retry;immutable family/preview and independent parent draft unchanged. Original parent result unqualified.",
+        "recovery": "Unsaved/failed notes or active reading hold result;settle and explicitly retry. No automatic replay or actual undo.",
+        "primary_action": "Apply Reviewed Authority Decision",
+        "action_placement": "Help beside intro;existing review tables,reason fields and bottom action rail retained.",
+        "action_label_outcome": "Action returns a reviewed choice/acknowledgement to the unchanged parent,which owns any later fresh validation and transaction.",
+        "action_reason": "Every required value/reason/acknowledgement or stable-identity/parity hold retains its existing gate.",
+        "secondary_distinction": "Help/Library/Save Note are reading authorities;they do not save authority decisions or companion bindings.",
+        "keyboard_scaling": "F1,keyboard choice,Find,scroll,Return at Windows1920x1080logical/DPR2/SegoeUI10,both themes;general accessibility/novice acceptance open.",
+        "visual_clutter": "Three small secondary Help rows fit unchanged layouts;long technical guide and small reader viewport remain editorial/usability work."
+      },
+      "first_run_semantics": "Named real review widgets with isolated synthetic immutable inputs and forbidden audit/migration services. Modal component evidence,not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual parent/native/package/novice and cohort editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "legacy-review-semantic-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-semantic/01_default.png": "499a678880b7cf61b3de1d8164505660d0809a41702fe34012b9d99a7f2e05d8",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-semantic/02_edited.png": "54415e9cdc77c8f1872aa3eda1ade815fd67a9b729469f9639d2e8e78daeff42",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-semantic/01_default.png": "89761ee7ca64eef43efe9fe7678ad472e7da59e6ff5379ca562a94ddd956167c",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-semantic/02_edited.png": "77ac47d1a0e9ad0707c8eb0fb15496e046e2d0b22528318f812f9ab440109a9f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Review lexical authority,stable Tag meaning or companion binding compatibility before returning a result to Automation.",
+        "terms": "Eligible stable meanings require checks;held unresolved rows remain disabled.",
+        "next_action": "Read the current review title,complete its required review,settle reading,then deliberately retry its named action.",
+        "consequences": "Reviewed modal result only;no actual retirement,binding write,migration,backup/undo or change to Tags/rules/Image Knowledge.",
+        "progress": "Current readiness is explicit;one compatibility representative shows Help scope,Elapsed1s and unknown-total activity with cancellation.",
+        "completion": "Accepted only on explicit settled retry;immutable family/preview and independent parent draft unchanged. Original parent result unqualified.",
+        "recovery": "Unsaved/failed notes or active reading hold result;settle and explicitly retry. No automatic replay or actual undo.",
+        "primary_action": "Build Reviewed Compatibility Preview",
+        "action_placement": "Help beside intro;existing review tables,reason fields and bottom action rail retained.",
+        "action_label_outcome": "Action returns a reviewed choice/acknowledgement to the unchanged parent,which owns any later fresh validation and transaction.",
+        "action_reason": "Every required value/reason/acknowledgement or stable-identity/parity hold retains its existing gate.",
+        "secondary_distinction": "Help/Library/Save Note are reading authorities;they do not save authority decisions or companion bindings.",
+        "keyboard_scaling": "F1,keyboard choice,Find,scroll,Return at Windows1920x1080logical/DPR2/SegoeUI10,both themes;general accessibility/novice acceptance open.",
+        "visual_clutter": "Three small secondary Help rows fit unchanged layouts;long technical guide and small reader viewport remain editorial/usability work."
+      },
+      "first_run_semantics": "Named real review widgets with isolated synthetic immutable inputs and forbidden audit/migration services. Modal component evidence,not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual parent/native/package/novice and cohort editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "legacy-review-compatibility-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-compatibility/01_default.png": "9b5f793eb49cd2e0d9e9b173268247299f61339e000000c2ef09c174acd76dc0",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-compatibility/02_edited.png": "9b5f793eb49cd2e0d9e9b173268247299f61339e000000c2ef09c174acd76dc0",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-compatibility/01_default.png": "a56d65177e531fbb99786e0b2d0bd1dba16a06a77c97bef1928dc7ddfe5dc004",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-compatibility/02_edited.png": "a56d65177e531fbb99786e0b2d0bd1dba16a06a77c97bef1928dc7ddfe5dc004"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Review lexical authority,stable Tag meaning or companion binding compatibility before returning a result to Automation.",
+        "terms": "Companion bindings,identity basis,consumer examples,parity,holds and fingerprint;parent transaction separate.",
+        "next_action": "Read the current review title,complete its required review,settle reading,then deliberately retry its named action.",
+        "consequences": "Reviewed modal result only;no actual retirement,binding write,migration,backup/undo or change to Tags/rules/Image Knowledge.",
+        "progress": "Current readiness is explicit;one compatibility representative shows Help scope,Elapsed1s and unknown-total activity with cancellation.",
+        "completion": "Accepted only on explicit settled retry;immutable family/preview and independent parent draft unchanged. Original parent result unqualified.",
+        "recovery": "Unsaved/failed notes or active reading hold result;settle and explicitly retry. No automatic replay or actual undo.",
+        "primary_action": "Apply Stable Bindings",
+        "action_placement": "Help beside intro;existing review tables,reason fields and bottom action rail retained.",
+        "action_label_outcome": "Action returns a reviewed choice/acknowledgement to the unchanged parent,which owns any later fresh validation and transaction.",
+        "action_reason": "Every required value/reason/acknowledgement or stable-identity/parity hold retains its existing gate.",
+        "secondary_distinction": "Help/Library/Save Note are reading authorities;they do not save authority decisions or companion bindings.",
+        "keyboard_scaling": "F1,keyboard choice,Find,scroll,Return at Windows1920x1080logical/DPR2/SegoeUI10,both themes;general accessibility/novice acceptance open.",
+        "visual_clutter": "Three small secondary Help rows fit unchanged layouts;long technical guide and small reader viewport remain editorial/usability work."
+      },
+      "first_run_semantics": "Named real review widgets with isolated synthetic immutable inputs and forbidden audit/migration services. Modal component evidence,not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual parent/native/package/novice and cohort editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "shared-guide-both-themes",
+      "capture_pins": {
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-guide/01_help_00.png": "efeb6ccccf13c3f2846ebe979631c0e07b229bd3a24ce453b39e5b2d3c953ed0",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-guide/01_help_01.png": "0548f02c8491281cc8387b5223cc815d8a05386538ad75237e23977af8a6007f",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-guide/01_help_02.png": "14d8bcbc6465335584f4af344b9e3967b5c8eaa8db36df0a55fde1309089a633",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-guide/01_help_03.png": "760149cb2e10db34993ca5219459d44c1dc9702474df5bae0ffc973e990cc88d",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-guide/01_help_04.png": "905fb2542cfdfc618f9dd0cc0cd447dcc77f20fa8246e311c54e90b5fbde35b6",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-guide/02_reader_00.png": "8095ad49fbbf452e803e28631e88157165e5a48298009aa2a1bd214d29bddf7d",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-guide/02_reader_01.png": "c06bb9ba07196c5108d6ac6eba6ffcf28941bba87a2d67f9d62e15c756435f42",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-guide/02_reader_02.png": "73764ba4218291bb544eeb7c34305c3e182e6ac0d652a14663cf12a5215e3203",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-guide/02_reader_03.png": "327c7c25c13c76598e450b82aa9a610f75e9b7c686b8f162338e701af1bb80a1",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-guide/02_reader_04.png": "8cfe27e746819ff63ab8b4f580ec200c510cf36bb89be9280a85a20f841343d6",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-guide/02_reader_05.png": "d7f652a4a8bcb05e74a745b4a8979bb8f2a224a59ae13bcaa38bc91017b3ea64",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-guide/02_reader_06.png": "a9eca9721f44123d315a6aecd68b4d8563eb9450dda6c7307e7eaf94ce45af47",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-guide/02_reader_07.png": "6f120930ac0316ce995c770c09ec9f63d6d80904d5cf72620e004104ad411383",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-guide/02_reader_08.png": "cf36b50f897bef3689814fe3593faed6a9e410bdd15bac88a0b9f77091bad2ed",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-guide/02_reader_09.png": "a14c244631322c571845d8cb9bdf11e6a815d373a39b6a1061f9c8315202bba6",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-guide/01_help_00.png": "39d65798a4a7708133e95b3fcb63e0dc61c1032fbf11c35425d4cd0e09114d5f",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-guide/01_help_01.png": "45f0664e5090383bc96e45c7e2cb6e184217846aa75d7dcacac0edbfc6656b78",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-guide/01_help_02.png": "e1a4f402d5331a4b57f16e368e03ecc1c2b66326418614656a9cf897652d2782",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-guide/01_help_03.png": "b064c3fd3c8c39a8f977dedeca6a51743d050607152e8a3f2999da93b1e5002f",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-guide/01_help_04.png": "4dbba08ed969ccdbae69350057f53db18f6e8e3ea766a17e7faafd90b88a62b6",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-guide/02_reader_00.png": "7fa35ee23c5b0f27ed888d807c5d632c114c73a40e4d7bc418c4862b3e45dcf2",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-guide/02_reader_01.png": "09b5a989767a30abea54a1d5d3551a0740ce800633abe3cc345b5a1f33e9ddee",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-guide/02_reader_02.png": "0fbc33ecf6d04fec75e16298325044b06b3ac35ecbb08b28458f7c8fd850d03b",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-guide/02_reader_03.png": "f0934a5ca6914a1f4e6e741d93ecd550e096f63b390f1a60ab6262e955fecf1e",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-guide/02_reader_04.png": "fbb070bf75d4c1f59af54f7d97ebea09775d0f48deb30b3bcb706a609d3ce37d",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-guide/02_reader_05.png": "da1880f77ed306ca0125e3aebd601a6f12d798c3bda31eef1aa474c0816c82f8",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-guide/02_reader_06.png": "0efd83e62ce0c63756ca2fe76848a5a8e4147df8afe34ea688572629d05a4c9a",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-guide/02_reader_07.png": "b10d612f07595d6508b65307fd192fd6e6c3890d9d6e91b46c32ad80984c40ab",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-guide/02_reader_08.png": "69ac2f7244e20e3b4ee289331a7d4810852ef59ebb7ffd8bf81d507a5dc6c487",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-guide/02_reader_09.png": "0adb2b71fd65e2fd14b8ac2f93e7836c3457cc6f98234e9ad1192e2b8cd80dec"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Review lexical authority,stable Tag meaning or companion binding compatibility before returning a result to Automation.",
+        "terms": "Exact legacy strings,stable identity,consumer review and unchanged projection are separate from Image Knowledge.",
+        "next_action": "Read the current review title,complete its required review,settle reading,then deliberately retry its named action.",
+        "consequences": "Reviewed modal result only;no actual retirement,binding write,migration,backup/undo or change to Tags/rules/Image Knowledge.",
+        "progress": "Current readiness is explicit;one compatibility representative shows Help scope,Elapsed1s and unknown-total activity with cancellation.",
+        "completion": "Full guide/reader/Find/Return preserve exact owner state in both themes.",
+        "recovery": "Unsaved/failed notes or active reading hold result;settle and explicitly retry. No automatic replay or actual undo.",
+        "primary_action": "Close or Return to Library ends reading without changing the review.",
+        "action_placement": "Topic/Find above guide;Library/Search/Close footer;reader related-topic/Return footer.",
+        "action_label_outcome": "Action returns a reviewed choice/acknowledgement to the unchanged parent,which owns any later fresh validation and transaction.",
+        "action_reason": "Every required value/reason/acknowledgement or stable-identity/parity hold retains its existing gate.",
+        "secondary_distinction": "Help/Library/Save Note are reading authorities;they do not save authority decisions or companion bindings.",
+        "keyboard_scaling": "F1,keyboard choice,Find,scroll,Return at Windows1920x1080logical/DPR2/SegoeUI10,both themes;general accessibility/novice acceptance open.",
+        "visual_clutter": "Three small secondary Help rows fit unchanged layouts;long technical guide and small reader viewport remain editorial/usability work."
+      },
+      "first_run_semantics": "Named real review widgets with isolated synthetic immutable inputs and forbidden audit/migration services. Modal component evidence,not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual parent/native/package/novice and cohort editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "compatibility-failed-note",
+      "capture_pins": {
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-note/01_failed_note_holds_result.png": "f1b0275bcccd2c1567f70b6baae0a6dabacc0234de5e5893202d2bc061aa7f18",
+        ".tmp/lrn-full/g59a/visual01/captures/dark-legacy-review-note/02_explicit_retry_ready.png": "9182fa2b89a0dd63fd40a412c593e8fe3f01cab058dd369532e62db30598abd9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Review lexical authority,stable Tag meaning or companion binding compatibility before returning a result to Automation.",
+        "terms": "Exact legacy strings,stable identity,consumer review and unchanged projection are separate from Image Knowledge.",
+        "next_action": "Read the current review title,complete its required review,settle reading,then deliberately retry its named action.",
+        "consequences": "Reviewed modal result only;no actual retirement,binding write,migration,backup/undo or change to Tags/rules/Image Knowledge.",
+        "progress": "Current readiness is explicit;one compatibility representative shows Help scope,Elapsed1s and unknown-total activity with cancellation.",
+        "completion": "Accepted only on explicit settled retry;immutable family/preview and independent parent draft unchanged. Original parent result unqualified.",
+        "recovery": "Failed note save retains text;successful note readback then explicit owner retry only.",
+        "primary_action": "Save Note writes an independent reading note;Apply Stable Bindings stays held.",
+        "action_placement": "Help beside intro;existing review tables,reason fields and bottom action rail retained.",
+        "action_label_outcome": "Action returns a reviewed choice/acknowledgement to the unchanged parent,which owns any later fresh validation and transaction.",
+        "action_reason": "Every required value/reason/acknowledgement or stable-identity/parity hold retains its existing gate.",
+        "secondary_distinction": "Help/Library/Save Note are reading authorities;they do not save authority decisions or companion bindings.",
+        "keyboard_scaling": "F1,keyboard choice,Find,scroll,Return at Windows1920x1080logical/DPR2/SegoeUI10,both themes;general accessibility/novice acceptance open.",
+        "visual_clutter": "Three small secondary Help rows fit unchanged layouts;long technical guide and small reader viewport remain editorial/usability work."
+      },
+      "first_run_semantics": "Named real review widgets with isolated synthetic immutable inputs and forbidden audit/migration services. Modal component evidence,not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual parent/native/package/novice and cohort editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "compatibility-delayed-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-search/01_waiting_search.png": "c817e7466120179847c9a5b12d1b99271735895b5409d7c6b744d3fbcd1d21b3",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-search/02_explicit_retry_ready.png": "d10758ff9e6ff2a1b0d62e0c58cb67118904542a621603b2334ee37c99378c06"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Review lexical authority,stable Tag meaning or companion binding compatibility before returning a result to Automation.",
+        "terms": "Exact legacy strings,stable identity,consumer review and unchanged projection are separate from Image Knowledge.",
+        "next_action": "Read the current review title,complete its required review,settle reading,then deliberately retry its named action.",
+        "consequences": "Reviewed modal result only;no actual retirement,binding write,migration,backup/undo or change to Tags/rules/Image Knowledge.",
+        "progress": "Local Help scope,Elapsed1s and active unknown-total indicator;cancel/drain without replay.",
+        "completion": "Accepted only on explicit settled retry;immutable family/preview and independent parent draft unchanged. Original parent result unqualified.",
+        "recovery": "Unsaved/failed notes or active reading hold result;settle and explicitly retry. No automatic replay or actual undo.",
+        "primary_action": "Cancel Search remains responsive;separate owner action held.",
+        "action_placement": "Help beside intro;existing review tables,reason fields and bottom action rail retained.",
+        "action_label_outcome": "Action returns a reviewed choice/acknowledgement to the unchanged parent,which owns any later fresh validation and transaction.",
+        "action_reason": "Every required value/reason/acknowledgement or stable-identity/parity hold retains its existing gate.",
+        "secondary_distinction": "Help/Library/Save Note are reading authorities;they do not save authority decisions or companion bindings.",
+        "keyboard_scaling": "F1,keyboard choice,Find,scroll,Return at Windows1920x1080logical/DPR2/SegoeUI10,both themes;general accessibility/novice acceptance open.",
+        "visual_clutter": "Three small secondary Help rows fit unchanged layouts;long technical guide and small reader viewport remain editorial/usability work."
+      },
+      "first_run_semantics": "Named real review widgets with isolated synthetic immutable inputs and forbidden audit/migration services. Modal component evidence,not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual parent/native/package/novice and cohort editorial acceptance incomplete."
+      ]
+    },
+    {
+      "name": "held-and-unused-branches",
+      "capture_pins": {
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-branch/held_compatibility.png": "de72a9adf8dc635954597842ec1d2012f2871e9f2cfbe71412ba0ec463e35e58",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-branch/held_semantic.png": "38155c2ba79695b0ef433abcd6643de74b5e4c9a58edc06ea463180a6ffb7c0d",
+        ".tmp/lrn-full/g59a/visual01/captures/light-legacy-review-branch/unused_choice.png": "b32e5dfd90f6fb5aef8cc4f1c5cc87e37950319396562a4e9b7e68af44245ff5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,both themes where declared",
+      "answers": {
+        "purpose": "Review lexical authority,stable Tag meaning or companion binding compatibility before returning a result to Automation.",
+        "terms": "Exact legacy strings,stable identity,consumer review and unchanged projection are separate from Image Knowledge.",
+        "next_action": "Read the current review title,complete its required review,settle reading,then deliberately retry its named action.",
+        "consequences": "Reviewed modal result only;no actual retirement,binding write,migration,backup/undo or change to Tags/rules/Image Knowledge.",
+        "progress": "Current readiness is explicit;one compatibility representative shows Help scope,Elapsed1s and unknown-total activity with cancellation.",
+        "completion": "No actual retirement or migration;unused Accepted returns a choice,held branches emit no result.",
+        "recovery": "Unsaved/failed notes or active reading hold result;settle and explicitly retry. No automatic replay or actual undo.",
+        "primary_action": "Held compatibility has Close only;held semantic has disabled Build;unused authority offers retirement review.",
+        "action_placement": "Help beside intro;existing review tables,reason fields and bottom action rail retained.",
+        "action_label_outcome": "Action returns a reviewed choice/acknowledgement to the unchanged parent,which owns any later fresh validation and transaction.",
+        "action_reason": "No unique live identity holds semantic review;compatibility holds remove Apply;unused consumer snapshot permits a choice only.",
+        "secondary_distinction": "Help/Library/Save Note are reading authorities;they do not save authority decisions or companion bindings.",
+        "keyboard_scaling": "F1,keyboard choice,Find,scroll,Return at Windows1920x1080logical/DPR2/SegoeUI10,both themes;general accessibility/novice acceptance open.",
+        "visual_clutter": "Three small secondary Help rows fit unchanged layouts;long technical guide and small reader viewport remain editorial/usability work."
+      },
+      "first_run_semantics": "Named real review widgets with isolated synthetic immutable inputs and forbidden audit/migration services. Modal component evidence,not original-entry acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Actual parent/native/package/novice and cohort editorial acceptance incomplete."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "compatibility-delayed-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Existing active unknown-total indicator;scope/Elapsed1s/cancel/drain and no replay.",
+      "phase_scope_before_wait": "Search local Help,All local guides visible before wait.",
+      "elapsed_evidence": "1100ms held worker with Elapsed1s assertion.",
+      "activity_evidence": "Existing active indeterminate progress;no invented total.",
+      "responsiveness": "tests/test_learning_legacy_value_review_batch_ui.py::test_compatibility_representative_delayed_search_cancels_without_replay",
+      "cancellation": "tests/test_learning_legacy_value_review_batch_ui.py::test_compatibility_representative_delayed_search_cancels_without_replay",
+      "failure_retry": "tests/test_learning_legacy_value_review_batch_ui.py::test_compatibility_representative_delayed_search_cancels_without_replay",
+      "completion": "tests/test_learning_legacy_value_review_batch_ui.py::test_compatibility_representative_delayed_search_cancels_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Original Automation entry,parent fresh confirmation/revalidation,actual authority decision/retirement/binding transaction and backup/undo",
+    "Actual rules,Tag database,Image Knowledge,user data and native/package/private/shared source composition/recovery",
+    "Independent novice/font/accessibility acceptance and full cohort editorial review;developer-facing qualification prose should move out of user guidance under LRN-H"
+  ],
+  "unique_focused_cases": 11,
+  "retained_files": {
+    ".tmp/lrn-full/g59a/frozen.json": "e06a80821472ff4dc8cac8d5ec183ccf950052bad7746265abac5157ec1d90b5",
+    ".tmp/lrn-full/g59a/constructor-admission.xml": "3336b53e6c8f3d49f0a7c68b6d55b22df29813149ee55aba7ecc5ee4b981f263",
+    ".tmp/lrn-full/g59a/focused-01.xml": "4c245cd83544da0e5f2375a052f14c0550a01de957b45f1d4b3c4aea59d6b5c5",
+    ".tmp/lrn-full/g59a/focused-02.xml": "e193086673e112ca4cae82b5eaca8ac937cab2cd9958ea61366b6f4c36330b60",
+    ".tmp/lrn-full/g59a/source-proof.json": "8f585e4e39518912da4dec874ac09c632b3313c6530f5168dc8517143e642e26",
+    ".tmp/lrn-full/g59a/recovery.json": "d8cab7ac22bed52f667b0d06e149f1aebf36ae69b1f2273a5ca4e417aedbe5ab",
+    ".tmp/lrn-full/g59a/visual01/RESULT.json": "28e6f5b4475beca26ae4121722c6c8b2aa3650fdcf2b5d3b785f7f2638bd922d"
+  },
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "existing usability limitation",
+      "screen": "Shared Library/full reader",
+      "evidence": "All49captures reviewed in9sheets;owner Help rows fit. Full reader has a small scroll viewport and dense long title.",
+      "disposition": "Retain existing shared-layout owner;source join is not full novice/package acceptance."
+    },
+    {
+      "owner": "LRN-01H",
+      "severity": "editorial",
+      "screen": "Shared legacy review guide final section",
+      "evidence": "Final section includes native Root/Reader,source dates,synthetic descriptor and qualification language that is developer-facing.",
+      "disposition": "Move qualification details into evidence docs and simplify user guidance in the cohort editorial pass. Keep full editorial/novice criterion incomplete."
+    }
+  ],
+  "capture_document_boundary": "Execution source pins exclude documentation subsequently updated by evidence reconciliation. Original capture report retains pre-reconciliation documentation pins;runtime/test pins remain exact.",
+  "execution_pins": {
+    ".tmp\\lrn-full\\g59a\\execution.json": "df3afe0b7efb3b2c3e0e1bff6d08f43f43c5b5798a27458fb0bfe38302e7d9f4"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "Three source joins;11unique focused post-change passes in two retained runs,13Windows cases/49reviewed captures. Three pre-edit constructor admissions separate. Source-only;full original/parent/native/package/novice/editorial acceptance incomplete.",
+    "report_pins": {
+      ".tmp\\lrn-full\\g59a\\visual01\\RESULT.json": "28e6f5b4475beca26ae4121722c6c8b2aa3650fdcf2b5d3b785f7f2638bd922d"
+    },
+    "reviewed_pins_sha256": "cf9bb075efbde38f06753715a17682ab598283850b16ecaf76a92581f703730a"
+  }
+}

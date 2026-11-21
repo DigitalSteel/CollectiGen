@@ -1,0 +1,52 @@
+{
+  "id": "SUITE-08B2A",
+  "status": "COMPLETE_EXACT_CURRENT_SOURCE_COMPONENT_QUALIFICATION",
+  "base_commit": "8c8b4f797651cbb409c9712a5757ac18d4eb7959",
+  "reports": {
+    "tests": 91,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "existing_observer_cases": 25,
+  "new_pin_cases": 5,
+  "preimage_sha256": "28d8082186cd3135bed85ac2b5023c4d5d8bcb9d6eddca2fd2b6084ed6eba2c1",
+  "source_pins": {
+    "tests/test_diagnostic_bridge_signal.py": "6d18f42ea3c64fbf0bf8d968729b4fa22205410d0a4d433a14c0b5273c4811cc",
+    "docs/DIAGNOSTIC_BRIDGE_CURRENT_SOURCE_QUALIFICATION.md": "452154b6eaba209abb22adf136378f6a5dffb9bbe6c6f344449b1b2cb12f2d79",
+    "docs/patches/SUITE-08B2A-source-admission.patch": "11e368a1a054a8f0601cde659eefae0edea37050a8d6245dd062af068ca91042"
+  },
+  "dependency_pins": {
+    "suite_core/diagnostic_lifecycle_binding.py": "b74470fe25a79876c0e07634282c0bbf854b0b6928cd3d90f990e217ad2cc07d",
+    "suite_core/diagnostic_host_candidate.py": "e94da1a9ade76f5b32d9b9f5d45fd69ad90744316b6123149c09ad9bbd832f3b",
+    "suite_core/manager/lifecycle_controller.py": "94d85571116b3f8a6bf8c529945a1b4311880e80028c6b0869cb46e3c5075924",
+    "suite_core/manager/async_lifecycle_bridge.py": "1fae0bd8419cf8fa6735b7546dfb361cf3e89b085081e753f009b8be6b5246c4",
+    "suite_core/manager/ollama_inventory.py": "9d98f8c270e730c5cfb29a60d6eacb31ac75ac80121e475c1f15dc0bb1dec074",
+    "core/connected_version_observation.py": "3bdb7195dccb8e3e0fc28643353982c081035a9fd7ca333615244102a01a2a2d",
+    "core/connected_version_projection.py": "27426fb612b5c91b06a41ad16f8b9719b56f3da0d9cd931a86734ba3bb77e14e"
+  },
+  "evidence_pins": {
+    ".tmp/suite08b2a-requalification-20261027/SCOPE.json": "112aad04f7a60df3928efaccd868af880daccee87c91f5653048704125c5e011",
+    ".tmp/suite08b2a-requalification-20261027/final.xml": "c0f2624c1a099d0b4792101b57e5b2016703278585ec4801d1997d3b8b0e679a",
+    ".tmp/suite08b2a-requalification-20261027/final.log": "b58133e6811ed77a05611612052bb792a6e9652e1b4eaf95e5be23ff3b6a7fff",
+    ".tmp/suite08b2a-requalification-20261027/check-plan.json": "2801ba255ccb5f3282268158b137ad4d924e188a0564c8b5c3506b8a17ee2edf"
+  },
+  "baseline_evidence": "docs/patches/SUITE-08B1-result.json retains 24 historical setup errors",
+  "source_unchanged": true,
+  "historical_equivalence": false,
+  "application_processes": 0,
+  "native_probes": 0,
+  "retained_fixture_operations": false,
+  "production_changes": false,
+  "public_push": false,
+  "integration": "finite zero-context patch only; preexisting untracked test not committed wholesale",
+  "next": "SUITE-09 bounded acquisition plan",
+  "verification": {
+    "focused_tests": "91 pass, no deselections/errors/failures",
+    "documentation_audit": "2 documents pass; zero broken links",
+    "patch": "stock git apply --unidiff-zero --reverse --check passed",
+    "navigation": "internal test admission change; no owner/entrypoint/test location changed",
+    "deployment": "not applicable to private test-only checkpoint",
+    "publication": "affected test owners absent from public allowlist; no export/push"
+  }
+}

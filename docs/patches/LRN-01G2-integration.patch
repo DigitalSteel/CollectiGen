@@ -1,0 +1,19 @@
+--- a/qt_app/modal_feedback.py
++++ b/qt_app/modal_feedback.py
+@@ -60,0 +61,11 @@
++
++    def done(self, result: int) -> None:
++        # QDialog accept/reject/done can finish without a child's closeEvent.
++        # Preserve its note/work authority before hiding or emitting a result.
++        if any(child.property("collectigenLearningLibraryOwner")
++               for child in self.findChildren(QDialog)):
++            # Ordinary component dialogs need no Learning runtime dependency.
++            from .learning_help_search import close_learning_libraries
++            if not close_learning_libraries(self):
++                return
++        super().done(result)
+--- a/qt_app/learning_library_dialog.py
++++ b/qt_app/learning_library_dialog.py
+@@ -652 +652 @@
+-        self.notes_button.setText("My Note (unsaved)" if dirty else "My Note")
++        self.notes_button.setText("My Note (Unsaved)" if dirty else "My Note")

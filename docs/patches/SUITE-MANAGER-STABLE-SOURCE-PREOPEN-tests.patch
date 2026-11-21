@@ -1,0 +1,31 @@
+--- /dev/null
++++ b/tests/test_training_source_preopen.py
+@@ -0,0 +1,28 @@
++import os
++
++import pytest
++
++from core.training_source_io import read_stable_training_source
++
++
++@pytest.mark.parametrize("limit", [None, 8])
++def test_replacement_between_path_check_and_open_is_refused(tmp_path, monkeypatch, limit):
++    source = tmp_path / "source.json"
++    replacement = tmp_path / "replacement.json"
++    source.write_bytes(b"original")
++    replacement.write_bytes(b"replaced")
++    original_open = os.open
++
++    def replace_at_open(path, flags):
++        assert path == source
++        os.replace(replacement, source)
++        return original_open(path, flags)
++
++    def unexpected_read(*args):
++        pytest.fail("The replacement must be refused before reading.")
++
++    monkeypatch.setattr(os, "open", replace_at_open)
++    monkeypatch.setattr(os, "read", unexpected_read)
++    with pytest.raises(RuntimeError, match="changed before"):
++        read_stable_training_source(source, max_bytes=limit)
++    assert source.read_bytes() == b"replaced"

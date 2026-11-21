@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "SUITE-06U2A",
+  "status": "done_source_component",
+  "baseline": "bbf1d892ae637c5ba31f1959414285446553859a",
+  "public_commit": "da78b017165fce2d2bf7f34f7a1ebaff83264446",
+  "remote": "https://github.com/DigitalSteel/CollectiGen.git",
+  "branch": "codex/reader-host-identity-20261026",
+  "remote_readback_matches": true,
+  "source_pins": {
+    "baseline": "bbf1d892ae637c5ba31f1959414285446553859a",
+    "preimage_git_bytes": {
+      "suite_core/encyclopedia/browser.py": "5807c43d310575f0a198ba56a7278efe81d63b4fe359d3a0ad9bc1ddb447a07c",
+      "tests/test_encyclopedia_catalog_creation_ui.py": "feaa489ee56c84aebbaf5d4d5085acf17e75405c958fe2a799c2a4f1c92a5b35"
+    },
+    "tested_worktree_bytes": {
+      "suite_core/encyclopedia/browser.py": "802dedee078492264e84f2a27c420c1d195d8069166859aa2ca5cb3711d055a2",
+      "tests/test_encyclopedia_catalog_creation_ui.py": "71e4f0c1ebd5d6b45b6aa9330443b61d5d77ee3b21b94f2af049e925d83759b8"
+    },
+    "recovery": "Retained original public commit; exact scope can be reverted without installed-data mutation. Private divergent sources are excluded."
+  },
+  "checks": {
+    "distinct_cases": 39,
+    "passed": 39,
+    "unresolved": 0,
+    "limits": "Source UI/synthetic original data flows only; no native rebuilt/package acceptance",
+    "results": {
+      "focused-results.xml": "2dda1e942e32704512c6b7ad5de17ef950d71feca4b853de8e0bf8ee6558c5ec",
+      "catalog-results.xml": "8aa8444b9afcf701b9b17140339456eb15dc3ba01a0b3c01092ad9c2df554f3c"
+    }
+  },
+  "source_review": "docs/patches/SUITE-06U2A-source-review.json",
+  "source_review_validation": "passed source_component",
+  "evidence_root": "D:\\CollectiGen-Dev\\.tmp\\suite06u2a-20261027",
+  "rollback": "Hash-verified baseline files retained under evidence_root/recovery; exact baseline commit retained. No installed data modified.",
+  "ci": {
+    "statuses": 0,
+    "check_runs": 0,
+    "workflow_runs": 0,
+    "qualification": "No registered CI checks observed for this commit; no CI pass claimed."
+  },
+  "retained_failed_evidence": "focused-results.xml: 30 passes and 9 sandbox TEMP setup errors; catalog-results.xml rerun with scoped TEMP/TMP passed all13; deduplicated39 pass.",
+  "limits": [
+    "Synthetic source Qt evidence only",
+    "No rebuilt Windows package or native visual acceptance",
+    "No novice user study",
+    "No private divergent source changes",
+    "Open/return delayed progress remains U2B"
+  ],
+  "incidental_finding": {
+    "id": "SUITE-06U2C",
+    "severity": "minor UX",
+    "state": "Loaded-empty Reader",
+    "evidence": "review-2/create/light-create-1280/created-open.png",
+    "disposition": "Plan after U2B; preserved loaded presentation outside A scope"
+  },
+  "next": "SUITE-06U2B Evaluate"
+}

@@ -1,0 +1,120 @@
+{
+  "frozen": {
+    "owner": "REL-02P1",
+    "base": "59c0bbff2e012c67e34c4034d5b11465a759bf7b",
+    "owned": [
+      "docs/CODEX_EXECUTION_POLICY.md",
+      "docs/ROADMAP.md",
+      "docs/GITHUB_SOURCE_PUBLICATION_STATUS.md",
+      "docs/patches/REL-02P1-publication.json"
+    ],
+    "authority": "User:we should be pushing bug fixes and new features to github when they are complete",
+    "phase": "Publication catch-up preparation;real private-data/export gate retained",
+    "routing": "Single coordinator;no new agent",
+    "criteria": [
+      "Record standing source-push approval without changing privacy/export/release gates",
+      "Verify canonical repo/default export scope and completed local/public gap",
+      "Prepare exact committed-source allowlist delta,exclude private maintainer code and never push private history",
+      "Name actual missing authority/evidence before full export;no false push/CI claim"
+    ],
+    "exclusions": "No saved private/LocalOnly reads,image libraries,credentials,Root/Reader,C3A/fixtures,default promotion/deletion,release/tag,force push or private history publication",
+    "checks": "Read-only committed allowlist/default-digest preview;scoped documentation/ID/JSON/diff checks;no app retest or live private audit"
+  },
+  "repository": "DigitalSteel/CollectiGen",
+  "visibility": "public",
+  "default_branch": "manager-a032-source-candidate-20261011",
+  "default_commit": "9f7c0f55a4e7b289c1c3c08ea193b1ed3d9958ee",
+  "default_export_scope": "component-source:Manager/Reader",
+  "default_source_count": 355,
+  "default_has_KnowledgePage": false,
+  "local_branch": "codex/trn-01-goal-plan",
+  "local_source": "59c0bbff2e012c67e34c4034d5b11465a759bf7b",
+  "committed_allowlist_count": 2042,
+  "recent_nonallowlisted_source_candidates": [
+    "core/training_merge.py",
+    "core/training_merge_files.py",
+    "qt_app/training_merge_dialog.py",
+    "tests/test_learning_pack_export_legacy_workflow.py",
+    "tests/test_learning_pack_export_saved_caller_ui.py",
+    "tests/test_relationship_caller_source_ui.py",
+    "tests/test_training_anima_contract_golden.py",
+    "tests/test_training_experiments_merge.py",
+    "tests/test_training_merge_inspection.py",
+    "tests/test_training_merge_inspection_ui.py",
+    "tests/test_training_merge_portability.py",
+    "tests/test_training_merge_stock_assembly_ui.py"
+  ],
+  "intentionally_private_exclusions": [
+    "core/knowledge_promotion.py",
+    "tests/test_knowledge_promotion.py",
+    "tests/test_learning_promotion_isolated_workflow.py",
+    "tests/test_learning_promotion_terminal.py"
+  ],
+  "status": "Standing push approval recorded;exact source-only policy decision prepared before first full-app export",
+  "live_private_reads": 0,
+  "public_push": false,
+  "CI": "Not run;no public commit created",
+  "publication_scope": "Completed qualified app-source fixes/features,not private maintainer implementation or whole-product/native acceptance",
+  "canonical_digest_preview": {
+    "status": "passed",
+    "source": "59c0bbff2e012c67e34c4034d5b11465a759bf7b",
+    "reviewed_defaults_digest": "3a878f1e5ca4abc3d9b2ec073dc0162a46f64b2e119896d4d49d1ceae57a4a8a",
+    "private_completeness": "Not invoked;live data access denied by audit hook"
+  },
+  "proposed_source_lane": {
+    "path": ".tmp/github-catchup-20261103/source-only-policy.patch",
+    "sha256": "6ee0f6721617d31e34081306e95fd31e9821742b796eb1448bbb17706ade0226",
+    "status": "Not applied;explicit policy decision required",
+    "preserves": "Private/LocalOnly boundaries,full distribution/release gates,original component branches/private history",
+    "unmet_requirement": "Publish completed application source with reviewed committed defaults without reading saved private Knowledge or claiming package/native release qualification"
+  },
+  "proposed_allowlist": {
+    "status": "Candidate only;not used to export or adopted into dirty manifest",
+    "added_paths": [
+      "core/training_merge.py",
+      "core/training_merge_files.py",
+      "qt_app/training_merge_dialog.py",
+      "tests/test_learning_pack_export_legacy_workflow.py",
+      "tests/test_learning_pack_export_saved_caller_ui.py",
+      "tests/test_relationship_caller_source_ui.py",
+      "tests/test_training_anima_contract_golden.py",
+      "tests/test_training_experiments_merge.py",
+      "tests/test_training_merge_inspection.py",
+      "tests/test_training_merge_inspection_ui.py",
+      "tests/test_training_merge_portability.py",
+      "tests/test_training_merge_stock_assembly_ui.py"
+    ],
+    "source_pins": {
+      "core/training_merge.py": "39be9f7dfc18d3fa7eecfbe651ad14ebd542e61dc66b7aec6522f22a12acfef5",
+      "core/training_merge_files.py": "e95e4047a59f47237922e40f12ed99fdb02ffbdc395b99436874d6a15556119a",
+      "qt_app/training_merge_dialog.py": "d678a4a59a3cacaae05c9796dfa02bac326e99fc93b84d7fdc7645148df87318",
+      "tests/test_learning_pack_export_legacy_workflow.py": "7ab3c10b856c557cc5b374630dd6561e707e1f870556f5d2ba645d3b85da1d30",
+      "tests/test_learning_pack_export_saved_caller_ui.py": "de282d938b3088d9d8433be97bf8f5e0469d1f0aefe641d627f8e476f1f1d8b0",
+      "tests/test_relationship_caller_source_ui.py": "63fab77d280ec249ca46a329812509c4ccbaec1ea1de0c4f66d01204da00757c",
+      "tests/test_training_anima_contract_golden.py": "0a4ae2ac9b58426922cb4318488a013208e0d73ccf04e904f5289074a5910eba",
+      "tests/test_training_experiments_merge.py": "92ec210887a16435f38137b0ea7e90ea7146c1f7fc6e0095b1337241d405ceed",
+      "tests/test_training_merge_inspection.py": "f5f827dc1f4462c67873e4bb8540c619f6e31d58654aeb420af71a877ec794f2",
+      "tests/test_training_merge_inspection_ui.py": "bb3d56526d1c337ceac4523ac88754d7b77358a0afe75fc59d718e8e8b672aad",
+      "tests/test_training_merge_portability.py": "6ddad8e3e62e73305334af5723f81524d70d8d89f9f7c9ffbeb3d783b09a489d",
+      "tests/test_training_merge_stock_assembly_ui.py": "48388d1b4df8d80b2226e2b7e6bd0aed459e36d9697abf33abc2951c58c17859"
+    },
+    "manifest_sha256": "1a728ac539516ee950cf6d29f05a6addefc80cf3e6b426134f14669ecc5023de",
+    "canonical_load_manifest": "passed",
+    "private_maintainer_imports": [],
+    "remaining": "Full dependency/privacy/export checks and actual completeness audit required"
+  },
+  "evidence_pins": {
+    ".tmp/github-catchup-20261103/source-only-policy.patch": "6ee0f6721617d31e34081306e95fd31e9821742b796eb1448bbb17706ade0226",
+    ".tmp/github-catchup-20261103/proposed-manifest.json": "1a728ac539516ee950cf6d29f05a6addefc80cf3e6b426134f14669ecc5023de",
+    ".tmp/github-catchup-20261103/proposed-manifest-review.json": "bca3e685c3e0400561e7bcd59176c1f63cce9cf2f17cdfa9e957cbd8cb8b1126",
+    ".tmp/github-catchup-20261103/digest-preview2.log": "9bf37e9fdd85c4910c98f8c88a7eb2bcbb215aa2b458933cc96525cce4b101a9"
+  },
+  "report_sha256": "892ee242fac3da7b086cad3edeff911b08d76bfa07149959380c57d7eb250952",
+  "final_checks": {
+    "documentation": "Scoped policy/roadmap/report audit passed;JSON and existing IDs/schema validated",
+    "review": "Full owned policy/status/roadmap/evidence diff reviewed. Standing push authorization recorded;actual source-only exception remains explicitly proposed,not applied.",
+    "isolation": "Exact inverse proofs preserve mixed policy/roadmap bytes. Actual public release procedure and dirty allowlist unchanged.",
+    "runtime": "No app/model/native/export/private-completeness operation or new test campaign. Canonical digest preview reads committed source only;live data denied.",
+    "publication": "No push/CI claimed. Real policy decision required before first full-app source snapshot;source-push approval itself already settled."
+  }
+}

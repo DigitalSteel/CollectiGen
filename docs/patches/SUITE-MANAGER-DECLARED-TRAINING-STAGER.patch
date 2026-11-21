@@ -1,0 +1,24 @@
+--- a/tools/prepare_manager_production_stage.py
++++ b/tools/prepare_manager_production_stage.py
+@@ -105 +105,10 @@
+-def safe_source(workspace,name):
++_PUBLIC_TRAINING_INPUTS = frozenset({
++    'tools/optional-ai-profiles.json',
++    'tools/training_dataset_package.json',
++    'tools/training_dataset_profile_worker.py',
++    'tools/training_runtime_probe.py',
++    'tools/training_runtime_sources.json',
++    'tools/training_verification_worker.py',
++})
++
++def safe_source(workspace,name, *, public_training_inputs=False):
+@@ -112 +121,2 @@
+-            name in {'LICENSE','LICENSES.md','THIRD_PARTY_NOTICES.md','release_contract.py','runtime_contract.py','version.py'}):
++            name in {'LICENSE','LICENSES.md','THIRD_PARTY_NOTICES.md','release_contract.py','runtime_contract.py','version.py'} or
++            public_training_inputs and name in _PUBLIC_TRAINING_INPUTS):
+@@ -178 +188 @@
+-        origin=safe_source(source_root,name)
++        origin=safe_source(source_root,name,public_training_inputs=True)
+@@ -180 +190 @@
+-                name.endswith('.py') and name not in declared):
++                (name.endswith('.py') or name in _PUBLIC_TRAINING_INPUTS) and name not in declared):

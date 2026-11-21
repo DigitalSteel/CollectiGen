@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "AI-05R",
+  "status": "passed-finite-source-input-membership",
+  "source_commit": "81837b5d22519cbfb03fe76525f461bb71338b4c",
+  "public_inventory_sha256": "92bb2cf9d14475b8ec9ba07fc54e814bf78027686c4f13b30e0d1517390aa046",
+  "selected_public_members": 893,
+  "prior_assessment_sha256": "54c9fc524253797a01c4bf4160f1a43d993566a8a7d03b8cb2e79cf9dd330ca8",
+  "historical_rows_preserved": 775,
+  "extended_assessment_sha256": "eac51dd0329d70157c8ee64ea9dc7adbcd0b4c519e36103c8fe15d838313ef7d",
+  "extended_rows": 779,
+  "prepared_source_rows": 779,
+  "prepared_receipt_sha256": "2522cee52015a5f1b821c77564ccf8517f98cd3084bdc15c91ff82438b1b0e2b",
+  "producer_sha256": "f7c7a166a15f5f01e6885bcd9bf6e6db635fc6f14402994f8f8d074b9f2969c8",
+  "runner_sha256": "9f39965ac1fd3bf0b2bb96f07f004596494f5261e0b24c99216324f6854e7c04",
+  "additions": {
+    "core/lmstudio_backend.py": {
+      "sha256": "3c5bed007fab678ccf48462b010840dfad59fd119fc74dbc21fff0183af118c5",
+      "size_bytes": 9669
+    },
+    "core/lmstudio_description.py": {
+      "sha256": "9c660232da666146839e386398cd178307a22220e8f9edce42f56bc014f8c101",
+      "size_bytes": 6475
+    },
+    "core/lmstudio_description_transport.py": {
+      "sha256": "d6ab33ebe44f117d5472c36b0a9ca40775476ea976cd3368350a5809aec0c6fd",
+      "size_bytes": 9532
+    },
+    "core/lmstudio_image_preparation.py": {
+      "sha256": "bf9a8305e0ae5a08a74cbb870a3a6da76fe480c20be60ed73e3febe8f93f17fe",
+      "size_bytes": 5326
+    }
+  },
+  "import_edges": {
+    "qt_app/ai_run_dialog.py": [
+      "core.lmstudio_backend",
+      "core.lmstudio_connection_settings",
+      "core.lmstudio_discovery",
+      "core.lmstudio_transport"
+    ],
+    "core/lmstudio_backend.py": [
+      "core.lmstudio_description",
+      "core.lmstudio_description_transport",
+      "core.lmstudio_discovery",
+      "core.lmstudio_image_preparation"
+    ],
+    "core/lmstudio_description.py": [],
+    "core/lmstudio_description_transport.py": [
+      "core.lmstudio_description",
+      "core.lmstudio_discovery",
+      "core.lmstudio_transport"
+    ],
+    "core/lmstudio_image_preparation.py": [
+      "core.lmstudio_description"
+    ]
+  },
+  "source_files_match_selected_public_inventory": true,
+  "private_maintainer_leaves_in_output": false,
+  "stock_blockers_retained": [
+    "Admit Pillow in retained freezer environment",
+    "Admit exact synthetic defaults and required static assets",
+    "Classify dynamic imports and actual stock freezer graph",
+    "Qualify frozen synthetic startup and recovery"
+  ],
+  "standalone_distribution_qualified": false,
+  "native_activation_qualified": false,
+  "binary_built": false,
+  "version_changed": false,
+  "application_or_server_or_model_launched": false,
+  "dynamic_graph_qualification_claimed": false,
+  "phase": "Finite source-input preparation complete;runtime delivery open",
+  "contract": "docs/LM_STUDIO_PACKAGE_INPUTS.md",
+  "component": "collectigen.media-organizer",
+  "workspace": ".tmp/ai05r-package-inputs-20261115",
+  "extended_assessment": ".tmp/ai05r-package-inputs-20261115/SOURCE_ASSESSMENT_779.json",
+  "prepared_receipt": ".tmp/ai05r-package-inputs-20261115/prepared-source/INPUTS.json",
+  "frozen_plan_sha256": "cb521ec1d739f8f626ee40da79b1af9b0b6dbd7e37ca4edb55e38f6460b56ff2",
+  "selection": {
+    "GEN02": "Installed Manager modal acceptance held;no new probe",
+    "BUG330": "Original modal/native acceptance held",
+    "BUG335_336": "Resolved scoped delivered evidence;no repeat campaign",
+    "TRN_LRN_FLOW": "Original connected/global/native/owner acceptance boundaries remain;no active owner takeover",
+    "C3A": "Explicit no-probe hold;not inspected",
+    "AI05": "Q1 source complete;runtime package input membership can progress without application launch"
+  },
+  "product_fit": "Prevent a source-to-package omission by reusing the finite stock source preparer;no new exporter,updater,credential custody or execution authority",
+  "stock_blocker_interpretation": "Unchanged source-preparation labels are retained;they are not new diagnoses of missing runtime packages. Exact future candidate/runtime evidence still owns release admission.",
+  "delivery": {
+    "actual_shipped": "Organizer0.6.0-alpha.1",
+    "actual_shipped_source": "43a66a2ced3628226d5ec86c60232349ffb257e0",
+    "current_source_candidate": "81837b5d22519cbfb03fe76525f461bb71338b4c",
+    "new_version_or_binary": false,
+    "source_membership_only": true,
+    "release_identity_remaining": "Select/verify next component minor identity and synchronize version/manifest/history/notes on a source descendant before re-preparation and assembly",
+    "runtime_gates": "Original app/owner authority,exact package startup/Close,saved state,recovery,signing,asset/feed/admission/README and applicableCI remain open",
+    "P2_C3A": "Independent;unchanged holds,no trial or fixture inspection"
+  },
+  "next_action": "Select the next Organizer minor identity for the real new metadata capability,update matching release metadata/notes on a source descendant,then reprepare from this reviewed779-row assessment before the existing assembler;preserve all original package/application gates.",
+  "canonical_owned_snapshot": {
+    "roadmap": "- [x] **AI-05R — Complete the finite Organizer metadata package source inputs.**\n  Parent: `AI-05`; bounded input preparation complete on public81837b5.\n  Retained775-row assessment omitted four later public runtime leaves. Their\n  original Run AI/backend import edges are inspected;the unchanged stock\n  preparer now produces779exact registered source rows with historical rows\n  preserved. No private maintainer leaves,app/API/model/credential operation,\n  version change or binary. Stock qualification flags/blockers stay unchanged.\n  Route: `collectigen.media-organizer`; runtime delivery and original holds stay open.\n  Next: verify/select the next minor component identity,synchronize owning\n  release source metadata/notes,then reprepare and use the existing assembler.\n  [Membership contract](LM_STUDIO_PACKAGE_INPUTS.md) and\n  [exact preparation evidence](patches/AI-05R-package-inputs.json).",
+    "mixed_canonical_files_left_unstaged": [
+      "docs/ROADMAP.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json"
+    ]
+  },
+  "post_evaluation": {
+    "result": "Bounded source-membership outcome complete;four omissions corrected in a derived private assessment and779registered source rows prepared",
+    "app_check": "up_to_date26.1111.21308/build27194;one check this heartbeat",
+    "ownership": "No competing active CollectiGen chat;single coordinator;shared index initially empty",
+    "documentation": {
+      "status": "passed",
+      "file_count": 3,
+      "broken_links": 0,
+      "report_sha256": "5664e88fac34c8182dc41c5937e0ce49cbd267f4fcf8f13da92fd6ede2069646"
+    },
+    "planner": "Documentation-only contract/receipt map;no product tests or full suite warranted. Unchanged producer directly exercised and every prepared file hash verified.",
+    "remaining": "Versioned source identity,actual binary/package and all original execution/release gates remain open",
+    "next_action": "Select the next Organizer minor identity for the real new metadata capability,update matching release metadata/notes on a source descendant,then reprepare from this reviewed779-row assessment before the existing assembler;preserve all original package/application gates."
+  }
+}

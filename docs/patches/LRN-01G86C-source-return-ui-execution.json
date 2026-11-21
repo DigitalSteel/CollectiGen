@@ -1,0 +1,20 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "06a034982678d72a70eff7f292bfe837fa4e77946d03c16f4a3edbfd3d86ca24",
+  "runner": ".tmp/lrn-g86c-source-return/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-g86c-source-return/final-validation-20261102T124639Z/captures/light-tag-source-return/01_pending_image_editor.png": "6f1f7c03ba6a97384fd27648005f4eedfd66bd032bc69e24b75cc7a252144702",
+    ".tmp/lrn-g86c-source-return/final-validation-20261102T124639Z/captures/dark-tag-source-return/01_pending_image_editor.png": "b8515412c19f946320f81cdbad5e8e703a09dc66e18f7af616eeda86699ce12c"
+  },
+  "result_pins": {
+    ".tmp/lrn-g86c-source-return/final-validation-20261102T124639Z/junit.xml": "ae34473a34d3aaeae2f01df608128ea972d42b16f9526110d00fc4d9b78ec40c"
+  },
+  "tests": [
+    "tests/test_learning_tag_source_return_ui.py::test_original_saved_tag_returns_to_pending_image_editor"
+  ],
+  "runs": [
+    ".tmp/lrn-g86c-source-return/final-validation-20261102T124639Z/run.json"
+  ],
+  "reuse": "Two new source-return cases in one final phase; no reruns or repeated prior passing campaigns."
+}

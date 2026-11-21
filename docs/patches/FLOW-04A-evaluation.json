@@ -1,0 +1,63 @@
+{
+  "id": "FLOW-04A",
+  "status": "COMPONENT_EVALUATION_COMPLETE_VISIBLE_JOURNEY_PENDING",
+  "base_commit": "df8ddf3668b3e790042e2a49a25631ac4d69c396",
+  "source_pins": {
+    "docs/IMAGE_REFINEMENT_JOURNEY_PLAN.md": "7590f0ececf0357416dbb9f8367eff216b5f879ff84250dd5f98f85a8c82f5b8",
+    "docs/TAG_REFINEMENT_PLAN.md": "912d1946704a45a510a93b6bd6142264731ec57e39f5048fda0ddeaa29d07f06",
+    "docs/RELATION_RULE_SERVICE.md": "104d59107d6ac30739da6ff86f2e299d1f6e9fd1bd973b3f3136e7094512f2f6",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/UI_JOURNEYS.json": "c2422b8f5efd926dd63129584d52de76a5fd1d0d97588ad2716fd1281040cada",
+    "core/tag_refinement_plan.py": "d3ee1f67d6b19e48b5bf90f26acaf753f39a32ce9274fd06ea13dc28c1c502a2",
+    "core/relation_native_snapshot.py": "ac68240397e4d64138d887a9fe7472a6f159b3dc92cb0f8fa26499c2d79782f6",
+    "core/confirmed_tag_identity.py": "f087f4443fd94282f417d40adfb23c2cb5331ae1868a6beab56e72fdb40444d9",
+    "qt_app/image_data_editor.py": "9dac6d7f02b7ef3de219364567f0dcbd187ca7d6b635b38fac159c14010ef971",
+    "qt_app/tag_identity_review.py": "492e9d3d8a44dcf3e5b2a2ed6e08c73ed76a3bdb3fea62a5d70c40e190a102b2",
+    "tests/test_tag_refinement_plan.py": "8f15d307760fdc5ffa23918ef86f95f4295f713fce7faf4ff2e9beccf204caf7",
+    "tests/test_tag_active_refinement.py": "6d483948ad375b097e6eb2ef18ea798936b45fd71467675de540c43f48e2bdd4",
+    "tests/test_relation_native_snapshot.py": "cb06f08b32fb50b17f013be312dc3723f25e7c83500670bb1aaf304644780e43",
+    "tests/test_relation_native_editor_ui.py": "5ca2b4ec575ac5ee8e726b30932b4de6a408f96b820b0bef0a31dd1d5716ca78"
+  },
+  "report_sha256": "188bd61a331dc3a4d1d6ee98dcc0fdd4f16b9af1714fa64beada135326635ce6",
+  "evidence_pins": {
+    ".tmp/flow04a-evaluation-20261028/SCOPE.json": "44b46764243387d231715a857ad92ac71e7a855b44ac9e75290f156a30847b6f",
+    ".tmp/flow04a-evaluation-20261028/check-plan.json": "1cc5044403587ff9ffe7636a7c4ce8beb2eb8433f0bc9e09ad1cad92cb8e2ef3",
+    ".tmp/flow04a-evaluation-20261028/focused.xml": "802acad67c7662694b313c20af0a929db3a00e035adc4a35cbea6be453ef01cc",
+    ".tmp/flow04a-evaluation-20261028/focused.log": "0103617af78c2507f551a3f654d57fa32819a1bb70fcd679474c1ca50c758733",
+    ".tmp/flow04a-evaluation-20261028/runner.py": "b281cc0e79dd5cf47997011c173b1fa438a593961b4fbf94d6f05e261731d2c0"
+  },
+  "tests": {
+    "passed": 72,
+    "failures": 0,
+    "errors": 0,
+    "ui_cases_deselected": 2
+  },
+  "source_unchanged": true,
+  "application_instances": 0,
+  "native_processes": 0,
+  "retained_fixture_operations": false,
+  "public_push": false,
+  "production_changes": false,
+  "next": "FLOW-04B declared editor visible journey",
+  "selection": {
+    "selected": "04A independent ready component evaluation",
+    "held": [
+      "Training B1/B1S missing native evidence",
+      "FLOW-02 package dependency",
+      "C3A",
+      "08C",
+      "07B application",
+      "10B"
+    ],
+    "next": "04B exact declared public editor source scope"
+  },
+  "app_update": "up_to_date 26.1023.50603 build22391",
+  "verification": {
+    "focused": "72 pass, no failures/errors; two real-dialog nodes deselected",
+    "source": "all planned pins unchanged",
+    "scope": "QApplication construction denied; generated catalogs/images only",
+    "documentation_audit": "two documents passed; zero broken links",
+    "review": "component evidence separated from ready declared editor journey; no ordinary startup/package pass",
+    "deployment": "not applicable: evaluation-only, no source patch"
+  }
+}

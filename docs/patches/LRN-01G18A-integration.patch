@@ -1,0 +1,82 @@
+--- a/qt_app/library_profile_dialog.py
++++ b/qt_app/library_profile_dialog.py
+@@ -18,4 +18,7 @@
+-from .components import DisclosureButton,compact_button
+-
+-
+-class LibraryProfileDialog(QDialog):
++from .components import ContextHelpButton,DisclosureButton,compact_button
++from .dialog_lifetime import LearningOwnerDialog
++from .help_content import section_help
++from .learning_help_search import close_learning_libraries
++
++
++class LibraryProfileDialog(LearningOwnerDialog):
+@@ -106,0 +110,4 @@
++        self.help_button = ContextHelpButton("Named Library Definition",
++            section_help("library-profile"), self,
++            learning_context="library-profile", focus_scope=self)
++        buttons.addButton(self.help_button, QDialogButtonBox.HelpRole)
+@@ -171,0 +179,2 @@
++        if not close_learning_libraries(self):
++            return
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -309,0 +310,3 @@
++LIBRARY_PROFILE_HELP = '## Define the collection before using it\n\n**Add Library** and **Edit Library** define a named image collection. Enter a short unique **Name**, an absolute **Folder** and the storage **Type**. Named library roots cannot be the same or contain one another. Changing a folder here changes the definition; it does not migrate existing images.\n\n**Save** validates and returns the definition to Setup, which saves the named-library settings. The editor itself does not scan, move, copy, upload or rewrite image files. Review the owning Setup result before assuming settings were saved. Opening a library, choosing a move destination and confirming a transfer are separate actions. **Cancel** leaves the unaccepted definition unchanged.\n\n## Choose the type that describes the storage\n\n- **Local Only** describes private image work inside its configured local boundary. Network or hosted adapters need separate exact transfer authority. Reading this guide does not authorize inspection of private data.\n- **Network / Shared** describes user-managed shared storage such as SMB or NAS. Availability and speed depend on that storage; writes need fresh checks. Choosing this type does not configure credentials or a server.\n- **Cloud Drive / Synced Folder** describes storage managed by a separate cloud desktop app. This choice does not configure that app or download files. Make the complete image family available offline and refresh before reading, editing, analyzing or moving it. Cloud sync status does not prove a verified write.\n- **Removable / Archive** describes storage that may be disconnected. Cached browsing can be stale; writes require the exact available, writable device and revalidated files.\n\nThese are source-declared storage consequences, not a promise that a provider, device or installed package has been qualified. The folder picker chooses a definition; it does not certify readiness.\n\n## Keep share safety separate from privacy\n\n**Share safety** sets which confirmed ratings produce warnings in Move to Library previews. Choose **Allow through Questionable (recommended)**, **Allow General and Sensitive**, **Allow General only**, or **No ordinary rating limit** according to the intended destination. A new definition initially follows the type default until you explicitly choose a share limit; an existing definition keeps its saved choice while editing.\n\n**No ordinary rating limit** does not remove protected-content safeguards or grant sharing permission. Library moves do not require **Mark Reviewed**. Confirmed prohibited-content signals involving minors still block outward moves; suspected signals require correction or review. Review the exact transfer preview and privacy boundary separately. The historical stored identifier for No ordinary rating limit is not a requirement to mark every image reviewed.\n\n## Correct the definition and retry deliberately\n\nIf Save reports a missing or long name, relative folder, duplicate name/folder, overlapping root or unsupported saved type, correct the displayed field and explicitly retry. An unsupported type is not silently approved. Editing preserves the existing stable identity and unknown saved fields; this guide does not grant authority to discard future settings.\n\nFor example, two fictional sibling folders can be separate libraries, but a parent folder and its child cannot be separate named roots. A successful definition does not prove that either folder is online or safe for a later transfer.\n\n## Keep reading and Save authority separate\n\nHelp, Find, article Return, reading history and bookmarks do not accept the definition. Learning notes have their own Save authority. If an unsaved note or active local-guide search prevents leaving, keep the draft, save or resolve the note, and wait for work to return. Then explicitly retry Save or Cancel; no profile result is replayed automatically.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Synthetic source-editor checks do not qualify native Setup, real profile persistence, filesystem/provider readiness, transfers or installed-package recovery. Image Knowledge, raw evidence, image files and TXT captions retain their separate authority.\n'
++
++
+@@ -310,0 +314 @@
++    "library-profile": LIBRARY_PROFILE_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -334,0 +335 @@
++    "library-profile": "learning:library-profile",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "9",
++  "revision": "10",
+@@ -1127,0 +1128,37 @@
++    },
++    {
++      "topic_id": "learning:library-profile",
++      "revision": "1",
++      "title": "Define a named library and its safeguards",
++      "body": "## Define the collection before using it\n\n**Add Library** and **Edit Library** define a named image collection. Enter a short unique **Name**, an absolute **Folder** and the storage **Type**. Named library roots cannot be the same or contain one another. Changing a folder here changes the definition; it does not migrate existing images.\n\n**Save** validates and returns the definition to Setup, which saves the named-library settings. The editor itself does not scan, move, copy, upload or rewrite image files. Review the owning Setup result before assuming settings were saved. Opening a library, choosing a move destination and confirming a transfer are separate actions. **Cancel** leaves the unaccepted definition unchanged.\n\n## Choose the type that describes the storage\n\n- **Local Only** describes private image work inside its configured local boundary. Network or hosted adapters need separate exact transfer authority. Reading this guide does not authorize inspection of private data.\n- **Network / Shared** describes user-managed shared storage such as SMB or NAS. Availability and speed depend on that storage; writes need fresh checks. Choosing this type does not configure credentials or a server.\n- **Cloud Drive / Synced Folder** describes storage managed by a separate cloud desktop app. This choice does not configure that app or download files. Make the complete image family available offline and refresh before reading, editing, analyzing or moving it. Cloud sync status does not prove a verified write.\n- **Removable / Archive** describes storage that may be disconnected. Cached browsing can be stale; writes require the exact available, writable device and revalidated files.\n\nThese are source-declared storage consequences, not a promise that a provider, device or installed package has been qualified. The folder picker chooses a definition; it does not certify readiness.\n\n## Keep share safety separate from privacy\n\n**Share safety** sets which confirmed ratings produce warnings in Move to Library previews. Choose **Allow through Questionable (recommended)**, **Allow General and Sensitive**, **Allow General only**, or **No ordinary rating limit** according to the intended destination. A new definition initially follows the type default until you explicitly choose a share limit; an existing definition keeps its saved choice while editing.\n\n**No ordinary rating limit** does not remove protected-content safeguards or grant sharing permission. Library moves do not require **Mark Reviewed**. Confirmed prohibited-content signals involving minors still block outward moves; suspected signals require correction or review. Review the exact transfer preview and privacy boundary separately. The historical stored identifier for No ordinary rating limit is not a requirement to mark every image reviewed.\n\n## Correct the definition and retry deliberately\n\nIf Save reports a missing or long name, relative folder, duplicate name/folder, overlapping root or unsupported saved type, correct the displayed field and explicitly retry. An unsupported type is not silently approved. Editing preserves the existing stable identity and unknown saved fields; this guide does not grant authority to discard future settings.\n\nFor example, two fictional sibling folders can be separate libraries, but a parent folder and its child cannot be separate named roots. A successful definition does not prove that either folder is online or safe for a later transfer.\n\n## Keep reading and Save authority separate\n\nHelp, Find, article Return, reading history and bookmarks do not accept the definition. Learning notes have their own Save authority. If an unsaved note or active local-guide search prevents leaving, keep the draft, save or resolve the note, and wait for work to return. Then explicitly retry Save or Cancel; no profile result is replayed automatically.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Synthetic source-editor checks do not qualify native Setup, real profile persistence, filesystem/provider readiness, transfers or installed-package recovery. Image Knowledge, raw evidence, image files and TXT captions retain their separate authority.\n",
++      "kind": "walkthrough",
++      "source": "qt_app/library_profile_dialog.py::LibraryProfileDialog; core/library_profiles.py::LibraryProfileRegistry.validate; qt_app/pages.py::SetupPage.add_library; qt_app/pages.py::SetupPage.edit_library",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-29)",
++      "as_of": "2026-10-29",
++      "synonyms": [
++        "add library",
++        "edit library",
++        "library type",
++        "share safety"
++      ],
++      "tags": [
++        "library",
++        "settings",
++        "safety"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-29"
++        ]
++      ],
++      "links": [
++        "learning:library-move",
++        "learning:recovery"
++      ],
++      "contexts": [
++        "library-profile"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 30
++    assert len(content.articles) == 31

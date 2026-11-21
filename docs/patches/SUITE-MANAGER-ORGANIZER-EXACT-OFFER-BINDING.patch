@@ -1,0 +1,11 @@
+--- a/suite_core/manager/organizer_acquisition_binding.py
++++ b/suite_core/manager/organizer_acquisition_binding.py
+@@ -111,8 +111,6 @@
+             opener=ComponentReleaseTransport(ReleaseTransportPolicy(profile.asset_redirect_origins)),
+             host_version=VERSION,trust_bytes=profile.trust_bytes,trust_sha256=profile.trust_sha256,
+             os_name='windows',architecture='x86_64',max_artifact_bytes=profile.max_artifact_bytes,
+-            manifest_name=profile.expected_offer.manifest.name,
+-            signature_name=profile.expected_offer.signature.name,
+             expected_offer=profile.expected_offer)
+         service=OrganizerInstallation(acquisition,OrganizerConnectionStore(settings_path),
+             admission=ComponentStageAdmission(stage.hold),native_owner=native_owner)

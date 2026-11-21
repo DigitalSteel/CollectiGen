@@ -1,0 +1,13 @@
+--- a/qt_app/tag_identity_review.py
++++ b/qt_app/tag_identity_review.py
+@@ -282 +282 @@
+-        notice.setWordWrap(True); root.addWidget(notice)
++        notice.setTextFormat(Qt.PlainText); notice.setWordWrap(True); root.addWidget(notice)
+@@ -283,0 +284,4 @@
++        self.occurrence.setPlaceholderText("Choose an occurrence…")
++        self.occurrence.setAccessibleDescription("Choose exactly where to add this detail. Other occurrences stay unchanged.")
++        occurrence_label=QLabel("Occurrence to update:"); occurrence_label.setBuddy(self.occurrence)
++        root.addWidget(occurrence_label)
+@@ -288,0 +293,2 @@
++        self.occurrence_scope_notice=QLabel("Only the chosen occurrence receives the added detail. Other occurrences stay unchanged.")
++        self.occurrence_scope_notice.setWordWrap(True); root.addWidget(self.occurrence_scope_notice)

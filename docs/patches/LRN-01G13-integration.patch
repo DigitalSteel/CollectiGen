@@ -1,0 +1,104 @@
+--- a/qt_app/generation_prompt_templates_dialog.py
++++ b/qt_app/generation_prompt_templates_dialog.py
+@@ -18,0 +19,4 @@
++from .components import ContextHelpButton
++from .dialog_lifetime import LearningOwnerDialog
++from .help_content import section_help
++from .learning_help_search import close_learning_libraries
+@@ -26 +30 @@
+-class GenerationPromptTemplatesDialog(QDialog):
++class GenerationPromptTemplatesDialog(LearningOwnerDialog):
+@@ -163,0 +168,3 @@
++        self.help_button = ContextHelpButton("Prompt Presets and Wildcards",
++            section_help("prompt-presets"), self, learning_context="prompt-presets", focus_scope=self)
++        buttons.addButton(self.help_button, QDialogButtonBox.HelpRole)
+@@ -771,0 +779,7 @@
++    def _preflight_learning_close(self):
++        if close_learning_libraries(self): return True
++        self._closing = False
++        self._close_parent = None
++        self._update_io_actions()
++        return False
++
+@@ -775,0 +790 @@
++        if not self._preflight_learning_close(): return True
+@@ -778,0 +794 @@
++        if not self._preflight_learning_close(): return False
+@@ -784,0 +801 @@
++        if not self._preflight_learning_close(): return
+@@ -789,0 +807 @@
++        if not self._preflight_learning_close(): return
+@@ -796,0 +815 @@
++        if not self._preflight_learning_close(): event.ignore(); return
+--- a/qt_app/generation_dialog.py
++++ b/qt_app/generation_dialog.py
+@@ -34,0 +35 @@
++from .learning_help_search import close_learning_libraries
+@@ -3983,0 +3985 @@
++        if not close_learning_libraries(self): return False
+@@ -4020,0 +4023 @@
++        if not close_learning_libraries(self): return
+@@ -4031,0 +4035 @@
++        if not close_learning_libraries(self): event.ignore(); return
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -300,0 +301,3 @@
++PROMPT_PRESETS_HELP = "## Start from the draft you intend to change\n\n**Prompt Presets and Wildcards** edits a proposed change to an existing generation draft. Browse **Draft Presets**, then use **Open Selected in Editor** or **Create New from Draft**. Selecting another browser row is not the same as replacing the working editor. If an edit or application choice needs a discard decision, review it before continuing.\n\n## Choose prompt and setting changes explicitly\n\nIn **Edit Preset → Prompt and settings**, give the preset an identity and a useful name. Choose whether each prompt keeps, appends to or replaces the current prompt where that choice is supported. Check only the preset settings you intend to apply; the current model binding stays unchanged.\n\nFor example, append a lighting phrase to retain the current scene, or replace the positive prompt when you intend a new authored prompt. Review the before/after text rather than assuming a preset name describes every change. Imported preset formats can hold unsupported fields or limit available application choices. Review any listed omissions and acknowledge only the supported subset you intend to use; a retained future format is not executable support.\n\n## Make wildcard choices reproducible\n\nIn **Wildcards**, name a catalog entry and provide one choice per line. A prompt token such as `<wildcard:lighting>` refers to that entry. **Save Wildcard in Draft** retains the catalog edit. **Wildcard seed** controls local resolution; the reviewed context records the authored prompt, resolved prompt, seed and chosen tokens.\n\nFor example, a lighting catalog with `soft` and `hard` can resolve the phrase `<wildcard:lighting> portrait`. Inspect the exact selected text in the preview. Keeping the same authored prompts, supported preset context, catalog and seed makes this local resolution repeatable; it does not promise identical generated pixels, model compatibility or image quality. A missing entry or invalid token is a preview problem to correct, not a reason to generate blindly.\n\n## Preview before applying\n\nChoose **Preview Exact Changes**. **Changes to review** shows the readable prompt/setting changes and wildcard choices; **Technical details** keeps the detailed payload available. **Apply Preview to Draft** uses that preview only. Editing a prompt, choice, setting or seed invalidates it: preview again before applying.\n\nApply returns a proposed request/context to the original draft; it does not submit a generation job. Review that caller's current model, readiness and request separately. If the caller changed while this editor was open, its stale-result check can refuse the old result; reopen and review the current draft.\n\n## Keep saving and transfer separate\n\n**Save in This Draft** retains the preset in the draft context; it is not a collection publication. A collection save uses its own review and can remain saved even if this editor is later cancelled. Cancelling the editor leaves the original generation draft unchanged; it does not roll back an explicitly completed collection save.\n\nLocal JSON and Swarm preset import/export have separate supported-format, omission and file/destination reviews. Reading this guide grants no file access, transfer or backend authority. Preserve the exact refusal and the editable draft, correct the named issue and deliberately preview/retry the owning action.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Installed-package behavior, exact model/backend/runtime compatibility and native execution remain unqualified. Learning history/notes remain separate from prompt presets, model resources, Image Knowledge, System Knowledge and automation rules.\n"
++
++
+@@ -301,0 +305 @@
++    "prompt-presets": PROMPT_PRESETS_HELP,
+--- a/qt_app/learning_help_search.py
++++ b/qt_app/learning_help_search.py
+@@ -346,0 +347 @@
++    "prompt-presets": "learning:prompt-presets",
+--- a/resources/learning/bundled_topics.json
++++ b/resources/learning/bundled_topics.json
+@@ -4 +4 @@
+-  "revision": "6",
++  "revision": "7",
+@@ -1013,0 +1014,39 @@
++    },
++    {
++      "topic_id": "learning:prompt-presets",
++      "revision": "1",
++      "title": "Review prompt presets and seeded wildcards",
++      "body": "## Start from the draft you intend to change\n\n**Prompt Presets and Wildcards** edits a proposed change to an existing generation draft. Browse **Draft Presets**, then use **Open Selected in Editor** or **Create New from Draft**. Selecting another browser row is not the same as replacing the working editor. If an edit or application choice needs a discard decision, review it before continuing.\n\n## Choose prompt and setting changes explicitly\n\nIn **Edit Preset → Prompt and settings**, give the preset an identity and a useful name. Choose whether each prompt keeps, appends to or replaces the current prompt where that choice is supported. Check only the preset settings you intend to apply; the current model binding stays unchanged.\n\nFor example, append a lighting phrase to retain the current scene, or replace the positive prompt when you intend a new authored prompt. Review the before/after text rather than assuming a preset name describes every change. Imported preset formats can hold unsupported fields or limit available application choices. Review any listed omissions and acknowledge only the supported subset you intend to use; a retained future format is not executable support.\n\n## Make wildcard choices reproducible\n\nIn **Wildcards**, name a catalog entry and provide one choice per line. A prompt token such as `<wildcard:lighting>` refers to that entry. **Save Wildcard in Draft** retains the catalog edit. **Wildcard seed** controls local resolution; the reviewed context records the authored prompt, resolved prompt, seed and chosen tokens.\n\nFor example, a lighting catalog with `soft` and `hard` can resolve the phrase `<wildcard:lighting> portrait`. Inspect the exact selected text in the preview. Keeping the same authored prompts, supported preset context, catalog and seed makes this local resolution repeatable; it does not promise identical generated pixels, model compatibility or image quality. A missing entry or invalid token is a preview problem to correct, not a reason to generate blindly.\n\n## Preview before applying\n\nChoose **Preview Exact Changes**. **Changes to review** shows the readable prompt/setting changes and wildcard choices; **Technical details** keeps the detailed payload available. **Apply Preview to Draft** uses that preview only. Editing a prompt, choice, setting or seed invalidates it: preview again before applying.\n\nApply returns a proposed request/context to the original draft; it does not submit a generation job. Review that caller's current model, readiness and request separately. If the caller changed while this editor was open, its stale-result check can refuse the old result; reopen and review the current draft.\n\n## Keep saving and transfer separate\n\n**Save in This Draft** retains the preset in the draft context; it is not a collection publication. A collection save uses its own review and can remain saved even if this editor is later cancelled. Cancelling the editor leaves the original generation draft unchanged; it does not roll back an explicitly completed collection save.\n\nLocal JSON and Swarm preset import/export have separate supported-format, omission and file/destination reviews. Reading this guide grants no file access, transfer or backend authority. Preserve the exact refusal and the editable draft, correct the named issue and deliberately preview/retry the owning action.\n\n## Source scope\n\nThis guide describes the CollectiGen source snapshot dated 2026-10-29. Installed-package behavior, exact model/backend/runtime compatibility and native execution remain unqualified. Learning history/notes remain separate from prompt presets, model resources, Image Knowledge, System Knowledge and automation rules.\n",
++      "kind": "walkthrough",
++      "source": "qt_app/generation_prompt_templates_dialog.py::GenerationPromptTemplatesDialog; core/generation_prompt_templates.py::preview_preset_application; core/generation_prompt_templates.py::resolve_prompts; qt_app/generation_dialog.py::GenerationDialog.edit_prompt_templates",
++      "license": "CC-BY-SA-4.0",
++      "author": "Codex (AI-authored)",
++      "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-29)",
++      "as_of": "2026-10-29",
++      "synonyms": [
++        "prompt preset",
++        "seeded wildcard",
++        "prompt merge",
++        "preview exact changes"
++      ],
++      "tags": [
++        "generation",
++        "prompting",
++        "safety",
++        "model-workflows"
++      ],
++      "applicability": [
++        [
++          "CollectiGen source",
++          "2026-10-29"
++        ]
++      ],
++      "links": [
++        "learning:generation",
++        "learning:prompts-vs-captions",
++        "learning:recovery"
++      ],
++      "contexts": [
++        "prompt-presets"
++      ],
++      "review_state": "reviewed-source"
+--- a/tests/test_learning_library.py
++++ b/tests/test_learning_library.py
+@@ -247 +247 @@
+-    assert len(content.articles) == 27
++    assert len(content.articles) == 28

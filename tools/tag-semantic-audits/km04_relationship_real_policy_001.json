@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_relationship_real_policy_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-19T18:30:00-04:00",
+  "research_source": {
+    "name": "CollectiGen effective shipped relationship and exact-compound review",
+    "version": "2026-08-19 relationship authority checkpoint",
+    "license": "reviewed repository data and prior attributed semantic evidence"
+  },
+  "selection": {
+    "description": "Final review of every active shipped Allowed Details policy after canonical projection retirement. The review resolves all remaining unreviewed value scopes, removes one normalized duplicate family, preserves only exact supported compositions, and keeps detached modifier values out of suggestions and training output.",
+    "active_allowed_dimension_count_before": 243,
+    "unreviewed_value_scope_count_before": 5,
+    "normalized_duplicate_family_count_before": 1,
+    "reviewed_policy_retirement_count": 7,
+    "reviewed_policy_replacement_count": 4
+  },
+  "decisions": [],
+  "relationships": [],
+  "constraints": [],
+  "allowed_dimension_retirements": [
+    {
+      "relationship_id": "hair.allowed.color",
+      "tag": "hair",
+      "family": "color",
+      "reason": "The early broad Color pilot normalizes to the same family as the later exact eighteen-value Hair Color policy and blocks the resolver as duplicate authority. Preserve it only as disabled history.",
+      "expected_value_scope": ""
+    },
+    {
+      "relationship_id": "hair.allowed.length",
+      "tag": "hair",
+      "family": "hair_length",
+      "reason": "The early Hair Length branch pilot has no reviewed reusable value scope. Replace it with the current Length family limited to exact short-hair and long-hair compositions.",
+      "expected_value_scope": ""
+    },
+    {
+      "relationship_id": "allowed_dimension.8445dee698d77b423c9e",
+      "tag": "bandaid",
+      "family": "modifier_color",
+      "reason": "No exact color-plus-bandaid Tag exists in the reviewed vocabulary. Location and arrangement compounds do not establish a reusable Color policy.",
+      "expected_value_scope": "unreviewed"
+    },
+    {
+      "relationship_id": "allowed_dimension.9c24f7de92b52c4b8302",
+      "tag": "blood",
+      "family": "modifier_color",
+      "reason": "Replace the unreviewed whole-family membership with the one exact supported reusable color composition, pink blood; ordinary blood does not imply red as a detached color.",
+      "expected_value_scope": "unreviewed"
+    },
+    {
+      "relationship_id": "allowed_dimension.b403bcc95f1c43073711",
+      "tag": "fire",
+      "family": "size",
+      "reason": "The reviewed vocabulary has no exact reusable size-plus-fire composition. Fire keeps its separate exact blue, green, and purple Color policy.",
+      "expected_value_scope": "unreviewed"
+    },
+    {
+      "relationship_id": "allowed_dimension.18afe30a4219f94a2276",
+      "tag": "penis in panties",
+      "family": "size",
+      "reason": "An anatomy-size Tag may coexist with penis in panties, but no exact size-plus-penis-in-panties compound exists and the owner of the size fact must remain explicit.",
+      "expected_value_scope": "unreviewed"
+    },
+    {
+      "relationship_id": "allowed_dimension.1886267f5e9546583239",
+      "tag": "penis in panties",
+      "family": "state",
+      "reason": "The wearing and exposure geometry is intrinsic to this exact Tag rather than a reusable State slot, and no exact state-plus-penis-in-panties compound exists.",
+      "expected_value_scope": "unreviewed"
+    }
+  ],
+  "allowed_dimensions": [
+    {
+      "tag": "bandaid",
+      "mode": "none",
+      "values": [],
+      "reason": "The reviewed bandaid family contains placement and arrangement identities but no exact reusable color, material, pattern, size, length, or state composition."
+    },
+    {
+      "tag": "blood",
+      "family": "modifier_color",
+      "mode": "only",
+      "values": ["pink"],
+      "reason": "Pink blood is the one exact reviewed color-plus-blood identity; ordinary red appearance and other fantasy fluids do not manufacture additional compounds."
+    },
+    {
+      "tag": "hair",
+      "family": "length",
+      "mode": "only",
+      "values": ["short", "long"],
+      "reason": "Short hair and long hair are the exact reviewed compositions backed by reusable Length values; medium and stronger threshold identities remain exact non-detached Tags."
+    },
+    {
+      "tag": "penis in panties",
+      "mode": "none",
+      "values": [],
+      "reason": "No exact reusable modifier composition specializes this already compound wearing and anatomy state; separate anatomy or garment facts must keep their own scope."
+    }
+  ],
+  "modifier_values": [
+    {
+      "tag": "black border",
+      "base": "border",
+      "family": "modifier_color",
+      "value": "black"
+    },
+    {
+      "tag": "pink blood",
+      "base": "blood",
+      "family": "modifier_color",
+      "value": "pink"
+    },
+    {
+      "tag": "short hair",
+      "base": "hair",
+      "family": "length",
+      "value": "short"
+    },
+    {
+      "tag": "long hair",
+      "base": "hair",
+      "family": "length",
+      "value": "long"
+    }
+  ],
+  "holds": [],
+  "identity_reviews": []
+}

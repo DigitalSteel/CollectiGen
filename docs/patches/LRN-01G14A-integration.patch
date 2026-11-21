@@ -1,0 +1,135 @@
+--- a/qt_app/preferred_caption_preparation_dialog.py
++++ b/qt_app/preferred_caption_preparation_dialog.py
+@@ -5 +5 @@
+-from PySide6.QtCore import Qt, QThreadPool, QTimer
++from PySide6.QtCore import QElapsedTimer, Qt, QThreadPool, QTimer
+@@ -24 +24 @@
+-from .components import ContextHelpButton,bind_status_footer,compact_button,counted_noun,set_progress_bar
++from .components import ContextHelpButton,IndeterminateActivityBar,bind_status_footer,compact_button,counted_noun,set_progress_bar
+@@ -85,0 +86,11 @@
++        self.activity_scope = QLabel()
++        self.activity_scope.setWordWrap(True)
++        self.activity = IndeterminateActivityBar(self)
++        self.activity.hide(); self.activity_scope.hide()
++        self._progress_elapsed = QElapsedTimer()
++        self._progress_timer = QTimer(self)
++        self._progress_timer.setInterval(200)
++        self._progress_timer.timeout.connect(self._refresh_activity)
++        self._progress_state = (0, 0, "")
++        self._progress_phase = ""
++        self._cancel_requested = False
+@@ -107 +118 @@
+-            self,self.progress,self.cancel_button,title="Description preparation",
++            self,self.activity_scope,self.progress,self.activity,self.cancel_button,title="Description preparation",
+@@ -137,0 +149,12 @@
++        self._progress_state = (current, total, label)
++        self._refresh_activity()
++
++    def _refresh_activity(self):
++        if not self._progress_timer.isActive(): return
++        current, total, label = self._progress_state
++        phase = "Cancelling safely after the current image" if self._cancel_requested else self._progress_phase
++        elapsed = max(0, self._progress_elapsed.elapsed() // 1000)
++        scope = f"{phase} • {counted_noun(len(self.images),'selected image')} • Elapsed {elapsed}s"
++        if total <= 0: scope += " • Total not yet known"
++        self.activity_scope.setText(scope)
++        self.activity_scope.show()
+@@ -139,6 +162,6 @@
+-            self.progress,
+-            current,
+-            total,
+-            detail=label,
+-            unknown_text="Working…",
+-        )
++            self.progress, current, total, detail=label or scope, unit="images",
++            scope=f"Elapsed {elapsed}s", unknown_text="Total not yet known",
++        )
++        self.progress.setVisible(total > 0)
++        self.activity.set_active(total <= 0, scope)
++        self.activity.setVisible(total <= 0)
+@@ -157,4 +180,6 @@
+-            set_progress_bar(
+-                self.progress, detail=detail, unknown_text=detail or "Working…"
+-            )
+-            self.progress.show()
++            self._progress_phase = detail
++            self._progress_state = (0, 0, "")
++            self._cancel_requested = False
++            self._progress_elapsed.start()
++            self._progress_timer.start()
++            self._refresh_activity()
+@@ -161,0 +187,3 @@
++            self._progress_timer.stop()
++            self.activity.set_active(False)
++            self.activity.hide(); self.activity_scope.hide()
+@@ -302,0 +331 @@
++            self._cancel_requested = True
+@@ -304,0 +334 @@
++            self._refresh_activity()
+--- a/tests/test_learning_preferred_context_ui.py
++++ b/tests/test_learning_preferred_context_ui.py
+@@ -130,0 +131 @@
++        assert not dialog._cancel_requested and dialog._progress_timer.isActive()
+@@ -138,0 +140 @@
++        assert 'Cancelling safely' in dialog.activity_scope.text() and dialog._progress_timer.isActive()
+@@ -141,0 +144 @@
++        assert not dialog._progress_timer.isActive() and not dialog.activity.active
+@@ -148,0 +152,58 @@
++
++
++@pytest.mark.parametrize('theme',['dark','light'])
++@pytest.mark.parametrize('phase',['preview','apply'])
++@pytest.mark.parametrize('outcome',['complete-known-total','failed-unknown-total'])
++def test_preferred_real_worker_elapsed_activity_and_terminal_stop(qt_test_scope,library,tmp_path,monkeypatch,theme,phase,outcome):
++    from qt_app.theme import apply_theme
++    apply_theme(qt_test_scope.app,theme,False)
++    entered,release=Event(),Event();errors=[]
++    known=outcome=='complete-known-total';group=theme+'-'+phase+'-'+outcome
++    def hold(kwargs):
++        if known:kwargs['progress'](1,2,'Synthetic first image checked')
++        entered.set();assert release.wait(10)
++        if not known:raise ValueError('synthetic preparation failure')
++    class Held(Service):
++        def preview(self,paths,**kwargs):
++            if phase=='preview':hold(kwargs)
++            return super().preview(paths,**kwargs)
++        def apply(self,preview,**kwargs):
++            if phase=='apply':hold(kwargs)
++            return super().apply(preview,**kwargs)
++    import qt_app.preferred_caption_preparation_dialog as ui
++    from qt_app.status_notifications import _footer_for_window
++    warning = ui.QMessageBox.warning
++    def retain_visible_warning(*args):
++        assert _footer_for_window(args[0]) is not None, 'Use the actual passive footer; no native modal.'
++        errors.append(args[2])
++        return warning(*args)
++    monkeypatch.setattr(ui.QMessageBox,'warning',retain_visible_warning)
++    dialog,service,paths,opened,captured=make(qt_test_scope,tmp_path,Held)
++    try:
++        if phase=='apply':
++            wait_for(lambda:dialog._task is None and dialog.preview is not None)
++            QTest.mouseClick(dialog.apply_button,Qt.LeftButton)
++        wait_for(entered.is_set)
++        wait_for(lambda:'Elapsed 1s' in dialog.activity_scope.text())
++        assert dialog.activity_scope.isVisible() and dialog._progress_timer.isActive()
++        assert ('Saving eligible' if phase=='apply' else 'Checking selected') in dialog.activity_scope.text()
++        if known:
++            assert dialog.progress.isVisible() and dialog.progress.value()==1 and dialog.progress.maximum()==2
++            assert not dialog.activity.active and not dialog.activity.isVisible()
++        else:
++            assert dialog.activity.active and dialog.activity.isVisible() and not dialog.progress.isVisible()
++            assert 'Total not yet known' in dialog.activity_scope.text()
++        capture(dialog,group,'01_live_phase_scope_elapsed')
++        release.set();wait_for(lambda:dialog._task is None)
++        assert not dialog._progress_timer.isActive() and not dialog.activity.active and not dialog.activity_scope.isVisible()
++        assert bool(errors)==(not known)
++        if errors:
++            assert errors==['synthetic preparation failure'] and not dialog.apply_button.isEnabled()
++            footer=_footer_for_window(dialog)
++            wait_for(footer.details_button.isVisible)
++            QTest.mouseClick(footer.details_button,Qt.LeftButton)
++            assert footer.details.isVisible() and 'synthetic preparation failure' in footer.details.toPlainText()
++        capture(dialog,group,'02_terminal_feedback_stopped')
++        dialog.close();assert not dialog.isVisible()
++    finally:
++        release.set();wait_for(lambda:dialog._task is None);dialog.reject()

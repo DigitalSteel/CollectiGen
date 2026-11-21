@@ -1,0 +1,89 @@
+{
+  "item": "LRN-01G65B",
+  "parent": "LRN-01G65",
+  "phase": "Plan frozen before implementation",
+  "child": "LRN-01G65B1",
+  "base": "c726bfd7b04e35f98ca75bf80f33b3c748242bdf",
+  "date": "2026-10-31",
+  "routing": "Single coordinator",
+  "source_pins": {
+    "core/model_import_plan.py": "d79eb7d2e2e2946e0cea7f84f8e274702ae4c17420967851c956ce3ed0b2596d",
+    "core/model_import_receipts.py": "94700a916fcbc0f05f8c2732cd7eab86731d878a1431560afcb5776d937665f6",
+    "core/model_import_builder.py": "71d29eaab1a3c30dda8b6ffc92d1abc269b9e6d03d287f41e4fd14ddc0367362",
+    "core/model_import_actions.py": "84bf31aa95ef9234598b0b77832bb47602b7e54f579779df2748ae0c36f68ac7",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_ingest_import_review_ui.py": "675396ec8f4598fc2725e8686858aeb88f16aa46f80c4f23aea32b994990b8de",
+    "tests/test_learning_model_import_choices_ui.py": "eb7a7879f414a01a33890d123bd685156194c7ae51bcb6daf6d18dc382ace4e0",
+    "tests/test_learning_bundled_topics.py": "ccc1600afbdcb4ba813c40fd699ea087e7733ad4d3e6946489a1517de0742589"
+  },
+  "reuse": "Stock ContextHelpButton,LearningOwnerDialog,close_learning_libraries,existing worker/progress/receipt/controller. Constructor only builds metadata UI and calls local action projection;no source/receipt/service read until explicit actions. Canonical ImportPlan/ImportStep/StepResult dataclasses for supplied synthetic presentation.",
+  "scope": "One main-import guide/context;settle reading before listed new intents,late picker/saved-file/native-recovery handoffs and execution after approval. Preserve accepted callbacks/durable-result acknowledgements,draft options/removal/row/details,Cancel Safely. Guard parent/reject/final-close flags/continuation. Route direct done through owned task/child drain,not QDialog bypass.",
+  "intents": [
+    "_read_source",
+    "_request_setup",
+    "_folder_locations",
+    "_review_folders",
+    "_review_choice",
+    "_open_collection",
+    "_split_choice",
+    "_required_resources",
+    "_review_plan",
+    "_apply_plan",
+    "_apply_revision",
+    "_review_saved_files",
+    "_review_fast_recovery",
+    "_review_remaining",
+    "_open_saved",
+    "_browse_saved_import",
+    "open_saved_import"
+  ],
+  "late_handoffs": [
+    "_execute:retain delivered approval/revision,if reading holds require explicit Resume Saved Import,no replay",
+    "_saved_imports_listed:refuse while closing or reading;explicit Continue Saved Import retry",
+    "_saved_files_proven:refuse while closing/reading before opening ModelWorkspaceDialog;explicit Review Selected Saved Files retry",
+    "_fast_recovery_ready:retain exact native owner guard and stop before callback when reading holds;explicit Review Interrupted Fast Operation retry"
+  ],
+  "accepted_callbacks": "No guards on _approved/_revision_approved durable acknowledgement,_source_read/_reviewed/_saved_opened or accepted child returns. Guard only their separate new execution/handoff. Cancellation/result retention remains exact.",
+  "criteria": [
+    "Synthetic constructor performs no snapshot,receipt/model/service read",
+    "Refused intentions leave choices/review/revision/child/closing/parent flags unchanged and create no job/filepicker/native callback",
+    "Late approval and revision stay acknowledged while execution waits;settled reading alone does not replay",
+    "Late child handoffs do not open during closing or refused reading;explicit retry only",
+    "Every completion route,active task/child drain and once-only continuation respects reading;Cancel Safely independent",
+    "Controlled memory-only delayed task paints phase/elapsed/activity,cancels safely and retains terminal result;no real approval or import operation",
+    "Both themes Help/F1/Library/Find/isolated note/exact return,representative initial/review/saved states;source-component only",
+    "G65A leaves and all core/service/worker implementations exact;78prior articles/71bindings exact;newtopic79/rev61/context72",
+    "Source-copy recovery,owned docs/diff/selfreview and narrow commit;full LRN and actual parent/native/package/private/novice remain open"
+  ],
+  "change_to_check_map": {
+    "owned": [
+      "qt_app/model_import_plan_dialog.py",
+      "qt_app/help_content.py",
+      "qt_app/learning_help_search.py",
+      "resources/learning/bundled_topics.json",
+      "tests/fixtures/learning_shipped_identity_snapshot.json",
+      "tests/test_learning_model_import_review_ui.py"
+    ],
+    "consumers": "Main import owner only;leaf widgets byte/ASTexact,core/controllers unchanged",
+    "checks": "Focused supplied-metadata intentions/latecallbacks/drain/progress/reading;newtopic exact standardboundary and source refs;corpusidentity;6representative Windows routes;sourcecopy recovery,affected maprow anddocs",
+    "reuse": "G65A/H9 sharedreading and H10 fullmetadata evidence;do not replay unrelated parent/service/native suites",
+    "triggers": "NewmainUIentry requires onejourney receipt and maprow;actual runtime/package/private/novice gate stays unqualified,not bypassed"
+  },
+  "product_fit": "Understand combined import consequences and saved recovery choices before execution while keeping canonical approvals,completed effects,user decisions and recovery authority intact.",
+  "exclusions": "No actual model/receipt/store read or write,sourceconnection/scan/provider/download/registration/verification/move/Fast/native recovery. No real profiles/preferences,Root/Reader/probe/reset,retained fixtures or Local Only. Tests forbid those services and native bridge;only memory tasks/results and isolated notes.",
+  "limits": "Actual Models/Setup/controller/import/native/package/private/novice/editorial/font/accessibility and data recovery remain incomplete. Existing C3A/G16/G31 and composition/release holds unchanged.",
+  "windows_finding": {
+    "id": "LRN-01G65B1F1",
+    "scope": "Owned ordinary-draft preservation criterion;separate patch would overlap the same main owner/render tests",
+    "evidence": "visual01/capture.log:two IndexError callbacks in _update_actions during final draft removal case;36captures retained,globalrun failed",
+    "cause": "_choices.pop precedes QTreeWidget.clear;selection signal can still expose old current row index",
+    "stock_fix": "QSignalBlocker around choices.clear only;final deliberate selected-row publication stays unchanged",
+    "checks": "Strict exception collector for removal down to empty;rerun affected draft test and final Windows draft only;other8visual paths do not invoke _render_choices and are reused with explicit source-equivalence bridge",
+    "new_authority": "None;no data/service/core or unrelated layout change"
+  }
+}

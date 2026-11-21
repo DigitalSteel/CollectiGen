@@ -1,0 +1,15 @@
+{
+  "id": "SUITE-06U2C2A2",
+  "status": "done_test_component",
+  "public_commit": "34d5308cac5d50010338d5a4e0e0f90377076caa",
+  "boundary": {
+    "id": "SUITE-06U2C2A2",
+    "phase": "Implement",
+    "scope": "Align affected original Reader host tests with settled SUITE-05I1 draft retention and explicit synthetic work-area projection after C2A screen bounding. Preserve original visible Preview/Apply/reload/Close assertions; add retained draft and accepted-context assertions. No production expansion.",
+    "evidence": "host-context.xml: four saved-open tests assert obsolete draft replacement; optional test checkbox geometry uses actual default offscreen800 work area despite larger requested window. host.log interrupted without result; not a pass.",
+    "owned": "suite_core/tests/test_encyclopedia_catalog_ui.py",
+    "acceptance": "Original optional local-source Preview/Apply plus four saved reload routes and delayed failure pass with saved draft preserved and accepted connection shown separately; original Close/drain2 remain passing."
+  },
+  "checks": "6 aligned original visible host routes pass.4 saved reload cases now assert retained sentinel drafts and separate accepted context; original protected-data, publication, status, action reachability checks remain. Optional fixture explicitly supplies1920x1080 work area.",
+  "failed_evidence_sha256": "b852c9c5d2dc4ece44c7814725b137762c3bb75ed9dfc75514e8094a6e311b1f"
+}

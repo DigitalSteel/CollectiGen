@@ -1,0 +1,173 @@
+--- a/core/dependencies.py
++++ b/core/dependencies.py
+@@ -612,10 +612,13 @@
+     def __init__(
+         self, settings: AppSettings | None = None, *,
+         capability_profile: str = "collectigen-core",
++        runtime_exiftool: Path | None = None,
+     ) -> None:
+         if capability_profile not in self.CAPABILITY_PROFILES:
+             raise ValueError("Unsupported dependency service capability profile.")
+         self.capability_profile=capability_profile
++        # Explicit caller-owned runtime admission; never persist into settings.
++        self.runtime_exiftool = Path(runtime_exiftool) if runtime_exiftool is not None else None
+         self.settings = settings or AppSettings.load()
+         self._component_cache: dict[str,DependencyComponent] | None = None
+         self._component_sizes_loaded = False
+@@ -1503,6 +1506,9 @@
+         bundled = PRIVATE_EXIFTOOL_DIR / "exiftool.exe"
+         if configured and Path(configured).is_file():
+             return configured
++        if self.runtime_exiftool is not None:
++            # An explicitly selected runtime must not borrow a system tool.
++            return str(self.runtime_exiftool) if self.runtime_exiftool.is_file() else ""
+         if bundled.is_file():
+             return str(bundled)
+         return shutil.which("exiftool") or ""
+@@ -1512,8 +1518,10 @@
+         bundled = PRIVATE_EXIFTOOL_DIR / "exiftool.exe"
+         if source:
+             try:
+-                if Path(source).resolve(strict=False)==bundled.resolve(strict=False):
+-                    return str(_launchable_bundled_exiftool(bundled))
++                if (Path(source).resolve(strict=False)==bundled.resolve(strict=False)
++                    or (self.runtime_exiftool is not None
++                        and Path(source).resolve(strict=False)==self.runtime_exiftool.resolve(strict=False))):
++                    return str(_launchable_bundled_exiftool(Path(source)))
+             except (OSError,RuntimeError):
+                 pass
+         return source
+--- a/qt_app/onboarding_dialog.py
++++ b/qt_app/onboarding_dialog.py
+@@ -192,7 +192,7 @@
+         if self._benchmark_started:
+             return
+         self._benchmark_started=True
+-        service=DependencyService(self.settings)
++        service=self.queue.dependency_service()
+         if not (
+             service.capability_ready("wd") or service.capability_ready("joy")
+         ):
+@@ -340,6 +340,7 @@
+         self.settings_path = Path(settings_path)
+         self.reentry = bool(reentry)
+         self.state=getattr(parent,"state",None)
++        self.dependency_service_factory=getattr(self.state,"dependency_service_factory",None)
+         self.library_registry=settings.library_registry()
+         self._onboarding_active_library_id=str(settings.active_library_id or "")
+         if (
+@@ -404,7 +405,7 @@
+         self.setWindowTitle("Guided Setup — CollectiGen")
+         self.setModal(True); self.resize(980, 720); self.setMinimumSize(820, 620)
+
+-        self.dependencies = DependencyService(settings)
++        self.dependencies = self.dependency_service()
+         self.components = self.dependencies.components(include_sizes=False)
+         self.wd_ready = self.dependencies.capability_ready("wd")
+         self.joy_ready = self.dependencies.capability_ready("joy")
+@@ -464,6 +465,10 @@
+             index = 0
+         self.pages.setCurrentIndex(index); self._page_changed()
+         QTimer.singleShot(0,self._detect_recommended_hardware)
++
++    def dependency_service(self):
++        factory=self.dependency_service_factory if self.dependency_service_factory is not None else DependencyService
++        return factory(self.settings)
+
+     def _settings_origin_summary(self):
+         local = "Your saved profile settings are prefilled. Changes here stay in this app."
+@@ -1299,7 +1304,7 @@
+             run_benchmark=self.quick_benchmark.isChecked(),
+         )
+         progress.exec()
+-        self.dependencies=DependencyService(self.settings)
++        self.dependencies=self.dependency_service()
+         self.components=self.dependencies.components(include_sizes=False)
+         self.wd_ready=self.dependencies.capability_ready("wd")
+         self.joy_ready=self.dependencies.capability_ready("joy")
+--- a/suite_core/media_organizer/runtime_startup.py
++++ b/suite_core/media_organizer/runtime_startup.py
+@@ -66,4 +66,5 @@
+         if self.capability_profile=="collectigen-core":return None
+         from functools import partial
+         from core.dependencies import DependencyService
+-        return partial(DependencyService,capability_profile=self.capability_profile)
++        return partial(DependencyService,capability_profile=self.capability_profile,
++                       runtime_exiftool=self.runtime_root/"exiftool/exiftool.exe")
+--- a/suite_core/media_organizer/version.py
++++ b/suite_core/media_organizer/version.py
+@@ -1,7 +1,7 @@
+-SOFTWARE_VERSION = "0.4.6-alpha.1"
+-NUMERIC_VERSION = "0.4.6"
++SOFTWARE_VERSION = "0.4.7-alpha.1"
++NUMERIC_VERSION = "0.4.7"
+ MATURITY = "alpha"
+-DISPLAY_VERSION = "a.0.4.6"  # Inert metadata; canonical identity parity is checked separately.
++DISPLAY_VERSION = "a.0.4.7"  # Inert metadata; canonical identity parity is checked separately.
+ INTERFACE_VERSION = 1
+-RELEASE_DATE = "2026-10-14"
++RELEASE_DATE = "2026-10-25"
+ RELEASE_TIMEZONE = "America/New_York"
+--- a/suite_core/media_organizer/MODULE_MANIFEST.json
++++ b/suite_core/media_organizer/MODULE_MANIFEST.json
+@@ -2,7 +2,7 @@
+   "schema_version": 1,
+   "app_id": "collectigen.media-organizer",
+   "display_name": "Media Organizer",
+-  "software_version": "0.4.6-alpha.1",
++  "software_version": "0.4.7-alpha.1",
+   "interface_version": 1,
+   "status": "unbuilt development source checkpoint after published a.0.4.5; compatible handoff/parity corrections; native and packaged acceptance pending",
+   "entrypoint": "MediaOrganizer.exe [--profile-root PATH]",
+--- a/suite_core/media_organizer/RELEASE_PRESENTATION.json
++++ b/suite_core/media_organizer/RELEASE_PRESENTATION.json
+@@ -1,9 +1,9 @@
+ {
++  "schema": 1,
++  "purpose": "presentation only; not signed release/update metadata",
+   "component": "MediaOrganizer",
+-  "display_version": "a.0.4.6",
+-  "legacy_wire_version": "0.4.6-alpha.1",
++  "numeric_version": "0.4.7",
+   "maturity": "alpha",
+-  "numeric_version": "0.4.6",
+-  "purpose": "presentation only; not signed release/update metadata",
+-  "schema": 1
++  "display_version": "a.0.4.7",
++  "legacy_wire_version": "0.4.7-alpha.1"
+ }
+--- a/suite_core/media_organizer/RELEASE_HISTORY.json
++++ b/suite_core/media_organizer/RELEASE_HISTORY.json
+@@ -1,6 +1,16 @@
+ {
+   "schema_version": 1,
+   "releases": [
++    {
++      "software_version": "0.4.7-alpha.1",
++      "numeric_version": "0.4.7",
++      "maturity": "alpha",
++      "date": "2026-10-25",
++      "timezone": "America/New_York",
++      "interface_version": 1,
++      "status": "unpublished runtime-binding qualification checkpoint; whole-product acceptance pending",
++      "scope": "Use the explicitly admitted Organizer runtime ExifTool when no tool is configured; preserve configured tool precedence and full-app defaults. No metadata-write or optional model qualification."
++    },
+     {
+       "software_version": "0.4.6-alpha.1",
+       "numeric_version": "0.4.6",
+--- a/suite_core/media_organizer/WHATS_NEW.md
++++ b/suite_core/media_organizer/WHATS_NEW.md
+@@ -1,3 +1,13 @@
++# Media Organizer a.0.4.7 - Unreleased development (compatibility wire 0.4.7-alpha.1)
++
++2026-10-25 (America/New_York)
++
++## Bug fixes
++
++- Portable Organizer uses its selected runtime's ExifTool when no tool has been configured, instead of depending on another installation on the computer. Explicit configured tools retain precedence.
++
++This unpublished checkpoint does not qualify metadata writes, optional models or all Organizer workflows.
++
+ # Media Organizer a.0.4.6 - Unreleased development (compatibility wire 0.4.6-alpha.1)
+
+ 2026-10-14 (America/New_York)

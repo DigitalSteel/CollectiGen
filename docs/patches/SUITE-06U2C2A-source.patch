@@ -1,0 +1,137 @@
+diff --git a/suite_core/encyclopedia/WHATS_NEW.md b/suite_core/encyclopedia/WHATS_NEW.md
+index 02d7012..863764b 100644
+--- a/suite_core/encyclopedia/WHATS_NEW.md
++++ b/suite_core/encyclopedia/WHATS_NEW.md
+@@ -2,0 +3,2 @@
++Source-only optional-content entry: Reader now explains its separate content-review catalog, foregrounds saved connection and connection draft choices, and hides dormant Apply/recovery groups until relevant. Initial dialog bounds follow the owning screen work area. Existing consent, progress and recovery controls remain. Saved-open preserves the connection draft. No Windows package has been rebuilt or qualified for these changes.
++
+diff --git a/suite_core/encyclopedia/catalog_ui.py b/suite_core/encyclopedia/catalog_ui.py
+index ab6cf35..46f060f 100644
+--- a/suite_core/encyclopedia/catalog_ui.py
++++ b/suite_core/encyclopedia/catalog_ui.py
+@@ -932 +931,0 @@ class EncyclopediaCatalogHost(QObject):
+-            self.dialog.resize(1000, 740)
+@@ -934 +933 @@ class EncyclopediaCatalogHost(QObject):
+-            intro = QLabel("Choose a local Tag data package and your own catalog folder. Review before connecting or importing. Opening a database never installs defaults.")
++            intro = QLabel('Content review is separate from browsing. Connecting and importing still require their own confirmations.')
+@@ -961 +960 @@ class EncyclopediaCatalogHost(QObject):
+-            self.pane = TagDatabasePane(self.controller, parent=self.dialog)
++            self.pane = TagDatabasePane(self.controller, parent=self.dialog, reader_mode=True)
+@@ -964,0 +964,4 @@ class EncyclopediaCatalogHost(QObject):
++            screen = self.window.screen()
++            area = screen.availableGeometry() if screen is not None else None
++            self.dialog.resize(min(1000, max(1, area.width()-32)) if area else 1000,
++                               min(740, max(1, area.height()-64)) if area else 740)
+diff --git a/suite_core/manager/tag_database_ui.py b/suite_core/manager/tag_database_ui.py
+index 23bcb9f..04de6f5 100644
+--- a/suite_core/manager/tag_database_ui.py
++++ b/suite_core/manager/tag_database_ui.py
+@@ -15 +15 @@ class TagDatabasePane(QWidget):
+-    def __init__(self, controller, *, encyclopedia=None, parent=None, clock=monotonic):
++    def __init__(self, controller, *, encyclopedia=None, parent=None, clock=monotonic, reader_mode=False):
+@@ -19,0 +20,2 @@ class TagDatabasePane(QWidget):
++        self.reader_mode = reader_mode
++        self._empty_catalog_label = 'No catalog chosen for content review' if reader_mode else 'No catalog connected'
+@@ -32,2 +34,2 @@ class TagDatabasePane(QWidget):
+-        content.addWidget(workspace_heading("Databases"))
+-        self.goal = self._label("Connect a Tag catalog, then preview the vocabulary you want to install or update. Your local edits and original image assignments are retained.")
++        content.addWidget(workspace_heading('Choose a catalog for content review' if reader_mode else 'Databases'))
++        self.goal = self._label('Open a saved connection, or review a local source and catalog below. Your Reader view stays separate; nothing imports automatically.' if reader_mode else 'Connect a Tag catalog, then preview the vocabulary you want to install or update. Your local edits and original image assignments are retained.')
+@@ -35 +37 @@ class TagDatabasePane(QWidget):
+-        content.addWidget(self._label("Selected catalog"))
++        content.addWidget(self._label('Catalog for content review' if reader_mode else 'Selected catalog'))
+@@ -40 +42 @@ class TagDatabasePane(QWidget):
+-            self.catalog.addItem("No catalog connected")
++            self.catalog.addItem(self._empty_catalog_label)
+@@ -282,0 +285,6 @@ class TagDatabasePane(QWidget):
++        dormant = (self.reader_mode and not c.choices and c.choice is None
++                   and c.review is None and c.result is None and not c.pending
++                   and not c.close_held and not c.faulted and not c.error and not c.closed)
++        if self.reader_mode:
++            self.review_actions.setVisible(not dormant)
++            self.recovery_actions.setVisible(not dormant)
+@@ -300 +308 @@ class TagDatabasePane(QWidget):
+-        if self.catalog.count() != max(1, len(c.choices)) or bool(c.choices) and self.catalog.itemText(0) == "No catalog connected":
++        if self.catalog.count() != max(1, len(c.choices)) or bool(c.choices) and self.catalog.itemText(0) == self._empty_catalog_label:
+@@ -303 +311 @@ class TagDatabasePane(QWidget):
+-            if not c.choices: self.catalog.addItem("No catalog connected")
++            if not c.choices: self.catalog.addItem(self._empty_catalog_label)
+diff --git a/suite_core/tests/test_encyclopedia_catalog_ui.py b/suite_core/tests/test_encyclopedia_catalog_ui.py
+index eb790e9..c8415c8 100644
+--- a/suite_core/tests/test_encyclopedia_catalog_ui.py
++++ b/suite_core/tests/test_encyclopedia_catalog_ui.py
+@@ -118 +118,3 @@ def test_offline_help_update_unavailable_does_not_block_browsing(app, tmp_path,
+-def test_visible_optional_content_reuses_original_review_and_apply(app, selected):
++def test_visible_optional_content_reuses_original_review_and_apply(app, selected, monkeypatch):
++    from types import SimpleNamespace
++    from PySide6.QtCore import QRect
+@@ -124,0 +127 @@ def test_visible_optional_content_reuses_original_review_and_apply(app, selected
++    monkeypatch.setattr(window, 'screen', lambda: SimpleNamespace(availableGeometry=lambda: QRect(0,0,1920,1080)))
+@@ -371,0 +375,3 @@ def test_visible_saved_reload_keeps_actions_and_completed_status_reachable(
++        pane.source_directory.setText('retained-source-draft')
++        pane.catalog_directory.setText('retained-catalog-draft')
++        pane.connection_options.setChecked(False)
+@@ -375,2 +381,3 @@ def test_visible_saved_reload_keeps_actions_and_completed_status_reachable(
+-        assert pane.source_directory.text() == str(source)
+-        assert pane.catalog_directory.text() == str(root)
++        assert pane.source_directory.text() == 'retained-source-draft'
++        assert pane.catalog_directory.text() == 'retained-catalog-draft'
++        assert str(root) in pane.connected_context.text()
+diff --git a/suite_core/tests/test_tag_database_context.py b/suite_core/tests/test_tag_database_context.py
+index 2002c59..80f5413 100644
+--- a/suite_core/tests/test_tag_database_context.py
++++ b/suite_core/tests/test_tag_database_context.py
+@@ -16,0 +17,24 @@ from suite_core.knowledge.catalog_migration_preview import PackRevision
++@pytest.mark.parametrize('reader_mode', [False, True])
++def test_reader_entry_mode_preserves_default_and_surfaces_faults(qt_test_scope, tmp_path, request, reader_mode):
++    from suite_core.manager.resource_executor import ResourceExecutorOwner
++    executor = ResourceExecutorOwner(); request.addfinalizer(executor.begin_close)
++    controller = TagDatabaseController(executor=executor, settings_path=tmp_path/'settings.json')
++    pane = TagDatabasePane(controller, reader_mode=reader_mode); pane.timer.stop()
++    qt_test_scope.show(pane)
++    assert pane.review_actions.isHidden() is reader_mode
++    assert pane.recovery_actions.isHidden() is reader_mode
++    assert pane.connection_options.isChecked() and pane.open_connection.isVisible()
++    assert controller.choice is None and controller.connection_review is None
++    pane.source_directory.setText('retained-source'); pane.catalog_directory.setText('retained-catalog')
++    pane.connection_options.setChecked(False)
++    controller.error = 'Retained connection failure'; pane.render()
++    assert not pane.review_actions.isHidden() and not pane.recovery_actions.isHidden()
++    assert controller.error == 'Retained connection failure'
++    controller.error = ''; controller.faulted = True; pane.render()
++    assert not pane.review_actions.isHidden() and not pane.recovery_actions.isHidden()
++    controller.faulted = False; pane.render()
++    assert pane.review_actions.isHidden() is reader_mode
++    assert pane.source_directory.text() == 'retained-source' and pane.catalog_directory.text() == 'retained-catalog'
++    assert not pane.connection_options.isChecked() and not (tmp_path/'settings.json').exists()
++
++
+diff --git a/tests/test_encyclopedia_catalog_creation_ui.py b/tests/test_encyclopedia_catalog_creation_ui.py
+index ba18fd7..176afb8 100644
+--- a/tests/test_encyclopedia_catalog_creation_ui.py
++++ b/tests/test_encyclopedia_catalog_creation_ui.py
+@@ -481,0 +482,2 @@ def test_loaded_empty_card_original_review_and_populated_return(app, tmp_path, m
++    from types import SimpleNamespace
++    from PySide6.QtCore import QRect
+@@ -500,0 +503 @@ def test_loaded_empty_card_original_review_and_populated_return(app, tmp_path, m
++    monkeypatch.setattr(window, 'screen', lambda: SimpleNamespace(availableGeometry=lambda: QRect(0,0,*viewport)))
+@@ -522 +525,12 @@ def test_loaded_empty_card_original_review_and_populated_return(app, tmp_path, m
+-        host.dialog.resize(min(960,viewport[0]-64),min(660,viewport[1]-64));app.processEvents()
++        assert host.dialog.width() <= viewport[0]-32 and host.dialog.height() <= viewport[1]-64
++        assert host.pane.reader_mode and 'content review' in host.pane.catalog.itemText(0)
++        assert host.pane.review_actions.isHidden() and host.pane.recovery_actions.isHidden()
++        assert host.pane.open_connection.isVisible() and host.pane.connection_options.isVisible()
++        capture('review-initial',host.dialog)
++        draft=host.pane.connection_options.isChecked()
++        host.pane.connection_options.setFocus();QTest.keyClick(host.pane.connection_options,Qt.Key_Space);app.processEvents()
++        assert host.pane.connection_options.isChecked() is not draft
++        QTest.keyClick(host.pane.connection_options,Qt.Key_Space);app.processEvents()
++        assert host.pane.connection_options.isChecked() is draft
++        QTest.keyClick(host.pane.connection_options,Qt.Key_Tab);app.processEvents()
++        assert host.pane.source_directory.hasFocus()
+@@ -523,0 +538,5 @@ def test_loaded_empty_card_original_review_and_populated_return(app, tmp_path, m
++        host.pane._review_scroll.ensureWidgetVisible(host.pane.open_connection);app.processEvents()
++        QTest.mouseClick(host.pane.open_connection,Qt.LeftButton);pump(app,lambda:not host.busy)
++        assert host.controller.error and host.controller.choice is None
++        assert not host.pane.review_actions.isHidden() and not host.pane.recovery_actions.isHidden()
++        capture('review-saved-unavailable',host.dialog)

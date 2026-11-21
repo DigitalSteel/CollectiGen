@@ -1,0 +1,23 @@
+--- a/suite_core/manager/entry_binding.py
++++ b/suite_core/manager/entry_binding.py
+@@ -164,8 +164,9 @@
+ 
+     from .bootstrap_entry import EntryHold
+     from release_contract import sha256_file
+-    from suite_core.discovery.component_release_signature import _json
+-    from suite_core.discovery.manager_runtime_detached_admission import DetachedAdmissionPlan, PAYLOAD_ENTRY
++    from suite_core.discovery.manager_runtime_detached_admission import (
++        DetachedAdmissionPlan, PAYLOAD_ENTRY, manager_inventory_json,
++    )
+     from suite_core.installation import _path
+ 
+     if (type(signed_worker) is not tuple or len(signed_worker) != 2
+@@ -177,7 +178,7 @@
+         raise EntryHold("training_worker_inventory_pin_changed")
+     code = admitted.layout.code_root / "Apps" / "Manager" / "current"
+     executable = _path(code / PAYLOAD_ENTRY)
+-    rows = _json(proof, "detached inventory")["files"]
++    rows = manager_inventory_json(proof)["files"]
+     manager = next((row for row in rows if row["path"] == PAYLOAD_ENTRY), None)
+     if manager is None or not executable.is_file() or sha256_file(executable) != manager["sha256"]:
+         raise EntryHold("training_worker_manager_identity_changed")

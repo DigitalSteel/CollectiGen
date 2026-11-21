@@ -1,0 +1,5 @@
+--- a/core/component_acquisition.py
++++ b/core/component_acquisition.py
+@@ -336 +336 @@
+-        self._check(should_cancel)
++        self._check_inflight_offer(offer, should_cancel)

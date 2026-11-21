@@ -1,0 +1,720 @@
+{
+  "schema_version": 1,
+  "journey_id": "model-selector-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    "qt_app/model_selector_dialog.py": "ffe1af6a4efefb062b7d55b41d656e1963e2529f916513c89d7c07780dba918c",
+    "tests/test_learning_selector_operation_delays_ui.py": "2d8cdb0df9b0adfe072ef455da0ba062044420d2b8d1dc74b49fe1ce0404fb1a",
+    "tests/test_learning_model_selector_guards_ui.py": "6368e313b2e31721f810e92efc7b3a2307510935d46231eb3669340a9dd592f6",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "core/model_selection.py": "1eb83666567a3814122b724f681889c12bf1ce370a1b5c8424ffc2d753cc8789",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/help_content.py": "81013ea5f4815d8dcbee3b42995f30525063696a0ffaa1740143698e7d285880",
+    "qt_app/learning_help_search.py": "d9708d0e73cc7929787d2200cc395552e90f44e34d3e89bdca87ccaaf2b490dd",
+    "resources/learning/bundled_topics.json": "9f209e925bb6f04c63c990825c79ff41c1519f1a4929c1cdf1069ebd5998683f",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "b00c0c4ea295b888e3f5c6f197af73ec2eb388e6ba1d38806c1ca78099cabfff"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-import_choice-delay/01_waiting_unknown_total.png": "9a8544c7b12a3bb3436ecfc284798eb5a84b6d0a765d5d50a35219f44f96c13b",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-import_choice-failure/01_failure_retry.png": "7d3a4190d1e98c569c936a03a8321475231f6b4fb213b5fe29d41158e4830a2d",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-import_choice-reading/01_return_held.png": "9b1c7263a6096447273016f724520427c22cf0cf8728b020b1136c55235da4ed",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-import_choice-stop/01_stopping.png": "2cea16b68efd99b1e8250411964ef3af64faf0b5cb8fcabaa3ce59217bc0832d",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-import_choice-stop/02_return_retained.png": "545abd7fdc55d98d4872f3245d7e9dee8129ec2920d665021a7677be6963cd0d",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-delay/01_waiting_unknown_total.png": "0e7cf143a80b0e5d4344dfe135645db69f6761c94a53823c1cfe06c9e3a023a3",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-delay/02_measured_progress.png": "3dad648edbb39abff8848d6cfb8de0eb94cf50200e477cdfc89fb7e2acede694",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-delay/03_completed.png": "51f4e2cec49e8c50f9d19afc3d89fa006d08a2fabf3760d3893f62ab68d73a4f",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-failure/01_failure_retry.png": "dbccdc1c4b14ecde9c104e8cc9b564549f7adfa0c20867027c598c400743f287",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-reading/01_return_held.png": "590be390d7594da44d2908677ff9455d5e5b94621d56bd20b8b84cdc4c4af2c2",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-stop/01_stopping.png": "295fe6147687303af42201d8e8482fcb26baeb52b85c6859dee9654e8e2a58df",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-stop/02_return_retained.png": "1c45d5e1e514eefcae70e4a556f2c26b3f6026ef88b1525c4b6fb9bc9d70eb84",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_registration-delay/01_waiting_unknown_total.png": "33fa797aae02fe0d9f2d2d451c603bd58414396b36f69f834859db6e3af54707",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_registration-delay/02_measured_progress.png": "cba913cbcd78dabd64b9abd61fab58f062138407e7ef1c0ec73eaaa8e45efc6d",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_registration-delay/03_completed.png": "8b852d564cfac80dbe947f5601fbbf9b41ae4fe3fe7c8531862e4829a5ea9b0a",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_registration-failure/01_failure_retry.png": "6bb2670b3233aad97844efe79d7802955ef6095c3fca0de1ba48303f39f32448",
+    ".tmp/lrn-full/g66b2d/visual02/captures/dark-managed_registration-reading/01_return_held.png": "d2b9a355a51a59db31485400f8e292878e1874e586821a8b93edb1f669ca0240",
+    ".tmp/lrn-full/g66b2d/visual02/captures/dark-managed_registration-reading/02_catalog_refreshed.png": "15d4df5a9a541cccd806ae3c5ab7b3b0adc7e45beec36c547283487f02ca46b8",
+    ".tmp/lrn-full/g66b2d/visual02/captures/dark-managed_registration-stop/01_stopping.png": "d38ab209ad4e95c5b1db92c22039f456d257e0d6c705ccf979f371a56ed86a0f",
+    ".tmp/lrn-full/g66b2d/visual02/captures/dark-managed_registration-stop/02_return_retained.png": "322ec09bcacafc4f39c49be7cbd0cd55cd0241b41a195ca8393258627829f231",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-preferences-delay/01_waiting_unknown_total.png": "7c5f1bb14252edec3e391d4f069489a89f427224853c6b3269c536b17fb07e8e",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-preferences-delay/03_completed.png": "9e905b5586a9ed0ea306f9330b21937fc4fe783d16eb5fb33c4fc933d49a24ec",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-preferences-failure/01_failure_retry.png": "7ad7fbbf52fa5dc8bd3ef957ef44f40ee8e2d0948fce027769b5fdd36d4d49a3",
+    ".tmp/lrn-full/g66b2d/visual02/captures/dark-preferences-reading/01_return_held.png": "f1ee38345f8814073792dfe668a80011720f45e72af02f88850b85ee3e234f95",
+    ".tmp/lrn-full/g66b2d/visual02/captures/dark-preferences-stop/01_stopping.png": "36b6f6de54c3824e5ee1fb4e405f39794e0fb4f8075cca5b1f68eef39c837345",
+    ".tmp/lrn-full/g66b2d/visual02/captures/dark-preferences-stop/02_return_retained.png": "6ec0053f57bc4f2f8329d6bd4235f2e1a7c283062e76588041e741c11bae0135",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-import_choice-delay/01_waiting_unknown_total.png": "a571718aa8cc8661519a94456197f3e723c71e8e416fe7299a3ccfac1288ef7f",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-import_choice-failure/01_failure_retry.png": "996544cc8009d061c08d3a564fdf6093a8aa13f52f42f88b0ea4a1e97c4cce21",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-import_choice-reading/01_return_held.png": "16b23af5aa713705ba64c7b280c8e50db4b1fa8940fe4e470b81a8f26acf319c",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-import_choice-stop/01_stopping.png": "720c2501f5aa72bdf99fa34411fbcbe5b7d5196bd4e77b35830b4ed010baa307",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-import_choice-stop/02_return_retained.png": "9284d75a1ba1c1757178197e9b1f2dbaa284ae352bb927386eda7bb7004927f5",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-delay/01_waiting_unknown_total.png": "b50b3bfdd046d7f96a863026db451297e474f694bc596656816220f54cad4e3c",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-delay/02_measured_progress.png": "6c3344038113c7fefd5bd9df987cdaac9b1823750a39bc685bb06cbcba3afb12",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-delay/03_completed.png": "0eb9136d252f550171f3909776062b760e00a99ffdb662a65df427adc2dedb06",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-failure/01_failure_retry.png": "bed454eb3ae919cf46c67b06e0f146a039d81dc4b6571b9f26e6015ac8066aac",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-reading/01_return_held.png": "9fffddf87b4504d3512c9ca7aaa594facc3086516a9008378878d911b8fb887a",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-stop/01_stopping.png": "dab3316ec80ae348d8d6deae3587832ea5770bc4914ccc4f3f9f4a2eea5832db",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-stop/02_return_retained.png": "c27e3c79bdfcf8d6a77819ed6152d9df9f9aeb34246f1679bd84e2c6a6ea0646",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_registration-delay/01_waiting_unknown_total.png": "8508b6401fe33350a706947729658303a435103ff09c06e846cbe6e2216780ce",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_registration-delay/02_measured_progress.png": "fffa6c80bc86af0a16e35f0d26004aac2762ae0acd5e1948a33e1e523ad1be20",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_registration-delay/03_completed.png": "e5d2d7dac7fffa9af4b5bc7162b3f05e015242272b215642b53d8c2dce2e336d",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_registration-failure/01_failure_retry.png": "25acbf1effa6ad0c7b0b556bd05a5f7cae2360d3d460c5c55499abd9641af84d",
+    ".tmp/lrn-full/g66b2d/visual02/captures/light-managed_registration-reading/01_return_held.png": "2baa6390010d9a7f524194ed265322170774788ed579008f33e3eefd0691c35e",
+    ".tmp/lrn-full/g66b2d/visual02/captures/light-managed_registration-reading/02_catalog_refreshed.png": "437c80756724da9977d913a4975ac28ef6f08837c6f77ab036a72c1a6c70ca6a",
+    ".tmp/lrn-full/g66b2d/visual02/captures/light-managed_registration-stop/01_stopping.png": "66c60d5bd2f641fea1f8743b82255a8ad699f1c71988e21687f63c42ad1f4136",
+    ".tmp/lrn-full/g66b2d/visual02/captures/light-managed_registration-stop/02_return_retained.png": "569f781604ad98a0a1491f5e4b2bd9f53aad0cf65d72f6cdf542b1c604021032",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-preferences-delay/01_waiting_unknown_total.png": "2ce94a9ff51a74ec025cb0b756ff17fc842034f480c035a6dee81beec1c65d33",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-preferences-delay/03_completed.png": "f8d0861cc4bdd79b8ea18b263a7094b66af3ecb156569df7399caf84262ef5e1",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-preferences-failure/01_failure_retry.png": "e9411315b5ecae0664cdac6578531fbf75f2813285eeb3bf9cb50f0b358f6124",
+    ".tmp/lrn-full/g66b2d/visual02/captures/light-preferences-reading/01_return_held.png": "9212830f556acb2a829b69e6402b66de2ee10b1bc1cd7e9a4198f8bf3a4228f9",
+    ".tmp/lrn-full/g66b2d/visual02/captures/light-preferences-stop/01_stopping.png": "d93f96f12f5329b3e81a84feb3ed1719924344668c415e1442b63c4e80b1e7e1",
+    ".tmp/lrn-full/g66b2d/visual02/captures/light-preferences-stop/02_return_retained.png": "f7d0f2816ef590956840c810324792630dda54b6b80f8b5729427da445dc29f5",
+    ".tmp/lrn-full/g66b2d/reuse-proof.json": "d63db52b78cf2e6fe9051897997af5f94a48f47e4d7bcf3b0d121c832fd8c8cf",
+    ".tmp/lrn-full/g66b2d/visual-review.json": "2faa5f407a0d1b22bf544d5d02b46d629a84b8ae2653ca013c772293a4eec813",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-import_choice-delay/geometry.jsonl": "5d408e81d1523cbd07d3f64bb41e65a9884c5df293d9ab8861ddd4d22535a3af",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-import_choice-failure/geometry.jsonl": "f3142194760c706a479f479a65b21489f0f9401d126b7dbf3fecde6026e39291",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-import_choice-reading/geometry.jsonl": "7575fc2dfb491dd6557210e0c537b3945a1ad3d0bb6ee5da0d80f9eaadbc5cb2",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-import_choice-stop/geometry.jsonl": "0b91f441e35c3d9f22b3e78c998f726ba11f345a5b5b00f66df08db5730a33ec",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-delay/geometry.jsonl": "51b4137d0639984ed56447990cef8943785f937fefc0529148211772568658f0",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-failure/geometry.jsonl": "3bf1eb7e9435a889c79df53fc3802ece3d43416f7c5138246c912a898447f1b2",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-reading/geometry.jsonl": "ba5c29381293f805e6eff8f45ba5f3534dcd951508b8406e55e2797ea13dddac",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-stop/geometry.jsonl": "45132f8e5533df94342d175b2eee84aaba812c2f83d23d3fbcb51500342792e0",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_registration-delay/geometry.jsonl": "d782710096904f96575afefc2a0d057228dcf63c31331c9e76da9f826ac1b967",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_registration-failure/geometry.jsonl": "4ee61d5df903c0478cb15d37b3594baadff3ad910e2b5718067a5ed58b22832a",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-preferences-delay/geometry.jsonl": "f4d12522511b3f76d97f1d268485ed9f25eba1754fecb9db50f28cb2683d248b",
+    ".tmp/lrn-full/g66b2d/visual01/captures/dark-preferences-failure/geometry.jsonl": "2162b3dde7c2535db14b7d6bf7332fa81c863da4a7f3ddf6ee8f7de1f9c786be",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-import_choice-delay/geometry.jsonl": "67986dba184b40ae5557a3c25d8a9c4802022af26796a57099d04352a6f67653",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-import_choice-failure/geometry.jsonl": "d9b04c9882b7e160c609b46a044e397ccd9a20bdcc4e032f1f97372ef644e033",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-import_choice-reading/geometry.jsonl": "7f5632a8b07621a68eca37dec02ba41396f07eb9d867550b4ddfc14a70249527",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-import_choice-stop/geometry.jsonl": "7318a8a06d79b1cfffc1e2b5839eb62feb054463a08d3d0da0c42477ac48d047",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-delay/geometry.jsonl": "29986a7c38afde0e3fe5b9db0af9bb343b60de047a8095894fc05ef2a844a5e5",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-failure/geometry.jsonl": "ef570a4b3eaaf168343e1a5d71dac37373a66d1b3f93d5eb3034e934128c52a9",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-reading/geometry.jsonl": "a809a192b2dd269d0ccb884feae70d23f52545ba416f512a6e8667a5a7056c41",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-stop/geometry.jsonl": "daa8aabf272bff74980445625e8624cf8566165274a6ae094681c0a647d3177c",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_registration-delay/geometry.jsonl": "a16488e8e0e8bbd68b95f35eb532c47159e31a0050a292c4c53f9601a74f44ee",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_registration-failure/geometry.jsonl": "a010412ea56799aaa0b91d0eaeea8428f386b56b834bc818bd219a4cf6376918",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-preferences-delay/geometry.jsonl": "c0c7f71c7ad1416d1ade1846308b3a54e61642055bd1028a84ea3fb2bb4d13c6",
+    ".tmp/lrn-full/g66b2d/visual01/captures/light-preferences-failure/geometry.jsonl": "8e6cdfa655d5296f02082cd87801c89da67844b6e9a0e3318641d8a8754744b4",
+    ".tmp/lrn-full/g66b2d/visual02/captures/dark-managed_registration-reading/geometry.jsonl": "713b046fa8d61ee19e5b982ae8d0595d9ceeb684615210a51efcf58340278b9b",
+    ".tmp/lrn-full/g66b2d/visual02/captures/dark-managed_registration-stop/geometry.jsonl": "66f08b465a1b9e92a903c821e9346788d156db80fa88a4bc03f827295b5be091",
+    ".tmp/lrn-full/g66b2d/visual02/captures/dark-preferences-reading/geometry.jsonl": "51cde870bfc61b91e63624f2fec2235ac32f9a0b95738556ca88ad57dfe768a1",
+    ".tmp/lrn-full/g66b2d/visual02/captures/dark-preferences-stop/geometry.jsonl": "49a7f1937063eb54a35c2a7887ca1063ae443bb4715aa27f743c1b9741e04e97",
+    ".tmp/lrn-full/g66b2d/visual02/captures/light-managed_registration-reading/geometry.jsonl": "622a06c45c7da061acd5ee10c314d10f6636e02dd844bc164120fec31908ad52",
+    ".tmp/lrn-full/g66b2d/visual02/captures/light-managed_registration-stop/geometry.jsonl": "2168cf36d8dab6141003c07d0f5e3bea5b0dcd128c6344364764ed37f0c36ce9",
+    ".tmp/lrn-full/g66b2d/visual02/captures/light-preferences-reading/geometry.jsonl": "43823028c0fa8c7c6fc8e6cd4368407ec50b2a3a725c54583dc96fad368f986c",
+    ".tmp/lrn-full/g66b2d/visual02/captures/light-preferences-stop/geometry.jsonl": "d7cfec2bb0cc43fd1d0f376c570efa045987ae1811c2e70d92a39d64b2971be7"
+  },
+  "states": [
+    {
+      "name": "import_choice-delay",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-import_choice-delay/01_waiting_unknown_total.png": "9a8544c7b12a3bb3436ecfc284798eb5a84b6d0a765d5d50a35219f44f96c13b",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-import_choice-delay/01_waiting_unknown_total.png": "a571718aa8cc8661519a94456197f3e723c71e8e416fe7299a3ccfac1288ef7f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets with installed Segoe UI font at supported1080p; initial1180x800, More Status can expand. Dark/light captured; broader native/font/scaling acceptance unverified.",
+      "answers": {
+        "purpose": "Review import_choice as a separate deliberate authority, without model execution or implicit accepted choice.",
+        "terms": "Name and Favorite are display preferences; pack registration stores identity; import returns a proposal only. Synthetic metadata is explicit.",
+        "next_action": "Wait, Stop Work or Stop and Close; Help stays responsive.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Unknown phases show elapsed and moving activity; measured installed-pack phases use supplied16/64MiB counters. Actual model performance is unmeasured.",
+        "completion": "Memory effect counts and public Accepted fields are asserted separately. Preference save retires only its draft; registration refreshes catalog; preview does not write; import has no preference/history/registration effects. True parent-visible import completion is untested.",
+        "recovery": "No automatic retries or Accepted after Reading close. Stale pack preview invalidated only after explicit catalog Reload; fresh preview remains. Completed writes hold display-dependent actions until Reload.",
+        "primary_action": "Operation-specific Save Name and Favorite, Verify Installed Pack, Register Verified Pack or Use File Choice in Import at rest; Stop Work versus Stop and Close during work.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "Shared progress/status and More Status reused. Footer density and card/summary elision remain broader acceptance limits, not a novice pass."
+      },
+      "first_run_semantics": "Stored model metadata is not model execution; save, registration, preview and import proposal stay distinct. Correct explicit continuation follows held work.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "import_choice-failure",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-import_choice-failure/01_failure_retry.png": "7d3a4190d1e98c569c936a03a8321475231f6b4fb213b5fe29d41158e4830a2d",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-import_choice-failure/01_failure_retry.png": "996544cc8009d061c08d3a564fdf6093a8aa13f52f42f88b0ea4a1e97c4cce21"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets with installed Segoe UI font at supported1080p; initial1180x800, More Status can expand. Dark/light captured; broader native/font/scaling acceptance unverified.",
+      "answers": {
+        "purpose": "Review import_choice as a separate deliberate authority, without model execution or implicit accepted choice.",
+        "terms": "Name and Favorite are display preferences; pack registration stores identity; import returns a proposal only. Synthetic metadata is explicit.",
+        "next_action": "Read full failure through More Status and explicitly retry the same operation.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Unknown phases show elapsed and moving activity; measured installed-pack phases use supplied16/64MiB counters. Actual model performance is unmeasured.",
+        "completion": "Memory effect counts and public Accepted fields are asserted separately. Preference save retires only its draft; registration refreshes catalog; preview does not write; import has no preference/history/registration effects. True parent-visible import completion is untested.",
+        "recovery": "No automatic retries or Accepted after Reading close. Stale pack preview invalidated only after explicit catalog Reload; fresh preview remains. Completed writes hold display-dependent actions until Reload.",
+        "primary_action": "Operation-specific Save Name and Favorite, Verify Installed Pack, Register Verified Pack or Use File Choice in Import at rest; Stop Work versus Stop and Close during work.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "Shared progress/status and More Status reused. Footer density and card/summary elision remain broader acceptance limits, not a novice pass."
+      },
+      "first_run_semantics": "Stored model metadata is not model execution; save, registration, preview and import proposal stay distinct. Correct explicit continuation follows held work.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "import_choice-reading",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-import_choice-reading/01_return_held.png": "9b1c7263a6096447273016f724520427c22cf0cf8728b020b1136c55235da4ed",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-import_choice-reading/01_return_held.png": "16b23af5aa713705ba64c7b280c8e50db4b1fa8940fe4e470b81a8f26acf319c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets with installed Segoe UI font at supported1080p; initial1180x800, More Status can expand. Dark/light captured; broader native/font/scaling acceptance unverified.",
+      "answers": {
+        "purpose": "Review import_choice as a separate deliberate authority, without model execution or implicit accepted choice.",
+        "terms": "Name and Favorite are display preferences; pack registration stores identity; import returns a proposal only. Synthetic metadata is explicit.",
+        "next_action": "Finish reading, then Reload saved effects; preview re-verifies explicitly and import explicitly returns the held proposal.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Unknown phases show elapsed and moving activity; measured installed-pack phases use supplied16/64MiB counters. Actual model performance is unmeasured.",
+        "completion": "Memory effect counts and public Accepted fields are asserted separately. Preference save retires only its draft; registration refreshes catalog; preview does not write; import has no preference/history/registration effects. True parent-visible import completion is untested.",
+        "recovery": "No automatic retries or Accepted after Reading close. Stale pack preview invalidated only after explicit catalog Reload; fresh preview remains. Completed writes hold display-dependent actions until Reload.",
+        "primary_action": "Operation-specific Save Name and Favorite, Verify Installed Pack, Register Verified Pack or Use File Choice in Import at rest; Stop Work versus Stop and Close during work.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "Shared progress/status and More Status reused. Footer density and card/summary elision remain broader acceptance limits, not a novice pass."
+      },
+      "first_run_semantics": "Stored model metadata is not model execution; save, registration, preview and import proposal stay distinct. Correct explicit continuation follows held work.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "import_choice-stop",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-import_choice-stop/01_stopping.png": "2cea16b68efd99b1e8250411964ef3af64faf0b5cb8fcabaa3ce59217bc0832d",
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-import_choice-stop/02_return_retained.png": "545abd7fdc55d98d4872f3245d7e9dee8129ec2920d665021a7677be6963cd0d",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-import_choice-stop/01_stopping.png": "720c2501f5aa72bdf99fa34411fbcbe5b7d5196bd4e77b35830b4ed010baa307",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-import_choice-stop/02_return_retained.png": "9284d75a1ba1c1757178197e9b1f2dbaa284ae352bb927386eda7bb7004927f5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets with installed Segoe UI font at supported1080p; initial1180x800, More Status can expand. Dark/light captured; broader native/font/scaling acceptance unverified.",
+      "answers": {
+        "purpose": "Review import_choice as a separate deliberate authority, without model execution or implicit accepted choice.",
+        "terms": "Name and Favorite are display preferences; pack registration stores identity; import returns a proposal only. Synthetic metadata is explicit.",
+        "next_action": "Review retained effects, then Reload writes or explicitly retry a read/proposal; Stop does not undo saved work.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Unknown phases show elapsed and moving activity; measured installed-pack phases use supplied16/64MiB counters. Actual model performance is unmeasured.",
+        "completion": "Memory effect counts and public Accepted fields are asserted separately. Preference save retires only its draft; registration refreshes catalog; preview does not write; import has no preference/history/registration effects. True parent-visible import completion is untested.",
+        "recovery": "No automatic retries or Accepted after Reading close. Stale pack preview invalidated only after explicit catalog Reload; fresh preview remains. Completed writes hold display-dependent actions until Reload.",
+        "primary_action": "Operation-specific Save Name and Favorite, Verify Installed Pack, Register Verified Pack or Use File Choice in Import at rest; Stop Work versus Stop and Close during work.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "Shared progress/status and More Status reused. Footer density and card/summary elision remain broader acceptance limits, not a novice pass."
+      },
+      "first_run_semantics": "Stored model metadata is not model execution; save, registration, preview and import proposal stay distinct. Correct explicit continuation follows held work.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "managed_preview-delay",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-delay/01_waiting_unknown_total.png": "0e7cf143a80b0e5d4344dfe135645db69f6761c94a53823c1cfe06c9e3a023a3",
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-delay/02_measured_progress.png": "3dad648edbb39abff8848d6cfb8de0eb94cf50200e477cdfc89fb7e2acede694",
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-delay/03_completed.png": "51f4e2cec49e8c50f9d19afc3d89fa006d08a2fabf3760d3893f62ab68d73a4f",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-delay/01_waiting_unknown_total.png": "b50b3bfdd046d7f96a863026db451297e474f694bc596656816220f54cad4e3c",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-delay/02_measured_progress.png": "6c3344038113c7fefd5bd9df987cdaac9b1823750a39bc685bb06cbcba3afb12",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-delay/03_completed.png": "0eb9136d252f550171f3909776062b760e00a99ffdb662a65df427adc2dedb06"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets with installed Segoe UI font at supported1080p; initial1180x800, More Status can expand. Dark/light captured; broader native/font/scaling acceptance unverified.",
+      "answers": {
+        "purpose": "Review managed_preview as a separate deliberate authority, without model execution or implicit accepted choice.",
+        "terms": "Name and Favorite are display preferences; pack registration stores identity; import returns a proposal only. Synthetic metadata is explicit.",
+        "next_action": "Wait, Stop Work or Stop and Close; Help stays responsive.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Unknown phases show elapsed and moving activity; measured installed-pack phases use supplied16/64MiB counters. Actual model performance is unmeasured.",
+        "completion": "Memory effect counts and public Accepted fields are asserted separately. Preference save retires only its draft; registration refreshes catalog; preview does not write; import has no preference/history/registration effects. True parent-visible import completion is untested.",
+        "recovery": "No automatic retries or Accepted after Reading close. Stale pack preview invalidated only after explicit catalog Reload; fresh preview remains. Completed writes hold display-dependent actions until Reload.",
+        "primary_action": "Operation-specific Save Name and Favorite, Verify Installed Pack, Register Verified Pack or Use File Choice in Import at rest; Stop Work versus Stop and Close during work.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "Shared progress/status and More Status reused. Footer density and card/summary elision remain broader acceptance limits, not a novice pass."
+      },
+      "first_run_semantics": "Stored model metadata is not model execution; save, registration, preview and import proposal stay distinct. Correct explicit continuation follows held work.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "managed_preview-failure",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-failure/01_failure_retry.png": "dbccdc1c4b14ecde9c104e8cc9b564549f7adfa0c20867027c598c400743f287",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-failure/01_failure_retry.png": "bed454eb3ae919cf46c67b06e0f146a039d81dc4b6571b9f26e6015ac8066aac"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets with installed Segoe UI font at supported1080p; initial1180x800, More Status can expand. Dark/light captured; broader native/font/scaling acceptance unverified.",
+      "answers": {
+        "purpose": "Review managed_preview as a separate deliberate authority, without model execution or implicit accepted choice.",
+        "terms": "Name and Favorite are display preferences; pack registration stores identity; import returns a proposal only. Synthetic metadata is explicit.",
+        "next_action": "Read full failure through More Status and explicitly retry the same operation.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Unknown phases show elapsed and moving activity; measured installed-pack phases use supplied16/64MiB counters. Actual model performance is unmeasured.",
+        "completion": "Memory effect counts and public Accepted fields are asserted separately. Preference save retires only its draft; registration refreshes catalog; preview does not write; import has no preference/history/registration effects. True parent-visible import completion is untested.",
+        "recovery": "No automatic retries or Accepted after Reading close. Stale pack preview invalidated only after explicit catalog Reload; fresh preview remains. Completed writes hold display-dependent actions until Reload.",
+        "primary_action": "Operation-specific Save Name and Favorite, Verify Installed Pack, Register Verified Pack or Use File Choice in Import at rest; Stop Work versus Stop and Close during work.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "Shared progress/status and More Status reused. Footer density and card/summary elision remain broader acceptance limits, not a novice pass."
+      },
+      "first_run_semantics": "Stored model metadata is not model execution; save, registration, preview and import proposal stay distinct. Correct explicit continuation follows held work.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "managed_preview-reading",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-reading/01_return_held.png": "590be390d7594da44d2908677ff9455d5e5b94621d56bd20b8b84cdc4c4af2c2",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-reading/01_return_held.png": "9fffddf87b4504d3512c9ca7aaa594facc3086516a9008378878d911b8fb887a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets with installed Segoe UI font at supported1080p; initial1180x800, More Status can expand. Dark/light captured; broader native/font/scaling acceptance unverified.",
+      "answers": {
+        "purpose": "Review managed_preview as a separate deliberate authority, without model execution or implicit accepted choice.",
+        "terms": "Name and Favorite are display preferences; pack registration stores identity; import returns a proposal only. Synthetic metadata is explicit.",
+        "next_action": "Finish reading, then Reload saved effects; preview re-verifies explicitly and import explicitly returns the held proposal.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Unknown phases show elapsed and moving activity; measured installed-pack phases use supplied16/64MiB counters. Actual model performance is unmeasured.",
+        "completion": "Memory effect counts and public Accepted fields are asserted separately. Preference save retires only its draft; registration refreshes catalog; preview does not write; import has no preference/history/registration effects. True parent-visible import completion is untested.",
+        "recovery": "No automatic retries or Accepted after Reading close. Stale pack preview invalidated only after explicit catalog Reload; fresh preview remains. Completed writes hold display-dependent actions until Reload.",
+        "primary_action": "Operation-specific Save Name and Favorite, Verify Installed Pack, Register Verified Pack or Use File Choice in Import at rest; Stop Work versus Stop and Close during work.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "Shared progress/status and More Status reused. Footer density and card/summary elision remain broader acceptance limits, not a novice pass."
+      },
+      "first_run_semantics": "Stored model metadata is not model execution; save, registration, preview and import proposal stay distinct. Correct explicit continuation follows held work.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "managed_preview-stop",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-stop/01_stopping.png": "295fe6147687303af42201d8e8482fcb26baeb52b85c6859dee9654e8e2a58df",
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_preview-stop/02_return_retained.png": "1c45d5e1e514eefcae70e4a556f2c26b3f6026ef88b1525c4b6fb9bc9d70eb84",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-stop/01_stopping.png": "dab3316ec80ae348d8d6deae3587832ea5770bc4914ccc4f3f9f4a2eea5832db",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_preview-stop/02_return_retained.png": "c27e3c79bdfcf8d6a77819ed6152d9df9f9aeb34246f1679bd84e2c6a6ea0646"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets with installed Segoe UI font at supported1080p; initial1180x800, More Status can expand. Dark/light captured; broader native/font/scaling acceptance unverified.",
+      "answers": {
+        "purpose": "Review managed_preview as a separate deliberate authority, without model execution or implicit accepted choice.",
+        "terms": "Name and Favorite are display preferences; pack registration stores identity; import returns a proposal only. Synthetic metadata is explicit.",
+        "next_action": "Review retained effects, then Reload writes or explicitly retry a read/proposal; Stop does not undo saved work.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Unknown phases show elapsed and moving activity; measured installed-pack phases use supplied16/64MiB counters. Actual model performance is unmeasured.",
+        "completion": "Memory effect counts and public Accepted fields are asserted separately. Preference save retires only its draft; registration refreshes catalog; preview does not write; import has no preference/history/registration effects. True parent-visible import completion is untested.",
+        "recovery": "No automatic retries or Accepted after Reading close. Stale pack preview invalidated only after explicit catalog Reload; fresh preview remains. Completed writes hold display-dependent actions until Reload.",
+        "primary_action": "Operation-specific Save Name and Favorite, Verify Installed Pack, Register Verified Pack or Use File Choice in Import at rest; Stop Work versus Stop and Close during work.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "Shared progress/status and More Status reused. Footer density and card/summary elision remain broader acceptance limits, not a novice pass."
+      },
+      "first_run_semantics": "Stored model metadata is not model execution; save, registration, preview and import proposal stay distinct. Correct explicit continuation follows held work.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "managed_registration-delay",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_registration-delay/01_waiting_unknown_total.png": "33fa797aae02fe0d9f2d2d451c603bd58414396b36f69f834859db6e3af54707",
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_registration-delay/02_measured_progress.png": "cba913cbcd78dabd64b9abd61fab58f062138407e7ef1c0ec73eaaa8e45efc6d",
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_registration-delay/03_completed.png": "8b852d564cfac80dbe947f5601fbbf9b41ae4fe3fe7c8531862e4829a5ea9b0a",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_registration-delay/01_waiting_unknown_total.png": "8508b6401fe33350a706947729658303a435103ff09c06e846cbe6e2216780ce",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_registration-delay/02_measured_progress.png": "fffa6c80bc86af0a16e35f0d26004aac2762ae0acd5e1948a33e1e523ad1be20",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_registration-delay/03_completed.png": "e5d2d7dac7fffa9af4b5bc7162b3f05e015242272b215642b53d8c2dce2e336d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets with installed Segoe UI font at supported1080p; initial1180x800, More Status can expand. Dark/light captured; broader native/font/scaling acceptance unverified.",
+      "answers": {
+        "purpose": "Review managed_registration as a separate deliberate authority, without model execution or implicit accepted choice.",
+        "terms": "Name and Favorite are display preferences; pack registration stores identity; import returns a proposal only. Synthetic metadata is explicit.",
+        "next_action": "Wait, Stop Work or Stop and Close; Help stays responsive.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Unknown phases show elapsed and moving activity; measured installed-pack phases use supplied16/64MiB counters. Actual model performance is unmeasured.",
+        "completion": "Memory effect counts and public Accepted fields are asserted separately. Preference save retires only its draft; registration refreshes catalog; preview does not write; import has no preference/history/registration effects. True parent-visible import completion is untested.",
+        "recovery": "No automatic retries or Accepted after Reading close. Stale pack preview invalidated only after explicit catalog Reload; fresh preview remains. Completed writes hold display-dependent actions until Reload.",
+        "primary_action": "Operation-specific Save Name and Favorite, Verify Installed Pack, Register Verified Pack or Use File Choice in Import at rest; Stop Work versus Stop and Close during work.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "Shared progress/status and More Status reused. Footer density and card/summary elision remain broader acceptance limits, not a novice pass."
+      },
+      "first_run_semantics": "Stored model metadata is not model execution; save, registration, preview and import proposal stay distinct. Correct explicit continuation follows held work.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "managed_registration-failure",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-managed_registration-failure/01_failure_retry.png": "6bb2670b3233aad97844efe79d7802955ef6095c3fca0de1ba48303f39f32448",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-managed_registration-failure/01_failure_retry.png": "25acbf1effa6ad0c7b0b556bd05a5f7cae2360d3d460c5c55499abd9641af84d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets with installed Segoe UI font at supported1080p; initial1180x800, More Status can expand. Dark/light captured; broader native/font/scaling acceptance unverified.",
+      "answers": {
+        "purpose": "Review managed_registration as a separate deliberate authority, without model execution or implicit accepted choice.",
+        "terms": "Name and Favorite are display preferences; pack registration stores identity; import returns a proposal only. Synthetic metadata is explicit.",
+        "next_action": "Read full failure through More Status and explicitly retry the same operation.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Unknown phases show elapsed and moving activity; measured installed-pack phases use supplied16/64MiB counters. Actual model performance is unmeasured.",
+        "completion": "Memory effect counts and public Accepted fields are asserted separately. Preference save retires only its draft; registration refreshes catalog; preview does not write; import has no preference/history/registration effects. True parent-visible import completion is untested.",
+        "recovery": "No automatic retries or Accepted after Reading close. Stale pack preview invalidated only after explicit catalog Reload; fresh preview remains. Completed writes hold display-dependent actions until Reload.",
+        "primary_action": "Operation-specific Save Name and Favorite, Verify Installed Pack, Register Verified Pack or Use File Choice in Import at rest; Stop Work versus Stop and Close during work.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "Shared progress/status and More Status reused. Footer density and card/summary elision remain broader acceptance limits, not a novice pass."
+      },
+      "first_run_semantics": "Stored model metadata is not model execution; save, registration, preview and import proposal stay distinct. Correct explicit continuation follows held work.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "managed_registration-reading",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2d/visual02/captures/dark-managed_registration-reading/01_return_held.png": "d2b9a355a51a59db31485400f8e292878e1874e586821a8b93edb1f669ca0240",
+        ".tmp/lrn-full/g66b2d/visual02/captures/dark-managed_registration-reading/02_catalog_refreshed.png": "15d4df5a9a541cccd806ae3c5ab7b3b0adc7e45beec36c547283487f02ca46b8",
+        ".tmp/lrn-full/g66b2d/visual02/captures/light-managed_registration-reading/01_return_held.png": "2baa6390010d9a7f524194ed265322170774788ed579008f33e3eefd0691c35e",
+        ".tmp/lrn-full/g66b2d/visual02/captures/light-managed_registration-reading/02_catalog_refreshed.png": "437c80756724da9977d913a4975ac28ef6f08837c6f77ab036a72c1a6c70ca6a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets with installed Segoe UI font at supported1080p; initial1180x800, More Status can expand. Dark/light captured; broader native/font/scaling acceptance unverified.",
+      "answers": {
+        "purpose": "Review managed_registration as a separate deliberate authority, without model execution or implicit accepted choice.",
+        "terms": "Name and Favorite are display preferences; pack registration stores identity; import returns a proposal only. Synthetic metadata is explicit.",
+        "next_action": "Finish reading, then Reload saved effects; preview re-verifies explicitly and import explicitly returns the held proposal.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Unknown phases show elapsed and moving activity; measured installed-pack phases use supplied16/64MiB counters. Actual model performance is unmeasured.",
+        "completion": "Memory effect counts and public Accepted fields are asserted separately. Preference save retires only its draft; registration refreshes catalog; preview does not write; import has no preference/history/registration effects. True parent-visible import completion is untested.",
+        "recovery": "No automatic retries or Accepted after Reading close. Stale pack preview invalidated only after explicit catalog Reload; fresh preview remains. Completed writes hold display-dependent actions until Reload.",
+        "primary_action": "Operation-specific Save Name and Favorite, Verify Installed Pack, Register Verified Pack or Use File Choice in Import at rest; Stop Work versus Stop and Close during work.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "Shared progress/status and More Status reused. Footer density and card/summary elision remain broader acceptance limits, not a novice pass."
+      },
+      "first_run_semantics": "Stored model metadata is not model execution; save, registration, preview and import proposal stay distinct. Correct explicit continuation follows held work.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "managed_registration-stop",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2d/visual02/captures/dark-managed_registration-stop/01_stopping.png": "d38ab209ad4e95c5b1db92c22039f456d257e0d6c705ccf979f371a56ed86a0f",
+        ".tmp/lrn-full/g66b2d/visual02/captures/dark-managed_registration-stop/02_return_retained.png": "322ec09bcacafc4f39c49be7cbd0cd55cd0241b41a195ca8393258627829f231",
+        ".tmp/lrn-full/g66b2d/visual02/captures/light-managed_registration-stop/01_stopping.png": "66c60d5bd2f641fea1f8743b82255a8ad699f1c71988e21687f63c42ad1f4136",
+        ".tmp/lrn-full/g66b2d/visual02/captures/light-managed_registration-stop/02_return_retained.png": "569f781604ad98a0a1491f5e4b2bd9f53aad0cf65d72f6cdf542b1c604021032"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets with installed Segoe UI font at supported1080p; initial1180x800, More Status can expand. Dark/light captured; broader native/font/scaling acceptance unverified.",
+      "answers": {
+        "purpose": "Review managed_registration as a separate deliberate authority, without model execution or implicit accepted choice.",
+        "terms": "Name and Favorite are display preferences; pack registration stores identity; import returns a proposal only. Synthetic metadata is explicit.",
+        "next_action": "Review retained effects, then Reload writes or explicitly retry a read/proposal; Stop does not undo saved work.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Unknown phases show elapsed and moving activity; measured installed-pack phases use supplied16/64MiB counters. Actual model performance is unmeasured.",
+        "completion": "Memory effect counts and public Accepted fields are asserted separately. Preference save retires only its draft; registration refreshes catalog; preview does not write; import has no preference/history/registration effects. True parent-visible import completion is untested.",
+        "recovery": "No automatic retries or Accepted after Reading close. Stale pack preview invalidated only after explicit catalog Reload; fresh preview remains. Completed writes hold display-dependent actions until Reload.",
+        "primary_action": "Operation-specific Save Name and Favorite, Verify Installed Pack, Register Verified Pack or Use File Choice in Import at rest; Stop Work versus Stop and Close during work.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "Shared progress/status and More Status reused. Footer density and card/summary elision remain broader acceptance limits, not a novice pass."
+      },
+      "first_run_semantics": "Stored model metadata is not model execution; save, registration, preview and import proposal stay distinct. Correct explicit continuation follows held work.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "preferences-delay",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-preferences-delay/01_waiting_unknown_total.png": "7c5f1bb14252edec3e391d4f069489a89f427224853c6b3269c536b17fb07e8e",
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-preferences-delay/03_completed.png": "9e905b5586a9ed0ea306f9330b21937fc4fe783d16eb5fb33c4fc933d49a24ec",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-preferences-delay/01_waiting_unknown_total.png": "2ce94a9ff51a74ec025cb0b756ff17fc842034f480c035a6dee81beec1c65d33",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-preferences-delay/03_completed.png": "f8d0861cc4bdd79b8ea18b263a7094b66af3ecb156569df7399caf84262ef5e1"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets with installed Segoe UI font at supported1080p; initial1180x800, More Status can expand. Dark/light captured; broader native/font/scaling acceptance unverified.",
+      "answers": {
+        "purpose": "Review preferences as a separate deliberate authority, without model execution or implicit accepted choice.",
+        "terms": "Name and Favorite are display preferences; pack registration stores identity; import returns a proposal only. Synthetic metadata is explicit.",
+        "next_action": "Wait, Stop Work or Stop and Close; Help stays responsive.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Unknown phases show elapsed and moving activity; measured installed-pack phases use supplied16/64MiB counters. Actual model performance is unmeasured.",
+        "completion": "Memory effect counts and public Accepted fields are asserted separately. Preference save retires only its draft; registration refreshes catalog; preview does not write; import has no preference/history/registration effects. True parent-visible import completion is untested.",
+        "recovery": "No automatic retries or Accepted after Reading close. Stale pack preview invalidated only after explicit catalog Reload; fresh preview remains. Completed writes hold display-dependent actions until Reload.",
+        "primary_action": "Operation-specific Save Name and Favorite, Verify Installed Pack, Register Verified Pack or Use File Choice in Import at rest; Stop Work versus Stop and Close during work.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "Shared progress/status and More Status reused. Footer density and card/summary elision remain broader acceptance limits, not a novice pass."
+      },
+      "first_run_semantics": "Stored model metadata is not model execution; save, registration, preview and import proposal stay distinct. Correct explicit continuation follows held work.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "preferences-failure",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2d/visual01/captures/dark-preferences-failure/01_failure_retry.png": "7ad7fbbf52fa5dc8bd3ef957ef44f40ee8e2d0948fce027769b5fdd36d4d49a3",
+        ".tmp/lrn-full/g66b2d/visual01/captures/light-preferences-failure/01_failure_retry.png": "e9411315b5ecae0664cdac6578531fbf75f2813285eeb3bf9cb50f0b358f6124"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets with installed Segoe UI font at supported1080p; initial1180x800, More Status can expand. Dark/light captured; broader native/font/scaling acceptance unverified.",
+      "answers": {
+        "purpose": "Review preferences as a separate deliberate authority, without model execution or implicit accepted choice.",
+        "terms": "Name and Favorite are display preferences; pack registration stores identity; import returns a proposal only. Synthetic metadata is explicit.",
+        "next_action": "Read full failure through More Status and explicitly retry the same operation.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Unknown phases show elapsed and moving activity; measured installed-pack phases use supplied16/64MiB counters. Actual model performance is unmeasured.",
+        "completion": "Memory effect counts and public Accepted fields are asserted separately. Preference save retires only its draft; registration refreshes catalog; preview does not write; import has no preference/history/registration effects. True parent-visible import completion is untested.",
+        "recovery": "No automatic retries or Accepted after Reading close. Stale pack preview invalidated only after explicit catalog Reload; fresh preview remains. Completed writes hold display-dependent actions until Reload.",
+        "primary_action": "Operation-specific Save Name and Favorite, Verify Installed Pack, Register Verified Pack or Use File Choice in Import at rest; Stop Work versus Stop and Close during work.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "Shared progress/status and More Status reused. Footer density and card/summary elision remain broader acceptance limits, not a novice pass."
+      },
+      "first_run_semantics": "Stored model metadata is not model execution; save, registration, preview and import proposal stay distinct. Correct explicit continuation follows held work.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "preferences-reading",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2d/visual02/captures/dark-preferences-reading/01_return_held.png": "f1ee38345f8814073792dfe668a80011720f45e72af02f88850b85ee3e234f95",
+        ".tmp/lrn-full/g66b2d/visual02/captures/light-preferences-reading/01_return_held.png": "9212830f556acb2a829b69e6402b66de2ee10b1bc1cd7e9a4198f8bf3a4228f9"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets with installed Segoe UI font at supported1080p; initial1180x800, More Status can expand. Dark/light captured; broader native/font/scaling acceptance unverified.",
+      "answers": {
+        "purpose": "Review preferences as a separate deliberate authority, without model execution or implicit accepted choice.",
+        "terms": "Name and Favorite are display preferences; pack registration stores identity; import returns a proposal only. Synthetic metadata is explicit.",
+        "next_action": "Finish reading, then Reload saved effects; preview re-verifies explicitly and import explicitly returns the held proposal.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Unknown phases show elapsed and moving activity; measured installed-pack phases use supplied16/64MiB counters. Actual model performance is unmeasured.",
+        "completion": "Memory effect counts and public Accepted fields are asserted separately. Preference save retires only its draft; registration refreshes catalog; preview does not write; import has no preference/history/registration effects. True parent-visible import completion is untested.",
+        "recovery": "No automatic retries or Accepted after Reading close. Stale pack preview invalidated only after explicit catalog Reload; fresh preview remains. Completed writes hold display-dependent actions until Reload.",
+        "primary_action": "Operation-specific Save Name and Favorite, Verify Installed Pack, Register Verified Pack or Use File Choice in Import at rest; Stop Work versus Stop and Close during work.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "Shared progress/status and More Status reused. Footer density and card/summary elision remain broader acceptance limits, not a novice pass."
+      },
+      "first_run_semantics": "Stored model metadata is not model execution; save, registration, preview and import proposal stay distinct. Correct explicit continuation follows held work.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "preferences-stop",
+      "capture_pins": {
+        ".tmp/lrn-full/g66b2d/visual02/captures/dark-preferences-stop/01_stopping.png": "36b6f6de54c3824e5ee1fb4e405f39794e0fb4f8075cca5b1f68eef39c837345",
+        ".tmp/lrn-full/g66b2d/visual02/captures/dark-preferences-stop/02_return_retained.png": "6ec0053f57bc4f2f8329d6bd4235f2e1a7c283062e76588041e741c11bae0135",
+        ".tmp/lrn-full/g66b2d/visual02/captures/light-preferences-stop/01_stopping.png": "d93f96f12f5329b3e81a84feb3ed1719924344668c415e1442b63c4e80b1e7e1",
+        ".tmp/lrn-full/g66b2d/visual02/captures/light-preferences-stop/02_return_retained.png": "f7d0f2816ef590956840c810324792630dda54b6b80f8b5729427da445dc29f5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source widgets with installed Segoe UI font at supported1080p; initial1180x800, More Status can expand. Dark/light captured; broader native/font/scaling acceptance unverified.",
+      "answers": {
+        "purpose": "Review preferences as a separate deliberate authority, without model execution or implicit accepted choice.",
+        "terms": "Name and Favorite are display preferences; pack registration stores identity; import returns a proposal only. Synthetic metadata is explicit.",
+        "next_action": "Review retained effects, then Reload writes or explicitly retry a read/proposal; Stop does not undo saved work.",
+        "consequences": "Cancellation retains the observer and completed history/preferences/registration; a Stop is not rollback or an accepted choice.",
+        "progress": "Unknown phases show elapsed and moving activity; measured installed-pack phases use supplied16/64MiB counters. Actual model performance is unmeasured.",
+        "completion": "Memory effect counts and public Accepted fields are asserted separately. Preference save retires only its draft; registration refreshes catalog; preview does not write; import has no preference/history/registration effects. True parent-visible import completion is untested.",
+        "recovery": "No automatic retries or Accepted after Reading close. Stale pack preview invalidated only after explicit catalog Reload; fresh preview remains. Completed writes hold display-dependent actions until Reload.",
+        "primary_action": "Operation-specific Save Name and Favorite, Verify Installed Pack, Register Verified Pack or Use File Choice in Import at rest; Stop Work versus Stop and Close during work.",
+        "action_placement": "Stock operation row immediately above the footer; Stop controls remain in the existing footer. More Status discloses the full retained outcome.",
+        "action_label_outcome": "Stop Work keeps the window open; Stop and Close requests drain then closure. Cancel returns when idle.",
+        "action_reason": "Choose whether to keep reviewing this model or close without returning a choice.",
+        "secondary_distinction": "Management/preference/Use controls disabled during work. Help and Feedback remain available until closing.",
+        "keyboard_scaling": "Existing F1 source cases pass; visible controls exercised at supported font/viewport only, not all keyboard/scaling acceptance.",
+        "visual_clutter": "Shared progress/status and More Status reused. Footer density and card/summary elision remain broader acceptance limits, not a novice pass."
+      },
+      "first_run_semantics": "Stored model metadata is not model execution; save, registration, preview and import proposal stay distinct. Correct explicit continuation follows held work.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [
+    {
+      "name": "preferences-delay",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Pinned preferences unknown-total or measured capture; synthetic memory task transitions with real Qt wait.",
+      "phase_scope_before_wait": "Stock task label names saving preferences, verifying installed files, registering identity or collecting import choice before worker start.",
+      "elapsed_evidence": "Real1100ms Qt wait, visible elapsed at least1s; no elapsed injection.",
+      "activity_evidence": "Reduced-motion-aware activity phase checked before/after actual Qt wait; task/paint/Help interaction retained.",
+      "total_source": "Synthetic backend byte callback converted by existing MiB adapter;16/64MiB, not real file inspection.",
+      "responsiveness": "tests/test_learning_selector_operation_delays_ui.py::test_operation_delay_feedback_and_visible_control_completion",
+      "cancellation": "tests/test_learning_selector_operation_delays_ui.py::test_operation_stop_preserves_returned_effects_without_automatic_retry",
+      "failure_retry": "tests/test_learning_selector_operation_delays_ui.py::test_operation_failure_is_explicit_and_retry_keeps_exact_authority",
+      "completion": "tests/test_learning_selector_operation_delays_ui.py::test_operation_delay_feedback_and_visible_control_completion"
+    },
+    {
+      "name": "managed_preview-delay",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Pinned managed_preview unknown-total or measured capture; synthetic memory task transitions with real Qt wait.",
+      "phase_scope_before_wait": "Stock task label names saving preferences, verifying installed files, registering identity or collecting import choice before worker start.",
+      "elapsed_evidence": "Real1100ms Qt wait, visible elapsed at least1s; no elapsed injection.",
+      "activity_evidence": "Reduced-motion-aware activity phase checked before/after actual Qt wait; task/paint/Help interaction retained.",
+      "total_source": "Synthetic backend byte callback converted by existing MiB adapter;16/64MiB, not real file inspection.",
+      "responsiveness": "tests/test_learning_selector_operation_delays_ui.py::test_operation_delay_feedback_and_visible_control_completion",
+      "cancellation": "tests/test_learning_selector_operation_delays_ui.py::test_operation_stop_preserves_returned_effects_without_automatic_retry",
+      "failure_retry": "tests/test_learning_selector_operation_delays_ui.py::test_operation_failure_is_explicit_and_retry_keeps_exact_authority",
+      "completion": "tests/test_learning_selector_operation_delays_ui.py::test_operation_delay_feedback_and_visible_control_completion"
+    },
+    {
+      "name": "managed_preview-delay",
+      "progress_mode": "measured",
+      "progress_evidence": "Pinned managed_preview unknown-total or measured capture; synthetic memory task transitions with real Qt wait.",
+      "phase_scope_before_wait": "Stock task label names saving preferences, verifying installed files, registering identity or collecting import choice before worker start.",
+      "elapsed_evidence": "Real1100ms Qt wait, visible elapsed at least1s; no elapsed injection.",
+      "activity_evidence": "Reduced-motion-aware activity phase checked before/after actual Qt wait; task/paint/Help interaction retained.",
+      "total_source": "Synthetic backend byte callback converted by existing MiB adapter;16/64MiB, not real file inspection.",
+      "responsiveness": "tests/test_learning_selector_operation_delays_ui.py::test_operation_delay_feedback_and_visible_control_completion",
+      "cancellation": "tests/test_learning_selector_operation_delays_ui.py::test_operation_stop_preserves_returned_effects_without_automatic_retry",
+      "failure_retry": "tests/test_learning_selector_operation_delays_ui.py::test_operation_failure_is_explicit_and_retry_keeps_exact_authority",
+      "completion": "tests/test_learning_selector_operation_delays_ui.py::test_operation_delay_feedback_and_visible_control_completion"
+    },
+    {
+      "name": "managed_registration-delay",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Pinned managed_registration unknown-total or measured capture; synthetic memory task transitions with real Qt wait.",
+      "phase_scope_before_wait": "Stock task label names saving preferences, verifying installed files, registering identity or collecting import choice before worker start.",
+      "elapsed_evidence": "Real1100ms Qt wait, visible elapsed at least1s; no elapsed injection.",
+      "activity_evidence": "Reduced-motion-aware activity phase checked before/after actual Qt wait; task/paint/Help interaction retained.",
+      "total_source": "Synthetic backend byte callback converted by existing MiB adapter;16/64MiB, not real file inspection.",
+      "responsiveness": "tests/test_learning_selector_operation_delays_ui.py::test_operation_delay_feedback_and_visible_control_completion",
+      "cancellation": "tests/test_learning_selector_operation_delays_ui.py::test_operation_stop_preserves_returned_effects_without_automatic_retry",
+      "failure_retry": "tests/test_learning_selector_operation_delays_ui.py::test_operation_failure_is_explicit_and_retry_keeps_exact_authority",
+      "completion": "tests/test_learning_selector_operation_delays_ui.py::test_operation_delay_feedback_and_visible_control_completion"
+    },
+    {
+      "name": "managed_registration-delay",
+      "progress_mode": "measured",
+      "progress_evidence": "Pinned managed_registration unknown-total or measured capture; synthetic memory task transitions with real Qt wait.",
+      "phase_scope_before_wait": "Stock task label names saving preferences, verifying installed files, registering identity or collecting import choice before worker start.",
+      "elapsed_evidence": "Real1100ms Qt wait, visible elapsed at least1s; no elapsed injection.",
+      "activity_evidence": "Reduced-motion-aware activity phase checked before/after actual Qt wait; task/paint/Help interaction retained.",
+      "total_source": "Synthetic backend byte callback converted by existing MiB adapter;16/64MiB, not real file inspection.",
+      "responsiveness": "tests/test_learning_selector_operation_delays_ui.py::test_operation_delay_feedback_and_visible_control_completion",
+      "cancellation": "tests/test_learning_selector_operation_delays_ui.py::test_operation_stop_preserves_returned_effects_without_automatic_retry",
+      "failure_retry": "tests/test_learning_selector_operation_delays_ui.py::test_operation_failure_is_explicit_and_retry_keeps_exact_authority",
+      "completion": "tests/test_learning_selector_operation_delays_ui.py::test_operation_delay_feedback_and_visible_control_completion"
+    },
+    {
+      "name": "import_choice-delay",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Pinned import_choice unknown-total or measured capture; synthetic memory task transitions with real Qt wait.",
+      "phase_scope_before_wait": "Stock task label names saving preferences, verifying installed files, registering identity or collecting import choice before worker start.",
+      "elapsed_evidence": "Real1100ms Qt wait, visible elapsed at least1s; no elapsed injection.",
+      "activity_evidence": "Reduced-motion-aware activity phase checked before/after actual Qt wait; task/paint/Help interaction retained.",
+      "total_source": "Synthetic backend byte callback converted by existing MiB adapter;16/64MiB, not real file inspection.",
+      "responsiveness": "tests/test_learning_selector_operation_delays_ui.py::test_operation_delay_feedback_and_visible_control_completion",
+      "cancellation": "tests/test_learning_selector_operation_delays_ui.py::test_operation_stop_preserves_returned_effects_without_automatic_retry",
+      "failure_retry": "tests/test_learning_selector_operation_delays_ui.py::test_operation_failure_is_explicit_and_retry_keeps_exact_authority",
+      "completion": "tests/test_learning_selector_operation_delays_ui.py::test_operation_delay_feedback_and_visible_control_completion"
+    }
+  ],
+  "untested_states": [
+    "Real application entry and parent-visible import-proposal completion; injected backend/task source components are not an end-to-end route",
+    "Actual preferences/catalog/model writes, real worker cancellation/drain and native/package/private/recovery qualification",
+    "G66B2S permanently unconfirmed original launch remains held; C3A/G16/G31 and retained-fixture boundaries unchanged",
+    "Overall ordinary/recipe action density, independent novice comprehension, full keyboard/accessibility/scaling qualification"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Held preview and import returns",
+      "severity": "Resolved in scope",
+      "finding": "Next action names Verify Installed Pack or Use File Choice in Import; no unrelated Use Model instruction."
+    },
+    {
+      "screen": "Reload after stopped/held registration",
+      "severity": "Resolved in scope",
+      "finding": "Catalog revision change clears only stale derived preview; fresh current-revision preview survives Reload by identity. No duplicate registration."
+    },
+    {
+      "screen": "Stopped completed preference save",
+      "severity": "Resolved in scope",
+      "finding": "Retired draft notice clears when reading permits; display-dependent choice/save/register actions stay held until Reload. Reading refusal preserves UI and explicitly warns to Reload before relying on displayed values."
+    },
+    {
+      "screen": "Selector footer and scrollable card gallery",
+      "severity": "Open broader LRN-01G66B2 acceptance",
+      "finding": "Dense secondary controls and elided summary require More Status. Source captures do not establish uncoached comprehension or full keyboard/scaling acceptance."
+    },
+    {
+      "screen": "Managed preview completion",
+      "severity": "Low, reviewed/not planned in this slice",
+      "finding": "Existing \"Verified 1 files\" grammar does not obscure identity, authority or next action; avoid unrelated polish expansion."
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic reviewer",
+    "finding": "Four operation-specific source delayed-state subsets reviewed with52captures and39distinct affected/nearby cases. Whole journey stays partial: real entry/actual writes/native/package/novice and indefinite admission recovery remain unverified.",
+    "report_pins": {
+      ".tmp/lrn-full/g66b2d/visual-review.json": "2faa5f407a0d1b22bf544d5d02b46d629a84b8ae2653ca013c772293a4eec813",
+      ".tmp/lrn-full/g66b2d/reuse-proof.json": "d63db52b78cf2e6fe9051897997af5f94a48f47e4d7bcf3b0d121c832fd8c8cf"
+    },
+    "reviewed_pins_sha256": "5d921ca3e3d8c8b096a86695d46be82301318e00abfaf28d89925168dbd901b2"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g66b2d/execution.json": "0a8d3cf217022750037c4ec6764306a4331b6b8ffa7b442b272a69e89d3c52bc"
+  }
+}

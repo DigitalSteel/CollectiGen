@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "roadmap_ids": [
+    "TRN-12C",
+    "REL-02P1G",
+    "SUITE-12C",
+    "SUITE-12D"
+  ],
+  "as_of": "2026-11-16T11:22:45.649916+00:00",
+  "status": "PENDING_HOST_ROUTE_CORRECTED_NO_RUNTIME_DELIVERY",
+  "frozen_boundary": "Correct the obsolete Manager-only pending delivery route using existing public source and frozen Train closure; no feature or private Help API promotion.",
+  "product_fit": "Manager manages applications; the existing Train workflow module owns the retained read-only Merge inspector. Reuse its original controller, shared jobs, inspection worker and Close custody.",
+  "candidate_component": "collectigen.train",
+  "candidate_version": "0.1.0-alpha.1",
+  "candidate_source_commit": "9e98b366958381d597080ed9b8c720a05c0cb13a",
+  "candidate_artifact_sha256": "4b31a3816852a9730ae1b2103f463419980ccb3385afd8ad4e73e1d5e775b3b9",
+  "actual_shipped_component": null,
+  "delivered": false,
+  "published": false,
+  "native_activation_qualified": false,
+  "source_route": [
+    "Manager Applications > Open Train (native startup still unqualified)",
+    "Train More > Inspect or Merge LoRA\u2026",
+    "WorkflowMethods.open_training_merge",
+    "TrainingMergeDialog",
+    "core.training_merge_inspection.inspect_merge_inputs"
+  ],
+  "proof": [
+    {
+      "path": "suite_core/workflow_modules/window.py",
+      "bytes": 19509,
+      "sha256": "0dd3f6e49aad1bd7fae62c33a8b18dee797df49a5a136aa7babb9394c0ea92aa"
+    },
+    {
+      "path": "suite_core/workflow_modules/controllers.py",
+      "bytes": 79334,
+      "sha256": "87efb57a383cc8e790797e2da5bde7c8040a34b6f7c464a7dd1d6f8fd314f9e8"
+    },
+    {
+      "path": "qt_app/training_merge_dialog.py",
+      "bytes": 15485,
+      "sha256": "3cf6ab8f49a053f49a22f9019e44ff1847eca022009af5e770dfe7ea0ddfcabe"
+    },
+    {
+      "path": "core/training_merge_inspection.py",
+      "bytes": 8627,
+      "sha256": "baa8a213269cf9dc745f26fa8a54ad5e7e93472ab752e09125ba240f5973bfe9"
+    }
+  ],
+  "manifest": {
+    "path": "suite_core/train/MODULE_MANIFEST.json",
+    "sha256": "290e50f0edaff71520c88c9472787898b4e26244d7dcd66bb55466cc5b175ce0"
+  },
+  "signature_evidence": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-admission\\CANDIDATE_SIGNATURE_VERIFICATION.json",
+    "sha256": "c12dfad37098948855d4d814a3d4b408ac25d0b37f38cd41c4588e61ec3edcb6"
+  },
+  "limits": [
+    "Train startup failed BUG-342 on449a; diagnostic4eed native exception remains pending",
+    "No real Merge input/model/private data was read and no UI/app/process launched",
+    "All three production Merge operations remain held; this is a read-only candidate consumer",
+    "Historical Manager stage00e9a444 and private/public Help limitations remain evidence, not current shipping claims",
+    "Actual host/native/visible/Help/Close/recovery/package/public delivery criteria remain open",
+    "No new standalone Merge ID, version bump, binary build, updater or native/profile proof"
+  ],
+  "self_review": "The surface-only search omits actions appended by WorkflowWindow. Full existing menu/controller route was traced before deciding that no code fix or new bug was warranted.",
+  "checks": "Four source files equal original9e98 Git objects and frozen Train source rows, and are in its declared runtime closure. No unchanged source/test/cryptographic campaign rerun.",
+  "next_action": "Qualify the existing Train host under its pending exact-artifact authority. Then evaluate the retained read-only Merge route against its original scope; deliver through collectigen.train and existing Manager acquisition, preserving production-operation and native/privacy holds."
+}

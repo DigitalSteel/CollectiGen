@@ -1,0 +1,140 @@
+{
+  "id": "FLOW-04B1R2B2QD",
+  "status": "COMPONENT_COORDINATOR_SHUTDOWN_QUALIFIED_FULL_OWNER_PENDING",
+  "source_commit": "718ac7dd",
+  "source_pins": {
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "core/refinement_observation_request.py": "e5a1d80fe21daf2d5a8041eff35dc32d465301ac5d8fb5d3ae5561cc724cfd17",
+    "core/tag_preference_publication.py": "6eb6062a997a5234ca8ae133b013c0fa303a21090566985ba303b245c7ab1538",
+    "core/settings.py": "87315a990232be829882345e2e287d0cf8c0ce3694917ded24cd021635a54780",
+    "qt_app/refinement_observation.py": "f355004b7695f7352e1ea10228a8591451b3a8f3333cfc3c2d980d8267f736a9",
+    "qt_app/refinement_preferences.py": "915948cbaea91a25ddc0b21bedb0c9fcf95e5dad8c1b8aa7c30b2646377a7719",
+    "qt_app/job_progress.py": "27163079d40295153711f6f6f8b9e899c1f44e01d18586cfaa7696fb09d90137",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_app/image_data_editor.py": "1e81a72bf7416a0d532f74598b2c23fed6521570cdaac000103e171d49c7fbfc",
+    "tests/test_editor_refinement_observation.py": "fdc701bb96bdd2db9291fd69940c0ac412b5d335cc87d9eeac8a4f817179caca",
+    "tests/test_editor_refinement_preferences.py": "b19c4c96a90c9ded7033c1c65632807a89af2bab376f5425428097d084f5db53",
+    "tests/test_relation_native_editor_ui.py": "5ca2b4ec575ac5ee8e726b30932b4de6a408f96b820b0bef0a31dd1d5716ca78",
+    "suite_core/tests/test_encyclopedia_editing_ui.py": "95feadbaf9742a668d47de062774f2212779920114b75332edb997bfa47e01b0",
+    "docs/REFINEMENT_COORDINATOR_SHUTDOWN_EVALUATION.md": "f7a72d8a6ab8665c1829accc25abe524d770d42aa734089300b420db6d0f4cbc"
+  },
+  "artifact_pins": {
+    ".tmp/flow04-shutdown-20261028/dark.log": "fe5bcb6b553602ed40c6bde7969b2c3ba7001016e8c1681253bfe33a21fac3ee",
+    ".tmp/flow04-shutdown-20261028/light.log": "bc4fa6de30e8a7e43a63a24c95178998e052f91084f846836ecc5afab7385833",
+    ".tmp/flow04-shutdown-20261028/queued-preferences.json": "5dfb38391df92d216fc315ebf7665d3726c09f41e0405704e20bcd773c6a6974",
+    ".tmp/flow04-shutdown-20261028/running-preferences.json": "19bcebddc68150e45e4ee2d10eb785701157f93af0f9c0e2f470aef78d3aba4e",
+    ".tmp/flow04-shutdown-20261028/running-read.json": "3484f99838e11bf45f4431f6080bcd534be8c37f550b768fd8799e343639f2c0",
+    ".tmp/flow04-shutdown-20261028/scope.json": "29bf9d7c19812aad0123c9cfea9c494712345773f917244f06b591f86db6565d",
+    ".tmp/flow04-shutdown-20261028/test_shutdown_evaluation.py": "ab092ef09e9d98c1adcb1e4d348715751e0d658da59c99d063161286cd2b951b",
+    ".tmp/flow04-shutdown-20261028/dark/01-shutdown-read-wait.png": "b48937b6fa47f0c03d11f201b6fecce8b8af62b09ce8bb002ad4010892f60cc8",
+    ".tmp/flow04-shutdown-20261028/dark/02-coordinated-choice.png": "1aa945ca84777a678cefe91c2e94f528e8295d65947b52e43c00118f2e7a1b26",
+    ".tmp/flow04-shutdown-20261028/dark/03-shutdown-preferences-wait.png": "acef84d6d7c04ce29cb187402b930979335e0a76dd7ae742746e4e98da37e7cc",
+    ".tmp/flow04-shutdown-20261028/dark/04-coordinated-choice.png": "1aa945ca84777a678cefe91c2e94f528e8295d65947b52e43c00118f2e7a1b26",
+    ".tmp/flow04-shutdown-20261028/dark/05-shutdown-queued-refusal.png": "222dfd49634bccdfa8b459a34d8cf11c900feb1edcfa5d29440356e9992766ef",
+    ".tmp/flow04-shutdown-20261028/light/01-shutdown-read-wait.png": "5b0fc4d0a27e8114b4f6e8d084b321a723c96fed3d59cb3eb85b63479361ee9c",
+    ".tmp/flow04-shutdown-20261028/light/02-coordinated-choice.png": "ca59508fe69c15f9f4e5b865c8afde76b3c7c1ca2fc39f19b52b58d94eef9d7c",
+    ".tmp/flow04-shutdown-20261028/light/03-shutdown-preferences-wait.png": "41ca5cce5aa0c2ca64045ec3c5590251ab720121fcdeb65df09bf034c0ac8ac1",
+    ".tmp/flow04-shutdown-20261028/light/04-coordinated-choice.png": "d776107b51efbdd4944c4a0608b71f260129a8e4a11b4ab03e7a90f6cff8066a",
+    ".tmp/flow04-shutdown-20261028/light/05-shutdown-queued-refusal.png": "5bdb1a050a3cd3bcbd669ff237d48a34e15d741146218afe65e4f075787d036c",
+    ".tmp/flow04-shutdown-20261028/light-results/queued-preferences.json": "5dfb38391df92d216fc315ebf7665d3726c09f41e0405704e20bcd773c6a6974",
+    ".tmp/flow04-shutdown-20261028/light-results/running-preferences.json": "351ba97857e89c5a3279f2e7a38c1cfa4678777c53896aa8368cb18bfc3b3d21",
+    ".tmp/flow04-shutdown-20261028/light-results/running-read.json": "3484f99838e11bf45f4431f6080bcd534be8c37f550b768fd8799e343639f2c0",
+    ".tmp/flow04-shutdown-20261028/__pycache__/test_shutdown_evaluation.cpython-313-pytest-8.4.2.pyc": "f98ee7c8addb57936552566589ec68e10a761c64fa97356927137fe4c6a4aefb",
+    ".tmp/flow04-shutdown-20261028/docs.log": "48848eaf63be7ea8f8e106f4d64667e00b1fa9ecafe2bd3841c7993e827575bf"
+  },
+  "results": {
+    "dark": {
+      "running-read": {
+        "passed": true,
+        "drained": true,
+        "closed": true,
+        "staged": false,
+        "unchanged_data": true
+      },
+      "running-preferences": {
+        "passed": true,
+        "manager_state": "cancelled",
+        "native_result": "complete",
+        "normal_discard_control": true,
+        "drained": true,
+        "unchanged_data": true,
+        "preference_readback": true,
+        "timer_ticks": 30
+      },
+      "queued-preferences": {
+        "passed": true,
+        "writer_called": false,
+        "settings_unchanged": true,
+        "unchanged_data": true,
+        "own_scope_drained": true,
+        "original_undo_close": true
+      }
+    },
+    "light": {
+      "running-read": {
+        "passed": true,
+        "drained": true,
+        "closed": true,
+        "staged": false,
+        "unchanged_data": true
+      },
+      "running-preferences": {
+        "passed": true,
+        "manager_state": "cancelled",
+        "native_result": "complete",
+        "normal_discard_control": true,
+        "drained": true,
+        "unchanged_data": true,
+        "preference_readback": true,
+        "timer_ticks": 34
+      },
+      "queued-preferences": {
+        "passed": true,
+        "writer_called": false,
+        "settings_unchanged": true,
+        "unchanged_data": true,
+        "own_scope_drained": true,
+        "original_undo_close": true
+      }
+    }
+  },
+  "checks": {
+    "dark": "3 passed in 4.80s",
+    "light": "3 passed in 4.72s",
+    "execution": "serial; final coordinator drain true in every case",
+    "documentation": "passed; zero broken links/duplicate paragraphs"
+  },
+  "visual": {
+    "inspected": [
+      "light/03-shutdown-preferences-wait.png",
+      "light/05-shutdown-queued-refusal.png"
+    ],
+    "owner": "Existing partial image-editor-detail-recent-preferences journey and Q/F1 findings",
+    "new_finding": false
+  },
+  "selection": {
+    "chosen": "Started Q Evaluate boundary, safety-relevant coordinator shutdown evidence",
+    "other_candidates": {
+      "SUITE-06D2D2C3A": "explicit execution hold",
+      "FLOW-01B1S": "missing native failure evidence; diagnosis complete",
+      "FLOW-02": "exact dataset/config boundary dependency",
+      "SUITE-07B": "original-entry/visible no-probe hold",
+      "SUITE-08C": "explicit same-owner result relay missing",
+      "SUITE-10B": "immutable export/actor contract and execution hold"
+    },
+    "next": "Q existing F1 retained-Close wording/action/occurrence review, then ordered keyboard/scaling and application-wide owner shutdown"
+  },
+  "limitations": [
+    "Small prepared source editor fixture, not gallery entry or packaged app",
+    "Native settings success and image draft discard are separate; no atomic catalog staging/first-write claim",
+    "Original main-window/process-wide owner shutdown remains unqualified",
+    "No repeat of passing scale/smoke or hardware/manual success claims"
+  ],
+  "app_update": "up_to_date 26.1023.50603/build22391",
+  "runtime_changed": false,
+  "deployed": false,
+  "public_push": false,
+  "retained_fixture_operations": false,
+  "root_reader_probe_launch": false,
+  "shared_cache_access": false
+}

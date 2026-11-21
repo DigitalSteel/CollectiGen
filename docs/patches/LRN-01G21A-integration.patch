@@ -1,0 +1,46 @@
+--- a/qt_app/joy_quality_dialog.py
++++ b/qt_app/joy_quality_dialog.py
+@@ -20,0 +21 @@
++from .learning_help_search import close_learning_libraries
+@@ -216,0 +218,2 @@
++        if not self.samples:
++            return
+@@ -223,0 +227,2 @@
++        if not self.samples:
++            return
+@@ -227,0 +233,2 @@
++        if not self.samples:
++            return
+@@ -260,0 +268,2 @@
++        if not self.samples:
++            return
+@@ -264,0 +274,29 @@
++
++    def discard_sensitive_state(self) -> None:
++        self._privacy_hidden=False
++        self.preview.clear("Comparison preview discarded")
++        self.paths=()
++        self.samples=()
++        self.mode_orders=()
++        self.revealed.clear()
++        for letter,group,text in zip(("A","B"),self.caption_groups,self.caption_texts):
++            group.setTitle(f"Caption {letter}")
++            text.clear()
++            text.setAccessibleName(f"Caption {letter} comparison text")
++        self.configuration.clear()
++        self.sample_status.clear()
++        for button in (self.previous_button,self.next_button,self.reveal_button):
++            button.setEnabled(False)
++
++    def done(self,result: int) -> None:
++        if not close_learning_libraries(self):
++            return
++        self.discard_sensitive_state()
++        super().done(result)
++
++    def closeEvent(self,event) -> None:
++        if not close_learning_libraries(self):
++            event.ignore()
++            return
++        self.discard_sensitive_state()
++        super().closeEvent(event)

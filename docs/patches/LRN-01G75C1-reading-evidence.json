@@ -1,0 +1,73 @@
+{
+  "item": "LRN-01G75C1",
+  "status": "Reading-guard source slice implemented/checked;C1 guide and Help still pending;whole LRN incomplete",
+  "source_base_commit": "bf7ab0d72e8f329777db7974ee4b24981176074b",
+  "source_pins": {
+    "qt_app/history_versions_dialog.py": "6197ceb68570820df1ee1f69250f77118d2c4d1da7eb2a880f255bcf1632e615",
+    "tests/test_learning_history_intent_ui.py": "ccb3d661549cba2e8b87c3bd7f0d93faa197a56fd160e8da3b4dbd0acc6de510",
+    "qt_app/history_task_lifetime.py": "b81b77917dda0784294b1654682bb6216d1a8081a3dd895d660ccb302823ec74",
+    "qt_app/learning_help_search.py": "139c980bb4d183a38a79efbca8c7bfcb5014c5e0c5914289ed637f1bff0b4410",
+    "qt_app/history_domain_panel.py": "fb1338590bd0309cf10f1f3a10176ab9a9c2f60a42a6f60f24d31011af0af37b",
+    "qt_app/collection_history_panel.py": "e5b7613b508eb869f044f7570c5737ceb4fc8545834487f2591a14636f4110cf",
+    "qt_app/history_workspace_dialog.py": "907f958d6162fa696e6dd5c9fcf673eb0378c96b2633d40d3b7a9bda0844d594",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/history_browser.py": "c91ec365c209363dc1700b75671351278f0a5011b5f1331425cf9c5cf3aec260",
+    "resources/learning/bundled_topics.json": "a1455d7a9c35ef34c40d2a4ba55eec8132ed188d1dfa5d08f21702b7fde3a6e1",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08"
+  },
+  "product_fit": "Preserve exact history draft and recovery authority while independent reading is settled;reuse canonical reading ownership and original services without a new save or restore path.",
+  "checks": {
+    "distinct_supported_passes": 203,
+    "new_cases": 96,
+    "affected_cases": 107,
+    "results": {
+      ".tmp/lrn-full/g75c1-reading-v2/reading-1.xml": "82c77e29952914b18f2751f72b9797afa65eb70a62c0b9abeead959fd63b1f87",
+      ".tmp/lrn-full/g75c1-reading-v2/late-and-visual.xml": "6adc9a9e73dce1f84f457cc47db04be532010d137ca663eecfe622cb125aff0d",
+      ".tmp/lrn-full/g75c1-reading-v2/affected.xml": "02579d20db25d18fd0fbdcd913da32bc40fff3d9d900d42b35d9cb18aa008f98"
+    },
+    "reuse_proof": {
+      ".tmp/lrn-full/g75c1-reading-v2/reuse-proof.json": "d7f8481cb91fa6d7368ee69b62d1c6e1a69285439538ad6c46a9de0ddb2336c0"
+    },
+    "coverage": "16actions against both reading-owner markers;6decision routes across10late-context changes;signal proposals revert before settlement;reentrant actions/results blocked;deliberate retry proceeds;original Restore control in standalone/embedded actor preserves exact captured browser/comparison/choices.107affected B1/follow-on/A cases pass.",
+    "limits": "Original empty widget with injected memory selection and ready comparison. Scheduled browse suppressed passively;new test captures dispatch rather than executing browser/restore/recovery. A ready fake comparison is not actual restoration readiness.",
+    "verification": {
+      "documentation": "passed",
+      "map": "680inherited diagnostics/616normalized unique;unchanged",
+      "journey": "Only declared incomplete source/full-guidance review remains;no new manifest diagnostics",
+      "changed_methods": [
+        "HistoryVersionsDialog.__init__",
+        "HistoryVersionsDialog._history_additional_changed",
+        "HistoryVersionsDialog._history_intent",
+        "HistoryVersionsDialog._history_reading_context",
+        "HistoryVersionsDialog._history_selector_changed",
+        "HistoryVersionsDialog._load_page_ready",
+        "HistoryVersionsDialog._set_choice_ready",
+        "HistoryVersionsDialog.apply",
+        "HistoryVersionsDialog.choice_changed",
+        "HistoryVersionsDialog.choose_rows",
+        "HistoryVersionsDialog.clear_targets",
+        "HistoryVersionsDialog.compare",
+        "HistoryVersionsDialog.done",
+        "HistoryVersionsDialog.load_page",
+        "HistoryVersionsDialog.open_recovery",
+        "HistoryVersionsDialog.reject",
+        "HistoryVersionsDialog.review",
+        "HistoryVersionsDialog.target_changed",
+        "HistoryVersionsDialog.toggle_categories",
+        "HistoryVersionsDialog.update_index"
+      ],
+      "reused_task_lifetime": "_launch,_finish,render_comparison,render_choice_review and cancel_work AST exact relative to corrected B1R1 source",
+      "review": "Original footer and controls retained. Source reading guard/captured operations only;C1 guide/Help/offline route and full workflow remain incomplete."
+    }
+  },
+  "review": {
+    "current_captures": 2,
+    "finding": "Refusal message in original footer says finish/save reading and retry;original target and choice stay visible. No new control or layout;compare mature Guided Review reading-guard behavior and existing history footer.",
+    "limits": "Synthetic scope/row/readiness cannot establish full history or novice workflow. Existing dense hierarchy and exact Help/offline guide remain C1/C2;no actual populated history claimed."
+  },
+  "boundaries": "C3A blocked;retained fixtures and corpus untouched;Local Only and G16/G31/S holds unchanged. No actual history/browser/index/compare/restore/recovery/reset/native operation,Root/Reader trial,deploy/export/push/CI/version claim.",
+  "dependency": "Current dirty scoped coordinator/worker source pins required;no clean-HEAD or package composition qualification.",
+  "next": "Complete exact Image Knowledge history guide,Help/F1/offline route and connected guidance review;keep C1 unchecked until then."
+}

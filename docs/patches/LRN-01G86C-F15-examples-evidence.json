@@ -1,0 +1,181 @@
+{
+  "owner": "LRN-01G86C.F15:stale-example-error-source",
+  "status": "Resolved; generated examples/proposal-entry source criteria qualified",
+  "frozen": {
+    "base": "2a2bf7fed1b47d5cf6403df5eb7bdac9f1abf8fa",
+    "owner": "Existing LRN-01G86C F15 examples/proposal source boundary; this chat",
+    "outcome": "Generated cached examples and exact proposal-review entry guards; explicit gallery edit/Dataset signals, no Metadata/proposal application",
+    "reuse": "Original example loader/delivery, EvidenceQueryService and DatasetIndex over newly generated PNG/cache; original EmbeddedGallery; original proposal filters/buttons and ReviewTaskDatabase; controlled task delivery used by existing source tests",
+    "gap": "Success checks generation+Tag ID but failure previously checks generation only. Match the established success-source guard in both failure transport branches.",
+    "owned": [
+      "qt_app/knowledge_page.py",
+      "tests/test_learning_tag_examples_proposals_ui.py",
+      "docs/LEARNING_TAG_EXAMPLES_PROPOSALS.md"
+    ],
+    "criteria": [
+      "Real generated index finds display/alias evidence through canonical query service; query/delivery alone emits no edit/Dataset/proposal signal",
+      "Original gallery explicit double-click/Open in Dataset emits only intended generated path/Tag receipt; actual handlers not executed",
+      "Both controlled Async/Coordinated branches deliver matching results/current errors; stale generation, changed Tag and removed Tag deliveries ignored",
+      "Unavailable index stays explicit without query dispatch; Tag/image drafts and bytes preserved",
+      "Meaning/Broader buttons filter exact pending type/Tag and oldest task, refuse independent reading and pending draft, then explicitly emit correct review task ID after draft discard",
+      "Queue change before click is honest/unavailable, no stale proposal emitted; queue status/data unmodified by opening review"
+    ],
+    "checks": "17focused final cases: populated gallery2branches x2themes4; stale success/error x3source changes6; current errors2; unavailable1; proposal guard/handoff2; changed queue2. Source/capture review only after connected implementation. Failed/fix-invalidated reruns only.",
+    "routing": "Single coordinator; no agent needed",
+    "product_fit": "Examples remain read-only supporting evidence and review/Metadata actions remain explicit, preserving raw knowledge and independent drafts",
+    "exclusions": "No live/private/default/LocalOnly index/library or actual user images, actual proposal acceptance/Metadata write/model/network, Root/Reader/native/GPU/probe/reset/recovery or C3A fixture access; no publication/installed deployment",
+    "next": "Reconcile remaining F15 actual Review Center/Metadata/native limits and existing F16 source refresh proof without broad retests"
+  },
+  "distinct_passes": 17,
+  "initial_passes": 16,
+  "initial_failures": 1,
+  "retained_unaffected": 15,
+  "affected_rerun_passes": 2,
+  "case_verdicts": {
+    "test_generated_examples_are_read_only_until_explicit_gallery_action[light-async]": true,
+    "test_generated_examples_are_read_only_until_explicit_gallery_action[light-coordinated]": true,
+    "test_generated_examples_are_read_only_until_explicit_gallery_action[dark-async]": true,
+    "test_generated_examples_are_read_only_until_explicit_gallery_action[dark-coordinated]": true,
+    "test_stale_example_delivery_does_not_touch_current_gallery[generation-success]": true,
+    "test_stale_example_delivery_does_not_touch_current_gallery[generation-error]": true,
+    "test_stale_example_delivery_does_not_touch_current_gallery[tag-success]": true,
+    "test_stale_example_delivery_does_not_touch_current_gallery[tag-error]": true,
+    "test_stale_example_delivery_does_not_touch_current_gallery[removed-success]": true,
+    "test_stale_example_delivery_does_not_touch_current_gallery[removed-error]": true,
+    "test_current_example_failure_remains_explicit[async]": true,
+    "test_current_example_failure_remains_explicit[coordinated]": true,
+    "test_missing_index_stays_unavailable_without_dispatch": true,
+    "test_proposal_review_requires_reading_settle_and_explicit_clean_draft[meaning]": true,
+    "test_changed_proposal_queue_does_not_emit_stale_task[meaning]": true,
+    "test_proposal_review_requires_reading_settle_and_explicit_clean_draft[broader]": true,
+    "test_changed_proposal_queue_does_not_emit_stale_task[broader]": true
+  },
+  "invalidated_initial_cases": [
+    "test_changed_proposal_queue_does_not_emit_stale_task[broader]",
+    "test_proposal_review_requires_reading_settle_and_explicit_clean_draft[broader]"
+  ],
+  "runs": [
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/run.json",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234318Z/run.json"
+  ],
+  "reuse_proof": "Only proposal_modal Broader branch differs by normalized AST; other functions and Meaning branch unchanged; all non-test source pins unchanged",
+  "source_pins": {
+    ".tmp/lrn-f15-examples/component-tree/qt_app/knowledge_page.py": "be8e6d48d311b776159016ebc5b380be76e30c14eb163e72c1824d8ab59a0042",
+    ".tmp/lrn-f15-examples/component-tree/qt_app/help_content.py": "89d13148e2a552409beba5fd21195aa3cc386dd2f028cb13cd4ec664e565b004",
+    ".tmp/lrn-f15-examples/component-tree/qt_app/image_data_editor.py": "08de08d2b80bb2fa7e0f0898366d16ee1c14e4e11ea7faf62c85369089bdd993",
+    ".tmp/lrn-f15-examples/component-tree/qt_app/tag_editor.py": "73a62503f71ca7ecb00319fbe000114d758b03f8cae7d2a390ca3affb39759ec",
+    ".tmp/lrn-f15-examples/component-tree/core/tag_record_save.py": "ef8b119097d73e5b6946d6e3e63a677af78ea1b6bd91f4413d78841b74a386b2",
+    ".tmp/lrn-f15-examples/component-tree/core/tag_database.py": "e729ca43dc97b877e756bbc25ad314aa2b76c88e251261689b2572cdbcc0b810",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_tag_basic_controls_ui.py": "95528066e9a70c6344487b9ff8e370baeca118d27e84e6250af2c8c9ca9d0681",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_tag_source_return_ui.py": "ddbfef9582f54f785cba858aedde8247b757ae1562575744b9c484c88d82d9ee",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_tag_created_delivery_ui.py": "f69d072b98a736dc1cf9bd8728ce731797d4eafeda1b3408e11d4c9dd16c9450",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_tag_details_factory_ui.py": "d2cd4e0365d24dfc0d48b105e042ac6c53fa32d999c3474e6caec21abfac6a1a",
+    ".tmp/lrn-f15-examples/component-tree/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_tag_identity_return_ui.py": "5d57080c110f9bd13f3a72c0ddfde4349e6a00c60e16052c749abcdb90b00edb",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_tag_other_names_ui.py": "07850397db4c40f2fb993e3705fd47e7d2cdc04933c95c0cdba99a8aa3c47b27",
+    ".tmp/lrn-f15-examples/component-tree/qt_app/tag_relationship_editor.py": "abe9c7b29ffe62c00792b45228fc6f59ef1698eb9555ec13dc98feea172d4cb9",
+    ".tmp/lrn-f15-examples/component-tree/qt_app/tag_alias_preflight_dialog.py": "a8198cc524918dae1666954cf60c1fbafd5752de502fc396a1ec55e8903b7ccb",
+    ".tmp/lrn-f15-examples/component-tree/core/tag_alias_relationships.py": "0db41154f0bd5a7f9c7e5e84af3e3568d50b3fee85e21efa06a87205d1700c7e",
+    ".tmp/lrn-f15-examples/component-tree/qt_app/components.py": "3e92c0eb2d147b16ebda2306642b419343495eb5d9351dede04dfb3171488351",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_tag_meaning_links_ui.py": "09d448cfc913eb7696baabad47c3dee5124aa94b7549125cadbfe386a7442f00",
+    ".tmp/lrn-f15-examples/component-tree/core/tag_semantic_relationships.py": "e8c8d930fd46a03bcbb730cd5ccf4b5d78295240e59507666c4aee10e36a9ffc",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_tag_modifier_values_ui.py": "6d33df73fbc749cfdb73cec47f4f582d172d86bb55c8e104443093509d6229cc",
+    ".tmp/lrn-f15-examples/component-tree/core/modifier_composition.py": "622e6409a1f3ed1402cab228ea1414350109c76dcdef625bb606f03b84a30803",
+    ".tmp/lrn-f15-examples/component-tree/core/allowed_dimension_policy.py": "0c9dc61510a11d86982fa480da7a81c14003c855d61276adae9d9bf5ed5c15fb",
+    ".tmp/lrn-f15-examples/component-tree/core/knowledge_engine.py": "7a1891182d369d9ab35c549ef4c2e40ac7fbd6c064b090b7163870ae915e4939",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_tag_picker_mode_heading_ui.py": "b2d4a7667d744c5933ea8a2579184cbcb436d42d8b5e943fc156e9a58b703813",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_tag_reference_picker_layout_ui.py": "e5ddcd69550355654843664935806394096ea7ce9ff68ca0580b5ebba8bca8c4",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_effective_base_read_only_ui.py": "350953e4d28d4c19c9e3086aa8186ba7c36dfe6ccdb16ed43bc86dcf8e40adf2",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_effective_base_layout_ui.py": "fd057f79e51f05853b3eca70c50fe37496ba6b09237e55568159f35eab5d1abb",
+    ".tmp/lrn-f15-examples/component-tree/qt_app/character_record_editor.py": "2dc0b73b8abec0be25532bd7647fe7e7ef03c5846620238158d3d6c438992af6",
+    ".tmp/lrn-f15-examples/component-tree/core/character_record_edit.py": "2499f92e72c0c23a0b16116be08333fddccdcea44c9fd4ff49b129537fda2338",
+    ".tmp/lrn-f15-examples/component-tree/core/character_database.py": "c32eae7a9ed9221683efd774a461a801cf5a3968f00fcfbfce8aecaa6221b376",
+    ".tmp/lrn-f15-examples/component-tree/core/character_storage_transaction.py": "f522208187a02b0f214dd7d9cdde483a963f344f0cb0f11d1b2a48cf5e849e77",
+    ".tmp/lrn-f15-examples/component-tree/core/character_projection_storage.py": "1e65a30e6ee2c22aa97387c4fd314ade87f10bdf44c9cec6214c2eb03c19d4fc",
+    ".tmp/lrn-f15-examples/component-tree/core/character_relationships.py": "5b48e7f24c1321edc46f6bec17e70032464fda3fc38527cb99268d75e780c096",
+    ".tmp/lrn-f15-examples/component-tree/qt_app/dialog_lifetime.py": "c15bea910226a03fd4229936ec0efd7ca436a0a19f9a25adba1da037633fe40f",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_character_independent_save_ui.py": "7120ae536ea1d6b118631389d012051adcb361a7421007c0366431e1f72f6c56",
+    ".tmp/lrn-f15-examples/component-tree/core/character_tag_bridge.py": "4cc14e17f25c19b695c1764b3aec94b7ce784c7d4eac73679698f1008692f906",
+    ".tmp/lrn-f15-examples/component-tree/core/relationship_workspace.py": "d6381b3d81d4046e5547260e5282ae5b05b813f0838d0b7c4264d97de4e2623b",
+    ".tmp/lrn-f15-examples/component-tree/core/modifier_role_decisions.py": "82b4f72f52b1b17ffccd541ba9b9e71c0b10b9d08e86a842f9097b9958d4493b",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_character_continuation_ui.py": "a29196f7149368b05aaf616cc4448a575d5c2b78bb1f9e9fae4848796f1299b7",
+    ".tmp/lrn-f15-examples/component-tree/qt_app/workers.py": "5e21f72fa0e60c482650ceb0ae3c7fc33f3b03255017ce3134ac032a02f95d9e",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_independent_policy_save_ui.py": "946bcffa066e708340bfd62e24dfad9202ff9e5842bc72d17c40789641fc5397",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_explicit_automation_handoff_ui.py": "f04a680c75e7fe903bc18bd5324154e967374c7b9c15139968a3e34fdeca20a9",
+    ".tmp/lrn-f15-examples/component-tree/qt_app/tag_appearance_editor.py": "ee53d2fd90d5ad2334f66366caff0d5a279d60b94e8b199251bf54178ddb24a9",
+    ".tmp/lrn-f15-examples/component-tree/core/tag_appearance.py": "e60b77ad5c3d9045b44ececaa938a125e818134237d88ee9ec756cd9690492be",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_independent_appearance_ui.py": "10efce9cf631935f7d9f178f682056971b374439048915daaf9fcbc98d154d8c",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_tag_distinct_outcomes_ui.py": "a6ad18bcf894739ee480d8a6176721f6e6dc2c401bf84342220e5adf6042ecd0",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_tag_guidance_ui.py": "d4c6b07e1c4c236a7958870eb01b7906bb5ebbe7204984521b0472b3c5c2d117",
+    ".tmp/lrn-f15-examples/component-tree/resources/learning/bundled_topics.json": "2a2fe737344f681f73c0628d51829570d7c65b8c01fc6d8b629899d8834c2f6c",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_tag_provenance_source_ui.py": "021e94c154e86c5c78a74ea079d342e5dbf08efaab742590f55b1897812eecbd",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_tag_provenance_summary_ui.py": "fe3806004bc8f4b054d9df3ee69c6545d5e37826b316ea8f6112d82200886f0c",
+    ".tmp/lrn-f15-examples/component-tree/tests/test_learning_tag_examples_proposals_ui.py": "5153c9ba36a8f7834b695d12f9af788631c2e75ea45fc032881fbc83444daa58",
+    ".tmp/lrn-f15-examples/component-tree/core/evidence_query.py": "90a4e07243c721cdefb8f01e47cc40172b948a83a08d0132c25a30e0ff2489b6",
+    ".tmp/lrn-f15-examples/component-tree/core/dataset_index.py": "acf7ba2c5dce371d6e379cc4736ef3212db381723e2522595cc3587fd9125fac",
+    ".tmp/lrn-f15-examples/component-tree/core/review_queue.py": "9d61f9dbf24c1acf7e3c1186ba4812581229a0159061764da4ce308a9da76801",
+    ".tmp/lrn-f15-examples/component-tree/core/tag_meaning_evidence.py": "1bf6f7b05ca9d09ec6055e6e6584dd8e2217502f591144c407e77b443c25ae27",
+    ".tmp/lrn-f15-examples/component-tree/core/tag_broader_discovery.py": "f4c09a6e407e378bea203f499ef72f1468c463d2911e8f4d880d4a4275f780b0",
+    ".tmp/lrn-f15-examples/component-tree/qt_app/gallery.py": "ba25a38718bffcd8083e4f1a0217340b396d542d57bac922756ba148a6ec44bd",
+    "tests/test_learning_tag_examples_proposals_ui.py": "5153c9ba36a8f7834b695d12f9af788631c2e75ea45fc032881fbc83444daa58",
+    ".tmp/lrn-f15-examples/validate_final.py": "7b8847a9817ecdc9e07d08c82c87aeea7c929907b23b814b68c8484b9ce0c98f"
+  },
+  "inspected_frames": 9,
+  "captures": {
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/captures/dark-async/00_generated_cached_examples.png": "7146a970ef437a4380e3e5be4b2f3331804ca3a84c18a1c71e133d7ac01916f5",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/captures/dark-coordinated/00_generated_cached_examples.png": "7146a970ef437a4380e3e5be4b2f3331804ca3a84c18a1c71e133d7ac01916f5",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/captures/failure-async/00_current_query_error.png": "191482a3aae9cfe00f5dad2cfa02a400160bf5b8bd8f523bf300ae3652cc86d4",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/captures/failure-coordinated/00_current_query_error.png": "e969fecd182c62912a21972f678cf17e601f10f3977251326bef10b595c28228",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/captures/light-async/00_generated_cached_examples.png": "abe32ecb072ab13411ec94b3561871df905f8eaa1caa2768ba8b6945fbc078e5",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/captures/light-coordinated/00_generated_cached_examples.png": "abe32ecb072ab13411ec94b3561871df905f8eaa1caa2768ba8b6945fbc078e5",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/captures/proposal-meaning/00_pending_draft_guard.png": "999b2a4548c5c381b1d516ac3cb6cd46686dd28153c571ffbcb2493fcfb8f480",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234021Z/captures/unavailable/00_missing_generated_index.png": "cbebab5689c766ec6ccc4002b95b2f6214f4606bf4db816c6fc4ab6b5dcb3bde",
+    ".tmp/lrn-f15-examples/final-validation-20261102T234318Z/captures/proposal-broader/00_pending_draft_guard.png": "948d8d6034dfe767a8871402b36ea6d3dc7c9630c7bf2a933b5d48aaca9f117c"
+  },
+  "review": "docs/patches/LRN-01G86C-F15-examples-review.json",
+  "execution": "docs/patches/LRN-01G86C-F15-examples-ui-execution.json",
+  "rollback": {
+    "path": "qt_app/knowledge_page.py",
+    "preimage_sha256": "a55abafbf2781114011e6a90c479b4ecdf83ae007c73db97a3a91ad18d0452d1",
+    "head_sha256": "5b783ed08024a4e907af5f0e22c7354cc9eb4d15c312d8d0b6c2cf6c09e86190",
+    "changes": [
+      [
+        "lambda message,g=generation,c=context:\n                self._tag_examples_failed(g,c,message)",
+        "lambda message,g=generation,r=record.id,c=context:\n                self._tag_examples_failed(g,r,c,message)"
+      ],
+      [
+        "def _tag_examples_failed(self,generation,context,message):\n        if generation!=self._tag_gallery_generation:return",
+        "def _tag_examples_failed(self,generation,record_id,context,message):\n        if (generation!=self._tag_gallery_generation or record_id!=self.current_tag_id\n                or record_id not in self.tags.tags):return"
+      ]
+    ]
+  },
+  "provenance_ast_reuse": [
+    "_build_tags",
+    "view_tag_provenance"
+  ],
+  "actual_library_reads": 0,
+  "application_hunks": 3,
+  "remaining": [
+    "Actual Review Center proposal application and Metadata/editor saved completion",
+    "Native/full shell/installed/DPI/AT and independent novice comprehension",
+    "Gallery-only fixture proposal projection, peripheral offscreen glyphs and pending-draft painted footer excluded from visual acceptance"
+  ],
+  "next": "Existing F16 selection/row/source-editor refresh source assessment",
+  "publication": "Source-only local checkpoint; no installed deployment/export/push/CI",
+  "final_gates": {
+    "functional": "17distinct cases pass:15unaffected final-cohort results retained and2Broader navigation-affected cases rerun; failed evidence retained. No application tests repeated at checkpoint.",
+    "source_parity": "Clean HEAD plus three error-source hunks equals tested tree. Exact inverse restores every pre-existing working byte. No unrelated source staged.",
+    "reuse": "Prior provenance builder/viewer AST unchanged; test normalized AST/source parity preserves15unaffected passes. No save/guide/shell/native campaign.",
+    "documentation_audit": "Pass:5affected documents",
+    "navigation": {
+      "global_exit": 1,
+      "global_lines": 672,
+      "owned_reference_errors": [],
+      "disposition": "Retain unrelated existing/untracked map findings."
+    },
+    "ui_journey": "All source/runner/result/frame/report pins valid. Documented fixture projection/glyph/footer limits and actual downstream/native/independent-comprehension states remain incomplete.",
+    "review": "Full owned12-path diff reviewed. Reuses canonical DatasetIndex/EvidenceQueryService/EmbeddedGallery/ReviewTaskDatabase and existing guards; no custom orchestration/storage or downstream write change.",
+    "publication": "Source-only checkpoint; no installed artifact/deployment, runnable release version, public export/push/CI qualification. Actual recovery/protected-data/native/Root/Reader/model/GPU/probe operations excluded.",
+    "C3A": "Blocked and retained fixtures untouched"
+  }
+}

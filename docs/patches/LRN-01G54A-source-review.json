@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "journey_id": "saved-text-copy-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/generation_image_setup_dialog.py": "15c8c73d12ebf61644af23a94ac586dd23e1459a49c97ba24bb2cda89f6cac6d",
+    "tests/test_learning_saved_text_copy_ui.py": "2af6a0d2f87ef7bcc2a40669e75dd7c205424a6d933ee1c2be419c78ca10df4e",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "tests/test_generation_image_setup_ui.py": "72004769b88c5c9e8ecbf09eed4c0cfc30acbec74aaedc64527d789c60c7e45c",
+    "tests/test_learning_image_setup_ui.py": "8db28d8fafead52f0393e71f0648c285eefdf722f7f5b076255ca3477d7ca37a",
+    "qt_app/help_content.py": "672fe7c9cc0ad9b56e2b2b81a1db384c568e5abf9aaded7f428d0fe9f3599ab0",
+    "qt_app/learning_help_search.py": "673c76091680e4b6818f5d4c0b38cb02e84bbb57747d8489dfd0a2a8efd4a27d",
+    "resources/learning/bundled_topics.json": "80e7b838d97957bdada46d7fbf88736a266ba7ab00e7914f713cd98ae927356d",
+    "docs/LEARNING_CONTEXT_CURRENT_RECONCILIATION.json": "69ac98613ebd4c3f9fac64b4860992a871c07def75007abdf1a289537f15ac64",
+    ".tmp/lrn-full/g54a/capture.py": "70c30a27f9c074b4561d3e3644ef5746ffbbae0d90ce24652d45154282f736cb"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "dark-saved-copy-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-guide/01_edited_copy.png": "e35edd4dcbb93994b9ceb40becbb527d8a5f5bc80f90bfe58372f8cd9a5ed86f",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-guide/02_help_00.png": "18c9b07fac1fb2f37a65c6a84ba20b9f091a4e12489d2cf10ed30fbeed0864cc",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-guide/02_help_01.png": "715b6c7589058939e586a5e6e536c0b7d215da294feda0520ec3e0dde0308687",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-guide/02_help_02.png": "100e3b05a5d344b335d57db7fb9c7fad4efd19d6b559bad3ab06d58aab69888b",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-guide/02_help_03.png": "4fba62c4db2e52eb81310a126c0d799978a930a19ebb697ce7e3f2fdc3835f87",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-guide/02_help_04.png": "560128a353ff607e676676ea2ae203f436bb533c047995bbea73d1bd1a14f9c8",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-guide/03_reader_00.png": "3bbe164d5b2739ad5497f6e78e31452dfd6a0642bb3bbdf629f05f4f2bb04887",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-guide/03_reader_01.png": "d98b8cb64c7942819644a57db29c8c392825702a1070940eab37bc48502a3f3a",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-guide/03_reader_02.png": "631f51b6b5db322cdc24c85f778f54560e24225fa19b1b2ab392f297d4e42dc0",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-guide/03_reader_03.png": "0945345d02bc254006ccf985d0eac3a8c0b835150df15ad726e9f7e9b1ee16c0",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-guide/03_reader_04.png": "00f00d4e2c9c30f895a39da9d68fbe54e84f684432115c890a4d45e2af2a5ede",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-guide/03_reader_05.png": "c533db2e862eb29022f22e0f90b1c4f1226a97df94838466e14527807eb14c37",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-guide/03_reader_06.png": "4d5a11c503dc89db2e8d2db801f1b7c623a6c3535e39baf1cfbe7ac0ecefb5a7",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-guide/03_reader_07.png": "e16eba92b76f2090eb28e507f1b2be5629c0b7e948164d7b5d5c3684b0390480",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-guide/03_reader_08.png": "f34641956e222bb32e7ee68059c44a27173172c6403753ff2e5da87ec2ce6a08",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-guide/03_reader_09.png": "cb820be86ca8db34f78bdf19515ddb9249302998ceea9ae38181132cb236acfe",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-guide/03_reader_10.png": "7b13783a2a439b501e9c84f76c456e7d82847c3015adbd1b08ac9cf61c5cb9de"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Edit a copy of saved text into a future prompt part without changing the saved source.",
+        "terms": "Read-only saved source,editable copy,Use as purpose,Use Edited Copy and independent Save Note are distinct.",
+        "next_action": "Keep desired words,choose their purpose,finish reading and deliberately choose Use Edited Copy or Cancel.",
+        "consequences": "Accepted result returns authored text/purpose to parent;not a saved setup,image fact or generation. Independent notes persist separately.",
+        "progress": "Delayed Help search shows local scope,Elapsed1s and unknown-total activity;modal Use cannot replay after cancellation/drain.",
+        "completion": "Visible explicit Use/Cancel after note readback;single expected modal result. Synthetic parent copy/declined replacement tests preserve source/no duplicate. No publication claim.",
+        "recovery": "Failed note holds Use/Cancel/Close while retaining draft/purpose. Save Note does not complete modal;explicit retry returns result.",
+        "primary_action": "Use Edited Copy names outcome;Cancel retained alongside it. Help secondary beside source-preservation explanation.",
+        "action_placement": "Read-only original above Editable copy,purpose below,existing modal result footer retained;one secondary Help.",
+        "action_label_outcome": "Use Edited Copy returns a copy;Save Note saves independent instructional notes;parent review/save stays separate.",
+        "action_reason": "Button enabled for nonempty trimmed copy up to4096characters;empty/oversized remain disabled.",
+        "secondary_distinction": "Full image-setup article reused because first saved-text section explains this exact decision;broader setup topics remain accessible without new modal controls.",
+        "keyboard_scaling": "Local F1,Find,full guide/reader scroll and Return verified at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;full font/accessibility/novice acceptance open.",
+        "visual_clutter": "Help fits compact640x390modal;Use/Cancel and original/copy/purpose remain clear in source review. Shared Library short preview and broader parent hierarchy remain full-H/UI-06;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real modal with synthetic strings and independent synthetic parent draft. Parent/image/analysis/task construction forbidden in modal tests;two existing synthetic parent copy/cancel contracts run separately. Component result,not actual image/setup publication/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original/native/package/novice/parent publication acceptance open;shared Library short preview remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "dark-saved-copy-use",
+      "capture_pins": {
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-use/01_failed_note_holds_result.png": "1ddc6637a52a65cf0188e9bef039f2e467252b1e7555d996281ffa129f3440dd",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-use/02_saved_note_explicit_retry_ready.png": "1e1dd4779f03d3ff540b2c7060517e7ffcd1985d84dfba40eae80a2d4d5c7267"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Edit a copy of saved text into a future prompt part without changing the saved source.",
+        "terms": "Read-only saved source,editable copy,Use as purpose,Use Edited Copy and independent Save Note are distinct.",
+        "next_action": "Keep desired words,choose their purpose,finish reading and deliberately choose Use Edited Copy or Cancel.",
+        "consequences": "Accepted result returns authored text/purpose to parent;not a saved setup,image fact or generation. Independent notes persist separately.",
+        "progress": "Delayed Help search shows local scope,Elapsed1s and unknown-total activity;modal Use cannot replay after cancellation/drain.",
+        "completion": "Visible explicit Use/Cancel after note readback;single expected modal result. Synthetic parent copy/declined replacement tests preserve source/no duplicate. No publication claim.",
+        "recovery": "Failed note holds Use/Cancel/Close while retaining draft/purpose. Save Note does not complete modal;explicit retry returns result.",
+        "primary_action": "Use Edited Copy names outcome;Cancel retained alongside it. Help secondary beside source-preservation explanation.",
+        "action_placement": "Read-only original above Editable copy,purpose below,existing modal result footer retained;one secondary Help.",
+        "action_label_outcome": "Use Edited Copy returns a copy;Save Note saves independent instructional notes;parent review/save stays separate.",
+        "action_reason": "Button enabled for nonempty trimmed copy up to4096characters;empty/oversized remain disabled.",
+        "secondary_distinction": "Full image-setup article reused because first saved-text section explains this exact decision;broader setup topics remain accessible without new modal controls.",
+        "keyboard_scaling": "Local F1,Find,full guide/reader scroll and Return verified at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;full font/accessibility/novice acceptance open.",
+        "visual_clutter": "Help fits compact640x390modal;Use/Cancel and original/copy/purpose remain clear in source review. Shared Library short preview and broader parent hierarchy remain full-H/UI-06;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real modal with synthetic strings and independent synthetic parent draft. Parent/image/analysis/task construction forbidden in modal tests;two existing synthetic parent copy/cancel contracts run separately. Component result,not actual image/setup publication/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original/native/package/novice/parent publication acceptance open;shared Library short preview remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "dark-saved-copy-cancel",
+      "capture_pins": {
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-cancel/01_failed_note_holds_result.png": "1ddc6637a52a65cf0188e9bef039f2e467252b1e7555d996281ffa129f3440dd",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-cancel/02_saved_note_explicit_retry_ready.png": "85ca9840c5c82da45d88a8e11743518f858150cfddac3db911dac8b4f7b9061e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Edit a copy of saved text into a future prompt part without changing the saved source.",
+        "terms": "Read-only saved source,editable copy,Use as purpose,Use Edited Copy and independent Save Note are distinct.",
+        "next_action": "Keep desired words,choose their purpose,finish reading and deliberately choose Use Edited Copy or Cancel.",
+        "consequences": "Accepted result returns authored text/purpose to parent;not a saved setup,image fact or generation. Independent notes persist separately.",
+        "progress": "Delayed Help search shows local scope,Elapsed1s and unknown-total activity;modal Use cannot replay after cancellation/drain.",
+        "completion": "Visible explicit Use/Cancel after note readback;single expected modal result. Synthetic parent copy/declined replacement tests preserve source/no duplicate. No publication claim.",
+        "recovery": "Failed note holds Use/Cancel/Close while retaining draft/purpose. Save Note does not complete modal;explicit retry returns result.",
+        "primary_action": "Use Edited Copy names outcome;Cancel retained alongside it. Help secondary beside source-preservation explanation.",
+        "action_placement": "Read-only original above Editable copy,purpose below,existing modal result footer retained;one secondary Help.",
+        "action_label_outcome": "Use Edited Copy returns a copy;Save Note saves independent instructional notes;parent review/save stays separate.",
+        "action_reason": "Button enabled for nonempty trimmed copy up to4096characters;empty/oversized remain disabled.",
+        "secondary_distinction": "Full image-setup article reused because first saved-text section explains this exact decision;broader setup topics remain accessible without new modal controls.",
+        "keyboard_scaling": "Local F1,Find,full guide/reader scroll and Return verified at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;full font/accessibility/novice acceptance open.",
+        "visual_clutter": "Help fits compact640x390modal;Use/Cancel and original/copy/purpose remain clear in source review. Shared Library short preview and broader parent hierarchy remain full-H/UI-06;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real modal with synthetic strings and independent synthetic parent draft. Parent/image/analysis/task construction forbidden in modal tests;two existing synthetic parent copy/cancel contracts run separately. Component result,not actual image/setup publication/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original/native/package/novice/parent publication acceptance open;shared Library short preview remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "dark-saved-copy-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-search/01_waiting_search.png": "4414a0cd23829fdcc6e49161e934d16950cc91b35a00a11e7418d9e464ad9e37",
+        ".tmp/lrn-full/g54a/visual01/captures/dark-saved-copy-search/02_explicit_use_ready.png": "8da214cadf7bd8924b7fce30e8c972c383e5e01f1d0e53f08c0b1b516163501a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Edit a copy of saved text into a future prompt part without changing the saved source.",
+        "terms": "Read-only saved source,editable copy,Use as purpose,Use Edited Copy and independent Save Note are distinct.",
+        "next_action": "Keep desired words,choose their purpose,finish reading and deliberately choose Use Edited Copy or Cancel.",
+        "consequences": "Accepted result returns authored text/purpose to parent;not a saved setup,image fact or generation. Independent notes persist separately.",
+        "progress": "Delayed Help search shows local scope,Elapsed1s and unknown-total activity;modal Use cannot replay after cancellation/drain.",
+        "completion": "Visible explicit Use/Cancel after note readback;single expected modal result. Synthetic parent copy/declined replacement tests preserve source/no duplicate. No publication claim.",
+        "recovery": "Failed note holds Use/Cancel/Close while retaining draft/purpose. Save Note does not complete modal;explicit retry returns result.",
+        "primary_action": "Use Edited Copy names outcome;Cancel retained alongside it. Help secondary beside source-preservation explanation.",
+        "action_placement": "Read-only original above Editable copy,purpose below,existing modal result footer retained;one secondary Help.",
+        "action_label_outcome": "Use Edited Copy returns a copy;Save Note saves independent instructional notes;parent review/save stays separate.",
+        "action_reason": "Button enabled for nonempty trimmed copy up to4096characters;empty/oversized remain disabled.",
+        "secondary_distinction": "Full image-setup article reused because first saved-text section explains this exact decision;broader setup topics remain accessible without new modal controls.",
+        "keyboard_scaling": "Local F1,Find,full guide/reader scroll and Return verified at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;full font/accessibility/novice acceptance open.",
+        "visual_clutter": "Help fits compact640x390modal;Use/Cancel and original/copy/purpose remain clear in source review. Shared Library short preview and broader parent hierarchy remain full-H/UI-06;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real modal with synthetic strings and independent synthetic parent draft. Parent/image/analysis/task construction forbidden in modal tests;two existing synthetic parent copy/cancel contracts run separately. Component result,not actual image/setup publication/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original/native/package/novice/parent publication acceptance open;shared Library short preview remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-saved-copy-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-guide/01_edited_copy.png": "b3bb4a4d85dd43a17e039860552cccf526b140fd8f9bab989da76d982d048e76",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-guide/02_help_00.png": "965b412f1bba54ed03ff030454cc289e3fc30acf830ce44282cece48232feaf1",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-guide/02_help_01.png": "91994525621afec7cea9d492e4526b8ca24ca20817cd81f3be566294244b3a7b",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-guide/02_help_02.png": "c8ce9f15e3759de0cdb246bd509f11f0afe581a5af4b1f9b03b0be970fa1775f",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-guide/02_help_03.png": "497ab3a7022ed2bada47ce356e12c893bece9c281a7eeff57a324f04ae39cca6",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-guide/02_help_04.png": "0f205b1670bb407f9f856b653b751ae137f6fad99cc18d625e2fbe2ae9326ab1",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-guide/03_reader_00.png": "dba7adea75a99903d74c58a4fba78ac8bb0cdee0c2a9b034b20b3293cd540863",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-guide/03_reader_01.png": "bce4315e61a80ea0ccdfa4dd2360923e2ca3ac2e01c906928217195338a5e372",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-guide/03_reader_02.png": "836f8a791e7a6a7b2530e01b3fd5a819e2f53bfd2294f9c19dbdea3d972a5873",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-guide/03_reader_03.png": "e171449d4ba8cc7d3fc1b8e2575cb83f71a5b11f6b3bfc26e7b10e05ee948a99",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-guide/03_reader_04.png": "032ffe70da856d662321207ef24ef2002765b0dad5b50eb2a5d0295fb529bf01",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-guide/03_reader_05.png": "39677081ea016710d7064c218597232277f633453d535fd98c39bbe1a0a4f455",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-guide/03_reader_06.png": "9fe1e562cb8b9d57d2825ff47f7f93a0ab7c26b4f6b6808bd430fc337af91727",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-guide/03_reader_07.png": "a4945c0bd0a8de9e5070579d49fa5c866577af27e38ec8faed932b639e51a037",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-guide/03_reader_08.png": "cd3bbcdc5f13ef6d7447e1e0dada251ec4f168cdda1d2eca747c989304e606d7",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-guide/03_reader_09.png": "3a5e83452038daf6bc14e501da6d2f1c0e4f0ff8e9fd2d65b78fc5da19c9c75b",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-guide/03_reader_10.png": "a0ef30138a8cada0f97a2761c31ce8585336774ed5e2eac14ad8d0a096b28a6f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Edit a copy of saved text into a future prompt part without changing the saved source.",
+        "terms": "Read-only saved source,editable copy,Use as purpose,Use Edited Copy and independent Save Note are distinct.",
+        "next_action": "Keep desired words,choose their purpose,finish reading and deliberately choose Use Edited Copy or Cancel.",
+        "consequences": "Accepted result returns authored text/purpose to parent;not a saved setup,image fact or generation. Independent notes persist separately.",
+        "progress": "Delayed Help search shows local scope,Elapsed1s and unknown-total activity;modal Use cannot replay after cancellation/drain.",
+        "completion": "Visible explicit Use/Cancel after note readback;single expected modal result. Synthetic parent copy/declined replacement tests preserve source/no duplicate. No publication claim.",
+        "recovery": "Failed note holds Use/Cancel/Close while retaining draft/purpose. Save Note does not complete modal;explicit retry returns result.",
+        "primary_action": "Use Edited Copy names outcome;Cancel retained alongside it. Help secondary beside source-preservation explanation.",
+        "action_placement": "Read-only original above Editable copy,purpose below,existing modal result footer retained;one secondary Help.",
+        "action_label_outcome": "Use Edited Copy returns a copy;Save Note saves independent instructional notes;parent review/save stays separate.",
+        "action_reason": "Button enabled for nonempty trimmed copy up to4096characters;empty/oversized remain disabled.",
+        "secondary_distinction": "Full image-setup article reused because first saved-text section explains this exact decision;broader setup topics remain accessible without new modal controls.",
+        "keyboard_scaling": "Local F1,Find,full guide/reader scroll and Return verified at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;full font/accessibility/novice acceptance open.",
+        "visual_clutter": "Help fits compact640x390modal;Use/Cancel and original/copy/purpose remain clear in source review. Shared Library short preview and broader parent hierarchy remain full-H/UI-06;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real modal with synthetic strings and independent synthetic parent draft. Parent/image/analysis/task construction forbidden in modal tests;two existing synthetic parent copy/cancel contracts run separately. Component result,not actual image/setup publication/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original/native/package/novice/parent publication acceptance open;shared Library short preview remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-saved-copy-use",
+      "capture_pins": {
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-use/01_failed_note_holds_result.png": "f5a54ba78e97e54d1d8265a87bcf6913bec37b029e1d067b9833386b09af248e",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-use/02_saved_note_explicit_retry_ready.png": "28a18ff462d60595f90cc34ded5b2f715e86675c72a2677c46ecf3b9dc504cb4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Edit a copy of saved text into a future prompt part without changing the saved source.",
+        "terms": "Read-only saved source,editable copy,Use as purpose,Use Edited Copy and independent Save Note are distinct.",
+        "next_action": "Keep desired words,choose their purpose,finish reading and deliberately choose Use Edited Copy or Cancel.",
+        "consequences": "Accepted result returns authored text/purpose to parent;not a saved setup,image fact or generation. Independent notes persist separately.",
+        "progress": "Delayed Help search shows local scope,Elapsed1s and unknown-total activity;modal Use cannot replay after cancellation/drain.",
+        "completion": "Visible explicit Use/Cancel after note readback;single expected modal result. Synthetic parent copy/declined replacement tests preserve source/no duplicate. No publication claim.",
+        "recovery": "Failed note holds Use/Cancel/Close while retaining draft/purpose. Save Note does not complete modal;explicit retry returns result.",
+        "primary_action": "Use Edited Copy names outcome;Cancel retained alongside it. Help secondary beside source-preservation explanation.",
+        "action_placement": "Read-only original above Editable copy,purpose below,existing modal result footer retained;one secondary Help.",
+        "action_label_outcome": "Use Edited Copy returns a copy;Save Note saves independent instructional notes;parent review/save stays separate.",
+        "action_reason": "Button enabled for nonempty trimmed copy up to4096characters;empty/oversized remain disabled.",
+        "secondary_distinction": "Full image-setup article reused because first saved-text section explains this exact decision;broader setup topics remain accessible without new modal controls.",
+        "keyboard_scaling": "Local F1,Find,full guide/reader scroll and Return verified at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;full font/accessibility/novice acceptance open.",
+        "visual_clutter": "Help fits compact640x390modal;Use/Cancel and original/copy/purpose remain clear in source review. Shared Library short preview and broader parent hierarchy remain full-H/UI-06;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real modal with synthetic strings and independent synthetic parent draft. Parent/image/analysis/task construction forbidden in modal tests;two existing synthetic parent copy/cancel contracts run separately. Component result,not actual image/setup publication/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original/native/package/novice/parent publication acceptance open;shared Library short preview remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-saved-copy-cancel",
+      "capture_pins": {
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-cancel/01_failed_note_holds_result.png": "f5a54ba78e97e54d1d8265a87bcf6913bec37b029e1d067b9833386b09af248e",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-cancel/02_saved_note_explicit_retry_ready.png": "9db017c8b62347823bdfda37ca71063cc6b0f7875b15fda5c0f8b7b158fc8773"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Edit a copy of saved text into a future prompt part without changing the saved source.",
+        "terms": "Read-only saved source,editable copy,Use as purpose,Use Edited Copy and independent Save Note are distinct.",
+        "next_action": "Keep desired words,choose their purpose,finish reading and deliberately choose Use Edited Copy or Cancel.",
+        "consequences": "Accepted result returns authored text/purpose to parent;not a saved setup,image fact or generation. Independent notes persist separately.",
+        "progress": "Delayed Help search shows local scope,Elapsed1s and unknown-total activity;modal Use cannot replay after cancellation/drain.",
+        "completion": "Visible explicit Use/Cancel after note readback;single expected modal result. Synthetic parent copy/declined replacement tests preserve source/no duplicate. No publication claim.",
+        "recovery": "Failed note holds Use/Cancel/Close while retaining draft/purpose. Save Note does not complete modal;explicit retry returns result.",
+        "primary_action": "Use Edited Copy names outcome;Cancel retained alongside it. Help secondary beside source-preservation explanation.",
+        "action_placement": "Read-only original above Editable copy,purpose below,existing modal result footer retained;one secondary Help.",
+        "action_label_outcome": "Use Edited Copy returns a copy;Save Note saves independent instructional notes;parent review/save stays separate.",
+        "action_reason": "Button enabled for nonempty trimmed copy up to4096characters;empty/oversized remain disabled.",
+        "secondary_distinction": "Full image-setup article reused because first saved-text section explains this exact decision;broader setup topics remain accessible without new modal controls.",
+        "keyboard_scaling": "Local F1,Find,full guide/reader scroll and Return verified at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;full font/accessibility/novice acceptance open.",
+        "visual_clutter": "Help fits compact640x390modal;Use/Cancel and original/copy/purpose remain clear in source review. Shared Library short preview and broader parent hierarchy remain full-H/UI-06;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real modal with synthetic strings and independent synthetic parent draft. Parent/image/analysis/task construction forbidden in modal tests;two existing synthetic parent copy/cancel contracts run separately. Component result,not actual image/setup publication/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original/native/package/novice/parent publication acceptance open;shared Library short preview remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-saved-copy-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-search/01_waiting_search.png": "e8e20aa3c0803d66a424850de9b3b7e53c5e0143b968dfec5610420d35c51910",
+        ".tmp/lrn-full/g54a/visual01/captures/light-saved-copy-search/02_explicit_use_ready.png": "89ba80eb3fd5f6278a1bd8e18b23f6e3a7933b6f5562e5517bc489f5be7e4823"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Edit a copy of saved text into a future prompt part without changing the saved source.",
+        "terms": "Read-only saved source,editable copy,Use as purpose,Use Edited Copy and independent Save Note are distinct.",
+        "next_action": "Keep desired words,choose their purpose,finish reading and deliberately choose Use Edited Copy or Cancel.",
+        "consequences": "Accepted result returns authored text/purpose to parent;not a saved setup,image fact or generation. Independent notes persist separately.",
+        "progress": "Delayed Help search shows local scope,Elapsed1s and unknown-total activity;modal Use cannot replay after cancellation/drain.",
+        "completion": "Visible explicit Use/Cancel after note readback;single expected modal result. Synthetic parent copy/declined replacement tests preserve source/no duplicate. No publication claim.",
+        "recovery": "Failed note holds Use/Cancel/Close while retaining draft/purpose. Save Note does not complete modal;explicit retry returns result.",
+        "primary_action": "Use Edited Copy names outcome;Cancel retained alongside it. Help secondary beside source-preservation explanation.",
+        "action_placement": "Read-only original above Editable copy,purpose below,existing modal result footer retained;one secondary Help.",
+        "action_label_outcome": "Use Edited Copy returns a copy;Save Note saves independent instructional notes;parent review/save stays separate.",
+        "action_reason": "Button enabled for nonempty trimmed copy up to4096characters;empty/oversized remain disabled.",
+        "secondary_distinction": "Full image-setup article reused because first saved-text section explains this exact decision;broader setup topics remain accessible without new modal controls.",
+        "keyboard_scaling": "Local F1,Find,full guide/reader scroll and Return verified at Windows1920x1080logical/DPR2/SegoeUI10,dark/light;full font/accessibility/novice acceptance open.",
+        "visual_clutter": "Help fits compact640x390modal;Use/Cancel and original/copy/purpose remain clear in source review. Shared Library short preview and broader parent hierarchy remain full-H/UI-06;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real modal with synthetic strings and independent synthetic parent draft. Parent/image/analysis/task construction forbidden in modal tests;two existing synthetic parent copy/cancel contracts run separately. Component result,not actual image/setup publication/native/human acceptance.",
+      "verdict": "partial",
+      "confusions": [
+        "Full original/native/package/novice/parent publication acceptance open;shared Library short preview remains full-H/UI-06."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-saved-copy-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Held Help worker with local scope,Elapsed1s,active unknown-total bar;Use refuses,cancel/drain,no replay,explicit Use returns expected result.",
+      "phase_scope_before_wait": "Search local Help/All local guides published before hold.",
+      "elapsed_evidence": "1100ms hold with monotonic Elapsed1s assertion.",
+      "activity_evidence": "Existing moving indeterminate bar;no fabricated total.",
+      "responsiveness": "tests/test_learning_saved_text_copy_ui.py::test_delayed_saved_copy_help_holds_result_without_replay",
+      "cancellation": "tests/test_learning_saved_text_copy_ui.py::test_delayed_saved_copy_help_holds_result_without_replay",
+      "failure_retry": "tests/test_learning_saved_text_copy_ui.py::test_delayed_saved_copy_help_holds_result_without_replay",
+      "completion": "tests/test_learning_saved_text_copy_ui.py::test_delayed_saved_copy_help_holds_result_without_replay"
+    },
+    {
+      "name": "light-saved-copy-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Held Help worker with local scope,Elapsed1s,active unknown-total bar;Use refuses,cancel/drain,no replay,explicit Use returns expected result.",
+      "phase_scope_before_wait": "Search local Help/All local guides published before hold.",
+      "elapsed_evidence": "1100ms hold with monotonic Elapsed1s assertion.",
+      "activity_evidence": "Existing moving indeterminate bar;no fabricated total.",
+      "responsiveness": "tests/test_learning_saved_text_copy_ui.py::test_delayed_saved_copy_help_holds_result_without_replay",
+      "cancellation": "tests/test_learning_saved_text_copy_ui.py::test_delayed_saved_copy_help_holds_result_without_replay",
+      "failure_retry": "tests/test_learning_saved_text_copy_ui.py::test_delayed_saved_copy_help_holds_result_without_replay",
+      "completion": "tests/test_learning_saved_text_copy_ui.py::test_delayed_saved_copy_help_holds_result_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Full original Generate/selected-image entry,native/package/hardware/global recovery,independent novice/font/accessibility",
+    "Actual source images/analysis/resources/setup publication/application/generation;synthetic strings and modal result only",
+    "Full parent advanced/save/recovery routes unchanged and not requalified by these copy-specific tests"
+  ],
+  "unique_focused_cases": 26,
+  "retained_files": {
+    ".tmp/lrn-full/g54a/frozen.json": "d0c2c7cd192c18d38b1e67a658041fb54ca357c17251392e2aeaadc199e016b7",
+    ".tmp/lrn-full/g54a/constructor-admission.xml": "e7059a0321eede4dbc6bb8c49f4dfd83b86b17ef0b4d4bd856296e49a7685add",
+    ".tmp/lrn-full/g54a/final-focused.xml": "6868c60bb7cc4b391cbfd0cd133fe7ae65426c8ff66bdb4318262e0e4530ed49",
+    ".tmp/lrn-full/g54a/source-proof.json": "edc1960d382905b3038b0c36b93bcade398211ab8658c321a7f061efba4cc0cb",
+    ".tmp/lrn-full/g54a/recovery.json": "13ef9b4457b8364b7f37a7ded082546210407e400e45a4dcc3653f4a807cc28a",
+    ".tmp/lrn-full/g54a/visual01/RESULT.json": "8dfdece2913486017b28b57721fe5585fe4e6b7467152e3daf79ffa9578ac304"
+  },
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "existing evidence limitation",
+      "screen": "Saved-copy modal and shared Library",
+      "evidence": "All46captures inspected in eight contact sheets. Compact source/copy/purpose/result hierarchy retained;full parent article intentionally reused;Library preview remains short with full reader separate.",
+      "disposition": "No new owned defect observed. Retain broader parent/default/independent novice and shared Library review limits;no new article or layout redesign."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g54a/execution.json": "b37ea2c5d345614f25ddc584dd4c817c4d42b39e7a1e047e9f21757975dfd4cd"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "46captures/8Windows cases inspected;26unique focused passes. Exact existing article reused;stock owner guards results while preserving source/copy/purpose. Independent note save/readback and deliberate result retry verified;two existing synthetic parent copy/cancel contracts pass. Full original/native/package/novice/publication acceptance incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/g54a/visual01/RESULT.json": "8dfdece2913486017b28b57721fe5585fe4e6b7467152e3daf79ffa9578ac304"
+    },
+    "reviewed_pins_sha256": "66853326165a6d2ad2e72843c4fbd9c49a666ee1632a8a84a42357aeac584280"
+  }
+}

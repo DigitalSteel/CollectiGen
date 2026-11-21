@@ -1,0 +1,22 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -22,6 +22,7 @@
+         self._verification = None
+         self._handoff_folder = None
+         self._checking_dataset = False
++        self._dataset_overview = None
+         self._checking_handoff = False
+         self._handoff_fingerprint = None
+         self._krea_package = False
+@@ -335,6 +336,11 @@
+                 or self._adapter_preview is not None or self._cancel.is_set()
+                 or self._verification is None):
+             return
++        overview = self.sections[0]
++        if self._dataset_overview is None:
++            self._dataset_overview = overview.toPlainText()
++        else:
++            overview.setPlainText(self._dataset_overview)
+         try:
+             self._future = self._executor.submit(
+                 partial(self._dataset_verifier, self._verification, should_cancel=self._cancel.is_set),

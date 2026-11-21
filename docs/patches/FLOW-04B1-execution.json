@@ -1,0 +1,21 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "c63b2a8b16d02a7550c2b697f0d16b365f4d07350aabc0391a67df117d9224e9",
+  "runner": ".tmp/flow04b1-outcomes-20261028/runner.py",
+  "capture_pins": {
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/02-noop-decision.png": "c9dc349d9083237f7b3084ac5f0da35c21f6aa15557ab2702f56f5a7bb4ada9b",
+    ".tmp/flow04b1-outcomes-20261028/light-captures/02-noop-decision.png": "a863e4d701bd6f1b641730096cee00c0591089c04a0d6e03cfaeecf8f47bcb2a",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/12-stale-refusal-details.png": "7117361af302dec3a274e80dda8baa664704fd9f607cfd550d54d854789b4075",
+    ".tmp/flow04b1-outcomes-20261028/dark2-captures/16-save-before-wait.png": "4d764ef54486fdd5493c2dbf05305a51a4b1d8b3a24e801ac58b80c725b77ced"
+  },
+  "result_pins": {
+    ".tmp/flow04b1-outcomes-20261028/dark2.xml": "aca65d1b11e7d613f2f4454fcffed30879c5e81d8d79e658633bba249f46ef71",
+    ".tmp/flow04b1-outcomes-20261028/light.xml": "ea49982db558d9ea2674e32fcc9365ce9680329dc30581453aaf536913744a4d"
+  },
+  "tests": [
+    ".tmp/flow04b1-outcomes-20261028/test_outcomes.py::test_visible_noop_and_normal_close",
+    ".tmp/flow04b1-outcomes-20261028/test_outcomes.py::test_visible_stale_refusal_and_normal_close",
+    ".tmp/flow04b1-outcomes-20261028/test_outcomes.py::test_delayed_boundary_event_loop_characterization"
+  ]
+}

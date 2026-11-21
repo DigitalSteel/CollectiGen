@@ -1,0 +1,49 @@
+--- a/suite_core/manager/tag_database_ui.py
++++ b/suite_core/manager/tag_database_ui.py
+@@ -6 +6 @@
+-    QPushButton, QScrollArea, QTextBrowser, QVBoxLayout, QWidget, QLineEdit, QFileDialog, QGroupBox)
++    QPushButton, QToolButton, QScrollArea, QTextBrowser, QVBoxLayout, QWidget, QLineEdit, QFileDialog, QGroupBox)
+@@ -10 +10 @@
+-from suite_core.manager.ui_cards import compact_action, workspace_heading, workspace_layout
++from suite_core.manager.ui_cards import compact_action, workspace_heading, workspace_layout, disclosure_panel
+@@ -86 +85,0 @@
+-        content.addLayout(start)
+@@ -92 +90,0 @@
+-        content.addWidget(self.sections)
+@@ -96 +94,6 @@
+-        content.addWidget(self.details)
++        self.detail_body = QWidget()
++        detail_layout = QVBoxLayout(self.detail_body); detail_layout.setContentsMargins(0, 0, 0, 0)
++        detail_layout.addWidget(self.sections); detail_layout.addWidget(self.details)
++        self.review_details = disclosure_panel("Review details", self.detail_body)
++        self.detail_options = self.review_details.findChild(QToolButton)
++        content.addWidget(self.review_details)
+@@ -98 +100,0 @@
+-        content.addWidget(self.confirm)
+@@ -101,2 +103 @@
+-        content.addLayout(finish)
+-        self.gate = self._label(""); content.addWidget(self.gate)
++        self.gate = self._label("")
+@@ -104 +104,0 @@
+-        content.addWidget(self.receipts)
+@@ -111 +111 @@
+-        recovery.addStretch(); content.addLayout(recovery)
++        recovery.addStretch()
+@@ -116,0 +117,9 @@
++        self.review_actions = QGroupBox("Review and apply to selected catalog")
++        review_layout = QVBoxLayout(self.review_actions)
++        review_layout.addLayout(start); review_layout.addWidget(self.confirm)
++        review_layout.addLayout(finish); review_layout.addWidget(self.gate)
++        footer.addWidget(self.review_actions)
++        self.recovery_actions = QGroupBox("Interrupted import recovery")
++        recovery_layout = QVBoxLayout(self.recovery_actions)
++        recovery_layout.addWidget(self.receipts); recovery_layout.addLayout(recovery)
++        footer.addWidget(self.recovery_actions)
+@@ -130,0 +140 @@
++        QWidget.setTabOrder(self.detail_options, self.sections)
+@@ -214,0 +225 @@
++            if c.connection_review is not None: self.detail_options.setChecked(True)
+@@ -223,0 +235 @@
++            self.detail_options.setChecked(c.review is not None)
+@@ -252,0 +265 @@
++        if c.error and c.error != self._shown_error: self.detail_options.setChecked(True)

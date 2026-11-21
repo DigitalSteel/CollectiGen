@@ -1,0 +1,21 @@
+--- a/qt_app/library_profile_dialog.py
++++ b/qt_app/library_profile_dialog.py
+@@ -436 +436 @@
+-class LibraryDestinationDialog(QDialog):
++class LibraryDestinationDialog(LearningOwnerDialog):
+@@ -509,0 +510,4 @@
++        self.help_button = ContextHelpButton("Choose Move Destination",
++            section_help("library-move"), self,
++            learning_context="library-move", focus_scope=self)
++        buttons.addButton(self.help_button, QDialogButtonBox.HelpRole)
+@@ -567,0 +572,2 @@
++        if not close_learning_libraries(self):
++            return
+--- a/qt_app/help_content.py
++++ b/qt_app/help_content.py
+@@ -315,0 +316,3 @@
++LIBRARY_DESTINATION_HELP = '## Choose a destination before reviewing a move\n\nChoose the named **Destination** for the selected image families. Review the displayed folder, storage type and consequence summary. **Show Storage Details…** exposes availability and complete-family naming details; this chooser does not probe storage or prove readiness.\n\nUnder **File naming**, choose **Keep current filename** or **Rename using image hash**. Hash naming uses the full image SHA-256 for the image and recognized related files; conflicts stop for review. This choice applies to this operation only. The reusable default stays in Rules & Automation.\n\n## Review the exact preview before confirming\n\n**Review Move…** asks CollectiGen to prepare the next preview using your destination and naming choices. Review that exact plan before confirming. Files are not moved by choosing this step. **Cancel** leaves this destination decision unsubmitted. If no valid destination is configured, add or correct its definition in Setup > Library & Storage > Locations.\n\nThe Learning Library opens the existing general **Review a Move to Library plan** article. That related reading cannot replace the later exact live plan, its eligible families, privacy confirmation or recovery result. Reading Help grants no Local Only access or transfer permission.\n\n## Keep reading and result authority separate\n\nHelp, Find and Return preserve the destination, naming choice and expanded details. Learning notes have their own Save authority. Resolve an unsaved note or wait for active local-guide search to return, then explicitly retry Review Move or Cancel. No old Review Move is replayed automatically.\n\nSource guidance dated2026-10-29. Source-component reading/result checks do not qualify actual Dataset planning, providers, transfers, native Root/Reader or installed-package recovery.\n'
++
++
+@@ -316,0 +320 @@
++    "library-move": LIBRARY_DESTINATION_HELP,

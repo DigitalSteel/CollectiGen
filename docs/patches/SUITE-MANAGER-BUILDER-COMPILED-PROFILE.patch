@@ -1,0 +1,116 @@
+--- a/tools/build_manager_distribution.py
++++ b/tools/build_manager_distribution.py
+@@ -166,7 +166,7 @@
+     return receipt, manifest, sources
+ 
+ 
+-def canonical_renderer(raw, expected_ast):
++def canonical_renderer(raw, expected_ast, *, profile_renderer_sha256=None):
+     try:
+         tree = ast.parse(raw)
+     except SyntaxError as error:
+@@ -177,8 +177,19 @@
+     # Execute only the independently AST-pinned canonical function, not supplied
+     # module-level statements or imports. The default call has no profile activation.
+     namespace = {'re': re}
++    if profile_renderer_sha256 is not None:
++        require(digest(raw) == profile_renderer_sha256, 'reviewed_profile_renderer_changed')
++        names = {'render_compiled_update_config', 'render_qualification_update_config'}
++        helpers = [n for n in tree.body if type(n) is ast.FunctionDef and n.name in names]
++        require(len(helpers) == len(names) and {n.name for n in helpers} == names,
++                'reviewed_profile_renderer_functions_required')
++        functions += helpers
++        namespace.update(hashlib=hashlib, Path=Path)
+     exec(compile(ast.Module(body=functions, type_ignores=[]), '<canonical-root-entry>', 'exec'), namespace)
+-    return namespace['root_entry']
++    render = namespace['root_entry']
++    if profile_renderer_sha256 is not None:
++        return render, namespace['render_compiled_update_config']
++    return render
+ 
+ 
+ def inspect_tools(interpreter, profile, environment):
+@@ -302,7 +313,8 @@
+ 
+ def build_distribution(source_stage, output, *, stage_sha256, public_inventory, interpreter, sdk_root,
+                        notice_root, root_renderer, source_manifest=HERE / 'source-manifest.json',
+-                       tool_inputs=HERE / 'tool-inputs.json'):
++                       tool_inputs=HERE / 'tool-inputs.json', compiled_profile_input=None,
++                       compiled_profile_sha256=None, profile_renderer_sha256=None):
+     source_stage, output, interpreter = map(unredirected, (source_stage, output, interpreter))
+     require(not output.exists() and not output.is_relative_to(source_stage)
+             and not source_stage.is_relative_to(output), 'fresh_separate_output_required')
+@@ -315,7 +327,26 @@
+     require(profile.get('msvc') == {'architecture': 'x64', 'minimum_version': '14.44.35211.0',
+                                   'policy': 'existing-system-prerequisite'}, 'stock_msvc_policy_required')
+     renderer_raw = read(root_renderer)
+-    render = canonical_renderer(renderer_raw, profile['root_entry_ast_sha256'])
++    profile_pins = (compiled_profile_input, compiled_profile_sha256, profile_renderer_sha256)
++    require(all(value is None for value in profile_pins) or all(value is not None for value in profile_pins),
++            'complete_reviewed_compiled_profile_pins_required')
++    renderer = canonical_renderer(renderer_raw, profile['root_entry_ast_sha256'],
++        profile_renderer_sha256=profile_renderer_sha256)
++    render, root_profile = renderer, {}
++    if compiled_profile_input is not None:
++        render, render_child = renderer
++        config_name = 'suite_core/manager/compiled_update_config.py'
++        require(config_name in sources, 'declared_manager_child_profile_required')
++        value = decode(pinned(compiled_profile_input, compiled_profile_sha256))
++        root_profile = dict(compiled_update_profile=True, compiled_profile_input=value)
++        # Validate the full Root input before launching either build phase.
++        render('0' * 64, **root_profile)
++        prior = value['initial_prior']
++        require(prior['version'] == receipt['software_version'] and prior['channel'] == value['channel'],
++                'initial_rollback_release_identity_changed')
++        require(prior['files']['trust']['sha256'] == value['trust_sha256'],
++                'initial_rollback_trust_changed')
++        sources[config_name] = render_child(value).encode('utf-8')
+     unbound = render()
+     require('manager_package_pin_not_finalized' in unbound and 'EXPECTED_MANAGER_PACKAGE_SHA256 = None' in unbound,
+             'refusing_unbound_root_required')
+@@ -346,7 +377,10 @@
+         write_new(stage / name, raw)
+     write_new(output / 'SEALED_INPUTS.json', json_bytes({'stage_sha256': stage_sha256,
+         'source_manifest_sha256': digest(manifest_raw), 'tool_inputs_sha256': digest(profile_raw),
+-        'root_renderer_sha256': digest(renderer_raw), 'public_inventory_sha256': receipt['public_inventory_sha256']}))
++        'root_renderer_sha256': digest(renderer_raw), 'public_inventory_sha256': receipt['public_inventory_sha256'],
++        **({} if compiled_profile_sha256 is None else {
++            'compiled_profile_sha256': compiled_profile_sha256,
++            'compiled_child_profile_sha256': digest(sources[config_name])})}))
+     def set_root(text):
+         raw = text.encode()
+         path = stage / 'source/public_root_entry.py'
+@@ -366,14 +400,21 @@
+         child_config = decode(json_bytes(config))  # Retain its unbound wrapper expectation.
+         child_inventory = tree_inventory(child.parent)
+         validate_sources(source_stage, stage_sha256, manifest_raw, inventory_raw)
+-        package = {'schema': 1, 'manager_version': receipt['software_version'], 'manager_sha256': digest(read(child)),
++        child_raw = read(child)
++        child_sha256 = digest(child_raw)
++        if root_profile:
++            retained_executable = prior['files']['executable']
++            require(retained_executable['sha256'] == child_sha256
++                    and retained_executable['size'] == len(child_raw),
++                    'initial_rollback_executable_differs_from_frozen_manager')
++        package = {'schema': 1, 'manager_version': receipt['software_version'], 'manager_sha256': child_sha256,
+                    'protocol': 1, 'minimum_bootstrap': '0.1.0',
+                    'maximum_bootstrap_exclusive': '0.2.0',
+                    'manager_relative': 'Apps/Manager/current/CollectiGenManager.exe'}
+         package_raw = json_bytes(package)
+         write_new(output / 'MANAGER_PACKAGE.json', package_raw)
+         package_pin = digest(package_raw)
+-        set_root(render(package_pin))
++        set_root(render(package_pin, **root_profile))
+         verify_working(stage, config, metadata)
+         require(len(pinned(interpreter, profile['python']['sha256'])) == profile['python']['bytes'],
+                 'interpreter_size_changed')
+@@ -419,6 +460,9 @@
+     for name in ('source-stage', 'output', 'public-inventory', 'interpreter', 'sdk-root', 'notice-root', 'root-renderer'):
+         parser.add_argument('--' + name, required=True, type=Path)
+     parser.add_argument('--stage-sha256', required=True)
++    parser.add_argument('--compiled-profile-input', type=Path)
++    parser.add_argument('--compiled-profile-sha256')
++    parser.add_argument('--profile-renderer-sha256')
+     args = parser.parse_args(argv)
+     try:
+         print(build_distribution(**vars(args)))

@@ -1,0 +1,10 @@
+--- a/tools/build_manager_distribution.py
++++ b/tools/build_manager_distribution.py
+@@ -413,6 +413,7 @@
+             payloads['Apps/Manager/current/' + name] = raw
+     payloads['Apps/Manager/Update.exe'] = updater_raw
++    payloads['Apps/Manager/.portable'] = b''
+     require(not any((suite / name).exists() for name in payloads), 'compiled_baseline_output_collision')
+     for name, raw in payloads.items():
+         write_new(suite / name, raw)
+         require(read(suite / name) == raw, 'compiled_baseline_assembly_changed')

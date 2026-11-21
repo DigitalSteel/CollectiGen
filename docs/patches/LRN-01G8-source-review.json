@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-local-workspace-help",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "core/learning_help_catalog.py": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "core/learning_topic_search.py": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/dialog_lifetime.py": "84af350357f209d292e8ebf9438b41f06cc72bd7cacd4c1aa7bef2d9541f225d",
+    "qt_app/generation_regions_dialog.py": "0bea36b8bba13e0f2b9c393284300ef404b5d5f055c807a13d3bc5b85ec64eea",
+    "qt_app/help_content.py": "3c511a80bf65f434513e1dfdd880c3afd17ce8fd904300f9345f7a587615b40e",
+    "qt_app/image_data_editor.py": "a8c7bd89d633398fb141337fe4ecae3aaea890080cad9a78501df39b0c44173d",
+    "qt_app/learning_help_search.py": "87a0a4371cccb7af9bf4f0f1efbad1f164dba11bd1076f3b3525fa55572c3922",
+    "qt_app/learning_library_dialog.py": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+    "qt_app/library_move_dialog.py": "ba14cdfd13e81dd8ce52ee5cd0d7c9d993e82d602d1eb5da6c9d12208164b5f3",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "qt_app/media_library_dialog.py": "6b55a85993fb3995b3b82017af4800f72322836d4dc34d599f7386df03728962",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/model_resource_dialog.py": "63d1606fede3cddb75749b1dd686307da21bbf0ae1b59e26e7bde77e8a53e197",
+    "qt_app/model_workspace_dialog.py": "6388a272f8c27339b38b973f4c2befa4c1778dc44058b4e1d2debe48515e40e7",
+    "qt_app/problems_dialog.py": "3618250cdaed9b02ddc4e05e136600a897975a0398cf01d6302ea0ec264aaa2b",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "qt_app/video_ingest_dialog.py": "571bf443227a0da29baf17eb7b56f0e3c40f91f0fb3d122fca7af92a965939c9",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "qt_visual_test.py": "ca6a5c6d13b421360a08556fd2e1ada8c4522671c25e70d0b5e6dbaa61656305",
+    "resources/learning/bundled_topics.json": "435167a1ad60dee924e70efc4738c840c440a0c5f718c1c2239d9f21365081bd",
+    "suite_core/knowledge/pack_container.py": "45e58cdaf5bc38e24d78a818f48fc4c9490424934feb7f62202565423c5130a6",
+    "tests/test_bug_reporting.py": "f619349612e8b91d4da9a64fbfa600cdda2b3c7c14563c54ac538a1422299904",
+    "tests/test_context_help_navigation.py": "a9f13f49e0d7ac9a76f038a4ddbf5982adb9061608b069a4fd7dccbcecc35c4e",
+    "tests/test_learning_bundled_topics.py": "da63333a58a69911af6bd6c4b70f664237b7fe14881a22418bd50afe18245d88",
+    "tests/test_learning_dialog_owner_ui.py": "67cc6d3d9b89c66b5723f6057d5bc8373be20eea05f0ae02562e62436681c22d",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_guide_completion_ui.py": "409b413864797664877ee8569bdf2d73e4430388f1ae9a5cfe2b220a2e2995a2",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "tests/test_learning_help_progress_ui.py": "c5c629bedfe1094964906bc2082721abadccfec6b446057e9eb85c3c1ec09d78",
+    "tests/test_learning_inline_context_ui.py": "b125957d05f237fe185593c28c186d6f30df4bef37bb63bf854126cef58d3843",
+    "tests/test_learning_library.py": "765cde226cbf1e1e674eeed02ed36bb3231e7c3bb217553724490cd739a34f0c",
+    "tests/test_learning_library_dialog_ui.py": "6f537ce87a6fda95d5ba5a8eb2ed4e2155b2888a64e90e5d82114855199ccfef",
+    "tests/test_learning_library_entry_ui.py": "999fcc695877b4f4fb53d6d4d072480802b821c7a1adaf1d5cd899f40eeb9af1",
+    "tests/test_learning_notice_ui.py": "02aabf2d0f3a12c9e919387960bd19f95c6db6768720997d662ee1dce9aac6f8",
+    "tests/test_learning_page_context_ui.py": "7e9a0a4370bcfd07040ce4fae96cc686ff9fb1639397e9d8ae1a4e29dbbf93bf",
+    "tests/test_learning_plain_owner_ui.py": "40ae02cfa06edaa2c3caa29ccb6c62f3cfc44688b63ee30bef061596ce32f18a",
+    "tests/test_learning_problems_context_ui.py": "5496fd73c692dcb4d7982b2141a0fd4073c57207c9fdf74a06410a05c0e7e0f8",
+    "tests/test_status_footer.py": "588bee22a4c0a280e9a4ae96094b60700dc686bcaf61f7ee21351baa48fa561b",
+    "tests/test_status_notifications.py": "b606f312db9a2bb1d3c6155c0cbb2d0c07ea301a5077bcfefa50773dc4d3ff35"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G8-integration.patch": "b9e21bc07cf53f465ae6bd0020252f15e89425815bc102d8aaaea9c369b6ef06",
+    ".tmp/lrn-full/notice-g8/source-recovery.json": "d81f1a2e07b616f6ad082742afdbb26d27bd25a6f85c16513846f1f05fc1054c",
+    ".tmp/lrn-full/notice-g8/input-proof.json": "21211747b237d7082e00445069e592a2026fc2daf4f26af57045fceeb7e9609b",
+    ".tmp/lrn-full/notice-g8/map-proof.json": "96ee447ad2917f0dfb454d7842251cff76420b1cd824fe8a4fa610b32e7ea323",
+    ".tmp/lrn-full/notice-g8/geometry-summary.json": "9684b5bfb237ac8451f3c1e792b113868654641888cc6dc9be1d58005ad5bc9a",
+    ".tmp/lrn-full/notice-g8/plan.json": "95a3a1eac28ed4a6c15b713063472fccd468a358842450392f6ba721d1285589",
+    ".tmp/lrn-full/notice-g8/captures-01/dark-notice/geometry.jsonl": "aa69d9fc5a66c163999d11d2d04d4765a20e695f032af48d7694c1ad6c9ae6f6",
+    ".tmp/lrn-full/notice-g8/captures-01/light-notice/geometry.jsonl": "0e8d5917cba4e1c22b4d4efdb4e001055b7e10fa014cb4693fdb40b752cb3c78",
+    ".tmp/lrn-full/notice-g8/candidate/qt_app/components.py": "799d50a35c4fee5bf3999b6fd0c692f910226ffea7170c78c423345c1ebef184",
+    ".tmp/lrn-full/notice-g8/candidate/qt_app/main_window.py": "01b454d25a76d7903180f1cceb01de85cdb66bf7e6ef95c7a5a73f5dfcdb9bab",
+    ".tmp/lrn-full/notice-g8/candidate/qt_app/learning_help_search.py": "87a0a4371cccb7af9bf4f0f1efbad1f164dba11bd1076f3b3525fa55572c3922",
+    ".tmp/lrn-full/notice-g8/candidate/tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    ".tmp/lrn-full/notice-g8/components.py.before": "4f4dfdf1616b04ef769915341733d7888c6d857b4f6c041beb27ea4535f0ef68",
+    ".tmp/lrn-full/notice-g8/main_window.py.before": "51f4a314eb47ae4c9e9f128dd8399b1a51c4893abac4b0993168a6fa33bc4675",
+    ".tmp/lrn-full/notice-g8/learning_help_search.py.before": "f4f8f5fc5cad01ebe02edd132a9565a3bd5679d9769aa20aead27fb90776307f",
+    ".tmp/lrn-full/notice-g8/test_learning_focused_help_ui.py.before": "357c49e03a71f6e4e5a4f8a0663ba1b4456451dd83b7c951daee4a8ff7573feb"
+  },
+  "states": [
+    {
+      "name": "dark-notice",
+      "capture_pins": {
+        ".tmp/lrn-full/notice-g8/captures-01/dark-notice/01_notice_and_full_detail.png": "1904acb33b245f0c3e6eb84e0f20079bc6dd15bebf47b72073e0cd3607bf0117",
+        ".tmp/lrn-full/notice-g8/captures-01/dark-notice/02_notice_with_busy_controls.png": "7a9c2cea8660c9ea65a5b040b4bac7e7a4286967c42826dbc455ccef291fef55",
+        ".tmp/lrn-full/notice-g8/captures-01/dark-notice/03_exact_existing_topic.png": "097d0444877eac0fbd8ff1c0d7141aa540da712ddd48dbcc63aae9e4592798db",
+        ".tmp/lrn-full/notice-g8/captures-01/dark-notice/04_general_troubleshooting.png": "c944505769d8db984bc0b87168cb6d8aecedfd4085cf778d61d51224b5c7603c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; generic main window1280x720, shared Library960x680 and article640x520 within1080p. Native Root layout not executed.",
+      "answers": {
+        "purpose": "Read general troubleshooting while retaining the exact notice and user recovery decisions.",
+        "terms": "Notice Help opens general guidance, with no operation-specific diagnosis or automatic recovery.",
+        "next_action": "Read the full notice, choose Notice Help, read or Find guidance and return to the unchanged work.",
+        "consequences": "Only reading history is updated; notice payload is never passed into Learning state or content.",
+        "progress": "Existing bounded Library controllers show progress. Synthetic busy footer shows cancellation placement only.",
+        "completion": "Exact existing topic/history and unchanged synthetic draft are tested; repeat entry preserves query/note.",
+        "recovery": "Unsaved reading notes refuse synthetic guarded-owner Close until Save or a deliberate decision. No native recovery is inferred.",
+        "primary_action": "Owning workflow actions retain authority. Notice Help is one secondary reading action.",
+        "action_placement": "Existing footer action row, alongside More Status and Image Library; busy Cancel Safely stays distinct.",
+        "action_label_outcome": "Notice Help opens existing general troubleshooting; tooltip and accessible name explain the limit.",
+        "action_reason": "Reading the displayed reason supports selecting the owning recovery path before retrying.",
+        "secondary_distinction": "Single compact secondary reading button; no new primary recovery command.",
+        "keyboard_scaling": "Focused Space activates Notice Help; existing F1 page guidance stays intact. Normal logical font only.",
+        "visual_clutter": "One optional compact control, absent for info/empty/default dialog states; shared article/Find/Return hierarchy reused."
+      },
+      "first_run_semantics": "Click and focused Space reach the existing general article; full notice and unchanged draft remain available. Repeat entry preserves reading query/notes; owning recovery stays separate.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-notice",
+      "capture_pins": {
+        ".tmp/lrn-full/notice-g8/captures-01/light-notice/01_notice_and_full_detail.png": "63e3bebe2c763f7e520ac4c5af72d9250045add1164f537d4c6ba4792eaf6bb7",
+        ".tmp/lrn-full/notice-g8/captures-01/light-notice/02_notice_with_busy_controls.png": "8e15401d3f0bf3b630b7499de69d7efd637605816c65226d97e3787d858f8e52",
+        ".tmp/lrn-full/notice-g8/captures-01/light-notice/03_exact_existing_topic.png": "6e625a729259fd4591cc29ec0300c8a14a304d1655cc02e194ff6f64455ebbb9",
+        ".tmp/lrn-full/notice-g8/captures-01/light-notice/04_general_troubleshooting.png": "f7431093d7936b9d433fc55449e97ecd3f7aa9953d01743d15be719622d13c66"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Dark/light normal logical font; generic main window1280x720, shared Library960x680 and article640x520 within1080p. Native Root layout not executed.",
+      "answers": {
+        "purpose": "Read general troubleshooting while retaining the exact notice and user recovery decisions.",
+        "terms": "Notice Help opens general guidance, with no operation-specific diagnosis or automatic recovery.",
+        "next_action": "Read the full notice, choose Notice Help, read or Find guidance and return to the unchanged work.",
+        "consequences": "Only reading history is updated; notice payload is never passed into Learning state or content.",
+        "progress": "Existing bounded Library controllers show progress. Synthetic busy footer shows cancellation placement only.",
+        "completion": "Exact existing topic/history and unchanged synthetic draft are tested; repeat entry preserves query/note.",
+        "recovery": "Unsaved reading notes refuse synthetic guarded-owner Close until Save or a deliberate decision. No native recovery is inferred.",
+        "primary_action": "Owning workflow actions retain authority. Notice Help is one secondary reading action.",
+        "action_placement": "Existing footer action row, alongside More Status and Image Library; busy Cancel Safely stays distinct.",
+        "action_label_outcome": "Notice Help opens existing general troubleshooting; tooltip and accessible name explain the limit.",
+        "action_reason": "Reading the displayed reason supports selecting the owning recovery path before retrying.",
+        "secondary_distinction": "Single compact secondary reading button; no new primary recovery command.",
+        "keyboard_scaling": "Focused Space activates Notice Help; existing F1 page guidance stays intact. Normal logical font only.",
+        "visual_clutter": "One optional compact control, absent for info/empty/default dialog states; shared article/Find/Return hierarchy reused."
+      },
+      "first_run_semantics": "Click and focused Space reach the existing general article; full notice and unchanged draft remain available. Repeat entry preserves reading query/notes; owning recovery stays separate.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [],
+  "no_delayed_work_reason": "G8 adds a synchronous notice entry to existing Library read/index/history controllers. Current affected checks cover those controllers. The busy footer is a synthetic layout state, not a running job; native/pending/scale variants remain unqualified.",
+  "untested_states": [
+    "Actual native Root/Reader/layout/startup/Close and all real recovery actions remain held or unexecuted.",
+    "Dialog/modal warning and full setting/advanced-term coverage, native DPI/CJK/assistive technology and independent novice comprehension remain open.",
+    "Real-profile corpus upgrade, global shared-shell, forced destruction/direct Qt-base done and native runtime recovery remain unqualified.",
+    "Shared Pack committed source/private completeness, clean export/package/deployment/push/CI remain open."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Codex coordinator source self-review and visual heuristic; no independent novice study",
+    "finding": "Accept bounded G8 source notice entry with exact tested working inputs and separately isolated candidates. Preserve corpus/context counts and parent partial status; native/full contextual/package gates remain open.",
+    "report_pins": {
+      "docs/patches/LRN-01G8-review.md": "5c6a53f29847f34f16d7b2df7efc59dc978764113f76240f741ccea2caf681a6"
+    },
+    "reviewed_pins_sha256": "42785edd03c2adfc621adc95d417505efbbf8c1aa1e11c76cc2e53eeaada5fc6"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G8-execution.json": "ea802711511539e5deaa7ea0eab362be28e6e4f3f15c5a0ae967230521148f6a"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "AI-05L",
+  "parent": "AI-05",
+  "phase": "Plan complete;no implementation or execution",
+  "deliverable": "docs/LM_STUDIO_DESCRIPTION_BACKEND.md",
+  "source_commit": "12acc83b8eaf1c2cf53e962f146cdedf08b3d049",
+  "source_pins": {
+    "core/ai_interrogation.py": "e1743db489f3e5e70eeffa0f26823e88e0c945086b53e52f1572d0312b9968fd",
+    "core/automatic_ai_analysis.py": "282ec46c931c2811f121abba212762264325ed3d9f74050189bea92282c53627",
+    "core/annotation.py": "9ea4f2e5255ce58a33a74dd7fd41fb814a31dd111a6de38e4724c0c2d1e1b85e",
+    "core/image_derivatives.py": "60e3d0e08b6f17dd1d16251c673fea61a3003e7374053c8d52daa9254cfe250b",
+    "core/training_source_io.py": "61ce3b30374c7b454c7bf7f7f3b4093f2ece708a5e45ff6dc5c6162e18f69bf5",
+    "core/lmstudio_description.py": "9c660232da666146839e386398cd178307a22220e8f9edce42f56bc014f8c101",
+    "core/lmstudio_description_transport.py": "d6ab33ebe44f117d5472c36b0a9ca40775476ea976cd3368350a5809aec0c6fd"
+  },
+  "reuse": "Existing stable source reader,derivative byte decoder/Pillow orientation,WDwhite-alpha convention,J1/K1,InterrogationResult/result_to_evidence and backend injection seam.",
+  "unmet_requirement": "No bounded metadata-free representation plus provenance adapter binds decoded transport result to the unchanged source and canonical evidence DTO. Derivative publication intentionally copies metadata and is unsuitable as payload exporter.",
+  "decisions": [
+    "Stable original source read and shared pixel/format decoder;no derivativepublication or sidecar read.",
+    "In-memory oriented,white-alpha RGB PNG without original metadata;no resize or original write;source/payload hashes and preparation recipe retained.",
+    "Injected-dispatch backend returns canonical unreviewed InterrogationResult;no defaultlive transport/provider/settings/runtime lifecycle hooks.",
+    "Verify model/instance/request correlation and unchanged source after callback;no retry or factacceptance.",
+    "Semantic settings/evidence identity stay consistent;perimage audit/stats separate from cache identity."
+  ],
+  "new_consumer_findings": [
+    "Existing provider factory treats nonFlorence selection asJoyCaption;LMStudio selection needs explicit future integration,not a copied modelkey.",
+    "AIservice generic Loading phase and cancellation handling need actual external-request/uncertain-submission presentation before fullworkflow acceptance.",
+    "Existing resize publication retains original metadata;only its byte decoder is reused for a metadata-free payload."
+  ],
+  "implementation_child": {
+    "id": "AI-05L1",
+    "phase": "Ready source backend/preparation implementation",
+    "base": "12acc83b8eaf1c2cf53e962f146cdedf08b3d049",
+    "owned": [
+      "core/lmstudio_image_preparation.py",
+      "core/lmstudio_backend.py",
+      "tests/test_lmstudio_image_preparation.py",
+      "tests/test_lmstudio_backend.py",
+      "affected public inventory/source notes"
+    ],
+    "acceptance": "Generated files and injected callback through canonical InterrogationResult/result_to_evidence conversion;no persistence/UI/provider activation or actual server."
+  },
+  "delivery": {
+    "route": "collectigen.media-organizer",
+    "new_component_or_version": false,
+    "current_shipped": "0.6.0-alpha.1",
+    "actual_provider_activation": false
+  },
+  "selection": {
+    "app": "up_to_date26.1111.21308/build27194",
+    "other_active_owner": false,
+    "K1": "53cases/public12acc83bcomplete;do not repeat",
+    "QA03G": "complete",
+    "C3A": "explicit hold",
+    "FLOW01B1S": "native/ownerhold",
+    "SUITE08C": "produceradmissionabsent",
+    "chosen": "ApprovedpartialAI05,nextsource backend/preparation consumerboundary;actualserverholddoesnot blockgeneratedsourcework."
+  },
+  "tests_application_image_or_model_trials": 0,
+  "source_or_product_changes": false,
+  "holds_changed": false,
+  "next_action": "ImplementL1connected sourcebackend/preparation on exactpublic12acc83b. Preserve actualserver/JIT/credential/model policy and later persisted/visible provider-review integration gates.",
+  "product_fit": "Connect the completed codec/client to existing reviewed description data while preserving original image/generator evidence and external runtime ownership.",
+  "plan_sha256": "d6ec5ef6497b5d7597542f8c16de558c1e759cec678ffdb68fcecf4b7c506724",
+  "deliverable_sha256": "9ac72489c738e4f2d458376df6e21b66d375e6dc43d1f546ea93ff021d40906e",
+  "final_evaluation": {
+    "documentation_audit": "passed3files,no brokenlinks",
+    "unique_ids": true,
+    "explicit_existing_component_route": true,
+    "ready_implementation_boundary": "AI-05L1",
+    "application_code_changed": false,
+    "tests_or_live_trials": 0,
+    "remaining": "L1source preparation/backend;actualserver/JIT/provider and persisted/visible review plus signed package remainopen."
+  }
+}

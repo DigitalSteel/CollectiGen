@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "frozen_measurement_stage": {
+    "path": ".tmp/manager-video-source-reconnect-export-7kk3qhbo/stage",
+    "sha256": "9dc401c98b4a6f4d1605036c99004c45fd20bed8be49f287571cfe479665ea11"
+  },
+  "followup_source_stage": {
+    "path": ".tmp/manager-lora-precision-laclij0a/prepared/stage",
+    "sha256": "f49c9f144f6fda5908e176571d0c497795c8b94cf68dc1281d1991739497fc50"
+  },
+  "checked_rows_per_stage": 809,
+  "identical_rows": 796,
+  "unchanged_component_manifest_sha256": "40efbad763a4d78a5aaa8219045eca806c3d17c630ad82690a07321c94946bdf",
+  "unchanged_unbound_wrapper_sha256": "a45d42beb0170854be6fa6ea07f0a8ac090497180383f0a76098731ed9a78be7",
+  "changes_by_owner": {
+    "Generate": {
+      "core/generation_recipes.py": {
+        "frozen_sha256": "1324637599567d60defd2c2100aeb62ba300e2c15d7ccfc4b3b7d2d8db35f7f2",
+        "followup_sha256": "9a706e11cde1a2acf4524720ff5b31055d62cb2f13f57b50c4372fd187a6d28e"
+      },
+      "core/generation_saved_work.py": {
+        "frozen_sha256": "ccdc6761e9754b2db8bf071679962194eaa6bfcd1d1932219339b792cc8d1ecc",
+        "followup_sha256": "cf355c55c2af1346505d38ad1b460e7978f6dd1ddb4dc5749b1f534ad2095fde"
+      },
+      "core/swarm_setup_file_import.py": {
+        "frozen_sha256": "ee0ddb58c11d37261f7b2c15d4e4b852f1444e02c621f030bc2a541bb0dc5f60",
+        "followup_sha256": "5b79d275e596569c57f343999cfe179a21733ba379c6527be425e6dd28c6a4fb"
+      },
+      "core/video_generation_draft.py": {
+        "frozen_sha256": "8a23e6d47e6949e11063c7a2e132943b8a083f0763899ac451fd845fea0ac788",
+        "followup_sha256": "d80808bbeca17581e82a2200c8f52df3865dd35e9c8620ed61eba6b347ce9e45"
+      },
+      "qt_app/generation_manual_setup_dialog.py": {
+        "frozen_sha256": "6f655d2a1e825d2e1c85fe795dadb91909dcf4e6838a8de1ce6316479f08139a",
+        "followup_sha256": "85399eb8f6f1f540dcfbb6f6fa5d74dbe454346f5a291b7ec8b6888df2b32c21"
+      },
+      "qt_app/generation_saved_work_dialog.py": {
+        "frozen_sha256": "eb1b281f44c07f8c3ed69c3e7274648f19211598e89c89265087a0f9c87738d3",
+        "followup_sha256": "6ee664898a7b496d6e2e93491872432af053ea43a0b3a148ea03203be8784442"
+      },
+      "qt_app/model_selector_dialog.py": {
+        "frozen_sha256": "b51b28aa6010bcfc247e51390a6dddf4e3f988472ea29f0ef204222b7a8c6002",
+        "followup_sha256": "e6fed056e10c566809afd70f3b4c6865389ed2ffa6686a80df3c07097cbfef94"
+      },
+      "qt_app/swarm_setup_file_dialog.py": {
+        "frozen_sha256": "aad994837ce2244ef0e36ca2f0477f9808321af1d846fa27ae0e91f3957e9ba0",
+        "followup_sha256": "c7d26645136f6e6f3cb2f7cd224b8a0766376ec17d536fd97ac0b28049331eb8"
+      }
+    },
+    "Training": {
+      "core/training_adapter_preview.py": {
+        "frozen_sha256": "822dbc7c647d1f78f54d690801d0d9504f4028ef803594a76122b66585231ec7",
+        "followup_sha256": "80c2c28286fd8b9043e259387f8cf83ac22accc177b90bfde40a57cd57a65305"
+      },
+      "core/training_dataset_binding.py": {
+        "frozen_sha256": "5d674d1424380272ea2ec8a38ebb51490380d6027e19a1abd56a9db104426604",
+        "followup_sha256": "ab0eee1e7767224dcceda0f4887a8dc63cc500d73fffd8e0b757013c070ccfdb"
+      },
+      "core/training_dataset_preparation.py": {
+        "frozen_sha256": "75181cc40a5effc6b180573ad02fad696ec4f51dcb1667b37dbe8e55f1110601",
+        "followup_sha256": "6008fbdabe3210b4a1ec1d2cb6cf981b17035050f14d7538b7c1176275c7c818"
+      },
+      "suite_core/manager/krea_training_review.py": {
+        "frozen_sha256": "9f0a5fc24d4d9625dfc402133081f23e5f99073e4aa57150304fe1bff6616acc",
+        "followup_sha256": "1aac26f9fd1fefdef5bbe19036b0f158224b28a5b4253e1908686ebe612d3e5a"
+      }
+    },
+    "Manager update recovery": {
+      "core/manager_self_update_recovery.py": {
+        "frozen_sha256": "d8aa5f6b856cc64fcf6e3d690f9722cd1c623563ba5342f740e8ab8ee67397f0",
+        "followup_sha256": "87f36c0d8b45511b98d7a586e75d3dd70f0990e6d2f22e1138556a8da32cbf77"
+      }
+    }
+  },
+  "boundary": "Verified staged source bytes and identities only. Frozen measurement scope is unchanged. No build, toolchain invocation, signed delivery, native execution or rollback qualification.",
+  "next": "After exact measurement admission, measure the pinned source only. Use this delta to review a separate follow-up cohort with its own size, build and rollback evidence."
+}

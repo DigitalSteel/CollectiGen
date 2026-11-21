@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G90",
+  "parent": "LRN-01G",
+  "phase": "G90 Plan and G90A bounded source review complete;full LRN open",
+  "identity": "qt_app.main_window.ReleaseNotesDialog",
+  "product_fit": "Help users read what changed through the existing offline release chooser without adding duplicate instructional controls or changing update authority.",
+  "implementation_child": "LRN-01G90A",
+  "scope": [
+    "Execute exact original class AST with synthetic immutable ReleaseNoteEntry values;never import or construct Root.",
+    "Visible Release chooser changes exact displayed notes;long notes scroll;Close/Escape return without effects.",
+    "Inspect light/dark default and long-note 1080p-bounded captures,including hierarchy and clutter."
+  ],
+  "acceptance": [
+    "Original class unchanged from committed source.",
+    "Focused component checks and inspected captures support only isolated reading.",
+    "Record concrete comprehension/layout findings;add no topic unless needed."
+  ],
+  "exclusions": [
+    "No installed release history reading",
+    "No update/network/download/install",
+    "No private data or Local Only",
+    "No C3A/probes/Root/Reader trials",
+    "No native/package/novice acceptance"
+  ],
+  "next": "Retain G90A component evidence;G90B normal-entry/package stays held. Continue another independent LRN role without rerunning this review.",
+  "disposition": "retained_readonly_source_reviewed;no new Learning topic needed",
+  "source_evidence": {
+    "base_commit": "25ffd01875f938be00db36c6d31f45c895b5d012",
+    "class_AST_exact_HEAD": true,
+    "source_file_sha256": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "execution": "Only original extracted class AST;not main_window module or Root",
+    "tests": ".tmp/lrn-full/g90/paging-results.xml",
+    "passing_cases": 3,
+    "inspected_frames": 4,
+    "geometry_issues": 0
+  },
+  "findings": [
+    {
+      "id": "LRN-01G90A",
+      "severity": "low",
+      "state": "Earlier release keyboard reading",
+      "finding": "Ctrl+End did not scroll the stock read-only QTextBrowser in the synthetic component,even after layout. Page Down reached the end.",
+      "disposition": "Retain failed results.xml/layout-results.xml. No Ctrl+End shortcut is advertised;ordinary keyboard paging works. Reviewed/not planned for this bounded contextual role;no product fix claimed."
+    },
+    {
+      "id": "LRN-01G90A",
+      "severity": "review",
+      "state": "Current and earlier release/light and dark",
+      "finding": "Release selector,read-only document and bottom-right Close are clear and uncluttered. Long document scrolls while chooser/Close stay fixed.",
+      "disposition": "Reuse existing viewer;no extra guide,Help control or new persisted state."
+    }
+  ],
+  "comparison": {
+    "reference": "Existing ContextHelpDialog read-only guide and Manager What's New reading pattern",
+    "reuse": "Stock combo/browser and bottom Close. No decision/save authority;no worker or advanced settings.",
+    "departure": "No Library/note/editor controls because this role displays canonical release text only."
+  },
+  "remaining": [
+    "Normal Root Help/What's New entry and installed release-history selection",
+    "Native DPI/AT and packaged visible execution",
+    "Actual independent novice study"
+  ]
+}

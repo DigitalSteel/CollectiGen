@@ -1,0 +1,93 @@
+{
+  "id": "SUITE-06D2D2C3A",
+  "status": "FAILED_NATIVE_ATTEMPT_PROCESSES_RETIRED_FIXTURE_EXCLUDED",
+  "authority": "Direct human answer Allow exact Root/custody stops.",
+  "action": {
+    "results": [
+      {
+        "role": "original_root",
+        "identity": {
+          "pid": 25804,
+          "creation_filetime": 134375755390245708,
+          "executable_sha256": "b513bf91197505545da77b0af1a4a211d2a8f73c7b0c01096e620547a1e4c32f"
+        },
+        "forced": true,
+        "after": {
+          "wait_result": 0,
+          "exit_code": 3758146466
+        }
+      },
+      {
+        "role": "original_custody",
+        "identity": {
+          "pid": 14956,
+          "creation_filetime": 134375755479026683,
+          "executable_sha256": "b513bf91197505545da77b0af1a4a211d2a8f73c7b0c01096e620547a1e4c32f"
+        },
+        "forced": false,
+        "after": {
+          "wait_result": 0,
+          "exit_code": 4294967295
+        }
+      }
+    ],
+    "other_processes_stopped": false,
+    "data_settings_reset": false,
+    "restart": false,
+    "qualification": "Forced failed-attempt recovery only; stale owner records preserved."
+  },
+  "original_creator_exit": {
+    "exit_code": 3758146466,
+    "original_handle_until_exit": true,
+    "forced_stop": false,
+    "limits": "Process exit alone does not prove descendant drain, native health or enrollment acceptance."
+  },
+  "creator_exit_interpretation": "Root exit was externally forced; raw old supervisor forced_stop=false does not qualify normal Close. Separate verified-handle recovery receipt is authoritative.",
+  "postflight": {
+    "fixtures": {
+      "subject": {
+        "files": 23,
+        "unchanged": true
+      },
+      "control": {
+        "files": 23,
+        "unchanged": true
+      }
+    },
+    "code_files": {
+      "root": 201,
+      "reader": 208
+    },
+    "saved_state_unchanged": {
+      "active.json": true,
+      "component-origin.json": true,
+      "transaction.json": true,
+      "settings.json": true
+    },
+    "stale_owner_preserved": true,
+    "stale_owner_phase": "standalone_encyclopedia",
+    "stale_children_record": {
+      "encyclopedia": {
+        "creation_filetime": 134375755609426905,
+        "pid": 11068
+      }
+    },
+    "settings_or_data_reset": false,
+    "restart": false,
+    "cleanup": false
+  },
+  "evidence": {
+    "parent_only_recovery.py": "9e7ac6dfcc55fa6063d7ce043462abf03b65beb569195bafe28ec7889b2a1ed3",
+    "PARENT_FORCE_STOP_AUTHORITY.json": "a9b6ecdfdb01ec987173d8012f51d39d4eaa5cafd32c8eee8831cadf2cdf075a",
+    "original_root-recovery.json": "b47bd6e99b71f25429d6702ef0e44ecd80f34b3e8c2a46fac63c8088b9e0b51a",
+    "original_custody-recovery.json": "096a4465d8c7aaa5b98a4553e6ced1050f20de5e28b3da62145f186b350ab564",
+    "CREATOR_EXIT_OBSERVATION.json": "6410767e32b35fff656051600f10775857c7ab8a89be2689ce20fbdd27f31164",
+    "PARENT_FORCE_STOP.json": "20caa7ed8a6beed6f542e99858c631124ed45b1aab517d03c35afd37c1ca4ce5",
+    "EXIT.json": "a691fedd8f9f1cb273704685709dd904854c6b878ce20009a3bc23f3421fcade",
+    "owner-after-parent-exit.json": "6401c9a74065a4a6a0453f7f2f6bc833f7d266b523b013168b6c0a09f8b5d8b9"
+  },
+  "qualification": "Verified retirement of approved process identities only. Custody exited without a termination call but with nonzero exit code; no original owner/custody healthy terminal settlement is claimed. Native pending refusal and schema7 safety remain untested. Earlier separate normal-start/Close successes stand.",
+  "disposition": "Preserve and exclude this failed native fixture from relaunch/adoption. Keep stale owner and all failure evidence; do not repair state to manufacture health.",
+  "product_fit": "Guarded recovery releases only approved synthetic processes while retaining data, authority and failure evidence.",
+  "next": "SUITE-06D2D2C3A1 bounded read-only diagnosis of original picker/parent-retirement failure before any new native attempt. Reuse valid authentic fixtures and archived cut; no repeat without discriminating evidence."
+}

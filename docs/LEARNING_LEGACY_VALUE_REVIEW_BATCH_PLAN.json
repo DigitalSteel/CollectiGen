@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G59",
+  "parent": "LRN-01G",
+  "phase": "Plan",
+  "status": "complete",
+  "evaluated_ref": "642a41d0b87772125fff5d5a2dca1a9cf16580fc",
+  "level": "static_source_only",
+  "child": "LRN-01G59A",
+  "source_pins": {
+    "qt_app/reusable_value_migration_dialog.py": "a3a3df051565a4b8f1cb1a2db8bbfa04f93c8ade95479513f0e26f3d94f81110",
+    "core/reusable_value_authority.py": "73cfa084701380d66e0de71932c6aea5dd5f1f90e6fdc82aa94e270b56eaa23d",
+    "tests/test_reusable_value_authority.py": "33051796ee0ec934ef57b978c6cceb73115947c4561aa5f0a3a9ad4d22ed9db4",
+    "tests/test_rules_reusable_values_journey_ui.py": "435a527e7f66b470f2421176a9960af1d630734c27d7150b3d7b13bd4ade4951",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/learning_help_search.py": "36b40927b905cd460e164022726e5e604f16424399f119099eb67d19408e24bc",
+    "qt_app/help_content.py": "1eb69e9f0e4b8742b65c0d4f49e03687a7042904a8b08e89a8f3aff10cca00ea",
+    "resources/learning/bundled_topics.json": "9e97ac578137e251befa791aaff939acd5e3f43cf45af01465830e1c06264616",
+    "qt_app/automation_page.py": "74b81b462898a44881cafeca4fe5d52f5e709ff87c07bc96a050b38018633cea"
+  },
+  "roles": [
+    "ReusableValueAuthorityDecisionDialog",
+    "ReusableValueSemanticReviewDialog",
+    "ReusableValueMigrationPreviewDialog"
+  ],
+  "selection": "Three clean pure review widgets in one module;retained grouped inventory reused,not rescanned. Dirty Automation parent reference-only;C3A/G16/G31/fixtures/Local Only preserved.",
+  "reuse": {
+    "guide_gap": "learning:automation-legacy-values describes list editing and only points to compatibility review;it explicitly leaves migration unqualified. It does not explain authority/semantic/parity decisions. One shared precise article is justified.",
+    "stock": "LearningOwnerDialog.done,ContextHelpButton,section_help and existing Library/Find/Return. Existing three classes are QDialog;no new transaction or lifetime wrapper.",
+    "data": "Canonical frozen ReusableValueFamilyAudit/Resolution/MigrationPreview/ParityCase records;properties are in-memory counts/eligibility/parity. No audit/service construction or database access."
+  },
+  "frozen_changes": [
+    "Three bases QDialog->LearningOwnerDialog;required imports plus one secondary intro Help row each. All other module AST and all parent/core logic unchanged.",
+    "Titles match current modals;section/context automation-value-review,focus_scope self. Direct accepted/rejected signals remain exact;stock done guards results before parent planning/confirmation.",
+    "One shared guide/topic/context;one cohort update,not per-role planning or repeated shared tests."
+  ],
+  "guide": {
+    "context": "automation-value-review",
+    "topic_id": "learning:automation-value-review",
+    "body": "## Review a legacy list without changing image facts\n\nThese three reviews inspect the authority and compatibility of a legacy Automation value list. A lexical string list, a reusable stable Tag identity, and an image's confirmed facts are different authorities. Read the current window title and action before continuing. These review widgets return a decision or acknowledgement to the existing Automation owner; they do not save rules, retire lists, change Tags or Image Knowledge, or run analysis themselves.\n\n## Decide whether a list remains a distinct lexical authority\n\nReview Legacy Value Authority lists the current strings and Automation consumers. Retain as a distinct lexical wildcard type records that this vocabulary has a different purpose from reusable Tag identity. Retire this unused legacy list is offered only when the supplied review has no current consumer. That review is a snapshot, not permission to ignore a later change.\n\nReview every listed value, enter a rationale of at least 20 characters, and confirm the complete value-and-consumer review. Apply Reviewed Authority Decision continues to the owner's fresh plan and separate confirmation. A retired unused list and a retained lexical type have different consequences; neither choice turns strings into confirmed image facts or rewrites Tags. Cancel returns without that reviewed result.\n\n## Confirm stable Tag meanings before compatibility review\n\nReview Stable Tag Meanings asks whether each eligible legacy string and its proposed live stable Tag mean the same reusable identity in the listed consumers. A familiar label alone is insufficient. Held rows without one unique live stable Tag cannot be checked. Read the identity basis and exact consumer examples before checking a row.\n\nBuild Reviewed Compatibility Preview is enabled only after every eligible meaning is confirmed. This returns the reviewed values for another compatibility preview; it does not prove that held or unresolved values are safe, and it does not save bindings. Later preview holds still apply. If a meaning is wrong or ambiguous, leave it unconfirmed, close this review, and correct the cause through its owning workflow.\n\n## Inspect companion bindings and projection parity\n\nReview Legacy Compatibility shows proposed stable IDs, their identity basis, current consumers, representative before/after projection examples, held reasons and a plan fingerprint. Stable-ID bindings here are companion identity metadata. Exact legacy matching strings and lexical projection behavior must remain unchanged; this is not a silent conversion of the wildcard type.\n\nApply Stable Bindings is offered only for a supplied preview ready for the later review, including unchanged projection examples and no blocking holds. It returns the reviewed result to Automation. The parent still asks for confirmation and revalidates current rules and Tag authority before its own verified user-layer transaction. This widget does not run that transaction, create a backup, or perform undo. Read held rows instead of trying to bypass a missing Apply action.\n\n## Handle changed state and uncertain outcomes with the correct owner\n\nAn old preview is not current authority. If rules, values, origins, consumers or Tag identity changed, reopen the owner's fresh review rather than applying the old choice repeatedly. Preserve the exact error, selected family and reported transaction outcome. A write or acknowledgement failure does not establish that nothing was saved; inspect the owner's retained state and recovery before another submission.\n\nThe existing transaction owns its named backup, read-back and exact recovery conditions. Reading this guide does not qualify native recovery, grant permission for an actual migration, or turn Cancel into undo of a separately completed operation. No reset, actual retirement, binding write or restore is authorized by Help.\n\n## Finish reading before returning a reviewed decision\n\nHelp or F1 opens this guide. Use the section chooser, Library, Find and Return for the current review without losing rationale, checked values, selected decision or preview. Save Note stores independent reading notes, not an authority decision or binding record. Unsaved or failed notes and active Help work can hold completion before a result is emitted. Finish reading, then deliberately retry the original action; refused actions are not replayed.\n\nOrdinary review edits and the existing completeness, consumer, identity and parity gates retain their behavior. This guide describes inspected source dated 2026-10-30. Synthetic family and parity descriptors do not qualify actual rules, Tag databases, Image Knowledge, migrations, backups, native Root/Reader, packages or independent novice understanding. All actual writes and recovery remain separately owned and unexecuted by this source component qualification.\n",
+    "related": [
+      "learning:automation-legacy-values",
+      "learning:automation-rule-authoring",
+      "learning:recovery"
+    ],
+    "intended_corpus": "72topics/rev52/65contexts;prior71objects exact"
+  },
+  "admission": "First admit all three constructors with canonical synthetic immutable family/preview/parity data,isolated profile and forbidden audit/migration services. No AutomationPage,repository,TagDatabase,actual rule/list/Tag/Image Knowledge/native/source access or writes.",
+  "checks": [
+    "Three synthetic constructor admissions before app edits",
+    "Each owner visible primary hold/Help/Return preserves exact input and choices;explicit result only,never actual migration",
+    "Authority used-list retirement absent;required rationale/all values/ack;semantic unresolved row disabled;held/no-parity compatibility has no Apply",
+    "One highest-consequence compatibility representative for failed note/readback and delayed Help scope/elapsed/activity/cancel/drain/no replay;shared G57A/G58A runtime evidence reused",
+    "Owner default/edited states both themes;shared full guide/reader once per theme;no duplicated guides per role",
+    "One corpus/body/link integrity check;34 mechanical old metadata deltas proved,not old-dialog reruns",
+    "Whole module/core/source preservation,one source-copy recovery,one concise receipt/journey/map/document reconciliation and narrow local commit"
+  ],
+  "ownership": {
+    "source": "qt_app/reusable_value_migration_dialog.py only imports/bases/Help;help_content,learning_help_search,bundled_topics,current metadata,new tests/test_learning_legacy_value_review_batch_ui.py",
+    "docs": "These two Plan docs,one source guidance/receipt,three concise audit links,roadmap/changelog/journey and affected navigation row",
+    "references_only": "core/reusable_value_authority.py,owning tests and dirty qt_app/automation_page.py;never adopt parent changes"
+  },
+  "limits": [
+    "No actual authority retirement,binding write,migration,backup/undo/reset/probe/Root/Reader;retained fixtures and unrelated work untouched",
+    "Full LRN/G/H/original-parent/native/package/novice/editorial/private/source-composition/recovery criteria remain open;no deploy/export/push/CI",
+    "Application version unchanged;Plan changes no corpus. Current71/rev51/64;original19359joins/121unreviewed remains historical source-only accounting."
+  ],
+  "next": "G59A three synthetic constructor admissions,then only frozen batch Help/base joins;reuse matching shared checks."
+}

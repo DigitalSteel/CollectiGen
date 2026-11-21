@@ -1,0 +1,120 @@
+{
+  "owner": "AI-05B",
+  "boundary": "Frozen pure discovery source implementation/evaluation complete;AI05 runtime support/delivery open",
+  "evidence_pins": {
+    ".tmp/ai05b-parser-20261105/plan.json": "9bcec35d9e5253467ea16b80b4a19cc0d3de0eaaf3eb7d32f554bcdd067577d0",
+    ".tmp/ai05b-parser-20261105/validation.json": "5b744a9b170303875cb41f6cb7f16ca417e826f1ea6c768b9736b14582e32bac",
+    ".tmp/ai05b-parser-20261105/public-push.json": "17de1dbb0ff01d6d2f9775aa10567d2aa7cd1c31c3ac049cd0720977058492cb",
+    ".tmp/ai05b-parser-20261105/ci-readback.json": "e21a3f2d51b4d0510d76a7ae2badd026c13b68867f8b7d57b8591a7d2bf364b0",
+    ".tmp/ai05b-parser-20261105/focused-isolated.xml": "d7485383865fa70cc476e594eca8156f545f7c02aaad5ea310a19ca5fb873bea",
+    ".tmp/ai05b-parser-20261105/pytest.ini": "578fc1cd12d8d642df8eff41d71d5119626e9f88f21fafadba6b1092ac840a93",
+    "docs/LM_STUDIO_ANALYSIS_PLAN.md": "cbcfcd3e98d6e81f407d9eff2c34f86c1928cd79c5a0b789ebe68d97f94a8f29",
+    ".tmp/ai05b-parser-20261105/public-source/core/lmstudio_discovery.py": "f65940a574daa6d3abad7cd185bd1532700d9a61e269d08db35d7ee5d26c00e0",
+    ".tmp/ai05b-parser-20261105/public-source/tests/test_lmstudio_discovery.py": "6844ebbf0002f937831413ce042651b799923e6553645c476e2648e7ba805b6b",
+    ".tmp/ai05b-parser-20261105/public-source/public-source.json": "f74b0748bfa8bca8bf1b0c3eb76bac5e5d6fd2ae29919e56b4af838744ec8c74",
+    ".tmp/ai05b-parser-20261105/public-source/SOURCE_DELIVERY_SUPPLEMENT.md": "5f9a91a1d31b8027b535293f1a17541b70806274af6bf6477ea7b3aa24598707"
+  },
+  "source_validation": {
+    "owner": "AI-05B",
+    "baseline": "77524c1f187e66b8ec02001592a706cd3955cf27",
+    "owned_paths": [
+      "core/lmstudio_discovery.py",
+      "tests/test_lmstudio_discovery.py",
+      "public-source.json",
+      "SOURCE_DELIVERY_SUPPLEMENT.md"
+    ],
+    "pins": {
+      "core/lmstudio_discovery.py": "f65940a574daa6d3abad7cd185bd1532700d9a61e269d08db35d7ee5d26c00e0",
+      "tests/test_lmstudio_discovery.py": "6844ebbf0002f937831413ce042651b799923e6553645c476e2648e7ba805b6b",
+      "public-source.json": "f74b0748bfa8bca8bf1b0c3eb76bac5e5d6fd2ae29919e56b4af838744ec8c74",
+      "SOURCE_DELIVERY_SUPPLEMENT.md": "5f9a91a1d31b8027b535293f1a17541b70806274af6bf6477ea7b3aa24598707"
+    },
+    "reuse": {
+      "path": "core/generation_transport.py",
+      "sha256": "01476539bcb96bcbe488fbf5c46f42783f3410bcddd7db5bb43c8ee47d17bbd3",
+      "symbols": [
+        "strict_json"
+      ],
+      "unmet_requirement": "LM Studio v1 explicit response descriptor/selection;no existing parser"
+    },
+    "tests": {
+      "passed": 57,
+      "xml_sha256": "d7485383865fa70cc476e594eca8156f545f7c02aaad5ea310a19ca5fb873bea",
+      "configuration_sha256": "578fc1cd12d8d642df8eff41d71d5119626e9f88f21fafadba6b1092ac840a93",
+      "scope": "Exact isolated public module;synthetic explicit bytes only;noIO traps and source surface check"
+    },
+    "failed_evidence": {
+      "path": "focused.xml",
+      "reason": "Initial stock pytest collection resolved parent checkout core;no cases ran. Explicit config/root/confcut/PYTHONPATH corrected isolation;failed XML/log retained."
+    },
+    "self_review": [
+      "Exact four-path public source delta;two new parser/test files,append-only source supplement and only their inventory entries/count refreshed. All baseline source/defaults remain untouched.",
+      "Only dependency is existing strict_json from exact public generation_transport;no private dirty/untracked AI/Manager/settings source imported/adopted. No runtime consumer or standalone component registered.",
+      "Model key and loaded IDs remain exact and independent;unknown capabilities are None,unknown types remain explicit;no readiness,inference or signed model identity claim. Frozen tuple/config descriptors are detached. Stable sanitized errors suppress decoder details.",
+      "No public runtime version/build/deployment/tag/release or README asset changes. B closes source prerequisite only;actual HTTP/auth/JIT-policy/consumer/source/UI/image/native/package/recovery gates stay open."
+    ],
+    "app_update": {
+      "status": "up_to_date",
+      "version": "26.1029.61003",
+      "build": "24614"
+    },
+    "selection": "Other inspected CollectiGen chat idle;SUITE08C same-owner relay/SUITE10B actor/source,FLOW01/FLOW04 and C3A native holds remain item-specific;AI05B first newly frozen independent Ready pure-source child after AI05A",
+    "product_fit": "Existing provider discovery metadata can later feed reviewed AI evidence without changing runtime ownership or user facts",
+    "next_action": "Freeze one bounded fixed-GET connection child from existing transport pattern;do not infer authority to contact a server,store tokens or submit inference from parser completion."
+  },
+  "public_push": {
+    "commit": "b87c88845653689bfe1a50bf7cd538b8644865c1",
+    "branch": "codex/lmstudio-discovery-parser",
+    "parent": "77524c1f187e66b8ec02001592a706cd3955cf27",
+    "remote": "https://github.com/DigitalSteel/CollectiGen.git",
+    "clean": true,
+    "private_history_pushed": false,
+    "source_only": true
+  },
+  "github_readback": {
+    "commit": "b87c88845653689bfe1a50bf7cd538b8644865c1",
+    "parent": [
+      "77524c1f187e66b8ec02001592a706cd3955cf27"
+    ],
+    "files": [
+      {
+        "path": "SOURCE_DELIVERY_SUPPLEMENT.md",
+        "blob": "74b6a2f7863f925eb6f278932117f77be5df7874"
+      },
+      {
+        "path": "core/lmstudio_discovery.py",
+        "blob": "3428911d33c8148841f5a32ac608b952b5aedfeb"
+      },
+      {
+        "path": "public-source.json",
+        "blob": "38b7b07647572bf1065ecb22e55cf637932b8880"
+      },
+      {
+        "path": "tests/test_lmstudio_discovery.py",
+        "blob": "c84db03a8b6267b492df8ef085bce00b15e8ad98"
+      }
+    ],
+    "actions": {
+      "total_count": 0,
+      "workflow_runs": []
+    },
+    "statuses": [],
+    "interpretation": "No reported Actions runs/statuses is absent CI evidence,not CI pass."
+  },
+  "observations": [
+    "The new pure parser decodes explicit UTF8 bytes with exact unchanged public strict_json. FourMiB/256models/128instances bounds,exact key/instance selection,unknown capability/unsupported type distinction,frozen detached config records and content-free errors are implemented. No readiness inference or runtime consumer.",
+    "Fifty-seven synthetic tests pass from the exact isolated public module,including malformed/duplicate/nonfinite/oversize input,numeric/type/identifier bounds,immutable records,selection and noIO/source-surface guards. Initial collection resolved the parent private core and ran no cases;explicit isolated config/root/confcut/PYTHONPATH fixed the harness and retained original failed log/XML. No actual model/server/data access.",
+    "Public b87c8884 is an exact four-file child of approved public77524c1f;canonical remote,new branch codex/lmstudio-discovery-parser,clean push and exact remote/GitHub parent/file blob readback verified. Only two new module/test files,append-only source supplement and exact source inventory entries/count changed. No private history or dirty/untracked consumer adopted.",
+    "No CI Actions run or status was reported;absence is not a CI pass. No installed software version,build,deployment,tag,release,README asset change,signing,custody,new updater or standalone LM Studio component. New API exists only in isolated public source;canonical private source/navigation/consumer maps are not falsely changed to point at an unintegrated module.",
+    "Original AI05 Setup/save/reopen/secret custody,JIT/eviction server-policy,exact inference/cancellation/stale identity/evidence review,hardware,UI/native/package/update/recovery/novice gates remain open. Pure parser completion creates no inference or endpoint authority and does not satisfy AI03 protected facts policy."
+  ],
+  "product_fit": "Existing provider discovery metadata can later feed reviewed AI evidence without changing runtime ownership or user facts",
+  "selection": "Other inspected CollectiGen chat idle;SUITE08C same-owner relay/SUITE10B actor/source,FLOW01/FLOW04 and C3A native holds remain item-specific;AI05B first newly frozen independent Ready pure-source child after AI05A",
+  "app_update": {
+    "status": "up_to_date",
+    "version": "26.1029.61003",
+    "build": "24614"
+  },
+  "next_action": "Freeze one bounded fixed-GET connection child from existing transport pattern;do not infer authority to contact a server,store tokens or submit inference from parser completion.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,exact completed-child removal and unchanged parent criteria/bug statuses and retained publication/handoff evidence pins pass. Public source57pure checks separately retained;no runtime/UI/native/package acceptance inferred."
+}

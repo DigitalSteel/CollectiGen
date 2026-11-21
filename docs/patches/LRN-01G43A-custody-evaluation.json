@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G43A",
+  "base": "1f2a536d218b27cf91640468ace7191601402ebb",
+  "level": "base_initialized_Qt_lifecycle_with_real_stock_task_and_coordinator",
+  "disposition": "parent result custody loss reproduced;BUG-328/G43A1 precedes guidance",
+  "observation": {
+    "owner_visible_before_return": false,
+    "owner_finished_before_return": [
+      0
+    ],
+    "adapter_cancelled": true,
+    "adapter_observer_detached": true,
+    "callable_returned_at_owner_close": false,
+    "manager_terminal_state": "cancelled",
+    "callable_effects": [
+      "generated accepted operation returned"
+    ],
+    "owner_deliveries": [],
+    "source_pins": {
+      "qt_app/duplicate_finder_dialog.py": "11eadaa254382c7bbf9b6466c6b8e27727e72bf4864ae00dbbc2d8258101a41f",
+      "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+      "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+      "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+      "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+      "core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+      "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+      "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+      "tests/test_duplicate_finder_ui.py": "7ef4081011152d6c45da998c645149485f6d39a90a34e2bf91b2cfb7f1e6cfc3",
+      "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+      "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+      "docs/LEARNING_DISTINCT_HISTORY_GUIDANCE.md": "060e347892b1f041f1c71f096c35feff70c22fb1097c972621203d60fb066f2b"
+    },
+    "limits": "Base-only actual parent lifecycle and Qt Escape/current stock task/coordinator;not normal constructor,Mark Distinct writer,recycle,images,profile,scan,Root/native/package/visual acceptance.",
+    "evaluation_test_pin": {
+      ".tmp/lrn-full/g43a/test_duplicate_review_custody.py": "67f00499d6c670e3a6c64b91be430ab2b913528e9b3d40d4c258d068d5aada29"
+    }
+  },
+  "source_pins": {
+    "qt_app/duplicate_finder_dialog.py": "11eadaa254382c7bbf9b6466c6b8e27727e72bf4864ae00dbbc2d8258101a41f",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "tests/test_duplicate_finder_ui.py": "7ef4081011152d6c45da998c645149485f6d39a90a34e2bf91b2cfb7f1e6cfc3",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/LEARNING_DISTINCT_HISTORY_GUIDANCE.md": "060e347892b1f041f1c71f096c35feff70c22fb1097c972621203d60fb066f2b"
+  },
+  "retained_runs": {
+    ".tmp/lrn-full/g43a/evaluation-01.log": "aefbbd8dc5dac237af7f9f1f1b8b44fa041284080f22b71da123391389d6177f",
+    ".tmp/lrn-full/g43a/evaluation-01.xml": "2efec491935bdca5d6d61ca7738a32d4ceb48158a8c1c49def5a652af4bf9ba5",
+    ".tmp/lrn-full/g43a/observed.json": "b6c0220954471ec4329a1bd4145cb719aef9a2014fe78b3c7b9296453776a066"
+  },
+  "evaluation_source": "\"\"\"Frozen G43A: one held no-IO callable; base-only parent lifecycle shell.\"\"\"\nfrom pathlib import Path\nfrom threading import Event\nimport sys,json,hashlib\nsys.path.insert(0,str(Path.cwd()/'tests'))\nfrom PySide6.QtCore import Qt\nfrom PySide6.QtTest import QTest\nfrom PySide6.QtWidgets import QDialog\nfrom core.background_jobs import BackgroundJobManager\nfrom qt_app.workers import CoordinatedCallTask\nfrom qt_app.duplicate_finder_dialog import DuplicateFinderDialog\nfrom qt_app.modal_feedback import FeedbackEnabledDialog\nfrom test_learning_focused_help_ui import wait_for\n\ndef test_escape_detaches_parent_accepted_result(qt_test_scope):\n    plan=json.loads(Path('docs/LEARNING_DUPLICATE_REVIEW_PLAN.json').read_bytes())\n    for p,h in plan['source_pins'].items():assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==h,p\n    manager=BackgroundJobManager(limits={'io':1});entered,release,returned=Event(),Event(),Event();effects=[];delivered=[];finished=[]\n    def no_io_work(_job):\n        entered.set();assert release.wait(10),'owned generated hold not released'\n        effects.append('generated accepted operation returned');returned.set();return True\n    # Stock feedback/reading base only: no normal duplicate constructor/services.\n    d=DuplicateFinderDialog.__new__(DuplicateFinderDialog);FeedbackEnabledDialog.__init__(d)\n    d.setWindowTitle('Generated parent lifecycle shell');d._restore_task=None;d._details_task=None;d._preview_tasks=[];d.frozen_scope=None\n    task=CoordinatedCallTask(manager,'Generated accepted no-IO parent operation',no_io_work,resource='io');d._task=task\n    task.signals.complete.connect(lambda value:delivered.append(('complete',value)))\n    task.signals.failed.connect(lambda value:delivered.append(('failed',value)))\n    task.signals.cancelled.connect(lambda:delivered.append(('cancelled',None)))\n    d.finished.connect(finished.append);qt_test_scope.show(d,size=(640,320));task.start()\n    try:\n        wait_for(entered.is_set);assert manager.get(task.job_id).state=='running' and not returned.is_set()\n        QTest.keyClick(d,Qt.Key_Escape)\n        observation={'owner_visible_before_return':d.isVisible(),'owner_finished_before_return':list(finished),'adapter_cancelled':task._cancelled,'adapter_observer_detached':not task._observer,'callable_returned_at_owner_close':returned.is_set()}\n        assert observation=={'owner_visible_before_return':False,'owner_finished_before_return':[QDialog.Rejected],'adapter_cancelled':True,'adapter_observer_detached':True,'callable_returned_at_owner_close':False}\n        release.set();wait_for(returned.is_set);wait_for(lambda:manager.get(task.job_id).state in {'complete','failed','cancelled'});QTest.qWait(25)\n        assert effects==['generated accepted operation returned'] and delivered==[]\n        observation.update(manager_terminal_state=manager.get(task.job_id).state,callable_effects=effects,owner_deliveries=delivered,source_pins=plan['source_pins'],limits='Base-only actual parent lifecycle and Qt Escape/current stock task/coordinator;not normal constructor,Mark Distinct writer,recycle,images,profile,scan,Root/native/package/visual acceptance.')\n        Path('.tmp/lrn-full/g43a/observed.json').write_text(json.dumps(observation,indent=2)+'\\n')\n    finally:\n        release.set();assert manager.shutdown(wait=True,timeout=2),'owned manager did not physically drain'\n        d._task=None;d.close()\n",
+  "cleanup": "finally releases same callable and asserts owned manager shutdown(wait=True,timeout=2);no live owned operation remains",
+  "failures": "No failed run;one case passed on first execution. Its assertion intentionally proves undesirable source behavior.",
+  "limits": "Only FeedbackEnabledDialog base initialized;not normal duplicate constructor,services,Mark Distinct writer,recycle,images,profile,scan,Root/native/package or visual/novice acceptance. No actual reset or durable decision/file mutation."
+}

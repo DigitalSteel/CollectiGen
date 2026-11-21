@@ -1,0 +1,107 @@
+{
+  "id": "SUITE-12D6",
+  "bug": "BUG-349",
+  "phase": "source Evaluate; packaged preparation/delivery remain parent",
+  "product_fit": "Restore generated dataset preparation using exact canonical source inventories; preserve software/catalog authority, bounded cancellation, historical receipts and recovery.",
+  "owned_paths": [
+    {
+      "path": "core/training_preflight.py",
+      "sha256": "5fb090d934e9b79a8f4c258d4c4119f5916285b66fb0b0ba8ff063ca07540ed6"
+    },
+    {
+      "path": "core/training_runtime_qualification.py",
+      "sha256": "721d3b12a0aa972bf08875317a4f7d7ce07a81014900128c683daa3b255ee6d3"
+    },
+    {
+      "path": "tests/test_workflow_worker_runtime.py",
+      "sha256": "f5be956b72a35c6e99a23056c6aa536bfb9e5d92a5b903da15ce4dc734ec8786"
+    },
+    {
+      "path": "tools/manager_build/source-manifest.json",
+      "sha256": "475b2b1797141343c0d7283fcc4432b077b6be61c0d1e30b13d7637eff470dcb"
+    },
+    {
+      "path": "tools/workflow_build/generate-source-manifest.json",
+      "sha256": "f8e828137bcb87544e91ede305e2e98d5383585350ba9022d7fef5122eb741f4"
+    },
+    {
+      "path": "tools/workflow_build/train-source-manifest.json",
+      "sha256": "b4e4d876f2a1a50183543ae09e069d6885db6b1a572b35d4c2625601040e20cf"
+    }
+  ],
+  "checks": {
+    "total_affected_cases": 75,
+    "initial": "57 passed; 8 fixture setup errors (missing owned prepared directory); 2 stale source-manifest failures; retained tool output",
+    "corrections": "Created required synthetic prepared directory and refreshed affected source hashes; no runtime cap/authority changes",
+    "reruns": [
+      "8 original full111-source/decoder/tamper cases passed",
+      "2 failed package-closure cases passed",
+      "8 additional schema-role/count/byte/root cases passed"
+    ],
+    "level": "Synthetic source/component only. No trainer code/model execution or native process from these tests. Existing cache_dir warning retained."
+  },
+  "self_review": "Source catalog inventory appended after stable dataset index2; four inventories total. Tokenizer schemas5/15 retain index2 and exactly3. Dataset schemas11/12/13 index3 and exactly4. Existing exact manifest/catalog/file/directory and revalidation calls retained. Complete111-source parser now19 inputs without changing128-input/four-inventory bounds. Fresh old-three-inventory dataset reply refuses; saved history review does not decode parser inputs. No persisted format, UI, package role, version or updater changes.",
+  "planner": "Canonical planner suggests broad core/ingest/review mapping. Narrow direct consumers explicitly selected; no unrelated full suites/native tests. PLANNER.json retained.",
+  "limits": "Native full preparation/reopen/scoped recovery and portable signed product delivery remain SUITE-12D. Existing candidate path-bound diagnostic only, not publishable.",
+  "next_build": "D:\\CollectiGen-Dev\\.tmp\\workflow-modules-20261115\\qualification-source-inventory-20261117",
+  "sealed_stages": {
+    "manager": {
+      "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-dataset-source-inventory-20261117\\sealed-manager-source-final\\stage",
+      "stage_sha256": "bf264088b27dbe6a93d90520090325ff4ab05abe118416322de3ba854aa803f5",
+      "source_count": 912,
+      "software_version": "0.8.0-alpha.1",
+      "manifest_sha256": "5fbb06627a1d5ecda2fbcef770776aa0d6913296c9f154edd0dc9b6b84153355",
+      "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+    },
+    "generate": {
+      "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-dataset-source-inventory-20261117\\sealed-generate-source-final\\stage",
+      "stage_sha256": "50e5581aa1c8c22b309ce21e447358216bb91db28a77726ad8e488ae03d2ca15",
+      "source_count": 849,
+      "software_version": "0.1.0-alpha.1",
+      "manifest_sha256": "ee66911a62ff71f9b836fa50e732dd6d4fac76fdd8b2eacc84b328474672cece",
+      "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+    },
+    "train": {
+      "stage": "D:\\CollectiGen-Dev\\.tmp\\workflow-dataset-source-inventory-20261117\\sealed-train-source-final\\stage",
+      "stage_sha256": "fe438ebbb791d963ce78f7ee599e24289cd3a68fb0f4e69c1a1bad60e3c504f9",
+      "source_count": 848,
+      "software_version": "0.1.0-alpha.1",
+      "manifest_sha256": "9d9dd1d734c58d8d0388429cb325488f2af405414d317213c44267b64e818f78",
+      "level": "sealed_source_input_only_not_frozen_or_native_or_signed"
+    }
+  },
+  "exported_owned_source_matches": true,
+  "source_commit": "423726a9f1d3578c540450d79b2c77c7dbf5e668",
+  "github_readback": {
+    "sha": "423726a9f1d3578c540450d79b2c77c7dbf5e668",
+    "parent": "f4731f5287556bb2dea7b5dd588392a8b1f96d5e",
+    "files": [
+      {
+        "path": "core/training_preflight.py",
+        "git_blob": "c9b1fe7c13253772023d8ae4c8c260b4391d6282"
+      },
+      {
+        "path": "core/training_runtime_qualification.py",
+        "git_blob": "e176868c97ab5db712a7bdb45b8ed31ce87c225c"
+      },
+      {
+        "path": "tests/test_workflow_worker_runtime.py",
+        "git_blob": "faf90aca0461b7edd50ae3dda4a3fbcfd44bd220"
+      },
+      {
+        "path": "tools/manager_build/source-manifest.json",
+        "git_blob": "911ee6bb3c30a313e90866138fbd9690bcbb42bf"
+      },
+      {
+        "path": "tools/workflow_build/generate-source-manifest.json",
+        "git_blob": "e1ceea2e5f4e6d12132c2b61c41eb829269dd70d"
+      },
+      {
+        "path": "tools/workflow_build/train-source-manifest.json",
+        "git_blob": "4e2613073599c8df82982a30e9cfa485f9d94703"
+      }
+    ],
+    "check_runs": 0,
+    "workflow_runs": 0
+  }
+}

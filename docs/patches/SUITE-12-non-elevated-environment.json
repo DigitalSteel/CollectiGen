@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "roadmap_id": "SUITE-12D",
+  "classification": "Independent host-capability and external draft-staging blockers; prior functional results preserved",
+  "source_unchanged": true,
+  "application_started_in_this_followup": false,
+  "windows_accounts_or_security_policy_changed": false,
+  "product_fit": "Retain independent downloadable workflow packages and Manager launch/update authority. No alternate updater or elevation workaround is added.",
+  "actual_child": {
+    "token": {
+      "elevation_type": 1,
+      "elevated": false,
+      "privileged_groups": {
+        "S-1-5-32-544": {
+          "enabled": false,
+          "deny_only": true
+        }
+      },
+      "integrity_rid": 8192,
+      "enabled_privileges": [
+        "SeChangeNotifyPrivilege"
+      ]
+    },
+    "exit_code": 3221225794,
+    "result": "DLL initialization failure before metadata child Python/app/SDK code; not a product regression diagnosis"
+  },
+  "environment": {
+    "EnableLUA": 0,
+    "same_user_and_interactive_logon_sid_confirmed": true,
+    "explorer_token_also_elevated": true,
+    "explorer_retry_not_executed": true
+  },
+  "evidence": [
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-normal-token-20261117\\PROBE.log",
+      "sha256": "9b38f9cbbf88fc69dd6b9d2411c282a0c682b19cd35676627ed6b9bf733bf584"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-normal-token-20261117\\PROBE_MEDIUM.log",
+      "sha256": "30145d3d6d442ea1bda9af2db1e7fc0ccdd937324d228f464363f5696fc9916e"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-normal-token-20261117\\PROBE_AS_USER.log",
+      "sha256": "a2128ca9e135d6de5dd5f5cabd0b558defd5beaf283de9d5f4163befaaa05d18"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-normal-token-20261117\\PROBE_FINAL.json",
+      "sha256": "16b1ee898deee7a1afff3d38ef4eb6006af31a04302806233afee7c246581c82"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-normal-token-20261117\\STATION_ACCESS.json",
+      "sha256": "acffe7f511ed29d4f0c85bbfd70d8143edb3fb8ff3abc3e12f9b434fbc744a07"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-normal-token-20261117\\LOGON_CONTEXT.json",
+      "sha256": "c6ed0b0aa5c2c4c841007363eed916c3738c15da9225e54d9a42403c8c226999"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-normal-token-20261117\\ENVIRONMENT_READBACK.json",
+      "sha256": "1bfc2cbed88085c46cf98bfdca3c1c7422ae2cb111da0937a0abd97568bd7911"
+    }
+  ],
+  "earlier_account_cleanup": "docs/patches/SUITE-12-standard-user-attempt.json",
+  "draft_preparation": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-final-guides-20261117\\DRAFT_UPLOAD_REVIEW.json",
+    "sha256": "5383c036af4bc04436b4825e0c8693d9cf0af6ab258545cc2a081d1f6ba19d8c"
+  },
+  "anonymous_release_readback": {
+    "path": "D:\\CollectiGen-Dev\\.tmp\\workflow-final-guides-20261117\\PUBLIC_READBACK_CURRENT.json",
+    "sha256": "6a58e905e808205d96dda544490c42b54132533f424e28fac61f7dbefda79b31"
+  },
+  "automatic_review": {
+    "action": "Create GitHub draft releases and upload existing seven public assets per component",
+    "rejected_before_process_start": true,
+    "reason": "External release mutation; review did not recognize explicit authorization for this exact action",
+    "credentials_accessed": false,
+    "github_mutation_performed": false
+  },
+  "resume": {
+    "ordinary_launch": "Use a supported Windows launch context permitting actual non-elevated desktop startup; do not repeat unchanged token/logon probes or change UAC/shared ACL/security policy.",
+    "independent_delivery": "After explicit authorization recognized for the draft-only upload set, stage the exact14 assets in two unpublished releases, retain server release/asset IDs and prepare the existing stock production Manager HTTPS profile. Keep publication and final validation disabled until gates pass."
+  },
+  "not_claimed": [
+    "ordinary-user application success",
+    "clean separate-profile acceptance",
+    "publicly delivered versions",
+    "feature parity",
+    "native1080p or novice-participant acceptance"
+  ]
+}

@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "compatibility_subject_count": 15,
+  "roadmap_id": "KM-05",
+  "policy_version": "km05-proposal-2026-08-19",
+  "status": "decision_memo_only_not_runtime_authority",
+  "consumers": {
+    "search_organization": "Identity lookup, discovery, filtering, and category browsing.",
+    "image_identification": "Suggestions that help a person identify missing facts on an image.",
+    "maximal_image_knowledge": "The lossless set of separately meaningful confirmed facts and its conflict rules.",
+    "training_projection": "Named, versioned selection or composition of confirmed facts for training output.",
+    "generation_prompt_planning": "Goal-, model-, and prompt-role-specific construction of a generation request.",
+    "import_compatibility": "Exact resolution and preservation of external, historical, and older-reader vocabulary."
+  },
+  "modes": [
+    "canonicalize_identity",
+    "discover_related",
+    "organize_only",
+    "suggest_for_review",
+    "opt_in_fact_expansion",
+    "retain_when_confirmed",
+    "explain_composition_only",
+    "enforce_constraint",
+    "conditional_projection",
+    "conditional_prompt",
+    "compatibility_resolution",
+    "exclude_from_consumer",
+    "manual_context_only",
+    "classify_policy",
+    "preserve_relationship"
+  ],
+  "current_states": [
+    "aligned",
+    "partial",
+    "gap",
+    "deferred_to_roadmap"
+  ],
+  "precedence": [
+    "exact relationship policy",
+    "exact Tag usage policy",
+    "relationship-kind default",
+    "consumer default"
+  ],
+  "tag_patterns": [
+    {
+      "pattern": "canonical_identity",
+      "inventory_key": "live_tags",
+      "policy_owner": "Tag identity",
+      "rule": "Keep one stable canonical identity available to every consumer; consumer eligibility is not implied by identity alone."
+    },
+    {
+      "pattern": "reviewed_alias_text",
+      "inventory_key": "active_identity_aliases",
+      "policy_owner": "identity_alias relationship",
+      "rule": "Resolve exactly to the canonical identity and never emit both names as separate facts."
+    },
+    {
+      "pattern": "merge_review_candidate",
+      "inventory_key": "merge_review_candidates",
+      "policy_owner": "recoverable identity review",
+      "rule": "Do not merge from similarity or applicability; apply only the recorded identity disposition."
+    },
+    {
+      "pattern": "compatibility_only_historical_term",
+      "inventory_key": "compatibility_only_identities",
+      "policy_owner": "Tag usage policy",
+      "rule": "Retain exact import and historical lookup, but do not treat the ambiguous term as an image fact, training token, or generation prompt term."
+    },
+    {
+      "pattern": "identity_bound_tag",
+      "inventory_key": "identity_bound_tag_ids",
+      "policy_owner": "typed entity relationship plus owner context",
+      "rule": "Search by the identity, but suggest or emit it only with the exact reviewed character, source, outfit, version, or species context."
+    },
+    {
+      "pattern": "explicit_administrative_or_nonvisual_live_role",
+      "inventory_key": "explicit_usage_class_tags",
+      "policy_owner": "proposed Tag usage policy",
+      "rule": "Administrative, compatibility-only, or intrinsically nonvisual roles require an explicit reviewed usage class instead of note-text inference."
+    },
+    {
+      "pattern": "existence_candidate_not_admitted",
+      "inventory_key": "existence_do_not_add",
+      "policy_owner": "reviewed existence disposition",
+      "rule": "Preserve the review evidence without creating a live canonical identity."
+    },
+    {
+      "pattern": "retired_identity_candidate",
+      "inventory_key": "existence_retire_candidate",
+      "policy_owner": "reviewed retirement and recovery record",
+      "rule": "Keep recovery and compatibility evidence outside live suggestion, training, and prompting authority."
+    }
+  ],
+  "tag_usage_exceptions": [
+    {
+      "tag_id": "foundation_bangs",
+      "display": "bangs",
+      "policy_owner": "reviewed broad-Tag usage",
+      "explanation": "The deprecated broad bangs identity remains valid for imported evidence, search, and already-confirmed facts, but a known precise bangs subtype must not suggest adding the broad Tag as a new image-identification fact.",
+      "source": "BUG-163 / KM-06 consumer-applicability review",
+      "reviewed_at": "2026-08-30",
+      "applicability": {
+        "image_identification": {
+          "mode": "exclude_from_consumer",
+          "current_state": "aligned"
+        }
+      }
+    },
+    {"tag_id": "asian", "display": "asian", "applicability": {"search_organization": {"mode": "canonicalize_identity"}, "image_identification": {"mode": "manual_context_only"}, "maximal_image_knowledge": {"mode": "retain_when_confirmed"}, "training_projection": {"mode": "conditional_projection"}, "generation_prompt_planning": {"mode": "conditional_prompt"}, "import_compatibility": {"mode": "compatibility_resolution"}}, "explanation": "asian remains usable when confirmed through self-identification, user-supplied knowledge, or trusted source context. Never infer personal background from appearance, character design, clothing, language, or setting. Training and prompt use remain profile choices.", "source": "km04_semantic_retirement_correction_20260909", "reviewed_at": "2026-09-09T20:00:00-04:00"},
+    {"tag_id": "egyptian", "display": "egyptian", "applicability": {"search_organization": {"mode": "canonicalize_identity"}, "image_identification": {"mode": "manual_context_only"}, "maximal_image_knowledge": {"mode": "retain_when_confirmed"}, "training_projection": {"mode": "conditional_projection"}, "generation_prompt_planning": {"mode": "conditional_prompt"}, "import_compatibility": {"mode": "compatibility_resolution"}}, "explanation": "egyptian remains usable when confirmed through self-identification, user-supplied knowledge, or trusted source context. Never infer personal background from appearance, character design, clothing, language, or setting. Training and prompt use remain profile choices.", "source": "km04_semantic_retirement_correction_20260909", "reviewed_at": "2026-09-09T20:00:00-04:00"},
+    {"tag_id": "human", "display": "human", "applicability": {"search_organization": {"mode": "canonicalize_identity"}, "image_identification": {"mode": "manual_context_only"}, "maximal_image_knowledge": {"mode": "retain_when_confirmed"}, "training_projection": {"mode": "conditional_projection"}, "generation_prompt_planning": {"mode": "conditional_prompt"}, "import_compatibility": {"mode": "compatibility_resolution"}}, "explanation": "human remains usable when confirmed. Require explicit identity, design, or trusted source context; neither appearance stereotypes, lexical overlap nor a narrower neighboring Tag may automatically confirm this identity. Training and prompt use remain profile choices.", "source": "km04_semantic_retirement_correction_20260909", "reviewed_at": "2026-09-09T20:00:00-04:00"},
+    {"tag_id": "kemonomimi", "display": "kemonomimi", "applicability": {"search_organization": {"mode": "canonicalize_identity"}, "image_identification": {"mode": "manual_context_only"}, "maximal_image_knowledge": {"mode": "retain_when_confirmed"}, "training_projection": {"mode": "conditional_projection"}, "generation_prompt_planning": {"mode": "conditional_prompt"}, "import_compatibility": {"mode": "compatibility_resolution"}}, "explanation": "kemonomimi remains usable when confirmed. Require explicit identity, design, or trusted source context; neither appearance stereotypes, lexical overlap nor a narrower neighboring Tag may automatically confirm this identity. Training and prompt use remain profile choices.", "source": "km04_semantic_retirement_correction_20260909", "reviewed_at": "2026-09-09T20:00:00-04:00"},
+    {"tag_id": "spirit", "display": "spirit", "applicability": {"search_organization": {"mode": "canonicalize_identity"}, "image_identification": {"mode": "manual_context_only"}, "maximal_image_knowledge": {"mode": "retain_when_confirmed"}, "training_projection": {"mode": "conditional_projection"}, "generation_prompt_planning": {"mode": "conditional_prompt"}, "import_compatibility": {"mode": "compatibility_resolution"}}, "explanation": "spirit remains usable when confirmed. Require explicit identity, design, or trusted source context; neither appearance stereotypes, lexical overlap nor a narrower neighboring Tag may automatically confirm this identity. Training and prompt use remain profile choices.", "source": "km04_semantic_retirement_correction_20260909", "reviewed_at": "2026-09-09T20:00:00-04:00"},
+    {"tag_id": "white_tiger_girl", "display": "white tiger girl", "applicability": {"search_organization": {"mode": "canonicalize_identity"}, "image_identification": {"mode": "manual_context_only"}, "maximal_image_knowledge": {"mode": "retain_when_confirmed"}, "training_projection": {"mode": "conditional_projection"}, "generation_prompt_planning": {"mode": "conditional_prompt"}, "import_compatibility": {"mode": "compatibility_resolution"}}, "explanation": "white tiger girl remains usable when confirmed. Require explicit identity, design, or trusted source context; neither appearance stereotypes, lexical overlap nor a narrower neighboring Tag may automatically confirm this identity. Training and prompt use remain profile choices.", "source": "km04_semantic_retirement_correction_20260909", "reviewed_at": "2026-09-09T20:00:00-04:00"},
+    {"tag_id": "fairy_sao", "display": "fairy (sao)", "applicability": {"search_organization": {"mode": "canonicalize_identity"}, "image_identification": {"mode": "manual_context_only"}, "maximal_image_knowledge": {"mode": "retain_when_confirmed"}, "training_projection": {"mode": "conditional_projection"}, "generation_prompt_planning": {"mode": "conditional_prompt"}, "import_compatibility": {"mode": "compatibility_resolution"}}, "explanation": "fairy (sao) remains usable when confirmed. Require explicit identity, design, or trusted source context; neither appearance stereotypes, lexical overlap nor a narrower neighboring Tag may automatically confirm this identity. Training and prompt use remain profile choices.", "source": "km04_semantic_retirement_correction_20260909", "reviewed_at": "2026-09-09T20:00:00-04:00"},
+    {"tag_id": "octarian", "display": "octarian", "applicability": {"search_organization": {"mode": "canonicalize_identity"}, "image_identification": {"mode": "manual_context_only"}, "maximal_image_knowledge": {"mode": "retain_when_confirmed"}, "training_projection": {"mode": "conditional_projection"}, "generation_prompt_planning": {"mode": "conditional_prompt"}, "import_compatibility": {"mode": "compatibility_resolution"}}, "explanation": "octarian remains usable when confirmed. Require explicit identity, design, or trusted source context; neither appearance stereotypes, lexical overlap nor a narrower neighboring Tag may automatically confirm this identity. Training and prompt use remain profile choices.", "source": "km04_semantic_retirement_correction_20260909", "reviewed_at": "2026-09-09T20:00:00-04:00"},
+    {"tag_id": "greek_clothes", "display": "greek clothes", "applicability": {"search_organization": {"mode": "canonicalize_identity"}, "image_identification": {"mode": "manual_context_only"}, "maximal_image_knowledge": {"mode": "retain_when_confirmed"}, "training_projection": {"mode": "conditional_projection"}, "generation_prompt_planning": {"mode": "conditional_prompt"}, "import_compatibility": {"mode": "compatibility_resolution"}}, "explanation": "greek clothes remains usable when confirmed. Require explicit identity, design, or trusted source context; neither appearance stereotypes, lexical overlap nor a narrower neighboring Tag may automatically confirm this identity. Training and prompt use remain profile choices.", "source": "km04_semantic_retirement_correction_20260909", "reviewed_at": "2026-09-09T20:00:00-04:00"},
+    {"tag_id": "santa_boots", "display": "santa boots", "applicability": {"search_organization": {"mode": "canonicalize_identity"}, "image_identification": {"mode": "manual_context_only"}, "maximal_image_knowledge": {"mode": "retain_when_confirmed"}, "training_projection": {"mode": "conditional_projection"}, "generation_prompt_planning": {"mode": "conditional_prompt"}, "import_compatibility": {"mode": "compatibility_resolution"}}, "explanation": "santa boots remains usable when confirmed. Require explicit identity, design, or trusted source context; neither appearance stereotypes, lexical overlap nor a narrower neighboring Tag may automatically confirm this identity. Training and prompt use remain profile choices.", "source": "km04_semantic_retirement_correction_20260909", "reviewed_at": "2026-09-09T20:00:00-04:00"},
+    {"tag_id": "santa_gloves", "display": "santa gloves", "applicability": {"search_organization": {"mode": "canonicalize_identity"}, "image_identification": {"mode": "manual_context_only"}, "maximal_image_knowledge": {"mode": "retain_when_confirmed"}, "training_projection": {"mode": "conditional_projection"}, "generation_prompt_planning": {"mode": "conditional_prompt"}, "import_compatibility": {"mode": "compatibility_resolution"}}, "explanation": "santa gloves remains usable when confirmed. Require explicit identity, design, or trusted source context; neither appearance stereotypes, lexical overlap nor a narrower neighboring Tag may automatically confirm this identity. Training and prompt use remain profile choices.", "source": "km04_semantic_retirement_correction_20260909", "reviewed_at": "2026-09-09T20:00:00-04:00"}
+  ],
+  "relationship_usage_exceptions": [
+    {
+      "relationship_id": "tag_specificity.a4a47094d317b1ec106e",
+      "relationship_kind": "specificity",
+      "endpoint_ids": ["bug", "animal"],
+      "policy_owner": "reviewed exact-relationship usage",
+      "explanation": "The bug to animal relationship remains valid for taxonomy and discovery, but confirming a bug must not manufacture generic animal as a separate image-identification fact.",
+      "source": "BUG-170 / KM-06 consumer-applicability review",
+      "reviewed_at": "2026-09-06",
+      "applicability": {
+        "image_identification": {
+          "mode": "exclude_from_consumer",
+          "current_state": "aligned"
+        }
+      }
+    },
+    {
+      "relationship_id": "tag_specificity.30c35117bf4152a8b8de",
+      "relationship_kind": "specificity",
+      "endpoint_ids": ["insect", "animal"],
+      "policy_owner": "reviewed exact-relationship usage",
+      "explanation": "The insect to animal relationship remains valid for taxonomy and discovery, but confirmed insect or a more specific insect identity must not manufacture generic animal as a separate image-identification fact through this path.",
+      "source": "BUG-170 / KM-06 consumer-applicability review",
+      "reviewed_at": "2026-09-06",
+      "applicability": {
+        "image_identification": {
+          "mode": "exclude_from_consumer",
+          "current_state": "aligned"
+        }
+      }
+    },
+    {
+      "relationship_id": "tag_specificity.69093766cd023f3316a7",
+      "relationship_kind": "specificity",
+      "endpoint_ids": ["lily_pad", "leaf"],
+      "policy_owner": "reviewed exact-relationship usage",
+      "explanation": "The lily pad to leaf relationship remains valid for taxonomy and discovery, but the precise water-lily leaf identity must not manufacture generic leaf as a second image-identification fact.",
+      "source": "BUG-165 / KM-06 consumer-applicability review",
+      "reviewed_at": "2026-08-30",
+      "applicability": {
+        "image_identification": {
+          "mode": "exclude_from_consumer",
+          "current_state": "aligned"
+        }
+      }
+    },
+    {
+      "relationship_id": "tag_specificity.3fe376c2f82c1bd041c4",
+      "relationship_kind": "specificity",
+      "endpoint_ids": ["reflective_water", "reflective_liquid"],
+      "policy_owner": "reviewed exact-relationship usage",
+      "explanation": "The reflective water to reflective liquid relationship remains valid for taxonomy and discovery, but the generic liquid abstraction must not be added as a second image-identification fact solely through this exact path.",
+      "source": "BUG-165 / KM-06 consumer-applicability review",
+      "reviewed_at": "2026-08-30",
+      "applicability": {
+        "image_identification": {
+          "mode": "exclude_from_consumer",
+          "current_state": "aligned"
+        }
+      }
+    },
+    {
+      "relationship_id": "tag_specificity.1a6773c072e6ba31f5aa",
+      "relationship_kind": "specificity",
+      "endpoint_ids": ["breath", "steam"],
+      "policy_owner": "reviewed exact-relationship usage",
+      "explanation": "The breath to steam relationship remains valid for taxonomy and discovery, but localized visible breath must not manufacture generic steam as a second image-identification fact.",
+      "source": "BUG-166 / KM-06 consumer-applicability review",
+      "reviewed_at": "2026-08-31",
+      "applicability": {
+        "image_identification": {
+          "mode": "exclude_from_consumer",
+          "current_state": "aligned"
+        }
+      }
+    },
+    {
+      "relationship_id": "tag_specificity.89f5b4ff33fc56089e40",
+      "relationship_kind": "specificity",
+      "endpoint_ids": ["firefly", "beetle"],
+      "policy_owner": "reviewed exact-relationship usage",
+      "explanation": "The firefly to beetle relationship remains valid for taxonomy and discovery, but the broader beetle and transitive insect or animal identities must not be added as separate image-identification facts solely through this exact path.",
+      "source": "BUG-170 / KM-06 consumer-applicability review",
+      "reviewed_at": "2026-08-31",
+      "applicability": {
+        "image_identification": {
+          "mode": "exclude_from_consumer",
+          "current_state": "aligned"
+        }
+      }
+    },
+    {
+      "relationship_id": "tag_specificity.cff172bb46ef267de736",
+      "relationship_kind": "specificity",
+      "endpoint_ids": ["eyewear_on_head", "object_on_head"],
+      "policy_owner": "reviewed exact-relationship usage",
+      "explanation": "The eyewear-on-head to object-on-head relationship remains valid for taxonomy and discovery, but the generic placement identity must not be added as a separate image-identification fact solely because the precise displaced-eyewear state is confirmed.",
+      "source": "BUG-170 / KM-06 consumer-applicability review",
+      "reviewed_at": "2026-08-31",
+      "applicability": {
+        "image_identification": {
+          "mode": "exclude_from_consumer",
+          "current_state": "aligned"
+        }
+      }
+    }
+  ],
+  "representative_cases": [
+    {
+      "case_id": "alias-canonicalization",
+      "relationship_kind": "identity_alias",
+      "pattern": "An imported alias resolves to one canonical Tag identity.",
+      "expected": {
+        "search_organization": "canonicalize_identity",
+        "image_identification": "canonicalize_identity",
+        "maximal_image_knowledge": "canonicalize_identity",
+        "training_projection": "canonicalize_identity",
+        "generation_prompt_planning": "canonicalize_identity",
+        "import_compatibility": "compatibility_resolution"
+      }
+    },
+    {
+      "case_id": "broad-and-specific-facts",
+      "relationship_kind": "specificity",
+      "pattern": "The same owner is confirmed with a specific Tag and its valid broader Tag.",
+      "expected": {
+        "search_organization": "discover_related",
+        "image_identification": "opt_in_fact_expansion",
+        "maximal_image_knowledge": "retain_when_confirmed",
+        "training_projection": "conditional_projection",
+        "generation_prompt_planning": "conditional_prompt",
+        "import_compatibility": "preserve_relationship"
+      }
+    },
+    {
+      "case_id": "entailed-fact",
+      "relationship_kind": "entailment",
+      "pattern": "A reviewed Also Means edge establishes a separately meaningful fact under the same scope.",
+      "expected": {
+        "search_organization": "discover_related",
+        "image_identification": "opt_in_fact_expansion",
+        "maximal_image_knowledge": "retain_when_confirmed",
+        "training_projection": "conditional_projection",
+        "generation_prompt_planning": "conditional_prompt",
+        "import_compatibility": "preserve_relationship"
+      }
+    },
+    {
+      "case_id": "advisory-neighbor",
+      "relationship_kind": "advisory_association",
+      "pattern": "A Usually Related edge is useful context but does not entail an image fact.",
+      "expected": {
+        "search_organization": "discover_related",
+        "image_identification": "suggest_for_review",
+        "maximal_image_knowledge": "exclude_from_consumer",
+        "training_projection": "exclude_from_consumer",
+        "generation_prompt_planning": "suggest_for_review",
+        "import_compatibility": "preserve_relationship"
+      }
+    },
+    {
+      "case_id": "detached-modifier",
+      "relationship_kind": "modifier_value",
+      "pattern": "White flower is composed from flower plus white, but white alone does not identify what is white.",
+      "expected": {
+        "search_organization": "discover_related",
+        "image_identification": "explain_composition_only",
+        "maximal_image_knowledge": "explain_composition_only",
+        "training_projection": "conditional_projection",
+        "generation_prompt_planning": "conditional_prompt",
+        "import_compatibility": "compatibility_resolution"
+      }
+    },
+    {
+      "case_id": "category-base-anchor",
+      "relationship_kind": "category_base",
+      "pattern": "Sunlight is organized in a Category anchored by light, without an explicit Tag entailment.",
+      "expected": {
+        "search_organization": "organize_only",
+        "image_identification": "exclude_from_consumer",
+        "maximal_image_knowledge": "exclude_from_consumer",
+        "training_projection": "exclude_from_consumer",
+        "generation_prompt_planning": "exclude_from_consumer",
+        "import_compatibility": "compatibility_resolution"
+      }
+    },
+    {
+      "case_id": "same-owner-constraint",
+      "relationship_kind": "scoped_constraint",
+      "pattern": "Contrary values conflict for one owner but remain valid on different owners.",
+      "expected": {
+        "search_organization": "discover_related",
+        "image_identification": "enforce_constraint",
+        "maximal_image_knowledge": "enforce_constraint",
+        "training_projection": "enforce_constraint",
+        "generation_prompt_planning": "enforce_constraint",
+        "import_compatibility": "compatibility_resolution"
+      }
+    },
+    {
+      "case_id": "identity-bound-tag",
+      "pattern": "A character, source, outfit, form, or species Tag is useful only with its exact reviewed owner context.",
+      "expected": {
+        "search_organization": "discover_related",
+        "image_identification": "suggest_for_review",
+        "maximal_image_knowledge": "retain_when_confirmed",
+        "training_projection": "conditional_projection",
+        "generation_prompt_planning": "conditional_prompt",
+        "import_compatibility": "compatibility_resolution"
+      }
+    },
+    {
+      "case_id": "descriptive-outfit-association",
+      "relationship_kind": "associated_character",
+      "pattern": "An outfit is associated with a character, but the association does not prove the wearer in an image.",
+      "expected": {
+        "search_organization": "discover_related",
+        "image_identification": "manual_context_only",
+        "maximal_image_knowledge": "exclude_from_consumer",
+        "training_projection": "exclude_from_consumer",
+        "generation_prompt_planning": "manual_context_only",
+        "import_compatibility": "compatibility_resolution"
+      }
+    },
+    {
+      "case_id": "ambiguous-compatibility-term",
+      "pattern": "A historical term such as record or bare x has several meanings and no safe visual identity.",
+      "expected": {
+        "search_organization": "canonicalize_identity",
+        "image_identification": "exclude_from_consumer",
+        "maximal_image_knowledge": "exclude_from_consumer",
+        "training_projection": "exclude_from_consumer",
+        "generation_prompt_planning": "exclude_from_consumer",
+        "import_compatibility": "compatibility_resolution"
+      }
+    }
+  ],
+  "relationship_defaults": [
+    {
+      "kind": "identity_alias",
+      "policy_owner": "identity resolver",
+      "evidence_paths": ["core/tag_database.py", "core/tag_alias_relationships.py"],
+      "applicability": {
+        "search_organization": {"mode": "canonicalize_identity", "current_state": "aligned"},
+        "image_identification": {"mode": "canonicalize_identity", "current_state": "aligned"},
+        "maximal_image_knowledge": {"mode": "canonicalize_identity", "current_state": "aligned"},
+        "training_projection": {"mode": "canonicalize_identity", "current_state": "aligned"},
+        "generation_prompt_planning": {"mode": "canonicalize_identity", "current_state": "deferred_to_roadmap"},
+        "import_compatibility": {"mode": "compatibility_resolution", "current_state": "aligned"}
+      }
+    },
+    {
+      "kind": "specificity",
+      "policy_owner": "relationship kind default with projection/profile override",
+      "evidence_paths": ["core/related_tag_suggestions.py", "core/relationship_evaluator.py", "core/export_profile.py"],
+      "applicability": {
+        "search_organization": {"mode": "discover_related", "current_state": "gap"},
+        "image_identification": {"mode": "opt_in_fact_expansion", "current_state": "aligned"},
+        "maximal_image_knowledge": {"mode": "retain_when_confirmed", "current_state": "aligned"},
+        "training_projection": {"mode": "conditional_projection", "current_state": "partial"},
+        "generation_prompt_planning": {"mode": "conditional_prompt", "current_state": "deferred_to_roadmap"},
+        "import_compatibility": {"mode": "preserve_relationship", "current_state": "aligned"}
+      }
+    },
+    {
+      "kind": "entailment",
+      "policy_owner": "relationship kind default with fact-expansion and projection policy",
+      "evidence_paths": ["core/related_tag_suggestions.py", "core/fact_expansion_policy.py", "core/export_profile.py"],
+      "applicability": {
+        "search_organization": {"mode": "discover_related", "current_state": "gap"},
+        "image_identification": {"mode": "opt_in_fact_expansion", "current_state": "aligned"},
+        "maximal_image_knowledge": {"mode": "retain_when_confirmed", "current_state": "aligned"},
+        "training_projection": {"mode": "conditional_projection", "current_state": "gap"},
+        "generation_prompt_planning": {"mode": "conditional_prompt", "current_state": "deferred_to_roadmap"},
+        "import_compatibility": {"mode": "preserve_relationship", "current_state": "aligned"}
+      }
+    },
+    {
+      "kind": "advisory_association",
+      "policy_owner": "relationship kind default",
+      "evidence_paths": ["core/knowledge_relationships.py", "core/related_tag_suggestions.py"],
+      "applicability": {
+        "search_organization": {"mode": "discover_related", "current_state": "gap"},
+        "image_identification": {"mode": "suggest_for_review", "current_state": "gap"},
+        "maximal_image_knowledge": {"mode": "exclude_from_consumer", "current_state": "aligned"},
+        "training_projection": {"mode": "exclude_from_consumer", "current_state": "aligned"},
+        "generation_prompt_planning": {"mode": "suggest_for_review", "current_state": "deferred_to_roadmap"},
+        "import_compatibility": {"mode": "preserve_relationship", "current_state": "aligned"}
+      }
+    },
+    {
+      "kind": "modifier_role",
+      "policy_owner": "modifier classification policy",
+      "evidence_paths": ["core/modifier_role_decisions.py"],
+      "applicability": {
+        "search_organization": {"mode": "classify_policy", "current_state": "partial"},
+        "image_identification": {"mode": "exclude_from_consumer", "current_state": "aligned"},
+        "maximal_image_knowledge": {"mode": "exclude_from_consumer", "current_state": "aligned"},
+        "training_projection": {"mode": "classify_policy", "current_state": "partial"},
+        "generation_prompt_planning": {"mode": "classify_policy", "current_state": "deferred_to_roadmap"},
+        "import_compatibility": {"mode": "preserve_relationship", "current_state": "aligned"}
+      }
+    },
+    {
+      "kind": "modifier_value",
+      "policy_owner": "composition service plus consumer profile",
+      "evidence_paths": ["core/modifier_composition.py", "core/related_tag_suggestions.py", "core/export_profile.py"],
+      "applicability": {
+        "search_organization": {"mode": "discover_related", "current_state": "gap"},
+        "image_identification": {"mode": "explain_composition_only", "current_state": "aligned"},
+        "maximal_image_knowledge": {"mode": "explain_composition_only", "current_state": "aligned"},
+        "training_projection": {"mode": "conditional_projection", "current_state": "gap"},
+        "generation_prompt_planning": {"mode": "conditional_prompt", "current_state": "deferred_to_roadmap"},
+        "import_compatibility": {"mode": "compatibility_resolution", "current_state": "aligned"}
+      }
+    },
+    {
+      "kind": "allowed_dimension",
+      "policy_owner": "Allowed Details policy",
+      "evidence_paths": ["core/allowed_dimension_policy.py", "core/modifier_composition.py"],
+      "applicability": {
+        "search_organization": {"mode": "classify_policy", "current_state": "partial"},
+        "image_identification": {"mode": "exclude_from_consumer", "current_state": "aligned"},
+        "maximal_image_knowledge": {"mode": "exclude_from_consumer", "current_state": "aligned"},
+        "training_projection": {"mode": "classify_policy", "current_state": "gap"},
+        "generation_prompt_planning": {"mode": "classify_policy", "current_state": "deferred_to_roadmap"},
+        "import_compatibility": {"mode": "compatibility_resolution", "current_state": "aligned"}
+      }
+    },
+    {
+      "kind": "category_base",
+      "policy_owner": "Category organization policy",
+      "evidence_paths": ["core/category_base_relationships.py", "core/related_tag_suggestions.py"],
+      "applicability": {
+        "search_organization": {"mode": "organize_only", "current_state": "aligned"},
+        "image_identification": {"mode": "exclude_from_consumer", "current_state": "gap"},
+        "maximal_image_knowledge": {"mode": "exclude_from_consumer", "current_state": "aligned"},
+        "training_projection": {"mode": "exclude_from_consumer", "current_state": "aligned"},
+        "generation_prompt_planning": {"mode": "exclude_from_consumer", "current_state": "deferred_to_roadmap"},
+        "import_compatibility": {"mode": "compatibility_resolution", "current_state": "aligned"}
+      }
+    },
+    {
+      "kind": "scoped_constraint",
+      "policy_owner": "constraint evaluator",
+      "evidence_paths": ["core/constraint_resolver.py", "core/relationship_evaluator.py"],
+      "applicability": {
+        "search_organization": {"mode": "discover_related", "current_state": "partial"},
+        "image_identification": {"mode": "enforce_constraint", "current_state": "aligned"},
+        "maximal_image_knowledge": {"mode": "enforce_constraint", "current_state": "aligned"},
+        "training_projection": {"mode": "enforce_constraint", "current_state": "partial"},
+        "generation_prompt_planning": {"mode": "enforce_constraint", "current_state": "deferred_to_roadmap"},
+        "import_compatibility": {"mode": "compatibility_resolution", "current_state": "aligned"}
+      }
+    },
+    {
+      "kind": "entity_tag",
+      "policy_owner": "typed entity bridge plus owner context",
+      "evidence_paths": ["core/entity_tag_relationships.py", "core/related_tag_suggestions.py"],
+      "applicability": {
+        "search_organization": {"mode": "canonicalize_identity", "current_state": "aligned"},
+        "image_identification": {"mode": "opt_in_fact_expansion", "current_state": "aligned"},
+        "maximal_image_knowledge": {"mode": "retain_when_confirmed", "current_state": "aligned"},
+        "training_projection": {"mode": "conditional_projection", "current_state": "partial"},
+        "generation_prompt_planning": {"mode": "conditional_prompt", "current_state": "deferred_to_roadmap"},
+        "import_compatibility": {"mode": "compatibility_resolution", "current_state": "aligned"}
+      }
+    },
+    {
+      "kind": "character_source",
+      "policy_owner": "typed character/source bridge plus owner context",
+      "evidence_paths": ["core/character_projection_storage.py", "core/related_tag_suggestions.py"],
+      "applicability": {
+        "search_organization": {"mode": "discover_related", "current_state": "partial"},
+        "image_identification": {"mode": "opt_in_fact_expansion", "current_state": "aligned"},
+        "maximal_image_knowledge": {"mode": "retain_when_confirmed", "current_state": "aligned"},
+        "training_projection": {"mode": "conditional_projection", "current_state": "partial"},
+        "generation_prompt_planning": {"mode": "conditional_prompt", "current_state": "deferred_to_roadmap"},
+        "import_compatibility": {"mode": "compatibility_resolution", "current_state": "aligned"}
+      }
+    },
+    {
+      "kind": "associated_character",
+      "policy_owner": "descriptive association policy",
+      "evidence_paths": ["core/character_projection_storage.py", "core/related_tag_suggestions.py"],
+      "applicability": {
+        "search_organization": {"mode": "discover_related", "current_state": "aligned"},
+        "image_identification": {"mode": "manual_context_only", "current_state": "partial"},
+        "maximal_image_knowledge": {"mode": "exclude_from_consumer", "current_state": "aligned"},
+        "training_projection": {"mode": "exclude_from_consumer", "current_state": "aligned"},
+        "generation_prompt_planning": {"mode": "manual_context_only", "current_state": "deferred_to_roadmap"},
+        "import_compatibility": {"mode": "compatibility_resolution", "current_state": "aligned"}
+      }
+    },
+    {
+      "kind": "other_appearance",
+      "policy_owner": "typed identity context policy",
+      "evidence_paths": ["core/character_relationships.py", "core/related_tag_suggestions.py"],
+      "applicability": {
+        "search_organization": {"mode": "discover_related", "current_state": "aligned"},
+        "image_identification": {"mode": "suggest_for_review", "current_state": "aligned"},
+        "maximal_image_knowledge": {"mode": "retain_when_confirmed", "current_state": "aligned"},
+        "training_projection": {"mode": "conditional_projection", "current_state": "partial"},
+        "generation_prompt_planning": {"mode": "conditional_prompt", "current_state": "deferred_to_roadmap"},
+        "import_compatibility": {"mode": "preserve_relationship", "current_state": "aligned"}
+      }
+    },
+    {
+      "kind": "version_of",
+      "policy_owner": "typed identity relationship plus selected form",
+      "evidence_paths": ["core/character_relationships.py", "core/character_projection_storage.py"],
+      "applicability": {
+        "search_organization": {"mode": "discover_related", "current_state": "aligned"},
+        "image_identification": {"mode": "manual_context_only", "current_state": "aligned"},
+        "maximal_image_knowledge": {"mode": "retain_when_confirmed", "current_state": "aligned"},
+        "training_projection": {"mode": "conditional_projection", "current_state": "partial"},
+        "generation_prompt_planning": {"mode": "conditional_prompt", "current_state": "deferred_to_roadmap"},
+        "import_compatibility": {"mode": "compatibility_resolution", "current_state": "aligned"}
+      }
+    },
+    {
+      "kind": "species_trait",
+      "policy_owner": "typed species/trait association plus owner context",
+      "evidence_paths": ["core/character_relationships.py", "core/related_tag_suggestions.py"],
+      "applicability": {
+        "search_organization": {"mode": "discover_related", "current_state": "partial"},
+        "image_identification": {"mode": "suggest_for_review", "current_state": "aligned"},
+        "maximal_image_knowledge": {"mode": "retain_when_confirmed", "current_state": "aligned"},
+        "training_projection": {"mode": "conditional_projection", "current_state": "partial"},
+        "generation_prompt_planning": {"mode": "conditional_prompt", "current_state": "deferred_to_roadmap"},
+        "import_compatibility": {"mode": "preserve_relationship", "current_state": "aligned"}
+      }
+    }
+  ]
+}

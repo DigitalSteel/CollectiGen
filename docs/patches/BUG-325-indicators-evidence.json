@@ -1,0 +1,190 @@
+{
+  "owner": "BUG-325 / UI-06",
+  "status": "Fixed source; awaiting remaining actual/native verification",
+  "frozen": {
+    "base": "ed373d0dae543a10b67dd41497ffde08d53b830b",
+    "owner": "BUG-325 / UI-06; explicit bounded source-only handoff granted",
+    "outcome": "Distinct checked/unchecked/partial/focused/disabled checkbox/radio/list indicators without changing selected scope",
+    "owned": [
+      "qt_app/theme.py",
+      "qt_app/indicator_resources.py",
+      "tools/generate_indicator_resources.py",
+      "tests/test_shared_indicator_contrast_ui.py",
+      "affected docs/evidence/map"
+    ],
+    "reuse": "Qt QSS indicator subcontrols and rcc embedding; palette-based state borders/fills. Existing report-list labels and canonical archive writer unchanged.",
+    "stock_gap": "Qt documented indicator images are application resources, not built-in ready assets. Project has no SVG indicator set and Qt common-style resource inventory is empty. Six tiny SVG glyphs compiled by installed pyside6-rcc; no painter/widget/controller/runtime I/O introduced.",
+    "reference": "https://doc.qt.io/qt-6.8/stylesheet-examples.html#customizing-qcheckbox",
+    "checks": "One final6case phase:light/dark/midnight state matrices3,system-native contract1,generated Archive keyboard/saved-scope2. Source/capture/document/map review; only failed/fix-invalidated reruns.",
+    "exclusions": "Preserve unrelated activeFilter hunk and CRLF working bytes; no theme redesign/default/private/Local Only/user reports/C3A fixtures/native Root/Reader/GPU/model/probe/reset/recovery/installed deployment/publication.",
+    "routing": "Single coordinator",
+    "product_fit": "Make selection states distinguishable while preserving report scope and stock control/keyboard behavior"
+  },
+  "distinct_passes": 6,
+  "first_run": true,
+  "case_verdicts": {
+    "test_checked_partial_disabled_and_focused_states[light]": true,
+    "test_checked_partial_disabled_and_focused_states[dark]": true,
+    "test_checked_partial_disabled_and_focused_states[midnight]": true,
+    "test_system_theme_keeps_native_indicator_contract": true,
+    "test_archive_keyboard_scope_is_saved_exactly[light]": true,
+    "test_archive_keyboard_scope_is_saved_exactly[dark]": true
+  },
+  "run": ".tmp/bug325-indicators/final-validation-20261103T020407Z/run.json",
+  "source_pins": {
+    ".tmp/bug325-indicators/component-tree/qt_app/knowledge_page.py": "deb5d2d3bcedbd8644b29600ba4022222341aed782591b4e87e4bdaa45774ece",
+    ".tmp/bug325-indicators/component-tree/qt_app/help_content.py": "89d13148e2a552409beba5fd21195aa3cc386dd2f028cb13cd4ec664e565b004",
+    ".tmp/bug325-indicators/component-tree/qt_app/image_data_editor.py": "08de08d2b80bb2fa7e0f0898366d16ee1c14e4e11ea7faf62c85369089bdd993",
+    ".tmp/bug325-indicators/component-tree/qt_app/tag_editor.py": "73a62503f71ca7ecb00319fbe000114d758b03f8cae7d2a390ca3affb39759ec",
+    ".tmp/bug325-indicators/component-tree/core/tag_record_save.py": "ef8b119097d73e5b6946d6e3e63a677af78ea1b6bd91f4413d78841b74a386b2",
+    ".tmp/bug325-indicators/component-tree/core/tag_database.py": "e729ca43dc97b877e756bbc25ad314aa2b76c88e251261689b2572cdbcc0b810",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_tag_basic_controls_ui.py": "95528066e9a70c6344487b9ff8e370baeca118d27e84e6250af2c8c9ca9d0681",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_tag_source_return_ui.py": "ddbfef9582f54f785cba858aedde8247b757ae1562575744b9c484c88d82d9ee",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_tag_created_delivery_ui.py": "f69d072b98a736dc1cf9bd8728ce731797d4eafeda1b3408e11d4c9dd16c9450",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_tag_details_factory_ui.py": "d2cd4e0365d24dfc0d48b105e042ac6c53fa32d999c3474e6caec21abfac6a1a",
+    ".tmp/bug325-indicators/component-tree/_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_tag_identity_return_ui.py": "5d57080c110f9bd13f3a72c0ddfde4349e6a00c60e16052c749abcdb90b00edb",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_tag_other_names_ui.py": "07850397db4c40f2fb993e3705fd47e7d2cdc04933c95c0cdba99a8aa3c47b27",
+    ".tmp/bug325-indicators/component-tree/qt_app/tag_relationship_editor.py": "abe9c7b29ffe62c00792b45228fc6f59ef1698eb9555ec13dc98feea172d4cb9",
+    ".tmp/bug325-indicators/component-tree/qt_app/tag_alias_preflight_dialog.py": "a8198cc524918dae1666954cf60c1fbafd5752de502fc396a1ec55e8903b7ccb",
+    ".tmp/bug325-indicators/component-tree/core/tag_alias_relationships.py": "0db41154f0bd5a7f9c7e5e84af3e3568d50b3fee85e21efa06a87205d1700c7e",
+    ".tmp/bug325-indicators/component-tree/qt_app/components.py": "3e92c0eb2d147b16ebda2306642b419343495eb5d9351dede04dfb3171488351",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_tag_meaning_links_ui.py": "09d448cfc913eb7696baabad47c3dee5124aa94b7549125cadbfe386a7442f00",
+    ".tmp/bug325-indicators/component-tree/core/tag_semantic_relationships.py": "e8c8d930fd46a03bcbb730cd5ccf4b5d78295240e59507666c4aee10e36a9ffc",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_tag_modifier_values_ui.py": "6d33df73fbc749cfdb73cec47f4f582d172d86bb55c8e104443093509d6229cc",
+    ".tmp/bug325-indicators/component-tree/core/modifier_composition.py": "622e6409a1f3ed1402cab228ea1414350109c76dcdef625bb606f03b84a30803",
+    ".tmp/bug325-indicators/component-tree/core/allowed_dimension_policy.py": "0c9dc61510a11d86982fa480da7a81c14003c855d61276adae9d9bf5ed5c15fb",
+    ".tmp/bug325-indicators/component-tree/core/knowledge_engine.py": "7a1891182d369d9ab35c549ef4c2e40ac7fbd6c064b090b7163870ae915e4939",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_tag_picker_mode_heading_ui.py": "b2d4a7667d744c5933ea8a2579184cbcb436d42d8b5e943fc156e9a58b703813",
+    ".tmp/bug325-indicators/component-tree/tests/test_tag_reference_picker_layout_ui.py": "e5ddcd69550355654843664935806394096ea7ce9ff68ca0580b5ebba8bca8c4",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_effective_base_read_only_ui.py": "350953e4d28d4c19c9e3086aa8186ba7c36dfe6ccdb16ed43bc86dcf8e40adf2",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_effective_base_layout_ui.py": "fd057f79e51f05853b3eca70c50fe37496ba6b09237e55568159f35eab5d1abb",
+    ".tmp/bug325-indicators/component-tree/qt_app/character_record_editor.py": "2dc0b73b8abec0be25532bd7647fe7e7ef03c5846620238158d3d6c438992af6",
+    ".tmp/bug325-indicators/component-tree/core/character_record_edit.py": "2499f92e72c0c23a0b16116be08333fddccdcea44c9fd4ff49b129537fda2338",
+    ".tmp/bug325-indicators/component-tree/core/character_database.py": "c32eae7a9ed9221683efd774a461a801cf5a3968f00fcfbfce8aecaa6221b376",
+    ".tmp/bug325-indicators/component-tree/core/character_storage_transaction.py": "f522208187a02b0f214dd7d9cdde483a963f344f0cb0f11d1b2a48cf5e849e77",
+    ".tmp/bug325-indicators/component-tree/core/character_projection_storage.py": "1e65a30e6ee2c22aa97387c4fd314ade87f10bdf44c9cec6214c2eb03c19d4fc",
+    ".tmp/bug325-indicators/component-tree/core/character_relationships.py": "5b48e7f24c1321edc46f6bec17e70032464fda3fc38527cb99268d75e780c096",
+    ".tmp/bug325-indicators/component-tree/qt_app/dialog_lifetime.py": "c15bea910226a03fd4229936ec0efd7ca436a0a19f9a25adba1da037633fe40f",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_character_independent_save_ui.py": "7120ae536ea1d6b118631389d012051adcb361a7421007c0366431e1f72f6c56",
+    ".tmp/bug325-indicators/component-tree/core/character_tag_bridge.py": "4cc14e17f25c19b695c1764b3aec94b7ce784c7d4eac73679698f1008692f906",
+    ".tmp/bug325-indicators/component-tree/core/relationship_workspace.py": "d6381b3d81d4046e5547260e5282ae5b05b813f0838d0b7c4264d97de4e2623b",
+    ".tmp/bug325-indicators/component-tree/core/modifier_role_decisions.py": "82b4f72f52b1b17ffccd541ba9b9e71c0b10b9d08e86a842f9097b9958d4493b",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_character_continuation_ui.py": "a29196f7149368b05aaf616cc4448a575d5c2b78bb1f9e9fae4848796f1299b7",
+    ".tmp/bug325-indicators/component-tree/qt_app/workers.py": "5e21f72fa0e60c482650ceb0ae3c7fc33f3b03255017ce3134ac032a02f95d9e",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_independent_policy_save_ui.py": "946bcffa066e708340bfd62e24dfad9202ff9e5842bc72d17c40789641fc5397",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_explicit_automation_handoff_ui.py": "f04a680c75e7fe903bc18bd5324154e967374c7b9c15139968a3e34fdeca20a9",
+    ".tmp/bug325-indicators/component-tree/qt_app/tag_appearance_editor.py": "ee53d2fd90d5ad2334f66366caff0d5a279d60b94e8b199251bf54178ddb24a9",
+    ".tmp/bug325-indicators/component-tree/core/tag_appearance.py": "e60b77ad5c3d9045b44ececaa938a125e818134237d88ee9ec756cd9690492be",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_independent_appearance_ui.py": "10efce9cf631935f7d9f178f682056971b374439048915daaf9fcbc98d154d8c",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_tag_distinct_outcomes_ui.py": "a6ad18bcf894739ee480d8a6176721f6e6dc2c401bf84342220e5adf6042ecd0",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_tag_guidance_ui.py": "d4c6b07e1c4c236a7958870eb01b7906bb5ebbe7204984521b0472b3c5c2d117",
+    ".tmp/bug325-indicators/component-tree/resources/learning/bundled_topics.json": "2a2fe737344f681f73c0628d51829570d7c65b8c01fc6d8b629899d8834c2f6c",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_tag_provenance_source_ui.py": "021e94c154e86c5c78a74ea079d342e5dbf08efaab742590f55b1897812eecbd",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_tag_provenance_summary_ui.py": "fe3806004bc8f4b054d9df3ee69c6545d5e37826b316ea8f6112d82200886f0c",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_tag_examples_proposals_ui.py": "5153c9ba36a8f7834b695d12f9af788631c2e75ea45fc032881fbc83444daa58",
+    ".tmp/bug325-indicators/component-tree/core/evidence_query.py": "90a4e07243c721cdefb8f01e47cc40172b948a83a08d0132c25a30e0ff2489b6",
+    ".tmp/bug325-indicators/component-tree/core/dataset_index.py": "acf7ba2c5dce371d6e379cc4736ef3212db381723e2522595cc3587fd9125fac",
+    ".tmp/bug325-indicators/component-tree/core/review_queue.py": "9d61f9dbf24c1acf7e3c1186ba4812581229a0159061764da4ce308a9da76801",
+    ".tmp/bug325-indicators/component-tree/core/tag_meaning_evidence.py": "1bf6f7b05ca9d09ec6055e6e6584dd8e2217502f591144c407e77b443c25ae27",
+    ".tmp/bug325-indicators/component-tree/core/tag_broader_discovery.py": "f4c09a6e407e378bea203f499ef72f1468c463d2911e8f4d880d4a4275f780b0",
+    ".tmp/bug325-indicators/component-tree/qt_app/gallery.py": "ba25a38718bffcd8083e4f1a0217340b396d542d57bac922756ba148a6ec44bd",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_tag_outcome_clarity_ui.py": "f247a9ff9dffff4eaa2e0fac377baac19d0bc54638c2b795cc86fa6ead22ad5b",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_tag_create_consequence_ui.py": "d530b9dfa5de9aef0d6aafe34ad8b1a6c4cd4c19a0e7b34ceae16e92bad3abbb",
+    ".tmp/bug325-indicators/component-tree/qt_app/indicator_resources.py": "176f2d67fe34590c9133b32a729f9064c7d5e193b9b19cac2a23f189cae84a15",
+    ".tmp/bug325-indicators/component-tree/tools/generate_indicator_resources.py": "ed90209c060b6e598f7bd89ae0db2e5c14df452155b0b5b1c5eb57fee538cf7e",
+    ".tmp/bug325-indicators/component-tree/tests/test_shared_indicator_contrast_ui.py": "e7e1c8dc6913ae8d6781b5082ffd52bf56688641abb0a9f675e2c4b450eb9f86",
+    ".tmp/bug325-indicators/component-tree/qt_app/theme.py": "2eeb3d7b1c2e35ffaf30f52af09496d37f25123a323a076971bac4cd0833ddd7",
+    ".tmp/bug325-indicators/component-tree/qt_app/bug_report_dialog.py": "ef3ac04d58e75c2c949ae5a696a0f1d3fd636601ab9b40f69eddda43e1127d80",
+    ".tmp/bug325-indicators/component-tree/tests/test_learning_feedback_archive_ui.py": "5b8b148fcf308eb28a3ec628592d1ef9af45751f70795a666c2d5c97d6d0e00f",
+    "tests/test_shared_indicator_contrast_ui.py": "e7e1c8dc6913ae8d6781b5082ffd52bf56688641abb0a9f675e2c4b450eb9f86",
+    ".tmp/bug325-indicators/validate_final.py": "4d2a167cf7e2116d54366b03ee7c025db6320cacd4be77c28a9bcc39b9f494cf"
+  },
+  "inspected_frames": 5,
+  "captures": {
+    ".tmp/bug325-indicators/final-validation-20261103T020407Z/captures/dark/00_indicator_states.png": "478b3de91cb0ef61b8537c5e095d0efa0642cad5441c31f38dcd2e5e82772e43",
+    ".tmp/bug325-indicators/final-validation-20261103T020407Z/captures/dark-archive/00_keyboard_selected_scope.png": "ee9aef0442c0f1bf8d7701fc146deabb5a65b6abee0bcd3bd0976a2841e4bdce",
+    ".tmp/bug325-indicators/final-validation-20261103T020407Z/captures/light/00_indicator_states.png": "9ab4e35e0e6152bff73a82db5a0552cad44dd0776b1d75103faca91228460a83",
+    ".tmp/bug325-indicators/final-validation-20261103T020407Z/captures/light-archive/00_keyboard_selected_scope.png": "41c7e395edd39f5072d7a2931530ea65da89930a4ef156b8b151830844c620a9",
+    ".tmp/bug325-indicators/final-validation-20261103T020407Z/captures/midnight/00_indicator_states.png": "cbc9678868c30b2d94edeaafb157cb63a0bf54a9e5a13956f959f1006481f132"
+  },
+  "review": "docs/patches/BUG-325-indicators-review.json",
+  "execution": "docs/patches/BUG-325-indicators-ui-execution.json",
+  "theme_rollback": {
+    "base": "ed373d0dae543a10b67dd41497ffde08d53b830b",
+    "path": "qt_app/theme.py",
+    "preimage_sha256": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "changes": [
+      [
+        "from PySide6.QtGui import QColor,QPalette",
+        "from PySide6.QtGui import QColor,QPalette\nfrom . import indicator_resources  # Register embedded stock-QSS glyph resources."
+      ],
+      [
+        "    colors=COLOR_BLIND_STATUS_COLORS if color_blind_mode else STANDARD_STATUS_COLORS",
+        "    # Native system/high-contrast appearance stays with the platform style.\n    glyph=\"dark\" if theme in {\"dark\",\"midnight\"} else \"light\"\n    indicator_styles=\"\" if theme==\"system\" else f\"\"\"\n        QCheckBox::indicator, QRadioButton::indicator, QAbstractItemView::indicator {{ border:2px solid palette(text); background:palette(base); }}\n        QAbstractItemView::indicator {{ width:16px; height:16px; }}\n        QCheckBox::indicator, QAbstractItemView::indicator {{ border-radius:3px; }}\n        QRadioButton::indicator {{ border-radius:9px; }}\n        QCheckBox::indicator:checked, QAbstractItemView::indicator:checked {{ background:palette(text); image:url(:/collectigen/indicators/check-{glyph}.svg); }}\n        QCheckBox::indicator:indeterminate, QAbstractItemView::indicator:indeterminate {{ background:palette(text); image:url(:/collectigen/indicators/partial-{glyph}.svg); }}\n        QRadioButton::indicator:checked {{ background:palette(text); image:url(:/collectigen/indicators/radio-{glyph}.svg); }}\n        QCheckBox::indicator:focus, QRadioButton::indicator:focus, QAbstractItemView::indicator:focus {{ border-color:palette(highlight); border-style:dashed; }}\n        QCheckBox::indicator:disabled, QRadioButton::indicator:disabled, QAbstractItemView::indicator:disabled {{ border-color:palette(mid); border-style:dashed; }}\n    \"\"\"\n    colors=COLOR_BLIND_STATUS_COLORS if color_blind_mode else STANDARD_STATUS_COLORS"
+      ],
+      [
+        "QRadioButton::indicator, QCheckBox::indicator {{ width:16px; height:16px; }}",
+        "QRadioButton::indicator, QCheckBox::indicator {{ width:16px; height:16px; }}\n        {indicator_styles}"
+      ]
+    ],
+    "working_eol": "CRLF"
+  },
+  "manifest_rollback": {
+    "path": "tools/public-source-manifest.json",
+    "preimage_sha256": "1a5da335b84b9565b2d8919ac3b4b7d363dd52330d0b889ceac092be2a95de24",
+    "changes": [
+      [
+        "    \"qt_app/theme.py\",",
+        "    \"qt_app/indicator_resources.py\",\n    \"qt_app/theme.py\","
+      ],
+      [
+        "    \"tests/test_status_footer.py\",",
+        "    \"tests/test_shared_indicator_contrast_ui.py\",\n    \"tests/test_status_footer.py\","
+      ],
+      [
+        "    \"tools/public_source.py\",",
+        "    \"tools/generate_indicator_resources.py\",\n    \"tools/public_source.py\","
+      ]
+    ]
+  },
+  "allowlist": {
+    "status": "pass",
+    "scope": "Three exact source inclusion rows; no export or private/default data read",
+    "working_sha256": "2c148d35b075c7637cf5101d4db0e3b949cc9324c8a85e2e6e817db2babffb84",
+    "candidate_sha256": "d95bd542dd55893a6bc503fc1752e41cd4d0c55ca7024cac569b65b3beafbe4e"
+  },
+  "remaining": [
+    "Installed/native MainWindow, remembered-exception/Setup contexts and DPI/AT/independent novice review",
+    "System native/high-contrast rendering not changed or visually requalified",
+    "Frozen Manager artifact/public export/source composition and runtime rollback/CI remain separate"
+  ],
+  "actual_user_reports": 0,
+  "publication": "No installed deployment/export/push/CI",
+  "final_gates": {
+    "functional": "6first-run cases pass;5source frames inspected. No rerun or historic UI/native campaign.",
+    "custody": "Exact clean theme candidate tested; inverse hunks retain every unrelated CRLF activeFilter preimage byte. Three manifest rows have exact inverse proof.",
+    "source_inclusion": "Embedded runtime resource/generator/test explicitly allowlisted; stock loader parse passed. Frozen Manager build manifest not adopted or qualified.",
+    "documentation": "Scoped6document audit plus amended report audit pass",
+    "backlog_status": {
+      "status": "blocked by identical pre-existing HEAD errors; no new BUG-325 error",
+      "errors": [
+        "BUG-317 has unknown status 'Fixed — verified for Reader 0.3.1 fresh Manager installation'",
+        "BUG-327 has unknown status 'Source corrected2026-10-30;connected/native/package acceptance open.'",
+        "BUG-328 has unknown status 'Close-detachment source corrected2026-10-30;connected/native/package acceptance open.'",
+        "BUG-329 has unknown status 'Source corrected2026-10-30;connected/native/package/recovery acceptance open.'",
+        "BUG-330 has unknown status 'Parent completion source corrected2026-10-30;original Ingest/native/package/recovery acceptance open.'"
+      ]
+    },
+    "navigation": {
+      "global_exit": 1,
+      "global_lines": 672,
+      "owned_reference_errors": [],
+      "disposition": "Retain unrelated existing/untracked map findings."
+    },
+    "journey": "Source/result/runner/frame/report pins valid; actual/native/DPI/AT/independent novice/release remains partial.",
+    "review": "Full owned16-path diff reviewed, including generated rcc module and source generator. No runtime I/O, control behavior, report scope or unrelated owner hunk adopted.",
+    "release": "Source-only local checkpoint; no approved installed artifact/deployment/runtime rollback/package/export/push/CI or version qualification.",
+    "C3A": "Blocked; fixtures untouched"
+  }
+}

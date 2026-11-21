@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "journey_id": "duplicate-review-write-custody",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    }
+  ],
+  "source_pins": {
+    "qt_app/duplicate_finder_dialog.py": "7ddd1b291254b67bc5a54acaf01d1ca9a1b3abfd34e28c225d0b7e2daaffa591",
+    "tests/test_duplicate_review_write_custody_ui.py": "eedf36219934cbb89bb7a8cceb8e2a00e769a449daf9ae675340acf99708dfb2",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "core/background_jobs.py": "c58bb0e1fd55c6846214048b4c1375870c2d5d1f5f029a8022c5b35c952e5cab",
+    "core/duplicate_finder.py": "fc823d45fe04c318d8774091b69616590f3b7d6f1ccc6e9bdb0888f42e95dbab",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "tests/test_duplicate_finder_ui.py": "7ef4081011152d6c45da998c645149485f6d39a90a34e2bf91b2cfb7f1e6cfc3",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    "docs/LEARNING_DISTINCT_HISTORY_GUIDANCE.md": "060e347892b1f041f1c71f096c35feff70c22fb1097c972621203d60fb066f2b",
+    ".tmp/lrn-full/g43a1/capture.py": "ad01fe62fbf6bc1a548ca56d5decba6ff20594e0637ac5fcbaa67dd1d935dcbf"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G43A1-integration.patch": "6797bdf84c903f19fee24b1e5201e690b09da1e6302eb7ff2fd6ae75e9b573ac"
+  },
+  "states": [
+    {
+      "name": "dark-duplicate-mark",
+      "capture_pins": {
+        ".tmp/lrn-full/g43a1/visual03/captures/dark-duplicate-mark/01_confirmation.png": "e961c3c09a38219070c41eb8d3960d70b91bf6333ce4071ef9f820f73a61ead4",
+        ".tmp/lrn-full/g43a1/visual03/captures/dark-duplicate-mark/02_pending_result.png": "c9c464dcff52d51c7269049035b6cc7dc8ce9a1b735543a60cc0143af1ece1dd",
+        ".tmp/lrn-full/g43a1/visual03/captures/dark-duplicate-mark/03_known_result.png": "18f282138e5323151acea120b48ed61e891b59a8f2081ba0a31f79e2d89bf4d2"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep accepted mark/recycle result observable until terminal delivery.",
+        "terms": "Mark changes durable decision;recycle changes families;cancelled manager state does not establish rollback.",
+        "next_action": "After acceptance wait for known or not-confirmed result;then deliberate Close/review authority.",
+        "consequences": "Close and cancel_work cannot detach accepted write;read-only search detach preserved.",
+        "progress": "Stock write scope,elapsed1s,unknown total and moving activity;no generic Cancel Safely for accepted write.",
+        "completion": "One known result retained or explicit uncertainty;no automatic Close/replay.",
+        "recovery": "Review history/Recycle Bin/recovery records after uncertainty;no rollback or unchanged claim.",
+        "primary_action": "Existing Mark Distinct/default Cancel confirmation;accepted operation disables further resolve.",
+        "action_placement": "Stock fixed footer and Close reused;no new panel.",
+        "action_label_outcome": "Known decision saved/moved result separated from not-confirmed outcome.",
+        "action_reason": "Preserve accepted result authority during a Close request.",
+        "secondary_distinction": "Read-only search cancellation remains separate;accepted write waits.",
+        "keyboard_scaling": "Close/Escape/reject/done in generated tests;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview/actions retained;scoped footer replaces stale Ready during writes. Full parent novice clarity remains unqualified."
+      },
+      "first_run_semantics": "Actual constructor/visible mark confirmation;manually supplied generated records/choices with empty groups;recycle submitted privately. Not full journey evidence.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Fixture injects pair choices into an empty group report;no complete first-user route,real image preview/search/decision/recycle writer,actual protection,Training resolution,global Close,partial-family accounting,interrupted recovery,native/package/startup/saved-state/accessibility/novice acceptance. G43A2/BUG-329 remains open."
+      ]
+    },
+    {
+      "name": "dark-duplicate-mark-uncertain",
+      "capture_pins": {
+        ".tmp/lrn-full/g43a1/visual03/captures/dark-duplicate-mark-uncertain/01_accepted_pending.png": "da790dec787d822845befe8f96f499739ec1e9783771a34f3c1c0623b1f5278d",
+        ".tmp/lrn-full/g43a1/visual03/captures/dark-duplicate-mark-uncertain/02_uncertainty_retained.png": "2a7fcde413509977be156c8db29e53b5314cd3399a5109f43f8b80185ea994b4"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep accepted mark/recycle result observable until terminal delivery.",
+        "terms": "Mark changes durable decision;recycle changes families;cancelled manager state does not establish rollback.",
+        "next_action": "After acceptance wait for known or not-confirmed result;then deliberate Close/review authority.",
+        "consequences": "Close and cancel_work cannot detach accepted write;read-only search detach preserved.",
+        "progress": "Stock write scope,elapsed1s,unknown total and moving activity;no generic Cancel Safely for accepted write.",
+        "completion": "One known result retained or explicit uncertainty;no automatic Close/replay.",
+        "recovery": "Review history/Recycle Bin/recovery records after uncertainty;no rollback or unchanged claim.",
+        "primary_action": "Existing Mark Distinct/default Cancel confirmation;accepted operation disables further resolve.",
+        "action_placement": "Stock fixed footer and Close reused;no new panel.",
+        "action_label_outcome": "Known decision saved/moved result separated from not-confirmed outcome.",
+        "action_reason": "Preserve accepted result authority during a Close request.",
+        "secondary_distinction": "Read-only search cancellation remains separate;accepted write waits.",
+        "keyboard_scaling": "Close/Escape/reject/done in generated tests;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview/actions retained;scoped footer replaces stale Ready during writes. Full parent novice clarity remains unqualified."
+      },
+      "first_run_semantics": "Actual constructor/visible mark confirmation;manually supplied generated records/choices with empty groups;recycle submitted privately. Not full journey evidence.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Fixture injects pair choices into an empty group report;no complete first-user route,real image preview/search/decision/recycle writer,actual protection,Training resolution,global Close,partial-family accounting,interrupted recovery,native/package/startup/saved-state/accessibility/novice acceptance. G43A2/BUG-329 remains open."
+      ]
+    },
+    {
+      "name": "dark-duplicate-recycle",
+      "capture_pins": {
+        ".tmp/lrn-full/g43a1/visual03/captures/dark-duplicate-recycle/02_pending_result.png": "b5295dd70e2f6a5892b877914fdeb323b9f51c3cdbd5ee04df40667aea300ba3",
+        ".tmp/lrn-full/g43a1/visual03/captures/dark-duplicate-recycle/03_known_result.png": "d988d2cd5fd43106badc2701ff5d1d3886814ebd67dbaf359e46c999f76887d3"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep accepted mark/recycle result observable until terminal delivery.",
+        "terms": "Mark changes durable decision;recycle changes families;cancelled manager state does not establish rollback.",
+        "next_action": "After acceptance wait for known or not-confirmed result;then deliberate Close/review authority.",
+        "consequences": "Close and cancel_work cannot detach accepted write;read-only search detach preserved.",
+        "progress": "Stock write scope,elapsed1s,unknown total and moving activity;no generic Cancel Safely for accepted write.",
+        "completion": "One known result retained or explicit uncertainty;no automatic Close/replay.",
+        "recovery": "Review history/Recycle Bin/recovery records after uncertainty;no rollback or unchanged claim.",
+        "primary_action": "Existing Mark Distinct/default Cancel confirmation;accepted operation disables further resolve.",
+        "action_placement": "Stock fixed footer and Close reused;no new panel.",
+        "action_label_outcome": "Known decision saved/moved result separated from not-confirmed outcome.",
+        "action_reason": "Preserve accepted result authority during a Close request.",
+        "secondary_distinction": "Read-only search cancellation remains separate;accepted write waits.",
+        "keyboard_scaling": "Close/Escape/reject/done in generated tests;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview/actions retained;scoped footer replaces stale Ready during writes. Full parent novice clarity remains unqualified."
+      },
+      "first_run_semantics": "Actual constructor/visible mark confirmation;manually supplied generated records/choices with empty groups;recycle submitted privately. Not full journey evidence.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Fixture injects pair choices into an empty group report;no complete first-user route,real image preview/search/decision/recycle writer,actual protection,Training resolution,global Close,partial-family accounting,interrupted recovery,native/package/startup/saved-state/accessibility/novice acceptance. G43A2/BUG-329 remains open."
+      ]
+    },
+    {
+      "name": "dark-duplicate-recycle-uncertain",
+      "capture_pins": {
+        ".tmp/lrn-full/g43a1/visual03/captures/dark-duplicate-recycle-uncertain/01_accepted_pending.png": "b5295dd70e2f6a5892b877914fdeb323b9f51c3cdbd5ee04df40667aea300ba3",
+        ".tmp/lrn-full/g43a1/visual03/captures/dark-duplicate-recycle-uncertain/02_uncertainty_retained.png": "59518ce145372e6ca6042364b5d307a3eeac7a523056825477acd726aac5ae76"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep accepted mark/recycle result observable until terminal delivery.",
+        "terms": "Mark changes durable decision;recycle changes families;cancelled manager state does not establish rollback.",
+        "next_action": "After acceptance wait for known or not-confirmed result;then deliberate Close/review authority.",
+        "consequences": "Close and cancel_work cannot detach accepted write;read-only search detach preserved.",
+        "progress": "Stock write scope,elapsed1s,unknown total and moving activity;no generic Cancel Safely for accepted write.",
+        "completion": "One known result retained or explicit uncertainty;no automatic Close/replay.",
+        "recovery": "Review history/Recycle Bin/recovery records after uncertainty;no rollback or unchanged claim.",
+        "primary_action": "Existing Mark Distinct/default Cancel confirmation;accepted operation disables further resolve.",
+        "action_placement": "Stock fixed footer and Close reused;no new panel.",
+        "action_label_outcome": "Known decision saved/moved result separated from not-confirmed outcome.",
+        "action_reason": "Preserve accepted result authority during a Close request.",
+        "secondary_distinction": "Read-only search cancellation remains separate;accepted write waits.",
+        "keyboard_scaling": "Close/Escape/reject/done in generated tests;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview/actions retained;scoped footer replaces stale Ready during writes. Full parent novice clarity remains unqualified."
+      },
+      "first_run_semantics": "Actual constructor/visible mark confirmation;manually supplied generated records/choices with empty groups;recycle submitted privately. Not full journey evidence.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Fixture injects pair choices into an empty group report;no complete first-user route,real image preview/search/decision/recycle writer,actual protection,Training resolution,global Close,partial-family accounting,interrupted recovery,native/package/startup/saved-state/accessibility/novice acceptance. G43A2/BUG-329 remains open."
+      ]
+    },
+    {
+      "name": "light-duplicate-mark",
+      "capture_pins": {
+        ".tmp/lrn-full/g43a1/visual03/captures/light-duplicate-mark/01_confirmation.png": "9769b06b8613cccfd809b2cf137009721b7c03ec66844fc0c1c7b1712a684e43",
+        ".tmp/lrn-full/g43a1/visual03/captures/light-duplicate-mark/02_pending_result.png": "41191ec60f656983084c45b256edfa9884fb9d7677839e8edc3f61ccf4f48be1",
+        ".tmp/lrn-full/g43a1/visual03/captures/light-duplicate-mark/03_known_result.png": "f77a07d158eba0e037b910833e8e38c91072b006bb5d6385f2a8e51325a8bdbc"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep accepted mark/recycle result observable until terminal delivery.",
+        "terms": "Mark changes durable decision;recycle changes families;cancelled manager state does not establish rollback.",
+        "next_action": "After acceptance wait for known or not-confirmed result;then deliberate Close/review authority.",
+        "consequences": "Close and cancel_work cannot detach accepted write;read-only search detach preserved.",
+        "progress": "Stock write scope,elapsed1s,unknown total and moving activity;no generic Cancel Safely for accepted write.",
+        "completion": "One known result retained or explicit uncertainty;no automatic Close/replay.",
+        "recovery": "Review history/Recycle Bin/recovery records after uncertainty;no rollback or unchanged claim.",
+        "primary_action": "Existing Mark Distinct/default Cancel confirmation;accepted operation disables further resolve.",
+        "action_placement": "Stock fixed footer and Close reused;no new panel.",
+        "action_label_outcome": "Known decision saved/moved result separated from not-confirmed outcome.",
+        "action_reason": "Preserve accepted result authority during a Close request.",
+        "secondary_distinction": "Read-only search cancellation remains separate;accepted write waits.",
+        "keyboard_scaling": "Close/Escape/reject/done in generated tests;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview/actions retained;scoped footer replaces stale Ready during writes. Full parent novice clarity remains unqualified."
+      },
+      "first_run_semantics": "Actual constructor/visible mark confirmation;manually supplied generated records/choices with empty groups;recycle submitted privately. Not full journey evidence.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Fixture injects pair choices into an empty group report;no complete first-user route,real image preview/search/decision/recycle writer,actual protection,Training resolution,global Close,partial-family accounting,interrupted recovery,native/package/startup/saved-state/accessibility/novice acceptance. G43A2/BUG-329 remains open."
+      ]
+    },
+    {
+      "name": "light-duplicate-mark-uncertain",
+      "capture_pins": {
+        ".tmp/lrn-full/g43a1/visual03/captures/light-duplicate-mark-uncertain/01_accepted_pending.png": "41191ec60f656983084c45b256edfa9884fb9d7677839e8edc3f61ccf4f48be1",
+        ".tmp/lrn-full/g43a1/visual03/captures/light-duplicate-mark-uncertain/02_uncertainty_retained.png": "31fa0cd886941fc17b3032f87c05f71c6827158976ff7edd75acc7bebcd369bb"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep accepted mark/recycle result observable until terminal delivery.",
+        "terms": "Mark changes durable decision;recycle changes families;cancelled manager state does not establish rollback.",
+        "next_action": "After acceptance wait for known or not-confirmed result;then deliberate Close/review authority.",
+        "consequences": "Close and cancel_work cannot detach accepted write;read-only search detach preserved.",
+        "progress": "Stock write scope,elapsed1s,unknown total and moving activity;no generic Cancel Safely for accepted write.",
+        "completion": "One known result retained or explicit uncertainty;no automatic Close/replay.",
+        "recovery": "Review history/Recycle Bin/recovery records after uncertainty;no rollback or unchanged claim.",
+        "primary_action": "Existing Mark Distinct/default Cancel confirmation;accepted operation disables further resolve.",
+        "action_placement": "Stock fixed footer and Close reused;no new panel.",
+        "action_label_outcome": "Known decision saved/moved result separated from not-confirmed outcome.",
+        "action_reason": "Preserve accepted result authority during a Close request.",
+        "secondary_distinction": "Read-only search cancellation remains separate;accepted write waits.",
+        "keyboard_scaling": "Close/Escape/reject/done in generated tests;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview/actions retained;scoped footer replaces stale Ready during writes. Full parent novice clarity remains unqualified."
+      },
+      "first_run_semantics": "Actual constructor/visible mark confirmation;manually supplied generated records/choices with empty groups;recycle submitted privately. Not full journey evidence.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Fixture injects pair choices into an empty group report;no complete first-user route,real image preview/search/decision/recycle writer,actual protection,Training resolution,global Close,partial-family accounting,interrupted recovery,native/package/startup/saved-state/accessibility/novice acceptance. G43A2/BUG-329 remains open."
+      ]
+    },
+    {
+      "name": "light-duplicate-recycle",
+      "capture_pins": {
+        ".tmp/lrn-full/g43a1/visual03/captures/light-duplicate-recycle/02_pending_result.png": "f915e0843af76423d135e41e1f25a7605da39e8c6eac818fb9625588142b78c5",
+        ".tmp/lrn-full/g43a1/visual03/captures/light-duplicate-recycle/03_known_result.png": "3e1a15d16659c1eddf79265b9052098bfd6ff540c972fc2dfc83e5de07b07c7a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep accepted mark/recycle result observable until terminal delivery.",
+        "terms": "Mark changes durable decision;recycle changes families;cancelled manager state does not establish rollback.",
+        "next_action": "After acceptance wait for known or not-confirmed result;then deliberate Close/review authority.",
+        "consequences": "Close and cancel_work cannot detach accepted write;read-only search detach preserved.",
+        "progress": "Stock write scope,elapsed1s,unknown total and moving activity;no generic Cancel Safely for accepted write.",
+        "completion": "One known result retained or explicit uncertainty;no automatic Close/replay.",
+        "recovery": "Review history/Recycle Bin/recovery records after uncertainty;no rollback or unchanged claim.",
+        "primary_action": "Existing Mark Distinct/default Cancel confirmation;accepted operation disables further resolve.",
+        "action_placement": "Stock fixed footer and Close reused;no new panel.",
+        "action_label_outcome": "Known decision saved/moved result separated from not-confirmed outcome.",
+        "action_reason": "Preserve accepted result authority during a Close request.",
+        "secondary_distinction": "Read-only search cancellation remains separate;accepted write waits.",
+        "keyboard_scaling": "Close/Escape/reject/done in generated tests;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview/actions retained;scoped footer replaces stale Ready during writes. Full parent novice clarity remains unqualified."
+      },
+      "first_run_semantics": "Actual constructor/visible mark confirmation;manually supplied generated records/choices with empty groups;recycle submitted privately. Not full journey evidence.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Fixture injects pair choices into an empty group report;no complete first-user route,real image preview/search/decision/recycle writer,actual protection,Training resolution,global Close,partial-family accounting,interrupted recovery,native/package/startup/saved-state/accessibility/novice acceptance. G43A2/BUG-329 remains open."
+      ]
+    },
+    {
+      "name": "light-duplicate-recycle-uncertain",
+      "capture_pins": {
+        ".tmp/lrn-full/g43a1/visual03/captures/light-duplicate-recycle-uncertain/01_accepted_pending.png": "f915e0843af76423d135e41e1f25a7605da39e8c6eac818fb9625588142b78c5",
+        ".tmp/lrn-full/g43a1/visual03/captures/light-duplicate-recycle-uncertain/02_uncertainty_retained.png": "4e2a1aba75895dba5ee1bb6b402ef5b06011801350438cde95b705cb9711292a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10",
+      "answers": {
+        "purpose": "Keep accepted mark/recycle result observable until terminal delivery.",
+        "terms": "Mark changes durable decision;recycle changes families;cancelled manager state does not establish rollback.",
+        "next_action": "After acceptance wait for known or not-confirmed result;then deliberate Close/review authority.",
+        "consequences": "Close and cancel_work cannot detach accepted write;read-only search detach preserved.",
+        "progress": "Stock write scope,elapsed1s,unknown total and moving activity;no generic Cancel Safely for accepted write.",
+        "completion": "One known result retained or explicit uncertainty;no automatic Close/replay.",
+        "recovery": "Review history/Recycle Bin/recovery records after uncertainty;no rollback or unchanged claim.",
+        "primary_action": "Existing Mark Distinct/default Cancel confirmation;accepted operation disables further resolve.",
+        "action_placement": "Stock fixed footer and Close reused;no new panel.",
+        "action_label_outcome": "Known decision saved/moved result separated from not-confirmed outcome.",
+        "action_reason": "Preserve accepted result authority during a Close request.",
+        "secondary_distinction": "Read-only search cancellation remains separate;accepted write waits.",
+        "keyboard_scaling": "Close/Escape/reject/done in generated tests;Windows1920x1080 logical,DPR2,SegoeUI10.",
+        "visual_clutter": "Existing preview/actions retained;scoped footer replaces stale Ready during writes. Full parent novice clarity remains unqualified."
+      },
+      "first_run_semantics": "Actual constructor/visible mark confirmation;manually supplied generated records/choices with empty groups;recycle submitted privately. Not full journey evidence.",
+      "verdict": "partial",
+      "unresolved_confusions": [
+        "Fixture injects pair choices into an empty group report;no complete first-user route,real image preview/search/decision/recycle writer,actual protection,Training resolution,global Close,partial-family accounting,interrupted recovery,native/package/startup/saved-state/accessibility/novice acceptance. G43A2/BUG-329 remains open."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-duplicate-mark",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Scope,elapsed1s,unknown total,moving activity inspected;Close retained.",
+      "phase_scope_before_wait": "Saving reviewed-distinct decision / moving selected duplicate families",
+      "elapsed_evidence": "Stock elapsed1s after1100ms hold.",
+      "activity_evidence": "Stock moving activity,no invented total.",
+      "responsiveness": "tests/test_duplicate_review_write_custody_ui.py::test_visible_delayed_write_and_known_result",
+      "cancellation": "tests/test_duplicate_review_write_custody_ui.py::test_visible_delayed_write_and_known_result",
+      "failure_retry": "tests/test_duplicate_review_write_custody_ui.py::test_visible_delayed_write_and_known_result",
+      "completion": "tests/test_duplicate_review_write_custody_ui.py::test_visible_delayed_write_and_known_result"
+    }
+  ],
+  "untested_states": [
+    "Fixture injects pair choices into an empty group report;no complete first-user route,real image preview/search/decision/recycle writer,actual protection,Training resolution,global Close,partial-family accounting,interrupted recovery,native/package/startup/saved-state/accessibility/novice acceptance. G43A2/BUG-329 remains open."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source and visual heuristic;no novice study",
+    "finding": "BUG-328 Close custody source corrected;G43A1 Evaluate partial;BUG-329 worker accounting open.82 focused checks/18 inspected final captures.",
+    "report_pins": {
+      ".tmp/lrn-full/g43a1/source-recovery.json": "13fcac9ac169a40285959ed53adc348743793e6e9fec52d0f805f72180ecf254"
+    },
+    "reviewed_pins_sha256": "ba4e2b56b38bbbed8715a0c176577aec3debc2bd6ec4207d2b6b26d335fb5faa"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g43a1/execution.json": "491e3162130a22b8a560c9d9d96e1414a68edd6f1f2ab1478359da77bca11295"
+  },
+  "self_review": {
+    "boundary": "Sibling/history prefix bytes exact;two nested write callables AST exact;canonical writers/coordinator unchanged;11 reference pins exact.",
+    "failures": "Initial12 failures from wrong warning interception;correct FooterMessageBox wrapper. Initial capture profile environment omitted required flags and stopped before Qt. Next Windows run exposed incomplete fixture DTO callback fields;use canonical generated fingerprints and callback-error hook. Stale Ready during pending recycle captured;set scoped accepted-result text and assert it. All failed evidence retained;final39 pass/capture log has no traceback.",
+    "scope": "No actual reset/history/image/recycle/private read or mutation. Worker partial-family accounting split into G43A2 before loop edits."
+  },
+  "incidental_findings": [
+    {
+      "state": "Pending recycle",
+      "severity": "owned clarity",
+      "finding": "Old Ready to search survived into accepted recycle wait.",
+      "disposition": "Corrected scoped busy text;final captures/assertion."
+    },
+    {
+      "state": "Manual empty group fixture",
+      "severity": "evidence limitation",
+      "finding": "No search/empty previews coexist with manually configured pair;not representative full workflow.",
+      "disposition": "Component-only;real group/entry/protection and novice review stay untested."
+    },
+    {
+      "state": "Light table/borders and Duplicate search footer prefix",
+      "severity": "existing UI consistency open",
+      "finding": "Weak light borders and generic search prefix remain during writer-specific scoped footer.",
+      "disposition": "UI-06/shared theme and G43B guidance consistency review;no unrelated refactor."
+    }
+  ],
+  "limits": "Fixture injects pair choices into an empty group report;no complete first-user route,real image preview/search/decision/recycle writer,actual protection,Training resolution,global Close,partial-family accounting,interrupted recovery,native/package/startup/saved-state/accessibility/novice acceptance. G43A2/BUG-329 remains open. C3A/fixtures/G16/G31/Root/Reader/Local Only unchanged;no deploy/export/push/CI."
+}

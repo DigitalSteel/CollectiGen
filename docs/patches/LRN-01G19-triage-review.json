@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G19",
+  "phase": "Plan only",
+  "base_commit": "3892ad0addaf790bb62f5a34c4ffac0ecf66566a",
+  "source_pins": {
+    "qt_app/library_profile_dialog.py": "cb518ffa2202df5f7a8c38e9639d92d086abf3e2583ed5fd292b8efc0a111746",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "qt_app/dataset_page.py": "8d8315bb512c22fed7a13c485126b3e5332c9bed3286b4bb60b6950df2bc471f",
+    "tests/test_library_move_ui.py": "7a0710c3ca761128fbbf9c0b8b174d7372ceeaabf8d6ea721ccaf305fa787c83",
+    "resources/learning/bundled_topics.json": "a36b05c67e8cfa822eb1eee7584bab6c9d8ce56a60de03b7b22002c7b0c92a61",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_help_search.py": "ffbd2e07a0b441cd512a133e94c627905e11ae2e49c1ee6b4ad3de00a0f3d9ad"
+  },
+  "three_classes": [
+    {
+      "class": "LibraryOpenDialog",
+      "line": 207,
+      "methods": [
+        "__init__",
+        "_selected",
+        "_update_library",
+        "_choose_another_folder",
+        "accept"
+      ],
+      "shared_Help_calls": 0
+    },
+    {
+      "class": "LibraryScopeDialog",
+      "line": 291,
+      "methods": [
+        "__init__",
+        "_checked_ids",
+        "_all_toggled",
+        "_update_state",
+        "_choose_another_folder",
+        "accept"
+      ],
+      "shared_Help_calls": 0
+    },
+    {
+      "class": "LibraryDestinationDialog",
+      "line": 428,
+      "methods": [
+        "__init__",
+        "_selected",
+        "_update_destination",
+        "accept"
+      ],
+      "shared_Help_calls": 0
+    }
+  ],
+  "legacy_open_static_reference_search": {
+    "command": "rg -n LibraryOpenDialog qt_app suite_core -g *.py",
+    "matches": [
+      "qt_app\\library_profile_dialog.py:207:class LibraryOpenDialog(QDialog):"
+    ],
+    "meaning": "No direct static production caller/import found in inspected application roots;not proof against dynamic external callers,not removal authority."
+  },
+  "dispositions": {
+    "LibraryOpenDialog": "retain legacy source;no new instructional entry selected without active caller evidence",
+    "LibraryScopeDialog": "active Root choose_library caller;freeze G19A lightweight synthetic component with no Root execution",
+    "LibraryDestinationDialog": "active Dataset preview caller;G19B pending reuse review of existing Move guide,inline details;no automatic new article"
+  },
+  "ownership": "Tracked chooser module clean;Root/Dataset/existing move-test files have unrelated dirty work and remain source references only,not edited/staged/run. No new agents.",
+  "authority": "C3A blocked;retained fixtures and G16 four source inputs unchanged;no actual profiles or native Root/Reader/probes.",
+  "app_update": "up_to_date26.1023.51421/build22530/prod",
+  "acceptance": "Only source-role/content-reuse planning accepted;no visible/native/storage behavior claimed.",
+  "deliverable_pins": {
+    "docs/LEARNING_LIBRARY_CHOOSER_TRIAGE.md": "14f03530b36b368ef1cd8b2dcdde029cf03e7ac31603b2bcbe298bed2c25004f",
+    "docs/LEARNING_LIBRARY_SCOPE_CONTEXT.md": "eded67bacc36b1e072a4301e494ac55555d4665f7394f9fa6f8f17abf1bc1543"
+  }
+}

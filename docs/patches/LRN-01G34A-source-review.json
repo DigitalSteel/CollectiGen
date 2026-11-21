@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "journey_id": "conflict-authoring-saved-completion",
+  "status": "partial",
+  "level": "source_component",
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    "qt_app/conflict_rule_workspace.py": "2461dbc2435287a05cbc6c6b900bbd6aeb90eca2a9d6382e548e32c46bb0e324",
+    "tests/test_learning_conflict_authoring_lifetime.py": "a4cd1630e98fa6f6df6bdf5059774e50d3de0e306e4f876bee8fedc81bffcc29",
+    "tests/test_conflict_rule_workspace_ui.py": "20063b1342ad01609561654e17fea438c76a71de705d3054a7b85e0618c2d4e4",
+    "qt_app/automation_page.py": "74b81b462898a44881cafeca4fe5d52f5e709ff87c07bc96a050b38018633cea",
+    "qt_app/knowledge_page.py": "455794eede444f04b062db6d7a0e15cd6ea5e8c22c20e14842f4d43bbe0c4a31",
+    "core/conflict_rules.py": "a41f470dbe9119d7d535194eab66f485b10411a53a2b726da40e1fe5d3de8893",
+    "core/relationship_workspace.py": "d6381b3d81d4046e5547260e5282ae5b05b813f0838d0b7c4264d97de4e2623b",
+    "core/conflict_policy.py": "554fd1e85925b8f7f21d54ea12bb632c3415a4c70e9f3c21279e919c040640bb",
+    "qt_app/rule_tag_editor.py": "c092774fdf6e1a307fd43fb18365ada70647aeee611b08516ec7f059222ef986",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_help_search.py": "c234553ae943bebbd7f9f878c723a9ab0230143a09940ffda26c0d15fa23041f",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "b9b6c05a5a4db74394aabf744b08d146b3117665c409dbeb53ad1c8db287c611",
+    ".tmp/lrn-full/g34a/capture_final.py": "e84ba6743ba75e429ea42604cd070058a49cd4d9e5a16de604faf00c2d6520ab"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G34A-integration.patch": "6b10e26e604fb9583b70005a10d339cdf9dc96d39c4fcc78c2f4c748db06e43f"
+  },
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "known-save-refresh-reset-and-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g34a/visual02/captures/dark-refresh/01_ready_rule.png": "d09d2fe0012512bf1a0e7e0224bd70dd6dd21ba7b89828c244b88747dd79bb3b",
+        ".tmp/lrn-full/g34a/visual02/captures/dark-refresh/02_known_saved_finish.png": "c066a08e2b555161c5017a24bacbd78721bd10617b12435a6740a6d5b2a94211",
+        ".tmp/lrn-full/g34a/visual02/captures/dark-refresh/03_full_saved_details.png": "9513ba852a64f729eef56310867443286b6cf54f50f1e11a1fa36d4c8968da9f",
+        ".tmp/lrn-full/g34a/visual02/captures/dark-reset/01_personal_override.png": "35b025e92a7d09db869c4780e8d3a78ac5c7c096cbd0b05dfcd62eb49dc4a82e",
+        ".tmp/lrn-full/g34a/visual02/captures/dark-reset/02_default_restored.png": "0469bae4ca4bacf26fea142d1a432121ee81d7191bbf3ea619ec243f97b54a98",
+        ".tmp/lrn-full/g34a/visual02/captures/dark-saved/01_ready_rule.png": "d09d2fe0012512bf1a0e7e0224bd70dd6dd21ba7b89828c244b88747dd79bb3b",
+        ".tmp/lrn-full/g34a/visual02/captures/dark-saved/02_known_saved_finish.png": "b73556e0d0728d795ee83ac406d669fc9091dfa8a5fae35337e0e5b7239d6852",
+        ".tmp/lrn-full/g34a/visual02/captures/dark-saved/03_full_saved_details.png": "3e443599893841ed1a420ed1fc165b3f9e19783f5818ed82961b282103590a04",
+        ".tmp/lrn-full/g34a/visual02/captures/dark-search/01_delayed_search.png": "38b2351e89f890b197c045486f6afc98825abd023828c217bba1d2066ca081c9",
+        ".tmp/lrn-full/g34a/visual02/captures/dark-search/02_no_replay.png": "3fe4ef87d7ce010e12ee596da9bfa016b82edf2d732b092ca387641863285033",
+        ".tmp/lrn-full/g34a/visual02/captures/light-refresh/01_ready_rule.png": "de774debb3dd001af68f5b0b75c5e3730f105f7e55588fd2fb5969b24a27437d",
+        ".tmp/lrn-full/g34a/visual02/captures/light-refresh/02_known_saved_finish.png": "6ff19be44c0c7a19674f8f465b6ef1ec1de382a3e8ea644cc5653962153fc506",
+        ".tmp/lrn-full/g34a/visual02/captures/light-refresh/03_full_saved_details.png": "cf9f57e4b7b2ad1e822e2c4a280c46a96e5c85b7a19f01c87caecf6ef24908d5",
+        ".tmp/lrn-full/g34a/visual02/captures/light-reset/01_personal_override.png": "c726aaa8f5b1009e48ffbe6be7980cce5fb07117dfdc105541ab478a19f6c1a1",
+        ".tmp/lrn-full/g34a/visual02/captures/light-reset/02_default_restored.png": "f77a347d2179febd23c3fa7c24bbf22876ced5143d0328286557cc8030ec6db4",
+        ".tmp/lrn-full/g34a/visual02/captures/light-saved/01_ready_rule.png": "de774debb3dd001af68f5b0b75c5e3730f105f7e55588fd2fb5969b24a27437d",
+        ".tmp/lrn-full/g34a/visual02/captures/light-saved/02_known_saved_finish.png": "f85cbd35877d8d82d8951ac486b2c30c1b56ff575de6c1a604826a105896f23b",
+        ".tmp/lrn-full/g34a/visual02/captures/light-saved/03_full_saved_details.png": "efb8d52a3cba6c35f26d9ca9915a27c92e7e963eb4fae242fc57d3754123e945",
+        ".tmp/lrn-full/g34a/visual02/captures/light-search/01_delayed_search.png": "2f2b7258771126a28f4d97418cb75179d382194a536bb4f14c98ffa33d61ac31",
+        ".tmp/lrn-full/g34a/visual02/captures/light-search/02_no_replay.png": "b346068dafe8f934108049ca2f18e8dd34b74ab8a01881ba42e1eb745c86201e"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,SegoeUI10,dark/light",
+      "answers": {
+        "purpose": "Save reusable diagnostic conflict policy and distinguish durable completion from reading or inventory refresh.",
+        "terms": "Rule versus image decision;personal override reset versus reviewed default;Finish Saved Rule versus Finish Reset.",
+        "next_action": "Valid draft:Save Conflict Rule. Known save:finish reading,then Finish Saved Rule/Close. Restored default:explicitly save further edits.",
+        "consequences": "Core service,stale fingerprint,compatibility retirement and recovery unchanged. No image or caption effect.",
+        "progress": "Delayed canonical Help search shows scope,Elapsed1s and indeterminate activity;no new native synchronous save latency guarantee.",
+        "completion": "Generated successful service return recorded before fallible refresh;frozen fields and exact saved identity. Native durable storage not qualified.",
+        "recovery": "Reading refuses before capture/confirmation/effects;no replay. Reentrant done/Close refused during service. Known-save refresh failure cannot write again. Failed service keeps draft and reports refusal.",
+        "primary_action": "Existing primary Save becomes Finish Saved Rule;terminal reset becomes Finish Reset. Default restoration leaves Save for new edits.",
+        "action_placement": "Existing fixed footer,status and named advanced disclosures;no new toolbar or transaction UI.",
+        "action_label_outcome": "Finish completes a known saved/reset result;it does not perform another write. Close has the same accepted known-result boundary.",
+        "action_reason": "Preview and retained fields describe reusable rule authority;no correction or caption pruning implied.",
+        "secondary_distinction": "Rule Details/Reset and More Status are secondary. Temporary reading is test-injected here;exact authoring Help is deferred to G34B.",
+        "keyboard_scaling": "Windows1920x1080 logical,DPR2,SegoeUI10,dark/light. Other fonts/scales/accessibility remain open.",
+        "visual_clutter": "20 final captures inspected. Short shared-footer outcome and More Status full details are visible. Some summary text elides while complete tooltip/details remain accessible;no lost authority."
+      },
+      "first_run_semantics": "Save affects reusable diagnostic policy,not image facts. Finish never repeats a known save.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [
+    {
+      "name": "known-save-refresh-reset-and-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Canonical temporary Help search,not native save execution.",
+      "phase_scope_before_wait": "Searching local Help;All local guides",
+      "elapsed_evidence": "Elapsed1s asserted and captured",
+      "activity_evidence": "Stock indeterminate activity",
+      "responsiveness": "tests/test_learning_conflict_authoring_lifetime.py::test_delayed_search_refuses_save_without_replay",
+      "cancellation": "tests/test_learning_conflict_authoring_lifetime.py::test_delayed_search_refuses_save_without_replay",
+      "failure_retry": "tests/test_learning_conflict_authoring_lifetime.py::test_delayed_search_refuses_save_without_replay",
+      "completion": "tests/test_learning_conflict_authoring_lifetime.py::test_delayed_search_refuses_save_without_replay"
+    }
+  ],
+  "untested_states": [
+    "Actual AutomationPage/dirty KnowledgePage entry,native admission/compatibility transaction/read-back/recovery and global Close",
+    "Root/Reader,package/shared Pack/private completeness/export and independent novice/full fonts/scales/accessibility",
+    "Exact authoring Help/F1/Library route belongs to dependent G34B;temporary reading injection/reentrant service effects are component evidence only."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source and visual heuristic",
+    "finding": "Bounded G34A source result:45 passes including32 new cases;8 Windows cases/20 inspected captures. Required reviewed/native/package/human gates remain incomplete;roadmap unchecked.",
+    "report_pins": {
+      ".tmp/lrn-full/g34a/source-recovery.json": "ba930ab0244a5669c74678c445ed2e1288a3643d808c75d807abb8a1341f25ae"
+    },
+    "reviewed_pins_sha256": "6793017abb2aa71569dbad957f1e9404d2b26db7a161fa457328e39f8b68978a"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g34a/execution.json": "10afb442e0acd1d3ac964c6722076b02a0f119d68e4f9ec6c03a46fbe7a8ad15"
+  },
+  "component_results": {
+    "final": {
+      ".tmp/lrn-full/g34a/affected-final-3.xml": "911975a71ae32a887c94224fa282a0985a51c688d87023139f01a9c28e529f2f"
+    },
+    "windows": {
+      ".tmp/lrn-full/g34a/visual02/RESULT.json": "54281f46d2df9411cea71f2ff69ded03d7a34743b76fe0d1e9ab80ee90372e24"
+    },
+    "retained_runs": [
+      "existing-1:13 pass,1 unrelated dirty KnowledgePage summary consumer failure (missing editor_context).",
+      "lifetime-1:30 new passes;affected-final:45 pass,1 deselected.",
+      "visual01:8 cases/16 captures;review found saved/reset status not refreshed in shared footer.",
+      "affected-final-2:43 pass,2 default-reset summary assertions failed on elided text;completeText assertion and shorter summary preserve full details.",
+      "affected-final-3:45 pass,1 explicit unrelated deselection;visual02:8 cases/20 final captures including More Status full saved/refresh details."
+    ]
+  },
+  "incidental_findings": [
+    {
+      "state": "visual01 known-save/default reset footer",
+      "severity": "S2 completion/recovery clarity",
+      "finding": "Button changed to Finish but new status did not reliably reach shared footer.",
+      "disposition": "Fixed using existing refresh_status_footer,short footerSummary and More Status;final captures and visible/full-detail assertions pass."
+    },
+    {
+      "state": "existing KnowledgePage summary test",
+      "severity": "independent test integration failure",
+      "finding": "test_tag_details_conflict_summary_names_scope_and_allow_policy supplies SimpleNamespace without editor_context required by dirty KnowledgePage._effective_conflict_summary.",
+      "disposition": "Retained under existing KnowledgePage owner;no dirty source adoption or test weakening. One exact deselection in owned final run;not a whole-module/all-tests pass."
+    },
+    {
+      "state": "final narrow shared footer summary",
+      "severity": "S3 presentation",
+      "finding": "Long saved-refresh/default-restored summary can elide.",
+      "disposition": "Reviewed/not planned:outcome prefix visible;full details via existing More Status and tooltip. Existing footer pattern reused without broad layout work."
+    }
+  ],
+  "self_review": {
+    "existing_methods_changed": [
+      "__init__",
+      "_reset_override",
+      "_save"
+    ],
+    "new_methods": [
+      "_finish_saved",
+      "_settle_reading",
+      "closeEvent",
+      "done"
+    ],
+    "authority": "No core service,host or picker changes. Existing candidate/policy/scope/extras and stale/compatibility authority preserved. Default-reset continued editing retained;unsupported default remains unsavable.",
+    "finish_reset": "Finish Reset labels the removed/reset operation honestly;it does not claim a saved replacement rule."
+  },
+  "limitations": "Source prerequisite only;G34B guidance still pending. No deployment/export/push/CI,Local Only/private audit/C3A/retained fixtures/probe/Root/Reader trial. Full LRN/G/H open.",
+  "validation_results": {
+    "documentation": "passed",
+    "journey_manifest": "passed",
+    "required_review": {
+      "status": "incomplete",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ]
+    },
+    "map": "680 identical pre-existing findings;exact semantic authoring owner/test references valid",
+    "cohort": "49/rev28 unchanged",
+    "source_capture_recovery": "exact current pins;two-file disposable inverse/forward passed",
+    "full_suite": "246-module planner narrowed to exact source consumers;one unrelated dirty KnowledgePage failure retained and deselected",
+    "historical_plan": "Original JSON unchanged;original document pin matches pre-outcome preimage",
+    "publication": "No deploy/export/push/CI;existing composition/Pack/private completeness/native gates retained"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "AI-05G",
+  "status": "Plan complete;AI-05G1 ready for connected source implementation",
+  "source_base": "15e4e8c512a946861763a956bb0006c2a243fb33",
+  "transport_source": "6e20971f6bbba8cafe4d96f5145fea7742d9f53c",
+  "transport_blob_at_both_sources": "f94c104815c1a6b895b0bbb477c8e88833215d79",
+  "dialog_blob": "2e826c81ecd2689cacf014ea30649166b71a237f",
+  "discovery_parser_blob": "3428911d33c8148841f5a32ac608b952b5aedfeb",
+  "implementation_contract": "docs/LM_STUDIO_DISCOVERY_REVIEW_PLAN.md",
+  "frozen_plan": ".tmp\\ai05g-discovery-consumer-20261114\\FROZEN_PLAN.json",
+  "reuse": "F1 preference editor plus its existing C1 fixed-GET and B immutable parser;canonical preference writer/Qt task settlement unchanged",
+  "missing_requirement": "Explicit endpoint-bound model-list observation and model-key selection in original preference editor;F1 only saves manual values",
+  "official_source": "https://lmstudio.ai/docs/developer/rest/list",
+  "source_read_date": "2026-11-14",
+  "actual_server_contact": false,
+  "application_launches": 0,
+  "implementation_this_step": false,
+  "delivery_route": "Existing collectigen.media-organizer;no new standalone component",
+  "parent_criteria_still_open": true,
+  "next_action": "Implement G1 finite Refresh/select/separate Save workflow with injected-discovery source checks in one final validation;then reconcile actual socket/server and current Organizer release integration without repeating unchanged campaigns.",
+  "plan_sha256": "421285cdda49b0976b476d19cdac10783528f09ed73de2048e84fe43da682b25",
+  "validation": {
+    "documentation_audit": "passed;no broken links,duplicates or archive candidates",
+    "canonical_children_and_delivery_route": "passed",
+    "owned_diff_review": "passed;shared unrelated hunks unstaged",
+    "runtime_tests_or_application_checks": 0
+  }
+}

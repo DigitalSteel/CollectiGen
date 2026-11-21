@@ -1,0 +1,71 @@
+--- a/suite_core/manager/window.py
++++ b/suite_core/manager/window.py
+@@ -593,6 +593,11 @@
+             training_layout.setContentsMargins(0, 0, 0, 0)
+             training_layout.addWidget(QLabel("Training review · Check a package before manual handoff"))
+             training_layout.addWidget(self.krea_training_review_button, 0, Qt.AlignLeft)
++            self.training_comparison_button = compact_action(QPushButton("Compare Training Samples…"))
++            self.training_comparison_button.setToolTip("Plan comparisons and review saved samples. Generator access is unavailable.")
++            self.training_comparison_button.setVisible(not view.synthetic and normal_entry_session is not None)
++            self.training_comparison_button.clicked.connect(self.open_training_comparison)
++            training_layout.addWidget(self.training_comparison_button, 0, Qt.AlignLeft)
+             training_panel.setVisible(not view.synthetic)
+             applications_layout.insertWidget(applications_layout.indexOf(self.categories_toggle), training_panel)
+             applications_layout.addWidget(self.direct_model_button,0,Qt.AlignLeft)
+@@ -1416,6 +1421,18 @@
+             open_generation_workspace(self, force_new=True, on_opened=review)
+ 
+         _TRAINING_PICKER_CLOSE_NOTICE = "Close held. Finish or close the training package chooser, then close Manager again."
++
++        def open_training_comparison(self):
++            state = self.generation_state()
++            if state is None:
++                return
++            from qt_app.training_workflow_controller import TrainingWorkflowController
++
++            controller = getattr(self, "_training_comparison_controller", None)
++            if controller is None:
++                controller = TrainingWorkflowController(state.jobs, self)
++                self._training_comparison_controller = controller
++            controller.evaluation(on_return=lambda: self.navigation.setCurrentRow(self.page_rows["Applications"]))
+ 
+         def open_krea_training_review(self):
+             registry_path = krea_registry_path
+@@ -1994,6 +2011,15 @@
+             self.render_library()
+ 
+         def closeEvent(self, event):
++            comparison = getattr(self, "_training_comparison_controller", None)
++            if comparison is not None:
++                if not comparison.has_active_background_work():
++                    for review in tuple(comparison.dialogs):
++                        review.request_shell_close()
++                if comparison.dialogs or comparison.has_active_background_work():
++                    self.statusBar().showMessage("Close held: finish or close Training comparison, then close Manager again.")
++                    event.ignore()
++                    return
+             if getattr(self, "_generation_source_task", None) is not None:
+                 self.statusBar().showMessage("Close held: wait for image source preparation, then close again.", 5000)
+                 event.ignore()
+--- a/qt_app/training_workflow_controller.py
++++ b/qt_app/training_workflow_controller.py
+@@ -347,7 +347,7 @@
+         from .training_workspace import open_training_workspace
+         open_training_workspace(self.parent(), draft=draft)
+ 
+-    def evaluation(self, run_id='', required_resource=''):
++    def evaluation(self, run_id='', required_resource='', *, on_return=None):
+         if self._closing: return None
+         from core.generation_execution import GenerationExecutionService
+         from .training_evaluation_dialog import TrainingEvaluationDialog
+@@ -398,7 +398,9 @@
+                 generation_closed()
+                 return
+             navigation = getattr(host, 'navigation', None)
+-            if navigation is not None:
++            if on_return is not None:
++                on_return()
++            elif navigation is not None:
+                 navigation.setCurrentRow(8)
+             dialog.show()
+             dialog.raise_()

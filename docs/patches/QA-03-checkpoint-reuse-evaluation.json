@@ -1,0 +1,30 @@
+{
+  "owner": "QA-03",
+  "source_commit": "876b50633f3fca34ea5ba52a87bf7079584f8edb",
+  "source_sha256": {
+    "tools/test_checkpoint.py": "353a92ff24840cfdc3059b17505075c1b014f843b8679bea84b40ce3e74cfdf7",
+    "tests/test_test_checkpoint.py": "a51a6e2d62c8ae81365972b42e9fa29370e0e7df20c4ebc46ab69047fd4d48cb"
+  },
+  "selection": "Codex build 25241 is current. TRN-13A12 is complete and acquisition awaits separate authority. SUITE-10B awaits exact cohort and helper actor/grant admission. REL-02P1E1 awaits original clipping evidence. FLOW-03 component boundary is complete. LRN-01G103 retains its active milestone boundary. C3A remains held. QA-03 synthetic evaluation is independent.",
+  "boundary": "Reconcile the September 11 follow-up using existing static checkpoint source and focused synthetic checks. Preserve release and application gates.",
+  "pytest_selector": "static_dependencies or uncertain_dependencies or latest_failure or cleanup_failure or reuses_unchanged or mutation_during_checks",
+  "result": {
+    "passed": 17,
+    "deselected": 27,
+    "pytest_seconds": 1.18,
+    "process_elapsed_seconds": 1.8517314,
+    "warning": "Disabling pytest cacheprovider leaves cache_dir unrecognized."
+  },
+  "verified": [
+    "Unrelated imports preserve fingerprints. Transitive, fixture, pytest configuration and runtime changes invalidate them.",
+    "Unknown inputs take conservative fallback or disable reuse.",
+    "Latest failure and source mutations prevent reuse. Timeout cleanup failure remains unconfirmed."
+  ],
+  "remaining": [
+    "Explicit previously-unrun module and tokenizer-only combined receipt.",
+    "Measured complete-gate cost and independent failure collection under confirmed isolation.",
+    "TRN-04 and all native, package and release gates retain their separate owners."
+  ],
+  "delivery": "Private maintainer evidence under the existing suite verification harness. No runtime package applies.",
+  "next_action": "Use the existing checkpoint runner and a finite synthetic report to distinguish unrun coverage and safe independent failure behavior before proposing runner changes."
+}

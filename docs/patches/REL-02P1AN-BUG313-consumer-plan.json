@@ -1,0 +1,102 @@
+{
+  "owner": "REL-02P1AN",
+  "boundary": "Plan-only actual-consumer correction and exact Manager two-row delivery candidate;no Organizer release or Manager implementation/build",
+  "evidence_pins": {
+    ".tmp/bug313-consumer-plan-20261105/plan.json": "88d4d11783aef18d393863facbc36c5649604c05ab4c9a10bb69a8f29b6bfb2f",
+    ".tmp/bug313-consumer-plan-20261105/planned-two-row.patch": "c489050561560ca60e4aec98b7c55eee8740de4e2356b3e32416e778ed27570c",
+    ".tmp/bug313-consumer-plan-20261105/planned-component-release-identity.py": "6e2f84d65ba247783724b20d529e3b34a013c3d30de6240801a9d2121ec635a5",
+    "docs/patches/REL-02P1AM-BUG313-source-port.json": "53643778fab4728407338c1bd876896b075a58ad54facb43376239efe6dba3a2",
+    "docs/patches/REL-02P1AE-BUG313-label-source.json": "e2aa2ffbf22daf0fa273cd824193365b329ce654b45ca65ab6709cb81b9bad7f"
+  },
+  "frozen_plan": {
+    "owner": "REL-02P1AN",
+    "phase": "Plan complete;implementation belongs to original BUG313 Manager source child",
+    "outcome": "Correct actual delivery consumer and freeze exact two-row Manager candidate without producing an unused Organizer release",
+    "manager_source_commit": "8fae47cbc41cd01b0ed2ec3128a36db4495952e7",
+    "manager_source_archive_sha256": "104ab34a0f3e68f5a5d08866598d3db750aa79003f7dfbc95c919a4fea448cf3",
+    "current_module_sha256": "20d4730db277ed2629391dcf64ee84ee4707151112f60608e4f24490e8b05b96",
+    "planned_module_sha256": "6e2f84d65ba247783724b20d529e3b34a013c3d30de6240801a9d2121ec635a5",
+    "planned_patch_sha256": "c489050561560ca60e4aec98b7c55eee8740de4e2356b3e32416e778ed27570c",
+    "added_rows": [
+      [
+        "TagEncyclopedia",
+        "0.3.1-alpha.1",
+        "0.3.1",
+        "alpha"
+      ],
+      [
+        "MediaOrganizer",
+        "0.4.23-alpha.1",
+        "0.4.23",
+        "alpha"
+      ]
+    ],
+    "consumer_pins": {
+      "suite_core/manager/ui_cards.py": "043e79b9c86c3ec1e837a3f2e298a3a0543e2ba11b585d03ed0eed6fe1bfba38",
+      "suite_core/manager/current_build.py": "3d91833477b5e905279cbcaee2d625fd2482e47b95791824308493822e6cbab2",
+      "suite_core/manager/window.py": "d80a6b3e077e9d0b6199929810cbffb73b5bd3c1d9ae58796bc3d1c72584273c",
+      "core/component_release_identity.py": "20d4730db277ed2629391dcf64ee84ee4707151112f60608e4f24490e8b05b96",
+      "organizer-release-notes-override": "50ab70e53738e66d468220d79979f3983dcd7f6229eb7480daa99b387f367c27"
+    },
+    "correction": "REL02P1AM source port/21pure tests remain valid source evidence;the known direct formatter consumers are Manager. Organizer Help overrides its label from component DISPLAY_VERSION. Do not create Organizer0.4.24 merely to carry unused helper rows or infer standalone Reader delivery from bundled generic source.",
+    "owned_implementation_scope": [
+      "Manager core/component_release_identity.py exact two rows",
+      "Focused pure identity/metadata and actual Manager card/inventory generated UI tests",
+      "Exact public Manager source inventory/finite pins only where changed",
+      "Owning BUG313 delivery/evidence"
+    ],
+    "excluded": "No Organizer version/payload/build,Reader port,constructor/refactor,defaults,key/trust enrollment,updater/self-update enablement,SUITE10B actor adoption,Root/Reader/native/probe/C3A/fixtures or actual data",
+    "acceptance": [
+      "Exact new rows from qualified released metadata;Manager own0.5.1 and all prior rows unchanged",
+      "Three Manager aliases/embedded-wire/unknown-wire/order behavior checked without signed identity change",
+      "Generated Manager card/inventory controls show current Reader/Organizer display labels in two themes;source UI/normal native evidence remain distinct",
+      "Exact public source/finite inventory/privacy review,narrow source commit/push/readback and CI checked;no binary advertised until original package gates pass"
+    ],
+    "release_gates": {
+      "manager": "Published0.5.1 is unsigned;Manager self-update/signing was not activated. Need admitted exact Manager source/producer/envelope and recovery contract;do not borrow Organizer signing/admission or enable self-update.",
+      "suite10b": "Original immutable source/normal root-Manager actor/grant hold remains;no build or actor composition admitted by this plan.",
+      "execution": "No additional probe or Root/Reader/native trial. Available pure/generated source checks do not replace native/package/recovery evidence."
+    },
+    "next_action": "Implement exact Manager two-row source candidate from8fae47cb in a clean public scope with focused source/UI component checks when ownership/source gates permit. Product delivery stays blocked at exact original Manager package/envelope/actor/recovery gates;continue unrelated dependency-safe work without more unchanged host planning.",
+    "actual_operations": {
+      "candidate_versions": 0,
+      "builds": 0,
+      "signing": 0,
+      "deployments": 0,
+      "app_launches": 0,
+      "tests": 0,
+      "root_reader_native_trials": 0
+    },
+    "app_update": {
+      "version": "26.1029.61003",
+      "build": 24614,
+      "status": "up_to_date"
+    }
+  },
+  "planned_patch": "--- a/core/component_release_identity.py\n+++ b/core/component_release_identity.py\n@@ -143,6 +143,8 @@\n     ('TagEncyclopedia', '0.1.0-alpha.6', '0.1.6', 'alpha'),\n     ('TagEncyclopedia', '0.1.0-alpha.7', '0.1.7', 'alpha'),\n     ('TagEncyclopedia', '0.1.0-alpha.8', '0.1.8', 'alpha'),\n+    ('TagEncyclopedia', '0.3.1-alpha.1', '0.3.1', 'alpha'),\n+    ('MediaOrganizer', '0.4.23-alpha.1', '0.4.23', 'alpha'),\n )\n _LOCAL_LABELS = validate_legacy_display_mapping(\n     (component, legacy, ComponentReleaseIdentity(numeric, maturity))\n",
+  "observations": [
+    "Research of real consumers corrects the preceding release-target assumption:known direct display_component_version callers are Manager ui_cards,current_build and inventory window. Organizer release_notes_dialog explicitly overrides chooser/title labels from its own DISPLAY_VERSION;an Organizer version solely to carry unused helper rows is not justified.",
+    "REL02P1AM publicc02c3d34 and21pure checks remain valid source evidence. They do not prove a user-visible Organizer fix or qualified package. Published0.4.23/Reader0.3.1 assets and their older bundled source remain immutable;do not manufacture standalone Reader/Organizer updates from generic helper presence.",
+    "The exact Manager0.5.1 archive/source baseline is pinned at8fae47cb. Existing self0.5.1 row is retained;the planned two new rows derive only from actual released Reader0.3.1 and Organizer0.4.23 presentation metadata. Candidate AST differs only in those rows;no code is applied to the public or private application.",
+    "Planning deliverable includes the complete exact patch,postimage hash,consumer pins,owned implementation scope,acceptance and original release blockers. No application check is needed to complete this planning boundary;original21passing checks were not repeated or transferred to the future Manager patch.",
+    "Manager0.5.1 publication did not sign/activate Manager self-update. Original exact source/producer/envelope/actor/recovery gates remain;Organizer signing metadata cannot be borrowed or a new updater enabled. C3A/no-probe/Root/Reader and fixture limits remain unchanged."
+  ],
+  "product_fit": "Route consistent known release labels to the actual Manager card/inventory owner,avoid an unused Organizer binary,and preserve exact signed identity,host boundaries and explicit update authority.",
+  "selection": {
+    "active_owner": "Other inspected CollectiGen chat idle;no duplicate active implementation",
+    "priority": "BUG295 contained;BUG298/294,SUITE08C,SUITE10B,FLOW01B1S and original component/host/native holds unchanged.",
+    "selected": "Fresh direct-consumer evidence discriminates actual BUG313 release target before version/build;bounded planning deliverable completed,not unchanged C3A or host replanning"
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "not_executed": [
+    "No application source applied,new public commit/push,version,build,signing,release or deployment",
+    "No tests/Qt/app launch,profile/default/Local Only/data/model/fixture access",
+    "No native/Root/Reader/C3A/probe or updater/self-update/actor enablement"
+  ],
+  "next_action": "Implement exact Manager two-row source candidate from8fae47cb in a clean public scope with focused source/UI component checks when ownership/source gates permit. Product delivery stays blocked at exact original Manager package/envelope/actor/recovery gates;continue unrelated dependency-safe work without more unchanged host planning.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and retained publication/handoff evidence pins pass. No application checks needed for unchanged-runtime delivery reconciliation."
+}

@@ -1,0 +1,187 @@
+--- a/suite_core/manager/window.py
++++ b/suite_core/manager/window.py
+@@ -557,5 +557,5 @@
+             self.generate_plan_button = compact_action(QPushButton("Plan an Image…"))
+             self.generate_plan_button.setVisible(not view.synthetic and normal_entry_session is not None)
+-            self.generate_plan_button.setToolTip("Create or reopen a generation plan. Generator access is unavailable in this workspace.")
++            self.generate_plan_button.setToolTip("Create or reopen an image plan. A checked connection can prepare a request for review.")
+             self.generate_plan_button.clicked.connect(self.open_generate_plan)
+             generation_actions = QHBoxLayout()
+@@ -1274,6 +1274,16 @@
+                     jobs=BackgroundJobManager(), settings=None, generation_data_root=root,
+                     generation_runtime_allowed=False, video_decoder_lifetime=VideoDecoderLifetime(),
++                    checked_image_connection=self.checked_image_connection,
+                 )
+             return self.state
++
++        def checked_image_connection(self):
++            from core.paths import SWARM_RUNTIME_PATH
++            from core.swarm_runtime import SwarmRuntimeManager
++
++            if normal_entry_session.state != "ready" or self.close_policy.pending:
++                return None
++            root = Path(normal_entry_session.admitted.layout.data_root) / "Manager"
++            return SwarmRuntimeManager(root / SWARM_RUNTIME_PATH.name).checked_adopted_connection()
+ 
+         _IMAGE_PICKER_CLOSE_NOTICE = "Close held. Finish or close the image chooser, then close Manager again."
+--- a/qt_app/generation_workflow.py
++++ b/qt_app/generation_workflow.py
+@@ -535,8 +535,12 @@
+                    for o in getattr(character_db, "outfits", {}).values()][:1000]
+         runtime_allowed = getattr(state, "generation_runtime_allowed", True)
++        provider = getattr(state, "checked_image_connection", None)
++        checked_connection = provider() if not runtime_allowed and callable(provider) else None
+         endpoint, connection_issue = (
+             _saved_runtime_connection(setup_window, data_root) if runtime_allowed else
+             ("", "Generator access is unavailable in this workspace.")
+         )
++        if checked_connection is not None:
++            endpoint, connection_issue = checked_connection[0], ""
+         dialog = GenerationDialog(state.jobs, registry=model_registry,
+             storage_root=data_root / "generation", source_record=source,
+@@ -551,5 +555,8 @@
+             initial_endpoint=endpoint, connection_issue=connection_issue,
+             prompt_knowledge=getattr(state, "knowledge", None),
+-            characters=characters, outfits=outfits, runtime_allowed=runtime_allowed, parent=host)
++            characters=characters, outfits=outfits, runtime_allowed=runtime_allowed,
++            checked_connection=checked_connection,
++            checked_connection_provider=provider if checked_connection is not None else None,
++            parent=host)
+         dialog.source_records = saved_records
+         if preloaded_draft is not None:
+--- a/qt_app/generation_dialog.py
++++ b/qt_app/generation_dialog.py
+@@ -109,4 +109,6 @@
+         swarm_preset_service=None,
+         runtime_allowed=True,
++        checked_connection=None,
++        checked_connection_provider=None,
+         parent=None,
+     ) -> None:
+@@ -127,4 +129,6 @@
+         self.swarm_preset_service = swarm_preset_service
+         self.runtime_allowed = runtime_allowed
++        self._checked_connection = checked_connection
++        self._checked_connection_provider = checked_connection_provider
+         self.storage_root = Path(storage_root)
+         self.source_record = GenerationRecord.from_dict(source_record.to_dict()) if source_record else None
+@@ -238,5 +242,5 @@
+         self._readiness_tab_index = self.tabs.addTab(self._scroll(connection), "Readiness")
+         self.tabs.setTabVisible(results_tab, self.runtime_allowed)
+-        self.tabs.setTabVisible(self._readiness_tab_index, self.runtime_allowed)
++        self.tabs.setTabVisible(self._readiness_tab_index, self.runtime_allowed or self._checked_connection is not None)
+         body = QHBoxLayout()
+         body.addWidget(self.tabs, 1)
+@@ -1777,5 +1781,9 @@
+     def _build_connection_tab(self) -> QWidget:
+         page = QWidget(); layout = QVBoxLayout(page)
+-        note = QLabel("Check your generator, selected model and request before generating. Checks do not start generation. Manage the generator in Setup.")
++        note = QLabel(
++            "Check the saved generator, bind the exact model and prepare the request for review."
++            if self._checked_connection is not None else
++            "Check your generator, selected model and request before generating. Checks do not start generation. Manage the generator in Setup."
++        )
+         note.setWordWrap(True); layout.addWidget(note)
+         self.alternatives_return_button = QPushButton("Return to Saved Alternatives")
+@@ -1791,5 +1799,5 @@
+         manual = QWidget(); form = QFormLayout(manual)
+         self.endpoint = QLineEdit(self.initial_endpoint); self.endpoint.setAccessibleName("Local generator endpoint")
+-        self.endpoint.setReadOnly(self.setup_available)
++        self.endpoint.setReadOnly(self.setup_available or self._checked_connection is not None)
+         self.local_model_name = QLineEdit(); self.local_model_name.setPlaceholderText("Exact model name reported by the generator")
+         self.local_model_path = QLineEdit(); self.local_model_path.setPlaceholderText("User-chosen local .safetensors file")
+@@ -2634,5 +2642,5 @@
+         memory_blocker = self._memory_submission_blocker()
+         input_issue, _target = self._ordinary_input_issue()
+-        self.submit_button.setEnabled(prepared_valid and self._seed_input_valid() and not output_blocker and not memory_blocker and not input_issue and self.safety_ack.isChecked() and not self._pending and not active and source_ready)
++        self.submit_button.setEnabled(self.runtime_allowed and prepared_valid and self._seed_input_valid() and not output_blocker and not memory_blocker and not input_issue and self.safety_ack.isChecked() and not self._pending and not active and source_ready)
+         self.submit_button.setToolTip("Reconnect the exact source image before submitting Remix." if not source_ready else input_issue or memory_blocker)
+         idle = not self._pending and not active
+@@ -2690,5 +2698,5 @@
+             self.output_apply_button.setEnabled(False)
+         self.output_apply_button.setToolTip((self._output_preview or {}).get("application_blocker", ""))
+-        self.check_button.setEnabled(idle and self.runtime_allowed)
++        self.check_button.setEnabled(idle and (self.runtime_allowed or self._checked_connection is not None))
+         self.choose_resource_button.setEnabled(self.registry is not None and not self._pending and not active)
+         for button in (self.add_lora_button, self.choose_vae_button, self.choose_other_resource_button):
+@@ -3207,4 +3215,12 @@
+ 
+         if not self.runtime_allowed:
++            if self._checked_connection is not None:
++                self.workflow_context.update_context(using=using, model=self._chosen_model_summary(),
++                    result="A prepared request for review, or a saved draft.",
++                    readiness="Preparation only. Manager cannot submit this request.",
++                    next_step=("Save the draft or export the request." if prepared_valid else
++                               "Open Readiness to check the saved generator, bind an exact model and prepare the request."))
++                self._next_step_tab = self._readiness_tab_index
++                return
+             next_step = ("Enter an image prompt on Request." if not self.plan.request.positive_prompt
+                          else input_issue or "Review your request, then save the draft or export the request.")
+@@ -3427,12 +3443,23 @@
+             self._io_timer.stop()
+ 
+-    def _require_generation_runtime(self):
++    def _require_generation_runtime(self, *, preparation=False):
+         if self.runtime_allowed:
+             return True
++        if self._checked_connection is not None:
++            if not preparation:
++                self.status.setText("Manager can prepare this request for review. Submission is unavailable.")
++                return False
++            if (self._checked_connection_provider() == self._checked_connection
++                    and self.endpoint.text() == self._checked_connection[0]):
++                return True
++            self.adapter = self.binding = self.prepared = None
++            self.status.setText("The saved generator connection changed. Reopen the image plan after reviewing it.")
++            self._update_actions()
++            return False
+         self.status.setText("This workspace supports planning and export. Generator access is unavailable here.")
+         return False
+ 
+     def check_connection(self) -> None:
+-        if not self._require_generation_runtime():
++        if not self._require_generation_runtime(preparation=True):
+             return
+         if self._pending or self._execution_active(): return
+@@ -3445,6 +3472,9 @@
+             self.status.setText("Choose a localhost endpoint before checking a generator."); return
+         try:
++            options = {}
++            if self._checked_connection is not None:
++                options["expected_server_id"] = self._checked_connection[1]
+             adapter = SwarmLocalAdapter(endpoint, memory_evidence_provider=
+-                GenerationExecutionService(self.storage_root, self.jobs).memory_evidence_provider())
++                GenerationExecutionService(self.storage_root, self.jobs).memory_evidence_provider(), **options)
+         except ValueError as exc:
+             self.status.setText(str(exc)); return
+@@ -3460,5 +3490,5 @@
+ 
+     def bind_local_model(self) -> None:
+-        if not self._require_generation_runtime():
++        if not self._require_generation_runtime(preparation=True):
+             return
+         if self._pending or self._execution_active() or self.adapter is None: return
+@@ -3472,5 +3502,5 @@
+ 
+     def find_selected_model(self):
+-        if not self._require_generation_runtime():
++        if not self._require_generation_runtime(preparation=True):
+             return
+         if self._pending or self._execution_active() or self.adapter is None:
+@@ -3535,5 +3565,5 @@
+ 
+     def prepare_request(self) -> None:
+-        if not self._require_generation_runtime():
++        if not self._require_generation_runtime(preparation=True):
+             return
+         if self._pending or self._execution_active(): return
+@@ -3618,5 +3648,8 @@
+         valid = bool(self.prepared and self.prepared.get("valid", self.prepared.get("request") is not None))
+         self.connection_detail.setPlainText(_plain_json(prepared))
+-        self.status.setText("Prepared request is ready for explicit submission; GPU memory fit remains unproven. Review the memory observation in Readiness." if valid else "Preflight blocked this request. Review the reported blockers before preparing again.")
++        if valid and self._checked_connection is not None:
++            self.status.setText("Request prepared for review. Manager cannot submit it.")
++        else:
++            self.status.setText("Prepared request is ready for explicit submission; GPU memory fit remains unproven. Review the memory observation in Readiness." if valid else "Preflight blocked this request. Review the reported blockers before preparing again.")
+         if valid and self._memory_submission_blocker():
+             self.status.setText(self._memory_submission_blocker())

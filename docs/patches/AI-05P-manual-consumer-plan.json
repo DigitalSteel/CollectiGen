@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "AI-05P",
+  "parent": "AI-05",
+  "phase": "Plan complete; no application implementation or execution",
+  "source_commit": "500f946bce9f97b93e963f37a325f70b24c6389d",
+  "contract": "docs/LM_STUDIO_MANUAL_CONSUMER.md",
+  "source_pins": {
+    "qt_app/ai_run_dialog.py": {
+      "sha256": "df81b54e8270037ff244a1e9d52e052de65bf73c59932b950638e70b69896882",
+      "size_bytes": 29575
+    },
+    "qt_app/pages.py": {
+      "sha256": "839d8e78bebd38b138d2a903a17757a4ba9f4fb4fc955a2f52fa1859286c1a4f",
+      "size_bytes": 301899
+    },
+    "qt_app/lmstudio_connection_dialog.py": {
+      "sha256": "79cbb945078fb7687691ef209c422fe7eeacc64bff2a995c62964d2b182a5ae8",
+      "size_bytes": 17435
+    },
+    "core/lmstudio_connection_settings.py": {
+      "sha256": "f5418af8fe97e478291a6067c993b5e961b0c6bf2dd6547c667d5f1f9befc4b6",
+      "size_bytes": 6763
+    },
+    "core/lmstudio_discovery.py": {
+      "sha256": "f65940a574daa6d3abad7cd185bd1532700d9a61e269d08db35d7ee5d26c00e0",
+      "size_bytes": 6502
+    },
+    "core/lmstudio_backend.py": {
+      "sha256": "3c5bed007fab678ccf48462b010840dfad59fd119fc74dbc21fff0183af118c5",
+      "size_bytes": 9669
+    },
+    "core/ai_interrogation.py": {
+      "sha256": "ba6f06b122cc4f3e1d5c7c4126a3c357d0e11530d7cd8461d9a666687c7826b7",
+      "size_bytes": 165821
+    },
+    "core/preparation_workflow.py": {
+      "sha256": "1eb330f4825af9ce6ef73e49984958698ab73a784751875f5b454fb2048db8e5",
+      "size_bytes": 58970
+    }
+  },
+  "selection": {
+    "app": "up_to_date26.1111.21308/build27194",
+    "other_active_chat": false,
+    "N": "source complete",
+    "O": "source complete",
+    "GEN02": "Existing shipped guards; installed modal acceptance pending, no newly established source defect",
+    "TRN": "Existing source/shipped handoff and whole-journey/admission boundaries; no new source defect established",
+    "QAHAR": "Exact execution/resource admission remains required",
+    "C3A": "Explicit no-probe hold, unchanged; no replanning",
+    "SUITE08C": "Original producer admission absent",
+    "chosen": "Dependency-safe started AI05 manual-consumer planning after qualified N/O, avoiding live model execution"
+  },
+  "reuse": {
+    "run": "RunAIDialog scope/history/task/retry/result/review owners",
+    "settings": "Existing explicit-path preference service and Setup editor",
+    "discovery": "Existing typed GET and immutable inventory; not readiness",
+    "analysis": "Existing LMStudioContext/backend plus original unified preparation and review",
+    "gap": "Manual provider choice, ephemeral loaded-instance selection, explicit blocked live binding and honest external presentation"
+  },
+  "children": [
+    {
+      "id": "AI-05P1",
+      "phase": "Ready source implementation",
+      "outcome": "Injected manual Run AI provider consumer and original saved-review source qualification",
+      "route": "collectigen.media-organizer",
+      "contract": "docs/LM_STUDIO_MANUAL_CONSUMER.md"
+    },
+    {
+      "id": "AI-05P2",
+      "phase": "Blocked actual execution qualification",
+      "outcome": "Exact-server policy/resource/credential qualification before live dispatch binding and signed delivery",
+      "blocker": "No admitted exact-server no-load/no-evict policy or separate concrete loading/eviction authority and exact-model cohort evidence",
+      "route": "collectigen.media-organizer",
+      "independent_P1_source_work_permitted": true
+    }
+  ],
+  "evidence_level": "Source ownership inspection and frozen plan; no new tests, application, network/model or package execution",
+  "delivery": {
+    "component": "collectigen.media-organizer",
+    "current_shipped": "0.6.0-alpha.1",
+    "published_package_contains_image_inference": false,
+    "new_binary_or_version": false
+  },
+  "next_action": "Implement P1 with injected generated server responses and the original source Qt/service/storage owners; leave default live dispatch unavailable until P2.",
+  "post_evaluation": {
+    "plan_deliverable": "complete",
+    "documentation_audit": {
+      "status": "passed",
+      "broken_links": 0,
+      "files": 3,
+      "receipt": ".tmp\\ai05p-manual-consumer-20261115\\DOCUMENTATION_AUDIT.json"
+    },
+    "source_pins_verified": 8,
+    "application_tests": "not applicable to planning-only work; prior component evidence reused",
+    "application_or_package_changes": false,
+    "parent_complete": false,
+    "independent_new_findings": 0,
+    "next_action": "Implement P1 with injected generated server responses and the original source Qt/service/storage owners; leave default live dispatch unavailable until P2."
+  }
+}

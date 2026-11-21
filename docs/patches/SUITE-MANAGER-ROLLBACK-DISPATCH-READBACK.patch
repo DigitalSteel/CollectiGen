@@ -1,0 +1,11 @@
+--- a/core/manager_self_update_recovery.py
++++ b/core/manager_self_update_recovery.py
+@@ -409,6 +409,8 @@
+             self.gate("exclusive_owner", j)
+             self.gate("recovery_admission", j)
+             self.release(j["binding"]["prior"])
++            self.current_code(j["binding"]["target"])
++            self.check_data(j, "before")
+             request = {"transaction": self.id, "binding_sha256": digest(j["binding"]),
+                        "deployment": self.binding, "prior": j["binding"]["prior"],
+                        "observed_current_version": j["binding"]["target"]["version"],

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G20",
+  "phase": "Plan only",
+  "base_commit": "18e5e66c18e7820d98fd45f36036b5b0bd51a92f",
+  "source_pins": {
+    "qt_app/ai_evaluation_dialog.py": "fe6aee38690a0a228b5f76af3018946ada4d7ed9144db79bb8eafa9e2c79613a",
+    "core/ai_evaluation.py": "3d06fbc93a48deec04f337fb620a062cfe77cc3e3596f4dee286eedb99c87f12",
+    "tests/test_ai_evaluation.py": "fb894e72a604bb14d72a45a97aa4c3e45e88c48e1e2ac7a98140e4f697ac2544",
+    "qt_app/pages.py": "8299f62f02a55ce4938f7bbdab0d566edd655c9ba5852dafff729af9ff42e977",
+    "qt_app/gallery.py": "8d767e72b2e6a26472a136309c4f079b9c6f5fc2b46026698b2ac23e4682717f",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/learning_help_search.py": "b2051b083ff3ff3a1c8a55b0fc25afed55000f3da43b02c07d297897530ad5b1",
+    "resources/learning/bundled_topics.json": "1196a638100a189c5548fb27d6914b57fb61d95ff578bfa914bbe67e3cc1d8cd"
+  },
+  "deliverable_pins": {
+    "docs/LEARNING_AI_EVALUATION_CONTEXT.md": "cc82bc0025dbb6d9251954de5f3c09a5778c3cde293873b9eaf131b64740be8b"
+  },
+  "ownership": "Review/core/tests tracked clean;Setup pages dirty and source-reference only. One coordinator,no agents.",
+  "reuse": "Actual review UI,canonical labels/privacy-safe summary,ProtectedImageView,FeedbackEnabledDialog/shared Learning/readers/public preflight. No evaluator/benchmarking/storage changes.",
+  "gap": "Existing performance/model-settings articles do not explain ephemeral result-rating completeness,Next decision versus application,aggregate Copy/private cleanup or one-sample warm fallback.",
+  "lifecycle_requirement": "Guard done/closeEvent before current unconditional sensitive-state clear;preserve explicit purge and finally-discard. No current note-loss defect claimed before Learning is integrated.",
+  "safe_existing_checks": [
+    "test_privacy_safe_summary_contains_only_aggregates",
+    "test_privacy_safe_summary_requires_complete_valid_reviews",
+    "test_evaluation_dialog_requires_review_then_copies_private_safe_summary"
+  ],
+  "execution_exclusions": "Do not invoke AIBaselineEvaluator,PeakResourceSampler,live adapters/resources,nvidia-smi,Setup/Root/Reader or user clipboard. Synthetic session/images and intercepted clipboard only.",
+  "app_update": "up_to_date26.1023.51421/build22530/prod",
+  "limits": "Plan-only,no application checks or model/private data inspection. C3A/fixtures/G16 held unchanged;fullLRN/native/export/package incomplete."
+}

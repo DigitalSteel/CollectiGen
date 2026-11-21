@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G80",
+  "parent": "LRN-01G",
+  "phase": "G80A exact producer source closure complete; B/C bounded synthetic implementation passes; original actual/visible/native acceptance remains open",
+  "source_base_commit": "dbaebce7f19aacb7c580b919b50788804a0c359e",
+  "selection": {
+    "completed": "G79A source complete;reuse298passes and38current reviewed frames. No unchanged guard/corpus/native retest.",
+    "candidate": "Next distinct retained role is selected-image Tag batch. Its automatic preview,apply,history and conflict handoffs require asynchronous result custody,unlike the completed plain editor dialogs.",
+    "broader_queue": "ImageFormatDetails remains untracked/reference-only,not adopted. ImageTagRemoval uses the same CancelableProgressCallTask pattern and shares this technical custody dependency. Ingest Add Recovery has a separate dynamic owner/worker boundary,not qualified by its small dialog class. AddTagToCategory and later pure decision roles remain independent candidates for bounded owner/guidance review;do not treat this batch hold as a global stop.",
+    "chat_status": "Read-only app inventory identifies this chat active and the related roadmap-planning chat notLoaded with its last returned evaluation completed. Its retained C3A decisions remain held;no messages sent or owner operations interrupted. An idle/notLoaded status does not release retained ownership.",
+    "ownership": "Batch dialog and HistoryTaskLifetime source are clean. Dataset/Ingest immediate add_tag_to_images methods match HEAD AST inside dirty surrounding pages. workers/background_jobs are dirty shared inputs and are not adopted or staged.",
+    "holds": "C3A,G16,G31,S,retained fixtures,Local Only and native/release limits unchanged. No new probe,Root/Reader trial,actual batch apply/remove/reset/recovery or data access."
+  },
+  "source_pins": {
+    "qt_app/image_tag_batch_dialog.py": "b0b46932df0ed455d362bcba87dd36961423de2d289aa42589d23fc73c408499",
+    "qt_app/image_tag_removal_dialog.py": "0cac04cf8cfeee5e2497ec6a711077d6e2f693649174b59c31e40dd0871e9c3c",
+    "qt_app/history_task_lifetime.py": "b81b77917dda0784294b1654682bb6216d1a8081a3dd895d660ccb302823ec74",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405"
+  },
+  "caller_ast_pins": {
+    "qt_app/dataset_page.py::add_tag_to_images": "f66ae7199a177280d8a0d9896cbd2568054282102ab544c49f3625623582f293",
+    "qt_app/ingest_page.py::add_tag_to_images": "ef0123e18d24522529c80f58e2d156edfe31ee477cbe80929e4ece213a1f9494"
+  },
+  "source_custody_facts": {
+    "core/background_jobs.py::BackgroundExecutionScope": {
+      "exists_in_HEAD": false,
+      "working_AST_matches_HEAD": false
+    },
+    "core/background_jobs.py::create_execution_scope": {
+      "exists_in_HEAD": false,
+      "working_AST_matches_HEAD": false
+    },
+    "core/background_jobs.py::submit_observed": {
+      "exists_in_HEAD": true,
+      "working_AST_matches_HEAD": false
+    },
+    "qt_app/workers.py::CoordinatedCallTask": {
+      "exists_in_HEAD": true,
+      "working_AST_matches_HEAD": false
+    },
+    "qt_app/history_task_lifetime.py::HistoryTaskLifetime": {
+      "exists_in_HEAD": true,
+      "working_AST_matches_HEAD": true
+    }
+  },
+  "observed_boundary": {
+    "preview": "Constructor queues _start_preview. CancelableProgressCallTask emits complete/failed/cancelled within run();batch callbacks clear _task on logical delivery. This source order is not proof that the original execution has physically drained.",
+    "write": "_apply creates optional history capture before submitting service.apply. Related checked relationships are separate reviewed facts. _apply_ready can retain partially saved results;cancel does not mean rollback. Raw result custody must survive reading refusal or presentation failure.",
+    "handoffs": "_undo opens original operation history before accept;_review_conflicts sets review_requested before accept. Inherited LearningOwnerDialog guards marked reading on done but does not establish original batch-task drain or prevent those earlier effects.",
+    "existing_bug": "BUG-059 already owns the selected-image stable-identity repair/failed-row presentation gap. Preserve that scope;do not silently add repair queues or relabel service outcomes within LRN reading work.",
+    "severity_limit": "Static source lifetime gap,not proof of actual native crash,data loss or failed saved operation. No original batch/worker/native process launched."
+  },
+  "reuse_decision": {
+    "preferred": "Reuse canonical coordinator execution scopes and existing HistoryTaskLifetime receipt/physical-drain pattern;the operation adapter must retain the original result/error/job identity and cancellation authority,not build another queue,executor or writer.",
+    "stock_evidence": "HistoryTaskLifetime uses manager.create_execution_scope,CoordinatedCallTask and scope.physically_drained,pauses admission and retains original return/error before callback delivery. Existing pages expose state.jobs;immediate caller methods can be changed through narrow owned hunks after readiness.",
+    "rejected": "Do not treat a complete/cancel signal or AsyncCallTask.is_finished Python event as exact native/coordinator drain. Do not use global pool emptiness as this actor retirement,drop saved returns after cancellation,or copy dirty shared APIs into this patch.",
+    "blocker": "At pinned HEAD,BackgroundExecutionScope/create_execution_scope do not exist;submit_observed and CoordinatedCallTask differ from working source. The clean helper therefore does not establish committed transitive closure. Resolve the exact shared-runtime producer checkpoint/ownership before depending on those API changes in a clean batch integration.",
+    "limits": "This finding adds a concrete execution-scope source dependency to the already incomplete source-composition boundary. It does not reopen the settled Pack-container finding,private completeness,native holds or authorize shared-runtime adoption."
+  },
+  "children": [
+    {
+      "id": "LRN-01G80A",
+      "phase": "blocked",
+      "outcome": "Establish exact producer ownership/source checkpoint for canonical execution-scope and coordinated-call APIs needed by the batch.",
+      "dependencies": [
+        "Shared BackgroundExecutionScope/create_execution_scope producer checkpoint",
+        "Matching coordinated-call adapter source"
+      ],
+      "acceptance": "Verified intended source ref contains the required canonical APIs and their direct contracts/checks;shared owner work preserved. No wholesale dirty-file adoption,duplicate worker framework,native trial or speculative fallback. Pure source closure is not packaged execution."
+    },
+    {
+      "id": "LRN-01G80B",
+      "phase": "Bounded source complete in authorized8d78eae1 checkpoint;retained source evidence verified without rerun;actual/native/package/novice incomplete",
+      "outcome": "Retain one original preview/apply return until exact scoped drain and guard every close/review/history/successor route.",
+      "owned": [
+        "qt_app/image_tag_batch_dialog.py",
+        "Exact Dataset/Ingest ImageTagBatchDialog constructor call hunks if needed",
+        "New focused synthetic batch task-custody tests",
+        "Affected docs/map/journey only"
+      ],
+      "acceptance": "Canonical scoped task/receipt only. Preserve service outputs,partial writes,original operation ID and progress/cancel semantics. Handle delayed result versus drain,cancel before/after return,late callbacks,admission/scope/presentation errors without automatic retry or lost result. Direct accept/reject/done/Close cannot retire active work. Synthetic in-memory service/manager only;actual batch writes/history/recovery/native remain unqualified."
+    },
+    {
+      "id": "LRN-01G80C",
+      "phase": "queued;connected UI integration depends on G80B",
+      "outcome": "Exact selected-image batch Help/F1/offline guidance and reading guards before related selection,apply/history admission and handoffs.",
+      "acceptance": "Compare existing guidance first;preserve stable primary Tag,explicit related keys,eligible/conflict/stale outcomes and original selected paths. Set review_requested or open saved history only after reading/current-context validation;never replay. Retain known saved effects on refusal. Bound guide/identity changes and actual UI/source criteria before coding;do not duplicate BUG-059 repair work."
+    }
+  ],
+  "checks": {
+    "executed": "Source/caller/AST and current committed Git-object comparison only. No application tests,captures,private completeness,actual task/service/data or native execution.",
+    "next_ready_work": "Review independent AddTagToCategory or next retained pure decision role against actual existing topic and owner scope;skip only true dependencies. Do not keep polling this source gap without a changed producer ref.",
+    "implementation_gate": "G80A source readiness precedes G80B. Preview exact owned checks;reuse matching prior evidence,run focused new synthetic task/reading/visible cases and applicable map/journey gates only."
+  },
+  "product_fit": "Keep batch confirmation understandable and retain original saved-effect evidence through asynchronous work,reading,cancel and history handoff,using the existing coordinator rather than competing execution ownership.",
+  "next": "Use original G80B/C actual row/delayed/result/recovery criteria without repeating resolved producer ownership checks.",
+  "current_source_handoff": {
+    "authorization": "User explicitly authorized remaining six source-only handoffs, 2026-11-02; do not ask again.",
+    "evidence": "docs/patches/LRN-01-source-handoffs-evidence.json",
+    "current_distinct_passing_cases": 504,
+    "prior_pins": "Historical source/evidence snapshots below retain their original identities; not repinned or rerun wholesale.",
+    "exclusions": "No actual catalog/private/default/image operation, native/probe/Root/Reader/reset, C3A/fixture work or publication.",
+    "remaining": "Use original G80B/C actual row/delayed/result/recovery criteria without repeating resolved producer ownership checks."
+  },
+  "source_reconciliation": {
+    "owner": "LRN-01G80B",
+    "receipt": "docs/patches/LRN-01G80B-source-closure.json",
+    "scope": "Exact committed batch and stock lifetime/scoped tests unchanged;canonical B dependency status corrected",
+    "remaining": "Actual image writes/history/recovery,representative visible row/delayed/result states,native/package/novice remain open. No new execution or package claim."
+  }
+}

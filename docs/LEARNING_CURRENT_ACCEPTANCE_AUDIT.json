@@ -1,0 +1,1402 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01H1",
+  "phase": "Evaluate done;parent H remains open",
+  "evaluated_head": "89616b0c26d2fab00116dc0300e72c5bc4f65f83",
+  "timestamp": "2026-10-29T23:14:41Z",
+  "routing": "one coordinator;read-only source/evidence review;no app execution/new tests needed",
+  "product_fit": "Expose remaining offline-learning coverage without treating source joins or saved receipts as universal/native readiness;reuse existing content,FTS,readers,pack and lifetime services.",
+  "content": {
+    "articles": 41,
+    "revision": "20",
+    "contexts": 34,
+    "kinds": [
+      "concept",
+      "decision-guide",
+      "glossary",
+      "troubleshooting",
+      "walkthrough",
+      "worked-example"
+    ],
+    "registry_joins": "all exact topics/context memberships and links present"
+  },
+  "baseline": {
+    "census_sha256": "4ee25be53682b21f31c913e429841b07ba7cf38937e54994ef456c4b01c3f40f",
+    "identities": 193,
+    "counts": {
+      "shared_ui_or_reading_infrastructure": 9,
+      "existing_exact_help_site": 23,
+      "legacy_no_current_static_caller": 1,
+      "frozen_source_ownership_hold": 1,
+      "contextual_review_required": 159
+    },
+    "partitions": {
+      "shared_ui_or_reading_infrastructure": [
+        "qt_app.components.ContextHelpDialog",
+        "qt_app.components.FooterProgressDialog",
+        "qt_app.dialog_lifetime.LearningOwnerDialog",
+        "qt_app.learning_help_search.LearningHelpSearchDialog",
+        "qt_app.learning_library_dialog.LearningLibraryDialog",
+        "qt_app.learning_library_dialog.LearningTopicReader",
+        "qt_app.modal_feedback.FeedbackEnabledDialog",
+        "qt_app.status_notifications.FooterMessageBox",
+        "qt_app.generation_setup_save.SetupSaveDialog"
+      ],
+      "existing_exact_help_site": {
+        "qt_app.ai_evaluation_dialog.AIBaselineEvaluationDialog": {
+          "contexts": [
+            "ai-baseline-review"
+          ],
+          "evidence_owner": "LRN-01G20A",
+          "source_review_receipt": "docs/patches/LRN-01G20A-source-review.json",
+          "latest_shared_file_pin_receipt": "docs/patches/LRN-01G20A-source-review.json",
+          "evidence_level": "bounded source component;native/package/human acceptance incomplete"
+        },
+        "qt_app.dependency_dialog.DependencyDialog": {
+          "contexts": [
+            "components"
+          ],
+          "evidence_owner": "LRN-01G15",
+          "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+        },
+        "qt_app.description_exclusions_dialog.DescriptionExclusionsDialog": {
+          "contexts": [
+            "description-ignores"
+          ],
+          "evidence_owner": "LRN-01G17",
+          "source_review_receipt": "docs/patches/LRN-01G17-source-review.json",
+          "latest_shared_file_pin_receipt": "docs/patches/LRN-01G17-source-review.json",
+          "evidence_level": "bounded source component;native/package/human acceptance incomplete"
+        },
+        "qt_app.generation_prompt_templates_dialog.GenerationPromptTemplatesDialog": {
+          "contexts": [
+            "prompt-presets"
+          ],
+          "evidence_owner": "LRN-01G15",
+          "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+        },
+        "qt_app.generation_regions_dialog.GenerationRegionsDialog": {
+          "contexts": [
+            "generation-regions"
+          ],
+          "evidence_owner": "LRN-01G15",
+          "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+        },
+        "qt_app.image_data_editor.ImageDataEditor": {
+          "contexts": [
+            "image-data"
+          ],
+          "evidence_owner": "LRN-01G15",
+          "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+        },
+        "qt_app.joy_quality_dialog.JoyCaptionQualityDialog": {
+          "contexts": [
+            "caption-quality-review"
+          ],
+          "evidence_owner": "LRN-01G21B",
+          "source_review_receipt": "docs/patches/LRN-01G21B-source-review.json",
+          "latest_shared_file_pin_receipt": "docs/patches/LRN-01G21B-source-review.json",
+          "evidence_level": "bounded source component;native/package/human acceptance incomplete"
+        },
+        "qt_app.library_move_dialog.LibraryMovePreviewDialog": {
+          "contexts": [
+            "library-move"
+          ],
+          "evidence_owner": "LRN-01G15",
+          "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+        },
+        "qt_app.library_profile_dialog.LibraryDestinationDialog": {
+          "contexts": [
+            "library-move"
+          ],
+          "evidence_owner": "LRN-01G19B1",
+          "source_review_receipt": "docs/patches/LRN-01G19B1-source-review.json",
+          "latest_shared_file_pin_receipt": "docs/patches/LRN-01G19B1-source-review.json",
+          "evidence_level": "bounded source component;native/package/human acceptance incomplete"
+        },
+        "qt_app.library_profile_dialog.LibraryProfileDialog": {
+          "contexts": [
+            "library-profile"
+          ],
+          "evidence_owner": "LRN-01G18A",
+          "source_review_receipt": "docs/patches/LRN-01G18A-source-review.json",
+          "latest_shared_file_pin_receipt": "docs/patches/LRN-01G19B1-source-review.json",
+          "evidence_level": "bounded source component;native/package/human acceptance incomplete"
+        },
+        "qt_app.library_profile_dialog.LibraryScopeDialog": {
+          "contexts": [
+            "library-scope"
+          ],
+          "evidence_owner": "LRN-01G19A",
+          "source_review_receipt": "docs/patches/LRN-01G19A-source-review.json",
+          "latest_shared_file_pin_receipt": "docs/patches/LRN-01G19B1-source-review.json",
+          "evidence_level": "bounded source component;native/package/human acceptance incomplete"
+        },
+        "qt_app.media_library_dialog.MediaLibraryDialog": {
+          "contexts": [
+            "review-media"
+          ],
+          "evidence_owner": "LRN-01G15",
+          "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+        },
+        "qt_app.model_workspace_dialog.ModelWorkspaceDialog": {
+          "contexts": [
+            "models"
+          ],
+          "evidence_owner": "LRN-01G15",
+          "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+        },
+        "qt_app.preferred_caption_preparation_dialog.PreferredCaptionPreparationDialog": {
+          "contexts": [
+            "preferred-descriptions"
+          ],
+          "evidence_owner": "LRN-01G15",
+          "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+        },
+        "qt_app.problems_dialog.ProblemsDialog": {
+          "contexts": [
+            "problems"
+          ],
+          "evidence_owner": "LRN-01G15",
+          "evidence_level": "existing_static_source_join;not requalified as a native workflow"
+        },
+        "qt_app.generation_manual_setup_dialog.ManualGenerationSetupDialog": {
+          "contexts": [
+            "generation-setup-authoring"
+          ],
+          "evidence_owner": "LRN-01G23A",
+          "level": "bounded source join;not native/package/universal acceptance"
+        },
+        "qt_app.generation_image_setup_dialog.ImageGenerationSetupDialog": {
+          "contexts": [
+            "generation-setup-from-image"
+          ],
+          "evidence_owner": "LRN-01G23B1",
+          "level": "bounded source join;not native/package/universal acceptance"
+        },
+        "qt_app.generation_character_setup_dialog.CharacterOutfitSetupDialog": {
+          "contexts": [
+            "generation-setup-from-owner"
+          ],
+          "evidence_owner": "LRN-01G23C1",
+          "level": "bounded source join;not native/package/universal acceptance"
+        },
+        "qt_app.swarm_setup_file_dialog.SwarmSetupFileDialog": {
+          "contexts": [
+            "generate"
+          ],
+          "evidence_owner": "LRN-01G23D1",
+          "level": "bounded source join;not native/package/universal acceptance"
+        },
+        "qt_app.automation_page.RuleEditorDialog": {
+          "contexts": [
+            "automation-rule-authoring"
+          ],
+          "evidence_owner": "LRN-01G24A",
+          "level": "bounded source join;not native/package/universal acceptance"
+        },
+        "qt_app.automation_page.ReusableValueEditorDialog": {
+          "contexts": [
+            "automation-legacy-values"
+          ],
+          "evidence_owner": "LRN-01G24B1",
+          "level": "bounded source join;not native/package/universal acceptance"
+        },
+        "qt_app.automation_page.RuleIntentMigrationDialog": {
+          "contexts": [
+            "automation-rule-intent"
+          ],
+          "evidence_owner": "LRN-01G24C1",
+          "level": "bounded source join;not native/package/universal acceptance"
+        },
+        "qt_app.automation_page.ProjectionRuleRepairDialog": {
+          "contexts": [
+            "automation-projection-repair"
+          ],
+          "evidence_owner": "LRN-01G24D1",
+          "level": "bounded source join;not native/package/universal acceptance"
+        }
+      },
+      "legacy_no_current_static_caller": {
+        "qt_app.library_profile_dialog.LibraryOpenDialog": {
+          "owner": "LRN-01G19",
+          "evidence": "docs/LEARNING_LIBRARY_CHOOSER_TRIAGE.md",
+          "limit": "Retained prior static caller disposition;no new global caller scan or deletion authority."
+        }
+      },
+      "frozen_source_ownership_hold": {
+        "qt_app.organizer_prompt_dialog.OrganizerPromptDialog": {
+          "owner": "LRN-01G16",
+          "limit": "Unresolved current roadmap source hold;no new inspection/adoption/native execution."
+        }
+      },
+      "contextual_review_required": [
+        "qt_app.ai_run_dialog.RunAIDialog",
+        "qt_app.bug_report_dialog.BugReportDialog",
+        "qt_app.bug_report_dialog.BugReportPrivacyDialog",
+        "qt_app.bug_report_dialog.FeedbackArchiveDialog",
+        "qt_app.capability_manager_dialog.CapabilityManagerDialog",
+        "qt_app.category_base_discovery_dialog.CategoryBaseDiscoveryDialog",
+        "qt_app.category_workspace.CategoryBroaderTagResetDialog",
+        "qt_app.category_workspace.CategoryCreationDialog",
+        "qt_app.category_workspace.CategoryDetailsDialog",
+        "qt_app.category_workspace.TagIdentityMergeDialog",
+        "qt_app.character_record_editor.CharacterRecordEditorDialog",
+        "qt_app.character_record_editor.CharacterSourcePickerDialog",
+        "qt_app.character_reference_dialog.CharacterReferenceDialog",
+        "qt_app.character_tag_bridge_dialog.CharacterTagBridgeDialog",
+        "qt_app.command_bar.CommandSearchDialog",
+        "qt_app.completed_pack_restore_dialog.CompletedPackRestoreDialog",
+        "qt_app.concept_group_dialog.ConceptGroupDialog",
+        "qt_app.conflict_review_dialog.ConflictReviewDialog",
+        "qt_app.conflict_rule_workspace.ConflictRuleWorkspaceDialog",
+        "qt_app.dataset_page._ExceptionDialog",
+        "qt_app.dataset_page._ImageTagMaintenanceDialog",
+        "qt_app.dataset_page._ProjectionBatchDialog",
+        "qt_app.dataset_page._TrainingTXTExportDialog",
+        "qt_app.default_overrides_dialog.DefaultOverridesDialog",
+        "qt_app.dependency_dialog.WdSetupSelectionDialog",
+        "qt_app.downstream_review_dialog.DownstreamReviewDialog",
+        "qt_app.duplicate_finder_dialog.DistinctHistoryDialog",
+        "qt_app.duplicate_finder_dialog.DuplicateFinderDialog",
+        "qt_app.duplicate_preflight_dialog.DuplicatePreflightDialog",
+        "qt_app.export_profile_dialog.ExportProfileManagerDialog",
+        "qt_app.external_evidence_import_dialog.ExternalEvidenceImportDialog",
+        "qt_app.folder_locations.FolderLocationsDialog",
+        "qt_app.generation_character_setup_dialog.SuggestionSourcePreviewDialog",
+        "qt_app.generation_dialog.GenerationDialog",
+        "qt_app.generation_experiment_dialog.GenerationExperimentDialog",
+        "qt_app.generation_finishing_dialog.GenerationFinishingDialog",
+        "qt_app.generation_image_setup_dialog._SavedTextPartDialog",
+        "qt_app.generation_mask_dialog.GenerationMaskDialog",
+        "qt_app.generation_recipe_dialog.GenerationRecipeDialog",
+        "qt_app.generation_saved_work_dialog.SavedGenerationWorkDialog",
+        "qt_app.generation_saved_work_dialog.SetupExportReviewDialog",
+        "qt_app.generation_setup_source_dialog.GenerationSetupSourceDialog",
+        "qt_app.guided_review_dialog.GuidedTagReviewDialog",
+        "qt_app.history_versions_dialog.HistoryVersionsDialog",
+        "qt_app.history_workspace_dialog.HistoryWorkspaceDialog",
+        "qt_app.image_change_goal_dialog.ImageChangeGoalDialog",
+        "qt_app.image_data_editor.CharacterOwnershipDialog",
+        "qt_app.image_data_editor.ImageContextAssignmentDialog",
+        "qt_app.image_data_editor.ImageRecordRecoveryDialog",
+        "qt_app.image_format_details.ImageFormatDetailsDialog",
+        "qt_app.image_tag_batch_dialog.ImageTagBatchDialog",
+        "qt_app.image_tag_removal_dialog.ImageTagRemovalDialog",
+        "qt_app.ingest_add_batch_dialog.SavedAddBatchDialog",
+        "qt_app.ingest_import_dialog.IngestImportPreviewDialog",
+        "qt_app.ingest_page._AddRecoveryReviewDialog",
+        "qt_app.knowledge_maintenance.KnowledgeSafeFixReviewDialog",
+        "qt_app.knowledge_pack_dialog.KnowledgePackExportDialog",
+        "qt_app.knowledge_pack_dialog.KnowledgePackImportDialog",
+        "qt_app.knowledge_page.AddTagToCategoryDialog",
+        "qt_app.knowledge_page.ModifierCompatibilityBatchPreviewDialog",
+        "qt_app.knowledge_page.ModifierCompatibilityDialog",
+        "qt_app.knowledge_page.ModifierValueScopeDialog",
+        "qt_app.knowledge_page.TagCategoryChangeDialog",
+        "qt_app.knowledge_page._TagDetailsDialog",
+        "qt_app.knowledge_promotion_dialog.KnowledgePromotionDialog",
+        "qt_app.main_window.ReleaseNotesDialog",
+        "qt_app.metadata_backup_dialog.MetadataBackupPlanDialog",
+        "qt_app.metadata_backup_dialog.MetadataBackupProtectionDialog",
+        "qt_app.metadata_backup_dialog.MetadataBackupResultDialog",
+        "qt_app.model_artwork_dialog.ModelArtworkDialog",
+        "qt_app.model_cache_dialog.ModelCacheDialog",
+        "qt_app.model_companion_readiness_dialog.ModelCompanionReadinessDialog",
+        "qt_app.model_import_plan_dialog.ModelImportPlanDialog",
+        "qt_app.model_import_plan_dialog.SavedModelImportPicker",
+        "qt_app.model_import_plan_dialog.SplitModelImportChoiceDialog",
+        "qt_app.model_relocation_dialog.ModelRelocationDialog",
+        "qt_app.model_resource_dialog.ModelResourceDialog",
+        "qt_app.model_selector_dialog.ModelSelectorDialog",
+        "qt_app.model_usage_dialog.ModelUsageDialog",
+        "qt_app.model_workflow_guidance_dialog.ModelWorkflowGuidanceDialog",
+        "qt_app.model_workspace_dialog.ExactModelCopyDialog",
+        "qt_app.model_workspace_dialog.KnownModelFoldersDialog",
+        "qt_app.model_workspace_dialog.SelectedModelFilesDialog",
+        "qt_app.onboarding_dialog.FirstRunSetupProgressDialog",
+        "qt_app.onboarding_dialog.OnboardingDialog",
+        "qt_app.preparation_impact_dialog.PreparationImpactDialog",
+        "qt_app.preparation_result_dialog.PreparationResultDialog",
+        "qt_app.recycle_bin_dialog.RecycleBinDialog",
+        "qt_app.relationship_workbench.RelationshipBatchPreviewDialog",
+        "qt_app.relationship_workbench.RelationshipWorkspaceDialog",
+        "qt_app.relationship_workspace.AllowedDetailsPolicyAuditDialog",
+        "qt_app.relationship_workspace.ModifierRoleDecisionDialog",
+        "qt_app.relationship_workspace.RelationshipMigrationReportDialog",
+        "qt_app.relationship_workspace.RelationshipWorkspaceDialog",
+        "qt_app.resolution_dialog.ResolutionDialog",
+        "qt_app.resolution_models_dialog.UpscalerModelsDialog",
+        "qt_app.reusable_value_migration_dialog.ReusableValueAuthorityDecisionDialog",
+        "qt_app.reusable_value_migration_dialog.ReusableValueMigrationPreviewDialog",
+        "qt_app.reusable_value_migration_dialog.ReusableValueSemanticReviewDialog",
+        "qt_app.rule_tag_editor.RuleTagPickerDialog",
+        "qt_app.source_correction_dialog.SourceCorrectionPlanDialog",
+        "qt_app.source_correction_dialog.SourceCorrectionProtectionDialog",
+        "qt_app.source_correction_dialog.SourceCorrectionResultDialog",
+        "qt_app.startup_recovery.StartupRecoveryDialog",
+        "qt_app.swarm_companion_package_dialog.SwarmCompanionPackageDialog",
+        "qt_app.swarm_configuration_backup_dialog.SwarmConfigurationBackupDialog",
+        "qt_app.swarm_model_import_dialog.SwarmModelImportDialog",
+        "qt_app.swarm_model_paths_dialog.SwarmModelPathsDialog",
+        "qt_app.swarm_onboarding_dialog.SwarmOnboardingDialog",
+        "qt_app.swarm_preset_import_dialog.SwarmPresetImportDialog",
+        "qt_app.tag_alias_preflight_dialog.TagAliasPreflightDialog",
+        "qt_app.tag_appearance_editor.TagColorWorkspaceDialog",
+        "qt_app.tag_broader_discovery_dialog.TagBroaderDiscoveryDialog",
+        "qt_app.tag_details_host._SelectedCharacterDialog",
+        "qt_app.tag_identity_review.RemovedVocabularyDialog",
+        "qt_app.tag_identity_review.RetiredImageTagDialog",
+        "qt_app.tag_relationship_editor.TagReferencePickerDialog",
+        "qt_app.tag_template_builder_dialog.ForbiddenCombinationDialog",
+        "qt_app.tag_template_builder_dialog.TagTemplateBuilderDialog",
+        "qt_app.tag_template_discovery_dialog.TagTemplateDiscoveryDialog",
+        "qt_app.tag_template_expansion_dialog.TagTemplateExpansionDialog",
+        "qt_app.tag_template_organization_dialog.TagTemplateOrganizationDialog",
+        "qt_app.tag_template_policy_dialog.TagTemplatePolicyDialog",
+        "qt_app.training_adapter_preview_dialog.TrainingAdapterPreviewDialog",
+        "qt_app.training_anima_dialog.AnimaTrainingDialog",
+        "qt_app.training_candidate_plan_dialog.TrainingCandidateGoalDialog",
+        "qt_app.training_candidate_plan_dialog.TrainingCandidateOverrideDialog",
+        "qt_app.training_candidate_plan_dialog.TrainingCandidatePlanDialog",
+        "qt_app.training_candidate_plan_dialog.TrainingConfigurationDialog",
+        "qt_app.training_candidate_plan_dialog.TrainingPermissionDispositionDialog",
+        "qt_app.training_candidate_plan_dialog.TrainingPlanDraftPickerDialog",
+        "qt_app.training_candidate_plan_dialog.TrainingPresetPreviewDialog",
+        "qt_app.training_candidate_plan_dialog.TrainingRecommendationRestoreDialog",
+        "qt_app.training_checkpoint_export_dialog.TrainingCheckpointExportDialog",
+        "qt_app.training_evaluation_dialog.TrainingEvaluationDialog",
+        "qt_app.training_execution_setup_dialog.TrainingExecutionSetupDialog",
+        "qt_app.training_experiments_dialog.TrainingExperimentsDialog",
+        "qt_app.training_history_dialog.TrainingHistoryDialog",
+        "qt_app.training_package_dialog.TrainingPackageComparisonDialog",
+        "qt_app.training_package_dialog.TrainingPackageDestinationDialog",
+        "qt_app.training_package_dialog.TrainingPackagePlanDialog",
+        "qt_app.training_package_dialog.TrainingPackageResultDialog",
+        "qt_app.training_page.TrainingRecoveryFinderDialog",
+        "qt_app.training_restore_dialog.TrainingRestoreDialog",
+        "qt_app.training_run_dialog.TrainingRunDialog",
+        "qt_app.training_setup_dialog.TrainingSetupDialog",
+        "qt_app.training_setup_resources_dialog.TrainingSetupResourcesDialog",
+        "qt_app.training_txt_export_dialog.TrainingTXTExportDestinationDialog",
+        "qt_app.training_txt_export_dialog.TrainingTXTExportPlanDialog",
+        "qt_app.training_validation_dialog.TrainingValidationDialog",
+        "qt_app.training_workflow_controller._RegistrationReview",
+        "qt_app.update_dialog.UpdateAvailableDialog",
+        "qt_app.video_dependency_pack_dialog.VideoDependencyPackDialog",
+        "qt_app.video_finishing_dialog.VideoFinishingDialog",
+        "qt_app.video_generation_dialog.VideoGenerationDialog",
+        "qt_app.video_ingest_dialog.VideoIngestDialog",
+        "qt_app.video_preview_dialog.VideoPreviewDialog",
+        "qt_app.video_runtime_preparation_dialog.VideoRuntimePreparationDialog",
+        "qt_app.vocabulary_dialog.NewVocabularyDialog"
+      ]
+    },
+    "limits": "Frozen G15 identities only;no fresh global census;159 candidates are not159 confirmed missing articles."
+  },
+  "known_class_joins": [
+    {
+      "identity": "qt_app.ai_evaluation_dialog.AIBaselineEvaluationDialog",
+      "expected_contexts": [
+        "ai-baseline-review"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.dependency_dialog.DependencyDialog",
+      "expected_contexts": [
+        "components"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.description_exclusions_dialog.DescriptionExclusionsDialog",
+      "expected_contexts": [
+        "description-ignores"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.generation_prompt_templates_dialog.GenerationPromptTemplatesDialog",
+      "expected_contexts": [
+        "prompt-presets"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.generation_regions_dialog.GenerationRegionsDialog",
+      "expected_contexts": [
+        "generation-regions"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.image_data_editor.ImageDataEditor",
+      "expected_contexts": [
+        "image-data"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.joy_quality_dialog.JoyCaptionQualityDialog",
+      "expected_contexts": [
+        "caption-quality-review"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.library_move_dialog.LibraryMovePreviewDialog",
+      "expected_contexts": [
+        "library-move"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.library_profile_dialog.LibraryDestinationDialog",
+      "expected_contexts": [
+        "library-move"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.library_profile_dialog.LibraryProfileDialog",
+      "expected_contexts": [
+        "library-profile"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.library_profile_dialog.LibraryScopeDialog",
+      "expected_contexts": [
+        "library-scope"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.media_library_dialog.MediaLibraryDialog",
+      "expected_contexts": [
+        "review-media"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.model_workspace_dialog.ModelWorkspaceDialog",
+      "expected_contexts": [
+        "models"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.preferred_caption_preparation_dialog.PreferredCaptionPreparationDialog",
+      "expected_contexts": [
+        "preferred-descriptions"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.problems_dialog.ProblemsDialog",
+      "expected_contexts": [
+        "problems"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.generation_manual_setup_dialog.ManualGenerationSetupDialog",
+      "expected_contexts": [
+        "generation-setup-authoring"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.generation_image_setup_dialog.ImageGenerationSetupDialog",
+      "expected_contexts": [
+        "generation-setup-from-image"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.generation_character_setup_dialog.CharacterOutfitSetupDialog",
+      "expected_contexts": [
+        "generation-setup-from-owner"
+      ],
+      "constructor_site_count": 0,
+      "inherited_explicit_opt_in": true,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.swarm_setup_file_dialog.SwarmSetupFileDialog",
+      "expected_contexts": [
+        "generate"
+      ],
+      "constructor_site_count": 0,
+      "inherited_explicit_opt_in": true,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.automation_page.RuleEditorDialog",
+      "expected_contexts": [
+        "automation-rule-authoring"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.automation_page.ReusableValueEditorDialog",
+      "expected_contexts": [
+        "automation-legacy-values"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.automation_page.RuleIntentMigrationDialog",
+      "expected_contexts": [
+        "automation-rule-intent"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    },
+    {
+      "identity": "qt_app.automation_page.ProjectionRuleRepairDialog",
+      "expected_contexts": [
+        "automation-projection-repair"
+      ],
+      "constructor_site_count": 1,
+      "inherited_explicit_opt_in": false,
+      "level": "AST declaration/site or explicit inherited opt-in only;dynamic caller and visible evidence not inferred"
+    }
+  ],
+  "matrix": [
+    {
+      "criterion": "All named instructional subjects and six kinds;useful explanations/walkthroughs/examples/troubleshooting",
+      "evidence": "41 versioned source articles;current metadata/link joins plus D1 editorial/corpus checks;original subject set retained",
+      "status": "source-qualified;independent comprehension unqualified"
+    },
+    {
+      "criterion": "Versions,source,license,author/reviewer,as-of and visible conflicting/outdated guidance",
+      "evidence": "Source article metadata and historical F/G version/conflict tests;receipt freshness below",
+      "status": "bounded source evidence;current full visible/package acceptance incomplete"
+    },
+    {
+      "criterion": "Offline startup/search/navigation with deterministic full text,filters,cross-links",
+      "evidence": "Canonical FTS5/index and Library source cases;current D1 parser and six Windows Qt routes",
+      "status": "source/component;actual Root/package startup not executed"
+    },
+    {
+      "criterion": "Persistent bookmarks/history/private notes and scope separation",
+      "evidence": "D1 six-module run includes current library cases;notes/failed-save/Return guards additionally witnessed",
+      "status": "source-tested;native user state not inspected"
+    },
+    {
+      "criterion": "Verified pack preview/import/export/offline transfer,duplicate/stale/hostile/interrupted cases,scoped recovery",
+      "evidence": "Current library tests in D1 affected run plus historical F snapshot;no real network acquisition",
+      "status": "source-tested;shared primitive uncommitted;clean artifact closure open"
+    },
+    {
+      "criterion": "Exact contextual F1/Help from pages,statuses,warnings,settings and advanced terms",
+      "evidence": "34 registry contexts,41 articles,23 known class/site joins;193 baseline partitions retain159 unreviewed roles",
+      "status": "incomplete;static metadata is not universal visible coverage"
+    },
+    {
+      "criterion": "No-network behavior,blocked content resources and damaged-index rebuild",
+      "evidence": "Historical exact unchanged index-source/test pins and synthetic socket/refusal cases;current parser socket guard",
+      "status": "bounded source evidence;not whole packaged offline proof"
+    },
+    {
+      "criterion": "Tens-of-thousands topic performance and bounded visible widgets",
+      "evidence": "Current D1 library test includes40000/40001 core limit;historical UI40000 witness needs current-input applicability review",
+      "status": "core synthetic evidence;current whole UI/native/hardware qualification incomplete"
+    },
+    {
+      "criterion": "Accessible keyboard reading,fonts,scales,novice clarity",
+      "evidence": "D1 F1,Space/arrows,Ctrl+F/Return and light/dark1080p captures;historical shared font-stress evidence",
+      "status": "partial;full accessibility/font/independent human evidence missing"
+    },
+    {
+      "criterion": "Saved completion,parent/global Close,cancel/drain/failure/retry",
+      "evidence": "D1 actual lightweight parent save plus note/search preflight;prior G2/G5/G6/G12/D0C scoped witnesses",
+      "status": "source components;Root/shared-shell/package/forced destruction unqualified"
+    },
+    {
+      "criterion": "Exact source export,package,guarded deployment,recovery and applicable CI",
+      "evidence": "HEAD allowlist excludes required shared Pack primitive;primitive absent from HEAD;stock private-completeness gate not authorized here",
+      "status": "blocked for this boundary;no export/deploy/push/CI attempted"
+    },
+    {
+      "criterion": "Preserve full scope,authority and grounded optional semantics",
+      "evidence": "No semantic QA layer required or claimed;Image/System Knowledge and runtime authority remain separate;G16/C3A holds retained",
+      "status": "invariant preserved;full parent not complete"
+    }
+  ],
+  "receipt_freshness": {
+    "docs/patches/LRN-01F-source-review.json": {
+      "receipt_sha256": "ae790efd3a6fabf205fe253cb8699d0eb33c43515591c867e147095c555f901f",
+      "relevant_source_freshness": {
+        "core/learning_library.py": {
+          "recorded": "3b29c8443a225dbd832e8319ec3fc3a3cd6824df48ffbddf1ea4e5d5c94578f0",
+          "current": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+          "matches": false
+        },
+        "core/learning_topic_search.py": {
+          "recorded": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+          "current": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+          "matches": true
+        },
+        "core/learning_help_catalog.py": {
+          "recorded": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+          "current": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+          "matches": true
+        },
+        "resources/learning/bundled_topics.json": {
+          "recorded": "a546f76fc69b47f606efca68417e97e4844cc71e7b222ef549235ddfc446edf0",
+          "current": "80b9cd8c62bd3a48e08399075cd48001395832f3f395ff5c61f0e12dcf0e2ab1",
+          "matches": false
+        },
+        "tests/test_learning_library.py": {
+          "recorded": "1147ac3b5d8575726ae179be32a6eb53310b51d5cd5e4b85738b4e70c29faa65",
+          "current": "39924ed786202407fd674ae330d1571d12f4baa54d55a586b4bb3c031dbc655d",
+          "matches": false
+        },
+        "tests/test_learning_bundled_topics.py": {
+          "recorded": "f014f6c9164e027dbac97ef98c8e176820653cc73777b7108706df375ad742da",
+          "current": "bf7293f13ff49199ec1270c72400355c508f4e1cfc893d997e6889d1a5f50f70",
+          "matches": false
+        },
+        "tests/test_learning_topic_search.py": {
+          "recorded": "a55a3b33ecc4a6cff21df2947b9f9e189dc5e200772112be95cfeba7818b3f0d",
+          "current": "a55a3b33ecc4a6cff21df2947b9f9e189dc5e200772112be95cfeba7818b3f0d",
+          "matches": true
+        },
+        "tests/test_learning_help_catalog.py": {
+          "recorded": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+          "current": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+          "matches": true
+        }
+      },
+      "status": null,
+      "limit": "Changed pins are historical evidence,not current whole-receipt acceptance. Unchanged pins do not establish transitive closure."
+    },
+    "docs/patches/LRN-01G-source-review.json": {
+      "receipt_sha256": "1fc3fc679d5bec00babd4f9a8e40a724bf171808bf4ef815982f4cb8033c14d4",
+      "relevant_source_freshness": {
+        "core/learning_library.py": {
+          "recorded": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+          "current": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+          "matches": true
+        },
+        "core/learning_topic_search.py": {
+          "recorded": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+          "current": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+          "matches": true
+        },
+        "core/learning_help_catalog.py": {
+          "recorded": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+          "current": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+          "matches": true
+        },
+        "qt_app/learning_library_dialog.py": {
+          "recorded": "c6c709c3993b526bf9e1a194977a0ed64a9bb86667cabe64cb22aa01ef47a9e1",
+          "current": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+          "matches": false
+        },
+        "qt_app/learning_help_search.py": {
+          "recorded": "180a5670178ce5741620833fce2ba28103efa2612f72b5d7d84cac063236d382",
+          "current": "60ef08a5cc5721edce5400642373b09543179bcae8ed6e4b220dfb89c65a358f",
+          "matches": false
+        },
+        "qt_app/components.py": {
+          "recorded": "34217d0f23f0dde91d3b1c810340da7082e458e7a55f1108116cbe8a815e4f81",
+          "current": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+          "matches": false
+        },
+        "resources/learning/bundled_topics.json": {
+          "recorded": "770b3e3a833a159950161bd5a124bb970b530f7c877bdf50c4d19554edbe216f",
+          "current": "80b9cd8c62bd3a48e08399075cd48001395832f3f395ff5c61f0e12dcf0e2ab1",
+          "matches": false
+        },
+        "tests/test_learning_bundled_topics.py": {
+          "recorded": "1f1a84ed4097c010480da62942f745929f3c97301a65f450d649795191110656",
+          "current": "bf7293f13ff49199ec1270c72400355c508f4e1cfc893d997e6889d1a5f50f70",
+          "matches": false
+        },
+        "tests/test_learning_help_catalog.py": {
+          "recorded": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+          "current": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+          "matches": true
+        },
+        "tests/test_learning_help_progress_ui.py": {
+          "recorded": "c5c629bedfe1094964906bc2082721abadccfec6b446057e9eb85c3c1ec09d78",
+          "current": "c5c629bedfe1094964906bc2082721abadccfec6b446057e9eb85c3c1ec09d78",
+          "matches": true
+        },
+        "tests/test_learning_help_provenance_ui.py": {
+          "recorded": "b8d85a8be89f4b7ea5e71827ace3117f03587d96f3faad396269ecbf0e8c307b",
+          "current": "b8d85a8be89f4b7ea5e71827ace3117f03587d96f3faad396269ecbf0e8c307b",
+          "matches": true
+        },
+        "tests/test_learning_help_search_ui.py": {
+          "recorded": "5b3748d6cf72bc229797da60628f5e547e547b1e0cd90232867110bfba2249ae",
+          "current": "5b3748d6cf72bc229797da60628f5e547e547b1e0cd90232867110bfba2249ae",
+          "matches": true
+        },
+        "tests/test_learning_library.py": {
+          "recorded": "81787a7f1186c62a09fc7e2dc7ce880cdec927a9bfb9aa4cd197404063536a27",
+          "current": "39924ed786202407fd674ae330d1571d12f4baa54d55a586b4bb3c031dbc655d",
+          "matches": false
+        },
+        "tests/test_learning_library_dialog_ui.py": {
+          "recorded": "6f537ce87a6fda95d5ba5a8eb2ed4e2155b2888a64e90e5d82114855199ccfef",
+          "current": "6f537ce87a6fda95d5ba5a8eb2ed4e2155b2888a64e90e5d82114855199ccfef",
+          "matches": true
+        },
+        "tests/test_learning_library_entry_ui.py": {
+          "recorded": "999fcc695877b4f4fb53d6d4d072480802b821c7a1adaf1d5cd899f40eeb9af1",
+          "current": "999fcc695877b4f4fb53d6d4d072480802b821c7a1adaf1d5cd899f40eeb9af1",
+          "matches": true
+        },
+        "tests/test_learning_topic_search.py": {
+          "recorded": "a55a3b33ecc4a6cff21df2947b9f9e189dc5e200772112be95cfeba7818b3f0d",
+          "current": "a55a3b33ecc4a6cff21df2947b9f9e189dc5e200772112be95cfeba7818b3f0d",
+          "matches": true
+        }
+      },
+      "status": "partial",
+      "limit": "Changed pins are historical evidence,not current whole-receipt acceptance. Unchanged pins do not establish transitive closure."
+    },
+    "docs/patches/LRN-01G24D1-source-review.json": {
+      "receipt_sha256": "6e41e426c63de191569482759e92ba52bd6962fe5685f2458733fd05b28747d3",
+      "relevant_source_freshness": {
+        "qt_app/learning_help_search.py": {
+          "recorded": "60ef08a5cc5721edce5400642373b09543179bcae8ed6e4b220dfb89c65a358f",
+          "current": "60ef08a5cc5721edce5400642373b09543179bcae8ed6e4b220dfb89c65a358f",
+          "matches": true
+        },
+        "resources/learning/bundled_topics.json": {
+          "recorded": "80b9cd8c62bd3a48e08399075cd48001395832f3f395ff5c61f0e12dcf0e2ab1",
+          "current": "80b9cd8c62bd3a48e08399075cd48001395832f3f395ff5c61f0e12dcf0e2ab1",
+          "matches": true
+        },
+        "tests/test_learning_library.py": {
+          "recorded": "39924ed786202407fd674ae330d1571d12f4baa54d55a586b4bb3c031dbc655d",
+          "current": "39924ed786202407fd674ae330d1571d12f4baa54d55a586b4bb3c031dbc655d",
+          "matches": true
+        },
+        "tests/test_learning_projection_repair_ui.py": {
+          "recorded": "885d5fc17119dc44ff1fdbde4527b7c839213b436520f58d1d165d00c7da999c",
+          "current": "885d5fc17119dc44ff1fdbde4527b7c839213b436520f58d1d165d00c7da999c",
+          "matches": true
+        },
+        "core/learning_library.py": {
+          "recorded": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+          "current": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+          "matches": true
+        },
+        "qt_app/learning_library_dialog.py": {
+          "recorded": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+          "current": "2d1b8e59ac73d60aead3710dc3deb4b042b5e70c5f9c9586750e4264331b765d",
+          "matches": true
+        },
+        "qt_app/components.py": {
+          "recorded": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+          "current": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+          "matches": true
+        },
+        "tests/test_learning_focused_help_ui.py": {
+          "recorded": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+          "current": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+          "matches": true
+        },
+        "tests/test_learning_rule_intent_ui.py": {
+          "recorded": "3f896a4a680d9e1142adb3f4aef41e1728000c32bc37a2dc2ee3af05a0aa2c6d",
+          "current": "3f896a4a680d9e1142adb3f4aef41e1728000c32bc37a2dc2ee3af05a0aa2c6d",
+          "matches": true
+        }
+      },
+      "status": "partial",
+      "limit": "Changed pins are historical evidence,not current whole-receipt acceptance. Unchanged pins do not establish transitive closure."
+    }
+  },
+  "retained_results": {
+    ".tmp/lrn-full/checks/service-checkpoint.xml": {
+      "sha256": "e258a200af3eae94e27d1fa42ede21f49a16d1a2556a1f37a874b7e5806ba79e",
+      "counts": {
+        "passed": 54,
+        "skipped": 0,
+        "failed": 0
+      },
+      "tests": {
+        "passed": [
+          "tests.test_learning_library::test_offline_envelope_roundtrip_preserves_raw_future_fields_and_provenance",
+          "tests.test_learning_library::test_invalid_envelopes_refused[change0]",
+          "tests.test_learning_library::test_invalid_envelopes_refused[change1]",
+          "tests.test_learning_library::test_invalid_envelopes_refused[change2]",
+          "tests.test_learning_library::test_invalid_envelopes_refused[change3]",
+          "tests.test_learning_library::test_invalid_envelopes_refused[change4]",
+          "tests.test_learning_library::test_hostile_json_refused_before_topic_use[{\"schema_version\":1,\"schema_version\":1}]",
+          "tests.test_learning_library::test_hostile_json_refused_before_topic_use[{\"value\":NaN}]",
+          "tests.test_learning_library::test_hostile_json_refused_before_topic_use[\\xff]",
+          "tests.test_learning_library::test_hostile_json_refused_before_topic_use[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+          "tests.test_learning_library::test_pack_refuses_tamper_aliases_links_duplicates_and_unknown_members",
+          "tests.test_learning_library::test_damaged_deflate_stream_is_an_ordinary_pack_refusal",
+          "tests.test_learning_library::test_import_update_export_and_scoped_recovery_preserve_later_user_state",
+          "tests.test_learning_library::test_protected_shipped_topics_and_same_revision_conflict_are_refused",
+          "tests.test_learning_library::test_stale_preview_and_forged_digest_do_not_change_authority",
+          "tests.test_learning_library::test_cross_cohort_identity_collision_is_checked_again_on_rollback",
+          "tests.test_learning_library::test_combined_index_count_and_storage_bounds_are_atomic",
+          "tests.test_learning_library::test_sql_failure_rolls_back_pack_content_and_activation_without_touching_notes",
+          "tests.test_learning_library::test_stored_content_tamper_is_retained_and_refused_not_silently_rebuilt",
+          "tests.test_learning_library::test_history_is_bounded_and_notes_are_literal",
+          "tests.test_learning_library::test_selected_export_is_atomic_guarded_and_retains_exact_recovery",
+          "tests.test_learning_library::test_export_replace_failure_keeps_old_file_and_unique_backup",
+          "tests.test_learning_library::test_shipped_asset_loads_through_canonical_parser_without_a_user_profile",
+          "tests.test_learning_library::test_stale_note_draft_is_refused_without_losing_either_text",
+          "tests.test_learning_library::test_complete_library_admits_40000_and_retains_authority_after_40001_refusal",
+          "tests.test_learning_bundled_topics::test_shipped_cohort_covers_subjects_kinds_and_observed_help_contexts",
+          "tests.test_learning_bundled_topics::test_authorship_license_review_and_execution_limits_are_honest",
+          "tests.test_learning_bundled_topics::test_every_source_reference_resolves_to_an_explicit_repository_section",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[EXIF-learning:metadata]",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[data leakage-learning:datasets]",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[caption example-learning:plain-language-descriptions]",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[prompt versus caption-learning:prompts-vs-captions]",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[VRAM-learning:performance]",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[deprecated-learning:support-levels]",
+          "tests.test_learning_topic_search::test_offline_search_returns_exact_topic_evidence_and_synonyms",
+          "tests.test_learning_topic_search::test_deterministic_ties_do_not_depend_on_topic_input_order",
+          "tests.test_learning_topic_search::test_kind_and_tag_filter_before_limit_with_unicode",
+          "tests.test_learning_topic_search::test_versions_and_age_are_visible_without_merging_or_runtime_qualification",
+          "tests.test_learning_topic_search::test_query_operators_are_literal_and_do_not_execute_sql_or_fts_commands",
+          "tests.test_learning_topic_search::test_invalid_rebuild_retains_prior_search_and_does_not_mutate_input[bad0]",
+          "tests.test_learning_topic_search::test_invalid_rebuild_retains_prior_search_and_does_not_mutate_input[bad1]",
+          "tests.test_learning_topic_search::test_invalid_rebuild_retains_prior_search_and_does_not_mutate_input[bad2]",
+          "tests.test_learning_topic_search::test_invalid_rebuild_retains_prior_search_and_does_not_mutate_input[bad3]",
+          "tests.test_learning_topic_search::test_invalid_rebuild_retains_prior_search_and_does_not_mutate_input[bad4]",
+          "tests.test_learning_topic_search::test_invalid_rebuild_retains_prior_search_and_does_not_mutate_input[bad5]",
+          "tests.test_learning_topic_search::test_duplicate_identity_and_cancelled_rebuild_preserve_original",
+          "tests.test_learning_topic_search::test_damaged_disposable_index_rebuilds_from_supplied_topics",
+          "tests.test_learning_topic_search::test_count_and_all_content_byte_limits_preserve_the_prior_index",
+          "tests.test_learning_topic_search::test_search_constraints[kwargs0]",
+          "tests.test_learning_topic_search::test_search_constraints[kwargs1]",
+          "tests.test_learning_topic_search::test_search_constraints[kwargs2]",
+          "tests.test_learning_topic_search::test_search_constraints[kwargs3]",
+          "tests.test_learning_topic_search::test_search_constraints[kwargs4]",
+          "tests.test_learning_topic_search::test_ten_thousand_topics_remain_deterministic_and_bounded"
+        ],
+        "skipped": [],
+        "failed": []
+      }
+    },
+    ".tmp/lrn-full/repair-g24d1/focused-1.xml": {
+      "sha256": "a31639a236c00a9ffdc28e5991f57c767286d7b4cb467a446c55aa32a40770eb",
+      "counts": {
+        "passed": 204,
+        "skipped": 1,
+        "failed": 0
+      },
+      "tests": {
+        "passed": [
+          "tests.test_learning_projection_repair_ui::test_exact_repair_context_preserves_previous_cohort",
+          "tests.test_learning_projection_repair_ui::test_help_find_return_preserves_checks_proof_and_stores[dark]",
+          "tests.test_learning_projection_repair_ui::test_help_find_return_preserves_checks_proof_and_stores[light]",
+          "tests.test_learning_projection_repair_ui::test_note_veto_precedes_validation_or_result[apply]",
+          "tests.test_learning_projection_repair_ui::test_note_veto_precedes_validation_or_result[accept]",
+          "tests.test_learning_projection_repair_ui::test_note_veto_precedes_validation_or_result[done]",
+          "tests.test_learning_projection_repair_ui::test_note_veto_precedes_validation_or_result[reject]",
+          "tests.test_learning_projection_repair_ui::test_note_veto_precedes_validation_or_result[close]",
+          "tests.test_learning_projection_repair_ui::test_note_veto_precedes_validation_or_result[escape]",
+          "tests.test_learning_projection_repair_ui::test_accepted_ids_are_detached_and_delivered_once[apply]",
+          "tests.test_learning_projection_repair_ui::test_accepted_ids_are_detached_and_delivered_once[accept]",
+          "tests.test_learning_projection_repair_ui::test_accepted_ids_are_detached_and_delivered_once[done]",
+          "tests.test_learning_projection_repair_ui::test_failed_note_and_delayed_search_need_deliberate_retry[dark]",
+          "tests.test_learning_projection_repair_ui::test_failed_note_and_delayed_search_need_deliberate_retry[light]",
+          "tests.test_learning_projection_repair_ui::test_page_reading_handoff_and_verified_saved_result[dark]",
+          "tests.test_learning_projection_repair_ui::test_page_reading_handoff_and_verified_saved_result[light]",
+          "tests.test_projection_rule_repair::test_projection_rule_analysis_removes_only_proven_redundant_prerequisites",
+          "tests.test_projection_rule_repair::test_projection_rule_analysis_rejects_unbound_or_unknown_reusable_values",
+          "tests.test_projection_rule_repair::test_runtime_rule_with_unbound_result_fails_closed_without_changing_tags",
+          "tests.test_projection_rule_repair::test_projection_holds_historical_unresolved_template_for_review",
+          "tests.test_projection_rule_repair::test_projection_rule_analysis_detects_duplicate_and_competing_results",
+          "tests.test_projection_rule_repair::test_repository_normalizes_new_combination_rule_and_projects_the_result",
+          "tests.test_projection_rule_repair::test_system_knowledge_normalizes_exact_combination_rules",
+          "tests.test_projection_rule_repair::test_retroactive_rule_repair_previews_applies_and_restores_exact_payload",
+          "tests.test_projection_rule_repair::test_retroactive_rule_repair_updates_stable_system_rule_and_preserves_extras",
+          "tests.test_projection_rule_repair::test_retroactive_rule_repair_refuses_stale_file_without_overwrite",
+          "tests.test_projection_rule_repair::test_repair_binds_reviewed_supporting_authority[default_removed]",
+          "tests.test_projection_rule_repair::test_repair_binds_reviewed_supporting_authority[proof_only_user_removed]",
+          "tests.test_projection_rule_repair::test_repair_binds_reviewed_supporting_authority[proof_only_knowledge_removed]",
+          "tests.test_projection_rule_repair::test_repair_binds_reviewed_supporting_authority[refreshed_default_same_id]",
+          "tests.test_projection_rule_repair::test_repair_binds_reviewed_supporting_authority[memory_defaults]",
+          "tests.test_projection_rule_repair::test_repair_binds_reviewed_supporting_authority[memory_user]",
+          "tests.test_projection_rule_repair::test_repair_binds_reviewed_supporting_authority[memory_knowledge]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[missing-defaults]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[missing-user]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[missing-knowledge]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[invalid-defaults]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[invalid-user]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[invalid-knowledge]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[unavailable-defaults]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[unavailable-user]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[unavailable-knowledge]",
+          "tests.test_projection_rule_repair::test_repair_requires_review_and_refuses_foreign_selection",
+          "tests.test_projection_rule_repair::test_review_rejects_already_stale_authority",
+          "tests.test_projection_rule_repair::test_review_refuses_invalid_loaded_user_source[[broken]",
+          "tests.test_projection_rule_repair::test_review_refuses_invalid_loaded_user_source[{\"schema_version\":999}]",
+          "tests.test_projection_rule_repair::test_reviewed_two_store_repair_preserves_undo_and_rollback",
+          "tests.test_projection_rule_repair::test_parent_hands_off_original_review_and_reports_refusal[accept]",
+          "tests.test_projection_rule_repair::test_parent_hands_off_original_review_and_reports_refusal[cancel]",
+          "tests.test_projection_rule_repair::test_parent_hands_off_original_review_and_reports_refusal[stale]",
+          "tests.test_projection_rule_repair::test_parent_hands_off_original_review_and_reports_refusal[invalid_review]",
+          "tests.test_projection_rule_repair::test_related_rule_repair_dialog_shows_exact_before_and_after",
+          "tests.test_projection_rule_repair::test_recovery_restores_own_before_state_once[all_before-repair]",
+          "tests.test_projection_rule_repair::test_recovery_restores_own_before_state_once[all_before-undo]",
+          "tests.test_projection_rule_repair::test_recovery_restores_own_before_state_once[partial_after-repair]",
+          "tests.test_projection_rule_repair::test_recovery_restores_own_before_state_once[partial_after-undo]",
+          "tests.test_projection_rule_repair::test_recovery_restores_own_before_state_once[all_after-repair]",
+          "tests.test_projection_rule_repair::test_recovery_restores_own_before_state_once[all_after-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[diverged-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[diverged-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[missing-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[missing-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[unavailable-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[unavailable-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[unexpected_path-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[unexpected_path-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[missing_snapshot-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[missing_snapshot-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[corrupt_snapshot-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[corrupt_snapshot-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[duplicate_target-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[duplicate_target-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[incomplete-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[incomplete-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[begin_only-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[begin_only-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[future_schema-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[future_schema-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[multiple_pending-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[multiple_pending-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[alias_target-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[alias_target-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[malformed_journal-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[malformed_journal-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[duplicate_begin-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[duplicate_begin-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[native_bound-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[native_bound-undo]",
+          "tests.test_projection_rule_repair::test_failed_recovery_rolls_back_only_acknowledged_owned_bytes[second_write]",
+          "tests.test_projection_rule_repair::test_failed_recovery_rolls_back_only_acknowledged_owned_bytes[newer_second_store]",
+          "tests.test_projection_rule_repair::test_failed_recovery_rolls_back_only_acknowledged_owned_bytes[newer_first_store]",
+          "tests.test_projection_rule_repair::test_failed_recovery_rolls_back_only_acknowledged_owned_bytes[journal_changed]",
+          "tests.test_projection_rule_repair::test_recovery_completion_acknowledgement_failure_preserves_consistent_state[False]",
+          "tests.test_projection_rule_repair::test_recovery_completion_acknowledgement_failure_preserves_consistent_state[True]",
+          "tests.test_projection_rule_repair::test_interrupted_undo_requires_matching_original_repair[missing_original]",
+          "tests.test_projection_rule_repair::test_interrupted_undo_requires_matching_original_repair[contradictory_link]",
+          "tests.test_projection_rule_repair::test_recovery_checks_original_store_and_snapshot_path_chains",
+          "tests.test_projection_rule_repair::test_recovery_holds_reported_store_alias_without_writing",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[repair-recover-dark]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[repair-recover-light]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[undo-recover-dark]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[undo-recover-light]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[repair-cancel-dark]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[repair-cancel-light]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[undo-diverged-dark]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[undo-diverged-light]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[repair-delay_close-dark]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[repair-delay_close-light]",
+          "tests.test_learning_bundled_topics::test_shipped_cohort_covers_subjects_kinds_and_observed_help_contexts",
+          "tests.test_learning_bundled_topics::test_authorship_license_review_and_execution_limits_are_honest",
+          "tests.test_learning_bundled_topics::test_library_help_and_public_guide_are_one_versioned_body",
+          "tests.test_learning_bundled_topics::test_every_source_reference_resolves_to_an_explicit_repository_section",
+          "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>0]",
+          "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>1]",
+          "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>2]",
+          "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>3]",
+          "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>4]",
+          "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>5]",
+          "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>6]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:ai-baseline-review]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:automation-legacy-values]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:automation-rule-authoring]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:caption-quality-review]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:components]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:description-ignores]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:fast-storage]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:generation-setup-authoring]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:generation-setup-from-image]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:generation-setup-from-owner]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:library-profile]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:library-scope]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:preferred-descriptions]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:prompt-presets]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner-True]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.save-True]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.load-True]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.Inner.save-True]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Other.save-False]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.missing-False]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Missing.save-False]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[save-False]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Imported-False]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Pretend-False]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.save()-False]",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[EXIF-learning:metadata]",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[data leakage-learning:datasets]",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[caption example-learning:plain-language-descriptions]",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[prompt versus caption-learning:prompts-vs-captions]",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[VRAM-learning:performance]",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[deprecated-learning:support-levels]",
+          "tests.test_learning_help_catalog::test_exact_guide_content_and_unknown_provenance_remain_explicit",
+          "tests.test_learning_help_catalog::test_search_filters_before_limit_and_preserves_original_guide",
+          "tests.test_learning_help_catalog::test_worker_owns_entire_index_lifecycle_and_closes_after_search_failure",
+          "tests.test_learning_help_catalog::test_invalid_or_oversized_catalog_is_not_admitted[rows0]",
+          "tests.test_learning_help_catalog::test_invalid_or_oversized_catalog_is_not_admitted[rows1]",
+          "tests.test_learning_help_catalog::test_invalid_or_oversized_catalog_is_not_admitted[rows2]",
+          "tests.test_learning_help_catalog::test_help_content_byte_bound",
+          "tests.test_learning_rule_intent_ui::test_exact_migration_guide_and_context",
+          "tests.test_learning_rule_intent_ui::test_help_find_return_preserves_meanings_checks_preview_and_store[dark]",
+          "tests.test_learning_rule_intent_ui::test_help_find_return_preserves_meanings_checks_preview_and_store[light]",
+          "tests.test_learning_rule_intent_ui::test_reading_veto_precedes_even_empty_validation_and_result[apply]",
+          "tests.test_learning_rule_intent_ui::test_reading_veto_precedes_even_empty_validation_and_result[accept]",
+          "tests.test_learning_rule_intent_ui::test_reading_veto_precedes_even_empty_validation_and_result[done]",
+          "tests.test_learning_rule_intent_ui::test_reading_veto_precedes_even_empty_validation_and_result[reject]",
+          "tests.test_learning_rule_intent_ui::test_reading_veto_precedes_even_empty_validation_and_result[close]",
+          "tests.test_learning_rule_intent_ui::test_reading_veto_precedes_even_empty_validation_and_result[escape]",
+          "tests.test_learning_rule_intent_ui::test_accepted_selection_is_detached_and_delivered_once[apply]",
+          "tests.test_learning_rule_intent_ui::test_accepted_selection_is_detached_and_delivered_once[accept]",
+          "tests.test_learning_rule_intent_ui::test_accepted_selection_is_detached_and_delivered_once[done]",
+          "tests.test_learning_rule_intent_ui::test_failed_note_and_physical_search_return_require_deliberate_retry[dark]",
+          "tests.test_learning_rule_intent_ui::test_failed_note_and_physical_search_return_require_deliberate_retry[light]",
+          "tests.test_learning_rule_intent_ui::test_lightweight_page_migration_readback_restore_and_reopen[dark]",
+          "tests.test_learning_rule_intent_ui::test_lightweight_page_migration_readback_restore_and_reopen[light]",
+          "tests.test_learning_rule_intent_ui::test_parent_apply_failure_preserves_data_and_reopens_current_candidates[stale-dark]",
+          "tests.test_learning_rule_intent_ui::test_parent_apply_failure_preserves_data_and_reopens_current_candidates[stale-light]",
+          "tests.test_learning_rule_intent_ui::test_parent_apply_failure_preserves_data_and_reopens_current_candidates[second-store-dark]",
+          "tests.test_learning_rule_intent_ui::test_parent_apply_failure_preserves_data_and_reopens_current_candidates[second-store-light]",
+          "tests.test_learning_library::test_offline_envelope_roundtrip_preserves_raw_future_fields_and_provenance",
+          "tests.test_learning_library::test_invalid_envelopes_refused[change0]",
+          "tests.test_learning_library::test_invalid_envelopes_refused[change1]",
+          "tests.test_learning_library::test_invalid_envelopes_refused[change2]",
+          "tests.test_learning_library::test_invalid_envelopes_refused[change3]",
+          "tests.test_learning_library::test_invalid_envelopes_refused[change4]",
+          "tests.test_learning_library::test_hostile_json_refused_before_topic_use[{\"schema_version\":1,\"schema_version\":1}]",
+          "tests.test_learning_library::test_hostile_json_refused_before_topic_use[{\"value\":NaN}]",
+          "tests.test_learning_library::test_hostile_json_refused_before_topic_use[\\xff]",
+          "tests.test_learning_library::test_hostile_json_refused_before_topic_use[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+          "tests.test_learning_library::test_pack_refuses_tamper_aliases_links_duplicates_and_unknown_members",
+          "tests.test_learning_library::test_damaged_deflate_stream_is_an_ordinary_pack_refusal",
+          "tests.test_learning_library::test_import_update_export_and_scoped_recovery_preserve_later_user_state",
+          "tests.test_learning_library::test_protected_shipped_topics_and_same_revision_conflict_are_refused",
+          "tests.test_learning_library::test_stale_preview_and_forged_digest_do_not_change_authority",
+          "tests.test_learning_library::test_cross_cohort_identity_collision_is_checked_again_on_rollback",
+          "tests.test_learning_library::test_combined_index_count_and_storage_bounds_are_atomic",
+          "tests.test_learning_library::test_sql_failure_rolls_back_pack_content_and_activation_without_touching_notes",
+          "tests.test_learning_library::test_stored_content_tamper_is_retained_and_refused_not_silently_rebuilt",
+          "tests.test_learning_library::test_history_is_bounded_and_notes_are_literal",
+          "tests.test_learning_library::test_selected_export_is_atomic_guarded_and_retains_exact_recovery",
+          "tests.test_learning_library::test_export_replace_failure_keeps_old_file_and_unique_backup",
+          "tests.test_learning_library::test_shipped_asset_loads_through_canonical_parser_without_a_user_profile",
+          "tests.test_learning_library::test_stale_note_draft_is_refused_without_losing_either_text",
+          "tests.test_learning_library::test_exact_shipped_export_can_be_reviewed_as_no_change_without_replacing_trust",
+          "tests.test_learning_library::test_file_transfer_to_a_fresh_offline_profile_excludes_personal_state",
+          "tests.test_learning_library::test_complete_library_admits_40000_and_retains_authority_after_40001_refusal"
+        ],
+        "skipped": [
+          "tests.test_projection_rule_repair::test_recovery_rejects_hardlinked_store_alias"
+        ],
+        "failed": []
+      }
+    },
+    ".tmp/lrn-full/repair-g24d1/final-focused.xml": {
+      "sha256": "65e7c12c83e89f16adf0fba7d863ebd6ebb0fa7e105f2c5eb2eb790a16857261",
+      "counts": {
+        "passed": 150,
+        "skipped": 1,
+        "failed": 0
+      },
+      "tests": {
+        "passed": [
+          "tests.test_learning_projection_repair_ui::test_exact_repair_context_preserves_previous_cohort",
+          "tests.test_learning_projection_repair_ui::test_help_find_return_preserves_checks_proof_and_stores[dark]",
+          "tests.test_learning_projection_repair_ui::test_help_find_return_preserves_checks_proof_and_stores[light]",
+          "tests.test_learning_projection_repair_ui::test_note_veto_precedes_validation_or_result[apply]",
+          "tests.test_learning_projection_repair_ui::test_note_veto_precedes_validation_or_result[accept]",
+          "tests.test_learning_projection_repair_ui::test_note_veto_precedes_validation_or_result[done]",
+          "tests.test_learning_projection_repair_ui::test_note_veto_precedes_validation_or_result[reject]",
+          "tests.test_learning_projection_repair_ui::test_note_veto_precedes_validation_or_result[close]",
+          "tests.test_learning_projection_repair_ui::test_note_veto_precedes_validation_or_result[escape]",
+          "tests.test_learning_projection_repair_ui::test_accepted_ids_are_detached_and_delivered_once[apply]",
+          "tests.test_learning_projection_repair_ui::test_accepted_ids_are_detached_and_delivered_once[accept]",
+          "tests.test_learning_projection_repair_ui::test_accepted_ids_are_detached_and_delivered_once[done]",
+          "tests.test_learning_projection_repair_ui::test_failed_note_and_delayed_search_need_deliberate_retry[dark]",
+          "tests.test_learning_projection_repair_ui::test_failed_note_and_delayed_search_need_deliberate_retry[light]",
+          "tests.test_learning_projection_repair_ui::test_page_reading_handoff_and_verified_saved_result[dark]",
+          "tests.test_learning_projection_repair_ui::test_page_reading_handoff_and_verified_saved_result[light]",
+          "tests.test_projection_rule_repair::test_projection_rule_analysis_removes_only_proven_redundant_prerequisites",
+          "tests.test_projection_rule_repair::test_projection_rule_analysis_rejects_unbound_or_unknown_reusable_values",
+          "tests.test_projection_rule_repair::test_runtime_rule_with_unbound_result_fails_closed_without_changing_tags",
+          "tests.test_projection_rule_repair::test_projection_holds_historical_unresolved_template_for_review",
+          "tests.test_projection_rule_repair::test_projection_rule_analysis_detects_duplicate_and_competing_results",
+          "tests.test_projection_rule_repair::test_repository_normalizes_new_combination_rule_and_projects_the_result",
+          "tests.test_projection_rule_repair::test_system_knowledge_normalizes_exact_combination_rules",
+          "tests.test_projection_rule_repair::test_retroactive_rule_repair_previews_applies_and_restores_exact_payload",
+          "tests.test_projection_rule_repair::test_retroactive_rule_repair_updates_stable_system_rule_and_preserves_extras",
+          "tests.test_projection_rule_repair::test_retroactive_rule_repair_refuses_stale_file_without_overwrite",
+          "tests.test_projection_rule_repair::test_repair_binds_reviewed_supporting_authority[default_removed]",
+          "tests.test_projection_rule_repair::test_repair_binds_reviewed_supporting_authority[proof_only_user_removed]",
+          "tests.test_projection_rule_repair::test_repair_binds_reviewed_supporting_authority[proof_only_knowledge_removed]",
+          "tests.test_projection_rule_repair::test_repair_binds_reviewed_supporting_authority[refreshed_default_same_id]",
+          "tests.test_projection_rule_repair::test_repair_binds_reviewed_supporting_authority[memory_defaults]",
+          "tests.test_projection_rule_repair::test_repair_binds_reviewed_supporting_authority[memory_user]",
+          "tests.test_projection_rule_repair::test_repair_binds_reviewed_supporting_authority[memory_knowledge]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[missing-defaults]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[missing-user]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[missing-knowledge]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[invalid-defaults]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[invalid-user]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[invalid-knowledge]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[unavailable-defaults]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[unavailable-user]",
+          "tests.test_projection_rule_repair::test_repair_refuses_missing_invalid_unavailable_authority[unavailable-knowledge]",
+          "tests.test_projection_rule_repair::test_repair_requires_review_and_refuses_foreign_selection",
+          "tests.test_projection_rule_repair::test_review_rejects_already_stale_authority",
+          "tests.test_projection_rule_repair::test_review_refuses_invalid_loaded_user_source[[broken]",
+          "tests.test_projection_rule_repair::test_review_refuses_invalid_loaded_user_source[{\"schema_version\":999}]",
+          "tests.test_projection_rule_repair::test_reviewed_two_store_repair_preserves_undo_and_rollback",
+          "tests.test_projection_rule_repair::test_parent_hands_off_original_review_and_reports_refusal[accept]",
+          "tests.test_projection_rule_repair::test_parent_hands_off_original_review_and_reports_refusal[cancel]",
+          "tests.test_projection_rule_repair::test_parent_hands_off_original_review_and_reports_refusal[stale]",
+          "tests.test_projection_rule_repair::test_parent_hands_off_original_review_and_reports_refusal[invalid_review]",
+          "tests.test_projection_rule_repair::test_related_rule_repair_dialog_shows_exact_before_and_after",
+          "tests.test_projection_rule_repair::test_recovery_restores_own_before_state_once[all_before-repair]",
+          "tests.test_projection_rule_repair::test_recovery_restores_own_before_state_once[all_before-undo]",
+          "tests.test_projection_rule_repair::test_recovery_restores_own_before_state_once[partial_after-repair]",
+          "tests.test_projection_rule_repair::test_recovery_restores_own_before_state_once[partial_after-undo]",
+          "tests.test_projection_rule_repair::test_recovery_restores_own_before_state_once[all_after-repair]",
+          "tests.test_projection_rule_repair::test_recovery_restores_own_before_state_once[all_after-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[diverged-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[diverged-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[missing-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[missing-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[unavailable-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[unavailable-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[unexpected_path-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[unexpected_path-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[missing_snapshot-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[missing_snapshot-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[corrupt_snapshot-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[corrupt_snapshot-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[duplicate_target-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[duplicate_target-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[incomplete-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[incomplete-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[begin_only-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[begin_only-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[future_schema-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[future_schema-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[multiple_pending-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[multiple_pending-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[alias_target-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[alias_target-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[malformed_journal-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[malformed_journal-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[duplicate_begin-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[duplicate_begin-undo]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[native_bound-repair]",
+          "tests.test_projection_rule_repair::test_unsafe_recovery_evidence_stays_held[native_bound-undo]",
+          "tests.test_projection_rule_repair::test_failed_recovery_rolls_back_only_acknowledged_owned_bytes[second_write]",
+          "tests.test_projection_rule_repair::test_failed_recovery_rolls_back_only_acknowledged_owned_bytes[newer_second_store]",
+          "tests.test_projection_rule_repair::test_failed_recovery_rolls_back_only_acknowledged_owned_bytes[newer_first_store]",
+          "tests.test_projection_rule_repair::test_failed_recovery_rolls_back_only_acknowledged_owned_bytes[journal_changed]",
+          "tests.test_projection_rule_repair::test_recovery_completion_acknowledgement_failure_preserves_consistent_state[False]",
+          "tests.test_projection_rule_repair::test_recovery_completion_acknowledgement_failure_preserves_consistent_state[True]",
+          "tests.test_projection_rule_repair::test_interrupted_undo_requires_matching_original_repair[missing_original]",
+          "tests.test_projection_rule_repair::test_interrupted_undo_requires_matching_original_repair[contradictory_link]",
+          "tests.test_projection_rule_repair::test_recovery_checks_original_store_and_snapshot_path_chains",
+          "tests.test_projection_rule_repair::test_recovery_holds_reported_store_alias_without_writing",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[repair-recover-dark]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[repair-recover-light]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[undo-recover-dark]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[undo-recover-light]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[repair-cancel-dark]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[repair-cancel-light]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[undo-diverged-dark]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[undo-diverged-light]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[repair-delay_close-dark]",
+          "tests.test_projection_rule_repair::test_visible_source_recovery_route[repair-delay_close-light]",
+          "tests.test_learning_bundled_topics::test_shipped_cohort_covers_subjects_kinds_and_observed_help_contexts",
+          "tests.test_learning_bundled_topics::test_authorship_license_review_and_execution_limits_are_honest",
+          "tests.test_learning_bundled_topics::test_library_help_and_public_guide_are_one_versioned_body",
+          "tests.test_learning_bundled_topics::test_every_source_reference_resolves_to_an_explicit_repository_section",
+          "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>0]",
+          "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>1]",
+          "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>2]",
+          "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>3]",
+          "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>4]",
+          "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>5]",
+          "tests.test_learning_bundled_topics::test_source_boundary_rejects_lost_or_misplaced_qualification[<lambda>6]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:ai-baseline-review]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:automation-legacy-values]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:automation-rule-authoring]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:caption-quality-review]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:components]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:description-ignores]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:fast-storage]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:generation-setup-authoring]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:generation-setup-from-image]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:generation-setup-from-owner]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:library-profile]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:library-scope]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:preferred-descriptions]",
+          "tests.test_learning_bundled_topics::test_source_specific_boundary_cannot_lose_its_authority_statement[learning:prompt-presets]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner-True]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.save-True]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.load-True]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.Inner.save-True]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Other.save-False]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.missing-False]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Missing.save-False]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[save-False]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Imported-False]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Pretend-False]",
+          "tests.test_learning_bundled_topics::test_source_symbol_requires_exact_definition_ownership[Owner.save()-False]",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[EXIF-learning:metadata]",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[data leakage-learning:datasets]",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[caption example-learning:plain-language-descriptions]",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[prompt versus caption-learning:prompts-vs-captions]",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[VRAM-learning:performance]",
+          "tests.test_learning_bundled_topics::test_offline_index_finds_useful_topics_and_preserves_exact_provenance[deprecated-learning:support-levels]"
+        ],
+        "skipped": [
+          "tests.test_projection_rule_repair::test_recovery_rejects_hardlinked_store_alias"
+        ],
+        "failed": []
+      }
+    },
+    ".tmp/lrn-full/repair-g24d1/final-parser.xml": {
+      "sha256": "c252cd980cb8fa5ace8ad8bc9eea5bf6d95c2b682b20b1fd8959b3a2252669c3",
+      "counts": {
+        "passed": 1,
+        "skipped": 0,
+        "failed": 0
+      },
+      "tests": {
+        "passed": [
+          "tests.test_learning_library::test_shipped_asset_loads_through_canonical_parser_without_a_user_profile"
+        ],
+        "skipped": [],
+        "failed": []
+      }
+    }
+  },
+  "source_composition": {
+    "HEAD_manifest_sha256": "6718f548b224316ee6e213eeff14cbc1d6fc6d67547e407eec7df1837a900fe8",
+    "required_dependency": "suite_core/knowledge/pack_container.py",
+    "allowlisted": false,
+    "committed": false,
+    "private_completeness": "not invoked;actual live/native authority unavailable"
+  },
+  "selection": {
+    "selected": "H1 full requirement/current evidence reconciliation independent of held G16",
+    "excluded": "C3A/retained fixtures/Root/Reader;G16 owner hold;RunAIDialog dirty source not adopted",
+    "next": "G25 Plan-only review of the three tracked clean support/feedback roles;not three presumed new articles",
+    "other_candidates": "PLAN-01 complete;SUITE-05B retains UI-06 review boundary;QAHAR runtime/resource admission not presumed ready"
+  },
+  "next_contract": {
+    "id": "LRN-01G25",
+    "phase": "Plan only",
+    "parents": [
+      "LRN-01G",
+      "LRN-01H1"
+    ],
+    "roles": [
+      "BugReportDialog",
+      "BugReportPrivacyDialog",
+      "FeedbackArchiveDialog"
+    ],
+    "owned_scope": "Read-only qt_app/bug_report_dialog.py,current static callers,canonical core bug-report/feedback services and focused tests/docs",
+    "acceptance": "For each role prove caller/goal,existing guidance,reusable context,Save/Copy/export/review and Close/lifetime authority;record reuse/no-change/gap/hold. Freeze only next connected implementation child if evidence justifies it.",
+    "exclusions": "No actual reports,logs,screenshots,attachments,clipboard,uploads,outbox/profile enumeration,Local Only,native constructors,Root/Reader,downloads,shared source adoption or execution.",
+    "reuse": "Existing Help/readers,common-errors/safety guidance,feedback privacy/redaction/save/archive owners first. No storage or report-generation refactor.",
+    "checks": "AST/source/reference validation and doc audit only;planning adds no application tests."
+  },
+  "source_pins": {
+    "qt_app/ai_evaluation_dialog.py": "474cebeb0a14f821ce2d7815b1f21d61a46c981d001b890098024cc9fb46a759",
+    "qt_app/dependency_dialog.py": "089a8b7be36b281a094ce7f4c8f857b112f861c73e86ee407ffdff0c3ad9931d",
+    "qt_app/description_exclusions_dialog.py": "13e2f7cb07496aefa34d8dfba479abbb1a9bae54486a7c528d80b57531888051",
+    "qt_app/generation_prompt_templates_dialog.py": "6dbdaa1367ba054fb99e4bd2c3e39b30b3e3284d69c63e4f942b6e5eef36546f",
+    "qt_app/generation_regions_dialog.py": "0bea36b8bba13e0f2b9c393284300ef404b5d5f055c807a13d3bc5b85ec64eea",
+    "qt_app/image_data_editor.py": "a8c7bd89d633398fb141337fe4ecae3aaea890080cad9a78501df39b0c44173d",
+    "qt_app/joy_quality_dialog.py": "bee287e563426811db7dc4b00a0d3a7dbd9dffc76ade2ca39dff4797c66edafb",
+    "qt_app/library_move_dialog.py": "ba14cdfd13e81dd8ce52ee5cd0d7c9d993e82d602d1eb5da6c9d12208164b5f3",
+    "qt_app/library_profile_dialog.py": "86e9e481a06ec13268a3d2e140e5c5383d22da2fd5cac813a522b6cce73ccbb0",
+    "qt_app/media_library_dialog.py": "6b55a85993fb3995b3b82017af4800f72322836d4dc34d599f7386df03728962",
+    "qt_app/model_workspace_dialog.py": "6388a272f8c27339b38b973f4c2befa4c1778dc44058b4e1d2debe48515e40e7",
+    "qt_app/preferred_caption_preparation_dialog.py": "6c3d70bdbddcd69b32edc1c18348b4a89d184774422c35e5f22ecae58d849be6",
+    "qt_app/problems_dialog.py": "3618250cdaed9b02ddc4e05e136600a897975a0398cf01d6302ea0ec264aaa2b",
+    "qt_app/generation_manual_setup_dialog.py": "ead46c970684b40df1097178d01c937ca2fb066ceb8a958f0949303b46b823dc",
+    "qt_app/generation_image_setup_dialog.py": "203d3d9dac15db9af43d1a753db581a7892d09001fc24aac6e2d406f74bbef68",
+    "qt_app/generation_character_setup_dialog.py": "589cd08595d66dd3dfb08a9afe95c4a6c4ab5a456f031d8a19232421ef4a685e",
+    "qt_app/swarm_setup_file_dialog.py": "8fe701d8343b8081e8baaff9d6786347b512a7bdb17cf1bae340654eaef5392d",
+    "qt_app/automation_page.py": "74b81b462898a44881cafeca4fe5d52f5e709ff87c07bc96a050b38018633cea",
+    "qt_app/bug_report_dialog.py": "8fb9265e1bebe408c08bfebe492aaa9ca4fc7e913cdf2f75947f247a1b2714b8",
+    "resources/learning/bundled_topics.json": "80b9cd8c62bd3a48e08399075cd48001395832f3f395ff5c61f0e12dcf0e2ab1",
+    "qt_app/learning_help_search.py": "60ef08a5cc5721edce5400642373b09543179bcae8ed6e4b220dfb89c65a358f",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "core/learning_topic_search.py": "76dcdf4fd6666ede923569e968b7ec388688ac6f93f59d5608eb4ff4fd8ba9a6",
+    "core/learning_help_catalog.py": "4760a89115a20d735c209717e0df3281f52dcdadd57b0b5491e504ac4f941448",
+    "docs/LEARNING_LIBRARY_CONTRACT.md": "dc1060f1372ae1947471b337d81580217255c508cece3ad094aae2a9c2181a8f",
+    "docs/LEARNING_CONTEXT_CENSUS.json": "4ee25be53682b21f31c913e429841b07ba7cf38937e54994ef456c4b01c3f40f",
+    "docs/LEARNING_CONTEXT_RECONCILIATION.json": "fbf4e67f2a6a184b39d33ab91c73d733458f6699eb93f65a49e0a2ac98875a24",
+    "docs/LEARNING_AUTOMATION_ROLE_REVIEW.json": "f43f750748ca82508bf7cd1b88d1facaeea581d8b78e164f53fef4a648e987e5"
+  },
+  "limits": "No old receipt edited,fixture/pixel read,app imported,model/provider/library/private profile read or mutation performed. Full LRN/G/H remains incomplete.",
+  "contract_basis": {
+    "audited_HEAD": "89616b0c26d2fab00116dc0300e72c5bc4f65f83",
+    "original_sha256": "9b9cb5036d095488e214abd75c8cfcd927676d5be8aef91db459a5b6992847e1",
+    "only_result_extension_added": true
+  },
+  "validation": {
+    "documentation_audit": "passed",
+    "source_pins": "unchanged after evaluation/documentation",
+    "baseline_partition": "193 unique/disjoint/exhaustive;9+23+1+1+159",
+    "tests": "none run;retained JUnit identities inspected only",
+    "self_review": "Direct constructors and inherited explicit opt-ins distinguished;old receipt drift retained;original G15/G22/role receipts unchanged;no live-state completeness/export invoked",
+    "initial_audit_correction": "Direct-constructor-only assertion refused CharacterOutfit inheritance;stock parent source/explicit learning_context proved two opt-ins. Audit model corrected;product sources untouched."
+  }
+}

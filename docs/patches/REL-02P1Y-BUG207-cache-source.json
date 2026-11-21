@@ -1,0 +1,148 @@
+{
+  "owner": "REL-02P1Y",
+  "boundary": "BUG-207 core workflow-status checkpoint/context/cache writer shipped-source subset only;consumer dispatch/restart/performance/native failures and actual cache execution excluded",
+  "component": "collectigen.media-organizer",
+  "software_version": "0.4.23-alpha.1",
+  "source_commit": "77524c1f187e66b8ec02001592a706cd3955cf27",
+  "release": "https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.4.23-alpha.1",
+  "archive_sha256": "aad65a14a2b40008d9a6597250eb15b823fd2df0fd78700f2300edc27db48802",
+  "application_source_sha256": "d10953189b42cb5094ba4467f26f627c4bac85be17f67b8a3a96e8ee39b9fca2",
+  "source_members_exact_to_downloaded_runtime": true,
+  "source_pins": {
+    "core/workflow_state_cache.py": "02334e6d125b4383587c441fde2731ebe61d1726698c8275e987eee1011160ee",
+    "core/image_workflow_state.py": "0bb6ead11978ca1c6a730a719bb992a300694aa592f359adfe327c9d2cfb5a96",
+    "core/dataset_index.py": "5a574ee2f30a0839a1d2e752ee8e1acff44e21cadb7c31f4157949cebfcd90c8"
+  },
+  "private_source_pins": {
+    "core/workflow_state_cache.py": "02334e6d125b4383587c441fde2731ebe61d1726698c8275e987eee1011160ee",
+    "core/image_workflow_state.py": "0bb6ead11978ca1c6a730a719bb992a300694aa592f359adfe327c9d2cfb5a96",
+    "core/dataset_index.py": "5a574ee2f30a0839a1d2e752ee8e1acff44e21cadb7c31f4157949cebfcd90c8"
+  },
+  "whole_private_public_module_byte_equal": {
+    "core/workflow_state_cache.py": true,
+    "core/image_workflow_state.py": true,
+    "core/dataset_index.py": true
+  },
+  "selected_nodes": [
+    {
+      "path": "core/workflow_state_cache.py",
+      "class_name": "WorkflowStateCheckpoint",
+      "method": "__init__",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "f8701af294b454de35444b50418654f29f215d9c758b28bb2052bddbf1a1da90"
+    },
+    {
+      "path": "core/workflow_state_cache.py",
+      "class_name": "WorkflowStateCheckpoint",
+      "method": "add",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "6e659a9def3acc80b2c3c94af711b1f7d2c122cb18cacbb608a0d6ac66670dba"
+    },
+    {
+      "path": "core/workflow_state_cache.py",
+      "class_name": "WorkflowStateCheckpoint",
+      "method": "current_recorded",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "590985af26b552a96bdb27a03c105aabebbc2205f97b06f1ab217bb450c77c5e"
+    },
+    {
+      "path": "core/workflow_state_cache.py",
+      "class_name": "WorkflowStateCheckpoint",
+      "method": "flush",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "59fb4cca9574d0190c8ebba694fb7b4d14cbdc4a14c7ecbf00c3c4a5ed0ef6af"
+    },
+    {
+      "path": "core/image_workflow_state.py",
+      "class_name": "ImageWorkflowState",
+      "method": "to_cache_dict",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "95afc95bd4933caf9a864ded21f8864d346e4f11ea95d8e7aebb48d110515ab9"
+    },
+    {
+      "path": "core/image_workflow_state.py",
+      "class_name": "ImageWorkflowState",
+      "method": "from_cache_dict",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "8c49629751829af429a053f341b6de939cbcb52b761d489c1fa7b2b2b39df712"
+    },
+    {
+      "path": "core/image_workflow_state.py",
+      "class_name": "ImageWorkflowStateService",
+      "method": "compatible_context_fingerprints",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "15e9a2385103945c65ecd6d5b8e9381c8ff6a55a245504c7ac1f28e0540ac1bc"
+    },
+    {
+      "path": "core/image_workflow_state.py",
+      "class_name": "ImageWorkflowStateService",
+      "method": "context_fingerprint",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "65d776040830cfae02c25f1c56cc8ed38da1194b0466590bc7e4c9c0de895c41"
+    },
+    {
+      "path": "core/dataset_index.py",
+      "class_name": "DatasetIndex",
+      "method": "record_workflow_states",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "b2cb171127e4d85c8f24eaafaba1ba6185f778c3e6f941492a59b49812155e40"
+    },
+    {
+      "path": "core/dataset_index.py",
+      "class_name": "DatasetIndex",
+      "method": "workflow_revisions",
+      "whole_method_AST_equal": true,
+      "AST_sha256": "307a4e840e4a3e182d081ed23b860f66e81c4fe5afa4b6f25a2a467d5da6a9e7"
+    },
+    {
+      "path": "core/workflow_state_cache.py",
+      "function": "workflow_state_digest",
+      "whole_function_AST_equal": true,
+      "AST_sha256": "a1f77cc5095ec864ef03b07b68ff8ee931838b86eae5c55047a204369a239d89"
+    }
+  ],
+  "observations": [
+    "All three private/public core modules match shipped bytes. WorkflowStateCheckpoint uses bounded64-image batches and captured invalidation revisions;current_recorded removes results invalidated before final publication.",
+    "Index writes retain source-family fingerprint and expected-revision guards under the original connection/transaction owner. This comparison does not execute or qualify SQLite writes,commit failure or recovery.",
+    "Unavailable revisions fail closed. Ordinary cache IO/database failure records a warning and can retain usable in-memory values;in-memory recorded results are not proof of durable cache success.",
+    "Workflow state cache conversion/digest and compatible-context source remain unchanged. This does not prove a real rescan is avoidable,old semantic proofs complete or a genuine policy/source change reusable.",
+    "Consumer page dispatch,derived-result restart rebind,legacy archive ID stability,package throughput/navigation,actual performance and native-crash resolution remain separate branches. No cache deletion/reset or user-data inspection occurs."
+  ],
+  "original_qualification": "BUG-207 retains its canonical status and original open native/normal-app criteria. Original cache/checkpoint/restart and broader performance ledgers retain their own source/fixture provenance and failed/incomplete results;no campaign rerun or new unique count is claimed. Source presence does not qualify actual restart/rebind/cache/SQLite recovery,consumer lifetime,real-scale timing,native/UI/novice/DPI/AT or combined BUG207/208 review.",
+  "reused_public_verification": "REL-02P1M1 unchanged23signature/inventory/download/source/README identities only;Archive-specific behavior does not qualify workflow-cache or native-crash recovery.",
+  "frozen_plan": {
+    "owned_paths": [
+      "docs/ROADMAP.md",
+      "docs/PACKAGED_UPDATE_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.md",
+      "docs/SUITE_PENDING_DELIVERY.json",
+      "docs/patches/REL-02P1Y-BUG207-cache-source.json"
+    ],
+    "scope": "five-path documentation/provenance only;no cache/context/worker/DB/record/image change or execution",
+    "checks": "three exact private/public/runtime/source modules;ten method/one function AST identities;three Markdown audits;grouped inverses;unchanged pending counts/criteria/bug status;cached diff and postcommit verification",
+    "routing": "single coordinator;no worker",
+    "additional_gates": "Actual status scans/cache/SQLite/restart/worker/native/UI operations or runtime changes require their original owner/frozen boundary;none occurs here"
+  },
+  "selection": {
+    "active_owner": "Other model chat idle;no overlapping active implementation observed",
+    "critical_precedence": "BUG295 production conversion contained/held;BUG298/294 and original BUG207 native failures retain their unresolved discriminator/acceptance. No new trial.",
+    "other_candidates": "SUITE08C same-owner relay,SUITE10B immutable source/actor,FLOW01B1S native shell,FLOW04 read/custody and QP/QPR closure,TRN12C host and TRN13A2 resolver/CUDA/mask/authority gates unchanged. QA03A/B/C complete.",
+    "selected": "Independent BUG207 completed cache/checkpoint core source intake;actual consumers/restarts and unrelated performance branches stay separate. C3A not a global stop."
+  },
+  "app_update": {
+    "version": "26.1029.61003",
+    "build": 24614,
+    "status": "up_to_date"
+  },
+  "product_fit": "Recognize existing bounded disposable-status persistence/reuse through canonical cache/index owners while preserving foreground invalidation,source validation,recovery and authoritative image/knowledge data without duplicate runtime patch.",
+  "not_executed": [
+    "Application/cache/worker/context/DB/record/image changes/tests/launch/screenshots or normal UI inspection",
+    "Actual scan/restart/rebind/SQLite save/failure/recovery or cache reset/deletion",
+    "Actual/private/default/Local Only data or retained fixture access",
+    "New version/build/sign/push/publication",
+    "Root/Reader/C3A/additional native/probe/alias trial",
+    "Model/GPU/server/process access"
+  ],
+  "next_action": "REL-02P1: assess BUG-207 deterministic legacy archive-ID source separately against actual shipped host;do not read or migrate real archives/caches. Preserve original native-crash,consumer/restart and normal-app criteria. Do not repeat checkpoint/C3A/LLM planning or passing campaigns.",
+  "validation": "Three owned Markdown audits,exact grouped inverses,unchanged pending counts/criteria/bug status and private/public source pins pass. No application checks needed for unchanged-runtime provenance."
+}

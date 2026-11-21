@@ -1,0 +1,85 @@
+diff --git a/core/generation_execution.py b/core/generation_execution.py
+index e1bf31c1..2c44e48f 100644
+--- a/core/generation_execution.py
++++ b/core/generation_execution.py
+@@ -765,7 +765,7 @@ class GenerationExecutionService:
+             raise ValueError("Generation history exceeds its bounded memory view; review a specific saved job.")
+         return [self._read(path.parent.name) for path in paths]
+ 
+-    def submit(self, adapter, prepared, *, confirmed=False, listener=None):
++    def submit(self, adapter, prepared, *, confirmed=False, listener=None, check_authority=None):
+         if not confirmed:
+             raise ValueError("Explicit reviewed generation submission is required.")
+         frozen = deepcopy(prepared)
+@@ -775,6 +775,8 @@ class GenerationExecutionService:
+         frozen["fingerprint"] = fingerprint
+         if len(json.dumps(frozen, ensure_ascii=False).encode()) > 7 * 1024 * 1024:
+             raise ValueError("Prepared generation exceeds receipt limits; use neutral export.")
++        if check_authority is not None:
++            check_authority()
+         with _LOCK:
+             for existing in self.history():
+                 if existing.get("state") in {"submitting", "running", "cancelling", "outcome_unknown"} and not existing.get("server_stopped"):
+@@ -800,6 +802,9 @@ class GenerationExecutionService:
+         try:
+             options = dict(resource="gpu", key="generation:" + fingerprint,
+                            recover_on_shutdown=True, reclaim_ai_runtime=True)
++            def execute(job):
++                return self._execute(adapter, receipt, job, check_authority=check_authority)
++
+             if listener is not None:
+                 def deliver_with_retained_receipt(progress):
+                     notification = progress
+@@ -821,9 +826,9 @@ class GenerationExecutionService:
+                             # when its separate durable receipt needs recovery.
+                             notification = progress
+                     listener(notification)
+-                return self.jobs.submit_observed("Generate reviewed local image", lambda job: self._execute(adapter, receipt, job),
++                return self.jobs.submit_observed("Generate reviewed local image", execute,
+                                                 deliver_with_retained_receipt, **options)[0]
+-            return self.jobs.submit("Generate reviewed local image", lambda job: self._execute(adapter, receipt, job), **options)
++            return self.jobs.submit("Generate reviewed local image", execute, **options)
+         except Exception:
+             # A synchronous worker failure already classified its submission state.
+             current = self._read(job_id)
+@@ -838,7 +843,7 @@ class GenerationExecutionService:
+         if claim.is_file() and claim.read_text(encoding="ascii") == receipt["job_id"]:
+             claim.unlink()
+ 
+-    def _execute(self, adapter, receipt, job):
++    def _execute(self, adapter, receipt, job, *, check_authority=None):
+         submitted = False
+         started = None
+         samples, attempts, peak, last_sample = 0, 0, None, 0.0
+@@ -863,6 +868,8 @@ class GenerationExecutionService:
+             if job.cancel_requested:
+                 receipt.update(state="cancelled", proven_unsubmitted=True)
+                 self._write(receipt); self._release_claim(receipt); return receipt
++            if check_authority is not None:
++                check_authority()
+             session = adapter.revalidate(receipt["prepared"])
+             if isinstance(adapter, SwarmLocalAdapter) and adapter.resource_observation is not None:
+                 receipt["resource_observation"] = deepcopy(adapter.resource_observation)
+@@ -887,6 +894,8 @@ class GenerationExecutionService:
+                 payload["extra_metadata"]["collectigen_conditioning_kind"] = summary["kind"]
+                 payload["extra_metadata"]["collectigen_conditioning_source"] = summary["source_sha256"]
+                 payload["extra_metadata"]["collectigen_conditioning_wire"] = summary["wire_sha256"]
++            if check_authority is not None:
++                check_authority()
+             submitted = True
+             started = time.monotonic()
+             receipt["state"] = "running"; self._write(receipt)
+diff --git a/core/generation_execution.py b/core/generation_execution.py
+index 99e44b20..e5f6a792 100644
+--- a/core/generation_execution.py
++++ b/core/generation_execution.py
+@@ -931,6 +931,9 @@ class GenerationExecutionService:
+                 payload["extra_metadata"]["collectigen_conditioning_wire"] = summary["wire_sha256"]
+             if check_authority is not None:
+                 check_authority()
++            if job.cancel_requested:
++                receipt.update(state="cancelled", proven_unsubmitted=True)
++                self._write(receipt); self._release_claim(receipt); return receipt
+             submitted = True
+             started = time.monotonic()
+             receipt["state"] = "running"; self._write(receipt)

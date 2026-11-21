@@ -1,0 +1,39 @@
+--- a/suite_core/manager/tag_database_controller.py
++++ b/suite_core/manager/tag_database_controller.py
+@@ -570,7 +570,9 @@
+             result = future.result()
+         except Exception as error:
+             self.error = str(error)
+-            self.reason = "Operation held or interrupted. Review the reason, then refresh observations before requesting a fresh review."
++            self.reason = ("Operation held. Review the source, catalog folder and creation choice, then review the connection again."
++                if operation.kind in {"connection_review", "connection_confirm", "connection_open"} else
++                "Operation held or interrupted. Review the reason, then refresh observations before requesting a fresh review.")
+             return True
+         if isinstance(result, _Completion):
+             rows = list(self.choices); rows[self.index] = result.choice; self.choices = tuple(rows)
+--- a/suite_core/tests/test_tag_database_apply_delivery.py
++++ b/suite_core/tests/test_tag_database_apply_delivery.py
+@@ -135,3 +135,23 @@
+         assert not controller.request('apply',confirmed=True)
+         assert not executor.close_held
+     finally:executor.begin_close()
++
++
++@pytest.mark.parametrize('kind',['connection_review','connection_confirm','connection_open'])
++def test_failed_connection_guidance_uses_available_connection_controls(tmp_path,monkeypatch,kind):
++    calls=[]
++    def refused(operation,*args):
++        calls.append(operation.kind)
++        raise ValueError('synthetic connection refused')
++    monkeypatch.setattr(module,'_connect',refused)
++    executor=ResourceExecutorOwner()
++    controller=module.TagDatabaseController(executor=executor,settings_path=tmp_path/'settings.json')
++    if kind=='connection_confirm':controller.connection_review=SimpleNamespace(token='reviewed')
++    try:
++        assert controller.can_connect and not controller.can_request
++        assert controller.connect(kind,confirmed=True);drain(controller,executor)
++        assert calls==[kind] and controller.error=='synthetic connection refused'
++        assert 'review the connection again' in controller.reason
++        assert 'refresh observations' not in controller.reason.lower() and 'recover' not in controller.reason.lower()
++        assert controller.can_connect and not controller.can_request and not controller.can_apply
++    finally:executor.begin_close()

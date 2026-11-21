@@ -1,0 +1,18 @@
+--- a/core/training_plan_drafts.py
++++ b/core/training_plan_drafts.py
+@@ -976 +976 @@
+-    def save_manifest(self,manifest: dict[str,object],name: str, *, companion: dict | None=None) -> TrainingPlanDraftSaveResult:
++    def save_manifest(self,manifest: dict[str,object],name: str, *, companion: dict | None=None, collection_version: dict | None=None) -> TrainingPlanDraftSaveResult:
+@@ -987 +987,2 @@
+-            draft=TrainingPlanDraft(f"draft.{uuid4().hex}",clean_name,frozen,now,now)
++            binding=_validated_collection_version(collection_version,frozen)
++            draft=TrainingPlanDraft(f"draft.{uuid4().hex}",clean_name,frozen,now,now,binding)
+@@ -995,0 +997,2 @@
++                if binding is not None and companion["collection_version_id"]!=binding["version_id"]:
++                    raise TrainingPlanDraftError("Companion differs from the exact Collection draft version.")
+--- a/core/training_profile_companions.py
++++ b/core/training_profile_companions.py
+@@ -113 +113,2 @@
+-                saved = self.save_manifest(manifest, name, companion=companion)
++                saved = self.save_manifest(manifest, name, companion=companion,
++                    collection_version=json.loads(version.to_bytes()))

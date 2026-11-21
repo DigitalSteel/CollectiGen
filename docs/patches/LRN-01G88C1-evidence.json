@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G88C1",
+  "child_fix": "LRN-01G88C1A",
+  "base_commit": "50d72649de48c9ebe5cc3a16e1cb05c7cc713a61",
+  "phase": "bounded exclusion source component complete;actualpromotionC2blocked",
+  "product_fit": "Preserve reviewed exclusion authority instead of replacing damaged history;connect exact unchecked choice through original confirmation to saved syntheticledger/readback and retain known/uncertain outcomes without replay. Canonical promotion/admission/privacy/recovery authority unchanged.",
+  "source_proof": {
+    "owning_core_exact_HEAD_before_patch": true,
+    "whole_module_AST_exact_after_normalizing_only_record_exclusions": true,
+    "Qt_guard_guide_shared_caller_admission_source_pins_preserved": true,
+    "changes": "Only strict existing exclusion-ledger decode/schema/record/duplicate checks,new-review validity and retained unknown fields. Stockjson.loads/object_pairs_hook/parse_constant and original_payload_hash/_write_payload remain. No global reader,writer,promotion,admission,candidate-discovery or Qtcode change.",
+    "fixture": "Actual service construction(path assignment),then explicit new flat defaults/user paths. Validation intercepted;candidate discovery,promotion,RulePair.admit and catalog observation fail if called. No canonical production/retained catalog or native path executed.",
+    "rollback_source": {
+      "path": ".tmp/lrn-full/g88c/preimages/core/knowledge_promotion.py",
+      "sha256": "a71212decc8c911f4fff3bf058ea257e79f023f931f149092e368ba5a7396792"
+    }
+  },
+  "source_boundaries": [
+    {
+      "file": "core/automation_rule_conversion.py",
+      "sha256": "a7c6928b0d77aeb49c419543545cc5d0234496c680564fd466cf53d7bfe968a4",
+      "class": "RulePairAdmission",
+      "class_exact_HEAD": false,
+      "methods": {}
+    },
+    {
+      "file": "core/knowledge_write_admission.py",
+      "sha256": "092689d980491449b53d9fc6722abfb51b7a72f85a3511657b20bd81cea6b01c",
+      "class": "KnowledgeWriteAdmission",
+      "class_exact_HEAD": false,
+      "methods": {}
+    },
+    {
+      "file": "qt_app/knowledge_page.py",
+      "sha256": "6c2bb264cac544d799de2f74bbdc6bb4353c47a95725422d1faec347946f6c85",
+      "class": "KnowledgePage",
+      "class_exact_HEAD": false,
+      "methods": {
+        "_knowledge_promotion_dialog_type": {
+          "exists_HEAD": false,
+          "exact_HEAD": false
+        },
+        "show_knowledge_promotion": {
+          "exists_HEAD": true,
+          "exact_HEAD": false
+        }
+      }
+    },
+    {
+      "file": "core/knowledge_promotion.py",
+      "sha256": "a71212decc8c911f4fff3bf058ea257e79f023f931f149092e368ba5a7396792",
+      "class": "KnowledgePromotionService",
+      "class_exact_HEAD": true,
+      "methods": {}
+    }
+  ],
+  "baseline": {
+    "result": ".tmp/lrn-full/g88c/baseline.xml",
+    "sha256": "ed0d2aec60c586c981e62fa49102f4d5ac2bedacb5ecce17d2edd7d8dd132f94",
+    "observed": "Original writer did not refuse corrupt existingledger and replaced it;synthetic fixture only. Failed evidence retained."
+  },
+  "checks": {
+    "distinct_passes": 23,
+    "result_pins": {
+      ".tmp/lrn-full/g88c/verified-results.xml": "068cda1b1b5aa1b3bc534d9cd89fb0cf797ca83beee753607619945c11b725dd",
+      ".tmp/lrn-full/g88c/refusal-results.xml": "40ed3c115946045f5087f62693c69e578dad7b98dd212623306154fe2d71868b"
+    },
+    "cases": [
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_duplicate_identity_and_unreadable_ledger_refuse_without_replacement"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_exact_repeated_identity_retains_unknown_fields_and_updates_reviewed_version"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_invalid_new_reviews_cannot_create_a_self_incompatible_ledger[duplicate]"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_invalid_new_reviews_cannot_create_a_self_incompatible_ledger[empty-id]"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_invalid_new_reviews_cannot_create_a_self_incompatible_ledger[empty-kind]"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_invalid_new_reviews_cannot_create_a_self_incompatible_ledger[empty-reason]"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_visible_confirmation_writes_exact_unchecked_version_and_retains_prior_unknowns[light]"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_visible_confirmation_writes_exact_unchecked_version_and_retains_prior_unknowns[dark]"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_missing_ledger_no_confirmation_and_selected_mode_have_distinct_authority"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_original_write_failure_retains_bytes_or_unknown_effect_and_cannot_retry[False]"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_original_write_failure_retains_bytes_or_unknown_effect_and_cannot_retry[True]"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_corrupt_ledger_refusal_has_visible_recovery_without_overwrite[light]"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_corrupt_ledger_refusal_has_visible_recovery_without_overwrite[dark]"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_exact_guide_note_refusal_precedes_real_exclusion_and_needs_explicit_retry"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_corrupt_existing_ledger_refuses_instead_of_overwriting"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_unrecognized_ledger_is_preserved_before_writer[[]]"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_unrecognized_ledger_is_preserved_before_writer[{}]"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_unrecognized_ledger_is_preserved_before_writer[{\"schema_version\":2,\"exclusions\":[]}]"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_unrecognized_ledger_is_preserved_before_writer[{\"schema_version\":1,\"schema_version\":1,\"exclusions\":[]}]"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_unrecognized_ledger_is_preserved_before_writer[{\"schema_version\":1,\"exclusions\":{}}]"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_unrecognized_ledger_is_preserved_before_writer[{\"schema_version\":1,\"exclusions\":[42]}]"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_unrecognized_ledger_is_preserved_before_writer[{\"schema_version\":1,\"exclusions\":[{\"candidate_id\":\"x\",\"kind\":\"tag\",\"payload_hash\":\"bad\"}]}]"
+      },
+      {
+        "class": "tests.test_learning_promotion_exclusions_ui",
+        "case": "test_unrecognized_ledger_is_preserved_before_writer[{\"schema_version\":1,\"exclusions\":[],\"extension\":NaN}]"
+      }
+    ],
+    "coverage": "Corrupt/unrecognized/duplicate/unreadable/future-schema ledger refusals;invalid new identity/reason;unknown field preservation including same-identity upsert;actual visible confirmation yes/no,hidden unchecked row,exact readback,late-reading receipt/no replay;newledger/selectedfield modes,prewrite versus afterreplace uncertain failure,real guide dirtynote/save/explicitretry.",
+    "iterations": "Initial18passed after corrupt-ledger fix;upsert/input refinements added5cases. Retained4fixture-wrapper failures(reason keyword omitted) corrected;disjoint14+9finalpasses on finalsource. No fullA57/B14/core/corpus/native rerun."
+  },
+  "capture_pins": {
+    ".tmp/lrn-full/g88c/verified-captures/dark-exclusion-refusal/ledger_preserved.png": "a2c135638296ef51a88ebd31c89c9c9df759ecf6097b009b911db5301c1942a7",
+    ".tmp/lrn-full/g88c/verified-captures/dark-exclusion-saved/01_hidden_unchecked_scope.png": "80a16fb20d7a6c10aed57791bb8c9d077916f55cbafdb6a48601f5d86ec05ce0",
+    ".tmp/lrn-full/g88c/verified-captures/dark-exclusion-saved/02_confirmation.png": "de8ab70e126fdb3eb533b50770fbcc6789ee29b5acd781cc10184fc210bc437d",
+    ".tmp/lrn-full/g88c/verified-captures/dark-exclusion-saved/03_saved_receipt.png": "29b6ebf409b60a163ebb482e1b40f600fb243914a7cd58933acd3419232fea5c",
+    ".tmp/lrn-full/g88c/verified-captures/light-exclusion-refusal/ledger_preserved.png": "e448ff657ece69dcd8e80f10b4278c91f10e10b4935a5cbfa4911491cd798644",
+    ".tmp/lrn-full/g88c/verified-captures/light-exclusion-saved/01_hidden_unchecked_scope.png": "299d12e2e0b1a2baefcc1316c02703685ac75618fdd53b077aeb3204c8c20fe4",
+    ".tmp/lrn-full/g88c/verified-captures/light-exclusion-saved/02_confirmation.png": "0c932b950f53174fa61b72068627a57769a5d75c176941e134006992016d5ec6",
+    ".tmp/lrn-full/g88c/verified-captures/light-exclusion-saved/03_saved_receipt.png": "09e11217dd3af4369499e37a6cd4c5e7a8dc74060cf982255031afab3a26482c"
+  },
+  "reviewed_frames": 8,
+  "review": "Bothcontact sheets inspected. Real confirmation names exact uncheckedcount;original primaryApply/secondaryExclude hierarchy retained. Actual passive success/errorfooter and knowncount/refusedClose visible;damagedledger status instructsClose/review without claiming rollback.",
+  "findings": [
+    {
+      "id": "LRN-01G88C1A",
+      "severity": "high",
+      "state": "existing malformed/unavailable exclusionledger",
+      "finding": "Tolerant discoveryreader collapsed invalid state toempty before destructive replacement.",
+      "disposition": "Fixed with strict existing-ledger validation;all malformed/unavailable inputs preserved and no write starts."
+    },
+    {
+      "severity": "low",
+      "state": "confirmation for one unchecked version",
+      "finding": "Original confirmation uses plural these1versions. Count and consequence remain explicit and unambiguous.",
+      "disposition": "Reviewed/notplanned in this core-only preservation patch;retain canonical UIcopy and guard/guide source evidence."
+    },
+    {
+      "id": "LRN-01G88C2",
+      "severity": "blocking",
+      "state": "actual promotion and pageentry",
+      "finding": "RulePairAdmission/KnowledgeWriteAdmission and changed/missing pagefactory are unowned source dependencies.",
+      "disposition": "Block only promotion/caller execution;do not adopt producers or reopenC3A."
+    }
+  ],
+  "limits": "Original review/real exclusion confirmation/passive footer plus original record_exclusions writer over newly created flat synthetic ledgers only. Validation is isolated;actual candidates/promotion/admission/pageentry/backuprecovery/concurrency/durability/privacyexport/scale/AT/novice/native/package/publication remain unqualified. No actual usercatalog,reset,probe,Root/Reader trial,LocalOnly/retainedfixture access,export/deploy/push/CI. C3A and all ownerholds preserved;fullC/LRNopen.",
+  "next": "Full G88C remainspartial;C2needs producer-owned exact sourceclosure. Continue independent retainedLRNrole;do not repeat A/B/cohort or unchanged native/sourceholds."
+}

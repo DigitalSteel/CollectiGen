@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01H6",
+  "source_base": "b259b2c0a48e97b5a7ed992997902f31e5cad4be",
+  "review_level": "separate_source_editorial_heuristic",
+  "as_of": "2026-10-30",
+  "reviewer": "Codex coordinator (separate source/editorial heuristic review, 2026-10-30)",
+  "qualification_limits": "Source/editorial review only. Native execution,installed/package compatibility,original parent behavior,independent novice/accessibility and data/global recovery remain unqualified. No source qualification or authority is inherited by imported claims.",
+  "source_claim_pins": {
+    "qt_app/training_candidate_plan_dialog.py": "2ec6beefb1f15a2b4f46fb71c55459a0fb81b8504bc17ebdc8b91e08b7d0ff35",
+    "qt_app/reusable_value_migration_dialog.py": "ccef0919400bc5b33ed54f2e354d153833a154357472163e715893547aea3d95",
+    "qt_app/source_correction_dialog.py": "413bae61ee05164bafa540fd13a74c06ef863880fbe41a1a3aef2e16334071ba",
+    "qt_app/ingest_import_dialog.py": "1c7bb96a9c81bb3032d040c33b32baf08f4cb769e83738c7a3e0ac5e0574eb7f",
+    "qt_app/learning_library_dialog.py": "7dedba4bc805b5bd2d777cdf7396026045ed32803fdd1aefe609c3bcc6fd456c",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "qt_app/metadata_backup_dialog.py": "4b5a309857626543b7737227fed2ca0f118e4163131c906bf9d7831d9e41b1fe",
+    "qt_app/ingest_add_batch_dialog.py": "40d144ad8d592f8bd8cef33c28d95f8471491ceeea0a159cd63c12b185a04d9c"
+  },
+  "topics": {
+    "learning:training-plan-review": {
+      "context": "training-plan-review",
+      "revision": "2",
+      "body": "## Review one training-plan draft decision\n\nThese reviews let you inspect a proposed choice before returning it to the training-plan workflow. Read the current window's title and its primary action: overriding a candidate, recording a source disposition, applying a preset, restoring saved recommended values, and choosing a saved draft are different decisions. None of these review windows prepares a package or starts training. The owning plan or settings window applies the returned choice after its own checks.\n\n## Record a candidate override with a reason\n\nEdit Candidate Override keeps the current recommendation visible while you choose Include or Exclude, a Training, Validation or Holdout role, and a required reason. Record Override returns that draft decision; it does not alter the image, Image Knowledge, captions, Metadata or training files. A reason makes your correction explicit; it does not erase the original recommendation or remove concrete package requirements.\n\n## Keep unknown source evidence unknown\n\nRecord Source & Permission Disposition shows the exact included scope and the remaining unknown evidence. Keep the package on hold when review is incomplete. Proceed for this exact planned use records your decision and required reason for that scope; unknown evidence still requires the displayed acknowledgement. CollectiGen does not determine ownership, consent, privacy rights, license compatibility or legal permission. Acknowledgement is not proof that permission was verified.\n\nUse Edit Override in the owning plan to exclude a particular candidate instead of treating a plan-wide disposition as an image correction. This review changes no source evidence, image facts, rating, captions or files. If the included scope or evidence changes, review the resulting plan again rather than carrying an old decision forward without checking it.\n\n## Apply a preset only to the settings draft\n\nReview Training Preset lists Current, Proposed and Why, followed by workload and limitations. Apply to Settings Draft returns the reviewed configuration; Keep Current Settings means the supported preview contains no changes. A preset marked incompatible with the current local adapter cannot be applied through the primary action. An external plan is not evidence that CollectiGen can execute it locally. Package preparation, exact resources, current readiness, Start and output-quality evaluation remain separate.\n\n## Restore saved values without calling them new advice\n\nRestore Saved Recommendation compares the current settings with recommendation values saved with the plan. Inspect the profile, scope, exact values and reasons. Restore Saved Values returns those proposed settings and clears the displayed override reason as described by the diff. It is not a fresh recommendation for today's machine or model.\n\nThe existing owner keeps model identity, output name, trigger/class terms, seed, image membership and saved evidence, and checks that its settings draft has not changed during review. Use These Settings in that owning window is a separate plan decision. For new advice, return to the training goal's Models & Guidance. This review checks no hardware and starts no training.\n\n## Resume the exact saved draft scope\n\nResume Training Dataset Draft lets you choose one recorded draft and inspect its goal, profile/version and update information. Rebuild Draft from Current Sources returns the chosen draft to the existing owner. That later workflow resolves recorded library identities and re-inspects current source bytes; it does not silently broaden the recorded selection. Changed source or knowledge evidence must remain visible in the rebuilt preview before another save. An empty picker has no draft to open. Closing the picker leaves the plan unchanged.\n\n## Read, save notes, and deliberately continue\n\nHelp or F1 opens this shared decision guide. Use its section chooser, Library, Find and Return to read the part for the current window without losing your choices. Save Note owns independent reading notes. Unsaved or failed notes and active Help work can hold modal completion before any result is returned. Finish reading and deliberately retry the original action; refused actions are not replayed.\n\nOrdinary form edits still follow the required-reason, acknowledgement and compatibility rules. Cancel returns without the reviewed choice. It does not undo an operation that already finished elsewhere.\n\n## Check the guide's source when needed\n\nUse Source and Review in the Library to check who wrote this guide, its source date and the versions it describes. These are source-based instructions; check your installed workflow's current messages before acting.\n",
+      "body_sha256": "ac0596952fdd49a7b7df6cec93d281a830496e3fd5c66ea1e247641f79131cef",
+      "source": "qt_app/training_candidate_plan_dialog.py::TrainingRecommendationRestoreDialog,TrainingPresetPreviewDialog,TrainingCandidateOverrideDialog,TrainingPermissionDispositionDialog,TrainingPlanDraftPickerDialog",
+      "as_of": "2026-10-30",
+      "applicability": [
+        [
+          "CollectiGen source",
+          "2026-10-30"
+        ]
+      ],
+      "author": "Codex (AI-authored)",
+      "license": "CC-BY-SA-4.0",
+      "reviewer": "Codex coordinator (separate source/editorial heuristic review, 2026-10-30)",
+      "review_state": "reviewed-source",
+      "required_phrases": [
+        "Record Override",
+        "unknown evidence",
+        "Keep Current Settings",
+        "incompatible",
+        "Restore Saved Values",
+        "Rebuild Draft from Current Sources",
+        "Save Note",
+        "refused actions are not replayed"
+      ],
+      "basis": {
+        "prior_plan": "docs/LEARNING_TRAINING_REVIEW_BATCH_PLAN.json",
+        "prior_plan_sha256": "7d300c6254a9b120a50bafaff147d63ebd0a93a1bad9f91b76c9f3a03ee50af3",
+        "prior_review": "docs/patches/LRN-01G58A-source-review.json",
+        "prior_review_sha256": "62834964b0d1f98e90458fd6cb02973630b32fc0e6fb5e63c537dcffc6d821cd",
+        "owner_source": "qt_app/training_candidate_plan_dialog.py",
+        "owner_sha256": "2ec6beefb1f15a2b4f46fb71c55459a0fb81b8504bc17ebdc8b91e08b7d0ff35"
+      },
+      "review_findings": "Actions,scope/readiness/consequences/recovery and cross-links checked against retained source evidence. Qualification ledger stays in metadata/evidence;no new executable/native/installed/novice claim.",
+      "previous_article": {
+        "topic_id": "learning:training-plan-review",
+        "revision": "1",
+        "title": "Review training-plan draft choices before returning to the plan",
+        "body": "## Review one training-plan draft decision\n\nThese reviews let you inspect a proposed choice before returning it to the training-plan workflow. Read the current window's title and its primary action: overriding a candidate, recording a source disposition, applying a preset, restoring saved recommended values, and choosing a saved draft are different decisions. None of these review windows prepares a package or starts training. The owning plan or settings window applies the returned choice after its own checks.\n\n## Record a candidate override with a reason\n\nEdit Candidate Override keeps the current recommendation visible while you choose Include or Exclude, a Training, Validation or Holdout role, and a required reason. Record Override returns that draft decision; it does not alter the image, Image Knowledge, captions, Metadata or training files. A reason makes your correction explicit; it does not erase the original recommendation or remove concrete package requirements.\n\n## Keep unknown source evidence unknown\n\nRecord Source & Permission Disposition shows the exact included scope and the remaining unknown evidence. Keep the package on hold when review is incomplete. Proceed for this exact planned use records your decision and required reason for that scope; unknown evidence still requires the displayed acknowledgement. CollectiGen does not determine ownership, consent, privacy rights, license compatibility or legal permission. Acknowledgement is not proof that permission was verified.\n\nUse Edit Override in the owning plan to exclude a particular candidate instead of treating a plan-wide disposition as an image correction. This review changes no source evidence, image facts, rating, captions or files. If the included scope or evidence changes, review the resulting plan again rather than carrying an old decision forward without checking it.\n\n## Apply a preset only to the settings draft\n\nReview Training Preset lists Current, Proposed and Why, followed by workload and limitations. Apply to Settings Draft returns the reviewed configuration; Keep Current Settings means the supported preview contains no changes. A preset marked incompatible with the current local adapter cannot be applied through the primary action. An external plan is not evidence that CollectiGen can execute it locally. Package preparation, exact resources, current readiness, Start and output-quality evaluation remain separate.\n\n## Restore saved values without calling them new advice\n\nRestore Saved Recommendation compares the current settings with recommendation values saved with the plan. Inspect the profile, scope, exact values and reasons. Restore Saved Values returns those proposed settings and clears the displayed override reason as described by the diff. It is not a fresh recommendation for today's machine or model.\n\nThe existing owner keeps model identity, output name, trigger/class terms, seed, image membership and saved evidence, and checks that its settings draft has not changed during review. Use These Settings in that owning window is a separate plan decision. For new advice, return to the training goal's Models & Guidance. This review checks no hardware and starts no training.\n\n## Resume the exact saved draft scope\n\nResume Training Dataset Draft lets you choose one recorded draft and inspect its goal, profile/version and update information. Rebuild Draft from Current Sources returns the chosen draft to the existing owner. That later workflow resolves recorded library identities and re-inspects current source bytes; it does not silently broaden the recorded selection. Changed source or knowledge evidence must remain visible in the rebuilt preview before another save. An empty picker has no draft to open. Closing the picker leaves the plan unchanged.\n\n## Read,save notes,and deliberately continue\n\nHelp or F1 opens this shared decision guide. Use its section chooser,Library,Find and Return to read the part for the current window without losing your choices. Save Note owns independent reading notes. Unsaved or failed notes and active Help work can hold modal completion before any result is returned. Finish reading and deliberately retry the original action; refused actions are not replayed.\n\nOrdinary form edits and existing required-reason,acknowledgement and compatibility rules retain their behavior. Cancel returns without the reviewed result;it does not undo a different already completed operation. This guide describes inspected source dated 2026-10-30. Synthetic draft reviews do not qualify actual library/model/source access,settings adoption,package creation,restoration of user data,native execution or independent novice understanding. Help grants no reset,download,upload,private-data or training authority.\n",
+        "kind": "decision-guide",
+        "source": "qt_app/training_candidate_plan_dialog.py::TrainingRecommendationRestoreDialog,TrainingPresetPreviewDialog,TrainingCandidateOverrideDialog,TrainingPermissionDispositionDialog,TrainingPlanDraftPickerDialog",
+        "license": "CC-BY-SA-4.0",
+        "author": "Codex (AI-authored)",
+        "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
+        "as_of": "2026-10-30",
+        "synonyms": [
+          "Candidate override",
+          "Source permission disposition",
+          "Training preset preview",
+          "Restore saved recommendation",
+          "Resume training draft"
+        ],
+        "tags": [
+          "training",
+          "draft",
+          "review",
+          "recovery"
+        ],
+        "applicability": [
+          [
+            "CollectiGen source",
+            "2026-10-30"
+          ]
+        ],
+        "links": [
+          "learning:training",
+          "learning:training-collections",
+          "learning:recovery"
+        ],
+        "contexts": [
+          "training-plan-review"
+        ],
+        "review_state": "reviewed-source"
+      }
+    },
+    "learning:automation-value-review": {
+      "context": "automation-value-review",
+      "revision": "2",
+      "body": "## Review a legacy list without changing image facts\n\nThese three reviews inspect the authority and compatibility of a legacy Automation value list. A lexical string list, a reusable stable Tag identity, and an image's confirmed facts are different authorities. Read the current window title and action before continuing. These windows return your reviewed choice to Automation. They do not save rules, retire lists, change Tags or Image Knowledge, or run analysis themselves.\n\n## Decide whether a list remains a distinct lexical authority\n\nReview Legacy Value Authority lists the current strings and Automation consumers. Retain as a distinct lexical wildcard type records that this vocabulary has a different purpose from reusable Tag identity. Retire this unused legacy list is offered only when the supplied review has no current consumer. That review is a snapshot, not permission to ignore a later change.\n\nReview every listed value, enter a rationale of at least 20 characters, and confirm the complete value-and-consumer review. Apply Reviewed Authority Decision continues to the owner's fresh plan and separate confirmation. A retired unused list and a retained lexical type have different consequences; neither choice turns strings into confirmed image facts or rewrites Tags. Cancel returns without that reviewed result.\n\n## Confirm stable Tag meanings before compatibility review\n\nReview Stable Tag Meanings asks whether each eligible legacy string and its proposed live stable Tag mean the same reusable identity in the listed consumers. A familiar label alone is insufficient. Held rows without one unique live stable Tag cannot be checked. Read the identity basis and exact consumer examples before checking a row.\n\nBuild Reviewed Compatibility Preview is enabled only after every eligible meaning is confirmed. This returns the reviewed values for another compatibility preview; it does not prove that held or unresolved values are safe, and it does not save bindings. Later preview holds still apply. If a meaning is wrong or ambiguous, leave it unconfirmed, close this review, and correct the cause through its owning workflow.\n\n## Inspect companion bindings and projection parity\n\nReview Legacy Compatibility shows proposed stable IDs, their identity basis, current consumers, representative before/after projection examples, held reasons and a plan fingerprint. Stable-ID bindings here are companion identity metadata. Exact legacy matching strings and lexical projection behavior must remain unchanged; this is not a silent conversion of the wildcard type.\n\nApply Stable Bindings is offered only for a supplied preview ready for the later review, including unchanged projection examples and no blocking holds. It returns the reviewed result to Automation. The parent still asks for confirmation and revalidates current rules and Tag authority before its own save. This review window does not save those changes, create a backup, or perform Undo. Read held rows instead of trying to bypass a missing Apply action.\n\n## Handle changed state and uncertain outcomes with the correct owner\n\nAn old preview is not current authority. If rules, values, origins, consumers or Tag identity changed, reopen the owner's fresh review rather than applying the old choice repeatedly. Preserve the exact error, selected family and reported transaction outcome. A write or acknowledgement failure does not establish that nothing was saved; inspect the owner's retained state and recovery before another submission.\n\nUse the operation's own backup, verification and recovery instructions. Cancel in a review does not undo an operation that already finished. Reading Help does not apply a decision, save bindings or restore data.\n\n## Finish reading before returning a reviewed decision\n\nHelp or F1 opens this guide. Use the section chooser, Library, Find and Return for the current review without losing rationale, checked values, selected decision or preview. Save Note stores independent reading notes, not an authority decision or binding record. Unsaved or failed notes and active Help work can hold completion before a result is emitted. Finish reading, then deliberately retry the original action; refused actions are not replayed.\n\nOrdinary edits still follow the completeness, consumer, identity and compatibility requirements shown in the review. A held or ambiguous value needs a fresh review through its owning workflow; reading this guide does not bypass that hold.\n\n## Check the guide's source when needed\n\nUse Source and Review in the Library to check who wrote this guide, its source date and the versions it describes. These are source-based instructions; check your installed workflow's current messages before acting.\n",
+      "body_sha256": "31a81b62428de2f26f590cae48804be279de26c762a485bb5f5764a19d35e704",
+      "source": "qt_app/reusable_value_migration_dialog.py; core/reusable_value_authority.py",
+      "as_of": "2026-10-30",
+      "applicability": [
+        [
+          "CollectiGen source",
+          "2026-10-30"
+        ]
+      ],
+      "author": "Codex (AI-authored)",
+      "license": "CC-BY-SA-4.0",
+      "reviewer": "Codex coordinator (separate source/editorial heuristic review, 2026-10-30)",
+      "review_state": "reviewed-source",
+      "required_phrases": [
+        "Retire this unused legacy list",
+        "no current consumer",
+        "Held rows",
+        "does not save bindings",
+        "legacy matching strings",
+        "Cancel",
+        "Save Note",
+        "refused actions are not replayed"
+      ],
+      "basis": {
+        "prior_plan": "docs/LEARNING_LEGACY_VALUE_REVIEW_BATCH_PLAN.json",
+        "prior_plan_sha256": "ea032959460e59b8b9994acd760ac4645557347c18f3b6915821a6b46db9fce2",
+        "prior_review": "docs/patches/LRN-01G59A-source-review.json",
+        "prior_review_sha256": "ec0ed0e5c71687b347ef9f50d2c1e7489d740a6c471ababcda8c0b413471f7a0",
+        "owner_source": "qt_app/reusable_value_migration_dialog.py",
+        "owner_sha256": "ccef0919400bc5b33ed54f2e354d153833a154357472163e715893547aea3d95"
+      },
+      "review_findings": "Actions,scope/readiness/consequences/recovery and cross-links checked against retained source evidence. Qualification ledger stays in metadata/evidence;no new executable/native/installed/novice claim.",
+      "previous_article": {
+        "topic_id": "learning:automation-value-review",
+        "revision": "1",
+        "title": "Review legacy value authority, stable meanings and compatibility",
+        "body": "## Review a legacy list without changing image facts\n\nThese three reviews inspect the authority and compatibility of a legacy Automation value list. A lexical string list, a reusable stable Tag identity, and an image's confirmed facts are different authorities. Read the current window title and action before continuing. These review widgets return a decision or acknowledgement to the existing Automation owner; they do not save rules, retire lists, change Tags or Image Knowledge, or run analysis themselves.\n\n## Decide whether a list remains a distinct lexical authority\n\nReview Legacy Value Authority lists the current strings and Automation consumers. Retain as a distinct lexical wildcard type records that this vocabulary has a different purpose from reusable Tag identity. Retire this unused legacy list is offered only when the supplied review has no current consumer. That review is a snapshot, not permission to ignore a later change.\n\nReview every listed value, enter a rationale of at least 20 characters, and confirm the complete value-and-consumer review. Apply Reviewed Authority Decision continues to the owner's fresh plan and separate confirmation. A retired unused list and a retained lexical type have different consequences; neither choice turns strings into confirmed image facts or rewrites Tags. Cancel returns without that reviewed result.\n\n## Confirm stable Tag meanings before compatibility review\n\nReview Stable Tag Meanings asks whether each eligible legacy string and its proposed live stable Tag mean the same reusable identity in the listed consumers. A familiar label alone is insufficient. Held rows without one unique live stable Tag cannot be checked. Read the identity basis and exact consumer examples before checking a row.\n\nBuild Reviewed Compatibility Preview is enabled only after every eligible meaning is confirmed. This returns the reviewed values for another compatibility preview; it does not prove that held or unresolved values are safe, and it does not save bindings. Later preview holds still apply. If a meaning is wrong or ambiguous, leave it unconfirmed, close this review, and correct the cause through its owning workflow.\n\n## Inspect companion bindings and projection parity\n\nReview Legacy Compatibility shows proposed stable IDs, their identity basis, current consumers, representative before/after projection examples, held reasons and a plan fingerprint. Stable-ID bindings here are companion identity metadata. Exact legacy matching strings and lexical projection behavior must remain unchanged; this is not a silent conversion of the wildcard type.\n\nApply Stable Bindings is offered only for a supplied preview ready for the later review, including unchanged projection examples and no blocking holds. It returns the reviewed result to Automation. The parent still asks for confirmation and revalidates current rules and Tag authority before its own verified user-layer transaction. This widget does not run that transaction, create a backup, or perform undo. Read held rows instead of trying to bypass a missing Apply action.\n\n## Handle changed state and uncertain outcomes with the correct owner\n\nAn old preview is not current authority. If rules, values, origins, consumers or Tag identity changed, reopen the owner's fresh review rather than applying the old choice repeatedly. Preserve the exact error, selected family and reported transaction outcome. A write or acknowledgement failure does not establish that nothing was saved; inspect the owner's retained state and recovery before another submission.\n\nThe existing transaction owns its named backup, read-back and exact recovery conditions. Reading this guide does not qualify native recovery, grant permission for an actual migration, or turn Cancel into undo of a separately completed operation. No reset, actual retirement, binding write or restore is authorized by Help.\n\n## Finish reading before returning a reviewed decision\n\nHelp or F1 opens this guide. Use the section chooser, Library, Find and Return for the current review without losing rationale, checked values, selected decision or preview. Save Note stores independent reading notes, not an authority decision or binding record. Unsaved or failed notes and active Help work can hold completion before a result is emitted. Finish reading, then deliberately retry the original action; refused actions are not replayed.\n\nOrdinary review edits and the existing completeness, consumer, identity and parity gates retain their behavior. This guide describes inspected source dated 2026-10-30. Synthetic family and parity descriptors do not qualify actual rules, Tag databases, Image Knowledge, migrations, backups, native Root/Reader, packages or independent novice understanding. All actual writes and recovery remain separately owned and unexecuted by this source component qualification.\n",
+        "kind": "decision-guide",
+        "source": "qt_app/reusable_value_migration_dialog.py; core/reusable_value_authority.py",
+        "license": "CC-BY-SA-4.0",
+        "author": "Codex (AI-authored)",
+        "reviewer": "Codex coordinator (source/editorial heuristic review, 2026-10-30)",
+        "as_of": "2026-10-30",
+        "synonyms": [
+          "Legacy value authority",
+          "Stable Tag meanings",
+          "Legacy compatibility",
+          "Companion bindings"
+        ],
+        "tags": [
+          "automation",
+          "values",
+          "identity",
+          "recovery"
+        ],
+        "applicability": [
+          [
+            "CollectiGen source",
+            "2026-10-30"
+          ]
+        ],
+        "links": [
+          "learning:automation-legacy-values",
+          "learning:automation-rule-authoring",
+          "learning:recovery"
+        ],
+        "contexts": [
+          "automation-value-review"
+        ],
+        "review_state": "reviewed-source"
+      }
+    },
+    "learning:source-write-review": {
+      "context": "source-write-review",
+      "revision": "2",
+      "body": "## Choose the change you actually need\n\nBack Up Tags to Metadata and an exact source correction solve different problems. Back Up Tags to Metadata copies the complete confirmed Tag set and current confirmed Descriptions into CollectiGen-managed XMP fields. It does not create or change Training TXT. An exact source correction removes one reviewed value from the named Training TXT or managed Metadata source. Read the window title, image, exact source and Before/After preview before continuing.\n\n## Choose protection before previewing the targets\n\nThe protection window shows the shared external-write policy: Always, Ask for each operation, or Off. When asked, choose whether this operation should retain verified backups. If a protected destination is missing or unavailable, open the displayed backup settings and return to a fresh preview. Choosing settings does not start the operation.\n\nOff means this new operation may have no durable external restore. Configured saved history may still require private recovery copies; read the exact preview rather than assuming that Off removes existing protection or history. Earlier protected operations remain separate. If the preview asks you to confirm a storage-boundary crossing, review the exact scope and destination before acknowledging it.\n\n## Review the Metadata backup plan\n\nReview Back Up Tags to Metadata separates images that will change from already-current, unsupported, missing-authority and blocked images. Inspect the exact image rows, managed fields, free-space estimate and protection destination. Already current means no write is needed; missing saved Image Knowledge is not permission to invent it.\n\nBack Up Tags for the displayed image count continues with that plan only when its existing readiness and confirmation requirements are satisfied. Nothing to Change stays unavailable. Restore Last Protected Operation is a separate recovery choice for the relevant protected operation; it is not a backup of new targets and does not mean every newer image can be overwritten.\n\n## Keep source correction and image facts distinct\n\nRemove from Training TXT or Remove from Metadata changes the named source value only. It does not remove a confirmed Image Knowledge fact. For a confirmed Tag that should remain true but should not appear in training captions, Keep Fact, Omit from Training opens the separate projection decision. It does not make the fact false or silently rewrite all source files.\n\nCorrect Fact + Training TXT or Correct Fact + Managed Metadata is a different paired decision. It affects Image Knowledge as well as the exact source and has its own availability and protection requirements. Choose it only when the fact itself is wrong. A Description and a Tag are different kinds of value; use the preview's exact field and wording. Cancel returns without requesting the selected action.\n\n## Read the actual result before retrying or restoring\n\nThe result distinguishes verified changes, already-current items, unsupported or blocked work, failures and items not processed after cancellation. Completed images can remain completed even when later images fail or are cancelled. A failed or held result does not establish that nothing changed; keep the reported outcome and recovery location for review.\n\nUse the displayed restore action only for its exact protected operation. Newer data can be held instead of overwritten, and completed restores remain completed if another image is held. No restore location means a durable restore has not been established by that result. Reopen the exact owning operation to inspect retained recovery rather than repeatedly applying an old plan. Closing a result is not undo.\n\n## Finish reading, then deliberately continue\n\nHelp or F1 opens the guide for the current review. Use its sections, Library, Find and Return without losing the protection choice, confirmation or exact plan. Save Note stores your independent reading note; it does not change the backup policy, source or Image Knowledge.\n\nUnsaved or failed notes and active Help work can hold a review action. Settle the reading task, return to the review and deliberately choose the original action again. Refused actions are not replayed. Ordinary readiness, protection, privacy and stale-plan checks still apply when you return.\n\n## Check the guide's source when needed\n\nUse Source and Review in the Library to check who wrote this guide, its source date and the versions it describes. These are source-based instructions; check your installed workflow's current messages before acting.\n",
+      "body_sha256": "248e625047cb30ef1729fa8e7520e0abd95a207332270d70b0ff52b3466aa4a4",
+      "source": "qt_app/metadata_backup_dialog.py; qt_app/source_correction_dialog.py",
+      "as_of": "2026-10-30",
+      "applicability": [
+        [
+          "CollectiGen source",
+          "2026-10-30"
+        ]
+      ],
+      "author": "Codex (AI-authored)",
+      "license": "CC-BY-SA-4.0",
+      "reviewer": "Codex coordinator (separate source/editorial heuristic review, 2026-10-30)",
+      "review_state": "reviewed-source",
+      "required_phrases": [
+        "does not create or change Training TXT",
+        "Off",
+        "Nothing to Change",
+        "does not remove a confirmed Image Knowledge fact",
+        "Correct Fact +",
+        "completed restores remain completed",
+        "Save Note",
+        "Refused actions are not replayed"
+      ],
+      "basis": {
+        "prior_plan": "docs/LEARNING_SOURCE_WRITE_REVIEW_BATCH_PLAN.json",
+        "prior_plan_sha256": "6132925d727d6f3eb14615c6553b8080b41f4ec435233e86ead557c7eebd3e90",
+        "prior_review": "docs/patches/LRN-01G60A-source-review.json",
+        "prior_review_sha256": "534922b107d5399e1ac21b87462c04ddf6975d43ac028e098d7866cab38c56bc",
+        "owner_source": "qt_app/source_correction_dialog.py",
+        "owner_sha256": "413bae61ee05164bafa540fd13a74c06ef863880fbe41a1a3aef2e16334071ba"
+      },
+      "review_findings": "Actions,scope/readiness/consequences/recovery and cross-links checked against retained source evidence. Qualification ledger stays in metadata/evidence;no new executable/native/installed/novice claim.",
+      "previous_article": {
+        "topic_id": "learning:source-write-review",
+        "revision": "1",
+        "title": "Review source changes and their protection",
+        "body": "## Choose the change you actually need\n\nBack Up Tags to Metadata and an exact source correction solve different problems. Back Up Tags to Metadata copies the complete confirmed Tag set and current confirmed Descriptions into CollectiGen-managed XMP fields. It does not create or change Training TXT. An exact source correction removes one reviewed value from the named Training TXT or managed Metadata source. Read the window title, image, exact source and Before/After preview before continuing.\n\n## Choose protection before previewing the targets\n\nThe protection window shows the shared external-write policy: Always, Ask for each operation, or Off. When asked, choose whether this operation should retain verified backups. If a protected destination is missing or unavailable, open the displayed backup settings and return to a fresh preview. Choosing settings does not start the operation.\n\nOff means this new operation may have no durable external restore. Configured saved history may still require private recovery copies; read the exact preview rather than assuming that Off removes existing protection or history. Earlier protected operations remain separate. If the preview asks you to confirm a storage-boundary crossing, review the exact scope and destination before acknowledging it.\n\n## Review the Metadata backup plan\n\nReview Back Up Tags to Metadata separates images that will change from already-current, unsupported, missing-authority and blocked images. Inspect the exact image rows, managed fields, free-space estimate and protection destination. Already current means no write is needed; missing saved Image Knowledge is not permission to invent it.\n\nBack Up Tags for the displayed image count continues with that plan only when its existing readiness and confirmation requirements are satisfied. Nothing to Change stays unavailable. Restore Last Protected Operation is a separate recovery choice for the relevant protected operation; it is not a backup of new targets and does not mean every newer image can be overwritten.\n\n## Keep source correction and image facts distinct\n\nRemove from Training TXT or Remove from Metadata changes the named source value only. It does not remove a confirmed Image Knowledge fact. For a confirmed Tag that should remain true but should not appear in training captions, Keep Fact, Omit from Training opens the separate projection decision. It does not make the fact false or silently rewrite all source files.\n\nCorrect Fact + Training TXT or Correct Fact + Managed Metadata is a different paired decision. It affects Image Knowledge as well as the exact source and has its own availability and protection requirements. Choose it only when the fact itself is wrong. A Description and a Tag are different kinds of value; use the preview's exact field and wording. Cancel returns without requesting the selected action.\n\n## Read the actual result before retrying or restoring\n\nThe result distinguishes verified changes, already-current items, unsupported or blocked work, failures and items not processed after cancellation. Completed images can remain completed even when later images fail or are cancelled. A failed or held result does not establish that nothing changed; keep the reported outcome and recovery location for review.\n\nUse the displayed restore action only for its exact protected operation. Newer data can be held instead of overwritten, and completed restores remain completed if another image is held. No restore location means a durable restore has not been established by that result. Reopen the exact owning operation to inspect retained recovery rather than repeatedly applying an old plan. Closing a result is not undo.\n\n## Finish reading, then deliberately continue\n\nHelp or F1 opens the guide for the current review. Use its sections, Library, Find and Return without losing the protection choice, confirmation or exact plan. Save Note stores your independent reading note; it does not change the backup policy, source or Image Knowledge.\n\nUnsaved or failed notes and active Help work can hold a review action. Settle the reading task, return to the review and deliberately choose the original action again. Refused actions are not replayed. Ordinary readiness, protection, privacy and stale-plan checks still apply when you return.\n",
+        "kind": "decision-guide",
+        "source": "qt_app/metadata_backup_dialog.py; qt_app/source_correction_dialog.py",
+        "license": "CC-BY-SA-4.0",
+        "author": "Codex (AI-authored)",
+        "reviewer": "Pending editorial review",
+        "as_of": "2026-10-30",
+        "synonyms": [
+          "Metadata backup",
+          "Exact source correction",
+          "Restore protected operation",
+          "Keep fact omit training"
+        ],
+        "tags": [
+          "metadata",
+          "source",
+          "protection",
+          "recovery"
+        ],
+        "applicability": [
+          [
+            "CollectiGen source",
+            "2026-10-30"
+          ]
+        ],
+        "links": [
+          "learning:metadata",
+          "learning:recovery",
+          "learning:image-tag-maintenance"
+        ],
+        "contexts": [
+          "source-write-review"
+        ],
+        "review_state": "review-needed"
+      }
+    },
+    "learning:ingest-import-review": {
+      "context": "ingest-import-review",
+      "revision": "2",
+      "body": "## Review the exact images and destination\n\nAdd Images brings selected image families into Ingest for later review. An image family includes the image and the accompanying files named in the preview. Read the destination name, declared storage role and exact root before choosing an add method. A folder selection can preserve its subfolders; selected individual files are added directly to the displayed Ingest folder. Adding images is separate from confirming imported descriptions, Tags or Image Knowledge.\n\n## Choose Copy or Move deliberately\n\nCopy to Ingest leaves the original family in place. Its offered Undo removes only unchanged imported copies while the originals still match. Move to Ingest can remove the originals only after the destination family passes read-back verification; a same-volume rename and a verified copy followed by source removal are different transfer methods. Read the Complete family column and the current action's space requirements.\n\nSwitching Copy and Move updates readiness, space, exact paths and the action label. A family ready for one method may be held for the other. Copy Ready Images to Ingest or Move Ready Images to Ingest applies only to the displayed ready scope, not to every selected or unsupported entry. Cancel returns without requesting the transfer.\n\n## Inspect held, duplicate and unsupported entries\n\nThe readiness summary separates ready families, duplicates skipped and entries needing attention. An exact duplicate already in Ingest is not added again; its source remains unchanged. A collision, missing family member, unavailable transfer preview or action-specific error is not permission to rename, overwrite or retry blindly. Review the displayed reason and correct the owning cause before making a fresh preview.\n\nSelect a row and use Show Exact Paths to inspect every source and planned destination member. Previous Preview Page and Next Preview Page change the visible rows, not the whole planned scope. The page label identifies which part of a larger plan you are viewing. Unsupported entries remain explicitly skipped. If no image is ready, resolve the reported setup or preview problem before continuing.\n\n## Confirm a storage-boundary crossing for this exact scope\n\nA declared Local Only boundary crossing requires its separate confirmation. Review the complete families and destinations before checking it. The confirmation applies to that preview; it does not authorize later uploads, network model work or a different scope. Ordinary readiness and current-source checks still apply. Help and reading notes grant no transfer or sharing authority.\n\n## Continue or finish a saved Add Images selection\n\nReview Saved Add Images separates completed, not-started and held families. Completed receipts are not added again. Review Remaining Images opens a fresh preview of unstarted families with the saved Copy or Move method fixed. Continue Remaining Images is the later action on that preview; opening it is not itself a copy or move.\n\nDiscard Unstarted Selection removes only the unstarted saved selection after its owning confirmation. It does not remove completed images or History. To intentionally use changed source files, choose Add Images again for a fresh preview. Closing the saved review keeps the selection.\n\nIf a family has an uncertain attempt, the saved review holds continuation and discard. Read the recorded recovery details instead of retrying the uncertain family. Unstarted families remain saved. When every family has a completed receipt, Finish Saved Batch closes out that saved batch without copying or moving the images again.\n\n## Keep reading separate from the add decision\n\nHelp or F1 opens the guide for this review. Use its sections, Library, Find and Return without losing Copy/Move, confirmation, selected row, preview page or the saved-batch choice. Save Note stores your independent reading note; it does not add images or change the saved selection.\n\nUnsaved or failed notes and active Help work can hold completion. Finish or cancel the reading task, return to the review and deliberately choose the original action again. A refused action is not replayed. Keep the exact error and reported result if an operation is held or fails; completed and uncertain work must be reviewed through its existing recovery rather than resubmitted automatically. Closing a result does not undo a transfer.\n\n## Check the guide's source when needed\n\nUse Source and Review in the Library to check who wrote this guide, its source date and the versions it describes. These are source-based instructions; check your installed workflow's current messages before acting.\n",
+      "body_sha256": "ac66a7a5293834102e5f7ab6957003e67f5d487f37b6998be3846a53dde2dbcb",
+      "source": "qt_app/ingest_add_batch_dialog.py; qt_app/ingest_import_dialog.py",
+      "as_of": "2026-10-30",
+      "applicability": [
+        [
+          "CollectiGen source",
+          "2026-10-30"
+        ]
+      ],
+      "author": "Codex (AI-authored)",
+      "license": "CC-BY-SA-4.0",
+      "reviewer": "Codex coordinator (separate source/editorial heuristic review, 2026-10-30)",
+      "review_state": "reviewed-source",
+      "required_phrases": [
+        "leaves the original family in place",
+        "read-back verification",
+        "ready scope",
+        "Local Only",
+        "saved Copy or Move method fixed",
+        "uncertain attempt",
+        "Discard Unstarted Selection",
+        "Save Note",
+        "refused action is not replayed"
+      ],
+      "basis": {
+        "prior_plan": "docs/LEARNING_INGEST_IMPORT_REVIEW_PLAN.json",
+        "prior_plan_sha256": "1f062a0287b62c6e84ceff3deb5745ed8321bc3a3ff6f3cb7b81e25458973340",
+        "prior_review": "docs/patches/LRN-01G61A-source-review.json",
+        "prior_review_sha256": "abca0c73fe335ecaafd5550269de4d569c13acef14a2793e2b4ded19bc24a164",
+        "owner_source": "qt_app/ingest_import_dialog.py",
+        "owner_sha256": "1c7bb96a9c81bb3032d040c33b32baf08f4cb769e83738c7a3e0ac5e0574eb7f"
+      },
+      "review_findings": "Actions,scope/readiness/consequences/recovery and cross-links checked against retained source evidence. Qualification ledger stays in metadata/evidence;no new executable/native/installed/novice claim.",
+      "previous_article": {
+        "topic_id": "learning:ingest-import-review",
+        "revision": "1",
+        "title": "Review new and saved Add Images selections",
+        "body": "## Review the exact images and destination\n\nAdd Images brings selected image families into Ingest for later review. An image family includes the image and the accompanying files named in the preview. Read the destination name, declared storage role and exact root before choosing an add method. A folder selection can preserve its subfolders; selected individual files are added directly to the displayed Ingest folder. Adding images is separate from confirming imported descriptions,Tags or Image Knowledge.\n\n## Choose Copy or Move deliberately\n\nCopy to Ingest leaves the original family in place. Its offered Undo removes only unchanged imported copies while the originals still match. Move to Ingest can remove the originals only after the destination family passes read-back verification; a same-volume rename and a verified copy followed by source removal are different transfer methods. Read the Complete family column and the current action's space requirements.\n\nSwitching Copy and Move updates readiness,space,exact paths and the action label. A family ready for one method may be held for the other. Copy Ready Images to Ingest or Move Ready Images to Ingest applies only to the displayed ready scope,not to every selected or unsupported entry. Cancel returns without requesting the transfer.\n\n## Inspect held,duplicate and unsupported entries\n\nThe readiness summary separates ready families,duplicates skipped and entries needing attention. An exact duplicate already in Ingest is not added again; its source remains unchanged. A collision,missing family member,unavailable transfer preview or action-specific error is not permission to rename,overwrite or retry blindly. Review the displayed reason and correct the owning cause before making a fresh preview.\n\nSelect a row and use Show Exact Paths to inspect every source and planned destination member. Previous Preview Page and Next Preview Page change the visible rows,not the whole planned scope. The page label identifies which part of a larger plan you are viewing. Unsupported entries remain explicitly skipped. If no image is ready,resolve the reported setup or preview problem before continuing.\n\n## Confirm a storage-boundary crossing for this exact scope\n\nA declared Local Only boundary crossing requires its separate confirmation. Review the complete families and destinations before checking it. The confirmation applies to that preview;it does not authorize later uploads,network model work or a different scope. Ordinary readiness and current-source checks still apply. Help and reading notes grant no transfer or sharing authority.\n\n## Continue or finish a saved Add Images selection\n\nReview Saved Add Images separates completed,not-started and held families. Completed receipts are not added again. Review Remaining Images opens a fresh preview of unstarted families with the saved Copy or Move method fixed. Continue Remaining Images is the later action on that preview;opening it is not itself a copy or move.\n\nDiscard Unstarted Selection removes only the unstarted saved selection after its owning confirmation. It does not remove completed images or History. To intentionally use changed source files,choose Add Images again for a fresh preview. Closing the saved review keeps the selection.\n\nIf a family has an uncertain attempt,the saved review holds continuation and discard. Read the recorded recovery details instead of retrying the uncertain family. Unstarted families remain saved. When every family has a completed receipt,Finish Saved Batch closes out that saved batch without copying or moving the images again.\n\n## Keep reading separate from the add decision\n\nHelp or F1 opens the guide for this review. Use its sections,Library,Find and Return without losing Copy/Move,confirmation,selected row,preview page or the saved-batch choice. Save Note stores your independent reading note;it does not add images or change the saved selection.\n\nUnsaved or failed notes and active Help work can hold completion. Finish or cancel the reading task,return to the review and deliberately choose the original action again. A refused action is not replayed. Keep the exact error and reported result if an operation is held or fails;completed and uncertain work must be reviewed through its existing recovery rather than resubmitted automatically. Closing a result does not undo a transfer.\n",
+        "kind": "decision-guide",
+        "source": "qt_app/ingest_add_batch_dialog.py; qt_app/ingest_import_dialog.py",
+        "license": "CC-BY-SA-4.0",
+        "author": "Codex (AI-authored)",
+        "reviewer": "Pending editorial review",
+        "as_of": "2026-10-30",
+        "synonyms": [
+          "Add Images",
+          "Copy to Ingest",
+          "Move to Ingest",
+          "Saved Add Images",
+          "Remaining images"
+        ],
+        "tags": [
+          "ingest",
+          "intake",
+          "scope",
+          "recovery"
+        ],
+        "applicability": [
+          [
+            "CollectiGen source",
+            "2026-10-30"
+          ]
+        ],
+        "links": [
+          "learning:image-workflow",
+          "learning:library-move",
+          "learning:recovery"
+        ],
+        "contexts": [
+          "ingest-import-review"
+        ],
+        "review_state": "review-needed"
+      }
+    }
+  },
+  "previous_cohort_revision": "54"
+}

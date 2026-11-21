@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "purpose": "Applied connection-failure guidance delta; do not replace unrelated baseline",
+  "base_public_commit": "80ff366c49caf0795850c2ba4278f992121a93be",
+  "version": "0.6.2-alpha.1",
+  "files": {
+    "suite_core/manager/tag_database_controller.py": {
+      "before_sha256": "2fc7e0e534543ff3de401350b2c08c6f9b742a459b36cf36f953d7cd9bff4161",
+      "after_sha256": "56a51081ad9e2fe2b7ba4843a97fdb55babfe288d4e469b01a13945a81fd4841"
+    },
+    "suite_core/tests/test_tag_database_apply_delivery.py": {
+      "before_sha256": "51f0a5ab29fd5a9392c7cab896d214a4f6c7b9d1e6cc43e108eb36aace12f6cc",
+      "after_sha256": "8ba1cfa521f037f15d149446967560c172324d2f0b0568d8f69cc15eb0fde482"
+    }
+  },
+  "patch_sha256": "009eb2595586c8c5b3a85a42f047e4150643a103fbe8b50e2b56a5110e018efe",
+  "recovery": "Exact admitted preimages retained; git apply --reverse --check before scoped reversal."
+}

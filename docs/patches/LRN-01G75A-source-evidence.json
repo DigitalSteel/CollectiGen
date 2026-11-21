@@ -1,0 +1,51 @@
+{
+  "item": "LRN-01G75A",
+  "status": "bounded known-task completion source complete;G75B/C and full LRN incomplete",
+  "source_base_commit": "d4ec2ddc4bd629feead955177ae538ecacc43e58",
+  "product_fit": "Keep exact saved-history comparison and recovery owned while work finishes;reuse existing typed history surfaces and independent reading without treating window closure as permission to abandon work.",
+  "source_pins": {
+    "core/history_browser.py": "c91ec365c209363dc1700b75671351278f0a5011b5f1331425cf9c5cf3aec260",
+    "qt_app/history_domain_panel.py": "7e734a64ef87bc82519a4dd0ff6ade5bec964fddaec5597594e36407aa6677c0",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "tests/test_history_versions_ui.py": "05e5c184cc7923a931cf9d9d4b70636d70c3500859f2e4bdc571148ef176acf4",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "tests/fixtures/learning_shipped_identity_snapshot_current.json": "afb7bb9bafff13f2485e52638fa8b0039f1a0e50f5462df6c44e789a392d3e08",
+    "resources/learning/bundled_topics.json": "a1455d7a9c35ef34c40d2a4ba55eec8132ed188d1dfa5d08f21702b7fde3a6e1",
+    "qt_app/history_versions_dialog.py": "806ab067ad13540dccbf3f63d00844819f274d5660f80a7110dce2b2e7878e36",
+    "qt_app/history_workspace_dialog.py": "2d79f74777a7c6274c2a0aaa2bf1a9266f5e8d5d8207b6e8f287dcf4bd610c2d",
+    "tests/test_learning_history_completion_ui.py": "5811bcf7e78a7675918806d46ff9c9ffe29b9354e69a58ff8661f78f2c3ea9bd"
+  },
+  "checks": {
+    "distinct_passes": 69,
+    "results": {
+      ".tmp/lrn-full/g75a/functional.xml": "ddd6410d7b43c789072015c85cd4155a3b3503a05fb1324bd03141103c199b33",
+      ".tmp/lrn-full/g75a/embedded.xml": "558260358eff47c008238ddce75d13c2ac3296caf8dce382cb522979f496e5d3"
+    },
+    "ledger": {
+      ".tmp\\lrn-full\\g75a\\reuse-proof.json": "cb568efec11de342a0b351155d7b471d7bf53ff4f279270b3cbd93e52c3b377e"
+    },
+    "tests": [
+      "tests/test_learning_history_completion_ui.py::test_every_result_keeps_original_known_history_work",
+      "tests/test_learning_history_completion_ui.py::test_idle_history_results_preserve_marked_reading",
+      "tests/test_learning_history_completion_ui.py::test_history_completion_rechecks_original_context",
+      "tests/test_learning_history_completion_ui.py::test_workspace_refused_reading_does_not_consume_closed_latch",
+      "tests/test_learning_history_completion_ui.py::test_history_result_listener_can_delete_owner",
+      "tests/test_learning_history_completion_ui.py::test_original_embedded_history_panel_keeps_parent_owned"
+    ],
+    "source_isolation": {
+      "qt_app/history_versions_dialog.py": "Only result flags,central done/imports differ;restoring these yields exact original module AST.",
+      "qt_app/history_workspace_dialog.py": "Only result flags,central done/imports and actual-result _closed latch differ;restoring these yields exact original module AST."
+    },
+    "scope": "Original empty HistoryVersionsDialog and original hosted image panel plus typed workspace memory panels. Memory browser exposes only members/operation_target and forbids every service method. Original QTimer load_page trigger is passively recorded before construction;no real task is launched.",
+    "isolation": "Validated isolated pytest profile;no user-data/history store constructed or accessed. No actual image/history/index/compare/restore/recovery/enrollment/reset/native operation.",
+    "limits": "Supplied known task pointer release only,not physical drain. Existing coordinated worker/admission/stale-result/raw-effects/cancel/shutdown behavior remains unchanged and unqualified here."
+  },
+  "review": {
+    "method": "Primary source lifecycle heuristic,not new UI or novice acceptance",
+    "finding": "Known work cannot be abandoned through inherited accept/done;one current-context result after marked reading. Workspace _closed becomes true only at actual result,so note refusal cannot consume closure.",
+    "visual": "No layout,copy,control or rendering change. Visibility/result/refusal exercised in original empty widgets;no image-history screenshots or full workflow claim.",
+    "future": "G75B freezes canonical coordinated task/delivery/physical-drain boundary. C1/C2 own exact guide and reading before domain/load/compare/restore/recovery/shutdown intent. No existing native or actual restore criterion passed by this child."
+  },
+  "boundaries": "C3A blocked;retained fixtures,Local Only,G16/G31/S and composition/native/release holds unchanged. No actual image/history/index/compare/restore/recovery/enrollment/reset/native operation,Root/Reader trial,deploy/export/push/CI/version claim. Whole LRN incomplete.",
+  "next": "G75B:inspect exact canonical coordinated worker capabilities and freeze original task/admission/raw-return/drain;keep actual history operations disabled."
+}

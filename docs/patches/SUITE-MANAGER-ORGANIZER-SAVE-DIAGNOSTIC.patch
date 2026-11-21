@@ -1,0 +1,8 @@
+--- a/suite_core/manager/organizer_acquisition_ui.py
++++ b/suite_core/manager/organizer_acquisition_ui.py
+@@ -77 +77,4 @@
+-        return self.installation_status_reason(result)
++        status = self.installation_status_reason(result)
++        if not result.connection_saved and result.reason:
++            return f"{status}\nDiagnostic: {result.reason}"
++        return status

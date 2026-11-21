@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "journey_id": "safe-fix-review-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "Scanning System Knowledge",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Queued/running originaltask + currentphase andunknown-total elapsed;no percentage or inferredtotal.",
+      "phase_scope_before_wait": "Original scan statesno writes;originalApply statesbackup/non-cancellableafterstart.",
+      "elapsed_evidence": "QElapsedTimer startsafter normaldispatch;tests wait>=1100ms andobserveElapsedadvance;queuewait included.",
+      "activity_evidence": "Stock40msbarphase advances in enabledstylebranch;disabledstylebranchstopsanimation while200mselapsedtimercontinues. NoOSpreference/nativeclaim.",
+      "responsiveness": "tests/test_learning_safe_fix_activity_ui.py::test_original_running_activity_moves_elapsed_and_retires_at_terminal",
+      "cancellation": "tests/test_learning_safe_fix_activity_ui.py::test_original_running_activity_moves_elapsed_and_retires_at_terminal",
+      "failure_retry": "tests/test_learning_safe_fix_activity_ui.py::test_failure_retires_activity_and_only_visible_explicit_retry_restarts",
+      "completion": "tests/test_learning_safe_fix_activity_ui.py::test_original_running_activity_moves_elapsed_and_retires_at_terminal"
+    },
+    {
+      "name": "Applying checked fixes",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Queued/running originaltask + currentphase andunknown-total elapsed;no percentage or inferredtotal.",
+      "phase_scope_before_wait": "Original scan statesno writes;originalApply statesbackup/non-cancellableafterstart.",
+      "elapsed_evidence": "QElapsedTimer startsafter normaldispatch;tests wait>=1100ms andobserveElapsedadvance;queuewait included.",
+      "activity_evidence": "Stock40msbarphase advances in enabledstylebranch;disabledstylebranchstopsanimation while200mselapsedtimercontinues. NoOSpreference/nativeclaim.",
+      "responsiveness": "tests/test_learning_safe_fix_activity_ui.py::test_original_running_activity_moves_elapsed_and_retires_at_terminal",
+      "cancellation": "tests/test_learning_safe_fix_activity_ui.py::test_original_running_activity_moves_elapsed_and_retires_at_terminal",
+      "failure_retry": "tests/test_learning_safe_fix_activity_ui.py::test_failure_retires_activity_and_only_visible_explicit_retry_restarts",
+      "completion": "tests/test_learning_safe_fix_activity_ui.py::test_original_running_activity_moves_elapsed_and_retires_at_terminal"
+    }
+  ],
+  "untested_states": [
+    "Source-connected controller over newflat synthetic stores and controlledstock Qtworkers only. Motion tests exercise stockstyle-hint branches,not OS preference/native accessibility. Logical terminal presentation is not physicaldrain/RootClose qualification. Startfailure retains originalhold;no startup recoveryimplemented. No actualTagEncyclopedia/Root entry,enrolled/productioncatalog,private data,reset/probe/Root/Reader launch,retained fixture inspection,export/deploy/push/CI or runnablepackage. C3A/LocalOnly/other ownerholds unchanged;fullC/LRNopen."
+  ],
+  "incidental_findings": [
+    {
+      "screen": "C1heldscan/apply",
+      "severity": "medium",
+      "finding": "Previouslystaticphase/noelapsed activity.",
+      "disposition": "Resolvedat source level withstock activity/monotonicelapsed/reducedmotion and13focusedcases;fullC/Root/OS/AT/native/package remainopen."
+    }
+  ],
+  "states": [
+    {
+      "name": "Scanning System Knowledge",
+      "capture_pins": {
+        ".tmp/lrn-full/g87c2/captures/dark-maintenance-reduced-motion/scan.png": "a38918da51212952ac81b699ecff47e2be78593a4bd6dd4fa757042bccf0856b",
+        ".tmp/lrn-full/g87c2/captures/dark-maintenance-scan/01_running_elapsed.png": "a767623c497743a489da763e85321719cc7d2deeb1c54808e5da4d2229a4ec1e",
+        ".tmp/lrn-full/g87c2/captures/dark-maintenance-scan/02_terminal.png": "43fdb11dd2e24eab56264952d7480281bde15c265241ffe35b7718c35edbb4bd",
+        ".tmp/lrn-full/g87c2/captures/light-maintenance-scan/01_running_elapsed.png": "f760e6630e4305e8990685b61c564f5c78f0b51cc2887182ed40e2f1a7188208",
+        ".tmp/lrn-full/g87c2/captures/light-maintenance-scan/02_terminal.png": "1176c6c8607edddafa688b661ee08a785d8eea202ccdcfae41a6ce40e7d5810f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark running/terminal andstock reducedmotion branch at1100x720within1080p",
+      "answers": {
+        "purpose": "Choose deterministic synthetic maintenance proposals and observe original Saved/recovery outcome.",
+        "terms": "Exact guide explains grouped Tagareas,independent discovery rows and meaning of selected counts.",
+        "next_action": "Wait whileexistingoperationsownswork;no canceladvertised. Afterfailure,rescan/review deliberately. Competingactionsdisablewhileactive.",
+        "consequences": "Guide distinguishes canonical parent request from actualSaved acknowledgement and verified recovery;no transaction executed.",
+        "progress": "Originalphase/non-cancelreason staysvisible;queuedcapacity,elapsed/totalunknown andstockactivity showongoingwork. Reducedmotion retainselapsed;nofakepercentage.",
+        "completion": "Originalterminal callbacks hideactivity/elapsed andstoptimers;originalSaved/currentstatusreturns. SyntheticSavedsubset/readbackchecked;physicalRootdrain unqualified.",
+        "recovery": "Failed/stale workretireactivity andretainoriginalerror/Savedauthority. ExplicitvisibleScan/Reviewretrytested. Never-start dispatch retainsoriginalhold withouthealthymovingcue;noadmission recoveryclaim.",
+        "primary_action": "Original blueReviewSafeFixes;modalApplyCheckedFixes plusCancel. Competing actions disable during activeworker.",
+        "action_placement": "Proposal table above checked count/status and fixed footer.",
+        "action_label_outcome": "Apply Checked Fixes requests original parent action,not a Saved promise.",
+        "action_reason": "Inspect scope before requesting selected reusable changes.",
+        "secondary_distinction": "One heading Help button;Feedback stays secondary and Apply/Cancel remain fixedfooter.",
+        "keyboard_scaling": "F1fromtree,mouseHelp,offlineCtrlF/Find/Return and both themes tested;full accessibility/actual parent unqualified.",
+        "visual_clutter": "Sameexistingfooter;phase/explanation,elapsed andactivity onlywhileactive. Noextra panel,primaryaction orCancel. Expandedfooter fits supported1080p;idle returnsonebriefstatus."
+      },
+      "first_run_semantics": "Original controller/worker onnewflat syntheticstores;noRoot/productioncatalog",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "Applying checked fixes",
+      "capture_pins": {
+        ".tmp/lrn-full/g87c2/captures/dark-maintenance-apply/01_running_elapsed.png": "2cb3b019f5ad894bdc3e006634eb060e80b2515e72754267b83302e876a871ee",
+        ".tmp/lrn-full/g87c2/captures/dark-maintenance-apply/02_terminal.png": "87215415b69c072732b1ab23facee3e8d6657856847495d7c82b10cc311b1103",
+        ".tmp/lrn-full/g87c2/captures/dark-maintenance-reduced-motion/apply.png": "bf07163a71bc0b46ed2400c3a7bbf270bcc064243504f3d769eb3c0959e316f6",
+        ".tmp/lrn-full/g87c2/captures/light-maintenance-apply/01_running_elapsed.png": "ff1db49b4b2bad0f88980ee88db185f06bd24d400626ee19ac895b6b10c2fb4b",
+        ".tmp/lrn-full/g87c2/captures/light-maintenance-apply/02_terminal.png": "afe7041ba58ca85b4bb2d4fe67ce88409fd927fb3d72d55cbb57459e1472ef44"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Light/dark running/terminal andstock reducedmotion branch at1100x720within1080p",
+      "answers": {
+        "purpose": "Choose deterministic synthetic maintenance proposals and observe original Saved/recovery outcome.",
+        "terms": "Exact guide explains grouped Tagareas,independent discovery rows and meaning of selected counts.",
+        "next_action": "Wait whileexistingoperationsownswork;no canceladvertised. Afterfailure,rescan/review deliberately. Competingactionsdisablewhileactive.",
+        "consequences": "Guide distinguishes canonical parent request from actualSaved acknowledgement and verified recovery;no transaction executed.",
+        "progress": "Originalphase/non-cancelreason staysvisible;queuedcapacity,elapsed/totalunknown andstockactivity showongoingwork. Reducedmotion retainselapsed;nofakepercentage.",
+        "completion": "Originalterminal callbacks hideactivity/elapsed andstoptimers;originalSaved/currentstatusreturns. SyntheticSavedsubset/readbackchecked;physicalRootdrain unqualified.",
+        "recovery": "Failed/stale workretireactivity andretainoriginalerror/Savedauthority. ExplicitvisibleScan/Reviewretrytested. Never-start dispatch retainsoriginalhold withouthealthymovingcue;noadmission recoveryclaim.",
+        "primary_action": "Original blueReviewSafeFixes;modalApplyCheckedFixes plusCancel. Competing actions disable during activeworker.",
+        "action_placement": "Proposal table above checked count/status and fixed footer.",
+        "action_label_outcome": "Apply Checked Fixes requests original parent action,not a Saved promise.",
+        "action_reason": "Inspect scope before requesting selected reusable changes.",
+        "secondary_distinction": "One heading Help button;Feedback stays secondary and Apply/Cancel remain fixedfooter.",
+        "keyboard_scaling": "F1fromtree,mouseHelp,offlineCtrlF/Find/Return and both themes tested;full accessibility/actual parent unqualified.",
+        "visual_clutter": "Sameexistingfooter;phase/explanation,elapsed andactivity onlywhileactive. Noextra panel,primaryaction orCancel. Expandedfooter fits supported1080p;idle returnsonebriefstatus."
+      },
+      "first_run_semantics": "Original controller/worker onnewflat syntheticstores;noRoot/productioncatalog",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "Queued capacity,failure/retry andstale retirement",
+      "capture_pins": {
+        ".tmp/lrn-full/g87c2/captures/dark-maintenance-retry/apply_explicit_retry.png": "87215415b69c072732b1ab23facee3e8d6657856847495d7c82b10cc311b1103",
+        ".tmp/lrn-full/g87c2/captures/dark-maintenance-retry/apply_failed.png": "917c394611b6d79050aac4c9a9787209b4ca8ffd0768ecfb07146a386a557e7b",
+        ".tmp/lrn-full/g87c2/captures/dark-maintenance-retry/scan_explicit_retry.png": "43fdb11dd2e24eab56264952d7480281bde15c265241ffe35b7718c35edbb4bd",
+        ".tmp/lrn-full/g87c2/captures/dark-maintenance-retry/scan_failed.png": "917c394611b6d79050aac4c9a9787209b4ca8ffd0768ecfb07146a386a557e7b",
+        ".tmp/lrn-full/g87c2/captures/light-maintenance-queued/waiting_original_task.png": "ed97b2d07019a50ac060a26becdc990886f13feb5705781c117e32a900e8c95e",
+        ".tmp/lrn-full/g87c2/captures/light-maintenance-stale/retired_without_saved.png": "679f6392fb71f80fb1f20d5c484547d2df2597e930c21a1d1f685ef0df2d8a27"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Sourcequeued/error/retry/currentstatus frames within1080p",
+      "answers": {
+        "purpose": "Choose deterministic synthetic maintenance proposals and observe original Saved/recovery outcome.",
+        "terms": "Exact guide explains grouped Tagareas,independent discovery rows and meaning of selected counts.",
+        "next_action": "Wait whileexistingoperationsownswork;no canceladvertised. Afterfailure,rescan/review deliberately. Competingactionsdisablewhileactive.",
+        "consequences": "Guide distinguishes canonical parent request from actualSaved acknowledgement and verified recovery;no transaction executed.",
+        "progress": "Originalphase/non-cancelreason staysvisible;queuedcapacity,elapsed/totalunknown andstockactivity showongoingwork. Reducedmotion retainselapsed;nofakepercentage.",
+        "completion": "Originalterminal callbacks hideactivity/elapsed andstoptimers;originalSaved/currentstatusreturns. SyntheticSavedsubset/readbackchecked;physicalRootdrain unqualified.",
+        "recovery": "Failed/stale workretireactivity andretainoriginalerror/Savedauthority. ExplicitvisibleScan/Reviewretrytested. Never-start dispatch retainsoriginalhold withouthealthymovingcue;noadmission recoveryclaim.",
+        "primary_action": "Original blueReviewSafeFixes;modalApplyCheckedFixes plusCancel. Competing actions disable during activeworker.",
+        "action_placement": "Proposal table above checked count/status and fixed footer.",
+        "action_label_outcome": "Apply Checked Fixes requests original parent action,not a Saved promise.",
+        "action_reason": "Inspect scope before requesting selected reusable changes.",
+        "secondary_distinction": "One heading Help button;Feedback stays secondary and Apply/Cancel remain fixedfooter.",
+        "keyboard_scaling": "F1fromtree,mouseHelp,offlineCtrlF/Find/Return and both themes tested;full accessibility/actual parent unqualified.",
+        "visual_clutter": "Sameexistingfooter;phase/explanation,elapsed andactivity onlywhileactive. Noextra panel,primaryaction orCancel. Expandedfooter fits supported1080p;idle returnsonebriefstatus."
+      },
+      "first_run_semantics": "Queuedoriginaltask andexplicitretry;artificial dispatchrefusal tests arecomponent evidence only",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "source_pins": {
+    "qt_app/system_knowledge_maintenance_widget.py": "7046afa44269acf6ae4d9ed432b12ca5733e879295e339843675315275a280f1",
+    "tests/test_learning_safe_fix_activity_ui.py": "43e4c096627270d5dd1e05b2c8d6087d923a6285d7edf3bc30f403c96908bf2b",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "qt_app/knowledge_maintenance.py": "0486bc1de12d8d2ce295069f0098be863886615eb8dabc33201d1b2fe366fad8",
+    "core/knowledge_curator.py": "10d68d2ddab43275770b476627e5dd0b0fa5ea3cb72063c713e71d042e1dcb29",
+    "core/tag_database.py": "5873f6f97bdd015575f5ff973cd222914a10a83f89c9135ff35ea6938a3528bc",
+    "core/discovery_registry.py": "45aebfa7696c4bdf5157ec09b9bc5717994c9ad73f764a990ff35d360a09e9cb",
+    "core/category_registry.py": "b91b9ca81a823741c2e83bf56c0fef6128e4154c59681547a5ce7721ff20db86",
+    "core/catalog_admission.py": "1349fbfc42953aeda94a2bcdc8b95b90632a5d08460f50833352ccc77cda8d5c",
+    "tests/test_learning_safe_fix_connected_ui.py": "c478e05569d61011338c20f140db492cdc9c985b4196dbfd00d7b8022ee2f738",
+    "qt_app/help_content.py": "64e962ecafaafdfb2ab378d3576a59f521b3fe3d987343474781e89affa234a5",
+    "qt_app/learning_help_search.py": "a0f818e9906e4d6528a7f6f7c516899d73a02220ed6743e3b106ba3ffadbe4ed",
+    "resources/learning/bundled_topics.json": "2b9a10376a69290a8d6d3c38a701be9474311a06994901a46ec0e4e3de23a092",
+    "docs/patches/LRN-01G87C1-evidence.json": "24c264f12abf5faef9d00cbdb814ad4897e909ffa01263807af1712d1ab2cd5c",
+    "core/content_sensitivity.py": "08d864bf716160ec9e8ceedbccad14b35af7e08da0922ad49fe964fff7b33093",
+    "core/events.py": "2da23478d14faf0078aedb86ba383be12ae5bfbbfa19a3d5a41a066a5c844cc4",
+    "qt_app/modal_feedback.py": "5623b83c7d9bf2e4b084045c34f246fc57038abdf7781d3b5a228d197f373819",
+    "core/learning_library.py": "2fb391d5fb377b32167bdccc157a5bee1fdef6a15ad9a380f741a4b8c3d6ac92",
+    "docs/patches/LRN-01G87B-reviewed-identity.json": "6571b1e1de3fc08457cc9f59bbe3f865ed5e313282c4f84ea52b368df5620a1f",
+    "qt_app/status_notifications.py": "d57a856753b6961a4d5f654df42629e96f4e7aa188c722451e46130050098118"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g87c2/captures/dark-maintenance-apply/01_running_elapsed.png": "2cb3b019f5ad894bdc3e006634eb060e80b2515e72754267b83302e876a871ee",
+    ".tmp/lrn-full/g87c2/captures/dark-maintenance-apply/02_terminal.png": "87215415b69c072732b1ab23facee3e8d6657856847495d7c82b10cc311b1103",
+    ".tmp/lrn-full/g87c2/captures/dark-maintenance-reduced-motion/apply.png": "bf07163a71bc0b46ed2400c3a7bbf270bcc064243504f3d769eb3c0959e316f6",
+    ".tmp/lrn-full/g87c2/captures/dark-maintenance-reduced-motion/scan.png": "a38918da51212952ac81b699ecff47e2be78593a4bd6dd4fa757042bccf0856b",
+    ".tmp/lrn-full/g87c2/captures/dark-maintenance-retry/apply_explicit_retry.png": "87215415b69c072732b1ab23facee3e8d6657856847495d7c82b10cc311b1103",
+    ".tmp/lrn-full/g87c2/captures/dark-maintenance-retry/apply_failed.png": "917c394611b6d79050aac4c9a9787209b4ca8ffd0768ecfb07146a386a557e7b",
+    ".tmp/lrn-full/g87c2/captures/dark-maintenance-retry/scan_explicit_retry.png": "43fdb11dd2e24eab56264952d7480281bde15c265241ffe35b7718c35edbb4bd",
+    ".tmp/lrn-full/g87c2/captures/dark-maintenance-retry/scan_failed.png": "917c394611b6d79050aac4c9a9787209b4ca8ffd0768ecfb07146a386a557e7b",
+    ".tmp/lrn-full/g87c2/captures/dark-maintenance-scan/01_running_elapsed.png": "a767623c497743a489da763e85321719cc7d2deeb1c54808e5da4d2229a4ec1e",
+    ".tmp/lrn-full/g87c2/captures/dark-maintenance-scan/02_terminal.png": "43fdb11dd2e24eab56264952d7480281bde15c265241ffe35b7718c35edbb4bd",
+    ".tmp/lrn-full/g87c2/captures/light-maintenance-apply/01_running_elapsed.png": "ff1db49b4b2bad0f88980ee88db185f06bd24d400626ee19ac895b6b10c2fb4b",
+    ".tmp/lrn-full/g87c2/captures/light-maintenance-apply/02_terminal.png": "afe7041ba58ca85b4bb2d4fe67ce88409fd927fb3d72d55cbb57459e1472ef44",
+    ".tmp/lrn-full/g87c2/captures/light-maintenance-queued/waiting_original_task.png": "ed97b2d07019a50ac060a26becdc990886f13feb5705781c117e32a900e8c95e",
+    ".tmp/lrn-full/g87c2/captures/light-maintenance-scan/01_running_elapsed.png": "f760e6630e4305e8990685b61c564f5c78f0b51cc2887182ed40e2f1a7188208",
+    ".tmp/lrn-full/g87c2/captures/light-maintenance-scan/02_terminal.png": "1176c6c8607edddafa688b661ee08a785d8eea202ccdcfae41a6ce40e7d5810f",
+    ".tmp/lrn-full/g87c2/captures/light-maintenance-stale/retired_without_saved.png": "679f6392fb71f80fb1f20d5c484547d2df2597e930c21a1d1f685ef0df2d8a27"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g87c2/execution.json": "3661762f0a3702faf6ebcde3adabcccc9a492228918e41c3e48728c7664f2f5b"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary source heuristic reviewer",
+    "finding": "13focusedactivitycases/16inspectedframes qualify boundedqueued/running/reducedmotion/retirement andexplicitretry only. C1domain/backup evidence preserved;fullpage/Root/production/native/package/novice incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G87C2-evidence.json": "6c924acd34d8f7d6834060604255b2e3ce3b6a3ddddecb16e27418246ee9df10"
+    },
+    "reviewed_pins_sha256": "7337a616b995becc257262ee94e5833b9f9e21297ea6c6fc986cd17ea39aa566"
+  }
+}

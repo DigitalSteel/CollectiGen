@@ -1,0 +1,6 @@
+--- a/tools/build_manager_distribution.py
++++ b/tools/build_manager_distribution.py
+@@ -154 +154,2 @@
+-    require(set(name for name in expected if name.endswith('.py')) <= set(module.get('runtime_files', [])),
++    require({name for name in expected if name.endswith('.py') or name.startswith('tools/')}
++            <= set(module.get('runtime_files', [])),

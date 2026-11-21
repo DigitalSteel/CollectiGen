@@ -1,0 +1,11 @@
+--- a/core/manager_update_service.py
++++ b/core/manager_update_service.py
+@@ -320,6 +320,8 @@
+             raise InterruptedError("Manager update staging cancelled safely.")
+         try:
+             self.acquisition.revalidate_offer(offer, should_cancel=should_cancel, refresh_listing=True)
++        except InterruptedError:
++            raise
+         except (ValueError, OSError):
+             if self._offer is offer:
+                 self._offer = None

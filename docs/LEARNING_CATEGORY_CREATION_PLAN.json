@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G68",
+  "parent": "LRN-01G",
+  "phase": "Bounded Plan complete; implementation belongs to G68A",
+  "evaluated_head": "c21a979a358f814857ad7f9684441dbcc5670cda",
+  "selection": "G67C source checkpoint completed. Existing unchecked source-qualified children retain their actual-entry/native/package/novice gates; no repeated testing. Retained census first candidate RunAIDialog has changed constructor/start/result/memory-recovery methods and remains reference-only rather than adopting unrelated work. CategoryCreationDialog and its immediate factory/persistence/busy methods match HEAD and provide one independent, isolatable source outcome. Other Category dialogs remain separate, not an automatic four-dialog batch.",
+  "ownership": {
+    "source": "qt_app/category_workspace.py::CategoryCreationDialog",
+    "source_sha256": "b3d2097f063def55bb38576672ba58464a6c59c9ab191f5560c08d4872ba7499",
+    "class_matches_HEAD": true,
+    "immediate_consumers_match_HEAD": [
+      "CategoryWorkspace.create_category_dialog",
+      "CategoryWorkspace._persist_automatic_change",
+      "CategoryWorkspace.has_unsaved_changes"
+    ],
+    "shared_checkout": "CategoryWorkspace has unrelated dirty methods; preserve all of them. Only exact HEAD-based child/import candidates may be staged. A clean AST is isolation evidence, not release of any explicit owner hold.",
+    "chat_snapshot": "Read-only current app snapshot lists this chat as the only active CollectiGen chat. notLoaded chats do not release unresolved holds. No cross-chat messages."
+  },
+  "reuse": {
+    "stock": "ContextHelpButton, exact section_help/context/topic, LearningOwnerDialog.done, close_learning_libraries, existing bounded parent category choice, current create_requested signal and CategoryWorkspace verified persistence callbacks.",
+    "gap": "No local Help explains creating a Category separately from pending Tag-name decisions. _request_create can emit new intent without settling reading. finish records a saved category before accept but leaves _saving true; simply introducing a reading veto would strand the known-saved child with disabled controls. Direct result paths also need the existing saving authority preserved.",
+    "minimum": "Retain the exact known saved category before presentation, expose deliberate completion after reading settles, and guard new intent/result completion using stock services. No new transaction, scheduler, queue, storage or reader."
+  },
+  "child": {
+    "id": "LRN-01G68A",
+    "phase": "Ready for bounded source Implement/Evaluate",
+    "outcome": "Understand and deliberately create one System Knowledge Category while preserving Learning notes and the exact already-saved result without repeating creation.",
+    "owned": {
+      "qt_app/category_workspace.py": "CategoryCreationDialog and required imports only; original factory/persistence/core remain exact. Add exact Help, pre-intent reading/recheck, direct-result save guard, data acknowledgement before guarded completion and readable known-saved retry. Preserve name/parent and existing failure retry.",
+      "qt_app/help_content.py": "One exact Category creation guide and section entry; all other guides exact.",
+      "qt_app/learning_help_search.py": "One exact context binding; prior bindings exact.",
+      "resources/learning/bundled_topics.json": "One additive topic with dated source/license/reviewer metadata and relevant existing links; prior83 topic objects exact, increment cohort revision once. Original shipped identity fixture remains unchanged.",
+      "tests/test_learning_category_creation_ui.py": "New explicit synthetic metadata and memory callbacks; isolated Learning note persistence only. Preserve existing category tests.",
+      "documentation": "Outcome/evidence/review receipt, affected journey and navigation row, roadmap and Unreleased note. No application version or release qualification."
+    },
+    "guide_requirements": [
+      "Name and full semantic parent path versus Top level; category hierarchy is not Tag text or automatic image assignment.",
+      "Create saves a verified System Knowledge Category independently; pending Tag decisions still require their own Save Decisions.",
+      "Validation/save failure preserves draft and offers explicit retry; saved acknowledgement, window acceptance and downstream caller choice are distinct.",
+      "Reading notes/search can refuse new intent or Close; settle reading and choose again, with no queued creation or repeat after a saved result.",
+      "Explain saving/known-saved/failed states and cancellation limits without claiming rollback, native execution or data recovery."
+    ],
+    "checks": [
+      "Freeze current source/test pins and change-to-check map before application edits; preview exact owned paths with stock planner.",
+      "Reading veto before signal emission; post-reading name/parent/owner/saving checks; no automatic replay on closing reading.",
+      "Saving blocks every direct accept/reject/done/Close/Escape completion; exact finish metadata is retained before a real stock reading veto and may complete deliberately once without another create signal.",
+      "Failure preserves editable draft; duplicate/reentrant or contradictory finish cannot replace a known result or trigger a second operation.",
+      "Visible Help/F1/Library/Find/Return and isolated Save Note/retry; dark/light source captures of draft,saving,failure and reading-held known-saved completion. Reuse unchanged shared-reader evidence.",
+      "Exact class/import delta, prior corpus objects and original shipped snapshot unchanged; proportional document/map/journey checks and narrow local commit. No real CategoryWorkspace transaction."
+    ],
+    "acceptance_boundary": "Only bounded source/memory behavior may complete here. Actual Category Workspace/Tag-decision entry, real saved catalog transaction, caller refresh, native/package/recovery and independent novice acceptance remain explicit and cannot be marked passed by component actors."
+  },
+  "limits": "No actual creation/reset/merge/catalog write, Local Only access, model/source/provider operation, probe, Root/Reader trial or retained-fixture change. C3A/G16/G31/S and source-composition/private/release holds retained. No deploy/export/push/CI. Whole LRN stays incomplete.",
+  "product_fit": "Make a small System Knowledge creation decision understandable without conflating its saved Category with pending Tag decisions, reusing the existing transaction and reading authority.",
+  "next": "Implement G68A from the exact child boundary;do not recheck G67C unless its relevant inputs change."
+}

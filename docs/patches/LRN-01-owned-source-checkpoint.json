@@ -1,0 +1,746 @@
+{
+  "kind": "unapplied owned-source patch checkpoint; not an application tree commit/export/build",
+  "HEAD": "8b5bc88ce37077fa74aac8be0aaf1d6285e826cb",
+  "patch": "docs/patches/LRN-01-owned-source-checkpoint.patch",
+  "patch_sha256": "8b498199cbe6d7a44a1979008f88b47205c57040075e702dcfd2b4675e7f3ae1",
+  "patch_paths": [
+    {
+      "path": "qt_app/components.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+      "current_sha256": "359f8c3837d3ef024370250e754ec0fc758be2e2bcea9fc15c1bc934450c419b",
+      "lines_added": 11,
+      "lines_removed": 3
+    },
+    {
+      "path": "qt_app/relationship_workspace.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "db33623a6247c123831984b2c1e2c2146b85786bd619935277633305d40de367",
+      "current_sha256": "7833c981c78ea3226713289c7bd6c1eb4ff8bfb6a5740f7d9d234e61a501c9d6",
+      "lines_added": 79,
+      "lines_removed": 2
+    },
+    {
+      "path": "qt_app/help_content.py",
+      "basis": "Reviewed S1 exact HEAD delta plus owned root/follow-up additions; prior115topic prefix retained",
+      "base_sha256": "3bec59b32bb7f88056f63f23654af50d1b75c4196fe5f58e7b1ba6131adf85ca",
+      "current_sha256": "f29bc29ed12d192469dec0d177aa79fa1a8272b5fe2ff3c27936061b5dd1bb6a",
+      "lines_added": 144,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/learning_help_search.py",
+      "basis": "Reviewed S1 exact HEAD delta plus owned root/follow-up additions; prior115topic prefix retained",
+      "base_sha256": "6c70fcc3d581ef2dd2013dc0685bd29b5326762bd15d945cea2e923afb096e39",
+      "current_sha256": "f16db82717c655162f78d6b2f4119f3963842b05fb407d138f64447b7c6b1f11",
+      "lines_added": 60,
+      "lines_removed": 0
+    },
+    {
+      "path": "resources/learning/bundled_topics.json",
+      "basis": "Reviewed S1 exact HEAD delta plus owned root/follow-up additions; prior115topic prefix retained",
+      "base_sha256": "d7820bfca79b620833fb1b6ca6b009a0d5d6510f69a6562fe98b11f22ad9da95",
+      "current_sha256": "4b0a1bc36b562f498a95fa2607123db9ee469392cf3cf21e81322a4c42360e0f",
+      "lines_added": 1650,
+      "lines_removed": 1
+    },
+    {
+      "path": "tests/test_learning_relationship_migration_guidance_ui.py",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "28d6fa3617cd29c9b83f403a5d44501e27a10abdbfa371a0c4b7fc1cf35b6e0a",
+      "lines_added": 195,
+      "lines_removed": 0
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "590965d6b7c4289b159c58a208abb7cab523043fe3c1081f69456a44532a3f5f",
+      "current_sha256": "f78dab9a33db8720ff79440a6073b515c41a46a3c74689ee1b57c4175063a3c6",
+      "lines_added": 261,
+      "lines_removed": 5
+    },
+    {
+      "path": "CHANGELOG.md",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "4df2ed9ea884db923c21ea5b7546a58593cea75fac98058b77d4a8dc95f121a3",
+      "current_sha256": "2f0cadcbd676a2733c6ca452591ec655ce0929cd0545e5efd837884d999f1de1",
+      "lines_added": 20,
+      "lines_removed": 0
+    },
+    {
+      "path": "docs/UI_JOURNEYS.json",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "72e05ae6fd5f0c15501d5b497d2555ceb8c4ea134382517d0cfd911d357d8d05",
+      "current_sha256": "34173295119dffe8a155e8af5d203e123367498c6132d09c8e08251d3872cf52",
+      "lines_added": 606,
+      "lines_removed": 4
+    },
+    {
+      "path": "docs/LEARNING_MILESTONE_EXECUTION_PLAN.json",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "7a43571b0c14d0cf09ef4eb255e63735415df97dc13750274e92e4ea6e19bf63",
+      "lines_added": 5470,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/ai_run_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "9b7552686a69b6a320b4ce3f5d261fbaa7da0e1717a6374ebf6741c9b436221b",
+      "current_sha256": "242a0c128efa318d359d8efa79f8cbc534db9f6c67d07a3668ff01cfe96165b3",
+      "lines_added": 116,
+      "lines_removed": 12
+    },
+    {
+      "path": "qt_app/preparation_result_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "a774e9e543f7330e707d2074fdd69805a035969039c897dac268c4b7a5cbe614",
+      "current_sha256": "5814977608a4043aa7c39148c3622d231078a81db1afce8cf5c78cab8643eb61",
+      "lines_added": 64,
+      "lines_removed": 5
+    },
+    {
+      "path": "qt_app/ingest_page.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "499d8a1284cd7e28211b5790d0ba2f38d64dc078263d403f6328f29bbc9ecf75",
+      "current_sha256": "c12fd7dc5eaa57592cf94d1c81fd25dee854a322851349f3fc8ad1b978929571",
+      "lines_added": 93,
+      "lines_removed": 5
+    },
+    {
+      "path": "tests/test_learning_preparation_guidance_ui.py",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "2a75b6b8262f5c7cf896f41d84e5dca24dc3efcc2e345438f03dfe2c400d5d5b",
+      "lines_added": 332,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/ai_runtime_controls.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "65dc595b6af8e5ab75af474254bd1ea4747b71d226b00d54a99b15157b450ec8",
+      "current_sha256": "bb787d05cc3dcd691e16d69351748893d57fc8e87d8b22ecaf6394212f2d6f6a",
+      "lines_added": 15,
+      "lines_removed": 4
+    },
+    {
+      "path": "qt_app/category_workspace.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "878af72b1ca9c5b01f76bb43e02267ff044ee7ac65f1ae3461453fbb22eb75cd",
+      "current_sha256": "95361aacbdd1f5363a90bc12a697288b8a1a0f8158bac104289fdb23b6dabbe7",
+      "lines_added": 26,
+      "lines_removed": 2
+    },
+    {
+      "path": "qt_app/character_record_editor.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "2c42e6f4546065866874f121fc809384579c26379bdaba926e6623124c8ccf4e",
+      "current_sha256": "94bc8ee851c050c7835da6abc6e0b9834e97629239067948ed1b38317efcdb51",
+      "lines_added": 33,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/knowledge_pack_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "e58ffa41284951d528abb6dd23fc15d63d06d6e43eaf16fccf23064fd011ecaa",
+      "current_sha256": "546a0ac88ced8cdada9d15336194dcf8c4122ad503e6838e956e26518eff8fab",
+      "lines_added": 71,
+      "lines_removed": 6
+    },
+    {
+      "path": "qt_app/tag_alias_preflight_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "bc9af5a7fe8ba021c523498240d43aa7119950cc4c79c69dcd54e8900073dca2",
+      "current_sha256": "a8198cc524918dae1666954cf60c1fbafd5752de502fc396a1ec55e8903b7ccb",
+      "lines_added": 28,
+      "lines_removed": 2
+    },
+    {
+      "path": "qt_app/tag_appearance_editor.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "1cfd41023dc571caaa460af9b8505e112bd27343a5b612df8142561fb2deb0fb",
+      "current_sha256": "79475f604d3a027540b1d61f71c10e925f7fb22e97f18e99d2fde4c32d397296",
+      "lines_added": 12,
+      "lines_removed": 1
+    },
+    {
+      "path": "qt_app/tag_broader_discovery_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "856ae4def46130a8bb88ab3bb9501a3a946bf13c58e49d18d515906d854e6fb6",
+      "current_sha256": "95a73790e745ebebe16e85f448c117295ea42d3b45f9ddfaac12ff0fbf16a45b",
+      "lines_added": 25,
+      "lines_removed": 1
+    },
+    {
+      "path": "qt_app/tag_identity_review.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "70ea2e95b57683fc725eb3bc1a47d453a8ad62bb9db2765ad91ff04a83dbcbbf",
+      "current_sha256": "a0cdcfcb16e2a54918e63b10f8e6e43bb9f70c7323a294cdd43c93a72e562f0d",
+      "lines_added": 72,
+      "lines_removed": 3
+    },
+    {
+      "path": "qt_app/tag_relationship_editor.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "853668aa702023541d0eaadb7f660d934879d54481c15f2205f7918c278ab7b7",
+      "current_sha256": "5e236a4fa77a7260f60b0014c16c54ffadce06441f14d20607a0a055404a6fa6",
+      "lines_added": 37,
+      "lines_removed": 1
+    },
+    {
+      "path": "qt_app/tag_template_builder_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "833a0341d96fd2c1285f7ed96f3342c44e3ca5c8fd9cf2ee4203caf0ad894d04",
+      "current_sha256": "f210b28db7c57d3c2c99de81c23bc8abf0ca6d98403243732d1ccb4191456057",
+      "lines_added": 56,
+      "lines_removed": 1
+    },
+    {
+      "path": "qt_app/tag_template_discovery_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "2dcb666f9dcd3a153c03689692468d28cd322807357dd0319ff87d9b54f203d9",
+      "current_sha256": "4b239d82c7187fc497a4abd07082615189b4fbde2375a26784b8409750d7ec9e",
+      "lines_added": 24,
+      "lines_removed": 1
+    },
+    {
+      "path": "qt_app/tag_template_expansion_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "c5255dd3499cbffd6ad48cec5ebd68e49167323e11abfb02444b69e3e8e5ded3",
+      "current_sha256": "0eccab1acf9933a0a0a4a1e57543ac0d20dc62d94d59f73529fefcb8cbac2420",
+      "lines_added": 24,
+      "lines_removed": 1
+    },
+    {
+      "path": "qt_app/tag_template_organization_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "73875123550f4cbdf45a207574824fc47130bd25382d36e7417ffc38509615fa",
+      "current_sha256": "d2a820cfb989fda340a721abc5313f931ac4e0dc0c8db9a9d658cd623b973c38",
+      "lines_added": 33,
+      "lines_removed": 4
+    },
+    {
+      "path": "qt_app/tag_template_policy_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "cac4c7239d66c8f22c2170d7bd5762ea17814b2e49105d0f2c73b16586bce9d6",
+      "current_sha256": "838fe49891753a1d0d40b3fe03724665caa88d6fb294b46af7f2730cd52a110d",
+      "lines_added": 25,
+      "lines_removed": 1
+    },
+    {
+      "path": "qt_app/vocabulary_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "a7ed8b8b845d771643cfee21d42c9718f3bf4950a89c47fd0ae73faf9f8c2488",
+      "current_sha256": "5888ddb05dfc72e6561807708ed5797773d2714f02e25236295fb0f35c22ad58",
+      "lines_added": 26,
+      "lines_removed": 1
+    },
+    {
+      "path": "tests/test_learning_vocabulary_guidance_ui.py",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "d992c43661237bc00ac13081fd3128bef04ce2f868260123ffcf4ed3cb1e2cac",
+      "lines_added": 528,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/dialog_lifetime.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+      "current_sha256": "906a37362fbc59f23385fcc1b81ce9a61fd47d954c634b23085684616ad0572e",
+      "lines_added": 118,
+      "lines_removed": 0
+    },
+    {
+      "path": "tests/test_tag_template_organization_ui.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "349cef67662dc73420f507469d0ba975b721303150b9b300024ac166be32c1f4",
+      "current_sha256": "517f3e9c3922818b6add3bc066c5f5b6b2b74c22a261a1cdcb3d9a50bbe7675e",
+      "lines_added": 2,
+      "lines_removed": 2
+    },
+    {
+      "path": "qt_app/onboarding_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "248f407100d6d3f180ab49db93a0923a171b507e43b4a9a00b68a6edabf95ee4",
+      "current_sha256": "033fdb9c4ec613fcc5405992e66df05025d35ee382114d2ffcb62b686ce76fe7",
+      "lines_added": 97,
+      "lines_removed": 7
+    },
+    {
+      "path": "qt_app/update_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "1809851892efc0444e3f1f0079695509d4008c451f1f36794ba6dd4b88f789d7",
+      "current_sha256": "5c05df63b51c14c4ef9ce28bca37f3d9d9ee0ab199b6636f1e59547356e19cc8",
+      "lines_added": 22,
+      "lines_removed": 2
+    },
+    {
+      "path": "tests/test_learning_setup_decision_guidance_ui.py",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "2cb0e7868449db6703481cb8bf836010976e5015f7a833975d0d604292985691",
+      "lines_added": 212,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/resolution_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "5eca13df6bef54f2852215e61a43a62a988fb73753c14b06dadc59a38d84a9b3",
+      "current_sha256": "0fa77e8d5624e10a92871b3875c1ce660c4c94d17af427b47abbcdffcf97ee83",
+      "lines_added": 71,
+      "lines_removed": 12
+    },
+    {
+      "path": "qt_app/resolution_models_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "fa3122e3affd0521cdd29f3ad99ece931d0b377fa23fa518c80d7470e2d07ccb",
+      "current_sha256": "cc51281d1c8727bfca2965b7dc7d4f235e8a06772a8675578f8e66d12871231b",
+      "lines_added": 73,
+      "lines_removed": 10
+    },
+    {
+      "path": "tests/test_learning_resolution_guidance_ui.py",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "67e1dd3626b1a555a3865ded656635b32e0c5930866c5c86f67103de3cdcb9c0",
+      "lines_added": 205,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/swarm_companion_package_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "0b4624ba50d714c596f9dc643d5129e348096d29e54abeb87fecac2c1b1a5bd4",
+      "current_sha256": "b653b11f2db728152a57a4f0cf69c1e89904e67a2a53b24b0fa29166fe1db790",
+      "lines_added": 55,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/swarm_configuration_backup_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "1e558ca048931aeeb70136dea0ba0592b09e096aee8fa38b17adb47fbaa9b2bb",
+      "current_sha256": "3e90511752a2cbd5a2eb89c0846eb161f2fd220998d836b374e70ab96defb5e2",
+      "lines_added": 68,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/swarm_model_import_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "60ca053ae34a6262863caffea89f985247adedcd6d199ad570998f9853ff6a17",
+      "current_sha256": "04bcf8c3e675835844de54b337650133ca266fefd3b8c4f390ed2851e692c2c4",
+      "lines_added": 81,
+      "lines_removed": 3
+    },
+    {
+      "path": "qt_app/swarm_model_paths_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "505436a02b9290704f0566b4d53e62b7b1ee40d457e300869236a981491ab539",
+      "current_sha256": "834bd2380829af8841c6fc3295ccf6f8d679c8f6cfd610b92fc02a4317badaf9",
+      "lines_added": 67,
+      "lines_removed": 1
+    },
+    {
+      "path": "qt_app/swarm_onboarding_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "346755eb25a0342b50daae0777af7165e3834ef0faf824c19685da2ff69c9ce9",
+      "current_sha256": "2f1a65251d2730dcb8525d0140d0079a383d9b07a7236cec09a26fc9fbfc889b",
+      "lines_added": 69,
+      "lines_removed": 4
+    },
+    {
+      "path": "qt_app/swarm_preset_import_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "7bf3c3c5af62c8f868eb3dcbd0f57aae8028d1b72ec271bc302cd42df8bead0a",
+      "current_sha256": "51091dff4360dd9977394a6dff8d34138f2007054be615f05f6f1f341f117290",
+      "lines_added": 61,
+      "lines_removed": 1
+    },
+    {
+      "path": "tests/test_learning_swarm_transfer_guidance_ui.py",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "b61ebe94a81b6720199e7317038aed9f91834dabbe7691601fd420457dbfc6e9",
+      "lines_added": 214,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/training_adapter_preview_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "459c1ee9a982eb3e25b3dd41a4ac3979d13ba12afb36620318e3ac76e4cecc36",
+      "current_sha256": "3df0f5fb535fce0d427ba69b70917db271a92bf22be67c53b37de972e59aa7bf",
+      "lines_added": 49,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/training_candidate_plan_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "2ec6beefb1f15a2b4f46fb71c55459a0fb81b8504bc17ebdc8b91e08b7d0ff35",
+      "current_sha256": "3c2e14bd1ef8993f7d804de06933ce9fd6eef00332c3daae971df1bcf15c1c26",
+      "lines_added": 149,
+      "lines_removed": 1
+    },
+    {
+      "path": "qt_app/training_execution_setup_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "d95c3fa37116b9f18199753a470e6c01c303179f84f6a9e3f0d050d823c3c418",
+      "current_sha256": "5e16bbe7f0c48257da632586cda9c45a25e4db669ea29ef5053b4fa2ad4c585b",
+      "lines_added": 50,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/training_experiments_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "3ac8f0acda9cf4726116839b0d2376ead6f32f1895748ee348214ed398e3f137",
+      "current_sha256": "07a643154c587d49e253b92f8257b8ee48161507f519f3bc660210b0f6908bb2",
+      "lines_added": 62,
+      "lines_removed": 3
+    },
+    {
+      "path": "qt_app/training_package_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "c6ce3c237a7e97b40355f40a961c4c02888975e518fd8e85476e15d0e9667bef",
+      "current_sha256": "74f3f762bacaa459b271f4d86aced292bb661f2c91c2c17352d537ef0bee0213",
+      "lines_added": 165,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/training_page.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "8a7db86acce614be61f6ad5b0e0412062007016692eedada3c9fc307df9a71e6",
+      "current_sha256": "09727004ab25653138f486732f230fe8b468bd5767585221c5b2ed6c4ed34ddc",
+      "lines_added": 47,
+      "lines_removed": 2
+    },
+    {
+      "path": "qt_app/training_run_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "9d9b2afe5745089cd469c82ca1ae2e5679e2655c2ca10c9b435f6ab29c687060",
+      "current_sha256": "be69142134b2e9e6ad51c2f0c13e6bb6cd68bd7c0fe081dda9eee78fff23f1d7",
+      "lines_added": 57,
+      "lines_removed": 1
+    },
+    {
+      "path": "qt_app/training_setup_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "44266673e7efde7672f244628a8a88b9f1004a467928e9697a6095852cbfa6ca",
+      "current_sha256": "186f4ddf2d8457bec877009a12c565088184a28bab368190822489635851cc6e",
+      "lines_added": 63,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/training_setup_resources_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "f12e743d55df274cf3109cd1af299324d2593050cf1bb29ff107591f81576d5c",
+      "current_sha256": "78b479b0a518347471772cc1155d51eb27676ec6360be28a1d20df2846156cc7",
+      "lines_added": 49,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/training_txt_export_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "9ce542016074e10dea002d143f5539c70db398d93d98bdfb47195b3f04c0a694",
+      "current_sha256": "3db13dfcde0820db3f0cc97775ec2b6aedee080587a6cfaf793a145496abe340",
+      "lines_added": 81,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/training_workflow_controller.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "9083cc863e9bf9da0061e4f100df64a9b5d9826058759e71a8c06ca653ce0beb",
+      "current_sha256": "d9fbfaee89f0f3c84161cce60314a59712ef5b8741c1c4ec01650070e49dea2c",
+      "lines_added": 47,
+      "lines_removed": 0
+    },
+    {
+      "path": "tests/test_learning_training_guidance_ui.py",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "ef5416a4bd09d2d270037847c4992abf6bd4e9cc4248d65714bf6f97bfb555ce",
+      "lines_added": 344,
+      "lines_removed": 0
+    },
+    {
+      "path": "tests/test_training_candidate_review_ui.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "1c0de99bbb651ed3f43c51db2efc9e18ae65755ca59737bf4c609482faef9754",
+      "current_sha256": "96742a9998d50a87299c0a66c6faea55287018b66c04c473acf9aa9f60988174",
+      "lines_added": 3,
+      "lines_removed": 0
+    },
+    {
+      "path": "tests/test_training_destination_return_ui.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "2500ad85c2a0bdbffc671e8303a5907acbe5517eda1f6808097184ea25161fb5",
+      "current_sha256": "b86da47cfc72641c44575722e9cb877170592ae8701510ac2d820d9023e325d1",
+      "lines_added": 1,
+      "lines_removed": 0
+    },
+    {
+      "path": "tests/test_training_experiments_ui.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "8f42cc3e20e3180e182f03a9791fbc3dde9f9ffacb3a9b68b82e427cf8f82089",
+      "current_sha256": "bcf06ce255e378bb4760319f020b7f63c5349fbb0b4ca6e6a4c52c11b92e6c04",
+      "lines_added": 7,
+      "lines_removed": 2
+    },
+    {
+      "path": "qt_app/video_dependency_pack_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "c49836554bb8b52152047ec190fc06a4dc61b7fe2e24dfb9cd70db0996e0a4fe",
+      "current_sha256": "e1ea7efb599307c58fb43d1b61a660d62ee42b6a0ac37decfa2b36fd704d0761",
+      "lines_added": 59,
+      "lines_removed": 1
+    },
+    {
+      "path": "qt_app/video_finishing_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "4cc64e445e6fc01e360c7e725029dca8d8ced423078f6b7a4be208d555ad524b",
+      "current_sha256": "7f7593a33d9984949abce7c4aa797de6a5a699e1f1117657f50a6cb7ae0db85f",
+      "lines_added": 57,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/video_generation_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "9be5d2454bd2a98f682096fc1c7358b668a130f612af48c84921a05c633012ba",
+      "current_sha256": "adf31f435df2b11b7f3033afd00ed13182733db8666e05f095a312e0bee0b41f",
+      "lines_added": 92,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/video_ingest_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "571bf443227a0da29baf17eb7b56f0e3c40f91f0fb3d122fca7af92a965939c9",
+      "current_sha256": "e98c20e561ef5f8033d4e4458dce036460488e038f35896af3c6f27ce5183597",
+      "lines_added": 51,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/video_preview_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "aad4bd6fef3f5ccf36dc0dfd41ba4a9d3dc8fbf0b884cfc2fdaf4b3c1875bf1c",
+      "current_sha256": "6b46da0aba44159e9a30f4a61440b02db1ae9553fd6ba62f4ab3e46e1a5a5de8",
+      "lines_added": 50,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/video_runtime_preparation_dialog.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "00eb02c1bb1382d82176e7ce1ed3f8d9490cdc6afb42017f709c3584df6ec7f2",
+      "current_sha256": "9964442b60b4cc236759da06a6e37db7c9bcfec5a1cf33130dd4226ad35e2bdf",
+      "lines_added": 77,
+      "lines_removed": 4
+    },
+    {
+      "path": "tests/test_learning_video_guidance_ui.py",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "77592703e47b84f49c2c458379e92baeaefe87868abd06b6310e9f78e341ea60",
+      "lines_added": 355,
+      "lines_removed": 0
+    },
+    {
+      "path": "docs/patches/LRN-01G103-reviewed-identity.json",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "ad3856005e32901ed12b6f8e3d0af54e18b517676683c442fa9208d447db5a3f",
+      "lines_added": 427,
+      "lines_removed": 0
+    },
+    {
+      "path": ".agents/skills/collectigen-navigate/references/knowledge.md",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "bf90110f3c595ac743d4ad30a319defe2f44aba9a8c77e58dd09a038eae78a7c",
+      "current_sha256": "88c62f7a1913c29a182efcde538bcd16442efd967184b240c677620e0fc32ca7",
+      "lines_added": 23,
+      "lines_removed": 1
+    },
+    {
+      "path": "docs/LEARNING_LIBRARY_CONTRACT.md",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "54f9afb003e2ee730fac29a3e1dfea5b1e2d5000ac819281ea071dd674074fd1",
+      "current_sha256": "a7744ca9b56aacdb8f05da065c61f0d3ffae07bd882dd071f403e488345a417d",
+      "lines_added": 57,
+      "lines_removed": 0
+    },
+    {
+      "path": "docs/HELP_MAINTENANCE.md",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "fcf5808b44172f3d70b0f1e915b59881b4c4e40a5e5980dc12d5822698e0c7e1",
+      "current_sha256": "4f66dd9c1d18cad5096f01946413481a1340f9c8da4cdd93de28993727e5d75a",
+      "lines_added": 26,
+      "lines_removed": 0
+    },
+    {
+      "path": "docs/LEARNING_RELATIONSHIP_WORKBENCH_READING_PLAN.json",
+      "basis": "Reviewed S1 exact HEAD delta plus owned root/follow-up additions; prior115topic prefix retained",
+      "base_sha256": "dc05fa5b9b934ae39b7c14514e59a099aa70b60d68abf1d9973e86c3dcdad1f9",
+      "current_sha256": "710c26424de4ecaa9d526b5fb131903ff427345eb7251b0523561f0acc6477a8",
+      "lines_added": 11,
+      "lines_removed": 4
+    },
+    {
+      "path": "tests/test_learning_focused_help_ui.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+      "current_sha256": "5a4c51a8bc822a5c53d54702eb2a70281d0e1142c71a482f3868820d7587b24c",
+      "lines_added": 4,
+      "lines_removed": 1
+    },
+    {
+      "path": "docs/BUG_BACKLOG.md",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "2ce698dbb6248ef0a7e458b7f7d21ccafb3ba6b2a9a7021ac565e77a25404fa1",
+      "current_sha256": "53826a2cfb0ab1fa8d1c2209c16f953dffa654c6556c169549bf7424d8654194",
+      "lines_added": 11,
+      "lines_removed": 0
+    },
+    {
+      "path": "docs/LEARNING_MILESTONE_FINAL_RECONCILIATION.md",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "e4b8db0cc713cf8d29e7b4131b35d7e56092504fc7f913183becf8eb1b7daba6",
+      "lines_added": 70,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/relationship_workbench.py",
+      "basis": "Reviewed S1 exact HEAD delta plus owned root/follow-up additions; prior115topic prefix retained",
+      "base_sha256": "ad7290ddb38235a1077a5dcf2c8c252bca6d4b38a5b0b4a03138fafc3bfb651b",
+      "current_sha256": "e4757887f60b12d08554bc6100da4ae5f5d7d4165b1e3aeee06ea79ae1db8f31",
+      "lines_added": 151,
+      "lines_removed": 5
+    },
+    {
+      "path": "tests/test_learning_bundled_topics.py",
+      "basis": "Reviewed S1 exact HEAD delta plus owned root/follow-up additions; prior115topic prefix retained",
+      "base_sha256": "3f39d1f6d64e6dbdff2e5a445de75da3e9eec28f4e0a871f490d5cc5d55cf159",
+      "current_sha256": "eeecfd824fbb0d6b47e8c3a96ca2ce67de960df7798e3527b402f3190ce9f7cf",
+      "lines_added": 11,
+      "lines_removed": 3
+    },
+    {
+      "path": "tests/test_learning_recycle_guidance_ui.py",
+      "basis": "Reviewed S1 exact HEAD delta plus owned root/follow-up additions; prior115topic prefix retained",
+      "base_sha256": "f8c45882042ad1523b784101e9c6b99f0cdc46699acc88e38aa32d37a03ed541",
+      "current_sha256": "96ad2fdbb8a7ab90f3d4b2b0b4b623233f9f8a58109bd8b9386ef3fdb753ddcd",
+      "lines_added": 4,
+      "lines_removed": 3
+    },
+    {
+      "path": "tests/test_learning_relationship_workbench_guidance_ui.py",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "abb3ce4545026ab706bf2271c5cb4f392b6b5f89545a1c2d0dc5f8d6a854b537",
+      "lines_added": 142,
+      "lines_removed": 0
+    },
+    {
+      "path": "tests/test_learning_presentation_fixes_ui.py",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "d3b29e254179dc8735eb182fcac4a700fb2948428596a8bcfbda623d11f5d55c",
+      "lines_added": 91,
+      "lines_removed": 0
+    },
+    {
+      "path": "tests/test_learning_swarm_metadata_details_ui.py",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "94e2e89fa75a53f6d575d8a11bfde6328c623f5595b5dcb6f334e7597df5dd73",
+      "lines_added": 83,
+      "lines_removed": 0
+    },
+    {
+      "path": "docs/LEARNING_PRESENTATION_CORRECTIONS.md",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "6f74a2dae727a79af004554e41d485c4cf104d8c163e8cd9b50c2b293530ffd2",
+      "lines_added": 111,
+      "lines_removed": 0
+    },
+    {
+      "path": "docs/LEARNING_SWARM_RAW_DETAILS.md",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "54640f1a711de13184103bedd5e169ce45a9731386f680b0e8acf8c60eea3012",
+      "lines_added": 70,
+      "lines_removed": 0
+    },
+    {
+      "path": "docs/patches/LRN-01G104-G107-independent-source-review.json",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "a5d995a8f637507ccfeb2e56e6ae4f699ce3375eb25046b1dbcc8b4bb01dd13d",
+      "lines_added": 57,
+      "lines_removed": 0
+    },
+    {
+      "path": "docs/patches/LRN-01G102A3-reviewed-identity.json",
+      "basis": "Explicitly task-authored new file",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "b294ee83ce0baeb4183788aeafbf146acd4c61759f51b631f405eb977e8152a6",
+      "lines_added": 260,
+      "lines_removed": 0
+    },
+    {
+      "path": "qt_app/gallery.py",
+      "basis": "Exact retained task preimage delta; unrelated earlier baseline excluded",
+      "base_sha256": "2aebe79dc0fdaebf0e26838b077f1a3f69a3be0b9e59f5c5e62b12e4feac4de8",
+      "current_sha256": "ba25a38718bffcd8083e4f1a0217340b396d542d57bac922756ba148a6ec44bd",
+      "lines_added": 4,
+      "lines_removed": 1
+    }
+  ],
+  "isolation_counts": {
+    "CONFLICT": 5,
+    "isolated-three-way": 15,
+    "new-owned": 17,
+    "owned-on-HEAD": 48
+  },
+  "conflicts": [
+    "CHANGELOG.md",
+    "qt_app/ai_run_dialog.py",
+    "qt_app/ai_runtime_controls.py",
+    "qt_app/tag_identity_review.py",
+    "qt_app/onboarding_dialog.py"
+  ],
+  "candidate_differs_from_tested": [
+    "qt_app/components.py",
+    "docs/ROADMAP.md",
+    "CHANGELOG.md",
+    "docs/UI_JOURNEYS.json",
+    "qt_app/ai_run_dialog.py",
+    "qt_app/preparation_result_dialog.py",
+    "qt_app/ingest_page.py",
+    "qt_app/ai_runtime_controls.py",
+    "qt_app/category_workspace.py",
+    "qt_app/character_record_editor.py",
+    "qt_app/knowledge_pack_dialog.py",
+    "qt_app/tag_identity_review.py",
+    "qt_app/onboarding_dialog.py",
+    "qt_app/training_package_dialog.py",
+    "qt_app/video_generation_dialog.py",
+    "qt_app/video_ingest_dialog.py",
+    "qt_app/video_preview_dialog.py",
+    ".agents/skills/collectigen-navigate/references/knowledge.md",
+    "docs/HELP_MAINTENANCE.md",
+    "docs/BUG_BACKLOG.md"
+  ],
+  "missing_source_composition": "Original owner checkpoints/explicit handoff needed. Shared pack primitive absent from committed tree; approved allowlist/private/native/package/human gates still open.",
+  "limits": [
+    "No unrelated pre-existing producer source adopted or copied as patch context; no private or Local Only payload.",
+    "Owned delta requires matching retained preimages; clean application to HEAD is not claimed.",
+    "Prior tests prove their exact working inputs, not the isolated candidate or artifact execution.",
+    "No application/index/ref mutation, deployment, export, push, native Root/Reader/probe/reset or retained fixture trial by this builder."
+  ],
+  "format": "Zero-context unified diff; stock --unidiff-zero parsing. Require exact matching preimage hashes before any later application.",
+  "byte_roundtrip": {
+    "status": "passed",
+    "paths": 86,
+    "evidence": ".tmp/lrn-full/source-checkpoint/patch-roundtrip.json",
+    "evidence_sha256": "6ef5f2378e1f8a7c14baaff843bc5b7e4b392b7eedc8d7455d097cadf912f12f",
+    "qualification": "Matching owned preimages reconstructed exactly. This is not clean HEAD application, source-composition closure, private audit, native/package acceptance or a deployable rollback."
+  }
+}

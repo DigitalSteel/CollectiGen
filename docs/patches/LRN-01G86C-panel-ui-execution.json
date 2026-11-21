@@ -1,0 +1,28 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "b6b012abca314872805ef0f69a8296198484c699201cfaa1e328a0e3871c0a0c",
+  "runner": ".tmp/lrn-g86c-panel/validate_final.py",
+  "capture_pins": {
+    ".tmp/lrn-g86c-panel/final-validation-20261102T072003Z/captures/light-persistent-tag-admission/01_refused_field.png": "2c666a5f39ab8b1429fcb59c1e57f03960311f239d908ff1e003456d1319e1ae",
+    ".tmp/lrn-g86c-panel/final-validation-20261102T072003Z/captures/light-persistent-tag-admission/02_explicit_flush_admitted.png": "b7490d135fff16c84dda142404e6f1445c41fd8f4f02419b5d45187ee8a9fae7",
+    ".tmp/lrn-g86c-panel/final-validation-20261102T072003Z/captures/dark-persistent-tag-admission/01_refused_field.png": "dd3446dde846c58339f3df0160fe27ed1eca2edec142dc83ce68324bb8593b65",
+    ".tmp/lrn-g86c-panel/final-validation-20261102T072003Z/captures/dark-persistent-tag-admission/02_explicit_flush_admitted.png": "f757c1a1cb962d5fac51164b94d6e931ecacc0270ab4c5864468cc286a7d602e"
+  },
+  "result_pins": {
+    ".tmp/lrn-g86c-panel/final-validation-20261102T071746Z/junit.xml": "b8f0a16bb22f49845a3e86bd7631ec2f3a1e403b30c5673d5bf754d62830ae39",
+    ".tmp/lrn-g86c-panel/final-validation-20261102T071837Z/junit.xml": "4f8f11740ab363db883aed66d3c62cc63e62e428277f2fbe66bfe639f3b1ce34",
+    ".tmp/lrn-g86c-panel/final-validation-20261102T072003Z/junit.xml": "9e80cff4ad95adc8805e0ade3d48dcb63a94008ce578e4e0e77034bcaa7ff09e",
+    ".tmp/lrn-g86c-panel/final-validation-20261102T072108Z/junit.xml": "a584c07c51ff6888e07d6bcf48bd574a2bb22e263989e1dce1491c6cba24632d"
+  },
+  "tests": [
+    "tests/test_learning_persistent_tag_admission_ui.py::test_persistent_note_failure_saved_note_and_deliberate_flush"
+  ],
+  "runs": [
+    ".tmp/lrn-g86c-panel/final-validation-20261102T071746Z/run.json",
+    ".tmp/lrn-g86c-panel/final-validation-20261102T071837Z/run.json",
+    ".tmp/lrn-g86c-panel/final-validation-20261102T072003Z/run.json",
+    ".tmp/lrn-g86c-panel/final-validation-20261102T072108Z/run.json"
+  ],
+  "identity_policy": "Each run preserves original scope/hash record. The last lifetime status-validity predicate has no visual change for alive controls, corroborated by the final ordinary refusal check; no old capture silently repinned."
+}

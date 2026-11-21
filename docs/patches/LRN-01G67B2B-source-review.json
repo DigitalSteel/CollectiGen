@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "journey_id": "known-model-folders",
+  "status": "partial",
+  "source_pins": {
+    "qt_app/model_import_plan_dialog.py": "4727796c692c8d524f2511ea7489b23aa17eae535d247f3a7187138568a9e6eb",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "core/model_folder_discovery.py": "9007b8e699757d5eafe88fba6809112b1a2618a29c4c0e118515e3795ba5a444",
+    "tests/test_learning_models_reject_consent_ui.py": "e0617dc6866de16247c507a1f49bb75589e9ba14574a1638b29c62cccf006803",
+    "tests/fixtures/learning_shipped_identity_snapshot.json": "821df3cb2c5206fb741a47207abf8585e1267bad12371bee95c83d070e63777f",
+    "qt_app/help_content.py": "06cd9ab19e860820955aae3d88cd7708bf608931497daf0150e1a44220956e56",
+    "qt_app/learning_help_search.py": "61cc08471a66b24617d5c7c2eb875f72d2a1bef63c9266bbe4ccc85b76880201",
+    "resources/learning/bundled_topics.json": "344acad7403cc0378e40691fa89a4ff556962646e2479a8f227e60a90f8914e6",
+    "tests/test_learning_known_folder_guidance_ui.py": "6dd58e630cdc09a9409fcd3a88924a3100d648d3cfcf70803f255327f8ea105a",
+    "qt_app/theme.py": "311e351b7688bf26524eda5667e311fdc5bd8f1f61f5e144cb10d5b5ec2adf45",
+    "tools/qt_test_support.py": "fb75f6e78660356dfec06750fb30cbea44020c97b0988b58b850456669ee9b14",
+    "qt_app/job_progress.py": "bd7873a2493596c65804d25cf019cc89cc40ac8d779633b0719564d498c3e887",
+    "qt_app/model_workspace_dialog.py": "bd8aec98a82734163874e76a0c080418f3dcc40201248375c602ac5669b28cbe",
+    "tests/test_learning_known_folders_admission_ui.py": "74f9194e50b9d53534b7947627242d67b64c330f502a45220e042212d9d26212",
+    "tests/test_learning_known_folder_activity_ui.py": "7c79053b0d4e55e4e955343a499165e93c05eb8ff3147b8c55630a999420e33a"
+  },
+  "artifact_pins": {
+    ".tmp/lrn-full/g67b2b/visual02/captures/dark-check/01_normal_work.png": "ea3db3f969e4e1ceb6bbfb804e85a9e0e3d4aaa76a9be71c9e972e1000170493",
+    ".tmp/lrn-full/g67b2b/visual02/captures/dark-check/02_stop_requested.png": "6ab333183a484bffffb713501adeac453664b8d68d003a8218a170e79c97d931",
+    ".tmp/lrn-full/g67b2b/visual02/captures/dark-check/03_terminal.png": "2a5473add88650c95abb04f17097680ead32a4b4ce5e550afa30195a1ad9814b",
+    ".tmp/lrn-full/g67b2b/visual02/captures/dark-read/01_normal_work.png": "3a5e006e2cd4fe75cd96073b1633751ec12ea5c895c52b9e8b90d3aedd54ca59",
+    ".tmp/lrn-full/g67b2b/visual02/captures/dark-read/02_stop_requested.png": "61a062ae083585ac029e7abebd0a555fc39246ab905bfef814067d14a750f9c5",
+    ".tmp/lrn-full/g67b2b/visual02/captures/dark-read/03_terminal.png": "2a5473add88650c95abb04f17097680ead32a4b4ce5e550afa30195a1ad9814b",
+    ".tmp/lrn-full/g67b2b/visual02/captures/light-check/01_normal_work.png": "8fd0709095078fb5c9fa8687097715e19e4af43e74b34d401307f5d68cdd6a38",
+    ".tmp/lrn-full/g67b2b/visual02/captures/light-check/02_stop_requested.png": "c239b4d2560e3e38653ed6e5cbb565dd984d732b33a01d4ff96e1a8a8b3b7106",
+    ".tmp/lrn-full/g67b2b/visual02/captures/light-check/03_terminal.png": "80ef39ff2cb453e96e627504d0ff23594a78744c6085e01da2aae86f01b27830",
+    ".tmp/lrn-full/g67b2b/visual02/captures/light-read/01_normal_work.png": "5b4db403c207c5a8d33154b259cbb764d8b7c2adbfeadca21963144642bb3757",
+    ".tmp/lrn-full/g67b2b/visual02/captures/light-read/02_stop_requested.png": "addb19fda9e9479cf4fba92806a95f382f284f471cfa3e3fa2e463738c8c841f",
+    ".tmp/lrn-full/g67b2b/visual02/captures/light-read/03_terminal.png": "80ef39ff2cb453e96e627504d0ff23594a78744c6085e01da2aae86f01b27830",
+    ".tmp/lrn-full/g67b2b/attention01/captures/dark-attention/01_source_error.png": "9643c5d0163ef47b601e809d6683fc3263ea8a7836f6558a7bd612f9d5f839a6",
+    ".tmp/lrn-full/g67b2b/attention01/captures/dark-attention/02_uncertain_start.png": "9fe05b8aa42a7e789ac9287f2f7543028ca762968ea3a4cdbd67cd66f36463d2",
+    ".tmp/lrn-full/g67b2b/attention01/captures/dark-attention/03_close_pending.png": "f16f6c3a248967bae313b7bcbd8f480460dd20b9abc3bbf66c5c82f8b130e288",
+    ".tmp/lrn-full/g67b2b/attention01/captures/light-attention/01_source_error.png": "6fc3b69443e1ef6fdbc72618cdeaf12da473f05762dab1dda24650cd23418155",
+    ".tmp/lrn-full/g67b2b/attention01/captures/light-attention/02_uncertain_start.png": "3dd108fe36e5e9e61c9cc2588e0af8f45313c3f61d4f99506679d96105126c9d",
+    ".tmp/lrn-full/g67b2b/attention01/captures/light-attention/03_close_pending.png": "6f07784163608d78c2f78164b81520259527e1c4e89a09b4af1b46fc1afc9bb5",
+    ".tmp/lrn-full/g67b2b/attention01/captures/dark-attention/geometry.jsonl": "3c27fa17de09ac35bb02e5b55b3cb7649668ee1affb78dff8dfc6ea1fd3ebcc9",
+    ".tmp/lrn-full/g67b2b/attention01/captures/light-attention/geometry.jsonl": "668ee04a23e0a726c1ae02512d1986ede396290d29c931dc9962665fbe617dfe",
+    ".tmp/lrn-full/g67b2b/visual02/captures/dark-check/geometry.jsonl": "0d02978cf59876cd5a31da29d1d0b295b6057617eb09c52eb45a4c4cdb484ea2",
+    ".tmp/lrn-full/g67b2b/visual02/captures/dark-read/geometry.jsonl": "5fbbb337752bd8aa9acc5e305a2d9ad032320bf229afe815e288d64392c9042e",
+    ".tmp/lrn-full/g67b2b/visual02/captures/light-check/geometry.jsonl": "a0af4569655c81610afba17ff230af57dfea6f002a5a80f552d0cb3ee45d5879",
+    ".tmp/lrn-full/g67b2b/visual02/captures/light-read/geometry.jsonl": "dbcfb75925ca7ddcbce04101392c5446a2a07dce63ba1b997c803fa822daa20c",
+    ".tmp/lrn-full/g67b2b/reuse-proof.json": "a4d7b6e0f86f2234f489b4887beed7a61e98d4b058adc668261039e55b8df45c",
+    ".tmp/lrn-full/g67b2b/visual-review.json": "e4346741e2652d2214c09b3bf2a0eba5a272e4bec4ef701ef0ed424e0eaddd59"
+  },
+  "states": [
+    {
+      "name": "source_read",
+      "capture_pins": {
+        ".tmp/lrn-full/g67b2b/visual02/captures/dark-read/01_normal_work.png": "3a5e006e2cd4fe75cd96073b1633751ec12ea5c895c52b9e8b90d3aedd54ca59",
+        ".tmp/lrn-full/g67b2b/visual02/captures/dark-read/02_stop_requested.png": "61a062ae083585ac029e7abebd0a555fc39246ab905bfef814067d14a750f9c5",
+        ".tmp/lrn-full/g67b2b/visual02/captures/dark-read/03_terminal.png": "2a5473add88650c95abb04f17097680ead32a4b4ce5e550afa30195a1ad9814b",
+        ".tmp/lrn-full/g67b2b/visual02/captures/light-read/01_normal_work.png": "5b4db403c207c5a8d33154b259cbb764d8b7c2adbfeadca21963144642bb3757",
+        ".tmp/lrn-full/g67b2b/visual02/captures/light-read/02_stop_requested.png": "addb19fda9e9479cf4fba92806a95f382f284f471cfa3e3fa2e463738c8c841f",
+        ".tmp/lrn-full/g67b2b/visual02/captures/light-read/03_terminal.png": "80ef39ff2cb453e96e627504d0ff23594a78744c6085e01da2aae86f01b27830"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source child1000x700 logical,Segoe UI10,dark/light;current DPR only.",
+      "answers": {
+        "purpose": "Choose one recorded source folder for the separate Models preview,with source provenance and registration/import decisions distinct.",
+        "terms": "Saved Setup/index roots and inventory captured by an import plan are recorded settings,not verified folder contents or model identities.",
+        "next_action": "Select a recorded folder and Preview,or choose an explicit setup/browse/read recovery. On reading refusal,save/discard private notes as intended and deliberately retry.",
+        "consequences": "Source read checks settings only;preview and registration/import approval stay separate. Calling a dialog completion does not dispatch unless actual current acceptance succeeds.",
+        "progress": "Exact phase,elapsed time and moving activity explain unknown-total read/check. Stop requests cancellation without implying completion. Unconfirmed startup has attention text and Stop,without healthy activity.",
+        "completion": "Original task terminal signal removes its activity and restores result/retry actions. Stale old signals cannot clear replacement. Source tests do not establish actual read or parent saved completion.",
+        "recovery": "Error restores deliberate retry;unconfirmed admission keeps original task/observer and pending Close. Confirmed read-only detach suppresses late results;physical drain remains unqualified.",
+        "primary_action": "Preview Selected Folder is the existing primary action when a usable row is selected;empty/held states disable it.",
+        "action_placement": "Original Stop Read sits in the canonical footer with stock progress. Primary Preview and Back retain their existing row;source recovery controls stay separate.",
+        "action_label_outcome": "Preview names the next review,not registration. Captured route heading names import-plan folders;empty/held text states available recovery or original wait.",
+        "action_reason": "Preserve source context and private reading notes before another workflow starts.",
+        "secondary_distinction": "Connected-read choice hidden for captured inventory;setup/reload/browse remain explicit secondary choices. No independent model Save or execution authority added.",
+        "keyboard_scaling": "Visible mouse Stop and Back exercised in dark/light source children. Full keyboard/accessibility,OS reduced-motion and physical scale matrix unqualified.",
+        "visual_clutter": "One footer phase during healthy work. Inline status returns for terminal or uncertain attention;no duplicate cancellation button."
+      },
+      "first_run_semantics": "Recorded source reading/checking is separate from model scanning or registration. Stop is a request;uncertain startup remains owned attention.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "source_check",
+      "capture_pins": {
+        ".tmp/lrn-full/g67b2b/visual02/captures/dark-check/01_normal_work.png": "ea3db3f969e4e1ceb6bbfb804e85a9e0e3d4aaa76a9be71c9e972e1000170493",
+        ".tmp/lrn-full/g67b2b/visual02/captures/dark-check/02_stop_requested.png": "6ab333183a484bffffb713501adeac453664b8d68d003a8218a170e79c97d931",
+        ".tmp/lrn-full/g67b2b/visual02/captures/dark-check/03_terminal.png": "2a5473add88650c95abb04f17097680ead32a4b4ce5e550afa30195a1ad9814b",
+        ".tmp/lrn-full/g67b2b/visual02/captures/light-check/01_normal_work.png": "8fd0709095078fb5c9fa8687097715e19e4af43e74b34d401307f5d68cdd6a38",
+        ".tmp/lrn-full/g67b2b/visual02/captures/light-check/02_stop_requested.png": "c239b4d2560e3e38653ed6e5cbb565dd984d732b33a01d4ff96e1a8a8b3b7106",
+        ".tmp/lrn-full/g67b2b/visual02/captures/light-check/03_terminal.png": "80ef39ff2cb453e96e627504d0ff23594a78744c6085e01da2aae86f01b27830"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source child1000x700 logical,Segoe UI10,dark/light;current DPR only.",
+      "answers": {
+        "purpose": "Choose one recorded source folder for the separate Models preview,with source provenance and registration/import decisions distinct.",
+        "terms": "Saved Setup/index roots and inventory captured by an import plan are recorded settings,not verified folder contents or model identities.",
+        "next_action": "Select a recorded folder and Preview,or choose an explicit setup/browse/read recovery. On reading refusal,save/discard private notes as intended and deliberately retry.",
+        "consequences": "Source read checks settings only;preview and registration/import approval stay separate. Calling a dialog completion does not dispatch unless actual current acceptance succeeds.",
+        "progress": "Exact phase,elapsed time and moving activity explain unknown-total read/check. Stop requests cancellation without implying completion. Unconfirmed startup has attention text and Stop,without healthy activity.",
+        "completion": "Original task terminal signal removes its activity and restores result/retry actions. Stale old signals cannot clear replacement. Source tests do not establish actual read or parent saved completion.",
+        "recovery": "Error restores deliberate retry;unconfirmed admission keeps original task/observer and pending Close. Confirmed read-only detach suppresses late results;physical drain remains unqualified.",
+        "primary_action": "Preview Selected Folder is the existing primary action when a usable row is selected;empty/held states disable it.",
+        "action_placement": "Original Stop Read sits in the canonical footer with stock progress. Primary Preview and Back retain their existing row;source recovery controls stay separate.",
+        "action_label_outcome": "Preview names the next review,not registration. Captured route heading names import-plan folders;empty/held text states available recovery or original wait.",
+        "action_reason": "Preserve source context and private reading notes before another workflow starts.",
+        "secondary_distinction": "Connected-read choice hidden for captured inventory;setup/reload/browse remain explicit secondary choices. No independent model Save or execution authority added.",
+        "keyboard_scaling": "Visible mouse Stop and Back exercised in dark/light source children. Full keyboard/accessibility,OS reduced-motion and physical scale matrix unqualified.",
+        "visual_clutter": "One footer phase during healthy work. Inline status returns for terminal or uncertain attention;no duplicate cancellation button."
+      },
+      "first_run_semantics": "Recorded source reading/checking is separate from model scanning or registration. Stop is a request;uncertain startup remains owned attention.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "error_and_uncertain_close",
+      "capture_pins": {
+        ".tmp/lrn-full/g67b2b/attention01/captures/dark-attention/01_source_error.png": "9643c5d0163ef47b601e809d6683fc3263ea8a7836f6558a7bd612f9d5f839a6",
+        ".tmp/lrn-full/g67b2b/attention01/captures/dark-attention/02_uncertain_start.png": "9fe05b8aa42a7e789ac9287f2f7543028ca762968ea3a4cdbd67cd66f36463d2",
+        ".tmp/lrn-full/g67b2b/attention01/captures/dark-attention/03_close_pending.png": "f16f6c3a248967bae313b7bcbd8f480460dd20b9abc3bbf66c5c82f8b130e288",
+        ".tmp/lrn-full/g67b2b/attention01/captures/light-attention/01_source_error.png": "6fc3b69443e1ef6fdbc72618cdeaf12da473f05762dab1dda24650cd23418155",
+        ".tmp/lrn-full/g67b2b/attention01/captures/light-attention/02_uncertain_start.png": "3dd108fe36e5e9e61c9cc2588e0af8f45313c3f61d4f99506679d96105126c9d",
+        ".tmp/lrn-full/g67b2b/attention01/captures/light-attention/03_close_pending.png": "6f07784163608d78c2f78164b81520259527e1c4e89a09b4af1b46fc1afc9bb5"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows source child1000x700 logical,Segoe UI10,dark/light;current DPR only.",
+      "answers": {
+        "purpose": "Choose one recorded source folder for the separate Models preview,with source provenance and registration/import decisions distinct.",
+        "terms": "Saved Setup/index roots and inventory captured by an import plan are recorded settings,not verified folder contents or model identities.",
+        "next_action": "Select a recorded folder and Preview,or choose an explicit setup/browse/read recovery. On reading refusal,save/discard private notes as intended and deliberately retry.",
+        "consequences": "Source read checks settings only;preview and registration/import approval stay separate. Calling a dialog completion does not dispatch unless actual current acceptance succeeds.",
+        "progress": "Exact phase,elapsed time and moving activity explain unknown-total read/check. Stop requests cancellation without implying completion. Unconfirmed startup has attention text and Stop,without healthy activity.",
+        "completion": "Original task terminal signal removes its activity and restores result/retry actions. Stale old signals cannot clear replacement. Source tests do not establish actual read or parent saved completion.",
+        "recovery": "Error restores deliberate retry;unconfirmed admission keeps original task/observer and pending Close. Confirmed read-only detach suppresses late results;physical drain remains unqualified.",
+        "primary_action": "Preview Selected Folder is the existing primary action when a usable row is selected;empty/held states disable it.",
+        "action_placement": "Original Stop Read sits in the canonical footer with stock progress. Primary Preview and Back retain their existing row;source recovery controls stay separate.",
+        "action_label_outcome": "Preview names the next review,not registration. Captured route heading names import-plan folders;empty/held text states available recovery or original wait.",
+        "action_reason": "Preserve source context and private reading notes before another workflow starts.",
+        "secondary_distinction": "Connected-read choice hidden for captured inventory;setup/reload/browse remain explicit secondary choices. No independent model Save or execution authority added.",
+        "keyboard_scaling": "Visible mouse Stop and Back exercised in dark/light source children. Full keyboard/accessibility,OS reduced-motion and physical scale matrix unqualified.",
+        "visual_clutter": "One footer phase during healthy work. Inline status returns for terminal or uncertain attention;no duplicate cancellation button."
+      },
+      "first_run_semantics": "Recorded source reading/checking is separate from model scanning or registration. Stop is a request;uncertain startup remains owned attention.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [
+    {
+      "name": "source_read",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Stock footer names exact read/check phase and unknown total before fake delayed terminal.",
+      "phase_scope_before_wait": "Original source read or selected-source check only;no model import/registration.",
+      "elapsed_evidence": "Visible Elapsed2s;monotonic start advanced synthetically.",
+      "activity_evidence": "Stock activity active and visible;normal animation and style-hint reduced-motion branches tested.",
+      "responsiveness": "tests/test_learning_known_folder_activity_ui.py::test_unknown_total_activity_elapsed_and_stop_keep_original_task",
+      "cancellation": "tests/test_learning_known_folder_activity_ui.py::test_unknown_total_activity_elapsed_and_stop_keep_original_task",
+      "failure_retry": "tests/test_learning_known_folder_activity_ui.py::test_stale_terminal_cannot_retire_replacement_activity",
+      "completion": "tests/test_learning_known_folder_activity_ui.py::test_terminal_retires_own_activity_without_dispatching_preview"
+    },
+    {
+      "name": "source_check",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Stock footer names exact read/check phase and unknown total before fake delayed terminal.",
+      "phase_scope_before_wait": "Original source read or selected-source check only;no model import/registration.",
+      "elapsed_evidence": "Visible Elapsed2s;monotonic start advanced synthetically.",
+      "activity_evidence": "Stock activity active and visible;normal animation and style-hint reduced-motion branches tested.",
+      "responsiveness": "tests/test_learning_known_folder_activity_ui.py::test_unknown_total_activity_elapsed_and_stop_keep_original_task",
+      "cancellation": "tests/test_learning_known_folder_activity_ui.py::test_unknown_total_activity_elapsed_and_stop_keep_original_task",
+      "failure_retry": "tests/test_learning_known_folder_activity_ui.py::test_stale_terminal_cannot_retire_replacement_activity",
+      "completion": "tests/test_learning_known_folder_activity_ui.py::test_terminal_retires_own_activity_without_dispatching_preview"
+    }
+  ],
+  "untested_states": [
+    "Normal Models entry,actual source reads/folders/preview and saved parent completion",
+    "Physical worker drain,permanent never-entry recovery,native/package/forced destruction",
+    "Full keyboard/accessibility,OS reduced-motion setting and independent novice acceptance"
+  ],
+  "incidental_findings": [
+    {
+      "screen": "Normal folder read/check",
+      "severity": "Owned correction complete",
+      "finding": "Duplicate inline and footer phase found in visual01. Hide inline healthy phase;restore terminal/uncertain attention. Current visual02 and attention captures inspected."
+    }
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Primary heuristic source reviewer",
+    "finding": "Bounded stock activity and original task ownership reviewed with51 distinct cases and18 current inspected source captures. Whole journey remains partial;no actual source/native/package/novice acceptance.",
+    "report_pins": {
+      ".tmp/lrn-full/g67b2b/reuse-proof.json": "a4d7b6e0f86f2234f489b4887beed7a61e98d4b058adc668261039e55b8df45c",
+      ".tmp/lrn-full/g67b2b/visual-review.json": "e4346741e2652d2214c09b3bf2a0eba5a272e4bec4ef701ef0ed424e0eaddd59"
+    },
+    "reviewed_pins_sha256": "72eb0f43520e673e3859ab227b4a44eb0ea5407aca1553ad6a43ae803bb58cd8"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g67b2b/execution.json": "ee2a83a20b0af6197d92d7650ed59e3f3d68ce2914cb1f2c40f7e2b4d621233b"
+  }
+}

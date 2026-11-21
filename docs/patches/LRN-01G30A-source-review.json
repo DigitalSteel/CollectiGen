@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "journey_id": "find-commands-reading",
+  "status": "partial",
+  "level": "source_component",
+  "evaluation_method": "reviewer_heuristic",
+  "source_pins": {
+    "qt_app/command_bar.py": "555420686f74bf3e6c4b0b12175bd015efb2fa8e240b5c349feaa3076f5b8017",
+    "qt_app/help_content.py": "66a680630b80c0c87468a6c86419d90c705b2e36606919b2ebd78a148bde3018",
+    "qt_app/learning_help_search.py": "abef0b73266549ce44d998aaa5fa66b7e77e3a310b3580ec0a30384d7f22bfa0",
+    "resources/learning/bundled_topics.json": "9af93215b67ee5f6eb84377d1e41797d8ab8efe4aa9f6d5130ee84c99664f638",
+    "tests/test_learning_library.py": "44ff1ce2594200b35e75ad82029b5bcf24a97f0e01e3e453d250ca0ca3ce20f6",
+    "tests/test_learning_feedback_report_ui.py": "3717de0f7dff3f04c9c0f7365c0871a49736c631b45d9cadf6ff31b100aee8fd",
+    "tests/test_learning_feedback_archive_ui.py": "93219faa1eaeabf0bb2dcfbc418b6bc8ceaae61eceaa3804223a7a6223c7fa0b",
+    "tests/test_learning_component_management_ui.py": "1a7555a783d42c97e2c86999efac388322896ea8aa3d3e6dcf75c9f7dba56e61",
+    "tests/test_learning_category_base_discovery_ui.py": "319d247488689eff493935ad8a4e9ec0d86eb73331483bab8f4902faf00e0d0a",
+    "tests/test_learning_character_tag_links_ui.py": "afd469aa5fff497a5606cdc47ce5ae78e85e07c1dc7441feee32d0bbf9119486",
+    "tests/test_learning_command_search_ui.py": "bab1a36fb1f3ad574e10461efa2121f80d77530fa9a7fbc597feb9491aa42cb3",
+    "core/command_search.py": "497a326acf4a2c35b7d408a4e7f5f93b5d4a47b22dd5ea080a604b716c863181",
+    "qt_app/workspace_commands.py": "426cf7cd8ff96bcfb59909eff44598bd75b0977727299246dfecafdf3a773469",
+    "tests/test_command_bar.py": "66400621149a6c2d3a4b0994dd67d2ca4535d271d7edfca4ea9401cbadcbda78",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "docs/UI_AND_DATA_DESIGN.md": "dd3490cbe72fd421dd852200e79d366908e43be9b133222d63a2d05ed38cecda",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_rule_intent_ui.py": "3f896a4a680d9e1142adb3f4aef41e1728000c32bc37a2dc2ee3af05a0aa2c6d",
+    ".tmp/lrn-full/g30a/capture.py": "0716006f4d4e713890a189d5ce2aaef73e0b6b2d558d65a512390ccdd4cb7129"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G30A-integration.patch": "2c2ef0627942573c8b895858e86f3e381393c4acfe22030a27c9bd5b3b973cea"
+  },
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "states": [
+    {
+      "name": "command-discovery-reading-and-deferred-invoke",
+      "capture_pins": {
+        ".tmp/lrn-full/g30a/visual01/captures/dark-action/01_command_kind.png": "af96ca18d042db851efcf2c1a75d7c1f38d6e8716eeafceb8563ae31f02028ed",
+        ".tmp/lrn-full/g30a/visual01/captures/dark-action/02_exact_command_guide.png": "d97cf1079cafd86d09af1c433b1a653cabf744afc78e4415b1844535d8a35769",
+        ".tmp/lrn-full/g30a/visual01/captures/dark-action/03_find_consequence.png": "1eb9eb71e780f18778567d6d8bc74a348098a9f258f4aec5761f252472b04a93",
+        ".tmp/lrn-full/g30a/visual01/captures/dark-controller/01_local_reveal_scope.png": "3128912e95309677ba89b5f973c8d64bff1ad87df9bb5af9bcd8373e98dfaf05",
+        ".tmp/lrn-full/g30a/visual01/captures/dark-controller/02_revealed_source.png": "dd44f41a354c9083766cc47b907a6f9624be623d22818e9dd66d8ba0b5789de5",
+        ".tmp/lrn-full/g30a/visual01/captures/dark-reveal/01_command_kind.png": "436d537e13d66972c3bd9a5c28156f0a4ee7992b5adc6a58ab1df94c81cecb1e",
+        ".tmp/lrn-full/g30a/visual01/captures/dark-reveal/02_exact_command_guide.png": "d97cf1079cafd86d09af1c433b1a653cabf744afc78e4415b1844535d8a35769",
+        ".tmp/lrn-full/g30a/visual01/captures/dark-reveal/03_find_consequence.png": "1eb9eb71e780f18778567d6d8bc74a348098a9f258f4aec5761f252472b04a93",
+        ".tmp/lrn-full/g30a/visual01/captures/dark-scope/01_command_kind.png": "debe4dfe942452bbd9ffc9560eb24ea0b74b194ec5b78f086fd7212cf079f2e4",
+        ".tmp/lrn-full/g30a/visual01/captures/dark-scope/02_exact_command_guide.png": "d97cf1079cafd86d09af1c433b1a653cabf744afc78e4415b1844535d8a35769",
+        ".tmp/lrn-full/g30a/visual01/captures/dark-scope/03_find_consequence.png": "1eb9eb71e780f18778567d6d8bc74a348098a9f258f4aec5761f252472b04a93",
+        ".tmp/lrn-full/g30a/visual01/captures/dark-search/01_delayed_guide_search.png": "68072ebcb3408b031c50f03a105fd2350177b39a0a8cd9429e4994f3d0ed3cd7",
+        ".tmp/lrn-full/g30a/visual01/captures/dark-search/02_no_replayed_command.png": "714b8ac1b974bcfddcd0ba0ed971c359dca82d742d14c072fbd60c6fde9b209f",
+        ".tmp/lrn-full/g30a/visual01/captures/dark-states/01_unavailable_reason.png": "60736b0c14a9c972a3945e52e292d2709d1e5e76619edfbf5805926cbd2ea734",
+        ".tmp/lrn-full/g30a/visual01/captures/dark-states/02_empty_recovery.png": "629b48d21e029e8c6d5fd6a72a52ed0673fdf1e43744e4d64a374d66e88d0364",
+        ".tmp/lrn-full/g30a/visual01/captures/light-action/01_command_kind.png": "390d5c67d774eadff6a0146e2aa7b533a9c8dd59f1aeb67bcd05926ba2587270",
+        ".tmp/lrn-full/g30a/visual01/captures/light-action/02_exact_command_guide.png": "f7e93d23582ceca7980f99553babdbdcbaab95c347acbbdce886817b620feed0",
+        ".tmp/lrn-full/g30a/visual01/captures/light-action/03_find_consequence.png": "251b2e4f1966b9a01316b49e2615f7eea359a8a8f14e6f1ece4f35ebfd5225e4",
+        ".tmp/lrn-full/g30a/visual01/captures/light-controller/01_local_reveal_scope.png": "8b93bf6ba94b08c55ae1f0413772f2f72bc6a95d4885d58c2295b774d6af0a7d",
+        ".tmp/lrn-full/g30a/visual01/captures/light-controller/02_revealed_source.png": "cd9579bf9e81b92e6587b01b738b594542878d15ffd39d972e9856749fcd4c70",
+        ".tmp/lrn-full/g30a/visual01/captures/light-reveal/01_command_kind.png": "16b8bdc9a2a5ee5567ad3f3fb80ba001b0b289eb44a6e23adda7567ea516267c",
+        ".tmp/lrn-full/g30a/visual01/captures/light-reveal/02_exact_command_guide.png": "f7e93d23582ceca7980f99553babdbdcbaab95c347acbbdce886817b620feed0",
+        ".tmp/lrn-full/g30a/visual01/captures/light-reveal/03_find_consequence.png": "251b2e4f1966b9a01316b49e2615f7eea359a8a8f14e6f1ece4f35ebfd5225e4",
+        ".tmp/lrn-full/g30a/visual01/captures/light-scope/01_command_kind.png": "933b125a58935fd22d6b41789076eef87eb69fe70af144be11c763af75639394",
+        ".tmp/lrn-full/g30a/visual01/captures/light-scope/02_exact_command_guide.png": "f7e93d23582ceca7980f99553babdbdcbaab95c347acbbdce886817b620feed0",
+        ".tmp/lrn-full/g30a/visual01/captures/light-scope/03_find_consequence.png": "251b2e4f1966b9a01316b49e2615f7eea359a8a8f14e6f1ece4f35ebfd5225e4",
+        ".tmp/lrn-full/g30a/visual01/captures/light-search/01_delayed_guide_search.png": "7db40ab8f53c65c54d36fa78ce1b9932f6bb0932916c5c03efe73652c4877ed0",
+        ".tmp/lrn-full/g30a/visual01/captures/light-search/02_no_replayed_command.png": "8311683e74b0e9f05f96d4eaa0bc7d03461d64deaaa62b799f9e2e5b3585989b",
+        ".tmp/lrn-full/g30a/visual01/captures/light-states/01_unavailable_reason.png": "f1571d03889a450a98fee4ec60b45aaff3b4a044b810abf77810e136a63027a2",
+        ".tmp/lrn-full/g30a/visual01/captures/light-states/02_empty_recovery.png": "07a5b7b7cfb02af22d265568890635137735b51129914d9b1b412ec0efb9d95a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080 logical,DPR2,Segoe UI10,dark/light",
+      "answers": {
+        "purpose": "Find registered commands/settings and distinguish action dispatch from location/dialog reveal.",
+        "terms": "Exact Help defines local labels/keywords,workspace ranking,Action/Location/Search workspace,Open/Show Location and unavailable reasons.",
+        "next_action": "Type/select/read consequence,Open/Show Location or Close;empty suggests shorter/related words.",
+        "consequences": "Action may run original workflow;location/dialog reveal does not run it. Help search/library notes have separate scope/authority.",
+        "progress": "Synchronous ranking has no progress;delayed guide search shows scope/Elapsed1s/moving unknown-total activity. Actual downstream job duration unqualified.",
+        "completion": "One generated callback observes accepted closed palette;lightweight actual controller reveals fake source,then deliberate source click invokes fake consumer.",
+        "recovery": "Note/search refusal queues no timer/invoke;explicit retry only. Fresh availability gate can refuse after accepted closure without replay.",
+        "primary_action": "Open for Action/Search workspace;Show Location for reveal. Unavailable/empty disables activation.",
+        "action_placement": "Stock query/scope/results/explanation and Open/Close footer retained;Help separate.",
+        "action_label_outcome": "Kinds,scope and Show Location distinguish reveal from action dispatch. Dialog scope explicitly says does not run it.",
+        "action_reason": "Inspect original command consequence/readiness before dispatch;original gates/confirmations/jobs own any real effect.",
+        "secondary_distinction": "Help/Library/Find/Return and notes are reading;no new settings editor,matching or dispatch engine.",
+        "keyboard_scaling": "F1,Find/Return,Enter/arrows/Escape covered by generated/new and existing tests;Windows1920x1080 logical,DPR2,Segoe UI10;full font/accessibility/scaling unqualified.",
+        "visual_clutter": "All30 final dark/light captures inspected;no observed overlap or unreachable palette footer. Controller parent is intentionally minimal generated fixture with original fake source visible,not a product layout or new duplicate command home."
+      },
+      "first_run_semantics": "Typing/selection/reading invokes nothing;Open Action can run original workflow after accepted closure;Show Location/dialog reveal only reveals. Closing without activation invokes nothing.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "delayed_phases": [
+    {
+      "name": "command-discovery-reading-and-deferred-invoke",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Stock guide-search worker held locally in both themes;scope/elapsed/activity captured,physical return drained.",
+      "phase_scope_before_wait": "Searching local Help,All local guides;not command execution or downstream jobs.",
+      "elapsed_evidence": "Stock monotonic Elapsed1s asserted and captured.",
+      "activity_evidence": "Moving unknown-total stock activity and Cancel Search;no fake percentage.",
+      "responsiveness": "tests/test_learning_command_search_ui.py::test_delayed_guide_search_refuses_and_returns_without_queued_command",
+      "cancellation": "tests/test_learning_command_search_ui.py::test_delayed_guide_search_refuses_and_returns_without_queued_command",
+      "failure_retry": "tests/test_learning_command_search_ui.py::test_delayed_guide_search_refuses_and_returns_without_queued_command",
+      "completion": "tests/test_learning_command_search_ui.py::test_delayed_guide_search_refuses_and_returns_without_queued_command"
+    }
+  ],
+  "untested_states": [
+    "Actual native shell/page/menu/job/setting/data entry and persistence/global startup/Close,Root/Reader",
+    "Installed/package source closure,shared Pack/private-completeness/export",
+    "Independent novice comprehension and complete keyboard/fonts/accessibility/scales;dirty shell/shared source not adopted"
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic",
+    "finding": "Accept bounded G30A generated source reading/closure/one-deferred-invoke behavior:240 final affected passes including23 new palette cases;12 Windows cases/30 inspected captures. Actual native/package/human journey remains partial.",
+    "report_pins": {
+      ".tmp/lrn-full/g30a/source-recovery.json": "6cfccbfb02dfa1c7d0c4a73232ffb97ff89bcd9e8b2356f2733eb80db037930b"
+    },
+    "reviewed_pins_sha256": "1690a32dc3ca457cef5388043f7461ea7c48e1044c0a68bfa92b376d3a595f46"
+  },
+  "execution_pins": {
+    ".tmp/lrn-full/g30a/execution.json": "601984b642ce7d41e816258d016367b823f808e9daf5f7e04c2fa4e2f04faad3"
+  },
+  "component_results": {
+    "final_affected": {
+      ".tmp/lrn-full/g30a/affected-final-2.xml": "c3498ba813a24e6a77cf15c2cb96f51e28fb3c8d5ae052525a055eeb64676910"
+    },
+    "windows": {
+      ".tmp/lrn-full/g30a/visual01/RESULT.json": "f48b887da1da3cbdad8d414a51481af7c9fe8a0c038bf39aedad2a29727e2b04"
+    },
+    "failed_or_superseded": [
+      "reading-1:32 passed/2 failed;test-only QDialogButtonBox instance enum reference corrected",
+      "affected-final-1:239 passed/1 failed;article source reference now uses canonical semicolon-space separator",
+      "affected-final-2:240 passed;final inputs match Windows captures"
+    ],
+    "limits": "New23 are included in240,not additional. Generated command metadata/fake counters/parent only;no actual native effect. Canonical ranker/bar tests source-only."
+  },
+  "self_review": "All46 old topic objects identical. UiCommand/ranker/CommandBar/DialogCommandController ASTs unchanged;only palette Help/reading and accepted-once dispatch guard changed. Dirty workspace caller/shared components unchanged. Source preimage reconstructed only with exact Plan SHA256 match. No actual catalog/native actor or command execution.",
+  "limitations": "Local source only,no app version bump/deployment/export/push/CI. Clean composition/shared Pack/private-completeness/native gates open. No live catalogs/images/Local Only/retained fixtures/probes/Root/Reader. Full LRN/G/H acceptance remains incomplete.",
+  "selection_record": {
+    "selected": "G30A frozen in committed11fb5093 under unfinished LRN;previous turn progressed G29A",
+    "ownership": "One coordinator,no agents;11 clean source paths plus scoped metadata,dirty preceding roles held",
+    "next": "Review first remaining clean frozen role against current guidance",
+    "C3A": "Blocked;retained fixtures untouched,no probes/Root/Reader",
+    "update": "Preceding heartbeat26.1027.30824 build22943 up_to_date;not repolled in goal continuation"
+  },
+  "frozen_plan_basis": {
+    "original_plan_pin": {
+      "docs/LEARNING_COMMAND_SEARCH_PLAN.md": "9f96050a517aab4da17ba7f4c0e629e7efa2f4275810ebb571c8290b12b1c271"
+    },
+    "retained_original": {
+      ".tmp/lrn-full/g30a/preimage/docs/LEARNING_COMMAND_SEARCH_PLAN.md": "9f96050a517aab4da17ba7f4c0e629e7efa2f4275810ebb571c8290b12b1c271"
+    },
+    "current_document": "Original Plan retained verbatim;result appended;JSON historical."
+  },
+  "validation_results": {
+    "documentation": {
+      "exit": 0,
+      "status": "passed",
+      "errors": []
+    },
+    "journey": {
+      "exit": 0,
+      "status": "passed",
+      "errors": []
+    },
+    "review": {
+      "exit": 1,
+      "status": "failed",
+      "errors": [
+        "untested states keep this evidence level incomplete",
+        "review not accepted; preserve partial/incomplete disposition"
+      ]
+    },
+    "map": {
+      "current": 680,
+      "baseline": 680,
+      "identical": true,
+      "owned_targets": "valid;semantic owner reviewed"
+    },
+    "harness": {
+      "current": 23,
+      "baseline": 23,
+      "identical": true,
+      "new_test": "Existing shell-ui owns command palette;new journey routed to Learning"
+    },
+    "tested_source_artifact_capture_pins": "unchanged",
+    "private_completeness": "not invoked;source-composition/authority holds preserved"
+  }
+}

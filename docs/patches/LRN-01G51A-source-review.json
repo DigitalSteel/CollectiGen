@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "journey_id": "image-request-reading",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Editing, saving, and recovery"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "qt_app/generation_dialog.py": "4b4483a919a3c9f104133157b24bf569c1707f7116d0ebf10187f5d5f3f4da2c",
+    "qt_app/help_content.py": "b752f5add5c9025f32d05ddaf1b81085560e5ad8be7fef0cb96a6a567c8336d0",
+    "qt_app/learning_help_search.py": "305e4f9efe404689a9eb84af16e2281af1d421df2a008148365998acf745a00d",
+    "resources/learning/bundled_topics.json": "afba0ace9ae08f570b036c9b9f40b6b42b556a176da0fe8519ad36cab7ff40ea",
+    "tests/test_learning_category_base_discovery_ui.py": "6ed80c75ae8afe1413129f89492f246baa45dcf3028e507da22e6f275fdec817",
+    "tests/test_learning_character_tag_links_ui.py": "1992debfdf29081746550fd38f5fe756f0a42af1d3bda8227fd7fc30aa59c9f7",
+    "tests/test_learning_collections_ui.py": "06de299dc072527c8abbfa406f8f6ef00c46fc0fbc85aa399373bab70367013b",
+    "tests/test_learning_command_search_ui.py": "8d673ec11e89c25060788e8fb4cda873d5c3cd5969036d124eaa43c4b1a98ebd",
+    "tests/test_learning_component_management_ui.py": "f3ff39b7a363d6ad00849ad0dbfbf06971898214c35d1b72f4ed171b6ff029a2",
+    "tests/test_learning_conflict_authoring_ui.py": "81353af3b5eae7c1155c46275710c39cf470a84ac81569feca1f866e445518dd",
+    "tests/test_learning_conflict_review_ui.py": "ef99b4b9775fe908f7993d96f9e12de1c17be9ac371d6ea327d63e943532dba4",
+    "tests/test_learning_default_overrides_ui.py": "84be7e638e11a9a520f11b6c216f5fd73f8456052de123340c3283f5585a9048",
+    "tests/test_learning_distinct_history_ui.py": "b7d6b2dd0a94b03588009e6c2bbf78c6e57c080602f805f68458a94abb7f1611",
+    "tests/test_learning_duplicate_review_ui.py": "a8f9b2494dd325ec81d7184d9a43c4c4514192b9e018e810966fca58479d057a",
+    "tests/test_learning_external_evidence_import_ui.py": "926c3c9dafef6643f176ed4612219b4bd5d6c8b5a7cd4ac3eed1ac4bae632d04",
+    "tests/test_learning_feedback_archive_ui.py": "8b89d93989cc4139049ad93fd6e781b99866b66ebaab5531f1e54012d086c48d",
+    "tests/test_learning_feedback_report_ui.py": "d193e7252cadbcf9efcaffe5a872dfd4af6f7045c3c4e020ba55206ce284ae45",
+    "tests/test_learning_folder_locations_ui.py": "8ab832ef5426223fd25769b886533990ea526052c20a966b810b9f0565471dac",
+    "tests/test_learning_gallery_options_ui.py": "d52799833c1be0cc86d64b86444acbcbcbacab71521d6147eb7c3e983ccb69ef",
+    "tests/test_learning_image_tag_maintenance_ui.py": "6bb126689f2611e9271c009d9601eaec28f89f052bf5a91fec9dd1c80992fb61",
+    "tests/test_learning_preflight_ui.py": "d46074b8673fdbccdc564f5226eb4d91d86a2232ce52fe0044b2e5f32be3f1c1",
+    "tests/test_learning_projection_batch_ui.py": "49f3bd68b2cec844e7912683b313f11404d07ee10d4b76f0f71ec2071f322fdf",
+    "tests/test_learning_projection_repair_ui.py": "a11cc8f0d3a2d77bdfad9c8ec62b4d5c7d5b6116ef1f169d3a94e481d1f95204",
+    "tests/test_learning_related_topic_repair_ui.py": "6e05764fdf2503be132a646ec677220b87f7c4c54ce8dfb522c6c8a9c7e08e63",
+    "tests/test_learning_related_updates_ui.py": "829e0b8bcc7b95cdbc529a24899d5298d5c0cdbdcbb8c64e99aefc6933bed40d",
+    "tests/test_learning_remembered_exceptions_ui.py": "5c17521bd99c88b52336a7eace6805c2de8d7c65c0ebe3310d25fa9e996513b7",
+    "tests/test_learning_source_example_ui.py": "78ee6f53047b6b8db2af17e1a2ac492a2cb20ab340c79237c46d6c412794d5b6",
+    "tests/test_learning_training_profile_manager_ui.py": "af594ca782141db57e5c74404a8cf0734f0d9c9b8379f8dbf94c90625a11a937",
+    "tests/test_learning_training_txt_profile_ui.py": "05a81ddebf3ed5cb59c7e6cd449eef418297f3e313c7e0f8b85b0d48560a3510",
+    "tests/test_learning_wd_setup_choice_ui.py": "4800223fee5e72a0ccbcbd144b3019cf000c2c16baa887d851fa384aa6baf142",
+    "qt_app/generation_page.py": "cef202e9f3956991413cfd4a95526ae4fdc1853f3a2a1bf4c88ef9a159d79567",
+    "core/generation_planning.py": "eaa591c8ca4e62639a13d637a82faf86be1f2c704d163b6f04e04fb9b5c15f61",
+    "core/generation_saved_work.py": "5206cdb7c2e0e0f63ea8422f488c9de5810bae620bdceb4b12db1521b7a30cb5",
+    "tests/test_generation_dialog.py": "d240088bb818b791c618862f1c93bf28976c1ef0cc448b84821da6ac8948b6bd",
+    "tests/test_generation_workflow.py": "ea92e1b297b76974fc16a1c83362a7699fc4e0552a50b87bb803fda4e743b7cd",
+    "qt_app/components.py": "b2a7cc665318ba21d2ab4b064d993a21678883ed175fee615a3d98dcfcbdcd17",
+    "docs/LEARNING_CONTEXT_CURRENT_RECONCILIATION.json": "69ac98613ebd4c3f9fac64b4860992a871c07def75007abdf1a289537f15ac64",
+    "tests/test_learning_image_request_ui.py": "b00296320b7a63489043b05b8e401ca25b0c34b0c950d2596c9d2d33ab491c7f",
+    ".tmp/lrn-full/g51a/capture.py": "0abe2f4a919b462cc68e2784f4308dc38e905a1c492ec68e92ac99aa8d79f05d"
+  },
+  "artifact_pins": {},
+  "states": [
+    {
+      "name": "dark-image-request-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/01_request_draft.png": "9edd72154948e21555ff7ebea517a015a8ddf0bd6d2161c47112298091b2f9ac",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/02_help_00.png": "dd98eefd929232b982700060f3240975e82ef852cfcd8bc2d4d22beec805c290",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/02_help_01.png": "7abf151948d4c3de1b34f5759502ccc0abcc31c4ab439638c0cd0c02ed6abc96",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/02_help_02.png": "e7f388a9fee379b305416d3132093b320ddce98c2455612a4fbf039ae83cdece",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/02_help_03.png": "fb957690b383949d9e529097536560e0f0105b18caa566a286789905c42d779a",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/02_help_04.png": "9841aa6f1bde53a8beea19be95778232224c3e60256dc45c9d51e04c0140a8e7",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/02_help_05.png": "477dafcbf1ac6d20f9bc12843f7661ac48e640bb053a44731e578ed8ef1f8e96",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/03_reader_00.png": "eead11ec3c7d745e8707feff30f6a8132158194678c7b506a5ce0a971aa52669",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/03_reader_01.png": "d7f1b9c499b69a9e0fc73c9a7347ee4f9fddff475c65d81f1bfe418f65e5e219",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/03_reader_02.png": "9e8c0f0538b237c1578a8d8125bc4b202899741acf89cfb5dbb613360d600e04",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/03_reader_03.png": "6d6f35d2994b5c0efb1f0ef3a3078690e3878988072624fab7e65fdbebd6aa5a",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/03_reader_04.png": "3df070d1b22e91237dc6f8512f0666e7ce660b8ae9d78de78a66cce4538c1b14",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/03_reader_05.png": "85c404b982a683bb61ab49ad699afd8ed2a5a8751b58a39dc3bdb545f0c25dca",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/03_reader_06.png": "82a3aa8f065890fee346c338d50e1599087d3585e1413e772bc13fc790df8267",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/03_reader_07.png": "b76a78920b494ff8a6659f1d74a101097892fc97ab6e51e28c140c01ca17c559",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/03_reader_08.png": "c0fc6594f24fbc54d879e74aa8ca35f7c42fae9fb04facbbf8bd9735c67d7cc4",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/03_reader_09.png": "35b0364eb1f67583448b30f0d6073576582f25efedb3053675a955a4e3a05c93",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/03_reader_10.png": "90c74a481f5454934a6de634f1b7771d4a0002f06601097bbb49f8fd991bfa14",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-guide/04_advanced_draft.png": "58b027ee15ceaf94b424c8c85f26cd167b966cdf03a8119a4425f016319f4902"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except two light-only persistence witnesses",
+      "answers": {
+        "purpose": "Review one image request and keep draft,setup,readiness and result authority separate.",
+        "terms": "Five workspace tasks,automatic draft save versus named Save/Export,Advanced JSON and independent Save Note explained.",
+        "next_action": "Use Request and Show Next Step for missing choices;finish reading before named action then retry deliberately.",
+        "consequences": "No actual connection/model/generation;only explicit temporary canonical plan files and independent notes persisted.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/unknown-total activity;canonical IO uses immediate synthetic jobs,not real coordinator delay evidence.",
+        "completion": "Visible named-save/readback status and canonical saved plan inspected;automatic draft save proceeds independently while note remains unsaved.",
+        "recovery": "Failed note holds named picker;named write fault retains request and visible error;explicit retry saves/readbacks. No replay.",
+        "primary_action": "Existing Show Next Step and selected task guide decisions;new Help secondary;More Draft Actions discloses named save/open/export.",
+        "action_placement": "Help beside heading;workflow readiness/status before tabs;draft status and fixed footer retain original placement.",
+        "action_label_outcome": "Save Draft As and Export Request name plan artifacts;Save Note is independent;none means generated output.",
+        "action_reason": "Missing main model/readiness and next action remain explicit in source-free fixture;disabled model route due absent registry is not production usability evidence.",
+        "secondary_distinction": "Ordinary editing and automatic draft saving continue;12named guards do not imply blanket child workflow or runtime qualification.",
+        "keyboard_scaling": "Modal F1,Find/full scroll,visible tab navigation at Windows1920x1080/DPR2/SegoeUI10,dark/light. No general font/accessibility qualification.",
+        "visual_clutter": "One secondary Help adds no new action pile. Existing five-tab/footer density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real source-free workspace with explicit temporary storage and empty registry/settings/source providers;immediate controlled jobs only. Visible named controls plus injected fault/guard states are component evidence,not full Root/native/human route.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/production registry/footer/independent novice and actual runtime/coordinator/native/package evidence incomplete;shared Library clarity remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "dark-image-request-note-save",
+      "capture_pins": {
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-note-save/01_failed_note_refuses_named_action.png": "3ebfdadb842884a742076b72eaa214e4720cef87c8191a607f5c25b72e419a95",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-note-save/02_canonical_file_readback.png": "b9f7bde812096081db7072c3642ea363f4a8889b75d653f96e0cb49736352cb8"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except two light-only persistence witnesses",
+      "answers": {
+        "purpose": "Review one image request and keep draft,setup,readiness and result authority separate.",
+        "terms": "Five workspace tasks,automatic draft save versus named Save/Export,Advanced JSON and independent Save Note explained.",
+        "next_action": "Use Request and Show Next Step for missing choices;finish reading before named action then retry deliberately.",
+        "consequences": "No actual connection/model/generation;only explicit temporary canonical plan files and independent notes persisted.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/unknown-total activity;canonical IO uses immediate synthetic jobs,not real coordinator delay evidence.",
+        "completion": "Visible named-save/readback status and canonical saved plan inspected;automatic draft save proceeds independently while note remains unsaved.",
+        "recovery": "Failed note holds named picker;named write fault retains request and visible error;explicit retry saves/readbacks. No replay.",
+        "primary_action": "Existing Show Next Step and selected task guide decisions;new Help secondary;More Draft Actions discloses named save/open/export.",
+        "action_placement": "Help beside heading;workflow readiness/status before tabs;draft status and fixed footer retain original placement.",
+        "action_label_outcome": "Save Draft As and Export Request name plan artifacts;Save Note is independent;none means generated output.",
+        "action_reason": "Missing main model/readiness and next action remain explicit in source-free fixture;disabled model route due absent registry is not production usability evidence.",
+        "secondary_distinction": "Ordinary editing and automatic draft saving continue;12named guards do not imply blanket child workflow or runtime qualification.",
+        "keyboard_scaling": "Modal F1,Find/full scroll,visible tab navigation at Windows1920x1080/DPR2/SegoeUI10,dark/light. No general font/accessibility qualification.",
+        "visual_clutter": "One secondary Help adds no new action pile. Existing five-tab/footer density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real source-free workspace with explicit temporary storage and empty registry/settings/source providers;immediate controlled jobs only. Visible named controls plus injected fault/guard states are component evidence,not full Root/native/human route.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/production registry/footer/independent novice and actual runtime/coordinator/native/package evidence incomplete;shared Library clarity remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "dark-image-request-note-export",
+      "capture_pins": {
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-note-export/01_failed_note_refuses_named_action.png": "3ebfdadb842884a742076b72eaa214e4720cef87c8191a607f5c25b72e419a95",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-note-export/02_canonical_file_readback.png": "7f936efc8bac6ef29e036f746393cd1276696bde4bc82ac9b51b86bf3245895d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except two light-only persistence witnesses",
+      "answers": {
+        "purpose": "Review one image request and keep draft,setup,readiness and result authority separate.",
+        "terms": "Five workspace tasks,automatic draft save versus named Save/Export,Advanced JSON and independent Save Note explained.",
+        "next_action": "Use Request and Show Next Step for missing choices;finish reading before named action then retry deliberately.",
+        "consequences": "No actual connection/model/generation;only explicit temporary canonical plan files and independent notes persisted.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/unknown-total activity;canonical IO uses immediate synthetic jobs,not real coordinator delay evidence.",
+        "completion": "Visible named-save/readback status and canonical saved plan inspected;automatic draft save proceeds independently while note remains unsaved.",
+        "recovery": "Failed note holds named picker;named write fault retains request and visible error;explicit retry saves/readbacks. No replay.",
+        "primary_action": "Existing Show Next Step and selected task guide decisions;new Help secondary;More Draft Actions discloses named save/open/export.",
+        "action_placement": "Help beside heading;workflow readiness/status before tabs;draft status and fixed footer retain original placement.",
+        "action_label_outcome": "Save Draft As and Export Request name plan artifacts;Save Note is independent;none means generated output.",
+        "action_reason": "Missing main model/readiness and next action remain explicit in source-free fixture;disabled model route due absent registry is not production usability evidence.",
+        "secondary_distinction": "Ordinary editing and automatic draft saving continue;12named guards do not imply blanket child workflow or runtime qualification.",
+        "keyboard_scaling": "Modal F1,Find/full scroll,visible tab navigation at Windows1920x1080/DPR2/SegoeUI10,dark/light. No general font/accessibility qualification.",
+        "visual_clutter": "One secondary Help adds no new action pile. Existing five-tab/footer density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real source-free workspace with explicit temporary storage and empty registry/settings/source providers;immediate controlled jobs only. Visible named controls plus injected fault/guard states are component evidence,not full Root/native/human route.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/production registry/footer/independent novice and actual runtime/coordinator/native/package evidence incomplete;shared Library clarity remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "dark-image-request-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-search/01_waiting_search.png": "b0f45dc8e1afd4eee516b1f3a0e577fcc7ff51122006f343051be638fb034077",
+        ".tmp/lrn-full/g51a/visual01/captures/dark-image-request-search/02_deliberate_retry_picker_cancelled.png": "23f2184fb3e14a05c2ce3df9d70b767ced71e19bb9b91237fd9a8c6653673b0a"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except two light-only persistence witnesses",
+      "answers": {
+        "purpose": "Review one image request and keep draft,setup,readiness and result authority separate.",
+        "terms": "Five workspace tasks,automatic draft save versus named Save/Export,Advanced JSON and independent Save Note explained.",
+        "next_action": "Use Request and Show Next Step for missing choices;finish reading before named action then retry deliberately.",
+        "consequences": "No actual connection/model/generation;only explicit temporary canonical plan files and independent notes persisted.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/unknown-total activity;canonical IO uses immediate synthetic jobs,not real coordinator delay evidence.",
+        "completion": "Visible named-save/readback status and canonical saved plan inspected;automatic draft save proceeds independently while note remains unsaved.",
+        "recovery": "Failed note holds named picker;named write fault retains request and visible error;explicit retry saves/readbacks. No replay.",
+        "primary_action": "Existing Show Next Step and selected task guide decisions;new Help secondary;More Draft Actions discloses named save/open/export.",
+        "action_placement": "Help beside heading;workflow readiness/status before tabs;draft status and fixed footer retain original placement.",
+        "action_label_outcome": "Save Draft As and Export Request name plan artifacts;Save Note is independent;none means generated output.",
+        "action_reason": "Missing main model/readiness and next action remain explicit in source-free fixture;disabled model route due absent registry is not production usability evidence.",
+        "secondary_distinction": "Ordinary editing and automatic draft saving continue;12named guards do not imply blanket child workflow or runtime qualification.",
+        "keyboard_scaling": "Modal F1,Find/full scroll,visible tab navigation at Windows1920x1080/DPR2/SegoeUI10,dark/light. No general font/accessibility qualification.",
+        "visual_clutter": "One secondary Help adds no new action pile. Existing five-tab/footer density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real source-free workspace with explicit temporary storage and empty registry/settings/source providers;immediate controlled jobs only. Visible named controls plus injected fault/guard states are component evidence,not full Root/native/human route.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/production registry/footer/independent novice and actual runtime/coordinator/native/package evidence incomplete;shared Library clarity remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-image-request-guide",
+      "capture_pins": {
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/01_request_draft.png": "889a82880fd55012abadf2405918525f541728ef578a86a03272541b19b0a855",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/02_help_00.png": "f54c48ab70f6739a76262af0ad8fddba1855680c871394ce85844941a4577ec2",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/02_help_01.png": "db5657e5516f0a258b40ddf99ac54439a80f8d4f637cc393553306d60338754b",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/02_help_02.png": "4c9127f7f24a64ab127202adfe8583e2a477275c33feba312c5b5d3aaf2f565b",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/02_help_03.png": "0aa4cb471cb0facf8c4d06cf39e38a2984bcb815abc0fcbd79e7c0558ee6c1a1",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/02_help_04.png": "e8476b57bde9e3f021619992b04664b9de96377b4d24114b9154930f1326ddcf",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/02_help_05.png": "7612af4bda8294fde41a9c35ff2836e2939385f27cd7d018ae11eb09fc80e752",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/03_reader_00.png": "598a529f372e293583b7b3144437a3c67efb5edff7a9c5f94552f8071dccd688",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/03_reader_01.png": "b035f050c1c608bfb97f4302d665a22426d158fa463fc4ad01dd4dca39277983",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/03_reader_02.png": "2ffb06e55bede772fc130b9893302905647be4fc62c2428e4102d9596c8b5fe6",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/03_reader_03.png": "b019daf875b95efedf046894c39f55c9f16d55ce71829d7416970df6a579f335",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/03_reader_04.png": "193e980d20891eb55f86329b292cd9e6c178cec0c43fa68b5e719d0e83680bf4",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/03_reader_05.png": "9d812f6342eaebbfb631d2a667945117156e0cf86f91cc94ca9359f6b8bc6478",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/03_reader_06.png": "77730b9ea4553b9bd34a98c0dc7509092b71446b0354e9428fe94d4120f58fcb",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/03_reader_07.png": "09f5ee49e4cb8e9a810d4efe6976e69cee446c904fed02deb37a3a8ed5029412",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/03_reader_08.png": "8c787b7a189f64b5dd4e6f44986e58f9f5763471a5cfbc5d9f2155793c784893",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/03_reader_09.png": "45b0e2374a5a7bd102a2e5b33b46e39abec6c9d40a4b9260d2545571ec62892e",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/03_reader_10.png": "e4266d4ae275faa0746bea0e02566a7dcd386023cf0d52ed17c0375b16646dcf",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-guide/04_advanced_draft.png": "1ce32795b76193a9db8dd919b4994e2b1c69bae29ef42f64abb65dba211fe92f"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except two light-only persistence witnesses",
+      "answers": {
+        "purpose": "Review one image request and keep draft,setup,readiness and result authority separate.",
+        "terms": "Five workspace tasks,automatic draft save versus named Save/Export,Advanced JSON and independent Save Note explained.",
+        "next_action": "Use Request and Show Next Step for missing choices;finish reading before named action then retry deliberately.",
+        "consequences": "No actual connection/model/generation;only explicit temporary canonical plan files and independent notes persisted.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/unknown-total activity;canonical IO uses immediate synthetic jobs,not real coordinator delay evidence.",
+        "completion": "Visible named-save/readback status and canonical saved plan inspected;automatic draft save proceeds independently while note remains unsaved.",
+        "recovery": "Failed note holds named picker;named write fault retains request and visible error;explicit retry saves/readbacks. No replay.",
+        "primary_action": "Existing Show Next Step and selected task guide decisions;new Help secondary;More Draft Actions discloses named save/open/export.",
+        "action_placement": "Help beside heading;workflow readiness/status before tabs;draft status and fixed footer retain original placement.",
+        "action_label_outcome": "Save Draft As and Export Request name plan artifacts;Save Note is independent;none means generated output.",
+        "action_reason": "Missing main model/readiness and next action remain explicit in source-free fixture;disabled model route due absent registry is not production usability evidence.",
+        "secondary_distinction": "Ordinary editing and automatic draft saving continue;12named guards do not imply blanket child workflow or runtime qualification.",
+        "keyboard_scaling": "Modal F1,Find/full scroll,visible tab navigation at Windows1920x1080/DPR2/SegoeUI10,dark/light. No general font/accessibility qualification.",
+        "visual_clutter": "One secondary Help adds no new action pile. Existing five-tab/footer density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real source-free workspace with explicit temporary storage and empty registry/settings/source providers;immediate controlled jobs only. Visible named controls plus injected fault/guard states are component evidence,not full Root/native/human route.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/production registry/footer/independent novice and actual runtime/coordinator/native/package evidence incomplete;shared Library clarity remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-image-request-note-save",
+      "capture_pins": {
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-note-save/01_failed_note_refuses_named_action.png": "1f72a61d18eade2bfe6c27df419d9132f2bba2174bbaa690d53b9714890abaab",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-note-save/02_canonical_file_readback.png": "c87d3e062f22e641ef117c85b17e82dda8f5a437a66cfbedf6ddbac3bc09f22d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except two light-only persistence witnesses",
+      "answers": {
+        "purpose": "Review one image request and keep draft,setup,readiness and result authority separate.",
+        "terms": "Five workspace tasks,automatic draft save versus named Save/Export,Advanced JSON and independent Save Note explained.",
+        "next_action": "Use Request and Show Next Step for missing choices;finish reading before named action then retry deliberately.",
+        "consequences": "No actual connection/model/generation;only explicit temporary canonical plan files and independent notes persisted.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/unknown-total activity;canonical IO uses immediate synthetic jobs,not real coordinator delay evidence.",
+        "completion": "Visible named-save/readback status and canonical saved plan inspected;automatic draft save proceeds independently while note remains unsaved.",
+        "recovery": "Failed note holds named picker;named write fault retains request and visible error;explicit retry saves/readbacks. No replay.",
+        "primary_action": "Existing Show Next Step and selected task guide decisions;new Help secondary;More Draft Actions discloses named save/open/export.",
+        "action_placement": "Help beside heading;workflow readiness/status before tabs;draft status and fixed footer retain original placement.",
+        "action_label_outcome": "Save Draft As and Export Request name plan artifacts;Save Note is independent;none means generated output.",
+        "action_reason": "Missing main model/readiness and next action remain explicit in source-free fixture;disabled model route due absent registry is not production usability evidence.",
+        "secondary_distinction": "Ordinary editing and automatic draft saving continue;12named guards do not imply blanket child workflow or runtime qualification.",
+        "keyboard_scaling": "Modal F1,Find/full scroll,visible tab navigation at Windows1920x1080/DPR2/SegoeUI10,dark/light. No general font/accessibility qualification.",
+        "visual_clutter": "One secondary Help adds no new action pile. Existing five-tab/footer density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real source-free workspace with explicit temporary storage and empty registry/settings/source providers;immediate controlled jobs only. Visible named controls plus injected fault/guard states are component evidence,not full Root/native/human route.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/production registry/footer/independent novice and actual runtime/coordinator/native/package evidence incomplete;shared Library clarity remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-image-request-note-export",
+      "capture_pins": {
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-note-export/01_failed_note_refuses_named_action.png": "1f72a61d18eade2bfe6c27df419d9132f2bba2174bbaa690d53b9714890abaab",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-note-export/02_canonical_file_readback.png": "619cbd7c470a7e29fbbe3ca5369a52ae25095fd271d60328cf33178f1caa8d69"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except two light-only persistence witnesses",
+      "answers": {
+        "purpose": "Review one image request and keep draft,setup,readiness and result authority separate.",
+        "terms": "Five workspace tasks,automatic draft save versus named Save/Export,Advanced JSON and independent Save Note explained.",
+        "next_action": "Use Request and Show Next Step for missing choices;finish reading before named action then retry deliberately.",
+        "consequences": "No actual connection/model/generation;only explicit temporary canonical plan files and independent notes persisted.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/unknown-total activity;canonical IO uses immediate synthetic jobs,not real coordinator delay evidence.",
+        "completion": "Visible named-save/readback status and canonical saved plan inspected;automatic draft save proceeds independently while note remains unsaved.",
+        "recovery": "Failed note holds named picker;named write fault retains request and visible error;explicit retry saves/readbacks. No replay.",
+        "primary_action": "Existing Show Next Step and selected task guide decisions;new Help secondary;More Draft Actions discloses named save/open/export.",
+        "action_placement": "Help beside heading;workflow readiness/status before tabs;draft status and fixed footer retain original placement.",
+        "action_label_outcome": "Save Draft As and Export Request name plan artifacts;Save Note is independent;none means generated output.",
+        "action_reason": "Missing main model/readiness and next action remain explicit in source-free fixture;disabled model route due absent registry is not production usability evidence.",
+        "secondary_distinction": "Ordinary editing and automatic draft saving continue;12named guards do not imply blanket child workflow or runtime qualification.",
+        "keyboard_scaling": "Modal F1,Find/full scroll,visible tab navigation at Windows1920x1080/DPR2/SegoeUI10,dark/light. No general font/accessibility qualification.",
+        "visual_clutter": "One secondary Help adds no new action pile. Existing five-tab/footer density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real source-free workspace with explicit temporary storage and empty registry/settings/source providers;immediate controlled jobs only. Visible named controls plus injected fault/guard states are component evidence,not full Root/native/human route.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/production registry/footer/independent novice and actual runtime/coordinator/native/package evidence incomplete;shared Library clarity remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "light-image-request-search",
+      "capture_pins": {
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-search/01_waiting_search.png": "4e20eb459b77c15ad9e231c154e9e0fd79737312f10229f5b1224c91f8e82722",
+        ".tmp/lrn-full/g51a/visual01/captures/light-image-request-search/02_deliberate_retry_picker_cancelled.png": "6c95f64808037ccf94f5c60b700ad50ac49680d7d75212f110d76a6982896c6c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except two light-only persistence witnesses",
+      "answers": {
+        "purpose": "Review one image request and keep draft,setup,readiness and result authority separate.",
+        "terms": "Five workspace tasks,automatic draft save versus named Save/Export,Advanced JSON and independent Save Note explained.",
+        "next_action": "Use Request and Show Next Step for missing choices;finish reading before named action then retry deliberately.",
+        "consequences": "No actual connection/model/generation;only explicit temporary canonical plan files and independent notes persisted.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/unknown-total activity;canonical IO uses immediate synthetic jobs,not real coordinator delay evidence.",
+        "completion": "Visible named-save/readback status and canonical saved plan inspected;automatic draft save proceeds independently while note remains unsaved.",
+        "recovery": "Failed note holds named picker;named write fault retains request and visible error;explicit retry saves/readbacks. No replay.",
+        "primary_action": "Existing Show Next Step and selected task guide decisions;new Help secondary;More Draft Actions discloses named save/open/export.",
+        "action_placement": "Help beside heading;workflow readiness/status before tabs;draft status and fixed footer retain original placement.",
+        "action_label_outcome": "Save Draft As and Export Request name plan artifacts;Save Note is independent;none means generated output.",
+        "action_reason": "Missing main model/readiness and next action remain explicit in source-free fixture;disabled model route due absent registry is not production usability evidence.",
+        "secondary_distinction": "Ordinary editing and automatic draft saving continue;12named guards do not imply blanket child workflow or runtime qualification.",
+        "keyboard_scaling": "Modal F1,Find/full scroll,visible tab navigation at Windows1920x1080/DPR2/SegoeUI10,dark/light. No general font/accessibility qualification.",
+        "visual_clutter": "One secondary Help adds no new action pile. Existing five-tab/footer density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real source-free workspace with explicit temporary storage and empty registry/settings/source providers;immediate controlled jobs only. Visible named controls plus injected fault/guard states are component evidence,not full Root/native/human route.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/production registry/footer/independent novice and actual runtime/coordinator/native/package evidence incomplete;shared Library clarity remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "image-request-autosave",
+      "capture_pins": {
+        ".tmp/lrn-full/g51a/visual01/captures/image-request-autosave/01_autosaved_while_reading_note_unsaved.png": "2401f1bf7a524b39cdadf89f549f5a51ebdf6845fb6443883e14d1febd71df42"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except two light-only persistence witnesses",
+      "answers": {
+        "purpose": "Review one image request and keep draft,setup,readiness and result authority separate.",
+        "terms": "Five workspace tasks,automatic draft save versus named Save/Export,Advanced JSON and independent Save Note explained.",
+        "next_action": "Use Request and Show Next Step for missing choices;finish reading before named action then retry deliberately.",
+        "consequences": "No actual connection/model/generation;only explicit temporary canonical plan files and independent notes persisted.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/unknown-total activity;canonical IO uses immediate synthetic jobs,not real coordinator delay evidence.",
+        "completion": "Visible named-save/readback status and canonical saved plan inspected;automatic draft save proceeds independently while note remains unsaved.",
+        "recovery": "Failed note holds named picker;named write fault retains request and visible error;explicit retry saves/readbacks. No replay.",
+        "primary_action": "Existing Show Next Step and selected task guide decisions;new Help secondary;More Draft Actions discloses named save/open/export.",
+        "action_placement": "Help beside heading;workflow readiness/status before tabs;draft status and fixed footer retain original placement.",
+        "action_label_outcome": "Save Draft As and Export Request name plan artifacts;Save Note is independent;none means generated output.",
+        "action_reason": "Missing main model/readiness and next action remain explicit in source-free fixture;disabled model route due absent registry is not production usability evidence.",
+        "secondary_distinction": "Ordinary editing and automatic draft saving continue;12named guards do not imply blanket child workflow or runtime qualification.",
+        "keyboard_scaling": "Modal F1,Find/full scroll,visible tab navigation at Windows1920x1080/DPR2/SegoeUI10,dark/light. No general font/accessibility qualification.",
+        "visual_clutter": "One secondary Help adds no new action pile. Existing five-tab/footer density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real source-free workspace with explicit temporary storage and empty registry/settings/source providers;immediate controlled jobs only. Visible named controls plus injected fault/guard states are component evidence,not full Root/native/human route.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/production registry/footer/independent novice and actual runtime/coordinator/native/package evidence incomplete;shared Library clarity remains full-H/UI-06."
+      ]
+    },
+    {
+      "name": "image-request-save-failure",
+      "capture_pins": {
+        ".tmp/lrn-full/g51a/visual01/captures/image-request-save-failure/01_failed_named_save_keeps_draft.png": "2407604b6c0106e74b8771864a9d2915db83d3c5730f741dd0e3e2b7a5feaf81",
+        ".tmp/lrn-full/g51a/visual01/captures/image-request-save-failure/02_deliberate_saved_readback.png": "55477208f8b0ca7288009ab40ea9293c0b7e9f306a2ce6e62828728b34eac393"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Windows1920x1080logical/DPR2/SegoeUI10;dark/light except two light-only persistence witnesses",
+      "answers": {
+        "purpose": "Review one image request and keep draft,setup,readiness and result authority separate.",
+        "terms": "Five workspace tasks,automatic draft save versus named Save/Export,Advanced JSON and independent Save Note explained.",
+        "next_action": "Use Request and Show Next Step for missing choices;finish reading before named action then retry deliberately.",
+        "consequences": "No actual connection/model/generation;only explicit temporary canonical plan files and independent notes persisted.",
+        "progress": "Delayed Help search shows scope/Elapsed1s/unknown-total activity;canonical IO uses immediate synthetic jobs,not real coordinator delay evidence.",
+        "completion": "Visible named-save/readback status and canonical saved plan inspected;automatic draft save proceeds independently while note remains unsaved.",
+        "recovery": "Failed note holds named picker;named write fault retains request and visible error;explicit retry saves/readbacks. No replay.",
+        "primary_action": "Existing Show Next Step and selected task guide decisions;new Help secondary;More Draft Actions discloses named save/open/export.",
+        "action_placement": "Help beside heading;workflow readiness/status before tabs;draft status and fixed footer retain original placement.",
+        "action_label_outcome": "Save Draft As and Export Request name plan artifacts;Save Note is independent;none means generated output.",
+        "action_reason": "Missing main model/readiness and next action remain explicit in source-free fixture;disabled model route due absent registry is not production usability evidence.",
+        "secondary_distinction": "Ordinary editing and automatic draft saving continue;12named guards do not imply blanket child workflow or runtime qualification.",
+        "keyboard_scaling": "Modal F1,Find/full scroll,visible tab navigation at Windows1920x1080/DPR2/SegoeUI10,dark/light. No general font/accessibility qualification.",
+        "visual_clutter": "One secondary Help adds no new action pile. Existing five-tab/footer density and short Library preview remain full-H/UI-06 review limits;no new owned clipping defect observed."
+      },
+      "first_run_semantics": "Real source-free workspace with explicit temporary storage and empty registry/settings/source providers;immediate controlled jobs only. Visible named controls plus injected fault/guard states are component evidence,not full Root/native/human route.",
+      "verdict": "partial",
+      "confusions": [
+        "Whole parent/production registry/footer/independent novice and actual runtime/coordinator/native/package evidence incomplete;shared Library clarity remains full-H/UI-06."
+      ]
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-image-request-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Held Help worker;scope/Elapsed1s/active unknown-total bar verified,close cancels/drains and no save picker replays.",
+      "phase_scope_before_wait": "Search local Help/All local guides published before hold.",
+      "elapsed_evidence": "1100ms deliberate hold with monotonic Elapsed1s assertion.",
+      "activity_evidence": "Existing active moving indeterminate indicator;no fabricated total.",
+      "responsiveness": "tests/test_learning_image_request_ui.py::test_delayed_search_holds_named_save_until_deliberate_retry",
+      "cancellation": "tests/test_learning_image_request_ui.py::test_delayed_search_holds_named_save_until_deliberate_retry",
+      "failure_retry": "tests/test_learning_image_request_ui.py::test_delayed_search_holds_named_save_until_deliberate_retry",
+      "completion": "tests/test_learning_image_request_ui.py::test_delayed_search_holds_named_save_until_deliberate_retry"
+    },
+    {
+      "name": "light-image-request-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Held Help worker;scope/Elapsed1s/active unknown-total bar verified,close cancels/drains and no save picker replays.",
+      "phase_scope_before_wait": "Search local Help/All local guides published before hold.",
+      "elapsed_evidence": "1100ms deliberate hold with monotonic Elapsed1s assertion.",
+      "activity_evidence": "Existing active moving indeterminate indicator;no fabricated total.",
+      "responsiveness": "tests/test_learning_image_request_ui.py::test_delayed_search_holds_named_save_until_deliberate_retry",
+      "cancellation": "tests/test_learning_image_request_ui.py::test_delayed_search_holds_named_save_until_deliberate_retry",
+      "failure_retry": "tests/test_learning_image_request_ui.py::test_delayed_search_holds_named_save_until_deliberate_retry",
+      "completion": "tests/test_learning_image_request_ui.py::test_delayed_search_holds_named_save_until_deliberate_retry"
+    }
+  ],
+  "untested_states": [
+    "Full Generate/Root original entry,native/package/hardware/global recovery/independent novice/font/accessibility",
+    "Actual model binding/probe/preparation/submission/result/cancellation and all child routes",
+    "Real coordinator-delayed plan IO/close-drain;successful service branches not run;only immediate controlled temporary plan jobs"
+  ],
+  "unique_focused_cases": 64,
+  "retained_files": {
+    ".tmp/lrn-full/g51a/frozen.json": "da988409b101ac0cd25842ab0e79e27d5d84f2f53cb5d6129510ea51b6c89abb",
+    ".tmp/lrn-full/g51a/final-focused.xml": "3a8a23c5270ac8ee44af7240965894bcbc1db3cfaa2a20187ccd6a03cf51d308",
+    ".tmp/lrn-full/g51a/source-proof.json": "c9e37ba3285eacd8fa1b882f47b938f066013f0dacfef218c82afff225dc4776",
+    ".tmp/lrn-full/g51a/recovery.json": "b0ce17a727505bae2a7b0ce7264ee0828853813beee5c4b336beb7c2095f91c3",
+    ".tmp/lrn-full/g51a/visual01/RESULT.json": "46c7a6de265b0b39331b690656f0698b513ab3576647ff4999397d6219e949d1"
+  },
+  "incidental_findings": [
+    {
+      "owner": "LRN-01H/UI-06",
+      "severity": "existing evidence limitation",
+      "screen": "Workspace source-free Request/footer and Library preview",
+      "evidence": "Initial/expanded draft-action and failed-note captures inspected;source fixture has no registry so model-selection route disabled. Library preview remains short with full reader separate.",
+      "disposition": "Preserve existing hierarchy/fixture limitations;no broad styling/source admission rewrite or new duplicate defect. Whole parent/default/footer novice acceptance remains incomplete."
+    },
+    {
+      "owner": "LRN-01G51A",
+      "severity": "reviewed/not planned",
+      "screen": "Named-save failure",
+      "evidence": "Original full-size 01_failed_named_save_keeps_draft confirms visible synthetic error and retained request;02confirms saved readback.",
+      "disposition": "Existing error retained;no false error-loss finding based on reduced contact sheet."
+    }
+  ],
+  "execution_pins": {
+    ".tmp/lrn-full/g51a/execution.json": "d44a5675fc8d1d4bc7b581414bac7070fbb03e8b94a407051bd3c8efb745b2f8"
+  },
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "primary source reviewer",
+    "finding": "53captures/10Windows cases inspected;64unique focused passes. Exact frozen image-request guide and12entry preflights source-verified;canonical temporary autosave/save/export/readback/fault retry verified separately from notes. Full original/native/package/real runtime/coordinator/novice acceptance incomplete.",
+    "report_pins": {
+      ".tmp/lrn-full/g51a/visual01/RESULT.json": "46c7a6de265b0b39331b690656f0698b513ab3576647ff4999397d6219e949d1"
+    },
+    "reviewed_pins_sha256": "f25a984580ec456d87aa2583c878c6539f3ea423ec8101964f4ff18f0aff522d"
+  }
+}

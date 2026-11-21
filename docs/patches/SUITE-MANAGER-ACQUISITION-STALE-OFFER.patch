@@ -1,0 +1,11 @@
+--- a/core/component_acquisition.py
++++ b/core/component_acquisition.py
+@@ -263,6 +263,8 @@
+         if (self._expected_offer is not None and component_id is not None
+                 and component_id != self._expected_offer.component_id):
+             raise ExactOfferHold(EXACT_OFFER_HOLD)
++        # A failed refresh cannot leave a previous review eligible for transfer.
++        self._offers.clear()
+         listing, repository_id = self._listing(should_cancel)
+         offers = []
+         # Commit offers only after complete successful signed discovery.

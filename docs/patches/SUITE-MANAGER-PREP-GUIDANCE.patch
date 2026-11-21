@@ -1,0 +1,50 @@
+--- a/qt_app/generation_dialog.py
++++ b/qt_app/generation_dialog.py
+@@ -2448,7 +2448,7 @@
+             if vram["evidence"] != "unknown" or vram["assessment"] == "limited":
+                 text += vram["message"] + " "
+             observation = result.get("resource_observation", {})
+-            text += " " + self._memory_observation_text(observation)
++            text += " " + self._memory_observation_text(observation, submission_available=self.runtime_allowed)
+             if result.get("goal_preset") == "quick_preview" and result["model_evidence"] in {"exact_model", "verified_family"}:
+                 preview_effect = f"Applying this preview sets the final output to {result['final']['width']} × {result['final']['height']}."
+                 text += " " + preview_effect
+@@ -2663,7 +2663,7 @@
+                 or getattr(self, "_memory_observation_adapter", None) is not self.adapter):
+             self.memory_status.setText("No current observation for this request and connection. Prepare again to check free GPU memory; exact request fit remains unproven.")
+         elif hasattr(self, "_memory_observation"):
+-            self.memory_status.setText(self._memory_observation_text(self._memory_observation)
++            self.memory_status.setText(self._memory_observation_text(self._memory_observation, submission_available=self.runtime_allowed)
+                 + "\n" + getattr(self, "_memory_assessment", {}).get("message", "")
+                 + "\n" + getattr(self, "_memory_cost_message", ""))
+         # Keep the exact reviewed draft stable while I/O or execution owns it.
+@@ -3692,20 +3692,25 @@
+             self._memory_observation = deepcopy(observation)
+             self._memory_assessment = deepcopy(assessment)
+             self._memory_cost_message = cost["message"]
+-            self.memory_status.setText(self._memory_observation_text(observation) + "\n" + assessment["message"] + "\n" + cost["message"])
++            self.memory_status.setText(self._memory_observation_text(observation, submission_available=self.runtime_allowed) + "\n" + assessment["message"] + "\n" + cost["message"])
+             self._prepared(result)
+         self._run("prepare", prepare, done)
+ 
+     @staticmethod
+-    def _memory_observation_text(observation):
++    def _memory_observation_text(observation, *, submission_available=True):
+         from core.generation_resource_guard import review_memory_observation
+         observation = observation if isinstance(observation, dict) else {}
+         current = review_memory_observation(observation)
++        followup = (
++            "Memory and applicable evidence are checked again when queued work starts."
++            if submission_available else
++            "Save or export the request to keep it for review."
++        )
+         if current["reason"] == "current":
+             return (f"Last observed free GPU memory: {current['available_vram_gib']:.2f} GiB "
+                 f"at {observation['observed_at']}. This reading expires after 30 seconds; fit is unproven. "
+-                "Memory and applicable evidence are checked again when queued work starts.")
+-        return current["message"] + " Exact request fit is unproven; queued work checks resources again."
++                + followup)
++        return current["message"] + " Exact request fit is unproven. " + followup
+ 
+     def _memory_submission_blocker(self):
+         if (getattr(self, "_memory_observation_plan_digest", None) != self.plan.digest

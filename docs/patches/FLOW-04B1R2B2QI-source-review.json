@@ -1,0 +1,86 @@
+{
+  "id": "FLOW-04B1R2B2QI",
+  "status": "SOURCE_FAILED_OBSERVATION_GUIDANCE_COMPLETE_FULL_Q_PARTIAL",
+  "base_commit": "74a3cfe1",
+  "source_pins": {
+    "qt_app/refinement_observation.py": "e18a81089b61c2d0a515c0372f060edfe2152174f4136f192f809a222e4b5ecd",
+    "tests/test_editor_refinement_revalidation.py": "dd8e9be3cade3031fc1e014efd92e4f32d91abd71ea73296b43f385bc2546a53",
+    "qt_app/status_notifications.py": "d57a856753b6961a4d5f654df42629e96f4e7aa188c722451e46130050098118",
+    "qt_app/components.py": "e904b9d93b469370974489ccc06205dbceedd53fd0d0ac1609b92a0f028a7f2a",
+    "docs/DETAIL_OBSERVATION_REFUSAL_GUIDANCE.md": "0f35cb611bcb65bd8f073096115501635105e8ecd22305c1d0b635dca828377e"
+  },
+  "artifact_pins": {
+    ".tmp/flow04-refusal-20261028/dark.log": "99c3d7c7c8c4b5670a47d7b16cab1c065159c279093276de7f30caa263f27247",
+    ".tmp/flow04-refusal-20261028/docs.log": "51e4b296c1b50174a43a7c1f38b0ac3c7cf97772d83350242ccf90dc98b0c66d",
+    ".tmp/flow04-refusal-20261028/journey.log": "593c519630dec133dfe7d7e342eedb8646efc5dfe4a40b30dbb18657775c8dee",
+    ".tmp/flow04-refusal-20261028/light-final.log": "66c3a477fd348547e2c02145a41cd8058fdc3f1bca1b8e4e9530be204b7b44f7",
+    ".tmp/flow04-refusal-20261028/light.log": "0fd5c3e824dac41a7998a0d5249f6c4e874ea816b02eb8aadab0831a438f9c21",
+    ".tmp/flow04-refusal-20261028/scope.json": "27e0a5e92fd96df85cf96ca160192b753671f038afa9e5832916cf8d7481638f",
+    ".tmp/flow04-refusal-20261028/plan.json": "422db9231badfcdd37dd87c79b5897ed1ea2704d30a441ef0939b1c73365c5ed",
+    ".tmp/flow04-refusal-20261028/recovery.json": "8e1f8ed90c0aa33d60c1bc92c27beb5d4ccddff1a2a571d75e08693d86c9b807",
+    ".tmp/flow04-refusal-20261028/source.patch": "c6bfd99456dea5a03f70371a7c643128a72303a07894185263a24889a901edd4",
+    ".tmp/flow04-refusal-20261028/refinement_observation.py": "f355004b7695f7352e1ea10228a8591451b3a8f3333cfc3c2d980d8267f736a9",
+    ".tmp/flow04-refusal-20261028/test_editor_refinement_revalidation.py": "2a49989311fa66170ab97b575573e5d3f0d26751fdd9bbc23366ff513836b9d3",
+    ".tmp/flow04-refusal-20261028/ROADMAP.index.md": "67a87c2afdefcf6ec054db5f692814c86a42595450dccf05df5f3da7e3397278",
+    ".tmp/flow04-refusal-20261028/CHANGELOG.index.md": "a419da813dc78c5c46186842551b36be1540b104f72f3cee119b47cd5b3831ae",
+    ".tmp/flow04-refusal-20261028/UI_JOURNEYS.index.json": "284817845a98b8113029e02c4b7475c4815c4f51b7572d73ee1b12358feb63db",
+    ".tmp/flow04-refusal-20261028/light/11-failed-read-recovery-guidance.png": "8906a5d12a39041e669a22c127f575124f8cf17917ff7474bf402cce18493887",
+    ".tmp/flow04-refusal-20261028/light-final/11-failed-read-recovery-guidance.png": "8906a5d12a39041e669a22c127f575124f8cf17917ff7474bf402cce18493887",
+    ".tmp/flow04-refusal-20261028/light-final/12-failed-read-recovery-details.png": "5dade5c43b2f2ee1098574dc4192d1b64f06f93682492774cb9a836a842c9543",
+    ".tmp/flow04-refusal-20261028/dark/11-failed-read-recovery-guidance.png": "49562aa97d7f44e92622a407b30159024a402f349e0448c25b5d0e4b3eee1761",
+    ".tmp/flow04-refusal-20261028/dark/12-failed-read-recovery-details.png": "ab4dfa1d24851e602da1d3d7fc9829a59b25995d6790ec555a1e28ca2a5af028"
+  },
+  "recovery": {
+    "forward_exact": true,
+    "inverse_exact": true,
+    "before_sha256": "f355004b7695f7352e1ea10228a8591451b3a8f3333cfc3c2d980d8267f736a9",
+    "after_sha256": "e18a81089b61c2d0a515c0372f060edfe2152174f4136f192f809a222e4b5ecd"
+  },
+  "checks": {
+    "light": "6 passed in 9.82s",
+    "dark": "6 passed in 9.66s",
+    "docs": "passed; no broken links or duplicate paragraphs",
+    "journey": "candidate manifest passed; status remains partial"
+  },
+  "review": {
+    "method": "reviewer heuristic",
+    "inspected": [
+      "light-final/11-failed-read-recovery-guidance.png",
+      "light-final/12-failed-read-recovery-details.png",
+      "dark/12-failed-read-recovery-details.png"
+    ],
+    "finding": "Short outcome summary and readable expanded exact reason/recovery guidance; current draft and visible controls retained. No new owned visual defect observed.",
+    "mature_reference": "existing footer/disclosure and preference-failure controls",
+    "untested": [
+      "full novice/advanced route",
+      "other refusal paths",
+      "actual preview/occurrence recognition",
+      "ordered keyboard/scaling/global shutdown",
+      "native/packaged visible acceptance"
+    ]
+  },
+  "selection": {
+    "no_competing_owner": true,
+    "chosen": "existing Q/F1 failed-observation refusal branch; independent of C3A",
+    "other_holds": {
+      "SUITE-07B": "original-entry/visible no-probe hold",
+      "SUITE-08C": "same-owner relay missing",
+      "SUITE-10B": "immutable export/owned-helper actor admission hold",
+      "C3A": "no additional probe or retained fixture use"
+    },
+    "next": "remaining F1 refusal branches/actual preview recognition, then ordered keyboard/scaling/global shutdown"
+  },
+  "app_update": "up_to_date 26.1023.50603/build22391",
+  "limits": [
+    "Clean scoped helper/test change; mixed editor untouched",
+    "Existing pending-draft cancellation is not a new failed-read-with-pending-draft acceptance claim",
+    "No worker/admission/write/retry/recovery authority change",
+    "No new shared-shell smoke trigger; no full-source evidence reuse claim",
+    "Private mixed source closure blocks deployment/export/public CI; no version claim"
+  ],
+  "deployed": false,
+  "public_push": false,
+  "retained_fixture_operations": false,
+  "root_reader_probe_launch": false,
+  "shared_cache_access": false
+}

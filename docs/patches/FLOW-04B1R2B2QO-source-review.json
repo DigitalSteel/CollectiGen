@@ -1,0 +1,60 @@
+{
+  "id": "FLOW-04B1R2B2QO",
+  "status": "SOURCE_COMPONENT_CLOSE_BOUNDARY_COMPLETE_GLOBAL_OWNER_ACCEPTANCE_HELD",
+  "base_commit": "452c6be5",
+  "source_pins": {
+    "qt_app/main_window.py": "b1ea51072fee7fcac439a7a2e75baf61902ef3470394a766b96dd58831e24865",
+    "core/app_state.py": "8f6d188cbb65a4463524305fe9764d871e169ca251de2ab4e56de9f6b97ae9d2",
+    "tests/test_setup_polish.py": "e31b00553dc36bbc73689a3f707f7b3d2911173604e7b6e92d4bfe1c40c5b25a",
+    "tests/test_metadata_reader_lifecycle.py": "bc3ff6a6bba230561dee51801bf0ef864898ef78aa3e812a3f7b66aaff14bf98",
+    "docs/REFINEMENT_COORDINATOR_SHUTDOWN_EVALUATION.md": "f7a72d8a6ab8665c1829accc25abe524d770d42aa734089300b420db6d0f4cbc",
+    "docs/GLOBAL_CLOSE_EVIDENCE_BOUNDARY.md": "fff541840b029617f8bc3200b3fdcb1339a6b5fd9bbac95311d51154521f0e47"
+  },
+  "artifact_pins": {
+    ".tmp/flow04-global-close-boundary-20261029/scope.json": "3190618c4eeff4ebe5e5ba4e94377a4c4a71197975d247f1e3d2107f5821bafd",
+    ".tmp/flow04-global-close-boundary-20261029/plan.json": "63c72205e6cccef170c1d9262266cd38dc8613f4d7823a217b36046ba51dfc80",
+    ".tmp/flow04-global-close-boundary-20261029/gate.log": "da44b662ad353821cf9ee3c396dff6412c96d23126f35d7cd8132306de55e18d",
+    ".tmp/flow04-global-close-boundary-20261029/ROADMAP.index.md": "4f8db86dce0c82334045fd1fa6fb874883d9620b2c2fb82a8181273fdc0b525c",
+    ".tmp/flow04-global-close-boundary-20261029/UI_JOURNEYS.index.json": "a98aa8de1132d055f4bda94a0583c0bffae70998a1428a128791254ab175c8b1",
+    ".tmp/flow04-global-close-boundary-20261029/journey.log": "ee93d4a3bb15f7a07bba53ade2c3ef00104b6b6e18cc0d7369624a7c0b34c8f8",
+    ".tmp/flow04-global-close-boundary-20261029/docs.log": "d9e7d300befd22a33c1a83b4e73116ab1fa291d72fec5e742c8ddc3ff6810aed"
+  },
+  "checks": {
+    "selected": "tests/test_setup_polish.py::test_app_state_shutdown_routes_to_shared_background_coordinator",
+    "result": "4 passed in 1.05s",
+    "scope": "Mock-only method cases; metadata shutdown patched; no selected body constructs AppState/root or reader process",
+    "docs": "passed; zero broken links/duplicate paragraphs",
+    "journey": "candidate manifest passed; full journey remains partial"
+  },
+  "finding": {
+    "source_path": "TagManagerWindow page drain gates -> AppState coordinator/runtime/metadata gate -> conditional base close",
+    "existing_root_test": "replaces shutdown with success Mock; inspected but not executed here",
+    "not_qualified": "real root/page/editor/job/reader physical lifetime or native first-write/global Close",
+    "hold": "Original Root/Reader/probe execution boundary remains; no global stop for independent work"
+  },
+  "selection": {
+    "no_competing_collectigen_owner": true,
+    "other_candidates": {
+      "FLOW-01B1S": "retained native shell failure; original sources recovered",
+      "FLOW-02": "exact FLOW-01 dataset/config boundary needed",
+      "SUITE-07B": "component complete; visible no-probe hold",
+      "SUITE-08C": "same-owner relay missing",
+      "SUITE-10B": "immutable export/actor hold",
+      "SUITE-11": "Plan disposition already complete"
+    },
+    "next": "PLAN-01 select exactly one dependency-safe unfinished parent; full current criteria/source reconciliation then next executable child; not all parents/QA02 gate"
+  },
+  "limits": [
+    "No application or test code changed",
+    "No QD coordinator repeat, new aggregator or app runner",
+    "Source inspection is not visual review",
+    "No installed/version/export/public push/CI qualification"
+  ],
+  "app_update": "up_to_date 26.1023.51421/build22530",
+  "application_source_changed": false,
+  "deployed": false,
+  "public_push": false,
+  "retained_fixture_operations": false,
+  "root_reader_probe_launch": false,
+  "shared_cache_access": false
+}

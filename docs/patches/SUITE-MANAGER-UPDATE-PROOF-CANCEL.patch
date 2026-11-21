@@ -1,0 +1,115 @@
+--- a/core/manager_update_service.py
++++ b/core/manager_update_service.py
+@@ -180,8 +180,9 @@
+         if should_cancel and should_cancel(): raise InterruptedError('Root update review cancelled safely.')
+         readback(artifact, expected['artifact_size'], expected['artifact_sha256'])
+         proof = produce_detached_inventory(artifact, inventory_profile=PROFILE,
+-            expected_version=expected['version'], expected_channel=self.channel)
+-        admission = self._admit(artifact, offer, proof, trust_pin=offer.trust_sha256)
++            expected_version=expected['version'], expected_channel=self.channel, should_cancel=should_cancel)
++        admission = self._admit(artifact, offer, proof, trust_pin=offer.trust_sha256,
++            should_cancel=should_cancel)
+         if should_cancel and should_cancel(): raise InterruptedError('Root update review cancelled safely.')
+         self._prepared = PreparedManagerUpdate(offer,artifact,proof,admission)
+         return self._prepared
+@@ -301,14 +302,14 @@
+             evidence_ref=offer.trust_sha256 if offer else None)
+         return ManagerVersionCheck(offer, derive_version_status(binding, after, running, comparison, now=checked))
+ 
+-    def _admit(self, artifact, offer, proof, *, trust_pin):
++    def _admit(self, artifact, offer, proof, *, trust_pin, should_cancel=None):
+         return admit_detached(artifact, inventory_profile=PROFILE,
+             detached_inventory_bytes=proof, manifest_bytes=offer.manifest_bytes,
+             signature_bytes=offer.signature_bytes, trust_bytes=self.acquisition.trust,
+             expected_trust_sha256=trust_pin,
+             expected_inventory_sha256=offer.release.artifact.portable_manifest_sha256,
+             expected_version=offer.release.software_version, expected_channel=self.channel,
+-            current_version=self.current_version)
++            current_version=self.current_version, should_cancel=should_cancel)
+ 
+     def prepare(self, offer, *, progress=None, should_cancel=None):
+         require(offer is self._offer and type(offer) is ComponentOffer, "current_manager_offer_required")
+@@ -325,8 +326,9 @@
+         require(offer.current_version == self.current_version
+                 and offer.release.channel == self.channel, "changed_installed_context")
+         proof = produce_detached_inventory(acquired.artifact, inventory_profile=PROFILE,
+-            expected_version=offer.release.software_version, expected_channel=self.channel)
+-        admission = self._admit(acquired.artifact, offer, proof, trust_pin=offer.trust_sha256)
++            expected_version=offer.release.software_version, expected_channel=self.channel, should_cancel=should_cancel)
++        admission = self._admit(acquired.artifact, offer, proof, trust_pin=offer.trust_sha256,
++            should_cancel=should_cancel)
+         if should_cancel and should_cancel():
+             raise InterruptedError("Manager update staging cancelled safely.")
+         require(offer is self._offer, "changed_manager_offer")
+--- a/suite_core/discovery/manager_runtime_detached_admission.py
++++ b/suite_core/discovery/manager_runtime_detached_admission.py
+@@ -122,7 +122,8 @@
+ 
+ def produce_detached_inventory(archive, *, inventory_profile, expected_version,
+                                expected_channel, expected_component=MANAGER,
+-                               expected_os="windows", expected_architecture="x86_64"):
++                               expected_os="windows", expected_architecture="x86_64",
++                               should_cancel=None):
+     """Read final archive; return unsigned canonical proof bytes, never write them.
+ 
+     Members are read sequentially in bounded chunks. Each actual payload member
+@@ -139,7 +140,7 @@
+     guard(archive)
+     require(archive.name.endswith("-full.nupkg"), "full_nupkg_required")
+     require(archive.stat().st_size <= MANAGER_MAX_ARCHIVE, "archive_size")
+-    before = sha256_file(archive)
++    before = sha256_file(archive, should_cancel=should_cancel)
+     before_size = archive.stat().st_size
+     wrappers = {"[Content_Types].xml", "_rels/.rels", MANAGER.value + ".nuspec"}
+     files = []
+@@ -170,7 +171,12 @@
+                 require(info.file_size <= MAX_METADATA_BYTES, "sq_version_size")
+             member = bytearray()
+             with z.open(info) as stream:
+-                for block in iter(lambda: stream.read(65536), b""):
++                while True:
++                    if should_cancel is not None and should_cancel():
++                        raise InterruptedError("Manager package proof was cancelled.")
++                    block = stream.read(65536)
++                    if not block:
++                        break
+                     member.extend(block)
+                     require(len(member) <= info.file_size, "member_bounds")
+             require(len(member) == info.file_size, "member_size")
+@@ -197,7 +203,8 @@
+                            "mainExe": PAYLOAD_ENTRY}.items():
+             require(fields.get(key) == value, "nuspec_" + key + "_binding")
+     guard(archive)
+-    require(sha256_file(archive) == before and archive.stat().st_size == before_size,
++    require(sha256_file(archive, should_cancel=should_cancel) == before
++            and archive.stat().st_size == before_size,
+             "changed_archive_during_proof")
+     profile["files"] = sorted(files, key=lambda row: row["path"])
+     profile["inventory_profile"] = PROFILE
+@@ -250,7 +257,7 @@
+                    expected_trust_sha256, expected_inventory_sha256,
+                    expected_version, expected_channel, current_version,
+                    expected_component=MANAGER, expected_os="windows",
+-                   expected_architecture="x86_64"):
++                   expected_architecture="x86_64", should_cancel=None):
+     """Exact signed pair admission only. No profile default or embedded fallback."""
+     require(inventory_profile == PROFILE, "explicit_detached_profile_required")
+     require(sha256(trust_bytes).hexdigest() == expected_trust_sha256,
+@@ -269,14 +276,14 @@
+     archive = Path(archive)
+     guard(archive)
+     require(archive.name == verified.artifact.name, "archive_name_binding")
+-    verify_component_artifact(archive, verified)
++    verify_component_artifact(archive, verified, should_cancel=should_cancel)
+     observed = produce_detached_inventory(archive, inventory_profile=inventory_profile,
+         expected_component=expected_component, expected_version=expected_version,
+         expected_channel=expected_channel, expected_os=expected_os,
+-        expected_architecture=expected_architecture)
++        expected_architecture=expected_architecture, should_cancel=should_cancel)
+     require(detached_inventory_bytes == observed, "exact_detached_proof_equality")
+     guard(archive)
+-    verify_component_artifact(archive, verified)
++    verify_component_artifact(archive, verified, should_cancel=should_cancel)
+     rows = manager_inventory_json(observed)["files"]
+     return DetachedAdmissionPlan(MANAGER.value, expected_version, expected_channel,
+         verified.artifact.sha256, verified.manifest_sha256, expected_trust_sha256,

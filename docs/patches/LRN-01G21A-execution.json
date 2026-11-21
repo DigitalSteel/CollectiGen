@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "d70046557248306537ea12c05035ac9f9531805d303dfab284e72f2d114019e6",
+  "runner": "tests/test_learning_caption_lifetime_ui.py",
+  "launched_entry": "Actual JoyCaptionQualityDialog with synthetic QWidget parent,generated swatches,fabricated comparison and explicit settings/policy. Shared reading attached by fixture;no actual Setup/captioner/model/resources.",
+  "capture_pins": {
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-memory_mode/01_blinded.png": "e7ef27eed3bcd6802be37da5c5b799f3106048ee719f07526dc60ddd4ba51c28",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-memory_mode/02_revealed.png": "c092c855e36d5dccb8fb3c6f6cb8b4fcbe30e3ef9500375fc675f9c43c7c37c9",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-note/01_failed_save_refuses_owner_close.png": "1c705191b7c8a56202d91c541d51e67484ae8929b312d10d26430a5f47703d1e",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-privacy/01_masked.png": "d14aa4291bd02ab16d2766dd42c50f2d099fd1873e33fbc5e47a9f42994fbeb2",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-privacy/02_refocus_restored.png": "05a9be6ff5a5bf3927f44d18502185ce61fc32935f99f3b7a6cbc6bf0d198018",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-search/01_owner_close_waits.png": "1340ea7027d9d6f380197457f84b151a46dc4cd51d5e0837005cfe6042c185e5",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-token_limit/01_blinded.png": "fd2b41cc2eeda45ad23d8ec2e214ffd052f983ad8035ac15472f6179b1ef073f",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/dark-token_limit/02_revealed.png": "cc8b48c2b84ffe4370a378bd86fd068c71ce48d9748e6512b0a4a4f9dae32087",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-memory_mode/01_blinded.png": "9eaeb9a67d88a629924199fe19831979d8437c44a931d19e0c3ccf16bee4c239",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-memory_mode/02_revealed.png": "9b82b36d6da54834ed55c1c3866581e6634860a7d8ccbfe7761127f28dcb475a",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-note/01_failed_save_refuses_owner_close.png": "180670142f133c04d3ae96878e0ba391aaac17bc948222a871fac369a0086718",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-privacy/01_masked.png": "b5a1918510f1c278974c57d86bb7cb9034ddef625fea238a81bec865adf8e020",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-privacy/02_refocus_restored.png": "1a24dd083250db7f810cdb9eb356cf8268a5a6bf2dae577776da59fd8f85cd1d",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-search/01_owner_close_waits.png": "b1fe2220f1a6a0f7f6d0a8607c87c2df408f5f0a504739b3cb74c1d811b2145f",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-token_limit/01_blinded.png": "f66218895545756b2df57c0f05adb35462156e2e80a4018d473dede356f9ff6d",
+    ".tmp/lrn-full/caption-lifetime-g21a/captures-04/light-token_limit/02_revealed.png": "08203e38cb42d5c6663c647fe0ef0b94f882d2e7cbf486e409af60cc6aed9cf1"
+  },
+  "result_pins": {
+    ".tmp/lrn-full/caption-lifetime-g21a/final-04.xml": "7f6c673c68ae621cde75c108d0e6bbd37078e5ca5e6684a1e4778305f4f4ab49",
+    ".tmp/lrn-full/caption-lifetime-g21a/existing-06.xml": "90bc32c24f0e5783195436bd780ded0487b8ec916107ee0767701654c7b46abe"
+  },
+  "tests": [
+    "tests/test_joy_quality_comparison.py::test_quality_dialog_blinds_each_sample_until_modes_are_revealed",
+    "tests/test_joy_quality_comparison.py::test_quality_dialog_blinds_token_limits_and_reveals_plain_labels",
+    "tests/test_joy_quality_comparison.py::test_quality_dialog_rejects_mismatched_private_sample_scope",
+    "tests/test_learning_caption_lifetime_ui.py::test_all_result_routes_clear_retained_parent",
+    "tests/test_learning_caption_lifetime_ui.py::test_blinded_navigation_reveal_and_close",
+    "tests/test_learning_caption_lifetime_ui.py::test_note_refusal_before_clear_and_failed_save",
+    "tests/test_learning_caption_lifetime_ui.py::test_physical_search_return_precedes_clear",
+    "tests/test_learning_caption_lifetime_ui.py::test_privacy_reset_and_unconditional_explicit_discard",
+    "tests/test_learning_caption_lifetime_ui.py::test_retained_parent_close_clears_supplied_captions",
+    "tests/test_learning_dialog_owner_ui.py::test_inline_native_owner_sources_inherit_the_shared_done_gate",
+    "tests/test_learning_dialog_owner_ui.py::test_modal_exec_loop_waits_for_refused_note_owner_finish",
+    "tests/test_learning_dialog_owner_ui.py::test_no_learning_owner_retains_result_without_importing_learning",
+    "tests/test_learning_dialog_owner_ui.py::test_owner_completion_waits_for_note_cancel_then_saved_retry",
+    "tests/test_learning_dialog_owner_ui.py::test_parent_finish_waits_for_cancelled_read_physical_return",
+    "tests/test_learning_dialog_owner_ui.py::test_pending_note_work_and_failed_save_keep_owner_until_retry",
+    "tests/test_learning_dialog_owner_ui.py::test_visible_cancel_keeps_owner_and_draft_then_save_allows_retry",
+    "tests/test_learning_owner_search_ui.py::test_hidden_search_is_still_an_owned_physical_task",
+    "tests/test_learning_owner_search_ui.py::test_idle_search_and_no_child_preserve_original_results",
+    "tests/test_learning_owner_search_ui.py::test_native_root_retains_existing_guard_join_source_only",
+    "tests/test_learning_owner_search_ui.py::test_owner_waits_for_real_legacy_search_return_without_library"
+  ],
+  "reuse_scope": "80 final affected passes across77+3 distinct cases;23 new cases included.16 inspected final captures. Earlier23 pass run overlaps;baseline and pre-collection driver failure retained. Source recovery only;native/package/fullLRN incomplete."
+}

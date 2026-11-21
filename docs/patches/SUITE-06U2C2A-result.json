@@ -1,0 +1,71 @@
+{
+  "id": "SUITE-06U2C2A",
+  "phase": "Implement",
+  "status": "done_source_component",
+  "baseline": "cf995b40c45a7d397f8425d96b712b4bc6ab49bb",
+  "prerequisite_commit": "9f96e48c5de96233a22a2e7b9628bf64e2ca94cd",
+  "public_commit": "34d5308cac5d50010338d5a4e0e0f90377076caa",
+  "remote": "https://github.com/DigitalSteel/CollectiGen.git",
+  "branch": "codex/reader-host-identity-20261026",
+  "remote_readback_matches": true,
+  "source_pins": {
+    "suite_core/encyclopedia/catalog_ui.py": "2ef668dbf7f4fcaad0aea1e2991ef35fd8f432015c14d5371978dc7ef2bdb55f",
+    "suite_core/manager/tag_database_ui.py": "e33d1067c869c6a79888443d8a5a78c845e5b9ffaea4f4b490cd36e04f419580",
+    "suite_core/tests/test_tag_database_context.py": "aab65d6a94edc5698f623400b8f470d091c8a1e329844b17ad80b120924b3043",
+    "tests/test_encyclopedia_catalog_creation_ui.py": "65307e2db6d4bbb6ae873b1a271463293786dfc65f036b83e32692af22e8f8a1",
+    "suite_core/encyclopedia/WHATS_NEW.md": "ff31396aa94ba783f4cd464d635b0e65aa793e31f1686131254f368b8bc0bde9",
+    "suite_core/tests/test_encyclopedia_catalog_ui.py": "6d869edf4a590225f47508ecbf22a9ce661294e3d543cccb6d16415e3b4efcb9"
+  },
+  "recovery_pins": {
+    "suite_core/encyclopedia/catalog_ui.py": "cbe02f9bec2a0efb2d7f6a9dd5d2a0598071d08756b5f342ccb423c60ee3282c",
+    "suite_core/manager/tag_database_ui.py": "c17a4631e0522ea9be2f3cba5db5b5b43b9f513f38c32db1616258c5feeccc94",
+    "suite_core/tests/test_tag_database_context.py": "08a16ceb4ae9fccc521565cb5d5cc303a664aef56ab3fe23116952df14ba731e",
+    "tests/test_encyclopedia_catalog_creation_ui.py": "904bcc9abcb08739b6f3c62bb0916f1eddaaf0733738ffcc2e23b05f3402827e",
+    "suite_core/encyclopedia/WHATS_NEW.md": "f27862971fd9fc40708141187dce64af6a5cd92bb3eb6fbe15c3d91b6a2fc0d6"
+  },
+  "recovery": "Verified exact pre-edit bytes plus retained baseline/A1 commits; no installed target or user data changed. Added host-test preimage is recoverable from A1 Git tree.",
+  "checks": {
+    "final_source_passed": 106,
+    "entry_shared_and_synthetic_import": 98,
+    "host_close_drain": 2,
+    "aligned_original_host_routes": 6,
+    "exact_a1_snapshot": 5,
+    "overlap": "97 retention checks include5 exact A1 snapshot plus92 shared cases also in final98; do not add these counts.",
+    "results": {
+      "final.xml": "bd90f549bc809687fce57c763cf1c6ae902c2c54d7f2d070f83dcbea10246e3b",
+      "host-drain.xml": "97fa69c39bef2886900926ef2db42ffca2663d36d3495da9326437f3d406eae1",
+      "host-aligned.xml": "1916d26797a571df4e80c00fc95ab19f6afad91ef80ee89b945c9e6396ff1adb",
+      "retention-qualified.xml": "240f65fbab25218263f1ddbdb6996223351ec172c776ca296dd5421efe109108",
+      "baseline-retention.xml": "e0e43e987b7180e88a17cb36df7e7bf7c56563720728e5d96a3be13f0f41d5ea",
+      "qualified.xml": "559c820941dde217d5d1715739b040c252edf96e48e81dc8db856dac4e26fb88",
+      "host-context.xml": "b852c9c5d2dc4ece44c7814725b137762c3bb75ed9dfc75514e8094a6e311b1f"
+    },
+    "retained_failures": "Original unchanged baseline reproduces settled saved-open retention defect. Initial97pass/1fail retained. Host-context5fail/1pass exposed obsolete draft replacement assertions and synthetic offscreen800 geometry; exact tests aligned under A2 without removing original transaction/status/reload checks. Broad host.log interrupted without result; not a pass."
+  },
+  "navigation": {
+    "status": "baseline_blocked",
+    "errors_before": 684,
+    "errors_after": 684,
+    "added_errors": 0,
+    "reason": "Existing private/untracked-source targets not admitted. Owned map paragraph records public-only additive Reader mode."
+  },
+  "source_review": "docs/patches/SUITE-06U2C2A-source-review.json",
+  "source_review_validation": "accepted source_component",
+  "evidence_root": "D:\\CollectiGen-Dev\\.tmp\\suite06u2c2a-20261027",
+  "product_fit": "Clear separate review-catalog choices reuse original pane/disclosure/feedback; preserve consent, current data and recovery authorities.",
+  "ci": {
+    "commit": "34d5308cac5d50010338d5a4e0e0f90377076caa",
+    "statuses": 0,
+    "check_runs": 0,
+    "workflow_runs": 0,
+    "meaning": "GitHub reported no registered checks/runs for this commit; no CI pass inferred."
+  },
+  "limits": [
+    "No rebuilt or deployed Windows binary; source checkout only",
+    "Supplied work-area geometry and offscreen captures are source evidence, not native placement or novice study",
+    "Full connected/acquisition/import/native/package journey stays partial",
+    "Private divergent runtime and unrelated dirty work preserved"
+  ],
+  "next": "SUITE-06U2C2B Evaluate retained connected workflow and native/package evidence before any further implementation.",
+  "manifest_checkpoint": "Affected content-download-import goal is absent from HEAD and belongs to mixed uncommitted manifest. Working goal automation updated and validated; unrelated object additions are not staged. Committed scoped receipt binds this source acceptance independently."
+}

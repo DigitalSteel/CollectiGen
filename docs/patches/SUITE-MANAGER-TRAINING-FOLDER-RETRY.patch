@@ -1,0 +1,22 @@
+--- a/suite_core/manager/krea_training_review.py
++++ b/suite_core/manager/krea_training_review.py
+@@ -256,7 +256,8 @@
+             )
+ 
+     def _open_package_folder(self):
+-        if (self._handoff_folder is None or self._checking_dataset or self._checking_handoff
++        if (not self.folder_button.isVisible() or not self.folder_button.isEnabled()
++                or self._handoff_folder is None or self._checking_dataset or self._checking_handoff
+                 or self._adapter_preview is not None or self._cancel.is_set()):
+             return
+         from core.training_package import TrainingPackageService, TrainingPackageVerificationLimits
+@@ -300,7 +301,8 @@
+                 "Package folder opened for manual handoff. Trainer readiness is unverified."
+             )
+         else:
+-            self.status.setText("Package folder could not be opened. Return to Applications and select a current package.")
++            self.status.setText("The system could not open the verified package folder. Choose "
++                                f"{self.folder_button.text()} to recheck it and try again.")
+ 
+     def _invalidate_package_review(self, message):
+         self._clear_dataset_receipt()

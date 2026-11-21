@@ -1,0 +1,49 @@
+--- a/core/relation_native_snapshot.py
++++ b/core/relation_native_snapshot.py
+@@ -1,6 +1,6 @@
+ """Native live-refinement read adapter; no writer or historical rule execution."""
+ from __future__ import annotations
+-from dataclasses import asdict, dataclass
++from dataclasses import asdict, dataclass, field
+ from hashlib import sha256
+ import json
+ from pathlib import Path
+@@ -18,6 +18,14 @@
+ @dataclass(frozen=True)
+ class NativeRefinementSnapshot:
+     payload: FrozenPayload
++    # Per-snapshot immutable projection, constructed with the full observation on
++    # its owner thread. Never a shared mutable decoded cache; equality stays full.
++    _review: FrozenPayload = field(init=False, repr=False, compare=False)
++
++    def __post_init__(self):
++        row = self.payload.to_value()
++        object.__setattr__(self, '_review', FrozenPayload.capture({key: row[key] for key in
++            ('inputs', 'occurrences', 'source_id', 'source_value')}))
+ 
+     @property
+     def fingerprint(self):
+@@ -27,12 +35,12 @@
+     def occurrences(self):
+         from .confirmed_tag_identity import ImageTagOccurrence
+         return tuple(ImageTagOccurrence(row['owner_kind'],row['owner_id'],row['owner_group'],
+-            row['label'],tuple(row['values'])) for row in self.payload.to_value()['occurrences'])
++            row['label'],tuple(row['values'])) for row in self._review.to_value()['occurrences'])
+ 
+     def inputs(self):
+         from .knowledge_relationships import KnowledgeRelationship
+         from .modifier_composition import EffectiveModifierComposition,ModifierCompositionResolution
+-        row=self.payload.to_value()['inputs']
++        row=self._review.to_value()['inputs']
+         return dict(displays=row['displays'],candidate_ids=tuple(row['candidate_ids']),
+             relationships=tuple(KnowledgeRelationship.from_dict(value) for value in row['relationships']),
+             compositions=tuple(EffectiveModifierComposition(value['tag_id'],tuple(value['values']),
+@@ -43,7 +51,7 @@
+         from .tag_refinement_plan import plan_refinement
+         if occurrence not in self.occurrences:
+             raise RuleAdmissionError('The exact occurrence is not in this native observation')
+-        row=self.payload.to_value()
++        row=self._review.to_value()
+         return plan_refinement(row['source_value'],row['source_id'],occurrence.values,**self.inputs(),
+             scope_ref=occurrence.scope_ref,relationship_scope=occurrence.owner_kind,retain_source=True,
+             decision='add_specific' if reviewed else 'review',selected_id=selected_id,reviewed=reviewed)

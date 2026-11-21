@@ -1,0 +1,40 @@
+{
+  "component": "collectigen.train",
+  "version": "0.2.0-alpha.1",
+  "source_commit": "d33a5f9a1e9998ae9a828df0482715958191bb0a",
+  "runtime_sha256": "44b080e6211803a56486451f51f5e55de943968ab0049dd6a2df910b60dcb43b",
+  "release_id": 449326221,
+  "id": "TRN-08",
+  "package_members": {
+    "core/training_experiments.py": "432e5416c5ca656b906d43dd036e92d95ec0e6701445110a5045b47b3a84c00b",
+    "core/training_package.py": "336e2236f987e8e7d78ee86177cfc729b976b2690677ac12814d3ab48309bb2d",
+    "core/training_run_index.py": "f27e744f70a5b153917ef8e5e2ef17cd2af109f2257085fe7d136ffd1646f13c",
+    "core/training_plan_drafts.py": "d9eaa97cc49c661448511d7d5d75d012db418bce2e8f136d2501cb60eb46bd82",
+    "core/training_execution.py": "4a312ba22e539e9a75b30da942cda64389a9501acc329204d06fbb6a9465179f",
+    "qt_app/training_workflow_controller.py": "d959aba612d33a7ed7e0be81a05eca7d122d344253658e5f00bca05bab739e1c",
+    "suite_core/workflow_modules/controllers.py": "a8cd830e35d3bec9b8c5641e772ec0b2685bacbfd289641f42f443a89ef1a58a",
+    "suite_core/workflow_modules/window.py": "c31ab54c0a59b8e6ee8e9bed56a227d15bbe4b8e4804e0e297617444fa66c4ef"
+  },
+  "component_cases_passed": 6,
+  "scope": "Stock experiment tests against exact archive imports and a generated isolated profile. Train Experiments entry and stock history wiring reviewed in package source.",
+  "checks": [
+    "Durable annotation and revision conflict",
+    "Exact clone and reopened draft with preserved source",
+    "Changed package refusal",
+    "Cancellation and stale revision refusal",
+    "Bounded index search/paging",
+    "Exact stopped-run comparison"
+  ],
+  "retained_failures": [
+    "Early harness setup bound paths before profile initialization or loaded checkout sources. Corrected by setting and checking the isolated profile and asserting archive module paths.",
+    "Unmodified fixture: 5 failed and 1 passed. Fixture planned with a synthetic TagDatabase and previewed without it, changing assessment-context and plan fingerprints. Supplying the same authority to both restored exact manifest equality and all 6 passed. No product guards were bypassed."
+  ],
+  "native_executable_or_trainer_started": false,
+  "remaining": "Verify installed Train Experiments save/reopen, comparison and guard behavior. Keep real generation, recovery and consolidated acceptance open.",
+  "selection": {
+    "GEN-02A": "Installed late chooser acceptance needs a permitted session revocation route; Generate packaging has an active owner.",
+    "TRN-01D": "Full read-only Dataset assessment context is not admitted.",
+    "SUITE-09A": "Installed damaged-cache path remains open after exact current package reconciliation.",
+    "TRN-08": "Published Train experiment services can be exercised independently with generated data."
+  }
+}

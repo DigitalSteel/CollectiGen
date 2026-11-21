@@ -1,0 +1,94 @@
+{
+  "owner": "SUITE-10B final parity crosswalk",
+  "classification": "Progress: final targeted Setup and Review source-functional gaps covered; no application change",
+  "organizer_runtime_source": "74c51204ab00c17b0ab4327dbc0bc66ccc69366a",
+  "scope": [
+    "Setup original dependency-service factory and refresh",
+    "Setup preference failed-save preserves controls and AI draft without publication",
+    "Setup actual setting save/readback before notification and reopen",
+    "Review cached decision writes verified knowledge/discovery/review transaction",
+    "Review storage failure restores knowledge/discovery/reviews",
+    "Review failed-save retains exact single/shared exclusion and category choices"
+  ],
+  "cases": [
+    {
+      "id": "tests.test_review_center_polish::test_safe_batch_uses_cached_evidence_and_applies_verified_registry_transaction",
+      "status": "passed",
+      "report": "FAILED_ONLY_R3.xml"
+    },
+    {
+      "id": "tests.test_review_center_stability::test_failed_save_retains_exact_pending_exclusion_and_category[False]",
+      "status": "passed",
+      "report": "FAILED_ONLY_R3.xml"
+    },
+    {
+      "id": "tests.test_review_center_stability::test_failed_save_retains_exact_pending_exclusion_and_category[True]",
+      "status": "passed",
+      "report": "FAILED_ONLY_R3.xml"
+    },
+    {
+      "id": "tests.test_setup_polish::test_setup_factory_reaches_original_panel_and_refresh",
+      "status": "passed",
+      "report": "REPORT_REPAIR_R4.xml"
+    },
+    {
+      "id": "tests.test_setup_polish::test_setup_immediate_preference_failure_restores_controls_without_publishing",
+      "status": "passed",
+      "report": "REPORT_REPAIR_R4.xml"
+    },
+    {
+      "id": "tests.test_setup_polish::test_setup_immediate_preferences_persist_before_notification_and_reopen",
+      "status": "passed",
+      "report": "REPORT_REPAIR_R4.xml"
+    },
+    {
+      "id": "tests.test_review_center_polish::test_safe_batch_storage_failure_restores_knowledge_discovery_and_reviews",
+      "status": "passed",
+      "report": "REPORT_REPAIR_R4.xml"
+    }
+  ],
+  "reports": [
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\final-parity-controls-20261114\\FAILED_ONLY_R3.xml",
+      "sha256": "9a425ae83f9c870cb6102fcebf1558ae8c5c5d5f3914d050ec3794a0ce1b2b05"
+    },
+    {
+      "path": "D:\\CollectiGen-Dev\\.tmp\\final-parity-controls-20261114\\REPORT_REPAIR_R4.xml",
+      "sha256": "38c6e0d9521ec2d97088c9ff833e279efaa0aea32af8504bfba3fd616a883f3c"
+    }
+  ],
+  "runtime_source_pin_counts": {
+    "review_cases": 140,
+    "report_repair_cases": 151
+  },
+  "source_pins": {
+    "qt_app/pages.py": "406b608fba9e69c0edbef1a71c2c25568e61e595694db775f52bca25a4c96a8c",
+    "qt_app/review_page.py": "1ea6cb3e5933f99952f8a6ae678e2d18c3c6f98166ef3883cdd44aba8f1f01b4",
+    "core/review_safe_batch.py": "ae12b4b536441adef17c05602a4fda17f35afdff47bdd86d4b7b6363af4beba2",
+    "core/settings.py": "62e5899d188a43b543a9007faa37d14e788863d89a102dda7a247a75c8aa9a95"
+  },
+  "initial_failures_preserved": [
+    "FINAL.log",
+    "FINAL.xml",
+    "INITIAL_REPORT_FAILURE.json",
+    "FAILED_ONLY_R2.log",
+    "FAILED_ONLY_R2.xml"
+  ],
+  "resolved_fixture_causes": [
+    "JUnit hostname/platform metadata attempted a Windows version subprocess under the harness guard; stock platform metadata primed before guard. Four reports lost at finalization were repaired without widening the campaign.",
+    "Legacy Review tests assumed an appearance category from development defaults. Reused stock synthetic catalog schemas with one generated appearance category. No real defaults read and no product guard/service override."
+  ],
+  "blocked_external_attempts": {
+    "meaning": "Audit guards refused implicit metadata searches under development data and system information subprocess calls before IO/dispatch. They were not allowed or retried through a bypass. Functional settings/review assertions passed independently of unavailable optional metadata.",
+    "r3_count": 2,
+    "r4_count": 7,
+    "r4_source_stacks_recorded": "D:\\CollectiGen-Dev\\.tmp\\final-parity-controls-20261114\\RESULT_R4.json"
+  },
+  "limits": [
+    "Synthetic source-component tests, not a native first-run or visual-comprehension journey.",
+    "No models, trainers, Reader/C3A, original Dataset entry or real libraries.",
+    "No broad suite or prior passing recovery campaign repeated.",
+    "Full nine-workflow current-host evidence reconciliation still open."
+  ],
+  "goal_complete": false
+}

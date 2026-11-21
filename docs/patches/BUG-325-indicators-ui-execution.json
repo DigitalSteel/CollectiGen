@@ -1,0 +1,25 @@
+{
+  "level": "source_component",
+  "execution_kind": "source_component",
+  "reviewed_pins_sha256": "c44ac97641f95625c156146867369ad417d879b939d9efb459f3a274e70be4bc",
+  "runner": ".tmp/bug325-indicators/validate_final.py",
+  "capture_pins": {
+    ".tmp/bug325-indicators/final-validation-20261103T020407Z/captures/dark/00_indicator_states.png": "478b3de91cb0ef61b8537c5e095d0efa0642cad5441c31f38dcd2e5e82772e43",
+    ".tmp/bug325-indicators/final-validation-20261103T020407Z/captures/dark-archive/00_keyboard_selected_scope.png": "ee9aef0442c0f1bf8d7701fc146deabb5a65b6abee0bcd3bd0976a2841e4bdce",
+    ".tmp/bug325-indicators/final-validation-20261103T020407Z/captures/light/00_indicator_states.png": "9ab4e35e0e6152bff73a82db5a0552cad44dd0776b1d75103faca91228460a83",
+    ".tmp/bug325-indicators/final-validation-20261103T020407Z/captures/light-archive/00_keyboard_selected_scope.png": "41c7e395edd39f5072d7a2931530ea65da89930a4ef156b8b151830844c620a9",
+    ".tmp/bug325-indicators/final-validation-20261103T020407Z/captures/midnight/00_indicator_states.png": "cbc9678868c30b2d94edeaafb157cb63a0bf54a9e5a13956f959f1006481f132"
+  },
+  "result_pins": {
+    ".tmp/bug325-indicators/final-validation-20261103T020407Z/junit.xml": "c1c5ac7286873c478c0ec09d54eea36bceaf01c4803d09d0549d10b6bdca6490"
+  },
+  "tests": [
+    "tests/test_shared_indicator_contrast_ui.py::test_checked_partial_disabled_and_focused_states",
+    "tests/test_shared_indicator_contrast_ui.py::test_system_theme_keeps_native_indicator_contract",
+    "tests/test_shared_indicator_contrast_ui.py::test_archive_keyboard_scope_is_saved_exactly"
+  ],
+  "runs": [
+    ".tmp/bug325-indicators/final-validation-20261103T020407Z/run.json"
+  ],
+  "reuse": "No repeated historical source/native campaign; all6current cases first run."
+}

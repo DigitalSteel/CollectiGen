@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "owner": "LRN-01H source integration",
+  "source_base": "790b836c12855f6896f34a19129939641adbab34",
+  "authorization": "User explicitly authorized producer source reconciliation, then bounded runtime integration in the three named core files including task-only override lifetime.",
+  "result": "All 72 directly affected synthetic cases pass, including the three previously blocked AI cases. Source composition prerequisite resolved; full LRN acceptance remains incomplete.",
+  "runtime_sha256": {
+    "core/ai_runtime_residency.py": "2876b74300102d69f179f7d4d6acd806ddf31258fd21902f6f47c5b039b2058a",
+    "core/ai_interrogation.py": "6f461f03d282e51f938c8b2fb12a47016951b7bab5a14061308fc48f9decb2f5",
+    "core/preparation_workflow.py": "c82685f5d49d77a4b195310b3ce83621c5429db75bcbe3d7ddb58ed68ea41d3e",
+    "tests/test_ai_runtime_residency.py": "12b20508daae8f728f5b1149ee1eb4d064406b73470ced4b4b9653336f444661",
+    "tests/test_preparation_memory_task_scope.py": "4c74a65f85ab86b7788d81d98a0a69494dc180316003ff3caaef787776809f4c",
+    "_lrn_runtime_guard.py": "16617124de24596f3f4d2994439545c7b25cf040689d86face8e7e2e05542fdb"
+  },
+  "final_phase": {
+    "runs": [
+      {
+        "path": ".tmp/lrn-full/source-reconciliation/runtime-validation-20261102T024638Z",
+        "passed": 72,
+        "junit_sha256": "50c892a7023f6d539740926d14a3421787f5aff202c3cbfc8270153d0e3663e6"
+      },
+      {
+        "path": ".tmp/lrn-full/source-reconciliation/runtime-validation-20261102T025757Z",
+        "passed": 1,
+        "junit_sha256": "2fecfd12339c84d82eb4e397c5bc875308c31f36243cd96452548f36e227b435"
+      }
+    ],
+    "distinct_current_cases": 72,
+    "rerun": "Only one policy test reran after adding its own portable native-import refusal. All application source and other test function ASTs were unchanged."
+  },
+  "source_review": "All residency diff hunks match authorized admission/lifecycle. Worker AI candidate is 11 narrow HEAD-based hunks, +18 lines; no timing/continuation adoption. Preparation uses stock ExitStack revocation before returning or propagating failure. Existing run body preserved as _run_task.",
+  "qualification": "Synthetic resources, measurements, model metadata, leases, backend failures and Qt component state only. Native model-runtime imports and external processes rejected by test-only guard.",
+  "retained_source_evidence": "Previous 1031 passing Learning verdicts retain exact source identities. The affected preparation/AI component module reran; no unchanged whole-root campaign. Older G104-G107 review is not repinned to different whole-file inputs. Their owned correction units are retained; two candidate files exclude unrelated parent text/evidence-format baseline changes.",
+  "remaining_gates": "Actual caller/entry, privacy/default completeness, clean export, native/physical GPU qualification and calibration, deployment/recovery artifact, packaging/CI, font/accessibility and required novice/human acceptance remain explicit under LRN-01H and its matrix.",
+  "prohibitions": "No retained fixture, private/default data, Root/Reader, native model/GPU probe, reset or C3A operation. C3A stays blocked.",
+  "next_action": "Use the existing K1-K12 acceptance reconciliation and retained unchecked-owner boundaries to select an actually executable remaining criterion. Do not repeat source ownership questions or unchanged component campaigns; preserve native/private/fixture and independent owner holds.",
+  "static_checks": {
+    "owned_documentation": "passed: five exact Markdown paths, zero broken links",
+    "navigation": "Global working navigation check remains failed (680 reported findings), dominated by unrelated untracked owner maps. The resource-path finding is already present in the committed knowledge reference. The new owned contract document is not tracked until this checkpoint. No unrelated targets were allowlisted or repaired; source/doc/test targets in the owned paragraph were reviewed.",
+    "navigation_initial_infrastructure": "First attempt stopped at Git dubious-ownership before inspection. Exact cause verified; child Git received only a process-local safe.directory setting. Initial failure retained.",
+    "planner": {
+      "module_count": 339,
+      "full_at_checkpoint": true,
+      "disposition": "Coarse 339-module mapping retained, not executed. Use the frozen 72-case affected synthetic phase. Native/privacy/release/full gates remain incomplete."
+    },
+    "syntax_json": "All 98 owned candidate files parsed where applicable; current previous-snapshot byte pin matches both isolated and retained source. No retained fixture read.",
+    "owned_diff_check": "Required after exact blob staging; source checkpoint is not full milestone completion."
+  }
+}

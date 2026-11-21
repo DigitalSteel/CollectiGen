@@ -1,0 +1,50 @@
+{
+  "item": "LRN-01G75B1R1",
+  "status": "bounded source correction complete;C1,C2 and full LRN open",
+  "source_base_commit": "c18fe1317828a49382a8560962725a55997cd4e8",
+  "source_pins": {
+    "qt_app/history_versions_dialog.py": "023d5c3379eec36204a70f615f31c9712d039326a252a1d8442b5443dff2d9ec",
+    "qt_app/history_task_lifetime.py": "b81b77917dda0784294b1654682bb6216d1a8081a3dd895d660ccb302823ec74",
+    "qt_app/history_workspace_dialog.py": "907f958d6162fa696e6dd5c9fcf673eb0378c96b2633d40d3b7a9bda0844d594",
+    "core/background_jobs.py": "571985c5d90d44b2d596db21006fe05bc6e5074abe3b2c66a9fca1f11f520405",
+    "qt_app/workers.py": "bc77636671e7e5ce0d12aa609571655788043718c33b3118b8663adf8ecf0f7c",
+    "tests/test_learning_history_followon_ui.py": "e54a1fb4dffe9fc7215c3589c712902476f14f6a419b853d1f376b7fc2979ec5",
+    "tests/test_learning_history_task_lifetime_ui.py": "5c5ff769677659e5f2c8ab9d2629ed8c6bb7306e81c0a8d750fa06c81ec04e9c"
+  },
+  "product_fit": "Make exact saved Image Knowledge comparison reach its original choice review while retaining work ownership;reuse existing task bridge and provider authority.",
+  "finding": "Reproduced original _finish compare calling render_comparison->_launch while non-None predecessor caused rejection. No second task was dispatched. This is a concrete new source finding,not a repeated baseline check.",
+  "repair": "Only the exact current,settled,physically-drained Compare predecessor can admit review choices. Replacement task assigned before any old slot release;old consumer clears only itself. Original browser,comparison and choices are frozen for worker.",
+  "checks": {
+    "distinct_latest_passes": 38,
+    "new": 13,
+    "affected_B1": 25,
+    "results": {
+      ".tmp/lrn-full/g75b1r1/followon.xml": "d6c6f94126219cd24a545e4d1a2c717de0185a52b70030d270e0b471ccfb7613",
+      ".tmp/lrn-full/g75b1r1/guards.xml": "c139e243c9b47da2bc2457d32d010733b07788a41f4b38a5fcbed4905b2b3153",
+      ".tmp/lrn-full/g75b1r1/entry.xml": "6321d7f54930f5d17441053548021fce4ee21fe7f849cd641179627192c310f3",
+      ".tmp/lrn-full/g75b1r1/b1-affected.xml": "becf98c91498099524ae048f55d7dcc2027fb479f083ee95a9170200074f94dd"
+    },
+    "reproduction": {
+      ".tmp/lrn-full/g75b1r1/reproduction.xml": "4ce11a2e03dd2bc0db6c279735b029cd768f8dff3b8b34709fd533ad5a8d4316"
+    },
+    "coverage": "Original Compare control through memory preview/review;standalone and original embedded parent;held child;duplicate terminal;live/foreign/wrong-action predecessor;changed browser/choices;child ambiguous admission before/after execution. All real coordinator work is memory-only.",
+    "reuse": "New module was extended with disjoint cases;prior passing cases retained,not rerun. Runtime source unchanged throughout corrected passes. Existing B1 scoped-drain mechanisms retain exact pins.",
+    "changed_methods": [
+      "_launch",
+      "_finish",
+      "render_comparison"
+    ],
+    "visual_scope": "No layout,text,control placement or rendering method changed. Component behavior only;no new capture or full visible workflow claim.",
+    "verification": {
+      "documentation_audit": "passed",
+      "map": "680inherited diagnostics/616normalized unique;unchanged",
+      "journey": "No new manifest diagnostics;history full journey remains partial,not accepted",
+      "bug_dedup": "No matching backlog owner for Compare/review follow-on;registered under G75B1R1 parent source correction",
+      "source_review": "Only _launch,_finish,render_comparison changed;exact-drained-Compare-only admission exception,conditional pointer release,frozen provider/choices;other source methods unchanged"
+    }
+  },
+  "scope": "Original empty dialogs;scheduled history browse intercepted passively. No real history browser/store/index/compare/restore/recovery/observation/reset/native operations. No Root/Reader trials.",
+  "dependencies": "Current dirty core/background_jobs.py and qt_app/workers.py pins required;no clean-HEAD/export/package composition qualification.",
+  "boundaries": "C3A blocked;all retained fixtures and corpus unchanged. Local Only and G16/G31/S holds preserved. No deploy/export/push/CI/runnable-version claim.",
+  "next": "Resume G75C1 reading guards and exact guide/Help. Its .tmp frozen selection performed no application changes and must use this corrected source baseline."
+}

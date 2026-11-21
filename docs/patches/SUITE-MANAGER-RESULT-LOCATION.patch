@@ -1,0 +1,224 @@
+--- a/qt_app/generation_dialog.py
++++ b/qt_app/generation_dialog.py
+@@ -1889,7 +1889,14 @@
+         self.opened_result_status = QLabel()
+         self.opened_result_status.setWordWrap(True)
+         self.opened_result_status.setTextFormat(Qt.PlainText)
+-        handoff_row = QHBoxLayout(); handoff_row.addWidget(self.preview_result_button); handoff_row.addWidget(self.ingest_button); handoff_row.addStretch(1)
++        self.copy_receipt_path_button = QPushButton("Copy Receipt Path for Organizer")
++        self.copy_receipt_path_button.clicked.connect(self.copy_manager_receipt_path)
++        self.copy_receipt_path_button.setVisible(self._review_verified_results)
++        handoff_row = QHBoxLayout()
++        handoff_row.addWidget(self.preview_result_button)
++        handoff_row.addWidget(self.ingest_button)
++        handoff_row.addWidget(self.copy_receipt_path_button)
++        handoff_row.addStretch(1)
+         outcome_form.addRow(self.choose_ingested_button, self.record_outcome_button)
+         self.finish_result_button = QPushButton("Finish Result…")
+         self.finish_result_button.clicked.connect(self.finish_result)
+@@ -2728,6 +2735,7 @@
+             bool(self.receipt and self.receipt.get("state") == "verified") and not selection_needs_open)
+         self.ingest_folder_button.setEnabled(idle)
+         self.preview_result_button.setEnabled(self.ingest_button.isEnabled())
++        self.copy_receipt_path_button.setEnabled(self.ingest_button.isEnabled())
+         self.finish_result_button.setEnabled(self.ingest_button.isEnabled())
+         self.result_action_button.setEnabled(self.ingest_button.isEnabled())
+         self.result_action.setEnabled(self.ingest_button.isEnabled())
+@@ -3151,8 +3159,36 @@
+             self.result_preview.set_image(QPixmap.fromImage(image), receipt["outputs"][0]["path"])
+             self.result_preview.show()
+             self.tabs.widget(3).ensureWidgetVisible(self.result_preview)
+-            self.status.setText("Verified result preview. Send it to Ingest when ready to review it.")
++            self.status.setText(
++                "Verified result preview. Copy its receipt path to review a copy in Organizer."
++                if self._review_verified_results else
++                "Verified result preview. Send it to Ingest when ready to review it."
++            )
+         self._run("result_preview", prepare, show)
++
++    def copy_manager_receipt_path(self):
++        if not self._review_verified_results or not self.copy_receipt_path_button.isEnabled():
++            return
++        from PySide6.QtWidgets import QApplication
++        from core.generation_execution import GenerationExecutionService
++
++        receipt = deepcopy(self.receipt)
++
++        def verify():
++            service = GenerationExecutionService(self.storage_root, None)
++            source, = service.verified_output_paths(receipt)
++            return str(Path(source).with_name("receipt.json"))
++
++        def copy_path(path):
++            if self.receipt != receipt or self._selected_job_needs_open():
++                return
++            QApplication.clipboard().setText(path)
++            self.status.setText(
++                "Receipt path copied. In Organizer, choose Add Images → Review Manager Result "
++                "and paste the path into the file chooser."
++            )
++
++        self._run("copy_receipt_path", verify, copy_path)
+ 
+     def create_result_draft(self):
+         if self._review_verified_results:
+@@ -4130,7 +4166,8 @@
+             self.receive_receipt(current)
+         def open_result():
+             if self._review_verified_results:
+-                return service.review_verified_result(receipt)
++                from core.generation_execution import digest
++                return service.review_verified_result(receipt["job_id"], digest(receipt))
+             return service.recover(expected_id, adapter=self.adapter)
+ 
+         self._run("recovery", open_result, opened,
+--- a/core/generation_execution.py
++++ b/core/generation_execution.py
+@@ -3,6 +3,7 @@
+ 
+ import base64
+ from copy import copy, deepcopy
++from dataclasses import dataclass
+ from datetime import datetime, timezone
+ import hashlib
+ import io
+@@ -712,6 +713,40 @@
+ _MAX_RECEIPT_BYTES = 8 * 1024 * 1024
+ 
+ 
++@dataclass(frozen=True)
++class GenerationIngestHandoff:
++    """Retain the exact job identity through Ingest preview and retry."""
++
++    store_root: Path
++    job_id: str
++    receipt_digest: str
++    output: Path
++
++    @classmethod
++    def from_selected_manager_receipt(cls, selected_path):
++        """Bind an explicitly selected local Manager receipt without scanning."""
++        selected = Path(selected_path).absolute()
++        root = selected.parent.parent
++        if selected.name != "receipt.json" or root.name != "generation" or root.parent.name != "Manager":
++            raise ValueError("Choose receipt.json from a Manager generation job folder.")
++        service = GenerationExecutionService(root, None)
++        receipt = service._read(selected.parent.name)
++        if receipt.get("state") != "verified" or len(receipt.get("outputs", ())) != 1:
++            raise ValueError("Choose a Manager job with one verified image.")
++        return cls(root, receipt["job_id"], digest(receipt), selected.with_name("result.png"))
++
++    def verify(self):
++        service = GenerationExecutionService(self.store_root, None)
++        receipt = service.review_verified_result(self.job_id, self.receipt_digest)
++        member = receipt["outputs"][0]
++        if Path(member["path"]).absolute() != self.output:
++            raise ValueError("The selected generation output changed; review it again.")
++        return (
++            (str(self.output), member["sha256"]),
++            (str(self.output.with_suffix(".tags.json")), member["sidecar_sha256"]),
++        )
++
++
+ class GenerationExecutionService:
+     def __init__(self, storage_root, jobs):
+         self.root = Path(storage_root).absolute()
+@@ -1342,16 +1377,22 @@
+ 
+     def verified_output_paths(self, expected_receipt):
+         """Recheck the exact displayed receipt and files before an Ingest handoff."""
+-        return [output["path"] for output in self.review_verified_result(expected_receipt)["outputs"]]
+-
+-    def review_verified_result(self, expected_receipt):
+-        """Read the exact verified result without recovering or contacting the generator."""
++        receipt = self.review_verified_result(expected_receipt.get("job_id", ""), digest(expected_receipt))
++        return [output["path"] for output in receipt["outputs"]]
++
++    def review_verified_result(self, job_id, expected_receipt_digest):
++        """Open a reviewed job by identity inside this service's trusted root."""
+         with _LOCK:
+-            receipt = self._read(expected_receipt.get("job_id", ""))
+-            if receipt != expected_receipt:
++            receipt = self._read(job_id)
++            if digest(receipt) != expected_receipt_digest:
+                 raise ValueError("The retained result changed; recover and review it before sending to Ingest.")
+             self._check_outputs(receipt)
+             return receipt
++
++    def verified_ingest_handoff(self, job_id, expected_receipt_digest):
++        receipt = self.review_verified_result(job_id, expected_receipt_digest)
++        return GenerationIngestHandoff(self.root, job_id, expected_receipt_digest,
++                                       Path(receipt["outputs"][0]["path"]).absolute())
+ 
+     def _check_outputs(self, receipt, *, max_verification_bytes=None):
+         if receipt.get("state") != "verified" or len(receipt.get("outputs", [])) != 1:
+--- a/qt_app/ingest_page.py
++++ b/qt_app/ingest_page.py
+@@ -414,6 +414,8 @@
+         self.add_image_files_action.triggered.connect(self.choose_ingest_image_files)
+         self.add_image_folder_action=add_menu.addAction("Choose Folder…")
+         self.add_image_folder_action.triggered.connect(self.choose_ingest_image_folder)
++        self.add_manager_result_action=add_menu.addAction("Review Manager Result…")
++        self.add_manager_result_action.triggered.connect(self.choose_manager_generation_result)
+         add_images.setMenu(add_menu)
+         compact_button(add_images)
+         self._pending_add_images_request=None
+@@ -990,6 +992,28 @@
+         if selected:
+             self._start_ingest_import_preview("files",[Path(value) for value in selected],
+                                               ordinary_user_selection=True)
++
++    def choose_manager_generation_result(self):
++        if self._batch_task is not None:
++            return
++        selected, _ = QFileDialog.getOpenFileName(
++            self, "Choose a Manager generation receipt", self._add_images_start_folder(),
++            "Generation receipt (receipt.json)",
++        )
++        if not selected:
++            return
++        from core.generation_execution import GenerationIngestHandoff
++
++        try:
++            result = GenerationIngestHandoff.from_selected_manager_receipt(selected)
++        except (OSError, ValueError, RuntimeError):
++            QMessageBox.information(self, "Manager result unavailable",
++                                    "Choose receipt.json from a verified Manager generation job.")
++            return
++        self._start_ingest_import_preview(
++            "files", [result.output], preserve_source=True, verified_versions=(result,),
++            ordinary_user_selection=True,
++        )
+ 
+     def _hold_ingest_import_selection(self,source_kind,paths,preserve_source,reason,*,
+                                       location_required=False,verified_versions=(),
+--- a/core/ingest_import.py
++++ b/core/ingest_import.py
+@@ -4,7 +4,7 @@
+ import os
+ from dataclasses import dataclass, field, replace
+ from pathlib import Path
+-from typing import Callable, Iterable, Literal
++from typing import TYPE_CHECKING, Callable, Iterable, Literal
+ 
+ from .dataset_scope import DatasetScope, IMG_EXTENSIONS
+ from .library_profiles import (
+@@ -19,6 +19,9 @@
+ from .media_inventory import inspect_media
+ from .image_derivatives import DerivativeIngestHandoff
+ 
++if TYPE_CHECKING:
++    from .generation_execution import GenerationIngestHandoff
++
+ 
+ IngestImportAction = Literal["copy", "move"]
+ 
+@@ -143,7 +146,7 @@
+         destination_profile: LibraryProfile | None = None,
+         transfers=None,
+         preserve_source: bool = False,
+-        verified_versions: tuple[DerivativeIngestHandoff, ...] = (),
++        verified_versions: tuple[DerivativeIngestHandoff | GenerationIngestHandoff, ...] = (),
+     ) -> None:
+         self.ingest_root = Path(ingest_root).expanduser().resolve()
+         self.library_registry = library_registry or LibraryProfileRegistry()

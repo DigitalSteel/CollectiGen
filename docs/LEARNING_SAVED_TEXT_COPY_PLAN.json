@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "item": "LRN-01G54",
+  "phase": "Plan",
+  "status": "complete",
+  "evaluated_ref": "60f20b491c45de4986157a8407ca9026e36fef93",
+  "evidence_level": "static_source_only",
+  "source_pins": {
+    "qt_app/generation_image_setup_dialog.py": "203d3d9dac15db9af43d1a753db581a7892d09001fc24aac6e2d406f74bbef68",
+    "qt_app/dialog_lifetime.py": "07f5bb9c0b36a0ad671e40397a938b5e59dee6de7ee00b8010cfc50b85cf0397",
+    "tests/test_generation_image_setup_ui.py": "72004769b88c5c9e8ecbf09eed4c0cfc30acbec74aaedc64527d789c60c7e45c",
+    "tests/test_learning_image_setup_ui.py": "8db28d8fafead52f0393e71f0648c285eefdf722f7f5b076255ca3477d7ca37a",
+    "qt_app/help_content.py": "672fe7c9cc0ad9b56e2b2b81a1db384c568e5abf9aaded7f428d0fe9f3599ab0",
+    "qt_app/learning_help_search.py": "673c76091680e4b6818f5d4c0b38cb02e84bbb57747d8489dfd0a2a8efd4a27d",
+    "resources/learning/bundled_topics.json": "80e7b838d97957bdada46d7fbf88736a266ba7ab00e7914f713cd98ae927356d",
+    "docs/LEARNING_CONTEXT_CURRENT_RECONCILIATION.json": "69ac98613ebd4c3f9fac64b4860992a871c07def75007abdf1a289537f15ac64"
+  },
+  "clean_head_inputs": [
+    "qt_app/generation_image_setup_dialog.py",
+    "qt_app/dialog_lifetime.py",
+    "tests/test_generation_image_setup_ui.py",
+    "tests/test_learning_image_setup_ui.py"
+  ],
+  "selection": {
+    "parent": "LRN-01G unfinished contextual coverage",
+    "role": "qt_app.generation_image_setup_dialog._SavedTextPartDialog",
+    "ownership": "Current LRN chat owns this source slice;no active owner takeover/messages. G16/G31 lifetime/ownership holds remain.",
+    "precedence": "G53A source committed/verified;full actual/native/package/novice acceptance remains open. C3A blocked,fixtures untouched. Existing UI-06 shared-gallery/status and hierarchy findings routed,not owned by this slice.",
+    "other_blockers": {
+      "C3A": "explicit no execution/probe/Root/Reader hold",
+      "G16/G31": "unresolved holds",
+      "full LRN acceptance": "shared Pack/private/source-composition/native/package/actual-entry/recovery/novice gates",
+      "RunAI/category": "retained source-admission restrictions"
+    }
+  },
+  "frozen_child": "LRN-01G54A",
+  "reuse": {
+    "guide": "Exact installed generation-setup-from-image body/topic/context already explains saved-text copy,purpose,confirmation,source preservation and separate setup publication. No new content/context/corpus revision justified.",
+    "completion": "LearningOwnerDialog.done already handles accept/reject/done;reuse this base for newly introduced owned reading. No custom writer/close framework.",
+    "caller": "Parent _edit_saved_text consumes Accepted only,asks before replacing a nonempty different part,unchecks whole-string source to prevent duplicate prompt text. Entire parent remains unchanged."
+  },
+  "frozen_changes": [
+    "Change only _SavedTextPartDialog base to LearningOwnerDialog and import stock base.",
+    "Replace explanation layout insertion with one secondary ContextHelpButton row:title Create Generation Setup from Image,section/context generation-setup-from-image,focus_scope self.",
+    "No other owner body,parent class,signal,result,validation,purpose/edit/caller/service change."
+  ],
+  "guide_pin": {
+    "topic_id": "learning:generation-setup-from-image",
+    "body_sha256": "037ef7b2a487a26cedae71fb07a4b0b04123436bbccf37ee75148cc0efa937f6",
+    "context": "generation-setup-from-image"
+  },
+  "admission": "Constructor uses only supplied synthetic text/source labels;no record,image,settings,store,job or service argument. First prove direct synthetic constructor and no parent service calls. Parent integration only through admitted source-free controlled fixtures,not actual image or resource access.",
+  "checks": [
+    "Whole module AST exact after stripping one Help row/import/base change;parent and _update_use exact.",
+    "Corpus67/rev47/60contexts and all67topic objects unchanged;exact existing Help/context/topic reused.",
+    "Actual local F1/Library/Find/full reader/Return,purpose/edit copy retained;dark/light.",
+    "Two marked reading guards across accept/reject/done/close;failed actual note save refuses visible Use/Cancel/Close without result or draft loss;save note then deliberate result,no replay.",
+    "Delayed Help worker scope/elapsed/unknown-total/cancel/drain;no modal result replay.",
+    "Existing text length and purpose behavior,original readonly text;admitted parent edited-copy/replacement-cancel paths using synthetic strings and no analysis/source IO.",
+    "Disposable two-file source/test inverse/forward,docs/journey/affected map,exact pins/isolated deltas."
+  ],
+  "counts": {
+    "topics": 67,
+    "revision": "47",
+    "contexts": 60,
+    "original193": {
+      "infrastructure": 9,
+      "source_joins": 50,
+      "legacy": 2,
+      "held": 2,
+      "unreviewed": 130
+    }
+  },
+  "limits": [
+    "Plan performs no imports/constructors/tests/UI or source/service reads beyond authorized repository text.",
+    "G54A forbids actual image/model/library/Knowledge/settings/analysis/reset/probe/Root/Reader and retained fixture operations.",
+    "Full LRN/G/H/native/package/font/novice/actual entry/recovery gates remain open;no deploy/export/push/CI.",
+    "C3A/G16/G31/Local Only/unrelated dirty work preserved;application version unchanged."
+  ]
+}

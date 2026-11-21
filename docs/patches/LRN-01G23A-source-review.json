@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "journey_id": "generate-reusable-setup-manually",
+  "status": "partial",
+  "level": "source_component",
+  "guide_sections": [
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Design from the user's job and authority"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Search, scale, and continuity"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "States, accessibility, and layout"
+    },
+    {
+      "path": "docs/UI_AND_DATA_DESIGN.md",
+      "section": "Consistency review for new or changed workflows"
+    }
+  ],
+  "source_pins": {
+    "core/generation_recipes.py": "493fe03063913913ae3e6876ff5f567d9b4b2a751808194fa9dbed08cd50f818",
+    "core/generation_saved_work.py": "5206cdb7c2e0e0f63ea8422f488c9de5810bae620bdceb4b12db1521b7a30cb5",
+    "qt_app/components.py": "01d829e96b15688d0cf63c09586c051863ab2522de355af32ba5abd22d50ce4c",
+    "qt_app/generation_character_setup_dialog.py": "31877c0179f1e6749bc990879980ab0d60abda7a6f34060ac5bd4aafa4077ed0",
+    "qt_app/generation_image_setup_dialog.py": "9d960ffaea0f3ac60dd4c88ea46ebf78fd7f958a942623a05279ac98c855d33b",
+    "qt_app/generation_manual_setup_dialog.py": "c3ced58aff51e15961dff1455d5ae7dacfbf7220e1a3925f1ac65ff8076eb7e8",
+    "qt_app/generation_setup_save.py": "88e4ae0cc0db47eb0bd4cd0f62ba16608b702e46f3dd95b5f3f2324b6dc1b511",
+    "qt_app/help_content.py": "bf060b11c3ae32fb8181cfb890de06385e49e9e110cb17adba84d877d7dbb24d",
+    "qt_app/learning_help_search.py": "df0e969bdea7c61781851c2a08ad565556328603c9eea10756b7d7d39a48eeb1",
+    "qt_app/main_window.py": "a8c09d80d315f6f4d7344384cf01d3008b5e484525f0959edb0d624e44d0820e",
+    "qt_app/swarm_setup_file_dialog.py": "aad994837ce2244ef0e36ca2f0477f9808321af1d846fa27ae0e91f3957e9ba0",
+    "qt_app/workers.py": "f1cc5e37ae33f7f60ede32b7f0edb1d4faa614491808465a4403a0bb670a1534",
+    "resources/learning/bundled_topics.json": "75dab61683ba9ee5aa8f4e89452a6a96077c0f9c75997cb11a0ec4f2f2f0b6d3",
+    "tests/test_ai_evaluation.py": "fb894e72a604bb14d72a45a97aa4c3e45e88c48e1e2ac7a98140e4f697ac2544",
+    "tests/test_description_exclusions.py": "62b517a7a3e698394476c22cd12a3a674d57e60cc63d4e72c6aef0c0c7e30a7b",
+    "tests/test_description_exclusions_dialog.py": "74dd9d560c79e996534d018fc94c5f0976d99323998ba986dd3e096e36c04c05",
+    "tests/test_generation_manual_setup_ui.py": "1c90bfc7cb6c4457f663a7c1773a007c40dfa9f25a82c0d3d1b527fb7287add5",
+    "tests/test_generation_recipes.py": "a007466512f0ac1a783e223c91f65cd7941e99cbb0491c2bcef035a634edabe8",
+    "tests/test_generation_saved_work.py": "8998e50f07cd2e44162c21ff10c4286683784638cb02d08acc2d3a019ddde8ea",
+    "tests/test_joy_quality_comparison.py": "3a94f0a080324c82c61f394b38d0217ed52afd7af36d3ce53a321798caba371a",
+    "tests/test_learning_ai_evaluation_ui.py": "416bfb8a8b5bb227fa79f19f38f24eb329bb412f51e7e6d7426cbe9a1c7a08e2",
+    "tests/test_learning_caption_lifetime_ui.py": "44b1932d5e3001425a89b4bf22e63455b6e3c8783d9cf9e3f4d07da6464bcfe6",
+    "tests/test_learning_caption_review_ui.py": "62163f4474fc3349c147d2788fbaebd9c14aa4b63acf39ab6395cdef7d60b345",
+    "tests/test_learning_description_ignores_ui.py": "807eb39af0ccf54150d5badad6720f2b93fc091e408350da79867031d96aa6e6",
+    "tests/test_learning_dialog_owner_ui.py": "67cc6d3d9b89c66b5723f6057d5bc8373be20eea05f0ae02562e62436681c22d",
+    "tests/test_learning_focused_help_ui.py": "38961749fcb1f43e39eed4f9bb255a55f836c4128dede82349386bca7a2147da",
+    "tests/test_learning_guide_completion_ui.py": "409b413864797664877ee8569bdf2d73e4430388f1ae9a5cfe2b220a2e2995a2",
+    "tests/test_learning_help_catalog.py": "98733b057184b115f89eee5f30da60929df82a7c4c8364a14dd71c5ae0e90d09",
+    "tests/test_learning_library.py": "1f14ccfad024b8e53d1f9079e2b33ae2c07b263730e635fb5c3b7085fe592a2a",
+    "tests/test_learning_library_destination_ui.py": "e1a82d1d831a2596c3e288a88c787c0d5ca8a46282efd95d416691f44fd274d1",
+    "tests/test_learning_library_dialog_ui.py": "6f537ce87a6fda95d5ba5a8eb2ed4e2155b2888a64e90e5d82114855199ccfef",
+    "tests/test_learning_library_entry_ui.py": "999fcc695877b4f4fb53d6d4d072480802b821c7a1adaf1d5cd899f40eeb9af1",
+    "tests/test_learning_library_profile_ui.py": "18db7483696671e77852810449981ba0cf6700c9afe940565eaa6efa54a6e509",
+    "tests/test_learning_library_scope_ui.py": "6fb26f0a05124945f919e80ae03f5d96680c739786c25f0af6fd0126b7174050",
+    "tests/test_learning_manual_setup_ui.py": "a5ee404cfb8db8f05c499ac5eb56b12b63a683d5752e84bb5cd3e902968942d9",
+    "tests/test_learning_owner_search_ui.py": "6a8c8f426a6f6859455dd4fee6d8856511d704784050b5a9c662f89a4508b8c4",
+    "tests/test_learning_preferred_context_ui.py": "a7a7082b266cf5b1c870f2a7181891b0f6c13d458496461167526ddfc880986f",
+    "tests/test_learning_preset_context_ui.py": "886b435be0ebaa8c6cf5acf32a1fa2dc52d0d8029c3bfddba50b3e4a76e362ed",
+    "tests/test_library_profiles.py": "91df758973dff67c3fedc440891a8811187f23ac468820426b2d579fd041df95"
+  },
+  "artifact_pins": {
+    "docs/patches/LRN-01G23A-integration.patch": "f27a92918f65601aed55d7548db979f0f27b81a8cfe730a9e82103e10e58f15d",
+    ".tmp/lrn-full/manual-setup-g23a/scope.json": "68d46b5eb0f6c055e856cb3aa124620b085887571640eef612cdd40558f42d47",
+    ".tmp/lrn-full/manual-setup-g23a/article-body.md": "dd1686670c0b9483afaa2c5626f70913a4f3fbc6e9a0e82b17e1aed7d8210da8",
+    ".tmp/lrn-full/manual-setup-g23a/article-draft.json": "a30b60c659e4b686118b5cd07f0adb8910c82cd304458f60dcde901012177bb1",
+    ".tmp/lrn-full/manual-setup-g23a/editorial-review.json": "15f3aff10794004e36c607f5b57a8eeac9e984b84ce87419ab1e49c594c1f9c3",
+    ".tmp/lrn-full/manual-setup-g23a/retained-pins.json": "21a83fe94d4c7a5fb471c73e00165b1e47fb1cf5486d4f6b71c0ad44f655630a",
+    ".tmp/lrn-full/manual-setup-g23a/verification-plan.json": "d6b86cd2bc4717ee1c07de10b78afc3274230a9d867ea90b9589c91f4862eaa2",
+    ".tmp/lrn-full/manual-setup-g23a/check-selection.json": "989e0a082c3369792d4b0673fc9440b88704d1ae269c649a808c699b821e75a2",
+    ".tmp/lrn-full/manual-setup-g23a/input-proof.json": "e4b7e80a990e4211da6565f7f593c6c763f947981ce562f4a528b5fe9d4736e2",
+    ".tmp/lrn-full/manual-setup-g23a/source-recovery.json": "e96be0d228762f0390a6d320de0ec27acf8d59a6a3800e9ec7144237bb4cc2a9",
+    ".tmp/lrn-full/manual-setup-g23a/geometry-summary.json": "0b2aef9ecba23701d32f6af0e1f87a8de921b2b94ad5b39d50f2688b32cc29f5",
+    ".tmp/lrn-full/manual-setup-g23a/qualified-01.xml": "df846e0045e8c8ba75b1bfcd493c0c605a402bc75eb072e0f1170ec42b74db78",
+    ".tmp/lrn-full/manual-setup-g23a/qualified-02.xml": "382bc1dfd0af3c573672c8f4a1ad60a9ecb3c3f271cd70060c4da832656bca41",
+    ".tmp/lrn-full/manual-setup-g23a/guide-lifetime-finding.json": "5aa32e4c0e50c741b70d23c8cd4a23d26d503765108af9fe3dfcbbe01e7c3406",
+    ".tmp/lrn-full/manual-setup-g23a/test.before-guide-lifetime-correction.py": "244a52be785e3513f6bba680d6b23ee26f0d8c203d3b614b995a07a04a04c1e6",
+    ".tmp/lrn-full/manual-setup-g23a/affected.xml": "74116cf3333a80b0ff584b4be9e97e46c2ba1d45a678cbca462ba829fbfea86a",
+    ".tmp/lrn-full/manual-setup-g23a/candidate/CHANGELOG.md": "b0a2f02accefd31a023cb15054f3a593e609778d56cc41d4e75695ef9414f84a",
+    ".tmp/lrn-full/manual-setup-g23a/candidate/docs/LEARNING_CONTEXT_INVENTORY.md": "264118683e254d187f300ca3f1d797056ca20c8cdbe6f161650fe4aaf3e34e8d",
+    ".tmp/lrn-full/manual-setup-g23a/candidate/docs/LEARNING_GENERATION_SETUP_CONTEXT.md": "e62ed13f693ef11d9145d38f019b7e05bdaee3419da01896adf407b2be285417",
+    ".tmp/lrn-full/manual-setup-g23a/candidate/docs/LEARNING_LIBRARY_COMPLETION_AUDIT.md": "527274e770f24d5e0b99c24c6ada82929c0d2374d819ffa65d1ef98ec2ac2719",
+    ".tmp/lrn-full/manual-setup-g23a/candidate/docs/LEARNING_LIBRARY_CONTRACT.md": "88bef0284eb1845e1781e67dc0fc4eb5ceaf2f0803ff197f6d7c26c11992cab0",
+    ".tmp/lrn-full/manual-setup-g23a/candidate/docs/LEARNING_LIBRARY_EVIDENCE.md": "2c1389d51f440d9bf66ee1b1f3fe6495f91d941756341d7579ff85c5b3c752d8",
+    ".tmp/lrn-full/manual-setup-g23a/candidate/docs/ROADMAP.md": "bfcf27dea1a7f80a27b5a744da20fdc082e19837fbc2295a413cce2443ee5e27",
+    ".tmp/lrn-full/manual-setup-g23a/candidate/docs/UI_JOURNEYS.json": "53f6065f0c0d8b08befce851213aadb0c96883f2b8f91a6658465ca6c17d33a3",
+    ".tmp/lrn-full/manual-setup-g23a/candidate/qt_app/generation_manual_setup_dialog.py": "51a0d61532eccb453a480a8fe6960f4f10f54be0cbd00409a76f1b23a9de7c4e",
+    ".tmp/lrn-full/manual-setup-g23a/candidate/qt_app/help_content.py": "4da97bdeb58245c05cad286e91b3c8ce93092c0a721e9e61601ee2e40f7b7bbe",
+    ".tmp/lrn-full/manual-setup-g23a/candidate/qt_app/learning_help_search.py": "fbe602e1f9fdf5b6d8a87a49216c37e064c08dbd1cf03a323f184926ba121c29",
+    ".tmp/lrn-full/manual-setup-g23a/candidate/tests/test_learning_library.py": "5898ee04507ecb6498df65d8d855fb04dc43fc50957527eddf982e90e4fccf84",
+    ".tmp/lrn-full/manual-setup-g23a/candidate/tools/public-source-manifest.json": "8bd91b2f83c1ef56ad907527bcdeb5882e200ac9ee921a430373cfc1b8ce2e66",
+    ".tmp/lrn-full/manual-setup-g23a/candidate/resources/learning/bundled_topics.json": "a5d12b26e01cf74db7b5c086783522fc59d3ba09c31c442d5f6791121386fff6",
+    ".tmp/lrn-full/manual-setup-g23a/candidate/.agents/skills/collectigen-navigate/references/creation.md": "c926138232bbc7abdea97402bc21e54bdf8a8b4d13e9564bee4f8404ecc59543"
+  },
+  "states": [
+    {
+      "name": "dark-advanced",
+      "capture_pins": {
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/dark-advanced/01_settings_only_review.png": "9b2cba75b4bc270ea61d43fd64089ceec3617fd36da3fc54a2f077a0e3c4971f",
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/dark-advanced/02_blank_negative_intent.png": "26738cc87e14399764ae2dfedbe7ece0a32dca25a020195aa4a80452ec22dfc6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal Segoe UI10,source manual1000x760/shared readers within1080p.",
+      "answers": {
+        "purpose": "Author a reusable starting point and read guidance without losing reviewed choices.",
+        "terms": "Included settings/components,negative blank-clear and saved setup remain distinct from applying a later request.",
+        "next_action": "Name meaningful choices,Review,read Help if needed,then deliberately Save;Finish only acknowledges an already saved setup.",
+        "consequences": "Save publishes one local named setup;reading does not apply,launch generation or change image facts.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO is held;reading search reports its own scope.",
+        "completion": "Canonical JSON reload and one-file checks;known saved outcome is visible if closing is refused.",
+        "recovery": "Notes/search resolve before dispatch;explicit retry only;uncertain acknowledgement recognizes same operation.",
+        "primary_action": "Review Setup precedes enabled Save Reviewed Setup;Finish Saved Setup only after confirmed publication.",
+        "action_placement": "Existing authoring/disclosure,review summary and platform button-box homes retained.",
+        "action_label_outcome": "Help opens exact manual topic;Save publishes reviewed choices;Finish closes without another publication.",
+        "action_reason": "Know exactly what future requests will retain or replace before saving.",
+        "secondary_distinction": "Help is secondary;advanced inclusion stays one disclosure away and does not crowd prompt-only authoring.",
+        "keyboard_scaling": "Button/F1 and reader Find/Return in both themes,1000x760 manual and readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help and stock activity;status/recovery near existing actions. Advanced viewport scrolls normally."
+      },
+      "first_run_semantics": "Standalone tracked manual controls and shared Help/reading with generated text and explicit temporary stores;advanced fields partially prepared through fixture controls;late-reading publication is a defensive component interleaving. Native entry unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-busy",
+      "capture_pins": {
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/dark-busy/01_pending_local_save.png": "44cfb09b91a89cb39072a900076dc370363c3f161b26985071291aa32f2e9f33"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal Segoe UI10,source manual1000x760/shared readers within1080p.",
+      "answers": {
+        "purpose": "Author a reusable starting point and read guidance without losing reviewed choices.",
+        "terms": "Included settings/components,negative blank-clear and saved setup remain distinct from applying a later request.",
+        "next_action": "Name meaningful choices,Review,read Help if needed,then deliberately Save;Finish only acknowledges an already saved setup.",
+        "consequences": "Save publishes one local named setup;reading does not apply,launch generation or change image facts.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO is held;reading search reports its own scope.",
+        "completion": "Canonical JSON reload and one-file checks;known saved outcome is visible if closing is refused.",
+        "recovery": "Notes/search resolve before dispatch;explicit retry only;uncertain acknowledgement recognizes same operation.",
+        "primary_action": "Review Setup precedes enabled Save Reviewed Setup;Finish Saved Setup only after confirmed publication.",
+        "action_placement": "Existing authoring/disclosure,review summary and platform button-box homes retained.",
+        "action_label_outcome": "Help opens exact manual topic;Save publishes reviewed choices;Finish closes without another publication.",
+        "action_reason": "Know exactly what future requests will retain or replace before saving.",
+        "secondary_distinction": "Help is secondary;advanced inclusion stays one disclosure away and does not crowd prompt-only authoring.",
+        "keyboard_scaling": "Button/F1 and reader Find/Return in both themes,1000x760 manual and readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help and stock activity;status/recovery near existing actions. Advanced viewport scrolls normally."
+      },
+      "first_run_semantics": "Standalone tracked manual controls and shared Help/reading with generated text and explicit temporary stores;advanced fields partially prepared through fixture controls;late-reading publication is a defensive component interleaving. Native entry unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-manual",
+      "capture_pins": {
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/dark-manual/01_reviewed_source_free_draft.png": "9cb3ac0633438dca9934b20fafd62d3b06d09d2cc9b46bdaba53e6fb1c29af06",
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/dark-manual/02_exact_manual_guide.png": "38367f3f8cb8ec280a2229c0308c12ee48b8e82ebdaa4b4fe73c684ac302fefe",
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/dark-manual/03_qualified_find_save.png": "e3d54760bd48abbc35bae3c18018f5d3d944197856ba274f9b9c109ad6558dbc",
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/dark-manual/04_review_preserved.png": "e6e766abd739482104d924c73f624c1237826f58974afd15e19530cda1791c2b",
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/dark-manual/05_save_failure_retry.png": "921cde72da40fe117086f094add032994b880c2c0cfa8a619c0fd9c92ed5e78d"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal Segoe UI10,source manual1000x760/shared readers within1080p.",
+      "answers": {
+        "purpose": "Author a reusable starting point and read guidance without losing reviewed choices.",
+        "terms": "Included settings/components,negative blank-clear and saved setup remain distinct from applying a later request.",
+        "next_action": "Name meaningful choices,Review,read Help if needed,then deliberately Save;Finish only acknowledges an already saved setup.",
+        "consequences": "Save publishes one local named setup;reading does not apply,launch generation or change image facts.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO is held;reading search reports its own scope.",
+        "completion": "Canonical JSON reload and one-file checks;known saved outcome is visible if closing is refused.",
+        "recovery": "Notes/search resolve before dispatch;explicit retry only;uncertain acknowledgement recognizes same operation.",
+        "primary_action": "Review Setup precedes enabled Save Reviewed Setup;Finish Saved Setup only after confirmed publication.",
+        "action_placement": "Existing authoring/disclosure,review summary and platform button-box homes retained.",
+        "action_label_outcome": "Help opens exact manual topic;Save publishes reviewed choices;Finish closes without another publication.",
+        "action_reason": "Know exactly what future requests will retain or replace before saving.",
+        "secondary_distinction": "Help is secondary;advanced inclusion stays one disclosure away and does not crowd prompt-only authoring.",
+        "keyboard_scaling": "Button/F1 and reader Find/Return in both themes,1000x760 manual and readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help and stock activity;status/recovery near existing actions. Advanced viewport scrolls normally."
+      },
+      "first_run_semantics": "Standalone tracked manual controls and shared Help/reading with generated text and explicit temporary stores;advanced fields partially prepared through fixture controls;late-reading publication is a defensive component interleaving. Native entry unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-note",
+      "capture_pins": {
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/dark-note/01_failed_note_refuses_setup_save.png": "891c0c87c057db77293d0820b92ec50288a475dcc840d6f7fe51147abd663c0c"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal Segoe UI10,source manual1000x760/shared readers within1080p.",
+      "answers": {
+        "purpose": "Author a reusable starting point and read guidance without losing reviewed choices.",
+        "terms": "Included settings/components,negative blank-clear and saved setup remain distinct from applying a later request.",
+        "next_action": "Name meaningful choices,Review,read Help if needed,then deliberately Save;Finish only acknowledges an already saved setup.",
+        "consequences": "Save publishes one local named setup;reading does not apply,launch generation or change image facts.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO is held;reading search reports its own scope.",
+        "completion": "Canonical JSON reload and one-file checks;known saved outcome is visible if closing is refused.",
+        "recovery": "Notes/search resolve before dispatch;explicit retry only;uncertain acknowledgement recognizes same operation.",
+        "primary_action": "Review Setup precedes enabled Save Reviewed Setup;Finish Saved Setup only after confirmed publication.",
+        "action_placement": "Existing authoring/disclosure,review summary and platform button-box homes retained.",
+        "action_label_outcome": "Help opens exact manual topic;Save publishes reviewed choices;Finish closes without another publication.",
+        "action_reason": "Know exactly what future requests will retain or replace before saving.",
+        "secondary_distinction": "Help is secondary;advanced inclusion stays one disclosure away and does not crowd prompt-only authoring.",
+        "keyboard_scaling": "Button/F1 and reader Find/Return in both themes,1000x760 manual and readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help and stock activity;status/recovery near existing actions. Advanced viewport scrolls normally."
+      },
+      "first_run_semantics": "Standalone tracked manual controls and shared Help/reading with generated text and explicit temporary stores;advanced fields partially prepared through fixture controls;late-reading publication is a defensive component interleaving. Native entry unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-published",
+      "capture_pins": {
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/dark-published/01_saved_but_reading_unsettled.png": "2ebd6b76a109e9b4e58f67dafcbfe35fb61ba8856bfba4c55b076410a47272df"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal Segoe UI10,source manual1000x760/shared readers within1080p.",
+      "answers": {
+        "purpose": "Author a reusable starting point and read guidance without losing reviewed choices.",
+        "terms": "Included settings/components,negative blank-clear and saved setup remain distinct from applying a later request.",
+        "next_action": "Name meaningful choices,Review,read Help if needed,then deliberately Save;Finish only acknowledges an already saved setup.",
+        "consequences": "Save publishes one local named setup;reading does not apply,launch generation or change image facts.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO is held;reading search reports its own scope.",
+        "completion": "Canonical JSON reload and one-file checks;known saved outcome is visible if closing is refused.",
+        "recovery": "Notes/search resolve before dispatch;explicit retry only;uncertain acknowledgement recognizes same operation.",
+        "primary_action": "Review Setup precedes enabled Save Reviewed Setup;Finish Saved Setup only after confirmed publication.",
+        "action_placement": "Existing authoring/disclosure,review summary and platform button-box homes retained.",
+        "action_label_outcome": "Help opens exact manual topic;Save publishes reviewed choices;Finish closes without another publication.",
+        "action_reason": "Know exactly what future requests will retain or replace before saving.",
+        "secondary_distinction": "Help is secondary;advanced inclusion stays one disclosure away and does not crowd prompt-only authoring.",
+        "keyboard_scaling": "Button/F1 and reader Find/Return in both themes,1000x760 manual and readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help and stock activity;status/recovery near existing actions. Advanced viewport scrolls normally."
+      },
+      "first_run_semantics": "Standalone tracked manual controls and shared Help/reading with generated text and explicit temporary stores;advanced fields partially prepared through fixture controls;late-reading publication is a defensive component interleaving. Native entry unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "dark-search",
+      "capture_pins": {
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/dark-search/01_save_waits_for_reading_return.png": "57faeec1eaed28a8490b5e427b59fb9563ea4f35013a7d9b44db53ffed82a8e7"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal Segoe UI10,source manual1000x760/shared readers within1080p.",
+      "answers": {
+        "purpose": "Author a reusable starting point and read guidance without losing reviewed choices.",
+        "terms": "Included settings/components,negative blank-clear and saved setup remain distinct from applying a later request.",
+        "next_action": "Name meaningful choices,Review,read Help if needed,then deliberately Save;Finish only acknowledges an already saved setup.",
+        "consequences": "Save publishes one local named setup;reading does not apply,launch generation or change image facts.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO is held;reading search reports its own scope.",
+        "completion": "Canonical JSON reload and one-file checks;known saved outcome is visible if closing is refused.",
+        "recovery": "Notes/search resolve before dispatch;explicit retry only;uncertain acknowledgement recognizes same operation.",
+        "primary_action": "Review Setup precedes enabled Save Reviewed Setup;Finish Saved Setup only after confirmed publication.",
+        "action_placement": "Existing authoring/disclosure,review summary and platform button-box homes retained.",
+        "action_label_outcome": "Help opens exact manual topic;Save publishes reviewed choices;Finish closes without another publication.",
+        "action_reason": "Know exactly what future requests will retain or replace before saving.",
+        "secondary_distinction": "Help is secondary;advanced inclusion stays one disclosure away and does not crowd prompt-only authoring.",
+        "keyboard_scaling": "Button/F1 and reader Find/Return in both themes,1000x760 manual and readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help and stock activity;status/recovery near existing actions. Advanced viewport scrolls normally."
+      },
+      "first_run_semantics": "Standalone tracked manual controls and shared Help/reading with generated text and explicit temporary stores;advanced fields partially prepared through fixture controls;late-reading publication is a defensive component interleaving. Native entry unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-advanced",
+      "capture_pins": {
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/light-advanced/01_settings_only_review.png": "f57431770f447122491110ad81ed28549c0fc31bdb2ddcb06a13377c15685e59",
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/light-advanced/02_blank_negative_intent.png": "d6b0c639d2e229a20d49432a187cb2a4a4903d138c7fc3285005b0a0cb8657a6"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal Segoe UI10,source manual1000x760/shared readers within1080p.",
+      "answers": {
+        "purpose": "Author a reusable starting point and read guidance without losing reviewed choices.",
+        "terms": "Included settings/components,negative blank-clear and saved setup remain distinct from applying a later request.",
+        "next_action": "Name meaningful choices,Review,read Help if needed,then deliberately Save;Finish only acknowledges an already saved setup.",
+        "consequences": "Save publishes one local named setup;reading does not apply,launch generation or change image facts.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO is held;reading search reports its own scope.",
+        "completion": "Canonical JSON reload and one-file checks;known saved outcome is visible if closing is refused.",
+        "recovery": "Notes/search resolve before dispatch;explicit retry only;uncertain acknowledgement recognizes same operation.",
+        "primary_action": "Review Setup precedes enabled Save Reviewed Setup;Finish Saved Setup only after confirmed publication.",
+        "action_placement": "Existing authoring/disclosure,review summary and platform button-box homes retained.",
+        "action_label_outcome": "Help opens exact manual topic;Save publishes reviewed choices;Finish closes without another publication.",
+        "action_reason": "Know exactly what future requests will retain or replace before saving.",
+        "secondary_distinction": "Help is secondary;advanced inclusion stays one disclosure away and does not crowd prompt-only authoring.",
+        "keyboard_scaling": "Button/F1 and reader Find/Return in both themes,1000x760 manual and readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help and stock activity;status/recovery near existing actions. Advanced viewport scrolls normally."
+      },
+      "first_run_semantics": "Standalone tracked manual controls and shared Help/reading with generated text and explicit temporary stores;advanced fields partially prepared through fixture controls;late-reading publication is a defensive component interleaving. Native entry unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-busy",
+      "capture_pins": {
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/light-busy/01_pending_local_save.png": "302d1f0b2ef7fc3a48c235180d18c3acad289d316d756d5c3d9e6f138dbfcf68"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal Segoe UI10,source manual1000x760/shared readers within1080p.",
+      "answers": {
+        "purpose": "Author a reusable starting point and read guidance without losing reviewed choices.",
+        "terms": "Included settings/components,negative blank-clear and saved setup remain distinct from applying a later request.",
+        "next_action": "Name meaningful choices,Review,read Help if needed,then deliberately Save;Finish only acknowledges an already saved setup.",
+        "consequences": "Save publishes one local named setup;reading does not apply,launch generation or change image facts.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO is held;reading search reports its own scope.",
+        "completion": "Canonical JSON reload and one-file checks;known saved outcome is visible if closing is refused.",
+        "recovery": "Notes/search resolve before dispatch;explicit retry only;uncertain acknowledgement recognizes same operation.",
+        "primary_action": "Review Setup precedes enabled Save Reviewed Setup;Finish Saved Setup only after confirmed publication.",
+        "action_placement": "Existing authoring/disclosure,review summary and platform button-box homes retained.",
+        "action_label_outcome": "Help opens exact manual topic;Save publishes reviewed choices;Finish closes without another publication.",
+        "action_reason": "Know exactly what future requests will retain or replace before saving.",
+        "secondary_distinction": "Help is secondary;advanced inclusion stays one disclosure away and does not crowd prompt-only authoring.",
+        "keyboard_scaling": "Button/F1 and reader Find/Return in both themes,1000x760 manual and readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help and stock activity;status/recovery near existing actions. Advanced viewport scrolls normally."
+      },
+      "first_run_semantics": "Standalone tracked manual controls and shared Help/reading with generated text and explicit temporary stores;advanced fields partially prepared through fixture controls;late-reading publication is a defensive component interleaving. Native entry unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-manual",
+      "capture_pins": {
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/light-manual/01_reviewed_source_free_draft.png": "4cde152bfe9e9bdd3bcf449746cf9a15874ee5aeb247448a97bce4671c610368",
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/light-manual/02_exact_manual_guide.png": "bd65020a0c32ef44a40ce8f8bd3e04142799d9fc1ff4a3a433e43795211b2270",
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/light-manual/03_qualified_find_save.png": "23d4fb9a84b182d2de6570ce5de1846d038aa4e415981f22914950da5b2693f2",
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/light-manual/04_review_preserved.png": "a540be4064c92834cdc99a11a4a036af1638d2bbd5e5f26c4180c3db81fafb73",
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/light-manual/05_save_failure_retry.png": "fb866b79e55ff40ca3816d97f5dc7bc9b898f4d4f62628649298472cde3eeffe"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal Segoe UI10,source manual1000x760/shared readers within1080p.",
+      "answers": {
+        "purpose": "Author a reusable starting point and read guidance without losing reviewed choices.",
+        "terms": "Included settings/components,negative blank-clear and saved setup remain distinct from applying a later request.",
+        "next_action": "Name meaningful choices,Review,read Help if needed,then deliberately Save;Finish only acknowledges an already saved setup.",
+        "consequences": "Save publishes one local named setup;reading does not apply,launch generation or change image facts.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO is held;reading search reports its own scope.",
+        "completion": "Canonical JSON reload and one-file checks;known saved outcome is visible if closing is refused.",
+        "recovery": "Notes/search resolve before dispatch;explicit retry only;uncertain acknowledgement recognizes same operation.",
+        "primary_action": "Review Setup precedes enabled Save Reviewed Setup;Finish Saved Setup only after confirmed publication.",
+        "action_placement": "Existing authoring/disclosure,review summary and platform button-box homes retained.",
+        "action_label_outcome": "Help opens exact manual topic;Save publishes reviewed choices;Finish closes without another publication.",
+        "action_reason": "Know exactly what future requests will retain or replace before saving.",
+        "secondary_distinction": "Help is secondary;advanced inclusion stays one disclosure away and does not crowd prompt-only authoring.",
+        "keyboard_scaling": "Button/F1 and reader Find/Return in both themes,1000x760 manual and readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help and stock activity;status/recovery near existing actions. Advanced viewport scrolls normally."
+      },
+      "first_run_semantics": "Standalone tracked manual controls and shared Help/reading with generated text and explicit temporary stores;advanced fields partially prepared through fixture controls;late-reading publication is a defensive component interleaving. Native entry unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-note",
+      "capture_pins": {
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/light-note/01_failed_note_refuses_setup_save.png": "7ce3eaca076cc9afb4e63f50f4b7a8789789e14591259b25d3ac002f95594428"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal Segoe UI10,source manual1000x760/shared readers within1080p.",
+      "answers": {
+        "purpose": "Author a reusable starting point and read guidance without losing reviewed choices.",
+        "terms": "Included settings/components,negative blank-clear and saved setup remain distinct from applying a later request.",
+        "next_action": "Name meaningful choices,Review,read Help if needed,then deliberately Save;Finish only acknowledges an already saved setup.",
+        "consequences": "Save publishes one local named setup;reading does not apply,launch generation or change image facts.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO is held;reading search reports its own scope.",
+        "completion": "Canonical JSON reload and one-file checks;known saved outcome is visible if closing is refused.",
+        "recovery": "Notes/search resolve before dispatch;explicit retry only;uncertain acknowledgement recognizes same operation.",
+        "primary_action": "Review Setup precedes enabled Save Reviewed Setup;Finish Saved Setup only after confirmed publication.",
+        "action_placement": "Existing authoring/disclosure,review summary and platform button-box homes retained.",
+        "action_label_outcome": "Help opens exact manual topic;Save publishes reviewed choices;Finish closes without another publication.",
+        "action_reason": "Know exactly what future requests will retain or replace before saving.",
+        "secondary_distinction": "Help is secondary;advanced inclusion stays one disclosure away and does not crowd prompt-only authoring.",
+        "keyboard_scaling": "Button/F1 and reader Find/Return in both themes,1000x760 manual and readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help and stock activity;status/recovery near existing actions. Advanced viewport scrolls normally."
+      },
+      "first_run_semantics": "Standalone tracked manual controls and shared Help/reading with generated text and explicit temporary stores;advanced fields partially prepared through fixture controls;late-reading publication is a defensive component interleaving. Native entry unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-published",
+      "capture_pins": {
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/light-published/01_saved_but_reading_unsettled.png": "136ae3a4c334dd473a48f30f9c6cc4cc9f78c1322eb2c54e8564bc41ff1fac69"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal Segoe UI10,source manual1000x760/shared readers within1080p.",
+      "answers": {
+        "purpose": "Author a reusable starting point and read guidance without losing reviewed choices.",
+        "terms": "Included settings/components,negative blank-clear and saved setup remain distinct from applying a later request.",
+        "next_action": "Name meaningful choices,Review,read Help if needed,then deliberately Save;Finish only acknowledges an already saved setup.",
+        "consequences": "Save publishes one local named setup;reading does not apply,launch generation or change image facts.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO is held;reading search reports its own scope.",
+        "completion": "Canonical JSON reload and one-file checks;known saved outcome is visible if closing is refused.",
+        "recovery": "Notes/search resolve before dispatch;explicit retry only;uncertain acknowledgement recognizes same operation.",
+        "primary_action": "Review Setup precedes enabled Save Reviewed Setup;Finish Saved Setup only after confirmed publication.",
+        "action_placement": "Existing authoring/disclosure,review summary and platform button-box homes retained.",
+        "action_label_outcome": "Help opens exact manual topic;Save publishes reviewed choices;Finish closes without another publication.",
+        "action_reason": "Know exactly what future requests will retain or replace before saving.",
+        "secondary_distinction": "Help is secondary;advanced inclusion stays one disclosure away and does not crowd prompt-only authoring.",
+        "keyboard_scaling": "Button/F1 and reader Find/Return in both themes,1000x760 manual and readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help and stock activity;status/recovery near existing actions. Advanced viewport scrolls normally."
+      },
+      "first_run_semantics": "Standalone tracked manual controls and shared Help/reading with generated text and explicit temporary stores;advanced fields partially prepared through fixture controls;late-reading publication is a defensive component interleaving. Native entry unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    },
+    {
+      "name": "light-search",
+      "capture_pins": {
+        ".tmp/lrn-full/manual-setup-g23a/captures-02/light-search/01_save_waits_for_reading_return.png": "88a43dbbf19f5b5f6e7a8f08c16b705377e608dfbb393755c371863f75e684ff"
+      },
+      "captures_inspected": true,
+      "supported_scale": "Both themes,normal Segoe UI10,source manual1000x760/shared readers within1080p.",
+      "answers": {
+        "purpose": "Author a reusable starting point and read guidance without losing reviewed choices.",
+        "terms": "Included settings/components,negative blank-clear and saved setup remain distinct from applying a later request.",
+        "next_action": "Name meaningful choices,Review,read Help if needed,then deliberately Save;Finish only acknowledges an already saved setup.",
+        "consequences": "Save publishes one local named setup;reading does not apply,launch generation or change image facts.",
+        "progress": "One local setup,monotonic elapsed and stock activity while IO is held;reading search reports its own scope.",
+        "completion": "Canonical JSON reload and one-file checks;known saved outcome is visible if closing is refused.",
+        "recovery": "Notes/search resolve before dispatch;explicit retry only;uncertain acknowledgement recognizes same operation.",
+        "primary_action": "Review Setup precedes enabled Save Reviewed Setup;Finish Saved Setup only after confirmed publication.",
+        "action_placement": "Existing authoring/disclosure,review summary and platform button-box homes retained.",
+        "action_label_outcome": "Help opens exact manual topic;Save publishes reviewed choices;Finish closes without another publication.",
+        "action_reason": "Know exactly what future requests will retain or replace before saving.",
+        "secondary_distinction": "Help is secondary;advanced inclusion stays one disclosure away and does not crowd prompt-only authoring.",
+        "keyboard_scaling": "Button/F1 and reader Find/Return in both themes,1000x760 manual and readers within1080p;native DPI/CJK/accessibility open.",
+        "visual_clutter": "One secondary Help and stock activity;status/recovery near existing actions. Advanced viewport scrolls normally."
+      },
+      "first_run_semantics": "Standalone tracked manual controls and shared Help/reading with generated text and explicit temporary stores;advanced fields partially prepared through fixture controls;late-reading publication is a defensive component interleaving. Native entry unexecuted.",
+      "verdict": "pass",
+      "confusions": []
+    }
+  ],
+  "evaluation_method": "reviewer_heuristic",
+  "delayed_phases": [
+    {
+      "name": "dark-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Visible scoped local activity and elapsed before physical return.",
+      "phase_scope_before_wait": "All local guides for search;one local setup for save.",
+      "elapsed_evidence": "Monotonic0s search/1s save visible;no model timing claim.",
+      "activity_evidence": "Stock moving activity,respects reduced-motion branch.",
+      "responsiveness": "tests/test_learning_manual_setup_ui.py::test_real_manual_help_search_return_precedes_setup_write",
+      "cancellation": "tests/test_learning_manual_setup_ui.py::test_real_manual_help_search_return_precedes_setup_write",
+      "failure_retry": "tests/test_learning_manual_setup_ui.py::test_note_failed_save_refuses_setup_write_without_operation_mutation",
+      "completion": "tests/test_learning_manual_setup_ui.py::test_real_manual_help_search_return_precedes_setup_write"
+    },
+    {
+      "name": "dark-busy",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Visible scoped local activity and elapsed before physical return.",
+      "phase_scope_before_wait": "All local guides for search;one local setup for save.",
+      "elapsed_evidence": "Monotonic0s search/1s save visible;no model timing claim.",
+      "activity_evidence": "Stock moving activity,respects reduced-motion branch.",
+      "responsiveness": "tests/test_learning_manual_setup_ui.py::test_real_io_save_busy_elapsed_activity_and_physical_return",
+      "cancellation": "tests/test_learning_manual_setup_ui.py::test_real_io_save_busy_elapsed_activity_and_physical_return",
+      "failure_retry": "tests/test_learning_manual_setup_ui.py::test_note_failed_save_refuses_setup_write_without_operation_mutation",
+      "completion": "tests/test_learning_manual_setup_ui.py::test_real_io_save_busy_elapsed_activity_and_physical_return"
+    },
+    {
+      "name": "light-search",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Visible scoped local activity and elapsed before physical return.",
+      "phase_scope_before_wait": "All local guides for search;one local setup for save.",
+      "elapsed_evidence": "Monotonic0s search/1s save visible;no model timing claim.",
+      "activity_evidence": "Stock moving activity,respects reduced-motion branch.",
+      "responsiveness": "tests/test_learning_manual_setup_ui.py::test_real_manual_help_search_return_precedes_setup_write",
+      "cancellation": "tests/test_learning_manual_setup_ui.py::test_real_manual_help_search_return_precedes_setup_write",
+      "failure_retry": "tests/test_learning_manual_setup_ui.py::test_note_failed_save_refuses_setup_write_without_operation_mutation",
+      "completion": "tests/test_learning_manual_setup_ui.py::test_real_manual_help_search_return_precedes_setup_write"
+    },
+    {
+      "name": "light-busy",
+      "progress_mode": "indeterminate",
+      "progress_evidence": "Visible scoped local activity and elapsed before physical return.",
+      "phase_scope_before_wait": "All local guides for search;one local setup for save.",
+      "elapsed_evidence": "Monotonic0s search/1s save visible;no model timing claim.",
+      "activity_evidence": "Stock moving activity,respects reduced-motion branch.",
+      "responsiveness": "tests/test_learning_manual_setup_ui.py::test_real_io_save_busy_elapsed_activity_and_physical_return",
+      "cancellation": "tests/test_learning_manual_setup_ui.py::test_real_io_save_busy_elapsed_activity_and_physical_return",
+      "failure_retry": "tests/test_learning_manual_setup_ui.py::test_note_failed_save_refuses_setup_write_without_operation_mutation",
+      "completion": "tests/test_learning_manual_setup_ui.py::test_real_io_save_busy_elapsed_activity_and_physical_return"
+    }
+  ],
+  "untested_states": [
+    "Native Root entry/Reader,actual specialized constructors and real resource/model selection remain unexecuted.",
+    "Native DPI,CJK,accessibility,independent novice and packaged acceptance remain open.",
+    "FullLRN/G/H/context/source-private completeness/export/package/deploy/push/CI incomplete;C3A/G16 held."
+  ],
+  "acceptance_finding": {
+    "kind": "explicit_acceptance",
+    "reviewer": "Coordinator source/editorial and visual heuristic;no independent novice study",
+    "finding": "Accept frozen G23A synthetic manual reading/canonical temporary save only;broader native/fullLRN acceptance remains incomplete.",
+    "report_pins": {
+      "docs/patches/LRN-01G23A-review.md": "f9b03bb34e99ef9ceaaa18b8d5f57fe913b5f29761c136fad4d00b0b541c2f23"
+    },
+    "reviewed_pins_sha256": "6f168ba729f8b6d8472359634bd3961ab89f0b049a915d6214dfb35c0e0614e4"
+  },
+  "execution_pins": {
+    "docs/patches/LRN-01G23A-execution.json": "af212256f6094b8423d70eb4120f3ebff5ffb746fa47acd743af034c6df4f914"
+  }
+}
