@@ -607,6 +607,13 @@ def create_window(view, *, theme="system", color_blind_mode=False, candidate_ins
                 button = compact_action(QPushButton(label))
                 button.clicked.connect(callback)
                 management_layout.addWidget(button)
+            self.review_training_draft_button = compact_action(QPushButton('Review a Dataset Draft…'))
+            self.review_training_draft_button.setToolTip(
+                'Select one Dataset draft already saved by Training and send only its saved '
+                'identity to Train for the read-only saved-details review. Training does not '
+                'start and source images are not changed.')
+            self.review_training_draft_button.clicked.connect(self.open_training_draft)
+            management_layout.addWidget(self.review_training_draft_button)
             self.video_setup_button = compact_action(QPushButton('Video components…'))
             self.video_setup_button.clicked.connect(self.setup_video_components)
             self.video_recovery_button = compact_action(QPushButton('Recover video setup…'))
@@ -1678,7 +1685,54 @@ def create_window(view, *, theme="system", color_blind_mode=False, candidate_ins
             return self.open_workflow_application('collectigen.train')
 
         def open_training_draft(self, *args, **kwargs):
-            return self.open_workflow_application('collectigen.train')
+            # One explicit choice among the drafts the Train-owned catalog already
+            # holds. Manager stages only that saved identity; the existing launch
+            # route carries it and Train re-resolves it in its own store before the
+            # saved-details review opens.
+            if not self.workflow_management_allowed():
+                return False
+            state = self.generation_state()
+            owner = self.workflow_workspace_owner
+            if (state is None or owner is None or self.close_policy.pending
+                    or getattr(self, '_training_draft_review_open', False)):
+                return False
+            from core.training_module_handoff import draft_descriptor, saved_drafts
+            from qt_app.training_candidate_plan_dialog import TrainingPlanDraftPickerDialog
+            try:
+                drafts = saved_drafts(state.generation_data_root)
+            except (OSError, RuntimeError, ValueError) as error:
+                self.statusBar().showMessage('Saved Dataset drafts are unavailable. ' + str(error))
+                return False
+            if not drafts:
+                self.statusBar().showMessage('No saved Dataset draft is available. Save one in Training first.')
+                return False
+            self._training_draft_review_open = True
+            try:
+                dialog = TrainingPlanDraftPickerDialog(drafts, self)
+                dialog.setWindowTitle('Send a Saved Dataset Draft to Train')
+                dialog.open_button.setText('Review in Train')
+                try:
+                    chosen = dialog.exec() == QDialog.Accepted
+                    draft = dialog.selected_draft() if chosen else None
+                finally:
+                    dialog.deleteLater()
+                if draft is None or self.generation_state() is not state:
+                    return False
+                owner = self.workflow_workspace_owner
+                if owner is None or self.close_policy.pending:
+                    return False
+                descriptor = draft_descriptor(
+                    {'draft_id': draft.draft_id, 'fingerprint': draft.fingerprint})
+                owner.pending_train_draft = descriptor
+                self.open_workflow_application('collectigen.train')
+                self.statusBar().showMessage(
+                    'Saved Dataset draft selected. Choose Open Training in Applications to review '
+                    'its exact saved details.')
+                return True
+            finally:
+                self._training_draft_review_open = False
+                if self.statusBar().currentMessage() == self._TRAINING_DRAFT_CLOSE_NOTICE:
+                    self.statusBar().clearMessage()
 
         def bind_training_draft_recheck(self, *args, **kwargs):
             return self.open_workflow_application('collectigen.train')

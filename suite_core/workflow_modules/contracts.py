@@ -25,6 +25,17 @@ def _require(condition, reason):
         raise ValueError(reason)
 
 
+def initial_draft_for(component_id, value):
+    """Admit only the exact saved identity the component's own catalog owns."""
+    if component_id == "collectigen.generate":
+        from core.generation_module_handoff import draft_descriptor
+    elif component_id == "collectigen.train":
+        from core.training_module_handoff import draft_descriptor
+    else:
+        raise ValueError("finite_workflow_component")
+    return draft_descriptor(value)
+
+
 @dataclass(frozen=True)
 class WorkflowWorkspaceOffer:
     schema_version: int

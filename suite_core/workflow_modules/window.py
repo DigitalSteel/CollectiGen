@@ -141,6 +141,20 @@ class WorkflowWindow(WorkflowMethods, QMainWindow):
         self._close_timer.timeout.connect(self.close)
         if component_id == 'collectigen.generate' and session.initial_draft is not None:
             QTimer.singleShot(0, self._open_initial_draft)
+        elif component_id == 'collectigen.train' and session.initial_draft is not None:
+            QTimer.singleShot(0, self._open_initial_training_draft)
+
+    def _open_initial_training_draft(self):
+        if self.generation_state() is None:
+            return
+        from core.training_module_handoff import resolve_draft
+        try:
+            draft = resolve_draft(self.module_session.workspace_root, self.module_session.initial_draft)
+        except (OSError, RuntimeError, ValueError) as error:
+            self.surface.set_status(
+                'The reviewed Dataset draft could not be reopened. Nothing was prepared. ' + str(error))
+            return
+        self.show_training_draft_review(draft)
 
     def _open_initial_draft(self):
         if self.generation_state() is None:
@@ -297,6 +311,9 @@ class WorkflowWindow(WorkflowMethods, QMainWindow):
         event.ignore()
         if self._return_save_pending:
             self.statusBar().showMessage('Saving the exact review before returning to Manager…')
+            return
+        if getattr(self, '_training_draft_review_open', False):
+            self.statusBar().showMessage(self._TRAINING_DRAFT_CLOSE_NOTICE)
             return
         if self._controller is None:
             return

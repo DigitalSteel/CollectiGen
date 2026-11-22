@@ -27,7 +27,7 @@ class WorkflowWorkspaceOwner:
         self.failure_reference = None
         self.last_health = None
         self.return_target = None
-        self.pending_generate_draft = self._launch_draft = None
+        self.pending_generate_draft = self.pending_train_draft = self._launch_draft = None
         self._visible_seen = False
         self.root_image_scope = None
         self.reason = 'No Generate or Train work is running.'
@@ -84,7 +84,8 @@ class WorkflowWorkspaceOwner:
                 self.child = native.spawn_command(selection.command, selected.directory, environment,
                                                   helper_context=selection.context())
                 self.identity = native.identity(self.child, selection.program)
-                self._launch_draft = self.pending_generate_draft if selected.component_id == 'collectigen.generate' else None
+                self._launch_draft = (self.pending_generate_draft if selected.component_id == 'collectigen.generate'
+                    else self.pending_train_draft if selected.component_id == 'collectigen.train' else None)
                 self.actor = WorkflowControlActor(control, selection, initial_draft=self._launch_draft)
                 self.worker = Thread(target=self._pump, name='collectigen-workflow-control', daemon=True)
                 self.worker.start()
@@ -138,8 +139,12 @@ class WorkflowWorkspaceOwner:
                 self._visible_seen = visible and child.poll() is None
             if child.poll() is None or native.job.active() or not native.drained.is_set():
                 if actor is not None and actor.state == 'ready':
-                    if self._launch_draft is not None and self.pending_generate_draft == self._launch_draft:
-                        self.pending_generate_draft = self._launch_draft = None
+                    if self._launch_draft is not None:
+                        if self.pending_generate_draft == self._launch_draft:
+                            self.pending_generate_draft = None
+                        if self.pending_train_draft == self._launch_draft:
+                            self.pending_train_draft = None
+                        self._launch_draft = None
                     self.reason = 'The workflow has started. Its window may take a moment to appear. Keep Manager open; close the workflow normally when finished.'
                 return False
             self._stop.set()

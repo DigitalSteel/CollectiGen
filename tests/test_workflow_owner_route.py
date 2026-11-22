@@ -18,10 +18,10 @@ from suite_core.workflow_modules.session import MESSAGE_KINDS
 _ORIGINAL_READ_FRAME = WindowsControlChannel.read_frame
 
 
-@pytest.fixture
-def route(tmp_path, monkeypatch):
+def _build_route(component, tmp_path, monkeypatch):
+    component_id = 'collectigen.' + component
     layout = SuiteLayout(tmp_path / 'suite', tmp_path / 'suite/Data', InstallMode.PORTABLE)
-    selected = WorkflowConnection('collectigen.generate', layout.code_root / 'Apps/collectigen.generate/0.1.0-alpha.1',
+    selected = WorkflowConnection(component_id, layout.code_root / ('Apps/' + component_id + '/0.1.0-alpha.1'),
                                   '0.1.0-alpha.1', 'a' * 64, 'b' * 64, 'synthetic')
     selection = RootWorkflowSelection(layout.code_root, layout.data_root, layout.data_root / 'Manager/settings.json',
                                       selected, b'manifest', b'signature', b'trust')
@@ -64,7 +64,7 @@ def route(tmp_path, monkeypatch):
     native.drained = SimpleNamespace(is_set=lambda: True)
     native.drain = None
     cap = EntryHelperAdapter.__new__(EntryHelperAdapter)
-    cap.native, cap.session, cap.role_base = native, session, 'owned-generate'
+    cap.native, cap.session, cap.role_base = native, session, 'owned-' + component
     cap.workflow_selection, cap.program_pin = selection, 'c' * 64
     cap.reviewed = MappingProxyType(selection._context())
     cap.generation = ('1' * 32, '2' * 32, 'f' * 64)
@@ -88,6 +88,16 @@ def route(tmp_path, monkeypatch):
         incoming.append(len(raw).to_bytes(4, 'little') + raw)
     return SimpleNamespace(actor=actor, request=request, incoming=incoming, sent=sent, native=native,
         slot=slot, control=control, child=child, job=job, api=api, channel=channel, session=session)
+
+
+@pytest.fixture
+def route(tmp_path, monkeypatch):
+    return _build_route('generate', tmp_path, monkeypatch)
+
+
+@pytest.fixture
+def train_route(tmp_path, monkeypatch):
+    return _build_route('train', tmp_path, monkeypatch)
 
 
 def ready(f):
@@ -594,3 +604,19 @@ def test_invalid_idle_budget_refuses_before_consuming_bytes(timed_native_route, 
     with pytest.raises(LaunchHold, match='bounded_channel_idle_wait_required'):
         f.channel.read_frame(timeout=1, idle_timeout=idle)
     assert timing.reads == [] and f.channel.read_fault is None
+
+
+def test_train_dataset_draft_identity_is_admitted_by_the_owner_route(train_route):
+    f = train_route
+    draft = {'draft_id': 'draft.' + 'a' * 32, 'fingerprint': 'b' * 64}
+    actor = WorkflowControlActor(f.control, f.actor.selection, initial_draft=draft)
+    assert actor.initial_draft == draft and actor.initial_draft is not draft
+    # Identity admission alone retains no local draft authority.
+    assert not f.actor.selection.workspace_root.exists()
+
+
+def test_train_owner_route_refuses_a_generation_locator(train_route):
+    f = train_route
+    draft = {'relative_path': 'generation/drafts/' + 'a' * 32 + '.json', 'sha256': 'b' * 64}
+    with pytest.raises(ValueError, match='exact_saved_training_handoff_required'):
+        WorkflowControlActor(f.control, f.actor.selection, initial_draft=draft)

@@ -552,19 +552,27 @@ class WorkflowMethods:
         from pathlib import Path
         from PySide6.QtWidgets import QFileDialog, QMessageBox
         from core.training_plan_drafts import TrainingPlanDraft, TrainingPlanDraftError
+
+        path, _ = QFileDialog.getOpenFileName(
+            self, "Choose a Dataset draft", "", "Dataset draft (*.json)")
+        if not path or self.generation_state() is not state:
+            return
+        try:
+            draft = TrainingPlanDraft.read_transfer(Path(path))
+        except TrainingPlanDraftError as exc:
+            QMessageBox.warning(self, "Dataset draft unavailable", str(exc))
+            return
+        self.show_training_draft_review(draft, state)
+
+    def show_training_draft_review(self, draft, state=None):
+        """Present the existing saved-details review for one resolved draft."""
+        state = self.generation_state() if state is None else state
+        if state is None or getattr(self, "_training_draft_review_open", False):
+            return False
         from qt_app.training_candidate_plan_dialog import TrainingPlanDraftPickerDialog
 
         self._training_draft_review_open = True
         try:
-            path, _ = QFileDialog.getOpenFileName(
-                self, "Choose a Dataset draft", "", "Dataset draft (*.json)")
-            if not path or self.generation_state() is not state:
-                return
-            try:
-                draft = TrainingPlanDraft.read_transfer(Path(path))
-            except TrainingPlanDraftError as exc:
-                QMessageBox.warning(self, "Dataset draft unavailable", str(exc))
-                return
             dialog = TrainingPlanDraftPickerDialog((draft,), self, saved_details_only=True)
             cancel_recheck = self.bind_training_draft_recheck(dialog, draft, state)
             try:
@@ -576,6 +584,7 @@ class WorkflowMethods:
             self._training_draft_review_open = False
             if self.statusBar().currentMessage() == self._TRAINING_DRAFT_CLOSE_NOTICE:
                 self.statusBar().clearMessage()
+        return True
 
     def bind_training_draft_recheck(self, dialog, draft, state):
         from PySide6.QtWidgets import QDialogButtonBox

@@ -12,7 +12,7 @@ from pathlib import Path
 from core.workflow_native_channel import WorkflowNativeChannel, require
 from core.workflow_root_selection import RootWorkflowSelection
 from suite_core.manager.bootstrap_entry import EntryHelperAdapter, _NormalWire, _wire_bytes
-from suite_core.workflow_modules.contracts import WorkflowWorkspaceOffer
+from suite_core.workflow_modules.contracts import WorkflowWorkspaceOffer, initial_draft_for
 from suite_core.workflow_modules.session import MESSAGE_KINDS, RETURN_TARGETS
 
 
@@ -45,9 +45,7 @@ class WorkflowControlActor:
         self.wire = None
         self.initial_draft = None
         if initial_draft is not None:
-            from core.generation_module_handoff import draft_descriptor
-            require(selection.component_id == 'collectigen.generate', 'generate_handoff_component_required')
-            self.initial_draft = draft_descriptor(initial_draft)
+            self.initial_draft = initial_draft_for(selection.component_id, initial_draft)
         self.original_slot = self._original()
         self.job = self.child.job
         context, program_pin = selection.helper_snapshot()

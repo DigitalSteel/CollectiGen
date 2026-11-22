@@ -69,8 +69,10 @@ def workflow_window(root, component='generate', *, theme=None, initial_draft=Non
         apply_theme(app, theme)
     session = synthetic_module_session(root, component)
     if initial_draft is not None:
-        from core.generation_module_handoff import draft_descriptor
-        assert component == 'generate'
+        if component == 'generate':
+            from core.generation_module_handoff import draft_descriptor
+        else:
+            from core.training_module_handoff import draft_descriptor
         session.initial_draft = draft_descriptor(initial_draft)
     if configure_session is not None:
         configure_session(session)

@@ -29,15 +29,17 @@ def framed(kind, payload, sequence, binding_pin):
 
 
 @pytest.fixture
-def native_fixture(tmp_path, monkeypatch):
+def native_fixture(request, tmp_path, monkeypatch):
     """Explicit synthetic native handles; no processes or actual channel I/O."""
+    component = getattr(request, 'param', 'generate')
+    component_id = 'collectigen.' + component
     root = tmp_path / 'suite'
-    package = root / 'Apps/collectigen.generate/0.1.0-alpha.1'
-    selected = WorkflowConnection('collectigen.generate', package, '0.1.0-alpha.1',
+    package = root / ('Apps/' + component_id + '/0.1.0-alpha.1')
+    selected = WorkflowConnection(component_id, package, '0.1.0-alpha.1',
                                   'a' * 64, 'b' * 64, 'synthetic-selected-revision')
     admitted = ModuleEntryBinding(SuiteLayout(root, root / 'Data', InstallMode.PORTABLE),
         selected, b'manifest', b'signature', b'trust', sha256(b'trust').hexdigest(),
-        'c' * 64, (), package / 'Generate.exe')
+        'c' * 64, (), package / ('Generate.exe' if component == 'generate' else 'Train.exe'))
     monkeypatch.setattr(ModuleEntryBinding, 'validate', lambda self: 'd' * 64)
     local = {'pid': 11, 'creation_filetime': 111, 'executable_sha256': 'd' * 64}
     peer = {'pid': 12, 'creation_filetime': 222, 'executable_sha256': 'c' * 64}
@@ -126,6 +128,51 @@ def test_saved_handoff_locator_requires_canonical_draft_after_native_proof(nativ
         session = f.accept()
         assert session.initial_draft == draft
         assert not f.admitted.workspace_root.exists()  # Session construction never reads/creates a draft.
+
+
+@pytest.mark.parametrize('native_fixture', ['train'], indirect=True)
+def test_train_dataset_draft_handoff_carries_identity_only(native_fixture):
+    f = native_fixture
+    f.prepare()
+    draft = {'draft_id': 'draft.' + 'a' * 32, 'fingerprint': 'b' * 64}
+    f.incoming[0] = framed('workflow-offer', {'binding': f.document,
+        'workspace': f.offer.mapping(), 'initial_draft': draft}, 1, f.pin)
+    session = f.accept()
+    assert session.component_id == 'collectigen.train'
+    assert session.initial_draft == draft and session.initial_draft is not draft
+    # Admission records identity only; the Train catalog is read later by the
+    # authenticated window after its own surface is ready.
+    assert not f.admitted.workspace_root.exists()
+
+
+@pytest.mark.parametrize('native_fixture', ['train'], indirect=True)
+@pytest.mark.parametrize('draft', [
+    {'relative_path': 'generation/drafts/' + 'a' * 32 + '.json', 'sha256': 'b' * 64},
+    {'draft_id': 'draft.' + 'A' * 32, 'fingerprint': 'b' * 64},
+    {'draft_id': 'draft.' + 'a' * 32, 'fingerprint': 'b' * 63},
+    {'draft_id': 'draft.' + 'a' * 32, 'fingerprint': 'b' * 64, 'name': 'extra'},
+    {'draft_id': 'draft.' + 'a' * 32, 'fingerprint': 'b' * 64, 'manifest': {}},
+])
+def test_train_offer_refuses_any_locator_or_extra_field(native_fixture, draft):
+    f = native_fixture
+    f.prepare()
+    f.incoming[0] = framed('workflow-offer', {'binding': f.document,
+        'workspace': f.offer.mapping(), 'initial_draft': draft}, 1, f.pin)
+    with pytest.raises(ValueError, match='exact_saved_training_handoff_required'):
+        f.accept()
+    assert not f.sent
+
+
+@pytest.mark.parametrize('native_fixture', ['generate'], indirect=True)
+def test_generate_offer_still_refuses_a_training_identity(native_fixture):
+    f = native_fixture
+    f.prepare()
+    f.incoming[0] = framed('workflow-offer', {'binding': f.document,
+        'workspace': f.offer.mapping(),
+        'initial_draft': {'draft_id': 'draft.' + 'a' * 32, 'fingerprint': 'b' * 64}}, 1, f.pin)
+    with pytest.raises(ValueError, match='exact_saved_generation_handoff_required'):
+        f.accept()
+    assert not f.sent
 
 
 @pytest.mark.parametrize('field', ['expected_owner_generation', 'expected_attempt_id', 'expected_grant_id'])

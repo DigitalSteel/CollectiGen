@@ -11,7 +11,7 @@ import re
 from suite_core.manager.bootstrap_entry import (
     _NormalWire, _binding_document, _wire_bytes, decode_control_frame,
 )
-from suite_core.workflow_modules.contracts import WorkflowWorkspaceOffer
+from suite_core.workflow_modules.contracts import WorkflowWorkspaceOffer, initial_draft_for
 from suite_core.workflow_modules.entry_binding import ModuleEntryBinding, require
 
 MESSAGE_KINDS = frozenset({
@@ -90,9 +90,7 @@ class ModuleEntrySession:
         session = cls(_SESSION_TOKEN, admitted_binding, offer,
                       _NormalWire(real_channel, document, proof, timeout=timeout, message_kinds=MESSAGE_KINDS))
         if 'initial_draft' in frame['payload']:
-            from core.generation_module_handoff import draft_descriptor
-            require(offer.component_id == 'collectigen.generate', 'generate_handoff_component_required')
-            session.initial_draft = draft_descriptor(frame['payload']['initial_draft'])
+            session.initial_draft = initial_draft_for(offer.component_id, frame['payload']['initial_draft'])
         if 'worker_baseline' in frame['payload']:
             from suite_core.manager.bootstrap_entry import check_training_baseline_offer, ProcessBinding
             baseline = frame['payload']['worker_baseline']
@@ -119,7 +117,7 @@ class ModuleEntrySession:
         self._cleanup_owners = []
         self.local_drain_reported = False
         self.worker_baseline = None
-        self.initial_draft = None
+        self.initial_draft: dict | None = None
         self.candidate_admission = None
 
     @property
