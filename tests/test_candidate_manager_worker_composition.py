@@ -365,7 +365,7 @@ def test_ordinary_module_renderer_seals_exact_policy_and_refuses_mixed_defaults(
     admission,sources=candidate_inputs;raw,profile=pins()
     render=build.canonical_workflow_production_renderer(raw+b'\nraise AssertionError("No module top level")\n',profile)
     policy=CompiledWorkflowAdmission('collectigen.'+component,'0.1.0-alpha.1',admission.trust_bytes,
-        admission.trust_sha256,'0.8.0-alpha.1','0.9.0-alpha.1','e'*64)
+        admission.trust_sha256,'0.8.0-alpha.1','0.10.0-alpha.1','e'*64)
     generated=render(component=component,source_bytes=sources,admission=policy)
     name='suite_core/workflow_modules/compiled_admission.py'
     assert set(generated)=={name} and b'CandidateWorkflowAdmission(' not in generated[name]
