@@ -4390,7 +4390,7 @@ class GenerationDialog(FeedbackEnabledDialog):
             if self._review_verified_results else "Draft loaded. Edits are saved locally."
         )
         message = (f"Loaded prompt catalog: {catalog.summary}. Choose text on Request or Outfits in Advanced; Knowledge editing stays in Organizer."
-                   if catalog is not None else "Loaded plan. Review and prepare it again before submitting.")
+                   if catalog is not None else self.connection_issue or "Loaded plan. Review and prepare it again before submitting.")
         self._generation += 1; self._refresh_from_plan(message)
         return self.plan
 
