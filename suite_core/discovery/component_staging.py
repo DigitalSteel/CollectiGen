@@ -54,6 +54,22 @@ def guard(path):
         require(not stat.S_ISREG(info.st_mode) or info.st_nlink == 1, "multiply_linked_file")
 
 
+def _tree_io_path(path):
+    """Use extended Win32 paths only for I/O inside a guarded payload tree."""
+    if os.name != "nt":
+        return path
+    drive = path.drive
+    # Never reinterpret device namespace paths or relative paths. Do not let
+    # the extended namespace change Win32 dot/space normalization semantics.
+    if not path.is_absolute() or drive.startswith(("\\\\?\\", "\\\\.\\")):
+        return path
+    require(all(part != ".." and not part.endswith((".", " ")) for part in path.parts[1:]),
+            "noncanonical_payload_root")
+    if drive.startswith("\\\\"):
+        return Path("\\\\?\\UNC\\" + str(path)[2:])
+    return Path("\\\\?\\" + str(path))
+
+
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
 
@@ -145,6 +161,8 @@ def payload(root, reference, component, platform=None, *, payload_policy=None, c
 
 def verify_directory(directory, expected_hash, component, version, *, payload_policy=None, checkpoint=None):
     policy = require_payload_policy(payload_policy, component)
+    guard(directory)
+    directory = _tree_io_path(directory)
     profile_path = directory / INVENTORY
     guard(profile_path)
     require(profile_path.stat().st_size <= policy.max_inventory_json_bytes, "inventory_size")
@@ -336,6 +354,7 @@ def extract_component_archive(archive_path, destination, *, member_extracted=lam
     archive_path, destination = Path(archive_path), Path(destination)
     guard(archive_path)
     guard(destination)
+    destination = _tree_io_path(destination)
     require(destination.is_dir() and not any(destination.iterdir()), "empty_extraction_destination_required")
     require(archive_path.stat().st_size <= policy.max_archive_bytes, "archive_size")
     with zipfile.ZipFile(archive_path) as archive:
@@ -572,10 +591,11 @@ def _finish_or_recover(root, base, owner, *, component, trust_bytes, health_veri
             staging = base / j["stage"]
             guard(staging)
             if staging.exists():
-                for file in staging.rglob("*"):
+                staging_io = _tree_io_path(staging)
+                for file in staging_io.rglob("*"):
                     guard(file)
                 require(staging.resolve().is_relative_to(root.resolve()) and staging != root, "staging_delete_boundary")
-                shutil.rmtree(staging)  # exact journal-owned staging only
+                shutil.rmtree(staging_io)  # exact journal-owned staging only
                 if j["before"] is not None:
                     payload(root, j["before"], component, payload_policy=policy)
             if j["before"] is None:
